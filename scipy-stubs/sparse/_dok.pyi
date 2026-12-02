@@ -81,7 +81,7 @@ class _dok_base(  # pyright: ignore[reportIncompatibleMethodOverride]  # ty:igno
     @override
     def __len__(self, /) -> int: ...
     @override
-    def __delitem__[ShapeT: _1D | _2D](self: _dok_base[Any, ShapeT], key: ShapeT, /) -> None: ...  # pyrefly: ignore[bad-override]  # ty:ignore[incompatible-method-override]
+    def __delitem__[ShapeT: _1D | _2D](self: _dok_base[Any, ShapeT], key: ShapeT, /) -> None: ...  # pyrefly: ignore[bad-override]
 
     #
     @override
