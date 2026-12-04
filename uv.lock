@@ -1325,7 +1325,7 @@ dev = [
     { name = "sp-repo-review", extras = ["cli"], specifier = "==2026.8.14" },
     { name = "stubdefaulter", git = "https://github.com/JelleZijlstra/stubdefaulter.git?rev=866ecca" },
     { name = "ty", specifier = "==1.0.0" },
-    { name = "zuban", specifier = "==0.11.0" },
+    { name = "zuban", specifier = "==0.11.1" },
 ]
 extras = [{ name = "scipy-stubs", extras = ["scipy"] }]
 lint = [
@@ -1345,7 +1345,7 @@ type = [
     { name = "scipy-stubs", extras = ["scipy"] },
     { name = "stubdefaulter", git = "https://github.com/JelleZijlstra/stubdefaulter.git?rev=866ecca" },
     { name = "ty", specifier = "==1.0.0" },
-    { name = "zuban", specifier = "==0.11.0" },
+    { name = "zuban", specifier = "==0.11.1" },
 ]
 
 [[package]]
@@ -1506,19 +1506,19 @@ wheels = [
 
 [[package]]
 name = "zuban"
-version = "0.11.0"
+version = "0.11.1"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/95/b9/75c9ec789726b16172e246a78837db78aa18571b4e98f8fedff419bc1e8c/zuban-0.11.0-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:af11e25d06bbfb1a299160e211e285977f0bd0dfd9c643c6e323b69f2692ecf2", size = 11696119, upload-time = "2026-11-26T16:46:06.433Z" },
-    { url = "https://files.pythonhosted.org/packages/91/cc/52400b123901ab1c39e7e862d7d35071809367d18fa69a5f363f193f1dcb/zuban-0.11.0-py3-none-macosx_11_0_arm64.whl", hash = "sha256:6f36cb382f1ddc348a6c6aafdc02b8390c20d409121fe7eb3af5e42a41988e97", size = 11480611, upload-time = "2026-11-26T16:46:09.383Z" },
-    { url = "https://files.pythonhosted.org/packages/e7/8b/6f70b7dfe301d6295931de8284fb02bc82fba424b7c54224e769dcd6fc50/zuban-0.11.0-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:4e8b0f851bcf469ac5487a6864760398d9d6a2ffd69b2cac1ef0283819e9dc19", size = 29002774, upload-time = "2026-11-26T16:46:12.335Z" },
-    { url = "https://files.pythonhosted.org/packages/26/ae/57e112bebe7824f3cd8fc9021ff3d39357a406bd889a61c83a692fd19947/zuban-0.11.0-py3-none-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:664b0104e616a0d434596876bc5de90c53b9291a029029c7ff3d4917d448d9d1", size = 29041151, upload-time = "2026-11-26T16:46:15.775Z" },
-    { url = "https://files.pythonhosted.org/packages/78/5f/5dedf6748a7108825fe66fa6484d3fe223930d58bf9dd61867126da6c228/zuban-0.11.0-py3-none-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:d7fe66b8fe448b86eabdd9c501a818c51cc1014ae083e3dea4031b8ab7f0607c", size = 30258581, upload-time = "2026-11-26T16:46:18.59Z" },
-    { url = "https://files.pythonhosted.org/packages/aa/b8/1ac50e54e5338a15aad47d934ed097b6a8a2e61ef899ed77c497e369ce8d/zuban-0.11.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:bda3d37d174f7db703d18ad0d6e7a1584349964d297a2cd3329d9556908fba98", size = 32349929, upload-time = "2026-11-26T16:46:21.673Z" },
-    { url = "https://files.pythonhosted.org/packages/eb/fb/67f82b5dc172cde66d380b21094eac55169e077f278ea6c1749e20badfc9/zuban-0.11.0-py3-none-musllinux_1_2_aarch64.whl", hash = "sha256:b2adc6980dd7e96be0a603e9c4136069843ebbcd9b058ba835ab3da241101b7d", size = 29181152, upload-time = "2026-11-26T16:46:26.258Z" },
-    { url = "https://files.pythonhosted.org/packages/69/0b/1eabfcc701ab2df4264f3e2ac5c66af23396882da989dbaa3f842b822997/zuban-0.11.0-py3-none-musllinux_1_2_armv7l.whl", hash = "sha256:793b3f815758ef9726ff52ca296a1af236c13c55bd32f305dc8366f36382613a", size = 29460534, upload-time = "2026-11-26T16:46:29.886Z" },
-    { url = "https://files.pythonhosted.org/packages/7f/94/591f71039ba0b4a33516b06da0d3f6fdfadc2a429644993889060eef1e76/zuban-0.11.0-py3-none-musllinux_1_2_i686.whl", hash = "sha256:4b05d852def941e15f3d864b60be2c40294ea2ba2cefaa91149ff19b05cf6b13", size = 30132659, upload-time = "2026-11-26T16:46:33.443Z" },
-    { url = "https://files.pythonhosted.org/packages/58/43/1c754a22191307074ea6acdf368fd6c6bdb0347ad00a77ac890ca9d0b5a2/zuban-0.11.0-py3-none-musllinux_1_2_x86_64.whl", hash = "sha256:d5cdafa908a1eaa97e407a78b5cb4afc88e5c9e69ab4a28e6bcb8d4b1b63ee7e", size = 29577218, upload-time = "2026-11-26T16:46:36.909Z" },
-    { url = "https://files.pythonhosted.org/packages/cc/16/5adfbc2f242a1e460a396f7033bb92402c3cd891c75264bb13d639d50f40/zuban-0.11.0-py3-none-win32.whl", hash = "sha256:9c931b91c09d84c6a6f462324d1b82a52363df690d787b59cb9321b2f8e53b4e", size = 10334633, upload-time = "2026-11-26T16:46:39.736Z" },
-    { url = "https://files.pythonhosted.org/packages/ee/c1/342e301ee7bb6112b13e5ca8519cea62dea44b10f2803f30bef927b9660c/zuban-0.11.0-py3-none-win_amd64.whl", hash = "sha256:7f84d39c8b6ae8ca6705848666ee012c0623492197a3baae5dbfa4d0b46db578", size = 11081589, upload-time = "2026-11-26T16:46:41.876Z" },
+    { url = "https://files.pythonhosted.org/packages/51/45/420b4c6ef65db971a11b324a50cf17aeef165d785981273a722351c53fd6/zuban-0.11.1-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:21fd34e68db6cf1d19e141e7d388dcd140839d6f5af01b9ab589d10c9166bafd", size = 11692945, upload-time = "2026-11-27T09:57:57.935Z" },
+    { url = "https://files.pythonhosted.org/packages/73/f0/bfe5e92bc1d259905774e218821e34d5ca59c9617349b7fdd3c2bb26746f/zuban-0.11.1-py3-none-macosx_11_0_arm64.whl", hash = "sha256:6ebc8c11f4f8228ddfd91c61fdd0458fec15029705c5d78159a715c23a9f1480", size = 11476405, upload-time = "2026-11-27T09:58:00.608Z" },
+    { url = "https://files.pythonhosted.org/packages/a9/59/ab4e14a9b0a8e3d7d1b128373afd58ca76631a4faa1efbbc7066abdeffad/zuban-0.11.1-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:87bef8a4f48c9b7730fdf9503dfe854a980ff6258b57b16f7fd4e9d9616667c4", size = 28995780, upload-time = "2026-11-27T09:58:03.202Z" },
+    { url = "https://files.pythonhosted.org/packages/b3/b3/3b5c93b3ca3eb9a8f3d7027a8229d0eeac68eb4c128db2606904a06dbe82/zuban-0.11.1-py3-none-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:7bbb696cbd32a9eab60dc0312dc84e3786520321f3cc8c9a48027c811ef81762", size = 29035305, upload-time = "2026-11-27T09:58:06.083Z" },
+    { url = "https://files.pythonhosted.org/packages/a6/37/e2c61682fdb9a16b230b7b5b5871b1806a26f53838907ee499409301141c/zuban-0.11.1-py3-none-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:192fa429e881804e405948c3cec936c764aac0112158907870c09fccc01cd392", size = 30262658, upload-time = "2026-11-27T09:58:09.433Z" },
+    { url = "https://files.pythonhosted.org/packages/e7/c0/acdd9b34f1cea8d64bd45a5e0b8461bdbd963103296ab90b77cf07ccba79/zuban-0.11.1-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:478f1e337d0398962b831de3270c6b8c88cc5d61bbf8d92f36ace7239c4b653f", size = 32292103, upload-time = "2026-11-27T09:58:12.164Z" },
+    { url = "https://files.pythonhosted.org/packages/a0/4f/a57266258f4b6c6cf52536bb3ea75a42116e26295f87d8c3124bdfb69310/zuban-0.11.1-py3-none-musllinux_1_2_aarch64.whl", hash = "sha256:ac51d6357a25352e26bfc35ff77ab7341004105fa854f5266c633cf87d6a8388", size = 29173576, upload-time = "2026-11-27T09:58:14.719Z" },
+    { url = "https://files.pythonhosted.org/packages/9e/8d/f81c14efba56b80f9ad25152ae1cb272dd502fc3778df99cf0c955132501/zuban-0.11.1-py3-none-musllinux_1_2_armv7l.whl", hash = "sha256:e337dc16f83303dc2e222907d2279c1c6abc6ad7d4e9443aa4a29e2cf38f94cd", size = 29459762, upload-time = "2026-11-27T09:58:17.449Z" },
+    { url = "https://files.pythonhosted.org/packages/4c/6b/83f58cd7ef88f5ee05fc9002da334e9007437c32e87270e8582ac5562260/zuban-0.11.1-py3-none-musllinux_1_2_i686.whl", hash = "sha256:ac00d804eb69de0a3b90c2374690a09bee1ff1fb6fe968617b9106ca471c4713", size = 30133788, upload-time = "2026-11-27T09:58:19.995Z" },
+    { url = "https://files.pythonhosted.org/packages/ea/06/6885f67985235ca680873c4aa063058330578f6f726f8e563a4d2fcf04ec/zuban-0.11.1-py3-none-musllinux_1_2_x86_64.whl", hash = "sha256:2d6714eceb8992ad9b392f31e5d95c6355dac802a01e5a6bd22af900d0e85e90", size = 29547706, upload-time = "2026-11-27T09:58:22.666Z" },
+    { url = "https://files.pythonhosted.org/packages/eb/d8/1c9235e2c4e176bf04162b50373d0ba6f4fccb9218ef0b2d4df71a025154/zuban-0.11.1-py3-none-win32.whl", hash = "sha256:f84ad32a09b1ae1d8368bb749ed7ebb65dea4e5e9f37d70311ae0a0d5ed0f5d5", size = 10332934, upload-time = "2026-11-27T09:58:25.041Z" },
+    { url = "https://files.pythonhosted.org/packages/d7/e1/d0c1058c5196e9b109afc7530bf1b8f28917e123cae30603da8fd0160710/zuban-0.11.1-py3-none-win_amd64.whl", hash = "sha256:cf1793e7ac2ff41233e0b688496b80fee947c23cb2a193479d50b3a6acd09bab", size = 11082049, upload-time = "2026-11-27T09:58:27.315Z" },
 ]
