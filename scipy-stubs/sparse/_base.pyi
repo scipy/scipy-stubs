@@ -171,6 +171,10 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     # abstract-ish
     @property
     def format(self, /) -> _Format: ...
+    @property
+    def dtype(self, /) -> np.dtype[_ScalarT_co]: ...
+    @dtype.setter
+    def dtype(self, newtype: Never, /) -> None: ...
 
     #
     @property

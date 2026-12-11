@@ -4,6 +4,9 @@ scipy(\.\w+)?\._typing
 # https://github.com/python/mypy/issues/17251
 scipy\.sparse\.linalg(\._?interface|\.matfuncs)?\.LinearOperator\.__init__
 
+# abstract at runtime: `_spbase` uses it, and every subclass provides it (`_data_matrix` as property, `dok`/`lil` in `__init__`)
+scipy\.sparse\._base\._spbase\.dtype
+
 # scipy tests
 scipy\.conftest
 scipy\.((_|\w)+\.)+(__test__|tests(\..+)?)

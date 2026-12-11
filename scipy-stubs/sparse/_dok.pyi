@@ -53,8 +53,6 @@ class _dok_base(  # pyright: ignore[reportIncompatibleMethodOverride]  # ty:igno
     _format: ClassVar = "dok"
     _allow_nd: ClassVar = 1, 2
 
-    dtype: np.dtype[_ScalarT_co]
-
     @property
     @override
     def format(self, /) -> Literal["dok"]: ...

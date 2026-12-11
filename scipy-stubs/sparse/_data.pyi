@@ -1,5 +1,5 @@
 from collections.abc import Sequence
-from typing import Any, Generic, Literal, Never, Protocol, Self, SupportsIndex, final, overload, override, type_check_only
+from typing import Any, Generic, Literal, Protocol, Self, SupportsIndex, final, overload, override, type_check_only
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -50,11 +50,6 @@ class _data_matrix(_spbase[_ScalarT_co, _ShapeT_co], Generic[_ScalarT_co, _Shape
     def format(self, /) -> Literal["bsr", "coo", "csc", "csr", "dia"]: ...
 
     #
-    @property
-    def dtype(self, /) -> np.dtype[_ScalarT_co]: ...
-    @dtype.setter
-    def dtype(self, newtype: Never, /) -> None: ...
-
     #
     @overload
     def __init__(

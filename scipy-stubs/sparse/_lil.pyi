@@ -29,7 +29,6 @@ _ScalarT_co = TypeVar("_ScalarT_co", bound=_Scalar, default=Any, covariant=True)
 ###
 
 class _lil_base(_spbase[_ScalarT_co, tuple[int, int]], IndexMixin[_ScalarT_co, tuple[int, int]], Generic[_ScalarT_co]):
-    dtype: np.dtype[_ScalarT_co]
     data: onp.Array1D[np.object_]
     rows: onp.Array1D[np.object_]
 
