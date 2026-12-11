@@ -308,7 +308,18 @@ split-on-trailing-comma = false
 [tool.tox]
 min_version = "4"
 requires = ["tox-uv>=1"]
-env_list = ["lint", "ty", "zuban", "pyrefly", "pyright", "mypy", "3.12", "3.13", "3.14"]
+env_list = [
+  "lint",
+  "ty",
+  "basedpython",
+  "zuban",
+  "pyrefly",
+  "pyright",
+  "mypy",
+  "3.12",
+  "3.13",
+  "3.14",
+]
 
 [tool.tox.env_run_base]
 description = "stubtest with {base_python}"
@@ -341,6 +352,19 @@ commands = [
     "check",
     "--error-on-warning",
     "--output-format=concise",
+    { replace = "posargs", default = ["scipy-stubs", "scripts"], extend = true },
+  ],
+]
+
+[tool.tox.env.basedpython]
+description = "basedpython"
+runner = "uv-venv-lock-runner"
+dependency_groups = ["type"]
+commands = [
+  [
+    "by",
+    "check",
+    "--error-on-warning",
     { replace = "posargs", default = ["scipy-stubs", "scripts"], extend = true },
   ],
 ]

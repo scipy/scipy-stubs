@@ -29,6 +29,10 @@ pre-commit:
       glob: "scipy-stubs/*.{py,pyi}"
       run: uv run ty check {staged_files}
 
+    - name: basedpython
+      glob: "scipy-stubs/*.{py,pyi}"
+      run: uv run by check {staged_files}
+
     - name: zuban
       glob: "scipy-stubs/*.{py,pyi}"
       run: uv run zuban check {staged_files}
