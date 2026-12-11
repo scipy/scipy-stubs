@@ -14,6 +14,7 @@ from typing import (
     SupportsIndex,
     final,
     overload,
+    override,
     type_check_only,
 )
 from typing_extensions import TypeIs, TypeVar
@@ -1443,11 +1444,13 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     #
     def setdiag(self, /, values: onp.ToComplex | onp.ToComplex1D, k: int = 0) -> None: ...
 
-class sparray(Generic[_ScalarT_co, _ShapeT_co]):
+class sparray(_spbase[_ScalarT_co, _ShapeT_co], Generic[_ScalarT_co, _ShapeT_co]):
     # NOTE: These two methods do not exist at runtime.
     # See the relevant comment in `_spbase` for more information.
+    @override
     @type_check_only
     def __assoc_stacked__(self, /) -> _StackedSparseArray[_ScalarT_co]: ...
+    @override
     @type_check_only
     def __assoc_stacked_as__[ST: _Scalar](self, sctype: ST, /) -> _StackedSparseArray[ST]: ...
 
