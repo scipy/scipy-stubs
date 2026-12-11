@@ -11,7 +11,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._base import _spbase, sparray
+from ._base import __spbase as _spbase, _spbase as _runtime_spbase, sparray
 from ._coo import coo_array, coo_matrix
 from ._index import IndexMixin
 from ._matrix import spmatrix
@@ -45,7 +45,7 @@ _ShapeT_co = TypeVar("_ShapeT_co", bound=_1D | _2D, default=_2D, covariant=True)
 ###
 
 class _dok_base(  # pyright: ignore[reportIncompatibleMethodOverride]  # ty:ignore[incompatible-method-override]
-    _spbase[_ScalarT_co, _ShapeT_co],
+    _runtime_spbase[_ScalarT_co, _ShapeT_co],
     IndexMixin[_ScalarT_co, _ShapeT_co],
     dict[tuple[Any, ...], _ScalarT_co | Any],  # pyrefly:ignore[invalid-variance] # ty:ignore[invalid-generic-class]
     Generic[_ScalarT_co, _ShapeT_co],

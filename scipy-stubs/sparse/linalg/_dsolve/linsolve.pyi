@@ -9,7 +9,7 @@ import optype.numpy.compat as npc
 
 from ._superlu import SuperLU
 from scipy.sparse import csc_array, csc_matrix, csr_array, csr_matrix
-from scipy.sparse._base import SparseEfficiencyWarning, _spbase
+from scipy.sparse._base import SparseEfficiencyWarning, __spbase as _spbase
 from scipy.sparse._bsr import _bsr_base
 from scipy.sparse._lil import _lil_base
 from scipy.sparse._typing import _Sparse2D

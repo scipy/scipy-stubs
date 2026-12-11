@@ -9,7 +9,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._base import _spbase
+from ._base import __spbase
 from ._bsr import bsr_matrix
 from ._coo import coo_matrix
 from ._csc import csc_matrix
@@ -30,7 +30,7 @@ _ScalarT_co = TypeVar("_ScalarT_co", bound=_Scalar, default=Any, covariant=True)
 ###
 
 # NOTE: `__mul__`, `__rmul__`, `__pow__`, `todense` and `shape` are annotated in `_spbase` (with `self: spmatrix` overloads).
-class spmatrix(_spbase[_ScalarT_co, tuple[int, int]], Generic[_ScalarT_co]):
+class spmatrix(__spbase[_ScalarT_co, tuple[int, int]], Generic[_ScalarT_co]):
     # NOTE: These two methods do not exist at runtime.
     # See the relevant comment in `sparse._base._spbase` for more information.
     @override

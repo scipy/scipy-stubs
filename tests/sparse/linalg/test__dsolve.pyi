@@ -5,7 +5,7 @@ import optype.numpy as onp
 from optype.test import assert_subtype
 
 from scipy.sparse import bsr_array, coo_array, csc_array, csc_matrix, csr_array, csr_matrix, lil_array
-from scipy.sparse._base import _spbase
+from scipy.sparse._base import __spbase as _spbase
 from scipy.sparse.linalg import (
     SuperLU,
     factorized,

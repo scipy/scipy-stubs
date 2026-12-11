@@ -22,7 +22,7 @@ from scipy.sparse import (
     lil_array,
     lil_matrix,
 )
-from scipy.sparse._base import _spbase
+from scipy.sparse._base import __spbase as _spbase
 
 __all__ = ["expm", "inv", "matrix_power"]
 

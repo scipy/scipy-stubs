@@ -4,7 +4,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy.sparse._base import _spbase
+from scipy.sparse._base import __spbase as _spbase
 
 def _row_count(A: onp.Array2D[npc.number]) -> onp.Array1D[np.intp]: ...
 def _get_densest[NumberT: npc.number](A: onp.Array2D[NumberT], eligibleRows: onp.Array1D[np.bool]) -> np.intp: ...

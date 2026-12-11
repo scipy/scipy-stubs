@@ -6,7 +6,7 @@ import optype.numpy as onp
 
 from scipy.optimize import OptimizeResult as _OptimizeResult
 from scipy.optimize._typing import TRSolver
-from scipy.sparse._base import _spbase
+from scipy.sparse._base import __spbase as _spbase
 from scipy.sparse.linalg import LinearOperator
 
 ###

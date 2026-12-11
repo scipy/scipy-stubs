@@ -23,7 +23,7 @@ from ._types import (
     lil_arr,
     lil_mat,
 )
-from scipy.sparse._base import _spbase
+from scipy.sparse._base import __spbase as _spbase
 
 i64_1d: np.ndarray[tuple[int], np.dtype[np.int64]]
 i64_2d: np.ndarray[tuple[int, int], np.dtype[np.int64]]

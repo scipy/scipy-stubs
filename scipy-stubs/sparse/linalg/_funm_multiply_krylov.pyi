@@ -5,7 +5,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._interface import LinearOperator
-from scipy.sparse._base import _spbase
+from scipy.sparse._base import __spbase as _spbase
 
 __all__ = ["funm_multiply_krylov"]
 

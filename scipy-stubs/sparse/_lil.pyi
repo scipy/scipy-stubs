@@ -7,7 +7,7 @@ import numpy.typing as npt
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._base import _spbase, sparray
+from ._base import __spbase as _spbase, _spbase as _runtime_spbase, sparray
 from ._coo import coo_array, coo_matrix
 from ._csr import csr_matrix
 from ._index import IndexMixin
@@ -28,7 +28,7 @@ _ScalarT_co = TypeVar("_ScalarT_co", bound=_Scalar, default=Any, covariant=True)
 
 ###
 
-class _lil_base(_spbase[_ScalarT_co, tuple[int, int]], IndexMixin[_ScalarT_co, tuple[int, int]], Generic[_ScalarT_co]):
+class _lil_base(_runtime_spbase[_ScalarT_co, tuple[int, int]], IndexMixin[_ScalarT_co, tuple[int, int]], Generic[_ScalarT_co]):
     data: onp.Array1D[np.object_]
     rows: onp.Array1D[np.object_]
 

@@ -7,7 +7,7 @@ import numpy_typing_compat as nptc
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._base import _spbase, sparray
+from ._base import __spbase as _spbase, sparray
 from ._compressed import _cs_matrix
 from ._csc import csc_array, csc_matrix
 from ._matrix import spmatrix

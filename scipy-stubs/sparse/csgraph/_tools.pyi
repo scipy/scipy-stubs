@@ -6,7 +6,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from scipy.sparse import csc_array, csc_matrix, csr_array, csr_matrix, lil_array, lil_matrix, sparray, spmatrix
-from scipy.sparse._base import _spbase
+from scipy.sparse._base import __spbase as _spbase
 
 ###
 
