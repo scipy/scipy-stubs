@@ -24,10 +24,13 @@ fix:
     uv run dprint fmt
 
 # run all static type-checkers on the stubs and scripts
-typecheck: ty zuban pyrefly mypy pyright
+typecheck: ty basedpython zuban pyrefly mypy pyright
 
 ty *paths=stubs:
     uv run ty check --error-on-warning {{ paths }}
+
+basedpython *paths=stubs:
+    uv run by check --error-on-warning {{ paths }}
 
 zuban *paths=stubs:
     uv run zuban check {{ paths }}

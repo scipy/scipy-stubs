@@ -73,6 +73,7 @@ type = [
   "pytest==9.2.0", # needed for `_lib._array_api.make_xp_pytest_*`
   "matplotlib==3.11.2", # needed for `spatial._plotutils` and `stats._fit.FitResult.plot`
   "basedpyright==1.40.2",
+  "basedpython==0.0.6",
   "mypy[faster-cache]==2.4.1",
   "pyrefly==1.5.2",
   "stubdefaulter>=0.1.0",
@@ -307,7 +308,18 @@ split-on-trailing-comma = false
 [tool.tox]
 min_version = "4"
 requires = ["tox-uv>=1"]
-env_list = ["lint", "ty", "zuban", "pyrefly", "pyright", "mypy", "3.12", "3.13", "3.14"]
+env_list = [
+  "lint",
+  "ty",
+  "basedpython",
+  "zuban",
+  "pyrefly",
+  "pyright",
+  "mypy",
+  "3.12",
+  "3.13",
+  "3.14",
+]
 
 [tool.tox.env_run_base]
 description = "stubtest with {base_python}"
@@ -340,6 +352,19 @@ commands = [
     "check",
     "--error-on-warning",
     "--output-format=concise",
+    { replace = "posargs", default = ["scipy-stubs", "scripts"], extend = true },
+  ],
+]
+
+[tool.tox.env.basedpython]
+description = "basedpython"
+runner = "uv-venv-lock-runner"
+dependency_groups = ["type"]
+commands = [
+  [
+    "by",
+    "check",
+    "--error-on-warning",
     { replace = "posargs", default = ["scipy-stubs", "scripts"], extend = true },
   ],
 ]
