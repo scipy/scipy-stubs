@@ -23,7 +23,7 @@ from ._types import (
     lil_arr,
     lil_mat,
 )
-from scipy.sparse._base import _spbase
+from scipy.sparse._base import __spbase as _spbase
 
 i64_1d: np.ndarray[tuple[int], np.dtype[np.int64]]
 i64_2d: np.ndarray[tuple[int, int], np.dtype[np.int64]]
@@ -126,6 +126,15 @@ assert_type(any_arr.todia(), sparse.dia_array[ScalarType])
 assert_type(any_arr.todok(), sparse.dok_array[ScalarType, tuple[int, int]])
 assert_type(any_arr.tolil(), sparse.lil_array[ScalarType])
 assert_type(any_arr.toarray(), np.ndarray[tuple[int, int], np.dtype[ScalarType]])
+
+###
+# dtype
+
+assert_type(_spmat_f32.dtype, np.dtype[np.float32])
+assert_type(_coo_arr_f64.dtype, np.dtype[np.float64])
+assert_type(dok_mat.dtype, np.dtype[ScalarType])
+assert_type(lil_mat.dtype, np.dtype[ScalarType])
+assert_type(csr_mat.dtype, np.dtype[ScalarType])
 
 ###
 # arithmetic operations

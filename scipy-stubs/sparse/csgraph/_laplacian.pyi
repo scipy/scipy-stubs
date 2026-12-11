@@ -24,7 +24,7 @@ from scipy.sparse import (
     sparray,
     spmatrix,
 )
-from scipy.sparse._base import _spbase
+from scipy.sparse._base import __spbase as _spbase
 from scipy.sparse.linalg import LinearOperator
 
 ###

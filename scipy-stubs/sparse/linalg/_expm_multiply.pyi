@@ -5,7 +5,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._interface import LinearOperator
-from scipy.sparse._base import _spbase, sparray
+from scipy.sparse._base import __spbase as _spbase, sparray
 
 __all__ = ["expm_multiply"]
 

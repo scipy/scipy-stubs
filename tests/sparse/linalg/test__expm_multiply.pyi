@@ -4,7 +4,7 @@ import numpy as np
 import optype.numpy as onp
 
 from scipy.sparse import coo_array
-from scipy.sparse._base import _spbase
+from scipy.sparse._base import __spbase as _spbase
 from scipy.sparse.linalg import LinearOperator, expm_multiply
 
 ###

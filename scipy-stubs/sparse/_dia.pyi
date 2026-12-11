@@ -8,7 +8,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._base import _spbase, sparray
+from ._base import __spbase as _spbase, sparray
 from ._coo import coo_array, coo_matrix
 from ._data import _data_matrix
 from ._matrix import spmatrix

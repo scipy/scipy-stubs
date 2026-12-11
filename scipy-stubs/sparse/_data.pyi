@@ -1,12 +1,12 @@
 from collections.abc import Sequence
-from typing import Any, Generic, Literal, Never, Protocol, Self, SupportsIndex, final, overload, override, type_check_only
+from typing import Any, Generic, Literal, Protocol, Self, SupportsIndex, final, overload, override, type_check_only
 from typing_extensions import TypeVar
 
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._base import _spbase, sparray
+from ._base import __spbase as _spbase, _spbase as _runtime_spbase, sparray
 from ._coo import coo_array, coo_matrix
 from ._matrix import spmatrix
 from ._sputils import _ScalarLike
@@ -37,7 +37,7 @@ class _CanAsFloat64(Protocol[_DataMatrixT_co]):
 
 ###
 
-class _data_matrix(_spbase[_ScalarT_co, _ShapeT_co], Generic[_ScalarT_co, _ShapeT_co]):
+class _data_matrix(_runtime_spbase[_ScalarT_co, _ShapeT_co], Generic[_ScalarT_co, _ShapeT_co]):
     # NOTE: These two methods do not exist at runtime.
     @type_check_only
     def __assoc_as_float32__(self, /) -> _data_matrix[np.float32, _ShapeT_co]: ...
@@ -50,11 +50,6 @@ class _data_matrix(_spbase[_ScalarT_co, _ShapeT_co], Generic[_ScalarT_co, _Shape
     def format(self, /) -> Literal["bsr", "coo", "csc", "csr", "dia"]: ...
 
     #
-    @property
-    def dtype(self, /) -> np.dtype[_ScalarT_co]: ...
-    @dtype.setter
-    def dtype(self, newtype: Never, /) -> None: ...
-
     #
     @overload
     def __init__(

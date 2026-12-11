@@ -9,7 +9,7 @@ import optype.numpy.compat as npc
 
 from ._optimize import OptimizeResult as _OptimizeResult
 from ._typing import Bound, MethodLinprog, MethodLinprogLegacy
-from scipy.sparse._base import _spbase
+from scipy.sparse._base import __spbase as _spbase
 
 __all__ = ["linprog", "linprog_terse_callback", "linprog_verbose_callback"]
 

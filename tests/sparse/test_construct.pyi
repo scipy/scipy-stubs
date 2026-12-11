@@ -26,7 +26,7 @@ from ._types import (
     lil_arr,
     lil_mat,
 )
-from scipy.sparse._base import _spbase
+from scipy.sparse._base import __spbase as _spbase
 
 shape_1d: tuple[int]
 shape_2d: tuple[int, int]

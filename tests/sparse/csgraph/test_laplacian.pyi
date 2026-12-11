@@ -7,7 +7,7 @@ import numpy as np
 import optype.numpy as onp
 
 from scipy import sparse
-from scipy.sparse._base import _spbase
+from scipy.sparse._base import __spbase as _spbase
 from scipy.sparse.csgraph import laplacian
 from scipy.sparse.linalg import LinearOperator
 
