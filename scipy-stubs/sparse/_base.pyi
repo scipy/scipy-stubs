@@ -14,6 +14,7 @@ from typing import (
     SupportsIndex,
     final,
     overload,
+    override,
     type_check_only,
 )
 from typing_extensions import TypeIs, TypeVar
@@ -216,6 +217,7 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     def __iter__[ST: _Scalar](self: lil_matrix[ST], /) -> Iterator[lil_matrix[ST]]: ...
 
     # keep in sync with `__ne__`
+    @override
     @overload  # csc_array, sparse 2d | scalar
     def __eq__(self: csc_array[Any], other: _spbase[Any, _2D] | onp.ToComplex, /) -> csc_array[np.bool]: ...
     @overload  # sparray ?d, sparse | scalar  (workaround)
@@ -236,6 +238,7 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     def __eq__(self, other: object, /) -> Any: ...
 
     # keep in sync with `__eq__`
+    @override
     @overload  # csc_array, sparse 2d | scalar
     def __ne__(self: csc_array[Any], other: _spbase[Any, _2D] | onp.ToComplex, /) -> csc_array[np.bool]: ...
     @overload  # sparray ?d, sparse | scalar  (workaround)

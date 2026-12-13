@@ -766,6 +766,7 @@ class _UFunc11f(_UFunc11[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Identity
     @override
     def types(self, /) -> list[L["f->f", "d->d"]]: ...
     #
+    @override
     @overload  # scalar, +f64
     def __call__(self, x: _ToSubFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.float64: ...
     @overload  # scalar, +f32
@@ -797,6 +798,7 @@ class _UFunc11g(_UFunc11[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Identity
     @override
     def types(self, /) -> list[L["f->f", "d->d", "g->g"]]: ...
     #
+    @override
     @overload  # scalar, +f64
     def __call__(self, x: _ToSubFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.float64: ...
     @overload  # scalar, +f32
@@ -828,6 +830,7 @@ class _UFunc11dfg(_UFunc11[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Identi
     @override
     def types(self, /) -> list[L["d->d", "f->f", "g->g"]]: ...
     #
+    @override
     @overload  # scalar, +f64
     def __call__(self, x: _ToSubFloat, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.float64: ...
     @overload  # Nd, +f64
@@ -856,6 +859,7 @@ class _UFunc11c(_UFunc11[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Identity
     @override
     def types(self, /) -> list[L["F->F", "D->D"]]: ...
     #
+    @override
     @overload
     def __call__(self, x: _ToSubComplex128, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.complex128: ...
     @overload
@@ -884,6 +888,7 @@ class _UFunc11fc(_UFunc11[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Identit
     @override
     def types(self, /) -> list[L["f->f", "d->d", "F->F", "D->D"]]: ...
     #
+    @override
     @overload
     def __call__(self, x: _ToSubFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.float64: ...
     @overload
@@ -917,6 +922,7 @@ class _UFunc12f(_UFunc12[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Identity
     @override
     def types(self, /) -> list[L["f->ff", "d->dd"]]: ...
     #
+    @override
     @overload
     def __call__(self, x: _ToSubFloat64, /, out: _None2 = ..., **kw: Unpack[_KwBase]) -> _Tuple2[np.float64]: ...
     @overload
@@ -947,6 +953,7 @@ class _UFunc12c(_UFunc12[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Identity
     @override
     def types(self, /) -> list[L["f->FF", "d->DD"]]: ...
     #
+    @override
     @overload
     def __call__(self, x: _ToSubFloat64, /, out: _None2 = ..., **kw: Unpack[_KwBase]) -> _Tuple2[np.complex128]: ...
     @overload
@@ -975,6 +982,7 @@ class _UFunc12fc(_UFunc12[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Identit
     @override
     def types(self, /) -> list[L["f->ff", "d->dd", "F->FF", "D->DD"]]: ...
     #
+    @override
     @overload
     def __call__(self, x: _ToSubFloat64, /, out: _None2 = ..., **kw: Unpack[_KwBase]) -> _Tuple2[np.float64]: ...
     @overload
@@ -1009,6 +1017,7 @@ class _UFunc14f(_UFunc14[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Identity
     @override
     def types(self, /) -> list[L["f->ffff", "d->dddd"]]: ...
     #
+    @override
     @overload
     def __call__(self, x: _ToSubFloat64, /, out: _None4 = ..., **kw: Unpack[_KwBase]) -> _Tuple4[np.float64]: ...
     @overload
@@ -1039,6 +1048,7 @@ class _UFunc14c(_UFunc14[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Identity
     @override
     def types(self, /) -> list[L["f->FFFF", "d->DDDD"]]: ...
     #
+    @override
     @overload
     def __call__(self, x: _ToSubFloat64, /, out: _None4 = ..., **kw: Unpack[_KwBase]) -> _Tuple4[np.complex128]: ...
     @overload
@@ -1067,6 +1077,7 @@ class _UFunc14fc(_UFunc14[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Identit
     @override
     def types(self, /) -> list[L["f->ffff", "d->dddd", "F->FFFF", "D->DDDD"]]: ...
     #
+    @override
     @overload
     def __call__(self, x: _ToSubFloat64, /, out: _None4 = ..., **kw: Unpack[_KwBase]) -> _Tuple4[np.float64]: ...
     @overload
@@ -1100,6 +1111,7 @@ class _UFunc21ld(_UFuncWithoutIdentity, _UFunc21[_NameT_co, _IdentityT_co], Gene
     @override
     def types(self, /) -> list[L["ld->d"]]: ...
     #
+    @override
     @overload
     def __call__(self, n: onp.ToInt, x: onp.ToFloat64, /, out: _Out1[None] = None, **kw: Unpack[_Kw21ld]) -> np.float64: ...
     @overload
@@ -1132,6 +1144,7 @@ class _UFunc21f(_UFunc21[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Identity
     @override
     def types(self, /) -> list[L["ff->f", "dd->d"]]: ...
     #
+    @override
     @overload
     def __call__(self, a: _ToSubFloat64, b: _ToSubFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.float64: ...
     @overload
@@ -1271,6 +1284,7 @@ class _UFunc21ldf(_UFunc21[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Identi
     @override
     def types(self, /) -> list[L["ld->d", "ff->f", "dd->d"]]: ...
     #
+    @override
     @overload
     def __call__(self, a: _ToSubFloat64, b: _ToSubFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.float64: ...
     @overload
@@ -1425,6 +1439,7 @@ class _UFunc21c1(_UFuncWithoutIdentity, _UFunc21[_NameT_co, _IdentityT_co], Gene
     @override
     def types(self, /) -> list[L["fF->F", "dD->D"]]: ...
     #
+    @override
     @overload
     def __call__(
         self, a: _ToSubFloat64, b: _ToSubComplex128, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
@@ -1487,6 +1502,7 @@ class _UFunc21fc1(_UFunc21[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Identi
     @override
     def types(self, /) -> list[L["ff->f", "dd->d", "fF->F", "dD->D"]]: ...
     #
+    @override
     @overload
     def __call__(self, a: _ToSubFloat64, b: _ToSubFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.float64: ...
     @overload
@@ -1657,6 +1673,7 @@ class _UFunc21ldfc1(_UFunc21[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Iden
     @override
     def types(self, /) -> list[L["ld->d", "ff->f", "fF->F", "dd->d", "dD->D"]]: ...
     #
+    @override
     @overload
     def __call__(self, a: _ToSubFloat64, b: _ToSubFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.float64: ...
     @overload
@@ -1832,6 +1849,7 @@ class _UFunc21fc2(_UFunc21[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Identi
     @override
     def types(self, /) -> list[L["ff->f", "dd->d", "FF->F", "DD->D"]]: ...
     #
+    @override
     @overload
     def __call__(self, a: _ToSubFloat64, b: _ToSubFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.float64: ...
     @overload
@@ -2041,6 +2059,7 @@ class _UFunc22f(_UFunc22[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Identity
     @override
     def types(self, /) -> list[L["ff->ff", "dd->dd"]]: ...
     #
+    @override
     @overload
     def __call__(
         self, v: _ToSubFloat64, x: _ToSubFloat64, /, out: _None2 = ..., **kw: Unpack[_KwBase]
@@ -2113,6 +2132,7 @@ class _UFunc24f(_UFunc24[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Identity
     @override
     def types(self, /) -> list[L["ff->ffff", "dd->dddd"]]: ...
     #
+    @override
     @overload
     def __call__(
         self, u: _ToSubFloat64, m: _ToSubFloat64, /, out: _None4 = ..., **kw: Unpack[_KwBase]
@@ -2182,6 +2202,7 @@ class _UFunc31f(_UFunc31[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Identity
     @override
     def types(self, /) -> list[L["fff->f", "lld->d", "ddd->d"]] | list[L["fff->f", "dld->d", "ddd->d"]]: ...
     #
+    @override
     @overload
     def __call__(
         self, a: _ToSubFloat64, b: _ToSubFloat64, x: _ToSubFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
@@ -2272,6 +2293,7 @@ class _UFunc31ldf(_UFunc31[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Identi
     @override
     def types(self, /) -> list[L["lld->d", "fff->f", "ddd->d"]]: ...
     #
+    @override
     @overload
     def __call__(
         self, a: _ToSubFloat64, b: _ToSubFloat64, x: _ToSubFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
@@ -2348,6 +2370,7 @@ class _UFunc31fc1(_UFunc31[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Identi
     @override
     def types(self, /) -> list[L["fff->f", "ffF->F", "ddd->d", "ddD->D"]]: ...
     #
+    @override
     @overload
     def __call__(
         self, n: _ToSubFloat64, a: _ToSubFloat64, x: _ToSubFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
@@ -2474,6 +2497,7 @@ class _UFunc31ldfc1(_UFunc31[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Iden
     @override
     def types(self, /) -> list[L["ldd->d", "fff->f", "ffF->F", "ddd->d", "ddD->D"]]: ...
     #
+    @override
     @overload
     def __call__(
         self, n: _ToSubFloat64, a: _ToSubFloat64, x: _ToSubFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
@@ -2616,6 +2640,7 @@ class _UFunc31fc3(_UFunc31[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Identi
     @override
     def types(self, /) -> list[L["fff->f", "ddd->d", "FFF->F", "DDD->D"]]: ...
     #
+    @override
     @overload
     def __call__(
         self, x: _ToSubFloat64, y: _ToSubFloat64, z: _ToSubFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
@@ -2721,6 +2746,7 @@ class _UFunc32f(_UFunc32[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Identity
     @override
     def types(self, /) -> list[L["fff->ff", "ddd->dd"]]: ...
     #
+    @override
     @overload
     def __call__(
         self, m: _ToSubFloat64, q: _ToSubFloat64, x: _ToSubFloat64, /, out: _None2 = ..., **kw: Unpack[_KwBase]
@@ -2814,6 +2840,7 @@ class _UFunc41f(_UFunc41[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Identity
     @override
     def types(self, /) -> list[L["ffff->f", "dddd->d"]]: ...
     #
+    @override
     @overload
     def __call__(
         self,
@@ -3035,6 +3062,7 @@ class _UFunc41fc1(_UFunc41[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Identi
     @override
     def types(self, /) -> list[L["ffff->f", "dddd->d", "fffF->F", "dddD->D"]]: ...
     #
+    @override
     @overload
     def __call__(
         self,
@@ -3328,6 +3356,7 @@ class _UFunc41ldfc1(_UFunc41[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Iden
     @override
     def types(self, /) -> list[L["lddd->d", "ffff->f", "fffF->F", "dddd->d", "dddD->D"]]: ...
     #
+    @override
     @overload
     def __call__(
         self,
@@ -3676,6 +3705,7 @@ class _UFunc41fc4(_UFunc41[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Identi
     @override
     def types(self, /) -> list[L["ffff->f", "dddd->d", "FFFF->F", "DDDD->D"]]: ...
     #
+    @override
     @overload
     def __call__(
         self,
@@ -3944,6 +3974,7 @@ class _UFunc42f(_UFunc42[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Identity
     @override
     def types(self, /) -> list[L["ffff->ff", "dddd->dd"]]: ...
     #
+    @override
     @overload
     def __call__(
         self, m: _ToSubFloat64, n: _ToSubFloat64, c: _ToSubFloat64, x: _ToSubFloat64, /, out: _None2 = ..., **kw: Unpack[_KwBase]
@@ -4134,6 +4165,7 @@ class _UFunc52f(_UFunc52[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Identity
     @override
     def types(self, /) -> list[L["fffff->ff", "ddddd->dd"]]: ...
     #
+    @override
     @overload
     def __call__(
         self,

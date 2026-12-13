@@ -63,6 +63,7 @@ class MultiUFunc:  # undocumented
 
 @type_check_only
 class _LegendreP(MultiUFunc):
+    @override
     @overload  # 0d, 0d +f64
     def __call__(self, /, n: int, z: _AsF64, *, diff_n: int = 0) -> onp.Array1D[np.float64]: ...
     @overload  # 0d, 0d ~f32
@@ -80,6 +81,7 @@ class _LegendreP(MultiUFunc):
 
 @type_check_only
 class _LegendrePAll(MultiUFunc):
+    @override
     @overload  # 0d +f64
     def __call__(self, /, n: onp.ToInt, z: _AsF64, *, diff_n: int = 0) -> onp.Array2D[np.float64]: ...
     @overload  # 0d ~c128
@@ -99,6 +101,7 @@ class _LegendrePAll(MultiUFunc):
 
 @type_check_only
 class _AssocLegendreP(MultiUFunc):
+    @override
     @overload  # +f64
     def __call__(
         self, /, n: _ToInt_D, m: _ToInt_D, z: _AsF64_D, *, branch_cut: _Branch_D = 2, norm: bool = False, diff_n: int = 0
@@ -134,6 +137,7 @@ class _AssocLegendreP(MultiUFunc):
 
 @type_check_only
 class _AssocLegendrePAll(MultiUFunc):
+    @override
     @overload  # 0d +f64
     def __call__(
         self, /, n: onp.ToInt, m: onp.ToInt, z: _AsF64, *, branch_cut: _Branch = 2, norm: bool = False, diff_n: int = 0
@@ -189,6 +193,7 @@ class _AssocLegendrePAll(MultiUFunc):
 
 @type_check_only
 class _SphLegendreP(MultiUFunc):
+    @override
     @overload  # 0d, 0d, 0d
     def __call__(self, /, n: int, m: int, theta: onp.ToFloat, *, diff_n: int = 0) -> onp.Array1D[np.float64]: ...
     @overload  # >=0d, >=0d, >0d
@@ -200,6 +205,7 @@ class _SphLegendreP(MultiUFunc):
 
 @type_check_only
 class _SphLegendrePAll(MultiUFunc):
+    @override
     @overload  # 0d +f64
     def __call__(self, /, n: onp.ToInt, m: onp.ToInt, theta: _AsF64, *, diff_n: int = 0) -> onp.Array3D[np.float64]: ...
     @overload  # 0d ~f32
@@ -215,6 +221,7 @@ class _SphLegendrePAll(MultiUFunc):
 
 @type_check_only
 class _SphHarmY(MultiUFunc):
+    @override
     @overload  # 0d, 0d, 0d +f64, 0d +f64, diff_n=0
     def __call__(self, /, n: int, m: int, theta: _AsF64, phi: _AsF64, *, diff_n: L[0] = 0) -> onp.Array0D[np.complex128]: ...
     @overload  # 0d, 0d, 0d +f64, 0d +f64, diff_n=1
@@ -350,6 +357,7 @@ class _SphHarmY(MultiUFunc):
 
 @type_check_only
 class _SphHarmYAll(MultiUFunc):
+    @override
     @overload  # 0d +f64, 0d +f64, diff_n=0
     def __call__(
         self, /, n: onp.ToInt, m: onp.ToInt, theta: _AsF64, phi: _AsF64, *, diff_n: L[0] = 0

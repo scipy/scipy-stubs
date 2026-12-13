@@ -118,6 +118,9 @@ jobs:
       - name: ty check
         run: ty check --output-format=github --error-on-warning scipy-stubs scripts
 
+      - name: basedpython check
+        run: by check --output-format=github --error-on-warning scipy-stubs scripts
+
       - name: pyrefly check
         run: pyrefly check --output-format=github scipy-stubs scripts
 

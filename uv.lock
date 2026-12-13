@@ -94,6 +94,31 @@ wheels = [
 ]
 
 [[package]]
+name = "basedpython"
+version = "0.0.8"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/0a/a9/d402cdbffff8a95c1d7c9ecdcbebafd05c0023933e03628ac2ad6dfe1833/basedpython-0.0.8.tar.gz", hash = "sha256:f822dc379af9dc4a7807e837adeed12ce37c043fd406f8a5a66faae7e866e2d5", size = 18940333, upload-time = "2026-12-13T08:36:59.068Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/5f/41/7b4a25df2c0e7d0f275cb6ed34367d4502565552818052582cd5c05a3593/basedpython-0.0.8-py3-none-linux_armv6l.whl", hash = "sha256:18fcfc1f2f553bc22500c3113f39420895d47da52ee01d40144fbe13223f5967", size = 42240672, upload-time = "2026-12-13T08:35:41.231Z" },
+    { url = "https://files.pythonhosted.org/packages/65/48/cfbc6b5cd032a363455813257638db898a4d3d36d346aa3d39eec55a2c80/basedpython-0.0.8-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:bdf60acdd0d3202a828727211386ca773e7d9740f385355d35791b2572e33ff2", size = 43995685, upload-time = "2026-12-13T08:35:45.791Z" },
+    { url = "https://files.pythonhosted.org/packages/3e/ab/82c6785a4da7edf5d27fa48a2e3f56a846f5eae32670b9144ceb83ecf3a2/basedpython-0.0.8-py3-none-macosx_11_0_arm64.whl", hash = "sha256:080ede4a3f6eb6487742e8178a0093f352a887968d9c2569c5f88b4ffb58a093", size = 43449973, upload-time = "2026-12-13T08:35:52.581Z" },
+    { url = "https://files.pythonhosted.org/packages/f9/8d/768baf45b575ae99b9c42d3ec74960a67547ac52a42ab6650dc1bfe103d8/basedpython-0.0.8-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:dccd48bbc5a46e2fede7ecd16542cb6ef1343e32a054fde8f5a479ef1646bb04", size = 42509331, upload-time = "2026-12-13T08:35:56.778Z" },
+    { url = "https://files.pythonhosted.org/packages/3d/b0/65aa1458872c0859c032e36bfb7ce83cd810564e948b371d473e1cd25abd/basedpython-0.0.8-py3-none-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:bd645fc3a0a8be8564a8c6b0bfc7e482ec09b6576856d48324c5288ab567d72a", size = 41728849, upload-time = "2026-12-13T08:36:01.013Z" },
+    { url = "https://files.pythonhosted.org/packages/a3/56/55bf2779d93ba1c2402b71ca52becac84c81deace25ffbee682a5414fa02/basedpython-0.0.8-py3-none-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:eb18c4c5b94f181c3c318152dcd5aa77f7d78a9e8ea1db1a9fb66865f76bbf6c", size = 49130736, upload-time = "2026-12-13T08:36:05.526Z" },
+    { url = "https://files.pythonhosted.org/packages/6b/10/e48719b2d515fbfbf6cc117a732bcd673548694750cca241bf2bf5b804ad/basedpython-0.0.8-py3-none-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:b53b7cfb1471b2e29abc3b73f5deb5067b68190622b31dc869ad014ffd293629", size = 50407917, upload-time = "2026-12-13T08:36:10.192Z" },
+    { url = "https://files.pythonhosted.org/packages/5a/19/43ba5b09e98eaf4fc387935e9f18329a48147e4f8bf248c5e6a6b97061f5/basedpython-0.0.8-py3-none-manylinux2014_s390x.manylinux_2_17_s390x.whl", hash = "sha256:5127a1c550a25499e1b825d2170bbaedb49eec124464660bed3a9b9d7632680a", size = 44577400, upload-time = "2026-12-13T08:36:14.437Z" },
+    { url = "https://files.pythonhosted.org/packages/b3/e9/3eb738257b71dd28e82b1c53f6266fa1ef098c60d09824bcfacdc1770c1f/basedpython-0.0.8-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:b7fa6597fe08d0cc988cef8e43bbcc766135211ad5fc6a1ff0103547b0a711bc", size = 47533253, upload-time = "2026-12-13T08:36:19.085Z" },
+    { url = "https://files.pythonhosted.org/packages/b1/71/3f2e8913c8ce2fd99c56fe3d5809610af98073884145554c5e5e4be6a760/basedpython-0.0.8-py3-none-manylinux_2_31_riscv64.whl", hash = "sha256:dd3aae6b2b61fba66f4c1845337f28d8c02678ef0955ea192e630e81f29e10bd", size = 45161950, upload-time = "2026-12-13T08:36:23.593Z" },
+    { url = "https://files.pythonhosted.org/packages/04/b1/f42249d579df058dfd342ed5da42ae054f136826d8deb534c4ba4d4f7a25/basedpython-0.0.8-py3-none-musllinux_1_2_aarch64.whl", hash = "sha256:e819caba80074159359bfe3594a4501e7fb429d996b544a73dea279ad5b33c3f", size = 42282177, upload-time = "2026-12-13T08:36:28.402Z" },
+    { url = "https://files.pythonhosted.org/packages/51/c7/9233c7175f2008c5ea95765345377dede6bc79ec84968edc8b8a76d2d8c0/basedpython-0.0.8-py3-none-musllinux_1_2_armv7l.whl", hash = "sha256:cbf8fa217d52050e18d34c59d2b36b846882fb1abd3edeac4f3f7c54ce6b0d2f", size = 41582471, upload-time = "2026-12-13T08:36:32.631Z" },
+    { url = "https://files.pythonhosted.org/packages/f5/ce/261cad7d6f46cc36d06b60967bdb72e6f788e76bde78206c9c259ba313ec/basedpython-0.0.8-py3-none-musllinux_1_2_i686.whl", hash = "sha256:753d6ce32444b5dfca63680850b5532c7f3343e758b49ba8311accc9b3f4947d", size = 45632575, upload-time = "2026-12-13T08:36:37.333Z" },
+    { url = "https://files.pythonhosted.org/packages/46/3d/05f22e267bda0d89e9c2aff4f6b00fe8cb4c78e2793750357b3b61c47b95/basedpython-0.0.8-py3-none-musllinux_1_2_x86_64.whl", hash = "sha256:8b76eb52dbc85d79c29abe411ee6cb105ca177568276e4dd5beed3a088fb2618", size = 45778650, upload-time = "2026-12-13T08:36:42.078Z" },
+    { url = "https://files.pythonhosted.org/packages/87/ea/21b37d9f76238d257ed259f8d843355365e41dbbd5049535c4c4e01dcac7/basedpython-0.0.8-py3-none-win32.whl", hash = "sha256:f3520c3903bda9ff082ff0ec19e6833f90c80b7eb7a50c8bbc583317e26898d8", size = 41058807, upload-time = "2026-12-13T08:36:46.184Z" },
+    { url = "https://files.pythonhosted.org/packages/39/c9/9e12e4d6fb12c223042c87ccbd6186c9c4cb6bef2689a02b88deebf4d9e8/basedpython-0.0.8-py3-none-win_amd64.whl", hash = "sha256:654198e1e5ed8402edb48a6719169767a36d10565dcc09453e57f6d4a18683ee", size = 47356340, upload-time = "2026-12-13T08:36:51.023Z" },
+    { url = "https://files.pythonhosted.org/packages/83/c1/94e8111a990be72c25b6dac4b029099cb911c52c4f05bccd7fa73732d6bf/basedpython-0.0.8-py3-none-win_arm64.whl", hash = "sha256:097e7cabb39e0318018a322797ef26dcccd88a54a14f2e400ea7ec5a19b33e24", size = 43120940, upload-time = "2026-12-13T08:36:55.657Z" },
+]
+
+[[package]]
 name = "colorama"
 version = "0.4.6"
 source = { registry = "https://pypi.org/simple" }
@@ -1266,6 +1291,7 @@ ci = [
 dev = [
     { name = "array-api-compat" },
     { name = "basedpyright" },
+    { name = "basedpython" },
     { name = "dprint-py" },
     { name = "matplotlib" },
     { name = "mypy", extra = ["faster-cache"] },
@@ -1291,6 +1317,7 @@ lint = [
 type = [
     { name = "array-api-compat" },
     { name = "basedpyright" },
+    { name = "basedpython" },
     { name = "matplotlib" },
     { name = "mypy", extra = ["faster-cache"] },
     { name = "packaging" },
@@ -1314,6 +1341,7 @@ ci = [{ name = "packaging", specifier = ">=26.3" }]
 dev = [
     { name = "array-api-compat", specifier = "==1.16.0" },
     { name = "basedpyright", specifier = "==1.40.2" },
+    { name = "basedpython", specifier = "==0.0.8" },
     { name = "dprint-py", specifier = "==0.65.0.0" },
     { name = "matplotlib", specifier = "==3.11.2" },
     { name = "mypy", extras = ["faster-cache"], specifier = "==2.4.1" },
@@ -1337,6 +1365,7 @@ lint = [
 type = [
     { name = "array-api-compat", specifier = "==1.16.0" },
     { name = "basedpyright", specifier = "==1.40.2" },
+    { name = "basedpython", specifier = "==0.0.8" },
     { name = "matplotlib", specifier = "==3.11.2" },
     { name = "mypy", extras = ["faster-cache"], specifier = "==2.4.1" },
     { name = "packaging", specifier = ">=26.3" },

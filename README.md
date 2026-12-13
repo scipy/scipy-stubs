@@ -118,6 +118,7 @@ The speed gap exists mainly because `scipy-stubs` doesn’t require compilation 
 - [Mypy](https://github.com/python/mypy),
 - [Pyright](https://github.com/microsoft/pyright) (a.k.a. Pylance),
 - [BasedPyright](https://github.com/detachhead/basedpyright),
+- [basedpython](https://github.com/kotlinisland/basedpython) (currently in beta),
 - [Pyrefly](https://github.com/facebook/pyrefly),
 - [ty](https://github.com/astral-sh/ty), and
 - [Zuban](https://github.com/zubanls/zuban) (currently in beta, so it may not always work as expected).
