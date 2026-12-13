@@ -519,6 +519,7 @@ class rv_continuous(_rv_mixin, rv_generic):
     def __getstate__(self) -> dict[str, Any]: ...
 
     #
+    @override
     @overload
     def __call__(self, /) -> rv_continuous_frozen[Self, np.float64]: ...
     @overload
@@ -1026,6 +1027,7 @@ class rv_discrete(_rv_mixin, rv_generic):
     def __getstate__(self) -> dict[str, Any]: ...
 
     #
+    @override
     @overload
     def __call__(self, /) -> rv_discrete_frozen[Self, np.float64]: ...
     @overload
