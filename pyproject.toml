@@ -229,6 +229,33 @@ include = [
 ]
 rules = { incompatible-method-override = "ignore" }
 
+# basedpython (read on top of `[tool.ty]`)
+
+[tool.basedpython.analysis]
+# in a stub an unannotated return type means `Any`, not what the `...` body returns
+return-type-inference = "never"
+
+[tool.basedpython.rules]
+# basedpython also checks declared variance against mutable attributes, e.g. `value: _T_co`
+invalid-generic-class = "ignore"
+# in-place and reflected operator dunders that take more than the dunder python would otherwise ask
+invalid-operator-override = "ignore"
+
+[[tool.basedpython.overrides]]
+# `ty: ignore` comments that ty needs and basedpython doesn't: `invalid-generic-class` is off above, and basedpython
+# lets `ClusterNode.__eq__` narrow its operand
+include = [
+  "scipy-stubs/cluster/hierarchy/_hierarchy_impl.pyi",
+  "scipy-stubs/interpolate/_bsplines.pyi",
+  "scipy-stubs/interpolate/_interpolate.pyi",
+  "scipy-stubs/sparse/_dok.pyi",
+]
+rules = { unused-ignore-comment = "ignore" }
+
+[[tool.basedpython.overrides]]
+include = ["scripts"]
+rules = { refutable-unpacking = "ignore", truthiness-test-of-none-union = "ignore" }
+
 # repo-review
 
 [tool.repo-review]
