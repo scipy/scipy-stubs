@@ -5,7 +5,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._interface import LinearOperator
-from scipy.sparse._base import __spbase as _spbase, sparray
+from scipy.sparse._base import __spbase as _spbase, _spbase as _runtime_spbase, sparray
 
 __all__ = ["expm_multiply"]
 
@@ -55,7 +55,7 @@ def expm_multiply(
     num: None = None,
     endpoint: None = None,
     traceA: onp.ToFloat | None = None,
-) -> _spbase[np.float64, tuple[int, int]]: ...
+) -> _runtime_spbase[np.float64, tuple[int, int]]: ...
 @overload  # ~sparse, ~integer | ~bool
 def expm_multiply[InexactT: npc.inexact](
     A: _ToLinearOperator[InexactT],
@@ -65,7 +65,7 @@ def expm_multiply[InexactT: npc.inexact](
     num: None = None,
     endpoint: None = None,
     traceA: onp.ToComplex | None = None,
-) -> _spbase[InexactT, tuple[int, int]]: ...
+) -> _runtime_spbase[InexactT, tuple[int, int]]: ...
 @overload  # ~sparse, ~inexact
 def expm_multiply[InexactT: npc.inexact](
     A: _ToLinearOperator[InexactT],
@@ -75,7 +75,7 @@ def expm_multiply[InexactT: npc.inexact](
     num: None = None,
     endpoint: None = None,
     traceA: onp.ToComplex | None = None,
-) -> _spbase[InexactT, tuple[int, int]]: ...
+) -> _runtime_spbase[InexactT, tuple[int, int]]: ...
 @overload  # any shape, +f64
 def expm_multiply(
     A: _ToLinearOperator[_AsFloat64],

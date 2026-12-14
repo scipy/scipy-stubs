@@ -23,7 +23,7 @@ from ._types import (
     lil_arr,
     lil_mat,
 )
-from scipy.sparse._base import __spbase as _spbase
+from scipy.sparse._base import _spbase
 
 i64_1d: np.ndarray[tuple[int], np.dtype[np.int64]]
 i64_2d: np.ndarray[tuple[int, int], np.dtype[np.int64]]
@@ -267,6 +267,8 @@ assert_type(_csr_mat_c128 * _c128_1d, np.ndarray[tuple[Any, ...], np.dtype[np.co
 assert_type(_spmat_i64 * i64_1d, np.ndarray[tuple[Any, ...], np.dtype[np.int64]])
 assert_type(_spmat_f64 * _f64_1d, np.ndarray[tuple[Any, ...], np.dtype[np.float64]])
 assert_type(_spmat_c128 * _c128_1d, np.ndarray[tuple[Any, ...], np.dtype[np.complex128]])
+assert_type((_spmat_f64 * 2j).tocsr(), sparse.csr_matrix[Any])
+assert_type((_spmat_i64 * 2.5).tocsr(), sparse.csr_matrix[Any])
 
 # __eq__ (same as __ne__)
 
@@ -319,6 +321,9 @@ assert_type(csr_arr.reshape(_shape_nd), sparse.coo_array[ScalarType])
 assert_type(csr_mat.reshape(3, 2), sparse.coo_matrix[ScalarType])
 assert_type(lil_arr.reshape(3, 2), sparse.lil_array[ScalarType])
 assert_type(lil_mat.reshape(3, 2), sparse.lil_matrix[ScalarType])
+_spbase_f64: _spbase[np.float64]
+_: _spbase = _spbase_f64.reshape((3, 2))
+_ = _spbase_f64.multiply(_spbase_f64)
 
 ###
 # astype

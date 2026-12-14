@@ -39,6 +39,9 @@ class spmatrix(__spbase[_ScalarT_co, tuple[int, int]], Generic[_ScalarT_co]):
     @override
     @type_check_only
     def __assoc_stacked_as__[ST: _Scalar](self, sctype: ST, /) -> _StackedSparseMatrix[ST]: ...
+    @override
+    @type_check_only
+    def __assoc_as_any__(self, /) -> spmatrix[Any]: ...
 
     #
     @property

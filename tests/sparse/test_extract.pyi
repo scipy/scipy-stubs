@@ -1,4 +1,4 @@
-from typing import assert_type
+from typing import Any, assert_type
 
 import numpy as np
 
@@ -44,6 +44,8 @@ assert_type(sparse.tril(any_arr, format="csr"), sparse.csr_array[ScalarType])
 assert_type(sparse.tril(any_arr, format="dia"), sparse.dia_array[ScalarType])
 assert_type(sparse.tril(any_arr, format="dok"), sparse.dok_array[ScalarType])
 assert_type(sparse.tril(any_arr, format="lil"), sparse.lil_array[ScalarType])
+_any_sp: sparse.sparray | sparse.spmatrix
+assert_type(sparse.tril(_any_sp), sparse.coo_array[Any, tuple[int, int]] | sparse.coo_matrix[Any])
 
 # triu
 assert_type(sparse.triu(any_mat), sparse.coo_matrix[ScalarType])
