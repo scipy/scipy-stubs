@@ -10,6 +10,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._covariance import _PSD, Covariance
+from scipy._typing import ShapeND
 
 __all__ = [
     "dirichlet",
@@ -86,7 +87,7 @@ _ScalarT_co = TypeVar("_ScalarT_co", bound=np.generic, default=np.float64, covar
 _RVG_co = TypeVar("_RVG_co", bound=multi_rv_generic, default=multi_rv_generic, covariant=True)
 _RVF_co = TypeVar("_RVF_co", bound=multi_rv_frozen, covariant=True)
 
-_ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, ...], default=tuple[Any, ...], covariant=True)
+_ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, ...], default=ShapeND, covariant=True)
 
 @type_check_only
 class rng_mixin:
@@ -2527,11 +2528,11 @@ class multivariate_hypergeom_gen(multi_rv_generic):
     @overload  # ?d, Nd  (workaround)
     def __call__(
         self, /, m: _ToIntJustND, n: _ToIntND, seed: onp.random.ToRNG | None = None
-    ) -> multivariate_hypergeom_frozen[tuple[Any, ...]]: ...
+    ) -> multivariate_hypergeom_frozen: ...
     @overload  # Nd, ?d  (workaround)
     def __call__(
         self, /, m: _ToIntND, n: _ToIntJustND, seed: onp.random.ToRNG | None = None
-    ) -> multivariate_hypergeom_frozen[tuple[Any, ...]]: ...
+    ) -> multivariate_hypergeom_frozen: ...
     @overload  # 1d|2d, 1d
     def __call__(
         self, /, m: _ToIntStrict12D, n: _ToIntStrict1D, seed: onp.random.ToRNG | None = None
@@ -2545,9 +2546,7 @@ class multivariate_hypergeom_gen(multi_rv_generic):
         self, /, m: _ToIntStrict123D, n: _ToIntStrict2D, seed: onp.random.ToRNG | None = None
     ) -> multivariate_hypergeom_frozen[tuple[int, int, int]]: ...
     @overload  # fallback
-    def __call__(
-        self, /, m: _ToIntND, n: _ToIntMaxND, seed: onp.random.ToRNG | None = None
-    ) -> multivariate_hypergeom_frozen[tuple[Any, ...]]: ...
+    def __call__(self, /, m: _ToIntND, n: _ToIntMaxND, seed: onp.random.ToRNG | None = None) -> multivariate_hypergeom_frozen: ...
 
     #
     @overload  # ?d, Nd, 0d|Nd  (workaround)
@@ -2978,11 +2977,11 @@ class dirichlet_multinomial_gen(multi_rv_generic):
     @overload  # ?d, Nd  (workaround)
     def __call__(
         self, /, alpha: _ToFloatJustND, n: _ToIntND, seed: onp.random.ToRNG | None = None
-    ) -> dirichlet_multinomial_frozen[tuple[Any, ...]]: ...
+    ) -> dirichlet_multinomial_frozen: ...
     @overload  # Nd, ?d  (workaround)
     def __call__(
         self, /, alpha: onp.ToFloatND, n: _ToIntJustND, seed: onp.random.ToRNG | None = None
-    ) -> dirichlet_multinomial_frozen[tuple[Any, ...]]: ...
+    ) -> dirichlet_multinomial_frozen: ...
     @overload  # 2d, <=1d
     def __call__(
         self, /, alpha: _ToFloatStrict2D, n: _ToIntStrictMax1D, seed: onp.random.ToRNG | None = None
@@ -3431,7 +3430,7 @@ class normal_inverse_gamma_gen(multi_rv_generic):
         a: _ToFloatMaxND = 1,
         b: _ToFloatMaxND = 1,
         seed: onp.random.ToRNG | None = None,
-    ) -> normal_inverse_gamma_frozen[tuple[Any, ...]]: ...
+    ) -> normal_inverse_gamma_frozen: ...
     @overload  # 0d|Nd, ?d, 0d|Nd, 0d|Nd  (workaround)
     def __call__(
         self,
@@ -3442,7 +3441,7 @@ class normal_inverse_gamma_gen(multi_rv_generic):
         a: _ToFloatMaxND = 1,
         b: _ToFloatMaxND = 1,
         seed: onp.random.ToRNG | None = None,
-    ) -> normal_inverse_gamma_frozen[tuple[Any, ...]]: ...
+    ) -> normal_inverse_gamma_frozen: ...
     @overload  # 0d|Nd, 0d|Nd, ?d, 0d|Nd  (workaround)
     def __call__(
         self,
@@ -3453,7 +3452,7 @@ class normal_inverse_gamma_gen(multi_rv_generic):
         a: _ToFloatJustND,
         b: _ToFloatMaxND = 1,
         seed: onp.random.ToRNG | None = None,
-    ) -> normal_inverse_gamma_frozen[tuple[Any, ...]]: ...
+    ) -> normal_inverse_gamma_frozen: ...
     @overload  # 0d|Nd, 0d|Nd, 0d|Nd, ?d  (workaround)
     def __call__(
         self,
@@ -3464,7 +3463,7 @@ class normal_inverse_gamma_gen(multi_rv_generic):
         *,
         b: _ToFloatJustND,
         seed: onp.random.ToRNG | None = None,
-    ) -> normal_inverse_gamma_frozen[tuple[Any, ...]]: ...
+    ) -> normal_inverse_gamma_frozen: ...
     @overload  # 1d, <=1d, <=1d, <=1d
     def __call__(
         self,
@@ -3504,7 +3503,7 @@ class normal_inverse_gamma_gen(multi_rv_generic):
         a: _ToFloatMaxND = 1,
         b: _ToFloatMaxND = 1,
         seed: onp.random.ToRNG | None = None,
-    ) -> normal_inverse_gamma_frozen[tuple[Any, ...]]: ...
+    ) -> normal_inverse_gamma_frozen: ...
 
     #
     @overload  # 0d, 0d, 0d, 0d, 0d, 0d
