@@ -43,7 +43,7 @@ assert_type(_tf_1d * _tf_1d, RigidTransform[tuple[int]])
 assert_type(_tf_1d * _tf_2d, RigidTransform)
 assert_type(_tf_2d * _tf_1d, RigidTransform)
 assert_type(_tf_2d * _tf_2d, RigidTransform)
-assert_type(_tf_nd * _tf_nd, RigidTransform)  # type: ignore[assert-type]
+assert_type(_tf_nd * _tf_nd, RigidTransform)
 
 # __pow__
 assert_type(_tf_0d**2, RigidTransform[tuple[()]])
