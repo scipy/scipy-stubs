@@ -4,7 +4,7 @@ import numpy as np
 import optype.numpy as onp
 
 from ._interface import LinearOperator
-from scipy.sparse._base import _spbase
+from scipy.sparse._base import __spbase as _spbase
 
 __all__ = ["onenormest"]
 

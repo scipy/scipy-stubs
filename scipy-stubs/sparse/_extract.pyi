@@ -6,7 +6,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._base import _spbase, sparray
+from ._base import __spbase as _spbase, _spbase as _runtime_spbase, sparray
 from ._bsr import bsr_array, bsr_matrix
 from ._coo import coo_array, coo_matrix
 from ._csc import csc_array, csc_matrix
@@ -86,7 +86,9 @@ def tril(A: spmatrix[_SCT] | _ToDense[_SCT], k: int, format: Literal["lil"]) -> 
 @overload  # spmatrix | array-like -> lil_matrix (keyword)
 def tril(A: spmatrix[_SCT] | _ToDense[_SCT], k: int = 0, *, format: Literal["lil"]) -> lil_matrix[_SCT]: ...
 @overload  # catch-all
-def tril(A: _spbase[_SCT] | onp.ToComplexND, k: int = 0, *, format: _Format | None = None) -> _spbase[_SCT, tuple[int, int]]: ...
+def tril(
+    A: _runtime_spbase[_SCT] | onp.ToComplexND, k: int = 0, *, format: _Format | None = None
+) -> _runtime_spbase[_SCT, tuple[int, int]]: ...
 
 #
 @overload  # sparray -> coo_array (default)
@@ -142,4 +144,6 @@ def triu(A: spmatrix[_SCT] | _ToDense[_SCT], k: int, format: Literal["lil"]) -> 
 @overload  # spmatrix | array-like -> lil_matrix (keyword)
 def triu(A: spmatrix[_SCT] | _ToDense[_SCT], k: int = 0, *, format: Literal["lil"]) -> lil_matrix[_SCT]: ...
 @overload  # catch-all
-def triu(A: _spbase[_SCT] | onp.ToComplexND, k: int = 0, *, format: _Format | None = None) -> _spbase[_SCT, tuple[int, int]]: ...
+def triu(
+    A: _runtime_spbase[_SCT] | onp.ToComplexND, k: int = 0, *, format: _Format | None = None
+) -> _runtime_spbase[_SCT, tuple[int, int]]: ...

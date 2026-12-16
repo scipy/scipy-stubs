@@ -10,7 +10,7 @@ from numpy_typing_compat import ABCPolyBase
 from ._hessian_update_strategy import HessianUpdateStrategy
 from ._optimize import OptimizeResult as _OptimizeResult, _DoesMap
 from ._typing import Bound, Bounds, Constraint, Constraints, MethodMimimize, MethodMinimizeScalar
-from scipy.sparse._base import _spbase
+from scipy.sparse._base import __spbase as _spbase
 from scipy.sparse.linalg import LinearOperator
 
 __all__ = ["minimize", "minimize_scalar"]

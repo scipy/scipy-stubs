@@ -12,7 +12,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._base import _spbase, sparray
+from ._base import __spbase as _spbase, sparray
 from ._data import _data_matrix, _minmax_mixin
 from ._matrix import spmatrix
 from ._typing import _ToShape1D, _ToShape2D, _ToShapeND

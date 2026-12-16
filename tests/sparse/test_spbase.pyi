@@ -128,6 +128,15 @@ assert_type(any_arr.tolil(), sparse.lil_array[ScalarType])
 assert_type(any_arr.toarray(), np.ndarray[tuple[int, int], np.dtype[ScalarType]])
 
 ###
+# dtype
+
+assert_type(_spmat_f32.dtype, np.dtype[np.float32])
+assert_type(_coo_arr_f64.dtype, np.dtype[np.float64])
+assert_type(dok_mat.dtype, np.dtype[ScalarType])
+assert_type(lil_mat.dtype, np.dtype[ScalarType])
+assert_type(csr_mat.dtype, np.dtype[ScalarType])
+
+###
 # arithmetic operations
 
 # CSR matrix
@@ -258,6 +267,8 @@ assert_type(_csr_mat_c128 * _c128_1d, np.ndarray[tuple[Any, ...], np.dtype[np.co
 assert_type(_spmat_i64 * i64_1d, np.ndarray[tuple[Any, ...], np.dtype[np.int64]])
 assert_type(_spmat_f64 * _f64_1d, np.ndarray[tuple[Any, ...], np.dtype[np.float64]])
 assert_type(_spmat_c128 * _c128_1d, np.ndarray[tuple[Any, ...], np.dtype[np.complex128]])
+assert_type((_spmat_f64 * 2j).tocsr(), sparse.csr_matrix[Any])
+assert_type((_spmat_i64 * 2.5).tocsr(), sparse.csr_matrix[Any])
 
 # __eq__ (same as __ne__)
 
@@ -310,6 +321,9 @@ assert_type(csr_arr.reshape(_shape_nd), sparse.coo_array[ScalarType])
 assert_type(csr_mat.reshape(3, 2), sparse.coo_matrix[ScalarType])
 assert_type(lil_arr.reshape(3, 2), sparse.lil_array[ScalarType])
 assert_type(lil_mat.reshape(3, 2), sparse.lil_matrix[ScalarType])
+_spbase_f64: _spbase[np.float64]
+_: _spbase = _spbase_f64.reshape((3, 2))
+_ = _spbase_f64.multiply(_spbase_f64)
 
 ###
 # astype

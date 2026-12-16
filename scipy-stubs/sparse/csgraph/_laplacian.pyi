@@ -24,7 +24,7 @@ from scipy.sparse import (
     sparray,
     spmatrix,
 )
-from scipy.sparse._base import _spbase
+from scipy.sparse._base import __spbase as _spbase, _spbase as _runtime_spbase
 from scipy.sparse.linalg import LinearOperator
 
 ###
@@ -47,7 +47,7 @@ type _SpMatrix[ScalarT: _Numeric] = (
 )
 
 type _LaplacianFunction[ScalarT: _Numeric] = Callable[[onp.ToComplex2D], onp.Array2D[ScalarT]]
-type _LaplacianMatrix = onp.Array2D[Any] | _spbase[Any, tuple[int, int]]
+type _LaplacianMatrix = onp.Array2D[Any] | _runtime_spbase[Any, tuple[int, int]]
 type _LaplacianAny = _LaplacianFunction[Any] | LinearOperator[Any, tuple[int, int]] | _LaplacianMatrix
 
 type _Form = Literal["array", "function", "lo"]

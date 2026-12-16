@@ -3,7 +3,7 @@ from typing import Literal as L
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._base import _spbase
+from ._base import __spbase as _spbase
 
 __all__ = ["count_blocks", "estimate_blocksize"]
 

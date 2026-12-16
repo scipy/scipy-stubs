@@ -7,7 +7,7 @@ import numpy_typing_compat as nptc
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._base import _spbase, sparray
+from ._base import __spbase as _spbase, sparray
 from ._compressed import _cs_matrix
 from ._csc import csc_array, csc_matrix
 from ._matrix import spmatrix
@@ -379,7 +379,7 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         self: csr_array[ST, tuple[int]], /, axes: None = None, copy: bool = False
     ) -> csr_array[ST, tuple[int]]: ...
 
-class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT_co]):  # type: ignore[misc]
+class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT_co]):
     # NOTE: These four methods do not exist at runtime.
     # See the relevant comment in `sparse._base._spbase` for more information.
     @override

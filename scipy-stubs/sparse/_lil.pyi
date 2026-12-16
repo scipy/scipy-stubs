@@ -7,7 +7,7 @@ import numpy.typing as npt
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._base import _spbase, sparray
+from ._base import __spbase as _spbase, _spbase as _runtime_spbase, sparray
 from ._coo import coo_array, coo_matrix
 from ._csr import csr_matrix
 from ._index import IndexMixin
@@ -28,8 +28,7 @@ _ScalarT_co = TypeVar("_ScalarT_co", bound=_Scalar, default=Any, covariant=True)
 
 ###
 
-class _lil_base(_spbase[_ScalarT_co, tuple[int, int]], IndexMixin[_ScalarT_co, tuple[int, int]], Generic[_ScalarT_co]):
-    dtype: np.dtype[_ScalarT_co]
+class _lil_base(_runtime_spbase[_ScalarT_co, tuple[int, int]], IndexMixin[_ScalarT_co, tuple[int, int]], Generic[_ScalarT_co]):
     data: onp.Array1D[np.object_]
     rows: onp.Array1D[np.object_]
 
@@ -67,8 +66,6 @@ class _lil_base(_spbase[_ScalarT_co, tuple[int, int]], IndexMixin[_ScalarT_co, t
 
     #
     @override
-    def tolil(self, /, copy: bool = False) -> Self: ...  # type: ignore[override]
-    @override
     def resize(self, /, *shape: int) -> None: ...  # pyright: ignore[reportIncompatibleMethodOverride] # pyrefly: ignore[bad-override] # ty: ignore[incompatible-method-override] # zuban: ignore[override]
 
     #
@@ -82,7 +79,7 @@ class _lil_base(_spbase[_ScalarT_co, tuple[int, int]], IndexMixin[_ScalarT_co, t
     def getrowview(self, /, i: int) -> Self: ...
     def getrow(self, /, i: onp.ToJustInt) -> lil_array[_ScalarT_co] | csr_matrix[_ScalarT_co]: ...
 
-class lil_array(_lil_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], Generic[_ScalarT_co]):
+class lil_array(_lil_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], Generic[_ScalarT_co]):  # zuban: ignore[misc]  # pyright: ignore[reportIncompatibleMethodOverride]
     # NOTE: These two methods do not exist at runtime.
     # See the relevant comment in `sparse._base._spbase` for more information.
     @override
@@ -298,7 +295,7 @@ class lil_array(_lil_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
         self, /, *shape: SupportsIndex | tuple[SupportsIndex, ...], order: Literal["C", "F"] = "C", copy: bool = False
     ) -> lil_array[_ScalarT_co]: ...
 
-class lil_matrix(_lil_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT_co]):
+class lil_matrix(_lil_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT_co]):  # zuban: ignore[misc]  # pyright: ignore[reportIncompatibleMethodOverride]
     # NOTE: These two methods do not exist at runtime.
     # See the relevant comment in `sparse._base._spbase` for more information.
     @override

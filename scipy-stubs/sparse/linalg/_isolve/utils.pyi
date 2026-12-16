@@ -5,7 +5,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy.sparse._base import _spbase
+from scipy.sparse._base import __spbase as _spbase
 from scipy.sparse.linalg import LinearOperator
 
 __all__: list[str] = []

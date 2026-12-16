@@ -9,7 +9,7 @@ import optype.numpy.compat as npc
 
 from ._superlu import SuperLU
 from scipy.sparse import csc_array, csc_matrix, csr_array, csr_matrix
-from scipy.sparse._base import SparseEfficiencyWarning, _spbase
+from scipy.sparse._base import SparseEfficiencyWarning, __spbase as _spbase, _spbase as _runtime_spbase
 from scipy.sparse._bsr import _bsr_base
 from scipy.sparse._lil import _lil_base
 from scipy.sparse._typing import _Sparse2D
@@ -114,18 +114,18 @@ def spsolve(
 @overload  # 2d float, 2d float sparse
 def spsolve(
     A: _ToFloatMat, b: _ToFloatSparse2D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
-) -> _spbase[np.float64, tuple[int, int]]: ...
+) -> _runtime_spbase[np.float64, tuple[int, int]]: ...
 @overload  # 2d complex, 2d sparse
 def spsolve(
     A: _ToComplexMat, b: _ToInexactSparse2D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
-) -> _spbase[np.complex128, tuple[int, int]]: ...
+) -> _runtime_spbase[np.complex128, tuple[int, int]]: ...
 @overload  # 2d float, 2d complex sparse
 def spsolve(
     A: _ToFloatMat,
     b: _spbase[npc.complexfloating, tuple[int, int]],
     permc_spec: _PermcSpec | None = None,
     use_umfpack: bool = True,
-) -> _spbase[np.complex128, tuple[int, int]]: ...
+) -> _runtime_spbase[np.complex128, tuple[int, int]]: ...
 @overload  # 2d float, 1d float sparse
 def spsolve(
     A: _ToFloatMat, b: _spbase[_ToFloat, tuple[int]], permc_spec: _PermcSpec | None = None, use_umfpack: bool = True

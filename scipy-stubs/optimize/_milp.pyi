@@ -7,7 +7,7 @@ import optype.numpy.compat as npc
 
 from ._constraints import Bounds, LinearConstraint
 from ._optimize import OptimizeResult as _OptimizeResult
-from scipy.sparse._base import _spbase
+from scipy.sparse._base import __spbase as _spbase
 
 ###
 
