@@ -63,7 +63,7 @@ ci = ["packaging>=26.3"]
 lint = [
   { include-group = "extras" },
   "dprint-py==0.66.3.0",
-  "ruff==0.17.6",
+  "ruff==0.17.7",
   "sp-repo-review[cli]==2026.8.14",
 ]
 type = [
