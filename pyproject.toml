@@ -305,7 +305,7 @@ ignore = [
   "PLR",
   "FURB",
   "ambiguous-variable-name",
-  "numeric-literal-too-long",
+  "numeric-literal-too-long-in-stub",
   "import-private-name",
   "bad-dunder-method-name",
 ]

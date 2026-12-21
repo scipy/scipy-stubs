@@ -1,7 +1,7 @@
 """Generate release Markdown without creating or updating a GitHub release."""
 
 # Diagnostic messages and the release notes' Unicode typography are intentional.
-# ruff: file-ignore[raise-vanilla-args, ambiguous-unicode-character-string]
+# ruff: file-ignore[raise-exception-with-message, ambiguous-unicode-character-string]
 
 import argparse
 import json
