@@ -1,4 +1,4 @@
-from typing import Any, ClassVar, Generic, Literal, Never, SupportsIndex, overload, override, type_check_only
+from typing import Any, ClassVar, Generic, Literal, Never, Self, SupportsIndex, overload, override, type_check_only
 from typing_extensions import TypeIs, TypeVar
 
 import numpy as np
@@ -68,6 +68,21 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
     @override
     @type_check_only
     def __assoc_stacked_as__[ST: _Scalar](self, sctype: ST, /) -> csr_array[ST, tuple[int, int]]: ...
+    @override
+    @type_check_only
+    def __assoc_cs__(self, /) -> csr_array[_ScalarT_co]: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_int64__(self, /) -> csr_array[np.int64]: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_float64__(self, /) -> csr_array[np.float64]: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_complex128__(self, /) -> csr_array[np.complex128]: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_any__(self, /) -> csr_array[Any]: ...
     @override
     @type_check_only
     def __assoc_as_float32__(self, /) -> csr_array[np.float32, _ShapeT_co]: ...
@@ -388,6 +403,21 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     @override
     @type_check_only
     def __assoc_stacked_as__[ST: _Scalar](self, sctype: ST, /) -> csr_matrix[ST]: ...
+    @override
+    @type_check_only
+    def __assoc_cs__(self, /) -> Self: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_int64__(self, /) -> csr_matrix[np.int64]: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_float64__(self, /) -> csr_matrix[np.float64]: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_complex128__(self, /) -> csr_matrix[np.complex128]: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_any__(self, /) -> csr_matrix[Any]: ...
     @override
     @type_check_only
     def __assoc_as_float32__(self, /) -> csr_matrix[np.float32]: ...

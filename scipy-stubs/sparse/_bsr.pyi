@@ -1,5 +1,5 @@
 from collections.abc import Sequence
-from typing import Any, ClassVar, Generic, Literal, Never, SupportsIndex, overload, override, type_check_only
+from typing import Any, ClassVar, Generic, Literal, Never, Self, SupportsIndex, overload, override, type_check_only
 from typing_extensions import TypeIs, TypeVar
 
 import numpy as np
@@ -88,6 +88,21 @@ class bsr_array(_bsr_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     @override
     @type_check_only
     def __assoc_stacked_as__[ScalarT: npc.number | np.bool](self, sctype: ScalarT, /) -> coo_array[ScalarT, tuple[int, int]]: ...
+    @override
+    @type_check_only
+    def __assoc_cs__(self, /) -> Self: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_int64__(self, /) -> bsr_array[np.int64]: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_float64__(self, /) -> bsr_array[np.float64]: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_complex128__(self, /) -> bsr_array[np.complex128]: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_any__(self, /) -> bsr_array[Any]: ...
     @override
     @type_check_only
     def __assoc_as_float32__(self, /) -> bsr_array[np.float32]: ...
@@ -258,7 +273,7 @@ class bsr_array(_bsr_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
         maxprint: int | None = None,
     ) -> None: ...
 
-class bsr_matrix(_bsr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT_co]):
+class bsr_matrix(_bsr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT_co]):  # type: ignore[misc]
     # NOTE: These two methods do not exist at runtime.
     # See the relevant comment in `sparse._base._spbase` for more information.
     @override
@@ -267,6 +282,21 @@ class bsr_matrix(_bsr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     @override
     @type_check_only
     def __assoc_stacked_as__[ScalarT: npc.number | np.bool](self, sctype: ScalarT, /) -> coo_matrix[ScalarT]: ...
+    @override
+    @type_check_only
+    def __assoc_cs__(self, /) -> Self: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_int64__(self, /) -> bsr_matrix[np.int64]: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_float64__(self, /) -> bsr_matrix[np.float64]: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_complex128__(self, /) -> bsr_matrix[np.complex128]: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_any__(self, /) -> bsr_matrix[Any]: ...
     @override
     @type_check_only
     def __assoc_as_float32__(self, /) -> bsr_matrix[np.float32]: ...

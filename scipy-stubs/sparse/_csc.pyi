@@ -1,5 +1,5 @@
 from collections.abc import Sequence
-from typing import Any, ClassVar, Generic, Literal, SupportsIndex, overload, override, type_check_only
+from typing import Any, ClassVar, Generic, Literal, Self, SupportsIndex, overload, override, type_check_only
 from typing_extensions import TypeIs, TypeVar
 
 import numpy as np
@@ -71,6 +71,21 @@ class csc_array(_csc_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     @override
     @type_check_only
     def __assoc_stacked_as__[ST: _Scalar](self, sctype: ST, /) -> csc_array[ST]: ...
+    @override
+    @type_check_only
+    def __assoc_cs__(self, /) -> Self: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_int64__(self, /) -> csc_array[np.int64]: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_float64__(self, /) -> csc_array[np.float64]: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_complex128__(self, /) -> csc_array[np.complex128]: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_any__(self, /) -> csc_array[Any]: ...
     @override
     @type_check_only
     def __assoc_as_float32__(self, /) -> csc_array[np.float32]: ...
@@ -267,7 +282,7 @@ class csc_array(_csc_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
         self, /, axes: tuple[Literal[1, -1], Literal[0]] | None = None, copy: bool = False
     ) -> csr_array[_ScalarT_co, tuple[int, int]]: ...
 
-class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT_co]):
+class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT_co]):  # type: ignore[misc]
     # NOTE: These four methods do not exist at runtime.
     # See the relevant comment in `sparse._base._spbase` for more information.
     @override
@@ -276,6 +291,21 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     @override
     @type_check_only
     def __assoc_stacked_as__[ST: _Scalar](self, sctype: ST, /) -> csc_matrix[ST]: ...
+    @override
+    @type_check_only
+    def __assoc_cs__(self, /) -> Self: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_int64__(self, /) -> csc_matrix[np.int64]: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_float64__(self, /) -> csc_matrix[np.float64]: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_complex128__(self, /) -> csc_matrix[np.complex128]: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_any__(self, /) -> csc_matrix[Any]: ...
     @override
     @type_check_only
     def __assoc_as_float32__(self, /) -> csc_matrix[np.float32]: ...
