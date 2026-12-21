@@ -13,6 +13,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._base import _spbase, sparray
+from ._csr import csr_array, csr_matrix
 from ._data import _data_matrix, _minmax_mixin
 from ._matrix import spmatrix
 from ._typing import _ToShape1D, _ToShape2D, _ToShapeND
@@ -167,6 +168,21 @@ class coo_array(_coo_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
     @override
     @type_check_only
     def __assoc_stacked_as__[ST: _Scalar](self, sctype: ST, /) -> coo_array[ST, tuple[int, int]]: ...
+    @override
+    @type_check_only
+    def __assoc_cs__(self, /) -> csr_array[_ScalarT_co]: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_int64__(self, /) -> csr_array[np.int64]: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_float64__(self, /) -> csr_array[np.float64]: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_complex128__(self, /) -> csr_array[np.complex128]: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_any__(self, /) -> csr_array[Any]: ...
     @override
     @type_check_only
     def __assoc_as_float32__(self, /) -> coo_array[np.float32, _ShapeT_co]: ...
@@ -533,7 +549,7 @@ class coo_array(_coo_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         maxprint: int | None = None,
     ) -> None: ...
 
-class coo_matrix(_coo_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co], Generic[_ScalarT_co]):
+class coo_matrix(_coo_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co], Generic[_ScalarT_co]):  # type: ignore[misc]
     # NOTE: These four methods do not exist at runtime.
     # See the relevant comment in `sparse._base._spbase` for more information.
     @override
@@ -542,6 +558,21 @@ class coo_matrix(_coo_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
     @override
     @type_check_only
     def __assoc_stacked_as__[ST: _Scalar](self, sctype: ST, /) -> coo_matrix[ST]: ...
+    @override
+    @type_check_only
+    def __assoc_cs__(self, /) -> csr_matrix[_ScalarT_co]: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_int64__(self, /) -> csr_matrix[np.int64]: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_float64__(self, /) -> csr_matrix[np.float64]: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_complex128__(self, /) -> csr_matrix[np.complex128]: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_any__(self, /) -> csr_matrix[Any]: ...
     @override
     @type_check_only
     def __assoc_as_float32__(self, /) -> coo_matrix[np.float32]: ...
