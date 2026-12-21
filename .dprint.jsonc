@@ -19,8 +19,8 @@
   "excludes": ["**/*-lock.json", "**/*.lock", "**/node_modules/", "dist/"],
   "plugins": [
     "npm:dprint-plugin-yaml@0.6.0",
-    "npm:@dprint/json@0.26.0",
-    "npm:@dprint/markdown@0.29.0",
-    "npm:@dprint/toml@0.10.0",
+    "npm:@dprint/json@0.28.3",
+    "npm:@dprint/markdown@0.31.1",
+    "npm:@dprint/toml@0.11.3",
   ],
 }
