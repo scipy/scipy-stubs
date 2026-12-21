@@ -1,4 +1,4 @@
-# ruff: file-ignore[typed-argument-default-in-stub]
+# ruff: file-ignore[complex-default-for-annotated-parameter-in-stub]
 
 from collections.abc import Callable, Iterable, Sequence
 from typing import Any, Concatenate, Final, Generic, Literal, Protocol, overload, type_check_only

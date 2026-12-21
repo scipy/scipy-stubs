@@ -142,7 +142,7 @@ class cKDTree(_CythonMixin, Generic[_BoxSizeT_co, _BoxSizeDataT_co]):
         k: onp.ToInt | onp.ToInt1D = 1,
         eps: onp.ToFloat = 0.0,
         p: onp.ToFloat = 2.0,
-        distance_upper_bound: float = float("inf"),  # ruff: ignore[typed-argument-default-in-stub]
+        distance_upper_bound: float = float("inf"),  # ruff: ignore[complex-default-for-annotated-parameter-in-stub]
         workers: int | None = None,
     ) -> tuple[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.intp] | Any]: ...
     @overload  # 1d, k=1
@@ -153,7 +153,7 @@ class cKDTree(_CythonMixin, Generic[_BoxSizeT_co, _BoxSizeDataT_co]):
         k: L[1] = 1,
         eps: onp.ToFloat = 0.0,
         p: onp.ToFloat = 2.0,
-        distance_upper_bound: float = float("inf"),  # ruff: ignore[typed-argument-default-in-stub]
+        distance_upper_bound: float = float("inf"),  # ruff: ignore[complex-default-for-annotated-parameter-in-stub]
         workers: int | None = None,
     ) -> tuple[float, int]: ...
     @overload  # 1d
@@ -164,7 +164,7 @@ class cKDTree(_CythonMixin, Generic[_BoxSizeT_co, _BoxSizeDataT_co]):
         k: onp.ToInt | onp.ToInt1D,
         eps: onp.ToFloat = 0.0,
         p: onp.ToFloat = 2.0,
-        distance_upper_bound: float = float("inf"),  # ruff: ignore[typed-argument-default-in-stub]
+        distance_upper_bound: float = float("inf"),  # ruff: ignore[complex-default-for-annotated-parameter-in-stub]
         workers: int | None = None,
     ) -> tuple[onp.Array1D[np.float64], onp.Array1D[np.intp]] | Any: ...
     @overload  # 2d, k=1
@@ -175,7 +175,7 @@ class cKDTree(_CythonMixin, Generic[_BoxSizeT_co, _BoxSizeDataT_co]):
         k: L[1] = 1,
         eps: onp.ToFloat = 0.0,
         p: onp.ToFloat = 2.0,
-        distance_upper_bound: float = float("inf"),  # ruff: ignore[typed-argument-default-in-stub]
+        distance_upper_bound: float = float("inf"),  # ruff: ignore[complex-default-for-annotated-parameter-in-stub]
         workers: int | None = None,
     ) -> tuple[onp.Array1D[np.float64], onp.Array1D[np.intp]]: ...
     @overload  # 2d
@@ -186,7 +186,7 @@ class cKDTree(_CythonMixin, Generic[_BoxSizeT_co, _BoxSizeDataT_co]):
         k: onp.ToInt | onp.ToInt1D,
         eps: onp.ToFloat = 0.0,
         p: onp.ToFloat = 2.0,
-        distance_upper_bound: float = float("inf"),  # ruff: ignore[typed-argument-default-in-stub]
+        distance_upper_bound: float = float("inf"),  # ruff: ignore[complex-default-for-annotated-parameter-in-stub]
         workers: int | None = None,
     ) -> tuple[onp.Array2D[np.float64], onp.Array2D[np.intp]] | Any: ...
 

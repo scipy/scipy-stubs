@@ -143,7 +143,7 @@ def savgol_coeffs_signature[ModuleT: ModuleType](
 ) -> ModuleT: ...
 
 #
-def unit_impulse_signature(shape: _, idx: _ = None, dtype: _ = float) -> _NumpyModule: ...  # ruff: ignore[typed-argument-default-in-stub]
+def unit_impulse_signature(shape: _, idx: _ = None, dtype: _ = float) -> _NumpyModule: ...  # ruff: ignore[complex-default-for-annotated-parameter-in-stub]
 
 #
 def buttord_signature[ArrayT](

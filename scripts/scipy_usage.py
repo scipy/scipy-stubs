@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# ruff: file-ignore[no-self-use]
+# ruff: file-ignore[unused-self]
 
 import argparse
 import ast
@@ -138,7 +138,7 @@ def download_repo(repo_name: str, target_dir: Path) -> Path:
         # Fallback: return the first directory
         return next(extract_dir.iterdir())
 
-    raise RuntimeError(f"Could not download {repo_name} - no valid branches found")  # ruff: ignore[raise-vanilla-args]
+    raise RuntimeError(f"Could not download {repo_name} - no valid branches found")  # ruff: ignore[raise-exception-with-message]
 
 
 def find_python_files(repo_path: Path) -> Generator[Path]:

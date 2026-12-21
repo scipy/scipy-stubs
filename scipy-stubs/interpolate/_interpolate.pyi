@@ -47,7 +47,7 @@ For scattered data, prefer `LinearNDInterpolator` or
 
 For more details see
 https://scipy.github.io/devdocs/tutorial/interpolate/interp_transition_guide.html
-"""  # ruff: ignore[string-or-bytes-too-long]  # undocumented
+"""  # ruff: ignore[string-or-bytes-too-long-in-stub]  # undocumented
 
 @deprecated(err_mesg)
 class interp2d:
