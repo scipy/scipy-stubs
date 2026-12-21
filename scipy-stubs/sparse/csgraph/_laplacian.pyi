@@ -54,7 +54,7 @@ type _Form = Literal["array", "function", "lo"]
 
 ###
 
-@overload  # ~integer, normed: True, form: "function"
+@overload  # type: ignore[performance-limit]  # ~integer, normed: True, form: "function"
 def laplacian(
     csgraph: _ToGraph[npc.integer],
     normed: onp.ToTrue,

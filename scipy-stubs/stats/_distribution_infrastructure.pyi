@@ -31,6 +31,7 @@ import optype.numpy.compat as npc
 from ._distn_infrastructure import rv_continuous, rv_discrete
 from ._probability_distribution import _LMomentMethod, _ProbabilityDistribution
 from ._qmc import QMCEngine
+from scipy._typing import ShapeND
 
 __all__ = ["Mixture", "abs", "exp", "log", "make_distribution", "order_statistic", "truncate"]
 
@@ -1945,7 +1946,7 @@ class _CustomContinuousDistributionKind(Protocol):
         validation_policy: _ValidationPolicy = None,
         cache_policy: _CachePolicy = None,
         **parameters: onp.ArrayND[_Real, tuple[Never, Never, Never]],
-    ) -> _CustomContinuousDistribution[tuple[Any, ...]]: ...
+    ) -> _CustomContinuousDistribution[ShapeND]: ...
     @overload
     def __call__(
         self,
@@ -1999,7 +2000,7 @@ class _CustomDiscreteDistributionKind(Protocol):
         validation_policy: _ValidationPolicy = None,
         cache_policy: _CachePolicy = None,
         **parameters: onp.ArrayND[_Real, tuple[Never, Never, Never]],
-    ) -> _CustomDiscreteDistribution[tuple[Any, ...]]: ...
+    ) -> _CustomDiscreteDistribution[ShapeND]: ...
     @overload
     def __call__(
         self,

@@ -2,9 +2,9 @@
 
 from collections.abc import Sequence
 from types import TracebackType
-from typing import SupportsIndex, final, type_check_only
+from typing import Any, SupportsIndex, final, type_check_only
 
-__all__ = "AnyShape", "ExitMixin"
+__all__ = "AnyShape", "ExitMixin", "ShapeND"
 
 # helper mixins
 @type_check_only
@@ -14,3 +14,6 @@ class ExitMixin:
 
 # equivalent to `numpy._typing._shape._ShapeLike`
 type AnyShape = SupportsIndex | Sequence[SupportsIndex]
+
+# Using an alias keeps mypy 2.5 from treating overloaded self types as ambiguous.
+type ShapeND = tuple[Any, ...]

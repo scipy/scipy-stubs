@@ -139,6 +139,9 @@ def permute_dims[ScalarT: _Numeric](
     A: spmatrix[ScalarT], axes: Seq[int] | None = None, copy: bool = False
 ) -> coo_matrix[ScalarT]: ...
 
+# Since mypy 2.5.0, `overload-overlap` checks are skipped for many overloads and a `performance-limit` error is reported
+# mypy: disable-error-code=performance-limit
+
 ###
 @overload  # diagonals: <complex>, format: "dia" | None, dtype: None
 def diags_array(

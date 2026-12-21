@@ -33,7 +33,7 @@ assert_type(clarkson_woodruff_transform(like_i64_2d, 2), onp.ArrayND[np.int_])
 assert_type(clarkson_woodruff_transform(like_f64_2d, 2), onp.ArrayND[np.float64])
 assert_type(clarkson_woodruff_transform(like_c128_2d, 2), onp.ArrayND[np.complex128])
 
-assert_type(clarkson_woodruff_transform(arr_any, 2), onp.ArrayND[Any])  # type: ignore[assert-type]
+assert_type(clarkson_woodruff_transform(arr_any, 2), onp.ArrayND[Any])
 assert_type(clarkson_woodruff_transform(arr_i8, 2), onp.ArrayND[np.int_])
 assert_type(clarkson_woodruff_transform(arr_f32, 2), onp.ArrayND[np.float64])
 assert_type(clarkson_woodruff_transform(arr_c64, 2), onp.ArrayND[np.complex128])

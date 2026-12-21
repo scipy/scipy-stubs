@@ -120,7 +120,7 @@ class LowLevelCallable(tuple[PyCapsule, _FuncT_co, _DataT_co], Generic[_FuncT_co
     @overload
     def __new__(cls, function: Self, user_data: _DataT_co | None = None, signature: str | None = None) -> Self: ...
     @overload
-    def __new__[FuncT: _Function](  # type: ignore[misc]
+    def __new__[FuncT: _Function](
         cls, function: FuncT, user_data: None = None, signature: str | None = None
     ) -> LowLevelCallable[FuncT, None]: ...
     @overload

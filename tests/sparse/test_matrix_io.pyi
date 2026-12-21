@@ -23,18 +23,14 @@ from ._types import (
 )
 from scipy import sparse
 
-type _Loaded = (
-    sparse.bsr_array[Any]
-    | sparse.coo_array[Any]
-    | sparse.csc_array[Any]
-    | sparse.csr_array[Any, tuple[Any, ...]]
-    | sparse.dia_array[Any]
-    | sparse.bsr_matrix[Any]
-    | sparse.coo_matrix[Any]
-    | sparse.csc_matrix[Any]
-    | sparse.csr_matrix[Any]
-    | sparse.dia_matrix[Any]
+type _NpzArray2D = sparse.bsr_array[Any] | sparse.csc_array[Any] | sparse.dia_array[Any]
+type _NpzMatrix = (
+    sparse.bsr_matrix[Any] | sparse.coo_matrix[Any] | sparse.csc_matrix[Any] | sparse.csr_matrix[Any] | sparse.dia_matrix[Any]
 )
+type _LoadNpzResult = _NpzArray2D | sparse.coo_array[Any] | sparse.csr_array[Any, tuple[Any, ...]] | _NpzMatrix
+
+_npz_arr_2d: _NpzArray2D
+_npz_mat: _NpzMatrix
 
 ###
 # save_npz
@@ -73,13 +69,14 @@ assert_type(sparse.save_npz(file="", matrix=coo_arr, compressed=True), None)
 ###
 # load_npz
 
-assert_type(sparse.load_npz(""), _Loaded)
-assert_type(sparse.load_npz(b""), _Loaded)
-assert_type(sparse.load_npz(Path()), _Loaded)
-assert_type(sparse.load_npz(io.BytesIO()), _Loaded)
+assert_type(sparse.load_npz(""), _LoadNpzResult)
+assert_type(sparse.load_npz(b""), _LoadNpzResult)
+assert_type(sparse.load_npz(Path()), _LoadNpzResult)
+assert_type(sparse.load_npz(io.BytesIO()), _LoadNpzResult)
 assert_type(
     sparse.load_npz("").tocsr(),
     sparse.csr_array[Any, tuple[int, int]] | sparse.csr_array[Any, tuple[Any, ...]] | sparse.csr_matrix[Any],
 )
 assert_type(sparse.load_npz("").tocoo(), sparse.coo_array[Any, tuple[int, int]] | sparse.coo_array[Any] | sparse.coo_matrix[Any])
-assert_type(sparse.load_npz("").sum(axis=0), onp.Array1D[Any] | np.matrix[tuple[int, int], np.dtype[Any]])
+assert_type(_npz_arr_2d.sum(axis=0), onp.Array1D[Any])
+assert_type(_npz_mat.sum(axis=0), np.matrix[tuple[int, int], np.dtype[Any]])
