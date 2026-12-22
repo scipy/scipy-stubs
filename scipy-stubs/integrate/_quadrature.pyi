@@ -78,6 +78,7 @@ def trapezoid(
     y: onp.ToComplexND, x: onp.ToFloatND | None = None, dx: float = 1.0, axis: int = -1
 ) -> onp.ArrayND[np.complex128 | Any] | Any: ...
 
+type _ToF16ND = onp.ToArrayND[bool, npc.floating16 | npc.integer8 | np.bool]
 type _ToF32ND = onp.ToArrayND[bool, npc.floating32 | npc.floating16 | npc.integer16 | npc.integer8 | np.bool]
 type _ToF64ND = onp.ToArrayND[op.JustFloat | op.JustInt, npc.floating64 | npc.integer32 | npc.integer64]
 
@@ -203,7 +204,7 @@ def romb(y: onp.ToComplexND, dx: float = 1.0, axis: int = -1, show: bool = False
 
 # sample-based cumulative integration
 
-# NOTE: unlike `cumulative_simpson`, this is dtype-preserving for dtypes below 64-bits precision
+# NOTE: unlike `cumulative_simpson`, this preserves dtypes below 64-bits precision when `x` is None or does not promote
 @overload  # +int, shape known
 def cumulative_trapezoid[ShapeT: tuple[int, ...]](
     y: onp.ArrayND[npc.integer | np.bool, ShapeT],
@@ -232,14 +233,62 @@ def cumulative_trapezoid(
 def cumulative_trapezoid(
     y: onp.SequenceND[float], x: onp.ToFloatND | None = None, dx: float = 1.0, axis: int = -1, initial: float | None = None
 ) -> onp.ArrayND[np.float64]: ...
-@overload  # T:inexact, shape known
-def cumulative_trapezoid[InexactT: npc.inexact, ShapeT: tuple[int, ...]](
+@overload  # T:inexact64 | inexact80, shape known
+def cumulative_trapezoid[InexactT: npc.inexact64 | npc.inexact80, ShapeT: tuple[int, ...]](
     y: onp.ArrayND[InexactT, ShapeT],
     x: onp.ToFloatND | None = None,
     dx: float = 1.0,
     axis: int = -1,
     initial: float | None = None,
 ) -> onp.ArrayND[InexactT, ShapeT]: ...
+@overload  # ~f16, x:+f16 | None, shape known
+def cumulative_trapezoid[ShapeT: tuple[int, ...]](
+    y: onp.ArrayND[npc.floating16, ShapeT],
+    x: _ToF16ND | None = None,
+    dx: float = 1.0,
+    axis: int = -1,
+    initial: float | None = None,
+) -> onp.ArrayND[np.float16, ShapeT]: ...
+@overload  # ~f16, x:~f32 | ~i16, shape known
+def cumulative_trapezoid[ShapeT: tuple[int, ...]](
+    y: onp.ArrayND[npc.floating16, ShapeT],
+    x: onp.ToArrayND[Never, npc.floating32 | npc.integer16],
+    dx: float = 1.0,
+    axis: int = -1,
+    initial: float | None = None,
+) -> onp.ArrayND[np.float32, ShapeT]: ...
+@overload  # T:inexact32, x:+f32 | None, shape known
+def cumulative_trapezoid[InexactT: npc.inexact32, ShapeT: tuple[int, ...]](
+    y: onp.ArrayND[InexactT, ShapeT], x: _ToF32ND | None = None, dx: float = 1.0, axis: int = -1, initial: float | None = None
+) -> onp.ArrayND[InexactT, ShapeT]: ...
+@overload  # ~f16 | ~f32, x:+f64, shape known
+def cumulative_trapezoid[ShapeT: tuple[int, ...]](
+    y: onp.ArrayND[npc.floating16 | npc.floating32, ShapeT],
+    x: _ToF64ND,
+    dx: float = 1.0,
+    axis: int = -1,
+    initial: float | None = None,
+) -> onp.ArrayND[np.float64, ShapeT]: ...
+@overload  # ~c64, x:+f64, shape known
+def cumulative_trapezoid[ShapeT: tuple[int, ...]](
+    y: onp.ArrayND[npc.complexfloating64, ShapeT], x: _ToF64ND, dx: float = 1.0, axis: int = -1, initial: float | None = None
+) -> onp.ArrayND[np.complex128, ShapeT]: ...
+@overload  # ~f16 | ~f32, x:~f80, shape known
+def cumulative_trapezoid[ShapeT: tuple[int, ...]](
+    y: onp.ArrayND[npc.floating16 | npc.floating32, ShapeT],
+    x: onp.ArrayND[npc.floating80],
+    dx: float = 1.0,
+    axis: int = -1,
+    initial: float | None = None,
+) -> onp.ArrayND[np.longdouble, ShapeT]: ...
+@overload  # ~c64, x:~f80, shape known
+def cumulative_trapezoid[ShapeT: tuple[int, ...]](
+    y: onp.ArrayND[npc.complexfloating64, ShapeT],
+    x: onp.ArrayND[npc.floating80],
+    dx: float = 1.0,
+    axis: int = -1,
+    initial: float | None = None,
+) -> onp.ArrayND[np.clongdouble, ShapeT]: ...
 @overload  # ~complex, shape 1d
 def cumulative_trapezoid(
     y: onp.ToJustComplex128Strict1D, x: onp.ToFloatND | None = None, dx: float = 1.0, axis: int = -1, initial: float | None = None

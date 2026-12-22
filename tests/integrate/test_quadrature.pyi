@@ -14,15 +14,22 @@ from scipy.integrate import cumulative_simpson, cumulative_trapezoid, fixed_quad
 
 _f_0d: float
 
+bool_1d: list[bool]
+int_1d: list[int]
 float_1d: list[float]
 float_2d: list[list[float]]
 
 complex_1d: list[complex]
 complex_2d: list[list[complex]]
 
+i16_1d: onp.Array1D[np.int16]
 i64_1d: onp.Array1D[np.int64]
 i64_2d: onp.Array2D[np.int64]
 i64_nd: onp.ArrayND[np.int64]
+
+f16_1d: onp.Array1D[np.float16]
+f16_2d: onp.Array2D[np.float16]
+f16_nd: onp.ArrayND[np.float16]
 
 f32_1d: onp.Array1D[np.float32]
 f32_2d: onp.Array2D[np.float32]
@@ -31,6 +38,8 @@ f32_nd: onp.ArrayND[np.float32]
 f64_1d: onp.Array1D[np.float64]
 f64_2d: onp.Array2D[np.float64]
 f64_nd: onp.ArrayND[np.float64]
+
+f80_1d: onp.Array1D[npc.floating80]
 
 c64_1d: onp.Array1D[np.complex64]
 c64_2d: onp.Array2D[np.complex64]
@@ -149,17 +158,46 @@ assert_type(cumulative_trapezoid(i64_1d), onp.Array1D[np.float64])
 assert_type(cumulative_trapezoid(i64_2d), onp.Array2D[np.float64])
 assert_type(cumulative_trapezoid(i64_nd), onp.ArrayND[np.float64])
 
+assert_type(cumulative_trapezoid(f16_1d), onp.Array1D[np.float16])
+assert_type(cumulative_trapezoid(f16_1d, bool_1d), onp.Array1D[np.float16])
+assert_type(cumulative_trapezoid(f16_1d, f16_1d), onp.Array1D[np.float16])
+assert_type(cumulative_trapezoid(f16_1d, i16_1d), onp.Array1D[np.float32])
+assert_type(cumulative_trapezoid(f16_1d, f32_1d), onp.Array1D[np.float32])
+assert_type(cumulative_trapezoid(f16_1d, f64_1d), onp.Array1D[np.float64])
+assert_type(cumulative_trapezoid(f16_1d, i64_1d), onp.Array1D[np.float64])
+
 assert_type(cumulative_trapezoid(f32_1d), onp.Array1D[np.float32])
+assert_type(cumulative_trapezoid(f32_1d, bool_1d), onp.Array1D[np.float32])
+assert_type(cumulative_trapezoid(f32_1d, f16_1d), onp.Array1D[np.float32])
+assert_type(cumulative_trapezoid(f32_1d, i16_1d), onp.Array1D[np.float32])
+assert_type(cumulative_trapezoid(f32_1d, f32_1d), onp.Array1D[np.float32])
+assert_type(cumulative_trapezoid(f32_1d, f64_1d), onp.Array1D[np.float64])
+assert_type(cumulative_trapezoid(f32_1d, i64_1d), onp.Array1D[np.float64])
+assert_type(cumulative_trapezoid(f32_1d, int_1d), onp.Array1D[np.float64])
+assert_type(cumulative_trapezoid(f32_1d, float_1d), onp.Array1D[np.float64])
+assert_type(cumulative_trapezoid(f32_1d, f80_1d), onp.Array1D[np.longdouble])
 assert_type(cumulative_trapezoid(f32_2d), onp.Array2D[np.float32])
+assert_type(cumulative_trapezoid(f32_2d, f64_1d), onp.Array2D[np.float64])
+assert_type(cumulative_trapezoid(f32_2d, f64_2d), onp.Array2D[np.float64])
 assert_type(cumulative_trapezoid(f32_nd), onp.ArrayND[np.float32])  # pyrefly:ignore[assert-type]
+assert_type(cumulative_trapezoid(f32_nd, f64_nd), onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
 
 assert_type(cumulative_trapezoid(f64_1d), onp.Array1D[np.float64])
+assert_type(cumulative_trapezoid(f64_1d, f32_1d), onp.Array1D[np.float64])
 assert_type(cumulative_trapezoid(f64_2d), onp.Array2D[np.float64])
 assert_type(cumulative_trapezoid(f64_nd), onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
 
 assert_type(cumulative_trapezoid(c64_1d), onp.Array1D[np.complex64])
+assert_type(cumulative_trapezoid(c64_1d, f16_1d), onp.Array1D[np.complex64])
+assert_type(cumulative_trapezoid(c64_1d, f32_1d), onp.Array1D[np.complex64])
+assert_type(cumulative_trapezoid(c64_1d, f64_1d), onp.Array1D[np.complex128])
+assert_type(cumulative_trapezoid(c64_1d, i64_1d), onp.Array1D[np.complex128])
+assert_type(cumulative_trapezoid(c64_1d, float_1d), onp.Array1D[np.complex128])
+assert_type(cumulative_trapezoid(c64_1d, f80_1d), onp.Array1D[np.clongdouble])
 assert_type(cumulative_trapezoid(c64_2d), onp.Array2D[np.complex64])
+assert_type(cumulative_trapezoid(c64_2d, f64_1d), onp.Array2D[np.complex128])
 assert_type(cumulative_trapezoid(c64_nd), onp.ArrayND[np.complex64])  # pyrefly:ignore[assert-type]
+assert_type(cumulative_trapezoid(c64_nd, f64_nd), onp.ArrayND[np.complex128])  # pyrefly:ignore[assert-type]
 
 assert_type(cumulative_trapezoid(c128_1d), onp.Array1D[np.complex128])
 assert_type(cumulative_trapezoid(c128_2d), onp.Array2D[np.complex128])
