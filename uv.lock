@@ -1277,7 +1277,7 @@ wheels = [
 
 [[package]]
 name = "scipy-stubs"
-version = "1.18.1.2.dev0"
+version = "1.18.1.2"
 source = { editable = "." }
 dependencies = [
     { name = "optype", extra = ["numpy"] },
