@@ -525,20 +525,20 @@ assert_subtype[_CanDataAsFloat64[np.generic, int]](_can_data_as_f64)
 _can_as_c128: _CanAsComplex128[np.float64, bool]
 assert_subtype[_CanAsComplex128[np.generic, int]](_can_as_c128)
 
-_can_cs: _CanCS[np.float64, tuple[int], bool]
-assert_subtype[_CanCS[np.generic, tuple[object], int]](_can_cs)
+_can_cs: _CanCS[np.float64, bool, tuple[bool]]
+assert_subtype[_CanCS[np.generic, int, tuple[int]]](_can_cs)
 
-_can_cs_as_i64: _CanCSAsInt64[np.float64, tuple[int], bool]
-assert_subtype[_CanCSAsInt64[np.generic, tuple[object], int]](_can_cs_as_i64)
+_can_cs_as_i64: _CanCSAsInt64[np.float64, bool, tuple[bool]]
+assert_subtype[_CanCSAsInt64[np.generic, int, tuple[int]]](_can_cs_as_i64)
 
-_can_cs_as_f64: _CanCSAsFloat64[np.float64, tuple[int], bool]
-assert_subtype[_CanCSAsFloat64[np.generic, tuple[object], int]](_can_cs_as_f64)
+_can_cs_as_f64: _CanCSAsFloat64[np.float64, bool, tuple[bool]]
+assert_subtype[_CanCSAsFloat64[np.generic, int, tuple[int]]](_can_cs_as_f64)
 
-_can_cs_as_c128: _CanCSAsComplex128[np.float64, tuple[int], bool]
-assert_subtype[_CanCSAsComplex128[np.generic, tuple[object], int]](_can_cs_as_c128)
+_can_cs_as_c128: _CanCSAsComplex128[np.float64, bool, tuple[bool]]
+assert_subtype[_CanCSAsComplex128[np.generic, int, tuple[int]]](_can_cs_as_c128)
 
-_can_cs_as_any: _CanCSAsAny[tuple[int], bool]
-assert_subtype[_CanCSAsAny[tuple[object], int]](_can_cs_as_any)
+_can_cs_as_any: _CanCSAsAny[bool, tuple[bool]]
+assert_subtype[_CanCSAsAny[int, tuple[int]]](_can_cs_as_any)
 
 _can_dia: _CanDIA[bool]
 assert_subtype[_CanDIA[int]](_can_dia)
@@ -546,5 +546,5 @@ assert_subtype[_CanDIA[int]](_can_dia)
 _can_dia_as_any: _CanDIAAsAny[bool]
 assert_subtype[_CanDIAAsAny[int]](_can_dia_as_any)
 
-_can_promote: _CanPromote[np.generic, tuple[int], bool]
-assert_subtype[_CanPromote[np.float64, tuple[object], int]](_can_promote)
+_can_promote: _CanPromote[np.generic, bool, tuple[bool]]
+assert_subtype[_CanPromote[np.float64, int, tuple[int]]](_can_promote)
