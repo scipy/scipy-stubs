@@ -44,9 +44,9 @@ type _1D = tuple[int]  # ruff: ignore[snake-case-type-alias]
 type _2D = tuple[int, int]  # ruff: ignore[snake-case-type-alias]
 type _AtLeast3D = tuple[int, int, int, *tuple[int, ...]]
 
-type _ToInt8 = np.bool | np.int8
-type _ToInt16 = np.bool | npc.integer8 | npc.integer16
-type _ToInt32 = _ToInt16 | npc.integer32
+type _ToInt8 = np.int8 | np.bool
+type _ToInt16 = npc.integer16 | npc.integer8 | np.bool
+type _ToInt32 = npc.integer32 | _ToInt16
 type _ToInt = npc.integer | np.bool
 type _ToFloat32 = np.float32 | _ToInt
 type _ToFloat64 = np.float64 | np.float32 | np.float16 | _ToInt
@@ -247,9 +247,9 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     @overload  # ?, Any  (workaround)
     def __assoc_promote__(self, other: Never, /) -> Any: ...
     @overload  # ~i16, i16 | +i8
-    def __assoc_promote__(self: _spbase[np.int16], other: np.int16 | np.bool | npc.integer8, /) -> np.int16: ...
+    def __assoc_promote__(self: _spbase[np.int16], other: np.int16 | npc.integer8 | np.bool, /) -> np.int16: ...
     @overload  # i16 | +i8, ~i16
-    def __assoc_promote__(self: _spbase[np.int16 | np.bool | npc.integer8], other: np.int16, /) -> np.int16: ...
+    def __assoc_promote__(self: _spbase[np.int16 | npc.integer8 | np.bool], other: np.int16, /) -> np.int16: ...
     @overload  # ~i32, i32 | +i16
     def __assoc_promote__(self: _spbase[np.int32], other: np.int32 | _ToInt16, /) -> np.int32: ...
     @overload  # i32 | +i16, ~i32
@@ -279,13 +279,13 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     @overload  # c128 | c64 | +f64, ~c128
     def __assoc_promote__(self: _spbase[np.complex128 | np.complex64 | _ToFloat64], other: np.complex128, /) -> np.complex128: ...
     @overload  # i32 | i64, ~f32
-    def __assoc_promote__(self: _spbase[npc.integer32 | npc.integer64], other: np.float32, /) -> np.float64: ...
+    def __assoc_promote__(self: _spbase[npc.integer64 | npc.integer32], other: np.float32, /) -> np.float64: ...
     @overload  # ~f32, i32 | i64
-    def __assoc_promote__(self: _spbase[np.float32], other: npc.integer32 | npc.integer64, /) -> np.float64: ...
+    def __assoc_promote__(self: _spbase[np.float32], other: npc.integer64 | npc.integer32, /) -> np.float64: ...
     @overload  # f64 | i32 | i64, ~c64
-    def __assoc_promote__(self: _spbase[np.float64 | npc.integer32 | npc.integer64], other: np.complex64, /) -> np.complex128: ...
+    def __assoc_promote__(self: _spbase[np.float64 | npc.integer64 | npc.integer32], other: np.complex64, /) -> np.complex128: ...
     @overload  # ~c64, f64 | i32 | i64
-    def __assoc_promote__(self: _spbase[np.complex64], other: np.float64 | npc.integer32 | npc.integer64, /) -> np.complex128: ...
+    def __assoc_promote__(self: _spbase[np.complex64], other: np.float64 | npc.integer64 | npc.integer32, /) -> np.complex128: ...
 
     #
     @property
@@ -604,16 +604,16 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     @overload  # sparse T@complex, sparse ~c64
     def __mul__[OutT](self: _CanCS[npc.complexfloating, _2D, OutT], /, other: _spbase[np.complex64]) -> OutT: ...
     @overload  # sparse ~f32, sparse i32 | i64
-    def __mul__[OutT](self: _CanCSAsFloat64[np.float32, _2D, OutT], /, other: _spbase[npc.integer32 | npc.integer64]) -> OutT: ...
+    def __mul__[OutT](self: _CanCSAsFloat64[np.float32, _2D, OutT], /, other: _spbase[npc.integer64 | npc.integer32]) -> OutT: ...
     @overload  # sparse i32 | i64, sparse ~f32
-    def __mul__[OutT](self: _CanCSAsFloat64[npc.integer32 | npc.integer64, _2D, OutT], /, other: _spbase[np.float32]) -> OutT: ...
+    def __mul__[OutT](self: _CanCSAsFloat64[npc.integer64 | npc.integer32, _2D, OutT], /, other: _spbase[np.float32]) -> OutT: ...
     @overload  # sparse ~c64, sparse f64 | i32 | i64
     def __mul__[OutT](
-        self: _CanCSAsComplex128[np.complex64, _2D, OutT], /, other: _spbase[np.float64 | npc.integer32 | npc.integer64]
+        self: _CanCSAsComplex128[np.complex64, _2D, OutT], /, other: _spbase[np.float64 | npc.integer64 | npc.integer32]
     ) -> OutT: ...
     @overload  # sparse f64 | i32 | i64, sparse ~c64
     def __mul__[OutT](
-        self: _CanCSAsComplex128[np.float64 | npc.integer32 | npc.integer64, _2D, OutT], /, other: _spbase[np.complex64]
+        self: _CanCSAsComplex128[np.float64 | npc.integer64 | npc.integer32, _2D, OutT], /, other: _spbase[np.complex64]
     ) -> OutT: ...
     @overload  # sparray 1d T, sparse 1d | 2d T | bool
     def __mul__[ShapeT: _1D | _2D](
@@ -741,19 +741,19 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     def multiply[OutT](self: _CanCS[npc.complexfloating, _2D, OutT], /, other: _spbase[np.complex64]) -> OutT: ...
     @overload  # sparse ~f32, sparse i32 | i64
     def multiply[OutT](
-        self: _CanCSAsFloat64[np.float32, _2D, OutT], /, other: _spbase[npc.integer32 | npc.integer64]
+        self: _CanCSAsFloat64[np.float32, _2D, OutT], /, other: _spbase[npc.integer64 | npc.integer32]
     ) -> OutT: ...
     @overload  # sparse i32 | i64, sparse ~f32
     def multiply[OutT](
-        self: _CanCSAsFloat64[npc.integer32 | npc.integer64, _2D, OutT], /, other: _spbase[np.float32]
+        self: _CanCSAsFloat64[npc.integer64 | npc.integer32, _2D, OutT], /, other: _spbase[np.float32]
     ) -> OutT: ...
     @overload  # sparse ~c64, sparse f64 | i32 | i64
     def multiply[OutT](
-        self: _CanCSAsComplex128[np.complex64, _2D, OutT], /, other: _spbase[np.float64 | npc.integer32 | npc.integer64]
+        self: _CanCSAsComplex128[np.complex64, _2D, OutT], /, other: _spbase[np.float64 | npc.integer64 | npc.integer32]
     ) -> OutT: ...
     @overload  # sparse f64 | i32 | i64, sparse ~c64
     def multiply[OutT](
-        self: _CanCSAsComplex128[np.float64 | npc.integer32 | npc.integer64, _2D, OutT], /, other: _spbase[np.complex64]
+        self: _CanCSAsComplex128[np.float64 | npc.integer64 | npc.integer32, _2D, OutT], /, other: _spbase[np.complex64]
     ) -> OutT: ...
     @overload  # sparray 1d T, sparse 1d | 2d T | bool
     def multiply[ShapeT: _1D | _2D](
@@ -801,13 +801,13 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     def multiply(self: spmatrix[_ToInt16], /, other: _To2DLike[op.JustFloat, _FloatT]) -> coo_matrix[_FloatT]: ...
     @overload  # spmatrix i32 | i64, scalar | sparse float
     def multiply(
-        self: spmatrix[npc.integer32 | npc.integer64],
+        self: spmatrix[npc.integer64 | npc.integer32],
         /,
         other: _SparseLike[op.JustFloat | np.float32 | _spbase[np.float32], _Float64T],
     ) -> _SpMatrix[_Float64T]: ...
     @overload  # spmatrix i32 | i64, dense float  (assumes size > 1)
     def multiply(
-        self: spmatrix[npc.integer32 | npc.integer64],
+        self: spmatrix[npc.integer64 | npc.integer32],
         /,
         other: _To2DLike[op.JustFloat | np.float32, _Float64T] | onp.CanArrayND[np.float32],
     ) -> coo_matrix[_Float64T]: ...
@@ -821,13 +821,13 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     ) -> coo_matrix[_ComplexT]: ...
     @overload  # spmatrix f64 | i32 | i64, scalar | sparse complex
     def multiply(
-        self: spmatrix[np.float64 | npc.integer32 | npc.integer64],
+        self: spmatrix[np.float64 | npc.integer64 | npc.integer32],
         /,
         other: _SparseLike[op.JustComplex | np.complex64 | _spbase[np.complex64], _Complex128T],
     ) -> _SpMatrix[_Complex128T]: ...
     @overload  # spmatrix f64 | i32 | i64, dense complex  (assumes size > 1)
     def multiply(
-        self: spmatrix[np.float64 | npc.integer32 | npc.integer64],
+        self: spmatrix[np.float64 | npc.integer64 | npc.integer32],
         /,
         other: _To2DLike[op.JustComplex | np.complex64, _Complex128T] | onp.CanArrayND[np.complex64],
     ) -> coo_matrix[_Complex128T]: ...
@@ -922,19 +922,19 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     def __rmul__[OutT](self: _CanCS[npc.complexfloating, _2D, OutT], /, other: _spbase[np.complex64]) -> OutT: ...
     @overload  # sparse ~f32, sparse i32 | i64
     def __rmul__[OutT](
-        self: _CanCSAsFloat64[np.float32, _2D, OutT], /, other: _spbase[npc.integer32 | npc.integer64]
+        self: _CanCSAsFloat64[np.float32, _2D, OutT], /, other: _spbase[npc.integer64 | npc.integer32]
     ) -> OutT: ...
     @overload  # sparse i32 | i64, sparse ~f32
     def __rmul__[OutT](
-        self: _CanCSAsFloat64[npc.integer32 | npc.integer64, _2D, OutT], /, other: _spbase[np.float32]
+        self: _CanCSAsFloat64[npc.integer64 | npc.integer32, _2D, OutT], /, other: _spbase[np.float32]
     ) -> OutT: ...
     @overload  # sparse ~c64, sparse f64 | i32 | i64
     def __rmul__[OutT](
-        self: _CanCSAsComplex128[np.complex64, _2D, OutT], /, other: _spbase[np.float64 | npc.integer32 | npc.integer64]
+        self: _CanCSAsComplex128[np.complex64, _2D, OutT], /, other: _spbase[np.float64 | npc.integer64 | npc.integer32]
     ) -> OutT: ...
     @overload  # sparse f64 | i32 | i64, sparse ~c64
     def __rmul__[OutT](
-        self: _CanCSAsComplex128[np.float64 | npc.integer32 | npc.integer64, _2D, OutT], /, other: _spbase[np.complex64]
+        self: _CanCSAsComplex128[np.float64 | npc.integer64 | npc.integer32, _2D, OutT], /, other: _spbase[np.complex64]
     ) -> OutT: ...
     @overload  # sparray 1d T, sparse 1d | 2d T | bool
     def __rmul__[ShapeT: _1D | _2D](
@@ -1058,19 +1058,19 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     def __matmul__[OutT](self: _CanCS[npc.complexfloating, Any, OutT], other: _spbase[np.complex64], /) -> OutT: ...
     @overload  # sparse ~f32, sparse i32 | i64
     def __matmul__[OutT](
-        self: _CanCSAsFloat64[np.float32, Any, OutT], other: _spbase[npc.integer32 | npc.integer64], /
+        self: _CanCSAsFloat64[np.float32, Any, OutT], other: _spbase[npc.integer64 | npc.integer32], /
     ) -> OutT: ...
     @overload  # sparse i32 | i64, sparse ~f32
     def __matmul__[OutT](
-        self: _CanCSAsFloat64[npc.integer32 | npc.integer64, Any, OutT], other: _spbase[np.float32], /
+        self: _CanCSAsFloat64[npc.integer64 | npc.integer32, Any, OutT], other: _spbase[np.float32], /
     ) -> OutT: ...
     @overload  # sparse ~c64, sparse f64 | i32 | i64
     def __matmul__[OutT](
-        self: _CanCSAsComplex128[np.complex64, Any, OutT], other: _spbase[np.float64 | npc.integer32 | npc.integer64], /
+        self: _CanCSAsComplex128[np.complex64, Any, OutT], other: _spbase[np.float64 | npc.integer64 | npc.integer32], /
     ) -> OutT: ...
     @overload  # sparse f64 | i32 | i64, sparse ~c64
     def __matmul__[OutT](
-        self: _CanCSAsComplex128[np.float64 | npc.integer32 | npc.integer64, Any, OutT], other: _spbase[np.complex64], /
+        self: _CanCSAsComplex128[np.float64 | npc.integer64 | npc.integer32, Any, OutT], other: _spbase[np.complex64], /
     ) -> OutT: ...
     @overload  # spmatrix bool, dense int
     def __matmul__(self: spmatrix[np.bool], other: _To2DLike[op.JustInt, npc.integer], /) -> onp.ArrayND[np.int_ | Any]: ...
@@ -1193,16 +1193,16 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     @overload  # sparse T@complex, sparse ~c64
     def dot[OutT](self: _CanCS[npc.complexfloating, Any, OutT], /, other: _spbase[np.complex64]) -> OutT: ...
     @overload  # sparse ~f32, sparse i32 | i64
-    def dot[OutT](self: _CanCSAsFloat64[np.float32, Any, OutT], /, other: _spbase[npc.integer32 | npc.integer64]) -> OutT: ...
+    def dot[OutT](self: _CanCSAsFloat64[np.float32, Any, OutT], /, other: _spbase[npc.integer64 | npc.integer32]) -> OutT: ...
     @overload  # sparse i32 | i64, sparse ~f32
-    def dot[OutT](self: _CanCSAsFloat64[npc.integer32 | npc.integer64, Any, OutT], /, other: _spbase[np.float32]) -> OutT: ...
+    def dot[OutT](self: _CanCSAsFloat64[npc.integer64 | npc.integer32, Any, OutT], /, other: _spbase[np.float32]) -> OutT: ...
     @overload  # sparse ~c64, sparse f64 | i32 | i64
     def dot[OutT](
-        self: _CanCSAsComplex128[np.complex64, Any, OutT], /, other: _spbase[np.float64 | npc.integer32 | npc.integer64]
+        self: _CanCSAsComplex128[np.complex64, Any, OutT], /, other: _spbase[np.float64 | npc.integer64 | npc.integer32]
     ) -> OutT: ...
     @overload  # sparse f64 | i32 | i64, sparse ~c64
     def dot[OutT](
-        self: _CanCSAsComplex128[np.float64 | npc.integer32 | npc.integer64, Any, OutT], /, other: _spbase[np.complex64]
+        self: _CanCSAsComplex128[np.float64 | npc.integer64 | npc.integer32, Any, OutT], /, other: _spbase[np.complex64]
     ) -> OutT: ...
     @overload  # spmatrix bool, dense int
     def dot(self: spmatrix[np.bool], /, other: _To2DLike[op.JustInt, npc.integer]) -> onp.ArrayND[np.int_ | Any]: ...
