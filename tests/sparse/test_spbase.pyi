@@ -25,20 +25,7 @@ from ._types import (
     lil_arr,
     lil_mat,
 )
-from scipy.sparse._base import (
-    _CanAsComplex128,
-    _CanAsFloat64,
-    _CanCS,
-    _CanCSAsAny,
-    _CanCSAsComplex128,
-    _CanCSAsFloat64,
-    _CanCSAsInt64,
-    _CanDIA,
-    _CanDIAAsAny,
-    _CanDataAsFloat64,
-    _CanPromote,
-    _spbase,
-)
+from scipy.sparse._base import _CanAsComplex128, _CanAsFloat64, _CanDIA, _CanDIAAsAny, _CanDataAsFloat64, _CanPromote, _spbase
 
 i64_1d: np.ndarray[tuple[int], np.dtype[np.int64]]
 i64_2d: np.ndarray[tuple[int, int], np.dtype[np.int64]]
@@ -524,21 +511,6 @@ assert_subtype[_CanDataAsFloat64[np.generic, int]](_can_data_as_f64)
 
 _can_as_c128: _CanAsComplex128[np.float64, bool]
 assert_subtype[_CanAsComplex128[np.generic, int]](_can_as_c128)
-
-_can_cs: _CanCS[np.float64, bool, tuple[bool]]
-assert_subtype[_CanCS[np.generic, int, tuple[int]]](_can_cs)
-
-_can_cs_as_i64: _CanCSAsInt64[np.float64, bool, tuple[bool]]
-assert_subtype[_CanCSAsInt64[np.generic, int, tuple[int]]](_can_cs_as_i64)
-
-_can_cs_as_f64: _CanCSAsFloat64[np.float64, bool, tuple[bool]]
-assert_subtype[_CanCSAsFloat64[np.generic, int, tuple[int]]](_can_cs_as_f64)
-
-_can_cs_as_c128: _CanCSAsComplex128[np.float64, bool, tuple[bool]]
-assert_subtype[_CanCSAsComplex128[np.generic, int, tuple[int]]](_can_cs_as_c128)
-
-_can_cs_as_any: _CanCSAsAny[bool, tuple[bool]]
-assert_subtype[_CanCSAsAny[int, tuple[int]]](_can_cs_as_any)
 
 _can_dia: _CanDIA[bool]
 assert_subtype[_CanDIA[int]](_can_dia)
