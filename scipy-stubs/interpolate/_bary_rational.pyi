@@ -125,6 +125,7 @@ class AAA(_BarycentricRational[_ScalarT_co, tuple[int]], Generic[_ScalarT_co]):
         max_terms: int = 100,
         clean_up: bool = True,
         clean_up_tol: float = 1e-13,
+        return_best: bool = False,
     ) -> None: ...
     @overload
     def __init__(
@@ -137,6 +138,7 @@ class AAA(_BarycentricRational[_ScalarT_co, tuple[int]], Generic[_ScalarT_co]):
         max_terms: int = 100,
         clean_up: bool = True,
         clean_up_tol: float = 1e-13,
+        return_best: bool = False,
     ) -> None: ...
     @overload
     def __init__(
@@ -149,6 +151,7 @@ class AAA(_BarycentricRational[_ScalarT_co, tuple[int]], Generic[_ScalarT_co]):
         max_terms: int = 100,
         clean_up: bool = True,
         clean_up_tol: float = 1e-13,
+        return_best: bool = False,
     ) -> None: ...
     @overload
     def __init__(
@@ -161,6 +164,7 @@ class AAA(_BarycentricRational[_ScalarT_co, tuple[int]], Generic[_ScalarT_co]):
         max_terms: int = 100,
         clean_up: bool = True,
         clean_up_tol: float = 1e-13,
+        return_best: bool = False,
     ) -> None: ...
     @overload
     def __init__(
@@ -173,6 +177,7 @@ class AAA(_BarycentricRational[_ScalarT_co, tuple[int]], Generic[_ScalarT_co]):
         max_terms: int = 100,
         clean_up: bool = True,
         clean_up_tol: float = 1e-13,
+        return_best: bool = False,
     ) -> None: ...
     @overload
     def __init__(
@@ -185,6 +190,7 @@ class AAA(_BarycentricRational[_ScalarT_co, tuple[int]], Generic[_ScalarT_co]):
         max_terms: int = 100,
         clean_up: bool = True,
         clean_up_tol: float = 1e-13,
+        return_best: bool = False,
     ) -> None: ...
 
     #
