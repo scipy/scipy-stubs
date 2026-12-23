@@ -129,8 +129,8 @@ assert_type(cosine(_f64_1d, _f64_1d), np.float64)
 assert_type(cosine(_f64_1d, _f64_1d, w=_f64_1d), np.float64)
 
 # hamming
-assert_type(hamming(_f64_nd, _f64_1d), Any)
-assert_type(hamming(_f64_1d, _f64_nd), Any)
+assert_type(hamming(_f64_nd, _f64_1d), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(hamming(_f64_1d, _f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(hamming(_f64_1d, _f64_1d), np.float64)
 assert_type(hamming(_f64_2d, _f64_1d), onp.ArrayND[np.float64] | Any)
 
@@ -138,14 +138,14 @@ assert_type(hamming(_f64_2d, _f64_1d), onp.ArrayND[np.float64] | Any)
 assert_type(jaccard(_f64_1d, _f64_1d), np.float64)
 
 # braycurtis
-assert_type(braycurtis(_f64_nd, _f64_1d), Any)
-assert_type(braycurtis(_f64_1d, _f64_nd), Any)
+assert_type(braycurtis(_f64_nd, _f64_1d), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(braycurtis(_f64_1d, _f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(braycurtis(_f64_1d, _f64_1d), np.float64)
 assert_type(braycurtis(_f64_2d, _f64_1d), onp.ArrayND[np.float64] | Any)
 
 # canberra
-assert_type(canberra(_f64_nd, _f64_1d), Any)
-assert_type(canberra(_f64_1d, _f64_nd), Any)
+assert_type(canberra(_f64_nd, _f64_1d), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(canberra(_f64_1d, _f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(canberra(_f64_1d, _f64_1d), np.float64)
 assert_type(canberra(_f64_2d, _f64_1d), onp.ArrayND[np.float64] | Any)
 
@@ -165,8 +165,8 @@ assert_type(rogerstanimoto(_f64_1d, _f64_1d), float)
 assert_type(russellrao(_f64_1d, _f64_1d), float)
 
 # seuclidean
-assert_type(seuclidean(_f64_nd, _f64_1d, V=_f64_1d), Any)
-assert_type(seuclidean(_f64_1d, _f64_nd, V=_f64_1d), Any)
+assert_type(seuclidean(_f64_nd, _f64_1d, V=_f64_1d), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(seuclidean(_f64_1d, _f64_nd, V=_f64_1d), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(seuclidean(_f64_1d, _f64_1d, V=_f64_1d), np.float64)
 assert_type(seuclidean(_f64_2d, _f64_1d, V=_f64_1d), onp.ArrayND[np.float64] | Any)
 
@@ -177,11 +177,11 @@ assert_type(yule(_f64_1d, _f64_1d), float)
 assert_type(directed_hausdorff(_f64_2d, _f64_2d), tuple[float, int, int])
 
 # mahalanobis
-assert_type(mahalanobis(_f64_nd, _f64_1d, VI=_f64_2d), Any)
-assert_type(mahalanobis(_f64_1d, _f64_nd, VI=_f64_2d), Any)
+assert_type(mahalanobis(_f64_nd, _f64_1d, VI=_f64_2d), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(mahalanobis(_f64_1d, _f64_nd, VI=_f64_2d), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(mahalanobis(_f32_1d, _f32_1d, VI=_f32_2d), np.float32)
 assert_type(mahalanobis(_f64_1d, _f64_1d, VI=_f64_2d), np.float64)
-assert_type(mahalanobis(_f64_2d, _f64_1d, VI=_f64_2d), Any)
+assert_type(mahalanobis(_f64_2d, _f64_1d, VI=_f64_2d), onp.ArrayND[np.float64] | Any)
 
 # sokalsneath
 assert_type(sokalsneath(_f64_1d, _f64_1d), np.float64)
