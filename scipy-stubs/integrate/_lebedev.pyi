@@ -1,6 +1,15 @@
+from _typeshed import Incomplete
+from types import ModuleType
+from typing import Literal, overload
+
 import numpy as np
 import optype.numpy as onp
 
 __all__ = ["lebedev_rule"]
 
-def lebedev_rule(n: int) -> tuple[onp.Array2D[np.float64], onp.Array1D[np.float64]]: ...
+@overload
+def lebedev_rule(
+    n: int, *, xp: None = None, device: Literal["cpu"] | None = None
+) -> tuple[onp.Array2D[np.float64], onp.Array1D[np.float64]]: ...
+@overload
+def lebedev_rule(n: int, *, xp: ModuleType, device: object | None = None) -> Incomplete: ...
