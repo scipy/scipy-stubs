@@ -259,6 +259,7 @@ assert_type(
 )
 
 assert_type(eig(_f16_nd), tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.complex64]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(eig(_f32_nd, _f16_nd), tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.complex64]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(eig(_f128_nd), tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(eig(_c256_nd), tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(eig(_f16_nd, right=False), onp.ArrayND[np.complex64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]

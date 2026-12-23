@@ -55,7 +55,6 @@ type _DriverAuto = Literal["auto"]
 # NOTE: mypy incorrectly sees disjoint dtypes like `npc.integer32` and `npc.integer8` as overlapping
 # mypy: disable-error-code=overload-overlap
 
-# NOTE: The eigenvectors of real `a` can be either real or complex, depending on its values.
 @overload  # +c128, +complex | None, right: False
 def eig(
     a: _ToC128ND,
@@ -80,24 +79,11 @@ def eig(
     check_finite: bool = True,
     homogeneous_eigvals: bool = False,
 ) -> onp.ArrayND[np.complex64]: ...
-@overload  # ~bool | ~f16, +c64 | None, right: False
-@deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
-def eig(
-    a: _ToBoolF16ND,
-    b: onp.ToComplex64_ND | None = None,
-    left: onp.ToFalse = False,
-    *,
-    right: onp.ToFalse,
-    overwrite_a: bool = False,
-    overwrite_b: bool = False,
-    check_finite: bool = True,
-    homogeneous_eigvals: bool = False,
-) -> onp.ArrayND[np.complex64]: ...
-@overload  # +c64, ~bool | ~f16, right: False
+@overload  # +c64 | ~bool | ~f16, +c64 | ~bool | ~f16 | None, right: False
 @deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
 def eig(
     a: onp.ToComplex64_ND,
-    b: _ToBoolF16ND,
+    b: onp.ToComplex64_ND | None = None,
     left: onp.ToFalse = False,
     *,
     right: onp.ToFalse,
@@ -178,23 +164,11 @@ def eig(
     check_finite: bool = True,
     homogeneous_eigvals: bool = False,
 ) -> tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.complex64]]: ...
-@overload  # ~bool | ~f16, +c64 | None
-@deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
-def eig(
-    a: _ToBoolF16ND,
-    b: onp.ToComplex64_ND | None = None,
-    left: onp.ToFalse = False,
-    right: onp.ToTrue = True,
-    overwrite_a: bool = False,
-    overwrite_b: bool = False,
-    check_finite: bool = True,
-    homogeneous_eigvals: bool = False,
-) -> tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.complex64]]: ...
-@overload  # +c64, ~bool | ~f16
+@overload  # +c64 | ~bool | ~f16, +c64 | ~bool | ~f16 | None
 @deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
 def eig(
     a: onp.ToComplex64_ND,
-    b: _ToBoolF16ND,
+    b: onp.ToComplex64_ND | None = None,
     left: onp.ToFalse = False,
     right: onp.ToTrue = True,
     overwrite_a: bool = False,
@@ -272,24 +246,11 @@ def eig(
     check_finite: bool = True,
     homogeneous_eigvals: bool = False,
 ) -> tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.complex64]]: ...
-@overload  # ~bool | ~f16, +c64 | None, left: True, right: False
-@deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
-def eig(
-    a: _ToBoolF16ND,
-    b: onp.ToComplex64_ND | None = None,
-    *,
-    left: onp.ToTrue,
-    right: onp.ToFalse,
-    overwrite_a: bool = False,
-    overwrite_b: bool = False,
-    check_finite: bool = True,
-    homogeneous_eigvals: bool = False,
-) -> tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.complex64]]: ...
-@overload  # +c64, ~bool | ~f16, left: True, right: False
+@overload  # +c64 | ~bool | ~f16, +c64 | ~bool | ~f16 | None, left: True, right: False
 @deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
 def eig(
     a: onp.ToComplex64_ND,
-    b: _ToBoolF16ND,
+    b: onp.ToComplex64_ND | None = None,
     *,
     left: onp.ToTrue,
     right: onp.ToFalse,
@@ -372,24 +333,11 @@ def eig(
     check_finite: bool = True,
     homogeneous_eigvals: bool = False,
 ) -> tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.complex64], onp.ArrayND[np.complex64]]: ...
-@overload  # ~bool | ~f16, +c64 | None, left: True
-@deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
-def eig(
-    a: _ToBoolF16ND,
-    b: onp.ToComplex64_ND | None = None,
-    *,
-    left: onp.ToTrue,
-    right: onp.ToTrue = True,
-    overwrite_a: bool = False,
-    overwrite_b: bool = False,
-    check_finite: bool = True,
-    homogeneous_eigvals: bool = False,
-) -> tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.complex64], onp.ArrayND[np.complex64]]: ...
-@overload  # +c64, ~bool | ~f16, left: True
+@overload  # +c64 | ~bool | ~f16, +c64 | ~bool | ~f16 | None, left: True
 @deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
 def eig(
     a: onp.ToComplex64_ND,
-    b: _ToBoolF16ND,
+    b: onp.ToComplex64_ND | None = None,
     *,
     left: onp.ToTrue,
     right: onp.ToTrue = True,
