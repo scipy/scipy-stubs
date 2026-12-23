@@ -53,7 +53,9 @@ class SobolResult(Generic[_ShapeT_co]):
     _AB: onp.Array3D[np.float64] | None = None
     _bootstrap_result: BootstrapResult | None = None
 
-    def bootstrap(self, /, confidence_level: onp.ToFloat = 0.95, n_resamples: onp.ToInt = 999) -> BootstrapSobolResult: ...
+    def bootstrap(
+        self, /, confidence_level: onp.ToFloat = 0.95, n_resamples: onp.ToInt = 999, *, rng: onp.random.ToRNG | None = None
+    ) -> BootstrapSobolResult: ...
 
 #
 def f_ishigami(x: onp.ToFloat2D) -> onp.Array1D[npc.floating]: ...  # undocumented
