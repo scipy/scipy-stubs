@@ -9,7 +9,7 @@ import optype.numpy.compat as npc
 
 from scipy.sparse import csr_array
 
-__all__ = ["NdBSpline"]
+__all__ = ["NdBSpline", "make_lsq_ndbspline"]
 
 ###
 
@@ -20,6 +20,9 @@ type _ToDegrees = SupportsIndex | tuple[SupportsIndex, ...]
 
 type _DesignMatrix = csr_array[np.float64, tuple[int, int]]
 type _SolverFunc[ScalarT: np.generic] = Callable[Concatenate[_DesignMatrix, onp.Array2D[np.float64], ...], onp.ArrayND[ScalarT]]
+type _LSQSolverFunc = Callable[
+    Concatenate[_DesignMatrix, onp.Array1D[Any], ...], tuple[onp.ArrayND[npc.number], onp.ToInt, *tuple[Any, ...]]
+]
 
 ###
 
@@ -65,6 +68,44 @@ class NdBSpline(Generic[_CT_co]):
 
     #
     def derivative(self, /, nu: onp.ToInt1D) -> Self: ...
+
+#
+@overload
+def make_lsq_ndbspline(
+    x: onp.ToFloat2D,
+    y: onp.ToFloatND,
+    t: _ToKnots,
+    k: SupportsIndex | onp.ToInt1D = 3,
+    *,
+    w: onp.ToFloatND | None = None,
+    grid: bool = False,
+    solver: _LSQSolverFunc | None = None,
+    **solver_args: object,
+) -> NdBSpline[np.float64]: ...
+@overload
+def make_lsq_ndbspline(
+    x: onp.ToFloat2D,
+    y: onp.ToJustComplexND,
+    t: _ToKnots,
+    k: SupportsIndex | onp.ToInt1D = 3,
+    *,
+    w: onp.ToFloatND | None = None,
+    grid: bool = False,
+    solver: _LSQSolverFunc | None = None,
+    **solver_args: object,
+) -> NdBSpline[np.complex128]: ...
+@overload
+def make_lsq_ndbspline(
+    x: onp.ToFloat2D,
+    y: onp.ToComplexND,
+    t: _ToKnots,
+    k: SupportsIndex | onp.ToInt1D = 3,
+    *,
+    w: onp.ToFloatND | None = None,
+    grid: bool = False,
+    solver: _LSQSolverFunc | None = None,
+    **solver_args: object,
+) -> NdBSpline[Any]: ...
 
 #
 @overload
