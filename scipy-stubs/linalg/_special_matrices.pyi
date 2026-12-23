@@ -316,13 +316,13 @@ def block_diag[ScalarT: np.generic](
 @overload
 def block_diag(*arrs: onp.ToComplex | onp.ToComplex1D | onp.ToComplex2D) -> onp.Array2D[np.float64 | Any]: ...
 
-# `n` should probably be an int, but floats are also accepted in practice
+#
 @overload
 def dft(
-    n: onp.ToFloat, scale: L["sqrtn", "n"] | None = None, *, xp: None = None, device: _DeviceNP | None = None
+    n: onp.ToInt, scale: L["sqrtn", "n"] | None = None, *, xp: None = None, device: _DeviceNP | None = None
 ) -> _Complex2D: ...
 @overload
-def dft(n: onp.ToFloat, scale: L["sqrtn", "n"] | None = None, *, xp: ModuleType, device: object | None = None) -> Incomplete: ...
+def dft(n: onp.ToInt, scale: L["sqrtn", "n"] | None = None, *, xp: ModuleType, device: object | None = None) -> Incomplete: ...
 
 #
 @overload

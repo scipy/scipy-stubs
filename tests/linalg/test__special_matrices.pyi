@@ -278,7 +278,6 @@ assert_type(block_diag(_py_i_1d, _py_f_1d), onp.Array2D[np.float64 | Any])
 # dft
 
 assert_type(dft(4), onp.Array2D[np.complex128])
-assert_type(dft(4.0), onp.Array2D[np.complex128])
 assert_type(dft(4, device="cpu"), onp.Array2D[np.complex128])
 assert_type(dft(4, xp=np), Any)
 
