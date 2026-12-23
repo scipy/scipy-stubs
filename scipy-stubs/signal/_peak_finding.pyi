@@ -1,5 +1,5 @@
 from collections.abc import Callable, Sequence
-from typing import Concatenate, Literal, TypedDict, overload, type_check_only
+from typing import Any, Concatenate, Literal, TypedDict, overload, type_check_only
 
 import numpy as np
 import optype.numpy as onp
@@ -19,11 +19,11 @@ type _FnWavelet = (
 
 ###
 
-def argrelmin(data: onp.Array, axis: int = 0, order: int = 1, mode: _Mode = "clip") -> tuple[onp.ArrayND[np.intp], ...]: ...
-def argrelmax(data: onp.Array, axis: int = 0, order: int = 1, mode: _Mode = "clip") -> tuple[onp.ArrayND[np.intp], ...]: ...
-def argrelextrema[ScalarT: np.generic](
-    data: onp.ArrayND[ScalarT],
-    comparator: Callable[[onp.ArrayND[ScalarT], onp.ArrayND[ScalarT]], onp.ToBoolND],
+def argrelmin(data: onp.ToComplexND, axis: int = 0, order: int = 1, mode: _Mode = "clip") -> tuple[onp.ArrayND[np.intp], ...]: ...
+def argrelmax(data: onp.ToComplexND, axis: int = 0, order: int = 1, mode: _Mode = "clip") -> tuple[onp.ArrayND[np.intp], ...]: ...
+def argrelextrema(
+    data: onp.ToComplexND,
+    comparator: Callable[[onp.ArrayND[Any], onp.ArrayND[Any]], onp.ToBoolND],
     axis: int = 0,
     order: int = 1,
     mode: _Mode = "clip",
