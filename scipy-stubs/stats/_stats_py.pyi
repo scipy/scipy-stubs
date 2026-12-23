@@ -3,7 +3,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from types import ModuleType
 from typing import Any, Generic, Literal as L, NamedTuple, Never, Protocol, Self, overload, type_check_only
-from typing_extensions import TypeVar
+from typing_extensions import TypeVar, deprecated
 
 import numpy as np
 import numpy_typing_compat as nptc
@@ -6814,6 +6814,7 @@ def kstest(
 ) -> KstestResult[np.float64 | Any, np.int8 | Any]: ...
 
 #
+@deprecated("This function is deprecated and will be removed in SciPy 2.2.0.")
 def tiecorrect(rankvals: onp.ToFloatND) -> float: ...
 
 #
