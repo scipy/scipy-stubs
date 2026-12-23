@@ -20,25 +20,25 @@ data2: np.ndarray[tuple[int, int], np.dtype[ScalarType]]
 # ruff: file-ignore[commented-out-code]
 
 # lil_matrix(D)
-assert_type(lil_matrix(data2), lil_matrix[ScalarType])
-assert_type(lil_matrix(data2, dtype=dtype), lil_matrix[ScalarType])
-assert_type(lil_matrix(data2, dtype=bool), lil_matrix[np.bool])
-assert_type(lil_matrix(data2, dtype=int), lil_matrix[np.int_])
-assert_type(lil_matrix(data2, dtype=float), lil_matrix[np.float64])
-assert_type(lil_matrix(data2, dtype=complex), lil_matrix[np.complex128])
-assert_type(lil_matrix(data2, shape=_shape_nd), lil_matrix[ScalarType])
+assert_type(lil_matrix(data2), lil_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(lil_matrix(data2, dtype=dtype), lil_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(lil_matrix(data2, dtype=bool), lil_matrix[np.bool])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(lil_matrix(data2, dtype=int), lil_matrix[np.int_])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(lil_matrix(data2, dtype=float), lil_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(lil_matrix(data2, dtype=complex), lil_matrix[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(lil_matrix(data2, shape=_shape_nd), lil_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 # lil_matrix(S)
-assert_type(lil_matrix(lil_arr), lil_matrix[ScalarType])
-assert_type(lil_matrix(lil_mat), lil_matrix[ScalarType])
+assert_type(lil_matrix(lil_arr), lil_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(lil_matrix(lil_mat), lil_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 # lil_matrix((M, N), [dtype])
-assert_type(lil_matrix(shape2), lil_matrix[np.float64])
-assert_type(lil_matrix(shape2, dtype=dtype), lil_matrix[ScalarType])
-assert_type(lil_matrix(shape2, dtype=bool), lil_matrix[np.bool])
-assert_type(lil_matrix(shape2, dtype=int), lil_matrix[np.int_])
-assert_type(lil_matrix(shape2, dtype=float), lil_matrix[np.float64])
-assert_type(lil_matrix(shape2, dtype=complex), lil_matrix[np.complex128])
+assert_type(lil_matrix(shape2), lil_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(lil_matrix(shape2, dtype=dtype), lil_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(lil_matrix(shape2, dtype=bool), lil_matrix[np.bool])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(lil_matrix(shape2, dtype=int), lil_matrix[np.int_])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(lil_matrix(shape2, dtype=float), lil_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(lil_matrix(shape2, dtype=complex), lil_matrix[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 ###
 # LIL array constructor

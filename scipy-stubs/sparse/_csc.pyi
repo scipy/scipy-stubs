@@ -320,6 +320,7 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
 
     # NOTE: keep in sync with `csc_array.__init__`
     @overload  # matrix-like (known dtype)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
     def __init__[IndexT: _ToIndices](
         self,
         /,
@@ -331,6 +332,7 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d array-like bool
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
     def __init__[IndexT: _ToIndices](
         self: csc_matrix[np.bool],
         /,
@@ -342,6 +344,7 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d array-like ~int
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
     def __init__[IndexT: _ToIndices](
         self: csc_matrix[np.int_],
         /,
@@ -353,6 +356,7 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d array-like ~float
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
     def __init__[IndexT: _ToIndices](
         self: csc_matrix[np.float64],
         /,
@@ -364,6 +368,7 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d array-like ~complex
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
     def __init__[IndexT: _ToIndices](
         self: csc_matrix[np.complex128],
         /,
@@ -375,6 +380,7 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # dtype: bool-like (positional)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
     def __init__[IndexT: _ToIndices](
         self: csc_matrix[np.bool],
         /,
@@ -386,6 +392,7 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # dtype: bool-like (keyword)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
     def __init__[IndexT: _ToIndices](
         self: csc_matrix[np.bool],
         /,
@@ -397,6 +404,7 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # dtype: int-like (positional)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
     def __init__[IndexT: _ToIndices](
         self: csc_matrix[np.int_],
         /,
@@ -408,6 +416,7 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # dtype: int-like (keyword)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
     def __init__[IndexT: _ToIndices](
         self: csc_matrix[np.int_],
         /,
@@ -419,6 +428,7 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # dtype: float-like (positional)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
     def __init__[IndexT: _ToIndices](
         self: csc_matrix[np.float64],
         /,
@@ -430,6 +440,7 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # dtype: float-like (keyword)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
     def __init__[IndexT: _ToIndices](
         self: csc_matrix[np.float64],
         /,
@@ -441,6 +452,7 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # dtype: complex128-like (positional)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
     def __init__[IndexT: _ToIndices](
         self: csc_matrix[np.complex128],
         /,
@@ -452,6 +464,7 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # dtype: complex128-like (keyword)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
     def __init__[IndexT: _ToIndices](
         self: csc_matrix[np.complex128],
         /,
@@ -463,6 +476,7 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-D, dtype: <known> (positional)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
     def __init__[IndexT: _ToIndices](
         self,
         /,
@@ -474,6 +488,7 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-D, dtype: <known> (keyword)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
     def __init__[IndexT: _ToIndices](
         self,
         /,
@@ -485,6 +500,7 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # dtype: <unknown>
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
     def __init__[IndexT: _ToIndices](
         self,
         /,

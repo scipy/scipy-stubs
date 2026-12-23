@@ -592,6 +592,7 @@ class coo_matrix(_coo_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
 
     # NOTE: keep in sync with `coo_array.__init__` (minus the 1d overloads)
     @overload  # matrix-like (known dtype), dtype: None
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `coo_array` instead.")
     def __init__(
         self: coo_matrix,
         /,
@@ -603,6 +604,7 @@ class coo_matrix(_coo_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # matrix-like (known dtype), dtype: None
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `coo_array` instead.")
     def __init__[IndexT: onp.ToJustInt1D](
         self,
         /,
@@ -614,6 +616,7 @@ class coo_matrix(_coo_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like, dtype: None
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `coo_array` instead.")
     def __init__[IndexT: onp.ToJustInt1D](
         self: coo_matrix[np.float64],
         /,
@@ -625,6 +628,7 @@ class coo_matrix(_coo_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like, dtype: bool-like
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `coo_array` instead.")
     def __init__[IndexT: onp.ToJustInt1D](
         self: coo_matrix[np.bool],
         /,
@@ -636,6 +640,7 @@ class coo_matrix(_coo_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like, dtype: <known>
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `coo_array` instead.")
     def __init__[IndexT: onp.ToJustInt1D](
         self,
         /,
@@ -647,6 +652,7 @@ class coo_matrix(_coo_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # matrix-like builtins.bool, dtype: bool-like | None
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `coo_array` instead.")
     def __init__(
         self: coo_matrix[np.bool],
         /,
@@ -658,6 +664,7 @@ class coo_matrix(_coo_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # matrix-like builtins.int, dtype: int-like | None
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `coo_array` instead.")
     def __init__(
         self: coo_matrix[np.int_],
         /,
@@ -669,6 +676,7 @@ class coo_matrix(_coo_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # matrix-like builtins.float, dtype: float64-like | None
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `coo_array` instead.")
     def __init__(
         self: coo_matrix[np.float64],
         /,
@@ -680,6 +688,7 @@ class coo_matrix(_coo_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # matrix-like builtins.complex, dtype: complex128-like | None
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `coo_array` instead.")
     def __init__(
         self: coo_matrix[np.complex128],
         /,
@@ -691,6 +700,7 @@ class coo_matrix(_coo_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-D, dtype: <known> (positional)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `coo_array` instead.")
     def __init__[ST: _Scalar, IndexT: onp.ToJustInt1D](
         self: coo_matrix[ST],
         /,
@@ -702,6 +712,7 @@ class coo_matrix(_coo_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-D, dtype: <known> (keyword)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `coo_array` instead.")
     def __init__[ST: _Scalar](
         self: coo_matrix[ST],
         /,
@@ -713,6 +724,7 @@ class coo_matrix(_coo_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
         maxprint: int | None = None,
     ) -> None: ...
     @overload
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `coo_array` instead.")
     def __init__[IndexT: onp.ToJustInt1D](
         self,
         /,

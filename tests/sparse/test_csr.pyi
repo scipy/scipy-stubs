@@ -67,16 +67,16 @@ assert_type(csr_array((2,), dtype=np.float32), csr_array[np.float32, tuple[int]]
 assert_type(csr_array((2, 3), dtype=np.float32), csr_array[np.float32, tuple[int, int]])
 assert_type(csr_array((2,), dtype=np.complex64), csr_array[np.complex64, tuple[int]])
 assert_type(csr_array((2, 3), dtype=np.complex64), csr_array[np.complex64, tuple[int, int]])
-assert_type(csr_matrix((2, 3)), csr_matrix[np.float64])
-assert_type(csr_matrix((2, 3), dtype=np.bool), csr_matrix[np.bool])
-assert_type(csr_matrix((2, 3), dtype=np.int64), csr_matrix[np.int64])
-assert_type(csr_matrix((2, 3), dtype=np.float64), csr_matrix[np.float64])
-assert_type(csr_matrix((2, 3), dtype=np.complex128), csr_matrix[np.complex128])
-assert_type(csr_matrix((2, 3), dtype=np.int8), csr_matrix[np.int8])
-assert_type(csr_matrix((2, 3), dtype=np.uint8), csr_matrix[np.uint8])
-assert_type(csr_matrix((2, 3), dtype=np.float32), csr_matrix[np.float32])
-assert_type(csr_matrix((2, 3), dtype=np.complex64), csr_matrix[np.complex64])
-assert_type(csr_matrix((2, 3), dtype=int), csr_matrix[Any])
+assert_type(csr_matrix((2, 3)), csr_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(csr_matrix((2, 3), dtype=np.bool), csr_matrix[np.bool])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(csr_matrix((2, 3), dtype=np.int64), csr_matrix[np.int64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(csr_matrix((2, 3), dtype=np.float64), csr_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(csr_matrix((2, 3), dtype=np.complex128), csr_matrix[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(csr_matrix((2, 3), dtype=np.int8), csr_matrix[np.int8])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(csr_matrix((2, 3), dtype=np.uint8), csr_matrix[np.uint8])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(csr_matrix((2, 3), dtype=np.float32), csr_matrix[np.float32])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(csr_matrix((2, 3), dtype=np.complex64), csr_matrix[np.complex64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(csr_matrix((2, 3), dtype=int), csr_matrix[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_type(csr_array(_py_b_1d), csr_array[np.bool, tuple[int]])
 assert_type(csr_array(_py_i_1d), csr_array[np.int64, tuple[int]])
@@ -88,14 +88,14 @@ assert_type(csr_array(_py_i_2d), csr_array[np.int64, tuple[int, int]])
 assert_type(csr_array(_py_f_2d), csr_array[np.float64, tuple[int, int]])
 assert_type(csr_array(_py_c_2d), csr_array[np.complex128, tuple[int, int]])
 
-assert_type(csr_matrix(_py_b_2d), csr_matrix[np.bool])
-assert_type(csr_matrix(_py_i_2d), csr_matrix[np.int64])
-assert_type(csr_matrix(_py_f_2d), csr_matrix[np.float64])
-assert_type(csr_matrix(_py_c_2d), csr_matrix[np.complex128])
-assert_type(csr_matrix(_py_i_1d), csr_matrix[np.int64])
+assert_type(csr_matrix(_py_b_2d), csr_matrix[np.bool])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(csr_matrix(_py_i_2d), csr_matrix[np.int64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(csr_matrix(_py_f_2d), csr_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(csr_matrix(_py_c_2d), csr_matrix[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(csr_matrix(_py_i_1d), csr_matrix[np.int64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_type(csr_array(_py_f_2d, shape=_py_i_1d), csr_array[np.float64, tuple[int, int]])
-assert_type(csr_matrix(_py_f_2d, shape=_shape_nd), csr_matrix[np.float64])
+assert_type(csr_matrix(_py_f_2d, shape=_shape_nd), csr_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 # https://github.com/scipy/scipy-stubs/issues/1060
 
@@ -121,13 +121,13 @@ assert_type(csr_array((_f32_1d, (_py_i_1d, _py_i_1d)), dtype=int), csr_array[np.
 assert_type(csr_array((_f32_1d, (_py_i_1d, _py_i_1d)), dtype=complex), csr_array[np.complex128, tuple[int, int]])
 assert_type(csr_array((_f32_1d, (_py_i_1d, _py_i_1d)), dtype=np.int8), csr_array[np.int8, tuple[int, int]])
 
-assert_type(csr_matrix((_f32_nd, (_py_i_1d, _py_i_1d))), csr_matrix[np.float32])
-assert_type(csr_matrix((_f32_1d, (_py_i_1d, _py_i_1d))), csr_matrix[np.float32])
-assert_type(csr_matrix((_py_b_1d, (_py_i_1d, _py_i_1d))), csr_matrix[np.bool])
-assert_type(csr_matrix((_py_i_1d, (_py_i_1d, _py_i_1d))), csr_matrix[np.int64])
-assert_type(csr_matrix((_py_f_1d, (_py_i_1d, _py_i_1d))), csr_matrix[np.float64])
-assert_type(csr_matrix((_py_c_1d, (_py_i_1d, _py_i_1d))), csr_matrix[np.complex128])
-assert_type(csr_matrix((_f32_1d, [_py_i_1d, _py_i_1d])), csr_matrix[np.float32])
+assert_type(csr_matrix((_f32_nd, (_py_i_1d, _py_i_1d))), csr_matrix[np.float32])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(csr_matrix((_f32_1d, (_py_i_1d, _py_i_1d))), csr_matrix[np.float32])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(csr_matrix((_py_b_1d, (_py_i_1d, _py_i_1d))), csr_matrix[np.bool])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(csr_matrix((_py_i_1d, (_py_i_1d, _py_i_1d))), csr_matrix[np.int64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(csr_matrix((_py_f_1d, (_py_i_1d, _py_i_1d))), csr_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(csr_matrix((_py_c_1d, (_py_i_1d, _py_i_1d))), csr_matrix[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(csr_matrix((_f32_1d, [_py_i_1d, _py_i_1d])), csr_matrix[np.float32])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 # pyrefly: ignore [no-matching-overload]
 csr_matrix((_py_b_2d, (_py_i_1d, _py_i_1d)))  # type: ignore[type-var] # pyright: ignore[reportArgumentType, reportCallIssue]
 # pyrefly: ignore [no-matching-overload]
@@ -137,10 +137,10 @@ csr_matrix((_py_f_2d, (_py_i_1d, _py_i_1d)))  # type: ignore[type-var] # pyright
 # pyrefly: ignore [no-matching-overload]
 csr_matrix((_py_c_2d, (_py_i_1d, _py_i_1d)))  # type: ignore[type-var] # pyright: ignore[reportArgumentType, reportCallIssue]
 
-assert_type(csr_matrix((_f32_1d, (_py_i_1d, _py_i_1d)), dtype=float), csr_matrix[np.float64])
-assert_type(csr_matrix((_f32_1d, (_py_i_1d, _py_i_1d)), dtype=bool), csr_matrix[np.bool])
-assert_type(csr_matrix((_f32_1d, (_py_i_1d, _py_i_1d)), dtype=np.int8), csr_matrix[np.int8])
-assert_type(csr_matrix((_f32_1d, (_py_i_1d, _py_i_1d)), None, np.int8), csr_matrix[np.int8])
+assert_type(csr_matrix((_f32_1d, (_py_i_1d, _py_i_1d)), dtype=float), csr_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(csr_matrix((_f32_1d, (_py_i_1d, _py_i_1d)), dtype=bool), csr_matrix[np.bool])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(csr_matrix((_f32_1d, (_py_i_1d, _py_i_1d)), dtype=np.int8), csr_matrix[np.int8])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(csr_matrix((_f32_1d, (_py_i_1d, _py_i_1d)), None, np.int8), csr_matrix[np.int8])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 ###
 # CSR-specific tests

@@ -613,6 +613,7 @@ class dok_matrix(_dok_base[_ScalarT_co, _2D], spmatrix[_ScalarT_co], Generic[_Sc
 
     # NOTE: keep the in sync with `dok_array.__init__`
     @overload  # matrix-like (known dtype), dtype: None
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `dok_array` instead.")
     def __init__[ST: _Scalar](
         self: dok_matrix[ST],  # this self annotation works around a mypy bug
         /,
@@ -624,6 +625,7 @@ class dok_matrix(_dok_base[_ScalarT_co, _2D], spmatrix[_ScalarT_co], Generic[_Sc
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like, dtype: None
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `dok_array` instead.")
     def __init__(
         self: dok_matrix[np.float64],
         /,
@@ -635,6 +637,7 @@ class dok_matrix(_dok_base[_ScalarT_co, _2D], spmatrix[_ScalarT_co], Generic[_Sc
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like, dtype: bool-like
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `dok_array` instead.")
     def __init__(
         self: dok_matrix[np.bool],
         /,
@@ -646,6 +649,7 @@ class dok_matrix(_dok_base[_ScalarT_co, _2D], spmatrix[_ScalarT_co], Generic[_Sc
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like, dtype: <known>
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `dok_array` instead.")
     def __init__[ST: _Scalar](
         self: dok_matrix[ST],
         /,
@@ -657,6 +661,7 @@ class dok_matrix(_dok_base[_ScalarT_co, _2D], spmatrix[_ScalarT_co], Generic[_Sc
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # matrix-like builtins.bool, dtype: bool-like | None
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `dok_array` instead.")
     def __init__(
         self: dok_matrix[np.bool],
         /,
@@ -668,6 +673,7 @@ class dok_matrix(_dok_base[_ScalarT_co, _2D], spmatrix[_ScalarT_co], Generic[_Sc
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # matrix-like builtins.int, dtype: int-like | None
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `dok_array` instead.")
     def __init__(
         self: dok_matrix[np.int64],
         /,
@@ -679,6 +685,7 @@ class dok_matrix(_dok_base[_ScalarT_co, _2D], spmatrix[_ScalarT_co], Generic[_Sc
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # matrix-like builtins.float, dtype: float64-like | None
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `dok_array` instead.")
     def __init__(
         self: dok_matrix[np.float64],
         /,
@@ -690,6 +697,7 @@ class dok_matrix(_dok_base[_ScalarT_co, _2D], spmatrix[_ScalarT_co], Generic[_Sc
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # matrix-like builtins.complex, dtype: complex128-like | None
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `dok_array` instead.")
     def __init__(
         self: dok_matrix[np.complex128],
         /,
@@ -701,6 +709,7 @@ class dok_matrix(_dok_base[_ScalarT_co, _2D], spmatrix[_ScalarT_co], Generic[_Sc
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # dtype: <known> (positional)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `dok_array` instead.")
     def __init__(
         self,
         /,
@@ -712,6 +721,7 @@ class dok_matrix(_dok_base[_ScalarT_co, _2D], spmatrix[_ScalarT_co], Generic[_Sc
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # dtype: <known> (keyword)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `dok_array` instead.")
     def __init__(
         self,
         /,
@@ -723,6 +733,7 @@ class dok_matrix(_dok_base[_ScalarT_co, _2D], spmatrix[_ScalarT_co], Generic[_Sc
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # dtype: <unknown>
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `dok_array` instead.")
     def __init__(
         self,
         /,
