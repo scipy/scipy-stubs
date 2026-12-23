@@ -1,4 +1,5 @@
 from ._basic import polygamma, sinc, zeta
+from ._mathieu import mathieu_ce, mathieu_se
 from ._spfun_stats import multigammaln, poisson_binom_cdf
 from ._ufuncs import (
     bdtr,
@@ -155,6 +156,8 @@ __all__ = [
     "loggamma",
     "logit",
     "lpmv",
+    "mathieu_ce",
+    "mathieu_se",
     "multigammaln",
     "nbdtr",
     "nbdtrc",
