@@ -31,8 +31,6 @@ _IGNORED_QUALNAMES: Final = {
     "scipy.stats.mstats.ttest_onesamp",
     # TODO: new in SciPy 2.0.0, not stubbed yet
     "scipy.special.digammainv",
-    "scipy.special.log_gammainc",
-    "scipy.special.log_gammaincc",
     "scipy.stats.VonMises",
     "scipy.stats.circmedian",
 }
