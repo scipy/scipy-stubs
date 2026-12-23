@@ -60,12 +60,12 @@ type _SpMatrix[ScalarT: npc.number | np.bool] = (
 
 ###
 # diags_array
-assert_type(sparse.diags_array([1, 2]), sparse.dia_array[np.float64] | sparse.dia_array[np.complex128])
-assert_type(sparse.diags_array([[1, 2], 2.0]), sparse.dia_array[np.float64] | sparse.dia_array[np.complex128])
-assert_type(sparse.diags_array([[1, 2.0], [2]]), sparse.dia_array[np.float64] | sparse.dia_array[np.complex128])
-assert_type(sparse.diags_array([3j, 5j]), sparse.dia_array[np.float64] | sparse.dia_array[np.complex128])
-assert_type(sparse.diags_array([[1, 2.0], [3j]]), sparse.dia_array[np.float64] | sparse.dia_array[np.complex128])
-assert_type(sparse.diags_array([[1, 2.0], 3j]), sparse.dia_array[np.float64] | sparse.dia_array[np.complex128])
+assert_type(sparse.diags_array([1, 2]), sparse.dia_array[np.float64 | Any])
+assert_type(sparse.diags_array([[1, 2], 2.0], offsets=[0, 1]), sparse.dia_array[np.float64 | Any])
+assert_type(sparse.diags_array([[1, 2.0], [2]], offsets=[0, 1]), sparse.dia_array[np.float64 | Any])
+assert_type(sparse.diags_array([3j, 5j]), sparse.dia_array[np.float64 | Any])
+assert_type(sparse.diags_array([[1, 2.0], [3j]], offsets=[0, 1]), sparse.dia_array[np.float64 | Any])
+assert_type(sparse.diags_array([[1, 2.0], 3j], offsets=[0, 1]), sparse.dia_array[np.float64 | Any])
 assert_type(sparse.diags_array(dense_1d), sparse.dia_array[ScalarType])
 assert_type(sparse.diags_array(dense_1d.astype(np.float128)), sparse.dia_array[np.float128])
 assert_type(sparse.diags_array(dense_1d.astype(np.complex128)), sparse.dia_array[np.complex128])

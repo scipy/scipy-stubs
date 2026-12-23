@@ -3,7 +3,6 @@ from collections.abc import Callable, Iterable, Sequence as Seq
 from typing import Any, Literal, Never, Protocol, overload, type_check_only
 
 import numpy as np
-import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -151,8 +150,8 @@ def diags_array(
     offsets: _Offsets = 0,
     shape: tuple[int, int] | None = None,
     format: _FmtDIA | None = None,
-    dtype: op.JustObject | None = ...,
-) -> dia_array[np.float64] | dia_array[np.complex128]: ...
+    dtype: None = None,
+) -> dia_array[np.float64 | Any]: ...
 @overload  # diagonals: <complex>, format: "bsr", dtype: None
 def diags_array(
     diagonals: _ComplexSeq1D2D,
@@ -161,8 +160,8 @@ def diags_array(
     offsets: _Offsets = 0,
     shape: tuple[int, int] | None = None,
     format: _FmtBSR,
-    dtype: op.JustObject | None = ...,
-) -> bsr_array[np.float64] | bsr_array[np.complex128]: ...
+    dtype: None = None,
+) -> bsr_array[np.float64 | Any]: ...
 @overload  # diagonals: <complex>, format: "coo", dtype: None
 def diags_array(
     diagonals: _ComplexSeq1D2D,
@@ -171,8 +170,8 @@ def diags_array(
     offsets: _Offsets = 0,
     shape: tuple[int, int] | None = None,
     format: _FmtCOO,
-    dtype: op.JustObject | None = ...,
-) -> _COOArray2D[np.float64] | _COOArray2D[np.complex128]: ...
+    dtype: None = None,
+) -> _COOArray2D[np.float64 | Any]: ...
 @overload  # diagonals: <complex>, format: "csc", dtype: None
 def diags_array(
     diagonals: _ComplexSeq1D2D,
@@ -181,8 +180,8 @@ def diags_array(
     offsets: _Offsets = 0,
     shape: tuple[int, int] | None = None,
     format: _FmtCSC,
-    dtype: op.JustObject | None = ...,
-) -> csc_array[np.float64] | csc_array[np.complex128]: ...
+    dtype: None = None,
+) -> csc_array[np.float64 | Any]: ...
 @overload  # diagonals: <complex>, format: "csr", dtype: None
 def diags_array(
     diagonals: _ComplexSeq1D2D,
@@ -191,8 +190,8 @@ def diags_array(
     offsets: _Offsets = 0,
     shape: tuple[int, int] | None = None,
     format: _FmtCSR,
-    dtype: op.JustObject | None = ...,
-) -> _CSRArray2D[np.float64] | _CSRArray2D[np.complex128]: ...
+    dtype: None = None,
+) -> _CSRArray2D[np.float64 | Any]: ...
 @overload  # diagonals: <complex>, format: "dok", dtype: None
 def diags_array(
     diagonals: _ComplexSeq1D2D,
@@ -201,8 +200,8 @@ def diags_array(
     offsets: _Offsets = 0,
     shape: tuple[int, int] | None = None,
     format: _FmtDOK,
-    dtype: op.JustObject | None = ...,
-) -> _DOKArray2D[np.float64] | _DOKArray2D[np.complex128]: ...
+    dtype: None = None,
+) -> _DOKArray2D[np.float64 | Any]: ...
 @overload  # diagonals: <complex>, format: "lil", dtype: None
 def diags_array(
     diagonals: _ComplexSeq1D2D,
@@ -211,8 +210,8 @@ def diags_array(
     offsets: _Offsets = 0,
     shape: tuple[int, int] | None = None,
     format: _FmtLIL,
-    dtype: op.JustObject | None = ...,
-) -> lil_array[np.float64] | lil_array[np.complex128]: ...
+    dtype: None = None,
+) -> lil_array[np.float64 | Any]: ...
 @overload  # diagonals: <known>, format: "dia" | None, dtype: None
 def diags_array[ScalarT: _Numeric](
     diagonals: _ToArray1D2D[ScalarT],
@@ -221,7 +220,7 @@ def diags_array[ScalarT: _Numeric](
     offsets: _Offsets = 0,
     shape: tuple[int, int] | None = None,
     format: _FmtDIA | None = None,
-    dtype: op.JustObject | None = ...,
+    dtype: None = None,
 ) -> dia_array[ScalarT]: ...
 @overload  # diagonals: <known>, format: "bsr", dtype: None
 def diags_array[ScalarT: _Numeric](
@@ -231,7 +230,7 @@ def diags_array[ScalarT: _Numeric](
     offsets: _Offsets = 0,
     shape: tuple[int, int] | None = None,
     format: _FmtBSR,
-    dtype: op.JustObject | None = ...,
+    dtype: None = None,
 ) -> bsr_array[ScalarT]: ...
 @overload  # diagonals: <known>, format: "coo", dtype: None
 def diags_array[ScalarT: _Numeric](
@@ -241,7 +240,7 @@ def diags_array[ScalarT: _Numeric](
     offsets: _Offsets = 0,
     shape: tuple[int, int] | None = None,
     format: _FmtCOO,
-    dtype: op.JustObject | None = ...,
+    dtype: None = None,
 ) -> _COOArray2D[ScalarT]: ...
 @overload  # diagonals: <known>, format: "csc", dtype: None
 def diags_array[ScalarT: _Numeric](
@@ -251,7 +250,7 @@ def diags_array[ScalarT: _Numeric](
     offsets: _Offsets = 0,
     shape: tuple[int, int] | None = None,
     format: _FmtCSC,
-    dtype: op.JustObject | None = ...,
+    dtype: None = None,
 ) -> csc_array[ScalarT]: ...
 @overload  # diagonals: <known>, format: "csr", dtype: None
 def diags_array[ScalarT: _Numeric](
@@ -261,7 +260,7 @@ def diags_array[ScalarT: _Numeric](
     offsets: _Offsets = 0,
     shape: tuple[int, int] | None = None,
     format: _FmtCSR,
-    dtype: op.JustObject | None = ...,
+    dtype: None = None,
 ) -> _CSRArray2D[ScalarT]: ...
 @overload  # diagonals: <known>, format: "dok", dtype: None
 def diags_array[ScalarT: _Numeric](
@@ -271,7 +270,7 @@ def diags_array[ScalarT: _Numeric](
     offsets: _Offsets = 0,
     shape: tuple[int, int] | None = None,
     format: _FmtDOK,
-    dtype: op.JustObject | None = ...,
+    dtype: None = None,
 ) -> _DOKArray2D[ScalarT]: ...
 @overload  # diagonals: <known>, format: "lil", dtype: None
 def diags_array[ScalarT: _Numeric](
@@ -281,7 +280,7 @@ def diags_array[ScalarT: _Numeric](
     offsets: _Offsets = 0,
     shape: tuple[int, int] | None = None,
     format: _FmtLIL,
-    dtype: op.JustObject | None = ...,
+    dtype: None = None,
 ) -> lil_array[ScalarT]: ...
 @overload  # diagonals: <unknown>, format: "dia" | None, dtype: bool-like
 def diags_array(
@@ -675,7 +674,7 @@ def diags[ScalarT: _Numeric](
     offsets: _Offsets = 0,
     shape: tuple[int, int] | None = None,
     format: _FmtDIA | None = None,
-    dtype: op.JustObject | None = ...,
+    dtype: None = None,
 ) -> dia_matrix[ScalarT]: ...
 @overload  # diagonals: <known>, format: "bsr", dtype: None
 def diags[ScalarT: _Numeric](
@@ -684,7 +683,7 @@ def diags[ScalarT: _Numeric](
     shape: tuple[int, int] | None = None,
     *,
     format: _FmtBSR,
-    dtype: op.JustObject | None = ...,
+    dtype: None = None,
 ) -> bsr_matrix[ScalarT]: ...
 @overload  # diagonals: <known>, format: "coo", dtype: None
 def diags[ScalarT: _Numeric](
@@ -693,7 +692,7 @@ def diags[ScalarT: _Numeric](
     shape: tuple[int, int] | None = None,
     *,
     format: _FmtCOO,
-    dtype: op.JustObject | None = ...,
+    dtype: None = None,
 ) -> coo_matrix[ScalarT]: ...
 @overload  # diagonals: <known>, format: "csc", dtype: None
 def diags[ScalarT: _Numeric](
@@ -702,7 +701,7 @@ def diags[ScalarT: _Numeric](
     shape: tuple[int, int] | None = None,
     *,
     format: _FmtCSC,
-    dtype: op.JustObject | None = ...,
+    dtype: None = None,
 ) -> csc_matrix[ScalarT]: ...
 @overload  # diagonals: <known>, format: "csr", dtype: None
 def diags[ScalarT: _Numeric](
@@ -711,7 +710,7 @@ def diags[ScalarT: _Numeric](
     shape: tuple[int, int] | None = None,
     *,
     format: _FmtCSR,
-    dtype: op.JustObject | None = ...,
+    dtype: None = None,
 ) -> csr_matrix[ScalarT]: ...
 @overload  # diagonals: <known>, format: "dok", dtype: None
 def diags[ScalarT: _Numeric](
@@ -720,7 +719,7 @@ def diags[ScalarT: _Numeric](
     shape: tuple[int, int] | None = None,
     *,
     format: _FmtDOK,
-    dtype: op.JustObject | None = ...,
+    dtype: None = None,
 ) -> dok_matrix[ScalarT]: ...
 @overload  # diagonals: <known>, format: "lil", dtype: None
 def diags[ScalarT: _Numeric](
@@ -729,7 +728,7 @@ def diags[ScalarT: _Numeric](
     shape: tuple[int, int] | None = None,
     *,
     format: _FmtLIL,
-    dtype: op.JustObject | None = ...,
+    dtype: None = None,
 ) -> lil_matrix[ScalarT]: ...
 @overload  # diagonals: <known>, format: "dia" | None, dtype: <known>
 def diags[ScalarT: _Numeric](
@@ -800,7 +799,7 @@ def diags(
     offsets: _Offsets = 0,
     shape: tuple[int, int] | None = None,
     format: _FmtDIA | None = None,
-    dtype: _ToDType | op.JustObject | None = ...,
+    dtype: _ToDType | None = None,
 ) -> dia_matrix: ...
 @overload  # diagonals: <unknown>, format: "bsr", dtype: <unknown>
 def diags(
@@ -809,7 +808,7 @@ def diags(
     shape: tuple[int, int] | None = None,
     *,
     format: _FmtBSR,
-    dtype: _ToDType | op.JustObject | None = ...,
+    dtype: _ToDType | None = None,
 ) -> bsr_matrix: ...
 @overload  # diagonals: <unknown>, format: "coo", dtype: <unknown>
 def diags(
@@ -818,7 +817,7 @@ def diags(
     shape: tuple[int, int] | None = None,
     *,
     format: _FmtCOO,
-    dtype: _ToDType | op.JustObject | None = ...,
+    dtype: _ToDType | None = None,
 ) -> coo_matrix: ...
 @overload  # diagonals: <unknown>, format: "csr", dtype: <unknown>
 def diags(
@@ -827,7 +826,7 @@ def diags(
     shape: tuple[int, int] | None = None,
     *,
     format: _FmtCSR,
-    dtype: _ToDType | op.JustObject | None = ...,
+    dtype: _ToDType | None = None,
 ) -> csr_matrix: ...
 @overload  # diagonals: <unknown>, format: "csc", dtype: <unknown>
 def diags(
@@ -836,7 +835,7 @@ def diags(
     shape: tuple[int, int] | None = None,
     *,
     format: _FmtCSC,
-    dtype: _ToDType | op.JustObject | None = ...,
+    dtype: _ToDType | None = None,
 ) -> csc_matrix: ...
 @overload  # diagonals: <unknown>, format: "dok", dtype: <unknown>
 def diags(
@@ -845,7 +844,7 @@ def diags(
     shape: tuple[int, int] | None = None,
     *,
     format: _FmtDOK,
-    dtype: _ToDType | op.JustObject | None = ...,
+    dtype: _ToDType | None = None,
 ) -> dok_matrix: ...
 @overload  # diagonals: <unknown>, format: "lil", dtype: <unknown>
 def diags(
@@ -854,7 +853,7 @@ def diags(
     shape: tuple[int, int] | None = None,
     *,
     format: _FmtLIL,
-    dtype: _ToDType | op.JustObject | None = ...,
+    dtype: _ToDType | None = None,
 ) -> lil_matrix: ...
 
 # NOTE: `diags_array` should be prefered over `spdiags`
