@@ -7,7 +7,7 @@ import optype.numpy.compat as npc
 
 from ._typing import NanPolicy
 
-__all__ = ["circmean", "circstd", "circvar", "directional_stats"]
+__all__ = ["circmean", "circmedian", "circstd", "circvar", "directional_stats"]
 
 ###
 
@@ -17,6 +17,7 @@ _LengthT_co = TypeVar(
 )
 
 type _AsF64_ND = onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool]
+type _CircularConvention = Literal["arc-distance", "bisecting", "geometric"]
 type _JustAnyShape = tuple[Never, Never, Never, Never]  # workaround for https://github.com/microsoft/pyright/issues/10232
 
 ###
@@ -27,6 +28,74 @@ class DirectionalStats(Generic[_DirectionT_co, _LengthT_co]):
     mean_resultant_length: _LengthT_co
 
     def __init__(self, /, mean_direction: _DirectionT_co, mean_resultant_length: _LengthT_co) -> None: ...
+
+#
+@overload  # ?d  (workaround)
+def circmedian(
+    sample: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+    *,
+    convention: _CircularConvention = "arc-distance",
+    high: onp.ToFloat = 6.283_185_307_179_586,  # 2 * pi
+    low: onp.ToFloat = 0,
+    axis: SupportsIndex = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: Literal[False] = False,
+) -> np.float64 | Any: ...
+@overload  # 1d ~f64
+def circmedian(
+    sample: onp.ToArrayStrict1D[float, npc.floating64 | npc.integer | np.bool],
+    *,
+    convention: _CircularConvention = "arc-distance",
+    high: onp.ToFloat = 6.283_185_307_179_586,  # 2 * pi
+    low: onp.ToFloat = 0,
+    axis: SupportsIndex | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: Literal[False] = False,
+) -> np.float64: ...
+@overload  # 1d ~f32
+def circmedian(
+    sample: onp.ToJustFloat32Strict1D,
+    *,
+    convention: _CircularConvention = "arc-distance",
+    high: onp.ToFloat = 6.283_185_307_179_586,  # 2 * pi
+    low: onp.ToFloat = 0,
+    axis: SupportsIndex | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: Literal[False] = False,
+) -> np.float32: ...
+@overload  # ~f64, axis=None
+def circmedian(
+    sample: _AsF64_ND,
+    *,
+    convention: _CircularConvention = "arc-distance",
+    high: onp.ToFloat = 6.283_185_307_179_586,  # 2 * pi
+    low: onp.ToFloat = 0,
+    axis: None,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: Literal[False] = False,
+) -> np.float64: ...
+@overload  # ~f32, axis=None
+def circmedian(
+    sample: onp.ToJustFloat32_ND,
+    *,
+    convention: _CircularConvention = "arc-distance",
+    high: onp.ToFloat = 6.283_185_307_179_586,  # 2 * pi
+    low: onp.ToFloat = 0,
+    axis: None,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: Literal[False] = False,
+) -> np.float32: ...
+@overload  # fallback
+def circmedian(
+    sample: onp.ToFloatND,
+    *,
+    convention: _CircularConvention = "arc-distance",
+    high: onp.ToFloat = 6.283_185_307_179_586,  # 2 * pi
+    low: onp.ToFloat = 0,
+    axis: SupportsIndex | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> Any: ...
 
 #
 @overload  # T:f32|f64, axis=None (default)

@@ -31,7 +31,6 @@ _IGNORED_QUALNAMES: Final = {
     "scipy.stats.mstats.ttest_onesamp",
     # TODO: new in SciPy 2.0.0, not stubbed yet
     "scipy.stats.VonMises",
-    "scipy.stats.circmedian",
 }
 
 _PACKAGES_PUBLIC: Final = (

@@ -366,8 +366,6 @@ scipy.special._support_alternative_backends.yve
 scipy.special._ufunc_tools._with_cache_optimization
 
 scipy.stats.__all__
-scipy.stats._circstats.__all__
-scipy.stats._circstats.circmedian
 scipy.stats._qmc._validate_bounds
 scipy.stats._stats.von_mises_cdf
 scipy.stats._univariate_distribution._core.CircularDistribution
@@ -394,5 +392,4 @@ scipy.stats._univariate_distribution._util._Parameterization.get_param_doc
 scipy.stats._univariate_distribution._util._Parameterization.validation
 scipy.stats._univariate_distribution._util._RealParameter.validate
 scipy.stats._univariate_distribution._util.rv_capabilities
-scipy.stats.circmedian
 scipy.stats.VonMises

@@ -3,7 +3,7 @@ from ._binned_statistic import binned_statistic, binned_statistic_2d, binned_sta
 from ._binomtest import binomtest
 from ._bws_test import bws_test
 from ._censored_data import CensoredData
-from ._circstats import circmean, circstd, circvar, directional_stats
+from ._circstats import circmean, circmedian, circstd, circvar, directional_stats
 from ._correlation import chatterjeexi, siegelslopes, spearmanrho, theilslopes
 from ._covariance import Covariance
 from ._entropy import differential_entropy, entropy
@@ -348,6 +348,7 @@ __all__ = [
     "chi2_contingency",
     "chisquare",
     "circmean",
+    "circmedian",
     "circstd",
     "circvar",
     "combine_pvalues",

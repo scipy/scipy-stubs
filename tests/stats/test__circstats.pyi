@@ -6,7 +6,7 @@ import numpy as np
 import optype.numpy as onp
 from optype.test import assert_subtype
 
-from scipy.stats import circmean, circstd, circvar, directional_stats
+from scipy.stats import circmean, circmedian, circstd, circvar, directional_stats
 from scipy.stats._circstats import DirectionalStats
 
 ###
@@ -20,6 +20,7 @@ _f32_2d: onp.Array2D[np.float32]
 _f32_3d: onp.Array3D[np.float32]
 _f32_nd: onp.ArrayND[np.float32]
 
+_f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 _f64_3d: onp.Array3D[np.float64]
 _f64_nd: onp.ArrayND[np.float64]
@@ -35,6 +36,16 @@ _c128_nd: onp.ArrayND[np.complex128]
 _c160_2d: onp.Array2D[np.complex256]
 _c160_3d: onp.Array3D[np.complex256]
 _c160_nd: onp.ArrayND[np.complex256]
+
+###
+# circmedian
+
+assert_type(circmedian(_f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(circmedian(_f64_1d), np.float64)
+assert_type(circmedian(_f32_1d), np.float32)
+assert_type(circmedian(_f64_2d, axis=None), np.float64)
+assert_type(circmedian(_f32_2d, axis=None), np.float32)
+assert_type(circmedian(_f64_2d), Any)
 
 ###
 # circmean
