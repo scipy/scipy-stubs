@@ -7,7 +7,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._qmc import QMCEngine
+from scipy.stats._qmc import QMCEngine
 
 _XT_co = TypeVar("_XT_co", bound=npc.number, default=np.float64, covariant=True)
 

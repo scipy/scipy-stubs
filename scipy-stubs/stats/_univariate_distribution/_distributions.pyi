@@ -5,14 +5,8 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._distribution_infrastructure import (
-    ContinuousDistribution,
-    DiscreteDistribution,
-    _DistOpts,
-    _IntegerInterval,
-    _RealInterval,
-    _RealParameter,
-)
+from ._core import ContinuousDistribution, DiscreteDistribution, _DistOpts
+from ._util import _IntegerInterval, _RealInterval, _RealParameter
 
 __all__ = ["Binomial", "Logistic", "Normal", "Uniform"]
 

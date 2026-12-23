@@ -1,9 +1,7 @@
 # TODO(@jorenham): remove `overload-overlap` after dropping support for numpy 2.0
 # mypy: disable-error-code="override, explicit-override, overload-overlap"
 
-import abc
-import types
-from collections.abc import Callable, Iterable, Mapping, Sequence, Set as AbstractSet
+from collections.abc import Callable, Iterable, Sequence
 from typing import (
     Any,
     ClassVar,
@@ -16,32 +14,25 @@ from typing import (
     SupportsIndex,
     TypedDict,
     Unpack,
-    final,
     overload,
     override,
     type_check_only,
 )
-from typing_extensions import ParamSpec, TypeIs, TypeVar
+from typing_extensions import TypeIs, TypeVar
 
 import numpy as np
 import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._distn_infrastructure import rv_continuous, rv_discrete
-from ._probability_distribution import _LMomentMethod, _ProbabilityDistribution
-from ._qmc import QMCEngine
-from scipy._typing import ShapeND
-
-__all__ = ["Mixture", "abs", "exp", "log", "make_distribution", "order_statistic", "truncate"]
+from ._docs import _LMomentMethod, _ProbabilityDistribution
+from ._util import _IntegerInterval, _Parameter, _Parameterization, _RealInterval, _RealParameter
+from scipy.stats._qmc import QMCEngine
 
 ###
 
-_Tss = ParamSpec("_Tss", default=...)
-
 _FloatT = TypeVar("_FloatT", bound=npc.floating, default=np.float64)
 _FloatT_co = TypeVar("_FloatT_co", bound=npc.floating, default=np.float64, covariant=True)
-_IntT_co = TypeVar("_IntT_co", bound=npc.integer, default=npc.integer, covariant=True)
 _RealT_co = TypeVar("_RealT_co", bound=_Real, default=np.float64 | npc.integer, covariant=True)
 
 _ShapeT = TypeVar("_ShapeT", bound=tuple[int, ...], default=tuple[Any, ...])
@@ -51,38 +42,6 @@ _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, ...], default=tuple[Any, ...
 _DistT_co = TypeVar("_DistT_co", bound=_Dist[tuple[int, ...]], default=UnivariateDistribution, covariant=True)
 
 _AxesT = TypeVar("_AxesT", bound=_Axes, default=Any)
-
-type _ParameterEndpoint = onp.ToFloat | Callable[..., onp.ToFloat] | str
-type _ParameterTuple = tuple[_ParameterEndpoint, _ParameterEndpoint]
-
-# NOTE: `TypedDict` with `NotRequired` cannot be used, because `NotRequired` does not
-# mean "not required": Other `TypedDict` MUST also include them to be assignable,
-# so a `NotRequired` value is REQUIRED. Absolutely ridiculous...
-# https://typing.python.org/en/latest/spec/typeddict.html#id4
-type _ParameterDict = Mapping[str, tuple[Any, ...]]
-type _ParameterSpec = _ParameterDict | _ParameterTuple
-
-@type_check_only
-class _DuckDistributionBase(Protocol[_Tss]):
-    # NOTE: The dummy `ParamSpec` ensures that `pdf` implementations with required parameter kwargs are assignable.
-    @property
-    def __make_distribution_version__(self, /) -> str: ...
-    @property
-    def support(self, /) -> _ParameterSpec: ...
-    def pdf(self, x: float, /, *do_not_use_these: _Tss.args, **parameters: _Tss.kwargs) -> float | np.float64: ...
-
-@final
-@type_check_only
-class _DuckDistributionSingle(_DuckDistributionBase, Protocol):
-    @property
-    def parameters(self, /) -> Mapping[str, _ParameterSpec]: ...
-
-@final
-@type_check_only
-class _DuckDistributionMulti(_DuckDistributionBase, Protocol):
-    @property
-    def parameters(self, /) -> tuple[Mapping[str, _ParameterSpec], ...]: ...
-    def process_parameters(self, /) -> Mapping[str, onp.ToFloat]: ...
 
 ###
 
@@ -106,8 +65,6 @@ type _ToJustIntMaxND = onp.ToJustIntND | onp.ToJustInt
 type _Null = op.JustObject  # type of `_null`
 type _Axes = object  # placeholder for `matplotlib.axes.Axes`
 
-type _DomainRegion = L["domain", "typical"]
-type _DomainDrawType = L["in", "out", "on", "nan"]
 type _ValidationPolicy = L["skip_all"] | None
 type _CachePolicy = L["no_cache"] | None
 type _PlotQuantity = L["x", "pdf", "cdf", "ccdf", "icdf", "iccdf", "logpdf", "logcdf", "logccdf", "ilogcdf", "ilogccdf"]
@@ -115,15 +72,10 @@ type _SMomentMethod = L["formula", "general", "transform", "normalize", "cache"]
 type _CMomentMethod = L["formula", "transform", "quadrature", "cache", "normalize"]
 type _RMomentMethod = L["formula", "transform", "quadrature", "cache"]
 
-type _ParamValues = Mapping[str, _ToFloat0ND]
-type _ToDomain = tuple[onp.ToFloat | str, onp.ToFloat | str]
-type _ToTol = op.JustFloat | _Null
-type _DrawProportions = tuple[onp.ToFloat, onp.ToFloat, onp.ToFloat, onp.ToFloat]
 type _Elementwise[FloatT: npc.floating] = Callable[[onp.ArrayND[np.float64]], onp.ArrayND[FloatT]]
 
 type _Dist[ShapeT: tuple[int, ...]] = UnivariateDistribution[Any, ShapeT]
 type _CDist[ShapeT: tuple[int, ...]] = ContinuousDistribution[np.float64, ShapeT]
-type _CDist0[FloatT: npc.floating] = ContinuousDistribution[FloatT, _0D]
 type _TransDist[DistT: _Dist[tuple[int, ...]], FloatT: npc.floating, ShapeT: tuple[int, ...]] = TransformedDistribution[
     DistT, FloatT, ShapeT
 ]
@@ -145,7 +97,7 @@ class _ParamField(Protocol[_FloatT_co, _ShapeT_co]):
 
 @type_check_only
 class _DistOpts(TypedDict, total=False):
-    tol: _ToTol
+    tol: float | _Null
     validation_policy: _ValidationPolicy
     cache_policy: _CachePolicy
 
@@ -154,119 +106,6 @@ class _DistOpts(TypedDict, total=False):
 _null: Final[_Null] = ...
 
 def _isnull(x: object) -> TypeIs[_Null | None]: ...
-
-class _Domain(abc.ABC, Generic[_XT_co]):  # ruff: ignore[non-pep695-generic-class]
-    @classmethod
-    def __class_getitem__(cls, arg: object, /) -> types.GenericAlias: ...
-
-    # NOTE: This is a `ClassVar[dict[str, float]]` that's overridden as instance attribute in `_SimpleDomain`.
-    # https://github.com/scipy/scipy/pull/22139
-    symbols: Mapping[str, str] = ...
-
-    @override
-    @abc.abstractmethod
-    def __str__(self, /) -> str: ...
-    @abc.abstractmethod
-    def contains(self, /, x: onp.ArrayND[Any]) -> onp.ArrayND[np.bool]: ...
-    @abc.abstractmethod
-    def draw(self, /, n: int) -> onp.ArrayND[_XT_co]: ...
-    @abc.abstractmethod
-    def get_numerical_endpoints(self, /, x: _ParamValues) -> tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]: ...
-
-class _Interval(_Domain[_XT_co], Generic[_XT_co]):  # pyrefly: ignore[implicit-abstract-class]  # ruff: ignore[non-pep695-generic-class]
-    @override
-    @abc.abstractmethod
-    def __str__(self, /) -> str: ...
-
-    #
-    def __init__(self, /, endpoints: _ToDomain = ..., inclusive: tuple[bool, bool] = (False, False)) -> None: ...
-    @override
-    def get_numerical_endpoints(  # pyright: ignore[reportIncompatibleMethodOverride] # pyrefly: ignore[bad-param-name-override] # ty: ignore[lost-keyword-for-regular-parameter]
-        self, /, parameter_values: _ParamValues
-    ) -> tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]: ...
-    @override
-    def contains(  # pyright: ignore[reportIncompatibleMethodOverride] # pyrefly: ignore[bad-override] # ty: ignore[lost-keyword-for-regular-parameter]
-        self, /, item: onp.ArrayND[_Real], parameter_values: _ParamValues | None = None
-    ) -> onp.ArrayND[np.bool]: ...
-    @override
-    def draw(  # pyright: ignore[reportIncompatibleMethodOverride] # pyrefly: ignore[bad-override] # ty: ignore[incompatible-method-override]
-        self,
-        /,
-        n: int,
-        type_: _DomainDrawType,
-        min: onp.ArrayND[_Real],
-        max: onp.ArrayND[_Real],
-        squeezed_base_shape: _ND,
-        rng: onp.random.ToRNG | None = None,
-    ) -> onp.ArrayND[_XT_co]: ...
-    def define_parameters(self, /, *parameters: _Parameter) -> None: ...
-
-class _RealInterval(_Interval[_FloatT_co], Generic[_FloatT_co]):
-    @override  # https://github.com/astral-sh/ruff/issues/18372
-    def __str__(self, /) -> str: ...  # ruff: ignore[str-or-repr-defined-in-stub]
-
-class _IntegerInterval(_Interval[_IntT_co], Generic[_IntT_co]):
-    @override  # https://github.com/astral-sh/ruff/issues/18372
-    def __str__(self, /) -> str: ...  # ruff: ignore[str-or-repr-defined-in-stub]
-
-type _ValidateOut0D[RealT: _Real] = tuple[RealT, np.dtype[RealT], onp.Array0D[np.bool]]
-type _ValidateOutND[RealT: _Real, ShapeT: onp.AtLeast1D] = tuple[
-    onp.ArrayND[RealT, ShapeT],
-    np.dtype[RealT],
-    onp.ArrayND[np.bool, ShapeT],
-]  # fmt: skip
-
-#
-class _Parameter(abc.ABC, Generic[_RealT_co]):
-    @classmethod
-    def __class_getitem__(cls, arg: object, /) -> types.GenericAlias: ...
-    #
-    def __init__(
-        self, /, name: str, *, domain: _Domain, symbol: str | None = None, typical: _Domain | _ToDomain | None = None
-    ) -> None: ...
-    #
-    @overload
-    @abc.abstractmethod
-    def validate(self, /, arr: onp.ToFloat) -> _ValidateOut0D[_RealT_co]: ...
-    @overload
-    @abc.abstractmethod
-    def validate(self, /, arr: onp.ToFloatND) -> _ValidateOutND[_RealT_co, tuple[Any, ...]]: ...
-    #
-    def draw(
-        self,
-        /,
-        size: _ND | None = None,
-        *,
-        rng: onp.random.ToRNG | None = None,
-        region: _DomainRegion = "domain",
-        proportions: _DrawProportions | None = None,
-        parameter_values: _ParamValues | None = None,
-    ) -> onp.ArrayND[_RealT_co]: ...
-
-class _RealParameter(_Parameter[_FloatT_co], Generic[_FloatT_co]):
-    @override
-    @overload
-    # pyrefly: ignore[bad-override]
-    def validate(self, /, arr: onp.ToFloat, parameter_values: _ParamValues) -> _ValidateOut0D[_FloatT_co]: ...
-    @overload
-    def validate(self, /, arr: onp.ToFloatND, parameter_values: _ParamValues) -> _ValidateOutND[_FloatT_co, tuple[Any, ...]]: ...  # pyright: ignore[reportIncompatibleMethodOverride] # ty: ignore[incompatible-method-override]
-
-class _Parameterization:
-    parameters: Final[Mapping[str, _Parameter]]
-
-    def __init__(self, /, *parameters: _Parameter) -> None: ...
-    def __len__(self, /) -> int: ...
-    def copy(self, /) -> Self: ...
-    def matches(self, /, parameters: AbstractSet[str]) -> bool: ...
-    def validation(self, /, parameter_values: Mapping[str, _Parameter]) -> tuple[onp.ArrayND[np.bool], np.dtype[np.float64]]: ...
-    def draw(
-        self,
-        /,
-        sizes: _ND | Sequence[_ND] | None = None,
-        rng: onp.random.ToRNG | None = None,
-        proportions: _DrawProportions | None = None,
-        region: _DomainRegion = "domain",
-    ) -> dict[str, onp.ArrayND[np.float64]]: ...
 
 ###
 
@@ -1782,261 +1621,3 @@ class MonotonicTransformedDistribution(
         str_pattern: str | None = None,
         **kwargs: Unpack[_DistOpts],
     ) -> None: ...
-
-class Mixture(_BaseDistribution[_FloatT_co, _0D], Generic[_FloatT_co]):
-    _shape: _0D
-    _dtype: np.dtype[_FloatT_co]
-    _components: Sequence[_CDist0[_FloatT_co]]
-    _weights: onp.Array1D[_FloatT_co]
-    validation_policy: None
-
-    @property
-    def components[FloatT: npc.floating](self: Mixture[FloatT], /) -> list[_CDist0[FloatT]]: ...
-    @property
-    def weights(self, /) -> onp.Array1D[_FloatT_co]: ...
-    #
-    def __init__(self, /, components: Sequence[_CDist0[_FloatT_co]], *, weights: onp.ToFloat1D | None = None) -> None: ...
-    #
-    @override
-    def kurtosis(self, /, *, method: _SMomentMethod | None = None) -> np.float64: ...  # pyright: ignore[reportIncompatibleMethodOverride] # ty: ignore[incompatible-method-override]
-
-    # always raises NotImplementedError`
-    @override
-    def lmoment(self, order: int = 1, *, standardize: bool = True, method: _LMomentMethod | None = None) -> Never: ...
-
-###
-
-# still waiting on the intersection type PEP...
-
-@overload
-def truncate[DistT0: _Dist[_0D]](X: DistT0, lb: onp.ToFloat = ..., ub: onp.ToFloat = ...) -> _TruncDist[DistT0, _0D]: ...
-@overload
-def truncate[DistT1: _Dist[_1D]](X: DistT1, lb: _ToFloatMax1D = ..., ub: _ToFloatMax1D = ...) -> _TruncDist[DistT1, _1D]: ...
-@overload
-def truncate[DistT2: _Dist[_2D]](X: DistT2, lb: _ToFloatMax2D = ..., ub: _ToFloatMax2D = ...) -> _TruncDist[DistT2, _2D]: ...
-@overload
-def truncate[DistT3: _Dist[_3D]](X: DistT3, lb: _ToFloatMax3D = ..., ub: _ToFloatMax3D = ...) -> _TruncDist[DistT3, _3D]: ...
-@overload
-def truncate[DistT: _Dist[tuple[int, ...]]](X: DistT, lb: _ToFloat0ND = ..., ub: _ToFloat0ND = ...) -> _TruncDist[DistT, _ND]: ...
-
-#
-@overload
-def order_statistic[DistT0: _Dist[_0D]](
-    X: DistT0, /, *, r: onp.ToJustInt, n: onp.ToJustInt
-) -> OrderStatisticDistribution[DistT0, _0D]: ...
-@overload
-def order_statistic[DistT1: _Dist[_1D]](
-    X: DistT1, /, *, r: _ToJustIntMax1D, n: _ToJustIntMax1D
-) -> OrderStatisticDistribution[DistT1, _1D]: ...
-@overload
-def order_statistic[DistT2: _Dist[_2D]](
-    X: DistT2, /, *, r: _ToJustIntMax2D, n: _ToJustIntMax2D
-) -> OrderStatisticDistribution[DistT2, _2D]: ...
-@overload
-def order_statistic[DistT3: _Dist[_3D]](
-    X: DistT3, /, *, r: _ToJustIntMax3D, n: _ToJustIntMax3D
-) -> OrderStatisticDistribution[DistT3, _3D]: ...
-@overload
-def order_statistic[DistT: _Dist[tuple[int, ...]]](
-    X: DistT, /, *, r: _ToJustIntMaxND, n: _ToJustIntMaxND
-) -> OrderStatisticDistribution[DistT, _ND]: ...
-
-#
-@overload
-def abs[DistT0: _Dist[_0D]](X: DistT0, /) -> _FoldDist[DistT0, np.float64, _0D]: ...
-@overload
-def abs[DistT1: _Dist[_1D]](X: DistT1, /) -> _FoldDist[DistT1, np.float64, _1D]: ...
-@overload
-def abs[DistT2: _Dist[_2D]](X: DistT2, /) -> _FoldDist[DistT2, np.float64, _2D]: ...
-@overload
-def abs[DistT3: _Dist[_3D]](X: DistT3, /) -> _FoldDist[DistT3, np.float64, _3D]: ...
-@overload
-def abs[DistT: _Dist[tuple[int, ...]]](X: DistT, /) -> _FoldDist[DistT, np.float64, _ND]: ...
-
-#
-@overload
-def exp[DistT0: _Dist[_0D]](X: DistT0, /) -> MonotonicTransformedDistribution[DistT0, _0D]: ...
-@overload
-def exp[DistT1: _Dist[_1D]](X: DistT1, /) -> MonotonicTransformedDistribution[DistT1, _1D]: ...
-@overload
-def exp[DistT2: _Dist[_2D]](X: DistT2, /) -> MonotonicTransformedDistribution[DistT2, _2D]: ...
-@overload
-def exp[DistT3: _Dist[_3D]](X: DistT3, /) -> MonotonicTransformedDistribution[DistT3, _3D]: ...
-@overload
-def exp[DistT: _Dist[tuple[int, ...]]](X: DistT, /) -> MonotonicTransformedDistribution[DistT, _ND]: ...
-
-#
-@overload
-def log[DistT0: _Dist[_0D]](X: DistT0, /) -> MonotonicTransformedDistribution[DistT0, _0D]: ...
-@overload
-def log[DistT1: _Dist[_1D]](X: DistT1, /) -> MonotonicTransformedDistribution[DistT1, _1D]: ...
-@overload
-def log[DistT2: _Dist[_2D]](X: DistT2, /) -> MonotonicTransformedDistribution[DistT2, _2D]: ...
-@overload
-def log[DistT3: _Dist[_3D]](X: DistT3, /) -> MonotonicTransformedDistribution[DistT3, _3D]: ...
-@overload
-def log[DistT: _Dist[tuple[int, ...]]](X: DistT, /) -> MonotonicTransformedDistribution[DistT, _ND]: ...
-
-###
-# make_distribution
-
-@type_check_only
-class _CustomDistributionMixin:
-    def __init__(
-        self,
-        *,
-        tol: float | _Null | None = ...,
-        validation_policy: _ValidationPolicy = None,
-        cache_policy: _CachePolicy = None,
-        **parameters: onp.ToFloat | onp.ToFloatND | None,
-    ) -> None: ...
-
-    # NOTE: The signatures of `pdf`, `logpdf`, `pmf`, and `logpmf` are equivalent
-    @overload  # x: 0-d
-    def pdf(self, x: onp.ToFloat, /, *, method: _PXFMethod | None = None) -> np.float64 | onp.ArrayND[np.float64]: ...
-    @overload  # x: >0-d
-    def pdf(self, x: onp.ToFloatND, /, *, method: _PXFMethod | None = None) -> onp.ArrayND[np.float64]: ...
-
-    #
-    @overload  # x: 0-d
-    def logpdf(self, x: onp.ToFloat, /, *, method: _PXFMethod | None = None) -> np.float64 | onp.ArrayND[np.float64]: ...
-    @overload  # x: >0-d
-    def logpdf(self, x: onp.ToFloatND, /, *, method: _PXFMethod | None = None) -> onp.ArrayND[np.float64]: ...
-
-    #
-    @overload  # x: 0-d
-    def pmf(self, x: onp.ToFloat, /, *, method: _PXFMethod | None = None) -> np.float64 | onp.ArrayND[np.float64]: ...
-    @overload  # x: >0-d
-    def pmf(self, x: onp.ToFloatND, /, *, method: _PXFMethod | None = None) -> onp.ArrayND[np.float64]: ...
-
-    #
-    @overload  # x: 0-d
-    def logpmf(self, x: onp.ToFloat, /, *, method: _PXFMethod | None = None) -> np.float64 | onp.ArrayND[np.float64]: ...
-    @overload  # x: >0-d
-    def logpmf(self, x: onp.ToFloatND, /, *, method: _PXFMethod | None = None) -> onp.ArrayND[np.float64]: ...
-
-@type_check_only
-class _CustomContinuousDistribution(ContinuousDistribution[np.float64, _ShapeT_co]): ...
-
-@type_check_only
-class _CustomDiscreteDistribution(DiscreteDistribution[np.float64, _ShapeT_co]): ...
-
-# Workarounds for the lack of higher-kinded typing (HKT) support in Python.
-# See https://github.com/python/typing/issues/548 and https://github.com/jorenham/hkt-survey for details.
-
-# TODO(@jorenham): use a `TypedDict` with `extra_items` (PEP 728) for these keywords once mypy supports it
-@type_check_only
-class _CustomContinuousDistributionKind(Protocol):
-    @overload
-    def __call__(
-        self,
-        /,
-        *,
-        tol: _ToTol | npc.floating | None = ...,
-        validation_policy: _ValidationPolicy = None,
-        cache_policy: _CachePolicy = None,
-        **parameters: onp.ToFloat,
-    ) -> _CustomContinuousDistribution[tuple[()]]: ...
-    @overload
-    def __call__(
-        self,
-        /,
-        *,
-        tol: _ToTol | npc.floating | None = ...,
-        validation_policy: _ValidationPolicy = None,
-        cache_policy: _CachePolicy = None,
-        **parameters: onp.ArrayND[_Real, tuple[Never, Never, Never]],
-    ) -> _CustomContinuousDistribution[ShapeND]: ...
-    @overload
-    def __call__(
-        self,
-        /,
-        *,
-        tol: _ToTol | npc.floating | None = ...,
-        validation_policy: _ValidationPolicy = None,
-        cache_policy: _CachePolicy = None,
-        **parameters: onp.ToFloatStrict1D,
-    ) -> _CustomContinuousDistribution[tuple[int]]: ...
-    @overload
-    def __call__(
-        self,
-        /,
-        *,
-        tol: _ToTol | npc.floating | None = ...,
-        validation_policy: _ValidationPolicy = None,
-        cache_policy: _CachePolicy = None,
-        **parameters: onp.ToFloatStrict2D,
-    ) -> _CustomContinuousDistribution[tuple[int, int]]: ...
-    @overload
-    def __call__(
-        self,
-        /,
-        *,
-        tol: _ToTol | npc.floating | None = ...,
-        validation_policy: _ValidationPolicy = None,
-        cache_policy: _CachePolicy = None,
-        **parameters: onp.ToFloatND,
-    ) -> _CustomContinuousDistribution[tuple[int, *tuple[Any, ...]]]: ...
-
-# TODO(@jorenham): use a `TypedDict` with `extra_items` (PEP 728) for these keywords once mypy supports it
-@type_check_only
-class _CustomDiscreteDistributionKind(Protocol):
-    @overload
-    def __call__(
-        self,
-        /,
-        *,
-        tol: _ToTol | npc.floating | None = ...,
-        validation_policy: _ValidationPolicy = None,
-        cache_policy: _CachePolicy = None,
-        **parameters: onp.ToFloat,
-    ) -> _CustomDiscreteDistribution[tuple[()]]: ...
-    @overload
-    def __call__(
-        self,
-        /,
-        *,
-        tol: _ToTol | npc.floating | None = ...,
-        validation_policy: _ValidationPolicy = None,
-        cache_policy: _CachePolicy = None,
-        **parameters: onp.ArrayND[_Real, tuple[Never, Never, Never]],
-    ) -> _CustomDiscreteDistribution[ShapeND]: ...
-    @overload
-    def __call__(
-        self,
-        /,
-        *,
-        tol: _ToTol | npc.floating | None = ...,
-        validation_policy: _ValidationPolicy = None,
-        cache_policy: _CachePolicy = None,
-        **parameters: onp.ToFloatStrict1D,
-    ) -> _CustomDiscreteDistribution[tuple[int]]: ...
-    @overload
-    def __call__(
-        self,
-        /,
-        *,
-        tol: _ToTol | npc.floating | None = ...,
-        validation_policy: _ValidationPolicy = None,
-        cache_policy: _CachePolicy = None,
-        **parameters: onp.ToFloatStrict2D,
-    ) -> _CustomDiscreteDistribution[tuple[int, int]]: ...
-    @overload
-    def __call__(
-        self,
-        /,
-        *,
-        tol: _ToTol | npc.floating | None = ...,
-        validation_policy: _ValidationPolicy = None,
-        cache_policy: _CachePolicy = None,
-        **parameters: onp.ToFloatND,
-    ) -> _CustomDiscreteDistribution[tuple[int, *tuple[Any, ...]]]: ...
-
-@overload
-def make_distribution(
-    dist: _DuckDistributionSingle | _DuckDistributionMulti,
-) -> type[_CustomContinuousDistribution[tuple[()]]]: ...
-@overload
-def make_distribution(dist: rv_continuous) -> _CustomContinuousDistributionKind: ...
-@overload
-def make_distribution(dist: rv_discrete) -> _CustomDiscreteDistributionKind: ...

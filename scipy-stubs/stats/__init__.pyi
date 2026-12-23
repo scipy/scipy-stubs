@@ -5,7 +5,6 @@ from ._bws_test import bws_test
 from ._censored_data import CensoredData
 from ._correlation import chatterjeexi, siegelslopes, spearmanrho, theilslopes
 from ._covariance import Covariance
-from ._distribution_infrastructure import Mixture, abs, exp, log, make_distribution, order_statistic, truncate
 from ._entropy import differential_entropy, entropy
 from ._fit import fit, goodness_of_fit
 from ._hypotests import (
@@ -74,7 +73,6 @@ from ._multivariate import (
     vonmises_fisher,
     wishart,
 )
-from ._new_distributions import Binomial, Logistic, Normal, Uniform
 from ._page_trend_test import page_trend_test
 from ._quantile import estimated_cdf, quantile
 from ._resampling import (
@@ -155,6 +153,8 @@ from ._stats_py import (
     zscore,
 )
 from ._survival import ecdf, logrank
+from ._univariate_distribution._distributions import Binomial, Logistic, Normal, Uniform
+from ._univariate_distribution._extensions import Mixture, abs, exp, log, make_distribution, order_statistic, truncate
 from ._variation import variation
 from ._warnings_errors import ConstantInputWarning, DegenerateDataWarning, FitError, NearConstantInputWarning
 from .contingency import chi2_contingency
