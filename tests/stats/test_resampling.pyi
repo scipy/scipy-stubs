@@ -56,6 +56,10 @@ assert_type(bootstrap((_f64_1d,), np.mean), BootstrapResult[np.float64, onp.Arra
 assert_type(bootstrap((_f64_1d, _f32_1d), np.mean), BootstrapResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64 | Any]])
 assert_type(bootstrap((_py_f_1d,), np.mean), BootstrapResult[np.float64, onp.Array1D[np.float64]])
 assert_type(bootstrap((_f64_1d, _f64_1d), _statistic_union, paired=True), BootstrapResult[np.float64, onp.Array1D[np.float64]])
+assert_type(
+    bootstrap((_f64_1d,), np.mean, random_state=0),  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+    BootstrapResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64 | Any]],
+)
 
 # permutation_test
 assert_type(permutation_test((_py_f_1d, _py_f_1d), _statistic_1d), PermutationTestResult[np.float64, onp.Array1D[np.float64]])
@@ -76,6 +80,10 @@ assert_type(
 )
 assert_type(permutation_test((_f16_1d, _f16_1d), _statistic_1d), PermutationTestResult[np.float16, onp.Array1D[np.float16]])
 assert_type(permutation_test((_f32_1d, _f32_1d), _statistic_1d), PermutationTestResult[np.float32, onp.Array1D[np.float32]])
+assert_type(
+    permutation_test((_f64_1d, _f64_1d), _statistic_1d, random_state=0),  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+    PermutationTestResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64 | Any]],
+)
 
 # monte_carlo_test
 assert_type(
