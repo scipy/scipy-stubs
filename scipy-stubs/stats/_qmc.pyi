@@ -1,6 +1,7 @@
 import abc
 import numbers
 from collections.abc import Callable, Mapping
+from types import ModuleType
 from typing import (
     ClassVar,
     Concatenate,
@@ -444,5 +445,5 @@ def _van_der_corput_permutation(
 #
 def _validate_workers(workers: onp.ToJustInt = 1) -> int: ...
 def _validate_bounds(
-    l_bounds: onp.ToFloat1D, u_bounds: onp.ToFloat1D, d: onp.ToJustInt
+    l_bounds: onp.ToFloat1D, u_bounds: onp.ToFloat1D, d: onp.ToJustInt, *, xp: ModuleType = ...
 ) -> tuple[onp.Array1D[_Real], onp.Array1D[_Real]]: ...
