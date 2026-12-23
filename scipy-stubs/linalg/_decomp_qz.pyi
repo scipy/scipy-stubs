@@ -3,6 +3,7 @@ from typing import Any, Literal, Never, overload
 from typing_extensions import deprecated
 
 import numpy as np
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -25,6 +26,8 @@ type _Output = Literal[_OutputReal, _OutputComplex]
 
 type _Sort = Literal["lhp", "rhp", "iuc", "ouc"] | Callable[[onp.ArrayND[Any], onp.ArrayND[Any]], onp.ToBoolND]
 
+type _NoValueType = op.JustObject
+
 ###
 
 # NOTE: mypy incorrectly sees disjoint dtypes like `np.complex64` and `np.complex128` as overlapping
@@ -36,7 +39,7 @@ def qz(
     A: _AsF64ND,
     B: onp.ToArrayND[float, npc.floating64 | npc.floating32 | npc.integer],
     output: _OutputReal = "real",
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     sort: None = None,
     overwrite_a: bool = False,
     overwrite_b: bool = False,
@@ -47,7 +50,7 @@ def qz(
     A: _AsC128ND,
     B: _AsInexactND,
     output: _OutputComplex,
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     sort: None = None,
     overwrite_a: bool = False,
     overwrite_b: bool = False,
@@ -59,7 +62,7 @@ def qz(
     A: onp.ToArrayND[Never, np.bool | np.float16 | npc.inexact80],
     B: onp.ToComplexND,
     output: _Output = "real",
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     sort: None = None,
     overwrite_a: bool = False,
     overwrite_b: bool = False,
@@ -71,7 +74,7 @@ def qz(
     A: onp.ToComplexND,
     B: onp.ToArrayND[Never, np.bool | np.float16 | npc.inexact80],
     output: _Output = "real",
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     sort: None = None,
     overwrite_a: bool = False,
     overwrite_b: bool = False,
@@ -82,7 +85,7 @@ def qz(
     A: _AsF32ND,
     B: _AsF32ND,
     output: _OutputReal = "real",
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     sort: None = None,
     overwrite_a: bool = False,
     overwrite_b: bool = False,
@@ -93,7 +96,7 @@ def qz(
     A: _AsF32ND,
     B: _AsF64ND,
     output: _OutputReal = "real",
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     sort: None = None,
     overwrite_a: bool = False,
     overwrite_b: bool = False,
@@ -104,7 +107,7 @@ def qz(
     A: onp.ToJustComplex64_ND,
     B: onp.ToArrayND[Never, npc.inexact32 | npc.integer16 | npc.integer8],
     output: _OutputReal = "real",
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     sort: None = None,
     overwrite_a: bool = False,
     overwrite_b: bool = False,
@@ -115,7 +118,7 @@ def qz(
     A: _AsF32ND,
     B: onp.ToJustComplex64_ND,
     output: _OutputReal = "real",
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     sort: None = None,
     overwrite_a: bool = False,
     overwrite_b: bool = False,
@@ -126,7 +129,7 @@ def qz(
     A: onp.ToJustComplex64_ND,
     B: _AsF64ND,
     output: _OutputReal = "real",
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     sort: None = None,
     overwrite_a: bool = False,
     overwrite_b: bool = False,
@@ -137,7 +140,7 @@ def qz(
     A: _AsF64ND,
     B: onp.ToJustComplex64_ND,
     output: _OutputReal = "real",
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     sort: None = None,
     overwrite_a: bool = False,
     overwrite_b: bool = False,
@@ -148,7 +151,7 @@ def qz(
     A: onp.ToJustComplex128_ND,
     B: _AsInexactND,
     output: _OutputReal = "real",
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     sort: None = None,
     overwrite_a: bool = False,
     overwrite_b: bool = False,
@@ -159,7 +162,7 @@ def qz(
     A: _AsInexactND,
     B: onp.ToJustComplex128_ND,
     output: _OutputReal = "real",
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     sort: None = None,
     overwrite_a: bool = False,
     overwrite_b: bool = False,
@@ -170,7 +173,7 @@ def qz(
     A: _AsC64ND,
     B: _AsC64ND,
     output: _OutputComplex,
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     sort: None = None,
     overwrite_a: bool = False,
     overwrite_b: bool = False,
@@ -181,7 +184,7 @@ def qz(
     A: _AsInexactND,
     B: _AsC128ND,
     output: _OutputComplex,
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     sort: None = None,
     overwrite_a: bool = False,
     overwrite_b: bool = False,
@@ -192,7 +195,7 @@ def qz(
     A: onp.ToComplexND,
     B: onp.ToComplexND,
     output: _OutputReal = "real",
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     sort: None = None,
     overwrite_a: bool = False,
     overwrite_b: bool = False,
@@ -203,7 +206,7 @@ def qz(
     A: onp.ToComplexND,
     B: onp.ToComplexND,
     output: _OutputComplex,
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     sort: None = None,
     overwrite_a: bool = False,
     overwrite_b: bool = False,
