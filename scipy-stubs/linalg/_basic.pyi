@@ -1061,52 +1061,52 @@ def solveh_banded(
 ) -> onp.ArrayND[Any]: ...
 
 #
-@overload  # 1d +float, +float
+@overload  # Nd T@f32, Nd T
+def solve_toeplitz[ScalarT: npc.floating32](
+    c_or_cr: _COrCR[onp.ArrayND[ScalarT]], b: onp.ArrayND[ScalarT], check_finite: bool = True
+) -> onp.ArrayND[ScalarT]: ...
+@overload  # Nd ~f32|~c64, Nd ~c64
 def solve_toeplitz(
-    c_or_cr: _COrCR[onp.ToFloatStrict1D], b: onp.ToFloatStrict1D, check_finite: bool = True
+    c_or_cr: _COrCR[onp.ArrayND[npc.inexact32]], b: onp.ArrayND[np.complex64], check_finite: bool = True
+) -> onp.ArrayND[np.complex64]: ...
+@overload  # ?d ~f64, Nd +float  (workaround)
+def solve_toeplitz(
+    c_or_cr: _COrCR[onp.ArrayND[_AsF64, _JustAnyShape]], b: onp.ToFloatND, check_finite: bool = True
+) -> onp.ArrayND[np.float64]: ...
+@overload  # Nd ~f64, ?d +float  (workaround)
+def solve_toeplitz(
+    c_or_cr: _COrCR[onp.ToArrayND[float, _AsF64]],
+    b: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+    check_finite: bool = True,
+) -> onp.ArrayND[np.float64]: ...
+@overload  # 1d ~f64, 1d +float
+def solve_toeplitz(
+    c_or_cr: _COrCR[onp.ToArrayStrict1D[float, _AsF64]], b: onp.ToFloatStrict1D, check_finite: bool = True
 ) -> onp.Array1D[np.float64]: ...
-@overload  # 2d +float, +float
+@overload  # 1d ~f64, 2d +float
 def solve_toeplitz(
-    c_or_cr: _COrCR[onp.ToFloatStrict1D], b: onp.ToFloatStrict2D, check_finite: bool = True
+    c_or_cr: _COrCR[onp.ToArrayStrict1D[float, _AsF64]], b: onp.ToFloatStrict2D, check_finite: bool = True
 ) -> onp.Array2D[np.float64]: ...
-@overload  # Nd +float, +float
-def solve_toeplitz(c_or_cr: _COrCR[onp.ToFloatND], b: onp.ToFloatND, check_finite: bool = True) -> onp.ArrayND[np.float64]: ...
-@overload  # 1d ~complex, +complex
+@overload  # Nd ~f64, Nd +float
 def solve_toeplitz(
-    c_or_cr: _COrCR[onp.ToJustComplexStrict1D], b: onp.ToComplexStrict1D, check_finite: bool = True
-) -> onp.Array1D[np.complex128]: ...
-@overload  # 2d ~complex, +complex
+    c_or_cr: _COrCR[onp.ToArrayND[float, _AsF64]], b: onp.ToFloatND, check_finite: bool = True
+) -> onp.ArrayND[np.float64]: ...
+@overload  # Nd ~c128, Nd +complex
 def solve_toeplitz(
-    c_or_cr: _COrCR[onp.ToJustComplexStrict1D], b: onp.ToComplexStrict2D, check_finite: bool = True
-) -> onp.Array2D[np.complex128]: ...
-@overload  # Nd ~complex, +complex
-def solve_toeplitz(
-    c_or_cr: _COrCR[onp.ToJustComplexND], b: onp.ToComplexND, check_finite: bool = True
+    c_or_cr: _JustCOrCR[_InputComplex, onp.ToComplexND], b: onp.ToComplexND, check_finite: bool = True
 ) -> onp.ArrayND[np.complex128]: ...
-@overload  # 1d +complex, ~complex
+@overload  # Nd +complex, Nd ~c128
 def solve_toeplitz(
-    c_or_cr: _COrCR[onp.ToComplexStrict1D], b: onp.ToJustComplexStrict1D, check_finite: bool = True
-) -> onp.Array1D[np.complex128]: ...
-@overload  # 2d +complex, ~complex
-def solve_toeplitz(
-    c_or_cr: _COrCR[onp.ToComplexStrict1D], b: onp.ToJustComplexStrict2D, check_finite: bool = True
-) -> onp.Array2D[np.complex128]: ...
-@overload  # Nd +complex, ~complex
-def solve_toeplitz(
-    c_or_cr: _COrCR[onp.ToComplexND], b: onp.ToJustComplexND, check_finite: bool = True
+    c_or_cr: _COrCR[onp.ToComplexND], b: _InputComplex, check_finite: bool = True
 ) -> onp.ArrayND[np.complex128]: ...
-@overload  # 1d +complex, +complex
+@overload  # Nd +float, Nd +float  (fallback)
 def solve_toeplitz(
-    c_or_cr: _COrCR[onp.ToComplexStrict1D], b: onp.ToComplexStrict1D, check_finite: bool = True
-) -> onp.Array1D[np.float64 | np.complex128]: ...
-@overload  # 2d +complex, +complex
-def solve_toeplitz(
-    c_or_cr: _COrCR[onp.ToComplexStrict1D], b: onp.ToComplexStrict2D, check_finite: bool = True
-) -> onp.Array2D[np.float64 | np.complex128]: ...
-@overload  # Nd +complex, +complex
+    c_or_cr: _COrCR[onp.ToFloatND], b: onp.ToFloatND, check_finite: bool = True
+) -> onp.ArrayND[np.float64 | Any]: ...
+@overload  # Nd +complex, Nd +complex  (fallback)
 def solve_toeplitz(
     c_or_cr: _COrCR[onp.ToComplexND], b: onp.ToComplexND, check_finite: bool = True
-) -> onp.ArrayND[np.float64 | np.complex128]: ...
+) -> onp.ArrayND[np.complex128 | Any]: ...
 
 #
 @overload  # 1D ~float64, +float64
@@ -2504,156 +2504,132 @@ def matrix_balance(
 ) -> tuple[onp.ArrayND[Any, tuple[int, int] | tuple[Any, ...]], _ScalePermND[Any]]: ...
 
 #
-@overload  # ?d +float, +float
+@overload  # Nd T@f32, Nd T
+def matmul_toeplitz[ScalarT: npc.floating32](
+    c_or_cr: _COrCR[onp.ArrayND[ScalarT]], x: onp.ArrayND[ScalarT], check_finite: bool = False, workers: int | None = None
+) -> onp.ArrayND[ScalarT]: ...
+@overload  # Nd ~f32|~c64, Nd ~c64
 def matmul_toeplitz(
-    c_or_cr: _COrCR[onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape]],
-    x: onp.ToFloatND,
+    c_or_cr: _COrCR[onp.ArrayND[npc.inexact32]],
+    x: onp.ArrayND[np.complex64],
     check_finite: bool = False,
     workers: int | None = None,
-) -> onp.ArrayND[np.float64]: ...
-@overload  # +float, ?d +float
+) -> onp.ArrayND[np.complex64]: ...
+@overload  # ?d ~f64, Nd +float  (workaround)
 def matmul_toeplitz(
-    c_or_cr: _COrCR[onp.ToFloatND],
+    c_or_cr: _COrCR[onp.ArrayND[_AsF64, _JustAnyShape]], x: onp.ToFloatND, check_finite: bool = False, workers: int | None = None
+) -> onp.ArrayND[np.float64]: ...
+@overload  # Nd ~f64, ?d +float  (workaround)
+def matmul_toeplitz(
+    c_or_cr: _COrCR[onp.ToArrayND[float, _AsF64]],
     x: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
     check_finite: bool = False,
     workers: int | None = None,
 ) -> onp.ArrayND[np.float64]: ...
-@overload  # ?d ~complex, +complex
+@overload  # ?d ~c128, Nd +complex  (workaround)
 def matmul_toeplitz(
-    c_or_cr: _JustCOrCR[onp.ArrayND[npc.complexfloating, _JustAnyShape], onp.ToComplexND],
+    c_or_cr: _JustCOrCR[onp.ArrayND[np.complex128 | npc.complexfloating160, _JustAnyShape], onp.ToComplexND],
     x: onp.ToComplexND,
     check_finite: bool = False,
     workers: int | None = None,
 ) -> onp.ArrayND[np.complex128]: ...
-@overload  # ?d +complex, ~complex
+@overload  # Nd ~c128, ?d +complex  (workaround)
 def matmul_toeplitz(
-    c_or_cr: _COrCR[onp.ArrayND[npc.number | np.bool, _JustAnyShape]],
-    x: onp.ToJustComplexND,
-    check_finite: bool = False,
-    workers: int | None = None,
-) -> onp.ArrayND[np.complex128]: ...
-@overload  # +complex, ?d ~complex
-def matmul_toeplitz(
-    c_or_cr: _COrCR[onp.ToComplexND],
-    x: onp.ArrayND[npc.complexfloating, _JustAnyShape],
-    check_finite: bool = False,
-    workers: int | None = None,
-) -> onp.ArrayND[np.complex128]: ...
-@overload  # ~complex, ?d +complex
-def matmul_toeplitz(
-    c_or_cr: _JustCOrCR[onp.ToJustComplexND, onp.ToComplexND],
+    c_or_cr: _JustCOrCR[_InputComplex, onp.ToComplexND],
     x: onp.ArrayND[npc.number | np.bool, _JustAnyShape],
     check_finite: bool = False,
     workers: int | None = None,
 ) -> onp.ArrayND[np.complex128]: ...
-@overload  # 1d +float, 1d +float
+@overload  # 1d ~f64, 1d +float
 def matmul_toeplitz(
-    c_or_cr: _COrCR[onp.ToFloatStrict1D], x: onp.ToFloatStrict1D, check_finite: bool = False, workers: int | None = None
+    c_or_cr: _COrCR[onp.ToArrayStrict1D[float, _AsF64]],
+    x: onp.ToFloatStrict1D,
+    check_finite: bool = False,
+    workers: int | None = None,
 ) -> onp.Array1D[np.float64]: ...
-@overload  # 1d ~complex, 1d +complex
+@overload  # 1d ~f64, 2d +float
 def matmul_toeplitz(
-    c_or_cr: _JustCOrCR[onp.ToJustComplexStrict1D, onp.ToComplexStrict1D],
+    c_or_cr: _COrCR[onp.ToArrayStrict1D[float, _AsF64]],
+    x: onp.ToFloatStrict2D,
+    check_finite: bool = False,
+    workers: int | None = None,
+) -> onp.Array2D[np.float64]: ...
+@overload  # 2d ~f64, 1d +float
+def matmul_toeplitz(
+    c_or_cr: _COrCR[onp.ToArrayStrict2D[float, _AsF64]],
+    x: onp.ToFloatStrict1D,
+    check_finite: bool = False,
+    workers: int | None = None,
+) -> onp.Array2D[np.float64]: ...
+@overload  # 2d ~f64, 2d|3d +float
+def matmul_toeplitz(
+    c_or_cr: _COrCR[onp.ToArrayStrict2D[float, _AsF64]],
+    x: onp.ToFloatStrict2D | onp.ToFloatStrict3D,
+    check_finite: bool = False,
+    workers: int | None = None,
+) -> onp.Array3D[np.float64]: ...
+@overload  # 3d ~f64, 1d +float
+def matmul_toeplitz(
+    c_or_cr: _COrCR[onp.ToArrayStrict3D[float, _AsF64]],
+    x: onp.ToFloatStrict1D,
+    check_finite: bool = False,
+    workers: int | None = None,
+) -> onp.Array3D[np.float64]: ...
+@overload  # 1d ~c128, 1d +complex
+def matmul_toeplitz(
+    c_or_cr: _JustCOrCR[_InputComplexStrict1D, onp.ToComplexStrict1D],
     x: onp.ToComplexStrict1D,
     check_finite: bool = False,
     workers: int | None = None,
 ) -> onp.Array1D[np.complex128]: ...
-@overload  # 1d +complex, 1d ~complex
+@overload  # 1d ~c128, 2d +complex
 def matmul_toeplitz(
-    c_or_cr: _COrCR[onp.ToComplexStrict1D], x: onp.ToJustComplexStrict1D, check_finite: bool = False, workers: int | None = None
-) -> onp.Array1D[np.complex128]: ...
-@overload  # 1d +float, 2d +float
-def matmul_toeplitz(
-    c_or_cr: _COrCR[onp.ToFloatStrict1D], x: onp.ToFloatStrict2D, check_finite: bool = False, workers: int | None = None
-) -> onp.Array2D[np.float64]: ...
-@overload  # 2d +float, 1d +float
-def matmul_toeplitz(
-    c_or_cr: _COrCR[onp.ToFloatStrict2D], x: onp.ToFloatStrict1D, check_finite: bool = False, workers: int | None = None
-) -> onp.Array2D[np.float64]: ...
-@overload  # 1d ~complex, 2d +complex
-def matmul_toeplitz(
-    c_or_cr: _JustCOrCR[onp.ToJustComplexStrict1D, onp.ToComplexStrict1D],
+    c_or_cr: _JustCOrCR[_InputComplexStrict1D, onp.ToComplexStrict1D],
     x: onp.ToComplexStrict2D,
     check_finite: bool = False,
     workers: int | None = None,
 ) -> onp.Array2D[np.complex128]: ...
-@overload  # 1d +complex, 2d ~complex
+@overload  # 2d ~c128, 1d +complex
 def matmul_toeplitz(
-    c_or_cr: _COrCR[onp.ToComplexStrict1D], x: onp.ToJustComplexStrict2D, check_finite: bool = False, workers: int | None = None
-) -> onp.Array2D[np.complex128]: ...
-@overload  # 2d ~complex, 1d +complex
-def matmul_toeplitz(
-    c_or_cr: _JustCOrCR[onp.ToJustComplexStrict2D, onp.ToComplexStrict2D],
+    c_or_cr: _JustCOrCR[_InputComplexStrict2D, onp.ToComplexStrict2D],
     x: onp.ToComplexStrict1D,
     check_finite: bool = False,
     workers: int | None = None,
 ) -> onp.Array2D[np.complex128]: ...
-@overload  # 2d +complex, 1d ~complex
+@overload  # 2d ~c128, 2d|3d +complex
 def matmul_toeplitz(
-    c_or_cr: _COrCR[onp.ToComplexStrict2D], x: onp.ToJustComplexStrict1D, check_finite: bool = False, workers: int | None = None
-) -> onp.Array2D[np.complex128]: ...
-@overload  # <3d +float, 3d +float
-def matmul_toeplitz(
-    c_or_cr: _COrCR[onp.ToFloatStrict1D | onp.ToFloatStrict2D],
-    x: onp.ToFloatStrict3D,
-    check_finite: bool = False,
-    workers: int | None = None,
-) -> onp.Array3D[np.float64]: ...
-@overload  # 2d +float, 2d +float
-def matmul_toeplitz(
-    c_or_cr: _COrCR[onp.ToFloatStrict2D], x: onp.ToFloatStrict2D, check_finite: bool = False, workers: int | None = None
-) -> onp.Array3D[np.float64]: ...
-@overload  # 3d +float, 1d +float
-def matmul_toeplitz(
-    c_or_cr: _COrCR[onp.ToFloatStrict3D], x: onp.ToFloatStrict1D, check_finite: bool = False, workers: int | None = None
-) -> onp.Array3D[np.float64]: ...
-@overload  # <3d ~complex, 3d +complex
-def matmul_toeplitz(
-    c_or_cr: _JustCOrCR[onp.ToJustComplexStrict1D | onp.ToJustComplexStrict2D, onp.ToComplexStrict1D | onp.ToComplexStrict2D],
-    x: onp.ToComplexStrict3D,
+    c_or_cr: _JustCOrCR[_InputComplexStrict2D, onp.ToComplexStrict2D],
+    x: onp.ToComplexStrict2D | onp.ToComplexStrict3D,
     check_finite: bool = False,
     workers: int | None = None,
 ) -> onp.Array3D[np.complex128]: ...
-@overload  # <3d +complex, 3d ~complex
+@overload  # 3d ~c128, 1d +complex
 def matmul_toeplitz(
-    c_or_cr: _COrCR[onp.ToComplexStrict1D | onp.ToComplexStrict2D],
-    x: onp.ToJustComplexStrict3D,
-    check_finite: bool = False,
-    workers: int | None = None,
-) -> onp.Array3D[np.complex128]: ...
-@overload  # 2d ~complex, 2d +complex
-def matmul_toeplitz(
-    c_or_cr: _JustCOrCR[onp.ToJustComplexStrict2D, onp.ToComplexStrict2D],
-    x: onp.ToComplexStrict2D,
-    check_finite: bool = False,
-    workers: int | None = None,
-) -> onp.Array3D[np.complex128]: ...
-@overload  # 2d +complex, 2d ~complex
-def matmul_toeplitz(
-    c_or_cr: _COrCR[onp.ToComplexStrict2D], x: onp.ToJustComplexStrict2D, check_finite: bool = False, workers: int | None = None
-) -> onp.Array3D[np.complex128]: ...
-@overload  # 3d ~complex, 1d +complex
-def matmul_toeplitz(
-    c_or_cr: _JustCOrCR[onp.ToJustComplexStrict3D, onp.ToComplexStrict3D],
+    c_or_cr: _JustCOrCR[onp.ToArrayStrict3D[op.JustComplex, np.complex128 | npc.complexfloating160], onp.ToComplexStrict3D],
     x: onp.ToComplexStrict1D,
     check_finite: bool = False,
     workers: int | None = None,
 ) -> onp.Array3D[np.complex128]: ...
-@overload  # 3d +complex, 1d ~complex
+@overload  # Nd ~f64, Nd +float
 def matmul_toeplitz(
-    c_or_cr: _COrCR[onp.ToComplexStrict3D], x: onp.ToJustComplexStrict1D, check_finite: bool = False, workers: int | None = None
-) -> onp.Array3D[np.complex128]: ...
-@overload  # Nd +float  (fallback)
-def matmul_toeplitz(
-    c_or_cr: _COrCR[onp.ToFloatND], x: onp.ToFloatND, check_finite: bool = False, workers: int | None = None
+    c_or_cr: _COrCR[onp.ToArrayND[float, _AsF64]], x: onp.ToFloatND, check_finite: bool = False, workers: int | None = None
 ) -> onp.ArrayND[np.float64]: ...
-@overload  # Nd ~complex, Nd +complex  (fallback)
+@overload  # Nd ~c128, Nd +complex
 def matmul_toeplitz(
-    c_or_cr: _JustCOrCR[onp.ToJustComplexND, onp.ToComplexND],
+    c_or_cr: _JustCOrCR[_InputComplex, onp.ToComplexND],
     x: onp.ToComplexND,
     check_finite: bool = False,
     workers: int | None = None,
 ) -> onp.ArrayND[np.complex128]: ...
-@overload  # Nd +complex, Nd ~complex  (fallback)
+@overload  # Nd +complex, Nd ~c128
 def matmul_toeplitz(
-    c_or_cr: _COrCR[onp.ToComplexND], x: onp.ToJustComplexND, check_finite: bool = False, workers: int | None = None
+    c_or_cr: _COrCR[onp.ToComplexND], x: _InputComplex, check_finite: bool = False, workers: int | None = None
 ) -> onp.ArrayND[np.complex128]: ...
+@overload  # Nd +float, Nd +float  (fallback)
+def matmul_toeplitz(
+    c_or_cr: _COrCR[onp.ToFloatND], x: onp.ToFloatND, check_finite: bool = False, workers: int | None = None
+) -> onp.ArrayND[np.float64 | Any]: ...
+@overload  # Nd +complex, Nd +complex  (fallback)
+def matmul_toeplitz(
+    c_or_cr: _COrCR[onp.ToComplexND], x: onp.ToComplexND, check_finite: bool = False, workers: int | None = None
+) -> onp.ArrayND[np.complex128 | Any]: ...
