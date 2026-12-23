@@ -13,34 +13,34 @@ class MyBackend:
 _backend_module: ModuleType
 
 # set_global_backend
-assert_type(fft.set_global_backend("scipy"), None)
-assert_type(fft.set_global_backend("scipy", coerce=True), None)
-assert_type(fft.set_global_backend("scipy", only=True), None)
-assert_type(fft.set_global_backend("scipy", try_last=True), None)
-assert_type(fft.set_global_backend(MyBackend), None)
-assert_type(fft.set_global_backend(MyBackend()), None)
+assert_type(fft.set_global_backend("scipy"), None)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(fft.set_global_backend("scipy", coerce=True), None)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(fft.set_global_backend("scipy", only=True), None)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(fft.set_global_backend("scipy", try_last=True), None)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(fft.set_global_backend(MyBackend), None)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(fft.set_global_backend(MyBackend()), None)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 # register_backend
-assert_type(fft.register_backend("scipy"), None)
-assert_type(fft.register_backend(MyBackend), None)
-assert_type(fft.register_backend(_backend_module), None)
+assert_type(fft.register_backend("scipy"), None)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(fft.register_backend(MyBackend), None)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(fft.register_backend(_backend_module), None)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 # set_backend
-with fft.set_backend("scipy") as ctx1:
+with fft.set_backend("scipy") as ctx1:  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
     assert_type(ctx1, None)
-with fft.set_backend("scipy", coerce=True) as ctx2:
+with fft.set_backend("scipy", coerce=True) as ctx2:  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
     assert_type(ctx2, None)
-with fft.set_backend("scipy", only=True) as ctx3:
+with fft.set_backend("scipy", only=True) as ctx3:  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
     assert_type(ctx3, None)
-with fft.set_backend(MyBackend) as ctx4:
+with fft.set_backend(MyBackend) as ctx4:  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
     assert_type(ctx4, None)
-with fft.set_backend(_backend_module) as ctx7:
+with fft.set_backend(_backend_module) as ctx7:  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
     assert_type(ctx7, None)
 
 # skip_backend
-with fft.skip_backend("scipy") as ctx5:
+with fft.skip_backend("scipy") as ctx5:  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
     assert_type(ctx5, None)
-with fft.skip_backend(MyBackend) as ctx6:
+with fft.skip_backend(MyBackend) as ctx6:  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
     assert_type(ctx6, None)
-with fft.skip_backend(_backend_module) as ctx8:
+with fft.skip_backend(_backend_module) as ctx8:  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
     assert_type(ctx8, None)
