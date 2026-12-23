@@ -231,12 +231,14 @@ assert_type(jensenshannon(_py_f_1d, _py_f_1d), np.float64)
 assert_type(jensenshannon(_py_f_2d, _py_f_2d, axis=0), onp.Array1D[np.float64])
 assert_type(jensenshannon(_f64_1d, _f64_1d), np.float64)
 assert_type(jensenshannon(_f64_2d, _f64_2d, axis=0), onp.Array1D[np.float64])
-assert_type(jensenshannon(_f64_2d, _f64_2d), onp.ArrayND[np.float64])  # pyright:ignore[reportDeprecated]  # pyrefly:ignore[deprecated]
-# pyrefly:ignore[assert-type]  # https://github.com/facebook/pyrefly/issues/4910
-assert_type(jensenshannon(_f64_nd, _f64_nd), np.float64 | onp.ArrayND[np.float64])
+assert_type(jensenshannon(_f64_2d, _f64_2d), onp.ArrayND[np.float64] | Any)  # pyright:ignore[reportDeprecated]  # pyrefly:ignore[deprecated]
+assert_type(jensenshannon(_f64_nd, _f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(jensenshannon(_f64_1d, _f64_1d, keepdims=True), onp.Array1D[np.float64])
 assert_type(jensenshannon(_f64_2d, _f64_2d, axis=0, keepdims=True), onp.Array2D[np.float64])
 assert_type(jensenshannon(_f64_nd, _f64_nd, keepdims=True), onp.ArrayND[np.float64])
+assert_type(jensenshannon(_f32_1d, _f32_1d), np.float32)
+assert_type(jensenshannon(_f32_2d, _f32_2d, axis=0), onp.Array1D[np.float32])
+assert_type(jensenshannon(_f32_2d, _f32_2d, axis=0, keepdims=True), onp.Array2D[np.float32])
 
 # num_obs_dm
 assert_type(num_obs_dm(_f64_2d), int)
