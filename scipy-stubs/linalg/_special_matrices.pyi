@@ -5,6 +5,7 @@ from typing import Any, Literal as L, Never, overload
 
 import numpy as np
 import numpy.typing as npt
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -198,11 +199,11 @@ def fiedler(a: onp.ToJustInt64_ND) -> _IntND: ...
 @overload
 def fiedler(a: onp.ToJustFloat64_ND) -> _FloatND: ...
 @overload
-def fiedler(a: onp.ToJustComplex128_ND) -> onp.ArrayND[np.float64 | Any]: ...
-@overload
 def fiedler[ScalarT: npc.integer | npc.floating | np.object_](a: onp.ToArrayND[ScalarT, ScalarT]) -> onp.ArrayND[ScalarT]: ...
 @overload
-def fiedler(a: onp.ToArrayND[npc.number | np.object_, npc.number | np.object_]) -> onp.ArrayND[np.float64 | Any]: ...
+def fiedler(
+    a: onp.ToArrayND[op.JustComplex | npc.number | np.object_, npc.number | np.object_],
+) -> onp.ArrayND[np.float64 | Any]: ...
 
 # keep in sync with fiedler_companion
 @overload
