@@ -33,8 +33,6 @@ _IGNORED_QUALNAMES: Final = {
     "scipy.special.digammainv",
     "scipy.special.log_gammainc",
     "scipy.special.log_gammaincc",
-    "scipy.special.mathieu_ce",
-    "scipy.special.mathieu_se",
     "scipy.stats.VonMises",
     "scipy.stats.circmedian",
 }
