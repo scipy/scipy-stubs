@@ -103,6 +103,24 @@ def find_interval(t: onp.Array1D[np.float64], k: int, xval: float, prev_l: int, 
 
 #
 def fpback(R: onp.Array2D[np.float64], nc: int, y: onp.Array2D[np.float64]) -> onp.Array2D[np.float64]: ...  # undocumented
+def fpback_clamped(
+    R: onp.Array2D[np.float64],
+    nc_free: int,
+    x: onp.Array1D[np.float64],
+    y: onp.Array2D[np.float64],
+    t: onp.Array1D[np.float64],
+    k: int,
+    w: onp.Array1D[np.float64],
+    y_w: onp.Array2D[np.float64],
+    extrapolate: bool = False,
+    ci: onp.Array1D[np.float64] | None = None,
+    cf: onp.Array1D[np.float64] | None = None,
+    /,
+) -> tuple[
+    onp.Array2D[np.float64],  # c
+    onp.Array1D[np.float64],  # residuals
+    float,  # fp
+]: ...  # undocumented
 def fpbacp(
     A1: onp.Array2D[np.float64],
     A2: onp.Array2D[np.float64],
@@ -120,7 +138,7 @@ def fpbacp(
     float,  # fp
 ]: ...  # undocumented
 def fpknot(
-    x: onp.Array1D[np.float64], t: onp.Array1D[np.float64], k: int, residuals: onp.Array2D[np.float64]
+    x: onp.Array1D[np.float64], t: onp.Array1D[np.float64], k: int, residuals: onp.Array1D[np.float64], periodic: bool, /
 ) -> float: ...  # undocumented
 
 #

@@ -98,7 +98,7 @@ class Bunch:
 
 #
 def add_knot(
-    x: onp.Array1D[np.float64], t: onp.Array1D[np.float64], k: int, residuals: onp.Array1D[np.float64]
+    x: onp.Array1D[np.float64], t: onp.Array1D[np.float64], k: int, residuals: onp.Array1D[np.float64], periodic: bool = False
 ) -> onp.Array1D[np.float64]: ...  # undocumented
 
 #
