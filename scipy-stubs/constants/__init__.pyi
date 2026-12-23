@@ -1,4 +1,3 @@
-from . import codata, constants
 from ._codata import *
 from ._constants import *
 
@@ -40,8 +39,6 @@ __all__ = [
     "calorie_th",
     "carat",
     "centi",
-    "codata",
-    "constants",
     "convert_temperature",
     "day",
     "deci",

@@ -1,4 +1,4 @@
-from . import arff, harwell_boeing, idl, matlab, mmio, netcdf, wavfile
+from . import arff, matlab, wavfile
 from ._fortran import FortranEOFError, FortranFile, FortranFormattingError
 from ._harwell_boeing import hb_read, hb_write
 from ._idl import readsav
@@ -11,17 +11,13 @@ __all__ = [
     "FortranFile",
     "FortranFormattingError",
     "arff",
-    "harwell_boeing",
     "hb_read",
     "hb_write",
-    "idl",
     "loadmat",
     "matlab",
     "mminfo",
-    "mmio",
     "mmread",
     "mmwrite",
-    "netcdf",
     "netcdf_file",
     "netcdf_variable",
     "readsav",

@@ -1,4 +1,4 @@
-from . import biasedurn, contingency, distributions, kde, morestats, mstats, mstats_basic, mstats_extras, mvn, qmc, stats
+from . import contingency, distributions, mstats, qmc
 from ._binned_statistic import binned_statistic, binned_statistic_2d, binned_statistic_dd
 from ._binomtest import binomtest
 from ._bws_test import bws_test
@@ -327,7 +327,6 @@ __all__ = [
     "betabinom",
     "betanbinom",
     "betaprime",
-    "biasedurn",
     "binned_statistic",
     "binned_statistic_2d",
     "binned_statistic_dd",
@@ -435,7 +434,6 @@ __all__ = [
     "johnsonsu",
     "kappa3",
     "kappa4",
-    "kde",
     "kendalltau",
     "kruskal",
     "ks_1samp",
@@ -478,17 +476,13 @@ __all__ = [
     "moment",
     "monte_carlo_test",
     "mood",
-    "morestats",
     "moyal",
     "mstats",
-    "mstats_basic",
-    "mstats_extras",
     "multinomial",
     "multiscale_graphcorr",
     "multivariate_hypergeom",
     "multivariate_normal",
     "multivariate_t",
-    "mvn",
     "mvsdist",
     "nakagami",
     "nbinom",
@@ -559,7 +553,6 @@ __all__ = [
     "spearmanr",
     "spearmanrho",
     "special_ortho_group",
-    "stats",
     "studentized_range",
     "t",
     "theilslopes",
