@@ -6,6 +6,7 @@
 
 from types import EllipsisType
 from typing import (
+    Any,
     Generic,
     Literal as L,
     LiteralString,
@@ -180,12 +181,10 @@ __all__ = [
     "lpmv",
     "mathieu_a",
     "mathieu_b",
-    "mathieu_cem",
     "mathieu_modcem1",
     "mathieu_modcem2",
     "mathieu_modsem1",
     "mathieu_modsem2",
-    "mathieu_sem",
     "modfresnelm",
     "modfresnelp",
     "modstruve",
@@ -2832,6 +2831,33 @@ class _UFunc32f(_UFunc32[_NameT_co, _IdentityT_co], Generic[_NameT_co, _Identity
 
 @final
 @type_check_only
+class _UFunc32fDeprecated(_UFunc32[_NameT_co, _IdentityT_co], Generic[_NameT_co, _IdentityT_co]):  # type: ignore[misc]
+    @property
+    @override
+    def ntypes(self, /) -> L[2]: ...
+    @property
+    @override
+    def types(self, /) -> list[L["fff->ff", "ddd->dd"]]: ...
+    #
+    @override
+    @overload  # scalar
+    @deprecated("This function will be removed in SciPy 2.2.0. Use `mathieu_{ce,se}` with `x` in radians instead.")
+    def __call__(
+        self, m: onp.ToFloat64, q: onp.ToFloat64, x: onp.ToFloat64, /, out: _None2 = ..., **kw: Unpack[_Kw32f]
+    ) -> _Tuple2[np.float64 | Any]: ...
+    @overload  # Nd
+    @deprecated("This function will be removed in SciPy 2.2.0. Use `mathieu_{ce,se}` with `x` in radians instead.")
+    def __call__(
+        self, m: _ToFloat64OrND, q: _ToFloat64OrND, x: _ToFloat64OrND, /, out: _None2 = ..., **kw: Unpack[_Kw32f]
+    ) -> _Tuple2[onp.ArrayND[np.float64 | Any]]: ...
+    @overload  # out=<given>
+    @deprecated("This function will be removed in SciPy 2.2.0. Use `mathieu_{ce,se}` with `x` in radians instead.")
+    def __call__[OutT1: _OutArray, OutT2: _OutArray](
+        self, m: _ToFloat64OrND, q: _ToFloat64OrND, x: _ToFloat64OrND, /, out: tuple[OutT1, OutT2], **kw: Unpack[_Kw32f]
+    ) -> tuple[OutT1, OutT2]: ...
+
+@final
+@type_check_only
 class _UFunc41f(_UFunc41[_NameT_co, _IdentityT_co], Generic[_NameT_co, _IdentityT_co]):  # type: ignore[misc]
     @property
     @override
@@ -4830,8 +4856,6 @@ elliprg: _UFunc31fc3[L["elliprg"], L[0]] = ...
 _lambertw: np.ufunc = ...
 
 # fff->ff; ddd->dd
-mathieu_cem: _UFunc32f[L["mathieu_cem"]] = ...
-mathieu_sem: _UFunc32f[L["mathieu_sem"]] = ...
 mathieu_modcem1: _UFunc32f[L["mathieu_modcem1"]] = ...
 mathieu_modcem2: _UFunc32f[L["mathieu_modcem2"]] = ...
 mathieu_modsem1: _UFunc32f[L["mathieu_modsem1"]] = ...

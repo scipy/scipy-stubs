@@ -308,13 +308,9 @@ assert_type(sp.mathieu_ce(_f8_nd, _f8, _f8), tuple[_Float64ND, _Float64ND])
 assert_type(sp.mathieu_ce(_f8, _f8_nd, _f8), tuple[_Float64ND, _Float64ND])
 assert_type(sp.mathieu_ce(_f8, _f8, _f8_nd), tuple[_Float64ND, _Float64ND])
 assert_type(sp.mathieu_se(1.0, 2.0, 0.5), tuple[np.float64, np.float64])
-assert_type(sp.mathieu_cem(1.0, 2.0, 0.5), tuple[np.float64, np.float64])
-assert_type(sp.mathieu_cem(_i4_nd, 2.0, 0.5), tuple[_Float64ND, _Float64ND])
-assert_type(sp.mathieu_cem(1.0, _i4_nd, 0.5), tuple[_Float64ND, _Float64ND])
-assert_type(sp.mathieu_cem(1.0, 2.0, _i4_nd), tuple[_Float64ND, _Float64ND])
-assert_type(sp.mathieu_cem(_f8_nd, _f8, _f8), tuple[_Float64ND, _Float64ND])
-assert_type(sp.mathieu_cem(_f8, _f8_nd, _f8), tuple[_Float64ND, _Float64ND])
-assert_type(sp.mathieu_cem(_f8, _f8, _f8_nd), tuple[_Float64ND, _Float64ND])
+assert_type(sp.mathieu_cem(1.0, 2.0, _f8), tuple[np.float64 | Any, np.float64 | Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sp.mathieu_cem(_f8_nd, _f8, _f8), tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sp.mathieu_cem(_f8, _f8, _f8, out=(_f8_nd, _f8_nd)), tuple[_Float64ND, _Float64ND])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 # _UFunc42f
 assert_type(sp.pro_ang1(_f4, 1.0, 1.0, 1.0), tuple[np.float32, np.float32])

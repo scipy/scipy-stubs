@@ -335,12 +335,10 @@ scipy.special._support_alternative_backends.log_gammaincc
 scipy.special._support_alternative_backends.log_wright_bessel
 scipy.special._support_alternative_backends.mathieu_a
 scipy.special._support_alternative_backends.mathieu_b
-scipy.special._support_alternative_backends.mathieu_cem
 scipy.special._support_alternative_backends.mathieu_modcem1
 scipy.special._support_alternative_backends.mathieu_modcem2
 scipy.special._support_alternative_backends.mathieu_modsem1
 scipy.special._support_alternative_backends.mathieu_modsem2
-scipy.special._support_alternative_backends.mathieu_sem
 scipy.special._support_alternative_backends.modfresnelm
 scipy.special._support_alternative_backends.modfresnelp
 scipy.special._support_alternative_backends.modstruve
@@ -397,8 +395,6 @@ scipy.special._ufuncs.__all__
 scipy.special._ufuncs.digammainv
 scipy.special._ufuncs.log_gammainc
 scipy.special._ufuncs.log_gammaincc
-scipy.special._ufuncs.mathieu_cem
-scipy.special._ufuncs.mathieu_sem
 scipy.special.cython_special.digammainv
 scipy.special.cython_special.log_gammainc
 scipy.special.cython_special.log_gammaincc
