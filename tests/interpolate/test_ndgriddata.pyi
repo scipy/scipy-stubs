@@ -6,6 +6,7 @@ import numpy as np
 import optype.numpy as onp
 
 from scipy.interpolate import CloughTocher2DInterpolator, LinearNDInterpolator, NearestNDInterpolator, griddata
+from scipy.spatial import KDTree
 
 ###
 
@@ -26,6 +27,7 @@ assert_type(nn_f, NearestNDInterpolator[np.float64])
 nn_c = NearestNDInterpolator(pts_2d, _py_c_2d)
 assert_type(nn_c, NearestNDInterpolator[np.complex128])
 assert_type(nn_f(_f, _f), onp.ArrayND[np.float64])
+assert_type(nn_f.tree, KDTree)
 
 ###
 # LinearNDInterpolator

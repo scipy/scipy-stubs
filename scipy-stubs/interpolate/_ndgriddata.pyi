@@ -36,7 +36,8 @@ class _QueryOptions(TypedDict, total=False):
 ###
 
 class NearestNDInterpolator(NDInterpolatorBase[_CT_co], Generic[_CT_co]):
-    tree: KDTree
+    @property
+    def tree(self, /) -> KDTree: ...
 
     #
     @overload
