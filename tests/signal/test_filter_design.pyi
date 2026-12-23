@@ -38,6 +38,7 @@ from scipy.signal import (
     iirfilter,
     iirnotch,
     iirpeak,
+    invfreqz,
     lp2bp,
     lp2bp_zpk,
     lp2bs,
@@ -116,6 +117,10 @@ assert_type(freqz(_f64_1d, _f64_1d, whole=1), tuple[onp.ArrayND[np.float64], onp
 assert_type(freqz_zpk(_f64_1d, _f64_1d, _f64), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.complex128]])
 assert_type(freqz_zpk(_f64_1d, _f64_1d, _f64, _f64_1d), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.complex128]])
 assert_type(freqz_zpk(_f64_1d, _f64_1d, _f64, _c128_1d), tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]])
+
+# invfreqz
+assert_type(invfreqz(_c128_1d, 3, 3), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
+assert_type(invfreqz(_c64_1d, 3, 3, U=_f32_1d), tuple[onp.Array1D[np.float64 | Any], onp.Array1D[np.float64]])
 
 # group_delay
 assert_type(group_delay((_f64_1d, _f64_1d)), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])

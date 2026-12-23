@@ -39,6 +39,7 @@ __all__ = [
     "iirfilter",
     "iirnotch",
     "iirpeak",
+    "invfreqz",
     "lp2bp",
     "lp2bp_zpk",
     "lp2bs",
@@ -210,6 +211,34 @@ def freqz_zpk(
     whole: onp.ToBool = False,
     fs: float = 6.283185307179586,
 ) -> tuple[_ComplexND, _ComplexND]: ...
+
+#
+@overload  # H: +c128; U: +int | ~f64 | ~c128
+def invfreqz(
+    H: onp.ToComplex128_1D,
+    n_zeros: SupportsIndex,
+    n_poles: SupportsIndex,
+    *,
+    U: onp.ToArray1D[complex, npc.inexact64 | npc.integer | np.bool] | None = None,
+    w: onp.ToFloat1D | None = None,
+    fs: float = 6.283185307179586,
+    maxiter: SupportsIndex = 0,
+    tol: float = 1e-8,
+    stabilize: bool = False,
+) -> _Ba1D[np.float64]: ...
+@overload  # fallback
+def invfreqz(
+    H: onp.ToComplex1D,
+    n_zeros: SupportsIndex,
+    n_poles: SupportsIndex,
+    *,
+    U: onp.ToComplex1D | None = None,
+    w: onp.ToFloat1D | None = None,
+    fs: float = 6.283185307179586,
+    maxiter: SupportsIndex = 0,
+    tol: float = 1e-8,
+    stabilize: bool = False,
+) -> tuple[onp.Array1D[np.float64 | Any], _Float1D]: ...
 
 #
 @overload  # w: real

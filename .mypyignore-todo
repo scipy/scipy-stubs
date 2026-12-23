@@ -122,27 +122,20 @@ scipy.optimize._linesearch.line_search_BFGS
 scipy.optimize._lsq.common.right_multiply
 scipy.optimize._trustregion_constr.projections.sksparse_available
 
-scipy.signal.__all__
 scipy.signal._czt.CZT.__init__
 scipy.signal._czt.czt_points
 scipy.signal._delegators.czt_points_signature
 scipy.signal._delegators.czt_signature
 scipy.signal._delegators.decimate_signature
 scipy.signal._delegators.gauss_spline_signature
-scipy.signal._delegators.invfreqz_signature
 scipy.signal._delegators.lombscargle_signature
 scipy.signal._delegators.peak_prominences_signature
 scipy.signal._delegators.peak_widths_signature
 scipy.signal._delegators.unit_impulse_signature
-scipy.signal._filter_design.__all__
-scipy.signal._filter_design.invfreqz
-scipy.signal._signal_api.__all__
-scipy.signal._signal_api.invfreqz
 scipy.signal._spectral_py.lombscargle
 scipy.signal._spline_filters.__all__
 scipy.signal._spline_filters.sepfir2d
 scipy.signal._waveforms.unit_impulse
-scipy.signal.invfreqz
 
 scipy.sparse._base.sparray
 scipy.sparse._matrix.spmatrix
