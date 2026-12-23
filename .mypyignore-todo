@@ -1,15 +1,3 @@
-scipy._lib._elementwise_iterative_method._initialize
-scipy._lib._testutils.IS_WASM
-scipy._lib._testutils.__all__
-scipy._lib._util.GeneratorType
-scipy._lib._util.HAS_ILP64
-scipy._lib._util.HAS_LP64
-scipy._lib._util.USING_ACCELERATE
-scipy._lib._util.copy_if_needed
-scipy._lib._util.get_pickle_state
-scipy._lib._util.output_from_signature
-scipy._lib._util.set_pickle_state
-scipy._lib._util.validate_from_signature
 
 scipy.interpolate._dierckx.fpback_clamped
 scipy.interpolate._fitpack_repro.add_knot
