@@ -15,6 +15,8 @@ type _SVD_ND[ScalarT1: np.generic, ScalarT2: np.generic] = tuple[
     onp.ArrayND[ScalarT1],
 ]  # fmt: skip
 
+type _ToArrayMax2D[PyScalarT, ScalarT: np.generic] = onp.ToArray2D[PyScalarT, ScalarT] | onp.ToArray1D[PyScalarT, ScalarT]
+
 type _LapackDriver = Literal["gesdd", "gesvd"]
 
 # workaround for mypy & pyright's failure to conform to the overload typing specification
@@ -127,7 +129,7 @@ def diagsvd(s: onp.SequenceND[op.JustFloat], M: SupportsIndex, N: SupportsIndex)
 #
 @overload
 def orth(
-    A: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
+    A: _ToArrayMax2D[float, npc.floating64 | npc.integer | np.bool],
     rcond: float | None = None,
     *,
     overwrite_a: bool = False,
@@ -136,7 +138,7 @@ def orth(
 ) -> onp.Array2D[np.float64]: ...
 @overload
 def orth(
-    A: onp.ToJustComplex128_ND,
+    A: onp.ToJustComplex128_2D | onp.ToJustComplex128_1D,
     rcond: float | None = None,
     *,
     overwrite_a: bool = False,
@@ -145,7 +147,7 @@ def orth(
 ) -> onp.Array2D[np.complex128]: ...
 @overload
 def orth[InexactT: np.float32 | np.float64 | np.complex64 | np.complex128](
-    A: onp.ToArrayND[InexactT, InexactT],
+    A: _ToArrayMax2D[InexactT, InexactT],
     rcond: float | None = None,
     *,
     overwrite_a: bool = False,
@@ -156,7 +158,7 @@ def orth[InexactT: np.float32 | np.float64 | np.complex64 | np.complex128](
 #
 @overload
 def null_space(
-    A: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
+    A: _ToArrayMax2D[float, npc.floating64 | npc.integer | np.bool],
     rcond: float | None = None,
     *,
     overwrite_a: bool = False,
@@ -165,7 +167,7 @@ def null_space(
 ) -> onp.Array2D[np.float64]: ...
 @overload
 def null_space(
-    A: onp.ToJustComplex128_ND,
+    A: onp.ToJustComplex128_2D | onp.ToJustComplex128_1D,
     rcond: float | None = None,
     *,
     overwrite_a: bool = False,
@@ -174,7 +176,7 @@ def null_space(
 ) -> onp.Array2D[np.complex128]: ...
 @overload
 def null_space[InexactT: np.float32 | np.float64 | np.complex64 | np.complex128](
-    A: onp.ToArrayND[InexactT, InexactT],
+    A: _ToArrayMax2D[InexactT, InexactT],
     rcond: float | None = None,
     *,
     overwrite_a: bool = False,
