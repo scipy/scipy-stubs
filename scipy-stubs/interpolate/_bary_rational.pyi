@@ -76,33 +76,36 @@ class _BarycentricRational(Generic[_ScalarT_co, _ShapeT_co]):
     def __call__(self, /, z: onp.ToComplex | onp.ToComplexND) -> onp.ArrayND[np.complex128 | Any]: ...
 
     #
-    def residues[ScalarT: npc.inexact, ShapeT: tuple[int, ...]](
-        self: _BarycentricRational[ScalarT, ShapeT], /
-    ) -> onp.ArrayND[ScalarT, ShapeT]: ...
+    @overload
+    def residues[ShapeT: tuple[int, ...]](
+        self: _BarycentricRational[npc.inexact64, ShapeT], /
+    ) -> onp.ArrayND[np.complex128, ShapeT]: ...
+    @overload
+    def residues[ShapeT: tuple[int, ...]](
+        self: _BarycentricRational[npc.inexact32 | np.float16, ShapeT], /
+    ) -> onp.ArrayND[np.complex64, ShapeT]: ...
+    @overload
+    def residues[ShapeT: tuple[int, ...]](
+        self: _BarycentricRational[npc.inexact, ShapeT], /
+    ) -> onp.ArrayND[np.complex128 | Any, ShapeT]: ...
 
     #
     @overload
-    def poles(self: _BarycentricRational[npc.inexact64 | np.float16], /) -> onp.Array1D[np.complex128]: ...
+    def poles(self: _BarycentricRational[npc.inexact80 | npc.inexact64], /) -> onp.Array1D[np.complex128]: ...
     @overload
-    def poles(self: _BarycentricRational[npc.inexact32], /) -> onp.Array1D[np.complex64]: ...
-    @overload
-    def poles(self: _BarycentricRational[npc.inexact80], /) -> onp.Array1D[np.clongdouble]: ...
+    def poles(self: _BarycentricRational[npc.inexact32 | np.float16], /) -> onp.Array1D[np.complex64]: ...
     @overload
     def poles(self: _BarycentricRational[npc.inexact], /) -> onp.Array1D[np.complex128 | Any]: ...
 
     #
     @overload
     def roots[ShapeT: tuple[int, ...]](
-        self: _BarycentricRational[npc.inexact64 | np.float16, ShapeT], /
+        self: _BarycentricRational[npc.inexact80 | npc.inexact64, ShapeT], /
     ) -> onp.ArrayND[np.complex128, ShapeT]: ...
     @overload
     def roots[ShapeT: tuple[int, ...]](
-        self: _BarycentricRational[npc.inexact32, ShapeT], /
+        self: _BarycentricRational[npc.inexact32 | np.float16, ShapeT], /
     ) -> onp.ArrayND[np.complex64, ShapeT]: ...
-    @overload
-    def roots[ShapeT: tuple[int, ...]](
-        self: _BarycentricRational[npc.inexact80, ShapeT], /
-    ) -> onp.ArrayND[np.clongdouble, ShapeT]: ...
     @overload
     def roots[ShapeT: tuple[int, ...]](
         self: _BarycentricRational[npc.inexact, ShapeT], /
