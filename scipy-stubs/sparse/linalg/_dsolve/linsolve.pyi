@@ -32,6 +32,7 @@ _NumberT_contra = TypeVar("_NumberT_contra", bound=npc.number, contravariant=Tru
 _InexactT_co = TypeVar("_InexactT_co", bound=np.float32 | np.float64 | np.complex64 | np.complex128, covariant=True)
 
 type _PermcSpec = Literal["COLAMD", "NATURAL", "MMD_ATA", "MMD_AT_PLUS_A"]
+type _Trans = Literal["N", "T", "H"]
 
 type _ToF32Mat = _Sparse2D[np.float32] | nptc.CanArray[tuple[Any, ...], np.dtype[np.float32]]
 type _ToF64Mat = _Sparse2D[np.float64 | npc.integer] | onp.ToInt2D | onp.ToJustFloat64_2D
@@ -71,13 +72,13 @@ def use_solver(*, useUmfpack: bool = True, assumeSortedIndices: bool = False) ->
 
 # NOTE: the mypy ignores work around a mypy bug in overload overlap checking
 @overload
-def factorized(A: _ToF64Mat) -> _SuperLU_solve[_AsF64, np.float64]: ...  # type: ignore[overload-overlap]
+def factorized(A: _ToF64Mat, use_umfpack: bool = True) -> _SuperLU_solve[_AsF64, np.float64]: ...  # type: ignore[overload-overlap]
 @overload
-def factorized(A: _ToC128Mat) -> _SuperLU_solve[_AsC128, np.complex128]: ...  # type: ignore[overload-overlap]
+def factorized(A: _ToC128Mat, use_umfpack: bool = True) -> _SuperLU_solve[_AsC128, np.complex128]: ...  # type: ignore[overload-overlap]
 @overload
-def factorized(A: _ToF32Mat) -> _SuperLU_solve[_AsF32, np.float32]: ...
+def factorized(A: _ToF32Mat, use_umfpack: bool = True) -> _SuperLU_solve[_AsF32, np.float32]: ...
 @overload
-def factorized(A: _ToC64Mat) -> _SuperLU_solve[_AsC64, np.complex64]: ...
+def factorized(A: _ToC64Mat, use_umfpack: bool = True) -> _SuperLU_solve[_AsC64, np.complex64]: ...
 
 #
 @overload  # 2d ~f64 array, 2d float sparse
@@ -86,6 +87,9 @@ def spsolve(
     b: _ToFloatSparse2D,
     permc_spec: _PermcSpec | None = None,
     use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
 ) -> csc_array[np.float64]: ...
 @overload  # 2d ~f64 array, 2d complex sparse
 def spsolve(
@@ -93,6 +97,9 @@ def spsolve(
     b: _spbase[npc.complexfloating, tuple[int, int]],
     permc_spec: _PermcSpec | None = None,
     use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
 ) -> csc_array[np.complex128]: ...
 @overload  # 2d ~c128 array, 2d sparse
 def spsolve(
@@ -100,26 +107,59 @@ def spsolve(
     b: _ToInexactSparse2D,
     permc_spec: _PermcSpec | None = None,
     use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
 ) -> csc_array[np.complex128]: ...
 @overload  # 2d array, 2d sparse
 def spsolve(
-    A: sparray[Any] | onp.ToComplex2D, b: _ToInexactSparse2D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
+    A: sparray[Any] | onp.ToComplex2D,
+    b: _ToInexactSparse2D,
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
 ) -> csc_array[Any]: ...
 @overload  # 2d ~f64 matrix, 2d float sparse
 def spsolve(
-    A: spmatrix[_F64], b: _ToFloatSparse2D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
+    A: spmatrix[_F64],
+    b: _ToFloatSparse2D,
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
 ) -> csc_matrix[np.float64]: ...
 @overload  # 2d ~c128 matrix, 2d sparse
 def spsolve(
-    A: spmatrix[np.complex128], b: _ToInexactSparse2D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
+    A: spmatrix[np.complex128],
+    b: _ToInexactSparse2D,
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
 ) -> csc_matrix[np.complex128]: ...
 @overload  # 2d matrix, 2d sparse
 def spsolve(
-    A: spmatrix[Any], b: _ToInexactSparse2D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
+    A: spmatrix[Any],
+    b: _ToInexactSparse2D,
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
 ) -> csc_matrix[Any]: ...
 @overload  # 2d unknown sparse, 2d sparse
 def spsolve(
-    A: _ToInexactSparse2D, b: _ToInexactSparse2D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
+    A: _ToInexactSparse2D,
+    b: _ToInexactSparse2D,
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
 ) -> _spbase[np.float64 | Any, tuple[int, int]]: ...
 @overload  # 2d ~f64, 1d float sparse
 def spsolve(
@@ -127,10 +167,19 @@ def spsolve(
     b: _spbase[_ToFloat, tuple[int]],
     permc_spec: _PermcSpec | None = None,
     use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
 ) -> coo_array[np.float64, tuple[int]]: ...
 @overload  # 2d ~c128, 1d sparse
 def spsolve(
-    A: _ToC128Mat, b: _spbase[Any, tuple[int]], permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
+    A: _ToC128Mat,
+    b: _spbase[Any, tuple[int]],
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
 ) -> coo_array[np.complex128, tuple[int]]: ...
 @overload  # 2d, 1d sparse
 def spsolve(
@@ -138,34 +187,79 @@ def spsolve(
     b: _spbase[Any, tuple[int]],
     permc_spec: _PermcSpec | None = None,
     use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
 ) -> coo_array[Any, tuple[int]]: ...
 @overload  # 2d float, 1d float
 def spsolve(
-    A: _ToFloatMat, b: onp.ToFloatStrict1D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
+    A: _ToFloatMat,
+    b: onp.ToFloatStrict1D,
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
 ) -> onp.Array1D[np.float64]: ...
 @overload  # 2d float, 2d float
 def spsolve(
-    A: _ToFloatMat, b: onp.ToFloatStrict2D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
+    A: _ToFloatMat,
+    b: onp.ToFloatStrict2D,
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
 ) -> onp.Array2D[np.float64]: ...
 @overload  # 2d float, 1d or 2d float
 def spsolve(
-    A: _ToFloatMat, b: onp.ToFloat2D | onp.ToFloat1D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
+    A: _ToFloatMat,
+    b: onp.ToFloat2D | onp.ToFloat1D,
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # 2d complex, 1d complex
 def spsolve(
-    A: _ToComplexMat, b: onp.ToComplexStrict1D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
+    A: _ToComplexMat,
+    b: onp.ToComplexStrict1D,
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
 ) -> onp.Array1D[np.complex128]: ...
 @overload  # 2d complex, 2d complex
 def spsolve(
-    A: _ToComplexMat, b: onp.ToComplexStrict2D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
+    A: _ToComplexMat,
+    b: onp.ToComplexStrict2D,
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
 ) -> onp.Array2D[np.complex128]: ...
 @overload  # 2d complex, 1d or 2d complex
 def spsolve(
-    A: _ToComplexMat, b: onp.ToComplex2D | onp.ToComplex1D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
+    A: _ToComplexMat,
+    b: onp.ToComplex2D | onp.ToComplex1D,
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # 2d inexact, 1d or 2d inexact
 def spsolve(
-    A: _ToInexactMat, b: onp.ToComplex2D | onp.ToComplex1D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
+    A: _ToInexactMat,
+    b: onp.ToComplex2D | onp.ToComplex1D,
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
 ) -> onp.ArrayND[np.float64 | np.complex128]: ...
 
 #

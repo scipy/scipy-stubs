@@ -60,6 +60,7 @@ assert_type(use_solver(), None)
 solve_f64 = factorized(f64_mat)
 assert_type(solve_f64(b_f), onp.Array1D[np.float64])
 assert_type(solve_f64(b_f2d), onp.Array2D[np.float64])
+assert_type(factorized(f64_mat, use_umfpack=False)(b_f), onp.Array1D[np.float64])
 
 solve_c128 = factorized(c128_mat)
 assert_type(solve_c128(b_c), onp.Array1D[np.complex128])
@@ -94,6 +95,7 @@ assert_type(spsolve(f64_mat, b_f), onp.Array1D[np.float64])
 assert_type(spsolve(f64_mat, b_f2d), onp.Array2D[np.float64])
 assert_type(spsolve(c128_mat, b_c), onp.Array1D[np.complex128])
 assert_type(spsolve(c128_mat, b_c2d), onp.Array2D[np.complex128])
+assert_type(spsolve(b_sparse, b_sparse, trans="T", rhs_block_size=2), csc_array[np.float64])
 
 # spsolve_triangular
 assert_type(spsolve_triangular(f64_mat, b_f), onp.Array1D[np.float64])

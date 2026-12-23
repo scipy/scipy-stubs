@@ -127,9 +127,6 @@ scipy.signal._waveforms.unit_impulse
 scipy.sparse._base.sparray
 scipy.sparse._matrix.spmatrix
 
-scipy.sparse.linalg._dsolve.linsolve.factorized
-scipy.sparse.linalg._dsolve.linsolve.spsolve
-
 scipy.special._basic.__all__
 scipy.special._basic.polygamma
 scipy.special._basic.sinc
