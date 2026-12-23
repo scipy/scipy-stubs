@@ -311,6 +311,7 @@ class bsr_matrix(_bsr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
 
     # NOTE: keep in sync with `bsr_array.__init__`
     @overload  # matrix-like (known dtype), dtype: None
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `bsr_array` instead.")
     def __init__(
         self,
         /,
@@ -323,6 +324,7 @@ class bsr_matrix(_bsr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like, dtype: None
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `bsr_array` instead.")
     def __init__(
         self: bsr_matrix[np.float64],
         /,
@@ -335,6 +337,7 @@ class bsr_matrix(_bsr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like, dtype: bool-like
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `bsr_array` instead.")
     def __init__(
         self: bsr_matrix[np.bool],
         /,
@@ -347,6 +350,7 @@ class bsr_matrix(_bsr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like, dtype: <known>
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `bsr_array` instead.")
     def __init__(
         self,
         /,
@@ -359,6 +363,7 @@ class bsr_matrix(_bsr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # matrix-like builtins.bool, dtype: bool-like | None
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `bsr_array` instead.")
     def __init__(
         self: bsr_matrix[np.bool],
         /,
@@ -371,6 +376,7 @@ class bsr_matrix(_bsr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # matrix-like builtins.int, dtype: int-like | None
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `bsr_array` instead.")
     def __init__(
         self: bsr_matrix[np.int_],
         /,
@@ -383,6 +389,7 @@ class bsr_matrix(_bsr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # matrix-like builtins.float, dtype: float64-like | None
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `bsr_array` instead.")
     def __init__(
         self: bsr_matrix[np.float64],
         /,
@@ -395,6 +402,7 @@ class bsr_matrix(_bsr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # matrix-like builtins.complex, dtype: complex128-like | None
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `bsr_array` instead.")
     def __init__(
         self: bsr_matrix[np.complex128],
         /,
@@ -407,6 +415,7 @@ class bsr_matrix(_bsr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # dtype: <known> (positional)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `bsr_array` instead.")
     def __init__(
         self,
         /,
@@ -419,6 +428,7 @@ class bsr_matrix(_bsr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # dtype: <known> (keyword)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `bsr_array` instead.")
     def __init__(
         self,
         /,
@@ -431,6 +441,7 @@ class bsr_matrix(_bsr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # dtype: <unknown>
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `bsr_array` instead.")
     def __init__(
         self,
         /,

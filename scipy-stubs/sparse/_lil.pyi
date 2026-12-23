@@ -347,6 +347,7 @@ class lil_matrix(_lil_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
 
     # NOTE: keep the in sync with `lil_array.__init__`
     @overload  # matrix-like (known dtype), dtype: None
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `lil_array` instead.")
     def __init__(
         self,
         /,
@@ -358,6 +359,7 @@ class lil_matrix(_lil_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like, dtype: float64-like | None
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `lil_array` instead.")
     def __init__(
         self: lil_matrix[np.float64],
         /,
@@ -369,6 +371,7 @@ class lil_matrix(_lil_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like, dtype: bool-like (positional)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `lil_array` instead.")
     def __init__(
         self: lil_matrix[np.bool],
         /,
@@ -380,6 +383,7 @@ class lil_matrix(_lil_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like, dtype: bool-like (keyword)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `lil_array` instead.")
     def __init__(
         self: lil_matrix[np.bool],
         /,
@@ -391,6 +395,7 @@ class lil_matrix(_lil_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like, dtype: int-like (positional)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `lil_array` instead.")
     def __init__(
         self: lil_matrix[np.int_],
         /,
@@ -402,6 +407,7 @@ class lil_matrix(_lil_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like, dtype: int-like (keyword)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `lil_array` instead.")
     def __init__(
         self: lil_matrix[np.int_],
         /,
@@ -413,6 +419,7 @@ class lil_matrix(_lil_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like, dtype: float64-like (positional)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `lil_array` instead.")
     def __init__(
         self: lil_matrix[np.float64],
         /,
@@ -424,6 +431,7 @@ class lil_matrix(_lil_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like, dtype: float64-like (keyword)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `lil_array` instead.")
     def __init__(
         self: lil_matrix[np.float64],
         /,
@@ -435,6 +443,7 @@ class lil_matrix(_lil_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like, dtype: complex128-like (positional)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `lil_array` instead.")
     def __init__(
         self: lil_matrix[np.complex128],
         /,
@@ -446,6 +455,7 @@ class lil_matrix(_lil_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like, dtype: complex128-like (keyword)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `lil_array` instead.")
     def __init__(
         self: lil_matrix[np.complex128],
         /,
@@ -457,6 +467,7 @@ class lil_matrix(_lil_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # matrix-like builtins.bool, dtype: bool-like | None
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `lil_array` instead.")
     def __init__(
         self: lil_matrix[np.bool],
         /,
@@ -468,6 +479,7 @@ class lil_matrix(_lil_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # matrix-like builtins.int, dtype: int-like | None
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `lil_array` instead.")
     def __init__(
         self: lil_matrix[np.int_],
         /,
@@ -479,6 +491,7 @@ class lil_matrix(_lil_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # matrix-like builtins.float, dtype: float64-like | None
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `lil_array` instead.")
     def __init__(
         self: lil_matrix[np.float64],
         /,
@@ -490,6 +503,7 @@ class lil_matrix(_lil_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # matrix-like builtins.complex, dtype: complex128-like | None
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `lil_array` instead.")
     def __init__(
         self: lil_matrix[np.complex128],
         /,
@@ -501,6 +515,7 @@ class lil_matrix(_lil_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # dtype: <known> (positional)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `lil_array` instead.")
     def __init__(
         self,
         /,
@@ -512,6 +527,7 @@ class lil_matrix(_lil_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # dtype: <known> (keyword)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `lil_array` instead.")
     def __init__(
         self,
         /,
@@ -523,6 +539,7 @@ class lil_matrix(_lil_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # dtype: <unknown>
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `lil_array` instead.")
     def __init__(
         self,
         /,

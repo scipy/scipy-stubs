@@ -123,17 +123,17 @@ assert_type(sparse.issparse("duck"), bool)
 ###
 # constructors with different formats
 
-assert_type(sparse.coo_matrix((i64_1d, (i64_1d, i64_1d)), shape=shape_2d), sparse.coo_matrix[np.int64])
-assert_type(sparse.csr_matrix(f64_2d), sparse.csr_matrix[np.float64])
-assert_type(sparse.csc_matrix(f64_2d), sparse.csc_matrix[np.float64])
+assert_type(sparse.coo_matrix((i64_1d, (i64_1d, i64_1d)), shape=shape_2d), sparse.coo_matrix[np.int64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.csr_matrix(f64_2d), sparse.csr_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.csc_matrix(f64_2d), sparse.csc_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
-assert_type(sparse.bsr_matrix(shape_2d), sparse.bsr_matrix[np.float64])
-assert_type(sparse.coo_matrix(shape_2d), sparse.coo_matrix[np.float64])
-assert_type(sparse.csc_matrix(shape_2d), sparse.csc_matrix[np.float64])
-assert_type(sparse.csr_matrix(shape_2d), sparse.csr_matrix[np.float64])
-assert_type(sparse.dia_matrix(shape_2d), sparse.dia_matrix[np.float64])
-assert_type(sparse.dok_matrix(shape_2d), sparse.dok_matrix[np.float64])
-assert_type(sparse.lil_matrix(shape_2d), sparse.lil_matrix[np.float64])
+assert_type(sparse.bsr_matrix(shape_2d), sparse.bsr_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.coo_matrix(shape_2d), sparse.coo_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.csc_matrix(shape_2d), sparse.csc_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.csr_matrix(shape_2d), sparse.csr_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.dia_matrix(shape_2d), sparse.dia_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.dok_matrix(shape_2d), sparse.dok_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.lil_matrix(shape_2d), sparse.lil_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_type(sparse.coo_array((i64_1d, (i64_1d, i64_1d)), shape=shape_2d), sparse.coo_array[np.int64, tuple[int, int]])
 assert_type(sparse.bsr_array(f64_2d), sparse.bsr_array[np.float64])

@@ -432,6 +432,7 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
 
     # NOTE: keep in sync with `csc_matrix.__init__`
     @overload  # matrix-like (known dtype)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
     def __init__[ST: _Scalar](
         self: csr_matrix[ST],  # this self annotation works around a mypy bug
         /,
@@ -443,6 +444,7 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # matrix-like (known dtype)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
     def __init__[ST: _Scalar, IndexT: onp.ToJustInt1D](
         self: csr_matrix[ST],  # this self annotation works around a mypy bug
         /,
@@ -454,6 +456,7 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
     def __init__[IndexT: onp.ToJustInt1D](
         self: csr_matrix[np.float64],
         /,
@@ -465,6 +468,7 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like, dtype: bool-like
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
     def __init__[IndexT: onp.ToJustInt1D](
         self: csr_matrix[np.bool],
         /,
@@ -476,6 +480,7 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like, dtype: <known>
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
     def __init__[IndexT: onp.ToJustInt1D](
         self,
         /,
@@ -487,6 +492,7 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d array-like bool, dtype: bool-like | None
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
     def __init__[IndexT: onp.ToJustInt1D](
         self: csr_matrix[np.bool],
         /,
@@ -498,6 +504,7 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d array-like ~int, dtype: int-like | None
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
     def __init__[IndexT: onp.ToJustInt1D](
         self: csr_matrix[np.int64],
         /,
@@ -509,6 +516,7 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d array-like ~float, dtype: float64-like | None
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
     def __init__[IndexT: onp.ToJustInt1D](
         self: csr_matrix[np.float64],
         /,
@@ -520,6 +528,7 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d array-like ~complex, dtype: complex128-like | None
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
     def __init__[IndexT: onp.ToJustInt1D](
         self: csr_matrix[np.complex128],
         /,
@@ -531,6 +540,7 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-D, dtype: <known> (positional)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
     def __init__[IndexT: onp.ToJustInt1D](
         self,
         /,
@@ -542,6 +552,7 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-D, dtype: <known> (keyword)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
     def __init__(
         self,
         /,
@@ -553,6 +564,7 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # dtype: <unknown>
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
     def __init__[IndexT: onp.ToJustInt1D](
         self,
         /,

@@ -31,7 +31,7 @@ dok_matrix(1)  # type: ignore[call-overload]  # pyright: ignore[reportArgumentTy
 
 assert_type(dok_array((2,)), dok_array[np.float64, tuple[int]])
 assert_type(dok_array((2, 3)), dok_array[np.float64, tuple[int, int]])
-assert_type(dok_matrix((2, 3)), dok_matrix[np.float64])
+assert_type(dok_matrix((2, 3)), dok_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_type(dok_array((2,), dtype=np.bool), dok_array[np.bool, tuple[int]])
 assert_type(dok_array((2, 3), dtype=np.bool), dok_array[np.bool, tuple[int, int]])
@@ -47,14 +47,14 @@ assert_type(dok_array((2, 3), dtype=np.uint8), dok_array[np.uint8, tuple[int, in
 assert_type(dok_array((2, 3), dtype=np.float32), dok_array[np.float32, tuple[int, int]])
 assert_type(dok_array((2, 3), dtype=np.complex64), dok_array[np.complex64, tuple[int, int]])
 
-assert_type(dok_matrix((2, 3), dtype=np.bool), dok_matrix[np.bool])
-assert_type(dok_matrix((2, 3), dtype=np.int64), dok_matrix[np.int64])
-assert_type(dok_matrix((2, 3), dtype=np.float64), dok_matrix[np.float64])
-assert_type(dok_matrix((2, 3), dtype=np.complex128), dok_matrix[np.complex128])
-assert_type(dok_matrix((2, 3), dtype=np.int8), dok_matrix[np.int8])
-assert_type(dok_matrix((2, 3), dtype=np.float32), dok_matrix[np.float32])
-assert_type(dok_matrix((2, 3), dtype=np.complex64), dok_matrix[np.complex64])
-assert_type(dok_matrix((2, 3), dtype=int), dok_matrix[Any])
+assert_type(dok_matrix((2, 3), dtype=np.bool), dok_matrix[np.bool])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(dok_matrix((2, 3), dtype=np.int64), dok_matrix[np.int64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(dok_matrix((2, 3), dtype=np.float64), dok_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(dok_matrix((2, 3), dtype=np.complex128), dok_matrix[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(dok_matrix((2, 3), dtype=np.int8), dok_matrix[np.int8])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(dok_matrix((2, 3), dtype=np.float32), dok_matrix[np.float32])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(dok_matrix((2, 3), dtype=np.complex64), dok_matrix[np.complex64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(dok_matrix((2, 3), dtype=int), dok_matrix[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_type(dok_array(_py_b_1d), dok_array[np.bool, tuple[int]])
 assert_type(dok_array(_py_i_1d), dok_array[np.int64, tuple[int]])
@@ -66,13 +66,13 @@ assert_type(dok_array(_py_i_2d), dok_array[np.int64, tuple[int, int]])
 assert_type(dok_array(_py_f_2d), dok_array[np.float64, tuple[int, int]])
 assert_type(dok_array(_py_c_2d), dok_array[np.complex128, tuple[int, int]])
 
-assert_type(dok_matrix(_py_b_2d), dok_matrix[np.bool])
-assert_type(dok_matrix(_py_i_2d), dok_matrix[np.int64])
-assert_type(dok_matrix(_py_f_2d), dok_matrix[np.float64])
-assert_type(dok_matrix(_py_c_2d), dok_matrix[np.complex128])
+assert_type(dok_matrix(_py_b_2d), dok_matrix[np.bool])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(dok_matrix(_py_i_2d), dok_matrix[np.int64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(dok_matrix(_py_f_2d), dok_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(dok_matrix(_py_c_2d), dok_matrix[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_type(dok_array(_py_f_2d, shape=_py_i_1d), dok_array[np.float64, tuple[int, int]])
-assert_type(dok_matrix(_py_f_2d, shape=_shape_nd), dok_matrix[np.float64])
+assert_type(dok_matrix(_py_f_2d, shape=_shape_nd), dok_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(dok_array(dok_arr, shape=_py_i_1d), dok_array[ScalarType, tuple[int, int]])
 
 ###

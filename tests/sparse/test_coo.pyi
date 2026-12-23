@@ -93,35 +93,35 @@ coo_arr[_intp] = 0
 ###
 # coo_matrix
 
-assert_type(coo_matrix([[True]]), coo_matrix[np.bool])
-assert_type(coo_matrix([[1]]), coo_matrix[np.int_])
-assert_type(coo_matrix([[1.0]]), coo_matrix[np.float64])
-assert_type(coo_matrix([[1j]]), coo_matrix[np.complex128])
-assert_type(coo_matrix(_py_i_1d), coo_matrix[np.int_])
+assert_type(coo_matrix([[True]]), coo_matrix[np.bool])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(coo_matrix([[1]]), coo_matrix[np.int_])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(coo_matrix([[1.0]]), coo_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(coo_matrix([[1j]]), coo_matrix[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(coo_matrix(_py_i_1d), coo_matrix[np.int_])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
-assert_type(coo_matrix((_f64_1d, (_py_i_1d, _py_i_1d))), coo_matrix[np.float64])
-assert_type(coo_matrix((_py_b_1d, (_py_i_1d, _py_i_1d))), coo_matrix[np.bool])
-assert_type(coo_matrix((_py_i_1d, (_py_i_1d, _py_i_1d))), coo_matrix[np.int_])
-assert_type(coo_matrix((_py_f_1d, (_py_i_1d, _py_i_1d))), coo_matrix[np.float64])
-assert_type(coo_matrix((_py_c_1d, (_py_i_1d, _py_i_1d))), coo_matrix[np.complex128])
-assert_type(coo_matrix((_f64_1d, (_py_i_1d, _py_i_1d)), shape=_shape_nd), coo_matrix[np.float64])
-assert_type(coo_matrix((_f64_1d, [_py_i_1d, _py_i_1d])), coo_matrix[np.float64])
+assert_type(coo_matrix((_f64_1d, (_py_i_1d, _py_i_1d))), coo_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(coo_matrix((_py_b_1d, (_py_i_1d, _py_i_1d))), coo_matrix[np.bool])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(coo_matrix((_py_i_1d, (_py_i_1d, _py_i_1d))), coo_matrix[np.int_])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(coo_matrix((_py_f_1d, (_py_i_1d, _py_i_1d))), coo_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(coo_matrix((_py_c_1d, (_py_i_1d, _py_i_1d))), coo_matrix[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(coo_matrix((_f64_1d, (_py_i_1d, _py_i_1d)), shape=_shape_nd), coo_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(coo_matrix((_f64_1d, [_py_i_1d, _py_i_1d])), coo_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
-assert_type(coo_matrix((_f64_1d, (_py_i_1d, _py_i_1d)), dtype=float), coo_matrix[np.float64])
-assert_type(coo_matrix((_f64_1d, (_py_i_1d, _py_i_1d)), dtype=bool), coo_matrix[np.bool])
-assert_type(coo_matrix((_f64_1d, (_py_i_1d, _py_i_1d)), dtype=np.float32), coo_matrix[np.float32])
-assert_type(coo_matrix((_f64_1d, (_py_i_1d, _py_i_1d)), None, np.float32), coo_matrix[np.float32])
+assert_type(coo_matrix((_f64_1d, (_py_i_1d, _py_i_1d)), dtype=float), coo_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(coo_matrix((_f64_1d, (_py_i_1d, _py_i_1d)), dtype=bool), coo_matrix[np.bool])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(coo_matrix((_f64_1d, (_py_i_1d, _py_i_1d)), dtype=np.float32), coo_matrix[np.float32])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(coo_matrix((_f64_1d, (_py_i_1d, _py_i_1d)), None, np.float32), coo_matrix[np.float32])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
-assert_type(coo_matrix((2, 3)), coo_matrix[np.float64])
-assert_type(coo_matrix((2, 3), dtype=np.bool), coo_matrix[np.bool])
-assert_type(coo_matrix((2, 3), dtype=np.int64), coo_matrix[np.int64])
-assert_type(coo_matrix((2, 3), dtype=np.float64), coo_matrix[np.float64])
-assert_type(coo_matrix((2, 3), dtype=np.complex128), coo_matrix[np.complex128])
-assert_type(coo_matrix((2, 3), dtype=np.int8), coo_matrix[np.int8])
-assert_type(coo_matrix((2, 3), dtype=np.uint8), coo_matrix[np.uint8])
-assert_type(coo_matrix((2, 3), dtype=np.float32), coo_matrix[np.float32])
-assert_type(coo_matrix((2, 3), dtype=np.complex64), coo_matrix[np.complex64])
-assert_type(coo_matrix((2, 3), dtype=int), coo_matrix[Any])
+assert_type(coo_matrix((2, 3)), coo_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(coo_matrix((2, 3), dtype=np.bool), coo_matrix[np.bool])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(coo_matrix((2, 3), dtype=np.int64), coo_matrix[np.int64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(coo_matrix((2, 3), dtype=np.float64), coo_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(coo_matrix((2, 3), dtype=np.complex128), coo_matrix[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(coo_matrix((2, 3), dtype=np.int8), coo_matrix[np.int8])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(coo_matrix((2, 3), dtype=np.uint8), coo_matrix[np.uint8])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(coo_matrix((2, 3), dtype=np.float32), coo_matrix[np.float32])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(coo_matrix((2, 3), dtype=np.complex64), coo_matrix[np.complex64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(coo_matrix((2, 3), dtype=int), coo_matrix[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 # .getnnz() (only matrix)
 assert_type(coo_mat.getnnz(), int)
