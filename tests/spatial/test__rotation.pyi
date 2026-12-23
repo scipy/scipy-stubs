@@ -77,6 +77,7 @@ assert_type(Rotation.random(4), Rotation[tuple[int]])
 assert_type(Rotation.random(shape=_1d), Rotation[tuple[int]])
 assert_type(Rotation.random(shape=_2d), Rotation[tuple[int, int]])
 assert_type(Rotation.random(shape=_3d), Rotation[tuple[int, int, int]])
+assert_type(Rotation.random(4, random_state=0), Rotation)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 # concatenate
 

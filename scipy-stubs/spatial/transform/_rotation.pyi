@@ -1,7 +1,7 @@
 from collections.abc import Iterator, Sequence
 from types import EllipsisType, GenericAlias, ModuleType
 from typing import Any, Final, Generic, Literal as L, Never, Self, SupportsIndex, overload, override
-from typing_extensions import TypeVar
+from typing_extensions import TypeVar, deprecated
 
 import numpy as np
 import optype.numpy as onp
@@ -440,19 +440,21 @@ class Rotation(Generic[_ShapeT_co]):
     #
     @overload
     @staticmethod
-    def random(
-        num: None = None, rng: onp.random.ToRNG | None = None, *, shape: None = None, random_state: onp.random.ToRNG | None = None
-    ) -> Rotation[tuple[()]]: ...
+    def random(num: None = None, rng: onp.random.ToRNG | None = None, *, shape: None = None) -> Rotation[tuple[()]]: ...
     @overload
     @staticmethod
-    def random(
-        num: int, rng: onp.random.ToRNG | None = None, *, shape: None = None, random_state: onp.random.ToRNG | None = None
-    ) -> Rotation[tuple[int]]: ...
+    def random(num: int, rng: onp.random.ToRNG | None = None, *, shape: None = None) -> Rotation[tuple[int]]: ...
     @overload
     @staticmethod
     def random[ShapeT: tuple[int, ...]](
-        num: None = None, rng: onp.random.ToRNG | None = None, *, shape: ShapeT, random_state: onp.random.ToRNG | None = None
+        num: None = None, rng: onp.random.ToRNG | None = None, *, shape: ShapeT
     ) -> Rotation[ShapeT]: ...
+    @overload  # random_state=<given>
+    @staticmethod
+    @deprecated("The `random_state` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
+    def random(
+        num: int | None = None, *, shape: int | tuple[int, ...] | None = None, random_state: onp.random.ToRNG | None
+    ) -> Rotation: ...
 
     #
     @overload
