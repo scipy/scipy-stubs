@@ -16,6 +16,7 @@ type _Float1D = onp.Array1D[np.float64]
 
 ###
 
+_py_f_1d: list[float]
 _i64_1d: onp.Array1D[np.int_]
 _f64_1d: onp.Array1D[np.float64]
 
@@ -25,11 +26,13 @@ _f64_1d: onp.Array1D[np.float64]
 
 assert_type(argrelmin(_i64_1d), tuple[onp.ArrayND[np.intp], ...])
 assert_type(argrelmin(_f64_1d), tuple[onp.ArrayND[np.intp], ...])
+assert_type(argrelmin(_py_f_1d), tuple[onp.ArrayND[np.intp], ...])
 
 # argrelmax
 
 assert_type(argrelmax(_i64_1d), tuple[onp.ArrayND[np.intp], ...])
 assert_type(argrelmax(_f64_1d), tuple[onp.ArrayND[np.intp], ...])
+assert_type(argrelmax(_py_f_1d), tuple[onp.ArrayND[np.intp], ...])
 
 # argrelextrema
 
@@ -38,6 +41,7 @@ def _cmp_f64(a: onp.ArrayND[np.float64], b: onp.ArrayND[np.float64]) -> onp.Arra
 
 assert_type(argrelextrema(_i64_1d, _cmp_i64), tuple[onp.ArrayND[np.intp], ...])
 assert_type(argrelextrema(_f64_1d, _cmp_f64), tuple[onp.ArrayND[np.intp], ...])
+assert_type(argrelextrema(_py_f_1d, np.greater), tuple[onp.ArrayND[np.intp], ...])
 
 # peak_prominences
 
