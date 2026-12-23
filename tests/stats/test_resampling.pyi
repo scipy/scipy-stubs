@@ -124,6 +124,7 @@ assert_type(
 # BootstrapMethod
 assert_type(BootstrapMethod(), BootstrapMethod)
 assert_type(BootstrapMethod(n_resamples=999, method="percentile"), BootstrapMethod)
+assert_type(BootstrapMethod().random_state, onp.random.ToRNG | None)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 # MonteCarloMethod
 assert_type(MonteCarloMethod(), MonteCarloMethod)
@@ -132,6 +133,8 @@ assert_type(MonteCarloMethod(n_resamples=999), MonteCarloMethod)
 # PermutationMethod
 assert_type(PermutationMethod(), PermutationMethod)
 assert_type(PermutationMethod(n_resamples=np.inf), PermutationMethod)
+assert_type(PermutationMethod(random_state=None), PermutationMethod)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(PermutationMethod().random_state, onp.random.ToRNG | None)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 # power
 assert_type(
