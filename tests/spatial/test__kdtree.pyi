@@ -10,6 +10,7 @@ from scipy.spatial import KDTree, Rectangle, cKDTree, distance_matrix, minkowski
 
 ###
 
+_f32_1d: onp.Array1D[np.float32]
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 _f64_nd: onp.ArrayND[np.float64]
@@ -88,12 +89,24 @@ _rect = Rectangle(maxes=[1.0, 2.0, 3.0], mins=[0.0, 0.0, 0.0])
 assert_type(_rect.maxes, onp.Array1D[np.float64])
 assert_type(_rect.mins, onp.Array1D[np.float64])
 assert_type(_rect.volume(), np.float64)
-assert_type(_rect.split(0, 0.5), tuple[Rectangle, Rectangle])
+assert_type(_rect.split(0, 0.5), tuple[Rectangle[np.float64], Rectangle[np.float64]])
+assert_type(_rect.min_distance_point(_f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(_rect.max_distance_point(_f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(_rect.min_distance_point(_f64_1d), np.float64)
 assert_type(_rect.max_distance_point(_f64_1d), np.float64)
+assert_type(_rect.min_distance_point(_f64_2d), onp.ArrayND[np.float64] | Any)
+assert_type(_rect.max_distance_point(_f64_2d), onp.ArrayND[np.float64] | Any)
 assert_type(_rect.min_distance_point(0.5), np.float64)
 assert_type(_rect.min_distance_rectangle(_rect), np.float64)
 assert_type(_rect.max_distance_rectangle(_rect), np.float64)
+
+_rect_f32 = Rectangle(_f32_1d, _f32_1d)
+
+assert_type(_rect_f32, Rectangle[np.float32])
+assert_type(_rect_f32.maxes, onp.Array1D[np.float32])
+assert_type(_rect_f32.mins, onp.Array1D[np.float32])
+assert_type(_rect_f32.volume(), np.float32)
+assert_type(_rect.min_distance_rectangle(_rect_f32), np.float64)
 
 ###
 # KDTree
