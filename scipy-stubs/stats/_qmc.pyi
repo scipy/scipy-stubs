@@ -15,7 +15,7 @@ from typing import (
     override,
     type_check_only,
 )
-from typing_extensions import TypeVar
+from typing_extensions import TypeVar, deprecated
 
 import numpy as np
 import optype as op
@@ -85,7 +85,8 @@ class QMCEngine(abc.ABC, Generic[_InexactT_co]):
     def __init__(
         self, /, d: onp.ToJustInt, *, optimization: _MethodQMC | None = None, rng: onp.random.ToRNG | None = None
     ) -> None: ...
-    @overload  # will be deprecated in the future
+    @overload
+    @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
     @abc.abstractmethod
     def __init__(self, /, d: onp.ToJustInt, *, optimization: _MethodQMC | None = None, seed: onp.random.ToRNG | None) -> None: ...
 
@@ -128,7 +129,8 @@ class Halton(QMCEngine[np.float64]):
         optimization: _MethodQMC | None = None,
         rng: onp.random.ToRNG | None = None,
     ) -> None: ...
-    @overload  # will be deprecated in the future
+    @overload
+    @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
     def __init__(
         self, /, d: onp.ToJustInt, *, scramble: bool = True, optimization: _MethodQMC | None = None, seed: onp.random.ToRNG | None
     ) -> None: ...
@@ -153,7 +155,8 @@ class LatinHypercube(QMCEngine[np.float64]):
         optimization: _MethodQMC | None = None,
         rng: onp.random.ToRNG | None = None,
     ) -> None: ...
-    @overload  # will be deprecated in the future
+    @overload
+    @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
     def __init__(
         self,
         /,
@@ -191,7 +194,8 @@ class Sobol(QMCEngine[np.float64]):
         optimization: _MethodQMC | None = None,
         rng: onp.random.ToRNG | None = None,
     ) -> None: ...
-    @overload  # will be deprecated in the future
+    @overload
+    @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
     def __init__(
         self,
         /,
@@ -239,7 +243,8 @@ class PoissonDisk(QMCEngine[np.float64]):
         l_bounds: onp.ToFloat1D | None = None,
         u_bounds: onp.ToFloat1D | None = None,
     ) -> None: ...
-    @overload  # will be deprecated in the future
+    @overload
+    @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
     def __init__(
         self,
         /,
@@ -295,7 +300,8 @@ class MultivariateNormalQMC(_QMCDistribution[_EngineT_co], Generic[_EngineT_co])
         engine: _EngineT_co,
         rng: onp.random.ToRNG | None = None,
     ) -> None: ...
-    @overload  # will be deprecated in the future
+    @overload
+    @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
     def __init__(
         self: MultivariateNormalQMC[Sobol],
         /,
@@ -307,7 +313,8 @@ class MultivariateNormalQMC(_QMCDistribution[_EngineT_co], Generic[_EngineT_co])
         engine: None = None,
         seed: onp.random.ToRNG | None,
     ) -> None: ...
-    @overload  # will be deprecated in the future
+    @overload
+    @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
     def __init__(
         self,
         /,
@@ -351,7 +358,8 @@ class MultinomialQMC(_QMCDistribution[_EngineT_co], Generic[_EngineT_co]):
         engine: _EngineT_co,
         rng: onp.random.ToRNG | None = None,
     ) -> None: ...
-    @overload  # will be deprecated in the future
+    @overload
+    @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
     def __init__(
         self: MultinomialQMC[Sobol],
         /,
@@ -361,7 +369,8 @@ class MultinomialQMC(_QMCDistribution[_EngineT_co], Generic[_EngineT_co]):
         engine: None = None,
         seed: onp.random.ToRNG | None,
     ) -> None: ...
-    @overload  # will be deprecated in the future
+    @overload
+    @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
     def __init__(
         self,
         /,
