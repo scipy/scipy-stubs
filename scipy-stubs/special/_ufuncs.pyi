@@ -876,10 +876,6 @@ class _UFunc12f[NameT: LiteralString](_UFunc12[NameT]):
     def __call__[OutT1: _OutArray, OutT2: _OutArray](
         self, x: _ToFloat64OrND, /, out: tuple[OutT1, OutT2], **kw: Unpack[_Kw12f]
     ) -> tuple[OutT1, OutT2]: ...
-    @overload
-    def __call__[OutT1: _OutArray, OutT2: _OutArray](
-        self, x: _ToFloat64OrND, out1: OutT1, out2: OutT2, /, **kw: Unpack[_Kw12f]
-    ) -> tuple[OutT1, OutT2]: ...
 
 @final
 @type_check_only
@@ -903,10 +899,6 @@ class _UFunc12c[NameT: LiteralString](_UFunc12[NameT]):
     @overload
     def __call__[OutT1: _OutArray, OutT2: _OutArray](
         self, x: _ToFloat64OrND, /, out: tuple[OutT1, OutT2], **kw: Unpack[_Kw12c]
-    ) -> tuple[OutT1, OutT2]: ...
-    @overload
-    def __call__[OutT1: _OutArray, OutT2: _OutArray](
-        self, x: _ToFloat64OrND, out1: OutT1, out2: OutT2, /, **kw: Unpack[_Kw12c]
     ) -> tuple[OutT1, OutT2]: ...
 
 @final
@@ -938,10 +930,6 @@ class _UFunc12fc[NameT: LiteralString](_UFunc12[NameT]):
     def __call__[OutT1: _OutArray, OutT2: _OutArray](
         self, x: _ToComplex128_D, /, out: tuple[OutT1, OutT2], **kw: Unpack[_Kw12fc]
     ) -> tuple[OutT1, OutT2]: ...
-    @overload
-    def __call__[OutT1: _OutArray, OutT2: _OutArray](
-        self, x: _ToComplex128_D, out1: OutT1, out2: OutT2, /, **kw: Unpack[_Kw12fc]
-    ) -> tuple[OutT1, OutT2]: ...
 
 @final
 @type_check_only
@@ -968,10 +956,6 @@ class _UFunc14f[NameT: LiteralString](_UFunc14[NameT]):
     def __call__[OutT1: _OutArray, OutT2: _OutArray, OutT3: _OutArray, OutT4: _OutArray](
         self, x: _ToFloat64OrND, /, out: tuple[OutT1, OutT2, OutT3, OutT4], **kw: Unpack[_Kw14f]
     ) -> tuple[OutT1, OutT2, OutT3, OutT4]: ...
-    @overload
-    def __call__[OutT1: _OutArray, OutT2: _OutArray, OutT3: _OutArray, OutT4: _OutArray](
-        self, x: _ToFloat64OrND, out1: OutT1, out2: OutT2, out3: OutT3, out4: OutT4, /, **kw: Unpack[_Kw14f]
-    ) -> tuple[OutT1, OutT2, OutT3, OutT4]: ...
 
 @final
 @type_check_only
@@ -995,10 +979,6 @@ class _UFunc14c[NameT: LiteralString](_UFunc14[NameT]):
     @overload
     def __call__[OutT1: _OutArray, OutT2: _OutArray, OutT3: _OutArray, OutT4: _OutArray](
         self, x: _ToFloat64OrND, /, out: tuple[OutT1, OutT2, OutT3, OutT4], **kw: Unpack[_Kw14c]
-    ) -> tuple[OutT1, OutT2, OutT3, OutT4]: ...
-    @overload
-    def __call__[OutT1: _OutArray, OutT2: _OutArray, OutT3: _OutArray, OutT4: _OutArray](
-        self, x: _ToFloat64OrND, out1: OutT1, out2: OutT2, out3: OutT3, out4: OutT4, /, **kw: Unpack[_Kw14c]
     ) -> tuple[OutT1, OutT2, OutT3, OutT4]: ...
 
 @final
@@ -1029,10 +1009,6 @@ class _UFunc14fc[NameT: LiteralString](_UFunc14[NameT]):
     @overload
     def __call__[OutT1: _OutArray, OutT2: _OutArray, OutT3: _OutArray, OutT4: _OutArray](
         self, x: _ToComplex128_D, /, out: tuple[OutT1, OutT2, OutT3, OutT4], **kw: Unpack[_Kw14fc]
-    ) -> tuple[OutT1, OutT2, OutT3, OutT4]: ...
-    @overload
-    def __call__[OutT1: _OutArray, OutT2: _OutArray, OutT3: _OutArray, OutT4: _OutArray](
-        self, x: _ToComplex128_D, out1: OutT1, out2: OutT2, out3: OutT3, out4: OutT4, /, **kw: Unpack[_Kw14fc]
     ) -> tuple[OutT1, OutT2, OutT3, OutT4]: ...
 
 @final
@@ -1425,10 +1401,6 @@ class _UFunc22f[NameT: LiteralString](_UFunc22[NameT]):
     def __call__[OutT1: _OutArray, OutT2: _OutArray](
         self, v: _ToFloat64OrND, x: _ToFloat64OrND, /, out: tuple[OutT1, OutT2], **kw: Unpack[_Kw22f]
     ) -> tuple[OutT1, OutT2]: ...
-    @overload
-    def __call__[OutT1: _OutArray, OutT2: _OutArray](
-        self, v: _ToFloat64OrND, x: _ToFloat64OrND, out1: OutT1, out2: OutT2, /, **kw: Unpack[_Kw22f]
-    ) -> tuple[OutT1, OutT2]: ...
 
 @final
 @type_check_only
@@ -1478,10 +1450,6 @@ class _UFunc24f[NameT: LiteralString](_UFunc24[NameT]):
     @overload
     def __call__[OutT1: _OutArray, OutT2: _OutArray, OutT3: _OutArray, OutT4: _OutArray](
         self, u: _ToFloat64OrND, m: _ToFloat64OrND, /, out: tuple[OutT1, OutT2, OutT3, OutT4], **kw: Unpack[_Kw24f]
-    ) -> tuple[OutT1, OutT2, OutT3, OutT4]: ...
-    @overload
-    def __call__[OutT1: _OutArray, OutT2: _OutArray, OutT3: _OutArray, OutT4: _OutArray](
-        self, u: _ToFloat64OrND, m: _ToFloat64OrND, out1: OutT1, out2: OutT2, out3: OutT3, out4: OutT4, /, **kw: Unpack[_Kw24f]
     ) -> tuple[OutT1, OutT2, OutT3, OutT4]: ...
 
 @final
@@ -2110,10 +2078,6 @@ class _UFunc32f[NameT: LiteralString](_UFunc32[NameT]):
     @overload
     def __call__[OutT1: _OutArray, OutT2: _OutArray](
         self, m: _ToFloat64OrND, q: _ToFloat64OrND, x: _ToFloat64OrND, /, out: tuple[OutT1, OutT2], **kw: Unpack[_Kw32f]
-    ) -> tuple[OutT1, OutT2]: ...
-    @overload
-    def __call__[OutT1: _OutArray, OutT2: _OutArray](
-        self, m: _ToFloat64OrND, q: _ToFloat64OrND, x: _ToFloat64OrND, out1: OutT1, out2: OutT2, /, **kw: Unpack[_Kw32f]
     ) -> tuple[OutT1, OutT2]: ...
 
 @final
@@ -3449,18 +3413,6 @@ class _UFunc42f[NameT: LiteralString](_UFunc42[NameT]):
         out: tuple[OutT1, OutT2],
         **kw: Unpack[_Kw42f],
     ) -> tuple[OutT1, OutT2]: ...
-    @overload
-    def __call__[OutT1: _OutArray, OutT2: _OutArray](
-        self,
-        m: _ToFloat64OrND,
-        n: _ToFloat64OrND,
-        c: _ToFloat64OrND,
-        x: _ToFloat64OrND,
-        out1: OutT1,
-        out2: OutT2,
-        /,
-        **kw: Unpack[_Kw42f],
-    ) -> tuple[OutT1, OutT2]: ...
 
 @final
 @type_check_only
@@ -3746,19 +3698,6 @@ class _UFunc52f[NameT: LiteralString](_UFunc52[NameT]):
         x: _ToFloat64OrND,
         /,
         out: tuple[OutT1, OutT2],
-        **kw: Unpack[_Kw52f],
-    ) -> tuple[OutT1, OutT2]: ...
-    @overload
-    def __call__[OutT1: _OutArray, OutT2: _OutArray](
-        self,
-        m: _ToFloat64OrND,
-        n: _ToFloat64OrND,
-        c: _ToFloat64OrND,
-        cv: _ToFloat64OrND,
-        x: _ToFloat64OrND,
-        out1: OutT1,
-        out2: OutT2,
-        /,
         **kw: Unpack[_Kw52f],
     ) -> tuple[OutT1, OutT2]: ...
 
