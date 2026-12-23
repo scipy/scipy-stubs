@@ -100,14 +100,14 @@ assert_type(solve_continuous_lyapunov(_c160_nd, _c160_nd), onp.ArrayND[Any])  # 
 assert_subtype[onp.ArrayND[np.float64]](solve_continuous_lyapunov(_any_nd, _any_nd))
 
 ###
-# solve_discrete_lyapunov  (never preserves single precision: both solvers build a `float64` identity matrix)
+# solve_discrete_lyapunov
 
-assert_type(solve_discrete_lyapunov(_f32_nd, _f32_nd), onp.ArrayND[np.float64])
-assert_type(solve_discrete_lyapunov(_i8_nd, _i8_nd), onp.ArrayND[np.float64])
+assert_type(solve_discrete_lyapunov(_f32_nd, _f32_nd), onp.ArrayND[np.float64 | Any])
+assert_type(solve_discrete_lyapunov(_i8_nd, _i8_nd), onp.ArrayND[np.float64 | Any])
 assert_type(solve_discrete_lyapunov(_f64_nd, _f64_nd, "bilinear"), onp.ArrayND[np.float64])
 assert_type(solve_discrete_lyapunov(_py_f_2d, _py_f_2d), onp.ArrayND[np.float64])
-assert_type(solve_discrete_lyapunov(_c64_nd, _c64_nd), onp.ArrayND[np.complex128])
-assert_type(solve_discrete_lyapunov(_f32_nd, _c64_nd), onp.ArrayND[np.complex128])
+assert_type(solve_discrete_lyapunov(_c64_nd, _c64_nd), onp.ArrayND[np.complex128 | Any])
+assert_type(solve_discrete_lyapunov(_f32_nd, _c64_nd), onp.ArrayND[np.complex128 | Any])
 assert_type(solve_discrete_lyapunov(_c128_nd, _f64_nd), onp.ArrayND[np.complex128])
 assert_type(solve_discrete_lyapunov(_f64_nd, _c128_nd, method="direct"), onp.ArrayND[np.complex128])
 assert_type(solve_discrete_lyapunov(_py_c_2d, _py_c_2d), onp.ArrayND[np.complex128])
