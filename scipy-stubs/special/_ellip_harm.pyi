@@ -3,6 +3,8 @@ from typing import Literal, overload
 import numpy as np
 import optype.numpy as onp
 
+__all__ = ["ellip_harm", "ellip_harm_2", "ellip_normal"]
+
 #
 @overload  # 0d
 def ellip_harm(

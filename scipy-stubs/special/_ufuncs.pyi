@@ -4533,11 +4533,9 @@ _sf_error_test_function: np.ufunc  # undocumented
 # f->f; d->d
 _cosine_cdf: _UFunc11f[L["_cosine_cdf"], L[0]] = ...  # undocumented
 _cosine_invcdf: _UFunc11f[L["_cosine_invcdf"], L[0]] = ...  # undocumented
-_factorial: _UFunc11f[L["_factorial"], L[0]] = ...  # undocumented
 _kolmogc: _UFunc11f[L["_kolmogc"], L[0]] = ...  # undocumented
 _kolmogci: _UFunc11f[L["_kolmogci"], L[0]] = ...  # undocumented
 _kolmogp: _UFunc11f[L["_kolmogp"], L[0]] = ...  # undocumented
-_lanczos_sum_expg_scaled: _UFunc11f[L["_lanczos_sum_expg_scaled"], L[0]] = ...  # undocumented
 _lgam1p: _UFunc11f[L["_lgam1p"], L[0]] = ...  # undocumented
 _log1pmx: _UFunc11f[L["_log1pmx"]] = ...  # undocumented
 _scaled_exp1: _UFunc11f[L["_scaled_exp1"]] = ...  # undocumented
@@ -4764,14 +4762,8 @@ pbwa: _UFunc22f[L["pbwa"]] = ...
 # ff->ffff; dd->dddd
 ellipj: _UFunc24f[L["ellipj"]] = ...
 
-# ddl->dd
-_struve_asymp_large_z: np.ufunc = ...  # undocumented
-_struve_bessel_series: np.ufunc = ...  # undocumented
-_struve_power_series: np.ufunc = ...  # undocumented
-
 # fff->f; (ll|dl|dd)d->d
 _beta_pdf: _UFunc31f[L["_beta_pdf"], L[0]] = ...  # undocumented
-_beta_ppf: _UFunc31f[L["_beta_ppf"], L[0]] = ...  # undocumented
 _binom_pmf: _UFunc31f[L["_binom_pmf"], L[0]] = ...  # undocumented
 _binom_cdf: _UFunc31f[L["_binom_cdf"], L[0]] = ...  # undocumented
 _binom_ppf: _UFunc31f[L["_binom_ppf"], L[0]] = ...  # undocumented
