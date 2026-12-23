@@ -87,6 +87,19 @@ assert_type(sparse.diags_array(dense_2d, format="dok"), sparse.dok_array[ScalarT
 assert_type(sparse.diags_array(dense_2d, format="lil"), sparse.lil_array[ScalarType])
 assert_type(sparse.diags_array(dense_1d_list, offsets=int_list), sparse.dia_array[ScalarType])
 assert_type(sparse.diags_array(dense_1d_list, offsets=int_list, dtype=np.float128), sparse.dia_array[np.float128])
+assert_type(sparse.diags_array([dense_1d, [1.0, 2.0]], offsets=[0, 1], format="bsr"), sparse.bsr_array[np.float64 | Any])
+assert_type(
+    sparse.diags_array([dense_1d, [1.0, 2.0]], offsets=[0, 1], format="coo"), sparse.coo_array[np.float64 | Any, tuple[int, int]]
+)
+assert_type(sparse.diags_array([dense_1d, [1.0, 2.0]], offsets=[0, 1], format="csc"), sparse.csc_array[np.float64 | Any])
+assert_type(
+    sparse.diags_array([dense_1d, [1.0, 2.0]], offsets=[0, 1], format="csr"), sparse.csr_array[np.float64 | Any, tuple[int, int]]
+)
+assert_type(sparse.diags_array([dense_1d, [1.0, 2.0]], offsets=[0, 1]), sparse.dia_array[np.float64 | Any])
+assert_type(
+    sparse.diags_array([dense_1d, [1.0, 2.0]], offsets=[0, 1], format="dok"), sparse.dok_array[np.float64 | Any, tuple[int, int]]
+)
+assert_type(sparse.diags_array([dense_1d, [1.0, 2.0]], offsets=[0, 1], format="lil"), sparse.lil_array[np.float64 | Any])
 # diags (legacy, `diags_array` is preferred)
 assert_type(sparse.diags(dense_1d), sparse.dia_matrix[ScalarType])
 assert_type(sparse.diags(dense_1d, format="bsr"), sparse.bsr_matrix[ScalarType])
@@ -112,6 +125,7 @@ assert_type(sparse.diags(dense_2d, format="dia"), sparse.dia_matrix[ScalarType])
 assert_type(sparse.diags(dense_2d, format="dok"), sparse.dok_matrix[ScalarType])
 assert_type(sparse.diags(dense_2d, format="lil"), sparse.lil_matrix[ScalarType])
 assert_type(sparse.diags(dense_1d_list, int_list), sparse.dia_matrix[ScalarType])
+assert_type(sparse.diags([dense_1d, [1.0, 2.0]], offsets=[0, 1]), sparse.dia_matrix[Any])
 # spdiags (legacy, `diags_array` is preferred)
 assert_type(sparse.spdiags(dense_1d, int_list, 4, 4), sparse.dia_matrix[ScalarType])
 assert_type(sparse.spdiags(dense_1d, int_list, 4, 4, format="bsr"), sparse.bsr_matrix[ScalarType])

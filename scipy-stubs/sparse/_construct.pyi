@@ -77,8 +77,8 @@ type _FmtDOK = Literal["dok"]
 type _FmtLIL = Literal["lil"]
 
 # TODO(julvandenbroeck): find a way to separate float and complex
-type _ComplexSeq1D2D = Seq[Seq[complex] | complex]
-type _ToComplex1D2D = onp.CanArray[tuple[int] | tuple[int, int], np.dtype[_Numeric]] | _ComplexSeq1D2D | Seq[onp.ToComplex1D]
+type _ComplexSeq1D2D = Seq[complex | onp.ToComplex1D]
+type _ToComplex1D2D = onp.CanArray[tuple[int] | tuple[int, int], np.dtype[_Numeric]] | _ComplexSeq1D2D
 type _Offsets = int | Seq[int] | onp.Array1D[npc.integer]
 
 type _DataRVS = Callable[[int], onp.ArrayND[_Numeric]]
@@ -142,76 +142,6 @@ def permute_dims[ScalarT: _Numeric](
 # mypy: disable-error-code=performance-limit
 
 ###
-@overload  # diagonals: <complex>, format: "dia" | None, dtype: None
-def diags_array(
-    diagonals: _ComplexSeq1D2D,
-    /,
-    *,
-    offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
-    format: _FmtDIA | None = None,
-    dtype: None = None,
-) -> dia_array[np.float64 | Any]: ...
-@overload  # diagonals: <complex>, format: "bsr", dtype: None
-def diags_array(
-    diagonals: _ComplexSeq1D2D,
-    /,
-    *,
-    offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
-    format: _FmtBSR,
-    dtype: None = None,
-) -> bsr_array[np.float64 | Any]: ...
-@overload  # diagonals: <complex>, format: "coo", dtype: None
-def diags_array(
-    diagonals: _ComplexSeq1D2D,
-    /,
-    *,
-    offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
-    format: _FmtCOO,
-    dtype: None = None,
-) -> _COOArray2D[np.float64 | Any]: ...
-@overload  # diagonals: <complex>, format: "csc", dtype: None
-def diags_array(
-    diagonals: _ComplexSeq1D2D,
-    /,
-    *,
-    offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
-    format: _FmtCSC,
-    dtype: None = None,
-) -> csc_array[np.float64 | Any]: ...
-@overload  # diagonals: <complex>, format: "csr", dtype: None
-def diags_array(
-    diagonals: _ComplexSeq1D2D,
-    /,
-    *,
-    offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
-    format: _FmtCSR,
-    dtype: None = None,
-) -> _CSRArray2D[np.float64 | Any]: ...
-@overload  # diagonals: <complex>, format: "dok", dtype: None
-def diags_array(
-    diagonals: _ComplexSeq1D2D,
-    /,
-    *,
-    offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
-    format: _FmtDOK,
-    dtype: None = None,
-) -> _DOKArray2D[np.float64 | Any]: ...
-@overload  # diagonals: <complex>, format: "lil", dtype: None
-def diags_array(
-    diagonals: _ComplexSeq1D2D,
-    /,
-    *,
-    offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
-    format: _FmtLIL,
-    dtype: None = None,
-) -> lil_array[np.float64 | Any]: ...
 @overload  # diagonals: <known>, format: "dia" | None, dtype: None
 def diags_array[ScalarT: _Numeric](
     diagonals: _ToArray1D2D[ScalarT],
@@ -282,6 +212,76 @@ def diags_array[ScalarT: _Numeric](
     format: _FmtLIL,
     dtype: None = None,
 ) -> lil_array[ScalarT]: ...
+@overload  # diagonals: <complex>, format: "dia" | None, dtype: None
+def diags_array(
+    diagonals: _ComplexSeq1D2D,
+    /,
+    *,
+    offsets: _Offsets = 0,
+    shape: tuple[int, int] | None = None,
+    format: _FmtDIA | None = None,
+    dtype: None = None,
+) -> dia_array[np.float64 | Any]: ...
+@overload  # diagonals: <complex>, format: "bsr", dtype: None
+def diags_array(
+    diagonals: _ComplexSeq1D2D,
+    /,
+    *,
+    offsets: _Offsets = 0,
+    shape: tuple[int, int] | None = None,
+    format: _FmtBSR,
+    dtype: None = None,
+) -> bsr_array[np.float64 | Any]: ...
+@overload  # diagonals: <complex>, format: "coo", dtype: None
+def diags_array(
+    diagonals: _ComplexSeq1D2D,
+    /,
+    *,
+    offsets: _Offsets = 0,
+    shape: tuple[int, int] | None = None,
+    format: _FmtCOO,
+    dtype: None = None,
+) -> _COOArray2D[np.float64 | Any]: ...
+@overload  # diagonals: <complex>, format: "csc", dtype: None
+def diags_array(
+    diagonals: _ComplexSeq1D2D,
+    /,
+    *,
+    offsets: _Offsets = 0,
+    shape: tuple[int, int] | None = None,
+    format: _FmtCSC,
+    dtype: None = None,
+) -> csc_array[np.float64 | Any]: ...
+@overload  # diagonals: <complex>, format: "csr", dtype: None
+def diags_array(
+    diagonals: _ComplexSeq1D2D,
+    /,
+    *,
+    offsets: _Offsets = 0,
+    shape: tuple[int, int] | None = None,
+    format: _FmtCSR,
+    dtype: None = None,
+) -> _CSRArray2D[np.float64 | Any]: ...
+@overload  # diagonals: <complex>, format: "dok", dtype: None
+def diags_array(
+    diagonals: _ComplexSeq1D2D,
+    /,
+    *,
+    offsets: _Offsets = 0,
+    shape: tuple[int, int] | None = None,
+    format: _FmtDOK,
+    dtype: None = None,
+) -> _DOKArray2D[np.float64 | Any]: ...
+@overload  # diagonals: <complex>, format: "lil", dtype: None
+def diags_array(
+    diagonals: _ComplexSeq1D2D,
+    /,
+    *,
+    offsets: _Offsets = 0,
+    shape: tuple[int, int] | None = None,
+    format: _FmtLIL,
+    dtype: None = None,
+) -> lil_array[np.float64 | Any]: ...
 @overload  # diagonals: <unknown>, format: "dia" | None, dtype: bool-like
 def diags_array(
     diagonals: _ToComplex1D2D,
