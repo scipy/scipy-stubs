@@ -34,7 +34,6 @@ from scipy.stats import (
 )
 from scipy.stats._distn_infrastructure import rv_continuous_frozen
 from scipy.stats._morestats import (
-    Anderson_ksampResult,
     AnsariResult,
     BartlettResult,
     DirectionalStats,
@@ -161,9 +160,7 @@ assert_type(anderson(_f64_2d), SignificanceResult[onp.ArrayND[np.float64] | Any]
 ###
 # anderson_ksamp
 
-assert_type(anderson_ksamp(_f64_nd), Anderson_ksampResult)
-assert_type(anderson_ksamp(_f64_nd).pvalue, np.float64 | Any)
-assert_type(anderson_ksamp(_f64_nd, variant="midrank"), SignificanceResult[np.float64 | Any])
+assert_type(anderson_ksamp(_f64_nd), SignificanceResult[np.float64 | Any])
 
 ###
 # shapiro

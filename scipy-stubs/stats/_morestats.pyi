@@ -1,10 +1,9 @@
 from collections.abc import Callable, Sequence
 from types import ModuleType
 from typing import Any, Generic, Literal, NamedTuple, Never, Protocol, Self, SupportsIndex, final, overload, type_check_only
-from typing_extensions import TypeVar, deprecated
+from typing_extensions import TypeVar
 
 import numpy as np
-import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -202,19 +201,6 @@ class FlignerResult(_TestResult[_NDT_co], Generic[_NDT_co]): ...
 class Mean(_ConfidenceInterval): ...
 class Variance(_ConfidenceInterval): ...
 class Std_dev(_ConfidenceInterval): ...
-
-class Anderson_ksampResult(BaseBunch[np.float64, _Float1D, np.float64 | Any]):
-    @property
-    def statistic(self, /) -> np.float64: ...
-    @property
-    @deprecated("Present only when `variant` is unspecified.")
-    def critical_values(self, /) -> _Float1D: ...
-    @property
-    def pvalue(self, /) -> np.float64 | Any: ...
-
-    #
-    def __new__(_cls, statistic: np.float64, critical_values: _Float1D, pvalue: float) -> Self: ...
-    def __init__(self, /, statistic: np.float64, critical_values: _Float1D, pvalue: float) -> None: ...
 
 class WilcoxonResult(BaseBunch[_NDT_co, _NDT_co], Generic[_NDT_co]):  # pyright: ignore[reportInvalidTypeArguments]  # zuban: ignore[type-var]
     zstatistic: _NDT_co  # might not be set (depends on `method`)
@@ -989,25 +975,10 @@ def anderson(
 ) -> SignificanceResult[onp.ArrayND[np.float64] | Any]: ...
 
 #
-@overload
-def anderson_ksamp(
-    samples: onp.ToFloatND, midrank: op.JustObject = ..., *, variant: op.JustObject = ..., method: PermutationMethod | None = None
-) -> Anderson_ksampResult: ...
-@overload
-@deprecated(
-    "Parameter `variant` has been introduced to replace `midrank`; "
-    "`midrank` will be removed in SciPy 2.0.0. Specify `variant` to silence this warning. "
-    "Note that the returned object will no longer be unpackable as a tuple, and `critical_values` will be omitted."
-)
-def anderson_ksamp(
-    samples: onp.ToFloatND, midrank: bool, *, variant: op.JustObject = ..., method: PermutationMethod | None = None
-) -> Anderson_ksampResult: ...
-@overload
 def anderson_ksamp(
     samples: onp.ToFloatND,
-    midrank: op.JustObject = ...,
     *,
-    variant: Literal["midrank", "right", "continuous"],
+    variant: Literal["midrank", "right", "continuous"] = "midrank",
     method: PermutationMethod | None = None,
 ) -> SignificanceResult[np.float64 | Any]: ...
 

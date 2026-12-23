@@ -387,7 +387,6 @@ scipy.special._ufunc_tools._with_cache_optimization
 
 scipy.stats.__all__
 scipy.stats._fit.fit
-scipy.stats._morestats.Anderson_ksampResult
 scipy.stats._morestats.DirectionalStats
 scipy.stats._morestats.__all__
 scipy.stats._morestats.anderson_ksamp
