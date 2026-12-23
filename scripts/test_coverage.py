@@ -62,120 +62,11 @@ _PACKAGES_PUBLIC: Final = (
     "stats.sampling",
     "version",
 )
-_PACKAGES_DEPRECATED: Final = (
-    "constants.codata",
-    "constants.constants",
-    "integrate.dop",
-    "integrate.lsoda",
-    "integrate.odepack",
-    "integrate.quadpack",
-    "integrate.vode",
-    "interpolate.dfitpack",
-    "interpolate.fitpack",
-    "interpolate.fitpack2",
-    "interpolate.interpnd",
-    "interpolate.interpolate",
-    "interpolate.ndgriddata",
-    "interpolate.polyint",
-    "interpolate.rbf",
-    "io.arff.arffread",
-    "io.harwell_boeing",
-    "io.idl",
-    "io.matlab",  # not deprecated, but testing a bare module is not useful
-    "io.matlab.byteordercodes",
-    "io.matlab.mio_utils",
-    "io.matlab.mio",
-    "io.matlab.mio4",
-    "io.matlab.mio5",
-    "io.matlab.mio5_params",
-    "io.matlab.mio5_utils",
-    "io.matlab.miobase",
-    "io.matlab.streams",
-    "io.mmio",
-    "io.netcdf",
-    "linalg.basic",
-    "linalg.blas",  # not deprecated, but its members are already tested
-    "linalg.decomp",
-    "linalg.decomp_cholesky",
-    "linalg.decomp_lu",
-    "linalg.decomp_qr",
-    "linalg.decomp_schur",
-    "linalg.decomp_svd",
-    "linalg.lapack",  # not deprecated, but its members are already tested
-    "linalg.matfuncs",
-    "linalg.misc",
-    "linalg.special_matrices",
-    "misc",
-    "misc.common",
-    "misc.doccer",
-    "ndimage.filters",
-    "ndimage.fourier",
-    "ndimage.interpolation",
-    "ndimage.measurements",
-    "ndimage.morphology",
-    "odr",
-    "odr.models",
-    "odr.odrpack",
-    "optimize.cobyla",
-    "optimize.lbfgsb",
-    "optimize.linesearch",
-    "optimize.minpack",
-    "optimize.minpack2",
-    "optimize.moduleTNC",
-    "optimize.nonlin",
-    "optimize.optimize",
-    "optimize.slsqp",
-    "optimize.tnc",
-    "optimize.zeros",
-    "signal.bsplines",
-    "signal.filter_design",
-    "signal.fir_filter_design",
-    "signal.lti_conversion",
-    "signal.ltisys",
-    "signal.signaltools",
-    "signal.spectral",
-    "signal.spline",
-    "signal.waveforms",
-    "signal.wavelets",
-    "signal.windows.windows",
-    "sparse.base",
-    "sparse.bsr",
-    "sparse.compressed",
-    "sparse.construct",
-    "sparse.coo",
-    "sparse.csc",
-    "sparse.csr",
-    "sparse.data",
-    "sparse.dia",
-    "sparse.dok",
-    "sparse.extract",
-    "sparse.lil",
-    "sparse.linalg.dsolve",
-    "sparse.linalg.eigen",
-    "sparse.linalg.interface",
-    "sparse.linalg.isolve",
-    "sparse.linalg.matfuncs",
-    "sparse.sparsetools",
-    "sparse.spfuncs",
-    "sparse.sputils",
-    "spatial.ckdtree",
-    "spatial.kdtree",
-    "spatial.qhull",
-    "spatial.transform.rotation",
-    "special.add_newdocs",
-    "special.basic",
-    "special.orthogonal",
-    "special.sf_error",
-    "special.specfun",
-    "special.spfun_stats",
-    "stats.biasedurn",
-    "stats.distributions",  # not deprecated, but only re-exports from `scipy.stats`
-    "stats.kde",
-    "stats.morestats",
-    "stats.mstats_basic",
-    "stats.mstats_extras",
-    "stats.mvn",
-    "stats.stats",
+_PACKAGES_IGNORED: Final = (
+    "io.matlab",  # testing a bare module is not useful
+    "linalg.blas",  # its members are already tested
+    "linalg.lapack",  # its members are already tested
+    "stats.distributions",  # only re-exports from `scipy.stats`
 )
 
 
@@ -249,12 +140,12 @@ def _should_ignore(qualname: str) -> bool:
         return True  # private
     if len(parts) < 3 or qualname.removeprefix("scipy.") in _PACKAGES_PUBLIC:  # ruff: ignore[magic-value-comparison]
         return True  # bare package
-    for deprecated_pkg in _PACKAGES_DEPRECATED:
+    for ignored_pkg in _PACKAGES_IGNORED:
         if (
-            qualname.startswith(f"scipy.{deprecated_pkg}.")
-            or qualname == f"scipy.{deprecated_pkg}"
+            qualname.startswith(f"scipy.{ignored_pkg}.")
+            or qualname == f"scipy.{ignored_pkg}"
         ):
-            return True  # deprecated
+            return True  # ignored
     return False
 
 
