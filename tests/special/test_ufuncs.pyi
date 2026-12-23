@@ -161,6 +161,7 @@ assert_type(sp.modfresnelm(_i4_nd), tuple[_Complex128ND, _Complex128ND])
 # _UFunc12fc
 assert_type(sp.fresnel(1.0), tuple[np.float64, np.float64])
 assert_type(sp.fresnel(_i4_nd), tuple[_Float64ND, _Float64ND])
+assert_type(sp.sici(_f8_nd, (_f4_nd, _f8_nd)), tuple[_Float32ND, _Float64ND])
 
 # _UFunc14 - TODO
 
