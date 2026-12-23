@@ -124,6 +124,7 @@ assert_type(
 # BootstrapMethod
 assert_type(BootstrapMethod(), BootstrapMethod)
 assert_type(BootstrapMethod(n_resamples=999, method="percentile"), BootstrapMethod)
+assert_type(BootstrapMethod(999, None, 0, "percentile"), BootstrapMethod)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(BootstrapMethod().random_state, onp.random.ToRNG | None)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 # MonteCarloMethod

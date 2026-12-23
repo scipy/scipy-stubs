@@ -127,22 +127,9 @@ class BootstrapMethod(ResamplingMethod):
         /,
         n_resamples: int = 9_999,
         batch: int | None = None,
-        random_state: _NoValueType | None = ...,
+        *,
         method: _BootstrapMethod = "BCa",
-        *,
         rng: onp.random.ToRNG | _NoValueType | None = ...,
-    ) -> None: ...
-    @overload
-    @deprecated("The `random_state` argument is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
-    def __init__(
-        self,
-        /,
-        n_resamples: int,
-        batch: int | None,
-        method: _BootstrapMethod,
-        random_state: onp.random.ToRNG | None,
-        *,
-        rng: onp.random.ToRNG | None = None,
     ) -> None: ...
     @overload
     @deprecated("The `random_state` argument is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
@@ -151,10 +138,8 @@ class BootstrapMethod(ResamplingMethod):
         /,
         n_resamples: int = 9_999,
         batch: int | None = None,
+        random_state: onp.random.ToRNG | _NoValueType | None = ...,
         method: _BootstrapMethod = "BCa",
-        *,
-        random_state: onp.random.ToRNG | None,
-        rng: onp.random.ToRNG | None = None,
     ) -> None: ...
 
 #
