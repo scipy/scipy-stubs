@@ -29,15 +29,19 @@ class _BarycentricRational(Generic[_ScalarT_co, _ShapeT_co]):
         self: _BarycentricRational[ST, tuple[int]], /, z: onp.ArrayND[ST, ShapeT]
     ) -> onp.ArrayND[ST, ShapeT]: ...
     @overload
-    def __call__(self, /, z: onp.ToInt | onp.ToIntND) -> onp.ArrayND[_ScalarT_co]: ...
-    @overload
     def __call__(self: _BarycentricRational[np.float64], /, z: onp.ToFloat64 | onp.ToFloat64_ND) -> onp.ArrayND[np.float64]: ...
     @overload
-    def __call__(self: _BarycentricRational[np.float32], /, z: onp.ToFloat32 | onp.ToFloat32_ND) -> onp.ArrayND[np.float32]: ...
+    def __call__(
+        self: _BarycentricRational[np.float32],
+        /,
+        z: float | npc.floating64 | npc.integer | onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
+    ) -> onp.ArrayND[np.float64]: ...
     @overload
     def __call__(
-        self: _BarycentricRational[np.float32], /, z: onp.ToJustFloat64 | onp.ToJustFloat64_ND
-    ) -> onp.ArrayND[np.float64]: ...
+        self: _BarycentricRational[np.float32],
+        /,
+        z: npc.floating32 | np.float16 | onp.ToArrayND[npc.floating32 | np.float16, npc.floating32 | np.float16],
+    ) -> onp.ArrayND[np.float32]: ...
     @overload
     def __call__(
         self: _BarycentricRational[np.float32], /, z: onp.ToJustComplex128 | onp.ToJustComplex128_ND
@@ -50,12 +54,16 @@ class _BarycentricRational(Generic[_ScalarT_co, _ShapeT_co]):
     ) -> onp.ArrayND[np.complex128]: ...
     @overload
     def __call__(
-        self: _BarycentricRational[np.complex64], /, z: onp.ToComplex64 | onp.ToComplex64_ND
-    ) -> onp.ArrayND[np.complex64]: ...
+        self: _BarycentricRational[np.complex64],
+        /,
+        z: complex | npc.inexact64 | npc.integer | onp.ToArrayND[complex, npc.inexact64 | npc.integer | np.bool],
+    ) -> onp.ArrayND[np.complex128]: ...
     @overload
     def __call__(
-        self: _BarycentricRational[np.complex64], /, z: onp.ToJustComplex128 | onp.ToJustComplex128_ND
-    ) -> onp.ArrayND[np.complex128]: ...
+        self: _BarycentricRational[np.complex64],
+        /,
+        z: npc.inexact32 | np.float16 | onp.ToArrayND[npc.inexact32 | np.float16, npc.inexact32 | np.float16],
+    ) -> onp.ArrayND[np.complex64]: ...
     @overload
     def __call__(
         self: _BarycentricRational[npc.complexfloating160], /, z: onp.ToComplex | onp.ToComplexND
