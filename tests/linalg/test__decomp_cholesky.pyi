@@ -165,7 +165,7 @@ assert_type(cho_solve((_py_c_2d, False), _py_f_2d), onp.ArrayND[np.complex128])
 assert_type(cho_solve((_py_c_2d, False), _py_c_2d), onp.ArrayND[np.complex128])
 
 ###
-# cho_solve_banded (same signature as cho_solve)
+# cho_solve_banded (congruent with cho_solve)
 
 assert_type(cho_solve_banded((_bool_2d, False), _bool_2d), onp.ArrayND[np.float32])
 assert_type(cho_solve_banded((_i8_2d, False), _i8_2d), onp.ArrayND[np.float32])
