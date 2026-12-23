@@ -127,13 +127,30 @@ def diagsvd(s: onp.SequenceND[op.JustFloat], M: SupportsIndex, N: SupportsIndex)
 #
 @overload
 def orth(
-    A: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool], rcond: float | None = None
+    A: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
+    rcond: float | None = None,
+    *,
+    overwrite_a: bool = False,
+    check_finite: bool = True,
+    lapack_driver: _LapackDriver = "gesdd",
 ) -> onp.ArrayND[np.float64]: ...
 @overload
-def orth(A: onp.ToJustComplex128_ND, rcond: float | None = None) -> onp.ArrayND[np.complex128]: ...
+def orth(
+    A: onp.ToJustComplex128_ND,
+    rcond: float | None = None,
+    *,
+    overwrite_a: bool = False,
+    check_finite: bool = True,
+    lapack_driver: _LapackDriver = "gesdd",
+) -> onp.ArrayND[np.complex128]: ...
 @overload
 def orth[InexactT: np.float32 | np.float64 | np.complex64 | np.complex128](
-    A: onp.ToArrayND[InexactT, InexactT], rcond: float | None = None
+    A: onp.ToArrayND[InexactT, InexactT],
+    rcond: float | None = None,
+    *,
+    overwrite_a: bool = False,
+    check_finite: bool = True,
+    lapack_driver: _LapackDriver = "gesdd",
 ) -> onp.ArrayND[InexactT]: ...
 
 #

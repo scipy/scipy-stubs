@@ -72,7 +72,6 @@ scipy.io.matlab._mio5_utils.VarReader5.read_real_complex
 scipy.io.wavfile.WAVE_FORMAT.WMF_SPECTRUM_ANALYZER
 
 scipy.linalg._batched_linalg.error
-scipy.linalg._decomp_svd.orth
 scipy.linalg._fblas.__f2py_numpy_version__
 scipy.linalg._fblas.csymv
 scipy.linalg._fblas.zsymv
