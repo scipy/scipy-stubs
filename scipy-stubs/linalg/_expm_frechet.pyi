@@ -1,4 +1,4 @@
-from typing import Literal, Never, overload
+from typing import Any, Literal, Never, overload
 
 import numpy as np
 import optype.numpy as onp
@@ -9,72 +9,68 @@ __all__ = ["expm_cond", "expm_frechet"]
 ###
 
 type _Method = Literal["SPS", "blockEnlarge"]
+type _AsF64ND = onp.ToArrayND[float, npc.floating64 | npc.integer32 | npc.integer64]
 
 ###
 
-@overload  # +f64, +f64
+@overload  # Nd T, Nd T
+def expm_frechet[ScalarT: npc.inexact32 | npc.complexfloating128](
+    A: onp.ArrayND[ScalarT],
+    E: onp.ArrayND[ScalarT],
+    method: _Method | None = None,
+    compute_expm: onp.ToTrue = True,
+    check_finite: bool = True,
+) -> tuple[onp.ArrayND[ScalarT], onp.ArrayND[ScalarT]]: ...
+@overload  # ~f64, +float
 def expm_frechet(
-    A: onp.ToFloatND, E: onp.ToFloatND, method: _Method | None = None, compute_expm: onp.ToTrue = True, check_finite: bool = True
+    A: _AsF64ND, E: onp.ToFloatND, method: _Method | None = None, compute_expm: onp.ToTrue = True, check_finite: bool = True
 ) -> tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]: ...
-@overload  # +f64, ~complex
+@overload  # +complex, +complex
 def expm_frechet(
-    A: onp.ToFloatND,
-    E: onp.ToJustComplexND,
-    method: _Method | None = None,
-    compute_expm: onp.ToTrue = True,
-    check_finite: bool = True,
-) -> tuple[onp.ArrayND[np.float64], onp.ArrayND[np.complex128]]: ...
-@overload  # ~complex, +complex
-def expm_frechet(
-    A: onp.ToJustComplexND,
+    A: onp.ToComplexND,
     E: onp.ToComplexND,
     method: _Method | None = None,
     compute_expm: onp.ToTrue = True,
     check_finite: bool = True,
-) -> tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]]: ...
-@overload  # +f64, +f64, compute_expm=False
+) -> tuple[onp.ArrayND[Any], onp.ArrayND[Any]]: ...
+@overload  # Nd T, Nd T, compute_expm=False
+def expm_frechet[ScalarT: npc.inexact32 | npc.complexfloating128](
+    A: onp.ArrayND[ScalarT], E: onp.ArrayND[ScalarT], method: _Method | None, compute_expm: onp.ToFalse, check_finite: bool = True
+) -> onp.ArrayND[ScalarT]: ...
+@overload  # ~f64, +float, compute_expm=False
 def expm_frechet(
-    A: onp.ToFloatND, E: onp.ToFloatND, method: _Method | None, compute_expm: onp.ToFalse, check_finite: bool = True
+    A: _AsF64ND, E: onp.ToFloatND, method: _Method | None, compute_expm: onp.ToFalse, check_finite: bool = True
 ) -> onp.ArrayND[np.float64]: ...
-@overload  # +f64, +f64, compute_expm=False (keyword)
+@overload  # +complex, +complex, compute_expm=False
 def expm_frechet(
-    A: onp.ToFloatND, E: onp.ToFloatND, method: _Method | None = None, *, compute_expm: onp.ToFalse, check_finite: bool = True
-) -> onp.ArrayND[np.float64]: ...
-@overload  # +f64, ~complex, compute_expm=False
-def expm_frechet(
-    A: onp.ToFloatND, E: onp.ToJustComplexND, method: _Method | None, compute_expm: onp.ToFalse, check_finite: bool = True
-) -> onp.ArrayND[np.complex128]: ...
-@overload  # +f64, ~complex, compute_expm=False (keyword)
-def expm_frechet(
-    A: onp.ToFloatND,
-    E: onp.ToJustComplexND,
+    A: onp.ToComplexND, E: onp.ToComplexND, method: _Method | None, compute_expm: onp.ToFalse, check_finite: bool = True
+) -> onp.ArrayND[Any]: ...
+@overload  # Nd T, Nd T, compute_expm=False (keyword)
+def expm_frechet[ScalarT: npc.inexact32 | npc.complexfloating128](
+    A: onp.ArrayND[ScalarT],
+    E: onp.ArrayND[ScalarT],
     method: _Method | None = None,
     *,
     compute_expm: onp.ToFalse,
     check_finite: bool = True,
-) -> onp.ArrayND[np.complex128]: ...
-@overload  # ~complex, +complex, compute_expm=False
+) -> onp.ArrayND[ScalarT]: ...
+@overload  # ~f64, +float, compute_expm=False (keyword)
 def expm_frechet(
-    A: onp.ToJustComplexND, E: onp.ToComplexND, method: _Method | None, compute_expm: onp.ToFalse, check_finite: bool = True
-) -> onp.ArrayND[np.complex128]: ...
-@overload  # ~complex, +complex, compute_expm=False (keyword)
+    A: _AsF64ND, E: onp.ToFloatND, method: _Method | None = None, *, compute_expm: onp.ToFalse, check_finite: bool = True
+) -> onp.ArrayND[np.float64]: ...
+@overload  # +complex, +complex, compute_expm=False (keyword)
 def expm_frechet(
-    A: onp.ToJustComplexND,
-    E: onp.ToComplexND,
-    method: _Method | None = None,
-    *,
-    compute_expm: onp.ToFalse,
-    check_finite: bool = True,
-) -> onp.ArrayND[np.complex128]: ...
+    A: onp.ToComplexND, E: onp.ToComplexND, method: _Method | None = None, *, compute_expm: onp.ToFalse, check_finite: bool = True
+) -> onp.ArrayND[Any]: ...
 
 #
-@overload
-def expm_cond(
-    A: onp.ArrayND[npc.number, tuple[Never, Never, Never, Never]], check_finite: bool = True
-) -> np.float64 | onp.ArrayND[np.float64]: ...
-@overload
-def expm_cond(A: onp.ToComplexStrict2D, check_finite: bool = True) -> np.float64: ...
-@overload
-def expm_cond(A: onp.ToComplexStrict3D, check_finite: bool = True) -> onp.Array1D[np.float64]: ...
-@overload
-def expm_cond(A: onp.ToComplexND, check_finite: bool = True) -> np.float64 | onp.ArrayND[np.float64]: ...
+@overload  # ?d  (workaround)
+def expm_cond(A: onp.ArrayND[npc.number, tuple[Never, Never, Never, Never]], check_finite: bool = True) -> np.float64 | Any: ...
+@overload  # 2d ~float64 | ~complex128
+def expm_cond(A: onp.ToArrayStrict2D[complex, npc.inexact64 | npc.integer], check_finite: bool = True) -> np.float64: ...
+@overload  # 2d ~float32 | ~complex64
+def expm_cond(A: onp.ToArrayStrict2D[npc.inexact32, npc.inexact32], check_finite: bool = True) -> np.float32: ...
+@overload  # 3d
+def expm_cond(A: onp.ToComplexStrict3D, check_finite: bool = True) -> onp.Array1D[np.float64 | Any]: ...
+@overload  # Nd
+def expm_cond(A: onp.ToComplexND, check_finite: bool = True) -> np.float64 | Any: ...
