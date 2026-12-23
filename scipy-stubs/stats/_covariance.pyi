@@ -23,10 +23,10 @@ class Covariance(Generic[_ScalarT_co]):
     #
     @staticmethod
     @overload
-    def from_diagonal(diagonal: onp.ToArray1D[float, npc.floating64 | npc.integer]) -> CovViaDiagonal[np.float64]: ...
+    def from_diagonal[ST: npc.floating](diagonal: onp.ToArray1D[ST, ST]) -> CovViaDiagonal[ST]: ...
     @staticmethod
     @overload
-    def from_diagonal[ST: npc.floating](diagonal: onp.ToArray1D[ST, ST]) -> CovViaDiagonal[ST]: ...
+    def from_diagonal(diagonal: onp.ToArray1D[float, npc.integer]) -> CovViaDiagonal[np.float64]: ...
 
     #
     @staticmethod
@@ -64,9 +64,9 @@ class Covariance(Generic[_ScalarT_co]):
 
 class CovViaDiagonal(Covariance[_ScalarT_co], Generic[_ScalarT_co]):
     @overload
-    def __init__(self: CovViaDiagonal[np.float64], /, diagonal: onp.ToArray1D[float, npc.floating64 | npc.integer]) -> None: ...
-    @overload
     def __init__(self, /, diagonal: onp.ToArray1D[_ScalarT_co, _ScalarT_co]) -> None: ...
+    @overload
+    def __init__(self: CovViaDiagonal[np.float64], /, diagonal: onp.ToArray1D[float, npc.integer]) -> None: ...
 
 # undocumented
 class CovViaPrecision(Covariance[np.float64]):
