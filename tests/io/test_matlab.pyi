@@ -11,7 +11,7 @@ _s: mat_struct
 assert_type(loadmat("file.mat"), dict[str, Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(loadmat("file.mat", mdict={}), dict[str, Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(loadmat("file.mat", appendmat=False), dict[str, Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(loadmat("file.mat", spmatrix=True), dict[str, Any])
+assert_type(loadmat("file.mat", spmatrix=True), dict[str, Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(loadmat("file.mat", spmatrix=False), dict[str, Any])
 assert_type(loadmat("file.mat", byte_order="native"), dict[str, Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(loadmat("file.mat", mat_dtype=True), dict[str, Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
