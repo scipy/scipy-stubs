@@ -56,6 +56,7 @@ _spmat_f32: sparse.spmatrix[np.float32]
 _spmat_i64: sparse.spmatrix[np.int64]
 _spmat_f64: sparse.spmatrix[np.float64]
 _spmat_c128: sparse.spmatrix[np.complex128]
+_sparr_1d_f64: sparse.sparray[np.float64, tuple[int]]
 _sparr_f64: sparse.sparray[np.float64, tuple[int, int]]
 _csr_arr_bool: sparse.csr_array[np.bool, tuple[int, int]]
 _csr_arr_i8: sparse.csr_array[np.int8, tuple[int, int]]
@@ -532,3 +533,9 @@ assert_type(_sparr_f64 @ _sparr_f64, sparse.sparray[Any])
 assert_type(_sparr_f64.astype(_dtype_str), sparse.sparray[Any, tuple[int, int]])
 assert_type(_sparr_f64.sum(axis=0), onp.Array1D[np.float64])
 assert_type(_sparr_f64.mean(axis=0), onp.Array1D[np.float64])
+assert_type(_sparr_1d_f64.maximum(_sparr_1d_f64), sparse.sparray[Any])
+assert_type(_sparr_f64.maximum(_sparr_f64), sparse.sparray[Any])
+assert_type(_sparr_1d_f64.minimum(_sparr_1d_f64), sparse.sparray[Any])
+assert_type(_sparr_f64.minimum(_sparr_f64), sparse.sparray[Any])
+assert_type(_spmat_f64.maximum(_spmat_f64), sparse.spmatrix[Any])
+assert_type(_spmat_f64.minimum(_spmat_f64), sparse.spmatrix[Any])
