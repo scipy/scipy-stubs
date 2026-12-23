@@ -88,41 +88,20 @@ class PermutationMethod(ResamplingMethod):
     def rng(self, /) -> onp.random.ToRNG | None: ...
     #
     @property
+    @deprecated("The `random_state` attribute is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
     def random_state(self, /) -> onp.random.ToRNG | None: ...
     @random_state.setter
+    @deprecated("The `random_state` attribute is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
     def random_state(self, rng: onp.random.ToRNG | None, /) -> None: ...
     #
     @overload
     def __init__(
-        self,
-        /,
-        n_resamples: float = 9_999,
-        batch: int | None = None,
-        random_state: _NoValueType | None = ...,
-        *,
-        rng: onp.random.ToRNG | _NoValueType | None = ...,
+        self, /, n_resamples: float = 9_999, batch: int | None = None, *, rng: onp.random.ToRNG | _NoValueType | None = ...
     ) -> None: ...
     @overload
-    @deprecated("`random_state` is deprecated, use `rng` instead")  # this is a reasonable lie
+    @deprecated("The `random_state` argument is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
     def __init__(
-        self,
-        /,
-        n_resamples: float,
-        batch: int | None,
-        random_state: onp.random.ToRNG | None,
-        *,
-        rng: onp.random.ToRNG | None = None,
-    ) -> None: ...
-    @overload
-    @deprecated("`random_state` is deprecated, use `rng` instead")  # this is a reasonable lie
-    def __init__(
-        self,
-        /,
-        n_resamples: float = 9_999,
-        batch: int | None = None,
-        *,
-        random_state: onp.random.ToRNG | None,
-        rng: onp.random.ToRNG | None = None,
+        self, /, n_resamples: float = 9_999, batch: int | None = None, random_state: onp.random.ToRNG | _NoValueType | None = ...
     ) -> None: ...
 
 @dataclass(match_args=False)
@@ -136,8 +115,10 @@ class BootstrapMethod(ResamplingMethod):
     def rng(self, /) -> onp.random.ToRNG | None: ...
     #
     @property
+    @deprecated("The `random_state` attribute is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
     def random_state(self, /) -> onp.random.ToRNG | None: ...
     @random_state.setter
+    @deprecated("The `random_state` attribute is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
     def random_state(self, rng: onp.random.ToRNG | None, /) -> None: ...
     #
     @overload
@@ -152,7 +133,7 @@ class BootstrapMethod(ResamplingMethod):
         rng: onp.random.ToRNG | _NoValueType | None = ...,
     ) -> None: ...
     @overload
-    @deprecated("`random_state` is deprecated, use `rng` instead")  # this is a reasonable lie
+    @deprecated("The `random_state` argument is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
     def __init__(
         self,
         /,
@@ -164,7 +145,7 @@ class BootstrapMethod(ResamplingMethod):
         rng: onp.random.ToRNG | None = None,
     ) -> None: ...
     @overload
-    @deprecated("`random_state` is deprecated, use `rng` instead")  # this is a reasonable lie
+    @deprecated("The `random_state` argument is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
     def __init__(
         self,
         /,
