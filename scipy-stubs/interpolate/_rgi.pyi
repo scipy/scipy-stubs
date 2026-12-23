@@ -50,7 +50,7 @@ class RegularGridInterpolator(Generic[_CT_co]):
         bounds_error: bool = True,
         fill_value: onp.ToFloat | None = ...,  # np.nan
         *,
-        solver: _SolverFunc[npc.floating | npc.integer] | None = None,
+        solver: _SolverFunc[npc.number] | None = None,
         solver_args: Mapping[str, object] | None = None,
     ) -> None: ...
     @overload
