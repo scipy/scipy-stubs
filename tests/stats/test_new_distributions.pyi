@@ -6,7 +6,7 @@ import numpy as np
 import optype.numpy as onp
 
 from scipy.stats import Binomial, Logistic, Normal, Uniform
-from scipy.stats._new_distributions import StandardNormal
+from scipy.stats._univariate_distribution._distributions import StandardNormal
 
 ###
 
@@ -14,7 +14,7 @@ _i64: np.int64
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 _f64_3d: onp.Array3D[np.float64]
-_f64_4d: onp.ArrayND[np.float64, tuple[int, int, int, int]]
+_f64_4d: onp.Array4D[np.float64]
 
 ###
 # Normal

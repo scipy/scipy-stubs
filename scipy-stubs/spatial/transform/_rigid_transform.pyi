@@ -1,4 +1,4 @@
-from collections.abc import Callable, Iterator, Sequence
+from collections.abc import Iterator, Sequence
 from types import GenericAlias
 from typing import Any, Generic, Never, Self, SupportsIndex, overload, override
 from typing_extensions import TypeVar
@@ -122,7 +122,8 @@ class RigidTransform(Generic[_ShapeT_co]):
 
     #
     @override
-    def __reduce__(self, /) -> tuple[Callable[[Self, onp.ToFloatND], RigidTransform], tuple[onp.ArrayND[np.float64]]]: ...
+    def __getstate__(self, /) -> dict[str, Any]: ...
+    def __setstate__(self, state: dict[str, Any], /) -> None: ...
 
     #
     @overload

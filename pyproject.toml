@@ -9,7 +9,7 @@ source-include = [".mypyignore"] # for scipy-stubs-feedstock
 
 [project]
 name = "scipy-stubs"
-version = "1.18.1.2"
+version = "2.0.0.0.dev0"
 description = "The official type stubs for SciPy"
 readme = "README.md"
 authors = [
@@ -49,7 +49,7 @@ requires-python = ">=3.12"
 dependencies = ["optype[numpy]>=0.19.0,<0.22"]
 
 [project.optional-dependencies]
-scipy = ["scipy>=1.18.1,<1.19"]
+scipy = ["scipy>=2.0.0rc1,<2.1"]
 
 [project.urls]
 Homepage = "https://scipy.org/"
@@ -354,7 +354,7 @@ runner = "uv-venv-lock-runner"
 dependency_groups = ["type"]
 uv_sync_flags = ["--no-editable", "--reinstall-package=scipy-stubs"]
 commands = [
-  ["stubtest", "--allowlist=.mypyignore", "scipy"],
+  ["stubtest", "--allowlist=.mypyignore", "--allowlist=.mypyignore-todo", "scipy"],
   ["stubdefaulter", "--packages=.", "--exit-zero", "--check"],
 ]
 

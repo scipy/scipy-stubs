@@ -1,6 +1,6 @@
 from collections.abc import Iterator, Sequence
 from types import EllipsisType, GenericAlias, ModuleType
-from typing import Final, Generic, Literal as L, Never, Self, SupportsIndex, overload, override
+from typing import Any, Final, Generic, Literal as L, Never, Self, SupportsIndex, overload, override
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -70,8 +70,8 @@ class Rotation(Generic[_ShapeT_co]):
 
     #
     @override
-    def __getstate__(self) -> tuple[onp.ArrayND[np.float64], bool]: ...
-    def __setstate__(self, state: tuple[onp.ArrayND[np.float64], bool]) -> None: ...
+    def __getstate__(self, /) -> dict[str, Any]: ...
+    def __setstate__(self, state: dict[str, Any], /) -> None: ...
 
     #
     def __bool__(self, /) -> L[True]: ...

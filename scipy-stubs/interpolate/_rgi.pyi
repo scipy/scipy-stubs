@@ -1,6 +1,6 @@
 import types
 from collections.abc import Iterable, Mapping
-from typing import Any, Generic, Literal, overload
+from typing import Any, Generic, Literal, overload, override
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -79,6 +79,11 @@ class RegularGridInterpolator(Generic[_CT_co]):
         solver: _SolverFunc[npc.number] | None = None,
         solver_args: Mapping[str, object] | None = None,
     ) -> None: ...
+
+    #
+    @override
+    def __getstate__(self, /) -> dict[str, Any]: ...
+    def __setstate__(self, state: dict[str, Any], /) -> None: ...
 
     #
     def __call__(

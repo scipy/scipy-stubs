@@ -1,13 +1,3 @@
-# Deprecated namespaces, to be removed in v2.0.0
-from . import (
-    filters as filters,
-    fourier as fourier,
-    interpolation as interpolation,
-    measurements as measurements,
-    morphology as morphology,
-)
-
-#
 from ._filters import (
     convolve,
     convolve1d,

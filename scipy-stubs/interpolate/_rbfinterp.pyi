@@ -5,8 +5,6 @@ from typing_extensions import TypeVar
 import numpy as np
 import optype.numpy as onp
 
-from scipy.spatial import KDTree
-
 __all__ = ["RBFInterpolator"]
 
 type _Kernel = Literal[
@@ -19,29 +17,6 @@ type _Kernel = Literal[
     "inverse_quadratic",
     "gaussian",
 ]  # fmt: skip
-
-type _State1 = tuple[
-    onp.Array2D[np.float64],  # y
-    onp.Array2D[np.float64],  # d
-    tuple[int, ...],  # d_shape
-    type[float | complex],  # d_dtype
-    int | None,  # neighbors
-    onp.Array1D[np.float64],  # smoothing
-    _Kernel,  # kernel
-    float,  # epsilon
-    onp.Array2D[np.int64],  # powers
-]
-type _State2 = (
-    tuple[
-        onp.Array1D[np.float64],  # shift
-        onp.Array1D[np.float64],  # scale
-        onp.Array2D[np.float64],  # coeffs
-    ]
-    | tuple[
-        KDTree[None, None],  # tree
-    ]
-)
-type _State = tuple[_State1, _State2]
 
 _Inexact64T_co = TypeVar("_Inexact64T_co", bound=np.float64 | np.complex128, default=np.float64, covariant=True)
 _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, ...], default=tuple[Any, ...], covariant=True)
@@ -211,8 +186,8 @@ class RBFInterpolator(Generic[_Inexact64T_co, _ShapeT_co]):
 
     #
     @override
-    def __getstate__(self) -> _State: ...
-    def __setstate__(self, state: _State, /) -> None: ...
+    def __getstate__(self, /) -> dict[str, Any]: ...
+    def __setstate__(self, state: dict[str, Any], /) -> None: ...
 
     # TODO(jorenham): Return `onp.Array[tuple[int, Unpack[_ShapeT_co]], _SCT_co]` once mypy supports it (if ever)
     def __call__(self, /, x: onp.ToFloat2D) -> onp.ArrayND[_Inexact64T_co]: ...

@@ -331,6 +331,11 @@ class PPoly(_PPolyBase[_CT_co, _ShapeT_co], Generic[_CT_co, _ShapeT_co]):
     ) -> None: ...
 
     #
+    @override
+    def __getstate__(self, /) -> dict[str, Any]: ...
+    def __setstate__(self, state: dict[str, Any], /) -> None: ...
+
+    #
     @classmethod
     def from_spline(
         cls, tck: BSpline[np.float64] | tuple[onp.ToFloat1D, onp.ToFloat1D, int], extrapolate: _Extrapolate | None = None
@@ -448,6 +453,11 @@ class BPoly(_PPolyBase[_CT_co, _ShapeT_co], Generic[_CT_co, _ShapeT_co]):
     ) -> None: ...
 
     #
+    @override
+    def __getstate__(self, /) -> dict[str, Any]: ...
+    def __setstate__(self, state: dict[str, Any], /) -> None: ...
+
+    #
     @classmethod
     def from_power_basis(cls, pp: PPoly[_CT_co, _ShapeT_co], extrapolate: _Extrapolate | None = None) -> Self: ...  # ty: ignore[invalid-generic-class]
 
@@ -519,6 +529,11 @@ class NdPPoly(Generic[_CT_co]):
     def __init__(
         self: NdPPoly[Any], /, c: onp.ToComplexND, x: tuple[onp.ToFloat1D, ...], extrapolate: bool | None = None
     ) -> None: ...
+
+    #
+    @override
+    def __getstate__(self, /) -> dict[str, Any]: ...
+    def __setstate__(self, state: dict[str, Any], /) -> None: ...
 
     #
     def __call__(

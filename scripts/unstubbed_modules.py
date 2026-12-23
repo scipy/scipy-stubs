@@ -17,13 +17,27 @@ _MODULE_SUFFIXES = *SOURCE_SUFFIXES, *EXTENSION_SUFFIXES
 _INIT_LEAVES = frozenset(f"__init__{s}" for s in _MODULE_SUFFIXES)
 _TYPECHECK_ONLY_STUBS = ("._typing",)
 
+TODO_SCIPY_2 = (
+    "scipy._lib._hypothesis_helpers",
+    "scipy._lib._pytest_header",
+    "scipy.optimize._biteopt",
+    "scipy.signal._fftconv",
+    "scipy.spatial.distance._distance",
+    "scipy.spatial.distance._hausdorff",
+    "scipy.special._fastgl",
+    "scipy.special._mathieu",
+    "scipy.special._polygamma",
+    "scipy.stats._circstats",
+    "scipy.stats._univariate_distribution",
+)
+
 IGNORED = (
+    *TODO_SCIPY_2,
     # bundled
     "scipy._external",
     "scipy._lib._uarray",
     "scipy.fft._duccfft",
     "scipy.io._fast_matrix_market._fmm_core",
-    "scipy.odr.__odrpack",
     "scipy.optimize._highspy",
     "scipy.sparse.linalg._eigen.arpack",
     "scipy.sparse.linalg._propack",

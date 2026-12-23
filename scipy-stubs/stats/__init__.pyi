@@ -1,11 +1,10 @@
-from . import biasedurn, contingency, distributions, kde, morestats, mstats, mstats_basic, mstats_extras, mvn, qmc, stats
+from . import contingency, distributions, mstats, qmc
 from ._binned_statistic import binned_statistic, binned_statistic_2d, binned_statistic_dd
 from ._binomtest import binomtest
 from ._bws_test import bws_test
 from ._censored_data import CensoredData
 from ._correlation import chatterjeexi, siegelslopes, spearmanrho, theilslopes
 from ._covariance import Covariance
-from ._distribution_infrastructure import Mixture, abs, exp, log, make_distribution, order_statistic, truncate
 from ._entropy import differential_entropy, entropy
 from ._fit import fit, goodness_of_fit
 from ._hypotests import (
@@ -74,7 +73,6 @@ from ._multivariate import (
     vonmises_fisher,
     wishart,
 )
-from ._new_distributions import Binomial, Logistic, Normal, Uniform
 from ._page_trend_test import page_trend_test
 from ._quantile import estimated_cdf, quantile
 from ._resampling import (
@@ -155,6 +153,8 @@ from ._stats_py import (
     zscore,
 )
 from ._survival import ecdf, logrank
+from ._univariate_distribution._distributions import Binomial, Logistic, Normal, Uniform
+from ._univariate_distribution._extensions import Mixture, abs, exp, log, make_distribution, order_statistic, truncate
 from ._variation import variation
 from ._warnings_errors import ConstantInputWarning, DegenerateDataWarning, FitError, NearConstantInputWarning
 from .contingency import chi2_contingency
@@ -327,7 +327,6 @@ __all__ = [
     "betabinom",
     "betanbinom",
     "betaprime",
-    "biasedurn",
     "binned_statistic",
     "binned_statistic_2d",
     "binned_statistic_dd",
@@ -435,7 +434,6 @@ __all__ = [
     "johnsonsu",
     "kappa3",
     "kappa4",
-    "kde",
     "kendalltau",
     "kruskal",
     "ks_1samp",
@@ -478,17 +476,13 @@ __all__ = [
     "moment",
     "monte_carlo_test",
     "mood",
-    "morestats",
     "moyal",
     "mstats",
-    "mstats_basic",
-    "mstats_extras",
     "multinomial",
     "multiscale_graphcorr",
     "multivariate_hypergeom",
     "multivariate_normal",
     "multivariate_t",
-    "mvn",
     "mvsdist",
     "nakagami",
     "nbinom",
@@ -559,7 +553,6 @@ __all__ = [
     "spearmanr",
     "spearmanrho",
     "special_ortho_group",
-    "stats",
     "studentized_range",
     "t",
     "theilslopes",

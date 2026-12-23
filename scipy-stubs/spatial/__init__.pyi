@@ -1,4 +1,4 @@
-from . import ckdtree, distance, kdtree, qhull, transform
+from . import distance, transform
 from ._ckdtree import cKDTree
 from ._geometric_slerp import geometric_slerp
 from ._kdtree import KDTree, Rectangle, distance_matrix, minkowski_distance, minkowski_distance_p
@@ -17,17 +17,14 @@ __all__ = [
     "SphericalVoronoi",
     "Voronoi",
     "cKDTree",
-    "ckdtree",
     "convex_hull_plot_2d",
     "delaunay_plot_2d",
     "distance",
     "distance_matrix",
     "geometric_slerp",
-    "kdtree",
     "minkowski_distance",
     "minkowski_distance_p",
     "procrustes",
-    "qhull",
     "transform",
     "tsearch",
     "voronoi_plot_2d",

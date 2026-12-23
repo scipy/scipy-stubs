@@ -1,6 +1,6 @@
 import types
 from collections.abc import Callable
-from typing import Any, Concatenate, Generic, Self, SupportsIndex, overload
+from typing import Any, Concatenate, Generic, Self, SupportsIndex, overload, override
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -52,6 +52,11 @@ class NdBSpline(Generic[_CT_co]):
     def __init__(
         self: NdBSpline[Any], /, t: _ToKnots, c: onp.ToComplexND, k: _ToDegrees, *, extrapolate: bool | None = None
     ) -> None: ...
+
+    #
+    @override
+    def __getstate__(self, /) -> dict[str, Any]: ...
+    def __setstate__(self, state: dict[str, Any], /) -> None: ...
 
     #
     def __call__(

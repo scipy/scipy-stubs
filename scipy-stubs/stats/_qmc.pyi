@@ -22,7 +22,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 import optype.typing as opt
 
-from scipy.spatial.distance import _Metric
+from scipy.spatial.distance._distance import _Metric
 
 __all__ = [
     "Halton",

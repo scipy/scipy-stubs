@@ -6,7 +6,7 @@ import optype.numpy as onp
 from matplotlib.axes import Axes as _Axes
 
 from scipy._lib._disjoint_set import DisjointSet
-from scipy.spatial.distance import _Metric
+from scipy.spatial.distance._distance import _Metric
 
 __all__ = [
     "ClusterNode",

@@ -53,6 +53,9 @@ class spmatrix(Generic[_ScalarT_co]):
     def __assoc_stacked_as__[ST: _Scalar](self, sctype: ST, /) -> _StackedSparseMatrix[ST]: ...
 
     #
+    def __init__(self, /, *args: Any, **kwargs: Any) -> None: ...
+
+    #
     @property
     def _bsr_container(self, /) -> bsr_matrix[_ScalarT_co]: ...
     @property
