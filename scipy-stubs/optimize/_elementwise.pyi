@@ -1,5 +1,5 @@
 from collections.abc import Callable, Mapping
-from typing import Any, Concatenate, Final, final, overload, type_check_only
+from typing import Any, Concatenate, Final, Literal, final, overload, type_check_only
 from typing_extensions import TypedDict
 
 import numpy as np
@@ -67,6 +67,7 @@ def find_root[ShapeT: tuple[int, ...]](
     tolerances: _Tolerances | None = None,
     maxiter: int | None = None,
     callback: Callable[[_FindRootResult[ShapeT]], None] | None = None,
+    preserve_shape: Literal[False] = False,
 ) -> _FindRootResult[ShapeT]: ...
 @overload
 def find_root[ShapeT: tuple[int, ...]](
@@ -79,6 +80,7 @@ def find_root[ShapeT: tuple[int, ...]](
     tolerances: _Tolerances | None = None,
     maxiter: int | None = None,
     callback: Callable[[_FindRootResult[ShapeT]], None] | None = None,
+    preserve_shape: Literal[False] = False,
 ) -> _FindRootResult[ShapeT]: ...
 @overload
 def find_root[ShapeT: tuple[int, ...]](
@@ -91,7 +93,21 @@ def find_root[ShapeT: tuple[int, ...]](
     tolerances: _Tolerances | None = None,
     maxiter: int | None = None,
     callback: Callable[[_FindRootResult[ShapeT]], None] | None = None,
+    preserve_shape: Literal[False] = False,
 ) -> _FindRootResult[ShapeT]: ...
+@overload
+def find_root(
+    f: Callable[Concatenate[onp.ArrayND[np.float64], ...], onp.ArrayND[npc.floating]],
+    init: _Tuple2[onp.ToFloat | onp.ToFloatND],
+    /,
+    *,
+    args: tuple[object, ...] = (),
+    kwargs: Mapping[str, object] | None = None,
+    tolerances: _Tolerances | None = None,
+    maxiter: int | None = None,
+    callback: Callable[[_FindRootResult[tuple[Any, ...]]], None] | None = None,
+    preserve_shape: bool,
+) -> _FindRootResult[tuple[Any, ...]]: ...
 
 # TODO(@jorenham): array-api support
 @overload
@@ -105,6 +121,7 @@ def find_minimum[ShapeT: tuple[int, ...]](
     tolerances: _Tolerances | None = None,
     maxiter: int = 100,
     callback: Callable[[_FindMinResult[ShapeT]], None] | None = None,
+    preserve_shape: Literal[False] = False,
 ) -> _FindMinResult[ShapeT]: ...
 @overload
 def find_minimum[ShapeT: tuple[int, ...]](
@@ -117,6 +134,7 @@ def find_minimum[ShapeT: tuple[int, ...]](
     tolerances: _Tolerances | None = None,
     maxiter: int = 100,
     callback: Callable[[_FindMinResult[ShapeT]], None] | None = None,
+    preserve_shape: Literal[False] = False,
 ) -> _FindMinResult[ShapeT]: ...
 @overload
 def find_minimum[ShapeT: tuple[int, ...]](
@@ -129,7 +147,21 @@ def find_minimum[ShapeT: tuple[int, ...]](
     tolerances: _Tolerances | None = None,
     maxiter: int = 100,
     callback: Callable[[_FindMinResult[ShapeT]], None] | None = None,
+    preserve_shape: Literal[False] = False,
 ) -> _FindMinResult[ShapeT]: ...
+@overload
+def find_minimum(
+    f: Callable[Concatenate[onp.ArrayND[np.float64], ...], onp.ArrayND[npc.floating]],
+    init: _Tuple3[onp.ToFloat | onp.ToFloatND],
+    /,
+    *,
+    args: tuple[object, ...] = (),
+    kwargs: Mapping[str, object] | None = None,
+    tolerances: _Tolerances | None = None,
+    maxiter: int = 100,
+    callback: Callable[[_FindMinResult[tuple[Any, ...]]], None] | None = None,
+    preserve_shape: bool,
+) -> _FindMinResult[tuple[Any, ...]]: ...
 
 # TODO(@jorenham): array-api support
 @overload
@@ -144,6 +176,7 @@ def bracket_root[ShapeT: tuple[int, ...]](
     args: tuple[()] = (),
     kwargs: None = None,
     maxiter: int = 1_000,
+    preserve_shape: Literal[False] = False,
 ) -> _BracketRootResult[ShapeT]: ...
 @overload
 def bracket_root[ShapeT: tuple[int, ...]](
@@ -157,6 +190,7 @@ def bracket_root[ShapeT: tuple[int, ...]](
     args: tuple[object, ...],
     kwargs: Mapping[str, object] | None = None,
     maxiter: int = 1_000,
+    preserve_shape: Literal[False] = False,
 ) -> _BracketRootResult[ShapeT]: ...
 @overload
 def bracket_root[ShapeT: tuple[int, ...]](
@@ -170,7 +204,22 @@ def bracket_root[ShapeT: tuple[int, ...]](
     args: tuple[object, ...] = (),
     kwargs: Mapping[str, object],
     maxiter: int = 1_000,
+    preserve_shape: Literal[False] = False,
 ) -> _BracketRootResult[ShapeT]: ...
+@overload
+def bracket_root(
+    f: Callable[Concatenate[onp.ArrayND[np.float64], ...], onp.ArrayND[npc.floating]],
+    xl0: onp.ToFloat | onp.ToFloatND,
+    xr0: onp.ToFloat | onp.ToFloatND | None = None,
+    *,
+    xmin: onp.ToFloat | onp.ToFloatND | None = None,
+    xmax: onp.ToFloat | onp.ToFloatND | None = None,
+    factor: onp.ToFloat | onp.ToFloatND | None = None,
+    args: tuple[object, ...] = (),
+    kwargs: Mapping[str, object] | None = None,
+    maxiter: int = 1_000,
+    preserve_shape: bool,
+) -> _BracketRootResult[tuple[Any, ...]]: ...
 
 # TODO(@jorenham): array-api support
 @overload
@@ -186,6 +235,7 @@ def bracket_minimum[ShapeT: tuple[int, ...]](
     args: tuple[()] = (),
     kwargs: None = None,
     maxiter: int = 1_000,
+    preserve_shape: Literal[False] = False,
 ) -> _BracketMinResult[ShapeT]: ...
 @overload
 def bracket_minimum[ShapeT: tuple[int, ...]](
@@ -200,6 +250,7 @@ def bracket_minimum[ShapeT: tuple[int, ...]](
     args: tuple[object, ...],
     kwargs: Mapping[str, object] | None = None,
     maxiter: int = 1_000,
+    preserve_shape: Literal[False] = False,
 ) -> _BracketMinResult[ShapeT]: ...
 @overload
 def bracket_minimum[ShapeT: tuple[int, ...]](
@@ -214,4 +265,20 @@ def bracket_minimum[ShapeT: tuple[int, ...]](
     args: tuple[object, ...] = (),
     kwargs: Mapping[str, object],
     maxiter: int = 1_000,
+    preserve_shape: Literal[False] = False,
 ) -> _BracketMinResult[ShapeT]: ...
+@overload
+def bracket_minimum(
+    f: Callable[Concatenate[onp.ArrayND[np.float64], ...], onp.ArrayND[npc.floating]],
+    xm0: onp.ToFloat | onp.ToFloatND,
+    *,
+    xl0: onp.ToFloat | onp.ToFloatND | None = None,
+    xr0: onp.ToFloat | onp.ToFloatND | None = None,
+    xmin: onp.ToFloat | onp.ToFloatND | None = None,
+    xmax: onp.ToFloat | onp.ToFloatND | None = None,
+    factor: onp.ToFloat | onp.ToFloatND | None = None,
+    args: tuple[object, ...] = (),
+    kwargs: Mapping[str, object] | None = None,
+    maxiter: int = 1_000,
+    preserve_shape: bool,
+) -> _BracketMinResult[tuple[Any, ...]]: ...
