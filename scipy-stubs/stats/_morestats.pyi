@@ -147,6 +147,7 @@ type _RVC1 = Literal[
     "wrapcauchy",
 ]
 type _AndersonMethod = Literal["interpolate"] | MonteCarloMethod
+type _AndersonVariant = Literal["midrank", "right", "continuous"]
 type _AnsariMethod = Literal["auto", "asymptotic", "exact"] | PermutationMethod
 type _WilcoxonMethod = Literal["auto", "exact", "asymptotic", "approx"] | PermutationMethod
 type _ZeroMethod = Literal["wilcox", "pratt", "zsplit"]
@@ -975,12 +976,57 @@ def anderson(
 ) -> SignificanceResult[onp.ArrayND[np.float64] | Any]: ...
 
 #
+@overload  # ?d  (workaround)
+def anderson_ksamp(
+    samples: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape]
+    | Sequence[onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape]],
+    *,
+    variant: _AndersonVariant = "midrank",
+    method: PermutationMethod | None = None,
+    axis: SupportsIndex = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: Literal[False] = False,
+) -> SignificanceResult[np.float64 | Any]: ...
+@overload  # 2d ~f64
+def anderson_ksamp(
+    samples: _AsF64_2D,
+    *,
+    variant: _AndersonVariant = "midrank",
+    method: PermutationMethod | None = None,
+    axis: SupportsIndex | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: Literal[False] = False,
+) -> SignificanceResult[np.float64]: ...
+@overload  # 2d ~f32
+def anderson_ksamp(
+    samples: onp.ToJustFloat32Strict2D,
+    *,
+    variant: _AndersonVariant = "midrank",
+    method: PermutationMethod | None = None,
+    axis: SupportsIndex | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: Literal[False] = False,
+) -> SignificanceResult[np.float32]: ...
+@overload  # ~f64, axis=None
+def anderson_ksamp(
+    samples: _AsF64_ND,
+    *,
+    variant: _AndersonVariant = "midrank",
+    method: PermutationMethod | None = None,
+    axis: None,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: Literal[False] = False,
+) -> SignificanceResult[np.float64]: ...
+@overload  # fallback
 def anderson_ksamp(
     samples: onp.ToFloatND,
     *,
-    variant: Literal["midrank", "right", "continuous"] = "midrank",
+    variant: _AndersonVariant = "midrank",
     method: PermutationMethod | None = None,
-) -> SignificanceResult[np.float64 | Any]: ...
+    axis: SupportsIndex | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> SignificanceResult[onp.ArrayND[np.float64] | Any]: ...
 
 #
 @overload  # T:f32|f64, axis=None (default)
