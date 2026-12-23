@@ -98,6 +98,7 @@ assert_type(orth(_py_f_2d), onp.ArrayND[np.float64])
 assert_type(orth(_py_c_2d), onp.ArrayND[np.complex128])
 assert_type(orth(_f32_nd), onp.ArrayND[np.float32])
 assert_type(orth(_c64_nd), onp.ArrayND[np.complex64])
+assert_type(orth(_f64_nd, overwrite_a=True, check_finite=False, lapack_driver="gesvd"), onp.ArrayND[np.float64])
 
 # null_space
 
