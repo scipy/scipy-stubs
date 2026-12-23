@@ -2,6 +2,7 @@
 # mypy: disable-error-code="override, explicit-override, overload-overlap"
 
 from collections.abc import Callable, Iterable, Sequence
+from types import ModuleType
 from typing import (
     Any,
     ClassVar,
@@ -26,7 +27,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._docs import _LMomentMethod, _ProbabilityDistribution
-from ._util import _IntegerInterval, _Parameter, _Parameterization, _RealInterval, _RealParameter
+from ._util import _Parameter, _Parameterization, _RealInterval, _RealParameter
 from scipy.stats._qmc import QMCEngine
 
 ###
@@ -57,11 +58,6 @@ type _ToFloatMax1D = onp.ToFloatStrict1D | onp.ToFloat
 type _ToFloatMax2D = onp.ToFloatStrict2D | _ToFloatMax1D
 type _ToFloatMax3D = onp.ToFloatStrict3D | _ToFloatMax2D
 
-type _ToJustIntMax1D = onp.ToJustIntStrict1D | onp.ToJustInt
-type _ToJustIntMax2D = onp.ToJustIntStrict2D | _ToJustIntMax1D
-type _ToJustIntMax3D = onp.ToJustIntStrict3D | _ToJustIntMax2D
-type _ToJustIntMaxND = onp.ToJustIntND | onp.ToJustInt
-
 type _Null = op.JustObject  # type of `_null`
 type _Axes = object  # placeholder for `matplotlib.axes.Axes`
 
@@ -85,7 +81,6 @@ type _LinDist[DistT: _Dist[tuple[int, ...]], FloatT: npc.floating, ShapeT: tuple
 type _FoldDist[DistT: _Dist[tuple[int, ...]], FloatT: npc.floating, ShapeT: tuple[int, ...]] = FoldedDistribution[
     DistT, FloatT, ShapeT
 ]
-type _TruncDist[DistT: _Dist[tuple[int, ...]], ShapeT: tuple[int, ...]] = TruncatedDistribution[DistT, ShapeT]
 
 @type_check_only
 class _ParamField(Protocol[_FloatT_co, _ShapeT_co]):
@@ -1284,6 +1279,9 @@ class UnivariateDistribution(_BaseDistribution[_XT_co, _ShapeT0_co], Generic[_XT
         tol: float | _Null | None = ...,
         validation_policy: _ValidationPolicy = None,
         cache_policy: _CachePolicy = None,
+        xp: ModuleType | None = None,
+        dtype: onp.ToDType[_XT_co] | None = None,
+        device: object = None,
         **parameters: onp.ToFloat | None,
     ) -> None: ...
 
@@ -1474,125 +1472,6 @@ class FoldedDistribution(TransformedDistribution[_DistT_co, _FloatT_co, _ShapeT_
     @overload
     def __init__[DistT: _Dist[tuple[int, ...]]](
         self: _FoldDist[DistT, np.float64, _ND], X: DistT, /, *args: Never, **kwargs: Unpack[_DistOpts]
-    ) -> None: ...
-
-class TruncatedDistribution(TransformedDistribution[_DistT_co, np.float64, _ShapeT_co], Generic[_DistT_co, _ShapeT_co]):
-    _lb_domain: ClassVar[_RealInterval] = ...
-    _lb_param: ClassVar[_RealParameter] = ...
-    _ub_domain: ClassVar[_RealInterval] = ...
-    _ub_param: ClassVar[_RealParameter] = ...
-
-    lb: _ParamField[np.float64, _ShapeT_co]
-    ub: _ParamField[np.float64, _ShapeT_co]
-
-    @overload
-    def __init__[DistT0: _Dist[_0D]](
-        self: _TruncDist[DistT0, _0D],
-        X: DistT0,
-        /,
-        *args: Never,
-        lb: onp.ToFloat = ...,
-        ub: onp.ToFloat = ...,
-        **kwargs: Unpack[_DistOpts],
-    ) -> None: ...
-    @overload
-    def __init__[DistT1: _Dist[_1D]](
-        self: _TruncDist[DistT1, _1D],
-        X: DistT1,
-        /,
-        *args: Never,
-        lb: _ToFloatMax1D = ...,
-        ub: _ToFloatMax1D = ...,
-        **kwargs: Unpack[_DistOpts],
-    ) -> None: ...
-    @overload
-    def __init__[DistT2: _Dist[_2D]](
-        self: _TruncDist[DistT2, _2D],
-        X: DistT2,
-        /,
-        *args: Never,
-        lb: _ToFloatMax2D = ...,
-        ub: _ToFloatMax2D = ...,
-        **kwargs: Unpack[_DistOpts],
-    ) -> None: ...
-    @overload
-    def __init__[DistT3: _Dist[_3D]](
-        self: _TruncDist[DistT3, _3D],
-        X: DistT3,
-        /,
-        *args: Never,
-        lb: _ToFloatMax3D = ...,
-        ub: _ToFloatMax3D = ...,
-        **kwargs: Unpack[_DistOpts],
-    ) -> None: ...
-    @overload
-    def __init__[DistT: _Dist[tuple[int, ...]]](
-        self: _TruncDist[DistT, _ND],
-        X: DistT,
-        /,
-        *args: Never,
-        lb: _ToFloat0ND = ...,
-        ub: _ToFloat0ND = ...,
-        **kwargs: Unpack[_DistOpts],
-    ) -> None: ...
-
-# always float64 or longdouble
-class OrderStatisticDistribution(TransformedDistribution[_DistT_co, np.float64, _ShapeT_co], Generic[_DistT_co, _ShapeT_co]):
-    _r_domain: ClassVar[_IntegerInterval] = ...
-    _r_param: ClassVar[_RealParameter] = ...
-
-    _n_domain: ClassVar[_IntegerInterval] = ...
-    _n_param: ClassVar[_RealParameter] = ...
-
-    @overload
-    def __init__[DistT0: _Dist[_0D]](
-        self: OrderStatisticDistribution[DistT0, _0D],
-        dist: DistT0,
-        /,
-        *args: Never,
-        r: onp.ToJustInt,
-        n: onp.ToJustInt,
-        **kwargs: Unpack[_DistOpts],
-    ) -> None: ...
-    @overload
-    def __init__[DistT1: _Dist[_1D]](
-        self: OrderStatisticDistribution[DistT1, _1D],
-        dist: DistT1,
-        /,
-        *args: Never,
-        r: _ToJustIntMax1D,
-        n: _ToJustIntMax1D,
-        **kwargs: Unpack[_DistOpts],
-    ) -> None: ...
-    @overload
-    def __init__[DistT2: _Dist[_2D]](
-        self: OrderStatisticDistribution[DistT2, _2D],
-        dist: DistT2,
-        /,
-        *args: Never,
-        r: _ToJustIntMax2D,
-        n: _ToJustIntMax2D,
-        **kwargs: Unpack[_DistOpts],
-    ) -> None: ...
-    @overload
-    def __init__[DistT3: _Dist[_3D]](
-        self: OrderStatisticDistribution[DistT3, _3D],
-        dist: DistT3,
-        /,
-        *args: Never,
-        r: _ToJustIntMax3D,
-        n: _ToJustIntMax3D,
-        **kwargs: Unpack[_DistOpts],
-    ) -> None: ...
-    @overload
-    def __init__[DistT: _Dist[tuple[int, ...]]](
-        self: OrderStatisticDistribution[DistT, _ND],
-        X: DistT,
-        /,
-        *args: Never,
-        r: _ToJustIntMaxND,
-        n: _ToJustIntMaxND,
-        **kwargs: Unpack[_DistOpts],
     ) -> None: ...
 
 # without HKT there's no reasonable way tot determine the floating scalar type

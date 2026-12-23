@@ -1,5 +1,5 @@
 from collections.abc import Callable, Mapping, Sequence
-from typing import Any, Generic, Never, Protocol, final, overload, override, type_check_only
+from typing import Any, ClassVar, Generic, Never, Protocol, Unpack, final, overload, override, type_check_only
 from typing_extensions import ParamSpec, TypeVar
 
 import numpy as np
@@ -10,26 +10,24 @@ from ._core import (
     ContinuousDistribution,
     DiscreteDistribution,
     MonotonicTransformedDistribution,
-    OrderStatisticDistribution,
+    TransformedDistribution,
     UnivariateDistribution,
     _BaseDistribution,
     _CachePolicy,
+    _DistOpts,
     _FoldDist,
     _Null,
     _PXFMethod,
+    _ParamField,
     _SMomentMethod,
     _ToFloat0ND,
     _ToFloatMax1D,
     _ToFloatMax2D,
     _ToFloatMax3D,
-    _ToJustIntMax1D,
-    _ToJustIntMax2D,
-    _ToJustIntMax3D,
-    _ToJustIntMaxND,
-    _TruncDist,
     _ValidationPolicy,
 )
 from ._docs import _LMomentMethod
+from ._util import _IntegerInterval, _RealInterval, _RealParameter
 from scipy._typing import ShapeND
 from scipy.stats._distn_infrastructure import rv_continuous, rv_discrete
 
@@ -42,6 +40,11 @@ type _1D = tuple[int]  # ruff: ignore[snake-case-type-alias]
 type _2D = tuple[int, int]  # ruff: ignore[snake-case-type-alias]
 type _3D = tuple[int, int, int]  # ruff: ignore[snake-case-type-alias]
 
+type _ToJustIntMax1D = onp.ToJustIntStrict1D | onp.ToJustInt
+type _ToJustIntMax2D = onp.ToJustIntStrict2D | _ToJustIntMax1D
+type _ToJustIntMax3D = onp.ToJustIntStrict3D | _ToJustIntMax2D
+type _ToJustIntMaxND = onp.ToJustIntND | onp.ToJustInt
+
 type _ParameterEndpoint = onp.ToFloat | Callable[..., onp.ToFloat] | str
 type _ParameterTuple = tuple[_ParameterEndpoint, _ParameterEndpoint]
 
@@ -53,10 +56,12 @@ type _ParameterDict = Mapping[str, tuple[Any, ...]]
 type _ParameterSpec = _ParameterDict | _ParameterTuple
 
 type _Dist[ShapeT: tuple[int, ...]] = UnivariateDistribution[Any, ShapeT]
+type _TruncDist[DistT: _Dist[tuple[int, ...]], ShapeT: tuple[int, ...]] = TruncatedDistribution[DistT, ShapeT]
 type _CDist0[FloatT: npc.floating] = ContinuousDistribution[FloatT, _0D]
 
 _Tss = ParamSpec("_Tss", default=...)
 _FloatT_co = TypeVar("_FloatT_co", bound=npc.floating, default=np.float64, covariant=True)
+_DistT_co = TypeVar("_DistT_co", bound=_Dist[tuple[int, ...]], default=UnivariateDistribution, covariant=True)
 _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, ...], default=tuple[Any, ...], covariant=True)
 
 ###
@@ -83,6 +88,125 @@ class Mixture(_BaseDistribution[_FloatT_co, _0D], Generic[_FloatT_co]):
     # always raises NotImplementedError`
     @override
     def lmoment(self, order: int = 1, *, standardize: bool = True, method: _LMomentMethod | None = None) -> Never: ...
+
+class TruncatedDistribution(TransformedDistribution[_DistT_co, np.float64, _ShapeT_co], Generic[_DistT_co, _ShapeT_co]):
+    _lb_domain: ClassVar[_RealInterval] = ...
+    _lb_param: ClassVar[_RealParameter] = ...
+    _ub_domain: ClassVar[_RealInterval] = ...
+    _ub_param: ClassVar[_RealParameter] = ...
+
+    lb: _ParamField[np.float64, _ShapeT_co]
+    ub: _ParamField[np.float64, _ShapeT_co]
+
+    @overload
+    def __init__[DistT0: _Dist[_0D]](
+        self: _TruncDist[DistT0, _0D],
+        X: DistT0,
+        /,
+        *args: Never,
+        lb: onp.ToFloat = ...,
+        ub: onp.ToFloat = ...,
+        **kwargs: Unpack[_DistOpts],
+    ) -> None: ...
+    @overload
+    def __init__[DistT1: _Dist[_1D]](
+        self: _TruncDist[DistT1, _1D],
+        X: DistT1,
+        /,
+        *args: Never,
+        lb: _ToFloatMax1D = ...,
+        ub: _ToFloatMax1D = ...,
+        **kwargs: Unpack[_DistOpts],
+    ) -> None: ...
+    @overload
+    def __init__[DistT2: _Dist[_2D]](
+        self: _TruncDist[DistT2, _2D],
+        X: DistT2,
+        /,
+        *args: Never,
+        lb: _ToFloatMax2D = ...,
+        ub: _ToFloatMax2D = ...,
+        **kwargs: Unpack[_DistOpts],
+    ) -> None: ...
+    @overload
+    def __init__[DistT3: _Dist[_3D]](
+        self: _TruncDist[DistT3, _3D],
+        X: DistT3,
+        /,
+        *args: Never,
+        lb: _ToFloatMax3D = ...,
+        ub: _ToFloatMax3D = ...,
+        **kwargs: Unpack[_DistOpts],
+    ) -> None: ...
+    @overload
+    def __init__[DistT: _Dist[tuple[int, ...]]](
+        self: _TruncDist[DistT, tuple[int, ...]],
+        X: DistT,
+        /,
+        *args: Never,
+        lb: _ToFloat0ND = ...,
+        ub: _ToFloat0ND = ...,
+        **kwargs: Unpack[_DistOpts],
+    ) -> None: ...
+
+# always float64 or longdouble
+class OrderStatisticDistribution(TransformedDistribution[_DistT_co, np.float64, _ShapeT_co], Generic[_DistT_co, _ShapeT_co]):
+    _r_domain: ClassVar[_IntegerInterval] = ...
+    _r_param: ClassVar[_RealParameter] = ...
+
+    _n_domain: ClassVar[_IntegerInterval] = ...
+    _n_param: ClassVar[_RealParameter] = ...
+
+    @overload
+    def __init__[DistT0: _Dist[_0D]](
+        self: OrderStatisticDistribution[DistT0, _0D],
+        dist: DistT0,
+        /,
+        *args: Never,
+        r: onp.ToJustInt,
+        n: onp.ToJustInt,
+        **kwargs: Unpack[_DistOpts],
+    ) -> None: ...
+    @overload
+    def __init__[DistT1: _Dist[_1D]](
+        self: OrderStatisticDistribution[DistT1, _1D],
+        dist: DistT1,
+        /,
+        *args: Never,
+        r: _ToJustIntMax1D,
+        n: _ToJustIntMax1D,
+        **kwargs: Unpack[_DistOpts],
+    ) -> None: ...
+    @overload
+    def __init__[DistT2: _Dist[_2D]](
+        self: OrderStatisticDistribution[DistT2, _2D],
+        dist: DistT2,
+        /,
+        *args: Never,
+        r: _ToJustIntMax2D,
+        n: _ToJustIntMax2D,
+        **kwargs: Unpack[_DistOpts],
+    ) -> None: ...
+    @overload
+    def __init__[DistT3: _Dist[_3D]](
+        self: OrderStatisticDistribution[DistT3, _3D],
+        dist: DistT3,
+        /,
+        *args: Never,
+        r: _ToJustIntMax3D,
+        n: _ToJustIntMax3D,
+        **kwargs: Unpack[_DistOpts],
+    ) -> None: ...
+    @overload
+    def __init__[DistT: _Dist[tuple[int, ...]]](
+        self: OrderStatisticDistribution[DistT, tuple[int, ...]],
+        X: DistT,
+        /,
+        *args: Never,
+        r: _ToJustIntMaxND,
+        n: _ToJustIntMaxND,
+        **kwargs: Unpack[_DistOpts],
+    ) -> None: ...
 
 # still waiting on the intersection type PEP...
 

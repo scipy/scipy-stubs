@@ -272,27 +272,7 @@ scipy.special._ufunc_tools._with_cache_optimization
 
 scipy.stats.__all__
 scipy.stats._univariate_distribution._core.CircularDistribution
-scipy.stats._univariate_distribution._core.OrderStatisticDistribution
-scipy.stats._univariate_distribution._core.TruncatedDistribution
-scipy.stats._univariate_distribution._core.UnivariateDistribution.__init__
 scipy.stats._univariate_distribution._core.UnivariateDistribution.kurtosis
-scipy.stats._univariate_distribution._distributions.Logistic._scale
-scipy.stats._univariate_distribution._distributions.Normal._log_normalization
-scipy.stats._univariate_distribution._distributions.Normal._normalization
-scipy.stats._univariate_distribution._distributions.StandardNormal.__init__
-scipy.stats._univariate_distribution._distributions.StandardNormal.mu
-scipy.stats._univariate_distribution._distributions.StandardNormal.sigma
 scipy.stats._univariate_distribution._distributions.VonMises
 scipy.stats._univariate_distribution._distributions.__all__
-scipy.stats._univariate_distribution._util._IntegerInterval.contains
-scipy.stats._univariate_distribution._util._Interval.contains
-scipy.stats._univariate_distribution._util._Interval.draw
-scipy.stats._univariate_distribution._util._Interval.get_numerical_endpoints
-scipy.stats._univariate_distribution._util._Parameter.__init__
-scipy.stats._univariate_distribution._util._Parameter.draw
-scipy.stats._univariate_distribution._util._Parameterization.draw
-scipy.stats._univariate_distribution._util._Parameterization.get_param_doc
-scipy.stats._univariate_distribution._util._Parameterization.validation
-scipy.stats._univariate_distribution._util._RealParameter.validate
-scipy.stats._univariate_distribution._util.rv_capabilities
 scipy.stats.VonMises
