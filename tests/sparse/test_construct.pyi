@@ -468,6 +468,10 @@ assert_type(sparse.random_array(shape_2d, format="lil", dtype="int"), sparse.lil
 assert_type(sparse.random_array(shape_1d, format="csr"), sparse.csr_array[np.float64, tuple[int]])
 assert_type(sparse.random_array(shape_1d, format="dok"), sparse.dok_array[np.float64, tuple[int]])
 assert_type(sparse.random_array(shape_3d, format="coo"), sparse.coo_array[np.float64, tuple[int, int, int]])
+assert_type(
+    sparse.random_array(shape_2d, random_state=0),  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+    sparse.coo_array[Any, Any] | Any,
+)
 
 # random
 assert_type(sparse.random(4, 2), sparse.coo_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
