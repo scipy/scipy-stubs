@@ -300,6 +300,26 @@ class _DuckPDF(_DuckDistribution, Protocol):
     def pdf(self, /) -> _DuckMethod: ...
 
 @type_check_only
+class _DuckCDF(_DuckDistribution, Protocol):
+    @property
+    def cdf(self, /) -> _DuckMethod: ...
+
+@type_check_only
+class _DuckCCDF(_DuckDistribution, Protocol):
+    @property
+    def ccdf(self, /) -> _DuckMethod: ...
+
+@type_check_only
+class _DuckICDF(_DuckDistribution, Protocol):
+    @property
+    def icdf(self, /) -> _DuckMethod: ...
+
+@type_check_only
+class _DuckICCDF(_DuckDistribution, Protocol):
+    @property
+    def iccdf(self, /) -> _DuckMethod: ...
+
+@type_check_only
 class _DuckPMF(_DuckDistribution, Protocol):
     @property
     def pmf(self, /) -> _DuckMethod: ...
@@ -459,4 +479,6 @@ class _CustomDiscreteDistributionKind(Protocol):
 @overload
 def make_distribution(dist: _DuckPMF | rv_discrete) -> _CustomDiscreteDistributionKind: ...
 @overload
-def make_distribution(dist: _DuckPDF | rv_continuous) -> _CustomContinuousDistributionKind: ...
+def make_distribution(
+    dist: _DuckPDF | _DuckCDF | _DuckCCDF | _DuckICDF | _DuckICCDF | rv_continuous,
+) -> _CustomContinuousDistributionKind: ...

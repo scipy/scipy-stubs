@@ -72,6 +72,27 @@ class _DiscreteDuckRV:
     @property
     def support(self) -> tuple[int, str]: ...
     def pmf(self, x: onp.ArrayND[np.float64], n: float, p: float) -> onp.ArrayND[np.float64]: ...
+    def cdf(self, x: onp.ArrayND[np.float64], n: float, p: float) -> onp.ArrayND[np.float64]: ...
+
+@type_check_only
+class _CDFDuckRV:
+    @property
+    def __make_distribution_version__(self) -> str: ...
+    @property
+    def parameters(self) -> dict[str, tuple[float, float]]: ...
+    @property
+    def support(self) -> tuple[float, float]: ...
+    def cdf(self, x: onp.ArrayND[np.float64], quack: float) -> onp.ArrayND[np.float64]: ...
+
+@type_check_only
+class _ICDFDuckRV:
+    @property
+    def __make_distribution_version__(self) -> str: ...
+    @property
+    def parameters(self) -> dict[str, tuple[float, float]]: ...
+    @property
+    def support(self) -> tuple[float, float]: ...
+    def icdf(self, x: onp.ArrayND[np.float64], quack: float) -> onp.ArrayND[np.float64]: ...
 
 ###
 
@@ -157,6 +178,8 @@ assert_type(Mixture([_uniform_0d_f64, _uniform_0d_f64]), Mixture[np.float64])
 assert_subtype[ContinuousDistribution[np.float64, _0d]](make_distribution(_DuckRV())(quack=1.0))
 assert_type(make_distribution(_DuckRV())(quack=_f64_1d).cdf(1.0), onp.Array1D[np.float64])
 assert_subtype[ContinuousDistribution[np.float64, _0d]](make_distribution(_MultiDuckRV())(quack=1.0))
+assert_type(make_distribution(_CDFDuckRV())(quack=_f64_1d).cdf(1.0), onp.Array1D[np.float64])
+assert_subtype[ContinuousDistribution[np.float64, _0d]](make_distribution(_ICDFDuckRV())(quack=1.0))
 assert_subtype[DiscreteDistribution[np.float64, _0d]](make_distribution(_DiscreteDuckRV())(n=9, p=0.5))
 assert_type(make_distribution(_DiscreteDuckRV())(n=_i64_1d, p=_f64_1d).cdf(1.0), onp.Array1D[np.float64])
 
