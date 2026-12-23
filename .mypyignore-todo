@@ -1,6 +1,2 @@
 scipy.sparse._base.sparray
 scipy.sparse._matrix.spmatrix
-
-scipy.special._basic.__all__
-scipy.special._basic.polygamma
-scipy.special._basic.sinc

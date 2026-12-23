@@ -17,11 +17,7 @@ _MODULE_SUFFIXES = *SOURCE_SUFFIXES, *EXTENSION_SUFFIXES
 _INIT_LEAVES = frozenset(f"__init__{s}" for s in _MODULE_SUFFIXES)
 _TYPECHECK_ONLY_STUBS = ("._typing",)
 
-TODO_SCIPY_2 = (
-    "scipy.special._fastgl",
-    "scipy.special._polygamma",
-    "scipy.stats._univariate_distribution",
-)
+TODO_SCIPY_2 = ("scipy.stats._univariate_distribution",)
 
 IGNORED = (
     *TODO_SCIPY_2,

@@ -1,7 +1,7 @@
 # mypy reports false positive `overload-overlap` errors for `zeta`, which vary per numpy version
 # mypy: disable-error-code=overload-overlap
 
-from typing import Any, Literal as L, Never, Unpack, overload, type_check_only
+from typing import Any, Literal as L, Unpack, overload, type_check_only
 from typing_extensions import TypedDict
 
 import numpy as np
@@ -9,7 +9,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._ufuncs import _KwBase, psi as digamma
+from ._ufuncs import _KwBase
 
 __all__ = [
     "ai_zeros",
@@ -21,7 +21,6 @@ __all__ = [
     "berp_zeros",
     "bi_zeros",
     "comb",
-    "digamma",
     "diric",
     "erf_zeros",
     "euler",
@@ -55,11 +54,9 @@ __all__ = [
     "pbdv_seq",
     "pbvv_seq",
     "perm",
-    "polygamma",
     "pro_cv_seq",
     "riccati_jn",
     "riccati_yn",
-    "sinc",
     "softplus",
     "stirling2",
     "y0_zeros",
@@ -107,25 +104,6 @@ class _KwSoftplus(TypedDict, total=False, closed=True):
     subok: bool
 
 ###
-
-@overload
-def sinc[InexactT: npc.inexact](x: InexactT) -> InexactT: ...
-@overload
-def sinc(x: float | onp.ToInt) -> np.float64: ...
-@overload
-def sinc(x: op.JustComplex) -> np.complex128: ...
-@overload
-def sinc(x: complex) -> np.float64 | np.complex128: ...  # type: ignore[overload-cannot-match]  # pyright: ignore[reportOverlappingOverload]
-@overload
-def sinc[InexactT: npc.inexact, ShapeT: tuple[int, ...]](x: onp.ArrayND[InexactT, ShapeT]) -> onp.ArrayND[InexactT, ShapeT]: ...
-@overload
-def sinc[InexactT: npc.inexact](x: onp.ToArrayND[Never, InexactT]) -> onp.ArrayND[InexactT, _WorkaroundForPyright]: ...
-@overload
-def sinc(x: onp.ToFloat64_ND) -> onp.ArrayND[np.float64]: ...
-@overload
-def sinc(x: onp.ToJustComplex128_ND) -> onp.ArrayND[np.complex128]: ...
-@overload
-def sinc(x: onp.ToComplexND) -> onp.ArrayND[Any, _WorkaroundForPyright]: ...
 
 #
 @overload
@@ -283,12 +261,6 @@ def assoc_laguerre(x: onp.ToComplexND, n: _ToIntOrND, k: _ToFloatOrND = 0.0) -> 
 def assoc_laguerre(
     x: _ToComplexOrND, n: _ToIntOrND, k: _ToFloatOrND = 0.0
 ) -> np.float64 | np.complex128 | onp.ArrayND[np.float64 | np.complex128]: ...
-
-#
-@overload
-def polygamma(n: onp.ToInt, x: onp.ToFloat) -> onp.Array0D[np.float64]: ...
-@overload
-def polygamma(n: _ToIntOrND, x: _ToFloatOrND) -> onp.ArrayND[np.float64]: ...
 
 #
 def mathieu_even_coef(m: onp.ToInt, q: onp.ToFloat) -> _f8_1d: ...

@@ -1,7 +1,14 @@
-from ._basic import polygamma, sinc
+from typing import Any, Never, overload
+
+import numpy as np
+import optype as op
+import optype.numpy as onp
+import optype.numpy.compat as npc
+
 from ._ellip_harm import ellip_harm, ellip_harm_2, ellip_normal
 from ._lambertw import lambertw
 from ._mathieu import mathieu_ce, mathieu_cem, mathieu_se, mathieu_sem
+from ._polygamma import polygamma
 from ._spfun_stats import multigammaln, poisson_binom_cdf
 from ._ufuncs import (
     agm,
@@ -486,3 +493,26 @@ __all__ = [
     "yve",
     "zetac",
 ]
+
+# workaround for a strange bug in pyright's overlapping overload detection with `numpy<2.1`
+type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
+
+#
+@overload
+def sinc[InexactT: npc.inexact](x: InexactT) -> InexactT: ...
+@overload
+def sinc(x: float | onp.ToInt) -> np.float64: ...
+@overload
+def sinc(x: op.JustComplex) -> np.complex128: ...
+@overload
+def sinc(x: complex) -> np.float64 | np.complex128: ...  # type: ignore[overload-cannot-match]  # pyright: ignore[reportOverlappingOverload]
+@overload
+def sinc[InexactT: npc.inexact, ShapeT: tuple[int, ...]](x: onp.ArrayND[InexactT, ShapeT]) -> onp.ArrayND[InexactT, ShapeT]: ...
+@overload
+def sinc[InexactT: npc.inexact](x: onp.ToArrayND[Never, InexactT]) -> onp.ArrayND[InexactT, _WorkaroundForPyright]: ...  # type: ignore[overload-overlap]
+@overload
+def sinc(x: onp.ToFloat64_ND) -> onp.ArrayND[np.float64]: ...
+@overload
+def sinc(x: onp.ToJustComplex128_ND) -> onp.ArrayND[np.complex128]: ...
+@overload
+def sinc(x: onp.ToComplexND) -> onp.ArrayND[Any, _WorkaroundForPyright]: ...
