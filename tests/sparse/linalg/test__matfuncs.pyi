@@ -59,6 +59,7 @@ _m_dia_f32: dia_matrix[np.float32]
 _m_dok_f32: dok_matrix[np.float32]
 _m_lil_f32: lil_matrix[np.float32]
 
+_any_2d: onp.Array2D[Any]
 _f32_2d: onp.Array2D[np.float32]
 _f64_2d: onp.Array2D[np.float64]
 _f80_2d: onp.Array2D[np.float128]
@@ -138,6 +139,7 @@ assert_type(expm(_m_dia_f32), csc_matrix[np.float32])
 assert_type(expm(_m_dok_f32), csc_matrix[np.float32])
 assert_type(expm(_m_lil_f32), csc_matrix[np.float32])
 
+assert_type(expm(_any_2d), onp.Array2D[Any])
 assert_type(expm(_f64_2d), onp.Array2D[np.float64])
 assert_type(expm(_c128_2d), onp.Array2D[np.complex128])
 assert_type(expm(_f32_2d), onp.Array2D[np.float32])
