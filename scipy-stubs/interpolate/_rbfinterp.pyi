@@ -5,18 +5,26 @@ from typing_extensions import TypeVar
 import numpy as np
 import optype.numpy as onp
 
+from scipy._lib._ccallback import LowLevelCallable
+
 __all__ = ["RBFInterpolator"]
 
-type _Kernel = Literal[
-    "thin_plate_spline",
-    "linear",
-    "cubic",
-    "quintic",
-    "multiquadric",
-    "inverse_multiquadric",
-    "inverse_quadratic",
-    "gaussian",
-]  # fmt: skip
+type _Kernel = (
+    Literal[
+        "thin_plate_spline",
+        "linear",
+        "cubic",
+        "quintic",
+        "multiquadric",
+        "inverse_multiquadric",
+        "inverse_quadratic",
+        "gaussian",
+        "matern1_2",
+        "matern3_2",
+        "matern5_2",
+    ]
+    | LowLevelCallable
+)
 
 _Inexact64T_co = TypeVar("_Inexact64T_co", bound=np.float64 | np.complex128, default=np.float64, covariant=True)
 _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, ...], default=tuple[Any, ...], covariant=True)
