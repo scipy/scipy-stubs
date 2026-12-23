@@ -61,7 +61,7 @@ type _JustAnyShape = tuple[Never, Never, Never, Never]
 
 type _Tuple2[_T] = tuple[_T, _T]
 
-type _ConvMethod = L["direct", "fft"]
+type _ConvMethod = L["direct", "fft", "oa"]
 type _ToConvMethod = L["auto", _ConvMethod]
 type _BoundaryConditions = L["fill", "wrap", "symm"]
 type _ResidueType = L["avg", "mean", "min", "minimum", "max", "maximum"]
@@ -95,6 +95,7 @@ type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
 class _ConvMeasureDict(TypedDict):
     direct: float
     fft: float
+    oa: float
 
 ###
 
@@ -128,7 +129,7 @@ def choose_conv_method(
 @overload
 def choose_conv_method(
     in1: onp.ToComplexND, in2: onp.ToComplexND, mode: onp.ConvolveMode = "full", measure: onp.ToFalse = False
-) -> _ConvMethod: ...
+) -> L["direct", "fft"]: ...
 @overload
 def choose_conv_method(
     in1: onp.ToComplexND, in2: onp.ToComplexND, mode: onp.ConvolveMode, measure: onp.ToTrue
