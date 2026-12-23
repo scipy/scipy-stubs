@@ -215,7 +215,7 @@ unused-ignore-comment = "error"
 
 [[tool.ty.overrides]]
 include = [
-  "scipy-stubs/*/__init__.pyi",
+  "scipy-stubs/**/__init__.pyi",
   "scipy-stubs/odr/*.pyi",
   "scipy-stubs/special/orthogonal.pyi",
 ]
