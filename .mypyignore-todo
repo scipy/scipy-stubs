@@ -97,10 +97,6 @@ scipy.linalg._flapack.zlansb
 scipy.linalg._flapack.zpbcon
 scipy.linalg._flapack.ztbcon
 scipy.linalg._sketches.cwt_matrix
-scipy.linalg._special_matrices.dft
-scipy.linalg._special_matrices.hadamard
-scipy.linalg._special_matrices.helmert
-scipy.linalg._special_matrices.hilbert
 
 scipy.optimize._basinhopping.OptimizeResult
 scipy.optimize._constraints.NonlinearConstraint.__class_getitem__

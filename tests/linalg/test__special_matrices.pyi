@@ -279,6 +279,8 @@ assert_type(block_diag(_py_i_1d, _py_f_1d), onp.Array2D[np.float64 | Any])
 
 assert_type(dft(4), onp.Array2D[np.complex128])
 assert_type(dft(4.0), onp.Array2D[np.complex128])
+assert_type(dft(4, device="cpu"), onp.Array2D[np.complex128])
+assert_type(dft(4, xp=np), Any)
 
 # hadamard
 
@@ -288,6 +290,8 @@ assert_type(hadamard(4, float), onp.Array2D[np.float64])
 assert_type(hadamard(4, complex), onp.Array2D[np.complex128])
 assert_type(hadamard(4, object), onp.Array2D[np.object_])
 assert_type(hadamard(4, np.float16), onp.Array2D[np.float16])
+assert_type(hadamard(4, device="cpu"), onp.Array2D[np.int_])
+assert_type(hadamard(4, xp=np), Any)
 
 # hankel
 
@@ -312,10 +316,14 @@ assert_subtype[onp.Array2D[np.float64]](hankel(_any_1d))
 assert_type(helmert(4), onp.Array2D[np.float64])
 assert_type(helmert(4, True), onp.Array2D[np.float64])
 assert_type(helmert(4, full=True), onp.Array2D[np.float64])
+assert_type(helmert(4, device="cpu"), onp.Array2D[np.float64])
+assert_type(helmert(4, xp=np), Any)
 
 # hilbert
 
 assert_type(hilbert(4), onp.Array2D[np.float64])
+assert_type(hilbert(4, device="cpu"), onp.Array2D[np.float64])
+assert_type(hilbert(4, xp=np), Any)
 
 # invhilbert
 
