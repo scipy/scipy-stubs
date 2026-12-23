@@ -1,5 +1,6 @@
 from collections.abc import Callable
 from typing import Concatenate, Literal, Protocol, TypeVar, overload, type_check_only
+from typing_extensions import deprecated
 
 import numpy as np
 import optype.numpy as onp
@@ -59,7 +60,6 @@ def basinhopping(
     niter_success: int | None = None,
     rng: onp.random.ToRNG | None = None,
     *,
-    seed: onp.random.ToRNG | None = None,
     target_accept_rate: onp.ToFloat = 0.5,
     stepwise_factor: onp.ToFloat = 0.9,
 ) -> _BasinhoppingResult: ...
@@ -79,7 +79,26 @@ def basinhopping(
     disp: bool = False,
     niter_success: int | None = None,
     rng: onp.random.ToRNG | None = None,
-    seed: onp.random.ToRNG | None = None,
+    target_accept_rate: onp.ToFloat = 0.5,
+    stepwise_factor: onp.ToFloat = 0.9,
+) -> _BasinhoppingResult: ...
+@overload  # seed=<given>
+@deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
+def basinhopping(
+    func: Callable[Concatenate[_Float1D, ...], onp.ToFloat | tuple[onp.ToFloat, onp.ToFloat1D]],
+    x0: onp.ToFloat1D,
+    niter: int = 100,
+    T: onp.ToFloat = 1.0,
+    stepsize: onp.ToFloat = 0.5,
+    minimizer_kwargs: MinimizerKwargs | MinimizerKwargsJac | None = None,
+    take_step: Callable[[_Float1D], onp.ToFloat | onp.ToFloat1D] | None = None,
+    accept_test: _AcceptTestFun[onp.ToFloat] | None = None,
+    callback: _CallbackFun[float] | _CallbackFun[np.float64] | None = None,
+    interval: int = 50,
+    disp: bool = False,
+    niter_success: int | None = None,
+    *,
+    seed: onp.random.ToRNG | None,
     target_accept_rate: onp.ToFloat = 0.5,
     stepwise_factor: onp.ToFloat = 0.9,
 ) -> _BasinhoppingResult: ...
