@@ -72,10 +72,10 @@ assert_type(_ctree.count_neighbors(_ctree, _f64_1d, weights=(None, _f64_1d)), on
 
 # cKDTree.sparse_distance_matrix
 
-assert_type(_ctree.sparse_distance_matrix(_ctree, 1.0), dok_matrix[np.float64])
-assert_type(_ctree.sparse_distance_matrix(_ctree, 1.0, output_type="dok_matrix"), dok_matrix[np.float64])
+assert_type(_ctree.sparse_distance_matrix(_ctree, 1.0), dok_matrix[np.float64])  # pyright:ignore[reportDeprecated]  # pyrefly:ignore[deprecated]
+assert_type(_ctree.sparse_distance_matrix(_ctree, 1.0, output_type="dok_matrix"), dok_matrix[np.float64])  # pyright:ignore[reportDeprecated]  # pyrefly:ignore[deprecated]
 assert_type(_ctree.sparse_distance_matrix(_ctree, 1.0, output_type="dok_array"), dok_array[np.float64])
-assert_type(_ctree.sparse_distance_matrix(_ctree, 1.0, output_type="coo_matrix"), coo_matrix[np.float64])
+assert_type(_ctree.sparse_distance_matrix(_ctree, 1.0, output_type="coo_matrix"), coo_matrix[np.float64])  # pyright:ignore[reportDeprecated]  # pyrefly:ignore[deprecated]
 assert_type(_ctree.sparse_distance_matrix(_ctree, 1.0, output_type="coo_array"), coo_array[np.float64, tuple[int, int]])
 assert_type(_ctree.sparse_distance_matrix(_ctree, 1.0, output_type="dict"), dict[tuple[int, int], float])
 assert_type(_ctree.sparse_distance_matrix(_ctree, 1.0, output_type="ndarray"), onp.Array1D[np.void])
@@ -150,9 +150,9 @@ assert_type(_tree.count_neighbors(_tree, r=1.0, weights=(_f64_1d, _f64_1d)), np.
 
 # KDTree.sparse_distance_matrix
 
-assert_type(_tree.sparse_distance_matrix(_tree, max_distance=1.0), dok_matrix[np.float64])
-assert_type(_tree.sparse_distance_matrix(_tree, max_distance=1.0, output_type="dok_matrix"), dok_matrix[np.float64])
-assert_type(_tree.sparse_distance_matrix(_tree, max_distance=1.0, output_type="coo_matrix"), coo_matrix[np.float64])
+assert_type(_tree.sparse_distance_matrix(_tree, max_distance=1.0), dok_matrix[np.float64])  # pyright:ignore[reportDeprecated]  # pyrefly:ignore[deprecated]
+assert_type(_tree.sparse_distance_matrix(_tree, max_distance=1.0, output_type="dok_matrix"), dok_matrix[np.float64])  # pyright:ignore[reportDeprecated]  # pyrefly:ignore[deprecated]
+assert_type(_tree.sparse_distance_matrix(_tree, max_distance=1.0, output_type="coo_matrix"), coo_matrix[np.float64])  # pyright:ignore[reportDeprecated]  # pyrefly:ignore[deprecated]
 assert_type(_tree.sparse_distance_matrix(_tree, max_distance=1.0, output_type="dict"), dict[tuple[int, int], float])
 assert_type(_tree.sparse_distance_matrix(_tree, max_distance=1.0, output_type="ndarray"), onp.Array1D[np.void])
 

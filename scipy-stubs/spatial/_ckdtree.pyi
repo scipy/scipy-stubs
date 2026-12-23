@@ -1,7 +1,8 @@
 from typing import Any, Generic, Literal as L, Never, Protocol, overload, override, type_check_only
-from typing_extensions import TypeVar, disjoint_base
+from typing_extensions import TypeVar, deprecated, disjoint_base
 
 import numpy as np
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -383,14 +384,23 @@ class cKDTree(_CythonMixin, Generic[_BoxSizeT_co, _BoxSizeDataT_co]):
 
     #
     @overload
+    @deprecated(
+        'The default value for `output_type` is changing to "dok_array" in v2.2; "dok_matrix" will no longer be supported.'
+    )
     def sparse_distance_matrix(
-        self, /, other: cKDTree, max_distance: onp.ToFloat, p: onp.ToFloat = 2.0, output_type: L["dok_matrix"] = "dok_matrix"
+        self,
+        /,
+        other: cKDTree,
+        max_distance: onp.ToFloat,
+        p: onp.ToFloat = 2.0,
+        output_type: L["dok_matrix"] | op.JustObject = ...,
     ) -> dok_matrix[np.float64]: ...
     @overload
     def sparse_distance_matrix(
         self, /, other: cKDTree, max_distance: onp.ToFloat, p: onp.ToFloat = 2.0, *, output_type: L["dok_array"]
     ) -> dok_array[np.float64]: ...
     @overload
+    @deprecated('`output_type="coo_matrix"` will no longer be supported in v2.2. Use "coo_array" instead.')
     def sparse_distance_matrix(
         self, /, other: cKDTree, max_distance: onp.ToFloat, p: onp.ToFloat = 2.0, *, output_type: L["coo_matrix"]
     ) -> coo_matrix[np.float64]: ...
