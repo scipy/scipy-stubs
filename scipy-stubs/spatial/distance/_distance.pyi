@@ -303,7 +303,16 @@ def sokalsneath(u: onp.ToFloatND, v: onp.ToFloatND, w: onp.ToFloatND | None = No
 @overload  # ?d, keepdims=False
 def jensenshannon(
     p: _ToFloatStrictND, q: _ToFloatStrictND, base: float | None = None, *, axis: int = 0, keepdims: Literal[False] = False
-) -> np.float64 | onp.ArrayND[np.float64]: ...
+) -> np.float64 | Any: ...
+@overload  # ?d ~f32, keepdims=True
+def jensenshannon[ShapeT: tuple[int, ...]](
+    p: onp.ArrayND[np.float32, ShapeT],
+    q: onp.ArrayND[np.float32, ShapeT],
+    base: float | None = None,
+    *,
+    axis: int = 0,
+    keepdims: Literal[True],
+) -> onp.ArrayND[np.float32, ShapeT]: ...
 @overload  # ?d, keepdims=True
 def jensenshannon[ShapeT: tuple[int, ...]](
     p: onp.ArrayND[npc.floating | npc.integer, ShapeT],
@@ -313,6 +322,15 @@ def jensenshannon[ShapeT: tuple[int, ...]](
     axis: int = 0,
     keepdims: Literal[True],
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
+@overload  # 1d ~f32, keepdims=False
+def jensenshannon(
+    p: onp.ToJustFloat32Strict1D,
+    q: onp.ToJustFloat32Strict1D,
+    base: float | None = None,
+    *,
+    axis: int = 0,
+    keepdims: Literal[False] = False,
+) -> np.float32: ...
 @overload  # 1d, keepdims=False
 def jensenshannon(
     p: onp.ToFloatStrict1D, q: onp.ToFloatStrict1D, base: float | None = None, *, axis: int = 0, keepdims: Literal[False] = False
@@ -321,6 +339,15 @@ def jensenshannon(
 def jensenshannon(
     p: onp.ToFloatStrict1D, q: onp.ToFloatStrict1D, base: float | None = None, *, axis: int = 0, keepdims: Literal[True]
 ) -> onp.Array1D[np.float64]: ...
+@overload  # 2d ~f32, keepdims=False
+def jensenshannon(
+    p: onp.ToJustFloat32Strict2D,
+    q: onp.ToJustFloat32Strict2D,
+    base: float | None = None,
+    *,
+    axis: int,
+    keepdims: Literal[False] = False,
+) -> onp.Array1D[np.float32]: ...
 @overload  # 2d, keepdims=False
 def jensenshannon(
     p: onp.ToFloatStrict2D, q: onp.ToFloatStrict2D, base: float | None = None, *, axis: int, keepdims: Literal[False] = False
@@ -338,11 +365,11 @@ def jensenshannon(
     *,
     axis: op.JustObject = ...,
     keepdims: bool = False,
-) -> onp.ArrayND[np.float64]: ...
+) -> onp.ArrayND[np.float64] | Any: ...
 @overload  # nd, keepdims=False
 def jensenshannon(
     p: onp.ToFloatND, q: onp.ToFloatND, base: float | None = None, *, axis: int = 0, keepdims: Literal[False] = False
-) -> np.float64 | onp.ArrayND[np.float64]: ...
+) -> onp.ArrayND[np.float64] | Any: ...
 @overload  # nd, keepdims=True
 def jensenshannon(
     p: onp.ToFloatND, q: onp.ToFloatND, base: float | None = None, *, axis: int = 0, keepdims: Literal[True]
