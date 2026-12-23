@@ -2371,9 +2371,9 @@ def pinvh(
     check_finite: bool = True,
 ) -> tuple[onp.ArrayND[Any], int | Any]: ...
 
-type _ScalePerm1D = tuple[onp.Array1D[np.float64], onp.Array1D[np.intp]]
+type _ScalePerm1D[ScalarT: np.generic] = tuple[onp.Array1D[ScalarT], onp.Array1D[np.int32]]
+type _ScalePermND[ScalarT: np.generic] = tuple[onp.ArrayND[ScalarT], onp.ArrayND[np.int32]]
 
-# NOTE: `separate=True` 2nd return type is only a tuple for 2d input, otherwise it's (also) Nd
 @overload  # >=2d, T
 def matrix_balance[
     ScalarT: npc.inexact64 | npc.inexact32,
@@ -2384,7 +2384,7 @@ def matrix_balance[
     scale: bool = True,
     separate: Literal[False] = False,
     overwrite_a: bool = False,
-) -> tuple[onp.ArrayND[ScalarT, ShapeT], onp.ArrayND[np.float64, ShapeT]]: ...
+) -> _Tuple2[onp.ArrayND[ScalarT, ShapeT]]: ...
 @overload  # Nd, +f64
 def matrix_balance[ShapeT: onp.AtLeast2D | tuple[Any, ...]](
     A: onp.ArrayND[npc.integer64 | npc.integer32, ShapeT],
@@ -2392,7 +2392,7 @@ def matrix_balance[ShapeT: onp.AtLeast2D | tuple[Any, ...]](
     scale: bool = True,
     separate: Literal[False] = False,
     overwrite_a: bool = False,
-) -> tuple[onp.ArrayND[np.float64, ShapeT], onp.ArrayND[np.float64, ShapeT]]: ...
+) -> _Tuple2[onp.ArrayND[np.float64, ShapeT]]: ...
 @overload  # Nd, +f32
 def matrix_balance[ShapeT: onp.AtLeast2D | tuple[Any, ...]](
     A: onp.ArrayND[npc.integer16 | npc.integer8, ShapeT],
@@ -2400,7 +2400,7 @@ def matrix_balance[ShapeT: onp.AtLeast2D | tuple[Any, ...]](
     scale: bool = True,
     separate: Literal[False] = False,
     overwrite_a: bool = False,
-) -> tuple[onp.ArrayND[np.float32, ShapeT], onp.ArrayND[np.float64, ShapeT]]: ...
+) -> _Tuple2[onp.ArrayND[np.float32, ShapeT]]: ...
 @overload  # 2d, +float
 def matrix_balance(
     A: Sequence[Sequence[float]],
@@ -2408,7 +2408,7 @@ def matrix_balance(
     scale: bool = True,
     separate: Literal[False] = False,
     overwrite_a: bool = False,
-) -> tuple[onp.Array2D[np.float64], onp.Array2D[np.float64]]: ...
+) -> _Tuple2[onp.Array2D[np.float64]]: ...
 @overload  # 3d, +float
 def matrix_balance(
     A: Sequence[Sequence[Sequence[float]]],
@@ -2416,7 +2416,7 @@ def matrix_balance(
     scale: bool = True,
     separate: Literal[False] = False,
     overwrite_a: bool = False,
-) -> tuple[onp.Array3D[np.float64], onp.Array3D[np.float64]]: ...
+) -> _Tuple2[onp.Array3D[np.float64]]: ...
 @overload  # 2d, ~c128
 def matrix_balance(
     A: Sequence[list[complex]],
@@ -2424,23 +2424,23 @@ def matrix_balance(
     scale: bool = True,
     separate: Literal[False] = False,
     overwrite_a: bool = False,
-) -> tuple[onp.Array2D[np.complex128], onp.Array2D[np.float64]]: ...
+) -> _Tuple2[onp.Array2D[np.complex128]]: ...
 @overload  # 3d, ~c128
 def matrix_balance(
     A: Sequence[Sequence[list[complex]]],
     permute: bool = True,
     scale: bool = True,
-    separate: bool = False,
+    separate: Literal[False] = False,
     overwrite_a: bool = False,
-) -> tuple[onp.Array3D[np.complex128], onp.Array3D[np.float64]]: ...
+) -> _Tuple2[onp.Array3D[np.complex128]]: ...
 @overload  # Nd, ?, fallback
 def matrix_balance(
     A: onp.ToComplexND, permute: bool = True, scale: bool = True, separate: Literal[False] = False, overwrite_a: bool = False
-) -> tuple[onp.ArrayND[Any, tuple[int, int] | tuple[Any, ...]], onp.ArrayND[np.float64, tuple[int, int] | tuple[Any, ...]]]: ...
+) -> _Tuple2[onp.ArrayND[Any, tuple[int, int] | tuple[Any, ...]]]: ...
 @overload  # 2d, T, separate=True
 def matrix_balance[ScalarT: npc.inexact64 | npc.inexact32](
     A: onp.Array2D[ScalarT], permute: bool = True, scale: bool = True, *, separate: Literal[True], overwrite_a: bool = False
-) -> tuple[onp.Array2D[ScalarT], _ScalePerm1D]: ...
+) -> tuple[onp.Array2D[ScalarT], _ScalePerm1D[ScalarT]]: ...
 @overload  # >=3d, T, separate=True
 def matrix_balance[ScalarT: npc.inexact64 | npc.inexact32, ShapeT: onp.AtLeast3D](
     A: onp.ArrayND[ScalarT, ShapeT],
@@ -2449,7 +2449,7 @@ def matrix_balance[ScalarT: npc.inexact64 | npc.inexact32, ShapeT: onp.AtLeast3D
     *,
     separate: Literal[True],
     overwrite_a: bool = False,
-) -> tuple[onp.ArrayND[ScalarT, ShapeT], onp.ArrayND[np.float64, ShapeT]]: ...
+) -> tuple[onp.ArrayND[ScalarT, ShapeT], _ScalePermND[ScalarT]]: ...
 @overload  # 2d, +f64, separate=True
 def matrix_balance(
     A: onp.ToArrayStrict2D[float, npc.floating64 | npc.integer64 | npc.integer32],
@@ -2458,7 +2458,7 @@ def matrix_balance(
     *,
     separate: Literal[True],
     overwrite_a: bool = False,
-) -> tuple[onp.Array2D[np.float64], _ScalePerm1D]: ...
+) -> tuple[onp.Array2D[np.float64], _ScalePerm1D[np.float64]]: ...
 @overload  # 3d, +f64, separate=True
 def matrix_balance(
     A: onp.ToArrayStrict3D[float, npc.floating64 | npc.integer64 | npc.integer32],
@@ -2467,7 +2467,7 @@ def matrix_balance(
     *,
     separate: Literal[True],
     overwrite_a: bool = False,
-) -> tuple[onp.Array3D[np.float64], onp.Array3D[np.float64]]: ...
+) -> tuple[onp.Array3D[np.float64], _ScalePermND[np.float64]]: ...
 @overload  # 2d, +f32
 def matrix_balance(
     A: onp.ToArrayStrict2D[np.float32, npc.floating32 | npc.integer16 | npc.integer8],
@@ -2476,7 +2476,7 @@ def matrix_balance(
     *,
     separate: Literal[True],
     overwrite_a: bool = False,
-) -> tuple[onp.Array2D[np.float32], _ScalePerm1D]: ...
+) -> tuple[onp.Array2D[np.float32], _ScalePerm1D[np.float32]]: ...
 @overload  # 3d, +f32
 def matrix_balance(
     A: onp.ToArrayStrict3D[np.float32, npc.floating32 | npc.integer16 | npc.integer8],
@@ -2485,25 +2485,23 @@ def matrix_balance(
     *,
     separate: Literal[True],
     overwrite_a: bool = False,
-) -> tuple[onp.Array3D[np.float32], onp.Array3D[np.float64]]: ...
+) -> tuple[onp.Array3D[np.float32], _ScalePermND[np.float32]]: ...
 @overload  # 2d, ~complex, separate=True
 def matrix_balance(
     A: Sequence[list[complex]], permute: bool = True, scale: bool = True, *, separate: Literal[True], overwrite_a: bool = False
-) -> tuple[onp.Array2D[np.complex128], _ScalePerm1D]: ...
+) -> tuple[onp.Array2D[np.complex128], _ScalePerm1D[np.complex128]]: ...
 @overload  # 2d, ?, separate=True  (fallback)
 def matrix_balance(
     A: onp.ToComplexStrict2D, permute: bool = True, scale: bool = True, *, separate: Literal[True], overwrite_a: bool = False
-) -> tuple[onp.Array2D[Any], _ScalePerm1D]: ...
+) -> tuple[onp.Array2D[Any], _ScalePerm1D[Any]]: ...
 @overload  # 3d, ?, separate=True  (fallback)
 def matrix_balance(
     A: onp.ToComplexStrict3D, permute: bool = True, scale: bool = True, *, separate: Literal[True], overwrite_a: bool = False
-) -> tuple[onp.Array3D[Any], onp.Array3D[np.float64]]: ...
+) -> tuple[onp.Array3D[Any], _ScalePermND[Any]]: ...
 @overload  # Nd, ?, separate=True  (fallback)
 def matrix_balance(
     A: onp.ToComplexND, permute: bool = True, scale: bool = True, *, separate: Literal[True], overwrite_a: bool = False
-) -> tuple[
-    onp.ArrayND[Any, tuple[int, int] | tuple[Any, ...]], onp.ArrayND[np.float64, tuple[int, int] | tuple[Any, ...]] | Any
-]: ...
+) -> tuple[onp.ArrayND[Any, tuple[int, int] | tuple[Any, ...]], _ScalePermND[Any]]: ...
 
 #
 @overload  # ?d +float, +float
