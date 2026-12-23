@@ -2,7 +2,7 @@
 
 from collections.abc import Callable, Iterable, Sequence
 from typing import Any, Concatenate, Final, Generic, Literal, Protocol, overload, type_check_only
-from typing_extensions import TypeVar
+from typing_extensions import TypeVar, deprecated
 
 import numpy as np
 import optype.numpy as onp
@@ -779,6 +779,7 @@ def approx_fprime(
 ) -> _Float2D: ...
 
 #
+@overload
 def check_grad(
     func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     grad: _Fn1_1d[onp.ToFloatND],
@@ -787,5 +788,15 @@ def check_grad(
     epsilon: onp.ToFloat = ...,
     direction: Literal["all", "random"] = "all",
     rng: onp.random.ToRNG | None = None,
-    seed: onp.random.ToRNG | None = None,
+) -> _Float: ...
+@overload  # seed=<given>
+@deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
+def check_grad(
+    func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
+    grad: _Fn1_1d[onp.ToFloatND],
+    x0: onp.ToFloat | onp.ToFloat1D,
+    *args: object,
+    epsilon: onp.ToFloat = ...,
+    direction: Literal["all", "random"] = "all",
+    seed: onp.random.ToRNG | None,
 ) -> _Float: ...

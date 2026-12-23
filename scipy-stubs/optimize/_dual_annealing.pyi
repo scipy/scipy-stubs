@@ -1,5 +1,6 @@
 from collections.abc import Callable
 from typing import Concatenate, Literal, overload
+from typing_extensions import deprecated
 
 import numpy as np
 import optype.numpy as onp
@@ -44,8 +45,6 @@ def dual_annealing(
     no_local_search: bool = False,
     callback: _CallbackFun | None = None,
     x0: onp.ToFloat1D | None = None,
-    *,
-    seed: onp.random.ToRNG | None = None,
 ) -> OptimizeResult: ...
 @overload  # minimizer_kwargs={"jac": True, ...}
 def dual_annealing(
@@ -64,5 +63,23 @@ def dual_annealing(
     no_local_search: bool = False,
     callback: _CallbackFun | None = None,
     x0: onp.ToFloat1D | None = None,
-    seed: onp.random.ToRNG | None = None,
+) -> OptimizeResult: ...
+@overload  # seed=<given>
+@deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
+def dual_annealing(
+    func: Callable[Concatenate[onp.Array1D[np.float64], ...], onp.ToFloat | tuple[onp.ToFloat, onp.ToFloat1D]],
+    bounds: _ToBounds,
+    args: tuple[object, ...] = (),
+    maxiter: int = 1_000,
+    minimizer_kwargs: MinimizerKwargs | MinimizerKwargsJac | None = None,
+    initial_temp: onp.ToFloat = 5_230.0,
+    restart_temp_ratio: onp.ToFloat = 2e-5,
+    visit: onp.ToFloat = 2.62,
+    accept: onp.ToFloat = -5.0,
+    maxfun: onp.ToFloat = 10_000_000.0,
+    *,
+    seed: onp.random.ToRNG | None,
+    no_local_search: bool = False,
+    callback: _CallbackFun | None = None,
+    x0: onp.ToFloat1D | None = None,
 ) -> OptimizeResult: ...

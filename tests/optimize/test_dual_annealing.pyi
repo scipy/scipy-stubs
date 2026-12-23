@@ -23,3 +23,5 @@ assert_type(_res.nit, int)
 assert_type(_res.nfev, int)
 assert_type(_res.njev, int)
 assert_type(_res.nhev, int)
+
+assert_type(dual_annealing(_obj, _f64_2d, seed=0).x, onp.Array1D[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
