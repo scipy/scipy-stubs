@@ -1,12 +1,12 @@
-# type-tests for `interpolate/_ndgriddata.pyi` and `interpolate/_interpnd.pyi`
+# type-tests for `interpolate/_ndgriddata.pyi`
 
-from typing import assert_type
+from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
 
 from scipy.interpolate import CloughTocher2DInterpolator, LinearNDInterpolator, NearestNDInterpolator, griddata
-from scipy.spatial import KDTree
+from scipy.spatial import Delaunay, KDTree
 
 ###
 
@@ -28,6 +28,15 @@ nn_c = NearestNDInterpolator(pts_2d, _py_c_2d)
 assert_type(nn_c, NearestNDInterpolator[np.complex128])
 assert_type(nn_f(_f, _f), onp.ArrayND[np.float64])
 assert_type(nn_f.tree, KDTree)
+assert_type(nn_f.points, onp.Array2D[np.float64])
+assert_type(nn_f.values, onp.ArrayND[np.float64])
+assert_type(nn_c.values, onp.ArrayND[np.complex128])
+assert_type(nn_f.scale, onp.Array1D[np.float64] | None)
+assert_type(nn_f.offset, onp.Array1D[np.float64])
+assert_type(nn_f.tri, Delaunay | None)
+assert_type(nn_f.fill_value, float | Any)
+assert_type(nn_f.is_complex, bool)
+assert_type(nn_f.values_shape, tuple[Any, ...])
 
 ###
 # LinearNDInterpolator
@@ -38,6 +47,7 @@ assert_type(ln_f, LinearNDInterpolator[np.float64])
 ln_c = LinearNDInterpolator(pts_2d, vals_c)
 assert_type(ln_c, LinearNDInterpolator[np.complex128])
 assert_type(ln_f(_f, _f), onp.ArrayND[np.float64])
+assert_type(ln_f.tri, Delaunay)
 
 ###
 # CloughTocher2DInterpolator
@@ -47,6 +57,9 @@ assert_type(ct_f, CloughTocher2DInterpolator[np.float64])
 
 ct_c = CloughTocher2DInterpolator(pts_2d, vals_c)
 assert_type(ct_c, CloughTocher2DInterpolator[np.complex128])
+assert_type(ct_f.tri, Delaunay)
+assert_type(ct_f.grad, onp.Array3D[np.float64])
+assert_type(ct_c.grad, onp.Array3D[np.complex128])
 
 ###
 # griddata
