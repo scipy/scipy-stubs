@@ -211,6 +211,7 @@ assert_type(yule(_f64_2d, _f64_1d), onp.ArrayND[np.float64] | Any)
 
 # directed_hausdorff
 assert_type(directed_hausdorff(_f64_2d, _f64_2d), tuple[float, int, int])
+assert_type(directed_hausdorff(_f64_2d, _f64_2d, seed=0), tuple[float, int, int])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 # mahalanobis
 assert_type(mahalanobis(_f64_nd, _f64_1d, VI=_f64_2d), np.float64 | Any)  # pyrefly:ignore[assert-type]

@@ -436,9 +436,11 @@ def dice(u: onp.ToFloatStrict1D, v: onp.ToFloatStrict1D, w: onp.ToFloatStrict1D 
 def dice(u: onp.ToFloatND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> onp.ArrayND[np.float64] | Any: ...
 
 #
-def directed_hausdorff(
-    u: onp.ToFloat2D, v: onp.ToFloat2D, rng: onp.random.ToRNG | None = 0, *, seed: onp.random.ToRNG | None = None
-) -> tuple[float, int, int]: ...
+@overload
+def directed_hausdorff(u: onp.ToFloat2D, v: onp.ToFloat2D, rng: onp.random.ToRNG | None = 0) -> tuple[float, int, int]: ...
+@overload  # seed=<given>
+@deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
+def directed_hausdorff(u: onp.ToFloat2D, v: onp.ToFloat2D, *, seed: onp.random.ToRNG | None) -> tuple[float, int, int]: ...
 
 #
 @overload  # ?d, nd  (workaround)
