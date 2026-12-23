@@ -234,6 +234,13 @@ assert_type(wilcoxon(_f64_2d, _f64_2d, axis=(0, 1)), WilcoxonResult[np.float64 |
 assert_type(median_test(_f64_1d, _f64_1d), MedianTestResult[np.float64])
 assert_type(median_test(_f64_1d, _f64_1d, _f64_1d), MedianTestResult[np.float64])
 assert_type(median_test(_f64_1d, _f64_1d)[3], onp.Array2D[np.int_])  # pyrefly:ignore[assert-type]
+assert_type(median_test(_f32_1d, _f32_1d), MedianTestResult[np.float32])
+assert_type(median_test(_f64_nd, _f64_nd), MedianTestResult[np.float64 | Any, np.float64 | Any, onp.ArrayND[np.int_] | Any])  # pyrefly:ignore[assert-type]
+assert_type(median_test(_f64_1d, _f64_nd), MedianTestResult[np.float64 | Any, np.float64 | Any, onp.ArrayND[np.int_] | Any])  # pyrefly:ignore[assert-type]
+assert_type(
+    median_test(_f64_2d, _f64_2d),
+    MedianTestResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any, onp.ArrayND[np.int_] | Any],
+)
 
 assert_type(shapiro(_f32_1d).statistic, np.float32)
 assert_type(shapiro(_f32_1d, keepdims=True).statistic, onp.ArrayND[np.float32])
