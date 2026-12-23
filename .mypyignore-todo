@@ -114,7 +114,6 @@ scipy.linalg._special_matrices.hadamard
 scipy.linalg._special_matrices.helmert
 scipy.linalg._special_matrices.hilbert
 
-scipy.optimize.__all__
 scipy.optimize._basinhopping.OptimizeResult
 scipy.optimize._constraints.NonlinearConstraint.__class_getitem__
 scipy.optimize._constraints.standardize_bounds
@@ -125,7 +124,6 @@ scipy.optimize._elementwise.find_root
 scipy.optimize._linesearch.line_search_BFGS
 scipy.optimize._lsq.common.right_multiply
 scipy.optimize._trustregion_constr.projections.sksparse_available
-scipy.optimize.biteopt
 
 scipy.signal.__all__
 scipy.signal._czt.CZT.__init__
