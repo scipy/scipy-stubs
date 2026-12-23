@@ -1,13 +1,9 @@
 # ruff: file-ignore[snake-case-type-alias]
 
-from typing import Final, Protocol, type_check_only
+from typing import Protocol, type_check_only
 
 import numpy as np
 import optype.numpy as onp
-
-###
-
-__f2py_numpy_version__: Final[str] = ...  # undocumented
 
 ###
 # level 1
@@ -314,6 +310,8 @@ class _function_mv[ST: np.generic, AlphaT](Protocol):
 
 ssymv: _function_mv[np.float32, float] = ...
 dsymv: _function_mv[np.float64, float] = ...
+csymv: _function_mv[np.complex64, complex] = ...
+zsymv: _function_mv[np.complex128, complex] = ...
 chemv: _function_mv[np.complex64, complex] = ...
 zhemv: _function_mv[np.complex128, complex] = ...
 
@@ -416,8 +414,8 @@ class _function_ger[ST: np.generic, AlphaT](Protocol):
         incx: int = 1,
         incy: int = 1,
         a: onp.Array2D[ST] | None = None,
-        overwrite_x: int = 1,
-        overwrite_y: int = 1,
+        overwrite_x: int = 0,
+        overwrite_y: int = 0,
         overwrite_a: int = 0,
     ) -> onp.Array2D[ST]: ...
 

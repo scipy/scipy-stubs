@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from typing import Final, Protocol, type_check_only
+from typing import Protocol, type_check_only
 
 import numpy as np
 import optype.numpy as onp
@@ -8,10 +8,6 @@ import optype.numpy as onp
 
 type _rcond = float  # ruff: ignore[snake-case-type-alias]
 type _info = int  # ruff: ignore[snake-case-type-alias]
-
-###
-
-__f2py_numpy_version__: Final[str] = ...  # undocumented
 
 ###
 
@@ -2422,7 +2418,7 @@ class _function_stein[ST: np.generic](Protocol):
 sstein: _function_stein[np.float32] = ...
 dstein: _function_stein[np.float64] = ...
 
-# (d, e, range, vl, vu, il, iu, [compute_v, lwork, liwork, overwrite_d]) -> (m, w, z, info)
+# (d, e, range, vl, vu, il, iu, [compute_v, lwork, liwork, overwrite_d, overwrite_e]) -> (m, w, z, info)
 @type_check_only
 class _function_stemr[ST: np.generic](Protocol):
     def __call__(
@@ -2440,6 +2436,7 @@ class _function_stemr[ST: np.generic](Protocol):
         lwork: int = ...,  # = max((18 * n if compute_v else 12 * n), 1)
         liwork: int = ...,  # = (10 * n if compute_v else 8 * n)
         overwrite_d: int = 0,
+        overwrite_e: int = 0,
     ) -> tuple[int, onp.Array1D[ST], onp.Array2D[ST], _info]: ...
 
 sstemr: _function_stemr[np.float32] = ...

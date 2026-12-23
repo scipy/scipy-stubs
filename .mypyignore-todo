@@ -59,10 +59,6 @@ scipy.interpolate._rbfinterp_xp.matern3_2
 scipy.interpolate._rbfinterp_xp.matern5_2
 
 scipy.linalg._batched_linalg.error
-scipy.linalg._fblas.__f2py_numpy_version__
-scipy.linalg._fblas.csymv
-scipy.linalg._fblas.zsymv
-scipy.linalg._flapack.__f2py_numpy_version__
 scipy.linalg._sketches.cwt_matrix
 
 scipy.sparse._base.sparray
