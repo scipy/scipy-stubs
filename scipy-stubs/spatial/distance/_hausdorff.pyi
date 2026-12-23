@@ -1,4 +1,4 @@
-# defined in scipy/spatial/_hausdorff.pyx
+# defined in scipy/spatial/distance/_hausdorff.pyx
 
 import numpy as np
 import optype.numpy as onp

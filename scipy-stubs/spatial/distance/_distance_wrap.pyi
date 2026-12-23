@@ -1,4 +1,4 @@
-# defined in scipy/spatial/src/distance_wrap.c
+# defined in scipy/spatial/distance/src/distance_wrap.c
 
 import numpy as np
 import optype.numpy as onp
