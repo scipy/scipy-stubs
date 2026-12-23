@@ -103,6 +103,7 @@ def idctn[ShapeT: tuple[int, ...]](
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
     workers: int | None = None,
+    *,
     orthogonalize: bool | None = None,
 ) -> onp.Array[ShapeT, np.float64]: ...
 @overload
@@ -114,6 +115,7 @@ def idctn[ShapeT: tuple[int, ...]](
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
     workers: int | None = None,
+    *,
     orthogonalize: bool | None = None,
 ) -> onp.Array[ShapeT, np.float32]: ...
 @overload
@@ -125,6 +127,7 @@ def idctn[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | np
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
     workers: int | None = None,
+    *,
     orthogonalize: bool | None = None,
 ) -> np.ndarray[ShapeT, DTypeT]: ...
 @overload
@@ -136,6 +139,7 @@ def idctn(
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
     workers: int | None = None,
+    *,
     orthogonalize: bool | None = None,
 ) -> onp.ArrayND[np.float64]: ...
 @overload
@@ -147,6 +151,7 @@ def idctn(
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
     workers: int | None = None,
+    *,
     orthogonalize: bool | None = None,
 ) -> onp.ArrayND[np.complex128]: ...
 @overload
@@ -158,6 +163,7 @@ def idctn(
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
     workers: int | None = None,
+    *,
     orthogonalize: bool | None = None,
 ) -> _FloatND: ...
 
@@ -239,6 +245,7 @@ def idstn[ShapeT: tuple[int, ...]](
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
     workers: int | None = None,
+    *,
     orthogonalize: bool | None = None,
 ) -> onp.Array[ShapeT, np.float64]: ...
 @overload
@@ -250,6 +257,7 @@ def idstn[ShapeT: tuple[int, ...]](
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
     workers: int | None = None,
+    *,
     orthogonalize: bool | None = None,
 ) -> onp.Array[ShapeT, np.float32]: ...
 @overload
@@ -261,6 +269,7 @@ def idstn[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | np
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
     workers: int | None = None,
+    *,
     orthogonalize: bool | None = None,
 ) -> np.ndarray[ShapeT, DTypeT]: ...
 @overload
@@ -272,6 +281,7 @@ def idstn(
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
     workers: int | None = None,
+    *,
     orthogonalize: bool | None = None,
 ) -> onp.ArrayND[np.float64]: ...
 @overload
@@ -283,6 +293,7 @@ def idstn(
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
     workers: int | None = None,
+    *,
     orthogonalize: bool | None = None,
 ) -> onp.ArrayND[np.complex128]: ...
 @overload
@@ -294,6 +305,7 @@ def idstn(
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
     workers: int | None = None,
+    *,
     orthogonalize: bool | None = None,
 ) -> _FloatND: ...
 
