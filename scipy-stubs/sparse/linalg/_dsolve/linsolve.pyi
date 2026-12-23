@@ -44,6 +44,7 @@ type _ToComplexMat = _Sparse2D[npc.complexfloating] | onp.ToJustComplex2D
 type _ToInexactMat = _Sparse2D[Any] | onp.ToComplex128_2D
 type _ToInexactMatStrict = _Sparse2D[Any] | onp.ToComplex128Strict2D
 
+type _F64 = npc.floating64 | npc.integer64 | npc.integer32
 type _ToFloat = npc.floating | npc.integer | np.bool
 type _ToFloatSparse2D = _spbase[_ToFloat, tuple[int, int]]
 type _ToInexactSparse2D = _spbase[Any, tuple[int, int]]
@@ -79,37 +80,65 @@ def factorized(A: _ToF32Mat) -> _SuperLU_solve[_AsF32, np.float32]: ...
 def factorized(A: _ToC64Mat) -> _SuperLU_solve[_AsC64, np.complex64]: ...
 
 #
-@overload  # 2d float array, 2d float sparse
+@overload  # 2d ~f64 array, 2d float sparse
 def spsolve(
-    A: sparray[_ToFloat] | onp.ToFloat2D, b: _ToFloatSparse2D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
-) -> csc_array[np.float64 | Any]: ...
+    A: sparray[_F64] | onp.ToArray2D[float, _F64],
+    b: _ToFloatSparse2D,
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+) -> csc_array[np.float64]: ...
+@overload  # 2d ~f64 array, 2d complex sparse
+def spsolve(
+    A: sparray[_F64] | onp.ToArray2D[float, _F64],
+    b: _spbase[npc.complexfloating, tuple[int, int]],
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+) -> csc_array[np.complex128]: ...
+@overload  # 2d ~c128 array, 2d sparse
+def spsolve(
+    A: sparray[np.complex128] | onp.ToJustComplex128_2D,
+    b: _ToInexactSparse2D,
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+) -> csc_array[np.complex128]: ...
 @overload  # 2d array, 2d sparse
 def spsolve(
     A: sparray[Any] | onp.ToComplex2D, b: _ToInexactSparse2D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
-) -> csc_array[np.complex128 | Any]: ...
-@overload  # 2d float matrix, 2d float sparse
+) -> csc_array[Any]: ...
+@overload  # 2d ~f64 matrix, 2d float sparse
 def spsolve(
-    A: spmatrix[_ToFloat], b: _ToFloatSparse2D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
-) -> csc_matrix[np.float64 | Any]: ...
+    A: spmatrix[_F64], b: _ToFloatSparse2D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
+) -> csc_matrix[np.float64]: ...
+@overload  # 2d ~c128 matrix, 2d sparse
+def spsolve(
+    A: spmatrix[np.complex128], b: _ToInexactSparse2D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
+) -> csc_matrix[np.complex128]: ...
 @overload  # 2d matrix, 2d sparse
 def spsolve(
     A: spmatrix[Any], b: _ToInexactSparse2D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
-) -> csc_matrix[np.complex128 | Any]: ...
+) -> csc_matrix[Any]: ...
 @overload  # 2d unknown sparse, 2d sparse
 def spsolve(
     A: _ToInexactSparse2D, b: _ToInexactSparse2D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
 ) -> _spbase[np.float64 | Any, tuple[int, int]]: ...
-@overload  # 2d float, 1d float sparse
+@overload  # 2d ~f64, 1d float sparse
 def spsolve(
-    A: _ToFloatMat, b: _spbase[_ToFloat, tuple[int]], permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
-) -> coo_array[np.float64 | Any, tuple[int]]: ...
+    A: _Sparse2D[_F64] | onp.ToArray2D[float, _F64],
+    b: _spbase[_ToFloat, tuple[int]],
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+) -> coo_array[np.float64, tuple[int]]: ...
+@overload  # 2d ~c128, 1d sparse
+def spsolve(
+    A: _ToC128Mat, b: _spbase[Any, tuple[int]], permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
+) -> coo_array[np.complex128, tuple[int]]: ...
 @overload  # 2d, 1d sparse
 def spsolve(
     A: _Sparse2D[Any] | onp.ToComplex2D,
     b: _spbase[Any, tuple[int]],
     permc_spec: _PermcSpec | None = None,
     use_umfpack: bool = True,
-) -> coo_array[np.complex128 | Any, tuple[int]]: ...
+) -> coo_array[Any, tuple[int]]: ...
 @overload  # 2d float, 1d float
 def spsolve(
     A: _ToFloatMat, b: onp.ToFloatStrict1D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
