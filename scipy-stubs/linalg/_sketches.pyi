@@ -1,11 +1,10 @@
-from typing import Any, Never, overload
+from typing import Any, overload
 
 import numpy as np
-import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy.sparse import csc_matrix, sparray, spmatrix
+from scipy.sparse import bsr_array, bsr_matrix, csc_array, csc_matrix, csr_array, csr_matrix, sparray, spmatrix
 from scipy.sparse._base import _spbase
 
 __all__ = ["clarkson_woodruff_transform"]
@@ -13,99 +12,26 @@ __all__ = ["clarkson_woodruff_transform"]
 ###
 
 type _ToInt = int | npc.integer
-type _ToSparse[ScalarT: npc.number | np.bool] = _spbase[ScalarT] | sparray[ScalarT] | spmatrix[ScalarT]
 
 ###
 
 @overload
-def clarkson_woodruff_transform(
-    input_matrix: _ToSparse[Never],
+def clarkson_woodruff_transform[SparseT: bsr_array | bsr_matrix | csc_array | csc_matrix | csr_array | csr_matrix](
+    input_matrix: SparseT, sketch_size: _ToInt, rng: onp.random.ToRNG | None = None, *, seed: onp.random.ToRNG | None = None
+) -> SparseT: ...
+@overload
+def clarkson_woodruff_transform[ScalarT: npc.number | np.bool](
+    input_matrix: _spbase[ScalarT] | sparray[ScalarT] | spmatrix[ScalarT],
     sketch_size: _ToInt,
     rng: onp.random.ToRNG | None = None,
     *,
     seed: onp.random.ToRNG | None = None,
-) -> csc_matrix[Any]: ...
+) -> csc_array[ScalarT] | Any: ...
 @overload
-def clarkson_woodruff_transform(
-    input_matrix: _ToSparse[npc.integer | np.bool],
+def clarkson_woodruff_transform[ScalarT: npc.number | np.bool](
+    input_matrix: onp.CanArrayND[ScalarT],
     sketch_size: _ToInt,
     rng: onp.random.ToRNG | None = None,
     *,
     seed: onp.random.ToRNG | None = None,
-) -> csc_matrix[np.int_]: ...
-@overload
-def clarkson_woodruff_transform(
-    input_matrix: _ToSparse[np.float32 | np.float64],
-    sketch_size: _ToInt,
-    rng: onp.random.ToRNG | None = None,
-    *,
-    seed: onp.random.ToRNG | None = None,
-) -> csc_matrix[np.float64]: ...
-@overload
-def clarkson_woodruff_transform(
-    input_matrix: _ToSparse[npc.floating80],
-    sketch_size: _ToInt,
-    rng: onp.random.ToRNG | None = None,
-    *,
-    seed: onp.random.ToRNG | None = None,
-) -> csc_matrix[np.longdouble]: ...
-@overload
-def clarkson_woodruff_transform(
-    input_matrix: _ToSparse[np.complex64 | np.complex128],
-    sketch_size: _ToInt,
-    rng: onp.random.ToRNG | None = None,
-    *,
-    seed: onp.random.ToRNG | None = None,
-) -> csc_matrix[np.complex128]: ...
-@overload
-def clarkson_woodruff_transform(
-    input_matrix: _ToSparse[npc.complexfloating160],
-    sketch_size: _ToInt,
-    rng: onp.random.ToRNG | None = None,
-    *,
-    seed: onp.random.ToRNG | None = None,
-) -> csc_matrix[np.clongdouble]: ...
-@overload
-def clarkson_woodruff_transform(
-    input_matrix: onp.CanArrayND[Never],
-    sketch_size: _ToInt,
-    rng: onp.random.ToRNG | None = None,
-    *,
-    seed: onp.random.ToRNG | None = None,
-) -> onp.ArrayND[Any]: ...
-@overload
-def clarkson_woodruff_transform(
-    input_matrix: onp.ToIntND, sketch_size: _ToInt, rng: onp.random.ToRNG | None = None, *, seed: onp.random.ToRNG | None = None
-) -> onp.ArrayND[np.int_]: ...
-@overload
-def clarkson_woodruff_transform(
-    input_matrix: onp.ToArrayND[op.JustFloat, np.float16 | np.float32 | np.float64],
-    sketch_size: _ToInt,
-    rng: onp.random.ToRNG | None = None,
-    *,
-    seed: onp.random.ToRNG | None = None,
-) -> onp.ArrayND[np.float64]: ...
-@overload
-def clarkson_woodruff_transform(
-    input_matrix: onp.ToJustLongDoubleND,
-    sketch_size: _ToInt,
-    rng: onp.random.ToRNG | None = None,
-    *,
-    seed: onp.random.ToRNG | None = None,
-) -> onp.ArrayND[np.longdouble]: ...
-@overload
-def clarkson_woodruff_transform(
-    input_matrix: onp.ToArrayND[op.JustComplex, np.complex64 | np.complex128],
-    sketch_size: _ToInt,
-    rng: onp.random.ToRNG | None = None,
-    *,
-    seed: onp.random.ToRNG | None = None,
-) -> onp.ArrayND[np.complex128]: ...
-@overload
-def clarkson_woodruff_transform(
-    input_matrix: onp.ToJustCLongDoubleND,
-    sketch_size: _ToInt,
-    rng: onp.random.ToRNG | None = None,
-    *,
-    seed: onp.random.ToRNG | None = None,
-) -> onp.ArrayND[np.clongdouble]: ...
+) -> onp.ArrayND[ScalarT]: ...
