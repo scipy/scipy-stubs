@@ -68,6 +68,7 @@ assert_type(LinearOperator(_3d, matvec=mv), _CustomLinearOperator[np.int8 | Any,
 # LinearOperator.__init__
 
 assert_type(super(_Diag, _diag).__init__(np.float64, _2d), None)
+assert_type(super(_Diag, _diag).__init__(), None)
 
 ###
 # aslinearoperator

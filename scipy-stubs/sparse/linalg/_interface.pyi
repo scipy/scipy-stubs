@@ -55,7 +55,9 @@ class _HasShapeAndDTypeAndMatVec(Protocol[_SCT_co, _ShapeT_co]):
 @type_check_only
 class _LinearOperatorInit:
     @overload  # subclass
-    def __init__(self, /, dtype: Incomplete, shape: Iterable[SupportsIndex], xp: ModuleType | None = None) -> None: ...
+    def __init__(
+        self, /, dtype: Incomplete = ..., shape: Iterable[SupportsIndex] = ..., xp: ModuleType | None = None
+    ) -> None: ...
     @overload  # factory
     def __init__(
         self,
