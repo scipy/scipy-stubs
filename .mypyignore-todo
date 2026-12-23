@@ -38,10 +38,6 @@ scipy._lib._util.output_from_signature
 scipy._lib._util.set_pickle_state
 scipy._lib._util.validate_from_signature
 
-scipy.integrate._rules._gauss_kronrod.GaussKronrodQuadrature.__init__
-scipy.integrate._rules._gauss_legendre.GaussLegendreQuadrature.__init__
-scipy.integrate._rules._genz_malik.GenzMalikCubature.__init__
-
 scipy.interpolate._dierckx.fpback_clamped
 scipy.interpolate._fitpack_repro.add_knot
 scipy.interpolate._ndgriddata.NearestNDInterpolator.tree

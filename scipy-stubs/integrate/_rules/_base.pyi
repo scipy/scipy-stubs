@@ -12,13 +12,10 @@ import optype.numpy.compat as npc
 type _IntegrandFunc[NumberT: npc.number] = Callable[Concatenate[onp.Array2D[NumberT], ...], onp.ArrayND[npc.number]]
 
 _NumberT_co = TypeVar("_NumberT_co", bound=npc.number, default=np.float64, covariant=True)
-_XPT_co = TypeVar("_XPT_co", default=ModuleType, covariant=True)
 
 ###
 
-class Rule(Generic[_XPT_co]):  # undocumented
-    xp: _XPT_co | None
-
+class Rule:  # undocumented
     def estimate[NumberT: npc.number](
         self, /, f: _IntegrandFunc[NumberT], a: onp.ArrayND[NumberT], b: onp.ArrayND[NumberT], args: tuple[object, ...] = ()
     ) -> onp.ArrayND[NumberT]: ...  # abstract
@@ -26,23 +23,22 @@ class Rule(Generic[_XPT_co]):  # undocumented
         self, /, f: _IntegrandFunc[NumberT], a: onp.ArrayND[NumberT], b: onp.ArrayND[NumberT], args: tuple[object, ...] = ()
     ) -> onp.ArrayND[NumberT]: ...
 
-class FixedRule(Rule[_XPT_co], Generic[_XPT_co, _NumberT_co]):  # undocumented
-    def __init__(self) -> None: ...
+class FixedRule(Rule, Generic[_NumberT_co]):  # undocumented
     @property
     def nodes_and_weights(self) -> tuple[onp.ArrayND[_NumberT_co], onp.ArrayND[_NumberT_co]]: ...  # abstract
 
-class NestedFixedRule(FixedRule[_XPT_co, _NumberT_co], Generic[_XPT_co, _NumberT_co]):  # undocumented
-    higher: FixedRule[_XPT_co, _NumberT_co]
-    lower: FixedRule[_XPT_co, _NumberT_co]
+class NestedFixedRule(FixedRule[_NumberT_co], Generic[_NumberT_co]):  # undocumented
+    higher: FixedRule[_NumberT_co]
+    lower: FixedRule[_NumberT_co]
 
-    def __init__(self, /, higher: FixedRule[_XPT_co, _NumberT_co], lower: FixedRule[_XPT_co, _NumberT_co]) -> None: ...
+    def __init__(self, /, higher: FixedRule[_NumberT_co], lower: FixedRule[_NumberT_co]) -> None: ...
     @property
     def lower_nodes_and_weights(self) -> tuple[onp.ArrayND[_NumberT_co], onp.ArrayND[_NumberT_co]]: ...  # semi-abstract
 
-class ProductNestedFixed(NestedFixedRule[_XPT_co, _NumberT_co], Generic[_XPT_co, _NumberT_co]):
-    base_rules: Sequence[NestedFixedRule[_XPT_co, _NumberT_co]]
+class ProductNestedFixed(NestedFixedRule[_NumberT_co], Generic[_NumberT_co]):
+    base_rules: Sequence[NestedFixedRule[_NumberT_co]]
 
-    def __init__(self, /, base_rules: Sequence[NestedFixedRule[_XPT_co, _NumberT_co]]) -> None: ...
+    def __init__(self, /, base_rules: Sequence[NestedFixedRule[_NumberT_co]]) -> None: ...
 
 def _cartesian_product[NumberT: npc.number](arrays: Iterable[onp.ArrayND[NumberT]]) -> onp.Array2D[NumberT]: ...  # undocumented
 def _split_subregion[NumberT: npc.number](
