@@ -689,52 +689,52 @@ def qr_multiply(
 def rq(
     a: _AsF64Strict2D,
     overwrite_a: bool = False,
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
 ) -> _Tuple2[onp.Array2D[np.float64]]: ...
 @overload  # Nd +f64, mode: {full, economic}
 def rq(
-    a: _AsF64ND, overwrite_a: bool = False, lwork: int | None = None, mode: _ModeFullEcon = "full", check_finite: bool = True
+    a: _AsF64ND, overwrite_a: bool = False, lwork: _NoValueType = ..., mode: _ModeFullEcon = "full", check_finite: bool = True
 ) -> _Tuple2[onp.ArrayND[np.float64]]: ...
 @overload  # 2d +f64, mode: r
 def rq(
-    a: _AsF64Strict2D, overwrite_a: bool = False, lwork: int | None = None, *, mode: _ModeR, check_finite: bool = True
+    a: _AsF64Strict2D, overwrite_a: bool = False, lwork: _NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
 ) -> onp.Array2D[np.float64]: ...
 @overload  # Nd +f64, mode: r
 def rq(
-    a: _AsF64ND, overwrite_a: bool = False, lwork: int | None = None, *, mode: _ModeR, check_finite: bool = True
+    a: _AsF64ND, overwrite_a: bool = False, lwork: _NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # 2d +f32, mode: {full, economic}
 def rq(
     a: onp.ToArrayStrict2D[Never, npc.floating32 | npc.integer16 | npc.integer8],
     overwrite_a: bool = False,
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
 ) -> _Tuple2[onp.Array2D[np.float32]]: ...
 @overload  # Nd +f32, mode: {full, economic}
 def rq(
-    a: _AsF32ND, overwrite_a: bool = False, lwork: int | None = None, mode: _ModeFullEcon = "full", check_finite: bool = True
+    a: _AsF32ND, overwrite_a: bool = False, lwork: _NoValueType = ..., mode: _ModeFullEcon = "full", check_finite: bool = True
 ) -> _Tuple2[onp.ArrayND[np.float32]]: ...
 @overload  # 2d +f32, mode: r
 def rq(
     a: onp.ToArrayStrict2D[Never, npc.floating32 | npc.integer16 | npc.integer8],
     overwrite_a: bool = False,
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     *,
     mode: _ModeR,
     check_finite: bool = True,
 ) -> onp.Array2D[np.float32]: ...
 @overload  # Nd +f32, mode: r
 def rq(
-    a: _AsF32ND, overwrite_a: bool = False, lwork: int | None = None, *, mode: _ModeR, check_finite: bool = True
+    a: _AsF32ND, overwrite_a: bool = False, lwork: _NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
 ) -> onp.ArrayND[np.float32]: ...
 @overload  # 2d ~c64, mode: {full, economic}
 def rq(
     a: onp.ToJustComplex64Strict2D,
     overwrite_a: bool = False,
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
 ) -> _Tuple2[onp.Array2D[np.complex64]]: ...
@@ -742,7 +742,7 @@ def rq(
 def rq(
     a: onp.ToJustComplex64_ND,
     overwrite_a: bool = False,
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
 ) -> _Tuple2[onp.ArrayND[np.complex64]]: ...
@@ -750,20 +750,20 @@ def rq(
 def rq(
     a: onp.ToJustComplex64Strict2D,
     overwrite_a: bool = False,
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     *,
     mode: _ModeR,
     check_finite: bool = True,
 ) -> onp.Array2D[np.complex64]: ...
 @overload  # Nd ~c64, mode: r
 def rq(
-    a: onp.ToJustComplex64_ND, overwrite_a: bool = False, lwork: int | None = None, *, mode: _ModeR, check_finite: bool = True
+    a: onp.ToJustComplex64_ND, overwrite_a: bool = False, lwork: _NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
 ) -> onp.ArrayND[np.complex64]: ...
 @overload  # 2d ~c128, mode: {full, economic}
 def rq(
     a: onp.ToJustComplex128Strict2D,
     overwrite_a: bool = False,
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
 ) -> _Tuple2[onp.Array2D[np.complex128]]: ...
@@ -771,7 +771,7 @@ def rq(
 def rq(
     a: onp.ToJustComplex128_ND,
     overwrite_a: bool = False,
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
 ) -> _Tuple2[onp.ArrayND[np.complex128]]: ...
@@ -779,21 +779,21 @@ def rq(
 def rq(
     a: onp.ToJustComplex128Strict2D,
     overwrite_a: bool = False,
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     *,
     mode: _ModeR,
     check_finite: bool = True,
 ) -> onp.Array2D[np.complex128]: ...
 @overload  # Nd ~c128, mode: r
 def rq(
-    a: onp.ToJustComplex128_ND, overwrite_a: bool = False, lwork: int | None = None, *, mode: _ModeR, check_finite: bool = True
+    a: onp.ToJustComplex128_ND, overwrite_a: bool = False, lwork: _NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # 2d ~bool | ~f16 | ~f80 | ~c160, mode: {full, economic}
 @deprecated("bool, float16, and longdouble input will no longer be supported in SciPy 2.1")
 def rq(
     a: onp.ToArrayStrict2D[Never, np.bool | np.float16 | npc.inexact80],
     overwrite_a: bool = False,
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
 ) -> _Tuple2[onp.Array2D[np.float64 | Any]]: ...
@@ -802,7 +802,7 @@ def rq(
 def rq(
     a: _AsF16ND | _AsC80ND,
     overwrite_a: bool = False,
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
 ) -> _Tuple2[onp.ArrayND[np.float64 | Any]]: ...
@@ -811,7 +811,7 @@ def rq(
 def rq(
     a: onp.ToArrayStrict2D[Never, np.bool | np.float16 | npc.inexact80],
     overwrite_a: bool = False,
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     *,
     mode: _ModeR,
     check_finite: bool = True,
@@ -819,13 +819,13 @@ def rq(
 @overload  # Nd ~bool | ~f16 | ~f80 | ~c160, mode: r
 @deprecated("bool, float16, and longdouble input will no longer be supported in SciPy 2.1")
 def rq(
-    a: _AsF16ND | _AsC80ND, overwrite_a: bool = False, lwork: int | None = None, *, mode: _ModeR, check_finite: bool = True
+    a: _AsF16ND | _AsC80ND, overwrite_a: bool = False, lwork: _NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
 ) -> onp.ArrayND[np.float64 | Any]: ...
 @overload  # 2d catch-all, mode: {full, economic}
 def rq(
     a: onp.ToComplexStrict2D,
     overwrite_a: bool = False,
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
 ) -> _Tuple2[onp.Array2D[np.float64 | Any]]: ...
@@ -833,15 +833,15 @@ def rq(
 def rq(
     a: onp.ToComplexND,
     overwrite_a: bool = False,
-    lwork: int | None = None,
+    lwork: _NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
 ) -> _Tuple2[onp.ArrayND[np.float64 | Any]]: ...
 @overload  # 2d catch-all, mode: r
 def rq(
-    a: onp.ToComplexStrict2D, overwrite_a: bool = False, lwork: int | None = None, *, mode: _ModeR, check_finite: bool = True
+    a: onp.ToComplexStrict2D, overwrite_a: bool = False, lwork: _NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
 ) -> onp.Array2D[np.float64 | Any]: ...
 @overload  # Nd catch-all, mode: r
 def rq(
-    a: onp.ToComplexND, overwrite_a: bool = False, lwork: int | None = None, *, mode: _ModeR, check_finite: bool = True
+    a: onp.ToComplexND, overwrite_a: bool = False, lwork: _NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
 ) -> onp.ArrayND[np.float64 | Any]: ...
