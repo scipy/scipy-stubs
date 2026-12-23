@@ -448,8 +448,6 @@ scipy.stats._morestats.circstd
 scipy.stats._morestats.circvar
 scipy.stats._morestats.directional_stats
 scipy.stats._qmc._validate_bounds
-scipy.stats._resampling.BootstrapMethod.__init__
-scipy.stats._resampling.PermutationMethod.__init__
 scipy.stats._sensitivity_analysis.SobolResult.bootstrap
 scipy.stats._stats.von_mises_cdf
 scipy.stats._univariate_distribution._core.CircularDistribution

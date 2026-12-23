@@ -6,6 +6,7 @@ from typing_extensions import deprecated
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
+from numpy._globals import _NoValueType
 
 from ._common import ConfidenceInterval
 from ._typing import Alternative
@@ -97,9 +98,9 @@ class PermutationMethod(ResamplingMethod):
         /,
         n_resamples: float = 9_999,
         batch: int | None = None,
-        random_state: None = None,
+        random_state: _NoValueType | None = ...,
         *,
-        rng: onp.random.ToRNG | None = None,
+        rng: onp.random.ToRNG | _NoValueType | None = ...,
     ) -> None: ...
     @overload
     @deprecated("`random_state` is deprecated, use `rng` instead")  # this is a reasonable lie
@@ -145,10 +146,10 @@ class BootstrapMethod(ResamplingMethod):
         /,
         n_resamples: int = 9_999,
         batch: int | None = None,
-        random_state: None = None,
+        random_state: _NoValueType | None = ...,
         method: _BootstrapMethod = "BCa",
         *,
-        rng: onp.random.ToRNG | None = None,
+        rng: onp.random.ToRNG | _NoValueType | None = ...,
     ) -> None: ...
     @overload
     @deprecated("`random_state` is deprecated, use `rng` instead")  # this is a reasonable lie
