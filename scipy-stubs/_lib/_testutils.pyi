@@ -4,9 +4,10 @@ from typing import ClassVar, Final, Literal
 import numpy as np
 import optype.numpy as onp
 
-__all__ = ["IS_MUSL", "PytestTester", "_TestPythranFunc", "check_free_memory"]
+__all__ = ["IS_MUSL", "IS_WASM", "PytestTester", "_TestPythranFunc", "check_free_memory"]
 
 IS_MUSL: Final[bool]
+IS_WASM: Final[bool]
 IS_EDITABLE: Final[bool]
 
 class FPUModeChangeWarning(RuntimeWarning): ...
