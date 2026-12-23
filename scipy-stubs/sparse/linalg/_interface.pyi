@@ -82,8 +82,10 @@ class LinearOperator(_LinearOperatorInit, Generic[_SCT_co, _ShapeT_co]):
 
     dtype: np.dtype[_SCT_co]
     shape: _ShapeT_co
-    ndim: Final[int]
     _xp: Final[ModuleType]
+
+    @property
+    def ndim(self, /) -> int: ...
 
     # keep in sync with `_CustomLinearOperator.__init__`
     @overload  # no dtype
