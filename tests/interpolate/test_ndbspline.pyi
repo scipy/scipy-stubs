@@ -6,6 +6,8 @@ import numpy as np
 import optype.numpy as onp
 
 from scipy.interpolate import NdBSpline, make_lsq_ndbspline
+from scipy.interpolate._ndbspline import make_ndbspl
+from scipy.sparse.linalg import gcrotmk, spsolve
 
 ###
 
@@ -41,3 +43,10 @@ assert_type(_ndbspl_c128.c, onp.ArrayND[np.complex128])
 assert_type(make_lsq_ndbspline(_f64_2d, _f64_nd, _knots), NdBSpline[np.float64])
 assert_type(make_lsq_ndbspline((_f64_1d, _f64_1d), _c128_nd, _knots, grid=True), NdBSpline[np.complex128])
 assert_type(make_lsq_ndbspline(_f64_2d, _f64_c128_nd, _knots), NdBSpline[Any])
+
+###
+# make_ndbspl
+
+assert_type(make_ndbspl(_knots, _f64_nd, solver=gcrotmk), NdBSpline[np.float64])
+assert_type(make_ndbspl(_knots, _c128_nd, solver=spsolve), NdBSpline[np.complex128])
+assert_type(make_ndbspl(_knots, _f64_c128_nd), NdBSpline[Any])

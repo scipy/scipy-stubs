@@ -19,7 +19,9 @@ type _ToKnots = tuple[onp.ToFloat1D, ...]
 type _ToDegrees = SupportsIndex | tuple[SupportsIndex, ...]
 
 type _DesignMatrix = csr_array[np.float64, tuple[int, int]]
-type _SolverFunc[ScalarT: np.generic] = Callable[Concatenate[_DesignMatrix, onp.Array2D[np.float64], ...], onp.ArrayND[ScalarT]]
+type _SolverFunc[ScalarT: np.generic] = Callable[
+    Concatenate[_DesignMatrix, onp.ArrayND[Any], ...], onp.ArrayND[ScalarT] | tuple[onp.ArrayND[ScalarT], onp.ToInt]
+]
 type _LSQSolverFunc = Callable[
     Concatenate[_DesignMatrix, onp.Array1D[Any], ...], tuple[onp.ArrayND[npc.number], onp.ToInt, *tuple[Any, ...]]
 ]
@@ -114,10 +116,24 @@ def make_ndbspl(
     values: onp.ToFloatND,
     k: _ToDegrees = 3,
     *,
-    solver: _SolverFunc[npc.floating | npc.integer] = ...,  # scipy.sparse.linalg.gcrotmk
+    solver: _SolverFunc[npc.number] | None = None,
     **solver_args: object,
 ) -> NdBSpline[np.float64]: ...
 @overload
 def make_ndbspl(
-    points: _ToKnots, values: onp.ToFloatND, k: _ToDegrees = 3, *, solver: _SolverFunc[npc.complexfloating], **solver_args: object
+    points: _ToKnots,
+    values: onp.ToJustComplexND,
+    k: _ToDegrees = 3,
+    *,
+    solver: _SolverFunc[npc.number] | None = None,
+    **solver_args: object,
 ) -> NdBSpline[np.complex128]: ...
+@overload
+def make_ndbspl(
+    points: _ToKnots,
+    values: onp.ToComplexND,
+    k: _ToDegrees = 3,
+    *,
+    solver: _SolverFunc[npc.number] | None = None,
+    **solver_args: object,
+) -> NdBSpline[Any]: ...
