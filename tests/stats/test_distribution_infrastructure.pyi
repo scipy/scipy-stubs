@@ -67,6 +67,10 @@ class _MultiDuckRV:
 # plot
 assert_type(_uniform_0d_f64.plot(t=("x", -1, 5), ax=_ax), Axes)
 
+# kurtosis
+assert_type(_uniform_0d_f64.kurtosis(convention=None), np.float64)
+assert_type(_uniform_1d_f64.kurtosis(convention=None), onp.Array1D[np.float64])
+
 # entropy
 assert_type(_uniform_0d_f64.entropy(), np.float64 | Any)
 assert_type(_uniform_1d_f64.entropy(), onp.Array1D[np.float64 | Any])
