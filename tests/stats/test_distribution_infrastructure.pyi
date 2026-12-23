@@ -8,7 +8,7 @@ from matplotlib.axes import Axes
 from optype.test import assert_subtype
 
 from scipy.stats import Mixture, Uniform, abs, distributions, exp, log, make_distribution, order_statistic, truncate
-from scipy.stats._distribution_infrastructure import (
+from scipy.stats._univariate_distribution._core import (
     ContinuousDistribution,
     FoldedDistribution,
     MonotonicTransformedDistribution,
