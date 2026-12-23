@@ -42,7 +42,7 @@ assert_type(margins(_bool_2d), list[onp.ArrayND[np.int_]])
 
 # expected_freq
 assert_type(expected_freq(_py_f_2d), onp.ArrayND[np.float64])
-assert_type(expected_freq(_f32_2d), onp.Array2D[np.float64])  # always casts to float64
+assert_type(expected_freq(_f32_2d), onp.Array2D[np.float32])
 assert_type(expected_freq(_f64_2d), onp.Array2D[np.float64])
 assert_type(expected_freq(_f64_3d), onp.Array3D[np.float64])
 assert_type(expected_freq(_f64_nd), onp.ArrayND[np.float64])
