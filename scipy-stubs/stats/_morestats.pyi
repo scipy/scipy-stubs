@@ -978,8 +978,10 @@ def anderson(
 #
 @overload  # ?d  (workaround)
 def anderson_ksamp(
-    samples: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape]
-    | Sequence[onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape]],
+    samples: (
+        onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape]
+        | Sequence[onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape]]
+    ),
     *,
     variant: _AndersonVariant = "midrank",
     method: PermutationMethod | None = None,
