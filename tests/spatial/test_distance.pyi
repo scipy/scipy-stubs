@@ -121,15 +121,15 @@ assert_type(squareform(_py_c_2d), onp.Array1D[np.complex128])
 assert_type(squareform(_f32_2d), onp.Array1D[np.float32])
 
 # correlation
-assert_type(correlation(_f64_nd, _f64_1d), Any)
-assert_type(correlation(_f64_1d, _f64_nd), Any)
+assert_type(correlation(_f64_nd, _f64_1d), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(correlation(_f64_1d, _f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(correlation(_f32_1d, _f32_1d), np.float32)
 assert_type(correlation(_f64_1d, _f64_1d), np.float64)
 assert_type(correlation(_f64_2d, _f64_1d), onp.ArrayND[np.float64] | Any)
 
 # cosine
-assert_type(cosine(_f64_nd, _f64_1d), Any)
-assert_type(cosine(_f64_1d, _f64_nd), Any)
+assert_type(cosine(_f64_nd, _f64_1d), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(cosine(_f64_1d, _f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(cosine(_f32_1d, _f32_1d), np.float32)
 assert_type(cosine(_f64_1d, _f64_1d), np.float64)
 assert_type(cosine(_f32_1d, _f64_1d), np.float64)
@@ -161,15 +161,15 @@ assert_type(canberra(_f64_1d, _f64_1d), np.float64)
 assert_type(canberra(_f64_2d, _f64_1d), onp.ArrayND[np.float64] | Any)
 
 # chebyshev
-assert_type(chebyshev(_f64_nd, _f64_1d), Any)
-assert_type(chebyshev(_f64_1d, _f64_nd), Any)
+assert_type(chebyshev(_f64_nd, _f64_1d), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(chebyshev(_f64_1d, _f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(chebyshev(_f32_1d, _f32_1d), np.float32)
 assert_type(chebyshev(_f64_1d, _f64_1d), np.float64)
 assert_type(chebyshev(_f64_2d, _f64_1d), onp.ArrayND[np.float64] | Any)
 
 # cityblock
-assert_type(cityblock(_f64_nd, _f64_1d), Any)
-assert_type(cityblock(_f64_1d, _f64_nd), Any)
+assert_type(cityblock(_f64_nd, _f64_1d), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(cityblock(_f64_1d, _f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(cityblock(_f32_1d, _f32_1d), np.float32)
 assert_type(cityblock(_f64_1d, _f64_1d), np.float64)
 assert_type(cityblock(_f64_2d, _f64_1d), onp.ArrayND[np.float64] | Any)
