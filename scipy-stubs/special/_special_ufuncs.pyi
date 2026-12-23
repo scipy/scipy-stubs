@@ -18,6 +18,7 @@ from ._ufuncs import (
     cosm1 as cosm1,
     cotdg as cotdg,
     dawsn as dawsn,
+    digammainv as digammainv,
     ellipe as ellipe,
     ellipeinc as ellipeinc,
     ellipj as ellipj,
