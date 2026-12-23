@@ -59,7 +59,7 @@ type _DuckMethod = Callable[..., onp.ToFloat | onp.ToFloatND]
 
 type _Dist[ShapeT: tuple[int, ...]] = UnivariateDistribution[Any, ShapeT]
 type _TruncDist[DistT: _Dist[tuple[int, ...]], ShapeT: tuple[int, ...]] = TruncatedDistribution[DistT, ShapeT]
-type _CDist0[FloatT: npc.floating] = ContinuousDistribution[FloatT, _0D]
+type _Dist0[FloatT: npc.floating] = UnivariateDistribution[FloatT, _0D]
 
 _FloatT_co = TypeVar("_FloatT_co", bound=npc.floating, default=np.float64, covariant=True)
 _DistT_co = TypeVar("_DistT_co", bound=_Dist[tuple[int, ...]], default=UnivariateDistribution, covariant=True)
@@ -70,17 +70,17 @@ _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, ...], default=tuple[Any, ...
 class Mixture(_BaseDistribution[_FloatT_co, _0D], Generic[_FloatT_co]):
     _shape: _0D
     _dtype: np.dtype[_FloatT_co]
-    _components: Sequence[_CDist0[_FloatT_co]]
+    _components: Sequence[_Dist0[_FloatT_co]]
     _weights: onp.Array1D[_FloatT_co]
     validation_policy: None
 
     @property
-    def components[FloatT: npc.floating](self: Mixture[FloatT], /) -> list[_CDist0[FloatT]]: ...
+    def components[FloatT: npc.floating](self: Mixture[FloatT], /) -> list[_Dist0[FloatT]]: ...
     @property
     def weights(self, /) -> onp.Array1D[_FloatT_co]: ...
 
     #
-    def __init__(self, /, components: Sequence[_CDist0[_FloatT_co]], *, weights: onp.ToFloat1D | None = None) -> None: ...
+    def __init__(self, /, components: Sequence[_Dist0[_FloatT_co]], *, weights: onp.ToFloat1D | None = None) -> None: ...
 
     #
     @override
