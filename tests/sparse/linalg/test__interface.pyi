@@ -43,6 +43,11 @@ class _Diag(LinearOperator[np.float64]):
 _diag: _Diag
 
 ###
+# LinearOperator.ndim
+
+assert_type(_op_f64.ndim, int)
+
+###
 # LinearOperator.__new__
 
 def mv(v: npt.NDArray[np.float64 | np.complex128]) -> npt.NDArray[np.float64 | np.complex128]: ...

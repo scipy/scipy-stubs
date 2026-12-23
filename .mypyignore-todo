@@ -129,7 +129,6 @@ scipy.sparse._matrix.spmatrix
 
 scipy.sparse.linalg._dsolve.linsolve.factorized
 scipy.sparse.linalg._dsolve.linsolve.spsolve
-scipy.sparse.linalg._interface.LinearOperator.ndim
 scipy.sparse.linalg._interface._CustomLinearOperator.__init__
 
 scipy.special._basic.__all__
