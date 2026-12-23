@@ -33,6 +33,7 @@ shape_2d: tuple[int, int]
 shape_3d: tuple[int, int, int]
 _coo_1d: sparse.coo_array[ScalarType, tuple[int]]
 _coo_3d: sparse.coo_array[ScalarType, tuple[int, int, int]]
+_sparray_nd: sparse.sparray[ScalarType]
 _spbase_2d: _spbase[ScalarType, tuple[int, int]]
 _blocks_mixed: list[list[sparse.spmatrix[ScalarType] | sparse.sparray[ScalarType, tuple[int, int]] | None]]
 
@@ -240,6 +241,9 @@ assert_type(sparse.kron(_coo_1d, _coo_1d, format="csr"), sparse.csr_array[Scalar
 assert_type(sparse.kron(_coo_1d, _coo_1d, format="dok"), sparse.dok_array[ScalarType, tuple[int]])
 assert_type(sparse.kron(_coo_3d, _coo_3d), sparse.coo_array[ScalarType, tuple[int, int, int]])
 assert_type(sparse.kron(_coo_3d, _coo_3d, format="coo"), sparse.coo_array[ScalarType, tuple[int, int, int]])
+assert_type(sparse.kron(_sparray_nd, _sparray_nd, format="coo"), sparse.coo_array[ScalarType, tuple[Any, ...]])
+assert_type(sparse.kron(_sparray_nd, _sparray_nd, format="csr"), sparse.csr_array[ScalarType, tuple[Any, ...]])
+assert_type(sparse.kron(_sparray_nd, _sparray_nd, format="dok"), sparse.dok_array[ScalarType, tuple[Any, ...]])
 
 # kronsum
 assert_type(sparse.kronsum(any_mat, any_mat), sparse.csr_matrix[ScalarType])

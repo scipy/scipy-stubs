@@ -56,6 +56,7 @@ _spmat_f32: sparse.spmatrix[np.float32]
 _spmat_i64: sparse.spmatrix[np.int64]
 _spmat_f64: sparse.spmatrix[np.float64]
 _spmat_c128: sparse.spmatrix[np.complex128]
+_sparr_f64: sparse.sparray[np.float64, tuple[int, int]]
 _csr_arr_bool: sparse.csr_array[np.bool, tuple[int, int]]
 _csr_arr_i8: sparse.csr_array[np.int8, tuple[int, int]]
 _csr_arr_i64: sparse.csr_array[np.int64, tuple[int, int]]
@@ -520,3 +521,14 @@ assert_subtype[_CanDIAAsAny[int]](_can_dia_as_any)
 
 _can_promote: _CanPromote[np.generic, bool, tuple[bool]]
 assert_subtype[_CanPromote[np.float64, int, tuple[int]]](_can_promote)
+
+# sparray, spmatrix
+assert_type(_sparr_f64.tocsr(), sparse.csr_array[np.float64, tuple[int, int]])
+assert_type(_spmat_f64.tocsr(), sparse.csr_matrix[np.float64])
+assert_type(_spmat_i64 * 2.5, sparse.spmatrix[Any])
+assert_type(_spmat_f64 @ _spmat_f64, sparse.spmatrix[Any])
+assert_type(_spmat_f64**2, sparse.spmatrix[np.float64])
+assert_type(_sparr_f64 @ _sparr_f64, sparse.sparray[Any])
+assert_type(_sparr_f64.astype(_dtype_str), sparse.sparray[Any, tuple[int, int]])
+assert_type(_sparr_f64.sum(axis=0), onp.Array1D[np.float64])
+assert_type(_sparr_f64.mean(axis=0), onp.Array1D[np.float64])

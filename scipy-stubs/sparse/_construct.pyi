@@ -47,7 +47,6 @@ type _Numeric = npc.number | np.bool
 
 type _ToDType = type[complex | _Numeric] | np.dtype[_Numeric] | str
 
-type _SpArray1D[ScalarT: _Numeric] = sparray[ScalarT, tuple[int]]
 type _SpArray2D[ScalarT: _Numeric] = sparray[ScalarT, tuple[int, int]]
 type _COOArray2D[ScalarT: _Numeric] = coo_array[ScalarT, tuple[int, int]]
 type _CSRArray2D[ScalarT: _Numeric] = csr_array[ScalarT, tuple[int, int]]
@@ -86,7 +85,7 @@ type _DataRVS = Callable[[int], onp.ArrayND[_Numeric]]
 type _ToBlocks[T] = Seq[Seq[T | None]]
 type _ToBlocksSpArray[ScalarT: _Numeric] = _ToBlocks[_SpArray2D[ScalarT]]
 type _ToBlocksCanStackAs[ScalarT: _Numeric, T] = _ToBlocks[_CanStackAs[ScalarT, T]]
-type _ToBlocksSparse[ScalarT: _Numeric] = _ToBlocks[_spbase[ScalarT] | sparray[ScalarT] | spmatrix[ScalarT]]
+type _ToBlocksSparse[ScalarT: _Numeric] = _ToBlocks[_spbase[ScalarT]]
 type _ToBlocksUnkown = _ToBlocksSpArray[_Numeric] | onp.ArrayND[np.object_]
 
 type _ToMatsDiag[ScalarT: _Numeric] = Iterable[_spbase[ScalarT] | onp.ToArrayND[ScalarT]]
@@ -1494,11 +1493,17 @@ def kron[ST: _Numeric](A: _ToSpMatrix[ST], B: _ToSpMatrix[ST], format: _FmtDOK) 
 @overload  # A: spmatrix or 2d array-like, B: spmatrix or 2d array-like, format: "lil"
 def kron[ST: _Numeric](A: _ToSpMatrix[ST], B: _ToSpMatrix[ST], format: _FmtLIL) -> lil_matrix[ST]: ...
 @overload  # 1d, format: "coo" (default)
-def kron[ST: _Numeric](A: _SpArray1D[ST], B: _ToSparse1D[ST], format: _FmtCOO | None = None) -> coo_array[ST, tuple[int]]: ...
+def kron[ST: _Numeric, ShapeT: tuple[int]](
+    A: sparray[ST, ShapeT], B: _ToSparse1D[ST], format: _FmtCOO | None = None
+) -> coo_array[ST, ShapeT]: ...
 @overload  # 1d, format: "csr"
-def kron[ST: _Numeric](A: _SpArray1D[ST], B: _ToSparse1D[ST], format: _FmtCSR) -> csr_array[ST, tuple[int]]: ...
+def kron[ST: _Numeric, ShapeT: tuple[int]](
+    A: sparray[ST, ShapeT], B: _ToSparse1D[ST], format: _FmtCSR
+) -> csr_array[ST, ShapeT]: ...
 @overload  # 1d, format: "dok"
-def kron[ST: _Numeric](A: _SpArray1D[ST], B: _ToSparse1D[ST], format: _FmtDOK) -> dok_array[ST, tuple[int]]: ...
+def kron[ST: _Numeric, ShapeT: tuple[int]](
+    A: sparray[ST, ShapeT], B: _ToSparse1D[ST], format: _FmtDOK
+) -> dok_array[ST, ShapeT]: ...
 @overload  # >2d, format: "coo" (default)
 def kron[ST: _Numeric, ShapeT: tuple[int, int, int, *tuple[int, ...]]](
     A: sparray[ST, ShapeT], B: sparray[ST, ShapeT], format: _FmtCOO | None = None
