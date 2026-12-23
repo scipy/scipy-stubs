@@ -46,7 +46,7 @@ from scipy.stats import (
     sigmaclip,
     skewtest,
     theilslopes,
-    tiecorrect,
+    tiecorrect,  # pyrefly:ignore[deprecated]
     tmax,
     tmean,
     tmin,
