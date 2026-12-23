@@ -17,12 +17,6 @@ _IGNORED_QUALNAMES: Final = {
     # `scipy.stats.contingency.chi2_contingency`, which is already tested in
     # `tests/stats/test_contingency.pyi`.
     "scipy.stats.chi2_contingency",
-    # direct re-exports of `scipy.stats`
-    "scipy.stats.mstats.chisquare",
-    "scipy.stats.mstats.gmean",
-    "scipy.stats.mstats.hmean",
-    "scipy.stats.mstats.zmap",
-    "scipy.stats.mstats.zscore",
     # direct aliases of other `scipy.stats.mstats` functions
     "scipy.stats.mstats.kruskalwallis",
     "scipy.stats.mstats.ks_twosamp",
