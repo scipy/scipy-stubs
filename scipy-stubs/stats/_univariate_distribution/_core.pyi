@@ -248,7 +248,7 @@ class _BaseDistribution(_ProbabilityDistribution[_XT_co], Generic[_XT_co, _Shape
     @override
     @overload
     def kurtosis(
-        self: _BaseDist0[_XT], /, *, method: _SMomentMethod | None = None, convention: _KurtosisConvention = "non-excess"
+        self: _BaseDist0[_XT], /, *, method: _SMomentMethod | None = None, convention: _KurtosisConvention | None = None
     ) -> _XT: ...
     @overload
     def kurtosis(  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-method-override]
@@ -256,7 +256,7 @@ class _BaseDistribution(_ProbabilityDistribution[_XT_co], Generic[_XT_co, _Shape
         /,
         *,
         method: _SMomentMethod | None = None,
-        convention: _KurtosisConvention = "non-excess",
+        convention: _KurtosisConvention | None = None,
     ) -> onp.ArrayND[_XT, _ShapeT1]: ...
 
     #
