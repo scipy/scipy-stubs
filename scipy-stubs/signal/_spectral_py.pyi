@@ -28,19 +28,29 @@ type _Scaling = Literal["density", "spectrum"]
 type _LegacyScaling = Literal["psd", "spectrum"]
 type _Average = Literal["mean", "median"]
 type _Boundary = Literal["even", "odd", "constant", "zeros"] | None
-type _Normalize = Literal["power", "normalize", "amplitude"] | bool
 
 ###
 
+@overload  # normalize=<other> (default)
 def lombscargle(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
     freqs: onp.ToFloat1D,
     *,
-    normalize: _Normalize = False,
+    normalize: Literal["power", "normalize"] | bool = False,
     weights: onp.ToFloat1D | None = None,
     floating_mean: bool = False,
 ) -> _float64_1d: ...
+@overload  # normalize="amplitude"
+def lombscargle(
+    x: onp.ToFloat1D,
+    y: onp.ToFloat1D,
+    freqs: onp.ToFloat1D,
+    *,
+    normalize: Literal["amplitude"],
+    weights: onp.ToFloat1D | None = None,
+    floating_mean: bool = False,
+) -> onp.Array1D[np.complex128]: ...
 
 # NOTE: 9/9 of mypy's false positive `overload-overlap` errors in this module are only reported with numpy<2.5
 # mypy: disable-error-code=overload-overlap
