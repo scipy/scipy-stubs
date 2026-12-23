@@ -270,6 +270,12 @@ assert_type(lfiltic(_c64, _c64_1d, _c128_1d), onp.Array1D[np.complex128])
 assert_type(lfiltic(_c64, _c64_1d, _c64_1d), onp.Array1D[np.complex64])
 assert_type(lfiltic(_f32_1d, _c64, _f32_1d), onp.Array1D[np.complex64])
 assert_type(lfiltic(_f32, _f32_1d, _c64_1d), onp.Array1D[np.complex64])
+assert_type(lfiltic(_f64_1d, _f32_1d, _f32), onp.Array1D[np.float64])
+assert_type(lfiltic(_f32_1d, _f64_1d, _f32), onp.Array1D[np.float64])
+assert_type(lfiltic(_f32_1d, _f32_1d, _py_f), onp.Array1D[np.float64])
+assert_type(lfiltic(_f32_1d, _f32_1d, _f32, _f32), onp.Array1D[np.float32])
+assert_type(lfiltic(_f32_1d, _f32_1d, _py_c), onp.Array1D[np.complex128])
+assert_type(lfiltic(_f32_1d, _f32_1d, _c64, _f32), onp.Array1D[np.complex64])
 
 # lfilter
 
