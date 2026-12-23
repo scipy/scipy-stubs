@@ -21,6 +21,8 @@ from scipy.sparse import (
     dok_matrix,
     lil_array,
     lil_matrix,
+    sparray,
+    spmatrix,
 )
 from scipy.sparse._base import _spbase
 
@@ -73,26 +75,18 @@ class ProductOperator(LinearOperator[_SCT_co], Generic[_SCT_co]):
     def __init__(self, /, *args: onp.Array2D[_SCT_co] | _spbase, structure: _Structure | None = None) -> None: ...
 
 #
-@overload
-def inv[ScalarT: npc.inexact](A: _NonCS[ScalarT]) -> csc_array[ScalarT]: ...
-@overload
-def inv[SparseT: _CS[npc.inexact]](A: SparseT) -> SparseT: ...
-@overload
-def inv(A: _NonCS[_SubF64] | csc_array[_SubF64]) -> csc_array[np.float64]: ...  # type: ignore[overload-overlap]
-@overload
-def inv(A: _NonCS[_SubF32] | csc_array[_SubF32]) -> csc_array[np.float32]: ...
-@overload
-def inv(A: csr_array[_SubF64]) -> csr_array[np.float64]: ...  # type: ignore[overload-overlap]
-@overload
-def inv(A: csr_array[_SubF32]) -> csr_array[np.float32]: ...
-@overload
-def inv(A: csr_matrix[_SubF64]) -> csr_matrix[np.float64]: ...  # type: ignore[overload-overlap]
-@overload
-def inv(A: csr_matrix[_SubF32]) -> csr_matrix[np.float32]: ...
-@overload
-def inv(A: csc_matrix[_SubF64]) -> csc_matrix[np.float64]: ...  # type: ignore[overload-overlap]
-@overload
-def inv(A: csc_matrix[_SubF32]) -> csc_matrix[np.float32]: ...
+@overload  # sparray T@inexact
+def inv[ScalarT: npc.inexact](A: sparray[ScalarT]) -> csc_array[ScalarT]: ...
+@overload  # sparray i32 | i64
+def inv(A: sparray[_SubF64]) -> csc_array[np.float64]: ...  # type: ignore[overload-overlap]
+@overload  # sparray +i16
+def inv(A: sparray[_SubF32]) -> csc_array[np.float32]: ...
+@overload  # spmatrix T@inexact
+def inv[ScalarT: npc.inexact](A: spmatrix[ScalarT]) -> csc_matrix[ScalarT]: ...
+@overload  # spmatrix i32 | i64
+def inv(A: spmatrix[_SubF64]) -> csc_matrix[np.float64]: ...  # type: ignore[overload-overlap]
+@overload  # spmatrix +i16
+def inv(A: spmatrix[_SubF32]) -> csc_matrix[np.float32]: ...
 
 #
 @overload

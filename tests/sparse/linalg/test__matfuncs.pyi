@@ -31,6 +31,8 @@ _a_dia_i16: dia_array[np.int16]
 _a_dok_i16: dok_array[np.int16]
 _a_lil_i16: lil_array[np.int16]
 
+_a_csr_i32: csr_array[np.int32]
+
 _a_bsr_f32: bsr_array[np.float32]
 _a_csc_f32: csc_array[np.float32]
 _a_csr_f32: csr_array[np.float32]
@@ -46,6 +48,8 @@ _m_coo_i16: coo_matrix[np.int16]
 _m_dia_i16: dia_matrix[np.int16]
 _m_dok_i16: dok_matrix[np.int16]
 _m_lil_i16: lil_matrix[np.int16]
+
+_m_csr_i64: csr_matrix[np.int64]
 
 _m_bsr_f32: bsr_matrix[np.float32]
 _m_csc_f32: csc_matrix[np.float32]
@@ -65,35 +69,39 @@ _c128_2d: onp.Array2D[np.complex128]
 
 assert_type(inv(_a_bsr_i16), csc_array[np.float32])
 assert_type(inv(_a_csc_i16), csc_array[np.float32])
-assert_type(inv(_a_csr_i16), csr_array[np.float32])
+assert_type(inv(_a_csr_i16), csc_array[np.float32])
 assert_type(inv(_a_coo_i16), csc_array[np.float32])
 assert_type(inv(_a_dia_i16), csc_array[np.float32])
 assert_type(inv(_a_dok_i16), csc_array[np.float32])
 assert_type(inv(_a_lil_i16), csc_array[np.float32])
 
+assert_type(inv(_a_csr_i32), csc_array[np.float64])
+
 assert_type(inv(_a_bsr_f32), csc_array[np.float32])
 assert_type(inv(_a_csc_f32), csc_array[np.float32])
-assert_type(inv(_a_csr_f32), csr_array[np.float32])
+assert_type(inv(_a_csr_f32), csc_array[np.float32])
 assert_type(inv(_a_coo_f32), csc_array[np.float32])
 assert_type(inv(_a_dia_f32), csc_array[np.float32])
 assert_type(inv(_a_dok_f32), csc_array[np.float32])
 assert_type(inv(_a_lil_f32), csc_array[np.float32])
 
-assert_type(inv(_m_bsr_i16), csc_array[np.float32])
+assert_type(inv(_m_bsr_i16), csc_matrix[np.float32])
 assert_type(inv(_m_csc_i16), csc_matrix[np.float32])
-assert_type(inv(_m_csr_i16), csr_matrix[np.float32])
-assert_type(inv(_m_coo_i16), csc_array[np.float32])
-assert_type(inv(_m_dia_i16), csc_array[np.float32])
-assert_type(inv(_m_dok_i16), csc_array[np.float32])
-assert_type(inv(_m_lil_i16), csc_array[np.float32])
+assert_type(inv(_m_csr_i16), csc_matrix[np.float32])
+assert_type(inv(_m_coo_i16), csc_matrix[np.float32])
+assert_type(inv(_m_dia_i16), csc_matrix[np.float32])
+assert_type(inv(_m_dok_i16), csc_matrix[np.float32])
+assert_type(inv(_m_lil_i16), csc_matrix[np.float32])
 
-assert_type(inv(_m_bsr_f32), csc_array[np.float32])
+assert_type(inv(_m_csr_i64), csc_matrix[np.float64])
+
+assert_type(inv(_m_bsr_f32), csc_matrix[np.float32])
 assert_type(inv(_m_csc_f32), csc_matrix[np.float32])
-assert_type(inv(_m_csr_f32), csr_matrix[np.float32])
-assert_type(inv(_m_coo_f32), csc_array[np.float32])
-assert_type(inv(_m_dia_f32), csc_array[np.float32])
-assert_type(inv(_m_dok_f32), csc_array[np.float32])
-assert_type(inv(_m_lil_f32), csc_array[np.float32])
+assert_type(inv(_m_csr_f32), csc_matrix[np.float32])
+assert_type(inv(_m_coo_f32), csc_matrix[np.float32])
+assert_type(inv(_m_dia_f32), csc_matrix[np.float32])
+assert_type(inv(_m_dok_f32), csc_matrix[np.float32])
+assert_type(inv(_m_lil_f32), csc_matrix[np.float32])
 
 ###
 # expm
