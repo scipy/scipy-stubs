@@ -17,7 +17,6 @@ class Status(enum.IntEnum):  # undocumented
     Other = 2
 
 def airyzo(nt: int, kf: int) -> tuple[_Double1D, _Double1D, _Double1D, _Double1D]: ...  # undocumented
-def bernob(n: int) -> _Double1D: ...  # undocumented
 def cerzo(nt: int) -> _CDouble1D: ...  # undocumented
 def cpbdn(n: int, z: complex) -> tuple[_CDouble1D, _CDouble1D]: ...  # undocumented
 def cyzo(nt: int, kf: int, kc: int) -> tuple[_CDouble1D, _CDouble1D]: ...  # undocumented
@@ -31,5 +30,4 @@ def lamn(n: int, x: float) -> tuple[int, _Double1D, _Double1D]: ...  # undocumen
 def lamv(v: float, x: float) -> tuple[float, _Double1D, _Double1D]: ...  # undocumented
 def pbdv(v: float, x: float) -> tuple[_Double1D, _Double1D, float, float]: ...  # undocumented
 def pbvv(v: float, x: float) -> tuple[_Double1D, _Double1D, float, float]: ...  # undocumented
-def sdmn(m: int, n: int, c: float, cv: float, kd: int) -> _Double1D: ...  # undocumented
 def segv(m: int, n: int, c: float, kd: int) -> tuple[float, _Double1D]: ...  # undocumented
