@@ -10,7 +10,7 @@ from ._bsplines import BSpline
 from ._polyint import _Interpolator1D
 from scipy._typing import ShapeND
 
-__all__ = ["BPoly", "NdPPoly", "PPoly", "interp1d", "interp2d", "lagrange"]
+__all__ = ["BPoly", "NdPPoly", "PPoly", "interp1d", "lagrange"]
 
 ###
 
@@ -33,35 +33,6 @@ type _Array2ND[NumberT: npc.number] = onp.Array[tuple[int, int, *tuple[Any, ...]
 type _JustAnyShape = tuple[Never, Never, Never]
 
 ###
-
-err_mesg: Final = """\
-`interp2d` has been removed in SciPy 1.14.0.
-
-For legacy code, nearly bug-for-bug compatible replacements are
-`RectBivariateSpline` on regular grids, and `bisplrep`/`bisplev` for
-scattered 2D data.
-
-In new code, for regular grids use `RegularGridInterpolator` instead.
-For scattered data, prefer `LinearNDInterpolator` or
-`CloughTocher2DInterpolator`.
-
-For more details see
-https://scipy.github.io/devdocs/tutorial/interpolate/interp_transition_guide.html
-"""  # ruff: ignore[string-or-bytes-too-long-in-stub]  # undocumented
-
-@deprecated(err_mesg)
-class interp2d:
-    def __init__(
-        self,
-        /,
-        x: Never,
-        y: Never,
-        z: Never,
-        kind: object = "linear",
-        copy: object = True,
-        bounds_error: object = False,
-        fill_value: object = None,
-    ) -> Never: ...
 
 class interp1d(_Interpolator1D[Any], Generic[_YT_co]):  # legacy
     copy: bool
