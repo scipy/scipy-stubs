@@ -120,13 +120,12 @@ def solve_continuous_lyapunov(
 solve_lyapunov: Final = solve_continuous_lyapunov
 
 #
-# NOTE: Both solvers construct a `float64` identity matrix, so single precision input is never preserved.
 def _solve_discrete_lyapunov_direct(a: onp.Array2D[npc.number], q: onp.Array2D[npc.number]) -> _Inexact64_2D: ...
 def _solve_discrete_lyapunov_bilinear(a: onp.Array2D[npc.number], q: onp.Array2D[npc.number]) -> _Inexact64_2D: ...
 
 #
-@overload  # +float, +float
-def solve_discrete_lyapunov(a: _ToF32F64ND, q: _ToF32F64ND, method: _DiscreteMethod | None = None) -> onp.ArrayND[np.float64]: ...
+@overload  # +f64, +float
+def solve_discrete_lyapunov(a: _AsF64ND, q: _ToF32F64ND, method: _DiscreteMethod | None = None) -> onp.ArrayND[np.float64]: ...
 @overload  # ~bool | ~f16 | ~f80 | ~c160, +complex
 @deprecated("bool, float16, longdouble, and clongdouble input will no longer be supported in SciPy 2.1")
 def solve_discrete_lyapunov(
@@ -137,13 +136,17 @@ def solve_discrete_lyapunov(
 def solve_discrete_lyapunov(
     a: onp.ToComplexND, q: _ToDeprecatedND, method: _DiscreteMethod | None = None
 ) -> onp.ArrayND[Any]: ...
-@overload  # ~complex, +complex
+@overload  # catch-all
 def solve_discrete_lyapunov(
-    a: onp.ToJustComplexND, q: onp.ToComplexND, method: _DiscreteMethod | None = None
+    a: onp.ToFloatND, q: onp.ToFloatND, method: _DiscreteMethod | None = None
+) -> onp.ArrayND[np.float64 | Any]: ...
+@overload  # ~c128, +complex
+def solve_discrete_lyapunov(
+    a: onp.ToJustComplex128_ND, q: onp.ToComplexND, method: _DiscreteMethod | None = None
 ) -> onp.ArrayND[np.complex128]: ...
-@overload  # +complex, ~complex
+@overload  # +complex, ~c128
 def solve_discrete_lyapunov(
-    a: onp.ToComplexND, q: onp.ToJustComplexND, method: _DiscreteMethod | None = None
+    a: onp.ToComplexND, q: onp.ToJustComplex128_ND, method: _DiscreteMethod | None = None
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # catch-all
 def solve_discrete_lyapunov(
