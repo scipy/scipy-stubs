@@ -1,4 +1,5 @@
 import enum
+from collections.abc import Iterator
 from typing import Any, Final
 
 from ._array_api import _CapabilitiesTable  # type-check-only
@@ -14,6 +15,9 @@ class BackendSupportStatus(enum.Enum):
     OUT_OF_SCOPE = 3
     UNKNOWN = 4
 
+def iter_public_api_capabilities(
+    modules: str | list[str], *, capabilities_table: _CapabilitiesTable | None = None
+) -> Iterator[tuple[str, str, dict[str, Any] | None]]: ...
 def _process_capabilities_table_entry(entry: dict[str, Any] | None) -> dict[str, dict[str, BackendSupportStatus]]: ...
 def is_inherently_out_of_scope(obj: object) -> bool: ...
 def make_flat_capabilities_table(
