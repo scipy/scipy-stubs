@@ -20,8 +20,6 @@ _TYPECHECK_ONLY_STUBS = ("._typing",)
 TODO_SCIPY_2 = (
     "scipy._lib._hypothesis_helpers",
     "scipy._lib._pytest_header",
-    "scipy.spatial.distance._distance",
-    "scipy.spatial.distance._hausdorff",
     "scipy.special._fastgl",
     "scipy.special._polygamma",
     "scipy.stats._circstats",

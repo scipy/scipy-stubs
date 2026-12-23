@@ -1,4 +1,4 @@
-# defined in scipy/spatial/src/distance_pybind.cpp
+# defined in scipy/spatial/distance/src/distance_pybind.cpp
 
 from typing import Any
 
