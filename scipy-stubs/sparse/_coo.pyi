@@ -3,7 +3,7 @@
 from collections.abc import Sequence
 from types import EllipsisType
 from typing import Any, ClassVar, Generic, Literal, Never, Self, SupportsIndex, overload, override, type_check_only
-from typing_extensions import TypeIs, TypeVar
+from typing_extensions import TypeIs, TypeVar, deprecated
 
 import numpy as np
 import numpy.typing as npt
@@ -742,4 +742,5 @@ class coo_matrix(_coo_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
     # pyrefly: ignore [bad-override]
     def __setitem__(self, key: Never, x: Never, /) -> None: ...  # type:ignore[override] # pyright:ignore[reportIncompatibleMethodOverride]  # ty: ignore[incompatible-method-override]
 
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `issparse(x) and x.format == 'coo'` instead.")
 def isspmatrix_coo(x: object) -> TypeIs[coo_matrix]: ...

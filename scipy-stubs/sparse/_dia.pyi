@@ -1,6 +1,6 @@
 from collections.abc import Sequence
 from typing import Any, ClassVar, Generic, Literal, overload, override, type_check_only
-from typing_extensions import TypeIs, TypeVar
+from typing_extensions import TypeIs, TypeVar, deprecated
 
 import numpy as np
 import numpy.typing as npt
@@ -392,4 +392,5 @@ class dia_matrix(_dia_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
 
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `issparse(x) and x.format == 'dia'` instead.")
 def isspmatrix_dia(x: object) -> TypeIs[dia_matrix]: ...

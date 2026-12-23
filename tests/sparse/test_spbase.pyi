@@ -111,12 +111,12 @@ assert_type(sparse.issparse(coo_mat), bool)
 assert_type(sparse.issparse(coo_arr), bool)
 assert_type(sparse.issparse(i64_2d), bool)
 
-assert_type(sparse.isspmatrix_csr(csr_mat), bool)
-assert_type(sparse.isspmatrix_csc(csr_mat), bool)
-assert_type(sparse.isspmatrix_coo(coo_mat), bool)
-assert_type(sparse.isspmatrix_dia(dia_mat), bool)
-assert_type(sparse.isspmatrix_dok(dok_mat), bool)
-assert_type(sparse.isspmatrix_lil(lil_mat), bool)
+assert_type(sparse.isspmatrix_csr(csr_mat), bool)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.isspmatrix_csc(csr_mat), bool)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.isspmatrix_coo(coo_mat), bool)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.isspmatrix_dia(dia_mat), bool)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.isspmatrix_dok(dok_mat), bool)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.isspmatrix_lil(lil_mat), bool)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_type(sparse.issparse("duck"), bool)
 
