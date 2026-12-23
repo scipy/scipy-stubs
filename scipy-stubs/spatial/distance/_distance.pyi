@@ -1,7 +1,9 @@
 from collections.abc import Callable, Sequence
 from typing import Any, Literal, Never, overload
+from typing_extensions import deprecated
 
 import numpy as np
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -321,12 +323,22 @@ def jensenshannon(
 ) -> onp.Array1D[np.float64]: ...
 @overload  # 2d, keepdims=False
 def jensenshannon(
-    p: onp.ToFloatStrict2D, q: onp.ToFloatStrict2D, base: float | None = None, *, axis: int = 0, keepdims: Literal[False] = False
+    p: onp.ToFloatStrict2D, q: onp.ToFloatStrict2D, base: float | None = None, *, axis: int, keepdims: Literal[False] = False
 ) -> onp.Array1D[np.float64]: ...
 @overload  # 2d, keepdims=True
 def jensenshannon(
-    p: onp.ToFloatStrict2D, q: onp.ToFloatStrict2D, base: float | None = None, *, axis: int = 0, keepdims: Literal[True]
+    p: onp.ToFloatStrict2D, q: onp.ToFloatStrict2D, base: float | None = None, *, axis: int, keepdims: Literal[True]
 ) -> onp.Array2D[np.float64]: ...
+@overload  # 2d, axis=<default>
+@deprecated("The default value for `axis` is changing to -1 in v2.2. Pass `axis` explicitly to silence this warning.")
+def jensenshannon(
+    p: onp.ToFloatStrict2D,
+    q: onp.ToFloatStrict2D,
+    base: float | None = None,
+    *,
+    axis: op.JustObject = ...,
+    keepdims: bool = False,
+) -> onp.ArrayND[np.float64]: ...
 @overload  # nd, keepdims=False
 def jensenshannon(
     p: onp.ToFloatND, q: onp.ToFloatND, base: float | None = None, *, axis: int = 0, keepdims: Literal[False] = False
