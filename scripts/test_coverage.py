@@ -29,6 +29,18 @@ _IGNORED_QUALNAMES: Final = {
     "scipy.stats.mstats.meppf",
     "scipy.stats.mstats.trim1",
     "scipy.stats.mstats.ttest_onesamp",
+    # TODO: new in SciPy 2.0.0, not stubbed yet
+    "scipy.interpolate.make_lsq_ndbspline",
+    "scipy.optimize.biteopt",
+    "scipy.signal.invfreqz",
+    "scipy.special.digammainv",
+    "scipy.special.log_gammainc",
+    "scipy.special.log_gammaincc",
+    "scipy.special.mathieu_ce",
+    "scipy.special.mathieu_se",
+    "scipy.special.poisson_binom_cdf",
+    "scipy.stats.VonMises",
+    "scipy.stats.circmedian",
 }
 
 _PACKAGES_PUBLIC: Final = (
