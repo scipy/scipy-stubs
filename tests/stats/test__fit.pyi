@@ -35,6 +35,8 @@ _fit_d = fit(_rv_d, _f64_1d)
 assert_type(_fit_d, FitResult[_PXF1n])
 
 assert_type(fit(_rv_c, _f64_1d, method="mse"), FitResult[_PXF2n])
+assert_type(fit(_rv_c, _f64_1d, optimizer=None), FitResult[_PXF2n])
+assert_type(fit(_rv_d, _f64_1d, optimizer=None), FitResult[_PXF1n])
 
 ###
 # goodness_of_fit
