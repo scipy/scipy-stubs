@@ -4,6 +4,7 @@ import numpy as np
 import optype.numpy as onp
 
 from scipy.interpolate import RegularGridInterpolator, interpn
+from scipy.sparse.linalg import gcrotmk
 
 # regression test for https://github.com/scipy/scipy-stubs/issues/497
 RegularGridInterpolator(np.array([], dtype=np.float64), np.array([], dtype=np.float64))
@@ -22,8 +23,15 @@ assert_type(interpn((_f64_1d, _f64_1d), _py_c_2d, _f64_1d), onp.ArrayND[np.compl
 ###
 # RegularGridInterpolator
 
-assert_type(RegularGridInterpolator((_f64_1d,), _f64_1d, solver_args=_solver_args), RegularGridInterpolator[np.float64])
 assert_type(
-    RegularGridInterpolator((_f64_1d, _f64_1d), _py_c_2d, solver_args=_solver_args), RegularGridInterpolator[np.complex128]
+    RegularGridInterpolator((_f64_1d,), _f64_1d, "cubic", solver=gcrotmk, solver_args=_solver_args),
+    RegularGridInterpolator[np.float64],
 )
-assert_type(RegularGridInterpolator((_f64_1d,), _f64_c128_1d, solver_args=_solver_args), RegularGridInterpolator[Any])
+assert_type(
+    RegularGridInterpolator((_f64_1d, _f64_1d), _py_c_2d, "cubic", solver=gcrotmk, solver_args=_solver_args),
+    RegularGridInterpolator[np.complex128],
+)
+assert_type(
+    RegularGridInterpolator((_f64_1d,), _f64_c128_1d, "cubic", solver=gcrotmk, solver_args=_solver_args),
+    RegularGridInterpolator[Any],
+)
