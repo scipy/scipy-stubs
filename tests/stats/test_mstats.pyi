@@ -1,4 +1,5 @@
 # type-tests for `stats/mstats.pyi`
+# pyright: reportDeprecated=false
 
 from typing import Any, assert_type
 
