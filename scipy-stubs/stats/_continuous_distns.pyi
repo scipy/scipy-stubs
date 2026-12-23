@@ -274,7 +274,6 @@ def _norm_isf(q: onp.ToFloatND) -> onp.ArrayND[np.float64]: ...  # undocumented
 #
 def _beta_mle_a(a: onp.ToFloat, b: onp.ToFloat, n: int, s1: onp.ToFloat) -> np.float64: ...  # undocumented
 def _beta_mle_ab(theta: onp.Array1D[np.float64], n: int, s1: onp.ToFloat, s2: onp.ToFloat) -> np.float64: ...  # undocumented
-def _digammainv(y: onp.ToFloat) -> np.float64: ...  # undocumented
 def _average_with_log_weights(
     x: onp.ToFloat | onp.ToFloatND, logweights: onp.ToFloat | onp.ToFloatND
 ) -> np.float64: ...  # undocumented
