@@ -49,13 +49,13 @@ def margins(a: onp.ArrayND[np.bool]) -> list[onp.ArrayND[np.int_]]: ...
 
 #
 @overload
-def expected_freq[ShapeT: tuple[int, ...]](
-    observed: onp.ArrayND[npc.floating64 | npc.integer | np.bool, ShapeT],
-) -> onp.ArrayND[np.float64, ShapeT]: ...
-@overload
 def expected_freq[FloatT: npc.floating, ShapeT: tuple[int, ...]](
     observed: onp.ArrayND[FloatT, ShapeT],
 ) -> onp.ArrayND[FloatT, ShapeT]: ...
+@overload
+def expected_freq[ShapeT: tuple[int, ...]](
+    observed: onp.ArrayND[npc.integer | np.bool, ShapeT],
+) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload
 def expected_freq(observed: onp.ToFloatND) -> onp.ArrayND[np.float64]: ...
 

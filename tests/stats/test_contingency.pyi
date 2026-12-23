@@ -25,6 +25,7 @@ _f32_2d: onp.Array2D[np.float32]
 _f64_2d: onp.Array2D[np.float64]
 _f64_3d: onp.Array3D[np.float64]
 _f64_nd: onp.ArrayND[np.float64]
+_any_2d: onp.Array2D[Any]
 
 _py_f_2d: list[list[float]]
 _py_i_2d: list[list[int]]
@@ -42,10 +43,12 @@ assert_type(margins(_bool_2d), list[onp.ArrayND[np.int_]])
 
 # expected_freq
 assert_type(expected_freq(_py_f_2d), onp.ArrayND[np.float64])
+assert_type(expected_freq(_i64_2d), onp.Array2D[np.float64])
 assert_type(expected_freq(_f32_2d), onp.Array2D[np.float32])
 assert_type(expected_freq(_f64_2d), onp.Array2D[np.float64])
 assert_type(expected_freq(_f64_3d), onp.Array3D[np.float64])
 assert_type(expected_freq(_f64_nd), onp.ArrayND[np.float64])
+assert_type(expected_freq(_any_2d), onp.Array2D[Any])
 
 # chi2_contingency
 assert_type(chi2_contingency(_f32_2d, correction=False), Chi2ContingencyResult[tuple[int, int]])
