@@ -8,14 +8,12 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._base import _spbase, sparray
-from ._matrix import spmatrix
 
 __all__ = "_CanAsAny", "_CanStack", "_CanStackAs", "_Format", "_Sparse2D", "_ToShape1D", "_ToShape2D", "_ToShapeND"
 
 ###
 
-# sparray and spmatrix must be included for them to be assignable to this type alias
-type _Sparse2D[_ScalarT: npc.number | np.bool] = _spbase[_ScalarT, tuple[int, int]] | sparray[_ScalarT] | spmatrix[_ScalarT]
+type _Sparse2D[_ScalarT: npc.number | np.bool] = _spbase[_ScalarT, tuple[int, int]] | sparray[_ScalarT]
 
 type _ToShape1D = tuple[SupportsIndex]  # ndim == 1
 type _ToShape2D = tuple[SupportsIndex, SupportsIndex]  # ndim == 2

@@ -261,7 +261,7 @@ assert_type(_csr_arr_any.sum(0), onp.Array1D[Any])
 assert_type(_csr_arr_bool.sum(0), onp.Array1D[np.int_])
 assert_type(_csr_arr_i8.sum(0), onp.Array1D[np.int_])
 assert_type(_csr_arr_u8.sum(0), onp.Array1D[np.uint64])
-assert_type(_csr_arr_f32.sum(0), onp.Array1D[np.float32])  # type: ignore[assert-type]  # mypy bug
+assert_type(_csr_arr_f32.sum(0), onp.Array1D[np.float32])
 
 _csr_arr_c64: csr_array[np.complex64]
 assert_type(_csr_arr_any.mean(), Any)

@@ -70,9 +70,6 @@ type _SpMatrixOut[ST: _Scalar] = bsr_matrix[ST] | csc_matrix[ST] | csr_matrix[ST
 
 type _SpArray1D[ST: _Scalar] = coo_array[ST, _1D] | csr_array[ST, _1D] | dok_array[ST, _1D]
 type _SpArray1D2D[ST: _Scalar] = coo_array[ST, _1D | _2D] | csr_array[ST, _1D | _2D] | dok_array[ST, _1D | _2D]
-type _SpArray2D[ST: _Scalar] = (
-    bsr_array[ST] | coo_array[ST, _2D] | csc_array[ST] | csr_array[ST, _2D] | dia_array[ST] | dok_array[ST, _2D] | lil_array[ST]
-)
 
 type _SpArrayOut[ST: _Scalar] = bsr_array[ST] | csc_array[ST] | csr_array[ST]
 
@@ -1096,9 +1093,9 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     @overload  # {coo,dok,lil}_matrix -> csr_matrix
     def __pow__[ST: _Scalar](self: coo_matrix[ST] | dok_matrix[ST] | lil_matrix[ST], rhs: SupportsIndex, /) -> csr_matrix[ST]: ...
     @overload  # otherwise; Self -> Self
-    def __pow__[
-        SelfT: bsr_array | bsr_matrix | csc_array | csc_matrix | csr_array | csr_matrix | coo_array | dia_array | dia_matrix
-    ](self: SelfT, rhs: SupportsIndex, /) -> SelfT: ...
+    def __pow__[SelfT: bsr_array | csc_array | csr_array | coo_array | dia_array | spmatrix](
+        self: SelfT, rhs: SupportsIndex, /
+    ) -> SelfT: ...
     @overload  # fallback
     def __pow__(self: sparray, rhs: onp.ToComplex, /) -> Any: ...
 
@@ -1354,18 +1351,18 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
         self: _spbase[InexactT], /, axis: None = None, dtype: None = None, out: None = None
     ) -> InexactT: ...
     @overload  # sparray[?, 2d], axis: index
-    def sum(self: _SpArray2D[Never], /, axis: SupportsIndex, dtype: None = None, out: None = None) -> onp.Array1D[Any]: ...
+    def sum(self: sparray[Never, _2D], /, axis: SupportsIndex, dtype: None = None, out: None = None) -> onp.Array1D[Any]: ...
     @overload  # sparray[+Int, 2d], axis: index
     def sum(
-        self: _SpArray2D[np.bool | npc.signedinteger], /, axis: SupportsIndex, dtype: None = None, out: None = None
+        self: sparray[np.bool | npc.signedinteger, _2D], /, axis: SupportsIndex, dtype: None = None, out: None = None
     ) -> onp.Array1D[np.int_]: ...
     @overload  # sparray[+UInt, 2d], axis: index
     def sum(
-        self: _SpArray2D[npc.unsignedinteger], /, axis: SupportsIndex, dtype: None = None, out: None = None
+        self: sparray[npc.unsignedinteger, _2D], /, axis: SupportsIndex, dtype: None = None, out: None = None
     ) -> onp.Array1D[np.uint64]: ...
     @overload  # sparray[-Float, 2d], axis: index
     def sum[InexactT: npc.inexact](
-        self: _SpArray2D[InexactT], /, axis: SupportsIndex, dtype: None = None, out: None = None
+        self: sparray[InexactT, _2D], /, axis: SupportsIndex, dtype: None = None, out: None = None
     ) -> onp.Array1D[InexactT]: ...
     @overload  # sparray[?, 1d], axis: index
     def sum(self: _SpArray1D[Never], /, axis: SupportsIndex | None = None, dtype: None = None, out: None = None) -> Any: ...
@@ -1416,14 +1413,14 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
         self: _spbase[InexactT], /, axis: None = None, dtype: None = None, out: None = None
     ) -> InexactT: ...
     @overload  # sparray[?, 2d], axis: index
-    def mean(self: _SpArray2D[Never], /, axis: SupportsIndex, dtype: None = None, out: None = None) -> onp.Array1D[Any]: ...
+    def mean(self: sparray[Never, _2D], /, axis: SupportsIndex, dtype: None = None, out: None = None) -> onp.Array1D[Any]: ...
     @overload  # sparray[+Int, 2d], axis: index
     def mean(
-        self: _SpArray2D[_ToInt], /, axis: SupportsIndex, dtype: None = None, out: None = None
+        self: sparray[_ToInt, _2D], /, axis: SupportsIndex, dtype: None = None, out: None = None
     ) -> onp.Array1D[np.float64]: ...
     @overload  # sparray[-Float, 2d], axis: index
     def mean[InexactT: npc.inexact](
-        self: _SpArray2D[InexactT], /, axis: SupportsIndex, dtype: None = None, out: None = None
+        self: sparray[InexactT, _2D], /, axis: SupportsIndex, dtype: None = None, out: None = None
     ) -> onp.Array1D[InexactT]: ...
     @overload  # sparray[?, 1d]
     def mean(self: _SpArray1D[Never], /, axis: SupportsIndex | None = None, dtype: None = None, out: None = None) -> Any: ...
@@ -1664,13 +1661,21 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     #
     def setdiag(self, /, values: onp.ToComplex | onp.ToComplex1D, k: int = 0) -> None: ...
 
-class sparray(Generic[_ScalarT_co, _ShapeT_co]):
-    # NOTE: These two methods do not exist at runtime.
+class sparray(_spbase[_ScalarT_co, _ShapeT_co], Generic[_ScalarT_co, _ShapeT_co]):
+    # NOTE: These four methods do not exist at runtime.
     # See the relevant comment in `_spbase` for more information.
+    @override
     @type_check_only
     def __assoc_stacked__(self, /) -> _StackedSparseArray[_ScalarT_co]: ...
+    @override
     @type_check_only
     def __assoc_stacked_as__[ST: _Scalar](self, sctype: ST, /) -> _StackedSparseArray[ST]: ...
+    @override
+    @type_check_only
+    def __assoc_cs_as_any__(self, /) -> sparray[Any]: ...
+    @override
+    @type_check_only
+    def __assoc_as_any__(self, /) -> sparray[Any, _ShapeT_co]: ...
 
     #
     @classmethod
