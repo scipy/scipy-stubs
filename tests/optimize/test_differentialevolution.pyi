@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from typing import assert_type
+from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
@@ -36,6 +36,7 @@ assert_type(differential_evolution(_obj, _b, polish=_polish), _ResultUnconstrain
 assert_type(differential_evolution(_obj, _b, polish=_polish, constraints=_nlc), _ResultConstrained)
 assert_type(differential_evolution(_obj, _b, callback=_cb), _ResultUnconstrained)
 assert_type(differential_evolution(_obj, _b, callback=_cb, constraints=_nlc), _ResultConstrained)
+assert_type(differential_evolution(_obj, _b, seed=0), OptimizeResult[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 _res: OptimizeResult
 
