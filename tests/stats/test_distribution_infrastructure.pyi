@@ -12,10 +12,9 @@ from scipy.stats._univariate_distribution._core import (
     ContinuousDistribution,
     FoldedDistribution,
     MonotonicTransformedDistribution,
-    OrderStatisticDistribution,
     ShiftedScaledDistribution,
-    TruncatedDistribution,
 )
+from scipy.stats._univariate_distribution._extensions import OrderStatisticDistribution, TruncatedDistribution
 
 ###
 
