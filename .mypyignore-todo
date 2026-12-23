@@ -63,26 +63,6 @@ scipy.linalg._fblas.__f2py_numpy_version__
 scipy.linalg._fblas.csymv
 scipy.linalg._fblas.zsymv
 scipy.linalg._flapack.__f2py_numpy_version__
-scipy.linalg._flapack.cgesvdx
-scipy.linalg._flapack.cgesvdx_lwork
-scipy.linalg._flapack.clansb
-scipy.linalg._flapack.cpbcon
-scipy.linalg._flapack.ctbcon
-scipy.linalg._flapack.dgesvdx
-scipy.linalg._flapack.dgesvdx_lwork
-scipy.linalg._flapack.dlansb
-scipy.linalg._flapack.dpbcon
-scipy.linalg._flapack.dtbcon
-scipy.linalg._flapack.sgesvdx
-scipy.linalg._flapack.sgesvdx_lwork
-scipy.linalg._flapack.slansb
-scipy.linalg._flapack.spbcon
-scipy.linalg._flapack.stbcon
-scipy.linalg._flapack.zgesvdx
-scipy.linalg._flapack.zgesvdx_lwork
-scipy.linalg._flapack.zlansb
-scipy.linalg._flapack.zpbcon
-scipy.linalg._flapack.ztbcon
 scipy.linalg._sketches.cwt_matrix
 
 scipy.sparse._base.sparray
