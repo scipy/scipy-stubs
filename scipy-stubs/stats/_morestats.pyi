@@ -940,13 +940,33 @@ def anderson(
 @overload  # 1d ~f32
 def anderson(
     x: onp.ToJustFloat32Strict1D,
+    dist: Literal["norm", "expon"] = "norm",
+    *,
+    method: Literal["interpolate"] = "interpolate",
+    axis: SupportsIndex | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: Literal[False] = False,
+) -> SignificanceResult[np.float32]: ...
+@overload  # 1d ~f32, dist=<other>
+def anderson(
+    x: onp.ToJustFloat32Strict1D,
+    dist: Literal["logistic", "extreme1", "gumbel", "gumbel_l", "gumbel_r", "weibull_min"],
+    *,
+    method: _AndersonMethod = "interpolate",
+    axis: SupportsIndex | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: Literal[False] = False,
+) -> SignificanceResult[np.float64]: ...
+@overload  # 1d ~f32, fallback
+def anderson(
+    x: onp.ToJustFloat32Strict1D,
     dist: _RVCAnderson = "norm",
     *,
     method: _AndersonMethod = "interpolate",
     axis: SupportsIndex | None = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] = False,
-) -> SignificanceResult[np.float32 | Any]: ...
+) -> SignificanceResult[np.float64 | Any]: ...
 @overload  # ~f64, axis=None
 def anderson(
     x: _AsF64_ND,

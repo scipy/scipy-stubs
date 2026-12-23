@@ -8,6 +8,7 @@ from matplotlib.axes import Axes
 from optype.test import assert_subtype
 
 from scipy.stats import (
+    MonteCarloMethod,
     anderson,
     anderson_ksamp,
     ansari,
@@ -82,6 +83,7 @@ _py_f_1d: list[float]
 _py_f_2d: list[list[float]]
 
 _ax: Axes
+_mc_method: MonteCarloMethod
 
 ###
 # bayes_mvs
@@ -150,7 +152,9 @@ assert_type(ppcc_plot(_f64_1d, 0.0, 2.0, plot=_ax), tuple[onp.ArrayND[np.float64
 
 assert_type(anderson(_f64_nd), SignificanceResult[np.float64 | Any])  # pyrefly:ignore[assert-type]
 assert_type(anderson(_f64_1d), SignificanceResult[np.float64])
-assert_type(anderson(_f32_1d), SignificanceResult[np.float32 | Any])
+assert_type(anderson(_f32_1d), SignificanceResult[np.float32])
+assert_type(anderson(_f32_1d, "logistic"), SignificanceResult[np.float64])
+assert_type(anderson(_f32_1d, method=_mc_method), SignificanceResult[np.float64 | Any])
 assert_type(anderson(_f64_2d, axis=None), SignificanceResult[np.float64])
 assert_type(anderson(_f64_2d), SignificanceResult[onp.ArrayND[np.float64] | Any])
 
