@@ -15,7 +15,7 @@ from scipy.sparse.linalg import (
     splu,
     spsolve,
     spsolve_triangular,
-    use_solver,
+    use_solver,  # pyrefly:ignore[deprecated]
 )
 
 i16_mat: csc_array[np.int16] | np.ndarray[tuple[int, int], np.dtype[np.int16]]
@@ -52,9 +52,9 @@ f64_lil: lil_array[np.float64]
 f64_spbase: _spbase[np.float64, tuple[int, int]]
 
 # use_solver
-assert_type(use_solver(useUmfpack=False), None)
-assert_type(use_solver(useUmfpack=True), None)
-assert_type(use_solver(), None)
+assert_type(use_solver(useUmfpack=False), None)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(use_solver(useUmfpack=True), None)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(use_solver(), None)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 # factorized
 solve_f64 = factorized(f64_mat)

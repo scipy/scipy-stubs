@@ -68,6 +68,12 @@ class _SuperLU_solve(Protocol[_NumberT_contra, _InexactT_co]):
 
 class MatrixRankWarning(UserWarning): ...
 
+@deprecated(
+    "`use_solver` is deprecated and will be removed in SciPy 2.2.0. "
+    "Use the `use_umfpack` argument in `spsolve` and `factorized` instead. "
+    "The ``assumeSortedIndices`` argument is no longer supported, "
+    "since scikit-umfpack automatically detects whether the input matrix has sorted indices."
+)
 def use_solver(*, useUmfpack: bool = True, assumeSortedIndices: bool = False) -> None: ...
 
 # NOTE: the mypy ignores work around a mypy bug in overload overlap checking
