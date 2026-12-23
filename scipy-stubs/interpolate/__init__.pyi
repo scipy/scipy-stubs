@@ -16,7 +16,7 @@ from ._fitpack2 import (
 from ._fitpack_py import bisplev, bisplrep, insert, spalde, splantider, splder, splev, splint, splprep, splrep, sproot
 from ._fitpack_repro import generate_knots, make_splprep, make_splrep
 from ._interpolate import BPoly, NdPPoly, PPoly, interp1d, interp2d, lagrange
-from ._ndbspline import NdBSpline
+from ._ndbspline import NdBSpline, make_lsq_ndbspline
 from ._ndgriddata import CloughTocher2DInterpolator, LinearNDInterpolator, NearestNDInterpolator, griddata
 from ._pade import pade
 from ._polyint import (
@@ -73,6 +73,7 @@ __all__ = [
     "krogh_interpolate",
     "lagrange",
     "make_interp_spline",
+    "make_lsq_ndbspline",
     "make_lsq_spline",
     "make_smoothing_spline",
     "make_splprep",

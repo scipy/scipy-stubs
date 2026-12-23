@@ -55,8 +55,6 @@ scipy.interpolate._fitpack_repro.add_knot
 scipy.interpolate._interpolate.__all__
 scipy.interpolate._interpolate.err_mesg
 scipy.interpolate._interpolate.interp2d
-scipy.interpolate._ndbspline.__all__
-scipy.interpolate._ndbspline.make_lsq_ndbspline
 scipy.interpolate._ndbspline.make_ndbspl
 scipy.interpolate._ndgriddata.NearestNDInterpolator.tree
 scipy.interpolate._rbfinterp_np._monomial_powers
@@ -75,7 +73,6 @@ scipy.interpolate._rbfinterp_xp._monomial_powers
 scipy.interpolate._rbfinterp_xp.matern1_2
 scipy.interpolate._rbfinterp_xp.matern3_2
 scipy.interpolate._rbfinterp_xp.matern5_2
-scipy.interpolate.make_lsq_ndbspline
 
 scipy.io.arff._arffread.csv_sniffer_has_bug_last_field
 scipy.io.arff._arffread.workaround_csv_sniffer_bug_last_field
