@@ -2209,7 +2209,7 @@ def pinvh(
     *,
     return_rank: Literal[True],
     check_finite: bool = True,
-) -> tuple[onp.ArrayND[np.float64], int | Any]: ...
+) -> tuple[onp.ArrayND[np.float64], np.int_ | Any]: ...
 @overload  # ?d ~f32, return_rank=True
 def pinvh(
     a: onp.ArrayND[npc.floating32 | npc.floating16 | npc.integer16 | npc.integer8 | np.bool, _JustAnyShape],
@@ -2219,7 +2219,7 @@ def pinvh(
     *,
     return_rank: Literal[True],
     check_finite: bool = True,
-) -> tuple[onp.ArrayND[np.float32], int | Any]: ...
+) -> tuple[onp.ArrayND[np.float32], np.int_ | Any]: ...
 @overload  # ?d ~c128, return_rank=True
 def pinvh(
     a: onp.ArrayND[npc.complexfloating128 | npc.complexfloating160, _JustAnyShape],
@@ -2229,7 +2229,7 @@ def pinvh(
     *,
     return_rank: Literal[True],
     check_finite: bool = True,
-) -> tuple[onp.ArrayND[np.complex128], int | Any]: ...
+) -> tuple[onp.ArrayND[np.complex128], np.int_ | Any]: ...
 @overload  # ?d ~c64, return_rank=True
 def pinvh(
     a: onp.ArrayND[npc.complexfloating64, _JustAnyShape],
@@ -2239,7 +2239,7 @@ def pinvh(
     *,
     return_rank: Literal[True],
     check_finite: bool = True,
-) -> tuple[onp.ArrayND[np.complex64], int | Any]: ...
+) -> tuple[onp.ArrayND[np.complex64], np.int_ | Any]: ...
 @overload  # 2d ~f64, return_rank=True
 def pinvh(
     a: onp.ToArrayStrict2D[float, npc.floating64 | npc.floating80 | npc.integer32 | npc.integer64],
@@ -2249,7 +2249,7 @@ def pinvh(
     *,
     return_rank: Literal[True],
     check_finite: bool = True,
-) -> tuple[onp.Array2D[np.float64], int]: ...
+) -> tuple[onp.Array2D[np.float64], np.int_]: ...
 @overload  # 2d ~f32, return_rank=True
 def pinvh(
     a: onp.ToArrayStrict2D[np.float32, npc.floating32 | npc.floating16 | npc.integer16 | npc.integer8 | np.bool],
@@ -2259,7 +2259,7 @@ def pinvh(
     *,
     return_rank: Literal[True],
     check_finite: bool = True,
-) -> tuple[onp.Array2D[np.float32], int]: ...
+) -> tuple[onp.Array2D[np.float32], np.int_]: ...
 @overload  # 2d ~c128, return_rank=True
 def pinvh(
     a: onp.ToArrayStrict2D[op.JustComplex, npc.complexfloating128 | npc.complexfloating160],
@@ -2269,7 +2269,7 @@ def pinvh(
     *,
     return_rank: Literal[True],
     check_finite: bool = True,
-) -> tuple[onp.Array2D[np.complex128], int]: ...
+) -> tuple[onp.Array2D[np.complex128], np.int_]: ...
 @overload  # 2d ~c64, return_rank=True
 def pinvh(
     a: onp.ToJustComplex64Strict2D,
@@ -2279,7 +2279,7 @@ def pinvh(
     *,
     return_rank: Literal[True],
     check_finite: bool = True,
-) -> tuple[onp.Array2D[np.complex64], int]: ...
+) -> tuple[onp.Array2D[np.complex64], np.int_]: ...
 @overload  # 3d ~f64, return_rank=True
 def pinvh(
     a: onp.ToArrayStrict3D[float, npc.floating64 | npc.floating80 | npc.integer32 | npc.integer64],
@@ -2329,7 +2329,7 @@ def pinvh(
     *,
     return_rank: Literal[True],
     check_finite: bool = True,
-) -> tuple[onp.ArrayND[np.float64], int | Any]: ...
+) -> tuple[onp.ArrayND[np.float64], np.int_ | Any]: ...
 @overload  # Nd ~f32, return_rank=True
 def pinvh(
     a: onp.ToArrayND[np.float32, npc.floating32 | npc.floating16 | npc.integer16 | npc.integer8 | np.bool],
@@ -2339,7 +2339,7 @@ def pinvh(
     *,
     return_rank: Literal[True],
     check_finite: bool = True,
-) -> tuple[onp.ArrayND[np.float32], int | Any]: ...
+) -> tuple[onp.ArrayND[np.float32], np.int_ | Any]: ...
 @overload  # Nd ~c128, return_rank=True
 def pinvh(
     a: onp.ToArrayND[op.JustComplex, npc.complexfloating128 | npc.complexfloating160],
@@ -2349,7 +2349,7 @@ def pinvh(
     *,
     return_rank: Literal[True],
     check_finite: bool = True,
-) -> tuple[onp.ArrayND[np.complex128], int | Any]: ...
+) -> tuple[onp.ArrayND[np.complex128], np.int_ | Any]: ...
 @overload  # Nd ~c64, return_rank=True
 def pinvh(
     a: onp.ToJustComplex64_ND,
@@ -2359,7 +2359,7 @@ def pinvh(
     *,
     return_rank: Literal[True],
     check_finite: bool = True,
-) -> tuple[onp.ArrayND[np.complex64], int | Any]: ...
+) -> tuple[onp.ArrayND[np.complex64], np.int_ | Any]: ...
 @overload  # Nd ?, return_rank=True  (fallback)
 def pinvh(
     a: onp.ToComplexND,
@@ -2369,7 +2369,7 @@ def pinvh(
     *,
     return_rank: Literal[True],
     check_finite: bool = True,
-) -> tuple[onp.ArrayND[Any], int | Any]: ...
+) -> tuple[onp.ArrayND[Any], np.int_ | Any]: ...
 
 type _ScalePerm1D[ScalarT: np.generic] = tuple[onp.Array1D[ScalarT], onp.Array1D[np.int32]]
 type _ScalePermND[ScalarT: np.generic] = tuple[onp.ArrayND[ScalarT], onp.ArrayND[np.int32]]

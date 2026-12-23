@@ -694,17 +694,17 @@ assert_type(pinvh(c64_nd), onp.ArrayND[np.complex64])
 assert_type(pinvh(c128_nd), onp.ArrayND[np.complex128])
 assert_type(pinvh(c160_nd), onp.ArrayND[np.complex128])
 
-assert_type(pinvh(py_f_2d, return_rank=True), tuple[onp.Array2D[np.float64], int])
-assert_type(pinvh(py_c_2d, return_rank=True), tuple[onp.Array2D[np.complex128], int])
-assert_type(pinvh(i8_2d, return_rank=True), tuple[onp.Array2D[np.float32], int])
-assert_type(pinvh(i32_2d, return_rank=True), tuple[onp.Array2D[np.float64], int])
-assert_type(pinvh(f16_2d, return_rank=True), tuple[onp.Array2D[np.float32], int])
-assert_type(pinvh(f32_2d, return_rank=True), tuple[onp.Array2D[np.float32], int])
-assert_type(pinvh(f64_2d, return_rank=True), tuple[onp.Array2D[np.float64], int])
-assert_type(pinvh(f80_2d, return_rank=True), tuple[onp.Array2D[np.float64], int])
-assert_type(pinvh(c64_2d, return_rank=True), tuple[onp.Array2D[np.complex64], int])
-assert_type(pinvh(c128_2d, return_rank=True), tuple[onp.Array2D[np.complex128], int])
-assert_type(pinvh(c160_2d, return_rank=True), tuple[onp.Array2D[np.complex128], int])
+assert_type(pinvh(py_f_2d, return_rank=True), tuple[onp.Array2D[np.float64], np.int_])
+assert_type(pinvh(py_c_2d, return_rank=True), tuple[onp.Array2D[np.complex128], np.int_])
+assert_type(pinvh(i8_2d, return_rank=True), tuple[onp.Array2D[np.float32], np.int_])
+assert_type(pinvh(i32_2d, return_rank=True), tuple[onp.Array2D[np.float64], np.int_])
+assert_type(pinvh(f16_2d, return_rank=True), tuple[onp.Array2D[np.float32], np.int_])
+assert_type(pinvh(f32_2d, return_rank=True), tuple[onp.Array2D[np.float32], np.int_])
+assert_type(pinvh(f64_2d, return_rank=True), tuple[onp.Array2D[np.float64], np.int_])
+assert_type(pinvh(f80_2d, return_rank=True), tuple[onp.Array2D[np.float64], np.int_])
+assert_type(pinvh(c64_2d, return_rank=True), tuple[onp.Array2D[np.complex64], np.int_])
+assert_type(pinvh(c128_2d, return_rank=True), tuple[onp.Array2D[np.complex128], np.int_])
+assert_type(pinvh(c160_2d, return_rank=True), tuple[onp.Array2D[np.complex128], np.int_])
 
 assert_type(pinvh(py_f_3d, return_rank=True), tuple[onp.Array3D[np.float64], onp.Array1D[np.int_]])
 assert_type(pinvh(py_c_3d, return_rank=True), tuple[onp.Array3D[np.complex128], onp.Array1D[np.int_]])
@@ -719,15 +719,15 @@ assert_type(pinvh(c128_3d, return_rank=True), tuple[onp.Array3D[np.complex128], 
 assert_type(pinvh(c160_3d, return_rank=True), tuple[onp.Array3D[np.complex128], onp.Array1D[np.int_]])
 
 # https://github.com/facebook/pyrefly/issues/4910
-assert_type(pinvh(i8_nd, return_rank=True), tuple[onp.ArrayND[np.float32], int | Any])  # pyrefly:ignore[assert-type]
-assert_type(pinvh(i32_nd, return_rank=True), tuple[onp.ArrayND[np.float64], int | Any])  # pyrefly:ignore[assert-type]
-assert_type(pinvh(f16_nd, return_rank=True), tuple[onp.ArrayND[np.float32], int | Any])  # pyrefly:ignore[assert-type]
-assert_type(pinvh(f32_nd, return_rank=True), tuple[onp.ArrayND[np.float32], int | Any])  # pyrefly:ignore[assert-type]
-assert_type(pinvh(f64_nd, return_rank=True), tuple[onp.ArrayND[np.float64], int | Any])  # pyrefly:ignore[assert-type]
-assert_type(pinvh(f80_nd, return_rank=True), tuple[onp.ArrayND[np.float64], int | Any])  # pyrefly:ignore[assert-type]
-assert_type(pinvh(c64_nd, return_rank=True), tuple[onp.ArrayND[np.complex64], int | Any])  # pyrefly:ignore[assert-type]
-assert_type(pinvh(c128_nd, return_rank=True), tuple[onp.ArrayND[np.complex128], int | Any])  # pyrefly:ignore[assert-type]
-assert_type(pinvh(c160_nd, return_rank=True), tuple[onp.ArrayND[np.complex128], int | Any])  # pyrefly:ignore[assert-type]
+assert_type(pinvh(i8_nd, return_rank=True), tuple[onp.ArrayND[np.float32], np.int_ | Any])  # pyrefly:ignore[assert-type]
+assert_type(pinvh(i32_nd, return_rank=True), tuple[onp.ArrayND[np.float64], np.int_ | Any])  # pyrefly:ignore[assert-type]
+assert_type(pinvh(f16_nd, return_rank=True), tuple[onp.ArrayND[np.float32], np.int_ | Any])  # pyrefly:ignore[assert-type]
+assert_type(pinvh(f32_nd, return_rank=True), tuple[onp.ArrayND[np.float32], np.int_ | Any])  # pyrefly:ignore[assert-type]
+assert_type(pinvh(f64_nd, return_rank=True), tuple[onp.ArrayND[np.float64], np.int_ | Any])  # pyrefly:ignore[assert-type]
+assert_type(pinvh(f80_nd, return_rank=True), tuple[onp.ArrayND[np.float64], np.int_ | Any])  # pyrefly:ignore[assert-type]
+assert_type(pinvh(c64_nd, return_rank=True), tuple[onp.ArrayND[np.complex64], np.int_ | Any])  # pyrefly:ignore[assert-type]
+assert_type(pinvh(c128_nd, return_rank=True), tuple[onp.ArrayND[np.complex128], np.int_ | Any])  # pyrefly:ignore[assert-type]
+assert_type(pinvh(c160_nd, return_rank=True), tuple[onp.ArrayND[np.complex128], np.int_ | Any])  # pyrefly:ignore[assert-type]
 
 ###
 # matrix_balance
