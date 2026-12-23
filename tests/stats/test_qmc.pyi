@@ -49,7 +49,7 @@ assert_type(Halton(4), Halton)
 assert_type(Halton(d=4), Halton)
 assert_type(Halton(4, scramble=False), Halton)
 assert_type(Halton(4, rng=0), Halton)
-assert_type(Halton(4, seed=0), Halton)
+assert_type(Halton(4, seed=0), Halton)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_type(Halton(4).base, list[int])
 assert_type(Halton(4).scramble, bool)
@@ -63,7 +63,7 @@ assert_type(LatinHypercube(d=4), LatinHypercube)
 assert_type(LatinHypercube(4, scramble=False, strength=2), LatinHypercube)
 assert_type(LatinHypercube(4, optimization="random-cd"), LatinHypercube)
 assert_type(LatinHypercube(4, rng=0), LatinHypercube)
-assert_type(LatinHypercube(4, seed=0), LatinHypercube)
+assert_type(LatinHypercube(4, seed=0), LatinHypercube)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_type(LatinHypercube(4).scramble, bool)
 assert_type(LatinHypercube(4).random(8), onp.Array2D[np.float64])
@@ -77,7 +77,7 @@ assert_type(Sobol(d=4), Sobol)
 assert_type(Sobol(4, scramble=False, bits=30), Sobol)
 assert_type(Sobol(4, optimization="lloyd"), Sobol)
 assert_type(Sobol(4, rng=0), Sobol)
-assert_type(Sobol(4, seed=0), Sobol)
+assert_type(Sobol(4, seed=0), Sobol)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_type(Sobol.MAXDIM, int)
 assert_type(Sobol(4).dtype_i, type[np.uint32 | np.uint64])
@@ -95,7 +95,7 @@ assert_type(PoissonDisk(d=2), PoissonDisk)
 assert_type(PoissonDisk(2, radius=0.1, hypersphere="surface", ncandidates=10), PoissonDisk)
 assert_type(PoissonDisk(2, l_bounds=[0.0, 0.0], u_bounds=[1.0, 1.0]), PoissonDisk)
 assert_type(PoissonDisk(2, rng=0), PoissonDisk)
-assert_type(PoissonDisk(2, seed=0), PoissonDisk)
+assert_type(PoissonDisk(2, seed=0), PoissonDisk)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_type(PoissonDisk(2).radius_factor, float)
 assert_type(PoissonDisk(2).l_bounds, onp.Array1D[np.float64])
@@ -113,9 +113,9 @@ assert_type(MultivariateNormalQMC([0.0, 0.0]), MultivariateNormalQMC[Sobol])
 assert_type(MultivariateNormalQMC([0.0, 0.0], _f64_2d), MultivariateNormalQMC[Sobol])
 assert_type(MultivariateNormalQMC([0.0, 0.0], cov_root=_f64_2d, inv_transform=False), MultivariateNormalQMC[Sobol])
 assert_type(MultivariateNormalQMC([0.0, 0.0], rng=0), MultivariateNormalQMC[Sobol])
-assert_type(MultivariateNormalQMC([0.0, 0.0], seed=0), MultivariateNormalQMC[Sobol])
+assert_type(MultivariateNormalQMC([0.0, 0.0], seed=0), MultivariateNormalQMC[Sobol])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(MultivariateNormalQMC([0.0, 0.0], engine=Halton(2)), MultivariateNormalQMC[Halton])
-assert_type(MultivariateNormalQMC([0.0, 0.0], engine=Halton(2), seed=0), MultivariateNormalQMC[Halton])
+assert_type(MultivariateNormalQMC([0.0, 0.0], engine=Halton(2), seed=0), MultivariateNormalQMC[Halton])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_type(MultivariateNormalQMC([0.0, 0.0]).engine, Sobol)
 assert_type(MultivariateNormalQMC([0.0, 0.0]).random(8), onp.Array2D[np.float64])
@@ -126,9 +126,9 @@ assert_type(MultivariateNormalQMC([0.0, 0.0]).random(8), onp.Array2D[np.float64]
 assert_type(MultinomialQMC([0.5, 0.5], 10), MultinomialQMC[Sobol])
 assert_type(MultinomialQMC(0.5, 10), MultinomialQMC[Sobol])
 assert_type(MultinomialQMC([0.5, 0.5], 10, rng=0), MultinomialQMC[Sobol])
-assert_type(MultinomialQMC([0.5, 0.5], 10, seed=0), MultinomialQMC[Sobol])
+assert_type(MultinomialQMC([0.5, 0.5], 10, seed=0), MultinomialQMC[Sobol])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(MultinomialQMC([0.5, 0.5], 10, engine=Halton(2)), MultinomialQMC[Halton])
-assert_type(MultinomialQMC([0.5, 0.5], 10, engine=Halton(2), seed=0), MultinomialQMC[Halton])
+assert_type(MultinomialQMC([0.5, 0.5], 10, engine=Halton(2), seed=0), MultinomialQMC[Halton])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_type(MultinomialQMC([0.5, 0.5], 10).pvals, onp.Array1D[np.float32 | np.float64])
 assert_type(MultinomialQMC([0.5, 0.5], 10).n_trials, int | npc.integer)
