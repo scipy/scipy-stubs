@@ -1,6 +1,6 @@
 from collections.abc import Sequence
 from typing import Any, Generic, Literal, Self, SupportsIndex, overload, override, type_check_only
-from typing_extensions import TypeIs, TypeVar
+from typing_extensions import TypeIs, TypeVar, deprecated
 
 import numpy as np
 import numpy.typing as npt
@@ -552,4 +552,5 @@ class lil_matrix(_lil_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     def getnnz(self, /, axis: SupportsIndex) -> onp.Array1D[np.intp]: ...
 
 #
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `issparse(x) and x.format == 'lil'` instead.")
 def isspmatrix_lil(x: object) -> TypeIs[lil_matrix]: ...

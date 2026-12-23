@@ -5,7 +5,7 @@ import optype.numpy as onp
 from optype.test import assert_subtype
 
 from ._types import ScalarType, bsr_arr, bsr_mat, csr_arr, csr_mat
-from scipy.sparse import bsr_array, bsr_matrix, isspmatrix_bsr
+from scipy.sparse import bsr_array, bsr_matrix, isspmatrix_bsr  # pyrefly:ignore[deprecated]
 
 ###
 
@@ -166,9 +166,9 @@ assert_type(bsr_mat.T, bsr_matrix[ScalarType])
 assert_type(bsr_mat.transpose(), bsr_matrix[ScalarType])
 
 # isspmatrix_bsr
-assert_type(isspmatrix_bsr(bsr_arr), bool)
-assert_type(isspmatrix_bsr(bsr_mat), bool)
-assert_type(isspmatrix_bsr(object()), bool)
+assert_type(isspmatrix_bsr(bsr_arr), bool)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(isspmatrix_bsr(bsr_mat), bool)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(isspmatrix_bsr(object()), bool)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 ###
 # blocksize with matrix-like data (not just _bsr_spec3)

@@ -3,7 +3,7 @@
 
 from collections.abc import Iterable, Iterator, Sequence
 from typing import Any, ClassVar, Generic, Literal, Never, Self, SupportsIndex, overload, override, type_check_only
-from typing_extensions import TypeIs, TypeVar
+from typing_extensions import TypeIs, TypeVar, deprecated
 
 import numpy as np
 import numpy.typing as npt
@@ -766,4 +766,5 @@ class dok_matrix(_dok_base[_ScalarT_co, _2D], spmatrix[_ScalarT_co], Generic[_Sc
     def fromkeys(cls: type[dok_matrix[np.complex128]], iterable: _ToKeys2, v: op.JustComplex, /) -> dok_matrix[np.complex128]: ...  # pyright: ignore[reportIncompatibleMethodOverride]
 
 #
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `issparse(x) and x.format == 'dok'` instead.")
 def isspmatrix_dok(x: object) -> TypeIs[dok_matrix]: ...

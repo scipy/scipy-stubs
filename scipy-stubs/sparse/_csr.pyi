@@ -1,5 +1,5 @@
 from typing import Any, ClassVar, Generic, Literal, Never, Self, SupportsIndex, overload, override, type_check_only
-from typing_extensions import TypeIs, TypeVar
+from typing_extensions import TypeIs, TypeVar, deprecated
 
 import numpy as np
 import numpy.typing as npt
@@ -584,4 +584,5 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     @overload
     def getnnz(self, /, axis: Literal[1, -1]) -> onp.Array1D[np.int32 | Any]: ...
 
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `issparse(x) and x.format == 'csr'` instead.")
 def isspmatrix_csr(x: object) -> TypeIs[csr_matrix]: ...
