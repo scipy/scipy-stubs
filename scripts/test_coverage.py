@@ -30,7 +30,6 @@ _IGNORED_QUALNAMES: Final = {
     "scipy.stats.mstats.trim1",
     "scipy.stats.mstats.ttest_onesamp",
     # TODO: new in SciPy 2.0.0, not stubbed yet
-    "scipy.signal.invfreqz",
     "scipy.special.digammainv",
     "scipy.special.log_gammainc",
     "scipy.special.log_gammaincc",

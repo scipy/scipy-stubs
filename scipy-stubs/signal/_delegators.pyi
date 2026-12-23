@@ -379,6 +379,9 @@ def invres_signature[ArrayT](r: ArrayT, p: ArrayT, k: ArrayT, tol: _ = 0.001, rt
 
 invresz_signature = invres_signature
 
+def invfreqz_signature[ArrayT](
+    H: ArrayT, n_zeros: _, n_poles: _, *, U: ArrayT | None = None, w: ArrayT | None = None, **kwds: _
+) -> _ArrayNamespace[ArrayT]: ...
 def lfilter_zi_signature[ArrayT](b: ArrayT, a: ArrayT) -> _ArrayNamespace[ArrayT]: ...
 def sosfilt_zi_signature[ArrayT](sos: ArrayT) -> _ArrayNamespace[ArrayT]: ...
 
