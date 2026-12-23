@@ -446,7 +446,7 @@ class _Kw14fc(_KwBase, TypedDict, total=False):
 @type_check_only
 class _Kw21ld(_KwBase, TypedDict, total=False):
     dtype: _ToDType_d | None
-    signature: L["ld->d"] | _ToDTypes_ldd
+    signature: L["ld->d", "qd->d"] | _ToDTypes_ldd
 
 @type_check_only
 class _Kw21f(_KwBase, TypedDict, total=False):
@@ -467,7 +467,7 @@ class _Kw21c1(_KwBase, TypedDict, total=False):
 class _Kw21fc1(_KwBase, TypedDict, total=False):
     dtype: _ToDType_fdFD | None
     signature: (
-        L["ff->f", "ld->d", "dd->d", "fF->F", "dD->D"]
+        L["ff->f", "id->d", "ld->d", "qd->d", "dd->d", "fF->F", "dD->D"]
         | _ToDTypes_fff
         | _ToDTypes_ldd
         | _ToDTypes_ddd
@@ -499,7 +499,7 @@ class _Kw31f(_KwBase, TypedDict, total=False):
 class _Kw31fc1(_KwBase, TypedDict, total=False):
     dtype: _ToDType_fdFD
     signature: (
-        L["fff->f", "ldd->d", "ddd->d", "ffF->F", "ddD->D"]
+        L["fff->f", "idd->d", "ldd->d", "qdd->d", "ddd->d", "ffF->F", "ddD->D"]
         | _ToDTypes_ffff
         | _ToDTypes_lddd
         | _ToDTypes_dddd
@@ -526,7 +526,7 @@ class _Kw41f(_KwBase, TypedDict, total=False):
 class _Kw41fc1(_KwBase, TypedDict, total=False):
     dtype: _ToDType_FD
     signature: (
-        L["ffff->f", "lddd->d", "dddd->d", "fffF->F", "dddD->D"]
+        L["ffff->f", "iddd->d", "lddd->d", "qddd->d", "dddd->d", "fffF->F", "dddD->D"]
         | _ToDTypes_fffff
         | _ToDTypes_ldddd
         | _ToDTypes_ddddd
@@ -1016,10 +1016,10 @@ class _UFunc14fc[NameT: LiteralString](_UFunc14[NameT]):
 class _UFunc21ld[NameT: LiteralString](_UFunc21[NameT]):
     @property
     @override
-    def ntypes(self, /) -> L[1]: ...
+    def ntypes(self, /) -> L[2]: ...
     @property
     @override
-    def types(self, /) -> list[L["ld->d"]]: ...
+    def types(self, /) -> list[L["ld->d", "qd->d"]]: ...
     #
     @overload
     def __call__(self, n: onp.ToInt, x: onp.ToFloat64, /, out: _Out1[None] = None, **kw: Unpack[_Kw21ld]) -> np.float64: ...
@@ -1233,10 +1233,10 @@ class _UFunc21ldfc1[NameT: LiteralString](_UFunc21[NameT]):
     # `eval_*`
     @property
     @override
-    def ntypes(self, /) -> L[5]: ...
+    def ntypes(self, /) -> L[7]: ...
     @property
     @override
-    def types(self, /) -> list[L["ld->d", "ff->f", "fF->F", "dd->d", "dD->D"]]: ...
+    def types(self, /) -> list[L["id->d", "ld->d", "qd->d", "ff->f", "fF->F", "dd->d", "dD->D"]]: ...
     #
     @overload
     def __call__(self, a: _ToSubFloat64, b: _ToSubFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.float64: ...
@@ -1460,7 +1460,7 @@ class _UFunc31f[NameT: LiteralString](_UFunc31[NameT]):
     def ntypes(self, /) -> L[2, 3]: ...
     @property
     @override
-    def types(self, /) -> list[L["fff->f", "lld->d", "ddd->d"]] | list[L["fff->f", "dld->d", "ddd->d"]]: ...
+    def types(self, /) -> list[L["fff->f", "ddd->d"]] | list[L["fff->f", "dld->d", "ddd->d"]]: ...
     #
     @overload
     def __call__(
@@ -1626,7 +1626,7 @@ class _UFunc31fc1[NameT: LiteralString](_UFunc31[NameT]):
     def ntypes(self, /) -> L[4]: ...
     @property
     @override
-    def types(self, /) -> list[L["fff->f", "ffF->F", "ddd->d", "ddD->D"]]: ...
+    def types(self, /) -> list[L["fff->f", "ddd->d", "ffF->F", "ddD->D"]]: ...
     #
     @overload
     def __call__(
@@ -1749,10 +1749,10 @@ class _UFunc31ldfc1[NameT: LiteralString](_UFunc31[NameT]):
     # `eval_{gegenbauer,genlaguerre}`
     @property
     @override
-    def ntypes(self, /) -> L[5]: ...
+    def ntypes(self, /) -> L[7]: ...
     @property
     @override
-    def types(self, /) -> list[L["ldd->d", "fff->f", "ffF->F", "ddd->d", "ddD->D"]]: ...
+    def types(self, /) -> list[L["idd->d", "ldd->d", "qdd->d", "fff->f", "ffF->F", "ddd->d", "ddD->D"]]: ...
     #
     @overload
     def __call__(
@@ -2625,10 +2625,10 @@ class _UFunc41ldfc1[NameT: LiteralString](_UFunc41[NameT]):
     # `eval_[sh_]jacobi`
     @property
     @override
-    def ntypes(self, /) -> L[5]: ...
+    def ntypes(self, /) -> L[7]: ...
     @property
     @override
-    def types(self, /) -> list[L["lddd->d", "ffff->f", "fffF->F", "dddd->d", "dddD->D"]]: ...
+    def types(self, /) -> list[L["iddd->d", "lddd->d", "qddd->d", "ffff->f", "fffF->F", "dddd->d", "dddD->D"]]: ...
     #
     @overload
     def __call__(
@@ -3942,7 +3942,7 @@ eval_legendre: _UFunc21ldfc1[L["eval_legendre"]] = ...
 eval_sh_legendre: _UFunc21ldfc1[L["eval_sh_legendre"]] = ...
 eval_laguerre: _UFunc21ldfc1[L["eval_laguerre"]] = ...
 hyp0f1: _UFunc21fc1[L["hyp0f1"]] = ...
-jn: _UFunc21fc1[L["jn"]] = ...
+jn: _UFunc21fc1[L["jv"]] = ...
 iv: _UFunc21fc1[L["iv"]] = ...
 jv: _UFunc21fc1[L["jv"]] = ...
 kv: _UFunc21fc1[L["kv"]] = ...

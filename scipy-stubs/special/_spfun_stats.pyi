@@ -1,6 +1,7 @@
-from typing import Any, Final, Never, overload, type_check_only
+from typing import Any, Final, Literal as L, Never, overload, type_check_only
 
 import numpy as np
+import numpy.typing as npt
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -22,6 +23,32 @@ def multigammaln(a: onp.ToFloatND, d: onp.ToInt) -> onp.ArrayND[np.float64]: ...
 #
 @type_check_only
 class _PoissonBinomCDF:
+    @property
+    def __name__(self, /) -> L["poisson_binom_cdf"]: ...
+    @property
+    def __qualname__(self, /) -> L["poisson_binom_cdf"]: ...
+    @property
+    def nin(self, /) -> L[2]: ...
+    @property
+    def nout(self, /) -> L[1]: ...
+    @property
+    def nargs(self, /) -> L[3]: ...
+    @property
+    def ntypes(self, /) -> L[3]: ...
+    @property
+    def types(self, /) -> list[L["if->f", "lf->f", "ld->d"]]: ...
+    @property
+    def signature(self, /) -> L["(),(i)->()"]: ...
+    def resolve_dtypes(
+        self,
+        /,
+        dtypes: tuple[np.dtype[Any] | type | None, ...],
+        *,
+        signature: str | tuple[npt.DTypeLike | None, ...] = ...,
+        casting: L["no", "equiv", "safe", "same_kind", "unsafe"] = ...,
+        reduction: bool = False,
+    ) -> tuple[np.dtype[Any], ...]: ...
+    #
     @overload  # k 0d, p ?d  (workaround)
     def __call__(
         self,

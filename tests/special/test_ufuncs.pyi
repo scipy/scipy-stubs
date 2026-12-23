@@ -215,7 +215,12 @@ assert_type(sp.hankel1(1, 2j), np.complex128)
 assert_type(sp.hankel1(_i4_nd, _c8), _Complex128ND)
 assert_type(sp.hankel1(1.0, _i4_nd), _Complex128ND)
 
+# _UFunc21ld
+assert_type(sp.eval_hermite.ntypes, L[2])
+assert_type(sp.eval_hermite.types, list[L["ld->d", "qd->d"]])
+
 # _UFunc21fc1
+assert_type(sp.jn.__name__, L["jv"])
 assert_type(sp.jv(2.0, _f4), np.float32)
 assert_type(sp.jv(_f4, 2.0), np.float32 | np.float64)
 assert_type(sp.jv(2.0, _c8), np.complex64)
@@ -229,8 +234,8 @@ assert_type(sp.jv(_f8_nd, _f8), _Float64ND)
 assert_type(sp.jv(_f8, _f8_nd), _Float64ND)
 
 # _UFunc21ldfc1
-assert_type(sp.eval_legendre.ntypes, L[5])
-assert_type(sp.eval_legendre.types, list[L["ld->d", "ff->f", "fF->F", "dd->d", "dD->D"]])
+assert_type(sp.eval_legendre.ntypes, L[7])
+assert_type(sp.eval_legendre.types, list[L["id->d", "ld->d", "qd->d", "ff->f", "fF->F", "dd->d", "dD->D"]])
 assert_type(sp.eval_legendre(1, _f4), np.float64)
 assert_type(sp.eval_legendre(_i4_nd, _f4), _Float64ND)
 assert_type(sp.eval_legendre(1, _f4_nd), _Float64ND)
@@ -280,6 +285,7 @@ assert_type(sp.ellipj(_f8, _f8_nd), tuple[_Float64ND, _Float64ND, _Float64ND, _F
 ###
 
 # _UFunc31f
+assert_type(sp.betainc.types, list[L["fff->f", "ddd->d"]] | list[L["fff->f", "dld->d", "ddd->d"]])
 assert_type(sp.voigt_profile(_f4, 1.0, 1.0), np.float32)
 assert_type(sp.voigt_profile(_f8, 1.0, _f4), np.float64)
 assert_type(sp.voigt_profile(1, 1.0, 1.0), np.float64)
@@ -363,8 +369,8 @@ assert_type(sp.hyp1f1(_f8, _f8_nd, _f8), _Float64ND)
 assert_type(sp.hyp1f1(_f8, _f8, _f8_nd), _Float64ND)
 
 # _UFunc31lddfc1
-assert_type(sp.eval_gegenbauer.ntypes, L[5])
-assert_type(sp.eval_gegenbauer.types, list[L["ldd->d", "fff->f", "ffF->F", "ddd->d", "ddD->D"]])
+assert_type(sp.eval_gegenbauer.ntypes, L[7])
+assert_type(sp.eval_gegenbauer.types, list[L["idd->d", "ldd->d", "qdd->d", "fff->f", "ffF->F", "ddd->d", "ddD->D"]])
 assert_type(sp.eval_gegenbauer(1, 2.0, _f4), np.float64)
 assert_type(sp.eval_gegenbauer(_i4_nd, 2.0, _f4), _Float64ND)
 assert_type(sp.eval_gegenbauer(1, 2.0, _f4_nd), _Float64ND)
@@ -421,8 +427,8 @@ assert_type(sp.hyp2f1(_f8, _f8, _f8_nd, _f8), _Float64ND)
 assert_type(sp.hyp2f1(_f8, _f8, _f8, _f8_nd), _Float64ND)
 
 # _UFunc41ldfc1
-assert_type(sp.eval_jacobi.ntypes, L[5])
-assert_type(sp.eval_jacobi.types, list[L["lddd->d", "ffff->f", "fffF->F", "dddd->d", "dddD->D"]])
+assert_type(sp.eval_jacobi.ntypes, L[7])
+assert_type(sp.eval_jacobi.types, list[L["iddd->d", "lddd->d", "qddd->d", "ffff->f", "fffF->F", "dddd->d", "dddD->D"]])
 assert_type(sp.eval_jacobi(1, 2.0, 3.0, _f4), np.float64)
 assert_type(sp.eval_jacobi(_i4_nd, 2.0, 3.0, _f4), _Float64ND)
 assert_type(sp.eval_jacobi(1, 2.0, 3.0, _f4_nd), _Float64ND)
