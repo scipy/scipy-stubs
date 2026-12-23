@@ -243,7 +243,7 @@ def gmres(
     maxiter: int | None = None,
     M: _ToLinearOperator[_ToFloat] | None = None,
     callback: Callable[[float], Unused] | Callable[[np.float64], Unused] | None = None,
-    callback_type: Literal["pr_norm", "legacy"] | None = None,
+    callback_type: Literal["pr_norm", "legacy"] | None = "pr_norm",
 ) -> tuple[onp.Array1D[np.float64], int]: ...
 @overload  # real, real, callback_type: {"pr_norm", "legacy"} | None = ...
 def gmres(
@@ -257,7 +257,7 @@ def gmres(
     maxiter: int | None = None,
     M: _ToLinearOperator[_ToFloat] | None = None,
     callback: Callable[[float], Unused] | Callable[[np.float64], Unused] | None = None,
-    callback_type: Literal["pr_norm", "legacy"] | None = None,
+    callback_type: Literal["pr_norm", "legacy"] | None = "pr_norm",
 ) -> tuple[onp.Array1D[_FloatT], int]: ...
 @overload  # real, non-f32 real, callback_type: {"x"}
 def gmres(
@@ -299,7 +299,7 @@ def gmres[ComplexT: _Complex](
     maxiter: int | None = None,
     M: _ToLinearOperator[_ToComplex] | None = None,
     callback: Callable[[float], Unused] | Callable[[np.float64], Unused] | None = None,
-    callback_type: Literal["pr_norm", "legacy"] | None = None,
+    callback_type: Literal["pr_norm", "legacy"] | None = "pr_norm",
 ) -> tuple[onp.Array1D[ComplexT], int]: ...
 @overload  # complex, complex, callback_type: {"x"}
 def gmres[ComplexT: _Complex](
@@ -327,7 +327,7 @@ def gmres(
     maxiter: int | None = None,
     M: _ToLinearOperator[_ToComplex] | None = None,
     callback: Callable[[float], Unused] | Callable[[np.float64], Unused] | None = None,
-    callback_type: Literal["pr_norm", "legacy"] | None = None,
+    callback_type: Literal["pr_norm", "legacy"] | None = "pr_norm",
 ) -> tuple[onp.Array1D[np.complex128], int]: ...
 @overload  # real, complex, callback_type: {"x"}
 def gmres(
