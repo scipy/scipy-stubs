@@ -37,6 +37,17 @@ class _MatVec:
 class _MatVecDType(_MatVec):
     dtype: np.dtype[np.float64]
 
+class _MatVecInt:
+    shape: tuple[int, int]
+    def matvec(self, x: onp.ArrayND[np.float64], /) -> onp.ArrayND[np.int64]: ...
+
+class _MatMat:
+    shape: tuple[int, int]
+    def matmat(self, X: onp.Array2D[np.float64], /) -> onp.Array2D[np.float64]: ...
+
+class _MatMatDType(_MatMat):
+    dtype: np.dtype[np.float64]
+
 class _Diag(LinearOperator[np.float64]):
     def __init__(self, /, n: int) -> None: ...
 
@@ -51,6 +62,7 @@ assert_type(_op_f64.ndim, int)
 # LinearOperator.__new__
 
 def mv(v: npt.NDArray[np.float64 | np.complex128]) -> npt.NDArray[np.float64 | np.complex128]: ...
+def mm(V: onp.Array2D[np.float64 | np.complex128]) -> onp.Array2D[np.float64 | np.complex128]: ...
 
 assert_type(LinearOperator(_2d, matvec=mv, dtype=np.int16), _CustomLinearOperator[np.int16, tuple[int, int]])
 assert_type(LinearOperator(_2d, matvec=mv, dtype=int), _CustomLinearOperator[np.int_, tuple[int, int]])
@@ -63,6 +75,9 @@ assert_type(LinearOperator(_3d, matvec=mv, dtype=int), _CustomLinearOperator[np.
 assert_type(LinearOperator(_3d, matvec=mv, dtype=float), _CustomLinearOperator[np.float64, tuple[int, int, int]])
 assert_type(LinearOperator(_3d, matvec=mv, dtype=complex), _CustomLinearOperator[np.complex128, tuple[int, int, int]])
 assert_type(LinearOperator(_3d, matvec=mv), _CustomLinearOperator[np.int8 | Any, tuple[int, int, int]])
+
+assert_type(LinearOperator(_2d, matmat=mm, dtype=np.int16), _CustomLinearOperator[np.int16, tuple[int, int]])
+assert_type(LinearOperator(_2d, matmat=mm), _CustomLinearOperator[Any, tuple[int, int]])
 
 ###
 # LinearOperator.__init__
@@ -89,3 +104,6 @@ assert_type(aslinearoperator(_sp_c128), MatrixLinearOperator[np.complex128, tupl
 assert_type(aslinearoperator(_op_f64), LinearOperator[np.float64, tuple[int, int]])
 assert_type(aslinearoperator(_MatVecDType()), _CustomLinearOperator[np.float64, tuple[int, int]])
 assert_type(aslinearoperator(_MatVec()), _CustomLinearOperator[np.float64, tuple[int, int]])
+assert_type(aslinearoperator(_MatVecInt()), _CustomLinearOperator[np.int64, tuple[int, int]])
+assert_type(aslinearoperator(_MatMatDType()), _CustomLinearOperator[np.float64, tuple[int, int]])
+assert_type(aslinearoperator(_MatMat()), _CustomLinearOperator[np.float64, tuple[int, int]])
