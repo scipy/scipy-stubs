@@ -207,7 +207,6 @@ def bootstrap(
     method: _BootstrapMethod = "BCa",
     bootstrap_result: BootstrapResult | None = None,
     rng: onp.random.ToRNG | None = None,
-    random_state: onp.random.ToRNG | None = None,
 ) -> BootstrapResult[onp.ArrayND[np.float64] | np.float64, onp.ArrayND[np.float64]]: ...
 @overload  # ?d floating
 def bootstrap[FloatT: (np.float64, np.float32, np.float16)](
@@ -224,7 +223,6 @@ def bootstrap[FloatT: (np.float64, np.float32, np.float16)](
     method: _BootstrapMethod = "BCa",
     bootstrap_result: BootstrapResult | None = None,
     rng: onp.random.ToRNG | None = None,
-    random_state: onp.random.ToRNG | None = None,
 ) -> BootstrapResult[onp.ArrayND[FloatT] | FloatT, onp.ArrayND[FloatT]]: ...
 @overload  # 1d +f64
 def bootstrap(
@@ -241,7 +239,6 @@ def bootstrap(
     method: _BootstrapMethod = "BCa",
     bootstrap_result: BootstrapResult | None = None,
     rng: onp.random.ToRNG | None = None,
-    random_state: onp.random.ToRNG | None = None,
 ) -> BootstrapResult[np.float64, onp.Array1D[np.float64]]: ...
 @overload  # 1d floating
 def bootstrap[FloatT: (np.float64, np.float32, np.float16)](
@@ -258,7 +255,6 @@ def bootstrap[FloatT: (np.float64, np.float32, np.float16)](
     method: _BootstrapMethod = "BCa",
     bootstrap_result: BootstrapResult | None = None,
     rng: onp.random.ToRNG | None = None,
-    random_state: onp.random.ToRNG | None = None,
 ) -> BootstrapResult[FloatT, onp.Array1D[FloatT]]: ...
 @overload  # 2d +f64
 def bootstrap(
@@ -275,7 +271,6 @@ def bootstrap(
     method: _BootstrapMethod = "BCa",
     bootstrap_result: BootstrapResult | None = None,
     rng: onp.random.ToRNG | None = None,
-    random_state: onp.random.ToRNG | None = None,
 ) -> BootstrapResult[onp.Array1D[np.float64], onp.Array2D[np.float64]]: ...
 @overload  # 2d floating
 def bootstrap[FloatT: (np.float64, np.float32, np.float16)](
@@ -292,7 +287,6 @@ def bootstrap[FloatT: (np.float64, np.float32, np.float16)](
     method: _BootstrapMethod = "BCa",
     bootstrap_result: BootstrapResult | None = None,
     rng: onp.random.ToRNG | None = None,
-    random_state: onp.random.ToRNG | None = None,
 ) -> BootstrapResult[onp.Array1D[FloatT], onp.Array2D[FloatT]]: ...
 @overload  # 3d +f64
 def bootstrap(
@@ -309,7 +303,6 @@ def bootstrap(
     method: _BootstrapMethod = "BCa",
     bootstrap_result: BootstrapResult | None = None,
     rng: onp.random.ToRNG | None = None,
-    random_state: onp.random.ToRNG | None = None,
 ) -> BootstrapResult[onp.Array2D[np.float64], onp.Array3D[np.float64]]: ...
 @overload  # 3d floating
 def bootstrap[FloatT: (np.float64, np.float32, np.float16)](
@@ -326,7 +319,6 @@ def bootstrap[FloatT: (np.float64, np.float32, np.float16)](
     method: _BootstrapMethod = "BCa",
     bootstrap_result: BootstrapResult | None = None,
     rng: onp.random.ToRNG | None = None,
-    random_state: onp.random.ToRNG | None = None,
 ) -> BootstrapResult[onp.Array2D[FloatT], onp.Array3D[FloatT]]: ...
 @overload  # Nd +f64
 def bootstrap(
@@ -343,7 +335,6 @@ def bootstrap(
     method: _BootstrapMethod = "BCa",
     bootstrap_result: BootstrapResult | None = None,
     rng: onp.random.ToRNG | None = None,
-    random_state: onp.random.ToRNG | None = None,
 ) -> BootstrapResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64]]: ...
 @overload  # Nd floating
 def bootstrap[FloatT: (np.float64, np.float32, np.float16)](
@@ -360,7 +351,6 @@ def bootstrap[FloatT: (np.float64, np.float32, np.float16)](
     method: _BootstrapMethod = "BCa",
     bootstrap_result: BootstrapResult | None = None,
     rng: onp.random.ToRNG | None = None,
-    random_state: onp.random.ToRNG | None = None,
 ) -> BootstrapResult[onp.ArrayND[FloatT] | Any, onp.ArrayND[FloatT]]: ...
 @overload  # fallback
 def bootstrap(
@@ -377,7 +367,23 @@ def bootstrap(
     method: _BootstrapMethod = "BCa",
     bootstrap_result: BootstrapResult | None = None,
     rng: onp.random.ToRNG | None = None,
-    random_state: onp.random.ToRNG | None = None,
+) -> BootstrapResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64 | Any]]: ...
+@overload  # random_state=<given>
+@deprecated("The `random_state` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
+def bootstrap(
+    data: Sequence[onp.ToFloatND],
+    statistic: _Statistic,
+    *,
+    n_resamples: int = 9_999,
+    batch: int | None = None,
+    vectorized: bool | None = None,
+    paired: bool = False,
+    axis: int = 0,
+    confidence_level: float = 0.95,
+    alternative: Alternative = "two-sided",
+    method: _BootstrapMethod = "BCa",
+    bootstrap_result: BootstrapResult | None = None,
+    random_state: onp.random.ToRNG | None,
 ) -> BootstrapResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64 | Any]]: ...
 
 #
@@ -393,7 +399,6 @@ def permutation_test(
     alternative: Alternative = "two-sided",
     axis: int = 0,
     rng: onp.random.ToRNG | None = None,
-    random_state: onp.random.ToRNG | None = None,
 ) -> PermutationTestResult[onp.ArrayND[np.float64] | np.float64, onp.ArrayND[np.float64]]: ...
 @overload  # ?d floating
 def permutation_test[FloatT: (np.float64, np.float32, np.float16)](
@@ -407,7 +412,6 @@ def permutation_test[FloatT: (np.float64, np.float32, np.float16)](
     alternative: Alternative = "two-sided",
     axis: int = 0,
     rng: onp.random.ToRNG | None = None,
-    random_state: onp.random.ToRNG | None = None,
 ) -> PermutationTestResult[onp.ArrayND[FloatT] | FloatT, onp.ArrayND[FloatT]]: ...
 @overload  # 1d +f64
 def permutation_test(
@@ -421,7 +425,6 @@ def permutation_test(
     alternative: Alternative = "two-sided",
     axis: Literal[0, -1] = 0,
     rng: onp.random.ToRNG | None = None,
-    random_state: onp.random.ToRNG | None = None,
 ) -> PermutationTestResult[np.float64, onp.Array1D[np.float64]]: ...
 @overload  # 1d floating
 def permutation_test[FloatT: (np.float64, np.float32, np.float16)](
@@ -435,7 +438,6 @@ def permutation_test[FloatT: (np.float64, np.float32, np.float16)](
     alternative: Alternative = "two-sided",
     axis: Literal[0, -1] = 0,
     rng: onp.random.ToRNG | None = None,
-    random_state: onp.random.ToRNG | None = None,
 ) -> PermutationTestResult[FloatT, onp.Array1D[FloatT]]: ...
 @overload  # 2d +f64
 def permutation_test(
@@ -449,7 +451,6 @@ def permutation_test(
     alternative: Alternative = "two-sided",
     axis: Literal[0, 1, -1, -2] = 0,
     rng: onp.random.ToRNG | None = None,
-    random_state: onp.random.ToRNG | None = None,
 ) -> PermutationTestResult[onp.Array1D[np.float64], onp.Array2D[np.float64]]: ...
 @overload  # 2d floating
 def permutation_test[FloatT: (np.float64, np.float32, np.float16)](
@@ -463,7 +464,6 @@ def permutation_test[FloatT: (np.float64, np.float32, np.float16)](
     alternative: Alternative = "two-sided",
     axis: Literal[0, 1, -1, -2] = 0,
     rng: onp.random.ToRNG | None = None,
-    random_state: onp.random.ToRNG | None = None,
 ) -> PermutationTestResult[onp.Array1D[FloatT], onp.Array2D[FloatT]]: ...
 @overload  # 3d +f64
 def permutation_test(
@@ -477,7 +477,6 @@ def permutation_test(
     alternative: Alternative = "two-sided",
     axis: Literal[0, 1, 2, -1, -2, -3] = 0,
     rng: onp.random.ToRNG | None = None,
-    random_state: onp.random.ToRNG | None = None,
 ) -> PermutationTestResult[onp.Array2D[np.float64], onp.Array3D[np.float64]]: ...
 @overload  # 3d floating
 def permutation_test[FloatT: (np.float64, np.float32, np.float16)](
@@ -491,7 +490,6 @@ def permutation_test[FloatT: (np.float64, np.float32, np.float16)](
     alternative: Alternative = "two-sided",
     axis: Literal[0, 1, 2, -1, -2, -3] = 0,
     rng: onp.random.ToRNG | None = None,
-    random_state: onp.random.ToRNG | None = None,
 ) -> PermutationTestResult[onp.Array2D[FloatT], onp.Array3D[FloatT]]: ...
 @overload  # Nd +f64
 def permutation_test(
@@ -505,7 +503,6 @@ def permutation_test(
     alternative: Alternative = "two-sided",
     axis: int = 0,
     rng: onp.random.ToRNG | None = None,
-    random_state: onp.random.ToRNG | None = None,
 ) -> PermutationTestResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64]]: ...
 @overload  # Nd floating
 def permutation_test[FloatT: (np.float64, np.float32, np.float16)](
@@ -519,7 +516,6 @@ def permutation_test[FloatT: (np.float64, np.float32, np.float16)](
     alternative: Alternative = "two-sided",
     axis: int = 0,
     rng: onp.random.ToRNG | None = None,
-    random_state: onp.random.ToRNG | None = None,
 ) -> PermutationTestResult[onp.ArrayND[FloatT] | Any, onp.ArrayND[FloatT]]: ...
 @overload  # fallback
 def permutation_test(
@@ -533,7 +529,20 @@ def permutation_test(
     alternative: Alternative = "two-sided",
     axis: int = 0,
     rng: onp.random.ToRNG | None = None,
-    random_state: onp.random.ToRNG | None = None,
+) -> PermutationTestResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64 | Any]]: ...
+@overload  # random_state=<given>
+@deprecated("The `random_state` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
+def permutation_test(
+    data: Sequence[onp.ToFloatND],
+    statistic: _Statistic,
+    *,
+    permutation_type: _PermutationType = "independent",
+    vectorized: bool | None = None,
+    n_resamples: float = 9_999,
+    batch: int | None = None,
+    alternative: Alternative = "two-sided",
+    axis: int = 0,
+    random_state: onp.random.ToRNG | None,
 ) -> PermutationTestResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64 | Any]]: ...
 
 #
