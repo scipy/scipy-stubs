@@ -22,6 +22,7 @@ import optype.numpy.compat as npc
 
 from scipy.optimize._differentiable_functions import LinearVectorFunction, VectorFunction
 from scipy.optimize._hessian_update_strategy import HessianUpdateStrategy
+from scipy.optimize._typing import Bound
 from scipy.sparse._base import _spbase
 from scipy.sparse._typing import _Sparse2D
 from scipy.sparse.linalg import LinearOperator
@@ -215,6 +216,10 @@ class NonlinearConstraint(Generic[_BoundT_co, _KeepFeasibleT_co]):
     jac: _ToJac
     hess: _ToHess
 
+    @classmethod
+    def __class_getitem__(cls, arg: object, /) -> types.GenericAlias: ...
+
+    #
     @overload
     def __init__[BoundT: onp.ToFloat | onp.ToFloat1D](
         self: NonlinearConstraint[BoundT, bool],
@@ -265,6 +270,9 @@ def old_bound_to_new(bounds: Iterable[_Tuple2[float]]) -> _Tuple2[onp.Array1D[np
 def strict_bounds(
     lb: onp.ToFloat1D, ub: onp.ToFloat1D, keep_feasible: onp.ToBool1D, n_vars: SupportsIndex
 ) -> _Tuple2[onp.Array1D[np.float64]]: ...  # undocumented
+def standardize_bounds(
+    bounds: Bounds | Iterable[Bound], x0: onp.ArrayND[npc.floating], meth: str
+) -> Bounds | Iterable[Bound]: ...  # undocumented
 
 # undocumented
 def new_constraint_to_old(con: LinearConstraint | NonlinearConstraint, x0: onp.ToFloatND) -> list[_OldConstraint]: ...
