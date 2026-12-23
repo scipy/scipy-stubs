@@ -7,7 +7,7 @@ import optype.numpy as onp
 from matplotlib.axes import Axes
 from optype.test import assert_subtype
 
-from scipy.stats import Mixture, Uniform, abs, distributions, exp, log, make_distribution, order_statistic, truncate
+from scipy.stats import Binomial, Mixture, Uniform, abs, distributions, exp, log, make_distribution, order_statistic, truncate
 from scipy.stats._univariate_distribution._core import (
     ContinuousDistribution,
     DiscreteDistribution,
@@ -37,6 +37,8 @@ _uniform_0d_f64: Uniform[_0d, np.float64]
 _uniform_1d_f64: Uniform[_1d, np.float64]
 _uniform_2d_f64: Uniform[_2d, np.float64]
 _uniform_3d_f64: Uniform[_3d, np.float64]
+
+_binomial_0d: Binomial[_0d]
 
 _ax: Axes
 
@@ -171,6 +173,7 @@ assert_type(abs(_uniform_3d_f64), FoldedDistribution[Uniform[_3d, np.float64], n
 
 # Mixture
 assert_type(Mixture([_uniform_0d_f64, _uniform_0d_f64]), Mixture[np.float64])
+assert_type(Mixture([_uniform_0d_f64, _binomial_0d]), Mixture[np.float64])
 
 ###
 # make_distribution
