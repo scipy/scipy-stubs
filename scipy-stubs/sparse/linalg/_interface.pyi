@@ -35,12 +35,12 @@ class _CanAdjoint(Protocol[_LinearOperatorT_co]):
     def _adjoint(self, /) -> _LinearOperatorT_co: ...
 
 @type_check_only
-class _HasShapeAndMatVec(Protocol[_SCT_co, _ShapeT_co]):
+class _HasShapeAndMatVec(Protocol[_ShapeT_co]):
     @property
     def shape(self, /) -> _ShapeT_co: ...
 
     #
-    def matvec(self, x: onp.ArrayND[Any], /) -> onp.ArrayND[_SCT_co]: ...
+    def matvec(self, x: onp.ArrayND[Any], /) -> onp.ToComplexND: ...
 
 @type_check_only
 class _HasShapeAndDTypeAndMatVec(Protocol[_SCT_co, _ShapeT_co]):
@@ -53,6 +53,24 @@ class _HasShapeAndDTypeAndMatVec(Protocol[_SCT_co, _ShapeT_co]):
     def matvec(self, x: onp.ArrayND[Any], /) -> onp.ToComplexND: ...
 
 @type_check_only
+class _HasShapeAndMatMat(Protocol[_ShapeT_co]):
+    @property
+    def shape(self, /) -> _ShapeT_co: ...
+
+    #
+    def matmat(self, X: onp.Array2D[Any], /) -> onp.ToComplexND: ...
+
+@type_check_only
+class _HasShapeAndDTypeAndMatMat(Protocol[_SCT_co, _ShapeT_co]):
+    @property
+    def dtype(self, /) -> np.dtype[_SCT_co]: ...
+    @property
+    def shape(self, /) -> _ShapeT_co: ...
+
+    #
+    def matmat(self, X: onp.Array2D[Any], /) -> onp.ToComplexND: ...
+
+@type_check_only
 class _LinearOperatorInit:
     @overload  # subclass
     def __init__(
@@ -63,7 +81,7 @@ class _LinearOperatorInit:
         self,
         /,
         shape: Incomplete,
-        matvec: _FunMatVec,
+        matvec: _FunMatVec | None = None,
         rmatvec: _FunMatVec | None = None,
         matmat: _FunMatMat | None = None,
         dtype: Incomplete = None,
@@ -215,6 +233,30 @@ class LinearOperator(_LinearOperatorInit, Generic[_SCT_co, _ShapeT_co]):
         rmatmat: _FunMatMat | None = None,
         *,
         xp: ModuleType,
+    ) -> _CustomLinearOperator[Any, ShapeT]: ...
+    @overload  # dtype known, no matvec
+    def __new__[SCT: _Scalar, ShapeT: _Shape](
+        cls,
+        shape: ShapeT,
+        matvec: None = None,
+        rmatvec: _FunMatVec | None = None,
+        *,
+        matmat: _FunMatMat,
+        dtype: onp.ToDType[SCT],
+        rmatmat: _FunMatMat | None = None,
+        xp: ModuleType | None = None,
+    ) -> _CustomLinearOperator[SCT, ShapeT]: ...
+    @overload  # unknown dtype, no matvec
+    def __new__[ShapeT: _Shape](
+        cls,
+        shape: ShapeT,
+        matvec: None = None,
+        rmatvec: _FunMatVec | None = None,
+        *,
+        matmat: _FunMatMat,
+        dtype: type | str | None = None,
+        rmatmat: _FunMatMat | None = None,
+        xp: ModuleType | None = None,
     ) -> _CustomLinearOperator[Any, ShapeT]: ...
 
     # NOTE: the `__init__` method cannot be annotated, because it will cause mypy to ignore `__new__`:
@@ -488,6 +530,32 @@ class _CustomLinearOperator(LinearOperator[_SCT_co, _ShapeT_co], Generic[_SCT_co
         *,
         xp: ModuleType,
     ) -> None: ...
+    @overload  # dtype known, no matvec
+    def __init__(
+        self,
+        /,
+        shape: _ShapeT_co,
+        matvec: None = None,
+        rmatvec: _FunMatVec | None = None,
+        *,
+        matmat: _FunMatMat,
+        dtype: onp.ToDType[_SCT_co],
+        rmatmat: _FunMatMat | None = None,
+        xp: ModuleType | None = None,
+    ) -> None: ...
+    @overload  # unknown dtype, no matvec
+    def __init__[ShapeT: _Shape](
+        self: _CustomLinearOperator[Any, ShapeT],
+        /,
+        shape: ShapeT,
+        matvec: None = None,
+        rmatvec: _FunMatVec | None = None,
+        *,
+        matmat: _FunMatMat,
+        dtype: type | str | None = None,
+        rmatmat: _FunMatMat | None = None,
+        xp: ModuleType | None = None,
+    ) -> None: ...
 
     #
     @override
@@ -677,10 +745,10 @@ def aslinearoperator[ScalarT: _Scalar, ShapeT: _Shape](
 @overload
 def aslinearoperator[ScalarT: _Scalar, ShapeT: _Shape](A: _spbase[ScalarT, ShapeT]) -> MatrixLinearOperator[ScalarT, ShapeT]: ...
 @overload
-def aslinearoperator[ScalarT: npc.inexact, ShapeT: _Shape](
-    A: _HasShapeAndDTypeAndMatVec[ScalarT, ShapeT],
+def aslinearoperator[ScalarT: _Scalar, ShapeT: _Shape](
+    A: _HasShapeAndDTypeAndMatVec[ScalarT, ShapeT] | _HasShapeAndDTypeAndMatMat[ScalarT, ShapeT],
 ) -> _CustomLinearOperator[ScalarT, ShapeT]: ...
 @overload
-def aslinearoperator[ScalarT: npc.inexact, ShapeT: _Shape](
-    A: _HasShapeAndMatVec[ScalarT, ShapeT],
-) -> _CustomLinearOperator[ScalarT, ShapeT]: ...
+def aslinearoperator[ShapeT: _Shape](
+    A: _HasShapeAndMatVec[ShapeT] | _HasShapeAndMatMat[ShapeT],
+) -> _CustomLinearOperator[np.float64 | Any, ShapeT]: ...
