@@ -137,12 +137,12 @@ def broadcastable(*shapes: tuple[int, ...]) -> bool: ...
 #
 def validate_from_signature(
     names: Sequence[str], core_shapes: Sequence[tuple[int, ...]], signature: str
-) -> dict[str, int | tuple[()]]: ...
+) -> dict[str, int | Any]: ...
 def output_from_signature(
     arrays: Sequence[Incomplete],
     signature: str,
     batch_shape: tuple[int, ...],
-    letter_to_length: dict[str, int | tuple[()]],
+    letter_to_length: dict[str, int | Any],
     zero_size_fill: float | None,
     ignore_dtypes: int,
 ) -> Incomplete: ...
