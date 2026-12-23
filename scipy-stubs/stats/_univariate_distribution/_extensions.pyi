@@ -1,6 +1,6 @@
 from collections.abc import Callable, Mapping, Sequence
-from typing import Any, ClassVar, Generic, Never, Protocol, Unpack, final, overload, override, type_check_only
-from typing_extensions import ParamSpec, TypeVar
+from typing import Any, ClassVar, Generic, Never, Protocol, Unpack, overload, override, type_check_only
+from typing_extensions import TypeVar
 
 import numpy as np
 import optype.numpy as onp
@@ -52,14 +52,15 @@ type _ParameterTuple = tuple[_ParameterEndpoint, _ParameterEndpoint]
 # mean "not required": Other `TypedDict` MUST also include them to be assignable,
 # so a `NotRequired` value is REQUIRED. Absolutely ridiculous...
 # https://typing.python.org/en/latest/spec/typeddict.html#id4
-type _ParameterDict = Mapping[str, tuple[Any, ...]]
+type _ParameterDict = Mapping[str, object]
 type _ParameterSpec = _ParameterDict | _ParameterTuple
+
+type _DuckMethod = Callable[..., onp.ToFloat | onp.ToFloatND]
 
 type _Dist[ShapeT: tuple[int, ...]] = UnivariateDistribution[Any, ShapeT]
 type _TruncDist[DistT: _Dist[tuple[int, ...]], ShapeT: tuple[int, ...]] = TruncatedDistribution[DistT, ShapeT]
 type _CDist0[FloatT: npc.floating] = ContinuousDistribution[FloatT, _0D]
 
-_Tss = ParamSpec("_Tss", default=...)
 _FloatT_co = TypeVar("_FloatT_co", bound=npc.floating, default=np.float64, covariant=True)
 _DistT_co = TypeVar("_DistT_co", bound=_Dist[tuple[int, ...]], default=UnivariateDistribution, covariant=True)
 _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, ...], default=tuple[Any, ...], covariant=True)
@@ -285,26 +286,23 @@ def log[DistT: _Dist[tuple[int, ...]]](X: DistT, /) -> MonotonicTransformedDistr
 # make_distribution
 
 @type_check_only
-class _DuckDistributionBase(Protocol[_Tss]):
-    # NOTE: The dummy `ParamSpec` ensures that `pdf` implementations with required parameter kwargs are assignable.
+class _DuckDistribution(Protocol):
     @property
     def __make_distribution_version__(self, /) -> str: ...
     @property
+    def parameters(self, /) -> Mapping[str, _ParameterSpec] | tuple[Mapping[str, _ParameterSpec], ...]: ...
+    @property
     def support(self, /) -> _ParameterSpec: ...
-    def pdf(self, x: float, /, *do_not_use_these: _Tss.args, **parameters: _Tss.kwargs) -> float | np.float64: ...
 
-@final
 @type_check_only
-class _DuckDistributionSingle(_DuckDistributionBase, Protocol):
+class _DuckPDF(_DuckDistribution, Protocol):
     @property
-    def parameters(self, /) -> Mapping[str, _ParameterSpec]: ...
+    def pdf(self, /) -> _DuckMethod: ...
 
-@final
 @type_check_only
-class _DuckDistributionMulti(_DuckDistributionBase, Protocol):
+class _DuckPMF(_DuckDistribution, Protocol):
     @property
-    def parameters(self, /) -> tuple[Mapping[str, _ParameterSpec], ...]: ...
-    def process_parameters(self, /) -> Mapping[str, onp.ToFloat]: ...
+    def pmf(self, /) -> _DuckMethod: ...
 
 @type_check_only
 class _CustomDistributionMixin:
@@ -361,7 +359,7 @@ class _CustomContinuousDistributionKind(Protocol):
         tol: float | npc.floating | _Null | None = ...,
         validation_policy: _ValidationPolicy = None,
         cache_policy: _CachePolicy = None,
-        **parameters: onp.ToFloat,
+        **parameters: onp.ToFloat | None,
     ) -> _CustomContinuousDistribution[tuple[()]]: ...
     @overload
     def __call__(
@@ -401,8 +399,8 @@ class _CustomContinuousDistributionKind(Protocol):
         tol: float | npc.floating | _Null | None = ...,
         validation_policy: _ValidationPolicy = None,
         cache_policy: _CachePolicy = None,
-        **parameters: onp.ToFloatND,
-    ) -> _CustomContinuousDistribution[tuple[int, *tuple[Any, ...]]]: ...
+        **parameters: onp.ToFloat | onp.ToFloatND | None,
+    ) -> _CustomContinuousDistribution[tuple[int, *tuple[Any, ...]]] | Any: ...
 
 # TODO(@jorenham): use a `TypedDict` with `extra_items` (PEP 728) for these keywords once mypy supports it
 @type_check_only
@@ -415,7 +413,7 @@ class _CustomDiscreteDistributionKind(Protocol):
         tol: float | npc.floating | _Null | None = ...,
         validation_policy: _ValidationPolicy = None,
         cache_policy: _CachePolicy = None,
-        **parameters: onp.ToFloat,
+        **parameters: onp.ToFloat | None,
     ) -> _CustomDiscreteDistribution[tuple[()]]: ...
     @overload
     def __call__(
@@ -455,14 +453,10 @@ class _CustomDiscreteDistributionKind(Protocol):
         tol: float | npc.floating | _Null | None = ...,
         validation_policy: _ValidationPolicy = None,
         cache_policy: _CachePolicy = None,
-        **parameters: onp.ToFloatND,
-    ) -> _CustomDiscreteDistribution[tuple[int, *tuple[Any, ...]]]: ...
+        **parameters: onp.ToFloat | onp.ToFloatND | None,
+    ) -> _CustomDiscreteDistribution[tuple[int, *tuple[Any, ...]]] | Any: ...
 
 @overload
-def make_distribution(
-    dist: _DuckDistributionSingle | _DuckDistributionMulti,
-) -> type[_CustomContinuousDistribution[tuple[()]]]: ...
+def make_distribution(dist: _DuckPMF | rv_discrete) -> _CustomDiscreteDistributionKind: ...
 @overload
-def make_distribution(dist: rv_continuous) -> _CustomContinuousDistributionKind: ...
-@overload
-def make_distribution(dist: rv_discrete) -> _CustomDiscreteDistributionKind: ...
+def make_distribution(dist: _DuckPDF | rv_continuous) -> _CustomContinuousDistributionKind: ...
