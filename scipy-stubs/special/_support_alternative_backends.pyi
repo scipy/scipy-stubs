@@ -1,5 +1,5 @@
 from ._basic import polygamma, sinc, zeta
-from ._spfun_stats import multigammaln
+from ._spfun_stats import multigammaln, poisson_binom_cdf
 from ._ufuncs import (
     bdtr,
     bdtrc,
@@ -165,6 +165,7 @@ __all__ = [
     "pdtrc",
     "pdtri",
     "poch",
+    "poisson_binom_cdf",
     "polygamma",
     "pseudo_huber",
     "psi",

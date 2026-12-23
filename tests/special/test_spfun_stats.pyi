@@ -1,14 +1,24 @@
-from typing import assert_type
+from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
 
-from scipy.special import multigammaln
+from scipy.special import multigammaln, poisson_binom_cdf
 
 f_arr: onp.ArrayND[np.float64]
+_f32_1d: onp.Array1D[np.float32]
+_i_1d: onp.Array1D[np.int64]
 
 # multigammaln
 assert_type(multigammaln(1.0, 2), np.float64)
 assert_type(multigammaln(1.0, np.uint8(2)), np.float64)
 assert_type(multigammaln(f_arr, 2), onp.ArrayND[np.float64])
 assert_type(multigammaln(f_arr, np.uint8(2)), onp.ArrayND[np.float64])
+
+# poisson_binom_cdf
+assert_type(poisson_binom_cdf(1, f_arr), Any)
+assert_type(poisson_binom_cdf(1, [0.2, 0.4]), np.float64)
+assert_type(poisson_binom_cdf(1, _f32_1d), np.float32)
+assert_type(poisson_binom_cdf(_i_1d, f_arr), onp.ArrayND[np.float64])
+assert_type(poisson_binom_cdf(_i_1d, _f32_1d), onp.ArrayND[np.float32])
+assert_type(poisson_binom_cdf(1, [[0.2, 0.4]]), onp.ArrayND[np.float64 | Any])

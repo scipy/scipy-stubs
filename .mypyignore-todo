@@ -238,8 +238,6 @@ scipy.special._special_ufuncs.stdtridf
 scipy.special._special_ufuncs.stdtrit
 scipy.special._special_ufuncs.tklmbda
 scipy.special._special_ufuncs.wrightomega
-scipy.special._spfun_stats.__all__
-scipy.special._spfun_stats.poisson_binom_cdf
 scipy.special._spherical_bessel.spherical_kn_reflection
 scipy.special._spherical_bessel.use_reflection
 scipy.special._support_alternative_backends.__all__
@@ -374,7 +372,6 @@ scipy.special._support_alternative_backends.pbdv
 scipy.special._support_alternative_backends.pbvv
 scipy.special._support_alternative_backends.pbwa
 scipy.special._support_alternative_backends.pdtrik
-scipy.special._support_alternative_backends.poisson_binom_cdf
 scipy.special._support_alternative_backends.powm1
 scipy.special._support_alternative_backends.pro_ang1
 scipy.special._support_alternative_backends.pro_ang1_cv
@@ -412,7 +409,6 @@ scipy.special.log_gammainc
 scipy.special.log_gammaincc
 scipy.special.mathieu_ce
 scipy.special.mathieu_se
-scipy.special.poisson_binom_cdf
 
 scipy.stats.__all__
 scipy.stats._fit.fit

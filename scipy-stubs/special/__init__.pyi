@@ -630,6 +630,7 @@ __all__ = [
     "pdtrik",
     "perm",
     "poch",
+    "poisson_binom_cdf",
     "polygamma",
     "powm1",
     "pro_ang1",
