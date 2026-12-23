@@ -25,7 +25,6 @@ TODO_SCIPY_2 = (
     "scipy.spatial.distance._hausdorff",
     "scipy.special._fastgl",
     "scipy.special._polygamma",
-    "scipy.stats._circstats",
     "scipy.stats._univariate_distribution",
 )
 

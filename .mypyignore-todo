@@ -386,12 +386,8 @@ scipy.special._support_alternative_backends.yve
 scipy.special._ufunc_tools._with_cache_optimization
 
 scipy.stats.__all__
-scipy.stats._morestats.DirectionalStats
-scipy.stats._morestats.__all__
-scipy.stats._morestats.circmean
-scipy.stats._morestats.circstd
-scipy.stats._morestats.circvar
-scipy.stats._morestats.directional_stats
+scipy.stats._circstats.__all__
+scipy.stats._circstats.circmedian
 scipy.stats._qmc._validate_bounds
 scipy.stats._stats.von_mises_cdf
 scipy.stats._univariate_distribution._core.CircularDistribution
