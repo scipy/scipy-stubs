@@ -74,6 +74,17 @@ def circmedian(
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] = False,
 ) -> np.float64: ...
+@overload  # ~f32, axis=None
+def circmedian(
+    sample: onp.ToJustFloat32_ND,
+    *,
+    convention: _CircularConvention = "arc-distance",
+    high: onp.ToFloat = 6.283_185_307_179_586,  # 2 * pi
+    low: onp.ToFloat = 0,
+    axis: None,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: Literal[False] = False,
+) -> np.float32: ...
 @overload  # fallback
 def circmedian(
     sample: onp.ToFloatND,

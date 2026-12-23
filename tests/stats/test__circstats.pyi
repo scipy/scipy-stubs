@@ -44,6 +44,7 @@ assert_type(circmedian(_f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type
 assert_type(circmedian(_f64_1d), np.float64)
 assert_type(circmedian(_f32_1d), np.float32)
 assert_type(circmedian(_f64_2d, axis=None), np.float64)
+assert_type(circmedian(_f32_2d, axis=None), np.float32)
 assert_type(circmedian(_f64_2d), Any)
 
 ###
