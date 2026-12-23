@@ -147,12 +147,11 @@ def sqrtm[ShapeT: _AtLeast2D_ish](A: onp.ArrayND[npc.floating32, ShapeT]) -> onp
 def sqrtm[ComplexT: np.complex128 | np.complex64, ShapeT: _AtLeast2D_ish](
     A: onp.ArrayND[ComplexT, ShapeT],
 ) -> onp.ArrayND[ComplexT, ShapeT]: ...
-@overload  # Nd bool
-@deprecated("bool input will no longer be supported in SciPy 2.1")
-def sqrtm[ShapeT: _AtLeast2D_ish](A: onp.ArrayND[np.bool, ShapeT]) -> onp.ArrayND[np.float64 | np.complex128, ShapeT]: ...
-@overload  # Nd f80
-@deprecated("longdouble input will no longer be supported in SciPy 2.1")
-def sqrtm[ShapeT: _AtLeast2D_ish](A: onp.ArrayND[npc.floating80, ShapeT]) -> onp.ArrayND[np.float64 | np.complex128, ShapeT]: ...
+@overload  # Nd bool | f80
+@deprecated("bool and longdouble input will no longer be supported in SciPy 2.1")
+def sqrtm[ShapeT: _AtLeast2D_ish](
+    A: onp.ArrayND[npc.floating80 | np.bool, ShapeT],
+) -> onp.ArrayND[np.float64 | np.complex128, ShapeT]: ...
 @overload  # Nd f16
 @deprecated("float16 input will no longer be supported in SciPy 2.1")
 def sqrtm[ShapeT: _AtLeast2D_ish](A: onp.ArrayND[npc.floating16, ShapeT]) -> onp.ArrayND[np.float32 | np.complex64, ShapeT]: ...
@@ -181,12 +180,11 @@ def logm[ShapeT: _AtLeast2D_ish](A: onp.ArrayND[npc.floating32, ShapeT]) -> onp.
 def logm[ShapeT: _AtLeast2D_ish](
     A: onp.ArrayND[npc.complexfloating128 | npc.complexfloating64, ShapeT],
 ) -> onp.ArrayND[np.complex128, ShapeT]: ...
-@overload  # Nd bool
-@deprecated("bool input will no longer be supported in SciPy 2.1")
-def logm[ShapeT: _AtLeast2D_ish](A: onp.ArrayND[np.bool, ShapeT]) -> onp.ArrayND[np.float64 | np.complex128, ShapeT]: ...
-@overload  # Nd f80
-@deprecated("longdouble input will no longer be supported in SciPy 2.1")
-def logm[ShapeT: _AtLeast2D_ish](A: onp.ArrayND[npc.floating80, ShapeT]) -> onp.ArrayND[np.float64 | np.complex128, ShapeT]: ...
+@overload  # Nd bool | f80
+@deprecated("bool and longdouble input will no longer be supported in SciPy 2.1")
+def logm[ShapeT: _AtLeast2D_ish](
+    A: onp.ArrayND[npc.floating80 | np.bool, ShapeT],
+) -> onp.ArrayND[np.float64 | np.complex128, ShapeT]: ...
 @overload  # Nd f16
 @deprecated("float16 input will no longer be supported in SciPy 2.1")
 def logm[ShapeT: _AtLeast2D_ish](A: onp.ArrayND[npc.floating16, ShapeT]) -> onp.ArrayND[np.float32 | Any, ShapeT]: ...
