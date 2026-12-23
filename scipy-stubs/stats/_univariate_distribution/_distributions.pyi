@@ -219,6 +219,9 @@ class Normal(
         **kw: Unpack[_DistOpts],
     ) -> None: ...
 
+    #
+    def __getnewargs__(self, /) -> tuple[float] | tuple[()]: ...
+
 class StandardNormal(Normal[tuple[()], np.float64]):  # undocumented
     mu: ClassVar[np.float64] = ...  # pyright: ignore[reportIncompatibleMethodOverride]  # pyrefly: ignore[bad-override]
     sigma: ClassVar[np.float64] = ...  # pyright: ignore[reportIncompatibleMethodOverride]  # pyrefly: ignore[bad-override]

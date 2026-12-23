@@ -151,7 +151,6 @@ scipy.signal.invfreqz
 
 scipy.sparse._base.sparray
 scipy.sparse._matrix.spmatrix
-scipy.sparse._matrix.spmatrix.__init__
 
 scipy.sparse.linalg._dsolve.linsolve.factorized
 scipy.sparse.linalg._dsolve.linsolve.spsolve
