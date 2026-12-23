@@ -18,8 +18,6 @@ _INIT_LEAVES = frozenset(f"__init__{s}" for s in _MODULE_SUFFIXES)
 _TYPECHECK_ONLY_STUBS = ("._typing",)
 
 TODO_SCIPY_2 = (
-    "scipy._lib._hypothesis_helpers",
-    "scipy._lib._pytest_header",
     "scipy.special._fastgl",
     "scipy.special._polygamma",
     "scipy.stats._univariate_distribution",
