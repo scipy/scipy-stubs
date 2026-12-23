@@ -45,7 +45,6 @@ type _NonCS[ST: npc.number | np.bool] = (
     | lil_array[ST]
     | lil_matrix[ST]
 )
-type _ToCSCArray[ST: npc.number | np.bool] = bsr_array[ST] | bsr_matrix[ST] | csc_array[ST] | dia_array[ST] | dia_matrix[ST]
 type _ToCSRArray[ST: npc.number | np.bool] = coo_array[ST] | csr_array[ST] | dok_array[ST] | lil_array[ST]
 type _ToCSRMatrix[ST: npc.number | np.bool] = coo_matrix[ST] | csr_matrix[ST] | dok_matrix[ST] | lil_matrix[ST]
 type _ToSelf[ST: npc.number | np.bool] = (
@@ -54,7 +53,6 @@ type _ToSelf[ST: npc.number | np.bool] = (
 
 type _SubF64 = npc.integer64 | npc.integer32
 type _SubF32 = npc.integer16 | npc.integer8 | np.bool
-type _SubF = npc.integer | np.bool
 
 _SCT_co = TypeVar("_SCT_co", bound=npc.number | np.bool, default=Any, covariant=True)
 
@@ -89,22 +87,14 @@ def inv(A: spmatrix[_SubF64]) -> csc_matrix[np.float64]: ...  # type: ignore[ove
 def inv(A: spmatrix[_SubF32]) -> csc_matrix[np.float32]: ...
 
 #
-@overload
-def expm[ScalarT: npc.inexact](A: _ToCSCArray[ScalarT]) -> csc_array[ScalarT]: ...
-@overload
-def expm(A: _ToCSCArray[_SubF]) -> csc_array[np.float64]: ...
-@overload
-def expm[ScalarT: npc.inexact](A: _ToCSRArray[ScalarT]) -> csr_array[ScalarT]: ...
-@overload
-def expm(A: _ToCSRArray[_SubF]) -> csr_array[np.float64]: ...
-@overload
-def expm[ScalarT: npc.inexact](A: _ToCSRMatrix[ScalarT]) -> csr_matrix[ScalarT]: ...
-@overload
-def expm(A: _ToCSRMatrix[_SubF]) -> csr_matrix[np.float64]: ...
-@overload
-def expm[ScalarT: npc.inexact](A: csc_matrix[ScalarT]) -> csc_matrix[ScalarT]: ...
-@overload
-def expm(A: csc_matrix[_SubF]) -> csc_matrix[np.float64]: ...
+@overload  # sparray T@inexact
+def expm[ScalarT: npc.inexact](A: sparray[ScalarT]) -> csc_array[ScalarT]: ...
+@overload  # sparray +i64
+def expm(A: sparray[npc.integer | np.bool]) -> csc_array[np.float64]: ...
+@overload  # spmatrix T@inexact
+def expm[ScalarT: npc.inexact](A: spmatrix[ScalarT]) -> csc_matrix[ScalarT]: ...
+@overload  # spmatrix +i64
+def expm(A: spmatrix[npc.integer | np.bool]) -> csc_matrix[np.float64]: ...
 @overload  # 2d +f64
 def expm(A: onp.ToArray2D[float, npc.floating64 | npc.integer | np.bool]) -> onp.Array2D[np.float64]: ...
 @overload  # 2d ~c128
