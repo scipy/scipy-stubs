@@ -5,6 +5,8 @@ import numpy as np
 import scipy.sparse as sparse
 from ._types import ScalarType, any_arr, any_mat
 
+_dense_2d: np.ndarray[tuple[int, int], np.dtype[ScalarType]]
+
 # find
 assert_type(
     sparse.find(any_mat),
@@ -24,16 +26,17 @@ assert_type(
 )
 
 # tril
-assert_type(sparse.tril(any_mat), sparse.coo_matrix[ScalarType])
-assert_type(sparse.tril(any_mat, 1), sparse.coo_matrix[ScalarType])
-assert_type(sparse.tril(any_mat, k=1), sparse.coo_matrix[ScalarType])
-assert_type(sparse.tril(any_mat, format="bsr"), sparse.bsr_matrix[ScalarType])
-assert_type(sparse.tril(any_mat, format="coo"), sparse.coo_matrix[ScalarType])
-assert_type(sparse.tril(any_mat, format="csc"), sparse.csc_matrix[ScalarType])
-assert_type(sparse.tril(any_mat, format="csr"), sparse.csr_matrix[ScalarType])
-assert_type(sparse.tril(any_mat, format="dia"), sparse.dia_matrix[ScalarType])
-assert_type(sparse.tril(any_mat, format="dok"), sparse.dok_matrix[ScalarType])
-assert_type(sparse.tril(any_mat, format="lil"), sparse.lil_matrix[ScalarType])
+assert_type(sparse.tril(any_mat), sparse.coo_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.tril(any_mat, 1), sparse.coo_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.tril(any_mat, k=1), sparse.coo_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.tril(any_mat, format="bsr"), sparse.bsr_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.tril(any_mat, format="coo"), sparse.coo_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.tril(any_mat, format="csc"), sparse.csc_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.tril(any_mat, format="csr"), sparse.csr_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.tril(any_mat, format="dia"), sparse.dia_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.tril(any_mat, format="dok"), sparse.dok_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.tril(any_mat, format="lil"), sparse.lil_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.tril(_dense_2d), sparse.coo_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(sparse.tril(any_arr), sparse.coo_array[ScalarType, tuple[int, int]])
 assert_type(sparse.tril(any_arr, 1), sparse.coo_array[ScalarType, tuple[int, int]])
 assert_type(sparse.tril(any_arr, k=1), sparse.coo_array[ScalarType, tuple[int, int]])
@@ -46,16 +49,17 @@ assert_type(sparse.tril(any_arr, format="dok"), sparse.dok_array[ScalarType])
 assert_type(sparse.tril(any_arr, format="lil"), sparse.lil_array[ScalarType])
 
 # triu
-assert_type(sparse.triu(any_mat), sparse.coo_matrix[ScalarType])
-assert_type(sparse.triu(any_mat, 1), sparse.coo_matrix[ScalarType])
-assert_type(sparse.triu(any_mat, k=1), sparse.coo_matrix[ScalarType])
-assert_type(sparse.triu(any_mat, format="bsr"), sparse.bsr_matrix[ScalarType])
-assert_type(sparse.triu(any_mat, format="coo"), sparse.coo_matrix[ScalarType])
-assert_type(sparse.triu(any_mat, format="csc"), sparse.csc_matrix[ScalarType])
-assert_type(sparse.triu(any_mat, format="csr"), sparse.csr_matrix[ScalarType])
-assert_type(sparse.triu(any_mat, format="dia"), sparse.dia_matrix[ScalarType])
-assert_type(sparse.triu(any_mat, format="dok"), sparse.dok_matrix[ScalarType])
-assert_type(sparse.triu(any_mat, format="lil"), sparse.lil_matrix[ScalarType])
+assert_type(sparse.triu(any_mat), sparse.coo_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.triu(any_mat, 1), sparse.coo_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.triu(any_mat, k=1), sparse.coo_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.triu(any_mat, format="bsr"), sparse.bsr_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.triu(any_mat, format="coo"), sparse.coo_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.triu(any_mat, format="csc"), sparse.csc_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.triu(any_mat, format="csr"), sparse.csr_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.triu(any_mat, format="dia"), sparse.dia_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.triu(any_mat, format="dok"), sparse.dok_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.triu(any_mat, format="lil"), sparse.lil_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.triu(_dense_2d), sparse.coo_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(sparse.triu(any_arr), sparse.coo_array[ScalarType, tuple[int, int]])
 assert_type(sparse.triu(any_arr, 1), sparse.coo_array[ScalarType, tuple[int, int]])
 assert_type(sparse.triu(any_arr, k=1), sparse.coo_array[ScalarType, tuple[int, int]])

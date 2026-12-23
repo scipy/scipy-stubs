@@ -220,7 +220,8 @@ assert_type(sparse.identity(_i64), sparse.dia_matrix[np.float64])  # pyright:ign
 
 ###
 # kron
-assert_type(sparse.kron(any_mat, any_mat), sparse.bsr_matrix[ScalarType] | sparse.coo_matrix[ScalarType])
+assert_type(sparse.kron(any_mat, any_mat), sparse.bsr_matrix[ScalarType] | sparse.coo_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.kron(dense_2d, dense_2d), sparse.bsr_matrix[ScalarType] | sparse.coo_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(sparse.kron(any_mat, any_arr), sparse.bsr_array[ScalarType] | sparse.coo_array[ScalarType, tuple[int, int]])
 assert_type(sparse.kron(any_arr, any_arr), sparse.bsr_array[ScalarType] | sparse.coo_array[ScalarType, tuple[int, int]])
 assert_type(sparse.kron(any_arr, any_mat), sparse.bsr_array[ScalarType] | sparse.coo_array[ScalarType, tuple[int, int]])
@@ -246,7 +247,8 @@ assert_type(sparse.kron(_sparray_nd, _sparray_nd, format="csr"), sparse.csr_arra
 assert_type(sparse.kron(_sparray_nd, _sparray_nd, format="dok"), sparse.dok_array[ScalarType, tuple[Any, ...]])
 
 # kronsum
-assert_type(sparse.kronsum(any_mat, any_mat), sparse.csr_matrix[ScalarType])
+assert_type(sparse.kronsum(any_mat, any_mat), sparse.csr_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.kronsum(dense_2d, dense_2d), sparse.csr_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(sparse.kronsum(any_mat, any_arr), sparse.csr_array[ScalarType])
 assert_type(sparse.kronsum(any_arr, any_mat), sparse.csr_array[ScalarType])
 assert_type(sparse.kronsum(any_arr, any_arr), sparse.csr_array[ScalarType])
