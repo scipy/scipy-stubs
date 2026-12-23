@@ -4,6 +4,7 @@ from types import ModuleType
 from typing import Any, Literal, SupportsIndex, overload
 
 import numpy as np
+import numpy.typing as npt
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -222,7 +223,7 @@ def sweep_poly(
 def unit_impulse(
     shape: onp.ToInt,
     idx: _ToIdx | None = None,
-    dtype: type[float] | None = None,
+    dtype: onp.AnyFloat64DType | None = None,
     *,
     xp: None = None,
     device: Literal["cpu"] | None = None,
@@ -231,7 +232,7 @@ def unit_impulse(
 def unit_impulse[ShapeT: tuple[int, ...]](
     shape: ShapeT,
     idx: _ToIdx | None = None,
-    dtype: type[float] | None = None,
+    dtype: onp.AnyFloat64DType | None = None,
     *,
     xp: None = None,
     device: Literal["cpu"] | None = None,
@@ -240,7 +241,7 @@ def unit_impulse[ShapeT: tuple[int, ...]](
 def unit_impulse(
     shape: AnyShape,
     idx: _ToIdx | None = None,
-    dtype: type[float] | None = None,
+    dtype: onp.AnyFloat64DType | None = None,
     *,
     xp: None = None,
     device: Literal["cpu"] | None = None,
@@ -257,6 +258,15 @@ def unit_impulse[ScalarT: np.generic, ShapeT: tuple[int, ...]](
 def unit_impulse[ScalarT: np.generic](
     shape: AnyShape, idx: _ToIdx | None, dtype: onp.ToDType[ScalarT], *, xp: None = None, device: Literal["cpu"] | None = None
 ) -> onp.ArrayND[ScalarT, _WorkaroundForPyright]: ...
+@overload  # fallback
+def unit_impulse(
+    shape: onp.ToInt | AnyShape,
+    idx: _ToIdx | None = None,
+    dtype: npt.DTypeLike | None = None,
+    *,
+    xp: None = None,
+    device: Literal["cpu"] | None = None,
+) -> onp.ArrayND[Any, Any]: ...
 @overload  # xp: ModuleType
 def unit_impulse(
     shape: onp.ToInt | AnyShape,
