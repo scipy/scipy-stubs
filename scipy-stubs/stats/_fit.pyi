@@ -74,7 +74,7 @@ def fit(
     *,
     guess: _Params | onp.ToFloat1D | None = None,
     method: _FitMethod = "mle",
-    optimizer: _Optimizer = ...,
+    optimizer: _Optimizer | None = None,
 ) -> FitResult[_PXF1n]: ...
 @overload
 def fit(
@@ -84,7 +84,7 @@ def fit(
     *,
     guess: _Params | onp.ToFloat1D | None = None,
     method: _FitMethod = "mle",
-    optimizer: _Optimizer = ...,
+    optimizer: _Optimizer | None = None,
 ) -> FitResult[_PXF2n]: ...
 
 #
