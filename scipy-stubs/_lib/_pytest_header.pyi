@@ -1,0 +1,9 @@
+from _typeshed import Unused
+from typing import Final
+
+###
+
+TEST_ENV_VARS: Final[tuple[str, ...]] = ...
+
+def environment_report_header() -> str: ...
+def pytest_report_header(config: Unused) -> str: ...
