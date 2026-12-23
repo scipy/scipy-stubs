@@ -1,4 +1,4 @@
-from . import contingency, distributions, mstats, qmc
+from . import contingency, distributions, mstats as mstats, qmc
 from ._binned_statistic import binned_statistic, binned_statistic_2d, binned_statistic_dd
 from ._binomtest import binomtest
 from ._bws_test import bws_test
@@ -476,7 +476,6 @@ __all__ = [
     "monte_carlo_test",
     "mood",
     "moyal",
-    "mstats",
     "multinomial",
     "multiscale_graphcorr",
     "multivariate_hypergeom",

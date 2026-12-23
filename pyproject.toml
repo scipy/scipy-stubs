@@ -190,6 +190,10 @@ matches = "scipy-stubs/special/orthogonal.pyi"
 errors = { deprecated = "ignore" }
 
 [[tool.pyrefly.sub-config]]
+matches = "tests/stats/test_mstats.pyi"
+errors = { deprecated = "ignore" }
+
+[[tool.pyrefly.sub-config]]
 matches = "scipy-stubs/stats/_distn_infrastructure.pyi"
 errors = { bad-override = "ignore" }
 
