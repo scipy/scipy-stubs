@@ -1,4 +1,6 @@
+from _typeshed import Incomplete
 from collections.abc import Iterable
+from types import ModuleType
 from typing import Any, Literal, SupportsIndex, overload
 
 import numpy as np
@@ -217,27 +219,53 @@ def sweep_poly(
 
 #
 @overload  # shape: 1d, dtype is not given
-def unit_impulse(shape: onp.ToInt, idx: _ToIdx | None = None, dtype: type[float] = ...) -> onp.Array1D[np.float64]: ...
+def unit_impulse(
+    shape: onp.ToInt,
+    idx: _ToIdx | None = None,
+    dtype: type[float] | None = None,
+    *,
+    xp: None = None,
+    device: Literal["cpu"] | None = None,
+) -> onp.Array1D[np.float64]: ...
 @overload  # shape: T, dtype is not given
 def unit_impulse[ShapeT: tuple[int, ...]](
-    shape: ShapeT, idx: _ToIdx | None = None, dtype: type[float] = ...
+    shape: ShapeT,
+    idx: _ToIdx | None = None,
+    dtype: type[float] | None = None,
+    *,
+    xp: None = None,
+    device: Literal["cpu"] | None = None,
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # shape: nd, dtype is not given
 def unit_impulse(
-    shape: AnyShape, idx: _ToIdx | None = None, dtype: type[float] = ...
+    shape: AnyShape,
+    idx: _ToIdx | None = None,
+    dtype: type[float] | None = None,
+    *,
+    xp: None = None,
+    device: Literal["cpu"] | None = None,
 ) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
 @overload  # shape: 1d, dtype is given
 def unit_impulse[ScalarT: np.generic](
-    shape: onp.ToInt, idx: _ToIdx | None, dtype: onp.ToDType[ScalarT]
+    shape: onp.ToInt, idx: _ToIdx | None, dtype: onp.ToDType[ScalarT], *, xp: None = None, device: Literal["cpu"] | None = None
 ) -> onp.Array1D[ScalarT]: ...
 @overload  # shape: T, dtype is given
 def unit_impulse[ScalarT: np.generic, ShapeT: tuple[int, ...]](
-    shape: ShapeT, idx: _ToIdx | None, dtype: onp.ToDType[ScalarT]
+    shape: ShapeT, idx: _ToIdx | None, dtype: onp.ToDType[ScalarT], *, xp: None = None, device: Literal["cpu"] | None = None
 ) -> onp.ArrayND[ScalarT, ShapeT]: ...
 @overload  # shape: nd, dtype is given
 def unit_impulse[ScalarT: np.generic](
-    shape: AnyShape, idx: _ToIdx | None, dtype: onp.ToDType[ScalarT]
+    shape: AnyShape, idx: _ToIdx | None, dtype: onp.ToDType[ScalarT], *, xp: None = None, device: Literal["cpu"] | None = None
 ) -> onp.ArrayND[ScalarT, _WorkaroundForPyright]: ...
+@overload  # xp: ModuleType
+def unit_impulse(
+    shape: onp.ToInt | AnyShape,
+    idx: _ToIdx | None = None,
+    dtype: object | None = None,
+    *,
+    xp: ModuleType,
+    device: object | None = None,
+) -> Incomplete: ...
 
 #
 @overload  # "cutoff"
