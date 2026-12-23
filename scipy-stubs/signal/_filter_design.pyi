@@ -720,7 +720,7 @@ def iirfilter(
     Wn: float | onp.ToFloat1D,
     rp: float | None = None,
     rs: float | None = None,
-    btype: _BType = "band",
+    btype: _BType = "bandpass",
     analog: onp.ToBool = False,
     ftype: _FType = "butter",
     output: L["ba"] = "ba",
@@ -732,7 +732,7 @@ def iirfilter(
     Wn: onp.ToFloat1D,
     rp: float | None = None,
     rs: float | None = None,
-    btype: _BTypeDouble = "band",
+    btype: _BTypeDouble = "bandpass",
     ftype: _FType = "butter",
     *,
     analog: onp.ToTrue,
@@ -745,7 +745,7 @@ def iirfilter(
     Wn: onp.ToFloat1D,
     rp: float | None = None,
     rs: float | None = None,
-    btype: _BTypeDouble = "band",
+    btype: _BTypeDouble = "bandpass",
     analog: onp.ToFalse = False,
     ftype: _FType = "butter",
     *,
@@ -810,7 +810,7 @@ def iirfilter(
     Wn: float | onp.ToFloat1D,
     rp: float | None = None,
     rs: float | None = None,
-    btype: _BType = "band",
+    btype: _BType = "bandpass",
     analog: onp.ToBool = False,
     ftype: _FType = "butter",
     *,
@@ -823,18 +823,18 @@ def iirfilter(
 def butter(
     N: int,
     Wn: float | onp.ToFloat1D,
-    btype: _BType = "low",
+    btype: _BType = "lowpass",
     analog: onp.ToBool = False,
     output: L["ba"] = "ba",
     fs: float | None = None,
 ) -> _Ba1D[np.float64]: ...
 @overload  # btype={"lowpass", "highpass"} (default), output="zpk", analog=True
 def butter(
-    N: int, Wn: float, btype: _BTypeSingle = "low", *, analog: onp.ToTrue, output: L["zpk"], fs: float | None = None
+    N: int, Wn: float, btype: _BTypeSingle = "lowpass", *, analog: onp.ToTrue, output: L["zpk"], fs: float | None = None
 ) -> _ZPK[np.float64, np.complex128, float]: ...
 @overload  # btype={"lowpass", "highpass"} (default), output="zpk"
 def butter(
-    N: int, Wn: float, btype: _BTypeSingle = "low", analog: onp.ToFalse = False, *, output: L["zpk"], fs: float | None = None
+    N: int, Wn: float, btype: _BTypeSingle = "lowpass", analog: onp.ToFalse = False, *, output: L["zpk"], fs: float | None = None
 ) -> _ZPK[np.float64, np.complex128, np.float64]: ...
 @overload  # btype={"bandpass", "bandstop"}, output="zpk", analog=True
 def butter(
@@ -848,7 +848,7 @@ def butter(
 def butter(
     N: int,
     Wn: float | onp.ToFloat1D,
-    btype: _BType = "low",
+    btype: _BType = "lowpass",
     analog: onp.ToBool = False,
     *,
     output: L["sos"],
@@ -861,7 +861,7 @@ def cheby1(
     N: int,
     rp: float,
     Wn: float | onp.ToFloat1D,
-    btype: _BType = "low",
+    btype: _BType = "lowpass",
     analog: onp.ToBool = False,
     output: L["ba"] = "ba",
     fs: float | None = None,
@@ -871,7 +871,7 @@ def cheby1(
     N: int,
     rp: float,
     Wn: float,
-    btype: _BTypeSingle = "low",
+    btype: _BTypeSingle = "lowpass",
     analog: onp.ToBool = False,
     *,
     output: L["zpk"],
@@ -893,7 +893,7 @@ def cheby1(
     N: int,
     rp: float,
     Wn: float | onp.ToFloat1D,
-    btype: _BType = "low",
+    btype: _BType = "lowpass",
     analog: onp.ToBool = False,
     *,
     output: L["sos"],
@@ -906,7 +906,7 @@ def cheby2(
     N: int,
     rs: float,
     Wn: float | onp.ToFloat1D,
-    btype: _BType = "low",
+    btype: _BType = "lowpass",
     analog: onp.ToBool = False,
     output: L["ba"] = "ba",
     fs: float | None = None,
@@ -916,7 +916,7 @@ def cheby2(
     N: int,
     rs: float,
     Wn: float | onp.ToFloat1D,
-    btype: _BType = "low",
+    btype: _BType = "lowpass",
     analog: onp.ToBool = False,
     *,
     output: L["zpk"],
@@ -927,7 +927,7 @@ def cheby2(
     N: int,
     rs: float,
     Wn: float | onp.ToFloat1D,
-    btype: _BType = "low",
+    btype: _BType = "lowpass",
     analog: onp.ToBool = False,
     *,
     output: L["sos"],
@@ -941,7 +941,7 @@ def ellip(
     rp: float,
     rs: float,
     Wn: float | onp.ToFloat1D,
-    btype: _BType = "low",
+    btype: _BType = "lowpass",
     analog: onp.ToBool = False,
     output: L["ba"] = "ba",
     fs: float | None = None,
@@ -952,7 +952,7 @@ def ellip(
     rp: float,
     rs: float,
     Wn: float | onp.ToFloat1D,
-    btype: _BType = "low",
+    btype: _BType = "lowpass",
     *,
     analog: onp.ToTrue,
     output: L["zpk"],
@@ -964,7 +964,7 @@ def ellip(
     rp: float,
     rs: float,
     Wn: float | onp.ToFloat1D,
-    btype: _BType = "low",
+    btype: _BType = "lowpass",
     analog: onp.ToFalse = False,
     *,
     output: L["zpk"],
@@ -976,7 +976,7 @@ def ellip(
     rp: float,
     rs: float,
     Wn: float | onp.ToFloat1D,
-    btype: _BType = "low",
+    btype: _BType = "lowpass",
     analog: onp.ToBool = False,
     *,
     output: L["sos"],
@@ -988,7 +988,7 @@ def ellip(
 def bessel(
     N: int,
     Wn: float | onp.ToFloat1D,
-    btype: _BType = "low",
+    btype: _BType = "lowpass",
     analog: onp.ToBool = False,
     output: L["ba"] = "ba",
     norm: _Norm = "phase",
@@ -998,7 +998,7 @@ def bessel(
 def bessel(
     N: int,
     Wn: float,
-    btype: _BTypeSingle = "low",
+    btype: _BTypeSingle = "lowpass",
     *,
     analog: onp.ToTrue,
     output: L["zpk"],
@@ -1009,7 +1009,7 @@ def bessel(
 def bessel(
     N: int,
     Wn: float,
-    btype: _BTypeSingle = "low",
+    btype: _BTypeSingle = "lowpass",
     analog: onp.ToFalse = False,
     *,
     output: L["zpk"],
@@ -1042,7 +1042,7 @@ def bessel(
 def bessel(
     N: int,
     Wn: float | onp.ToFloat1D,
-    btype: _BType = "low",
+    btype: _BType = "lowpass",
     analog: onp.ToBool = False,
     *,
     output: L["sos"],
