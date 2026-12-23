@@ -1,6 +1,14 @@
+from typing import Any
+from typing_extensions import deprecated
+
+import numpy as np
+import numpy.typing as npt
+import optype.numpy as onp
+
 from ._mstats_basic import *
 from ._mstats_extras import *
-from scipy.stats import chisquare, gmean, hmean, zmap, zscore
+from ._stats_py import Power_divergenceResult
+from ._typing import NanPolicy
 
 __all__ = [
     "argstoarray",
@@ -77,3 +85,52 @@ __all__ = [
     "zmap",
     "zscore",
 ]
+
+#
+@deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.chisquare` instead.")
+def chisquare(
+    f_obs: onp.ToFloatND,
+    f_exp: onp.ToFloatND | None = None,
+    ddof: int | onp.ToIntND = 0,
+    axis: int | tuple[int, ...] | None = 0,
+    *,
+    sum_check: bool = True,
+    keepdims: bool = False,
+    nan_policy: NanPolicy = "propagate",
+) -> Power_divergenceResult[np.float64 | Any]: ...
+
+#
+@deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.gmean` instead.")
+def gmean(
+    a: onp.ToComplex | onp.ToComplexND,
+    axis: int | tuple[int, ...] | None = 0,
+    dtype: npt.DTypeLike | None = None,
+    weights: onp.ToFloatND | None = None,
+    *,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> np.float64 | Any: ...
+
+#
+@deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.hmean` instead.")
+def hmean(
+    a: onp.ToComplex | onp.ToComplexND,
+    axis: int | tuple[int, ...] | None = 0,
+    dtype: npt.DTypeLike | None = None,
+    *,
+    weights: onp.ToFloatND | None = None,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> np.float64 | Any: ...
+
+#
+@deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.zmap` instead.")
+def zmap(
+    scores: onp.ToComplexND, compare: onp.ToComplexND, axis: int | None = 0, ddof: int = 0, nan_policy: NanPolicy = "propagate"
+) -> onp.ArrayND[np.float64 | Any]: ...
+
+#
+@deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.zscore` instead.")
+def zscore(
+    a: onp.ToComplexND, axis: int | None = 0, ddof: int = 0, nan_policy: NanPolicy = "propagate"
+) -> onp.ArrayND[np.float64 | Any]: ...

@@ -7,18 +7,22 @@ import numpy as np
 import optype.numpy as onp
 
 from scipy.stats._mstats_basic import F_onewayResult, FriedmanchisquareResult, KruskalResult
+from scipy.stats._stats_py import Power_divergenceResult
 from scipy.stats.mstats import (
     argstoarray,
     brunnermunzel,
+    chisquare,
     compare_medians_ms,
     count_tied_groups,
     describe,
     f_oneway,
     find_repeats,
     friedmanchisquare,
+    gmean,
     hdmedian,
     hdquantiles,
     hdquantiles_sd,
+    hmean,
     idealfourths,
     kendalltau,
     kendalltau_seasonal,
@@ -72,6 +76,8 @@ from scipy.stats.mstats import (
     tvar,
     variation,
     winsorize,
+    zmap,
+    zscore,
 )
 
 ###
@@ -847,3 +853,18 @@ assert_type(rsh(_py_i_1d), onp.MArray1D[np.float64])
 assert_type(rsh(_f32_1d, 0.5), onp.MArray1D[np.float64])
 assert_type(rsh(_m_f64_nd, _f64_1d), onp.MArray1D[np.float64])
 assert_type(rsh(_f80_1d), onp.MArray1D[np.longdouble])
+
+# chisquare
+assert_type(chisquare(_f64_1d), Power_divergenceResult[np.float64 | Any])
+
+# gmean
+assert_type(gmean(_f64_1d), np.float64 | Any)
+
+# hmean
+assert_type(hmean(_f64_1d), np.float64 | Any)
+
+# zmap
+assert_type(zmap(_f64_1d, _f64_1d), onp.ArrayND[np.float64 | Any])
+
+# zscore
+assert_type(zscore(_f64_1d), onp.ArrayND[np.float64 | Any])
