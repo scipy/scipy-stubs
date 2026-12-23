@@ -160,7 +160,11 @@ assert_type(anderson(_f64_2d), SignificanceResult[onp.ArrayND[np.float64] | Any]
 ###
 # anderson_ksamp
 
-assert_type(anderson_ksamp(_f64_nd), SignificanceResult[np.float64 | Any])
+assert_type(anderson_ksamp([_f64_nd, _f64_nd]), SignificanceResult[np.float64 | Any])  # pyrefly:ignore[assert-type]
+assert_type(anderson_ksamp([_f64_1d, _f64_1d]), SignificanceResult[np.float64])
+assert_type(anderson_ksamp([_f32_1d, _f32_1d]), SignificanceResult[np.float32])
+assert_type(anderson_ksamp([_f64_2d, _f64_2d], axis=None), SignificanceResult[np.float64])
+assert_type(anderson_ksamp([_f64_2d, _f64_2d]), SignificanceResult[onp.ArrayND[np.float64] | Any])
 
 ###
 # shapiro

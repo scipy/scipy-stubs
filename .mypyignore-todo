@@ -369,7 +369,6 @@ scipy.stats.__all__
 scipy.stats._fit.fit
 scipy.stats._morestats.DirectionalStats
 scipy.stats._morestats.__all__
-scipy.stats._morestats.anderson_ksamp
 scipy.stats._morestats.circmean
 scipy.stats._morestats.circstd
 scipy.stats._morestats.circvar
