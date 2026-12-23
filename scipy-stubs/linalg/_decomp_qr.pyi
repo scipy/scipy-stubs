@@ -599,48 +599,6 @@ def qr_multiply(
     overwrite_a: bool = False,
     overwrite_c: bool = False,
 ) -> _Tuple2[onp.Array2D[np.float64 | Any]]: ...
-@overload  # 2d +float, c: 1d | 2d
-def qr_multiply(
-    a: onp.ToFloatStrict2D,
-    c: onp.ToFloatStrict1D | onp.ToFloatStrict2D,
-    mode: _Side = "right",
-    pivoting: onp.ToFalse = False,
-    conjugate: bool = False,
-    overwrite_a: bool = False,
-    overwrite_c: bool = False,
-) -> tuple[onp.ArrayND[np.float64 | Any], onp.Array2D[np.float64 | Any]]: ...
-@overload  # Nd +float, c: Nd
-def qr_multiply(
-    a: onp.ToFloatND,
-    c: onp.ToFloatND,
-    mode: _Side = "right",
-    pivoting: onp.ToFalse = False,
-    conjugate: bool = False,
-    overwrite_a: bool = False,
-    overwrite_c: bool = False,
-) -> _Tuple2[onp.ArrayND[np.float64 | Any]]: ...
-@overload  # 2d +float, c: 1d | 2d, pivoting: True
-def qr_multiply(
-    a: onp.ToFloatStrict2D,
-    c: onp.ToFloatStrict1D | onp.ToFloatStrict2D,
-    mode: _Side = "right",
-    *,
-    pivoting: onp.ToTrue,
-    conjugate: bool = False,
-    overwrite_a: bool = False,
-    overwrite_c: bool = False,
-) -> tuple[onp.ArrayND[np.float64 | Any], onp.Array2D[np.float64 | Any], onp.Array1D[np.int32]]: ...
-@overload  # Nd +float, c: Nd, pivoting: True
-def qr_multiply(
-    a: onp.ToFloatND,
-    c: onp.ToFloatND,
-    mode: _Side = "right",
-    *,
-    pivoting: onp.ToTrue,
-    conjugate: bool = False,
-    overwrite_a: bool = False,
-    overwrite_c: bool = False,
-) -> tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any], onp.ArrayND[np.int32]]: ...
 @overload  # 2d catch-all, c: 1d | 2d
 def qr_multiply(
     a: onp.ToComplexStrict2D,
