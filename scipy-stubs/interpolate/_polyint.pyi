@@ -184,7 +184,6 @@ class BarycentricInterpolator(_Interpolator1DWithDerivatives[_YT_co], Generic[_Y
         *,
         wi: onp.ArrayND[npc.floating] | None = None,
         rng: onp.random.ToRNG | None = None,
-        random_state: onp.random.ToRNG | None = None,  # legacy
     ) -> None: ...
     @overload  # yi: c128
     def __init__(
@@ -196,7 +195,18 @@ class BarycentricInterpolator(_Interpolator1DWithDerivatives[_YT_co], Generic[_Y
         *,
         wi: onp.ArrayND[npc.floating] | None = None,
         rng: onp.random.ToRNG | None = None,
-        random_state: onp.random.ToRNG | None = None,  # legacy
+    ) -> None: ...
+    @overload  # random_state=<given>
+    @deprecated("The `random_state` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
+    def __init__(
+        self: BarycentricInterpolator[Any],
+        /,
+        xi: onp.ToFloat1D,
+        yi: onp.ToComplexND | None = None,
+        axis: int = 0,
+        *,
+        wi: onp.ArrayND[npc.floating] | None = None,
+        random_state: onp.random.ToRNG | None,
     ) -> None: ...
 
     #
