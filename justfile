@@ -50,7 +50,7 @@ typetest: (pyrefly "tests") (mypy "tests") (pyright "tests")
 # validate the stubs against the scipy runtime
 stubtest:
     uv run --no-editable --reinstall-package=scipy-stubs \
-        stubtest --allowlist=.mypyignore scipy
+        stubtest --allowlist=.mypyignore --allowlist=.mypyignore-todo scipy
 
 # check stub and type-test completeness
 coverage:

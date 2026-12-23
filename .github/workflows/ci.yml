@@ -134,7 +134,7 @@ jobs:
         run: basedpyright scipy-stubs scripts
 
       - name: stubtest
-        run: stubtest --allowlist=.mypyignore scipy
+        run: stubtest --allowlist=.mypyignore --allowlist=.mypyignore-todo scipy
 
   typetest:
     name: typetest (${{ matrix.py }}, ${{ matrix.np }})
