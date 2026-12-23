@@ -219,7 +219,7 @@ def invfreqz(
     n_zeros: SupportsIndex,
     n_poles: SupportsIndex,
     *,
-    U: onp.ToInt1D | onp.ToJustFloat64_1D | onp.ToJustComplex128_1D | None = None,
+    U: onp.ToArray1D[complex, npc.inexact64 | npc.integer | np.bool] | None = None,
     w: onp.ToFloat1D | None = None,
     fs: float = 6.283185307179586,
     maxiter: SupportsIndex = 0,
