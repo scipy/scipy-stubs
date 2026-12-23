@@ -4,6 +4,8 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from ._spline import sepfir2d
+
 __all__ = [
     "cspline1d",
     "cspline1d_eval",
@@ -12,6 +14,7 @@ __all__ = [
     "qspline1d",
     "qspline1d_eval",
     "qspline2d",
+    "sepfir2d",
     "spline_filter",
     "symiirorder1",
     "symiirorder2",
