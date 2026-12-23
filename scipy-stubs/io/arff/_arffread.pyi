@@ -1,7 +1,7 @@
 import re
 from collections.abc import Iterable, Iterator, Sequence
 from csv import Dialect
-from typing import Any, ClassVar, Final, Generic, Literal, Self
+from typing import Any, ClassVar, Final, Generic, Self
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -88,10 +88,6 @@ class MetaData:
     def types(self, /) -> list[str]: ...
 
 def to_attribute(name: str, attr_string: str) -> Attribute: ...  # undocumented
-def csv_sniffer_has_bug_last_field() -> Literal[False]: ...  # undocumented
-def workaround_csv_sniffer_bug_last_field(
-    sniff_line: str, dialect: Dialect, delimiters: Iterable[str]
-) -> None: ...  # undocumented
 def split_data_line(line: str, dialect: Dialect | None = None) -> tuple[list[str], Dialect]: ...  # undocumented
 def tokenize_attribute(iterable: Iterable[int | str], attribute: str) -> tuple[Attribute, object]: ...  # undocumented
 def tokenize_single_comma(val: str) -> tuple[str, str]: ...  # undocumented
