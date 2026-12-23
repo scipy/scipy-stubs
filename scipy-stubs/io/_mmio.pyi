@@ -75,6 +75,7 @@ class MMFile:
     @deprecated("The default value for `spmatrix` is changing to False in v2.1.")
     def read(self, /, source: FileLike[bytes], *, spmatrix: _NoValueType = ...) -> onp.Array2D[Any] | coo_matrix[Any]: ...
     @overload
+    @deprecated("The value `spmatrix=True` will no longer be supported in v2.2.")
     def read(self, /, source: FileLike[bytes], *, spmatrix: Literal[True]) -> onp.Array2D[Any] | coo_matrix[Any]: ...
     @overload
     def read(
