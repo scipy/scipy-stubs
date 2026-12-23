@@ -79,6 +79,8 @@ from ._ufuncs import (
     kve as kve,
     log1p as log1p,
     log_expit as log_expit,
+    log_gammainc as log_gammainc,
+    log_gammaincc as log_gammaincc,
     log_ndtr as log_ndtr,
     log_wright_bessel as log_wright_bessel,
     loggamma as loggamma,
