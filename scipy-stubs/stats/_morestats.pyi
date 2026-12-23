@@ -51,6 +51,9 @@ _NDT_co = TypeVar(
     bound=npc.floating | onp.ArrayND[npc.floating],
     default=np.float64 | onp.ArrayND[np.float64],
 )  # fmt: skip
+_MedianT_co = TypeVar("_MedianT_co", bound=npc.floating | onp.ArrayND[npc.floating], default=np.float64, covariant=True)
+_StatisticT_co = TypeVar("_StatisticT_co", bound=np.float64 | onp.ArrayND[np.float64], default=np.float64, covariant=True)
+_TableT_co = TypeVar("_TableT_co", bound=onp.ArrayND[np.int_], default=onp.Array2D[np.int_], covariant=True)
 
 type _AsF64 = float | npc.floating64 | onp.ToInt
 type _AsF64_1D = onp.ToArrayStrict1D[float, npc.floating64 | npc.integer | np.bool]
@@ -199,19 +202,21 @@ class WilcoxonResult(BaseBunch[_NDT_co, _NDT_co], Generic[_NDT_co]):  # pyright:
     def __new__(_cls, statistic: _NDT_co, pvalue: _NDT_co) -> Self: ...
     def __init__(self, /, statistic: _NDT_co, pvalue: _NDT_co) -> None: ...
 
-class MedianTestResult[MedianT: npc.floating](BaseBunch[np.float64, np.float64, MedianT, onp.Array2D[np.int_]]):
+class MedianTestResult(
+    BaseBunch[_StatisticT_co, _StatisticT_co, _MedianT_co, _TableT_co], Generic[_MedianT_co, _StatisticT_co, _TableT_co]
+):
     @property
-    def statistic(self, /) -> np.float64: ...
+    def statistic(self, /) -> _StatisticT_co: ...
     @property
-    def pvalue(self, /) -> np.float64: ...
+    def pvalue(self, /) -> _StatisticT_co: ...
     @property
-    def median(self, /) -> MedianT: ...
+    def median(self, /) -> _MedianT_co: ...
     @property
-    def table(self, /) -> onp.Array2D[np.int_]: ...
+    def table(self, /) -> _TableT_co: ...
 
     #
-    def __new__(_cls, statistic: np.float64, pvalue: np.float64, median: MedianT, table: onp.Array2D[np.int_]) -> Self: ...
-    def __init__(self, /, statistic: np.float64, pvalue: np.float64, median: MedianT, table: onp.Array2D[np.int_]) -> None: ...
+    def __new__(_cls, statistic: _StatisticT_co, pvalue: _StatisticT_co, median: _MedianT_co, table: _TableT_co) -> Self: ...
+    def __init__(self, /, statistic: _StatisticT_co, pvalue: _StatisticT_co, median: _MedianT_co, table: _TableT_co) -> None: ...
 
 def bayes_mvs(data: onp.ToFloatND, alpha: onp.ToFloat = 0.9) -> tuple[Mean, Variance, Std_dev]: ...
 
@@ -1757,17 +1762,39 @@ def wilcoxon_result_unpacker(res: WilcoxonResult, _: int) -> _Tuple2[np.float64]
 def wilcoxon_outputs(kwds: dict[str, str]) -> Literal[2, 3]: ...  # undocumented
 
 #
-@overload  # ~f64
+@overload  # ?d, ?d|1d  (workaround)
 def median_test(
-    *samples: _AsF64_ND,
+    sample1: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+    sample2: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape] | onp.ToFloatStrict1D,
+    /,
+    *samples: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape] | onp.ToFloatStrict1D,
+    ties: Literal["below", "above", "ignore"] = "below",
+    correction: bool = True,
+    lambda_: onp.ToFloat | str = 1,
+    nan_policy: NanPolicy = "propagate",
+) -> MedianTestResult[np.float64 | Any, np.float64 | Any, onp.ArrayND[np.int_] | Any]: ...
+@overload  # ?d|1d, ?d  (workaround)
+def median_test(
+    sample1: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape] | onp.ToFloatStrict1D,
+    sample2: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+    /,
+    *samples: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape] | onp.ToFloatStrict1D,
+    ties: Literal["below", "above", "ignore"] = "below",
+    correction: bool = True,
+    lambda_: onp.ToFloat | str = 1,
+    nan_policy: NanPolicy = "propagate",
+) -> MedianTestResult[np.float64 | Any, np.float64 | Any, onp.ArrayND[np.int_] | Any]: ...
+@overload  # 1d ~f64
+def median_test(
+    *samples: _AsF64_1D,
     ties: Literal["below", "above", "ignore"] = "below",
     correction: bool = True,
     lambda_: onp.ToFloat | str = 1,
     nan_policy: NanPolicy = "propagate",
 ) -> MedianTestResult[np.float64]: ...
-@overload  # ~f32
+@overload  # 1d ~f32
 def median_test(
-    *samples: onp.ToJustFloat32_ND,
+    *samples: onp.ToJustFloat32Strict1D,
     ties: Literal["below", "above", "ignore"] = "below",
     correction: bool = True,
     lambda_: onp.ToFloat | str = 1,
@@ -1780,7 +1807,7 @@ def median_test(
     correction: bool = True,
     lambda_: onp.ToFloat | str = 1,
     nan_policy: NanPolicy = "propagate",
-) -> MedianTestResult[np.float64 | Any]: ...
+) -> MedianTestResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any, onp.ArrayND[np.int_] | Any]: ...
 
 #
 @overload  # 0d
