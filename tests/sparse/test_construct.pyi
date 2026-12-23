@@ -38,6 +38,8 @@ _blocks_mixed: list[list[sparse.spmatrix[ScalarType] | sparse.sparray[ScalarType
 
 # TODO(julvandenbroeck): add tests for arrays with unknown shape, like np.ndarray[tuple[int, ...], np.dtype[ScalarType]]
 dense_1d: np.ndarray[tuple[int], np.dtype[ScalarType]]
+dense_1d_f128: np.ndarray[tuple[int], np.dtype[np.float128]]
+dense_1d_c128: np.ndarray[tuple[int], np.dtype[np.complex128]]
 dense_2d: np.ndarray[tuple[int, int], np.dtype[ScalarType]]
 dense_1d_list: list[np.ndarray[tuple[int], np.dtype[ScalarType]]]
 
@@ -69,8 +71,8 @@ assert_type(sparse.diags_array([[1, 2.0], 3j], offsets=[0, 1]), sparse.dia_array
 assert_type(sparse.diags_array([dense_1d, [1.0, 2.0]], offsets=[0, 1]), sparse.dia_array[Any])
 assert_type(sparse.diags_array([dense_1d, [1.0, 2.0]], offsets=[0, 1], format="csr"), sparse.csr_array[Any, tuple[int, int]])
 assert_type(sparse.diags_array(dense_1d), sparse.dia_array[ScalarType])
-assert_type(sparse.diags_array(dense_1d.astype(np.float128)), sparse.dia_array[np.float128])
-assert_type(sparse.diags_array(dense_1d.astype(np.complex128)), sparse.dia_array[np.complex128])
+assert_type(sparse.diags_array(dense_1d_f128), sparse.dia_array[np.float128])
+assert_type(sparse.diags_array(dense_1d_c128), sparse.dia_array[np.complex128])
 assert_type(sparse.diags_array(dense_2d, offsets=int_list), sparse.dia_array[ScalarType])
 assert_type(sparse.diags_array(dense_1d, dtype="bool"), sparse.dia_array[np.bool])
 assert_type(sparse.diags_array(dense_2d, dtype="bool"), sparse.dia_array[np.bool])
