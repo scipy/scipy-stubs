@@ -5,12 +5,13 @@ from typing import Any, assert_type
 import numpy as np
 import optype.numpy as onp
 
-from scipy.stats import Binomial, Logistic, Normal, Uniform
+from scipy.stats import Binomial, Logistic, Normal, Uniform, VonMises
 from scipy.stats._univariate_distribution._distributions import StandardNormal
 
 ###
 
 _i64: np.int64
+_f32: np.float32
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 _f64_3d: onp.Array3D[np.float64]
@@ -113,3 +114,42 @@ assert_type(Binomial(n=_f64_3d, p=0.5), Binomial[tuple[int, int, int]])
 assert_type(Binomial(n=[[[9]]], p=[0.5]), Binomial[tuple[int, int, int]])
 assert_type(Binomial(n=[[[9]]], p=[[0.5]]), Binomial[tuple[int, int, int]])
 assert_type(Binomial(n=[[[9]]], p=[[[0.5]]]), Binomial[tuple[int, int, int]])
+
+###
+# VonMises
+
+_vonmises_0d_f32: VonMises[tuple[()], np.float32]
+_vonmises_0d_f64: VonMises[tuple[()], np.float64]
+_vonmises_1d_f64: VonMises[tuple[int], np.float64]
+
+assert_type(_vonmises_0d_f32.mu, np.float32)
+assert_type(_vonmises_0d_f32.kappa, np.float32)
+assert_type(_vonmises_1d_f64.mu, onp.Array1D[np.float64])
+assert_type(_vonmises_1d_f64.kappa, onp.Array1D[np.float64])
+
+assert_type(VonMises(mu=0.0, kappa=1), VonMises[tuple[()], np.float64])
+assert_type(VonMises(mu=_f32, kappa=1), VonMises[tuple[()], np.float32])
+assert_type(VonMises(mu=0, kappa=_f32), VonMises[tuple[()], np.float32])
+assert_type(VonMises(mu=_i64, kappa=_f32), VonMises[tuple[()], np.float64 | Any])
+assert_type(VonMises(mu=_f64_1d, kappa=1.0), VonMises[tuple[int], np.float64 | Any])
+assert_type(VonMises(mu=0.0, kappa=_f64_1d), VonMises[tuple[int], np.float64 | Any])
+assert_type(VonMises(mu=_f64_2d, kappa=1.0), VonMises[tuple[int, int], np.float64 | Any])
+assert_type(VonMises(mu=0.0, kappa=_f64_2d), VonMises[tuple[int, int], np.float64 | Any])
+assert_type(VonMises(mu=_f64_3d, kappa=1.0), VonMises[tuple[int, int, int], np.float64 | Any])
+assert_type(VonMises(mu=0.0, kappa=_f64_3d), VonMises[tuple[int, int, int], np.float64 | Any])
+assert_type(VonMises(mu=_f64_4d, kappa=1.0), VonMises[onp.AtLeast1D[Any], np.float64 | Any])
+assert_type(VonMises(mu=0.0, kappa=_f64_4d), VonMises[onp.AtLeast1D[Any], np.float64 | Any])
+
+assert_type(_vonmises_0d_f64.pdf(0.5), np.float64)  # type:ignore[assert-type]  # mypy infers 0d
+assert_type(_vonmises_0d_f64.cdf(_f64_1d), onp.Array1D[np.float64])
+assert_type(_vonmises_1d_f64.pdf(0.5), onp.Array1D[np.float64])
+assert_type(_vonmises_0d_f32.mean(), np.float32)
+assert_type(_vonmises_1d_f64.mean(), onp.Array1D[np.float64])
+assert_type(_vonmises_0d_f64.sample(), np.float64)
+assert_type(_vonmises_0d_f64.sample(3), onp.Array1D[np.float64])
+assert_type(_vonmises_0d_f64.moment(2, "central"), np.complex128 | Any)
+assert_type(_vonmises_1d_f64.moment(), onp.Array1D[np.complex128 | Any])
+assert_type(_vonmises_0d_f64.moment(0, method="general"), np.complex128 | Any)
+assert_type(_vonmises_1d_f64.moment(0, method="general"), onp.Array1D[np.complex128 | Any])
+assert_type(_vonmises_0d_f64.skewness(method="quadrature"), np.float64)
+assert_type(_vonmises_0d_f64.kurtosis(method="quadrature"), np.float64)

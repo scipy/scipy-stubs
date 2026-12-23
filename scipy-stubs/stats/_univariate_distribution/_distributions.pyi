@@ -6,10 +6,10 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._core import ContinuousDistribution, DiscreteDistribution, _DistOpts
+from ._core import CircularDistribution, ContinuousDistribution, DiscreteDistribution, _DistOpts
 from ._util import _IntegerInterval, _RealInterval, _RealParameter
 
-__all__ = ["Binomial", "Logistic", "Normal", "Uniform"]
+__all__ = ["Binomial", "Logistic", "Normal", "Uniform", "VonMises"]
 
 ###
 
@@ -339,3 +339,75 @@ class Binomial(DiscreteDistribution[np.float64, _ShapeT_co], __PhantomParamMixin
     def __init__(self: Binomial[onp.AtLeast1D[Any]], /, *, n: onp.ToFloatND, p: _ToFloat_ND, **kw: Unpack[_DistOpts]) -> None: ...
     @overload  # b: >=1-d
     def __init__(self: Binomial[onp.AtLeast1D[Any]], /, *, n: _ToFloat_ND, p: onp.ToFloatND, **kw: Unpack[_DistOpts]) -> None: ...
+
+class VonMises(
+    ContinuousDistribution[_FloatT_co, _ShapeT_co],
+    CircularDistribution[_FloatT_co, _ShapeT_co],
+    __PhantomParamMixin[_ShapeT_co, _FloatT_co],
+    Generic[_ShapeT_co, _FloatT_co],
+):
+    _mu_domain: ClassVar[_RealInterval] = ...
+    _mu_param: ClassVar[_RealParameter] = ...
+    _kappa_domain: ClassVar[_RealInterval] = ...
+    _kappa_param: ClassVar[_RealParameter] = ...
+    _x_support: ClassVar[_RealInterval] = ...
+    _x_param: ClassVar[_RealParameter] = ...
+
+    @property
+    def mu[T](self: __HasPhantomParam[T], /) -> T: ...
+    @property
+    def kappa[T](self: __HasPhantomParam[T], /) -> T: ...
+
+    #
+    @overload  # mu, kappa: 0-d float64
+    def __init__(
+        self: VonMises[_0D, np.float64], /, *, mu: float | onp.ToInt, kappa: float | onp.ToInt, **kw: Unpack[_DistOpts]
+    ) -> None: ...
+    @overload  # mu: 0-d <known dtype>, kappa: 0-d
+    def __init__[FloatT: npc.floating](
+        self: VonMises[_0D, FloatT], /, *, mu: FloatT, kappa: FloatT | int, **kw: Unpack[_DistOpts]
+    ) -> None: ...
+    @overload  # mu: 0-d, kappa: 0-d <known dtype>
+    def __init__[FloatT: npc.floating](
+        self: VonMises[_0D, FloatT], /, *, mu: FloatT | int, kappa: FloatT, **kw: Unpack[_DistOpts]
+    ) -> None: ...
+    @overload  # mu, kappa: 0-d
+    def __init__(
+        self: VonMises[_0D, np.float64 | Any], /, *, mu: onp.ToFloat, kappa: onp.ToFloat, **kw: Unpack[_DistOpts]
+    ) -> None: ...
+    @overload  # mu: 1-d
+    def __init__(
+        self: VonMises[_1D, np.float64 | Any], /, *, mu: onp.ToFloatStrict1D, kappa: _ToFloat_1D, **kw: Unpack[_DistOpts]
+    ) -> None: ...
+    @overload  # kappa: 1-d
+    def __init__(
+        self: VonMises[_1D, np.float64 | Any], /, *, mu: _ToFloat_1D, kappa: onp.ToFloatStrict1D, **kw: Unpack[_DistOpts]
+    ) -> None: ...
+    @overload  # mu: 2-d
+    def __init__(
+        self: VonMises[_2D, np.float64 | Any], /, *, mu: onp.ToFloatStrict2D, kappa: _ToFloat_2D, **kw: Unpack[_DistOpts]
+    ) -> None: ...
+    @overload  # kappa: 2-d
+    def __init__(
+        self: VonMises[_2D, np.float64 | Any], /, *, mu: _ToFloat_2D, kappa: onp.ToFloatStrict2D, **kw: Unpack[_DistOpts]
+    ) -> None: ...
+    @overload  # mu: 3-d
+    def __init__(
+        self: VonMises[_3D, np.float64 | Any], /, *, mu: onp.ToFloatStrict3D, kappa: _ToFloat_3D, **kw: Unpack[_DistOpts]
+    ) -> None: ...
+    @overload  # kappa: 3-d
+    def __init__(
+        self: VonMises[_3D, np.float64 | Any], /, *, mu: _ToFloat_3D, kappa: onp.ToFloatStrict3D, **kw: Unpack[_DistOpts]
+    ) -> None: ...
+    @overload  # mu: >=1-d
+    def __init__(
+        self: VonMises[onp.AtLeast1D[Any], np.float64 | Any], /, *, mu: onp.ToFloatND, kappa: _ToFloat_ND, **kw: Unpack[_DistOpts]
+    ) -> None: ...
+    @overload  # kappa: >=1-d
+    def __init__(
+        self: VonMises[onp.AtLeast1D[Any], np.float64 | Any], /, *, mu: _ToFloat_ND, kappa: onp.ToFloatND, **kw: Unpack[_DistOpts]
+    ) -> None: ...
+    @overload  # mu: None -> ValueError
+    def __init__(self, /, *, mu: None = None, kappa: _ToFloat_ND | None = None, **kw: Unpack[_DistOpts]) -> Never: ...
+    @overload  # kappa: None -> ValueError
+    def __init__(self, /, *, mu: _ToFloat_ND | None = None, kappa: None = None, **kw: Unpack[_DistOpts]) -> Never: ...

@@ -150,7 +150,7 @@ from ._stats_py import (
     zscore,
 )
 from ._survival import ecdf, logrank
-from ._univariate_distribution._distributions import Binomial, Logistic, Normal, Uniform
+from ._univariate_distribution._distributions import Binomial, Logistic, Normal, Uniform, VonMises
 from ._univariate_distribution._extensions import Mixture, abs, exp, log, make_distribution, order_statistic, truncate
 from ._variation import variation
 from ._warnings_errors import ConstantInputWarning, DegenerateDataWarning, FitError, NearConstantInputWarning
@@ -307,6 +307,7 @@ __all__ = [
     "Normal",
     "PermutationMethod",
     "Uniform",
+    "VonMises",
     "abs",
     "alexandergovern",
     "alpha",

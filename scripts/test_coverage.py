@@ -29,8 +29,6 @@ _IGNORED_QUALNAMES: Final = {
     "scipy.stats.mstats.meppf",
     "scipy.stats.mstats.trim1",
     "scipy.stats.mstats.ttest_onesamp",
-    # TODO: new in SciPy 2.0.0, not stubbed yet
-    "scipy.stats.VonMises",
 }
 
 _PACKAGES_PUBLIC: Final = (
