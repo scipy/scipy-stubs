@@ -19,6 +19,7 @@ type _BCType = Literal["not-a-knot", "natural", "clamped", "periodic"]
 type _ToBCSide = Literal["clamped", "natural"] | Iterable[tuple[int, onp.ToComplex | onp.ToComplexND]] | None
 type _ToBCType = tuple[_ToBCSide, _ToBCSide] | _BCType
 type _LSQMethod = Literal["qr", "norm-eq"]
+type _ToClampValue = onp.ToFloat | onp.ToFloatND | None
 
 ###
 
@@ -166,6 +167,8 @@ def make_lsq_spline(
     check_finite: bool = True,
     *,
     method: _LSQMethod = "qr",
+    clamp_values: tuple[_ToClampValue, _ToClampValue] | None = None,
+    bc_type: Literal["periodic"] | None = None,
 ) -> BSpline[np.float64]: ...
 @overload
 def make_lsq_spline(
@@ -178,6 +181,8 @@ def make_lsq_spline(
     check_finite: bool = True,
     *,
     method: _LSQMethod = "qr",
+    clamp_values: tuple[_ToClampValue, _ToClampValue] | None = None,
+    bc_type: Literal["periodic"] | None = None,
 ) -> BSpline[np.complex128]: ...
 @overload
 def make_lsq_spline(
@@ -190,6 +195,8 @@ def make_lsq_spline(
     check_finite: bool = True,
     *,
     method: _LSQMethod = "qr",
+    clamp_values: tuple[_ToClampValue, _ToClampValue] | None = None,
+    bc_type: Literal["periodic"] | None = None,
 ) -> BSpline[Any]: ...
 
 # NOTE: will unsafely cast complex input to float64
