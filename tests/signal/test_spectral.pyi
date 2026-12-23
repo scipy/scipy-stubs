@@ -40,8 +40,6 @@ _mode_real: Literal["psd", "magnitude", "angle", "phase"]
 assert_type(lombscargle(_i64_1d, _i64_1d, _i64_1d), _F64_1D)
 assert_type(lombscargle(_f32_1d, _f32_1d, _f32_1d), _F64_1D)
 assert_type(lombscargle(_f64_1d, _f64_1d, _f64_1d), _F64_1D)
-assert_type(lombscargle(_f64_1d, _f64_1d, _f64_1d, precenter=False), _F64_1D)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(lombscargle(_f64_1d, _f64_1d, _f64_1d, precenter=True), _F64_1D)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 # periodogram
 
