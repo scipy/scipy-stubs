@@ -85,13 +85,6 @@ scipy.linalg._flapack.zpbcon
 scipy.linalg._flapack.ztbcon
 scipy.linalg._sketches.cwt_matrix
 
-scipy.optimize._basinhopping.OptimizeResult
-scipy.optimize._constraints.NonlinearConstraint.__class_getitem__
-scipy.optimize._constraints.standardize_bounds
-scipy.optimize._linesearch.line_search_BFGS
-scipy.optimize._lsq.common.right_multiply
-scipy.optimize._trustregion_constr.projections.sksparse_available
-
 scipy.sparse._base.sparray
 scipy.sparse._matrix.spmatrix
 

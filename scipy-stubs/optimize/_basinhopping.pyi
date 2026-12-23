@@ -26,7 +26,7 @@ class _AcceptTestFun(Protocol[_FT_contra]):
     ) -> bool | Literal["force accept"]: ...
 
 @type_check_only
-class OptimizeResult(_OptimizeResult):
+class _BasinhoppingResult(_OptimizeResult):
     minimization_failures: int
     lowest_optimization_result: _MinimizeResult
 
@@ -62,7 +62,7 @@ def basinhopping(
     seed: onp.random.ToRNG | None = None,
     target_accept_rate: onp.ToFloat = 0.5,
     stepwise_factor: onp.ToFloat = 0.9,
-) -> OptimizeResult: ...
+) -> _BasinhoppingResult: ...
 @overload  # minimizer_kwargs={"jac": True, ...}
 def basinhopping(
     func: Callable[Concatenate[_Float1D, ...], tuple[onp.ToFloat, onp.ToFloat1D]],
@@ -82,4 +82,4 @@ def basinhopping(
     seed: onp.random.ToRNG | None = None,
     target_accept_rate: onp.ToFloat = 0.5,
     stepwise_factor: onp.ToFloat = 0.9,
-) -> OptimizeResult: ...
+) -> _BasinhoppingResult: ...

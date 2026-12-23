@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from typing import Concatenate, Literal
+from typing import Concatenate
 
 import numpy as np
 import optype.numpy as onp
@@ -68,18 +68,6 @@ def line_search_armijo(
     c1: onp.ToFloat = 1e-4,
     alpha0: onp.ToFloat = 1,
 ) -> tuple[_Float | None, int, _Float]: ...
-
-# undocumented
-def line_search_BFGS(
-    f: _Fun1D[onp.ToFloat],
-    xk: onp.ToFloat1D,
-    pk: onp.ToFloat1D,
-    gfk: onp.ToFloat1D,
-    old_fval: onp.ToFloat,
-    args: tuple[object, ...] = (),
-    c1: onp.ToFloat = 1e-4,
-    alpha0: onp.ToFloat = 1,
-) -> tuple[_Float | None, int, Literal[0], _Float]: ...
 
 #
 def scalar_search_wolfe1(

@@ -7,9 +7,10 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 from numpy_typing_compat import ABCPolyBase
 
+from ._constraints import standardize_bounds as standardize_bounds
 from ._hessian_update_strategy import HessianUpdateStrategy
 from ._optimize import OptimizeResult as _OptimizeResult, _DoesMap
-from ._typing import Bound, Bounds, Constraint, Constraints, MethodMimimize, MethodMinimizeScalar
+from ._typing import Bounds, Constraint, Constraints, MethodMimimize, MethodMinimizeScalar
 from scipy.sparse._base import _spbase
 from scipy.sparse.linalg import LinearOperator
 
@@ -431,5 +432,4 @@ def minimize_scalar[ResultT: _OptimizeResult[Any]](
 ) -> ResultT: ...
 
 # undocumented
-def standardize_bounds(bounds: Bounds, x0: onp.ToFloat1D, meth: MethodMimimize) -> Bounds | list[Bound]: ...
 def standardize_constraints(constraints: Constraints, x0: onp.ToFloat1D, meth: MethodMimimize) -> list[Constraint]: ...
