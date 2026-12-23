@@ -197,7 +197,7 @@ class AAA(_BarycentricRational[_ScalarT_co, tuple[int]], Generic[_ScalarT_co]):
     def clean_up(self, /, cleanup_tol: float = 1e-13) -> int: ...
 
 class FloaterHormannInterpolator(_BarycentricRational[_ScalarT_co, _ShapeT_co], Generic[_ScalarT_co, _ShapeT_co]):
-    weights: onp.Array1D[np.float64 | Any]
+    weights: onp.Array1D[_ScalarT_co]
 
     @overload
     def __init__(
@@ -213,7 +213,7 @@ class FloaterHormannInterpolator(_BarycentricRational[_ScalarT_co, _ShapeT_co], 
     def __init__[ST: npc.inexact, ShapeT: tuple[int, ...]](
         self: FloaterHormannInterpolator[ST, ShapeT],
         /,
-        points: onp.ToArray1D[int, ST],
+        points: onp.ToArray1D[ST, ST],
         values: onp.ArrayND[ST, ShapeT],
         *,
         d: int = 3,
