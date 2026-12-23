@@ -114,8 +114,6 @@ scipy.optimize._linesearch.line_search_BFGS
 scipy.optimize._lsq.common.right_multiply
 scipy.optimize._trustregion_constr.projections.sksparse_available
 
-scipy.signal._czt.CZT.__init__
-scipy.signal._czt.czt_points
 scipy.signal._delegators.czt_points_signature
 scipy.signal._delegators.czt_signature
 scipy.signal._delegators.decimate_signature

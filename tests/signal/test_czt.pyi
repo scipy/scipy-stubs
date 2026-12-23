@@ -23,26 +23,29 @@ _f80_nd: onp.ArrayND[np.float128]
 _czt_transform = CZT(16)
 assert_type(_czt_transform.m, int)
 assert_type(_czt_transform.n, int)
-assert_type(_czt_transform.points(), onp.Array1D[np.complex128])
-assert_type(_czt_transform(_f64_1d), onp.Array1D[np.complex128])
-assert_type(_czt_transform(_f64_2d), onp.Array2D[np.complex128])
-assert_type(_czt_transform(_f64_3d), onp.Array3D[np.complex128])
-assert_subtype[onp.ArrayND[np.complex128]](_czt_transform(_f64_nd))
+assert_type(_czt_transform.points(), onp.Array1D[np.complex128 | Any])
+assert_type(_czt_transform(_f64_1d), onp.Array1D[np.complex128 | Any])
+assert_type(_czt_transform(_f64_2d), onp.Array2D[np.complex128 | Any])
+assert_type(_czt_transform(_f64_3d), onp.Array3D[np.complex128 | Any])
+assert_subtype[onp.ArrayND[np.complex128 | Any]](_czt_transform(_f64_nd))
 assert_type(_czt_transform(_f80_nd), onp.ArrayND[np.clongdouble])
+assert_type(CZT(16, xp=np, device="cpu", dtype=np.complex64), CZT)
 
 # ZoomFFT
 
 _zoom_transform = ZoomFFT(16, 0.5)
-assert_type(_zoom_transform(_f64_1d), onp.Array1D[np.complex128])
-assert_type(_zoom_transform(_f64_2d), onp.Array2D[np.complex128])
-assert_type(_zoom_transform(_f64_3d), onp.Array3D[np.complex128])
-assert_subtype[onp.ArrayND[np.complex128]](_zoom_transform(_f64_nd))
+assert_type(_zoom_transform(_f64_1d), onp.Array1D[np.complex128 | Any])
+assert_type(_zoom_transform(_f64_2d), onp.Array2D[np.complex128 | Any])
+assert_type(_zoom_transform(_f64_3d), onp.Array3D[np.complex128 | Any])
+assert_subtype[onp.ArrayND[np.complex128 | Any]](_zoom_transform(_f64_nd))
 assert_type(_zoom_transform.f1, float | Any)
 assert_type(_zoom_transform.f2, float | Any)
 
 # czt_points
 
 assert_type(czt_points(16), onp.Array1D[np.complex128])
+assert_type(czt_points(16, dtype=np.complex64), onp.Array1D[np.complex64])
+assert_type(czt_points(16, xp=np), Any)
 
 # czt
 
