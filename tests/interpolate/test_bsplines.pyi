@@ -47,3 +47,4 @@ assert_type(make_lsq_spline(_f64_1d, _f64_c128_1d, _f64_1d, bc_type="periodic"),
 # make_smoothing_spline
 
 assert_type(make_smoothing_spline(_f64_1d, _f64_1d), BSpline[np.float64])
+assert_type(make_smoothing_spline(_f64_1d, _f64_2d, t=_f64_1d, axis=1), BSpline[np.float64])
