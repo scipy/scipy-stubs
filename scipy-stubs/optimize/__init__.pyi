@@ -1,4 +1,5 @@
 from ._basinhopping import basinhopping
+from ._biteopt_py import biteopt
 from ._cobyla_py import fmin_cobyla
 from ._constraints import Bounds, LinearConstraint, NonlinearConstraint
 from ._differentialevolution import differential_evolution
@@ -81,6 +82,7 @@ __all__ = [
     "approx_fprime",
     "basinhopping",
     "bisect",
+    "biteopt",
     "bracket",
     "brent",
     "brenth",
