@@ -10,6 +10,7 @@ from optype.test import assert_subtype
 from scipy.stats import Mixture, Uniform, abs, distributions, exp, log, make_distribution, order_statistic, truncate
 from scipy.stats._univariate_distribution._core import (
     ContinuousDistribution,
+    DiscreteDistribution,
     FoldedDistribution,
     MonotonicTransformedDistribution,
     ShiftedScaledDistribution,
@@ -61,6 +62,16 @@ class _MultiDuckRV:
     @property
     def support(self) -> dict[str, tuple[float, float]]: ...
     def pdf(self, x: float, /, *, quack: float, swim: float) -> np.float64: ...
+
+@type_check_only
+class _DiscreteDuckRV:
+    @property
+    def __make_distribution_version__(self) -> str: ...
+    @property
+    def parameters(self) -> dict[str, dict[str, str | tuple[float, float]]]: ...
+    @property
+    def support(self) -> tuple[int, str]: ...
+    def pmf(self, x: onp.ArrayND[np.float64], n: float, p: float) -> onp.ArrayND[np.float64]: ...
 
 ###
 
@@ -143,17 +154,21 @@ assert_type(Mixture([_uniform_0d_f64, _uniform_0d_f64]), Mixture[np.float64])
 ###
 # make_distribution
 
-assert_subtype[type[ContinuousDistribution]](make_distribution(_DuckRV()))
-assert_subtype[type[ContinuousDistribution]](make_distribution(_MultiDuckRV()))
+assert_subtype[ContinuousDistribution[np.float64, _0d]](make_distribution(_DuckRV())(quack=1.0))
+assert_type(make_distribution(_DuckRV())(quack=_f64_1d).cdf(1.0), onp.Array1D[np.float64])
+assert_subtype[ContinuousDistribution[np.float64, _0d]](make_distribution(_MultiDuckRV())(quack=1.0))
+assert_subtype[DiscreteDistribution[np.float64, _0d]](make_distribution(_DiscreteDuckRV())(n=9, p=0.5))
+assert_type(make_distribution(_DiscreteDuckRV())(n=_i64_1d, p=_f64_1d).cdf(1.0), onp.Array1D[np.float64])
 
 _LogUniform = make_distribution(distributions.loguniform)
 assert_type(_LogUniform(a=1.0, b=2.0).cdf(1.0), np.float64)  # type:ignore[assert-type]  # mypy infers 0d
 assert_type(_LogUniform(a=_f64_1d, b=_f64_1d, cache_policy="no_cache").cdf(1.0), onp.Array1D[np.float64])
 assert_type(_LogUniform(a=_f64_2d, b=_f64_2d).cdf(1.0), onp.Array2D[np.float64])
-assert_type(_LogUniform(a=_f64_nd, b=_f64_nd).cdf(1.0), onp.ArrayND[np.float64])
+assert_type(_LogUniform(a=_f64_nd, b=_f64_nd).cdf(1.0), onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
+assert_type(_LogUniform(a=1.0, b=_f64_1d).mean(), onp.ArrayND[np.float64, tuple[int, *tuple[Any, ...]]] | Any)
 
 _Geometric = make_distribution(distributions.geom)
 assert_type(_Geometric(p=0.5).cdf(1.0), np.float64)  # type:ignore[assert-type]  # mypy infers 0d
 assert_type(_Geometric(p=_f64_1d, validation_policy="skip_all").cdf(1.0), onp.Array1D[np.float64])
 assert_type(_Geometric(p=_f64_2d).cdf(1.0), onp.Array2D[np.float64])
-assert_type(_Geometric(p=_f64_nd).cdf(1.0), onp.ArrayND[np.float64])
+assert_type(_Geometric(p=_f64_nd).cdf(1.0), onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
