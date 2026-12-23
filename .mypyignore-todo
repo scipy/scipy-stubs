@@ -137,7 +137,6 @@ scipy.sparse.linalg._dsolve.linsolve.spsolve
 scipy.sparse.linalg._interface.LinearOperator.ndim
 scipy.sparse.linalg._interface._CustomLinearOperator.__init__
 
-scipy.special.__all__
 scipy.special._basic.__all__
 scipy.special._basic.polygamma
 scipy.special._basic.sinc
@@ -164,7 +163,6 @@ scipy.special._special_ufuncs.chndtr
 scipy.special._special_ufuncs.chndtridf
 scipy.special._special_ufuncs.chndtrinc
 scipy.special._special_ufuncs.chndtrix
-scipy.special._special_ufuncs.digammainv
 scipy.special._special_ufuncs.elliprc
 scipy.special._special_ufuncs.elliprd
 scipy.special._special_ufuncs.elliprf
@@ -259,7 +257,6 @@ scipy.special._support_alternative_backends.chndtridf
 scipy.special._support_alternative_backends.chndtrinc
 scipy.special._support_alternative_backends.chndtrix
 scipy.special._support_alternative_backends.dawsn
-scipy.special._support_alternative_backends.digammainv
 scipy.special._support_alternative_backends.ellip_harm
 scipy.special._support_alternative_backends.ellip_harm_2
 scipy.special._support_alternative_backends.ellip_normal
@@ -387,10 +384,6 @@ scipy.special._support_alternative_backends.wrightomega
 scipy.special._support_alternative_backends.yv
 scipy.special._support_alternative_backends.yve
 scipy.special._ufunc_tools._with_cache_optimization
-scipy.special._ufuncs.__all__
-scipy.special._ufuncs.digammainv
-scipy.special.cython_special.digammainv
-scipy.special.digammainv
 
 scipy.stats.__all__
 scipy.stats._fit.fit
