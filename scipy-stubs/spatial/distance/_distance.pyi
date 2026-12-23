@@ -491,8 +491,6 @@ def yule(u: onp.ToFloatND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> 
 
 type _ToFloatMax2D = onp.ToFloatStrict2D | onp.ToFloatStrict1D
 type _ToFloatMax3D = onp.ToFloatStrict3D | _ToFloatMax2D
-type _ToComplexMax2D = onp.ToComplexStrict2D | onp.ToComplexStrict1D
-type _ToJustComplexMax2D = onp.ToJustComplexStrict2D | onp.ToJustComplexStrict1D
 
 #
 @overload  # ?d, nd  (workaround)
@@ -545,58 +543,16 @@ def euclidean(u: onp.ToFloatStrict3D, v: _ToFloatMax3D, w: onp.ToFloatStrict1D |
 def euclidean(u: onp.ToFloatND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> onp.ArrayND[np.float64] | Any: ...
 
 #
-@overload  # 1d float, 1d float
-def sqeuclidean(u: onp.ToFloatStrict1D, v: onp.ToFloatStrict1D, w: onp.ToFloat1D | None = None) -> np.float64: ...
-@overload  # 1d complex, 1d +complex
-def sqeuclidean(u: onp.ToJustComplexStrict1D, v: onp.ToComplexStrict1D, w: onp.ToFloat1D | None = None) -> np.complex128: ...
-@overload  # 1d +complex, 1d complex
-def sqeuclidean(u: onp.ToComplexStrict1D, v: onp.ToJustComplexStrict1D, w: onp.ToFloat1D | None = None) -> np.complex128: ...
-@overload  # 1d +complex, 1d +complex
-def sqeuclidean(
-    u: onp.ToComplexStrict1D, v: onp.ToComplexStrict1D, w: onp.ToFloat1D | None = None
-) -> np.float64 | np.complex128: ...
-@overload  # 1d float, 2d float
-def sqeuclidean(u: onp.ToFloatStrict1D, v: onp.ToFloatStrict2D, w: onp.ToFloat1D | None = None) -> onp.Array1D[np.float64]: ...
-@overload  # 1d complex, 2d +complex
-def sqeuclidean(
-    u: onp.ToJustComplexStrict1D, v: onp.ToComplexStrict2D, w: onp.ToFloat1D | None = None
-) -> onp.Array1D[np.complex128]: ...
-@overload  # 1d +complex, 2d complex
-def sqeuclidean(
-    u: onp.ToComplexStrict1D, v: onp.ToJustComplexStrict2D, w: onp.ToFloat1D | None = None
-) -> onp.Array1D[np.complex128]: ...
-@overload  # 1d +complex, 2d +complex
-def sqeuclidean(
-    u: onp.ToComplexStrict1D, v: onp.ToComplexStrict2D, w: onp.ToFloat1D | None = None
-) -> onp.Array1D[np.float64 | np.complex128]: ...
-@overload  # 2d float, {1,2}d float
-def sqeuclidean(u: onp.ToFloatStrict2D, v: _ToFloatMax2D, w: onp.ToFloat1D | None = None) -> onp.Array1D[np.float64]: ...
-@overload  # 2d complex, {1,2}d +complex
-def sqeuclidean(
-    u: onp.ToJustComplexStrict2D, v: _ToComplexMax2D, w: onp.ToFloat1D | None = None
-) -> onp.Array1D[np.complex128]: ...
-@overload  # 2d +complex, {1,2}d complex
-def sqeuclidean(
-    u: onp.ToComplexStrict2D, v: _ToJustComplexMax2D, w: onp.ToFloat1D | None = None
-) -> onp.Array1D[np.complex128]: ...
-@overload  # 2d +complex, {1,2}d +complex
-def sqeuclidean(
-    u: onp.ToComplexStrict2D, v: _ToComplexMax2D, w: onp.ToFloat1D | None = None
-) -> onp.Array1D[np.float64 | np.complex128]: ...
-@overload  # Nd float, Nd float
-def sqeuclidean(u: onp.ToFloatND, v: onp.ToFloatND, w: onp.ToFloat1D | None = None) -> onp.ArrayND[np.float64] | Any: ...
-@overload  # Nd complex, Nd +complex
-def sqeuclidean(
-    u: onp.ToJustComplexND, v: onp.ToComplexND, w: onp.ToFloat1D | None = None
-) -> onp.ArrayND[np.complex128] | Any: ...
-@overload  # Nd +complex, Nd complex
-def sqeuclidean(
-    u: onp.ToComplexND, v: onp.ToJustComplexND, w: onp.ToFloat1D | None = None
-) -> onp.ArrayND[np.complex128] | Any: ...
-@overload  # Nd +complex, Nd +complex
-def sqeuclidean(
-    u: onp.ToComplexND, v: onp.ToComplexND, w: onp.ToFloat1D | None = None
-) -> onp.ArrayND[np.float64 | np.complex128] | Any: ...
+@overload  # ?d, nd  (workaround)
+def sqeuclidean(u: _ToFloatStrictND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
+@overload  # nd, ?d  (workaround)
+def sqeuclidean(u: onp.ToFloatND, v: _ToFloatStrictND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
+@overload  # 1d ~f32, 1d ~f32
+def sqeuclidean(u: onp.ToJustFloat32Strict1D, v: onp.ToJustFloat32Strict1D, w: None = None) -> np.float32: ...
+@overload  # 1d, 1d
+def sqeuclidean(u: onp.ToFloatStrict1D, v: onp.ToFloatStrict1D, w: onp.ToFloatStrict1D | None = None) -> np.float64: ...
+@overload  # fallback
+def sqeuclidean(u: onp.ToComplexND, v: onp.ToComplexND, w: onp.ToFloatND | None = None) -> onp.ArrayND[np.float64] | Any: ...
 
 #
 def num_obs_dm(d: onp.ToArray2D) -> int: ...
