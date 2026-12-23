@@ -133,7 +133,7 @@ def orth(
     overwrite_a: bool = False,
     check_finite: bool = True,
     lapack_driver: _LapackDriver = "gesdd",
-) -> onp.ArrayND[np.float64]: ...
+) -> onp.Array2D[np.float64]: ...
 @overload
 def orth(
     A: onp.ToJustComplex128_ND,
@@ -142,7 +142,7 @@ def orth(
     overwrite_a: bool = False,
     check_finite: bool = True,
     lapack_driver: _LapackDriver = "gesdd",
-) -> onp.ArrayND[np.complex128]: ...
+) -> onp.Array2D[np.complex128]: ...
 @overload
 def orth[InexactT: np.float32 | np.float64 | np.complex64 | np.complex128](
     A: onp.ToArrayND[InexactT, InexactT],
@@ -151,7 +151,7 @@ def orth[InexactT: np.float32 | np.float64 | np.complex64 | np.complex128](
     overwrite_a: bool = False,
     check_finite: bool = True,
     lapack_driver: _LapackDriver = "gesdd",
-) -> onp.ArrayND[InexactT]: ...
+) -> onp.Array2D[InexactT]: ...
 
 #
 @overload
@@ -162,7 +162,7 @@ def null_space(
     overwrite_a: bool = False,
     check_finite: bool = True,
     lapack_driver: _LapackDriver = "gesdd",
-) -> onp.ArrayND[np.float64]: ...
+) -> onp.Array2D[np.float64]: ...
 @overload
 def null_space(
     A: onp.ToJustComplex128_ND,
@@ -171,7 +171,7 @@ def null_space(
     overwrite_a: bool = False,
     check_finite: bool = True,
     lapack_driver: _LapackDriver = "gesdd",
-) -> onp.ArrayND[np.complex128]: ...
+) -> onp.Array2D[np.complex128]: ...
 @overload
 def null_space[InexactT: np.float32 | np.float64 | np.complex64 | np.complex128](
     A: onp.ToArrayND[InexactT, InexactT],
@@ -180,7 +180,7 @@ def null_space[InexactT: np.float32 | np.float64 | np.complex64 | np.complex128]
     overwrite_a: bool = False,
     check_finite: bool = True,
     lapack_driver: _LapackDriver = "gesdd",
-) -> onp.ArrayND[InexactT]: ...
+) -> onp.Array2D[InexactT]: ...
 
 #
 @overload  # ?d +f64  (workaround)

@@ -8,6 +8,7 @@ from scipy.linalg import diagsvd, null_space, orth, subspace_angles, svd, svdval
 
 ###
 
+_py_f_1d: list[float]
 _py_i_2d: list[list[int]]
 _py_f_2d: list[list[float]]
 _py_c_2d: list[list[complex]]
@@ -93,20 +94,22 @@ assert_type(diagsvd([1.0, 2.0], 2, 3), onp.ArrayND[np.float64])  # type: ignore[
 
 # orth
 
-assert_type(orth(_f64_nd), onp.ArrayND[np.float64])
-assert_type(orth(_py_f_2d), onp.ArrayND[np.float64])
-assert_type(orth(_py_c_2d), onp.ArrayND[np.complex128])
-assert_type(orth(_f32_nd), onp.ArrayND[np.float32])
-assert_type(orth(_c64_nd), onp.ArrayND[np.complex64])
-assert_type(orth(_f64_nd, overwrite_a=True, check_finite=False, lapack_driver="gesvd"), onp.ArrayND[np.float64])
+assert_type(orth(_f64_nd), onp.Array2D[np.float64])
+assert_type(orth(_py_f_1d), onp.Array2D[np.float64])
+assert_type(orth(_py_f_2d), onp.Array2D[np.float64])
+assert_type(orth(_py_c_2d), onp.Array2D[np.complex128])
+assert_type(orth(_f32_nd), onp.Array2D[np.float32])
+assert_type(orth(_c64_nd), onp.Array2D[np.complex64])
+assert_type(orth(_f64_nd, overwrite_a=True, check_finite=False, lapack_driver="gesvd"), onp.Array2D[np.float64])
 
 # null_space
 
-assert_type(null_space(_f64_nd), onp.ArrayND[np.float64])
-assert_type(null_space(_py_f_2d), onp.ArrayND[np.float64])
-assert_type(null_space(_py_c_2d), onp.ArrayND[np.complex128])
-assert_type(null_space(_f32_nd), onp.ArrayND[np.float32])
-assert_type(null_space(_c64_nd), onp.ArrayND[np.complex64])
+assert_type(null_space(_f64_nd), onp.Array2D[np.float64])
+assert_type(null_space(_py_f_1d), onp.Array2D[np.float64])
+assert_type(null_space(_py_f_2d), onp.Array2D[np.float64])
+assert_type(null_space(_py_c_2d), onp.Array2D[np.complex128])
+assert_type(null_space(_f32_nd), onp.Array2D[np.float32])
+assert_type(null_space(_c64_nd), onp.Array2D[np.complex64])
 
 # subspace_angles
 
