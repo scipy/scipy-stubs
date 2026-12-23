@@ -1,7 +1,6 @@
 
 scipy.interpolate._dierckx.fpback_clamped
 scipy.interpolate._fitpack_repro.add_knot
-scipy.interpolate._ndgriddata.NearestNDInterpolator.tree
 scipy.interpolate._rbfinterp_np._monomial_powers
 scipy.interpolate._rbfinterp_pythran.cubic
 scipy.interpolate._rbfinterp_pythran.gaussian
