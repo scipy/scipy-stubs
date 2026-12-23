@@ -138,6 +138,7 @@ assert_type(gausspulse(t=1.0, retquad=False, retenv=True), tuple[np.float64, np.
 assert_type(gausspulse(t=1.0, retquad=True, retenv=False), tuple[np.float64, np.float64])
 assert_type(gausspulse(t=1.0, retquad=True, retenv=True), tuple[np.float64, np.float64, np.float64])
 
+assert_type(gausspulse(_f32_1d), onp.Array1D[np.float32])
 assert_type(gausspulse(_f64_1d), onp.Array1D[np.float64])
 assert_type(gausspulse(_f64_1d, 1.0, 1.0, 1.0, 1.0, False, False), onp.Array1D[np.float64])
 assert_type(gausspulse(_f64_1d, 1.0, 1.0, 1.0, 1.0, retquad=False, retenv=False), onp.Array1D[np.float64])
@@ -158,4 +159,12 @@ assert_type(gausspulse(t=_f64_2d, retquad=True, retenv=False), tuple[onp.Array2D
 assert_type(
     gausspulse(t=_f64_2d, retquad=True, retenv=True),
     tuple[onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array2D[np.float64]],
+)
+
+assert_type(gausspulse([0.0, 1.0]), onp.ArrayND[np.float64, _WA])
+assert_type(gausspulse([0.0, 1.0], retenv=True), tuple[onp.ArrayND[np.float64, _WA], onp.ArrayND[np.float64, _WA]])
+assert_type(gausspulse([0.0, 1.0], retquad=True), tuple[onp.ArrayND[np.float64, _WA], onp.ArrayND[np.float64, _WA]])
+assert_type(
+    gausspulse([0.0, 1.0], retquad=True, retenv=True),
+    tuple[onp.ArrayND[np.float64, _WA], onp.ArrayND[np.float64, _WA], onp.ArrayND[np.float64, _WA]],
 )
