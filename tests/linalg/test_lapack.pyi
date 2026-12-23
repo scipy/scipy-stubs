@@ -2,11 +2,37 @@
 
 from typing import assert_type
 
+import numpy as np
+import optype.numpy as onp
+
 from scipy.linalg import get_lapack_funcs
 from scipy.linalg.blas import _FortranFunction
+from scipy.linalg.lapack import cgesvdx, cgesvdx_lwork, clansb, cpbcon, ctbcon
+
+_c64_2d: onp.Array2D[np.complex64]
 
 ###
 # get_lapack_funcs
 
 assert_type(get_lapack_funcs("getrf"), _FortranFunction)
 assert_type(get_lapack_funcs(["getrf", "getrs"]), list[_FortranFunction])
+
+###
+# cgesvdx
+assert_type(cgesvdx(_c64_2d), tuple[onp.Array2D[np.complex64], onp.Array1D[np.float32], onp.Array2D[np.complex64], int, int])
+
+###
+# cgesvdx_lwork
+assert_type(cgesvdx_lwork(2, 2), tuple[complex, int])
+
+###
+# clansb
+assert_type(clansb(1, _c64_2d), float)
+
+###
+# cpbcon
+assert_type(cpbcon(1, _c64_2d, 1.0), tuple[float, int])
+
+###
+# ctbcon
+assert_type(ctbcon(1, _c64_2d), tuple[float, int])
