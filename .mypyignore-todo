@@ -58,11 +58,6 @@ scipy.interpolate._rbfinterp_xp.matern1_2
 scipy.interpolate._rbfinterp_xp.matern3_2
 scipy.interpolate._rbfinterp_xp.matern5_2
 
-scipy.io.arff._arffread.csv_sniffer_has_bug_last_field
-scipy.io.arff._arffread.workaround_csv_sniffer_bug_last_field
-scipy.io.matlab._mio5_utils.VarReader5.read_real_complex
-scipy.io.wavfile.WAVE_FORMAT.WMF_SPECTRUM_ANALYZER
-
 scipy.linalg._batched_linalg.error
 scipy.linalg._fblas.__f2py_numpy_version__
 scipy.linalg._fblas.csymv
