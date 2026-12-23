@@ -206,6 +206,7 @@ def make_smoothing_spline(
     w: onp.ToFloat1D | None = None,
     lam: onp.ToFloat | None = None,
     *,
+    t: onp.ToFloat1D | None = None,
     axis: SupportsIndex = 0,
 ) -> BSpline[np.float64]: ...
 

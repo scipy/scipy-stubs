@@ -46,7 +46,6 @@ scipy.integrate._rules._gauss_kronrod.GaussKronrodQuadrature.__init__
 scipy.integrate._rules._gauss_legendre.GaussLegendreQuadrature.__init__
 scipy.integrate._rules._genz_malik.GenzMalikCubature.__init__
 
-scipy.interpolate._bsplines.make_smoothing_spline
 scipy.interpolate._dierckx.fpback_clamped
 scipy.interpolate._fitpack_repro.add_knot
 scipy.interpolate._ndbspline.make_ndbspl
