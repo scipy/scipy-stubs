@@ -64,7 +64,7 @@ type _Axes = object  # placeholder for `matplotlib.axes.Axes`
 type _ValidationPolicy = L["skip_all"] | None
 type _CachePolicy = L["no_cache"] | None
 type _PlotQuantity = L["x", "pdf", "cdf", "ccdf", "icdf", "iccdf", "logpdf", "logcdf", "logccdf", "ilogcdf", "ilogccdf"]
-type _SMomentMethod = L["formula", "general", "transform", "normalize", "cache"]
+type _SMomentMethod = L["formula", "general", "transform", "quadrature", "normalize", "cache"]
 type _CMomentMethod = L["formula", "transform", "quadrature", "cache", "normalize"]
 type _RMomentMethod = L["formula", "transform", "quadrature", "cache"]
 
@@ -1428,6 +1428,28 @@ class ContinuousDistribution(UnivariateDistribution[_FloatT_co, _ShapeT_co], Gen
 
 #
 class DiscreteDistribution(UnivariateDistribution[_RealT_co, _ShapeT_co], Generic[_RealT_co, _ShapeT_co]): ...
+
+#
+class CircularDistribution(UnivariateDistribution[_XT_co, _ShapeT0_co], Generic[_XT_co, _ShapeT0_co]):
+    @override
+    @overload
+    def moment(
+        self: _BaseDist0[npc.number],
+        /,
+        order: onp.ToInt = 1,
+        kind: L["raw", "central"] = "raw",
+        *,
+        method: _RMomentMethod | L["general"] | None = None,
+    ) -> _Complex: ...
+    @overload
+    def moment(  # pyright:ignore[reportIncompatibleMethodOverride]
+        self: _BaseDistribution[Any, _ShapeT1],
+        /,
+        order: onp.ToInt = 1,
+        kind: L["raw", "central"] = "raw",
+        *,
+        method: _RMomentMethod | L["general"] | None = None,
+    ) -> _ComplexND[_ShapeT1]: ...
 
 # 7 years of asking and >400 upvotes, but still no higher-kinded typing support: https://github.com/python/typing/issues/548
 class TransformedDistribution(ContinuousDistribution[_FloatT_co, _ShapeT_co], Generic[_DistT_co, _FloatT_co, _ShapeT_co]):
