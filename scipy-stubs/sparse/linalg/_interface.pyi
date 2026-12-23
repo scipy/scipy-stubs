@@ -35,12 +35,12 @@ class _CanAdjoint(Protocol[_LinearOperatorT_co]):
     def _adjoint(self, /) -> _LinearOperatorT_co: ...
 
 @type_check_only
-class _HasShapeAndMatVec(Protocol[_SCT_co, _ShapeT_co]):
+class _HasShapeAndMatVec(Protocol[_ShapeT_co]):
     @property
     def shape(self, /) -> _ShapeT_co: ...
 
     #
-    def matvec(self, x: onp.ArrayND[Any], /) -> onp.ArrayND[_SCT_co]: ...
+    def matvec(self, x: onp.ArrayND[Any], /) -> onp.ToComplexND: ...
 
 @type_check_only
 class _HasShapeAndDTypeAndMatVec(Protocol[_SCT_co, _ShapeT_co]):
@@ -53,12 +53,12 @@ class _HasShapeAndDTypeAndMatVec(Protocol[_SCT_co, _ShapeT_co]):
     def matvec(self, x: onp.ArrayND[Any], /) -> onp.ToComplexND: ...
 
 @type_check_only
-class _HasShapeAndMatMat(Protocol[_SCT_co, _ShapeT_co]):
+class _HasShapeAndMatMat(Protocol[_ShapeT_co]):
     @property
     def shape(self, /) -> _ShapeT_co: ...
 
     #
-    def matmat(self, X: onp.Array2D[Any], /) -> onp.ArrayND[_SCT_co]: ...
+    def matmat(self, X: onp.Array2D[Any], /) -> onp.ToComplexND: ...
 
 @type_check_only
 class _HasShapeAndDTypeAndMatMat(Protocol[_SCT_co, _ShapeT_co]):
@@ -749,6 +749,6 @@ def aslinearoperator[ScalarT: _Scalar, ShapeT: _Shape](
     A: _HasShapeAndDTypeAndMatVec[ScalarT, ShapeT] | _HasShapeAndDTypeAndMatMat[ScalarT, ShapeT],
 ) -> _CustomLinearOperator[ScalarT, ShapeT]: ...
 @overload
-def aslinearoperator[ScalarT: _Scalar, ShapeT: _Shape](
-    A: _HasShapeAndMatVec[ScalarT, ShapeT] | _HasShapeAndMatMat[ScalarT, ShapeT],
-) -> _CustomLinearOperator[ScalarT, ShapeT]: ...
+def aslinearoperator[ShapeT: _Shape](
+    A: _HasShapeAndMatVec[ShapeT] | _HasShapeAndMatMat[ShapeT],
+) -> _CustomLinearOperator[np.float64 | Any, ShapeT]: ...

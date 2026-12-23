@@ -38,6 +38,7 @@ class _MatVecDType(_MatVec):
     dtype: np.dtype[np.float64]
 
 class _MatVecInt:
+    dtype: np.dtype[np.int64]
     shape: tuple[int, int]
     def matvec(self, x: onp.ArrayND[np.float64], /) -> onp.ArrayND[np.int64]: ...
 
@@ -103,7 +104,7 @@ assert_type(aslinearoperator(_sp_c128), MatrixLinearOperator[np.complex128, tupl
 
 assert_type(aslinearoperator(_op_f64), LinearOperator[np.float64, tuple[int, int]])
 assert_type(aslinearoperator(_MatVecDType()), _CustomLinearOperator[np.float64, tuple[int, int]])
-assert_type(aslinearoperator(_MatVec()), _CustomLinearOperator[np.float64, tuple[int, int]])
+assert_type(aslinearoperator(_MatVec()), _CustomLinearOperator[np.float64 | Any, tuple[int, int]])
 assert_type(aslinearoperator(_MatVecInt()), _CustomLinearOperator[np.int64, tuple[int, int]])
 assert_type(aslinearoperator(_MatMatDType()), _CustomLinearOperator[np.float64, tuple[int, int]])
-assert_type(aslinearoperator(_MatMat()), _CustomLinearOperator[np.float64, tuple[int, int]])
+assert_type(aslinearoperator(_MatMat()), _CustomLinearOperator[np.float64 | Any, tuple[int, int]])
