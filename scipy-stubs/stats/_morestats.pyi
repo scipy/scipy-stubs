@@ -10,7 +10,6 @@ import optype.numpy.compat as npc
 
 from ._continuous_distns import gengamma_gen, invgamma_gen, norm_gen, t_gen
 from ._distn_infrastructure import rv_continuous_frozen
-from ._fit import FitResult
 from ._resampling import MonteCarloMethod, PermutationMethod
 from ._stats_py import SignificanceResult
 from ._typing import Alternative, BaseBunch, NanPolicy
@@ -148,14 +147,13 @@ type _RVC1 = Literal[
     "weibull_min",
     "wrapcauchy",
 ]
+type _AndersonMethod = Literal["interpolate"] | MonteCarloMethod
 type _AnsariMethod = Literal["auto", "asymptotic", "exact"] | PermutationMethod
 type _WilcoxonMethod = Literal["auto", "exact", "asymptotic", "approx"] | PermutationMethod
 type _ZeroMethod = Literal["wilcox", "pratt", "zsplit"]
 
 type _ObjFun1D = Callable[[float], float | npc.floating]
 type _MinFun1D = Callable[[_ObjFun1D], _HasX] | Callable[[_ObjFun1D], OptimizeResult]
-
-type _AndersonResult = FitResult[Callable[[onp.ToFloat, onp.ToFloat], np.float64]]
 
 @type_check_only
 class _TestResult(NamedTuple, Generic[_NDT_co]):
@@ -204,24 +202,6 @@ class FlignerResult(_TestResult[_NDT_co], Generic[_NDT_co]): ...
 class Mean(_ConfidenceInterval): ...
 class Variance(_ConfidenceInterval): ...
 class Std_dev(_ConfidenceInterval): ...
-
-class AndersonResult(BaseBunch[np.float64, _Float1D, _Float1D]):
-    @property
-    def statistic(self, /) -> np.float64: ...
-    @property
-    def critical_values(self, /) -> _Float1D: ...
-    @property
-    def significance_level(self, /) -> _Float1D: ...
-    @property
-    def fit_result(self, /) -> _AndersonResult: ...
-
-    #
-    def __new__(
-        _cls, statistic: np.float64, critical_values: _Float1D, significance_level: _Float1D, *, fit_result: _AndersonResult
-    ) -> Self: ...
-    def __init__(
-        self, /, statistic: np.float64, critical_values: _Float1D, significance_level: _Float1D, *, fit_result: _AndersonResult
-    ) -> None: ...
 
 class Anderson_ksampResult(BaseBunch[np.float64, _Float1D, np.float64 | Any]):
     @property
@@ -937,22 +917,76 @@ def yeojohnson_normplot(
 ) -> _Tuple2[onp.Array1D[np.float64]]: ...
 
 #
-@overload
-@deprecated(
-    "As of SciPy 1.17, users must choose a p-value calculation method by providing the `method` parameter. "
-    "`method='interpolate'` interpolates the p-value from pre-calculated tables; `method` may also be an instance of "
-    "`MonteCarloMethod` to approximate the p-value via Monte Carlo simulation. "
-    "When `method` is specified, the result object will include a `pvalue` attribute and not attributes `critical_value`, "
-    "`significance_level`, or `fit_result`. "
-    "Beginning in 2.0.0, these other attributes will no longer be available, "
-    "and a p-value will always be computed according to one of the available `method` options.",
-    category=FutureWarning,
-)
-def anderson(x: onp.ToFloatND, dist: _RVCAnderson = "norm", *, method: None = None) -> AndersonResult: ...
-@overload
+@overload  # ?d  (workaround)
 def anderson(
-    x: onp.ToFloatND, dist: _RVCAnderson = "norm", *, method: MonteCarloMethod | Literal["interpolate"]
+    x: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+    dist: _RVCAnderson = "norm",
+    *,
+    method: _AndersonMethod = "interpolate",
+    axis: SupportsIndex = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: Literal[False] = False,
+) -> SignificanceResult[np.float64 | Any]: ...
+@overload  # 1d ~f64
+def anderson(
+    x: _AsF64_1D,
+    dist: _RVCAnderson = "norm",
+    *,
+    method: _AndersonMethod = "interpolate",
+    axis: SupportsIndex | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: Literal[False] = False,
 ) -> SignificanceResult[np.float64]: ...
+@overload  # 1d ~f32
+def anderson(
+    x: onp.ToJustFloat32Strict1D,
+    dist: Literal["norm", "expon"] = "norm",
+    *,
+    method: Literal["interpolate"] = "interpolate",
+    axis: SupportsIndex | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: Literal[False] = False,
+) -> SignificanceResult[np.float32]: ...
+@overload  # 1d ~f32, dist=<other>
+def anderson(
+    x: onp.ToJustFloat32Strict1D,
+    dist: Literal["logistic", "extreme1", "gumbel", "gumbel_l", "gumbel_r", "weibull_min"],
+    *,
+    method: _AndersonMethod = "interpolate",
+    axis: SupportsIndex | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: Literal[False] = False,
+) -> SignificanceResult[np.float64]: ...
+@overload  # 1d ~f32, fallback
+def anderson(
+    x: onp.ToJustFloat32Strict1D,
+    dist: _RVCAnderson = "norm",
+    *,
+    method: _AndersonMethod = "interpolate",
+    axis: SupportsIndex | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: Literal[False] = False,
+) -> SignificanceResult[np.float64 | Any]: ...
+@overload  # ~f64, axis=None
+def anderson(
+    x: _AsF64_ND,
+    dist: _RVCAnderson = "norm",
+    *,
+    method: _AndersonMethod = "interpolate",
+    axis: None,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: Literal[False] = False,
+) -> SignificanceResult[np.float64]: ...
+@overload  # fallback
+def anderson(
+    x: onp.ToFloatND,
+    dist: _RVCAnderson = "norm",
+    *,
+    method: _AndersonMethod = "interpolate",
+    axis: SupportsIndex | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> SignificanceResult[onp.ArrayND[np.float64] | Any]: ...
 
 #
 @overload
