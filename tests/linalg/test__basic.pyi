@@ -72,6 +72,8 @@ c160_2d: onp.Array2D[np.complex256]
 c160_3d: onp.Array3D[np.complex256]
 c160_nd: onp.ArrayND[np.complex256]
 
+any_1d: onp.Array1D[Any]
+any_2d: onp.Array2D[Any]
 any_nd: onp.ArrayND[Any]
 
 py_f: float
@@ -272,20 +274,20 @@ assert_type(solve_banded((1, 2), f16_2d, f16_nd), onp.ArrayND[Any])
 ###
 # solve_toeplitz
 
-assert_type(solve_toeplitz(i8_1d, i8_1d), onp.Array1D[np.float64])
-assert_type(solve_toeplitz(i8_1d, i8_2d), onp.Array2D[np.float64])
-assert_type(solve_toeplitz(i8_1d, i8_3d), onp.ArrayND[np.float64])
-assert_type(solve_toeplitz(i8_2d, i8_1d), onp.ArrayND[np.float64])
+assert_type(solve_toeplitz(i8_1d, i8_1d), onp.ArrayND[np.float64 | Any])
+assert_type(solve_toeplitz(i8_1d, i8_2d), onp.ArrayND[np.float64 | Any])
+assert_type(solve_toeplitz(i8_1d, i8_3d), onp.ArrayND[np.float64 | Any])
+assert_type(solve_toeplitz(i8_2d, i8_1d), onp.ArrayND[np.float64 | Any])
 
-assert_type(solve_toeplitz(f16_1d, f16_1d), onp.Array1D[np.float64])
-assert_type(solve_toeplitz(f16_1d, f16_2d), onp.Array2D[np.float64])
-assert_type(solve_toeplitz(f16_1d, f16_3d), onp.ArrayND[np.float64])
-assert_type(solve_toeplitz(f16_2d, f16_1d), onp.ArrayND[np.float64])
+assert_type(solve_toeplitz(f16_1d, f16_1d), onp.ArrayND[np.float64 | Any])
+assert_type(solve_toeplitz(f16_1d, f16_2d), onp.ArrayND[np.float64 | Any])
+assert_type(solve_toeplitz(f16_1d, f16_3d), onp.ArrayND[np.float64 | Any])
+assert_type(solve_toeplitz(f16_2d, f16_1d), onp.ArrayND[np.float64 | Any])
 
-assert_type(solve_toeplitz(f32_1d, f32_1d), onp.Array1D[np.float64])
-assert_type(solve_toeplitz(f32_1d, f32_2d), onp.Array2D[np.float64])
-assert_type(solve_toeplitz(f32_1d, f32_3d), onp.ArrayND[np.float64])
-assert_type(solve_toeplitz(f32_2d, f32_1d), onp.ArrayND[np.float64])
+assert_type(solve_toeplitz(f32_1d, f32_1d), onp.ArrayND[np.float32])
+assert_type(solve_toeplitz(f32_1d, f32_2d), onp.ArrayND[np.float32])
+assert_type(solve_toeplitz(f32_1d, f32_3d), onp.ArrayND[np.float32])
+assert_type(solve_toeplitz(f32_2d, f32_1d), onp.ArrayND[np.float32])
 
 assert_type(solve_toeplitz(f64_1d, f64_1d), onp.Array1D[np.float64])
 assert_type(solve_toeplitz(f64_1d, f64_2d), onp.Array2D[np.float64])
@@ -297,18 +299,18 @@ assert_type(solve_toeplitz(f80_1d, f80_2d), onp.Array2D[np.float64])
 assert_type(solve_toeplitz(f80_1d, f80_3d), onp.ArrayND[np.float64])
 assert_type(solve_toeplitz(f80_2d, f80_1d), onp.ArrayND[np.float64])
 
-assert_type(solve_toeplitz(c64_1d, c64_1d), onp.Array1D[np.complex128])
-assert_type(solve_toeplitz(c64_1d, c64_2d), onp.Array2D[np.complex128])
-assert_type(solve_toeplitz(c64_1d, c64_3d), onp.ArrayND[np.complex128])
-assert_type(solve_toeplitz(c64_2d, c64_1d), onp.ArrayND[np.complex128])
+assert_type(solve_toeplitz(c64_1d, c64_1d), onp.ArrayND[np.complex64])
+assert_type(solve_toeplitz(c64_1d, c64_2d), onp.ArrayND[np.complex64])
+assert_type(solve_toeplitz(c64_1d, c64_3d), onp.ArrayND[np.complex64])
+assert_type(solve_toeplitz(c64_2d, c64_1d), onp.ArrayND[np.complex64])
 
-assert_type(solve_toeplitz(c128_1d, c128_1d), onp.Array1D[np.complex128])
-assert_type(solve_toeplitz(c128_1d, c128_2d), onp.Array2D[np.complex128])
+assert_type(solve_toeplitz(c128_1d, c128_1d), onp.ArrayND[np.complex128])
+assert_type(solve_toeplitz(c128_1d, c128_2d), onp.ArrayND[np.complex128])
 assert_type(solve_toeplitz(c128_1d, c128_3d), onp.ArrayND[np.complex128])
 assert_type(solve_toeplitz(c128_2d, c128_1d), onp.ArrayND[np.complex128])
 
-assert_type(solve_toeplitz(c160_1d, c160_1d), onp.Array1D[np.complex128])
-assert_type(solve_toeplitz(c160_1d, c160_2d), onp.Array2D[np.complex128])
+assert_type(solve_toeplitz(c160_1d, c160_1d), onp.ArrayND[np.complex128])
+assert_type(solve_toeplitz(c160_1d, c160_2d), onp.ArrayND[np.complex128])
 assert_type(solve_toeplitz(c160_1d, c160_3d), onp.ArrayND[np.complex128])
 assert_type(solve_toeplitz(c160_2d, c160_1d), onp.ArrayND[np.complex128])
 
@@ -317,10 +319,18 @@ assert_type(solve_toeplitz(py_f_1d, py_f_2d), onp.Array2D[np.float64])
 assert_type(solve_toeplitz(py_f_1d, py_f_3d), onp.ArrayND[np.float64])
 assert_type(solve_toeplitz(py_f_2d, py_f_1d), onp.ArrayND[np.float64])
 
-assert_type(solve_toeplitz(py_c_1d, py_c_1d), onp.Array1D[np.complex128])
-assert_type(solve_toeplitz(py_c_1d, py_c_2d), onp.Array2D[np.complex128])
+assert_type(solve_toeplitz(py_c_1d, py_c_1d), onp.ArrayND[np.complex128])
+assert_type(solve_toeplitz(py_c_1d, py_c_2d), onp.ArrayND[np.complex128])
 assert_type(solve_toeplitz(py_c_1d, py_c_3d), onp.ArrayND[np.complex128])
 assert_type(solve_toeplitz(py_c_2d, py_c_1d), onp.ArrayND[np.complex128])
+
+assert_type(solve_toeplitz(f64_1d, c128_1d), onp.ArrayND[np.complex128])
+assert_type(solve_toeplitz(f32_1d, f64_1d), onp.ArrayND[np.float64 | Any])
+assert_type(solve_toeplitz(f32_1d, c64_1d), onp.ArrayND[np.complex64])
+assert_type(solve_toeplitz(c64_1d, f32_1d), onp.ArrayND[np.complex128 | Any])
+assert_type(solve_toeplitz(f64_nd, f64_1d), onp.ArrayND[np.float64])
+assert_type(solve_toeplitz(f64_1d, f64_nd), onp.ArrayND[np.float64])
+assert_subtype[onp.Array2D[np.float32]](solve_toeplitz(any_1d, any_2d))
 
 ###
 # solve_circulant
@@ -782,14 +792,14 @@ assert_type(matrix_balance(c128_3d, separate=True), tuple[onp.Array3D[np.complex
 
 assert_type(matmul_toeplitz(py_f_1d, py_f_1d), onp.Array1D[np.float64])
 assert_type(matmul_toeplitz(i32_1d, i32_1d), onp.Array1D[np.float64])
-assert_type(matmul_toeplitz(f32_1d, f32_1d), onp.Array1D[np.float64])
+assert_type(matmul_toeplitz(f32_1d, f32_1d), onp.ArrayND[np.float32])
 assert_type(matmul_toeplitz(f64_1d, f64_1d), onp.Array1D[np.float64])
 assert_type(matmul_toeplitz((f64_1d, f64_1d), f64_1d), onp.Array1D[np.float64])
 assert_type(matmul_toeplitz(py_c_1d, py_c_1d), onp.Array1D[np.complex128])
-assert_type(matmul_toeplitz(c64_1d, c64_1d), onp.Array1D[np.complex128])
+assert_type(matmul_toeplitz(c64_1d, c64_1d), onp.ArrayND[np.complex64])
 assert_type(matmul_toeplitz(c128_1d, c128_1d), onp.Array1D[np.complex128])
 assert_type(matmul_toeplitz((c128_1d, c128_1d), c128_1d), onp.Array1D[np.complex128])
-assert_type(matmul_toeplitz(f64_1d, c128_1d), onp.Array1D[np.complex128])
+assert_type(matmul_toeplitz(f64_1d, c128_1d), onp.ArrayND[np.complex128])
 assert_type(matmul_toeplitz(c128_1d, f64_1d), onp.Array1D[np.complex128])
 assert_type(matmul_toeplitz((f64_1d, c128_1d), f64_1d), onp.Array1D[np.complex128])
 assert_type(matmul_toeplitz((c128_1d, f64_1d), f64_1d), onp.Array1D[np.complex128])
@@ -799,15 +809,15 @@ assert_type(matmul_toeplitz(f64_1d, f64_2d), onp.Array2D[np.float64])
 assert_type(matmul_toeplitz(f64_2d, f64_1d), onp.Array2D[np.float64])
 assert_type(matmul_toeplitz(c128_1d, c128_2d), onp.Array2D[np.complex128])
 assert_type(matmul_toeplitz(c128_2d, c128_1d), onp.Array2D[np.complex128])
-assert_type(matmul_toeplitz(f64_1d, c128_2d), onp.Array2D[np.complex128])
+assert_type(matmul_toeplitz(f64_1d, c128_2d), onp.ArrayND[np.complex128])
 assert_type(matmul_toeplitz(c128_2d, f64_1d), onp.Array2D[np.complex128])
 assert_type(matmul_toeplitz((f64_1d, c128_1d), f64_2d), onp.Array2D[np.complex128])
 
-assert_type(matmul_toeplitz(f64_1d, f64_3d), onp.Array3D[np.float64])
+assert_type(matmul_toeplitz(f64_1d, f64_3d), onp.ArrayND[np.float64])
 assert_type(matmul_toeplitz(f64_2d, f64_2d), onp.Array3D[np.float64])
 assert_type(matmul_toeplitz(f64_2d, f64_3d), onp.Array3D[np.float64])
 assert_type(matmul_toeplitz(f64_3d, f64_1d), onp.Array3D[np.float64])
-assert_type(matmul_toeplitz(c128_1d, c128_3d), onp.Array3D[np.complex128])
+assert_type(matmul_toeplitz(c128_1d, c128_3d), onp.ArrayND[np.complex128])
 assert_type(matmul_toeplitz(c128_2d, c128_2d), onp.Array3D[np.complex128])
 assert_type(matmul_toeplitz(c128_2d, c128_3d), onp.Array3D[np.complex128])
 assert_type(matmul_toeplitz(c128_3d, c128_1d), onp.Array3D[np.complex128])
@@ -819,3 +829,9 @@ assert_type(matmul_toeplitz(c128_nd, c128_1d), onp.ArrayND[np.complex128])
 assert_type(matmul_toeplitz(c128_1d, c128_nd), onp.ArrayND[np.complex128])
 assert_type(matmul_toeplitz(f64_nd, c128_1d), onp.ArrayND[np.complex128])
 assert_type(matmul_toeplitz((f64_nd, c128_nd), f64_1d), onp.ArrayND[np.complex128])
+assert_type(matmul_toeplitz(i32_nd, i32_1d), onp.ArrayND[np.float64])
+assert_type(matmul_toeplitz(i32_1d, i32_nd), onp.ArrayND[np.float64])
+assert_type(matmul_toeplitz(f32_1d, f64_1d), onp.ArrayND[np.float64 | Any])
+assert_type(matmul_toeplitz(i8_1d, i8_1d), onp.ArrayND[np.float64 | Any])
+assert_type(matmul_toeplitz(i8_1d, c64_1d), onp.ArrayND[np.complex128 | Any])
+assert_subtype[onp.Array2D[np.float32]](matmul_toeplitz(any_1d, any_2d))
