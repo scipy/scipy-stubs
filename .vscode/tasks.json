@@ -93,7 +93,6 @@
       "--reinstall-package=scipy-stubs",
       "stubtest",
       "--allowlist=.mypyignore",
-      "--allowlist=.mypyignore-todo",
       "scipy"
     ],
     "group": {
