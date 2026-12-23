@@ -2,7 +2,6 @@ from _typeshed import Incomplete
 from collections.abc import Sequence
 from types import ModuleType
 from typing import Any, Literal as L, Never, overload
-from typing_extensions import deprecated
 
 import numpy as np
 import numpy.typing as npt
@@ -46,11 +45,6 @@ type _FloatND = onp.ArrayND[np.float64]
 type _Complex2D = onp.Array2D[np.complex128]
 type _Complex3D = onp.Array3D[np.complex128]
 type _ComplexND = onp.ArrayND[np.complex128]
-
-type _To0D[ScalarT: np.generic] = onp.CanArray0[ScalarT]
-type _To1D[ScalarT: np.generic] = Sequence[_To0D[ScalarT]] | onp.CanArrayND[ScalarT]
-type _ToStrict1D[ScalarT: np.generic] = Sequence[_To0D[ScalarT]] | onp.CanArray1D[ScalarT]
-type _ToStrict2ND[ScalarT: np.generic] = onp.SequenceND[_To1D[ScalarT]] | onp.CanArrayND[ScalarT, onp.AtLeast2D]
 
 type _JustAnyShape = tuple[Never, Never, Never, Never]  # workaround for https://github.com/microsoft/pyright/issues/10232
 
@@ -352,6 +346,12 @@ def hadamard(n: onp.ToInt, dtype: object = ..., *, xp: ModuleType, device: objec
 
 #
 @overload
+def hankel[ScalarT: np.generic](
+    c: onp.ArrayND[ScalarT, _JustAnyShape], r: onp.ToComplexND | None = None
+) -> onp.ArrayND[ScalarT | Any]: ...
+@overload
+def hankel[ScalarT: np.generic](c: onp.ToComplexND, r: onp.ArrayND[ScalarT, _JustAnyShape]) -> onp.ArrayND[ScalarT | Any]: ...
+@overload
 def hankel(c: onp.ToJustFloat64Strict1D, r: onp.ToFloat64Strict1D | None = None) -> _Float2D: ...
 @overload
 def hankel(c: onp.ToJustBoolStrict1D, r: onp.ToBoolStrict1D | None = None) -> _Bool2D: ...  # type: ignore[overload-overlap]
@@ -366,24 +366,23 @@ def hankel(c: onp.ToJustComplex128Strict1D, r: onp.ToComplex128Strict1D | None =
 @overload
 def hankel(c: onp.ToComplex128Strict1D, r: onp.ToJustComplex128Strict1D) -> _Complex2D: ...
 @overload
-def hankel[ScalarT: np.generic](c: _ToStrict1D[ScalarT], r: _ToStrict1D[ScalarT] | None = None) -> onp.Array2D[ScalarT]: ...
+def hankel[ScalarT: np.generic](
+    c: onp.ToArrayStrict1D[ScalarT, ScalarT], r: onp.ToArrayStrict1D[ScalarT, ScalarT] | None = None
+) -> onp.Array2D[ScalarT]: ...
 @overload
-@deprecated("Beginning in SciPy 2.0, multidimensional input will be treated as a batch, not `ravel`ed.")
-def hankel(c: onp.ToJustBoolND, r: onp.ToBoolND | None = None) -> _Bool2D: ...
+def hankel(c: onp.ToJustBoolND, r: onp.ToBoolND | None = None) -> _BoolND: ...
 @overload
-@deprecated("Beginning in SciPy 2.0, multidimensional input will be treated as a batch, not `ravel`ed.")
-def hankel(c: onp.ToJustInt64_ND, r: onp.ToIntND | None = None) -> _Int2D: ...
+def hankel(c: onp.ToJustInt64_ND, r: onp.ToIntND | None = None) -> _IntND: ...
 @overload
-@deprecated("Beginning in SciPy 2.0, multidimensional input will be treated as a batch, not `ravel`ed.")
-def hankel(c: onp.ToJustFloat64_ND, r: onp.ToFloat64_ND | None = None) -> _Float2D: ...
+def hankel(c: onp.ToJustFloat64_ND, r: onp.ToFloat64_ND | None = None) -> _FloatND: ...
 @overload
-@deprecated("Beginning in SciPy 2.0, multidimensional input will be treated as a batch, not `ravel`ed.")
-def hankel(c: onp.ToJustComplex128_ND, r: onp.ToComplex128_ND | None = None) -> _Complex2D: ...
+def hankel(c: onp.ToJustComplex128_ND, r: onp.ToComplex128_ND | None = None) -> _ComplexND: ...
 @overload
-@deprecated("Beginning in SciPy 2.0, multidimensional input will be treated as a batch, not `ravel`ed.")
-def hankel[ScalarT: np.generic](c: _ToStrict2ND[ScalarT], r: _ToStrict2ND[ScalarT] | None = None) -> onp.Array2D[ScalarT]: ...
+def hankel[ScalarT: np.generic](
+    c: onp.ToArrayND[ScalarT, ScalarT], r: onp.ToArrayND[ScalarT, ScalarT] | None = None
+) -> onp.ArrayND[ScalarT]: ...
 @overload
-def hankel[ScalarT: np.generic](c: _To1D[ScalarT], r: _To1D[ScalarT] | None = None) -> onp.Array2D[ScalarT]: ...
+def hankel(c: onp.ToComplexND, r: onp.ToComplexND | None = None) -> onp.ArrayND[Any]: ...
 
 #
 @overload
