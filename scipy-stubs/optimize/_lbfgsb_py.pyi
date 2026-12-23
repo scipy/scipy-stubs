@@ -1,12 +1,12 @@
 from _typeshed import Unused
-from collections.abc import Callable, Sequence
+from collections.abc import Callable
 from typing import Final, Literal, Self, TypedDict, Unpack, overload, type_check_only
 from typing_extensions import TypeVarTuple
 
 import numpy as np
 import optype.numpy as onp
 
-from ._typing import Bound
+from ._typing import Bounds
 from scipy.sparse.linalg import LinearOperator
 
 __all__ = ["LbfgsInvHessProduct", "fmin_l_bfgs_b"]
@@ -15,7 +15,6 @@ _Ts = TypeVarTuple("_Ts", default=Unpack[tuple[()]])
 
 type _Fn[T, *Ts] = Callable[[onp.Array1D[np.float64], *Ts], T]
 
-type _Bounds = Sequence[Bound] | onp.ToFloat2D
 type _FMinResult = tuple[onp.Array1D[np.float64], float, _InfoDict]
 
 type _ToFloatOr1D = onp.ToFloat | onp.ToFloat1D
@@ -53,7 +52,7 @@ def fmin_l_bfgs_b(
     fprime: None = None,
     args: tuple[()] = (),
     approx_grad: onp.ToFalse = 0,
-    bounds: _Bounds | None = None,
+    bounds: Bounds | None = None,
     m: int = 10,
     factr: float = 1e7,
     pgtol: float = 1e-5,
@@ -71,7 +70,7 @@ def fmin_l_bfgs_b(
     fprime: None = None,
     args: tuple[*_Ts] = ...,  # stubdefaulter: ignore[missing-default]
     approx_grad: onp.ToFalse = 0,
-    bounds: _Bounds | None = None,
+    bounds: Bounds | None = None,
     m: int = 10,
     factr: float = 1e7,
     pgtol: float = 1e-5,
@@ -89,7 +88,7 @@ def fmin_l_bfgs_b(
     fprime: _Fn[onp.ToFloat1D, *_Ts],
     args: tuple[*_Ts] = ...,  # stubdefaulter: ignore[missing-default]
     approx_grad: onp.ToFalse = 0,
-    bounds: _Bounds | None = None,
+    bounds: Bounds | None = None,
     m: int = 10,
     factr: float = 1e7,
     pgtol: float = 1e-5,
@@ -108,7 +107,7 @@ def fmin_l_bfgs_b(
     args: tuple[*_Ts] = ...,  # stubdefaulter: ignore[missing-default]
     *,
     approx_grad: onp.ToTrue,
-    bounds: _Bounds | None = None,
+    bounds: Bounds | None = None,
     m: int = 10,
     factr: float = 1e7,
     pgtol: float = 1e-5,
@@ -126,7 +125,7 @@ def fmin_l_bfgs_b(
     args: tuple[*_Ts] = ...,  # stubdefaulter: ignore[missing-default]
     *,
     approx_grad: onp.ToBool,
-    bounds: _Bounds | None = None,
+    bounds: Bounds | None = None,
     m: int = 10,
     factr: float = 1e7,
     pgtol: float = 1e-5,
