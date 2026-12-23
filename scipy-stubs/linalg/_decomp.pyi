@@ -1546,10 +1546,20 @@ def eigvalsh_tridiagonal(
     tol: onp.ToFloat = 0.0,
     lapack_driver: _DriverSTE | _DriverAuto = "auto",
 ) -> onp.ArrayND[np.float64]: ...
-@overload  # ~bool | ~f16, +f32
+@overload  # +f32, +f32
+def eigvalsh_tridiagonal(
+    d: _ToF32ND,
+    e: _ToF32ND,
+    select: _SelectA = "a",
+    select_range: _SelectRange | None = None,
+    check_finite: bool = True,
+    tol: onp.ToFloat = 0.0,
+    lapack_driver: _DriverSTE | _DriverAuto = "auto",
+) -> onp.ArrayND[np.float32]: ...
+@overload  # ~bool | ~f16 | +f32, ~bool | ~f16 | +f32
 @deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
 def eigvalsh_tridiagonal(
-    d: _ToBoolF16ND,
+    d: onp.ToFloat32_ND,
     e: onp.ToFloat32_ND,
     select: _SelectA = "a",
     select_range: _SelectRange | None = None,
@@ -1557,10 +1567,20 @@ def eigvalsh_tridiagonal(
     tol: onp.ToFloat = 0.0,
     lapack_driver: _DriverSTE | _DriverAuto = "auto",
 ) -> onp.ArrayND[np.float32]: ...
-@overload  # ~bool | ~f16, +f32, select: "v"
+@overload  # +f32, +f32, select: "v"
+def eigvalsh_tridiagonal(
+    d: _ToF32ND,
+    e: _ToF32ND,
+    select: _SelectV,
+    select_range: _SelectRange,
+    check_finite: bool = True,
+    tol: onp.ToFloat = 0.0,
+    lapack_driver: _DriverSTE | _DriverAuto = "auto",
+) -> onp.ArrayND[np.float32]: ...
+@overload  # ~bool | ~f16 | +f32, ~bool | ~f16 | +f32, select: "v"
 @deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
 def eigvalsh_tridiagonal(
-    d: _ToBoolF16ND,
+    d: onp.ToFloat32_ND,
     e: onp.ToFloat32_ND,
     select: _SelectV,
     select_range: _SelectRange,
@@ -1568,44 +1588,21 @@ def eigvalsh_tridiagonal(
     tol: onp.ToFloat = 0.0,
     lapack_driver: _DriverSTE | _DriverAuto = "auto",
 ) -> onp.ArrayND[np.float32]: ...
-@overload  # ~bool | ~f16, +f32, select: "i"
-@deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
+@overload  # +f32, +f32, select: "i"
 def eigvalsh_tridiagonal(
-    d: _ToBoolF16ND,
-    e: onp.ToFloat32_ND,
+    d: _ToF32ND,
+    e: _ToF32ND,
     select: _SelectI,
     select_range: _SelectRangeI,
     check_finite: bool = True,
     tol: onp.ToFloat = 0.0,
     lapack_driver: _DriverSTE | _DriverAuto = "auto",
 ) -> onp.ArrayND[np.float32]: ...
-@overload  # +f32, ~bool | ~f16
+@overload  # ~bool | ~f16 | +f32, ~bool | ~f16 | +f32, select: "i"
 @deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
 def eigvalsh_tridiagonal(
     d: onp.ToFloat32_ND,
-    e: _ToBoolF16ND,
-    select: _SelectA = "a",
-    select_range: _SelectRange | None = None,
-    check_finite: bool = True,
-    tol: onp.ToFloat = 0.0,
-    lapack_driver: _DriverSTE | _DriverAuto = "auto",
-) -> onp.ArrayND[np.float32]: ...
-@overload  # +f32, ~bool | ~f16, select: "v"
-@deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
-def eigvalsh_tridiagonal(
-    d: onp.ToFloat32_ND,
-    e: _ToBoolF16ND,
-    select: _SelectV,
-    select_range: _SelectRange,
-    check_finite: bool = True,
-    tol: onp.ToFloat = 0.0,
-    lapack_driver: _DriverSTE | _DriverAuto = "auto",
-) -> onp.ArrayND[np.float32]: ...
-@overload  # +f32, ~bool | ~f16, select: "i"
-@deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
-def eigvalsh_tridiagonal(
-    d: onp.ToFloat32_ND,
-    e: _ToBoolF16ND,
+    e: onp.ToFloat32_ND,
     select: _SelectI,
     select_range: _SelectRangeI,
     check_finite: bool = True,
@@ -1744,36 +1741,6 @@ def eigvalsh_tridiagonal(
     tol: onp.ToFloat = 0.0,
     lapack_driver: _DriverSTE | _DriverAuto = "auto",
 ) -> onp.ArrayND[np.float64]: ...
-@overload  # +f32, +f32
-def eigvalsh_tridiagonal(
-    d: onp.ToFloat32_ND,
-    e: onp.ToFloat32_ND,
-    select: _SelectA = "a",
-    select_range: _SelectRange | None = None,
-    check_finite: bool = True,
-    tol: onp.ToFloat = 0.0,
-    lapack_driver: _DriverSTE | _DriverAuto = "auto",
-) -> onp.ArrayND[np.float32]: ...
-@overload  # +f32, +f32, select: "v"
-def eigvalsh_tridiagonal(
-    d: onp.ToFloat32_ND,
-    e: onp.ToFloat32_ND,
-    select: _SelectV,
-    select_range: _SelectRange,
-    check_finite: bool = True,
-    tol: onp.ToFloat = 0.0,
-    lapack_driver: _DriverSTE | _DriverAuto = "auto",
-) -> onp.ArrayND[np.float32]: ...
-@overload  # +f32, +f32, select: "i"
-def eigvalsh_tridiagonal(
-    d: onp.ToFloat32_ND,
-    e: onp.ToFloat32_ND,
-    select: _SelectI,
-    select_range: _SelectRangeI,
-    check_finite: bool = True,
-    tol: onp.ToFloat = 0.0,
-    lapack_driver: _DriverSTE | _DriverAuto = "auto",
-) -> onp.ArrayND[np.float32]: ...
 @overload  # +float, +f64
 def eigvalsh_tridiagonal(
     d: onp.ToFloatND,
@@ -1858,10 +1825,21 @@ def eigh_tridiagonal(
     tol: onp.ToFloat = 0.0,
     lapack_driver: _DriverSTE | _DriverAuto = "auto",
 ) -> onp.ArrayND[np.float64]: ...
-@overload  # ~bool | ~f16, +f32
+@overload  # +f32, +f32
+def eigh_tridiagonal(
+    d: _ToF32ND,
+    e: _ToF32ND,
+    eigvals_only: Literal[False] = False,
+    select: _Select = "a",
+    select_range: _SelectRange | None = None,
+    check_finite: bool = True,
+    tol: onp.ToFloat = 0.0,
+    lapack_driver: _DriverSTE | _DriverAuto = "auto",
+) -> tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32]]: ...
+@overload  # ~bool | ~f16 | +f32, ~bool | ~f16 | +f32
 @deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
 def eigh_tridiagonal(
-    d: _ToBoolF16ND,
+    d: onp.ToFloat32_ND,
     e: onp.ToFloat32_ND,
     eigvals_only: Literal[False] = False,
     select: _Select = "a",
@@ -1870,11 +1848,10 @@ def eigh_tridiagonal(
     tol: onp.ToFloat = 0.0,
     lapack_driver: _DriverSTE | _DriverAuto = "auto",
 ) -> tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32]]: ...
-@overload  # ~bool | ~f16, +f32, eigvals_only: True
-@deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
+@overload  # +f32, +f32, eigvals_only: True
 def eigh_tridiagonal(
-    d: _ToBoolF16ND,
-    e: onp.ToFloat32_ND,
+    d: _ToF32ND,
+    e: _ToF32ND,
     eigvals_only: Literal[True],
     select: _Select = "a",
     select_range: _SelectRange | None = None,
@@ -1882,23 +1859,11 @@ def eigh_tridiagonal(
     tol: onp.ToFloat = 0.0,
     lapack_driver: _DriverSTE | _DriverAuto = "auto",
 ) -> onp.ArrayND[np.float32]: ...
-@overload  # +f32, ~bool | ~f16
+@overload  # ~bool | ~f16 | +f32, ~bool | ~f16 | +f32, eigvals_only: True
 @deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
 def eigh_tridiagonal(
     d: onp.ToFloat32_ND,
-    e: _ToBoolF16ND,
-    eigvals_only: Literal[False] = False,
-    select: _Select = "a",
-    select_range: _SelectRange | None = None,
-    check_finite: bool = True,
-    tol: onp.ToFloat = 0.0,
-    lapack_driver: _DriverSTE | _DriverAuto = "auto",
-) -> tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32]]: ...
-@overload  # +f32, ~bool | ~f16, eigvals_only: True
-@deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
-def eigh_tridiagonal(
-    d: onp.ToFloat32_ND,
-    e: _ToBoolF16ND,
+    e: onp.ToFloat32_ND,
     eigvals_only: Literal[True],
     select: _Select = "a",
     select_range: _SelectRange | None = None,
@@ -2002,28 +1967,6 @@ def eigh_tridiagonal(
     tol: onp.ToFloat = 0.0,
     lapack_driver: _DriverSTE | _DriverAuto = "auto",
 ) -> onp.ArrayND[np.float64]: ...
-@overload  # +f32, +f32
-def eigh_tridiagonal(
-    d: onp.ToFloat32_ND,
-    e: onp.ToFloat32_ND,
-    eigvals_only: Literal[False] = False,
-    select: _Select = "a",
-    select_range: _SelectRange | None = None,
-    check_finite: bool = True,
-    tol: onp.ToFloat = 0.0,
-    lapack_driver: _DriverSTE | _DriverAuto = "auto",
-) -> tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32]]: ...
-@overload  # +f32, +f32, eigvals_only: True
-def eigh_tridiagonal(
-    d: onp.ToFloat32_ND,
-    e: onp.ToFloat32_ND,
-    eigvals_only: Literal[True],
-    select: _Select = "a",
-    select_range: _SelectRange | None = None,
-    check_finite: bool = True,
-    tol: onp.ToFloat = 0.0,
-    lapack_driver: _DriverSTE | _DriverAuto = "auto",
-) -> onp.ArrayND[np.float32]: ...
 @overload  # +float, +f64
 def eigh_tridiagonal(
     d: onp.ToFloatND,
