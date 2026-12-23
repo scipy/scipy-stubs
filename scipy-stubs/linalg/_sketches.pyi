@@ -17,9 +17,6 @@ type _ToSparse[ScalarT: npc.number | np.bool] = _spbase[ScalarT] | sparray[Scala
 
 ###
 
-def cwt_matrix(n_rows: _ToInt, n_columns: _ToInt, rng: onp.random.ToRNG | None = None) -> csc_matrix[np.int_]: ...
-
-#
 @overload
 def clarkson_woodruff_transform(
     input_matrix: _ToSparse[Never],

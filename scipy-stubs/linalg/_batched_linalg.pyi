@@ -1,6 +1,6 @@
 # defined in scipy/linalg/src/_batched_linalg_module.cc
 
-from typing import Literal, final, overload
+from typing import Literal, overload
 
 import numpy as np
 import optype.numpy as onp
@@ -16,9 +16,6 @@ type _Numeric = np.bool | npc.integer | _Inexact
 type _ErrList = list[dict[str, float]]
 
 ###
-
-@final
-class error(Exception): ...  # undocumented
 
 #
 @overload
