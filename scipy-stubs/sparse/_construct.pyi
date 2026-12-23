@@ -1,6 +1,7 @@
 from _typeshed import Incomplete
 from collections.abc import Callable, Iterable, Sequence as Seq
 from typing import Any, Literal, Never, Protocol, overload, type_check_only
+from typing_extensions import deprecated
 
 import numpy as np
 import optype.numpy as onp
@@ -634,6 +635,7 @@ def diags_array(
 
 # NOTE: `diags_array` should be prefered over `diags`
 @overload  # diagonals: <known>, format: "dia" | None, dtype: None
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def diags[ScalarT: _Numeric](
     diagonals: _ToArray1D2D[ScalarT],
     offsets: _Offsets = 0,
@@ -642,6 +644,7 @@ def diags[ScalarT: _Numeric](
     dtype: None = None,
 ) -> dia_matrix[ScalarT]: ...
 @overload  # diagonals: <known>, format: "bsr", dtype: None
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def diags[ScalarT: _Numeric](
     diagonals: _ToArray1D2D[ScalarT],
     offsets: _Offsets = 0,
@@ -651,6 +654,7 @@ def diags[ScalarT: _Numeric](
     dtype: None = None,
 ) -> bsr_matrix[ScalarT]: ...
 @overload  # diagonals: <known>, format: "coo", dtype: None
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def diags[ScalarT: _Numeric](
     diagonals: _ToArray1D2D[ScalarT],
     offsets: _Offsets = 0,
@@ -660,6 +664,7 @@ def diags[ScalarT: _Numeric](
     dtype: None = None,
 ) -> coo_matrix[ScalarT]: ...
 @overload  # diagonals: <known>, format: "csc", dtype: None
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def diags[ScalarT: _Numeric](
     diagonals: _ToArray1D2D[ScalarT],
     offsets: _Offsets = 0,
@@ -669,6 +674,7 @@ def diags[ScalarT: _Numeric](
     dtype: None = None,
 ) -> csc_matrix[ScalarT]: ...
 @overload  # diagonals: <known>, format: "csr", dtype: None
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def diags[ScalarT: _Numeric](
     diagonals: _ToArray1D2D[ScalarT],
     offsets: _Offsets = 0,
@@ -678,6 +684,7 @@ def diags[ScalarT: _Numeric](
     dtype: None = None,
 ) -> csr_matrix[ScalarT]: ...
 @overload  # diagonals: <known>, format: "dok", dtype: None
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def diags[ScalarT: _Numeric](
     diagonals: _ToArray1D2D[ScalarT],
     offsets: _Offsets = 0,
@@ -687,6 +694,7 @@ def diags[ScalarT: _Numeric](
     dtype: None = None,
 ) -> dok_matrix[ScalarT]: ...
 @overload  # diagonals: <known>, format: "lil", dtype: None
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def diags[ScalarT: _Numeric](
     diagonals: _ToArray1D2D[ScalarT],
     offsets: _Offsets = 0,
@@ -696,6 +704,7 @@ def diags[ScalarT: _Numeric](
     dtype: None = None,
 ) -> lil_matrix[ScalarT]: ...
 @overload  # diagonals: <known>, format: "dia" | None, dtype: <known>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def diags[ScalarT: _Numeric](
     diagonals: _ToArray1D2D[_Numeric],
     offsets: _Offsets = 0,
@@ -705,6 +714,7 @@ def diags[ScalarT: _Numeric](
     dtype: onp.ToDType[ScalarT],
 ) -> dia_matrix[ScalarT]: ...
 @overload  # diagonals: <known>, format: "bsr", dtype: <known>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def diags[ScalarT: _Numeric](
     diagonals: _ToArray1D2D[_Numeric],
     offsets: _Offsets = 0,
@@ -714,6 +724,7 @@ def diags[ScalarT: _Numeric](
     dtype: onp.ToDType[ScalarT],
 ) -> bsr_matrix[ScalarT]: ...
 @overload  # diagonals: <known>, format: "coo", dtype: <known>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def diags[ScalarT: _Numeric](
     diagonals: _ToArray1D2D[_Numeric],
     offsets: _Offsets = 0,
@@ -723,6 +734,7 @@ def diags[ScalarT: _Numeric](
     dtype: onp.ToDType[ScalarT],
 ) -> coo_matrix[ScalarT]: ...
 @overload  # diagonals: <known>, format: "csr", dtype: <known>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def diags[ScalarT: _Numeric](
     diagonals: _ToArray1D2D[_Numeric],
     offsets: _Offsets = 0,
@@ -732,6 +744,7 @@ def diags[ScalarT: _Numeric](
     dtype: onp.ToDType[ScalarT],
 ) -> csr_matrix[ScalarT]: ...
 @overload  # diagonals: <known>, format: "csc", dtype: <known>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def diags[ScalarT: _Numeric](
     diagonals: _ToArray1D2D[_Numeric],
     offsets: _Offsets = 0,
@@ -741,6 +754,7 @@ def diags[ScalarT: _Numeric](
     dtype: onp.ToDType[ScalarT],
 ) -> csc_matrix[ScalarT]: ...
 @overload  # diagonals: <known>, format: "dok", dtype: <known>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def diags[ScalarT: _Numeric](
     diagonals: _ToArray1D2D[_Numeric],
     offsets: _Offsets = 0,
@@ -750,6 +764,7 @@ def diags[ScalarT: _Numeric](
     dtype: onp.ToDType[ScalarT],
 ) -> dok_matrix[ScalarT]: ...
 @overload  # diagonals: <known>, format: "lil", dtype: <known>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def diags[ScalarT: _Numeric](
     diagonals: _ToArray1D2D[_Numeric],
     offsets: _Offsets = 0,
@@ -759,6 +774,7 @@ def diags[ScalarT: _Numeric](
     dtype: onp.ToDType[ScalarT],
 ) -> lil_matrix[ScalarT]: ...
 @overload  # diagonals: <unknown>, format: "dia" | None, dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def diags(
     diagonals: _ToComplex1D2D,
     offsets: _Offsets = 0,
@@ -767,6 +783,7 @@ def diags(
     dtype: _ToDType | None = None,
 ) -> dia_matrix: ...
 @overload  # diagonals: <unknown>, format: "bsr", dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def diags(
     diagonals: _ToComplex1D2D,
     offsets: _Offsets = 0,
@@ -776,6 +793,7 @@ def diags(
     dtype: _ToDType | None = None,
 ) -> bsr_matrix: ...
 @overload  # diagonals: <unknown>, format: "coo", dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def diags(
     diagonals: _ToComplex1D2D,
     offsets: _Offsets = 0,
@@ -785,6 +803,7 @@ def diags(
     dtype: _ToDType | None = None,
 ) -> coo_matrix: ...
 @overload  # diagonals: <unknown>, format: "csr", dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def diags(
     diagonals: _ToComplex1D2D,
     offsets: _Offsets = 0,
@@ -794,6 +813,7 @@ def diags(
     dtype: _ToDType | None = None,
 ) -> csr_matrix: ...
 @overload  # diagonals: <unknown>, format: "csc", dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def diags(
     diagonals: _ToComplex1D2D,
     offsets: _Offsets = 0,
@@ -803,6 +823,7 @@ def diags(
     dtype: _ToDType | None = None,
 ) -> csc_matrix: ...
 @overload  # diagonals: <unknown>, format: "dok", dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def diags(
     diagonals: _ToComplex1D2D,
     offsets: _Offsets = 0,
@@ -812,6 +833,7 @@ def diags(
     dtype: _ToDType | None = None,
 ) -> dok_matrix: ...
 @overload  # diagonals: <unknown>, format: "lil", dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def diags(
     diagonals: _ToComplex1D2D,
     offsets: _Offsets = 0,
@@ -823,148 +845,204 @@ def diags(
 
 # NOTE: `diags_array` should be prefered over `spdiags`
 @overload
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def spdiags[ScalarT: _Numeric](
     data: _ToArray1D2D[ScalarT], diags: _Offsets, m: onp.ToJustInt, n: onp.ToJustInt, format: _FmtDIA | None = None
 ) -> dia_matrix[ScalarT]: ...
 @overload
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def spdiags[ScalarT: _Numeric](
     data: _ToArray1D2D[ScalarT], diags: _Offsets, m: onp.ToJustInt, n: onp.ToJustInt, format: _FmtBSR
 ) -> bsr_matrix[ScalarT]: ...
 @overload
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def spdiags[ScalarT: _Numeric](
     data: _ToArray1D2D[ScalarT], diags: _Offsets, m: onp.ToJustInt, n: onp.ToJustInt, format: _FmtCOO
 ) -> coo_matrix[ScalarT]: ...
 @overload
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def spdiags[ScalarT: _Numeric](
     data: _ToArray1D2D[ScalarT], diags: _Offsets, m: onp.ToJustInt, n: onp.ToJustInt, format: _FmtCSC
 ) -> csc_matrix[ScalarT]: ...
 @overload
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def spdiags[ScalarT: _Numeric](
     data: _ToArray1D2D[ScalarT], diags: _Offsets, m: onp.ToJustInt, n: onp.ToJustInt, format: _FmtCSR
 ) -> csr_matrix[ScalarT]: ...
 @overload
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def spdiags[ScalarT: _Numeric](
     data: _ToArray1D2D[ScalarT], diags: _Offsets, m: onp.ToJustInt, n: onp.ToJustInt, format: _FmtDOK
 ) -> dok_matrix[ScalarT]: ...
 @overload
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def spdiags[ScalarT: _Numeric](
     data: _ToArray1D2D[ScalarT], diags: _Offsets, m: onp.ToJustInt, n: onp.ToJustInt, format: _FmtLIL
 ) -> lil_matrix[ScalarT]: ...
 @overload
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def spdiags[ScalarT: _Numeric](
     data: _ToArray1D2D[ScalarT], diags: _Offsets, m: tuple[int, int] | None = None, n: None = None, format: _FmtDIA | None = None
 ) -> dia_matrix[ScalarT]: ...
 @overload
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def spdiags[ScalarT: _Numeric](
     data: _ToArray1D2D[ScalarT], diags: _Offsets, m: tuple[int, int] | None = None, n: None = None, *, format: _FmtBSR
 ) -> bsr_matrix[ScalarT]: ...
 @overload
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def spdiags[ScalarT: _Numeric](
     data: _ToArray1D2D[ScalarT], diags: _Offsets, m: tuple[int, int] | None = None, n: None = None, *, format: _FmtCOO
 ) -> coo_matrix[ScalarT]: ...
 @overload
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def spdiags[ScalarT: _Numeric](
     data: _ToArray1D2D[ScalarT], diags: _Offsets, m: tuple[int, int] | None = None, n: None = None, *, format: _FmtCSC
 ) -> csc_matrix[ScalarT]: ...
 @overload
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def spdiags[ScalarT: _Numeric](
     data: _ToArray1D2D[ScalarT], diags: _Offsets, m: tuple[int, int] | None = None, n: None = None, *, format: _FmtCSR
 ) -> csr_matrix[ScalarT]: ...
 @overload
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def spdiags[ScalarT: _Numeric](
     data: _ToArray1D2D[ScalarT], diags: _Offsets, m: tuple[int, int] | None = None, n: None = None, *, format: _FmtDOK
 ) -> dok_matrix[ScalarT]: ...
 @overload
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def spdiags[ScalarT: _Numeric](
     data: _ToArray1D2D[ScalarT], diags: _Offsets, m: tuple[int, int] | None = None, n: None = None, *, format: _FmtLIL
 ) -> lil_matrix[ScalarT]: ...
 
 ###
 @overload  # dtype: float64-like (default), format: "dia" | None
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: onp.AnyFloat64DType = "d", format: _FmtDIA | None = None) -> dia_matrix[np.float64]: ...
 @overload  # dtype: float64-like (default), format: "bsr"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: onp.AnyFloat64DType = "d", *, format: _FmtBSR) -> bsr_matrix[np.float64]: ...
 @overload  # dtype: float64-like (default), format: "coo"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: onp.AnyFloat64DType = "d", *, format: _FmtCOO) -> coo_matrix[np.float64]: ...
 @overload  # dtype: float64-like (default), format: "csc"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: onp.AnyFloat64DType = "d", *, format: _FmtCSC) -> csc_matrix[np.float64]: ...
 @overload  # dtype: float64-like (default), format: "csr"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: onp.AnyFloat64DType = "d", *, format: _FmtCSR) -> csr_matrix[np.float64]: ...
 @overload  # dtype: float64-like (default), format: "dok"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: onp.AnyFloat64DType = "d", *, format: _FmtDOK) -> dok_matrix[np.float64]: ...
 @overload  # dtype: float64-like (default), format: "lil"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: onp.AnyFloat64DType = "d", *, format: _FmtLIL) -> lil_matrix[np.float64]: ...
 @overload  # dtype: bool-like, format: "dia" | None
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: onp.AnyBoolDType, format: _FmtDIA | None = None) -> dia_matrix[np.bool]: ...
 @overload  # dtype: bool-like, format: "bsr"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: onp.AnyBoolDType, format: _FmtBSR) -> bsr_matrix[np.bool]: ...
 @overload  # dtype: bool-like, format: "coo"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: onp.AnyBoolDType, format: _FmtCOO) -> coo_matrix[np.bool]: ...
 @overload  # dtype: bool-like, format: "csc"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: onp.AnyBoolDType, format: _FmtCSC) -> csc_matrix[np.bool]: ...
 @overload  # dtype: bool-like, format: "csr"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: onp.AnyBoolDType, format: _FmtCSR) -> csr_matrix[np.bool]: ...
 @overload  # dtype: bool-like, format: "dok"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: onp.AnyBoolDType, format: _FmtDOK) -> dok_matrix[np.bool]: ...
 @overload  # dtype: bool-like, format: "lil"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: onp.AnyBoolDType, format: _FmtLIL) -> lil_matrix[np.bool]: ...
 @overload  # dtype: int-like, format: "dia" | None
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: onp.AnyIntDType, format: _FmtDIA | None = None) -> dia_matrix[np.int_]: ...
 @overload  # dtype: int-like, format: "bsr"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: onp.AnyIntDType, format: _FmtBSR) -> bsr_matrix[np.int_]: ...
 @overload  # dtype: int-like, format: "coo"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: onp.AnyIntDType, format: _FmtCOO) -> coo_matrix[np.int_]: ...
 @overload  # dtype: int-like, format: "csc"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: onp.AnyIntDType, format: _FmtCSC) -> csc_matrix[np.int_]: ...
 @overload  # dtype: int-like, format: "csr"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: onp.AnyIntDType, format: _FmtCSR) -> csr_matrix[np.int_]: ...
 @overload  # dtype: int-like, format: "dok"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: onp.AnyIntDType, format: _FmtDOK) -> dok_matrix[np.int_]: ...
 @overload  # dtype: int-like, format: "lil"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: onp.AnyIntDType, format: _FmtLIL) -> lil_matrix[np.int_]: ...
 @overload  # dtype: complex128-like, format: "dia" | None
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: onp.AnyComplex128DType, format: _FmtDIA | None = None) -> dia_matrix[np.complex128]: ...
 @overload  # dtype: complex128-like, format: "bsr"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: onp.AnyComplex128DType, format: _FmtBSR) -> bsr_matrix[np.complex128]: ...
 @overload  # dtype: complex128-like, format: "coo"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: onp.AnyComplex128DType, format: _FmtCOO) -> coo_matrix[np.complex128]: ...
 @overload  # dtype: complex128-like, format: "csc"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: onp.AnyComplex128DType, format: _FmtCSC) -> csc_matrix[np.complex128]: ...
 @overload  # dtype: complex128-like, format: "csr"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: onp.AnyComplex128DType, format: _FmtCSR) -> csr_matrix[np.complex128]: ...
 @overload  # dtype: complex128-like, format: "dok"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: onp.AnyComplex128DType, format: _FmtDOK) -> dok_matrix[np.complex128]: ...
 @overload  # dtype: complex128-like, format: "lil"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: onp.AnyComplex128DType, format: _FmtLIL) -> lil_matrix[np.complex128]: ...
 @overload  # dtype: <known>, format: "dia" | None
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity[ScalarT: _Numeric](
     n: onp.ToJustInt, dtype: onp.ToDType[ScalarT], format: _FmtDIA | None = None
 ) -> dia_matrix[ScalarT]: ...
 @overload  # dtype: <known>, format: "bsr"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity[ScalarT: _Numeric](n: onp.ToJustInt, dtype: onp.ToDType[ScalarT], format: _FmtBSR) -> bsr_matrix[ScalarT]: ...
 @overload  # dtype: <known>, format: "coo"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity[ScalarT: _Numeric](n: onp.ToJustInt, dtype: onp.ToDType[ScalarT], format: _FmtCOO) -> coo_matrix[ScalarT]: ...
 @overload  # dtype: <known>, format: "csc"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity[ScalarT: _Numeric](n: onp.ToJustInt, dtype: onp.ToDType[ScalarT], format: _FmtCSC) -> csc_matrix[ScalarT]: ...
 @overload  # dtype: <known>, format: "csr"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity[ScalarT: _Numeric](n: onp.ToJustInt, dtype: onp.ToDType[ScalarT], format: _FmtCSR) -> csr_matrix[ScalarT]: ...
 @overload  # dtype: <known>, format: "dok"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity[ScalarT: _Numeric](n: onp.ToJustInt, dtype: onp.ToDType[ScalarT], format: _FmtDOK) -> dok_matrix[ScalarT]: ...
 @overload  # dtype: <known>, format: "lil"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity[ScalarT: _Numeric](n: onp.ToJustInt, dtype: onp.ToDType[ScalarT], format: _FmtLIL) -> lil_matrix[ScalarT]: ...
 @overload  # dtype: <unknown>, format: "dia" | None
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: _ToDType, format: _FmtDIA | None = None) -> dia_matrix[Incomplete]: ...
 @overload  # dtype: <unknown>, format: "bsr"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: _ToDType, format: _FmtBSR) -> bsr_matrix[Incomplete]: ...
 @overload  # dtype: <unknown>, format: "coo"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: _ToDType, format: _FmtCOO) -> coo_matrix[Incomplete]: ...
 @overload  # dtype: <unknown>, format: "csc"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: _ToDType, format: _FmtCSC) -> csc_matrix[Incomplete]: ...
 @overload  # dtype: <unknown>, format: "csr"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: _ToDType, format: _FmtCSR) -> csr_matrix[Incomplete]: ...
 @overload  # dtype: <unknown>, format: "dok"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: _ToDType, format: _FmtDOK) -> dok_matrix[Incomplete]: ...
 @overload  # dtype: <unknown>, format: "lil"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def identity(n: onp.ToJustInt, dtype: _ToDType, format: _FmtLIL) -> lil_matrix[Incomplete]: ...
 
 #
@@ -1164,6 +1242,7 @@ def eye_array(
 
 # NOTE: `eye_array` should be prefered over `eye`
 @overload  # dtype: float64-like (default), format: "dia" | None
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt,
     n: onp.ToJustInt | None = None,
@@ -1172,30 +1251,37 @@ def eye(
     format: _FmtDIA | None = None,
 ) -> dia_matrix[np.float64]: ...
 @overload  # dtype: float64-like (default), format: "bsr"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, dtype: onp.AnyFloat64DType = ..., *, format: _FmtBSR
 ) -> bsr_matrix[np.float64]: ...
 @overload  # dtype: float64-like (default), format: "coo"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, dtype: onp.AnyFloat64DType = ..., *, format: _FmtCOO
 ) -> coo_matrix[np.float64]: ...
 @overload  # dtype: float64-like (default), format: "csc"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, dtype: onp.AnyFloat64DType = ..., *, format: _FmtCSC
 ) -> csc_matrix[np.float64]: ...
 @overload  # dtype: float64-like (default), format: "csr"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, dtype: onp.AnyFloat64DType = ..., *, format: _FmtCSR
 ) -> csr_matrix[np.float64]: ...
 @overload  # dtype: float64-like (default), format: "dok"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, dtype: onp.AnyFloat64DType = ..., *, format: _FmtDOK
 ) -> dok_matrix[np.float64]: ...
 @overload  # dtype: float64-like (default), format: "lil"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, dtype: onp.AnyFloat64DType = ..., *, format: _FmtLIL
 ) -> lil_matrix[np.float64]: ...
 @overload  # dtype: bool-like, format: "dia" | None
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt,
     n: onp.ToJustInt | None = None,
@@ -1205,30 +1291,37 @@ def eye(
     format: _FmtDIA | None = None,
 ) -> dia_matrix[np.bool]: ...
 @overload  # dtype: bool-like, format: "bsr"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: onp.AnyBoolDType, format: _FmtBSR
 ) -> bsr_matrix[np.bool]: ...
 @overload  # dtype: bool-like, format: "coo"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: onp.AnyBoolDType, format: _FmtCOO
 ) -> coo_matrix[np.bool]: ...
 @overload  # dtype: bool-like, format: "csc"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: onp.AnyBoolDType, format: _FmtCSC
 ) -> csc_matrix[np.bool]: ...
 @overload  # dtype: bool-like, format: "csr"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: onp.AnyBoolDType, format: _FmtCSR
 ) -> csr_matrix[np.bool]: ...
 @overload  # dtype: bool-like, format: "dok"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: onp.AnyBoolDType, format: _FmtDOK
 ) -> dok_matrix[np.bool]: ...
 @overload  # dtype: bool-like, format: "lil"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: onp.AnyBoolDType, format: _FmtLIL
 ) -> lil_matrix[np.bool]: ...
 @overload  # dtype: int-like, format: "dia" | None
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt,
     n: onp.ToJustInt | None = None,
@@ -1238,30 +1331,37 @@ def eye(
     format: _FmtDIA | None = None,
 ) -> dia_matrix[np.int_]: ...
 @overload  # dtype: int-like, format: "bsr"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: onp.AnyIntDType, format: _FmtBSR
 ) -> bsr_matrix[np.int_]: ...
 @overload  # dtype: int-like, format: "coo"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: onp.AnyIntDType, format: _FmtCOO
 ) -> coo_matrix[np.int_]: ...
 @overload  # dtype: int-like, format: "csc"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: onp.AnyIntDType, format: _FmtCSC
 ) -> csc_matrix[np.int_]: ...
 @overload  # dtype: int-like, format: "csr"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: onp.AnyIntDType, format: _FmtCSR
 ) -> csr_matrix[np.int_]: ...
 @overload  # dtype: int-like, format: "dok"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: onp.AnyIntDType, format: _FmtDOK
 ) -> dok_matrix[np.int_]: ...
 @overload  # dtype: int-like, format: "lil"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: onp.AnyIntDType, format: _FmtLIL
 ) -> lil_matrix[np.int_]: ...
 @overload  # dtype: complex128-like, format: "dia" | None
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt,
     n: onp.ToJustInt | None = None,
@@ -1271,30 +1371,37 @@ def eye(
     format: _FmtDIA | None = None,
 ) -> dia_matrix[np.complex128]: ...
 @overload  # dtype: complex128-like, format: "bsr"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: onp.AnyComplex128DType, format: _FmtBSR
 ) -> bsr_matrix[np.complex128]: ...
 @overload  # dtype: complex128-like, format: "coo"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: onp.AnyComplex128DType, format: _FmtCOO
 ) -> coo_matrix[np.complex128]: ...
 @overload  # dtype: complex128-like, format: "csc"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: onp.AnyComplex128DType, format: _FmtCSC
 ) -> csc_matrix[np.complex128]: ...
 @overload  # dtype: complex128-like, format: "csr"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: onp.AnyComplex128DType, format: _FmtCSR
 ) -> csr_matrix[np.complex128]: ...
 @overload  # dtype: complex128-like, format: "dok"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: onp.AnyComplex128DType, format: _FmtDOK
 ) -> dok_matrix[np.complex128]: ...
 @overload  # dtype: complex128-like, format: "lil"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: onp.AnyComplex128DType, format: _FmtLIL
 ) -> lil_matrix[np.complex128]: ...
 @overload  # dtype: <known>, format: "dia" | None
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye[ScalarT: _Numeric](
     m: onp.ToJustInt,
     n: onp.ToJustInt | None = None,
@@ -1304,54 +1411,67 @@ def eye[ScalarT: _Numeric](
     format: _FmtDIA | None = None,
 ) -> dia_matrix[ScalarT]: ...
 @overload  # dtype: <known>, format: "bsr"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye[ScalarT: _Numeric](
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: onp.ToDType[ScalarT], format: _FmtBSR
 ) -> bsr_matrix[ScalarT]: ...
 @overload  # dtype: <known>, format: "coo"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye[ScalarT: _Numeric](
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: onp.ToDType[ScalarT], format: _FmtCOO
 ) -> coo_matrix[ScalarT]: ...
 @overload  # dtype: <known>, format: "csc"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye[ScalarT: _Numeric](
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: onp.ToDType[ScalarT], format: _FmtCSC
 ) -> csc_matrix[ScalarT]: ...
 @overload  # dtype: <known>, format: "csr"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye[ScalarT: _Numeric](
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: onp.ToDType[ScalarT], format: _FmtCSR
 ) -> csr_matrix[ScalarT]: ...
 @overload  # dtype: <known>, format: "dok"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye[ScalarT: _Numeric](
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: onp.ToDType[ScalarT], format: _FmtDOK
 ) -> dok_matrix[ScalarT]: ...
 @overload  # dtype: <known>, format: "lil"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye[ScalarT: _Numeric](
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: onp.ToDType[ScalarT], format: _FmtLIL
 ) -> lil_matrix[ScalarT]: ...
 @overload  # dtype: <unknown>, format: "dia" | None
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: _ToDType, format: _FmtDIA | None = None
 ) -> dia_matrix[Incomplete]: ...
 @overload  # dtype: <unknown>, format: "bsr"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: _ToDType, format: _FmtBSR
 ) -> bsr_matrix[Incomplete]: ...
 @overload  # dtype: <unknown>, format: "coo"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: _ToDType, format: _FmtCOO
 ) -> coo_matrix[Incomplete]: ...
 @overload  # dtype: <unknown>, format: "csc"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: _ToDType, format: _FmtCSC
 ) -> csc_matrix[Incomplete]: ...
 @overload  # dtype: <unknown>, format: "csr"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: _ToDType, format: _FmtCSR
 ) -> csr_matrix[Incomplete]: ...
 @overload  # dtype: <unknown>, format: "dok"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: _ToDType, format: _FmtDOK
 ) -> dok_matrix[Incomplete]: ...
 @overload  # dtype: <unknown>, format: "lil"
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `eye_array` instead.")
 def eye(
     m: onp.ToJustInt, n: onp.ToJustInt | None = None, k: onp.ToJustInt = 0, *, dtype: _ToDType, format: _FmtLIL
 ) -> lil_matrix[Incomplete]: ...
@@ -2413,6 +2533,7 @@ def random_array(
 
 # NOTE: `random_array` should be prefered over `random`
 @overload  # format: <default>, dtype: <default>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2425,6 +2546,7 @@ def random(
     random_state: onp.random.ToRNG | None = None,
 ) -> coo_matrix[np.float64]: ...
 @overload  # format: "bsr", dtype: <default>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2437,6 +2559,7 @@ def random(
     random_state: onp.random.ToRNG | None = None,
 ) -> bsr_matrix[np.float64]: ...
 @overload  # format: "csc", dtype: <default>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2449,6 +2572,7 @@ def random(
     random_state: onp.random.ToRNG | None = None,
 ) -> csc_matrix[np.float64]: ...
 @overload  # format: "csr", dtype: <default>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2461,6 +2585,7 @@ def random(
     random_state: onp.random.ToRNG | None = None,
 ) -> csr_matrix[np.float64]: ...
 @overload  # format: "dia", dtype: <default>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2473,6 +2598,7 @@ def random(
     random_state: onp.random.ToRNG | None = None,
 ) -> dia_matrix[np.float64]: ...
 @overload  # format: "dok", dtype: <default>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2485,6 +2611,7 @@ def random(
     random_state: onp.random.ToRNG | None = None,
 ) -> dok_matrix[np.float64]: ...
 @overload  # format: "lil", dtype: <default>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2497,6 +2624,7 @@ def random(
     random_state: onp.random.ToRNG | None = None,
 ) -> lil_matrix[np.float64]: ...
 @overload  # format: <default>, dtype: <known>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random[ScalarT: _Numeric](
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2509,6 +2637,7 @@ def random[ScalarT: _Numeric](
     random_state: onp.random.ToRNG | None = None,
 ) -> coo_matrix[ScalarT]: ...
 @overload  # format: "bsr", dtype: <known>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random[ScalarT: _Numeric](
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2521,6 +2650,7 @@ def random[ScalarT: _Numeric](
     random_state: onp.random.ToRNG | None = None,
 ) -> bsr_matrix[ScalarT]: ...
 @overload  # format: "csc", dtype: <known>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random[ScalarT: _Numeric](
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2533,6 +2663,7 @@ def random[ScalarT: _Numeric](
     random_state: onp.random.ToRNG | None = None,
 ) -> csc_matrix[ScalarT]: ...
 @overload  # format: "csr", dtype: <known>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random[ScalarT: _Numeric](
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2545,6 +2676,7 @@ def random[ScalarT: _Numeric](
     random_state: onp.random.ToRNG | None = None,
 ) -> csr_matrix[ScalarT]: ...
 @overload  # format: "dia", dtype: <known>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random[ScalarT: _Numeric](
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2557,6 +2689,7 @@ def random[ScalarT: _Numeric](
     random_state: onp.random.ToRNG | None = None,
 ) -> dia_matrix[ScalarT]: ...
 @overload  # format: "dok", dtype: <known>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random[ScalarT: _Numeric](
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2569,6 +2702,7 @@ def random[ScalarT: _Numeric](
     random_state: onp.random.ToRNG | None = None,
 ) -> dok_matrix[ScalarT]: ...
 @overload  # format: "lil", dtype: <known>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random[ScalarT: _Numeric](
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2581,6 +2715,7 @@ def random[ScalarT: _Numeric](
     random_state: onp.random.ToRNG | None = None,
 ) -> lil_matrix[ScalarT]: ...
 @overload  # format: <default>, dtype: complex
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2593,6 +2728,7 @@ def random(
     random_state: onp.random.ToRNG | None = None,
 ) -> coo_matrix[np.complex128]: ...
 @overload  # format: "bsr", dtype: complex
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2605,6 +2741,7 @@ def random(
     random_state: onp.random.ToRNG | None = None,
 ) -> bsr_matrix[np.complex128]: ...
 @overload  # format: "csc", dtype: complex
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2617,6 +2754,7 @@ def random(
     random_state: onp.random.ToRNG | None = None,
 ) -> csc_matrix[np.complex128]: ...
 @overload  # format: "csr", dtype: complex
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2629,6 +2767,7 @@ def random(
     random_state: onp.random.ToRNG | None = None,
 ) -> csr_matrix[np.complex128]: ...
 @overload  # format: "dia", dtype: complex
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2641,6 +2780,7 @@ def random(
     random_state: onp.random.ToRNG | None = None,
 ) -> dia_matrix[np.complex128]: ...
 @overload  # format: "dok", dtype: complex
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2653,6 +2793,7 @@ def random(
     random_state: onp.random.ToRNG | None = None,
 ) -> dok_matrix[np.complex128]: ...
 @overload  # format: "lil", dtype: complex
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2665,6 +2806,7 @@ def random(
     random_state: onp.random.ToRNG | None = None,
 ) -> lil_matrix[np.complex128]: ...
 @overload  # format: <default>, dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2677,6 +2819,7 @@ def random(
     random_state: onp.random.ToRNG | None = None,
 ) -> coo_matrix: ...
 @overload  # format: "bsr", dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2689,6 +2832,7 @@ def random(
     random_state: onp.random.ToRNG | None = None,
 ) -> bsr_matrix: ...
 @overload  # format: "csc", dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2701,6 +2845,7 @@ def random(
     random_state: onp.random.ToRNG | None = None,
 ) -> csc_matrix: ...
 @overload  # format: "csr", dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2713,6 +2858,7 @@ def random(
     random_state: onp.random.ToRNG | None = None,
 ) -> csr_matrix: ...
 @overload  # format: "dia", dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2725,6 +2871,7 @@ def random(
     random_state: onp.random.ToRNG | None = None,
 ) -> dia_matrix: ...
 @overload  # format: "dok", dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2737,6 +2884,7 @@ def random(
     random_state: onp.random.ToRNG | None = None,
 ) -> dok_matrix: ...
 @overload  # format: "lil", dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2749,6 +2897,7 @@ def random(
     random_state: onp.random.ToRNG | None = None,
 ) -> lil_matrix: ...
 @overload  # format: "bsr" (positional), dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2761,6 +2910,7 @@ def random(
     random_state: onp.random.ToRNG | None = None,
 ) -> bsr_matrix: ...
 @overload  # format: "csc" (positional), dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2773,6 +2923,7 @@ def random(
     random_state: onp.random.ToRNG | None = None,
 ) -> csc_matrix: ...
 @overload  # format: "csr" (positional), dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2785,6 +2936,7 @@ def random(
     random_state: onp.random.ToRNG | None = None,
 ) -> csr_matrix: ...
 @overload  # format: "dia" (positional), dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2797,6 +2949,7 @@ def random(
     random_state: onp.random.ToRNG | None = None,
 ) -> dia_matrix: ...
 @overload  # format: "dok" (positional), dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2809,6 +2962,7 @@ def random(
     random_state: onp.random.ToRNG | None = None,
 ) -> dok_matrix: ...
 @overload  # format: "lil" (positional), dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def random(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2823,6 +2977,7 @@ def random(
 
 # NOTE: `random_array` should be prefered over `rand`
 @overload  # format: <default>, dtype: <default>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2834,6 +2989,7 @@ def rand(
     random_state: onp.random.ToRNG | None = None,
 ) -> coo_matrix[np.float64]: ...
 @overload  # format: "bsr", dtype: <default>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2845,6 +3001,7 @@ def rand(
     random_state: onp.random.ToRNG | None = None,
 ) -> bsr_matrix[np.float64]: ...
 @overload  # format: "csc", dtype: <default>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2856,6 +3013,7 @@ def rand(
     random_state: onp.random.ToRNG | None = None,
 ) -> csc_matrix[np.float64]: ...
 @overload  # format: "csr", dtype: <default>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2867,6 +3025,7 @@ def rand(
     random_state: onp.random.ToRNG | None = None,
 ) -> csr_matrix[np.float64]: ...
 @overload  # format: "dia", dtype: <default>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2878,6 +3037,7 @@ def rand(
     random_state: onp.random.ToRNG | None = None,
 ) -> dia_matrix[np.float64]: ...
 @overload  # format: "dok", dtype: <default>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2889,6 +3049,7 @@ def rand(
     random_state: onp.random.ToRNG | None = None,
 ) -> dok_matrix[np.float64]: ...
 @overload  # format: "lil", dtype: <default>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2900,6 +3061,7 @@ def rand(
     random_state: onp.random.ToRNG | None = None,
 ) -> lil_matrix[np.float64]: ...
 @overload  # format: <default>, dtype: <known>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand[ScalarT: _Numeric](
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2911,6 +3073,7 @@ def rand[ScalarT: _Numeric](
     random_state: onp.random.ToRNG | None = None,
 ) -> coo_matrix[ScalarT]: ...
 @overload  # format: "bsr", dtype: <known>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand[ScalarT: _Numeric](
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2922,6 +3085,7 @@ def rand[ScalarT: _Numeric](
     random_state: onp.random.ToRNG | None = None,
 ) -> bsr_matrix[ScalarT]: ...
 @overload  # format: "csc", dtype: <known>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand[ScalarT: _Numeric](
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2933,6 +3097,7 @@ def rand[ScalarT: _Numeric](
     random_state: onp.random.ToRNG | None = None,
 ) -> csc_matrix[ScalarT]: ...
 @overload  # format: "csr", dtype: <known>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand[ScalarT: _Numeric](
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2944,6 +3109,7 @@ def rand[ScalarT: _Numeric](
     random_state: onp.random.ToRNG | None = None,
 ) -> csr_matrix[ScalarT]: ...
 @overload  # format: "dia", dtype: <known>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand[ScalarT: _Numeric](
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2955,6 +3121,7 @@ def rand[ScalarT: _Numeric](
     random_state: onp.random.ToRNG | None = None,
 ) -> dia_matrix[ScalarT]: ...
 @overload  # format: "dok", dtype: <known>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand[ScalarT: _Numeric](
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2966,6 +3133,7 @@ def rand[ScalarT: _Numeric](
     random_state: onp.random.ToRNG | None = None,
 ) -> dok_matrix[ScalarT]: ...
 @overload  # format: "lil", dtype: <known>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand[ScalarT: _Numeric](
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2977,6 +3145,7 @@ def rand[ScalarT: _Numeric](
     random_state: onp.random.ToRNG | None = None,
 ) -> lil_matrix[ScalarT]: ...
 @overload  # format: <default>, dtype: complex
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2988,6 +3157,7 @@ def rand(
     random_state: onp.random.ToRNG | None = None,
 ) -> coo_matrix[np.complex128]: ...
 @overload  # format: "bsr", dtype: complex
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -2999,6 +3169,7 @@ def rand(
     random_state: onp.random.ToRNG | None = None,
 ) -> bsr_matrix[np.complex128]: ...
 @overload  # format: "csc", dtype: complex
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -3010,6 +3181,7 @@ def rand(
     random_state: onp.random.ToRNG | None = None,
 ) -> csc_matrix[np.complex128]: ...
 @overload  # format: "csr", dtype: complex
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -3021,6 +3193,7 @@ def rand(
     random_state: onp.random.ToRNG | None = None,
 ) -> csr_matrix[np.complex128]: ...
 @overload  # format: "dia", dtype: complex
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -3032,6 +3205,7 @@ def rand(
     random_state: onp.random.ToRNG | None = None,
 ) -> dia_matrix[np.complex128]: ...
 @overload  # format: "dok", dtype: complex
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -3043,6 +3217,7 @@ def rand(
     random_state: onp.random.ToRNG | None = None,
 ) -> dok_matrix[np.complex128]: ...
 @overload  # format: "lil", dtype: complex
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -3054,6 +3229,7 @@ def rand(
     random_state: onp.random.ToRNG | None = None,
 ) -> lil_matrix[np.complex128]: ...
 @overload  # format: <default>, dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -3065,6 +3241,7 @@ def rand(
     random_state: onp.random.ToRNG | None = None,
 ) -> coo_matrix: ...
 @overload  # format: "bsr", dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -3076,6 +3253,7 @@ def rand(
     random_state: onp.random.ToRNG | None = None,
 ) -> bsr_matrix: ...
 @overload  # format: "csc", dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -3087,6 +3265,7 @@ def rand(
     random_state: onp.random.ToRNG | None = None,
 ) -> csc_matrix: ...
 @overload  # format: "csr", dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -3098,6 +3277,7 @@ def rand(
     random_state: onp.random.ToRNG | None = None,
 ) -> csr_matrix: ...
 @overload  # format: "dia", dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -3109,6 +3289,7 @@ def rand(
     random_state: onp.random.ToRNG | None = None,
 ) -> dia_matrix: ...
 @overload  # format: "dok", dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -3120,6 +3301,7 @@ def rand(
     random_state: onp.random.ToRNG | None = None,
 ) -> dok_matrix: ...
 @overload  # format: "lil", dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -3131,6 +3313,7 @@ def rand(
     random_state: onp.random.ToRNG | None = None,
 ) -> lil_matrix: ...
 @overload  # format: "bsr" (positional), dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -3142,6 +3325,7 @@ def rand(
     random_state: onp.random.ToRNG | None = None,
 ) -> bsr_matrix: ...
 @overload  # format: "csc" (positional), dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -3153,6 +3337,7 @@ def rand(
     random_state: onp.random.ToRNG | None = None,
 ) -> csc_matrix: ...
 @overload  # format: "csr" (positional), dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -3164,6 +3349,7 @@ def rand(
     random_state: onp.random.ToRNG | None = None,
 ) -> csr_matrix: ...
 @overload  # format: "dia" (positional), dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -3175,6 +3361,7 @@ def rand(
     random_state: onp.random.ToRNG | None = None,
 ) -> dia_matrix: ...
 @overload  # format: "dok" (positional), dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
@@ -3186,6 +3373,7 @@ def rand(
     random_state: onp.random.ToRNG | None = None,
 ) -> dok_matrix: ...
 @overload  # format: "lil" (positional), dtype: <unknown>
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `random_array` instead.")
 def rand(
     m: onp.ToJustInt,
     n: onp.ToJustInt,
