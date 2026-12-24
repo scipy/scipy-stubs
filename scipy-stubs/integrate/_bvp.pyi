@@ -34,11 +34,11 @@ type _Funs_x[_InexactT: npc.inexact] = tuple[
 
 type _FunRHS_jac[_InexactT: npc.inexact] = Callable[
     [onp.Array1D[np.float64], onp.Array2D[_InexactT]],
-    onp.ArrayND[_InexactT],
+    onp.ToComplexND,
 ]  # fmt: skip
 type _FunRHS_jac_p[_InexactT: npc.inexact] = Callable[
     [onp.Array1D[np.float64], onp.Array2D[_InexactT], onp.Array1D[np.float64]],
-    tuple[onp.ArrayND[_InexactT], onp.ArrayND[_InexactT]],
+    tuple[onp.ToComplexND, onp.ToComplexND],
 ]  # fmt: skip
 type _FunRHS_jac_x[_InexactT: npc.inexact] = Callable[
     [onp.Array1D[np.float64], onp.Array2D[_InexactT], onp.Array1D[np.float64]],
@@ -47,11 +47,11 @@ type _FunRHS_jac_x[_InexactT: npc.inexact] = Callable[
 
 type _FunBCR_jac[_InexactT: npc.inexact] = Callable[
     [onp.Array1D[_InexactT], onp.Array1D[_InexactT]],
-    tuple[onp.ArrayND[_InexactT], onp.ArrayND[_InexactT]]
+    tuple[onp.ToComplexND, onp.ToComplexND],
 ]  # fmt: skip
 type _FunBCR_jac_p[_InexactT: npc.inexact] = Callable[
     [onp.Array1D[_InexactT], onp.Array1D[_InexactT], onp.Array1D[np.float64]],
-    tuple[onp.ArrayND[_InexactT], onp.ArrayND[_InexactT], onp.ArrayND[_InexactT]],
+    tuple[onp.ToComplexND, onp.ToComplexND, onp.ToComplexND],
 ]
 type _FunBCR_jac_x[_InexactT: npc.inexact] = Callable[
     [onp.Array1D[_InexactT], onp.Array1D[_InexactT], onp.Array1D[np.float64]],
