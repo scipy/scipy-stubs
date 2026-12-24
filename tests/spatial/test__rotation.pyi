@@ -61,6 +61,8 @@ assert_type(Rotation.from_davenport(_f64_2d, "intrinsic", _f64_3d), Rotation[tup
 assert_type(Rotation.from_davenport(_f64_2d, "intrinsic", _f64_nd), Rotation)
 assert_type(Rotation.from_davenport(_f64_nd, "intrinsic", _f64_1d), Rotation)
 assert_type(Rotation.from_davenport(_f64_3d, "intrinsic", _f64_1d), Rotation)
+assert_type(Rotation.from_davenport(_f64_3d, "intrinsic", 0.0), Rotation)
+assert_type(Rotation.from_davenport(_f64_nd, "intrinsic", 0.0), Rotation)
 
 # identity
 
