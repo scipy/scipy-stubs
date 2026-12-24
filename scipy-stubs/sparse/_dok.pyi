@@ -118,27 +118,34 @@ class _dok_base(  # pyright: ignore[reportIncompatibleMethodOverride]  # ty:igno
     @override
     def __len__(self, /) -> int: ...
     @override
-    def __delitem__[ShapeT: _1D | _2D](self: _dok_base[Any, ShapeT], key: ShapeT, /) -> None: ...  # pyrefly: ignore[bad-override]
+    def __delitem__[KeyT](self: _CanKey[KeyT], key: KeyT, /) -> None: ...  # ty: ignore[incompatible-method-override]
 
     #
     @override
     @overload
-    def setdefault[ST: _Scalar, ShapeT: _1D | _2D, T](  # pyrefly: ignore[bad-override]
-        self: _dok_base[ST, ShapeT], key: ShapeT, default: T, /
-    ) -> ST | T: ...
+    def setdefault[KeyT, T](self: _CanKey[KeyT], key: KeyT, default: T, /) -> _ScalarT_co | T: ...
     @overload
-    def setdefault[ST: _Scalar, ShapeT: _1D | _2D](  # pyright: ignore[reportIncompatibleMethodOverride]
-        self: _dok_base[ST, ShapeT], key: ShapeT, default: None = None, /
-    ) -> ST | None: ...
+    def setdefault[KeyT](  # pyright: ignore[reportIncompatibleMethodOverride] # ty: ignore[incompatible-method-override]
+        self: _CanKey[KeyT], key: KeyT, default: None = None, /
+    ) -> _ScalarT_co | None: ...
 
     #
     @override
     @overload
-    def get[ST: _Scalar, ShapeT: _1D | _2D, T](  # pyrefly: ignore[bad-override]
-        self: _dok_base[ST, ShapeT], /, key: ShapeT, default: T
-    ) -> ST | T: ...
+    def pop[KeyT](self: _CanKey[KeyT], key: KeyT, /) -> _ScalarT_co: ...
     @overload
-    def get[ST: _Scalar, ShapeT: _1D | _2D](self: _dok_base[ST, ShapeT], /, key: ShapeT, default: float = 0.0) -> ST | float: ...  # pyright: ignore[reportIncompatibleMethodOverride] # ty: ignore[incompatible-method-override]
+    def pop[KeyT, T](  # pyright: ignore[reportIncompatibleMethodOverride] # ty: ignore[incompatible-method-override]
+        self: _CanKey[KeyT], key: KeyT, default: T, /
+    ) -> _ScalarT_co | T: ...
+
+    #
+    @override
+    @overload
+    def get[KeyT, T](self: _CanKey[KeyT], /, key: KeyT, default: T) -> _ScalarT_co | T: ...  # pyrefly: ignore[bad-override]
+    @overload
+    def get[KeyT](  # pyright: ignore[reportIncompatibleMethodOverride] # ty: ignore[incompatible-method-override]
+        self: _CanKey[KeyT], /, key: KeyT, default: float = 0.0
+    ) -> _ScalarT_co | float: ...
 
     #
     @override
