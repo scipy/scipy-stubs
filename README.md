@@ -394,6 +394,7 @@ scverse ([PyDESeq2](https://github.com/scverse/PyDESeq2), [scanpy](https://githu
 [Skore](https://github.com/probabl-ai/skore) |
 [Splipy](https://github.com/SINTEF/Splipy) |
 Theis Lab ([anndata2ri](https://github.com/theislab/anndata2ri)) |
+[Tidy3D](https://github.com/flexcompute/tidy3d) |
 [TorchFX](https://github.com/matteospanio/torchfx) |
 [TQEC](https://github.com/tqec/tqec) |
 [traccuracy](https://github.com/live-image-tracking-tools/traccuracy) |
