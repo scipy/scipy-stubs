@@ -1,3 +1,4 @@
+from types import ModuleType
 from typing import Any, ClassVar, Generic, Never, Protocol, Unpack, overload, type_check_only
 from typing_extensions import TypeVar
 
@@ -5,7 +6,15 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._core import CircularDistribution, ContinuousDistribution, DiscreteDistribution, _DistOpts, _DistOptsNoDType
+from ._core import (
+    CircularDistribution,
+    ContinuousDistribution,
+    DiscreteDistribution,
+    _CachePolicy,
+    _DistOpts,
+    _DistOptsNoDType,
+    _ValidationPolicy,
+)
 from ._util import _IntegerInterval, _RealInterval, _RealParameter
 
 __all__ = ["Binomial", "Logistic", "Normal", "Uniform", "VonMises"]
@@ -246,7 +255,17 @@ class StandardNormal(Normal[tuple[()], np.float64]):  # undocumented
     mu: ClassVar[float] = ...  # type: ignore[assignment] # pyright: ignore[reportIncompatibleMethodOverride] # pyrefly: ignore[bad-override] # ty: ignore[incompatible-property-override]
     sigma: ClassVar[float] = ...  # type: ignore[assignment] # pyright: ignore[reportIncompatibleMethodOverride] # pyrefly: ignore[bad-override] # ty: ignore[incompatible-property-override]
 
-    def __init__(self, /, **kw: Unpack[_DistOpts]) -> None: ...
+    def __init__(
+        self,
+        /,
+        xp: ModuleType = ...,
+        *,
+        tol: float = ...,
+        validation_policy: _ValidationPolicy = None,
+        cache_policy: _CachePolicy = None,
+        dtype: onp.ToDType[npc.floating] | None = None,
+        device: object = None,
+    ) -> None: ...
 
 class Logistic(ContinuousDistribution[np.float64, tuple[()]]):
     _x_support: ClassVar[_RealInterval] = ...
