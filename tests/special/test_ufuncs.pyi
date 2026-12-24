@@ -37,6 +37,8 @@ _f4_nd: _Float32ND
 _f8_nd: _Float64ND
 _c8_nd: _Complex64ND
 _c16_nd: _Complex128ND
+_c8_1d: onp.Array1D[np.complex64]
+_c16_1d: onp.Array1D[np.complex128]
 
 # NOTE: `[c]longdouble` can't be tested, because it's typed as `floating` on `numpy<2.2`
 
@@ -190,6 +192,10 @@ assert_type(sp.beta(_i4_nd, 2.0), _Float64ND)
 assert_type(sp.beta(_i1_nd, _i4_nd), _Float64ND)
 assert_type(sp.beta(_f8_nd, _f8), _Float64ND)
 assert_type(sp.beta(_f8, _f8_nd), _Float64ND)
+assert_type(sp.beta(_i4, _f4), np.float64)
+assert_type(sp.beta(_f4, _i4), np.float64)
+assert_type(sp.beta(_f8_nd, _i4), _Float64ND)
+assert_type(sp.beta(_i4, _f8_nd), _Float64ND)
 
 # _UFunc21ldf
 assert_type(sp.yn.ntypes, L[3])
@@ -214,6 +220,9 @@ assert_type(sp.hankel1(_f8, _c8), np.complex128)
 assert_type(sp.hankel1(1, 2j), np.complex128)
 assert_type(sp.hankel1(_i4_nd, _c8), _Complex128ND)
 assert_type(sp.hankel1(1.0, _i4_nd), _Complex128ND)
+assert_type(sp.hankel1(_i4, _c8), np.complex128)
+assert_type(sp.hankel1(_i4, _c8_1d), onp.Array1D[np.complex128])
+assert_type(sp.hankel1(_i4, _c16_1d), onp.Array1D[np.complex128])
 
 # _UFunc21ld
 assert_type(sp.eval_hermite.ntypes, L[2])
@@ -224,6 +233,7 @@ assert_type(sp.jn.__name__, L["jv"])
 assert_type(sp.jv(2.0, _f4), np.float32)
 assert_type(sp.jv(_f4, 2.0), np.float32 | np.float64)
 assert_type(sp.jv(2.0, _c8), np.complex64)
+assert_type(sp.jv(2.0, _c16), np.complex128)
 assert_type(sp.jv(_f8, _c16), np.complex128)
 assert_type(sp.jv(_f8, _c8), np.complex128)
 assert_type(sp.jv(_f8, 1j), np.complex128)
@@ -232,6 +242,13 @@ assert_type(sp.jv(_i4_nd, 2.0), _Float64ND)
 assert_type(sp.jv(_i1_nd, _i4_nd), _Float64ND)
 assert_type(sp.jv(_f8_nd, _f8), _Float64ND)
 assert_type(sp.jv(_f8, _f8_nd), _Float64ND)
+assert_type(sp.jv(_i4, _f4), np.float64)
+assert_type(sp.jv(_f4, _i4), np.float64)
+assert_type(sp.jv(_f8_nd, _i4), _Float64ND)
+assert_type(sp.jv(_i4, _f8_nd), _Float64ND)
+assert_type(sp.jv(_i4, _c8), np.complex128)
+assert_type(sp.jv(_i4, _c8_1d), onp.Array1D[np.complex128])
+assert_type(sp.jv(_i4, _c16_1d), onp.Array1D[np.complex128])
 
 # _UFunc21ldfc1
 assert_type(sp.eval_legendre.ntypes, L[7])
