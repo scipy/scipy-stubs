@@ -54,6 +54,8 @@ assert_type(coo_array((2, 3, 4), dtype=np.complex64), coo_array[np.complex64, on
 
 assert_type(coo_array(_py_i_1d, dtype=np.int8), coo_array[np.int8, tuple[int]])
 assert_type(coo_array(_py_i_2d, dtype=np.int8), coo_array[np.int8, tuple[int, int]])
+assert_type(coo_array((2, 3), None, np.float32), coo_array[np.float32, tuple[int, int]])
+assert_type(coo_array((2, 3, 4), None, np.float32), coo_array[np.float32, onp.AtLeast3D])
 
 assert_type(coo_array((_f64_1d, (_py_i_1d, _py_i_1d))), coo_array[np.float64])
 assert_type(coo_array((_py_b_1d, (_py_i_1d, _py_i_1d))), coo_array[np.bool, tuple[int, int]])

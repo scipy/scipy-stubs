@@ -416,17 +416,6 @@ class coo_array(_coo_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 1-D, dtype: <known> (positional)
-    def __init__[ST: _Scalar](
-        self: coo_array[ST, tuple[int]],
-        /,
-        arg1: onp.ToComplexStrict1D | _ToData1D[_Scalar],
-        shape: _ToShape1D | None,
-        dtype: onp.ToDType[ST],
-        copy: bool = False,
-        *,
-        maxprint: int | None = None,
-    ) -> None: ...
     @overload  # 1-d shape-like | 1-D, dtype: <known> (keyword)
     def __init__[ST: _Scalar](
         self: coo_array[ST, tuple[int]],
@@ -438,11 +427,11 @@ class coo_array(_coo_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         copy: bool = False,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 2-D, dtype: <known> (positional)
+    @overload  # 2-d shape-like | 2-D, dtype: <known> (positional)
     def __init__[ST: _Scalar, IndexT: onp.ToJustInt1D](
         self: coo_array[ST, tuple[int, int]],
         /,
-        arg1: onp.ToComplexStrict2D | _ToData2D[_Scalar, IndexT],
+        arg1: _ToShape2D | onp.ToComplexStrict2D | _ToData2D[_Scalar, IndexT],
         shape: _ToShape2D | None,
         dtype: onp.ToDType[ST],
         copy: bool = False,
@@ -460,12 +449,23 @@ class coo_array(_coo_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         copy: bool = False,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # >2-D, dtype: <known> (positional)
+    @overload  # >2-d shape-like | >2-D, dtype: <known> (positional)
     def __init__[ST: _Scalar](
         self: coo_array[ST, onp.AtLeast3D],
         /,
-        arg1: onp.ToComplexStrict2D,
+        arg1: _ToShapeMin3D | onp.ToComplexStrict2D,
         shape: _ToShapeMin3D | None,
+        dtype: onp.ToDType[ST],
+        copy: bool = False,
+        *,
+        maxprint: int | None = None,
+    ) -> None: ...
+    @overload  # 1-D, dtype: <known> (positional)
+    def __init__[ST: _Scalar](
+        self: coo_array[ST, tuple[int]],
+        /,
+        arg1: onp.ToComplexStrict1D | _ToData1D[_Scalar],
+        shape: _ToShape1D | None,
         dtype: onp.ToDType[ST],
         copy: bool = False,
         *,
