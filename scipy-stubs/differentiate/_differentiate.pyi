@@ -24,9 +24,11 @@ type _ToKwargsND = Mapping[str, onp.ToScalar | onp.ToArrayND]
 type _JustAnyShape = tuple[Never, Never, Never, Never]
 
 @type_check_only
-class _Tolerances(TypedDict, total=False, closed=True):
+class _TolerancesDict(TypedDict, total=False, closed=True):
     rtol: onp.ToFloat
     atol: onp.ToFloat
+
+type _Tolerances = _TolerancesDict | Mapping[str, onp.ToFloat]
 
 @type_check_only
 class _DerivativeResult0D[FloatT: npc.floating](_RichResult[FloatT | np.int32 | np.bool]):
