@@ -16,6 +16,7 @@ from scipy.linalg.interpolative import (
     reconstruct_skel_matrix,
     svd,
 )
+from scipy.sparse import csr_array
 from scipy.sparse.linalg import LinearOperator
 
 ###
@@ -24,6 +25,9 @@ _rng: np.random.Generator
 
 _lo_f64: LinearOperator[np.float64]
 _lo_c128: LinearOperator[np.complex128]
+
+_csr_f64: csr_array[np.float64, tuple[int, int]]
+_csr_c128: csr_array[np.complex128, tuple[int, int]]
 
 _i64_1d: onp.Array1D[np.int64]
 
@@ -95,6 +99,7 @@ assert_type(estimate_spectral_norm(_f64_2d), float)
 assert_type(estimate_spectral_norm(_lo_f64), float)
 assert_type(estimate_spectral_norm(_c128_2d), float)
 assert_type(estimate_spectral_norm(_lo_c128), float)
+assert_type(estimate_spectral_norm(_csr_f64), float)
 
 # estimate_spectral_norm_diff
 assert_type(estimate_spectral_norm_diff(_f64_2d, _f64_2d), float)
@@ -105,6 +110,8 @@ assert_type(estimate_spectral_norm_diff(_c128_2d, _c128_2d), float)
 assert_type(estimate_spectral_norm_diff(_c128_2d, _lo_c128), float)
 assert_type(estimate_spectral_norm_diff(_lo_c128, _c128_2d), float)
 assert_type(estimate_spectral_norm_diff(_lo_c128, _lo_c128), float)
+assert_type(estimate_spectral_norm_diff(_csr_f64, _csr_f64), float)
+assert_type(estimate_spectral_norm_diff(_csr_c128, _csr_c128), float)
 
 # estimate_rank
 assert_type(estimate_rank(_f64_2d, 1), int)
