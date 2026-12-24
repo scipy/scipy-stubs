@@ -217,7 +217,7 @@ def cont2discrete(
     dt: float,
     method: _DiscretizeMethod = "zoh",
     alpha: float | None = None,
-) -> tuple[onp.Array2D[np.complex128 | Any], onp.Array1D[np.float64], float]: ...
+) -> tuple[onp.Array2D[np.complex128 | Any], onp.Array1D[np.float64 | Any], float]: ...
 @overload  # (+f64, +f64, float)
 def cont2discrete(
     system: tuple[float | onp.ToFloat64_1D, float | onp.ToFloat64_1D, float],
