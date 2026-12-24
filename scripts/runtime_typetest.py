@@ -43,9 +43,10 @@ _EXCLUDED: Final = "datasets/", "io/"  # these download or write files
 _MEMORY_LIMIT: Final = 5 * 1024**3  # bytes, per process
 _TIMEOUT: Final = 2  # seconds of CPU time, per call
 
-# these can corrupt the memory or (almost) never return for the generated input values
+# these can corrupt the memory or (almost) never return for the generated input values,
+# or affect other assertions
 _UNSAFE: Final = re.compile(
-    r"(lu_solve\(|construct_dist_matrix\(|quad_vec\(_f_(f32|c64)_)"
+    r"(lu_solve|construct_dist_matrix|quad_vec\(_f_(f32|c64)_|use_solver\(use)"
 )
 
 
@@ -53,6 +54,16 @@ class _Profile(NamedTuple):
     ndim: int  # for shape-types of unknown rank
     size: int  # of each dimension
     fill: Literal["ramp", "wave", "spd"]
+
+
+class _Assertion(NamedTuple):
+    path: Path
+    expr: str
+    tp: str
+
+    @property
+    def key(self) -> str:
+        return f"{self.path.relative_to(_TESTS).as_posix()}: {self.expr}"
 
 
 _PROFILES: Final = (
@@ -366,7 +377,7 @@ def _is_checked(value: object, tp: TypeForm[object]) -> bool:
 # tests
 
 
-def _find_assertions() -> Iterator[tuple[str, Path, str, str]]:
+def _find_assertions() -> Iterator[tuple[str, _Assertion]]:
     for path in sorted(_TESTS.rglob("*.pyi")):
         name = path.relative_to(_TESTS).as_posix()
         if name.startswith(_EXCLUDED):
@@ -376,19 +387,27 @@ def _find_assertions() -> Iterator[tuple[str, Path, str, str]]:
                 case ast.Expr(ast.Call(ast.Name("assert_type"), [expr, tp])) | ast.Expr(
                     ast.Call(ast.Subscript(ast.Name("assert_subtype"), tp), [expr])
                 ):
-                    id_ = f"{name}:{node.lineno}"
-                    yield id_, path, ast.unparse(expr), ast.unparse(tp)
+                    assertion = _Assertion(path, ast.unparse(expr), ast.unparse(tp))
+                    yield f"{name}:{node.lineno}", assertion
                 case _:
                     pass
 
 
-def _is_ignored(path: Path, expr: str) -> bool:
-    key = f"{path.relative_to(_TESTS).as_posix()}: {expr}"
-    lines = _IGNOREFILE.read_text("utf-8").splitlines()
-    return any(re.fullmatch(line, key) for line in lines if line and line[0] != "#")
+_ASSERTIONS: Final = dict(_find_assertions())
+_LINES: Final = _IGNOREFILE.read_text("utf-8").splitlines()
+_IGNORED: Final = {
+    line: [a for a in _ASSERTIONS.values() if re.fullmatch(line, a.key)]
+    for line in _LINES
+    if line and line[0] != "#"
+}
+_EXPECTED: Final = {a for matches in _IGNORED.values() for a in matches}
+_XFAIL: Final = pytest.mark.xfail(raises=AssertionError)
 
 
-_IDS, *_PARAMS = zip(*_find_assertions(), strict=True)
+pytestmark = [
+    pytest.mark.usefixtures("worker_setup"),
+    pytest.mark.filterwarnings("ignore"),
+]
 
 
 @pytest.fixture(scope="session")
@@ -400,14 +419,11 @@ def worker_setup(tmp_path_factory: pytest.TempPathFactory) -> None:
     _ = signal.signal(signal.SIGPROF, _on_timeout)
 
 
-@pytest.mark.usefixtures("worker_setup")
-@pytest.mark.filterwarnings("ignore")
-@pytest.mark.parametrize(
-    ("path", "expr", "tp"), list(zip(*_PARAMS, strict=True)), ids=_IDS
-)
-def test_runtime(path: Path, expr: str, tp: str) -> None:
+def _evaluate(assertion: _Assertion) -> str | None:
+    """Raises an `AssertionError` on mismatch, or returns why it can't be evaluated."""
+    path, expr, tp = assertion
     if _UNSAFE.match(expr):
-        pytest.skip("unsafe")
+        return "unsafe"
 
     is_checked, reason = False, "not supported by beartype"
     for profile in _PROFILES:
@@ -422,14 +438,25 @@ def test_runtime(path: Path, expr: str, tp: str) -> None:
                 value = eval(expr, namespace)
         except Exception as e:
             reason = f"{type(e).__name__}: {e}"
-            continue
-        try:
+        else:
             is_checked |= _is_checked(value, expected)
-        except AssertionError as e:
-            if _is_ignored(path, expr):
-                pytest.xfail("ignored")
-            message = f"{expr}\nexpected: {tp}\n{e}"
-            raise pytest.fail.Exception(message, pytrace=False) from None
 
-    if not is_checked:
+    return None if is_checked else reason
+
+
+@pytest.mark.parametrize(
+    "assertion",
+    [
+        pytest.param(a, id=id_, marks=_XFAIL if a in _EXPECTED else ())
+        for id_, a in _ASSERTIONS.items()
+    ],
+)
+def test_runtime(assertion: _Assertion) -> None:
+    if reason := _evaluate(assertion):
         pytest.skip(reason)
+
+
+@pytest.mark.parametrize("pattern", _IGNORED)
+def test_unused_ignore(pattern: str) -> None:
+    with pytest.raises(AssertionError):
+        _ = [_evaluate(assertion) for assertion in _IGNORED[pattern]]

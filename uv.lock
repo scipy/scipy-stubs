@@ -119,6 +119,15 @@ wheels = [
 ]
 
 [[package]]
+name = "beartype"
+version = "0.23.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/79/34/c0cfdaee9c796c8381439fed0fcab62810753b8b0adb1ec88fa7f41eaa5d/beartype-0.23.1.tar.gz", hash = "sha256:8b805f246b32931c74f2b321ea0939fe5bb2ff43c12a3eff19cc4c854b832e1d", size = 1993714, upload-time = "2026-10-11T05:36:55.251Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/1c/cb/2f6aa982e2860c1156830db3da7f823b71784ed7d533ca289ea9b6c6347a/beartype-0.23.1-py3-none-any.whl", hash = "sha256:4461b4dc57e3fdd6c8a8464b22cf118002eea107c33e9fef651c69068ab3cce3", size = 1582101, upload-time = "2026-10-11T05:36:52.431Z" },
+]
+
+[[package]]
 name = "colorama"
 version = "0.4.6"
 source = { registry = "https://pypi.org/simple" }
@@ -228,6 +237,15 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/94/9b/3f4c8304cc52717acf7caf13abdf1afe49945338cf7ec48f03a6ef21cad8/dprint_py-0.67.1.0-py3-none-manylinux_2_17_x86_64.whl", hash = "sha256:6b6818ba4dd0ed1e0ddd0aa4df6b1fe8a493c3456bad98ec0d183bd891cd8b38", size = 31780022, upload-time = "2026-12-13T03:32:08.359Z" },
     { url = "https://files.pythonhosted.org/packages/41/90/a456be21e7700c4d00ab54f38d925e52d99e2a682fc177dd15f23a3556c8/dprint_py-0.67.1.0-py3-none-win_amd64.whl", hash = "sha256:c9332530add66ae52851af1b5e94d91bede7edb4de8b81f4a95242206cb41803", size = 35950741, upload-time = "2026-12-13T03:32:11.208Z" },
     { url = "https://files.pythonhosted.org/packages/50/15/1edc449cf24052fea4868172bff62c27019fe78fdcf6e4d58902398febec/dprint_py-0.67.1.0-py3-none-win_arm64.whl", hash = "sha256:2943f7a32dd91954d9cc23fdeb3e51e662f3590f2702b372de1b055c379d7b61", size = 27791509, upload-time = "2026-12-13T03:32:14.27Z" },
+]
+
+[[package]]
+name = "execnet"
+version = "2.1.2"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/bf/89/780e11f9588d9e7128a3f87788354c7946a9cbb1401ad38a48c4db9a4f07/execnet-2.1.2.tar.gz", hash = "sha256:63d83bfdd9a23e35b9c6a3261412324f964c2ec8dcd8d3c6916ee9373e0befcd", size = 166622, upload-time = "2025-11-12T09:56:37.75Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ab/84/02fc1827e8cdded4aa65baef11296a9bbe595c474f0d6d758af082d849fd/execnet-2.1.2-py3-none-any.whl", hash = "sha256:67fba928dd5a544b783f6056f449e5e3931a5c378b128bc18501f7ea79e296ec", size = 40708, upload-time = "2025-11-12T09:56:36.333Z" },
 ]
 
 [[package]]
@@ -1049,6 +1067,20 @@ wheels = [
 ]
 
 [[package]]
+name = "pytest-xdist"
+version = "3.9.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "execnet" },
+    { name = "pluggy" },
+    { name = "pytest" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/c4/b3/4ffa3bf16345aa32a161d0cc68de837fb9a01824e37d855d6bedbe5ee57c/pytest_xdist-3.9.0.tar.gz", hash = "sha256:be6fc4abb8221993f209b7b10ff02a00c98c42b14cf891b917bd56910ac2d1c8", size = 95780, upload-time = "2026-12-11T10:54:03.92Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/65/9e/9993bf7c539a34201a31328348358bab41816f938a448eb59f25b31a2f73/pytest_xdist-3.9.0-py3-none-any.whl", hash = "sha256:e382b84c0dbd00d6183b03ca2e10a1f39778e0fadc9f36a50096417bbb577186", size = 48406, upload-time = "2026-12-11T10:54:02.553Z" },
+]
+
+[[package]]
 name = "python-dateutil"
 version = "4.0.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1318,6 +1350,22 @@ lint = [
     { name = "scipy-stubs", extra = ["scipy"] },
     { name = "sp-repo-review", extra = ["cli"] },
 ]
+runtime = [
+    { name = "array-api-compat" },
+    { name = "basedpyright" },
+    { name = "basedpython" },
+    { name = "beartype" },
+    { name = "matplotlib" },
+    { name = "mypy", extra = ["faster-cache"] },
+    { name = "packaging" },
+    { name = "pyrefly" },
+    { name = "pytest" },
+    { name = "pytest-xdist" },
+    { name = "scipy-stubs", extra = ["scipy"] },
+    { name = "stubdefaulter" },
+    { name = "ty" },
+    { name = "zuban" },
+]
 type = [
     { name = "array-api-compat" },
     { name = "basedpyright" },
@@ -1365,6 +1413,22 @@ lint = [
     { name = "ruff", specifier = "==0.17.8" },
     { name = "scipy-stubs", extras = ["scipy"] },
     { name = "sp-repo-review", extras = ["cli"], specifier = "==2026.8.14" },
+]
+runtime = [
+    { name = "array-api-compat", specifier = "==1.16.0" },
+    { name = "basedpyright", specifier = "==1.40.2" },
+    { name = "basedpython", specifier = "==0.0.8" },
+    { name = "beartype", specifier = "==0.23.1" },
+    { name = "matplotlib", specifier = "==3.11.2" },
+    { name = "mypy", extras = ["faster-cache"], specifier = "==2.5.0" },
+    { name = "packaging", specifier = ">=26.4" },
+    { name = "pyrefly", specifier = "==1.5.3" },
+    { name = "pytest", specifier = "==9.2.0" },
+    { name = "pytest-xdist", specifier = "==3.9.0" },
+    { name = "scipy-stubs", extras = ["scipy"] },
+    { name = "stubdefaulter", git = "https://github.com/JelleZijlstra/stubdefaulter.git?rev=866ecca" },
+    { name = "ty", specifier = "==1.5.0" },
+    { name = "zuban", specifier = "==0.11.2" },
 ]
 type = [
     { name = "array-api-compat", specifier = "==1.16.0" },

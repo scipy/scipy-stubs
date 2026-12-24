@@ -49,7 +49,7 @@ typetest: (pyrefly "tests") (mypy "tests") (pyright "tests")
 
 # evaluate the type-tests at runtime
 runtime-typetest *args:
-    OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run --with=beartype --with=pytest-xdist \
+    OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run --group=runtime \
         pytest -q --numprocesses=1 --dist=worksteal scripts/runtime_typetest.py {{ args }}
 
 # validate the stubs against the scipy runtime
