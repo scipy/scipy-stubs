@@ -349,6 +349,10 @@ assert_type(norm.support(_f64_nd), tuple[onp.ArrayND[np.float64] | Any, onp.Arra
 
 assert_type(gamma.nnlf(_py_f_1d, _py_f_1d), np.float64 | onp.Array0D[np.float64])
 
+# .numargs
+
+assert_type(gamma.numargs, int)
+
 # .fit_loc_scale
 
 assert_type(gamma.fit_loc_scale(_f64_nd, 2.0), tuple[np.float64, np.float64])

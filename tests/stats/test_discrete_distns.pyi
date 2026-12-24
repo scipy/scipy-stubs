@@ -73,6 +73,10 @@ assert_type(binom.pmf(_py_i_1d, 10, 0.3), onp.ArrayND[np.float64, tuple[int] | t
 assert_type(binom.pmf(3, 10, 0.3), np.float64)
 assert_type(binom.pmf(3, _py_i_1d, 0.3), onp.ArrayND[np.float64, tuple[int] | tuple[Any, ...]] | Any)
 
+# .numargs
+
+assert_type(poisson.numargs, int)
+
 # .expect
 
 _frozen = poisson(1.0)
