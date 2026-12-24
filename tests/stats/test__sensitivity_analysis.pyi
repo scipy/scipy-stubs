@@ -1,6 +1,6 @@
 # type-tests for `stats/_sensitivity_analysis.pyi`
 
-from typing import Any, assert_type
+from typing import Any, Literal, assert_type
 
 import numpy as np
 import numpy.typing as npt
@@ -12,6 +12,8 @@ from scipy.stats._sensitivity_analysis import BootstrapSobolResult, SobolResult
 
 _f_A: onp.Array2D[np.float64]
 _f_AB: onp.Array3D[np.float64]
+_func_dict: dict[str, onp.ArrayND[np.float64]]
+_func_dict_literal: dict[Literal["f_A", "f_B", "f_AB"], onp.ArrayND[np.float64]]
 
 ###
 # sobol_indices
@@ -39,6 +41,8 @@ _si_dict = sobol_indices(func={"f_A": _f_A, "f_B": _f_A, "f_AB": _f_AB}, n=1024)
 assert_type(_si_dict, SobolResult[tuple[Any, ...]])
 assert_type(_si_dict.first_order, onp.ArrayND[np.float64])
 assert_type(_si_dict.total_order, onp.ArrayND[np.float64])
+assert_type(sobol_indices(func=_func_dict, n=1024), SobolResult[tuple[Any, ...]])
+assert_type(sobol_indices(func=_func_dict_literal, n=1024), SobolResult[tuple[Any, ...]])
 
 _bs = _si_2d.bootstrap(confidence_level=0.95, n_resamples=100)
 assert_type(_bs, BootstrapSobolResult)
