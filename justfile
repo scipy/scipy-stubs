@@ -47,6 +47,10 @@ pyright *paths:
 # type-check the tests with pyrefly, mypy, and basedpyright
 typetest: (pyrefly "tests") (mypy "tests") (pyright "tests")
 
+# evaluate the type-tests at runtime
+runtime-typetest *args:
+    uv run --with=beartype scripts/runtime_typetest.py {{ args }}
+
 # validate the stubs against the scipy runtime
 stubtest:
     uv run --no-editable --reinstall-package=scipy-stubs \

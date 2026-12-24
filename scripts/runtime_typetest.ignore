@@ -1,0 +1,45 @@
+# Known mismatches of `runtime_typetest.py`: one regex per line, that must match the full
+# "{path}: {expression}"
+
+# 0-d arrays instead of scalars in SciPy 2.0.0rc1 (scipy/scipy#27396), which affects (almost) all functions
+ndimage/test__measurements\.pyi: .+
+ndimage/test__morphology\.pyi: iterate_structure\(.+, origin=_i32\)
+
+# an explicit `axis` is assumed to imply >1d input
+linalg/test__misc\.pyi: norm\(\w+_nd, axis=0\)
+
+# the matrix product of two 1d sparse arrays is a 0-d array
+sparse/test_spbase\.pyi: _csr_arr_nd_f(32|64)( @ |\.dot\()_csr_arr_nd_f64\)?
+
+# `Any` input is evaluated as `float64`, but matches the first overload
+linalg/test__basic\.pyi: (solve|matmul)_toeplitz\(any_1d, any_2d\)
+linalg/test__expm_frechet\.pyi: expm_frechet\(_any_2d, _any_2d\)
+linalg/test__special_matrices\.pyi: fiedler\(_any_nd\)
+
+# uncommon dtypes and dtype combinations
+linalg/test__matfuncs\.pyi: signm\(c160_nd\)
+linalg/test__solvers\.pyi: solve_(sylvester|continuous_lyapunov)\(_i8_nd, _f32_nd.*\)
+stats/test_entropy\.pyi: entropy\(\w+, f16_0d.*\)
+stats/test_kendalltau\.pyi: kendalltau\(_f16_.+\)\.statistic
+stats/test_pearsonr\.pyi: pearsonr\((_i8_.d, _f16_.d|_f16_.d, _i8_.d).*\)\.statistic
+
+# the input is assumed to be masked, which promotes to `f64` or `c128`
+stats/test_mstats\.pyi: tmean\(_(m_)?(f32|c64)_.+\)
+
+# small problems are solved with a dense solver, without histories
+sparse/linalg/test__lobpcg\.pyi: lobpcg\(.+, ret\w+History=True\)
+sparse/linalg/test__lobpcg\.pyi: lobpcg\(_f32_2d, _c64_2d\)
+
+# the dtype or type depends on the values
+interpolate/test_cubic\.pyi: cs_nd\.solve\(\)
+optimize/test__minpack_py\.pyi: fixed_point\(.+, method='iteration'\)
+optimize/test__optimize\.pyi: fmin_bfgs\(.+, full_output=True.*\)
+optimize/test_dual_annealing\.pyi: _res\.fun
+signal/test_lti_conversion\.pyi: (zpk2ss|cont2discrete)\(.+\)
+signal/test_peak_finding\.pyi: find_peaks_cwt\(.+\)
+signal/test_signaltools\.pyi: resample_poly\(\w+, 1, 1\)
+signal/test_spectral\.pyi: csd\((\w+), \1.*\)
+stats/test__morestats\.pyi: shapiro\(_f32_1d.*\)\.statistic
+stats/test_continuous_distns\.pyi: gamma\.nnlf\(_py_f_1d, _py_f_1d\)
+stats/test_mstats\.pyi: (kendalltau|sen)_seasonal(_slopes)?\(_m_f64_nd\).+
+stats/test_multivariate\.pyi: multinomial(\(.+\))?\.(entropy|logpmf)\(.*\)
