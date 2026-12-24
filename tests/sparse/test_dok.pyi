@@ -4,7 +4,7 @@ import numpy as np
 import optype.numpy as onp
 
 from ._types import ScalarType, dok_arr, dok_mat, dok_vec
-from scipy.sparse import dok_array, dok_matrix
+from scipy.sparse import csr_array, dok_array, dok_matrix
 from scipy.sparse._coo import coo_array
 
 ###
@@ -21,6 +21,9 @@ _py_c_2d: list[list[complex]]
 
 _shape_nd: tuple[int, ...]
 _dict_2d: dict[tuple[int, int], float]
+
+_dok_c64: dok_array[np.complex64, tuple[int, int]]
+_dok_c128: dok_array[np.complex128, tuple[int, int]]
 
 ###
 # NOTE: Keep these tests in sync with the `csr` tests.
@@ -105,6 +108,15 @@ assert_type(dok_arr[_py_i_1d, _py_i_1d], coo_array[ScalarType, tuple[int]])
 assert_type(dok_arr[:, _py_i_1d], dok_array[ScalarType, tuple[int, int]])
 assert_type(dok_arr[0, :, None], Any)
 assert_type(dok_mat[0, :], dok_matrix[ScalarType])
+
+# __neg__, __round__
+assert_type(-dok_vec, dok_array[ScalarType, tuple[int]])
+assert_type(round(dok_vec), csr_array[ScalarType, tuple[int]])
+
+# .real (same as .imag and __abs__)
+assert_type(dok_vec.real, csr_array[ScalarType, tuple[int]])
+assert_type(_dok_c64.real, csr_array[Any, tuple[int, int]])
+assert_type(_dok_c128.real, csr_array[np.float64, tuple[int, int]])
 
 # .format
 assert_type(dok_arr.format, Literal["dok"])

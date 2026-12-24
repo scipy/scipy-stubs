@@ -2,8 +2,7 @@
 scipy(\.\w+)?\._typing
 
 # stubtest doesn't support `@type_check_only` on overloaded methods
-scipy\.sparse\._base\._spbase\.__assoc_(mean|promote|real|sum)__
-scipy\.sparse\._dok\._dok_base\.__assoc_key__
+scipy\.sparse\._(base|dok|lil)\._(sp|dok_|lil_)base\.__assoc_(key|mean|promote|real|sum)__
 
 # https://github.com/python/mypy/issues/17251
 scipy\.sparse\.linalg(\._?interface|\.matfuncs)?\.LinearOperator\.__init__
