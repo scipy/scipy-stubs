@@ -8268,17 +8268,6 @@ def lmoment(
     standardize: bool = True,
     nan_policy: NanPolicy = "propagate",
 ) -> onp.Array2D[np.float32]: ...
-@overload  # nd f64, order: 1d
-def lmoment(
-    sample: _AsFloat64_ND,
-    order: onp.ToInt1D | None = None,
-    *,
-    axis: int | tuple[int, ...] = 0,
-    keepdims: bool = False,
-    sorted: bool = False,
-    standardize: bool = True,
-    nan_policy: NanPolicy = "propagate",
-) -> onp.ArrayND[np.float64]: ...
 @overload  # nd f64, order: 1d, axis=None
 def lmoment(
     sample: _AsFloat64_ND,
@@ -8290,6 +8279,17 @@ def lmoment(
     standardize: bool = True,
     nan_policy: NanPolicy = "propagate",
 ) -> onp.Array1D[np.float64]: ...
+@overload  # nd f64, order: 1d
+def lmoment(
+    sample: _AsFloat64_ND,
+    order: onp.ToInt1D | None = None,
+    *,
+    axis: int | tuple[int, ...] | None = 0,
+    keepdims: bool = False,
+    sorted: bool = False,
+    standardize: bool = True,
+    nan_policy: NanPolicy = "propagate",
+) -> onp.ArrayND[np.float64]: ...
 @overload  # nd f64, order: 0d
 def lmoment(
     sample: _AsFloat64_ND,
@@ -8345,6 +8345,17 @@ def lmoment(
     standardize: bool = True,
     nan_policy: NanPolicy = "propagate",
 ) -> onp.Array1D[np.float32]: ...
+@overload  # nd f32, order: 1d, axis=None, keepdims=True
+def lmoment(
+    sample: _AsFloat32_ND,
+    order: onp.ToInt1D | None = None,
+    *,
+    axis: None,
+    keepdims: L[True],
+    sorted: bool = False,
+    standardize: bool = True,
+    nan_policy: NanPolicy = "propagate",
+) -> onp.ArrayND[np.float32]: ...
 @overload  # nd f32, order: 0d
 def lmoment(
     sample: _AsFloat32_ND,

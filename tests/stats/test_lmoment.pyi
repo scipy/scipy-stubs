@@ -21,6 +21,7 @@ _f16_nd: onp.ArrayND[np.float16]
 
 _f32_1d: onp.Array1D[np.float32]
 _f32_2d: onp.Array2D[np.float32]
+_f32_3d: onp.Array3D[np.float32]
 _f32_nd: onp.ArrayND[np.float32]
 
 _f64_1d: onp.Array1D[np.float64]
@@ -137,5 +138,7 @@ assert_type(lmoment(_f16_nd, axis=None), onp.Array1D[np.float32])
 assert_type(lmoment(_py_f_nd, keepdims=True), onp.ArrayND[np.float64])
 assert_type(lmoment(_i64_nd, keepdims=True), onp.ArrayND[np.float64])
 assert_type(lmoment(_f64_nd, axis=(1, 2), keepdims=True), onp.ArrayND[np.float64])
+assert_type(lmoment(_py_f_nd, axis=None, keepdims=True), onp.ArrayND[np.float64])
 assert_type(lmoment(_f32_nd, keepdims=True), onp.ArrayND[np.float32])
 assert_type(lmoment(_f16_nd, keepdims=True), onp.ArrayND[np.float32])
+assert_type(lmoment(_f32_3d, axis=None, keepdims=True), onp.ArrayND[np.float32])
