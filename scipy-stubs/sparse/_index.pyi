@@ -39,7 +39,7 @@ type _ToIndex2 = tuple[_AsInt, _AsInt]
 # 1d multi-index of a 2d array
 type _ToIndex1Of2 = _ToIndex1 | tuple[_AsInt, _ToSlice | onp.ToInt1D] | tuple[_ToSlice | onp.ToInt1D, _AsInt]
 # 2d multi-index of a 2d array
-type _ToIndex2Of2 = tuple[onp.ToInt1D, onp.ToInt1D] | _spbase[np.bool, _2D] | onp.Array2D[np.bool]
+type _ToIndex2Of2 = tuple[onp.ToIntStrict1D, onp.ToIntStrict1D] | _spbase[np.bool, _2D] | onp.Array2D[np.bool]
 
 # single slice-like index (maintains axis)
 type _ToSlice = slice[_AsInt | None, _AsInt | None, _AsInt | None] | EllipsisType
@@ -54,7 +54,15 @@ type _ToSlice1 = (
     | tuple[onp.ToInt1D, _ToSlice]
 )
 # axis-wise slice for 2d arrays (maintains only 2d shape)
-type _ToSlice2 = _ToSlice | tuple[_ToSlice, _ToSlice] | list[np.bool] | list[bool] | list[int]
+type _ToSlice2 = (
+    _ToSlice
+    | tuple[_ToSlice, _ToSlice]
+    | tuple[onp.Array2D[npc.integer], onp.ToInt1D]
+    | tuple[onp.ToInt1D, onp.Array2D[npc.integer]]
+    | list[np.bool]
+    | list[bool]
+    | list[int]
+)
 
 _ScalarT_co = TypeVar("_ScalarT_co", bound=_Scalar, default=Any, covariant=True)
 _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, *tuple[int, ...]], default=tuple[Any, ...], covariant=True)
@@ -81,13 +89,13 @@ class IndexMixin(Generic[_ScalarT_co, _ShapeT_co]):
     @overload
     def __getitem__(self, ixs: _ToSlice1, /) -> Self: ...
     @overload
+    def __getitem__[OutT](self: _CanInnerIndex[OutT, _2D], ixs: _ToIndex2Of2, /) -> OutT: ...
+    @overload
     def __getitem__[Self2T: IndexMixin[Any, _2D]](self: Self2T, ixs: _ToSlice2, /) -> Self2T: ...
     @overload
     def __getitem__[SelfMatrixT: spmatrix](self: SelfMatrixT, ixs: _ToIndex1Of2, /) -> SelfMatrixT: ...  # type: ignore[misc]
     @overload
     def __getitem__[ST: _Scalar](self: sparray[ST], ixs: _ToIndex1Of2, /) -> coo_array[ST, tuple[int]]: ...  # type: ignore[misc]
-    @overload
-    def __getitem__[OutT](self: _CanInnerIndex[OutT, _2D], ixs: _ToIndex2Of2, /) -> OutT: ...
     @overload
     def __getitem__(self, ixs: tuple[int | _ToSlice | onp.ToInt1D, ...], /) -> Any: ...
 
