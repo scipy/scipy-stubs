@@ -138,7 +138,7 @@ class AAA(_BarycentricRational[_ScalarT_co, tuple[int]], Generic[_ScalarT_co]):
     def __init__(
         self: AAA[np.float64],
         /,
-        x: onp.ToJustFloat64_1D | onp.ToJustFloat16_1D,
+        x: onp.ToArray1D[float, npc.floating64 | npc.floating16 | npc.integer64 | npc.integer32],
         y: onp.ToFloat64_1D,
         *,
         rtol: float | None = None,
@@ -152,7 +152,7 @@ class AAA(_BarycentricRational[_ScalarT_co, tuple[int]], Generic[_ScalarT_co]):
         self: AAA[np.float64],
         /,
         x: onp.ToFloat64_1D,
-        y: onp.ToJustFloat64_1D | onp.ToJustFloat16_1D,
+        y: onp.ToArray1D[float, npc.floating64 | npc.floating16 | npc.integer64 | npc.integer32],
         *,
         rtol: float | None = None,
         max_terms: int = 100,
