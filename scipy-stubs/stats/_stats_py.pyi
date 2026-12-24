@@ -7776,8 +7776,8 @@ def quantile_test(
 def quantile_test(
     x: onp.ToFloatND,
     *,
-    q: float | _Real0D = 0.0,
-    p: float | npc.floating = 0.5,
+    q: float | _Real0D | onp.ToArrayND[float, _Real0D] = 0.0,
+    p: float | npc.floating | onp.ToArrayND[float, npc.floating] = 0.5,
     alternative: Alternative = "two-sided",
     axis: int | None = 0,
     keepdims: bool | None = None,

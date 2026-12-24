@@ -1467,6 +1467,7 @@ assert_type(quantile_test(_f64_2d), QuantileTestResult[onp.ArrayND[np.float64 | 
 assert_type(quantile_test(_f32_2d, axis=None), QuantileTestResult[np.float32])
 assert_type(quantile_test(_f64_2d, axis=None), QuantileTestResult[np.float64])
 assert_type(quantile_test(_f64_1d, keepdims=True), QuantileTestResult[onp.ArrayND[np.float64 | Any] | Any])
+assert_type(quantile_test(_f64_1d, q=_f64_1d, p=_f64_1d), QuantileTestResult[onp.ArrayND[np.float64 | Any] | Any])
 
 # wasserstein_distance, wasserstein_distance_nd, energy_distance
 
