@@ -69,7 +69,12 @@ class IndexMixin(Generic[_ScalarT_co, _ShapeT_co]):
 
     #
     @overload
-    def __setitem__(self: IndexMixin[Any, _1D], ix: _ToIndex1, x: _ToNumber, /) -> None: ...
+    def __setitem__(
+        self: IndexMixin[Any, _1D],
+        ix: _ToIndex1 | _ToSlice | onp.ToInt1D | _spbase[np.bool, _1D],
+        x: _ToNumber | onp.ToComplexND | _spbase,
+        /,
+    ) -> None: ...
     @overload
     def __setitem__(
         self: IndexMixin[Any, _2D],
