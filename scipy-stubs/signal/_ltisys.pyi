@@ -880,6 +880,14 @@ def place_poles(
 
 # keep in sync with impulse and step
 @overload
+def lsim[InexactT: npc.inexact32](
+    system: _Tuple4[onp.Array2D[InexactT]],
+    U: _ToFloat012D | None,
+    T: onp.ToFloat1D,
+    X0: onp.ToComplex1D | None = None,
+    interp: bool = True,
+) -> tuple[onp.Array1D[np.float64], onp.ArrayND[InexactT | Any], onp.ArrayND[InexactT]]: ...
+@overload
 def lsim(
     system: lti[np.float32 | np.float64 | npc.integer] | _ToLTIFloat,
     U: _ToFloat012D | None,
@@ -902,6 +910,13 @@ def lsim(
 
 # keep in sync with lsim and step
 @overload
+def impulse[InexactT: npc.inexact32](
+    system: _Tuple4[onp.Array2D[InexactT]],
+    X0: onp.ToComplex1D | None = None,
+    T: onp.ToFloat1D | None = None,
+    N: int | None = None,
+) -> tuple[onp.Array1D[Any], onp.ArrayND[InexactT]]: ...
+@overload
 def impulse(
     system: lti[np.float32 | np.float64 | npc.integer] | _ToLTIFloat,
     X0: onp.ToFloat1D | None = None,
@@ -921,6 +936,13 @@ def impulse(
 ) -> tuple[onp.Array1D[np.float64], onp.ArrayND[np.complex128 | Any]]: ...
 
 # keep in sync with lsim and impulse
+@overload
+def step[InexactT: npc.inexact32](
+    system: _Tuple4[onp.Array2D[InexactT]],
+    X0: onp.ToComplex1D | None = None,
+    T: onp.ToFloat1D | None = None,
+    N: int | None = None,
+) -> tuple[onp.Array1D[Any], onp.ArrayND[InexactT]]: ...
 @overload
 def step(
     system: lti[np.float32 | np.float64 | npc.integer] | _ToLTIFloat,
