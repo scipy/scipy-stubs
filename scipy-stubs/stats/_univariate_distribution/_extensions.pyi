@@ -1,4 +1,5 @@
 from collections.abc import Callable, Mapping, Sequence
+from types import ModuleType
 from typing import Any, ClassVar, Generic, Never, Protocol, Unpack, overload, override, type_check_only
 from typing_extensions import TypeVar
 
@@ -379,6 +380,9 @@ class _CustomContinuousDistributionKind(Protocol):
         tol: float | npc.floating | _Null | None = ...,
         validation_policy: _ValidationPolicy = None,
         cache_policy: _CachePolicy = None,
+        xp: ModuleType | None = None,
+        dtype: onp.ToDType[npc.floating] | None = None,
+        device: object = None,
         **parameters: onp.ToFloat | None,
     ) -> _CustomContinuousDistribution[tuple[()]]: ...
     @overload
@@ -389,6 +393,9 @@ class _CustomContinuousDistributionKind(Protocol):
         tol: float | npc.floating | _Null | None = ...,
         validation_policy: _ValidationPolicy = None,
         cache_policy: _CachePolicy = None,
+        xp: ModuleType | None = None,
+        dtype: onp.ToDType[npc.floating] | None = None,
+        device: object = None,
         **parameters: onp.ArrayND[npc.floating | npc.integer, tuple[Never, Never, Never]],
     ) -> _CustomContinuousDistribution[ShapeND]: ...
     @overload
@@ -399,6 +406,9 @@ class _CustomContinuousDistributionKind(Protocol):
         tol: float | npc.floating | _Null | None = ...,
         validation_policy: _ValidationPolicy = None,
         cache_policy: _CachePolicy = None,
+        xp: ModuleType | None = None,
+        dtype: onp.ToDType[npc.floating] | None = None,
+        device: object = None,
         **parameters: onp.ToFloatStrict1D,
     ) -> _CustomContinuousDistribution[tuple[int]]: ...
     @overload
@@ -409,6 +419,9 @@ class _CustomContinuousDistributionKind(Protocol):
         tol: float | npc.floating | _Null | None = ...,
         validation_policy: _ValidationPolicy = None,
         cache_policy: _CachePolicy = None,
+        xp: ModuleType | None = None,
+        dtype: onp.ToDType[npc.floating] | None = None,
+        device: object = None,
         **parameters: onp.ToFloatStrict2D,
     ) -> _CustomContinuousDistribution[tuple[int, int]]: ...
     @overload
@@ -419,6 +432,9 @@ class _CustomContinuousDistributionKind(Protocol):
         tol: float | npc.floating | _Null | None = ...,
         validation_policy: _ValidationPolicy = None,
         cache_policy: _CachePolicy = None,
+        xp: ModuleType | None = None,
+        dtype: onp.ToDType[npc.floating] | None = None,
+        device: object = None,
         **parameters: onp.ToFloat | onp.ToFloatND | None,
     ) -> _CustomContinuousDistribution[tuple[int, *tuple[Any, ...]]] | Any: ...
 
@@ -433,6 +449,9 @@ class _CustomDiscreteDistributionKind(Protocol):
         tol: float | npc.floating | _Null | None = ...,
         validation_policy: _ValidationPolicy = None,
         cache_policy: _CachePolicy = None,
+        xp: ModuleType | None = None,
+        dtype: onp.ToDType[npc.floating] | None = None,
+        device: object = None,
         **parameters: onp.ToFloat | None,
     ) -> _CustomDiscreteDistribution[tuple[()]]: ...
     @overload
@@ -443,6 +462,9 @@ class _CustomDiscreteDistributionKind(Protocol):
         tol: float | npc.floating | _Null | None = ...,
         validation_policy: _ValidationPolicy = None,
         cache_policy: _CachePolicy = None,
+        xp: ModuleType | None = None,
+        dtype: onp.ToDType[npc.floating] | None = None,
+        device: object = None,
         **parameters: onp.ArrayND[npc.floating | npc.integer, tuple[Never, Never, Never]],
     ) -> _CustomDiscreteDistribution[ShapeND]: ...
     @overload
@@ -453,6 +475,9 @@ class _CustomDiscreteDistributionKind(Protocol):
         tol: float | npc.floating | _Null | None = ...,
         validation_policy: _ValidationPolicy = None,
         cache_policy: _CachePolicy = None,
+        xp: ModuleType | None = None,
+        dtype: onp.ToDType[npc.floating] | None = None,
+        device: object = None,
         **parameters: onp.ToFloatStrict1D,
     ) -> _CustomDiscreteDistribution[tuple[int]]: ...
     @overload
@@ -463,6 +488,9 @@ class _CustomDiscreteDistributionKind(Protocol):
         tol: float | npc.floating | _Null | None = ...,
         validation_policy: _ValidationPolicy = None,
         cache_policy: _CachePolicy = None,
+        xp: ModuleType | None = None,
+        dtype: onp.ToDType[npc.floating] | None = None,
+        device: object = None,
         **parameters: onp.ToFloatStrict2D,
     ) -> _CustomDiscreteDistribution[tuple[int, int]]: ...
     @overload
@@ -473,6 +501,9 @@ class _CustomDiscreteDistributionKind(Protocol):
         tol: float | npc.floating | _Null | None = ...,
         validation_policy: _ValidationPolicy = None,
         cache_policy: _CachePolicy = None,
+        xp: ModuleType | None = None,
+        dtype: onp.ToDType[npc.floating] | None = None,
+        device: object = None,
         **parameters: onp.ToFloat | onp.ToFloatND | None,
     ) -> _CustomDiscreteDistribution[tuple[int, *tuple[Any, ...]]] | Any: ...
 
