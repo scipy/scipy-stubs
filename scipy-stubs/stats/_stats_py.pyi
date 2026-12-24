@@ -152,6 +152,9 @@ type _AsFloat64_1D = onp.ToArrayStrict1D[float, npc.floating64 | npc.integer]
 type _AsFloat64_2D = onp.ToArrayStrict2D[float, npc.floating64 | npc.integer]
 type _AsFloat64_3D = onp.ToArrayStrict3D[float, npc.floating64 | npc.integer]
 type _AsFloat64_ND = onp.ToArrayND[float, npc.floating64 | npc.integer]
+type _F64I32I64 = npc.floating64 | npc.integer32 | npc.integer64
+type _F64I32I64_1D = onp.ToArrayStrict1D[float, _F64I32I64]
+type _F64I32I64_ND = onp.ToArrayND[float, _F64I32I64]
 type _AsFloat32_1D = onp.ToArrayStrict1D[np.float32, np.float32 | np.float16]
 type _AsFloat32_2D = onp.ToArrayStrict2D[np.float32, np.float32 | np.float16]
 type _AsFloat32_ND = onp.ToArrayND[Never, np.float32 | np.float16]
@@ -4509,19 +4512,19 @@ def pearsonr(
     alternative: Alternative = "two-sided",
     method: ResamplingMethod | None = None,
 ) -> PearsonRResult[np.float64 | Any, np.float64 | Any]: ...
-@overload  # 1d +integer | ~float64, +floating
+@overload  # 1d ~float64, +floating
 def pearsonr(
-    x: onp.ToJustFloat64Strict1D | onp.ToIntStrict1D,
+    x: _F64I32I64_1D,
     y: onp.ToFloatStrict1D,
     *,
     axis: L[0, -1] | None = 0,
     alternative: Alternative = "two-sided",
     method: ResamplingMethod | None = None,
 ) -> PearsonRResult[np.float64, np.float64]: ...
-@overload  # 1d +floating, +integer | ~float64
+@overload  # 1d +floating, ~float64
 def pearsonr(
     x: onp.ToFloatStrict1D,
-    y: onp.ToJustFloat64Strict1D | onp.ToIntStrict1D,
+    y: _F64I32I64_1D,
     *,
     axis: L[0, -1] | None = 0,
     alternative: Alternative = "two-sided",
@@ -4536,19 +4539,19 @@ def pearsonr(
     alternative: Alternative = "two-sided",
     method: ResamplingMethod | None = None,
 ) -> PearsonRResult[np.float64 | Any, np.float64 | Any]: ...
-@overload  # ?d +integer | ~float64, +floating, axis=None
+@overload  # ?d ~float64, +floating, axis=None
 def pearsonr(
-    x: onp.ToJustFloat64_ND | onp.ToIntND,
+    x: _F64I32I64_ND,
     y: onp.ToFloatND,
     *,
     axis: None,
     alternative: Alternative = "two-sided",
     method: ResamplingMethod | None = None,
 ) -> PearsonRResult[np.float64, np.float64]: ...
-@overload  # ?d +floating, +integer | ~float64, axis=None
+@overload  # ?d +floating, ~float64, axis=None
 def pearsonr(
     x: onp.ToFloatND,
-    y: onp.ToJustFloat64_ND | onp.ToIntND,
+    y: _F64I32I64_ND,
     *,
     axis: None,
     alternative: Alternative = "two-sided",
@@ -4563,18 +4566,18 @@ def pearsonr(
     alternative: Alternative = "two-sided",
     method: ResamplingMethod | None = None,
 ) -> PearsonRResult[np.float64 | Any, np.float64 | Any]: ...
-@overload  # >=2d +integer | ~float64, +floating
+@overload  # >=2d ~float64, +floating
 def pearsonr(
     x: onp.CanArray[onp.AtLeast2D, np.dtype[npc.integer | npc.floating]] | Sequence[onp.SequenceND[float]],
-    y: onp.CanArray[onp.AtLeast2D, np.dtype[npc.integer | np.float64]] | Sequence[onp.SequenceND[float]],
+    y: onp.CanArray[onp.AtLeast2D, np.dtype[_F64I32I64]] | Sequence[onp.SequenceND[float]],
     *,
     axis: int = 0,
     alternative: Alternative = "two-sided",
     method: ResamplingMethod | None = None,
 ) -> PearsonRResult[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]: ...
-@overload  # >=2d +floating, +integer | ~float64
+@overload  # >=2d +floating, ~float64
 def pearsonr(
-    x: onp.CanArray[onp.AtLeast2D, np.dtype[npc.integer | np.float64]] | Sequence[onp.SequenceND[float]],
+    x: onp.CanArray[onp.AtLeast2D, np.dtype[_F64I32I64]] | Sequence[onp.SequenceND[float]],
     y: onp.CanArray[onp.AtLeast2D, np.dtype[npc.integer | npc.floating]] | Sequence[onp.SequenceND[float]],
     *,
     axis: int = 0,
@@ -4767,7 +4770,31 @@ def pointbiserialr(
 ) -> _CorrelationResult[np.float64 | Any]: ...
 
 #
-@overload  # nd, axis=None (default)
+@overload  # nd ~f64, nd +f64, axis=None  (default)
+def kendalltau(
+    x: _F64I32I64_ND,
+    y: onp.ToFloat64_ND,
+    *,
+    axis: None = None,
+    keepdims: L[False] = False,
+    method: _KendallTauMethod = "auto",
+    variant: _KendallTauVariant = "b",
+    alternative: Alternative = "two-sided",
+    nan_policy: NanPolicy = "propagate",
+) -> _CorrelationResult[np.float64]: ...
+@overload  # nd +f64, nd ~f64, axis=None  (default)
+def kendalltau(
+    x: onp.ToFloat64_ND,
+    y: _F64I32I64_ND,
+    *,
+    axis: None = None,
+    keepdims: L[False] = False,
+    method: _KendallTauMethod = "auto",
+    variant: _KendallTauVariant = "b",
+    alternative: Alternative = "two-sided",
+    nan_policy: NanPolicy = "propagate",
+) -> _CorrelationResult[np.float64]: ...
+@overload  # nd, nd, axis=None  (default)
 def kendalltau(
     x: onp.ToComplexND,
     y: onp.ToComplexND,
@@ -4778,7 +4805,7 @@ def kendalltau(
     variant: _KendallTauVariant = "b",
     alternative: Alternative = "two-sided",
     nan_policy: NanPolicy = "propagate",
-) -> _CorrelationResult[np.float64]: ...
+) -> _CorrelationResult[np.float64 | Any]: ...
 @overload  # ?d, axis: int
 def kendalltau(
     x: onp.ArrayND[npc.number | np.bool, _JustAnyShape],
@@ -4790,7 +4817,7 @@ def kendalltau(
     variant: _KendallTauVariant = "b",
     alternative: Alternative = "two-sided",
     nan_policy: NanPolicy = "propagate",
-) -> _CorrelationResult[onp.ArrayND[np.float64] | Any]: ...
+) -> _CorrelationResult[onp.ArrayND[np.float64 | Any] | Any]: ...
 @overload  # 1d, axis: int
 def kendalltau(
     x: onp.ToComplexStrict1D,
@@ -4802,7 +4829,7 @@ def kendalltau(
     variant: _KendallTauVariant = "b",
     alternative: Alternative = "two-sided",
     nan_policy: NanPolicy = "propagate",
-) -> _CorrelationResult[np.float64]: ...
+) -> _CorrelationResult[np.float64 | Any]: ...
 @overload  # 2d, axis: int
 def kendalltau(
     x: onp.ToComplexStrict2D,
@@ -4814,7 +4841,7 @@ def kendalltau(
     variant: _KendallTauVariant = "b",
     alternative: Alternative = "two-sided",
     nan_policy: NanPolicy = "propagate",
-) -> _CorrelationResult[onp.Array1D[np.float64]]: ...
+) -> _CorrelationResult[onp.Array1D[np.float64 | Any]]: ...
 @overload  # 3d, axis: int
 def kendalltau(
     x: onp.ToComplexStrict3D,
@@ -4826,7 +4853,7 @@ def kendalltau(
     variant: _KendallTauVariant = "b",
     alternative: Alternative = "two-sided",
     nan_policy: NanPolicy = "propagate",
-) -> _CorrelationResult[onp.Array2D[np.float64]]: ...
+) -> _CorrelationResult[onp.Array2D[np.float64 | Any]]: ...
 @overload  # nd, axis: int
 def kendalltau(
     x: onp.ToComplexND,
@@ -4838,7 +4865,7 @@ def kendalltau(
     variant: _KendallTauVariant = "b",
     alternative: Alternative = "two-sided",
     nan_policy: NanPolicy = "propagate",
-) -> _CorrelationResult[onp.ArrayND[np.float64] | Any]: ...
+) -> _CorrelationResult[onp.ArrayND[np.float64 | Any] | Any]: ...
 @overload  # ?d, keepdims=True
 def kendalltau(
     x: onp.ToComplexND,
@@ -4850,7 +4877,7 @@ def kendalltau(
     variant: _KendallTauVariant = "b",
     alternative: Alternative = "two-sided",
     nan_policy: NanPolicy = "propagate",
-) -> _CorrelationResult[onp.ArrayND[np.float64]]: ...
+) -> _CorrelationResult[onp.ArrayND[np.float64 | Any]]: ...
 
 #
 @overload
