@@ -104,23 +104,11 @@ class cKDTree(_CythonMixin, Generic[_BoxSizeT_co, _BoxSizeDataT_co]):
         self: cKDTree[_Float1D, _Float1D],
         /,
         data: onp.ToFloat2D,
-        leafsize: int,
-        compact_nodes: bool,
-        copy_data: bool,
-        balanced_tree: bool,
-        boxsize: onp.ToFloat | onp.ToFloat1D,
-    ) -> None: ...
-    @overload
-    def __init__(
-        self: cKDTree[_Float1D, _Float1D],
-        /,
-        data: onp.ToFloat2D,
         leafsize: int = 16,
         compact_nodes: bool = True,
         copy_data: bool = False,
         balanced_tree: bool = True,
-        *,
-        boxsize: onp.ToFloat | onp.ToFloat1D,
+        boxsize: onp.ToFloat | onp.ToFloat1D = ...,
     ) -> None: ...
     @overload
     def __init__(
