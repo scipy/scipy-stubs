@@ -1,4 +1,4 @@
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from typing import Generic, NamedTuple, Protocol, Self, overload, type_check_only
 from typing_extensions import TypeVar, disjoint_base
 
@@ -71,7 +71,7 @@ class TransformedDensityRejection(Method[np.float64]):
         *,
         mode: float | None = None,
         center: float | None = None,
-        domain: tuple[float, float] | None = None,
+        domain: Sequence[onp.ToFloat] | None = None,
         c: float = -0.5,
         construction_points: int | onp.ToFloatND = 30,
         use_dars: bool = True,
@@ -100,7 +100,7 @@ class SimpleRatioUniforms(Method[np.float64]):
         *,
         mode: float | None = None,
         pdf_area: float = 1,
-        domain: tuple[float, float] | None = None,
+        domain: Sequence[onp.ToFloat] | None = None,
         cdf_at_mode: float | None = None,
         random_state: onp.random.ToRNG | None = None,
     ) -> Self: ...
@@ -112,7 +112,7 @@ class NumericalInversePolynomial(_PPFMethodMixin, Method[np.float64]):
         *,
         mode: float | None = None,
         center: float | None = None,
-        domain: tuple[float, float] | None = None,
+        domain: Sequence[onp.ToFloat] | None = None,
         order: int = 5,
         u_resolution: float = 1e-10,
         random_state: onp.random.ToRNG | None = None,
@@ -145,7 +145,7 @@ class NumericalInverseHermite(_PPFMethodMixin, Method[np.float64]):
         cls,
         dist: _HasCDF,
         *,
-        domain: tuple[float, float] | None = None,
+        domain: Sequence[onp.ToFloat] | None = None,
         order: int = 3,
         u_resolution: float = 1e-12,
         construction_points: onp.ToFloatND | None = None,
@@ -175,7 +175,7 @@ class DiscreteAliasUrn(Method[np.int32]):
         cls,
         dist: onp.ToFloat1D | _HasPMF,
         *,
-        domain: tuple[float, float] | None = None,
+        domain: Sequence[onp.ToFloat] | None = None,
         urn_factor: float = 1,
         random_state: onp.random.ToRNG | None = None,
     ) -> Self: ...
@@ -186,7 +186,7 @@ class DiscreteGuideTable(_PPFMethodMixin, Method[np.int32]):
         cls,
         dist: onp.ToFloat1D | _HasPMF,
         *,
-        domain: tuple[float, float] | None = None,
+        domain: Sequence[onp.ToFloat] | None = None,
         guide_factor: float = 1,
         random_state: onp.random.ToRNG | None = None,
     ) -> Self: ...
