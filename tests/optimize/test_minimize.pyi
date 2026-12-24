@@ -44,6 +44,7 @@ _f64_1d_list: list[onp.Array1D[np.float64]]
 minimize(lambda x: x**2, 0.0)  # pyrefly: ignore[implicit-any-lambda]
 
 minimize(_f_f64_f64, x0=6400, args=(_f64_nd,), method="Nelder-Mead", options={"fatol": 1e-10})
+minimize(_f_f64_f64, x0=6400, args=_f64_nd, method="Nelder-Mead")
 
 assert_type(minimize(_f_f32, _f64_1d).fun, np.float32)
 assert_type(minimize(_f_f64, _f64_1d).fun, np.float64)

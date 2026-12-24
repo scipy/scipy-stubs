@@ -18,8 +18,6 @@ __all__ = ["minimize", "minimize_scalar"]
 
 ###
 
-type _Args = tuple[object, ...]
-
 type _Floating = float | npc.floating
 type _Float1D = onp.Array1D[np.float64]
 type _Float2D = onp.Array2D[np.float64]
@@ -69,7 +67,7 @@ class _MinimizeMethodFun[ResultT: _OptimizeResult[Any]](Protocol):
 @type_check_only
 class _MinimizeScalarMethodFun(Protocol[_MinimizeScalarResultT_co]):
     def __call__(
-        self, fun: _Fun0D[onp.ToFloat], /, *, args: _Args, bracket: onp.ToFloat1D, bounds: onp.ToFloat1D
+        self, fun: _Fun0D[onp.ToFloat], /, *, args: tuple[object, ...], bracket: onp.ToFloat1D, bounds: onp.ToFloat1D
     ) -> _MinimizeScalarResultT_co: ...
 
 @type_check_only
@@ -230,7 +228,7 @@ class _CobylaResult(OptimizeResult[np.float64]):
 def minimize[Float1DT: _Float1D](
     fun: Callable[Concatenate[Float1DT, ...], Float1DT],
     x0: onp.ToFloat,
-    args: _Args = (),
+    args: object = (),
     method: MethodMimimize | None = None,
     jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | _FDMethod | onp.ToFalse | None = None,
     hess: _ToHess | None = None,
@@ -245,7 +243,7 @@ def minimize[Float1DT: _Float1D](
 def minimize(
     fun: _Fun1D[onp.ToFloat],
     x0: onp.ToFloat | onp.ToFloat1D,
-    args: _Args,
+    args: object,
     method: _MethodCobyla,
     jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | _FDMethod | onp.ToFalse | None = None,
     hess: _ToHess | None = None,
@@ -260,7 +258,7 @@ def minimize(
 def minimize(
     fun: _Fun1D[onp.ToFloat],
     x0: onp.ToFloat | onp.ToFloat1D,
-    args: _Args = (),
+    args: object = (),
     *,
     method: _MethodCobyla,
     jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | _FDMethod | onp.ToFalse | None = None,
@@ -276,7 +274,7 @@ def minimize(
 def minimize(
     fun: _Fun1D[onp.ToFloat],
     x0: onp.ToFloat | onp.ToFloat1D,
-    args: _Args,
+    args: object,
     method: _MethodF64,
     jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | _FDMethod | onp.ToFalse | None = None,
     hess: _ToHess | None = None,
@@ -291,7 +289,7 @@ def minimize(
 def minimize(
     fun: _Fun1D[onp.ToFloat],
     x0: onp.ToFloat | onp.ToFloat1D,
-    args: _Args = (),
+    args: object = (),
     *,
     method: _MethodF64,
     jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | _FDMethod | onp.ToFalse | None = None,
@@ -307,7 +305,7 @@ def minimize(
 def minimize[FunT: onp.ToFloat](
     fun: _Fun1D[FunT],
     x0: onp.ToFloat | onp.ToFloat1D,
-    args: _Args = (),
+    args: object = (),
     method: MethodMimimize | None = None,
     jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | _FDMethod | onp.ToFalse | None = None,
     hess: _ToHess | None = None,
@@ -322,7 +320,7 @@ def minimize[FunT: onp.ToFloat](
 def minimize[FunT: onp.ToFloat](
     fun: _Fun1D[_ToJac[FunT]],
     x0: onp.ToFloat | onp.ToFloat1D,
-    args: _Args,
+    args: object,
     method: MethodMimimize | None,
     jac: onp.ToTrue,
     hess: _ToHess | None = None,
@@ -337,7 +335,7 @@ def minimize[FunT: onp.ToFloat](
 def minimize[FunT: onp.ToFloat](
     fun: _Fun1D[_ToJac[FunT]],
     x0: onp.ToFloat | onp.ToFloat1D,
-    args: _Args = (),
+    args: object = (),
     method: MethodMimimize | None = None,
     *,
     jac: onp.ToTrue,
@@ -353,7 +351,7 @@ def minimize[FunT: onp.ToFloat](
 def minimize[ResultT: _OptimizeResult[Any]](
     fun: _Fun1D[object],
     x0: onp.ToFloat | onp.ToFloat1D,
-    args: _Args,
+    args: object,
     method: _MinimizeMethodFun[ResultT],
     jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | _FDMethod | onp.ToBool | None = None,
     hess: _ToHess | None = None,
@@ -368,7 +366,7 @@ def minimize[ResultT: _OptimizeResult[Any]](
 def minimize[ResultT: _OptimizeResult[Any]](
     fun: _Fun1D[object],
     x0: onp.ToFloat | onp.ToFloat1D,
-    args: _Args = (),
+    args: object = (),
     *,
     method: _MinimizeMethodFun[ResultT],
     jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | _FDMethod | onp.ToBool | None = None,
@@ -387,7 +385,7 @@ def minimize_scalar(
     fun: _Fun0D[onp.ToFloat],
     bracket: onp.ToFloat1D | None = None,
     bounds: None = None,
-    args: _Args = (),
+    args: object = (),
     method: Literal["Brent", "brent", "Golden", "golden"] | None = None,  # default: "brent"
     tol: onp.ToFloat | None = None,
     options: _MinimizeScalarOptionsBracketed | None = None,
@@ -397,7 +395,7 @@ def minimize_scalar(
     fun: _Fun0D[onp.ToFloat],
     bracket: _Ignored | None,
     bounds: onp.ToFloat1D,
-    args: _Args = (),
+    args: object = (),
     method: Literal["Bounded", "bounded"] | None = None,
     tol: onp.ToFloat | None = None,
     options: _MinimizeScalarOptionsBounded | None = None,
@@ -408,7 +406,7 @@ def minimize_scalar(
     bracket: _Ignored | None = None,
     *,
     bounds: onp.ToFloat1D,
-    args: _Args = (),
+    args: object = (),
     method: Literal["Bounded", "bounded"] | None = None,
     tol: onp.ToFloat | None = None,
     options: _MinimizeScalarOptionsBounded | None = None,
@@ -418,7 +416,7 @@ def minimize_scalar[ResultT: _OptimizeResult[Any]](
     fun: _Fun0D[onp.ToFloat],
     bracket: onp.ToFloat1D | None,
     bounds: onp.ToFloat1D | None,
-    args: _Args,
+    args: object,
     method: _MinimizeScalarMethodFun[ResultT],
     tol: onp.ToFloat | None = None,
     options: Mapping[str, object] | None = None,
@@ -428,7 +426,7 @@ def minimize_scalar[ResultT: _OptimizeResult[Any]](
     fun: _Fun0D[onp.ToFloat],
     bracket: onp.ToFloat1D | None = None,
     bounds: onp.ToFloat1D | None = None,
-    args: _Args = (),
+    args: object = (),
     *,
     method: _MinimizeScalarMethodFun[ResultT],
     tol: onp.ToFloat | None = None,
