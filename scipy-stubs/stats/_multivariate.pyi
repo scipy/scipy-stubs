@@ -1070,7 +1070,7 @@ class matrix_t_gen(multi_rv_generic):
         mean: onp.ToFloat2D | None = None,
         row_spread: _ToFloatMax2D = 1,
         col_spread: _ToFloatMax2D = 1,
-        df: float | None = None,
+        df: onp.ToFloat | None = None,
         seed: onp.random.ToRNG | None = None,
     ) -> matrix_t_frozen: ...
 
@@ -1082,7 +1082,7 @@ class matrix_t_gen(multi_rv_generic):
         mean: onp.ToFloat2D | None = None,
         row_spread: _ToFloatMax2D = 1,
         col_spread: _ToFloatMax2D = 1,
-        df: float = 1,
+        df: onp.ToFloat = 1,
     ) -> np.float64 | Any: ...
     def pdf(
         self,
@@ -1091,7 +1091,7 @@ class matrix_t_gen(multi_rv_generic):
         mean: onp.ToFloat2D | None = None,
         row_spread: _ToFloatMax2D = 1,
         col_spread: _ToFloatMax2D = 1,
-        df: float = 1,
+        df: onp.ToFloat = 1,
     ) -> np.float64 | Any: ...
 
     # If `size > 1` the output is 3-D, otherwise 2-D.
@@ -1103,7 +1103,7 @@ class matrix_t_gen(multi_rv_generic):
         mean: onp.ToFloat2D | None = None,
         row_spread: _ToFloatMax2D = 1,
         col_spread: _ToFloatMax2D = 1,
-        df: float = 1,
+        df: onp.ToFloat = 1,
         size: Literal[1] = 1,
         random_state: onp.random.ToRNG | None = None,
     ) -> onp.Array2D[np.float64]: ...
@@ -1114,7 +1114,7 @@ class matrix_t_gen(multi_rv_generic):
         mean: onp.ToFloat2D | None = None,
         row_spread: _ToFloatMax2D = 1,
         col_spread: _ToFloatMax2D = 1,
-        df: float = 1,
+        df: onp.ToFloat = 1,
         *,
         size: int,
         random_state: onp.random.ToRNG | None = None,
@@ -1136,7 +1136,7 @@ class matrix_t_frozen(multi_rv_frozen[matrix_t_gen]):
         mean: onp.ToFloat2D,
         row_spread: _ToFloatMax2D,
         col_spread: _ToFloatMax2D,
-        df: float,
+        df: onp.ToFloat,
         seed: onp.random.ToRNG | None = None,
     ) -> None: ...
 
