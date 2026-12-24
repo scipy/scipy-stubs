@@ -36,6 +36,8 @@ i32_2d: onp.Array2D[np.int32]
 i32_3d: onp.Array3D[np.int32]
 i32_nd: onp.ArrayND[np.int32]
 
+i64: np.int64
+
 f16_1d: onp.Array1D[np.float16]
 f16_2d: onp.Array2D[np.float16]
 f16_3d: onp.Array3D[np.float16]
@@ -271,6 +273,9 @@ assert_type(solve_banded((1, 2), py_c_3d, py_c_1d), onp.ArrayND[np.complex128])
 
 assert_type(solve_banded((1, 2), f64_2d, f64_nd), onp.ArrayND[np.float64])
 assert_type(solve_banded((1, 2), f16_2d, f16_nd), onp.ArrayND[Any])
+
+assert_type(solve_banded((i64, i64), f64_2d, f64_1d), onp.Array1D[np.float64])
+assert_type(solve_banded((py_i_1d, i32_1d), f64_2d, f64_1d), onp.ArrayND[np.float64])
 
 ###
 # solve_toeplitz

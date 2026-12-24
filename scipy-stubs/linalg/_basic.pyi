@@ -65,6 +65,7 @@ type _LapackDriver = Literal["gelsd", "gelsy", "gelss"]
 type _LapackDriverDS = Literal["gelsd", "gelss"]
 type _LapackDriverY = Literal["gelsy"]
 
+type _ToIntMaxND = onp.ToInt | onp.ToIntND
 type _AsF64 = np.float64 | npc.floating80 | npc.integer32 | npc.integer64
 
 # `lstsq` inputs, named after the scalar-type of the result they produce
@@ -615,7 +616,7 @@ def solve_triangular(
 # NOTE: keep overload structure consistent with `solveh_banded` below
 @overload  # ?d ~float64, +float64  (workaround)
 def solve_banded(
-    l_and_u: tuple[int, int],
+    l_and_u: _Tuple2[_ToIntMaxND],
     ab: _InputFloat,
     b: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
     overwrite_ab: bool = False,
@@ -624,7 +625,7 @@ def solve_banded(
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # 1D ~float64, +float64
 def solve_banded(
-    l_and_u: tuple[int, int],
+    l_and_u: _Tuple2[onp.ToInt],
     ab: _InputFloatStrict2D,
     b: onp.ToFloatStrict1D,
     overwrite_ab: bool = False,
@@ -633,7 +634,7 @@ def solve_banded(
 ) -> onp.Array1D[np.float64]: ...
 @overload  # 2D ~float64, +float64
 def solve_banded(
-    l_and_u: tuple[int, int],
+    l_and_u: _Tuple2[onp.ToInt],
     ab: _InputFloatStrict2D,
     b: onp.ToFloatStrict2D,
     overwrite_ab: bool = False,
@@ -642,7 +643,7 @@ def solve_banded(
 ) -> onp.Array2D[np.float64]: ...
 @overload  # Nd ~float64, +float64
 def solve_banded(
-    l_and_u: tuple[int, int],
+    l_and_u: _Tuple2[_ToIntMaxND],
     ab: _InputFloat,
     b: onp.ToFloatND,
     overwrite_ab: bool = False,
@@ -651,7 +652,7 @@ def solve_banded(
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # ?d +complexfloating, +complexfloating  (workaround)
 def solve_banded(
-    l_and_u: tuple[int, int],
+    l_and_u: _Tuple2[_ToIntMaxND],
     ab: onp.ToComplexND,
     b: onp.ArrayND[npc.number | np.bool, _JustAnyShape],
     overwrite_ab: bool = False,
@@ -660,7 +661,7 @@ def solve_banded(
 ) -> onp.ArrayND[Any]: ...
 @overload  # 1d +float64, ~float64
 def solve_banded(
-    l_and_u: tuple[int, int],
+    l_and_u: _Tuple2[onp.ToInt],
     ab: onp.ToFloatStrict2D,
     b: _InputFloatStrict1D,
     overwrite_ab: bool = False,
@@ -669,7 +670,7 @@ def solve_banded(
 ) -> onp.Array1D[np.float64]: ...
 @overload  # 2d +float64, ~float64
 def solve_banded(
-    l_and_u: tuple[int, int],
+    l_and_u: _Tuple2[onp.ToInt],
     ab: onp.ToFloatStrict2D,
     b: _InputFloatStrict2D,
     overwrite_ab: bool = False,
@@ -678,7 +679,7 @@ def solve_banded(
 ) -> onp.Array2D[np.float64]: ...
 @overload  # Nd +float64, ~float64
 def solve_banded(
-    l_and_u: tuple[int, int],
+    l_and_u: _Tuple2[_ToIntMaxND],
     ab: onp.ToFloatND,
     b: _InputFloat,
     overwrite_ab: bool = False,
@@ -687,7 +688,7 @@ def solve_banded(
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # 1d ~complex128, +complex128
 def solve_banded(
-    l_and_u: tuple[int, int],
+    l_and_u: _Tuple2[onp.ToInt],
     ab: _InputComplexStrict2D,
     b: onp.ToComplexStrict1D,
     overwrite_ab: bool = False,
@@ -696,7 +697,7 @@ def solve_banded(
 ) -> onp.Array1D[np.complex128]: ...
 @overload  # 2d ~complex128, +complex128
 def solve_banded(
-    l_and_u: tuple[int, int],
+    l_and_u: _Tuple2[onp.ToInt],
     ab: _InputComplexStrict2D,
     b: onp.ToComplexStrict2D,
     overwrite_ab: bool = False,
@@ -705,7 +706,7 @@ def solve_banded(
 ) -> onp.Array2D[np.complex128]: ...
 @overload  # Nd ~complex128, +complex128
 def solve_banded(
-    l_and_u: tuple[int, int],
+    l_and_u: _Tuple2[_ToIntMaxND],
     ab: _InputComplex,
     b: onp.ToComplexND,
     overwrite_ab: bool = False,
@@ -714,7 +715,7 @@ def solve_banded(
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # 1d +complex128, ~complex128
 def solve_banded(
-    l_and_u: tuple[int, int],
+    l_and_u: _Tuple2[onp.ToInt],
     ab: onp.ToComplexStrict2D,
     b: _InputComplexStrict1D,
     overwrite_ab: bool = False,
@@ -723,7 +724,7 @@ def solve_banded(
 ) -> onp.Array1D[np.complex128]: ...
 @overload  # 2d +complex128, ~complex128
 def solve_banded(
-    l_and_u: tuple[int, int],
+    l_and_u: _Tuple2[onp.ToInt],
     ab: onp.ToComplexStrict2D,
     b: _InputComplexStrict2D,
     overwrite_ab: bool = False,
@@ -732,7 +733,7 @@ def solve_banded(
 ) -> onp.Array2D[np.complex128]: ...
 @overload  # Nd +complex128, ~complex128
 def solve_banded(
-    l_and_u: tuple[int, int],
+    l_and_u: _Tuple2[_ToIntMaxND],
     ab: onp.ToComplexND,
     b: _InputComplex,
     overwrite_ab: bool = False,
@@ -741,7 +742,7 @@ def solve_banded(
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # 2d T:inexact32, 1d T:inexact32
 def solve_banded[InexactT: np.float32 | np.complex64](
-    l_and_u: tuple[int, int],
+    l_and_u: _Tuple2[onp.ToInt],
     ab: onp.Array2D[InexactT],
     b: onp.Array1D[InexactT],
     overwrite_ab: bool = False,
@@ -750,7 +751,7 @@ def solve_banded[InexactT: np.float32 | np.complex64](
 ) -> onp.Array1D[InexactT]: ...
 @overload  # 2d T:inexact32, 2d T:inexact32
 def solve_banded[InexactT: np.float32 | np.complex64](
-    l_and_u: tuple[int, int],
+    l_and_u: _Tuple2[onp.ToInt],
     ab: onp.Array2D[InexactT],
     b: onp.Array2D[InexactT],
     overwrite_ab: bool = False,
@@ -759,7 +760,7 @@ def solve_banded[InexactT: np.float32 | np.complex64](
 ) -> onp.Array2D[InexactT]: ...
 @overload  # Nd T:inexact32, Nd T:inexact32
 def solve_banded[InexactT: np.float32 | np.complex64](
-    l_and_u: tuple[int, int],
+    l_and_u: _Tuple2[_ToIntMaxND],
     ab: onp.ArrayND[InexactT],
     b: onp.ArrayND[InexactT],
     overwrite_ab: bool = False,
@@ -768,7 +769,7 @@ def solve_banded[InexactT: np.float32 | np.complex64](
 ) -> onp.ArrayND[InexactT]: ...
 @overload  # 1d +floating, +floating
 def solve_banded(
-    l_and_u: tuple[int, int],
+    l_and_u: _Tuple2[onp.ToInt],
     ab: onp.ToFloatStrict2D,
     b: onp.ToFloatStrict1D,
     overwrite_ab: bool = False,
@@ -777,7 +778,7 @@ def solve_banded(
 ) -> onp.Array1D[np.float64 | Any]: ...
 @overload  # 2d +floating, +floating
 def solve_banded(
-    l_and_u: tuple[int, int],
+    l_and_u: _Tuple2[onp.ToInt],
     ab: onp.ToFloatStrict2D,
     b: onp.ToFloatStrict2D,
     overwrite_ab: bool = False,
@@ -786,7 +787,7 @@ def solve_banded(
 ) -> onp.Array2D[np.float64 | Any]: ...
 @overload  # Nd +floating, +floating
 def solve_banded(
-    l_and_u: tuple[int, int],
+    l_and_u: _Tuple2[_ToIntMaxND],
     ab: onp.ToFloatND,
     b: onp.ToFloatND,
     overwrite_ab: bool = False,
@@ -795,7 +796,7 @@ def solve_banded(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 @overload  # 1d +complexfloating, ~complexfloating
 def solve_banded(
-    l_and_u: tuple[int, int],
+    l_and_u: _Tuple2[onp.ToInt],
     ab: onp.ToComplexStrict2D,
     b: onp.ToJustComplexStrict1D,
     overwrite_ab: bool = False,
@@ -804,7 +805,7 @@ def solve_banded(
 ) -> onp.Array1D[np.complex128 | Any]: ...
 @overload  # 2d +complexfloating, ~complexfloating
 def solve_banded(
-    l_and_u: tuple[int, int],
+    l_and_u: _Tuple2[onp.ToInt],
     ab: onp.ToComplexStrict2D,
     b: onp.ToJustComplexStrict2D,
     overwrite_ab: bool = False,
@@ -813,7 +814,7 @@ def solve_banded(
 ) -> onp.Array2D[np.complex128 | Any]: ...
 @overload  # Nd +complexfloating, ~complexfloating
 def solve_banded(
-    l_and_u: tuple[int, int],
+    l_and_u: _Tuple2[_ToIntMaxND],
     ab: onp.ToComplexND,
     b: onp.ToJustComplexND,
     overwrite_ab: bool = False,
@@ -822,7 +823,7 @@ def solve_banded(
 ) -> onp.ArrayND[np.complex128 | Any]: ...
 @overload  # Nd +complexfloating, +complexfloating
 def solve_banded(
-    l_and_u: tuple[int, int],
+    l_and_u: _Tuple2[_ToIntMaxND],
     ab: onp.ToComplexND,
     b: onp.ToComplexND,
     overwrite_ab: bool = False,
