@@ -1,19 +1,10 @@
-from typing import Any, Literal, TypeVar, overload
+from typing import Any, Literal, Protocol, TypeVar, final, overload, type_check_only
 
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._ltisys import (
-    StateSpaceContinuous,
-    StateSpaceDiscrete,
-    TransferFunctionContinuous,
-    TransferFunctionDiscrete,
-    ZerosPolesGainContinuous,
-    ZerosPolesGainDiscrete,
-    dlti,
-    lti,
-)
+from ._ltisys import ZerosPolesGainContinuous, ZerosPolesGainDiscrete, dlti, lti
 
 __all__ = ["abcd_normalize", "cont2discrete", "ss2tf", "ss2zpk", "tf2ss", "zpk2ss"]
 
@@ -51,6 +42,11 @@ type _DiscreteSS[SafeInexactT: np.float32 | np.float64 | np.complex64 | np.compl
     onp.Array2D[InexactT],
     float,
 ]  # fmt: skip
+
+@final
+@type_check_only
+class _CanToDiscrete[T](Protocol):
+    def to_discrete(self, /, dt: float, method: _DiscretizeMethod = "zoh", alpha: float | None = None) -> T: ...
 
 ###
 
@@ -193,39 +189,21 @@ def ss2zpk(
 ) -> tuple[onp.Array1D[np.complex128 | Any], onp.Array1D[np.complex128 | Any], np.complex128 | Any]: ...
 
 #
-@overload  # TransferFunction
-def cont2discrete[SafeFloatT: np.float32 | np.float64](
-    system: TransferFunctionContinuous[SafeFloatT], dt: float, method: _DiscretizeMethod = "zoh", alpha: float | None = None
-) -> TransferFunctionDiscrete[SafeFloatT]: ...
 @overload  # ZerosPolesGain: +f64, +f64
 def cont2discrete(
     system: ZerosPolesGainContinuous[npc.integer | np.float64, npc.integer | np.float64],
     dt: float,
     method: _DiscretizeMethod = "zoh",
     alpha: float | None = None,
-) -> ZerosPolesGainDiscrete[np.float64, np.float64]: ...
-@overload  # ZerosPolesGain
-def cont2discrete[SafeInexactT: np.float32 | np.float64 | np.complex64 | np.complex128, SafeFloatT: np.float32 | np.float64](
-    system: ZerosPolesGainContinuous[SafeInexactT, SafeFloatT],
-    dt: float,
-    method: _DiscretizeMethod = "zoh",
-    alpha: float | None = None,
-) -> ZerosPolesGainDiscrete[SafeInexactT, SafeFloatT]: ...
-@overload  # StateSpace
-def cont2discrete[SafeInexactT: np.float32 | np.float64 | np.complex64 | np.complex128, SafeFloatT: np.float32 | np.float64](
-    system: StateSpaceContinuous[SafeInexactT, SafeFloatT],
-    dt: float,
-    method: _DiscretizeMethod = "zoh",
-    alpha: float | None = None,
-) -> StateSpaceDiscrete[SafeInexactT, SafeFloatT]: ...
+) -> ZerosPolesGainDiscrete[np.float64, np.float64, float]: ...
 @overload  # lti: ~integer
 def cont2discrete(
     system: lti[npc.integer, npc.integer], dt: float, method: _DiscretizeMethod = "zoh", alpha: float | None = None
-) -> dlti[np.float64, np.float64]: ...
+) -> dlti[np.float64, np.float64, float]: ...
 @overload  # lti
-def cont2discrete[SafeInexactT: np.float32 | np.float64 | np.complex64 | np.complex128, SafeFloatT: np.float32 | np.float64](
-    system: lti[SafeInexactT, SafeFloatT], dt: float, method: _DiscretizeMethod = "zoh", alpha: float | None = None
-) -> dlti[SafeInexactT, SafeFloatT]: ...
+def cont2discrete[T](
+    system: _CanToDiscrete[T], dt: float, method: _DiscretizeMethod = "zoh", alpha: float | None = None
+) -> T: ...
 @overload  # (+f64, +f64)
 def cont2discrete(
     system: tuple[float | onp.ToFloat64_1D | onp.ToFloat64_2D, float | onp.ToFloat64_1D],
