@@ -786,6 +786,7 @@ assert_type(dirichlet_multinomial(_f_1d, _i_3d).cov(), onp.Array[tuple[int, int,
 # matrix_t
 
 assert_type(matrix_t.rvs(df=1).dtype, np.dtype[np.float64])
+assert_type(matrix_t.rvs(_f_2d, 1, 1, 1, 3), onp.Array[tuple[int, int, *tuple[Any, ...]], np.float64])
 assert_type(matrix_t(df=1).rvs().dtype, np.dtype[np.float64])
 assert_type(matrix_t(_f_2d, df=1).dims, tuple[int, int])
 assert_type(matrix_t(_f_2d, df=1).row_spread, onp.Array2D[np.float64])

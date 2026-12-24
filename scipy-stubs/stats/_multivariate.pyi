@@ -1126,8 +1126,7 @@ class matrix_t_gen(multi_rv_generic):
         row_spread: onp.ToFloat2D | float = 1,
         col_spread: onp.ToFloat2D | float = 1,
         df: float = 1,
-        *,
-        size: int,
+        size: int = 1,
         random_state: onp.random.ToRNG | None = None,
     ) -> _Array2ND[np.float64]: ...
 
