@@ -4484,24 +4484,6 @@ def alexandergovern(
 ) -> AlexanderGovernResult[np.float64 | Any]: ...
 
 #
-@overload  # ?d +f64, ?d|1d +float  (workaround)
-def pearsonr(
-    x: onp.ArrayND[np.float64 | npc.integer | np.bool, _JustAnyShape],
-    y: _ToFloatStrictND | onp.ToFloatStrict1D,
-    *,
-    axis: int = 0,
-    alternative: Alternative = "two-sided",
-    method: ResamplingMethod | None = None,
-) -> PearsonRResult[np.float64 | Any, np.float64 | Any]: ...
-@overload  # ?d|1d +float, ?d +f64  (workaround)
-def pearsonr(
-    x: _ToFloatStrictND | onp.ToFloatStrict1D,
-    y: onp.ArrayND[np.float64 | npc.integer | np.bool, _JustAnyShape],
-    *,
-    axis: int = 0,
-    alternative: Alternative = "two-sided",
-    method: ResamplingMethod | None = None,
-) -> PearsonRResult[np.float64 | Any, np.float64 | Any]: ...
 @overload  # ?d +float, ?d|1d +float  (workaround)
 def pearsonr(
     x: _ToFloatStrictND,
@@ -4510,10 +4492,7 @@ def pearsonr(
     axis: int = 0,
     alternative: Alternative = "two-sided",
     method: ResamplingMethod | None = None,
-) -> (
-    PearsonRResult[np.float64 | Any, np.float64 | Any]
-    | PearsonRResult[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any]]
-): ...
+) -> PearsonRResult[np.float64 | Any, np.float64 | Any]: ...
 @overload  # ?d|1d +float, ?d +float  (workaround)
 def pearsonr(
     x: _ToFloatStrictND | onp.ToFloatStrict1D,
@@ -4522,10 +4501,7 @@ def pearsonr(
     axis: int = 0,
     alternative: Alternative = "two-sided",
     method: ResamplingMethod | None = None,
-) -> (
-    PearsonRResult[np.float64 | Any, np.float64 | Any]
-    | PearsonRResult[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any]]
-): ...
+) -> PearsonRResult[np.float64 | Any, np.float64 | Any]: ...
 @overload  # 1d +integer | ~float64, +floating
 def pearsonr(
     x: onp.ToJustFloat64Strict1D | onp.ToIntStrict1D,
@@ -4615,10 +4591,7 @@ def pearsonr(
     axis: int | None = 0,
     alternative: Alternative = "two-sided",
     method: ResamplingMethod | None = None,
-) -> (
-    PearsonRResult[np.float64 | Any, np.float64 | Any]
-    | PearsonRResult[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any]]
-): ...
+) -> PearsonRResult[np.float64 | Any, np.float64 | Any]: ...
 
 #
 @overload  # ?d, ?d
