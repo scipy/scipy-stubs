@@ -43,9 +43,10 @@ _EXCLUDED: Final = "datasets/", "io/"  # these download or write files
 _MEMORY_LIMIT: Final = 5 * 1024**3  # bytes, per process
 _TIMEOUT: Final = 2  # seconds of CPU time, per call
 
-# these can corrupt the memory or (almost) never return for the generated input values
+# these can corrupt the memory or (almost) never return for the generated input values,
+# or affect other assertions
 _UNSAFE: Final = re.compile(
-    r"(lu_solve\(|construct_dist_matrix\(|quad_vec\(_f_(f32|c64)_)"
+    r"(lu_solve|construct_dist_matrix|quad_vec\(_f_(f32|c64)_|use_solver\(use)"
 )
 
 
@@ -382,13 +383,20 @@ def _find_assertions() -> Iterator[tuple[str, Path, str, str]]:
                     pass
 
 
-def _is_ignored(path: Path, expr: str) -> bool:
-    key = f"{path.relative_to(_TESTS).as_posix()}: {expr}"
-    lines = _IGNOREFILE.read_text("utf-8").splitlines()
-    return any(re.fullmatch(line, key) for line in lines if line and line[0] != "#")
+def _get_key(path: Path, expr: str) -> str:
+    return f"{path.relative_to(_TESTS).as_posix()}: {expr}"
 
 
-_IDS, *_PARAMS = zip(*_find_assertions(), strict=True)
+_IDS, *_COLUMNS = zip(*_find_assertions(), strict=True)
+_ASSERTIONS: Final = list(zip(*_COLUMNS, strict=True))
+_LINES: Final = _IGNOREFILE.read_text("utf-8").splitlines()
+_IGNORED: Final = [line for line in _LINES if line and line[0] != "#"]
+
+
+pytestmark = [
+    pytest.mark.usefixtures("worker_setup"),
+    pytest.mark.filterwarnings("ignore"),
+]
 
 
 @pytest.fixture(scope="session")
@@ -400,12 +408,8 @@ def worker_setup(tmp_path_factory: pytest.TempPathFactory) -> None:
     _ = signal.signal(signal.SIGPROF, _on_timeout)
 
 
-@pytest.mark.usefixtures("worker_setup")
-@pytest.mark.filterwarnings("ignore")
-@pytest.mark.parametrize(
-    ("path", "expr", "tp"), list(zip(*_PARAMS, strict=True)), ids=_IDS
-)
-def test_runtime(path: Path, expr: str, tp: str) -> None:
+def _evaluate(path: Path, expr: str, tp: str) -> None:
+    """Raises an `AssertionError` on mismatch, and skips if it can't be evaluated."""
     if _UNSAFE.match(expr):
         pytest.skip("unsafe")
 
@@ -422,14 +426,32 @@ def test_runtime(path: Path, expr: str, tp: str) -> None:
                 value = eval(expr, namespace)
         except Exception as e:
             reason = f"{type(e).__name__}: {e}"
-            continue
-        try:
+        else:
             is_checked |= _is_checked(value, expected)
-        except AssertionError as e:
-            if _is_ignored(path, expr):
-                pytest.xfail("ignored")
-            message = f"{expr}\nexpected: {tp}\n{e}"
-            raise pytest.fail.Exception(message, pytrace=False) from None
 
     if not is_checked:
         pytest.skip(reason)
+
+
+@pytest.mark.parametrize(("path", "expr", "tp"), _ASSERTIONS, ids=_IDS)
+def test_runtime(path: Path, expr: str, tp: str) -> None:
+    try:
+        _evaluate(path, expr, tp)
+    except AssertionError as e:
+        if any(re.fullmatch(line, _get_key(path, expr)) for line in _IGNORED):
+            pytest.xfail("ignored")
+        message = f"{expr}\nexpected: {tp}\n{e}"
+        raise pytest.fail.Exception(message, pytrace=False) from None
+
+
+@pytest.mark.parametrize("pattern", _IGNORED)
+def test_unused_ignore(pattern: str) -> None:
+    for path, expr, tp in _ASSERTIONS:
+        if re.fullmatch(pattern, _get_key(path, expr)):
+            try:
+                _evaluate(path, expr, tp)
+            except AssertionError:
+                return
+            except pytest.skip.Exception:
+                pass
+    pytest.fail(f"no mismatch for {pattern}", pytrace=False)
