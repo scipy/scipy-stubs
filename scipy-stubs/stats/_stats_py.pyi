@@ -4628,7 +4628,7 @@ def spearmanr(
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
-) -> _CorrelationResult[np.float64 | onp.Array2D[np.float64]]: ...
+) -> _CorrelationResult[np.float64 | Any]: ...
 @overload  # 1d, 1d
 def spearmanr(
     a: onp.ToFloatStrict1D,
@@ -4652,7 +4652,7 @@ def spearmanr(
 @overload  # 2d, None
 def spearmanr(
     a: onp.ToFloat2D, b: None = None, axis: int = 0, nan_policy: NanPolicy = "propagate", alternative: Alternative = "two-sided"
-) -> _CorrelationResult[np.float64 | onp.Array2D[np.float64]]: ...
+) -> _CorrelationResult[onp.Array2D[np.float64] | Any]: ...
 
 #
 @overload  # ?d +integer, +integer | ~f64, axis=None
