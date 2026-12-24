@@ -386,6 +386,7 @@ Pandas ([pandas](https://github.com/pandas-dev/pandas),
 [ProgressiVis](https://github.com/progressivis/progressivis) |
 [ProLIF](https://github.com/chemosim-lab/ProLIF) |
 [Ptera Software](https://github.com/camUrban/PteraSoftware) |
+[PyBaMM](https://github.com/pybamm-team/PyBaMM) |
 PyMC ([PyTensor](https://github.com/pymc-devs/pytensor)) |
 [pysmo](https://github.com/pysmo/pysmo) |
 [python-hvac](https://github.com/TomLXXVI/python-hvac) |
