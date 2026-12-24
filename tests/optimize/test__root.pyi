@@ -78,3 +78,5 @@ assert_type(root(_fn_c_n_1, _x0_c, method="krylov").x, onp.ArrayND[np.complex128
 assert_type(root(_fn_f_1_12, _x0_f, method="broyden1", jac=True).x, onp.Array1D[np.float64])
 assert_type(root(_fn_f_n_12, _x0_f, method="broyden1", jac=True).x, onp.ArrayND[np.float64])
 assert_type(root(_fn_c_n_12, _x0_c, method="broyden1", jac=True).x, onp.ArrayND[np.complex128])
+
+assert_type(root(lambda x: x, _x0_f).x, onp.Array1D[np.float64])

@@ -14,7 +14,10 @@ type _Constraint = Callable[[onp.Array1D[np.float64]], onp.ToFloat | onp.ToFloat
 ###
 
 def fmin_cobyla(
-    func: Callable[Concatenate[onp.Array1D[np.float64], ...], onp.ToFloat],
+    func: (
+        Callable[Concatenate[onp.Array1D[np.float64], ...], onp.ToFloat]
+        | Callable[[onp.Array1D[np.float64]], onp.ToFloat]  # workaround for lambdas in mypy
+    ),
     x0: onp.ToArray1D,
     cons: _Constraint | Sequence[_Constraint],
     args: tuple[object, ...] = (),

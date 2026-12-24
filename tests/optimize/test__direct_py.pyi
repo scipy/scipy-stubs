@@ -25,3 +25,5 @@ assert_type(_res.success, bool)
 assert_type(_res.message, str)
 assert_type(_res.nfev, int)
 assert_type(_res.nit, int)
+
+assert_type(direct(lambda x: x[0], _bounds_2d).x, onp.Array1D[np.float64])

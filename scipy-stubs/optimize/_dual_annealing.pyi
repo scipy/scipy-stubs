@@ -15,6 +15,9 @@ __all__ = ["dual_annealing"]
 
 _FunT_co = TypeVar("_FunT_co", bound=onp.ToFloat, default=float, covariant=True)
 
+type _Fun1D[RT] = (
+    Callable[Concatenate[onp.Array1D[np.float64], ...], RT] | Callable[[onp.Array1D[np.float64]], RT]
+)  # workaround for lambdas in mypy
 type _ToBounds = Bounds | tuple[onp.ToFloat1D, onp.ToFloat1D] | onp.ToFloat2D
 type _CallbackFun = Callable[[onp.Array1D[np.float64], float, Literal[0, 1, 2]], bool | None]
 
@@ -33,7 +36,7 @@ class OptimizeResult(_OptimizeResult, Generic[_FunT_co]):
 
 @overload
 def dual_annealing[FunT: onp.ToFloat](
-    func: Callable[Concatenate[onp.Array1D[np.float64], ...], FunT],
+    func: _Fun1D[FunT],
     bounds: _ToBounds,
     args: tuple[object, ...] = (),
     maxiter: int = 1_000,
@@ -50,7 +53,7 @@ def dual_annealing[FunT: onp.ToFloat](
 ) -> OptimizeResult[FunT]: ...
 @overload  # minimizer_kwargs={"jac": True, ...}
 def dual_annealing[FunT: onp.ToFloat](
-    func: Callable[Concatenate[onp.Array1D[np.float64], ...], tuple[FunT, onp.ToFloat1D]],
+    func: _Fun1D[tuple[FunT, onp.ToFloat1D]],
     bounds: _ToBounds,
     args: tuple[object, ...] = (),
     maxiter: int = 1_000,
@@ -69,7 +72,7 @@ def dual_annealing[FunT: onp.ToFloat](
 @overload  # seed=<given>
 @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
 def dual_annealing[FunT: onp.ToFloat](
-    func: Callable[Concatenate[onp.Array1D[np.float64], ...], FunT | tuple[FunT, onp.ToFloat1D]],
+    func: _Fun1D[FunT | tuple[FunT, onp.ToFloat1D]],
     bounds: _ToBounds,
     args: tuple[object, ...] = (),
     maxiter: int = 1_000,

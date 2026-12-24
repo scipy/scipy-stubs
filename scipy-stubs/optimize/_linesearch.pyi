@@ -18,7 +18,7 @@ __all__ = [
 type _Float = float | np.float64
 type _Float1D = onp.Array1D[np.float64]
 
-type _Fun1D[RT] = Callable[Concatenate[_Float1D, ...], RT]
+type _Fun1D[RT] = Callable[Concatenate[_Float1D, ...], RT] | Callable[[_Float1D], RT]  # workaround for lambdas in mypy
 
 ###
 

@@ -16,6 +16,7 @@ __all__ = ["basinhopping"]
 type _Float = float | np.float64
 type _Float1D = onp.Array1D[np.float64]
 
+type _Fun1D[RT] = Callable[Concatenate[_Float1D, ...], RT] | Callable[[_Float1D], RT]  # workaround for lambdas in mypy
 type _CallbackFun[FloatT: onp.ToFloat | onp.ToFloatND] = Callable[[_Float1D, FloatT, bool], bool | None]
 
 _FT_contra = TypeVar("_FT_contra", bound=onp.ToFloat | onp.ToFloatND, contravariant=True)
@@ -46,7 +47,7 @@ class _BasinhoppingResult(_OptimizeResult):
 
 @overload
 def basinhopping(
-    func: Callable[Concatenate[_Float1D, ...], onp.ToFloat],
+    func: _Fun1D[onp.ToFloat],
     x0: onp.ToFloat1D,
     niter: int = 100,
     T: onp.ToFloat = 1.0,
@@ -65,7 +66,7 @@ def basinhopping(
 ) -> _BasinhoppingResult: ...
 @overload  # minimizer_kwargs={"jac": True, ...}
 def basinhopping(
-    func: Callable[Concatenate[_Float1D, ...], tuple[onp.ToFloat, onp.ToFloat1D]],
+    func: _Fun1D[tuple[onp.ToFloat, onp.ToFloat1D]],
     x0: onp.ToFloat1D,
     niter: int = 100,
     T: onp.ToFloat = 1.0,
@@ -85,7 +86,7 @@ def basinhopping(
 @overload  # seed=<given>
 @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
 def basinhopping(
-    func: Callable[Concatenate[_Float1D, ...], onp.ToFloat | tuple[onp.ToFloat, onp.ToFloat1D]],
+    func: _Fun1D[onp.ToFloat | tuple[onp.ToFloat, onp.ToFloat1D]],
     x0: onp.ToFloat1D,
     niter: int = 100,
     T: onp.ToFloat = 1.0,

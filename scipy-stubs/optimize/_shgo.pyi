@@ -12,7 +12,9 @@ __all__ = ["shgo"]
 
 ###
 
-type _Fun1D[_RT] = Callable[Concatenate[onp.Array1D[np.float64], ...], _RT]
+type _Fun1D[RT] = (
+    Callable[Concatenate[onp.Array1D[np.float64], ...], RT] | Callable[[onp.Array1D[np.float64]], RT]
+)  # workaround for lambdas in mypy
 
 type _ToBounds = Sequence[tuple[onp.ToFloat | None, onp.ToFloat | None]] | onp.ToFloat2D | Bounds
 type _SamplingMethod = Callable[[int, int], onp.ToFloat2D] | Literal["simplicial", "halton", "sobol"]

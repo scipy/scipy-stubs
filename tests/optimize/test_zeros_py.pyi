@@ -53,6 +53,7 @@ assert_type(newton(g, [1.0, 2.0]), onp.Array1D[np.float64])
 assert_type(newton(g, (1.0, 2.0)), onp.Array1D[np.float64])
 assert_type(newton(g, [1, 2]), onp.Array1D[np.float64])
 assert_type(newton(g, [1.0, 2.0], full_output=True), tuple[onp.Array1D[np.float64], onp.Array1D[np.bool], onp.Array1D[np.bool]])
+assert_type(newton(lambda x: x, arr_1d, fprime=lambda x: x, fprime2=lambda x: x), onp.Array1D[np.float64])
 
 # root_scalar
 assert_type(root_scalar(f, bracket=(0.0, 1.0)), RootResults[float])
