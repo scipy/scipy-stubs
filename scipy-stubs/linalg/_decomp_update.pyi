@@ -11,6 +11,7 @@ __all__ = ["qr_delete", "qr_insert", "qr_update"]
 ###
 
 type _QR[ScalarT: npc.inexact] = tuple[onp.ArrayND[ScalarT], onp.ArrayND[ScalarT]]
+type _ToJustIntMaxND = onp.ToJustInt | onp.ToJustIntND
 type _Which = Literal["row", "col"]
 
 ###
@@ -19,7 +20,7 @@ type _Which = Literal["row", "col"]
 def qr_delete[ScalarT: npc.inexact32](
     Q: onp.ToArrayND[ScalarT, ScalarT],
     R: onp.ToArrayND[ScalarT, ScalarT],
-    k: onp.ToJustInt,
+    k: _ToJustIntMaxND,
     p: onp.ToJustInt = 1,
     which: _Which = "row",
     overwrite_qr: bool = False,
@@ -29,7 +30,7 @@ def qr_delete[ScalarT: npc.inexact32](
 def qr_delete(
     Q: onp.ToJustFloat64_ND,
     R: onp.ToJustFloat64_ND,
-    k: onp.ToJustInt,
+    k: _ToJustIntMaxND,
     p: onp.ToJustInt = 1,
     which: _Which = "row",
     overwrite_qr: bool = False,
@@ -39,7 +40,7 @@ def qr_delete(
 def qr_delete(
     Q: onp.ToJustComplex128_ND,
     R: onp.ToJustComplex128_ND,
-    k: onp.ToJustInt,
+    k: _ToJustIntMaxND,
     p: onp.ToJustInt = 1,
     which: _Which = "row",
     overwrite_qr: bool = False,
@@ -49,7 +50,7 @@ def qr_delete(
 def qr_delete(
     Q: onp.ToArrayND[complex, npc.inexact],
     R: onp.ToArrayND[complex, npc.inexact],
-    k: onp.ToJustInt,
+    k: _ToJustIntMaxND,
     p: onp.ToJustInt = 1,
     which: _Which = "row",
     overwrite_qr: bool = False,
@@ -62,7 +63,7 @@ def qr_insert[ScalarT: npc.inexact32](
     Q: onp.ToArrayND[ScalarT, ScalarT],
     R: onp.ToArrayND[ScalarT, ScalarT],
     u: onp.ToArrayND[ScalarT, ScalarT],
-    k: onp.ToJustInt,
+    k: _ToJustIntMaxND,
     which: _Which = "row",
     rcond: onp.ToFloat | None = None,
     overwrite_qru: bool = False,
@@ -73,7 +74,7 @@ def qr_insert(
     Q: onp.ToJustFloat64_ND,
     R: onp.ToJustFloat64_ND,
     u: onp.ToJustFloat64_ND,
-    k: onp.ToJustInt,
+    k: _ToJustIntMaxND,
     which: _Which = "row",
     rcond: onp.ToFloat | None = None,
     overwrite_qru: bool = False,
@@ -84,7 +85,7 @@ def qr_insert(
     Q: onp.ToJustComplex128_ND,
     R: onp.ToJustComplex128_ND,
     u: onp.ToJustComplex128_ND,
-    k: onp.ToJustInt,
+    k: _ToJustIntMaxND,
     which: _Which = "row",
     rcond: onp.ToFloat | None = None,
     overwrite_qru: bool = False,
@@ -95,7 +96,7 @@ def qr_insert(
     Q: onp.ToArrayND[complex, npc.inexact],
     R: onp.ToArrayND[complex, npc.inexact],
     u: onp.ToArrayND[complex, npc.inexact],
-    k: onp.ToJustInt,
+    k: _ToJustIntMaxND,
     which: _Which = "row",
     rcond: onp.ToFloat | None = None,
     overwrite_qru: bool = False,
