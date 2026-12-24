@@ -37,7 +37,7 @@ type _FunRHS_jac[_InexactT: npc.inexact] = Callable[
     onp.ToComplexND,
 ]  # fmt: skip
 type _FunRHS_jac_p[_InexactT: npc.inexact] = Callable[
-    [onp.Array1D[np.float64], onp.Array2D[_InexactT], onp.Array1D[np.float64]],
+    [onp.Array1D[np.float64], onp.Array2D[_InexactT], onp.Array1D[_InexactT]],
     tuple[onp.ToComplexND, onp.ToComplexND],
 ]  # fmt: skip
 type _FunRHS_jac_x[_InexactT: npc.inexact] = Callable[
@@ -50,7 +50,7 @@ type _FunBCR_jac[_InexactT: npc.inexact] = Callable[
     tuple[onp.ToComplexND, onp.ToComplexND],
 ]  # fmt: skip
 type _FunBCR_jac_p[_InexactT: npc.inexact] = Callable[
-    [onp.Array1D[_InexactT], onp.Array1D[_InexactT], onp.Array1D[np.float64]],
+    [onp.Array1D[_InexactT], onp.Array1D[_InexactT], onp.Array1D[_InexactT]],
     tuple[onp.ToComplexND, onp.ToComplexND, onp.ToComplexND],
 ]
 type _FunBCR_jac_x[_InexactT: npc.inexact] = Callable[
@@ -84,7 +84,6 @@ TERMINATION_MESSAGES: Final[dict[Literal[0, 1, 2, 3], str]] = ...
 # still aren't a thing), it was omitted as a base class here.
 class BVPResult(Generic[_InexactT]):
     sol: Final[PPoly]
-    p: Final[onp.Array1D[np.float64] | Any]
     x: Final[onp.Array1D[np.float64]]
     rms_residuals: Final[onp.Array1D[np.float64]]
     niter: Final[int]
@@ -92,6 +91,7 @@ class BVPResult(Generic[_InexactT]):
     message: Final[str]
     success: Final[bool]
 
+    p: onp.Array1D[_InexactT] | Any
     y: onp.Array2D[_InexactT]
     yp: onp.Array2D[_InexactT]
 
@@ -207,7 +207,7 @@ def solve_bvp(
     x: onp.ToFloat1D,
     y: onp.ToComplex2D,
     p: None = None,
-    S: onp.ToFloat2D | None = None,
+    S: onp.ToComplex2D | None = None,
     fun_jac: _FunRHS_jac[_InexactT] | None = None,
     bc_jac: _FunBCR_jac[_InexactT] | None = None,
     tol: float = 0.001,
@@ -221,8 +221,8 @@ def solve_bvp(
     bc: _FunBCR_p[_InexactT],
     x: onp.ToFloat1D,
     y: onp.ToComplex2D,
-    p: onp.ToFloat1D,
-    S: onp.ToFloat2D | None = None,
+    p: onp.ToComplex1D,
+    S: onp.ToComplex2D | None = None,
     fun_jac: _FunRHS_jac_p[_InexactT] | None = None,
     bc_jac: _FunBCR_jac_p[_InexactT] | None = None,
     tol: float = 0.001,
