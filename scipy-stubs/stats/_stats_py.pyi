@@ -4080,10 +4080,19 @@ def trim_mean(
     keepdims: L[False] = False,
 ) -> np.float64 | onp.ArrayND[np.float64]: ...
 @overload
+def trim_mean[InexactT: npc.inexact](
+    a: onp.ArrayND[InexactT],
+    proportiontocut: float,
+    axis: int | tuple[int, ...] | None = 0,
+    *,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: L[True],
+) -> onp.ArrayND[InexactT]: ...
+@overload
 def trim_mean(
     a: onp.ToFloatND,
     proportiontocut: float,
-    axis: int | tuple[int, ...] = 0,
+    axis: int | tuple[int, ...] | None = 0,
     *,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[True],
