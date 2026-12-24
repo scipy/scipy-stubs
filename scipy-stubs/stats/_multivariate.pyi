@@ -2160,7 +2160,7 @@ class multivariate_t_gen(multi_rv_generic):
     def rvs(
         self,
         /,
-        loc: onp.ToFloat1D | None = None,
+        loc: onp.ToFloat | onp.ToFloat1D | None = None,
         shape: onp.ToFloat | onp.ToFloat2D = 1,
         df: onp.ToFloat = 1,
         *,
@@ -2171,7 +2171,7 @@ class multivariate_t_gen(multi_rv_generic):
     def rvs(
         self,
         /,
-        loc: onp.ToFloat1D | None = None,
+        loc: onp.ToFloat | onp.ToFloat1D | None = None,
         shape: onp.ToFloat | onp.ToFloat2D = 1,
         df: onp.ToFloat = 1,
         size: int | tuple[int, ...] = 1,
