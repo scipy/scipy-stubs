@@ -41,6 +41,9 @@ assert_type(spearmanr(_i8_2d, _i8_2d).statistic, onp.Array2D[np.float64])
 assert_type(spearmanr(_f16_2d, _f16_2d).statistic, onp.Array2D[np.float64])
 assert_type(spearmanr(_f64_2d, _f64_2d).statistic, onp.Array2D[np.float64])
 
+assert_type(spearmanr(_f64_1d, _f64_2d).statistic, onp.Array2D[np.float64] | Any)
+assert_type(spearmanr(_f64_2d, _f64_1d).statistic, onp.Array2D[np.float64] | Any)
+
 assert_type(spearmanr(_py_i_2d).statistic, onp.Array2D[np.float64] | Any)
 assert_type(spearmanr(_py_f_2d).statistic, onp.Array2D[np.float64] | Any)
 assert_type(spearmanr(_i8_2d).statistic, onp.Array2D[np.float64] | Any)

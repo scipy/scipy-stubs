@@ -4636,6 +4636,10 @@ def spearmanr(
 def spearmanr(
     a: onp.ToFloat2D, b: None = None, axis: int = 0, nan_policy: NanPolicy = "propagate", alternative: Alternative = "two-sided"
 ) -> _CorrelationResult[onp.Array2D[np.float64] | Any]: ...
+@overload  # fallback
+def spearmanr(
+    a: onp.ToFloatND, b: onp.ToFloatND, axis: int = 0, nan_policy: NanPolicy = "propagate", alternative: Alternative = "two-sided"
+) -> _CorrelationResult[onp.Array2D[np.float64] | Any]: ...
 
 #
 @overload  # ?d +integer, +integer | ~f64, axis=None
