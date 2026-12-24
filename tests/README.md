@@ -81,9 +81,9 @@ For example, `-k stats/test_entropy` only evaluates that file, and `-n 4` uses 4
 
 This evaluates the assertions with [`optype.test`][optype] and [beartype][beartype], for input values
 that are generated from the annotations of the test variables. Known mismatches are listed in
-`scripts/runtime_typetest.ignore` and are reported as `xfailed`, or as `xpassed` if there is no mismatch
-for that specific assertion. Assertions that can't be evaluated are skipped (use `-rs` to see why).
-Array ranks, the dtypes of masked arrays, and the type arguments of most SciPy classes aren't checked.
+`scripts/runtime_typetest.ignore`, and are reported as `xfailed`. Assertions that can't be evaluated are
+skipped (use `-rs` to see why). Array ranks, the dtypes of masked arrays, and the type arguments of most
+SciPy classes aren't checked.
 
 [assert_type]: https://docs.python.org/3/library/typing.html#typing.assert_type
 [beartype]: https://github.com/beartype/beartype

@@ -8,6 +8,8 @@ Usage: `just runtime-typetest [PYTEST_ARG...]`
 """
 
 # ruff: file-ignore[exec, eval, magic-value-comparison, catch-exception-or-base-exception]
+# mypy: disable-error-code=valid-type
+# ^ zuban false positives for `TypeForm`
 # pyright: reportUnknownArgumentType=false, reportUnknownVariableType=false
 
 import ast
@@ -23,10 +25,13 @@ import typing
 from collections.abc import Callable, Generator, Iterator
 from pathlib import Path
 from typing import Any, Final, Literal, NamedTuple
+from typing_extensions import TypeForm
 
 import numpy as np
-import optype.test as opt_test
+import optype as op
+import optype.numpy as onp
 import pytest
+from optype.test import assert_subtype
 
 from scipy import sparse, special
 from scipy.spatial.transform import RigidTransform, Rotation
@@ -77,7 +82,7 @@ _PY_DTYPES: Final[dict[object, type[np.generic]]] = {
     complex: np.complex128,
 }
 # concrete dtypes for the abstract ones
-_ABSTRACT_DTYPES: Final[dict[Any, type[np.generic]]] = {
+_ABSTRACT_DTYPES: Final[dict[object, type[np.generic]]] = {
     np.generic: np.float64,
     np.number: np.float64,
     np.inexact: np.float64,
@@ -89,11 +94,6 @@ _ABSTRACT_DTYPES: Final[dict[Any, type[np.generic]]] = {
 }
 
 
-type _Array = np.ndarray[Any, np.dtype[Any]]
-
-_assert_subtype: Final[Any] = opt_test.assert_subtype
-
-
 class _UnsupportedError(Exception):
     pass
 
@@ -102,7 +102,7 @@ class _UnsupportedError(Exception):
 # types
 
 
-def _expand(tp: Any) -> Any:
+def _expand(tp: TypeForm[object]) -> TypeForm[object]:
     """Recursively replace type aliases and type parameters by what they stand for."""
     while True:
         origin = typing.get_origin(tp)
@@ -114,20 +114,20 @@ def _expand(tp: Any) -> Any:
             params, args = origin.__type_params__, typing.get_args(tp)
             args += tuple(getattr(p, "__default__", Any) for p in params[len(args) :])
             mapping = dict(zip(params, args, strict=True))
-            tp = origin.__value__
-            tp = tp[tuple(mapping[param] for param in tp.__parameters__)]
+            value = origin.__value__
+            tp = value[tuple(mapping[param] for param in value.__parameters__)]
         else:
             return tp
 
 
-def _members(tp: Any) -> list[Any]:
+def _members(tp: TypeForm[object]) -> list[TypeForm[object]]:
     tp = _expand(tp)
     if typing.get_origin(tp) in _UNIONS:
         return [tp_ for arg in typing.get_args(tp) for tp_ in _members(arg)]
     return [tp]
 
 
-def _subscript(tp: Any, args: Any) -> Any:
+def _subscript(tp: op.CanGetitem[object, object], args: object) -> object:
     try:
         return tp[args]
     except TypeError:
@@ -145,15 +145,19 @@ class _SubscriptTransformer(ast.NodeTransformer):
 # values
 
 
-def _build_dtype(tp: Any) -> Any:
+def _build_dtype(tp: TypeForm[object]) -> type[np.generic]:
     tp = _members(tp)[0]
     if tp is Any:
         return np.float64
     cls = typing.get_origin(tp) or tp
-    return _ABSTRACT_DTYPES.get(cls, cls)
+    if cls is np.dtype:
+        return _build_dtype((*typing.get_args(tp), Any)[0])
+    if isinstance(cls, type) and issubclass(cls, np.generic):
+        return _ABSTRACT_DTYPES.get(cls, cls)
+    raise _UnsupportedError(tp)
 
 
-def _build_ndim(tp: Any, profile: _Profile) -> int:
+def _build_ndim(tp: TypeForm[object], profile: _Profile) -> int:
     tp = _members(tp)[0]
     args = typing.get_args(tp)
     if tp is Any or tp is tuple or Ellipsis in args:
@@ -163,7 +167,9 @@ def _build_ndim(tp: Any, profile: _Profile) -> int:
     return 0 if args == ((),) else len(args)
 
 
-def _build_array(ndim: int, dtype: type[np.generic], profile: _Profile) -> _Array:
+def _build_array(
+    ndim: int, dtype: type[np.generic], profile: _Profile
+) -> onp.ArrayND[np.generic]:
     n = profile.size
     shape = (n,) * ndim
 
@@ -180,20 +186,21 @@ def _build_array(ndim: int, dtype: type[np.generic], profile: _Profile) -> _Arra
     return values.astype(dtype)
 
 
-def _build_sequence(item: Any, profile: _Profile) -> list[Any]:
+def _build_sequence(item: TypeForm[object], profile: _Profile) -> list[object]:
     ndim = 1
     leaf = _expand(item)
     while typing.get_origin(leaf) is list:
         (leaf,), ndim = typing.get_args(leaf), ndim + 1
         leaf = _expand(leaf)
     if leaf in _PY_DTYPES:
-        values: list[Any] = _build_array(ndim, _PY_DTYPES[leaf], profile).tolist()
+        values: list[object] = _build_array(ndim, _PY_DTYPES[leaf], profile).tolist()
         return values
     return [_build(item, profile) for _ in range(profile.size)]
 
 
-def _build_scipy(cls: Any, args: tuple[Any, ...], profile: _Profile) -> Any:
-    if issubclass(cls, (sparse.sparray, sparse.spmatrix)):
+def _build_scipy(tp: TypeForm[object], cls: type, profile: _Profile) -> object:
+    args = typing.get_args(tp)
+    if cls.__module__.startswith("scipy.sparse"):
         dtype, shape = (*args, Any, Any)[:2]
         ndim = _build_ndim(shape, profile._replace(ndim=2))
         return cls(_build_array(ndim, _build_dtype(dtype), profile))
@@ -203,19 +210,19 @@ def _build_scipy(cls: Any, args: tuple[Any, ...], profile: _Profile) -> Any:
     raise _UnsupportedError(cls)
 
 
-def _build_numpy(cls: Any, args: tuple[Any, ...], profile: _Profile) -> Any:
+def _build_numpy(tp: TypeForm[object], cls: type, profile: _Profile) -> object:
+    args = typing.get_args(tp)
     if issubclass(cls, np.ndarray):
-        shape, dtype_ = args if len(args) == 2 else (Any, Any)
-        dtype = _build_dtype((*typing.get_args(_members(dtype_)[0]), Any)[0])
-        array = _build_array(_build_ndim(shape, profile), dtype, profile)
+        shape, dtype = (*args, Any, Any)[:2]
+        array = _build_array(_build_ndim(shape, profile), _build_dtype(dtype), profile)
         return array.view(cls) if issubclass(cls, np.ma.MaskedArray) else array
     if issubclass(cls, np.generic):
-        dtype = _build_dtype(types.GenericAlias(cls, args) if args else cls)
+        dtype = _build_dtype(tp)
         if issubclass(dtype, np.floating):
             return dtype(0.5)
         return _build_array(0, dtype, profile)[()]
     if issubclass(cls, np.dtype):
-        return np.dtype(_build_dtype(args[0]))
+        return _build_array(0, _build_dtype(tp), profile).dtype
     if cls is np.random.Generator:
         return np.random.default_rng(0)
     if cls is np.random.RandomState:
@@ -230,7 +237,8 @@ def _constant(value: object) -> Callable[..., object]:
     return f
 
 
-def _build_python(cls: Any, args: tuple[Any, ...], profile: _Profile) -> object:
+def _build_python(tp: TypeForm[object], cls: type, profile: _Profile) -> object:
+    args = typing.get_args(tp)
     if cls is type:
         return args[0]
     if cls is tuple:
@@ -246,7 +254,7 @@ def _build_python(cls: Any, args: tuple[Any, ...], profile: _Profile) -> object:
     raise _UnsupportedError(cls)
 
 
-def _build(tp: Any, profile: _Profile) -> object:
+def _build(tp: TypeForm[object], profile: _Profile) -> object:
     tp = _members(tp)[0]
     origin, args = typing.get_origin(tp), typing.get_args(tp)
     if tp is Any:
@@ -255,17 +263,25 @@ def _build(tp: Any, profile: _Profile) -> object:
         return _PY_VALUES[tp]
     if origin is Literal:
         return args[0]
-    match (origin or tp).__module__.partition(".")[0]:
+    cls = origin or tp
+    if not isinstance(cls, type):
+        raise _UnsupportedError(tp)
+    match cls.__module__.partition(".")[0]:
         case "numpy":
-            return _build_numpy(origin or tp, args, profile)
+            return _build_numpy(tp, cls, profile)
         case "scipy":
-            return _build_scipy(origin or tp, args, profile)
+            return _build_scipy(tp, cls, profile)
         case _:
-            return _build_python(origin or tp, args, profile)
+            return _build_python(tp, cls, profile)
 
 
 ###
 # evaluation
+
+
+def _check(value: object, tp: TypeForm[object]) -> None:
+    # `assert_subtype[tp]` is only accepted by type-checkers for static types
+    _ = assert_subtype.__class_getitem__(tp)(value)
 
 
 @contextlib.contextmanager
@@ -285,12 +301,14 @@ def _parse(path: Path) -> list[ast.stmt]:
     return ast.parse(path.read_text(encoding="utf-8")).body
 
 
-def _eval_type(tp: str, namespace: dict[str, Any]) -> Any:
+def _eval_type(tp: str, namespace: dict[str, object]) -> TypeForm[object]:
     tree = _SubscriptTransformer().visit(ast.parse(tp, mode="eval"))
-    return eval(compile(ast.fix_missing_locations(tree), tp, "eval"), namespace)
+    code = compile(ast.fix_missing_locations(tree), tp, "eval")
+    value: TypeForm[object] = eval(code, namespace)
+    return value
 
 
-def _define(node: ast.stmt, namespace: dict[str, Any], profile: _Profile) -> None:
+def _define(node: ast.stmt, namespace: dict[str, object], profile: _Profile) -> None:
     match node:
         case ast.AnnAssign(
             ast.Name(name), tp, None | ast.Constant(value=types.EllipsisType())
@@ -305,8 +323,8 @@ def _define(node: ast.stmt, namespace: dict[str, Any], profile: _Profile) -> Non
 
 
 @functools.lru_cache(maxsize=8)
-def _load(path: Path, profile: _Profile) -> dict[str, Any]:
-    namespace = {"__name__": path.stem, "__subscript__": _subscript}
+def _load(path: Path, profile: _Profile) -> dict[str, object]:
+    namespace: dict[str, object] = {"__name__": path.stem, "__subscript__": _subscript}
     for node in _parse(path):
         match node:
             case ast.Expr():
@@ -330,15 +348,13 @@ def _load(path: Path, profile: _Profile) -> dict[str, Any]:
     return namespace
 
 
-def _is_checked(value: object, tp: Any) -> bool:
+def _is_checked(value: object, tp: TypeForm[object]) -> bool:
     """Whether beartype supports the type; raises an `AssertionError` on mismatch."""
     try:
-        _ = _assert_subtype[tp](value)
+        _check(value, tp)
         if typing.get_origin(tp) is type(value) and sparse.issparse(value):
             # beartype only checks the class
-            dtype = types.GenericAlias(np.dtype, typing.get_args(tp)[0])
-            array_type = types.GenericAlias(np.ndarray, (Any, dtype))
-            _ = _assert_subtype[array_type](np.empty(0, value.dtype))
+            _check(value.dtype.type(), typing.get_args(tp)[0])
     except AssertionError:
         raise
     except Exception:
@@ -350,10 +366,7 @@ def _is_checked(value: object, tp: Any) -> bool:
 # tests
 
 
-def _find_assertions() -> Iterator[Any]:
-    lines = _IGNOREFILE.read_text("utf-8").splitlines()
-    ignored = [re.compile(line) for line in lines if line and line[0] != "#"]
-
+def _find_assertions() -> Iterator[tuple[str, Path, str, str]]:
     for path in sorted(_TESTS.rglob("*.pyi")):
         name = path.relative_to(_TESTS).as_posix()
         if name.startswith(_EXCLUDED):
@@ -363,20 +376,25 @@ def _find_assertions() -> Iterator[Any]:
                 case ast.Expr(ast.Call(ast.Name("assert_type"), [expr, tp])) | ast.Expr(
                     ast.Call(ast.Subscript(ast.Name("assert_subtype"), tp), [expr])
                 ):
-                    args = path, ast.unparse(expr), ast.unparse(tp)
-                    key = f"{name}: {args[1]}"
-                    is_ignored = any(pattern.fullmatch(key) for pattern in ignored)
-                    marks = [pytest.mark.xfail] if is_ignored else []
                     id_ = f"{name}:{node.lineno}"
-                    yield pytest.param(*args, id=id_, marks=marks)
+                    yield id_, path, ast.unparse(expr), ast.unparse(tp)
                 case _:
                     pass
+
+
+def _is_ignored(path: Path, expr: str) -> bool:
+    key = f"{path.relative_to(_TESTS).as_posix()}: {expr}"
+    lines = _IGNOREFILE.read_text("utf-8").splitlines()
+    return any(re.fullmatch(line, key) for line in lines if line and line[0] != "#")
+
+
+_IDS, *_PARAMS = zip(*_find_assertions(), strict=True)
 
 
 @pytest.fixture(scope="session")
 def worker_setup(tmp_path_factory: pytest.TempPathFactory) -> None:
     with pytest.raises(AssertionError):  # `optype.test` checks nothing without beartype
-        _ = _assert_subtype[str](0)
+        _check(0, str)
     os.chdir(tmp_path_factory.mktemp("cwd"))
     resource.setrlimit(resource.RLIMIT_AS, (_MEMORY_LIMIT, _MEMORY_LIMIT))
     _ = signal.signal(signal.SIGPROF, _on_timeout)
@@ -384,7 +402,9 @@ def worker_setup(tmp_path_factory: pytest.TempPathFactory) -> None:
 
 @pytest.mark.usefixtures("worker_setup")
 @pytest.mark.filterwarnings("ignore")
-@pytest.mark.parametrize(("path", "expr", "tp"), list(_find_assertions()))
+@pytest.mark.parametrize(
+    ("path", "expr", "tp"), list(zip(*_PARAMS, strict=True)), ids=_IDS
+)
 def test_runtime(path: Path, expr: str, tp: str) -> None:
     if _UNSAFE.match(expr):
         pytest.skip("unsafe")
@@ -406,6 +426,8 @@ def test_runtime(path: Path, expr: str, tp: str) -> None:
         try:
             is_checked |= _is_checked(value, expected)
         except AssertionError as e:
+            if _is_ignored(path, expr):
+                pytest.xfail("ignored")
             message = f"{expr}\nexpected: {tp}\n{e}"
             raise pytest.fail.Exception(message, pytrace=False) from None
 
