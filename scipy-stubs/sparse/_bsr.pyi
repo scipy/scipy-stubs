@@ -128,11 +128,11 @@ class bsr_array(_bsr_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 2-d shape-like, dtype: float64-like | None
+    @overload  # 2-d shape-like | matrix-like builtins.float, dtype: float64-like | None
     def __init__(
         self: bsr_array[np.float64],
         /,
-        arg1: _ToShape2D,
+        arg1: _ToShape2D | _ToMatrixPy[op.JustFloat],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyFloat64DType | None = None,
         copy: bool = False,
@@ -140,16 +140,16 @@ class bsr_array(_bsr_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 2-d shape-like, dtype: bool-like
+    @overload  # 2-d shape-like | matrix-like builtins.bool, dtype: bool-like | None
     def __init__(
         self: bsr_array[np.bool],
         /,
-        arg1: _ToShape2D,
+        arg1: _ToShape2D | _ToMatrixPy[bool],
         shape: _ToShapeND | None = None,
-        *,
-        dtype: onp.AnyBoolDType,
+        dtype: onp.AnyBoolDType | None = None,
         copy: bool = False,
         blocksize: Sequence[int] | None = None,
+        *,
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like, dtype: int-like
@@ -160,18 +160,6 @@ class bsr_array(_bsr_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
         shape: _ToShapeND | None = None,
         *,
         dtype: onp.AnyIntDType,
-        copy: bool = False,
-        blocksize: Sequence[int] | None = None,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # 2-d shape-like, dtype: complex128-like
-    def __init__(
-        self: bsr_array[np.complex128],
-        /,
-        arg1: _ToShape2D,
-        shape: _ToShapeND | None = None,
-        *,
-        dtype: onp.AnyComplex128DType,
         copy: bool = False,
         blocksize: Sequence[int] | None = None,
         maxprint: int | None = None,
@@ -188,18 +176,6 @@ class bsr_array(_bsr_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
         blocksize: Sequence[int] | None = None,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # matrix-like builtins.bool, dtype: bool-like | None
-    def __init__(
-        self: bsr_array[np.bool],
-        /,
-        arg1: _ToMatrixPy[bool],
-        shape: _ToShapeND | None = None,
-        dtype: onp.AnyBoolDType | None = None,
-        copy: bool = False,
-        blocksize: Sequence[int] | None = None,
-        *,
-        maxprint: int | None = None,
-    ) -> None: ...
     @overload  # matrix-like builtins.int, dtype: int-like | None
     def __init__(
         self: bsr_array[np.int_],
@@ -212,23 +188,11 @@ class bsr_array(_bsr_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # matrix-like builtins.float, dtype: float64-like | None
-    def __init__(
-        self: bsr_array[np.float64],
-        /,
-        arg1: _ToMatrixPy[op.JustFloat],
-        shape: _ToShapeND | None = None,
-        dtype: onp.AnyFloat64DType | None = None,
-        copy: bool = False,
-        blocksize: Sequence[int] | None = None,
-        *,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # matrix-like builtins.complex, dtype: complex128-like | None
+    @overload  # 2-d shape-like | matrix-like builtins.complex, dtype: complex128-like | None
     def __init__(
         self: bsr_array[np.complex128],
         /,
-        arg1: _ToMatrixPy[op.JustComplex],
+        arg1: _ToShape2D | _ToMatrixPy[op.JustComplex],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyComplex128DType | None = None,
         copy: bool = False,
@@ -323,30 +287,30 @@ class bsr_matrix(_bsr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 2-d shape-like, dtype: None
+    @overload  # 2-d shape-like | matrix-like builtins.float, dtype: float64-like | None
     @deprecated("Will be removed in SciPy 2.2.0 or later. Use `bsr_array` instead.")
     def __init__(
         self: bsr_matrix[np.float64],
         /,
-        arg1: _ToShape2D,
-        shape: None = None,
-        dtype: None = None,
+        arg1: _ToShape2D | _ToMatrixPy[op.JustFloat],
+        shape: _ToShapeND | None = None,
+        dtype: onp.AnyFloat64DType | None = None,
         copy: bool = False,
         blocksize: Sequence[int] | None = None,
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 2-d shape-like, dtype: bool-like
+    @overload  # 2-d shape-like | matrix-like builtins.bool, dtype: bool-like | None
     @deprecated("Will be removed in SciPy 2.2.0 or later. Use `bsr_array` instead.")
     def __init__(
         self: bsr_matrix[np.bool],
         /,
-        arg1: _ToShape2D,
+        arg1: _ToShape2D | _ToMatrixPy[bool],
         shape: _ToShapeND | None = None,
-        *,
-        dtype: onp.AnyBoolDType,
+        dtype: onp.AnyBoolDType | None = None,
         copy: bool = False,
         blocksize: Sequence[int] | None = None,
+        *,
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like, dtype: <known>
@@ -362,19 +326,6 @@ class bsr_matrix(_bsr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         blocksize: Sequence[int] | None = None,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # matrix-like builtins.bool, dtype: bool-like | None
-    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `bsr_array` instead.")
-    def __init__(
-        self: bsr_matrix[np.bool],
-        /,
-        arg1: _ToMatrixPy[bool],
-        shape: _ToShapeND | None = None,
-        dtype: onp.AnyBoolDType | None = None,
-        copy: bool = False,
-        blocksize: Sequence[int] | None = None,
-        *,
-        maxprint: int | None = None,
-    ) -> None: ...
     @overload  # matrix-like builtins.int, dtype: int-like | None
     @deprecated("Will be removed in SciPy 2.2.0 or later. Use `bsr_array` instead.")
     def __init__(
@@ -383,19 +334,6 @@ class bsr_matrix(_bsr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         arg1: _ToMatrixPy[op.JustInt],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyIntDType | None = None,
-        copy: bool = False,
-        blocksize: Sequence[int] | None = None,
-        *,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # matrix-like builtins.float, dtype: float64-like | None
-    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `bsr_array` instead.")
-    def __init__(
-        self: bsr_matrix[np.float64],
-        /,
-        arg1: _ToMatrixPy[op.JustFloat],
-        shape: _ToShapeND | None = None,
-        dtype: onp.AnyFloat64DType | None = None,
         copy: bool = False,
         blocksize: Sequence[int] | None = None,
         *,
