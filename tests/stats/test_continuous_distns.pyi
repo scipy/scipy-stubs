@@ -313,26 +313,44 @@ assert_type(norm.pdf(0.5, _f64_nd), onp.ArrayND[np.float64])
 
 assert_type(gamma.mean(2.0), np.float64)
 assert_type(norm.mean(), np.float64)
+assert_type(gamma.mean(_f64_nd), onp.ArrayND[np.float64] | Any)
+assert_type(norm.mean(_f64_nd), onp.ArrayND[np.float64] | Any)
 
 # .moment
 
 assert_type(gamma.moment(2, 2.0), np.float64)
 assert_type(norm.moment(2), np.float64)
+assert_type(gamma.moment(2, _f64_nd), onp.ArrayND[np.float64] | Any)
+assert_type(norm.moment(2, _f64_nd), onp.ArrayND[np.float64] | Any)
 
 # .stats
 
 assert_type(gamma.stats(2.0), tuple[np.float64, np.float64])
 assert_type(norm.stats(), tuple[np.float64, np.float64])
+assert_type(gamma.stats(_f64_nd, moments="m"), onp.ArrayND[np.float64] | Any)
+assert_type(gamma.stats(_f64_nd), tuple[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any])
+assert_type(
+    gamma.stats(_f64_nd, moments="mvs"),
+    tuple[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any],
+)
+assert_type(
+    gamma.stats(_f64_nd, moments="mvsk"),
+    tuple[
+        onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any
+    ],
+)
 
 # .interval
 
 assert_type(gamma.interval(0.9, 2.0), tuple[np.float64, np.float64])
+assert_type(gamma.interval(0.9, _f64_nd), tuple[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any])
 assert_type(norm.interval(0.9), tuple[np.float64, np.float64])
 assert_type(norm.interval(0.9, _f64_nd), tuple[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any])
 
 # .support
 
 assert_type(gamma.support(2.0), tuple[np.float64 | Any, np.float64 | Any])
+assert_type(gamma.support(_f64_nd), tuple[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any])
 assert_type(norm.support(), tuple[np.float64, np.float64])
 assert_type(norm.support(_f64_nd), tuple[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any])
 
