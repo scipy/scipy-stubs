@@ -98,6 +98,7 @@ assert_type(dok_mat[0], dok_matrix[ScalarType])
 dok_vec[0, 0]  # type: ignore[index]  # pyright: ignore[reportArgumentType, reportCallIssue]
 assert_type(dok_arr[0, 0], ScalarType)
 assert_type(dok_mat[0, 0], ScalarType)
+assert_type(dok_arr[dok_arr > 0], coo_array[ScalarType, tuple[int]])
 
 # .format
 assert_type(dok_arr.format, Literal["dok"])
