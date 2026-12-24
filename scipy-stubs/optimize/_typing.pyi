@@ -71,7 +71,7 @@ type MethodMimimize = Literal[
     "Trust-Exact", "trust-exact",
     "Trust-Krylov", "trust-krylov",
 ]  # fmt: skip
-type MethodMinimizeScalar = Literal["brent", "golden", "bounded"]
+type MethodMinimizeScalar = Literal["Brent", "brent", "Golden", "golden", "Bounded", "bounded"]
 type MethodLinprog = Literal["highs", "highs-ds", "highs-ipm"]
 type MethodLinprogLegacy = Literal["interior-point", "revised simplex", "simplex"]
 type _MethodRoot = Literal[
