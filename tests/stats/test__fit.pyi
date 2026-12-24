@@ -7,7 +7,7 @@ import optype.numpy as onp
 
 from scipy.stats import fit, goodness_of_fit
 from scipy.stats._distn_infrastructure import rv_continuous, rv_continuous_frozen, rv_discrete
-from scipy.stats._fit import FitResult, GoodnessOfFitResult, _PXF1n, _PXF2n
+from scipy.stats._fit import FitResult, GoodnessOfFitResult, _FitParams, _PXF1n, _PXF2n
 
 ###
 
@@ -29,8 +29,10 @@ assert_type(_fit_c, FitResult[_PXF2n])
 assert_type(_fit_c.success, bool | None)
 assert_type(_fit_c.message, str | None)
 assert_type(_fit_c.discrete, bool)
-assert_type(_fit_c.params, tuple[np.float64, *tuple[np.float64, ...]])
+assert_type(_fit_c.params, _FitParams)
 assert_type(_fit_c.params[0], np.float64)
+assert_type(_fit_c.params.loc, np.float64)
+assert_type(_fit_c.params.scale, np.float64)
 assert_type(_fit_c.nllf(), np.float64)
 assert_type(_fit_c.nllf(_fit_c.params), np.float64)
 
