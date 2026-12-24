@@ -23,6 +23,7 @@ type _0d = tuple[()]  # ruff: ignore[snake-case-type-alias]
 type _1d = tuple[int]  # ruff: ignore[snake-case-type-alias]
 type _2d = tuple[int, int]  # ruff: ignore[snake-case-type-alias]
 type _3d = tuple[int, int, int]  # ruff: ignore[snake-case-type-alias]
+type _1nd = tuple[int, *tuple[Any, ...]]  # ruff: ignore[snake-case-type-alias]
 
 ###
 
@@ -153,6 +154,8 @@ assert_type(truncate(_uniform_2d_f64), TruncatedDistribution[Uniform[_2d, np.flo
 assert_type(truncate(_uniform_2d_f64, 0, 1), TruncatedDistribution[Uniform[_2d, np.float64], _2d])
 assert_type(truncate(_uniform_2d_f64, _f64_1d, _f64_1d), TruncatedDistribution[Uniform[_2d, np.float64], _2d])
 assert_type(truncate(_uniform_2d_f64, _f64_2d, _f64_2d), TruncatedDistribution[Uniform[_2d, np.float64], _2d])
+assert_type(truncate(_uniform_0d_f64, 0, _f64_1d), TruncatedDistribution[Uniform[_0d, np.float64], _1nd] | Any)
+assert_type(truncate(_uniform_0d_f64, 0, _f64_1d).mean(), onp.ArrayND[np.float64, _1nd] | Any)
 
 # order_statistic
 assert_type(order_statistic(_uniform_0d_f64, r=0, n=1), OrderStatisticDistribution[Uniform[_0d, np.float64], _0d])
@@ -161,6 +164,8 @@ assert_type(order_statistic(_uniform_1d_f64, r=_i64_1d, n=_i64_1d), OrderStatist
 assert_type(order_statistic(_uniform_2d_f64, r=0, n=1), OrderStatisticDistribution[Uniform[_2d, np.float64], _2d])
 assert_type(order_statistic(_uniform_2d_f64, r=_i64_1d, n=_i64_1d), OrderStatisticDistribution[Uniform[_2d, np.float64], _2d])
 assert_type(order_statistic(_uniform_2d_f64, r=_i64_2d, n=_i64_2d), OrderStatisticDistribution[Uniform[_2d, np.float64], _2d])
+assert_type(order_statistic(_uniform_0d_f64, r=_i64_1d, n=1), OrderStatisticDistribution[Uniform[_0d, np.float64], _1nd] | Any)
+assert_type(order_statistic(_uniform_0d_f64, r=_i64_1d, n=1).mean(), onp.ArrayND[np.float64, _1nd] | Any)
 
 # exp
 assert_type(exp(_uniform_0d_f64), MonotonicTransformedDistribution[Uniform[_0d, np.float64], _0d])

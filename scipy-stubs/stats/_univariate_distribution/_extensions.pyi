@@ -223,7 +223,7 @@ def truncate[DistT3: _Dist[_3D]](X: DistT3, lb: _ToFloatMax3D = ..., ub: _ToFloa
 @overload
 def truncate[DistT: _Dist[tuple[int, ...]]](
     X: DistT, lb: _ToFloat0ND = ..., ub: _ToFloat0ND = ...
-) -> _TruncDist[DistT, tuple[Any, ...]]: ...
+) -> _TruncDist[DistT, tuple[int, *tuple[Any, ...]]] | Any: ...
 
 #
 @overload
@@ -245,7 +245,7 @@ def order_statistic[DistT3: _Dist[_3D]](
 @overload
 def order_statistic[DistT: _Dist[tuple[int, ...]]](
     X: DistT, /, *, r: _ToJustIntMaxND, n: _ToJustIntMaxND
-) -> OrderStatisticDistribution[DistT, tuple[Any, ...]]: ...
+) -> OrderStatisticDistribution[DistT, tuple[int, *tuple[Any, ...]]] | Any: ...
 
 #
 @overload
