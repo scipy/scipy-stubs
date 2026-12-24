@@ -90,7 +90,7 @@ def binned_statistic(
 @overload  # 1d, count|std
 def binned_statistic(
     x: onp.ToFloat1D,
-    values: onp.ToArrayStrict1D[complex, _AsF64 | _AsC128],
+    values: onp.ToArrayStrict1D[complex, _AsF64 | _AsC128] | None,
     statistic: _StatisticF64,
     bins: _ToBins = 10,
     range: _ToRange = None,
@@ -151,10 +151,6 @@ def binned_statistic(
     bins: _ToBins = 10,
     range: _ToRange = None,
 ) -> BinnedStatisticResult[np.complex128, tuple[int, int]]: ...
-@overload  # values=None, count
-def binned_statistic(
-    x: onp.ToFloat1D, values: None, statistic: Literal["count"], bins: _ToBins = 10, range: _ToRange = None
-) -> BinnedStatisticResult[np.float64, tuple[int]]: ...
 @overload  # fallback
 def binned_statistic(
     x: onp.ToFloat1D,
@@ -253,7 +249,7 @@ def binned_statistic_2d(
 def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
-    values: onp.ToArrayStrict1D[complex, _AsF64 | _AsC128],
+    values: onp.ToArrayStrict1D[complex, _AsF64 | _AsC128] | None,
     statistic: _StatisticF64,
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -263,7 +259,7 @@ def binned_statistic_2d(
 def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
-    values: onp.ToArrayStrict1D[complex, _AsF64 | _AsC128],
+    values: onp.ToArrayStrict1D[complex, _AsF64 | _AsC128] | None,
     statistic: _StatisticF64,
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -417,27 +413,6 @@ def binned_statistic_2d(
     *,
     expand_binnumbers: Literal[True],
 ) -> BinnedStatistic2dResult[np.complex128, tuple[int, int, int], tuple[int, int]]: ...
-@overload  # values=None, count
-def binned_statistic_2d(
-    x: onp.ToFloat1D,
-    y: onp.ToFloat1D,
-    values: None,
-    statistic: Literal["count"],
-    bins: _ToBinsND = 10,
-    range: _ToRangeND = None,
-    expand_binnumbers: Literal[False] = False,
-) -> BinnedStatistic2dResult[np.float64, tuple[int, int], tuple[int]]: ...
-@overload  # values=None, count, expanded (keyword)
-def binned_statistic_2d(
-    x: onp.ToFloat1D,
-    y: onp.ToFloat1D,
-    values: None,
-    statistic: Literal["count"],
-    bins: _ToBinsND = 10,
-    range: _ToRangeND = None,
-    *,
-    expand_binnumbers: Literal[True],
-) -> BinnedStatistic2dResult[np.float64, tuple[int, int], tuple[int, int]]: ...
 @overload  # fallback
 def binned_statistic_2d(
     x: onp.ToFloat1D,
@@ -476,7 +451,7 @@ def binned_statistic_dd(
 @overload  # count|std
 def binned_statistic_dd(
     sample: _ToSample,
-    values: onp.ToArrayND[complex, _AsF64 | _AsC128],
+    values: onp.ToArrayND[complex, _AsF64 | _AsC128] | None,
     statistic: _StatisticF64,
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -486,7 +461,7 @@ def binned_statistic_dd(
 @overload  # count|std, expanded (keyword), 1d sample
 def binned_statistic_dd(
     sample: onp.ToFloatStrict1D,
-    values: onp.ToArrayND[complex, _AsF64 | _AsC128],
+    values: onp.ToArrayND[complex, _AsF64 | _AsC128] | None,
     statistic: _StatisticF64,
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -497,7 +472,7 @@ def binned_statistic_dd(
 @overload  # count|std, expanded (keyword)  (assumes D > 1)
 def binned_statistic_dd(
     sample: onp.ToFloatStrict2D,
-    values: onp.ToArrayND[complex, _AsF64 | _AsC128],
+    values: onp.ToArrayND[complex, _AsF64 | _AsC128] | None,
     statistic: _StatisticF64,
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -601,38 +576,6 @@ def binned_statistic_dd(
     expand_binnumbers: Literal[True],
     binned_statistic_result: BinnedStatisticddResult[Any, Any] | None = None,
 ) -> BinnedStatisticddResult[np.complex128, tuple[int, int]]: ...
-@overload  # values=None, count
-def binned_statistic_dd(
-    sample: _ToSample,
-    values: None,
-    statistic: Literal["count"],
-    bins: _ToBinsND = 10,
-    range: _ToRangeND = None,
-    expand_binnumbers: Literal[False] = False,
-    binned_statistic_result: BinnedStatisticddResult[Any, Any] | None = None,
-) -> BinnedStatisticddResult[np.float64, tuple[int]]: ...
-@overload  # values=None, count, expanded (keyword), 1d sample
-def binned_statistic_dd(
-    sample: onp.ToFloatStrict1D,
-    values: None,
-    statistic: Literal["count"],
-    bins: _ToBinsND = 10,
-    range: _ToRangeND = None,
-    *,
-    expand_binnumbers: Literal[True],
-    binned_statistic_result: BinnedStatisticddResult[Any, Any] | None = None,
-) -> BinnedStatisticddResult[np.float64, tuple[int]]: ...
-@overload  # values=None, count, expanded (keyword)  (assumes D > 1)
-def binned_statistic_dd(
-    sample: onp.ToFloatStrict2D,
-    values: None,
-    statistic: Literal["count"],
-    bins: _ToBinsND = 10,
-    range: _ToRangeND = None,
-    *,
-    expand_binnumbers: Literal[True],
-    binned_statistic_result: BinnedStatisticddResult[Any, Any] | None = None,
-) -> BinnedStatisticddResult[np.float64, tuple[int, int]]: ...
 @overload  # fallback
 def binned_statistic_dd(
     sample: _ToSample,
