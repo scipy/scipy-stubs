@@ -50,6 +50,7 @@ assert_type(spearmanrho(_f64_2d, _f64_2d, axis=(0, 1)).statistic, np.float64 | A
 assert_type(theilslopes(_f64_1d).slope, np.float64)
 assert_type(theilslopes(_f32_1d).slope, np.float32)
 assert_type(theilslopes(_f32_1d, _f32_1d).slope, np.float32)
+assert_type(theilslopes(_f64_1d, method="joint").slope, np.float64)
 assert_type(theilslopes(_f32_2d, axis=0).slope, onp.Array1D[np.float32])
 assert_type(theilslopes(_f32_2d, axis=(0, 1), keepdims=True).slope, onp.ArrayND[np.float32])
 assert_type(theilslopes(_f32_1d, _f64_1d).slope, np.float64 | Any)
