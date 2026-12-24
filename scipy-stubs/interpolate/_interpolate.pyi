@@ -113,20 +113,7 @@ class interp1d(_Interpolator1D[Any], Generic[_YT_co]):  # legacy
         fill_value: _Interp1dFillValue | Literal["extrapolate"] = ...,  # np.nan
         assume_sorted: bool = False,
     ) -> None: ...
-    @overload  # ~c64, kind: linear|slinear|quadratic|cubic|zero
-    def __init__(
-        self: interp1d[np.complex128],
-        /,
-        x: onp.ToFloat1D,
-        y: onp.ToJustComplex128_ND,
-        kind: _Interp1dKindPoly | int = "linear",
-        axis: _ToAxis = -1,
-        copy: bool = True,
-        bounds_error: bool | None = None,
-        fill_value: _Interp1dFillValue | Literal["extrapolate"] = ...,  # np.nan
-        assume_sorted: bool = False,
-    ) -> None: ...
-    @overload  # ~c128
+    @overload  # ~c64|c128
     def __init__(
         self: interp1d[np.complex128],
         /,
