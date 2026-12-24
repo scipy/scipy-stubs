@@ -128,10 +128,15 @@ assert_type(nquad(_f3_1, [(0, 1), (0, 1), (0, 1)], args=(2,), full_output=True),
 
 def _range_1(x: float) -> tuple[float, float]: ...
 def _opts_1(x: float) -> QuadOpts: ...
+def _opts_dict(*args: float) -> dict[str, float]: ...
+
+_opts: dict[str, float]
 
 assert_type(nquad(_f2_0, [_range_1, (0, 1)]), tuple[float, float])
 assert_type(nquad(_f2_0, [_range_1, (0, 1)], None, [_opts_1, _opts_1], True), tuple[float, float, _QuadOutputNC])
 assert_type(nquad(_f2_0, [_range_1, (0, 1)], opts=[_opts_1, _opts_1], full_output=True), tuple[float, float, _QuadOutputNC])
+assert_type(nquad(_f2_0, [(0, 1), (0, 1)], opts=_opts), tuple[float, float])
+assert_type(nquad(_f2_0, [(0, 1), (0, 1)], opts=[_opts_dict, _opts]), tuple[float, float])
 assert_type(nquad(_f2_nd_0, [(0, 1), (0, 1)]), tuple[float, float])
 assert_type(nquad(_f2_nd_0, [(0, 1), (0, 1)], None, None, True), tuple[float, float, _QuadOutputNC])
 assert_type(nquad(_f2_nd_0, [(0, 1), (0, 1)], full_output=True), tuple[float, float, _QuadOutputNC])
