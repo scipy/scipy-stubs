@@ -1,5 +1,6 @@
 # type-tests for `boxcox*` from `stats/_morestats.pyi`
 
+from collections.abc import Callable
 from typing import Any, assert_type
 
 import numpy as np
@@ -23,6 +24,11 @@ _f32_2d: onp.Array2D[np.float32]
 _f64_2d: onp.Array2D[np.float64]
 
 _ax: Axes
+
+class _CustomResult:
+    x: float
+
+_custom_optimizer: Callable[[Callable[[float], Any]], _CustomResult]
 
 ###
 
@@ -90,6 +96,7 @@ assert_type(boxcox_normmax(_i8_1d, method="all"), onp.Array1D[np.float64])
 assert_type(boxcox_normmax(_f16_1d, method="all"), onp.Array1D[np.float64])
 assert_type(boxcox_normmax(_f32_1d, method="all"), onp.Array1D[np.float64])
 assert_type(boxcox_normmax(_f64_1d, method="all"), onp.Array1D[np.float64])
+assert_type(boxcox_normmax(_f64_1d, optimizer=_custom_optimizer), np.float64)
 
 # boxcox_plot
 
