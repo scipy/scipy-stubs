@@ -202,6 +202,7 @@ assert_type(_LogUniform(a=_f64_1d, b=_f64_1d, dtype=np.float64, xp=np).cdf(1.0),
 assert_type(_LogUniform(a=_f64_2d, b=_f64_2d).cdf(1.0), onp.Array2D[np.float64])
 assert_type(_LogUniform(a=_f64_nd, b=_f64_nd).cdf(1.0), onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
 assert_type(_LogUniform(a=1.0, b=_f64_1d).mean(), onp.ArrayND[np.float64, tuple[int, *tuple[Any, ...]]] | Any)
+assert_type(_LogUniform(a=1.0, b=2.0).a, Any)
 
 _Geometric = make_distribution(distributions.geom)
 assert_type(_Geometric(p=0.5).cdf(1.0), np.float64)  # type:ignore[assert-type]  # mypy infers 0d
@@ -209,3 +210,4 @@ assert_type(_Geometric(p=_f64_1d, validation_policy="skip_all").cdf(1.0), onp.Ar
 assert_type(_Geometric(p=_f64_1d, dtype=np.float64, device="cpu").cdf(1.0), onp.Array1D[np.float64])
 assert_type(_Geometric(p=_f64_2d).cdf(1.0), onp.Array2D[np.float64])
 assert_type(_Geometric(p=_f64_nd).cdf(1.0), onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
+assert_type(_Geometric(p=0.5).p, Any)
