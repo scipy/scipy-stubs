@@ -1837,20 +1837,10 @@ def tmin[ScalarT: npc.number | np.bool](
     *,
     keepdims: L[False] = False,
 ) -> ScalarT | onp.ArrayND[ScalarT]: ...
-@overload  # ?d T@inexact, axis=None
-def tmin[InexactT: npc.inexact](
-    a: onp.ArrayND[InexactT],
-    lowerlimit: _ComplexLimit | None = None,
-    *,
-    axis: None,
-    inclusive: bool = True,
-    nan_policy: NanPolicy = "propagate",
-    keepdims: L[False] = False,
-) -> InexactT: ...
-@overload  # ?d T@+integer, axis=None
-def tmin[ScalarT: npc.integer | np.bool](
+@overload  # ?d T@+number, axis=None
+def tmin[ScalarT: npc.number | np.bool](
     a: onp.ArrayND[ScalarT],
-    lowerlimit: _RealLimit | None = None,
+    lowerlimit: _ComplexLimit | None = None,
     *,
     axis: None,
     inclusive: bool = True,
@@ -2069,20 +2059,10 @@ def tmax[ScalarT: npc.number | np.bool](
     *,
     keepdims: L[False] = False,
 ) -> ScalarT | onp.ArrayND[ScalarT]: ...
-@overload  # ?d T@inexact, axis=None
-def tmax[InexactT: npc.inexact](
-    a: onp.ArrayND[InexactT],
-    upperlimit: _ComplexLimit | None = None,
-    *,
-    axis: None,
-    inclusive: bool = True,
-    nan_policy: NanPolicy = "propagate",
-    keepdims: L[False] = False,
-) -> InexactT: ...
-@overload  # ?d T@+integer, axis=None
-def tmax[ScalarT: npc.integer | np.bool](
+@overload  # ?d T@+number, axis=None
+def tmax[ScalarT: npc.number | np.bool](
     a: onp.ArrayND[ScalarT],
-    upperlimit: _RealLimit | None = None,
+    upperlimit: _ComplexLimit | None = None,
     *,
     axis: None,
     inclusive: bool = True,

@@ -1727,19 +1727,6 @@ def wilcoxon(
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] = False,
 ) -> WilcoxonResult[onp.Array1D[np.float32]]: ...
-@overload  # ?d
-def wilcoxon(
-    x: onp.ArrayND[npc.floating | npc.integer, _JustAnyShape],
-    y: onp.ToFloat | onp.ToFloatND | None = None,
-    zero_method: _ZeroMethod = "wilcox",
-    correction: bool = False,
-    alternative: Alternative = "two-sided",
-    method: _WilcoxonMethod = "auto",
-    *,
-    axis: SupportsIndex | None = 0,
-    nan_policy: NanPolicy = "propagate",
-    keepdims: Literal[False] = False,
-) -> WilcoxonResult[np.float64 | onp.ArrayND[np.float64] | Any]: ...
 @overload  # fallback
 def wilcoxon(
     x: onp.ToFloat | onp.ToFloatND,
