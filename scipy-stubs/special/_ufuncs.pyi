@@ -1364,23 +1364,29 @@ class _UFunc22f[NameT: LiteralString](_UFunc22[NameT]):
         self, v: _ToSubFloat64, x: _ToSubFloat64, /, out: _None2 = ..., **kw: Unpack[_KwBase]
     ) -> _Tuple2[np.float64]: ...
     @overload
-    def __call__(
-        self, v: _ToSubFloat64ND, x: _ToSubFloat_D, /, out: _None2 = ..., **kw: Unpack[_KwBase]
-    ) -> _Tuple2[_Float64ND]: ...
-    @overload
-    def __call__(
-        self, v: _ToSubFloat_D, x: _ToSubFloat64ND, /, out: _None2 = ..., **kw: Unpack[_KwBase]
-    ) -> _Tuple2[_Float64ND]: ...
-    @overload
     def __call__(self, v: _ToSubFloat, x: _ToSubFloat, /, out: _None2 = ..., **kw: Unpack[_Kw22f]) -> _Tuple2[_Float]: ...
     @overload
     def __call__[ST: _Float_D](self, v: _ToFloat32, x: ST, /, out: _None2 = ..., **kw: Unpack[_KwBase]) -> _Tuple2[ST]: ...
     @overload
     def __call__[ST: _Float_D](self, v: ST, x: _ToFloat32, /, out: _None2 = ..., **kw: Unpack[_KwBase]) -> _Tuple2[ST]: ...
     @overload
-    def __call__(self, v: _Float64ND, x: _Float_D, /, out: _None2 = ..., **kw: Unpack[_KwBase]) -> _Tuple2[_Float64ND]: ...
+    def __call__(
+        self,
+        v: _ToND[_SubFloat64 | np.float64, op.JustFloat | op.JustInt],
+        x: _ToFloat64OrND,
+        /,
+        out: _None2 = ...,
+        **kw: Unpack[_KwBase],
+    ) -> _Tuple2[_Float64ND]: ...
     @overload
-    def __call__(self, v: _Float_D, x: _Float64ND, /, out: _None2 = ..., **kw: Unpack[_KwBase]) -> _Tuple2[_Float64ND]: ...
+    def __call__(
+        self,
+        v: _ToFloat64OrND,
+        x: _ToND[_SubFloat64 | np.float64, op.JustFloat | op.JustInt],
+        /,
+        out: _None2 = ...,
+        **kw: Unpack[_KwBase],
+    ) -> _Tuple2[_Float64ND]: ...
     @overload
     def __call__[ST: _Float](self, v: ST, x: ST, /, out: _None2 = ..., **kw: Unpack[_KwBase]) -> _Tuple2[ST]: ...
     @overload
