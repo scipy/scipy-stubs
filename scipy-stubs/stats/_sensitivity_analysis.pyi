@@ -20,7 +20,6 @@ type _SobolFunc[T] = Callable[[onp.Array2D[np.float64]], T]
 # workaround for mypy & pyright's failure to conform to the overload typing specification
 type _JustAnyShape = tuple[Never, Never, Never]
 
-type _SobolKey = Literal["f_A", "f_B", "f_AB"]
 type _SobolMethod = Callable[
     [onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array3D[np.float64]],
     tuple[onp.ToFloat | onp.ToFloatND, onp.ToFloat | onp.ToFloatND],
@@ -103,9 +102,9 @@ def sobol_indices(
     random_state: onp.random.ToRNG | None = None,
 ) -> SobolResult[tuple[int, int]]: ...
 @overload  # fallback
-def sobol_indices(
+def sobol_indices[KeyT: str](
     *,
-    func: _SobolFunc[onp.ToComplex2D] | Mapping[_SobolKey, onp.ArrayND[npc.number]],
+    func: _SobolFunc[onp.ToComplex2D] | Mapping[KeyT, onp.ToComplexND],
     n: onp.ToJustInt,
     dists: Sequence[_HasPPF] | None = None,
     method: _ToSobolMethod = "saltelli_2010",
