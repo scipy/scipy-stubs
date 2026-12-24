@@ -5,6 +5,7 @@ from typing import Any, Literal as L, Never, overload
 
 import numpy as np
 import numpy.typing as npt
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -277,12 +278,12 @@ def leslie(f: onp.ToJustComplex128Strict1D, s: onp.ToComplex128Strict1D) -> _Com
 def leslie(f: onp.ToComplex128Strict1D, s: onp.ToJustComplex128Strict1D) -> _Complex2D: ...
 @overload
 def leslie[ScalarT: np.generic](
-    f: onp.ToArrayStrict1D[ScalarT, ScalarT], s: onp.ToArrayStrict1D[ScalarT, ScalarT]
+    f: onp.ToArrayStrict1D[ScalarT, ScalarT], s: op.Just[onp.Array1D[ScalarT]]
 ) -> onp.Array2D[ScalarT]: ...
 @overload
-def leslie[ScalarT: np.generic](
-    f: onp.ToArrayND[ScalarT, ScalarT], s: onp.ToArrayND[ScalarT, ScalarT]
-) -> onp.ArrayND[ScalarT]: ...
+def leslie(f: onp.ToComplexStrict1D, s: onp.ToComplexStrict1D) -> onp.Array2D[Any]: ...
+@overload
+def leslie[ScalarT: np.generic](f: onp.ToArrayND[ScalarT, ScalarT], s: op.Just[onp.ArrayND[ScalarT]]) -> onp.ArrayND[ScalarT]: ...
 @overload
 def leslie(f: onp.ToComplexND, s: onp.ToComplexND) -> onp.ArrayND[Any]: ...
 
@@ -367,8 +368,10 @@ def hankel(c: onp.ToJustComplex128Strict1D, r: onp.ToComplex128Strict1D | None =
 def hankel(c: onp.ToComplex128Strict1D, r: onp.ToJustComplex128Strict1D) -> _Complex2D: ...
 @overload
 def hankel[ScalarT: np.generic](
-    c: onp.ToArrayStrict1D[ScalarT, ScalarT], r: onp.ToArrayStrict1D[ScalarT, ScalarT] | None = None
+    c: onp.ToArrayStrict1D[ScalarT, ScalarT], r: op.Just[onp.Array1D[ScalarT]] | None = None
 ) -> onp.Array2D[ScalarT]: ...
+@overload
+def hankel(c: onp.ToComplexStrict1D, r: onp.ToComplexStrict1D) -> onp.Array2D[Any]: ...
 @overload
 def hankel(c: onp.ToJustBoolND, r: onp.ToBoolND | None = None) -> _BoolND: ...
 @overload
@@ -379,7 +382,7 @@ def hankel(c: onp.ToJustFloat64_ND, r: onp.ToFloat64_ND | None = None) -> _Float
 def hankel(c: onp.ToJustComplex128_ND, r: onp.ToComplex128_ND | None = None) -> _ComplexND: ...
 @overload
 def hankel[ScalarT: np.generic](
-    c: onp.ToArrayND[ScalarT, ScalarT], r: onp.ToArrayND[ScalarT, ScalarT] | None = None
+    c: onp.ToArrayND[ScalarT, ScalarT], r: op.Just[onp.ArrayND[ScalarT]] | None = None
 ) -> onp.ArrayND[ScalarT]: ...
 @overload
 def hankel(c: onp.ToComplexND, r: onp.ToComplexND | None = None) -> onp.ArrayND[Any]: ...
