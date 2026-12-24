@@ -113,6 +113,9 @@ assert_type(_coo_3d[_intp, :], coo_array[ScalarType])
 coo_arr[_intp] = 0
 coo_arr[coo_arr > 0] = 0
 
+# transpose
+assert_type(_coo_3d.transpose((2, 0, 1)), coo_array[ScalarType, tuple[int, int, int]])
+
 ###
 # coo_matrix
 
