@@ -215,7 +215,7 @@ def nsum(
     args: tuple[onp.ToScalar, ...] = (),
     kwargs: Mapping[str, onp.ToScalar] | None = None,
     log: bool = False,
-    maxterms: int = 0x10_00_00,
+    maxterms: float = 0x10_00_00,
     tolerances: _Tolerances | None = None,
 ) -> _NSumResult0: ...
 @overload  # scalar/array a, array b, scalar/array step
@@ -228,7 +228,7 @@ def nsum(
     args: _ArgsND = (),
     kwargs: _KwargsND | None = None,
     log: bool = False,
-    maxterms: int = 0x10_00_00,
+    maxterms: float = 0x10_00_00,
     tolerances: _Tolerances | None = None,
 ) -> _NSumResultN: ...
 @overload  # array a, scalar/array b, array step
@@ -241,7 +241,7 @@ def nsum(
     args: _ArgsND = (),
     kwargs: _KwargsND | None = None,
     log: bool = False,
-    maxterms: int = 0x10_00_00,
+    maxterms: float = 0x10_00_00,
     tolerances: _Tolerances | None = None,
 ) -> _NSumResultN: ...
 @overload  # scalar/array a, scalar/array b, array step
@@ -254,7 +254,7 @@ def nsum(
     args: _ArgsND = (),
     kwargs: _KwargsND | None = None,
     log: bool = False,
-    maxterms: int = 0x10_00_00,
+    maxterms: float = 0x10_00_00,
     tolerances: _Tolerances | None = None,
 ) -> _NSumResultN: ...
 @overload  # fallback
@@ -267,6 +267,6 @@ def nsum(
     args: _ArgsND = (),
     kwargs: _KwargsND | None = None,
     log: bool = False,
-    maxterms: int = 0x10_00_00,
+    maxterms: float = 0x10_00_00,
     tolerances: _Tolerances | None = None,
 ) -> _NSumResultN | Any: ...
