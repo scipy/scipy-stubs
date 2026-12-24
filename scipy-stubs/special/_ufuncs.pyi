@@ -1385,10 +1385,6 @@ class _UFunc22f[NameT: LiteralString](_UFunc22[NameT]):
     def __call__[ST: _Float](self, v: ST, x: ST, /, out: _None2 = ..., **kw: Unpack[_KwBase]) -> _Tuple2[ST]: ...
     @overload
     def __call__(
-        self, v: onp.ToFloat64_ND, x: onp.ToFloat64_ND, /, out: _None2 = ..., **kw: Unpack[_Kw22f]
-    ) -> _Tuple2[_FloatND]: ...
-    @overload
-    def __call__(
         self, v: _ToFloat64OrND, x: onp.ToFloat64_ND, /, out: _None2 = ..., **kw: Unpack[_Kw22f]
     ) -> _Tuple2[_FloatND]: ...
     @overload
