@@ -6,7 +6,7 @@ import optype.numpy as onp
 
 from scipy.sparse import csr_array
 from scipy.sparse.linalg import LinearOperator, aslinearoperator
-from scipy.sparse.linalg._interface import MatrixLinearOperator, _CustomLinearOperator, _ProductLinearOperator
+from scipy.sparse.linalg._interface import IdentityOperator, MatrixLinearOperator, _CustomLinearOperator, _ProductLinearOperator
 
 _type_int: type[int]
 _type_float: type[float]
@@ -96,6 +96,12 @@ assert_type(_op_f64.rdot(_op_c128), _ProductLinearOperator[np.complex128, np.flo
 # LinearOperator.__rmatmul__
 
 assert_type(_op_f64.__rmatmul__(_op_c128), _ProductLinearOperator[np.complex128, np.float64, tuple[int, int]])  # ruff: ignore[unnecessary-dunder-call]
+
+###
+# IdentityOperator
+
+assert_type(IdentityOperator(_2d, float), IdentityOperator[np.float64, tuple[int, int]])
+assert_type(IdentityOperator(_2d), IdentityOperator[Any, tuple[int, int]])
 
 ###
 # aslinearoperator
