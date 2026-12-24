@@ -650,26 +650,16 @@ def lfilter(
 def lfilter(
     b: _ToF64Max1D, a: _ToF64Max1D, x: onp.ToArrayND[float, np.float64 | npc.integer], axis: int = -1, *, zi: onp.ToFloat64_ND
 ) -> _Tuple2[onp.ArrayND[np.float64]]: ...
-@overload  # ~float32, +float32, +float32, zi: None (default)
-def lfilter(
-    b: _ToJustF32Max1D, a: _ToF32Max1D, x: onp.ToFloat32_ND, axis: int = -1, zi: None = None
-) -> onp.ArrayND[np.float32]: ...
+@overload  # +float32, +float32, +float32, zi: None (default)
+def lfilter(b: _ToF32Max1D, a: _ToF32Max1D, x: onp.ToFloat32_ND, axis: int = -1, zi: None = None) -> onp.ArrayND[np.float32]: ...
 @overload  # ~float32, +float32, +float32, *, zi: +float32
 def lfilter(
     b: _ToJustF32Max1D, a: _ToF32Max1D, x: onp.ToFloat32_ND, axis: int = -1, *, zi: onp.ToFloat32_ND
 ) -> _Tuple2[onp.ArrayND[np.float32]]: ...
-@overload  # +float32, ~float32, +float32, zi: None (default)
-def lfilter(
-    b: _ToF32Max1D, a: _ToJustF32Max1D, x: onp.ToFloat32_ND, axis: int = -1, zi: None = None
-) -> onp.ArrayND[np.float32]: ...
 @overload  # +float32, ~float32, +float32, *, zi: +float32
 def lfilter(
     b: _ToF32Max1D, a: _ToJustF32Max1D, x: onp.ToFloat32_ND, axis: int = -1, *, zi: onp.ToFloat32_ND
 ) -> _Tuple2[onp.ArrayND[np.float32]]: ...
-@overload  # +float32, +float32, ~float32, zi: None (default)
-def lfilter(
-    b: _ToF32Max1D, a: _ToF32Max1D, x: onp.ToJustFloat32_ND, axis: int = -1, zi: None = None
-) -> onp.ArrayND[np.float32]: ...
 @overload  # +float32, +float32, ~float32, *, zi: +float32
 def lfilter(
     b: _ToF32Max1D, a: _ToF32Max1D, x: onp.ToJustFloat32_ND, axis: int = -1, *, zi: onp.ToFloat32_ND
