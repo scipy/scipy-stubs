@@ -3314,14 +3314,14 @@ def jarque_bera(
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
 ) -> SignificanceResult[np.float64]: ...
-@overload  # ?d ~f64, axis=<given>
+@overload  # ?d ~f64, axis=<given>  (assumes ndim > 1)
 def jarque_bera(
     x: onp.ToArrayND[float, npc.floating64 | npc.integer],
     *,
     axis: int | tuple[int, ...],
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> SignificanceResult[onp.ArrayND[np.float64] | Any]: ...
+) -> SignificanceResult[onp.ArrayND[np.float64]]: ...
 @overload  # Nd ~f64, keepdims=True
 def jarque_bera[ShapeT: tuple[int, ...]](
     x: onp.ArrayND[npc.floating64 | npc.integer, ShapeT],
@@ -3342,10 +3342,10 @@ def jarque_bera(
 def jarque_bera(
     x: onp.ToJustFloat32_ND, *, axis: None = None, nan_policy: NanPolicy = "propagate", keepdims: L[False] = False
 ) -> SignificanceResult[np.float32]: ...
-@overload  # ?d ~f32, axis=<given>
+@overload  # ?d ~f32, axis=<given>  (assumes ndim > 1)
 def jarque_bera(
     x: onp.ToJustFloat32_ND, *, axis: int | tuple[int, ...], nan_policy: NanPolicy = "propagate", keepdims: L[False] = False
-) -> SignificanceResult[onp.ArrayND[np.float32] | Any]: ...
+) -> SignificanceResult[onp.ArrayND[np.float32]]: ...
 @overload  # Nd ~f32, keepdims=True
 def jarque_bera[ShapeT: tuple[int, ...]](
     x: onp.ArrayND[np.float32, ShapeT],
@@ -3366,14 +3366,14 @@ def jarque_bera(
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
 ) -> SignificanceResult[np.float64 | Any]: ...
-@overload  # ?d floating, axis=<given>
+@overload  # ?d floating, axis=<given>  (assumes ndim > 1)
 def jarque_bera(
     x: onp.ToArrayND[npc.floating, npc.floating],
     *,
     axis: int | tuple[int, ...],
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> SignificanceResult[onp.ArrayND[np.float64 | Any] | Any]: ...
+) -> SignificanceResult[onp.ArrayND[np.float64 | Any]]: ...
 @overload  # Nd floating, keepdims=True
 def jarque_bera[ShapeT: tuple[int, ...]](
     x: onp.ArrayND[npc.floating, ShapeT],
@@ -3839,7 +3839,7 @@ def iqr[FloatT: npc.floating](
     *,
     keepdims: L[True],
 ) -> onp.ArrayND[FloatT]: ...
-@overload  # T@floating, axis=<given>
+@overload  # T@floating, axis=<given>  (assumes ndim > 1)
 def iqr[FloatT: npc.floating](
     x: onp.ToArrayND[FloatT, FloatT],
     axis: int | Sequence[int],
@@ -3848,7 +3848,7 @@ def iqr[FloatT: npc.floating](
     nan_policy: NanPolicy = "propagate",
     interpolation: _InterpolationMethod = "linear",
     keepdims: L[False] = False,
-) -> onp.ArrayND[FloatT] | Any: ...
+) -> onp.ArrayND[FloatT]: ...
 @overload  # +f64, axis=None (default)
 def iqr(
     x: onp.ToArrayND[float, npc.integer],
@@ -3870,7 +3870,7 @@ def iqr(
     *,
     keepdims: L[True],
 ) -> onp.ArrayND[np.float64]: ...
-@overload  # +f64, axis=<given>
+@overload  # +f64, axis=<given>  (assumes ndim > 1)
 def iqr(
     x: onp.ToArrayND[float, npc.integer],
     axis: int | Sequence[int],
@@ -3879,7 +3879,7 @@ def iqr(
     nan_policy: NanPolicy = "propagate",
     interpolation: _InterpolationMethod = "linear",
     keepdims: L[False] = False,
-) -> onp.ArrayND[np.float64] | Any: ...
+) -> onp.ArrayND[np.float64]: ...
 
 #
 @overload  # ?d T@floating  (workaround)
