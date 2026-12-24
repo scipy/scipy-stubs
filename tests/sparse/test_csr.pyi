@@ -231,6 +231,8 @@ assert_type(csr_mat[_i_2d, _i_2d], csr_matrix[ScalarType])
 assert_type(csr_mat[csr_mat > 0], onp.Matrix[ScalarType])
 
 assert_type(csr_arr[_ixs], Any)
+assert_type(csr_vec[:, None], Any)
+assert_type(csr_arr[0, :, None], Any)
 assert_type(csr_vec[_intp], ScalarType)
 assert_type(csr_arr[_intp, _intp], ScalarType)
 assert_type(csr_arr[_intp], coo_array[ScalarType, tuple[int]])

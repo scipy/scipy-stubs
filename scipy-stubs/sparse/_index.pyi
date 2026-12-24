@@ -97,7 +97,7 @@ class IndexMixin(Generic[_ScalarT_co, _ShapeT_co]):
     @overload
     def __getitem__[ST: _Scalar](self: sparray[ST], ixs: _ToIndex1Of2, /) -> coo_array[ST, tuple[int]]: ...  # type: ignore[misc]
     @overload
-    def __getitem__(self, ixs: tuple[int | _ToSlice | onp.ToInt1D, ...], /) -> Any: ...
+    def __getitem__(self, ixs: tuple[_AsInt | _ToSlice | onp.ToInt1D | None, ...], /) -> Any: ...
 
     #
     @overload
