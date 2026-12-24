@@ -96,6 +96,15 @@ assert_type(coo_arr.count_nonzero(axis=0), onp.Array1D[np.intp])
 # pyrefly: ignore [no-matching-overload]
 coo_vec.count_nonzero(axis=0)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
 
+# max (same as nanmax, min, and nanmin)
+assert_type(coo_arr.max(axis=0), coo_array[ScalarType, tuple[int]])
+assert_type(_coo_3d.max(axis=0), coo_array[ScalarType] | Any)
+assert_type(_coo_3d.max(axis=(0, 1)), coo_array[ScalarType] | Any)
+
+# argmax (same as argmin)
+assert_type(coo_arr.argmax(axis=0), onp.Array1D[np.intp])
+assert_type(_coo_3d.argmax(axis=0), onp.ArrayND[np.intp] | Any)
+
 # __getitem__
 assert_type(coo_vec[_intp], ScalarType)
 assert_type(coo_arr[_intp], coo_array[ScalarType, tuple[int]])
