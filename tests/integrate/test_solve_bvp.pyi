@@ -71,3 +71,11 @@ def _fun_jac_p_c128(
 assert_type(solve_bvp(_fun_c128, _bc_c128, x, _z, S=_z).y, onp.Array2D[np.complex128])
 assert_type(solve_bvp(_fun_p_c128, _bc_p_c128, x, _z, _c128_1d).p, onp.Array1D[np.complex128] | Any)
 assert_type(solve_bvp(_fun_p_c128, _bc_p_c128, x, _z, [1j], fun_jac=_fun_jac_p_c128).p, onp.Array1D[np.complex128] | Any)
+
+# array-like `bc` results
+
+def _bc0_list(ya: npt.NDArray[np.float64], yb: npt.NDArray[np.float64]) -> list[np.float64]: ...
+def _bc1_list(ya: npt.NDArray[np.float64], yb: npt.NDArray[np.float64], p: npt.NDArray[np.float64]) -> list[np.float64]: ...
+
+assert_type(solve_bvp(fun0, _bc0_list, x, y).y, onp.Array2D[np.float64])
+assert_type(solve_bvp(fun1, _bc1_list, x, y, p=[6]).y, onp.Array2D[np.float64])
