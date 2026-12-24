@@ -1,4 +1,4 @@
-from typing import Any, Never, SupportsIndex, overload
+from typing import Any, SupportsIndex, overload
 
 import numpy as np
 import optype.numpy as onp
@@ -20,9 +20,7 @@ type _SparseOrDense[ScalarT: npc.number | np.bool, ShapeT: tuple[Any, ...]] = (
 
 type _AsFloat64 = np.float64 | npc.integer | np.bool
 type _ToFloat64 = _AsFloat64 | np.float32 | np.float16
-
-# workaround for mypy's and pyright's typing spec non-compliance regarding overloads
-type _JustAnyShape = tuple[Never, Never, Never]
+type _ToComplex128 = np.complex128 | np.complex64 | _ToFloat64
 
 ###
 
@@ -46,7 +44,7 @@ def expm_multiply(
     endpoint: bool | None = None,
     traceA: onp.ToComplex | None = None,
 ) -> onp.ArrayND[Any]: ...
-@overload  # ~sparse, +f64
+@overload  # ~sparse, +f64, +f64
 def expm_multiply(
     A: _ToLinearOperator[_AsFloat64],
     B: _spbase[_ToFloat64, tuple[int, int]],
@@ -56,153 +54,113 @@ def expm_multiply(
     endpoint: None = None,
     traceA: onp.ToFloat | None = None,
 ) -> _spbase[np.float64, tuple[int, int]]: ...
-@overload  # ~sparse, ~integer | ~bool
+@overload  # ~sparse, T@inexact, +f32
 def expm_multiply[InexactT: npc.inexact](
     A: _ToLinearOperator[InexactT],
-    B: _spbase[npc.integer | np.bool, tuple[int, int]],
+    B: _spbase[np.float32 | np.float16 | npc.integer16 | npc.integer8 | np.bool, tuple[int, int]],
     start: None = None,
     stop: None = None,
     num: None = None,
     endpoint: None = None,
     traceA: onp.ToComplex | None = None,
 ) -> _spbase[InexactT, tuple[int, int]]: ...
-@overload  # ~sparse, ~inexact
-def expm_multiply[InexactT: npc.inexact](
-    A: _ToLinearOperator[InexactT],
-    B: _spbase[InexactT, tuple[int, int]],
+@overload  # ~sparse, ~f32 | ~c64, ~c64
+def expm_multiply(
+    A: _ToLinearOperator[npc.inexact32],
+    B: _spbase[npc.complexfloating64, tuple[int, int]],
     start: None = None,
     stop: None = None,
     num: None = None,
     endpoint: None = None,
     traceA: onp.ToComplex | None = None,
-) -> _spbase[InexactT, tuple[int, int]]: ...
-@overload  # any shape, +f64
+) -> _spbase[np.complex64 | Any, tuple[int, int]]: ...
+@overload  # ~sparse, ~c128, +c128
 def expm_multiply(
+    A: _ToLinearOperator[np.complex128],
+    B: _spbase[_ToComplex128, tuple[int, int]],
+    start: None = None,
+    stop: None = None,
+    num: None = None,
+    endpoint: None = None,
+    traceA: onp.ToComplex | None = None,
+) -> _spbase[np.complex128, tuple[int, int]]: ...
+@overload  # ~sparse, +c128, ~c128
+def expm_multiply(
+    A: _ToLinearOperator[_ToComplex128],
+    B: _spbase[np.complex128, tuple[int, int]],
+    start: None = None,
+    stop: None = None,
+    num: None = None,
+    endpoint: None = None,
+    traceA: onp.ToComplex | None = None,
+) -> _spbase[np.complex128, tuple[int, int]]: ...
+@overload  # ~sparse, fallback
+def expm_multiply(
+    A: _ToLinearOperator[npc.number | np.bool],
+    B: _spbase[npc.number | np.bool, tuple[int, int]],
+    start: None = None,
+    stop: None = None,
+    num: None = None,
+    endpoint: None = None,
+    traceA: onp.ToComplex | None = None,
+) -> _spbase[Any, tuple[int, int]]: ...
+@overload  # ~dense, +f64, +f64
+def expm_multiply[ShapeT: tuple[Any, ...]](
     A: _ToLinearOperator[_AsFloat64],
-    B: _SparseOrDense[_ToFloat64, _JustAnyShape],
+    B: onp.ArrayND[_ToFloat64, ShapeT],
     start: None = None,
     stop: None = None,
     num: None = None,
     endpoint: None = None,
     traceA: onp.ToFloat | None = None,
-) -> onp.ArrayND[np.float64]: ...
-@overload  # any shape, ~integer | ~bool
-def expm_multiply[InexactT: npc.inexact](
+) -> onp.ArrayND[np.float64, ShapeT]: ...
+@overload  # ~dense, T@inexact, +f32
+def expm_multiply[InexactT: npc.inexact, ShapeT: tuple[Any, ...]](
     A: _ToLinearOperator[InexactT],
-    B: _SparseOrDense[npc.integer | np.bool, _JustAnyShape],
+    B: onp.ArrayND[np.float32 | np.float16 | npc.integer16 | npc.integer8 | np.bool, ShapeT],
     start: None = None,
     stop: None = None,
     num: None = None,
     endpoint: None = None,
     traceA: onp.ToComplex | None = None,
-) -> onp.ArrayND[InexactT]: ...
-@overload  # any shape, ~inexact
-def expm_multiply[InexactT: npc.inexact](
-    A: _ToLinearOperator[InexactT],
-    B: _SparseOrDense[InexactT, _JustAnyShape],
+) -> onp.ArrayND[InexactT, ShapeT]: ...
+@overload  # ~dense, ~f32 | ~c64, ~c64
+def expm_multiply[ShapeT: tuple[Any, ...]](
+    A: _ToLinearOperator[npc.inexact32],
+    B: onp.ArrayND[npc.complexfloating64, ShapeT],
     start: None = None,
     stop: None = None,
     num: None = None,
     endpoint: None = None,
     traceA: onp.ToComplex | None = None,
-) -> onp.ArrayND[InexactT]: ...
-@overload  # 1-d, +f64
-def expm_multiply(
-    A: _ToLinearOperator[_AsFloat64],
-    B: onp.Array1D[_ToFloat64],
-    start: None = None,
-    stop: None = None,
-    num: None = None,
-    endpoint: None = None,
-    traceA: onp.ToFloat | None = None,
-) -> onp.Array1D[np.float64]: ...
-@overload  # 1-d, ~integer | ~bool
-def expm_multiply[InexactT: npc.inexact](
-    A: _ToLinearOperator[InexactT],
-    B: onp.Array1D[npc.integer | np.bool],
+) -> onp.ArrayND[np.complex64 | Any, ShapeT]: ...
+@overload  # ~dense, ~c128, +c128
+def expm_multiply[ShapeT: tuple[Any, ...]](
+    A: _ToLinearOperator[np.complex128],
+    B: onp.ArrayND[_ToComplex128, ShapeT],
     start: None = None,
     stop: None = None,
     num: None = None,
     endpoint: None = None,
     traceA: onp.ToComplex | None = None,
-) -> onp.Array1D[InexactT]: ...
-@overload  # 1-d, ~inexact
-def expm_multiply[InexactT: npc.inexact](
-    A: _ToLinearOperator[InexactT],
-    B: onp.Array1D[InexactT],
+) -> onp.ArrayND[np.complex128, ShapeT]: ...
+@overload  # ~dense, +c128, ~c128
+def expm_multiply[ShapeT: tuple[Any, ...]](
+    A: _ToLinearOperator[_ToComplex128],
+    B: onp.ArrayND[np.complex128, ShapeT],
     start: None = None,
     stop: None = None,
     num: None = None,
     endpoint: None = None,
     traceA: onp.ToComplex | None = None,
-) -> onp.Array1D[InexactT]: ...
-@overload  # 2-d, +f64
-def expm_multiply(
-    A: _ToLinearOperator[_AsFloat64],
-    B: onp.Array2D[_ToFloat64],
-    start: None = None,
-    stop: None = None,
-    num: None = None,
-    endpoint: None = None,
-    traceA: onp.ToFloat | None = None,
-) -> onp.Array2D[np.float64]: ...
-@overload  # 2-d, ~integer | ~bool
-def expm_multiply[InexactT: npc.inexact](
-    A: _ToLinearOperator[InexactT],
-    B: onp.Array2D[npc.integer | np.bool],
+) -> onp.ArrayND[np.complex128, ShapeT]: ...
+@overload  # ~dense, fallback
+def expm_multiply[ShapeT: tuple[Any, ...]](
+    A: _ToLinearOperator[npc.number | np.bool],
+    B: onp.ArrayND[npc.number | np.bool, ShapeT],
     start: None = None,
     stop: None = None,
     num: None = None,
     endpoint: None = None,
     traceA: onp.ToComplex | None = None,
-) -> onp.Array2D[InexactT]: ...
-@overload  # 2-d, ~inexact
-def expm_multiply[InexactT: npc.inexact](
-    A: _ToLinearOperator[InexactT],
-    B: onp.Array2D[InexactT],
-    start: None = None,
-    stop: None = None,
-    num: None = None,
-    endpoint: None = None,
-    traceA: onp.ToComplex | None = None,
-) -> onp.Array2D[InexactT]: ...
-@overload  # 1-d or 2-d, +f64
-def expm_multiply(
-    A: _ToLinearOperator[_AsFloat64],
-    B: onp.ArrayND[_ToFloat64],
-    start: None = None,
-    stop: None = None,
-    num: None = None,
-    endpoint: None = None,
-    traceA: onp.ToFloat | None = None,
-) -> onp.ArrayND[np.float64]: ...
-@overload  # 1-d or 2-d, ~integer | ~bool
-def expm_multiply[InexactT: npc.inexact](
-    A: _ToLinearOperator[InexactT],
-    B: onp.ArrayND[npc.integer | np.bool],
-    start: None = None,
-    stop: None = None,
-    num: None = None,
-    endpoint: None = None,
-    traceA: onp.ToComplex | None = None,
-) -> onp.ArrayND[InexactT]: ...
-@overload  # 1-d or 2-d, ~inexact
-def expm_multiply[InexactT: npc.inexact](
-    A: _ToLinearOperator[InexactT],
-    B: onp.ArrayND[InexactT],
-    start: None = None,
-    stop: None = None,
-    num: None = None,
-    endpoint: None = None,
-    traceA: onp.ToComplex | None = None,
-) -> onp.ArrayND[InexactT]: ...
-@overload  # fallback
-def expm_multiply(
-    A: _ToLinearOperator[npc.number],
-    B: onp.ArrayND[npc.number],
-    start: None = None,
-    stop: None = None,
-    num: None = None,
-    endpoint: None = None,
-    traceA: onp.ToComplex | None = None,
-) -> onp.ArrayND[Any]: ...
+) -> onp.ArrayND[Any, ShapeT]: ...
