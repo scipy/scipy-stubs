@@ -2,6 +2,7 @@
 # mypy: disable-error-code="misc, override"
 
 from collections.abc import Iterable, Iterator, Sequence
+from types import EllipsisType
 from typing import Any, ClassVar, Generic, Literal, Never, Self, SupportsIndex, overload, override, type_check_only
 from typing_extensions import TypeIs, TypeVar, deprecated
 
@@ -35,6 +36,10 @@ type _ToMatrixPy[T] = Sequence[T] | Sequence[Sequence[T]]
 
 type _ToKey1D = onp.ToJustInt | tuple[onp.ToJustInt]
 type _ToKey2D = tuple[onp.ToJustInt, onp.ToJustInt]
+
+type _ToIndices[ShapeT: tuple[int, ...]] = onp.CanArrayND[npc.integer | np.bool, ShapeT] | list[int] | list[bool]
+type _ToSlice = slice | EllipsisType
+type _ToMultiIndex = _ToSlice | _ToIndices[_1D]
 
 type _ToKeys1 = Iterable[_ToKey1D]
 type _ToKeys2 = Iterable[_ToKey2D]
@@ -386,7 +391,7 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
     @overload
     # pyrefly: ignore[bad-override]
     def __getitem__(
-        self, key: onp.CanArrayND[npc.integer] | onp.CanArrayND[np.bool, _1D] | _spbase[np.bool, _1D] | list[int] | slice, /
+        self, key: _ToIndices[_1D] | onp.CanArrayND[npc.integer] | _spbase[np.bool, _1D] | _ToSlice | tuple[()], /
     ) -> Self: ...
     @overload
     def __getitem__[ST: _Scalar](self: dok_array[ST, _NoD], key: _ToKey1D, /) -> Any: ...
@@ -395,9 +400,36 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
     @overload
     def __getitem__[ST: _Scalar](self: dok_array[ST, _1D], key: _ToKey1D, /) -> ST: ...
     @overload
-    def __getitem__[ST: _Scalar](  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-method-override]
-        self: dok_array[ST, _2D], key: _ToKey1D | _spbase[np.bool, _2D] | onp.Array2D[np.bool], /
+    def __getitem__[ST: _Scalar](
+        self: dok_array[ST, _2D],
+        key: (
+            _ToKey1D
+            | tuple[onp.ToJustInt, _ToMultiIndex]
+            | tuple[_ToMultiIndex, onp.ToJustInt]
+            | tuple[_ToIndices[_1D], _ToIndices[_1D]]
+            | _spbase[np.bool, _2D]
+            | onp.Array2D[np.bool]
+        ),
+        /,
     ) -> coo_array[ST, _1D]: ...
+    @overload
+    def __getitem__[ST: _Scalar](
+        self: dok_array[ST, _2D],
+        key: (
+            tuple[_ToSlice, _ToMultiIndex]
+            | tuple[_ToIndices[_1D], _ToSlice]
+            | tuple[onp.ToJustInt, onp.Array2D[npc.integer]]
+            | tuple[onp.Array2D[npc.integer], _ToIndices[_AnyD]]
+            | tuple[_ToIndices[_AnyD], onp.Array2D[npc.integer]]
+        ),
+        /,
+    ) -> dok_array[ST, _2D]: ...
+    @overload
+    def __getitem__(  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-method-override]
+        self: dok_array[Any, _2D],
+        key: tuple[onp.ToJustInt | _ToMultiIndex | None, ...] | tuple[onp.Array2D[npc.integer], onp.ToJustInt],
+        /,
+    ) -> Any: ...
 
     # NOTE: This horrible code duplication is required due to the lack of higher-kinded typing (HKT) support.
     # https://github.com/python/typing/issues/548
@@ -593,7 +625,19 @@ class dok_matrix(_dok_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
     @override
     @overload
     def __getitem__(  # pyrefly: ignore[bad-override]
-        self, key: _ToKey1D | onp.CanArrayND[np.bool | npc.integer] | _spbase[np.bool, _2D] | list[int] | slice, /
+        self,
+        key: (
+            _ToKey1D
+            | _ToSlice
+            | _ToIndices[_AnyD]
+            | _spbase[np.bool]
+            | tuple[()]
+            | tuple[_ToSlice, onp.ToJustInt | _ToMultiIndex]
+            | tuple[_ToIndices[_1D], _ToSlice]
+            | tuple[onp.ToJustInt, _ToSlice | _ToIndices[_AnyD]]
+            | tuple[_ToIndices[_AnyD], onp.ToJustInt | _ToIndices[_AnyD]]
+        ),
+        /,
     ) -> Self: ...
     @overload
     def __getitem__(self, key: _ToKey2D, /) -> _ScalarT_co: ...  # pyright: ignore[reportIncompatibleMethodOverride]  # ty: ignore[incompatible-method-override]
