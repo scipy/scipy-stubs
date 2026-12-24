@@ -153,6 +153,8 @@ class _coo_base(_data_matrix[_ScalarT_co, _ShapeT_co], _minmax_mixin[_ScalarT_co
     @overload
     def __getitem__[ST: _Scalar](self: _coo_base[ST, tuple[int, int]], key: tuple[_AsInt, _AsInt], /) -> ST: ...
     @overload
+    def __getitem__[ST: _Scalar](self: _coo_base[ST, tuple[int, int, int]], key: tuple[_AsInt, _AsInt, _AsInt], /) -> ST: ...
+    @overload
     def __getitem__[ST: _Scalar](
         self: _coo_base[ST, tuple[int, int, int, *tuple[int, ...]]],
         key: (
