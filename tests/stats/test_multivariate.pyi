@@ -198,6 +198,10 @@ assert_type(multivariate_normal(cov=_f_2d, maxpts=None, abseps=1e-8, releps=1e-6
 
 # matrix_normal
 
+assert_type(matrix_normal.logpdf(_f_nd, _f_2d), np.float64 | Any)
+assert_type(matrix_normal(_f_2d).logpdf(_f_nd), np.float64 | Any)
+assert_type(matrix_normal.pdf(_f_nd, _f_2d), np.float64 | Any)
+assert_type(matrix_normal(_f_2d).pdf(_f_nd), np.float64 | Any)
 assert_type(matrix_normal.rvs().dtype, np.dtype[np.float64])
 assert_type(matrix_normal().rvs().dtype, np.dtype[np.float64])
 assert_type(matrix_normal(_f_2d).dims, tuple[int, int])
@@ -207,6 +211,10 @@ assert_type(matrix_normal(_f_2d).colcov, onp.Array2D[np.float64])
 
 # dirichlet
 
+assert_type(dirichlet.logpdf(_f_nd, _f_1d), np.float64 | Any)
+assert_type(dirichlet(_f_1d).logpdf(_f_nd), np.float64 | Any)
+assert_type(dirichlet.pdf(_f_nd, _f_1d), np.float64 | Any)
+assert_type(dirichlet(_f_1d).pdf(_f_nd), np.float64 | Any)
 assert_type(dirichlet.rvs([1, 2]).dtype, np.dtype[np.float64])
 assert_type(dirichlet([1, 2]).rvs().dtype, np.dtype[np.float64])
 
@@ -218,6 +226,10 @@ assert_type(dirichlet([1, 2]).rvs(size=_shape_nd), onp.Array[tuple[int, *tuple[A
 
 # wishart
 
+assert_type(wishart.logpdf(_f_nd, 1, _f_2d), np.float64 | Any)
+assert_type(wishart(1, _f_2d).logpdf(_f_nd), np.float64 | Any)
+assert_type(wishart.pdf(_f_nd, 1, _f_2d), np.float64 | Any)
+assert_type(wishart(1, _f_2d).pdf(_f_nd), np.float64 | Any)
 assert_type(wishart.rvs(1, 1).dtype, np.dtype[np.float64])
 assert_type(wishart.rvs(1, 1, size=5), onp.ArrayND[np.float64] | Any)
 assert_type(wishart().rvs(), onp.ArrayND[np.float64] | Any)
@@ -225,6 +237,10 @@ assert_type(wishart(1, _f_2d).df, float)
 
 # invwishart
 
+assert_type(invwishart.logpdf(_f_nd, 1, _f_2d), np.float64 | Any)
+assert_type(invwishart(1, _f_2d).logpdf(_f_nd), np.float64 | Any)
+assert_type(invwishart.pdf(_f_nd, 1, _f_2d), np.float64 | Any)
+assert_type(invwishart(1, _f_2d).pdf(_f_nd), np.float64 | Any)
 assert_type(invwishart.rvs(1, 1).dtype, np.dtype[np.float64])
 assert_type(invwishart().rvs(), onp.ArrayND[np.float64] | Any)
 assert_type(invwishart(1, _f_2d).dim, int)
@@ -714,6 +730,10 @@ assert_type(multivariate_hypergeom(_i_1d, 1).n, onp.ArrayND[np.int_ | Any])
 
 # random_table
 
+assert_type(random_table.logpmf(_i64_nd, [1, 2], [2, 1]), np.float64 | Any)
+assert_type(random_table([1, 2], [2, 1]).logpmf(_i64_nd), np.float64 | Any)
+assert_type(random_table.pmf(_i64_nd, [1, 2], [2, 1]), np.float64 | Any)
+assert_type(random_table([1, 2], [2, 1]).pmf(_i64_nd), np.float64 | Any)
 assert_type(random_table.rvs([1, 2], [2, 1]).dtype, np.dtype[np.int_])
 assert_type(random_table([1, 2], [2, 1]).rvs().dtype, np.dtype[np.int_])
 
@@ -793,6 +813,10 @@ assert_type(dirichlet_multinomial(_f_1d, _i_3d).cov(), onp.Array[tuple[int, int,
 
 # matrix_t
 
+assert_type(matrix_t.logpdf(_f_nd, _f_2d), np.float64 | Any)
+assert_type(matrix_t(_f_2d).logpdf(_f_nd), np.float64 | Any)
+assert_type(matrix_t.pdf(_f_nd, _f_2d), np.float64 | Any)
+assert_type(matrix_t(_f_2d).pdf(_f_nd), np.float64 | Any)
 assert_type(matrix_t.rvs(df=1).dtype, np.dtype[np.float64])
 assert_type(matrix_t(df=1).rvs().dtype, np.dtype[np.float64])
 assert_type(matrix_t(_f_2d, df=1).dims, tuple[int, int])
