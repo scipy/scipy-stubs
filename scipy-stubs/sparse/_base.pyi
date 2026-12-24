@@ -89,6 +89,8 @@ type _NonCSCMatrix[ST: _Scalar] = bsr_matrix[ST] | _ToCSRMatrix[ST]
 type _SparseLike[T, ST: _Scalar] = T | ST | _spbase[ST]
 type _To2DLike[T, ST: _Scalar] = Sequence[T | ST] | Sequence[Sequence[T | ST] | onp.CanArrayND[ST]] | onp.CanArrayND[ST]
 
+type _ToAxis = SupportsIndex | tuple[SupportsIndex, ...]
+
 type _BinOp = Callable[[object, object], Any]
 
 type _Casting = L["no", "equiv", "safe", "same_kind", "unsafe"]
@@ -1123,7 +1125,7 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     #
     @overload  # out: array (keyword)
     def sum[ArrayT: onp.ArrayND](
-        self, /, axis: SupportsIndex | None = None, dtype: npt.DTypeLike | None = None, *, out: ArrayT
+        self, /, axis: _ToAxis | None = None, dtype: npt.DTypeLike | None = None, *, out: ArrayT
     ) -> ArrayT: ...
     @overload  # axis: None = ..., dtype: <known>  (keyword)
     def sum[ST: _Scalar](self, /, axis: None = None, *, dtype: onp.ToDType[ST], out: None = None) -> ST: ...
@@ -1141,15 +1143,23 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     def sum[OutT](
         self: _CanSum[OutT, _1D], /, axis: SupportsIndex | None = None, dtype: None = None, out: None = None
     ) -> OutT: ...
+    @overload  # sparray >2d, axis: index
+    def sum[ST: _Scalar](
+        self: _CanSum[ST, _AtLeast3D], /, axis: SupportsIndex, dtype: None = None, out: None = None
+    ) -> onp.ArrayND[ST]: ...
+    @overload  # axis: tuple
+    def sum[ST: _Scalar](
+        self: _CanSum[ST, Any], /, axis: tuple[SupportsIndex, ...], dtype: None = None, out: None = None
+    ) -> onp.ArrayND[ST] | Any: ...
     @overload  # spmatrix, axis: index, dtype: <unknown>
     def sum(self: spmatrix, /, axis: SupportsIndex, dtype: npt.DTypeLike, out: None = None) -> onp.Matrix[Any]: ...
     @overload  # dtype: <unknown>  (keyword)
-    def sum(self, /, axis: SupportsIndex | None = None, *, dtype: npt.DTypeLike, out: None = None) -> Any: ...
+    def sum(self, /, axis: _ToAxis | None = None, *, dtype: npt.DTypeLike, out: None = None) -> Any: ...
 
     #
     @overload  # out: array (keyword)
     def mean[ArrayT: onp.ArrayND](
-        self, /, axis: SupportsIndex | None = None, dtype: npt.DTypeLike | None = None, *, out: ArrayT
+        self, /, axis: _ToAxis | None = None, dtype: npt.DTypeLike | None = None, *, out: ArrayT
     ) -> ArrayT: ...
     @overload  # axis: None = ..., dtype: <known>  (keyword)
     def mean[ST: _Scalar](self, /, axis: None = None, *, dtype: onp.ToDType[ST], out: None = None) -> ST: ...
@@ -1167,10 +1177,18 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     def mean[OutT](
         self: _CanMean[OutT, _1D], /, axis: SupportsIndex | None = None, dtype: None = None, out: None = None
     ) -> OutT: ...
+    @overload  # sparray >2d, axis: index
+    def mean[ST: _Scalar](
+        self: _CanMean[ST, _AtLeast3D], /, axis: SupportsIndex, dtype: None = None, out: None = None
+    ) -> onp.ArrayND[ST]: ...
+    @overload  # axis: tuple
+    def mean[ST: _Scalar](
+        self: _CanMean[ST, Any], /, axis: tuple[SupportsIndex, ...], dtype: None = None, out: None = None
+    ) -> onp.ArrayND[ST] | Any: ...
     @overload  # spmatrix, axis: index, dtype: <unknown>
     def mean(self: spmatrix, /, axis: SupportsIndex, dtype: npt.DTypeLike, out: None = None) -> onp.Matrix[Any]: ...
     @overload  # dtype: <unknown>  (keyword)
-    def mean(self, /, axis: SupportsIndex | None = None, *, dtype: npt.DTypeLike, out: None = None) -> Any: ...
+    def mean(self, /, axis: _ToAxis | None = None, *, dtype: npt.DTypeLike, out: None = None) -> Any: ...
 
     #
     def copy(self, /) -> Self: ...

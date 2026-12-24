@@ -620,12 +620,16 @@ assert_type(_csr_mat_i8.sum(0), onp.Matrix[np.int_])
 assert_type(_csr_mat_f64.sum(0), onp.Matrix[np.float64])
 assert_type(_csr_arr_1d_i8.sum(0), np.int_)
 assert_type(_csr_arr_1d_f64.sum(0), np.float64)
+assert_type(_coo_arr_3d_f64.sum(0), onp.ArrayND[np.float64])
+assert_type(_csr_arr_f64.sum((0, 1)), onp.ArrayND[np.float64] | Any)
 
 assert_type(_csr_mat_f64.mean(), np.float64)
 assert_type(_csr_mat_i8.mean(0), onp.Matrix[np.float64])
 assert_type(_csr_mat_f32.mean(0), onp.Matrix[np.float32])
 assert_type(_csr_arr_1d_i8.mean(0), np.float64)
 assert_type(_csr_arr_1d_f64.mean(0), np.float64)
+assert_type(_coo_arr_3d_f64.mean(0), onp.ArrayND[np.float64])
+assert_type(_csr_arr_f64.mean((0, 1)), onp.ArrayND[np.float64] | Any)
 
 ###
 # reshape
