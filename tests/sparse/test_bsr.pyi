@@ -9,6 +9,7 @@ from scipy.sparse import bsr_array, bsr_matrix, isspmatrix_bsr  # pyrefly:ignore
 
 ###
 
+_py_i_1d: list[int]
 _py_b_2d: list[list[bool]]
 _py_i_2d: list[list[int]]
 _py_f_2d: list[list[float]]
@@ -115,6 +116,10 @@ assert_type(bsr_array(_bsr_spec2, _shape2), bsr_array[ScalarType])
 assert_type(bsr_matrix(_bsr_spec2, _shape2), bsr_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(bsr_array(_bsr_spec2, _shape_nd), bsr_array[ScalarType])
 assert_type(bsr_matrix(_bsr_spec2, _shape_nd), bsr_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(bsr_array(_bsr_spec2, dtype=np.float64), bsr_array[np.float64])
+assert_type(bsr_matrix(_bsr_spec2, dtype=np.float64), bsr_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(bsr_array((_py_i_1d, (_py_i_1d, _py_i_1d))), bsr_array[Any])
+assert_type(bsr_matrix((_py_i_1d, (_py_i_1d, _py_i_1d))), bsr_matrix[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 ###
 # (data, indices, indptr), [shape=(M, N)], [blocksize]
