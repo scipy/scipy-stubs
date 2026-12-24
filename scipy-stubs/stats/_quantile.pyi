@@ -255,7 +255,7 @@ def estimated_cdf[FloatT: npc.floating](
     y: float,
     *,
     method: _QuantileMethod = "linear",
-    axis: int | None = 0,
+    axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] | None = None,
 ) -> onp.Array1D[FloatT]: ...
@@ -265,7 +265,7 @@ def estimated_cdf(
     y: float,
     *,
     method: _QuantileMethod = "linear",
-    axis: int | None = 0,
+    axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] | None = None,
 ) -> onp.Array1D[np.float64]: ...
@@ -285,7 +285,7 @@ def estimated_cdf[FloatT: npc.floating](
     y: float,
     *,
     method: _QuantileMethod = "linear",
-    axis: int | None = 0,
+    axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] | None = None,
 ) -> onp.Array2D[FloatT]: ...
@@ -295,7 +295,7 @@ def estimated_cdf(
     y: float,
     *,
     method: _QuantileMethod = "linear",
-    axis: int | None = 0,
+    axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] | None = None,
 ) -> onp.Array2D[np.float64]: ...
@@ -309,6 +309,16 @@ def estimated_cdf(
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[True],
 ) -> onp.Array3D[np.float64]: ...
+@overload  # Nd, 0d float, axis=None
+def estimated_cdf(
+    x: onp.ToFloatND,
+    y: float,
+    *,
+    method: _QuantileMethod = "linear",
+    axis: None,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: Literal[False] | None = None,
+) -> np.float64 | Any: ...
 @overload  # Nd T, 0d float
 def estimated_cdf[FloatT: npc.floating](
     x: onp.ToArrayND[FloatT, FloatT],
