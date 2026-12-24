@@ -3813,7 +3813,7 @@ def zmap(
 def iqr[FloatT: npc.floating](
     x: onp.ToArrayND[FloatT, FloatT],
     axis: None = None,
-    rng: tuple[float, float] = (25, 75),
+    rng: Sequence[float] = (25, 75),
     scale: L["normal"] | onp.ToFloat | onp.ToFloatND = 1.0,
     nan_policy: NanPolicy = "propagate",
     interpolation: _InterpolationMethod = "linear",
@@ -3823,7 +3823,7 @@ def iqr[FloatT: npc.floating](
 def iqr[FloatT: npc.floating](
     x: onp.ToArrayND[FloatT, FloatT],
     axis: int | Sequence[int] | None = None,
-    rng: tuple[float, float] = (25, 75),
+    rng: Sequence[float] = (25, 75),
     scale: L["normal"] | onp.ToFloat | onp.ToFloatND = 1.0,
     nan_policy: NanPolicy = "propagate",
     interpolation: _InterpolationMethod = "linear",
@@ -3834,7 +3834,7 @@ def iqr[FloatT: npc.floating](
 def iqr[FloatT: npc.floating](
     x: onp.ToArrayND[FloatT, FloatT],
     axis: int | Sequence[int],
-    rng: tuple[float, float] = (25, 75),
+    rng: Sequence[float] = (25, 75),
     scale: L["normal"] | onp.ToFloat | onp.ToFloatND = 1.0,
     nan_policy: NanPolicy = "propagate",
     interpolation: _InterpolationMethod = "linear",
@@ -3844,7 +3844,7 @@ def iqr[FloatT: npc.floating](
 def iqr(
     x: onp.ToArrayND[float, npc.integer],
     axis: None = None,
-    rng: tuple[float, float] = (25, 75),
+    rng: Sequence[float] = (25, 75),
     scale: L["normal"] | onp.ToFloat | onp.ToFloatND = 1.0,
     nan_policy: NanPolicy = "propagate",
     interpolation: _InterpolationMethod = "linear",
@@ -3854,7 +3854,7 @@ def iqr(
 def iqr(
     x: onp.ToArrayND[float, npc.integer],
     axis: int | Sequence[int] | None = None,
-    rng: tuple[float, float] = (25, 75),
+    rng: Sequence[float] = (25, 75),
     scale: L["normal"] | onp.ToFloat | onp.ToFloatND = 1.0,
     nan_policy: NanPolicy = "propagate",
     interpolation: _InterpolationMethod = "linear",
@@ -3865,7 +3865,7 @@ def iqr(
 def iqr(
     x: onp.ToArrayND[float, npc.integer],
     axis: int | Sequence[int],
-    rng: tuple[float, float] = (25, 75),
+    rng: Sequence[float] = (25, 75),
     scale: L["normal"] | onp.ToFloat | onp.ToFloatND = 1.0,
     nan_policy: NanPolicy = "propagate",
     interpolation: _InterpolationMethod = "linear",
