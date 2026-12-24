@@ -644,6 +644,15 @@ assert_type(_coo_arr_3d_f64.mean(0), onp.ArrayND[np.float64])
 assert_type(_csr_arr_f64.mean((0, 1)), onp.ArrayND[np.float64] | Any)
 
 ###
+# real (same as imag and __abs__)
+
+assert_type(_csr_arr_f64.real, sparse.csr_array[np.float64, tuple[int, int]])
+assert_type(_csr_arr_c128.real, sparse.csr_array[np.float64, tuple[int, int]])
+assert_type(_csr_arr_c64.real, sparse.csr_array[Any, tuple[int, int]])
+assert_type(_csr_arr_c128.imag, sparse.csr_array[np.float64, tuple[int, int]])
+assert_type(abs(_csr_arr_c128), sparse.csr_array[np.float64, tuple[int, int]])
+
+###
 # reshape
 
 _shape_1d: tuple[int]
