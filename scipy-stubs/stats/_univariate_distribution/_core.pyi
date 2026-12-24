@@ -330,7 +330,19 @@ class _BaseDistribution(_ProbabilityDistribution[_XT_co], Generic[_XT_co, _Shape
 
     #
     @override
-    def lmoment(self, /, order: int = 1, *, standardize: bool = True, method: _LMomentMethod | None = None) -> np.float64: ...
+    @overload
+    def lmoment(
+        self: _BaseDist0[npc.number], /, order: int = 1, *, standardize: bool = True, method: _LMomentMethod | None = None
+    ) -> np.float64: ...
+    @overload
+    def lmoment(  # ty:ignore[incompatible-method-override]
+        self: _BaseDistribution[Any, _ShapeT1],
+        /,
+        order: int = 1,
+        *,
+        standardize: bool = True,
+        method: _LMomentMethod | None = None,
+    ) -> _FloatND[_ShapeT1]: ...
 
     #
     @override
