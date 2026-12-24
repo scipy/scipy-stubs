@@ -496,6 +496,13 @@ assert_type(
     lstsq(c128_3d, c128_1d),
     tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128], np.int64 | Any, onp.ArrayND[np.float64]],
 )
+assert_type(
+    lstsq(py_f_3d, py_f_2d), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64], np.int64 | Any, onp.ArrayND[np.float64]]
+)
+assert_type(
+    lstsq(py_c_3d, py_c_1d),
+    tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128], np.int64 | Any, onp.ArrayND[np.float64]],
+)
 
 assert_type(
     lstsq(py_i_2d, py_i_1d, lapack_driver="gelsy"), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64], np.int64, None]

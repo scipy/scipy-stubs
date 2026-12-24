@@ -72,17 +72,14 @@ type _CoFloat64 = np.float64 | npc.floating80 | npc.integer | np.bool
 
 type _AsFloat64Strict1D = onp.ToArrayStrict1D[float, _CoFloat64]
 type _AsFloat64Strict2D = onp.ToArrayStrict2D[float, _CoFloat64]
-type _AsFloat64_2D = onp.ToArray2D[float, _CoFloat64]
 type _AsFloat64_ND = onp.ToArrayND[float, _CoFloat64]
 
 type _AsFloat32Strict1D = onp.ToJustFloat32Strict1D | onp.ToJustFloat16Strict1D
 type _AsFloat32Strict2D = onp.ToJustFloat32Strict2D | onp.ToJustFloat16Strict2D
-type _AsFloat32_2D = onp.ToJustFloat32_2D | onp.ToJustFloat16_2D
 type _AsFloat32_ND = onp.ToJustFloat32_ND | onp.ToJustFloat16_ND
 
 type _AsComplex128Strict1D = onp.ToJustComplex128Strict1D | onp.ToJustCLongDoubleStrict1D
 type _AsComplex128Strict2D = onp.ToJustComplex128Strict2D | onp.ToJustCLongDoubleStrict2D
-type _AsComplex128_2D = onp.ToJustComplex128_2D | onp.ToJustCLongDouble2D
 type _AsComplex128_ND = onp.ToJustComplex128_ND | onp.ToJustCLongDoubleND
 
 type _AsComplex64Strict1D = onp.ToJustComplex64Strict1D | _AsFloat32Strict1D
@@ -1464,7 +1461,7 @@ def det(
 #
 @overload  # ~f64, +f64 ?d  (workaround)
 def lstsq(
-    a: _AsFloat64_2D,
+    a: _AsFloat64_ND,
     b: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
     cond: float | None = None,
     overwrite_a: bool = False,
@@ -1474,7 +1471,7 @@ def lstsq(
 ) -> _LstSqResultND[np.float64, onp.ArrayND[np.float64]]: ...
 @overload  # ~f64, +f64 ?d, lapack_driver='gelsy' (keyword)  (workaround)
 def lstsq(
-    a: _AsFloat64_2D,
+    a: _AsFloat64_ND,
     b: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
     cond: float | None = None,
     overwrite_a: bool = False,
@@ -1527,7 +1524,7 @@ def lstsq(
 ) -> _LstSqResult21[np.float64, None]: ...
 @overload  # ~f64, +f64 Nd
 def lstsq(
-    a: _AsFloat64_2D,
+    a: _AsFloat64_ND,
     b: onp.ToFloatND,
     cond: float | None = None,
     overwrite_a: bool = False,
@@ -1537,7 +1534,7 @@ def lstsq(
 ) -> _LstSqResultND[np.float64, onp.ArrayND[np.float64]]: ...
 @overload  # ~f64, +f64 Nd, lapack_driver='gelsy' (keyword)
 def lstsq(
-    a: _AsFloat64_2D,
+    a: _AsFloat64_ND,
     b: onp.ToFloatND,
     cond: float | None = None,
     overwrite_a: bool = False,
@@ -1548,7 +1545,7 @@ def lstsq(
 ) -> _LstSqResultND[np.float64, None]: ...
 @overload  # +fallback ?d  (workaround)
 def lstsq(
-    a: onp.ToComplex2D,
+    a: onp.ToComplexND,
     b: onp.ArrayND[npc.number | np.bool, _JustAnyShape],
     cond: float | None = None,
     overwrite_a: bool = False,
@@ -1600,7 +1597,7 @@ def lstsq(
 ) -> _LstSqResult21[np.float64, None]: ...
 @overload  # +f64, ~f64 Nd
 def lstsq(
-    a: onp.ToFloat2D,
+    a: onp.ToFloatND,
     b: _AsFloat64_ND,
     cond: float | None = None,
     overwrite_a: bool = False,
@@ -1610,7 +1607,7 @@ def lstsq(
 ) -> _LstSqResultND[np.float64, onp.ArrayND[np.float64]]: ...
 @overload  # +f64, ~f64 Nd, lapack_driver='gelsy' (keyword)
 def lstsq(
-    a: onp.ToFloat2D,
+    a: onp.ToFloatND,
     b: _AsFloat64_ND,
     cond: float | None = None,
     overwrite_a: bool = False,
@@ -1663,7 +1660,7 @@ def lstsq(
 ) -> _LstSqResult21[np.float32, None]: ...
 @overload  # ~f32 Nd
 def lstsq(
-    a: _AsFloat32_2D,
+    a: _AsFloat32_ND,
     b: _AsFloat32_ND,
     cond: float | None = None,
     overwrite_a: bool = False,
@@ -1673,7 +1670,7 @@ def lstsq(
 ) -> _LstSqResultND[np.float32, onp.ArrayND[np.float32]]: ...
 @overload  # ~f32 Nd, lapack_driver='gelsy' (keyword)
 def lstsq(
-    a: _AsFloat32_2D,
+    a: _AsFloat32_ND,
     b: _AsFloat32_ND,
     cond: float | None = None,
     overwrite_a: bool = False,
@@ -1726,7 +1723,7 @@ def lstsq(
 ) -> _LstSqResult21[np.complex128, None]: ...
 @overload  # ~c128, +c128 Nd
 def lstsq(
-    a: _AsComplex128_2D,
+    a: _AsComplex128_ND,
     b: onp.ToComplexND,
     cond: float | None = None,
     overwrite_a: bool = False,
@@ -1736,7 +1733,7 @@ def lstsq(
 ) -> _LstSqResultND[np.complex128, onp.ArrayND[np.float64]]: ...
 @overload  # ~c128, +c128 Nd, lapack_driver='gelsy' (keyword)
 def lstsq(
-    a: _AsComplex128_2D,
+    a: _AsComplex128_ND,
     b: onp.ToComplexND,
     cond: float | None = None,
     overwrite_a: bool = False,
@@ -1789,7 +1786,7 @@ def lstsq(
 ) -> _LstSqResult21[np.complex128, None]: ...
 @overload  # +c128, ~c128 Nd
 def lstsq(
-    a: onp.ToComplex2D,
+    a: onp.ToComplexND,
     b: _AsComplex128_ND,
     cond: float | None = None,
     overwrite_a: bool = False,
@@ -1799,7 +1796,7 @@ def lstsq(
 ) -> _LstSqResultND[np.complex128, onp.ArrayND[np.float64]]: ...
 @overload  # +c128, ~c128 Nd, lapack_driver='gelsy' (keyword)
 def lstsq(
-    a: onp.ToComplex2D,
+    a: onp.ToComplexND,
     b: _AsComplex128_ND,
     cond: float | None = None,
     overwrite_a: bool = False,
@@ -1852,7 +1849,7 @@ def lstsq(
 ) -> _LstSqResult21[np.complex64, None]: ...
 @overload  # ~c64 Nd
 def lstsq(
-    a: onp.ToJustComplex64_2D,
+    a: onp.ToJustComplex64_ND,
     b: _AsComplex64_ND,
     cond: float | None = None,
     overwrite_a: bool = False,
@@ -1862,7 +1859,7 @@ def lstsq(
 ) -> _LstSqResultND[np.complex64, onp.ArrayND[np.float32]]: ...
 @overload  # ~c64 Nd, lapack_driver='gelsy' (keyword)
 def lstsq(
-    a: onp.ToJustComplex64_2D,
+    a: onp.ToJustComplex64_ND,
     b: _AsComplex64_ND,
     cond: float | None = None,
     overwrite_a: bool = False,
@@ -1873,7 +1870,7 @@ def lstsq(
 ) -> _LstSqResultND[np.complex64, None]: ...
 @overload  # +fallback
 def lstsq(
-    a: onp.ToComplex2D,
+    a: onp.ToComplexND,
     b: onp.ToComplexND,
     cond: float | None = None,
     overwrite_a: bool = False,
