@@ -4,7 +4,19 @@
 
 import types
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from typing import Any, Final, Generic, Literal as L, Self, SupportsIndex, Unpack, overload, override, type_check_only
+from typing import (
+    Any,
+    Concatenate,
+    Final,
+    Generic,
+    Literal as L,
+    Self,
+    SupportsIndex,
+    Unpack,
+    overload,
+    override,
+    type_check_only,
+)
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -85,6 +97,10 @@ type _Moment4 = L[
 
 type _MomentType = L[0, 1]
 type _FitMethod = L["MLE", "mle", "MM", "mm"]
+# workaround for https://github.com/python/mypy/issues/22723
+type _FitOptimizer[FuncT: Callable[..., onp.ToFloat], X0T: onp.ToFloat | onp.ToFloat1D] = (
+    Callable[Concatenate[FuncT, X0T, ...], onp.ToFloat1D] | Callable[[FuncT, X0T], onp.ToFloat1D]
+)
 
 _ShapeT = TypeVar("_ShapeT", bound=tuple[int, ...], default=tuple[int, ...])
 _FloatNDT = TypeVar("_FloatNDT", bound=_FloatOrND, default=_FloatOrND)
@@ -760,12 +776,12 @@ class rv_continuous(_rv_mixin, rv_generic):
     def fit_loc_scale(self, /, data: _ToFloatOrND, *args: onp.ToFloat) -> _Tuple2[np.float64]: ...
 
     #
-    def fit(
+    def fit[FuncT: Callable[..., onp.ToFloat], X0T: onp.ToFloat | onp.ToFloat1D](
         self,
         /,
         data: _ToFloatOrND | CensoredData[np.float64],
         *args: onp.ToFloat,
-        optimizer: Callable[..., onp.ToFloat1D] | None = ...,
+        optimizer: _FitOptimizer[FuncT, X0T] | None = ...,
         method: _FitMethod = "MLE",
         **kwds: onp.ToFloat,
     ) -> tuple[float, ...]: ...
