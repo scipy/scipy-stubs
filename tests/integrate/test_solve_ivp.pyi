@@ -28,7 +28,7 @@ _i64_2d: onp.Array2D[np.int64] = ...
 _i64_csc: csc_array[np.int64] = ...
 
 @type_check_only
-def _lv_vec(t: _VecF64, z: _MatF64, a: float, b: float, c: float, d: float) -> _MatF64: ...
+def _lv_vec(t: float, z: _MatF64, a: float, b: float, c: float, d: float) -> _MatF64: ...
 @type_check_only
 def _lv_event(t: float, z: npt.NDArray[np.float64], a: float, b: float, c: float, d: float) -> float: ...
 @type_check_only
@@ -36,7 +36,7 @@ def _lv_jac(t: float, z: npt.NDArray[np.float64], a: float, b: float, c: float, 
 @type_check_only
 def _rot(t: float, y: _ArrC128, omega: float) -> _ArrC128: ...
 @type_check_only
-def _rot_vec(t: _VecF64, y: _MatC128, omega: float) -> _MatC128: ...
+def _rot_vec(t: float, y: _MatC128, omega: float) -> _MatC128: ...
 @type_check_only
 def _rot_event(t: float, y: _ArrC128, omega: float) -> float: ...
 
@@ -51,10 +51,13 @@ class _Euler(OdeSolver[np.float64]):
 
 @type_check_only
 def exponential_decay(t: float, y: _ArrF64) -> _ArrF64: ...
+@type_check_only
+def _decay_vec(t: np.float64, y: _MatF64) -> _MatF64: ...
 
 assert_type(solve_ivp(exponential_decay, list_float, list_float).t, _VecF64)
 assert_type(solve_ivp(exponential_decay, list_float, list_float).y, _MatF64)
 assert_type(solve_ivp(exponential_decay, list_float, list_float, args=()).y, _MatF64)
+assert_type(solve_ivp(_decay_vec, list_float, list_float, vectorized=True).y, _MatF64)
 assert_type(solve_ivp(exponential_decay, list_float, list_float, method=_Euler, num_t_steps=16).y, _MatF64)
 
 ###
@@ -88,6 +91,8 @@ assert_type(solve_ivp(exponential_decay, list_float, list_float, method="BDF", j
 
 @type_check_only
 def deriv_vec(t: float, y: onp.ArrayND[np.float64 | np.complex128]) -> onp.ArrayND[np.float64 | np.complex128]: ...
+@type_check_only
+def _deriv_mat(t: float, y: _MatC128) -> _MatC128: ...
 
 assert_type(solve_ivp(deriv_vec, list_float, list_complex).y, _MatC128)
 assert_type(solve_ivp(deriv_vec, list_float, vec_c128).y, _MatC128)
@@ -98,5 +103,6 @@ assert_type(solve_ivp(deriv_vec, list_float, list_complex, t_eval=vec_f64).y, _M
 assert_type(solve_ivp(deriv_vec, list_float, vec_c128, t_eval=arr_f64).y, _MatC128)
 
 assert_type(solve_ivp(_rot, list_float, list_complex, events=_rot_event, args=(1.0,)).y, _MatC128)
+assert_type(solve_ivp(_deriv_mat, list_float, list_complex, vectorized=True).y, _MatC128)
 assert_type(solve_ivp(_rot_vec, list_float, list_complex, events=_rot_event, vectorized=True, args=(1.0,)).y, _MatC128)
 assert_type(solve_ivp(deriv_vec, list_float, list_complex, dense_output=True).sol, OdeSolution[DenseOutput[np.complex128]] | Any)
