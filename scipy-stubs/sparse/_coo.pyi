@@ -302,7 +302,7 @@ class coo_array(_coo_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         arg1: _ToShapeMin3D,
         shape: _ToShapeMin3D | None = None,
         *,
-        dtype: onp.AnyComplex64DType,
+        dtype: onp.AnyComplex128DType,
         copy: bool = False,
         maxprint: int | None = None,
     ) -> None: ...

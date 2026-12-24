@@ -42,6 +42,7 @@ assert_type(coo_array((2,), dtype=np.float64), coo_array[np.float64, tuple[int]]
 assert_type(coo_array((2, 3), dtype=np.float64), coo_array[np.float64, tuple[int, int]])
 assert_type(coo_array((2,), dtype=np.complex128), coo_array[np.complex128, tuple[int]])
 assert_type(coo_array((2, 3), dtype=np.complex128), coo_array[np.complex128, tuple[int, int]])
+assert_type(coo_array((2, 3, 4), dtype=complex), coo_array[np.complex128, onp.AtLeast3D])
 
 assert_type(coo_array((2,), dtype=np.int8), coo_array[np.int8, tuple[int]])
 assert_type(coo_array((2, 3), dtype=np.int8), coo_array[np.int8, tuple[int, int]])
@@ -49,6 +50,7 @@ assert_type(coo_array((2, 3, 4), dtype=np.int8), coo_array[np.int8, onp.AtLeast3
 assert_type(coo_array((2, 3), dtype=np.uint8), coo_array[np.uint8, tuple[int, int]])
 assert_type(coo_array((2, 3), dtype=np.float32), coo_array[np.float32, tuple[int, int]])
 assert_type(coo_array((2, 3), dtype=np.complex64), coo_array[np.complex64, tuple[int, int]])
+assert_type(coo_array((2, 3, 4), dtype=np.complex64), coo_array[np.complex64, onp.AtLeast3D])
 
 assert_type(coo_array(_py_i_1d, dtype=np.int8), coo_array[np.int8, tuple[int]])
 assert_type(coo_array(_py_i_2d, dtype=np.int8), coo_array[np.int8, tuple[int, int]])
