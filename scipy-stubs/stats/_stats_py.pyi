@@ -8269,7 +8269,7 @@ def lmoment(
     nan_policy: NanPolicy = "propagate",
 ) -> onp.Array2D[np.float32]: ...
 @overload  # nd f64, order: 1d, axis=None
-def lmoment(  # type: ignore[overload-overlap]
+def lmoment(  # type: ignore[overload-overlap]  # mypy false positive
     sample: _AsFloat64_ND,
     order: onp.ToInt1D | None = None,
     *,
