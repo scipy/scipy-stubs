@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from typing import Concatenate, Generic, Literal, overload
+from typing import Any, Concatenate, Generic, Literal, overload
 from typing_extensions import TypeVar, deprecated
 
 import numpy as np
@@ -39,7 +39,7 @@ def dual_annealing[FunT: onp.ToFloat](
     bounds: _ToBounds,
     args: tuple[object, ...] = (),
     maxiter: int = 1_000,
-    minimizer_kwargs: MinimizerKwargs | None = None,
+    minimizer_kwargs: MinimizerKwargs | dict[str, Any] | None = None,
     initial_temp: onp.ToFloat = 5_230.0,
     restart_temp_ratio: onp.ToFloat = 2e-5,
     visit: onp.ToFloat = 2.62,
@@ -57,7 +57,7 @@ def dual_annealing[FunT: onp.ToFloat](
     args: tuple[object, ...] = (),
     maxiter: int = 1_000,
     *,
-    minimizer_kwargs: MinimizerKwargsJac,
+    minimizer_kwargs: MinimizerKwargsJac | dict[str, Any],
     initial_temp: onp.ToFloat = 5_230.0,
     restart_temp_ratio: onp.ToFloat = 2e-5,
     visit: onp.ToFloat = 2.62,
@@ -75,7 +75,7 @@ def dual_annealing[FunT: onp.ToFloat](
     bounds: _ToBounds,
     args: tuple[object, ...] = (),
     maxiter: int = 1_000,
-    minimizer_kwargs: MinimizerKwargs | MinimizerKwargsJac | None = None,
+    minimizer_kwargs: MinimizerKwargs | MinimizerKwargsJac | dict[str, Any] | None = None,
     initial_temp: onp.ToFloat = 5_230.0,
     restart_temp_ratio: onp.ToFloat = 2e-5,
     visit: onp.ToFloat = 2.62,

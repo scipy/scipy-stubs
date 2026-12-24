@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from typing import Concatenate, Literal, Protocol, TypeVar, overload, type_check_only
+from typing import Any, Concatenate, Literal, Protocol, TypeVar, overload, type_check_only
 from typing_extensions import deprecated
 
 import numpy as np
@@ -53,7 +53,7 @@ def basinhopping(
     niter: int = 100,
     T: onp.ToFloat = 1.0,
     stepsize: onp.ToFloat = 0.5,
-    minimizer_kwargs: MinimizerKwargs | None = None,
+    minimizer_kwargs: MinimizerKwargs | dict[str, Any] | None = None,
     take_step: Callable[[_Float1D], onp.ToFloat | onp.ToFloat1D] | None = None,
     accept_test: _AcceptTestFun[onp.ToFloat] | None = None,
     callback: _CallbackFun[float] | _CallbackFun[np.float64] | None = None,
@@ -73,7 +73,7 @@ def basinhopping(
     T: onp.ToFloat = 1.0,
     stepsize: onp.ToFloat = 0.5,
     *,
-    minimizer_kwargs: MinimizerKwargsJac,
+    minimizer_kwargs: MinimizerKwargsJac | dict[str, Any],
     take_step: Callable[[_Float1D], onp.ToFloat | onp.ToFloat1D] | None = None,
     accept_test: _AcceptTestFun[onp.ToFloat] | None = None,
     callback: _CallbackFun[float] | _CallbackFun[np.float64] | None = None,
@@ -92,7 +92,7 @@ def basinhopping(
     niter: int = 100,
     T: onp.ToFloat = 1.0,
     stepsize: onp.ToFloat = 0.5,
-    minimizer_kwargs: MinimizerKwargs | MinimizerKwargsJac | None = None,
+    minimizer_kwargs: MinimizerKwargs | MinimizerKwargsJac | dict[str, Any] | None = None,
     take_step: Callable[[_Float1D], onp.ToFloat | onp.ToFloat1D] | None = None,
     accept_test: _AcceptTestFun[onp.ToFloat] | None = None,
     callback: _CallbackFun[float] | _CallbackFun[np.float64] | None = None,
