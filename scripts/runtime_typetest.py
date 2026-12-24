@@ -241,7 +241,7 @@ def _build_numpy(cls: Any, args: tuple[Any, ...], profile: _Profile) -> Any:
         shape, dtype_ = args if len(args) == 2 else (Any, Any)
         dtype = _build_dtype((*typing.get_args(_members(dtype_)[0]), Any)[0])
         array = _build_array(_build_ndim(shape, profile), dtype, profile)
-        return np.ma.array(array) if issubclass(cls, np.ma.MaskedArray) else array
+        return array.view(cls) if issubclass(cls, np.ma.MaskedArray) else array
     if issubclass(cls, np.generic):
         dtype = _build_dtype(types.GenericAlias(cls, args) if args else cls)
         if issubclass(dtype, np.floating):
