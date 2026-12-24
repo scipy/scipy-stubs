@@ -25,6 +25,11 @@ _f64_2d: onp.Array2D[np.float64]
 _f64_3d: onp.Array3D[np.float64]
 _f64_nd: onp.ArrayND[np.float64]
 
+_list_f32_1d: list[onp.Array1D[np.float32]]
+_list_f64_1d: list[onp.Array1D[np.float64]]
+_list_f64_2d: list[onp.Array2D[np.float64]]
+_list_f64_nd: list[onp.ArrayND[np.float64]]
+
 _c64_2d: onp.Array2D[np.complex64]
 _c64_3d: onp.Array3D[np.complex64]
 _c64_nd: onp.ArrayND[np.complex64]
@@ -83,6 +88,8 @@ assert_type(directional_stats(_f64_2d), DirectionalStats[onp.Array1D[np.float64]
 assert_type(directional_stats(_c64_2d), DirectionalStats[onp.Array1D[np.complex64], np.float32])
 assert_type(directional_stats(_c128_2d), DirectionalStats[onp.Array1D[np.complex128], np.float64])
 assert_type(directional_stats(_c160_2d), DirectionalStats[onp.Array1D[np.clongdouble], np.longdouble])
+assert_type(directional_stats(_list_f32_1d), DirectionalStats[onp.Array1D[np.float32], np.float32])
+assert_type(directional_stats(_list_f64_1d), DirectionalStats[onp.Array1D[np.float64], np.float64])
 
 assert_type(directional_stats(_i16_3d), DirectionalStats[onp.Array2D[np.float64], onp.Array1D[np.float64]])
 assert_type(directional_stats(_f32_3d), DirectionalStats[onp.Array2D[np.float32], onp.Array1D[np.float32]])
@@ -90,6 +97,7 @@ assert_type(directional_stats(_f64_3d), DirectionalStats[onp.Array2D[np.float64]
 assert_type(directional_stats(_c64_3d), DirectionalStats[onp.Array2D[np.complex64], onp.Array1D[np.float32]])
 assert_type(directional_stats(_c128_3d), DirectionalStats[onp.Array2D[np.complex128], onp.Array1D[np.float64]])
 assert_type(directional_stats(_c160_3d), DirectionalStats[onp.Array2D[np.clongdouble], onp.Array1D[np.longdouble]])
+assert_type(directional_stats(_list_f64_2d), DirectionalStats[onp.Array2D[np.float64], onp.Array1D[np.float64]])
 
 # https://github.com/facebook/pyrefly/issues/4910
 assert_type(directional_stats(_i16_nd), DirectionalStats[onp.ArrayND[np.float64], np.float64 | onp.ArrayND[np.float64]])  # pyrefly:ignore[assert-type]
@@ -98,6 +106,7 @@ assert_subtype[DirectionalStats[onp.ArrayND[np.float32], np.float32 | onp.ArrayN
 assert_subtype[DirectionalStats[onp.ArrayND[np.float64], np.float64 | onp.ArrayND[np.float64]]](directional_stats(_f64_nd))
 assert_type(directional_stats(_c64_nd), DirectionalStats[onp.ArrayND[np.complex64], np.float32 | onp.ArrayND[np.float32]])  # pyrefly:ignore[assert-type]
 assert_type(directional_stats(_c128_nd), DirectionalStats[onp.ArrayND[np.complex128], np.float64 | onp.ArrayND[np.float64]])  # pyrefly:ignore[assert-type]
+assert_type(directional_stats(_list_f64_nd), DirectionalStats[onp.ArrayND[np.float64], np.float64 | onp.ArrayND[np.float64]])  # pyrefly:ignore[assert-type]
 # pyrefly:ignore[assert-type]
 assert_type(
     directional_stats(_c160_nd), DirectionalStats[onp.ArrayND[np.clongdouble], np.longdouble | onp.ArrayND[np.longdouble]]
