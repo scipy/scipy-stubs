@@ -1021,21 +1021,10 @@ class matrix_normal_gen(multi_rv_generic):
     def rvs(
         self,
         /,
-        mean: onp.ToFloat2D | None,
-        rowcov: onp.ToFloat | onp.ToFloat1D | onp.ToFloat2D,
-        colcov: onp.ToFloat | onp.ToFloat1D | onp.ToFloat2D,
-        size: int,
-        random_state: onp.random.ToRNG | None = None,
-    ) -> _Array2ND[np.float64]: ...
-    @overload
-    def rvs(
-        self,
-        /,
         mean: onp.ToFloat2D | None = None,
         rowcov: onp.ToFloat | onp.ToFloat1D | onp.ToFloat2D = 1,
         colcov: onp.ToFloat | onp.ToFloat1D | onp.ToFloat2D = 1,
-        *,
-        size: int,
+        size: int = 1,
         random_state: onp.random.ToRNG | None = None,
     ) -> _Array2ND[np.float64]: ...
 
