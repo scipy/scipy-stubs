@@ -3286,6 +3286,7 @@ def normaltest(
 ) -> NormaltestResult[onp.ArrayND[np.float64 | Any]]: ...
 
 # keep in sync with `skewtest`, `kurtosistest`, and `normaltest` (but with axis=None instead of axis=0)
+# NOTE: we assume that explicitly passing `axis` implies that the input is >1d; for 1d input this returns a scalar
 @overload  # ?d ~f64, axis=None (default)
 def jarque_bera(
     x: onp.ToArrayND[float, npc.floating64 | npc.integer],
@@ -3797,7 +3798,7 @@ def zmap(
     nan_policy: NanPolicy = "propagate",
 ) -> onp.ArrayND[np.complex128 | Any]: ...
 
-#
+# NOTE: we assume that explicitly passing `axis` implies that the input is >1d; for 1d input this returns a scalar
 @overload  # T@floating, axis=None (default)
 def iqr[FloatT: npc.floating](
     x: onp.ToArrayND[FloatT, FloatT],
