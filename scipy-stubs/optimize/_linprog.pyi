@@ -128,36 +128,6 @@ def linprog(
     x0: onp.ToFloat1D | None = None,
     integrality: _Max3 | Sequence[_Max3] | onp.CanArrayND[npc.integer] | None = None,
 ) -> _OptimizeResultHighs: ...
-@overload  # highs-ds
-def linprog(
-    c: onp.ToFloat1D,
-    A_ub: onp.ToFloat2D | _spbase[Any, tuple[int, int]] | None = None,
-    b_ub: onp.ToFloat1D | None = None,
-    A_eq: onp.ToFloat2D | _spbase[Any, tuple[int, int]] | None = None,
-    b_eq: onp.ToFloat1D | None = None,
-    bounds: _ToBounds = (0, None),
-    *,
-    method: Literal["highs-ds"],
-    callback: Callable[[OptimizeResult], Unused] | None = None,
-    options: _OptionsHighsDS | None = None,
-    x0: onp.ToFloat1D | None = None,
-    integrality: _Max3 | Sequence[_Max3] | onp.CanArrayND[npc.integer] | None = None,
-) -> _OptimizeResultHighs: ...
-@overload  # highs-ipm
-def linprog(
-    c: onp.ToFloat1D,
-    A_ub: onp.ToFloat2D | _spbase[Any, tuple[int, int]] | None = None,
-    b_ub: onp.ToFloat1D | None = None,
-    A_eq: onp.ToFloat2D | _spbase[Any, tuple[int, int]] | None = None,
-    b_eq: onp.ToFloat1D | None = None,
-    bounds: _ToBounds = (0, None),
-    *,
-    method: Literal["highs-ipm"],
-    callback: Callable[[OptimizeResult], Unused] | None = None,
-    options: _OptionsHighsIPM | None = None,
-    x0: onp.ToFloat1D | None = None,
-    integrality: _Max3 | Sequence[_Max3] | onp.CanArrayND[npc.integer] | None = None,
-) -> _OptimizeResultHighs: ...
 @overload  # interior-point (legacy, see https://github.com/scipy/scipy/issues/15707)
 @deprecated("`method='interior-point'` is deprecated. Please use one of the HIGHS solvers.")
 def linprog(
