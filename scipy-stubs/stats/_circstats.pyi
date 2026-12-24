@@ -1,3 +1,4 @@
+from collections.abc import Sequence
 from typing import Any, Generic, Literal, Never, SupportsIndex, final, overload
 from typing_extensions import TypeVar
 
@@ -261,7 +262,10 @@ def circstd(
 #
 @overload  # ?d +T@floating
 def directional_stats[ScalarT: npc.floating](
-    samples: onp.ArrayND[ScalarT, _JustAnyShape], *, axis: SupportsIndex = 0, normalize: bool = True
+    samples: onp.ArrayND[ScalarT, _JustAnyShape] | Sequence[onp.ArrayND[ScalarT, _JustAnyShape]],
+    *,
+    axis: SupportsIndex = 0,
+    normalize: bool = True,
 ) -> DirectionalStats[onp.ArrayND[ScalarT], ScalarT | onp.ArrayND[ScalarT]]: ...
 @overload  # ?d +integer
 def directional_stats(
@@ -281,7 +285,7 @@ def directional_stats(
 ) -> DirectionalStats[onp.ArrayND[np.clongdouble], np.longdouble | onp.ArrayND[np.longdouble]]: ...
 @overload  # 2d +T@floating
 def directional_stats[ScalarT: npc.floating](
-    samples: onp.Array2D[ScalarT], *, axis: SupportsIndex = 0, normalize: bool = True
+    samples: onp.ToArrayStrict2D[ScalarT, ScalarT], *, axis: SupportsIndex = 0, normalize: bool = True
 ) -> DirectionalStats[onp.Array1D[ScalarT], ScalarT]: ...
 @overload  # 2d +f64
 def directional_stats(
@@ -301,7 +305,7 @@ def directional_stats(
 ) -> DirectionalStats[onp.Array1D[np.clongdouble], np.longdouble]: ...
 @overload  # 3d +T@floating
 def directional_stats[ScalarT: npc.floating](
-    samples: onp.Array3D[ScalarT], *, axis: SupportsIndex = 0, normalize: bool = True
+    samples: onp.ToArrayStrict3D[ScalarT, ScalarT], *, axis: SupportsIndex = 0, normalize: bool = True
 ) -> DirectionalStats[onp.Array2D[ScalarT], onp.Array1D[ScalarT]]: ...
 @overload  # 3d +f64
 def directional_stats(
@@ -321,7 +325,7 @@ def directional_stats(
 ) -> DirectionalStats[onp.Array2D[np.clongdouble], onp.Array1D[np.longdouble]]: ...
 @overload  # Nd +T@floating
 def directional_stats[ScalarT: npc.floating](
-    samples: onp.ArrayND[ScalarT], *, axis: SupportsIndex = 0, normalize: bool = True
+    samples: onp.ToArrayND[ScalarT, ScalarT], *, axis: SupportsIndex = 0, normalize: bool = True
 ) -> DirectionalStats[onp.ArrayND[ScalarT], ScalarT | onp.ArrayND[ScalarT]]: ...
 @overload  # Nd +f64
 def directional_stats(
