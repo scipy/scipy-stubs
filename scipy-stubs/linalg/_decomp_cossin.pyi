@@ -91,9 +91,9 @@ def cossin(
     compute_u: bool = True,
     compute_vh: bool = True,
 ) -> tuple[onp.ArrayND[np.complex128 | Any], onp.ArrayND[np.float64 | Any], onp.ArrayND[np.complex128 | Any]]: ...
-@overload  # ~c128, 2d
+@overload  # +c128, 2d
 def cossin(
-    X: _ToBlocks[onp.ToJustComplexStrict2D],
+    X: _ToBlocks[onp.ToComplexStrict2D],
     p: opt.AnyInt | None = None,
     q: opt.AnyInt | None = None,
     separate: Literal[False] = False,
@@ -101,9 +101,9 @@ def cossin(
     compute_u: bool = True,
     compute_vh: bool = True,
 ) -> tuple[onp.Array2D[np.complex128 | Any], onp.Array2D[np.float64 | Any], onp.Array2D[np.complex128 | Any]]: ...
-@overload  # ~c128, nd
+@overload  # +c128, nd
 def cossin(
-    X: _ToBlocks[onp.ToJustComplexND],
+    X: _ToBlocks[onp.ToComplexND],
     p: opt.AnyInt | None = None,
     q: opt.AnyInt | None = None,
     separate: Literal[False] = False,
@@ -124,9 +124,9 @@ def cossin(
 ) -> tuple[
     _Tuple2[onp.ArrayND[np.complex128 | Any]], onp.ArrayND[np.float64 | Any], _Tuple2[onp.ArrayND[np.complex128 | Any]]
 ]: ...
-@overload  # ~c128, 2d, separate=True
+@overload  # +c128, 2d, separate=True
 def cossin(
-    X: _ToBlocks[onp.ToJustComplexStrict2D],
+    X: _ToBlocks[onp.ToComplexStrict2D],
     p: opt.AnyInt | None = None,
     q: opt.AnyInt | None = None,
     *,
@@ -137,9 +137,9 @@ def cossin(
 ) -> tuple[
     _Tuple2[onp.Array2D[np.complex128 | Any]], onp.Array1D[np.float64 | Any], _Tuple2[onp.Array2D[np.complex128 | Any]]
 ]: ...
-@overload  # ~c128, nd, separate=True
+@overload  # +c128, nd, separate=True
 def cossin(
-    X: _ToBlocks[onp.ToJustComplexND],
+    X: _ToBlocks[onp.ToComplexND],
     p: opt.AnyInt | None = None,
     q: opt.AnyInt | None = None,
     *,
