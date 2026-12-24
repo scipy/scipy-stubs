@@ -43,6 +43,10 @@ assert_type(d.levy_stable(1.5, 0.5).dist.parameterization, Literal["S0", "S1"])
 d.levy_stable(_any, _any).dist.parameterization = "S0"
 assert_type(d.levy_stable(_f64_nd, 0.5).dist.parameterization, Literal["S0", "S1"])
 assert_type(d.levy_stable.freeze(_f64_nd, 0.5).dist.parameterization, Literal["S0", "S1"])
+# .parameterization
+assert_type(d.levy_stable(1.5, 0.5).parameterization, Literal["S0", "S1"])
+d.levy_stable(1.5, 0.5).parameterization = "S0"
+assert_type(d.levy_stable(_f64_nd, 0.5).parameterization, Literal["S0", "S1"])
 # .expect()
 assert_type(d.uniform().expect(), _Float)
 assert_type(d.uniform(0).expect(), _Float)
