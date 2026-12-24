@@ -486,6 +486,9 @@ assert_type(tmean(_c128_nd, keepdims=True), onp.ArrayND[np.complex128])
 assert_type(tmean(_f32_3d, axis=0), np.float32 | onp.ArrayND[np.float32])
 assert_type(tmean(_i16_3d, axis=0), np.float64 | onp.ArrayND[np.float64])
 
+assert_type(tmean(_i64_1d, (3, None)), np.float64)
+assert_type(tmean(_c128_1d, (None, 17)), np.complex128)
+
 # tvar
 
 assert_type(tvar(_py_i_1d), np.float64)
@@ -556,6 +559,9 @@ assert_type(tvar(_c128_nd, axis=None), np.complex128)
 
 assert_type(tvar(_f32_3d), np.float32 | onp.ArrayND[np.float32])
 assert_type(tvar(_i16_3d), np.float64 | onp.ArrayND[np.float64])
+
+assert_type(tvar(_i64_1d, (3, None)), np.float64)
+assert_type(tvar(_c128_1d, (None, 17)), np.complex128)
 
 # tstd (same as above)
 
