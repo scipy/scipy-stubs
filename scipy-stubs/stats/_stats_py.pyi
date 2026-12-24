@@ -4620,7 +4620,7 @@ def pearsonr(
     | PearsonRResult[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any]]
 ): ...
 
-#
+# NOTE: in practice, `spearmanr(a, b)` is mostly used with 1d input (0d result), and `spearmanr(a)` with >2 variables (2d result)
 @overload  # ?d, ?d
 def spearmanr(
     a: _ToFloatStrictND,
