@@ -101,24 +101,6 @@ def fmin_l_bfgs_b(
 ) -> _FMinResult: ...
 @overload  # no fprime, approx_grad (keyword)
 def fmin_l_bfgs_b(
-    func: _Fn[onp.ToFloat, *_Ts],
-    x0: _ToFloatOr1D,
-    fprime: None = None,
-    args: tuple[*_Ts] = ...,  # stubdefaulter: ignore[missing-default]
-    *,
-    approx_grad: onp.ToTrue,
-    bounds: Bounds | None = None,
-    m: int = 10,
-    factr: float = 1e7,
-    pgtol: float = 1e-5,
-    epsilon: float = 1e-8,
-    maxfun: int = 15_000,
-    maxiter: int = 15_000,
-    callback: _Fn[Unused] | None = None,
-    maxls: int = 20,
-) -> _FMinResult: ...
-@overload  # no fprime, unknown approx_grad  (keyword)
-def fmin_l_bfgs_b(
     func: _Fn[onp.ToFloat, *_Ts] | _Fn[_ToFloatAnd1D, *_Ts],
     x0: _ToFloatOr1D,
     fprime: None = None,
