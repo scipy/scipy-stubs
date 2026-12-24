@@ -295,50 +295,6 @@ class coo_array(_coo_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         copy: bool = False,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 1-d shape-like, dtype: float64-like | None
-    def __init__(
-        self: coo_array[np.float64, tuple[int]],
-        /,
-        arg1: _ToShape1D | _ToData1D[_Scalar],
-        shape: _ToShape1D | None = None,
-        dtype: onp.AnyFloat64DType | None = None,
-        copy: bool = False,
-        *,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # 2-d shape-like, dtype: float64-like | None
-    def __init__[IndexT: onp.ToJustInt1D](
-        self: coo_array[np.float64, tuple[int, int]],
-        /,
-        arg1: _ToShape2D | _ToData2D[_Scalar, IndexT],
-        shape: _ToShapeND | None = None,
-        dtype: onp.AnyFloat64DType | None = None,
-        copy: bool = False,
-        *,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # 1-d shape-like, dtype: complex128-like
-    def __init__(
-        self: coo_array[np.complex128, tuple[int]],
-        /,
-        arg1: _ToShape1D | _ToData1D[_Scalar],
-        shape: _ToShape1D | None = None,
-        *,
-        dtype: onp.AnyComplex128DType,
-        copy: bool = False,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # 2-d shape-like, dtype: complex128-like
-    def __init__[IndexT: onp.ToJustInt1D](
-        self: coo_array[np.complex128, tuple[int, int]],
-        /,
-        arg1: _ToShape2D | _ToData2D[_Scalar, IndexT],
-        shape: _ToShapeND | None = None,
-        *,
-        dtype: onp.AnyComplex128DType,
-        copy: bool = False,
-        maxprint: int | None = None,
-    ) -> None: ...
     @overload  # >2-d shape-like, dtype: complex128-like
     def __init__(
         self: coo_array[np.complex128, onp.AtLeast3D],
@@ -347,17 +303,6 @@ class coo_array(_coo_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         shape: _ToShapeMin3D | None = None,
         *,
         dtype: onp.AnyComplex64DType,
-        copy: bool = False,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # 1-d shape-like, dtype: <known>
-    def __init__[ST: _Scalar](
-        self: coo_array[ST, tuple[int]],
-        /,
-        arg1: _ToShape1D | _ToData1D[_Scalar],
-        shape: _ToShape1D | None = None,
-        *,
-        dtype: onp.ToDType[ST],
         copy: bool = False,
         maxprint: int | None = None,
     ) -> None: ...
@@ -427,45 +372,45 @@ class coo_array(_coo_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # vector-like builtins.float, dtype: float64-like | None
+    @overload  # 1-d shape-like | vector-like builtins.float, dtype: float64-like | None
     def __init__(
         self: coo_array[np.float64, tuple[int]],
         /,
-        arg1: list[float],
+        arg1: _ToShape1D | _ToData1D[_Scalar] | list[float],
         shape: _ToShape1D | None = None,
         dtype: onp.AnyFloat64DType | None = None,
         copy: bool = False,
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # matrix-like builtins.float, dtype: float64-like | None
-    def __init__(
+    @overload  # 2-d shape-like | matrix-like builtins.float, dtype: float64-like | None
+    def __init__[IndexT: onp.ToJustInt1D](
         self: coo_array[np.float64, tuple[int, int]],
         /,
-        arg1: _ToPyData[float],
+        arg1: _ToShape2D | _ToData2D[_Scalar, IndexT] | _ToPyData[float],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyFloat64DType | None = None,
         copy: bool = False,
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # matrix-like builtins.complex, dtype: complex128-like | None
-    def __init__(
-        self: coo_array[np.complex128, tuple[int]],
+    @overload  # 2-d shape-like | matrix-like builtins.complex, dtype: complex128-like | None
+    def __init__[IndexT: onp.ToJustInt1D](
+        self: coo_array[np.complex128, tuple[int, int]],
         /,
-        arg1: list[complex],
-        shape: _ToShape1D | None = None,
+        arg1: _ToShape2D | _ToData2D[_Scalar, IndexT] | _ToPyData[complex],
+        shape: _ToShapeND | None = None,
         dtype: onp.AnyComplex128DType | None = None,
         copy: bool = False,
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # matrix-like builtins.complex, dtype: complex128-like | None
+    @overload  # 1-d shape-like | vector-like builtins.complex, dtype: complex128-like | None
     def __init__(
-        self: coo_array[np.complex128, tuple[int, int]],
+        self: coo_array[np.complex128, tuple[int]],
         /,
-        arg1: _ToPyData[complex],
-        shape: _ToShapeND | None = None,
+        arg1: _ToShape1D | _ToData1D[_Scalar] | list[complex],
+        shape: _ToShape1D | None = None,
         dtype: onp.AnyComplex128DType | None = None,
         copy: bool = False,
         *,
@@ -482,11 +427,11 @@ class coo_array(_coo_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 1-D, dtype: <known> (keyword)
+    @overload  # 1-d shape-like | 1-D, dtype: <known> (keyword)
     def __init__[ST: _Scalar](
         self: coo_array[ST, tuple[int]],
         /,
-        arg1: onp.ToComplexStrict1D,
+        arg1: _ToShape1D | _ToData1D[_Scalar] | onp.ToComplexStrict1D,
         shape: _ToShape1D | None = None,
         *,
         dtype: onp.ToDType[ST],
@@ -627,16 +572,16 @@ class coo_matrix(_coo_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 2-d shape-like, dtype: bool-like
+    @overload  # 2-d shape-like | matrix-like builtins.bool, dtype: bool-like | None
     @deprecated("Will be removed in SciPy 2.2.0 or later. Use `coo_array` instead.")
     def __init__[IndexT: onp.ToJustInt1D](
         self: coo_matrix[np.bool],
         /,
-        arg1: _ToShape2D | _ToData2D[_Scalar, IndexT],
+        arg1: _ToShape2D | _ToData2D[_Scalar, IndexT] | list[bool] | _ToPyData[bool],
         shape: _ToShapeND | None = None,
-        *,
-        dtype: onp.AnyBoolDType,
+        dtype: onp.AnyBoolDType | None = None,
         copy: bool = False,
+        *,
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like, dtype: <known>
@@ -649,18 +594,6 @@ class coo_matrix(_coo_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
         *,
         dtype: onp.ToDType[_ScalarT_co],
         copy: bool = False,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # matrix-like builtins.bool, dtype: bool-like | None
-    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `coo_array` instead.")
-    def __init__(
-        self: coo_matrix[np.bool],
-        /,
-        arg1: list[bool] | _ToPyData[bool],
-        shape: _ToShapeND | None = None,
-        dtype: onp.AnyBoolDType | None = None,
-        copy: bool = False,
-        *,
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # matrix-like builtins.int, dtype: int-like | None
