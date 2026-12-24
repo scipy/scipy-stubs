@@ -9,7 +9,7 @@ import optype.numpy as onp
 
 from ._constraints import Bounds as _Bounds, LinearConstraint, NonlinearConstraint
 from ._hessian_update_strategy import HessianUpdateStrategy
-from ._minimize import _MinimizeOptions
+from ._minimize import _CallbackResult, _CallbackVector, _CallbackVectorState, _MinimizeMethodFun, _MinimizeOptions
 from scipy.sparse._base import _spbase
 from scipy.sparse.linalg import LinearOperator
 
@@ -26,6 +26,8 @@ __all__ = [
     "MethodRootScalar",
     "MinimizerKwargs",
     "MinimizerKwargsJac",
+    "MinimizerKwargsJacSHGO",
+    "MinimizerKwargsSHGO",
     "Solver",
     "TRSolver",
 ]
@@ -102,22 +104,38 @@ type _FDMethod = Literal["2-point", "3-point", "cs"]
 @type_check_only
 class _MinimizerKwargsBase(TypedDict, total=False):
     args: _Args
-    method: MethodMimimize
     hess: (
         Callable[Concatenate[_Float1D, ...], onp.ToFloat2D | _spbase[Any, tuple[int, int]] | LinearOperator[Any, tuple[int, int]]]
         | _FDMethod
         | HessianUpdateStrategy
+        | None
     )
-    hessp: Callable[Concatenate[_Float1D, _Float1D, ...], onp.ToFloat1D]
-    bounds: Bounds
-    constraints: Constraints
-    tol: onp.ToFloat
-    options: _MinimizeOptions
+    hessp: Callable[Concatenate[_Float1D, _Float1D, ...], onp.ToFloat1D] | None
+    bounds: Bounds | None
+    constraints: Constraints | None
+    tol: onp.ToFloat | None
+    callback: _CallbackResult | _CallbackVector | _CallbackVectorState | None
 
 @type_check_only
 class MinimizerKwargs(_MinimizerKwargsBase):
-    jac: NotRequired[Callable[Concatenate[_Float1D, ...], onp.ToFloat1D] | _FDMethod | Literal[False]]
+    method: NotRequired[MethodMimimize | _MinimizeMethodFun[Any] | None]
+    options: NotRequired[_MinimizeOptions | None]
+    jac: NotRequired[Callable[Concatenate[_Float1D, ...], onp.ToFloat1D] | _FDMethod | Literal[False] | None]
 
 @type_check_only
 class MinimizerKwargsJac(_MinimizerKwargsBase):
+    method: NotRequired[MethodMimimize | _MinimizeMethodFun[Any] | None]
+    options: NotRequired[_MinimizeOptions | None]
+    jac: Required[Literal[True]]
+
+@type_check_only
+class MinimizerKwargsSHGO(_MinimizerKwargsBase):
+    method: NotRequired[MethodMimimize]
+    options: NotRequired[_MinimizeOptions]
+    jac: NotRequired[Callable[Concatenate[_Float1D, ...], onp.ToFloat1D] | _FDMethod | Literal[False] | None]
+
+@type_check_only
+class MinimizerKwargsJacSHGO(_MinimizerKwargsBase):
+    method: NotRequired[MethodMimimize]
+    options: NotRequired[_MinimizeOptions]
     jac: Required[Literal[True]]

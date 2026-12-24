@@ -6,7 +6,7 @@ import optype.numpy as onp
 
 from ._constraints import Bounds
 from ._optimize import OptimizeResult as _OptimizeResult
-from ._typing import Constraints, MinimizerKwargs, MinimizerKwargsJac
+from ._typing import Constraints, MinimizerKwargsJacSHGO, MinimizerKwargsSHGO
 
 __all__ = ["shgo"]
 
@@ -64,7 +64,7 @@ def shgo(
     n: int = 100,
     iters: int = 1,
     callback: Callable[[onp.Array1D[np.float64]], None] | None = None,
-    minimizer_kwargs: MinimizerKwargs | None = None,
+    minimizer_kwargs: MinimizerKwargsSHGO | None = None,
     options: _SHGOOptions | None = None,
     sampling_method: _SamplingMethod = "simplicial",
     *,
@@ -80,7 +80,7 @@ def shgo(
     iters: int = 1,
     callback: Callable[[onp.Array1D[np.float64]], None] | None = None,
     *,
-    minimizer_kwargs: MinimizerKwargsJac,
+    minimizer_kwargs: MinimizerKwargsJacSHGO,
     options: _SHGOOptions | None = None,
     sampling_method: _SamplingMethod = "simplicial",
     workers: int | _DoesMap = 1,
