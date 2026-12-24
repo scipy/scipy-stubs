@@ -403,6 +403,9 @@ assert_type(sparse.block_array([[coo_arr]], dtype=int), sparse.coo_array[np.int6
 assert_type(sparse.block_array([[csr_arr]], dtype=sctype), sparse.csr_array[ScalarType, tuple[int, int]])
 assert_type(sparse.block_array([[lil_arr]], dtype=np.complex64), sparse.coo_array[np.complex64, tuple[int, int]])
 assert_type(sparse.block_array([[csr_arr]], format="lil"), sparse.lil_array[ScalarType])
+assert_type(sparse.block_array([[csr_arr, None]]), sparse.coo_array[ScalarType, tuple[int, int]] | Any)
+assert_type(sparse.block_array([[csr_arr, None]], dtype=_dtype_str), sparse.coo_array[Any, tuple[int, int]] | Any)
+assert_type(sparse.block_array(_blocks_mixed, dtype=float), sparse.coo_array[Any, tuple[int, int]] | Any)
 # https://github.com/facebook/pyrefly/issues/2527
 assert_type(sparse.block_array([[coo_arr, None]], format="bsr", dtype="float"), sparse.bsr_array[np.float64])
 assert_type(sparse.block_array([[dia_arr], [None]], format="dok", dtype=complex), sparse.dok_array[np.complex128])
