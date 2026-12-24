@@ -20,6 +20,7 @@ _py_f_2d: list[list[float]]
 _py_c_2d: list[list[complex]]
 
 _shape_nd: tuple[int, ...]
+_dict_2d: dict[tuple[int, int], float]
 
 ###
 # NOTE: Keep these tests in sync with the `csr` tests.
@@ -123,6 +124,11 @@ dok_mat.get((0,))  # type: ignore[arg-type]  # pyright: ignore[reportArgumentTyp
 dok_vec.get((0, 1))  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
 assert_type(dok_arr.get((0, 0)), ScalarType | float)
 assert_type(dok_mat.get((0, 0)), ScalarType | float)
+
+# .update()
+assert_type(dok_arr.update(_dict_2d), None)
+assert_type(dok_arr.update(dok_arr), None)
+assert_type(dok_arr.update(_dict_2d.items()), None)
 
 # .T
 assert_type(dok_vec.T, dok_array[ScalarType, tuple[int]])
