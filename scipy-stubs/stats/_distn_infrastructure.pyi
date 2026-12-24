@@ -244,7 +244,12 @@ class rv_frozen(Generic[_RVT_co, _FloatNDT_co]):
 
     #
     def support(self, /) -> _Tuple2[_FloatNDT_co | Any]: ...
+
+    #
+    @overload
     def interval(self, /, confidence: onp.ToFloat | None = None) -> _Tuple2[_FloatNDT_co]: ...
+    @overload
+    def interval(self, /, confidence: onp.ToFloatND) -> _Tuple2[_FloatND]: ...
 
 # undocumented
 class rv_continuous_frozen(rv_frozen[_CRVT_co, _FloatNDT_co], Generic[_CRVT_co, _FloatNDT_co]):
