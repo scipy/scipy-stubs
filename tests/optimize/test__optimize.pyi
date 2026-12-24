@@ -17,6 +17,7 @@ from scipy.optimize import (
     fminbound,
     golden,
     line_search,
+    minimize,
     rosen,
     rosen_der,
     rosen_hess,
@@ -144,8 +145,13 @@ assert_type(brute(_f, _py_f2_1, full_output=True, finish=None), tuple[np.float64
 assert_type(brute(_f, _py_f2_2, full_output=True), tuple[_Float1D, np.float64, _Float3D, onp.Array2D[np.float64 | Any]])
 assert_type(brute(_f, _py_f2_1, full_output=True), tuple[_Float1D, np.float64, _Float1D, _Float1D])
 assert_type(brute(_f, _py_f2_3, full_output=True), tuple[_Float1D, np.float64, _FloatND, onp.ArrayND[np.float64 | Any]])
-assert_type(brute(_f, _py_f2_n), _Float1D | Any)
+assert_type(brute(_f, _py_f2_n), _Float1D)
+assert_type(brute(_f, _py_f2_n, finish=None), _Float1D | Any)
+assert_type(brute(_f, _f64_2d), _Float1D)
+assert_type(brute(_f, _f64_2d, finish=None), _Float1D | Any)
+assert_type(brute(_f, _py_f2_n, finish=minimize), _Float1D)
 assert_type(brute(_f, _py_f2_n, full_output=True), tuple[_Float1D | Any, np.float64, _FloatND, onp.ArrayND[np.float64 | Any]])
+assert_type(brute(_f, _f64_2d, full_output=True), tuple[_Float1D | Any, np.float64, _FloatND, onp.ArrayND[np.float64 | Any]])
 
 ###
 # fmin

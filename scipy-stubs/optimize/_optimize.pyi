@@ -70,7 +70,9 @@ _JacT_co = TypeVar("_JacT_co", bound=onp.Array1D[npc.floating] | onp.Array2D[npc
 
 @type_check_only
 class _DoesFMin(Protocol):
-    def __call__(self, func: _Fn1_1d[onp.ToFloat], x0: _Float1D, /, *, args: _Args) -> onp.ArrayND[npc.floating]: ...
+    def __call__(
+        self, func: _Fn1_1d[onp.ToFloat], x0: _Float1D, /, *, args: _Args
+    ) -> onp.ArrayND[npc.floating] | OptimizeResult: ...
 
 @type_check_only
 class _DoesMap(Protocol):
@@ -555,10 +557,10 @@ def brute(
     disp: bool = False,
     workers: int | _DoesMap = 1,
 ) -> np.float64: ...
-@overload  # ranges: 1
+@overload  # ranges: >0
 def brute(
     func: _Fn1_1d[onp.ToFloat],
-    ranges: tuple[_ToRange],
+    ranges: Sequence[_ToRange] | onp.ToFloat2D,
     args: _Args = (),
     Ns: int = 20,
     full_output: onp.ToFalse = 0,
@@ -602,14 +604,14 @@ def brute(
     disp: bool = False,
     workers: int | _DoesMap = 1,
 ) -> tuple[onp.Array1D[np.float64], np.float64, onp.Array3D[np.float64], onp.Array2D[np.float64 | Any]]: ...
-@overload  # ranges: >1
+@overload  # ranges: >1, finish=None
 def brute(
     func: _Fn1_1d[onp.ToFloat],
     ranges: tuple[_ToRange, _ToRange, *tuple[_ToRange, ...]],
     args: _Args = (),
     Ns: int = 20,
     full_output: onp.ToFalse = 0,
-    finish: _DoesFMin | None = fmin,
+    finish: None = ...,
     disp: bool = False,
     workers: int | _DoesMap = 1,
 ) -> onp.Array1D[np.float64]: ...
@@ -625,21 +627,21 @@ def brute(
     disp: bool = False,
     workers: int | _DoesMap = 1,
 ) -> tuple[onp.Array1D[np.float64], np.float64, onp.ArrayND[np.float64], onp.ArrayND[np.float64 | Any]]: ...
-@overload  # ?d
+@overload  # ?d, finish=None
 def brute(
     func: _Fn1_1d[onp.ToFloat],
-    ranges: Sequence[_ToRange],
+    ranges: Sequence[_ToRange] | onp.ToFloat2D,
     args: _Args = (),
     Ns: int = 20,
     full_output: onp.ToFalse = 0,
-    finish: _DoesFMin | None = fmin,
+    finish: None = ...,
     disp: bool = False,
     workers: int | _DoesMap = 1,
 ) -> onp.Array1D[np.float64] | Any: ...
 @overload  # ?d, full_output=True
 def brute(
     func: _Fn1_1d[onp.ToFloat],
-    ranges: Sequence[_ToRange],
+    ranges: Sequence[_ToRange] | onp.ToFloat2D,
     args: _Args = (),
     Ns: int = 20,
     *,
