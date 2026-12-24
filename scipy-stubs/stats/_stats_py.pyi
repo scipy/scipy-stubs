@@ -2223,7 +2223,7 @@ def moment(
     *,
     center: float | None = None,
     keepdims: L[False] = False,
-) -> np.float64 | onp.ArrayND[np.float64]: ...
+) -> np.float64 | Any: ...
 @overload  # ?d ~T: floating, order: 0d
 def moment[FloatT: npc.floating](
     a: onp.ArrayND[FloatT, _JustAnyShape],
@@ -2233,7 +2233,7 @@ def moment[FloatT: npc.floating](
     *,
     center: float | None = None,
     keepdims: L[False] = False,
-) -> FloatT | onp.ArrayND[FloatT]: ...
+) -> FloatT | Any: ...
 @overload  # 1d ~f64, order: 0d
 def moment(
     a: onp.ToArrayStrict1D[float, npc.floating64 | npc.integer | np.bool],
@@ -2464,7 +2464,7 @@ def skew(
     nan_policy: NanPolicy = "propagate",
     *,
     keepdims: L[False] = False,
-) -> np.float64 | onp.ArrayND[np.float64]: ...
+) -> np.float64 | Any: ...
 @overload  # ?d ~T
 def skew[FloatT: npc.floating](
     a: onp.ArrayND[FloatT, _JustAnyShape],
@@ -2473,7 +2473,7 @@ def skew[FloatT: npc.floating](
     nan_policy: NanPolicy = "propagate",
     *,
     keepdims: L[False] = False,
-) -> FloatT | onp.ArrayND[FloatT]: ...
+) -> FloatT | Any: ...
 @overload  # 1d ~f64
 def skew(
     a: onp.ToArrayStrict1D[float, npc.floating64 | npc.integer | np.bool],
@@ -2615,7 +2615,7 @@ def kurtosis(
     nan_policy: NanPolicy = "propagate",
     *,
     keepdims: L[False] = False,
-) -> np.float64 | onp.ArrayND[np.float64]: ...
+) -> np.float64 | Any: ...
 @overload  # ?d ~T
 def kurtosis[FloatT: npc.floating](
     a: onp.ArrayND[FloatT, _JustAnyShape],
@@ -2625,7 +2625,7 @@ def kurtosis[FloatT: npc.floating](
     nan_policy: NanPolicy = "propagate",
     *,
     keepdims: L[False] = False,
-) -> FloatT | onp.ArrayND[FloatT]: ...
+) -> FloatT | Any: ...
 @overload  # 1d ~f64
 def kurtosis(
     a: onp.ToArrayStrict1D[float, npc.floating64 | npc.integer | np.bool],
