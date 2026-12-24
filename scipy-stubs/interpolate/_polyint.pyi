@@ -131,21 +131,21 @@ class KroghInterpolator(_Interpolator1DWithDerivatives[_YT_co], Generic[_YT_co, 
         yi: onp.ToJustComplexND,
         axis: int = 0,
     ) -> None: ...
-    @overload  # xi: i64, yi: f64
+    @overload  # xi: i64|f64, yi: f64
     def __init__(
-        self: KroghInterpolator[np.float64, np.float64], /, xi: onp.ToJustInt64_1D, yi: onp.ToFloatND, axis: int = 0
+        self: KroghInterpolator[np.float64, np.float64],
+        /,
+        xi: onp.ToJustFloat64_1D | onp.ToJustInt64_1D,
+        yi: onp.ToFloatND,
+        axis: int = 0,
     ) -> None: ...
-    @overload  # xi: i64, yi: c128
+    @overload  # xi: i64|f64, yi: c128
     def __init__(
-        self: KroghInterpolator[np.complex128, np.float64], /, xi: onp.ToJustInt64_1D, yi: onp.ToJustComplexND, axis: int = 0
-    ) -> None: ...
-    @overload  # xi: f64, yi: f64
-    def __init__(
-        self: KroghInterpolator[np.float64, np.float64], /, xi: onp.ToJustFloat64_1D, yi: onp.ToFloatND, axis: int = 0
-    ) -> None: ...
-    @overload  # xi: f64, yi: c128
-    def __init__(
-        self: KroghInterpolator[np.complex128, np.float64], /, xi: onp.ToJustFloat64_1D, yi: onp.ToJustComplexND, axis: int = 0
+        self: KroghInterpolator[np.complex128, np.float64],
+        /,
+        xi: onp.ToJustFloat64_1D | onp.ToJustInt64_1D,
+        yi: onp.ToJustComplexND,
+        axis: int = 0,
     ) -> None: ...
 
     #
