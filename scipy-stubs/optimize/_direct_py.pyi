@@ -26,7 +26,7 @@ SUCCESS_MESSAGES: tuple[str, str, str] = ...
 def direct(
     func: (
         Callable[Concatenate[onp.Array1D[np.float64], ...], onp.ToFloat]
-        | Callable[[onp.Array1D[np.float64]], onp.ToFloat]  # workaround for lambdas in mypy
+        | Callable[[onp.Array1D[np.float64]], onp.ToFloat]  # workaround for https://github.com/python/mypy/issues/22723
     ),
     bounds: onp.ToFloat2D | Bounds,
     *,

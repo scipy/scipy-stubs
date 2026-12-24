@@ -26,10 +26,10 @@ type _Float2D = onp.Array2D[np.float64]
 
 # NOTE: `ABCPolyBase` is required to work around https://github.com/scipy/scipy-stubs/issues/465
 type _Fun0D[RT] = Callable[Concatenate[float, ...], RT] | Callable[Concatenate[np.float64, ...], RT] | ABCPolyBase
-type _Fun1D[RT] = Callable[Concatenate[_Float1D, ...], RT] | Callable[[_Float1D], RT]  # workaround for lambdas in mypy
-type _Fun1Dp[RT] = (
-    Callable[Concatenate[_Float1D, _Float1D, ...], RT] | Callable[[_Float1D, _Float1D], RT]  # workaround for lambdas in mypy
-)
+# workaround for https://github.com/python/mypy/issues/22723
+type _Fun1D[RT] = Callable[Concatenate[_Float1D, ...], RT] | Callable[[_Float1D], RT]
+# workaround for https://github.com/python/mypy/issues/22723
+type _Fun1Dp[RT] = Callable[Concatenate[_Float1D, _Float1D, ...], RT] | Callable[[_Float1D, _Float1D], RT]
 
 type _ToJac[T] = tuple[T, *tuple[onp.ToFloat1D, ...]]
 

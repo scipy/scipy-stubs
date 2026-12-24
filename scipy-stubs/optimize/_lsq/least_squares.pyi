@@ -21,7 +21,8 @@ type _LeastSquaresMethod = Literal["trf", "dogbox", "lm"]
 
 type _JacMethod = Literal["2-point", "3-point", "cs"]
 type _ToJac2D = onp.ToFloat2D | _spbase
-type _Fun1D[RT] = Callable[Concatenate[_Float1D, ...], RT] | Callable[[_Float1D], RT]  # workaround for lambdas in mypy
+# workaround for https://github.com/python/mypy/issues/22723
+type _Fun1D[RT] = Callable[Concatenate[_Float1D, ...], RT] | Callable[[_Float1D], RT]
 type _JacFunction = _Fun1D[_ToJac2D | LinearOperator]
 type _ToJac = _JacFunction | _JacMethod
 

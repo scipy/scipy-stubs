@@ -16,7 +16,8 @@ __all__ = ["basinhopping"]
 type _Float = float | np.float64
 type _Float1D = onp.Array1D[np.float64]
 
-type _Fun1D[RT] = Callable[Concatenate[_Float1D, ...], RT] | Callable[[_Float1D], RT]  # workaround for lambdas in mypy
+# workaround for https://github.com/python/mypy/issues/22723
+type _Fun1D[RT] = Callable[Concatenate[_Float1D, ...], RT] | Callable[[_Float1D], RT]
 type _CallbackFun[FloatT: onp.ToFloat | onp.ToFloatND] = Callable[[_Float1D, FloatT, bool], bool | None]
 
 _FT_contra = TypeVar("_FT_contra", bound=onp.ToFloat | onp.ToFloatND, contravariant=True)

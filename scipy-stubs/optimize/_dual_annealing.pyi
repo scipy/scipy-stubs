@@ -15,9 +15,8 @@ __all__ = ["dual_annealing"]
 
 _FunT_co = TypeVar("_FunT_co", bound=onp.ToFloat, default=float, covariant=True)
 
-type _Fun1D[RT] = (
-    Callable[Concatenate[onp.Array1D[np.float64], ...], RT] | Callable[[onp.Array1D[np.float64]], RT]
-)  # workaround for lambdas in mypy
+# workaround for https://github.com/python/mypy/issues/22723
+type _Fun1D[RT] = Callable[Concatenate[onp.Array1D[np.float64], ...], RT] | Callable[[onp.Array1D[np.float64]], RT]
 type _ToBounds = Bounds | tuple[onp.ToFloat1D, onp.ToFloat1D] | onp.ToFloat2D
 type _CallbackFun = Callable[[onp.Array1D[np.float64], float, Literal[0, 1, 2]], bool | None]
 

@@ -43,7 +43,7 @@ class _ConstraintDict(TypedDict):
     type: Literal["eq", "ineq"]
     fun: (
         Callable[Concatenate[_Float1D, ...], onp.ToFloat | onp.ToFloat1D]
-        | Callable[[_Float1D], onp.ToFloat | onp.ToFloat1D]  # workaround for lambdas in mypy
+        | Callable[[_Float1D], onp.ToFloat | onp.ToFloat1D]  # workaround for https://github.com/python/mypy/issues/22723
     )
     jac: NotRequired[Callable[Concatenate[_Float1D, ...], onp.ToFloat1D | onp.ToFloat2D]]
     args: NotRequired[_Args]

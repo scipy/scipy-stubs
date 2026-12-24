@@ -98,7 +98,8 @@ class _RootOptionsDFSane(TypedDict, total=False):
 type _MethodNonlin = Literal["broyden1", "broyden2", "anderson", "linearmixing", "diagbroyden", "excitingmixing", "krylov"]
 type _Method = Literal["hybr", "lm", "df-sane", _MethodNonlin]
 
-type _Fun[XT, RT] = Callable[Concatenate[XT, ...], RT] | Callable[[XT], RT]  # workaround for lambdas in mypy
+# workaround for https://github.com/python/mypy/issues/22723
+type _Fun[XT, RT] = Callable[Concatenate[XT, ...], RT] | Callable[[XT], RT]
 type _CallbackFn[ScalarT: npc.inexact, ShapeT: tuple[int, ...]] = Callable[
     [onp.ArrayND[ScalarT, ShapeT], onp.ArrayND[ScalarT, ShapeT]], Unused
 ]

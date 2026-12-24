@@ -10,9 +10,8 @@ __all__ = ["approx_jacobian", "fmin_slsqp"]
 
 ###
 
-type _Fun[RT] = (
-    Callable[Concatenate[onp.Array1D[np.float64], ...], RT] | Callable[[onp.Array1D[np.float64]], RT]
-)  # workaround for lambdas in mypy
+# workaround for https://github.com/python/mypy/issues/22723
+type _Fun[RT] = Callable[Concatenate[onp.Array1D[np.float64], ...], RT] | Callable[[onp.Array1D[np.float64]], RT]
 type _Fun0D = _Fun[onp.ToFloat]
 type _Fun1D = _Fun[onp.ToFloat1D]
 type _Fun2D = _Fun[onp.ToFloat2D]
