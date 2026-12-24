@@ -351,6 +351,7 @@ derwen.ai ([kglab](https://github.com/DerwenAI/kglab)) |
 [Dingo](https://github.com/dingo-gw/dingo) |
 [Efax](https://github.com/NeilGirdhar/efax) |
 [Fast GraphRAG](https://github.com/circlemind-ai/fast-graphrag) |
+FEniCS ([DOLFINx](https://github.com/FEniCS/dolfinx)) |
 [foamlib](https://github.com/gerlero/foamlib) |
 [FreeMoCap](https://github.com/freemocap/freemocap) |
 [Freqtrade](https://github.com/freqtrade/freqtrade) |
