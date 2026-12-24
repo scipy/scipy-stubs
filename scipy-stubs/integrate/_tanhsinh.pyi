@@ -52,9 +52,11 @@ type _TanhSinhResultN_[ScalarT: np.generic] = _TanhSinhResult[
 ]  # fmt: skip
 
 @type_check_only
-class _Tolerances(TypedDict, total=False):
+class _TolerancesDict(TypedDict, total=False):
     rtol: float
     atol: float
+
+type _Tolerances = _TolerancesDict | Mapping[str, onp.ToFloat]
 
 @type_check_only
 class _NSumResult0(_RichResult[np.bool | np.int32 | np.float64]):
