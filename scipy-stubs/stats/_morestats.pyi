@@ -146,7 +146,7 @@ type _AnsariMethod = Literal["auto", "asymptotic", "exact"] | PermutationMethod
 type _WilcoxonMethod = Literal["auto", "exact", "asymptotic", "approx"] | PermutationMethod
 type _ZeroMethod = Literal["wilcox", "pratt", "zsplit"]
 
-type _ObjFun1D = Callable[[float], float | npc.floating]
+type _ObjFun1D = Callable[[float], float]
 type _MinFun1D = Callable[[_ObjFun1D], _HasX] | Callable[[_ObjFun1D], OptimizeResult]
 
 @type_check_only

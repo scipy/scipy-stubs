@@ -7,6 +7,7 @@ import numpy as np
 import optype.numpy as onp
 from matplotlib.axes import Axes
 
+from scipy.optimize import OptimizeResult
 from scipy.stats import boxcox, boxcox_llf, boxcox_normmax, boxcox_normplot
 
 ###
@@ -28,6 +29,7 @@ _ax: Axes
 class _CustomResult:
     x: float
 
+_optimizer: Callable[[Callable[[float], float]], OptimizeResult]
 _custom_optimizer: Callable[[Callable[[float], Any]], _CustomResult]
 
 ###
@@ -97,6 +99,7 @@ assert_type(boxcox_normmax(_f16_1d, method="all"), onp.Array1D[np.float64])
 assert_type(boxcox_normmax(_f32_1d, method="all"), onp.Array1D[np.float64])
 assert_type(boxcox_normmax(_f64_1d, method="all"), onp.Array1D[np.float64])
 assert_type(boxcox_normmax(_f64_1d, optimizer=_custom_optimizer), np.float64)
+assert_type(boxcox_normmax(_f64_1d, optimizer=_optimizer), np.float64)
 
 # boxcox_plot
 
