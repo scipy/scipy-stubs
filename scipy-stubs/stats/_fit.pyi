@@ -1,4 +1,4 @@
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Mapping
 from typing import Any, Concatenate, Generic, Literal, NamedTuple, Protocol, overload, type_check_only
 from typing_extensions import TypeVar
 
@@ -12,7 +12,7 @@ from scipy.optimize import OptimizeResult
 ###
 
 type _Params = Mapping[str, onp.ToFloat]
-type _Bounds = Mapping[str, tuple[onp.ToFloat, onp.ToFloat]] | Sequence[tuple[onp.ToFloat, onp.ToFloat]]
+type _Bounds = Mapping[str, onp.ToFloat1D] | onp.ToFloat2D
 
 type _GOFStatName = Literal["ad", "ks", "cvm", "filliben"]
 type _FitMethod = Literal["mle", "mse"]

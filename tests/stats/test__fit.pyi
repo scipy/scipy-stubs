@@ -12,6 +12,9 @@ from scipy.stats._fit import FitResult, GoodnessOfFitResult, _PXF1n, _PXF2n
 ###
 
 _f64_1d: onp.Array1D[np.float64]
+_f64_2d: onp.Array2D[np.float64]
+_py_f_2d: list[list[float]]
+_bounds_map: dict[str, onp.Array1D[np.float64]]
 
 _rv_c: rv_continuous
 _rv_d: rv_discrete
@@ -37,6 +40,9 @@ assert_type(_fit_d, FitResult[_PXF1n])
 assert_type(fit(_rv_c, _f64_1d, method="mse"), FitResult[_PXF2n])
 assert_type(fit(_rv_c, _f64_1d, optimizer=None), FitResult[_PXF2n])
 assert_type(fit(_rv_d, _f64_1d, optimizer=None), FitResult[_PXF1n])
+assert_type(fit(_rv_c, _f64_1d, _f64_2d), FitResult[_PXF2n])
+assert_type(fit(_rv_c, _f64_1d, _py_f_2d), FitResult[_PXF2n])
+assert_type(fit(_rv_c, _f64_1d, _bounds_map), FitResult[_PXF2n])
 
 ###
 # goodness_of_fit
