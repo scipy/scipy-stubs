@@ -1,5 +1,6 @@
 from collections.abc import Callable, Sequence
-from typing import Any, Concatenate, Literal, TypedDict, overload, type_check_only
+from typing import Any, Concatenate, Literal, overload, type_check_only
+from typing_extensions import TypedDict
 
 import numpy as np
 import optype.numpy as onp
@@ -61,102 +62,119 @@ def find_peaks_cwt(
 # also returns the properties of `prominence`
 # https://github.com/scipy/scipy-stubs/issues/944#issuecomment-3413406314
 
-# 0
+# a closed TypedDict cannot be extended, so these are open
 
-@type_check_only  # {}
-class _PeakProperties_0(TypedDict): ...
-
-# 1
-
-@type_check_only  # {height}
-class _PeakProperties_h(TypedDict):
+@type_check_only
+class _PeakBase_h(TypedDict):
     peak_heights: onp.Array1D[np.float64]
 
-@type_check_only  # {threshold}
-class _PeakProperties_t(TypedDict):
+@type_check_only
+class _PeakBase_t(TypedDict):
     left_thresholds: onp.Array1D[np.float64]
     right_thresholds: onp.Array1D[np.float64]
 
-@type_check_only  # {prominence}
-class _PeakProperties_p(TypedDict):
+@type_check_only
+class _PeakBase_p(TypedDict):
     prominences: onp.Array1D[np.float64]
     left_bases: onp.Array1D[np.intp]
     right_bases: onp.Array1D[np.intp]
 
-@type_check_only  # {plateau_size}
-class _PeakProperties_s(TypedDict):
-    plateau_sizes: onp.Array1D[np.intp]
-    left_edges: onp.Array1D[np.intp]
-    right_edges: onp.Array1D[np.intp]
-
-# 2
-
-@type_check_only  # {height, threshold}
-class _PeakProperties_ht(_PeakProperties_h, _PeakProperties_t): ...
-
-@type_check_only  # {height, prominence}
-class _PeakProperties_hp(_PeakProperties_h, _PeakProperties_p): ...
-
-@type_check_only  # {height, plateau_size}
-class _PeakProperties_hs(_PeakProperties_h, _PeakProperties_s): ...
-
-@type_check_only  # {threshold, prominence}
-class _PeakProperties_tp(_PeakProperties_t, _PeakProperties_p): ...
-
-@type_check_only  # {threshold, plateau_size}
-class _PeakProperties_ts(_PeakProperties_t, _PeakProperties_s): ...
-
-@type_check_only  # {prominence, width}
-class _PeakProperties_pw(_PeakProperties_p):
+@type_check_only
+class _PeakBase_pw(_PeakBase_p):
     widths: onp.Array1D[np.float64]
     width_heights: onp.Array1D[np.float64]
     left_ips: onp.Array1D[np.float64]
     right_ips: onp.Array1D[np.float64]
 
+@type_check_only
+class _PeakBase_s(TypedDict):
+    plateau_sizes: onp.Array1D[np.intp]
+    left_edges: onp.Array1D[np.intp]
+    right_edges: onp.Array1D[np.intp]
+
+# 0
+
+@type_check_only  # {}
+class _PeakProperties_0(TypedDict, closed=True): ...
+
+# 1
+
+@type_check_only  # {height}
+class _PeakProperties_h(_PeakBase_h, closed=True): ...
+
+@type_check_only  # {threshold}
+class _PeakProperties_t(_PeakBase_t, closed=True): ...
+
+@type_check_only  # {prominence}
+class _PeakProperties_p(_PeakBase_p, closed=True): ...
+
+@type_check_only  # {plateau_size}
+class _PeakProperties_s(_PeakBase_s, closed=True): ...
+
+# 2
+
+@type_check_only  # {height, threshold}
+class _PeakProperties_ht(_PeakBase_h, _PeakBase_t, closed=True): ...
+
+@type_check_only  # {height, prominence}
+class _PeakProperties_hp(_PeakBase_h, _PeakBase_p, closed=True): ...
+
+@type_check_only  # {height, plateau_size}
+class _PeakProperties_hs(_PeakBase_h, _PeakBase_s, closed=True): ...
+
+@type_check_only  # {threshold, prominence}
+class _PeakProperties_tp(_PeakBase_t, _PeakBase_p, closed=True): ...
+
+@type_check_only  # {threshold, plateau_size}
+class _PeakProperties_ts(_PeakBase_t, _PeakBase_s, closed=True): ...
+
+@type_check_only  # {prominence, width}
+class _PeakProperties_pw(_PeakBase_pw, closed=True): ...
+
 @type_check_only  # {prominence, plateau_size}
-class _PeakProperties_ps(_PeakProperties_p, _PeakProperties_s): ...
+class _PeakProperties_ps(_PeakBase_p, _PeakBase_s, closed=True): ...
 
 # 3
 
 @type_check_only  # {height, threshold, prominence}
-class _PeakProperties_htp(_PeakProperties_ht, _PeakProperties_p): ...
+class _PeakProperties_htp(_PeakBase_h, _PeakBase_t, _PeakBase_p, closed=True): ...
 
 @type_check_only  # {height, threshold, plateau_size}
-class _PeakProperties_hts(_PeakProperties_ht, _PeakProperties_s): ...
+class _PeakProperties_hts(_PeakBase_h, _PeakBase_t, _PeakBase_s, closed=True): ...
 
 @type_check_only  # {height, prominence, width}
-class _PeakProperties_hpw(_PeakProperties_h, _PeakProperties_pw): ...
+class _PeakProperties_hpw(_PeakBase_h, _PeakBase_pw, closed=True): ...
 
 @type_check_only  # {height, prominence, plateau_size}
-class _PeakProperties_hps(_PeakProperties_hp, _PeakProperties_s): ...
+class _PeakProperties_hps(_PeakBase_h, _PeakBase_p, _PeakBase_s, closed=True): ...
 
 @type_check_only  # {threshold, prominence, width}
-class _PeakProperties_tpw(_PeakProperties_t, _PeakProperties_pw): ...
+class _PeakProperties_tpw(_PeakBase_t, _PeakBase_pw, closed=True): ...
 
 @type_check_only  # {threshold, prominence, plateau_size}
-class _PeakProperties_tps(_PeakProperties_t, _PeakProperties_ps): ...
+class _PeakProperties_tps(_PeakBase_t, _PeakBase_p, _PeakBase_s, closed=True): ...
 
 @type_check_only  # {prominence, width, plateau_size}
-class _PeakProperties_pws(_PeakProperties_pw, _PeakProperties_s): ...
+class _PeakProperties_pws(_PeakBase_pw, _PeakBase_s, closed=True): ...
 
 # 4
 
 @type_check_only  # {height, threshold, prominence, width}
-class _PeakProperties_htpw(_PeakProperties_ht, _PeakProperties_pw): ...
+class _PeakProperties_htpw(_PeakBase_h, _PeakBase_t, _PeakBase_pw, closed=True): ...
 
 @type_check_only  # {height, threshold, prominence, plateau_size}
-class _PeakProperties_htps(_PeakProperties_ht, _PeakProperties_ps): ...
+class _PeakProperties_htps(_PeakBase_h, _PeakBase_t, _PeakBase_p, _PeakBase_s, closed=True): ...
 
 @type_check_only  # {height, prominence, width, plateau_size}
-class _PeakProperties_hpws(_PeakProperties_h, _PeakProperties_pws): ...
+class _PeakProperties_hpws(_PeakBase_h, _PeakBase_pw, _PeakBase_s, closed=True): ...
 
 @type_check_only  # {threshold, prominence, width, plateau_size}
-class _PeakProperties_tpws(_PeakProperties_t, _PeakProperties_pws): ...
+class _PeakProperties_tpws(_PeakBase_t, _PeakBase_pw, _PeakBase_s, closed=True): ...
 
 # 5
 
 @type_check_only  # {height, threshold, prominence, width, plateau_size}
-class _PeakProperties_htpws(_PeakProperties_ht, _PeakProperties_pws): ...
+class _PeakProperties_htpws(_PeakBase_h, _PeakBase_t, _PeakBase_pw, _PeakBase_s, closed=True): ...
 
 # 0
 @overload  # {}
