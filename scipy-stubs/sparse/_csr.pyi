@@ -89,6 +89,8 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
     @override
     @type_check_only
     def __assoc_as_any__(self, /) -> csr_array[Any, _ShapeT_co]: ...
+    @type_check_only
+    def __assoc_inner_index__(self, /) -> onp.Array1D[_ScalarT_co]: ...
 
     #
     @overload  # sparse or dense (know dtype & shape)
@@ -397,6 +399,8 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     @override
     @type_check_only
     def __assoc_as_any__(self, /) -> csr_matrix[Any]: ...
+    @type_check_only
+    def __assoc_inner_index__(self, /) -> onp.Matrix[_ScalarT_co]: ...
 
     # NOTE: keep in sync with `csc_matrix.__init__`
     @overload  # matrix-like (known dtype)

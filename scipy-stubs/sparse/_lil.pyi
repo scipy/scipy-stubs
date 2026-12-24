@@ -108,6 +108,8 @@ class lil_array(_lil_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     @override
     @type_check_only
     def __assoc_as_any__(self, /) -> lil_array[Any]: ...
+    @type_check_only
+    def __assoc_inner_index__(self, /) -> coo_array[_ScalarT_co, tuple[int]]: ...
 
     # NOTE: keep the in sync with `lil_matrix.__init__`
     @overload  # matrix-like (known dtype), dtype: None
@@ -334,6 +336,8 @@ class lil_matrix(_lil_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     @override
     @type_check_only
     def __assoc_as_any__(self, /) -> lil_matrix[Any]: ...
+    @type_check_only
+    def __assoc_inner_index__(self, /) -> Self: ...
 
     # NOTE: keep the in sync with `lil_array.__init__`
     @overload  # matrix-like (known dtype), dtype: None

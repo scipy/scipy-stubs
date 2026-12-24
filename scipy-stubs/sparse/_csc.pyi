@@ -92,6 +92,8 @@ class csc_array(_csc_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     @override
     @type_check_only
     def __assoc_as_any__(self, /) -> csc_array[Any]: ...
+    @type_check_only
+    def __assoc_inner_index__(self, /) -> onp.Array1D[_ScalarT_co]: ...
 
     # NOTE: keep in sync with `csc_matrix.__init__`
     @overload  # matrix-like (known dtype)
@@ -307,6 +309,8 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     @override
     @type_check_only
     def __assoc_as_any__(self, /) -> csc_matrix[Any]: ...
+    @type_check_only
+    def __assoc_inner_index__(self, /) -> onp.Matrix[_ScalarT_co]: ...
 
     # NOTE: keep in sync with `csc_array.__init__`
     @overload  # matrix-like (known dtype)

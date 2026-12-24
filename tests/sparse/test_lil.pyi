@@ -6,7 +6,7 @@ import numpy as np
 import optype.numpy as onp
 
 from ._types import ScalarType, lil_arr, lil_mat
-from scipy.sparse import lil_array, lil_matrix
+from scipy.sparse import coo_array, lil_array, lil_matrix
 
 dtype: np.dtype[ScalarType]
 
@@ -15,6 +15,7 @@ _shape_nd: tuple[int, ...]
 
 data2: np.ndarray[tuple[int, int], np.dtype[ScalarType]]
 _f64_2d: onp.Array2D[np.float64]
+_py_i_1d: list[int]
 _py_f_2d: list[list[float]]
 
 ###
@@ -75,3 +76,7 @@ assert_type(lil_array(shape2, dtype=complex), lil_array[np.complex128])
 # .getnnz() (only matrix)
 assert_type(lil_mat.getnnz(), int)
 assert_type(lil_mat.getnnz(0), onp.Array1D[np.intp])
+
+# __getitem__
+assert_type(lil_arr[_py_i_1d, _py_i_1d], coo_array[ScalarType, tuple[int]])
+assert_type(lil_mat[_py_i_1d, _py_i_1d], lil_matrix[ScalarType])
