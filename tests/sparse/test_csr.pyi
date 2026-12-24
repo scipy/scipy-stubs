@@ -101,6 +101,10 @@ assert_type(csr_array(_py_f_1d, shape=(1, 2)), csr_array[Any, tuple[int, int]])
 assert_type(csr_array(_py_c_1d, shape=(1, 2)), csr_array[Any, tuple[int, int]])
 assert_type(csr_matrix(_py_f_2d, shape=_shape_nd), csr_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
+assert_type(csr_array(csr_vec, dtype=np.float64), csr_array[np.float64, tuple[int]])
+assert_type(csr_array(csr_arr, dtype=np.float64), csr_array[np.float64, tuple[int, int]])
+assert_type(csr_array(csr_arr, dtype=float), csr_array[Any, tuple[int, int]])
+
 # https://github.com/scipy/scipy-stubs/issues/1060
 
 assert_type(csr_array((_f32_nd, (_py_i_1d, _py_i_1d))), csr_array[np.float32])
