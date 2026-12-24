@@ -172,7 +172,8 @@ class _CanPPF(Protocol):
 
 @type_check_only
 class _HasX(Protocol):
-    x: float | npc.floating
+    @property
+    def x(self, /) -> float | npc.floating: ...
 
 ###
 
