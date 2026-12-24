@@ -167,7 +167,21 @@ def geometric_transform(
     mapping: _MappingFunc,
     output_shape: Sequence[int] | None = None,
     *,
-    output: type[int],
+    output: type[bool],
+    order: onp.ToInt = 3,
+    mode: _Mode = "constant",
+    cval: onp.ToComplex = 0.0,
+    prefilter: bool = True,
+    extra_arguments: tuple[object, ...] = (),
+    extra_keywords: dict[str, Any] | None = None,
+) -> onp.ArrayND[np.bool]: ...
+@overload
+def geometric_transform(
+    input: onp.ToComplexND,
+    mapping: _MappingFunc,
+    output_shape: Sequence[int] | None = None,
+    *,
+    output: type[op.JustInt],
     order: onp.ToInt = 3,
     mode: _Mode = "constant",
     cval: onp.ToComplex = 0.0,
@@ -387,7 +401,20 @@ def affine_transform(
     offset: onp.ToFloat | onp.ToFloat1D = 0.0,
     output_shape: Sequence[int] | None = None,
     *,
-    output: type[int],
+    output: type[bool],
+    order: onp.ToInt = 3,
+    mode: _Mode = "constant",
+    cval: onp.ToFloat = 0.0,
+    prefilter: bool = True,
+) -> onp.ArrayND[np.bool]: ...
+@overload
+def affine_transform(
+    input: onp.ToComplexND,
+    matrix: onp.ToFloat1D | onp.ToFloat2D,
+    offset: onp.ToFloat | onp.ToFloat1D = 0.0,
+    output_shape: Sequence[int] | None = None,
+    *,
+    output: type[op.JustInt],
     order: onp.ToInt = 3,
     mode: _Mode = "constant",
     cval: onp.ToFloat = 0.0,
@@ -485,7 +512,17 @@ def shift[ScalarT: np.generic](
 def shift(
     input: onp.ToComplexND,
     shift: onp.ToFloat | onp.ToFloatND,
-    output: type[int],
+    output: type[bool],
+    order: onp.ToInt = 3,
+    mode: _Mode = "constant",
+    cval: onp.ToFloat = 0.0,
+    prefilter: bool = True,
+) -> onp.ArrayND[np.bool]: ...
+@overload
+def shift(
+    input: onp.ToComplexND,
+    shift: onp.ToFloat | onp.ToFloatND,
+    output: type[op.JustInt],
     order: onp.ToInt = 3,
     mode: _Mode = "constant",
     cval: onp.ToFloat = 0.0,
@@ -589,7 +626,19 @@ def zoom[ScalarT: np.generic](
 def zoom(
     input: onp.ToComplexND,
     zoom: onp.ToFloat | onp.ToFloatND,
-    output: type[int],
+    output: type[bool],
+    order: onp.ToInt = 3,
+    mode: _Mode = "constant",
+    cval: onp.ToFloat = 0.0,
+    prefilter: bool = True,
+    *,
+    grid_mode: bool = False,
+) -> onp.ArrayND[np.bool]: ...
+@overload
+def zoom(
+    input: onp.ToComplexND,
+    zoom: onp.ToFloat | onp.ToFloatND,
+    output: type[op.JustInt],
     order: onp.ToInt = 3,
     mode: _Mode = "constant",
     cval: onp.ToFloat = 0.0,
@@ -703,7 +752,20 @@ def rotate(
     axes: tuple[int, int] = (1, 0),
     reshape: bool = True,
     *,
-    output: type[int],
+    output: type[bool],
+    order: onp.ToInt = 3,
+    mode: _Mode = "constant",
+    cval: onp.ToComplex = 0.0,
+    prefilter: bool = True,
+) -> onp.ArrayND[np.bool]: ...
+@overload
+def rotate(
+    input: onp.ToComplexND,
+    angle: onp.ToFloat,
+    axes: tuple[int, int] = (1, 0),
+    reshape: bool = True,
+    *,
+    output: type[op.JustInt],
     order: onp.ToInt = 3,
     mode: _Mode = "constant",
     cval: onp.ToComplex = 0.0,
