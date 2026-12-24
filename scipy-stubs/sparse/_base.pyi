@@ -113,6 +113,13 @@ _Complex128T = TypeVar("_Complex128T", bound=_Complex128Min, default=np.complex1
 class _CanTranspose(Protocol[_T_co]):
     def transpose(self, /) -> _T_co: ...
 
+@final
+@type_check_only
+class _CanMatrixTranspose(Protocol[_T_co]):
+    @property
+    def shape(self, /) -> onp.AtLeast2D: ...
+    def transpose(self, /) -> _T_co: ...
+
 # `np.ndarray` is not hashable
 @final
 @type_check_only
@@ -1100,7 +1107,7 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
 
     #
     @property
-    def mT[SelfT: _spbase[Any, onp.AtLeast2D]](self: SelfT) -> SelfT: ...  # ruff: ignore[custom-type-var-for-self]
+    def mT[OutT](self: _CanMatrixTranspose[OutT], /) -> OutT: ...
 
     #
     def diagonal(self, /, k: int = 0) -> onp.Array1D[_ScalarT_co]: ...  # only if 2-d
