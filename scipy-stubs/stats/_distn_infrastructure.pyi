@@ -84,7 +84,7 @@ type _Moment4 = L[
 ]  # fmt: skip
 
 type _MomentType = L[0, 1]
-type _FitMethod = L["MLE", "MM"]
+type _FitMethod = L["MLE", "mle", "MM", "mm"]
 
 _ShapeT = TypeVar("_ShapeT", bound=tuple[int, ...], default=tuple[int, ...])
 _FloatNDT = TypeVar("_FloatNDT", bound=_FloatOrND, default=_FloatOrND)
