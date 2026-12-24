@@ -110,11 +110,13 @@ assert_type(PoissonDisk(2).ncandidates, int)
 # MultivariateNormalQMC
 
 assert_type(MultivariateNormalQMC([0.0, 0.0]), MultivariateNormalQMC[Sobol])
+assert_type(MultivariateNormalQMC(0, 5), MultivariateNormalQMC[Sobol])
 assert_type(MultivariateNormalQMC([0.0, 0.0], _f64_2d), MultivariateNormalQMC[Sobol])
 assert_type(MultivariateNormalQMC([0.0, 0.0], cov_root=_f64_2d, inv_transform=False), MultivariateNormalQMC[Sobol])
 assert_type(MultivariateNormalQMC([0.0, 0.0], rng=0), MultivariateNormalQMC[Sobol])
 assert_type(MultivariateNormalQMC([0.0, 0.0], seed=0), MultivariateNormalQMC[Sobol])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(MultivariateNormalQMC([0.0, 0.0], engine=Halton(2)), MultivariateNormalQMC[Halton])
+assert_type(MultivariateNormalQMC(0, cov_root=5, engine=Halton(1)), MultivariateNormalQMC[Halton])
 assert_type(MultivariateNormalQMC([0.0, 0.0], engine=Halton(2), seed=0), MultivariateNormalQMC[Halton])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_type(MultivariateNormalQMC([0.0, 0.0]).engine, Sobol)
