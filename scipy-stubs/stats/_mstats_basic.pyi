@@ -306,18 +306,15 @@ def msign(x: onp.SequenceND[list[int]]) -> onp.ArrayND[np.int_]: ...
 @overload  # 1d ~float
 @deprecated("Will be removed in SciPy 2.4.0.")
 def msign(x: list[float]) -> onp.Array1D[np.float64]: ...
-@overload  # ?d ~float
+@overload  # ?d ~float | ~m8
 @deprecated("Will be removed in SciPy 2.4.0.")
-def msign(x: onp.SequenceND[list[float]]) -> onp.ArrayND[np.float64]: ...
+def msign(x: onp.SequenceND[list[float]] | onp.ArrayND[np.timedelta64]) -> onp.ArrayND[np.float64]: ...
 @overload  # 1d ~complex
 @deprecated("Will be removed in SciPy 2.4.0.")
 def msign(x: list[complex]) -> onp.Array1D[np.complex128]: ...
 @overload  # ?d ~complex
 @deprecated("Will be removed in SciPy 2.4.0.")
 def msign(x: onp.SequenceND[list[complex]]) -> onp.ArrayND[np.complex128]: ...
-@overload  # ?d ~m8
-@deprecated("Will be removed in SciPy 2.4.0.")
-def msign(x: onp.ArrayND[np.timedelta64]) -> onp.ArrayND[np.float64]: ...
 @overload  # ?d T@+number
 @deprecated("Will be removed in SciPy 2.4.0.")
 def msign[ShapeT: tuple[int, ...], ScalarT: npc.number | np.object_](
@@ -345,9 +342,6 @@ def pearsonr(x: onp.ToFloat32_ND, y: onp.ToJustFloat32_ND) -> PearsonRResult[np.
 @overload  # ~f16, +float16
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.pearsonr` instead.")
 def pearsonr(x: onp.ToJustFloat16_ND, y: onp.ToFloat16_ND) -> PearsonRResult[np.float16, np.float32]: ...
-@overload  # +float16, ~f16
-@deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.pearsonr` instead.")
-def pearsonr(x: onp.ToFloat16_ND, y: onp.ToJustFloat16_ND) -> PearsonRResult[np.float16, np.float32]: ...
 @overload  # +floating, +floating
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.pearsonr` instead.")
 def pearsonr(x: onp.ToFloatND, y: onp.ToFloatND) -> PearsonRResult[np.float64 | Any, np.float64 | Any]: ...
@@ -2138,11 +2132,6 @@ def variation[InexactT: npc.inexact](a: onp.ToArrayND[InexactT, InexactT], axis:
 def variation(
     a: onp.ArrayND[_AsF64, _JustAnyShape], axis: SupportsIndex = 0, ddof: onp.ToInt = 0
 ) -> onp.MArray[np.float64] | Any: ...
-@overload  # ?d ~c128, axis=<given> (default)
-@deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.variation` instead.")
-def variation(
-    a: onp.ArrayND[np.complex128, _JustAnyShape], axis: SupportsIndex = 0, ddof: onp.ToInt = 0
-) -> onp.MArray[np.complex128] | Any: ...
 @overload  # ?d T@inexact, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.variation` instead.")
 def variation[InexactT: npc.inexact](
