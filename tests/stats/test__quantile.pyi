@@ -16,6 +16,8 @@ _f64_2d: onp.Array2D[np.float64]
 _f64_3d: onp.Array3D[np.float64]
 _f64_nd: onp.ArrayND[np.float64]
 
+_i64_1d: onp.Array1D[np.int64]
+
 _f32_1d: onp.Array1D[np.float32]
 _f32_2d: onp.Array2D[np.float32]
 _f32_3d: onp.Array3D[np.float32]
@@ -58,6 +60,8 @@ assert_type(quantile(_f32_1d, _f64_1d), onp.ArrayND[np.float64])
 # `weights` co-promotes with `x` as well, so a weighted float32 `x` falls back to the gradual overload
 assert_subtype[onp.ArrayND[np.float64] | np.float64 | Any](quantile(_f32_1d, 0.5, weights=_f64_1d))
 assert_type(quantile(_py_f_1d, 0.5, weights=_f64_1d), np.float64)
+assert_type(quantile(_f64_1d, 0.5, weights=_i64_1d), np.float64)
+assert_type(quantile(_f64_2d, 0.5, weights=_i64_1d), onp.Array1D[np.float64])
 
 assert_type(quantile(_py_f_1d, _f64_1d), onp.ArrayND[np.float64])
 assert_type(quantile(_py_f_2d, _f64_1d), onp.ArrayND[np.float64])
