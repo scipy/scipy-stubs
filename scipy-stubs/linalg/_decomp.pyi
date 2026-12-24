@@ -896,6 +896,36 @@ def eigh(
     subset_by_value: _EigHSubsetByValue | None = None,
     driver: _DriverEV | _DriverGV | None = None,
 ) -> onp.ArrayND[np.float64 | Any]: ...
+@overload  # +float, +float | None, eigvals_only: bool
+def eigh(
+    a: onp.ToFloatND,
+    b: onp.ToFloatND | None = None,
+    *,
+    lower: bool = True,
+    eigvals_only: bool,
+    overwrite_a: bool = False,
+    overwrite_b: bool = False,
+    type: _EigHType = 1,
+    check_finite: bool = True,
+    subset_by_index: _EigHSubsetByIndex | None = None,
+    subset_by_value: _EigHSubsetByValue | None = None,
+    driver: _DriverEV | _DriverGV | None = None,
+) -> tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any]] | onp.ArrayND[np.float64 | Any]: ...
+@overload  # catch-all, eigvals_only: bool
+def eigh(
+    a: onp.ToComplexND,
+    b: onp.ToComplexND | None = None,
+    *,
+    lower: bool = True,
+    eigvals_only: bool,
+    overwrite_a: bool = False,
+    overwrite_b: bool = False,
+    type: _EigHType = 1,
+    check_finite: bool = True,
+    subset_by_index: _EigHSubsetByIndex | None = None,
+    subset_by_value: _EigHSubsetByValue | None = None,
+    driver: _DriverEV | _DriverGV | None = None,
+) -> tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.complex128 | Any]] | onp.ArrayND[np.float64 | Any]: ...
 
 #
 @overload  # +f64
@@ -2084,6 +2114,17 @@ def eigh_tridiagonal(
     tol: onp.ToFloat = 0.0,
     lapack_driver: _DriverSTE | _DriverAuto = "auto",
 ) -> onp.ArrayND[np.float64 | Any]: ...
+@overload  # catch-all, eigvals_only: bool
+def eigh_tridiagonal(
+    d: onp.ToFloatND,
+    e: onp.ToFloatND,
+    eigvals_only: bool,
+    select: _Select = "a",
+    select_range: _SelectRange | None = None,
+    check_finite: bool = True,
+    tol: onp.ToFloat = 0.0,
+    lapack_driver: _DriverSTE | _DriverAuto = "auto",
+) -> tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any]] | onp.ArrayND[np.float64 | Any]: ...
 
 #
 @overload  # +f64

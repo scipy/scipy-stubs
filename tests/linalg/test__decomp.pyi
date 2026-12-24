@@ -38,6 +38,8 @@ _py_f_1d: list[float]
 _py_f_2d: list[list[float]]
 _py_c_2d: list[list[complex]]
 
+_bool: bool
+
 ###
 # eigvals
 
@@ -182,6 +184,11 @@ eigh_tridiagonal(_c128_nd, _c128_nd)  # type: ignore[arg-type]  # pyright:ignore
 assert_subtype[tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]](eigh_tridiagonal(_any_nd, _any_nd))
 assert_subtype[onp.ArrayND[np.float64]](eigh_tridiagonal(_any_nd, _any_nd, True))
 
+assert_type(
+    eigh_tridiagonal(_f64_nd, _f64_nd, _bool),
+    tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any]] | onp.ArrayND[np.float64 | Any],
+)
+
 ###
 # eigh
 
@@ -221,6 +228,15 @@ assert_type(eigh(_c256_nd, eigvals_only=True), onp.ArrayND[np.float64])  # pyrig
 
 assert_subtype[tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]](eigh(_any_nd))
 assert_subtype[onp.ArrayND[np.float64]](eigh(_any_nd, eigvals_only=True))
+
+assert_type(
+    eigh(_f64_nd, eigvals_only=_bool),
+    tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any]] | onp.ArrayND[np.float64 | Any],
+)
+assert_type(
+    eigh(_c128_nd, eigvals_only=_bool),
+    tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.complex128 | Any]] | onp.ArrayND[np.float64 | Any],
+)
 
 ###
 # eig
