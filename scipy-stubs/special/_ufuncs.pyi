@@ -4,8 +4,8 @@
 # mypy: disable-error-code="overload-overlap, override"
 # ty: ignore[incompatible-property-override]
 
-from typing import Any, Literal as L, LiteralString, TypedDict, Unpack, final, overload, override, type_check_only
-from typing_extensions import deprecated
+from typing import Any, Literal as L, LiteralString, Unpack, final, overload, override, type_check_only
+from typing_extensions import TypedDict, deprecated
 
 import numpy as np
 import numpy.typing as npt
@@ -3751,7 +3751,7 @@ class _UFunc52f[NameT: LiteralString](_UFunc52[NameT]):
 type _ErrOption = L["ignore", "warn", "raise"]
 
 @type_check_only
-class _ErrDict(TypedDict):
+class _ErrDict(TypedDict, closed=True):
     singular: _ErrOption
     underflow: _ErrOption
     overflow: _ErrOption

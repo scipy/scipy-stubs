@@ -4,7 +4,8 @@
 # mypy: disable-error-code=overload-overlap
 
 from collections.abc import Callable, Sequence
-from typing import Any, Literal as L, Never, TypedDict, overload, type_check_only
+from typing import Any, Literal as L, Never, overload, type_check_only
+from typing_extensions import TypedDict
 
 import numpy as np
 import numpy_typing_compat as nptc
@@ -92,7 +93,7 @@ type _ToResampleWindow[InexactT: npc.inexact] = Callable[[onp.Array1D[InexactT]]
 type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
 
 @type_check_only
-class _ConvMeasureDict(TypedDict):
+class _ConvMeasureDict(TypedDict, closed=True):
     direct: float
     fft: float
     oa: float

@@ -1,6 +1,7 @@
 # type-check-only typing utilities used internally by scipy-stubs, with no guarantee of API stability
 
-from typing import Literal, NotRequired, TypedDict, type_check_only
+from typing import Literal, NotRequired, type_check_only
+from typing_extensions import TypedDict
 
 import numpy as np
 import optype.numpy as onp
@@ -24,7 +25,7 @@ class QuadOpts(TypedDict, total=False):
     wopts: tuple[_IntLike, onp.ArrayND[np.float32 | np.float64]]
 
 @type_check_only
-class QuadInfoDict(TypedDict):
+class QuadInfoDict(TypedDict, closed=True):
     neval: int
     last: int
     alist: onp.Array1D[np.float64]
