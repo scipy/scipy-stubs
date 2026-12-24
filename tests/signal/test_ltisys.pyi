@@ -156,7 +156,8 @@ assert_type(ZerosPolesGain(_f64_1d, _f64_1d, 5, dt=0.1), ZerosPolesGainDiscrete[
 assert_type(ZerosPolesGain(_c128_1d, _f64_1d, 5, dt=0.1), ZerosPolesGainDiscrete[np.complex128, np.float64, float])  # type: ignore[assert-type]
 assert_type(_zpk_cont_i64.to_tf(), TransferFunction[np.float64, None])
 assert_type(_zpk_cont_i64.to_ss(), StateSpace[np.float64, np.float64, None])
-assert_type(_zpk_cont_i64.to_discrete(0.1), ZerosPolesGainDiscrete[np.float64, np.float64, float])
+assert_type(_zpk_cont_i64.to_discrete(0.1), ZerosPolesGainDiscrete[np.float64 | Any, np.float64 | Any, float])
+assert_type(_zpk_cont_f64.to_discrete(0.1), ZerosPolesGainDiscrete[np.float64 | Any, np.float64 | Any, float])
 assert_type(_zpk_cont_i64.impulse(), tuple[_VecF64, _ArrF64])
 assert_type(_zpk_cont_i64.bode(), tuple[_VecF64, _VecF64, _VecF64])
 assert_type(_zpk_cont_i64.freqresp(), tuple[_VecF64, _VecC128])
