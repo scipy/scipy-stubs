@@ -1257,7 +1257,7 @@ def pmean(
     keepdims: bool = False,
 ) -> Any: ...
 
-# NOTE: The two mypy `overload-overlap` errors are false positive
+# NOTE: The three mypy `overload-overlap` errors are false positive
 @overload  # int {0,1}d, keepdims=False (default)
 def mode(
     a: int | Sequence[int], axis: int | None = 0, nan_policy: NanPolicy = "propagate", keepdims: L[False] = False
@@ -1301,6 +1301,10 @@ def mode(
 def mode(  # type: ignore[overload-overlap]
     a: Sequence[onp.SequenceND[op.JustFloat]], axis: int = 0, nan_policy: NanPolicy = "propagate", keepdims: bool = False
 ) -> ModeResult[onp.ArrayND[np.float64], onp.ArrayND[np.intp]]: ...
+@overload  # T@real ?d, keepdims=False (default)  (workaround)
+def mode[ST: _Real0D](  # type: ignore[overload-overlap]
+    a: onp.ArrayND[ST, _JustAnyShape], axis: int = 0, nan_policy: NanPolicy = "propagate", keepdims: L[False] = False
+) -> ModeResult[ST | Any, np.intp | Any]: ...
 @overload  # T@real {0,1}d, keepdims=False (default)
 def mode[ST: _Real0D](
     a: ST | onp.ToArrayStrict1D[Never, ST], axis: int | None = 0, nan_policy: NanPolicy = "propagate", keepdims: L[False] = False
