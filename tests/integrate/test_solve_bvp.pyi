@@ -53,3 +53,21 @@ def _fun_jac1(
 assert_type(solve_bvp(fun0, bc0, x, y, fun_jac=_fun_jac0, bc_jac=_bc_jac0).y, onp.Array2D[np.float64])
 assert_type(solve_bvp(fun1, bc1, x, y, p=[6], fun_jac=_fun_jac1).y, onp.Array2D[np.float64])
 assert_type(solve_bvp(_fun_c128, _bc_c128, x, _z, fun_jac=_fun_jac_c128, bc_jac=_bc_jac_c128).y, onp.Array2D[np.complex128])
+
+# complex `p` and `S`
+
+_c128_1d: onp.Array1D[np.complex128] = ...
+
+def _fun_p_c128(
+    x: npt.NDArray[np.float64], y: npt.NDArray[np.complex128], p: npt.NDArray[np.complex128]
+) -> npt.NDArray[np.complex128]: ...
+def _bc_p_c128(
+    ya: npt.NDArray[np.complex128], yb: npt.NDArray[np.complex128], p: npt.NDArray[np.complex128]
+) -> npt.NDArray[np.complex128]: ...
+def _fun_jac_p_c128(
+    x: npt.NDArray[np.float64], y: npt.NDArray[np.complex128], p: npt.NDArray[np.complex128]
+) -> tuple[npt.NDArray[np.complex128], npt.NDArray[np.complex128]]: ...
+
+assert_type(solve_bvp(_fun_c128, _bc_c128, x, _z, S=_z).y, onp.Array2D[np.complex128])
+assert_type(solve_bvp(_fun_p_c128, _bc_p_c128, x, _z, _c128_1d).p, onp.Array1D[np.complex128] | Any)
+assert_type(solve_bvp(_fun_p_c128, _bc_p_c128, x, _z, [1j], fun_jac=_fun_jac_p_c128).p, onp.Array1D[np.complex128] | Any)
