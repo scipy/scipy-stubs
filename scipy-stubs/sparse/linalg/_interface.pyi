@@ -740,10 +740,8 @@ class IdentityOperator(LinearOperator[_SCT_co, _ShapeT_co], Generic[_SCT_co, _Sh
 def aslinearoperator[LinearOperatorT: LinearOperator[Any, Any]](A: LinearOperatorT) -> LinearOperatorT: ...
 @overload
 def aslinearoperator[ScalarT: _Scalar, ShapeT: _Shape](
-    A: nptc.CanArray[ShapeT, np.dtype[ScalarT]],
+    A: nptc.CanArray[ShapeT, np.dtype[ScalarT]] | _spbase[ScalarT, ShapeT],
 ) -> MatrixLinearOperator[ScalarT, ShapeT]: ...
-@overload
-def aslinearoperator[ScalarT: _Scalar, ShapeT: _Shape](A: _spbase[ScalarT, ShapeT]) -> MatrixLinearOperator[ScalarT, ShapeT]: ...
 @overload
 def aslinearoperator[ScalarT: _Scalar, ShapeT: _Shape](
     A: _HasShapeAndDTypeAndMatVec[ScalarT, ShapeT] | _HasShapeAndDTypeAndMatMat[ScalarT, ShapeT],
