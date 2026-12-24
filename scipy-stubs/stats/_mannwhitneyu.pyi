@@ -53,6 +53,7 @@ def mwu_result_object[StatT: npc.floating | onp.ArrayND[npc.floating], PValT: np
     statistic: StatT, pvalue: PValT, zstatistic: object | None = None
 ) -> MannwhitneyuResult[StatT, PValT]: ...
 
+# NOTE: in practice, `?d` input is mostly 1d (0d result), and `Nd` is mostly >3d input or a tuple `axis` (>0d result)
 # NOTE: `axis=None` can also be passed positionally at runtime, but that isn't done in practice, so we only accept it as keyword.
 @overload  # ?d ~f64, +f64
 def mannwhitneyu(
@@ -65,7 +66,7 @@ def mannwhitneyu(
     *,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> _MannwhitneyuResult0D[np.float64] | _MannwhitneyuResultND[np.float64, _AnyShape]: ...
+) -> _MannwhitneyuResult0D[np.float64 | Any]: ...
 @overload  # ?d +f64, ~f64
 def mannwhitneyu(
     x: onp.ArrayND[_ToFloat64, _JustAnyShape],
@@ -77,7 +78,7 @@ def mannwhitneyu(
     *,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> _MannwhitneyuResult0D[np.float64] | _MannwhitneyuResultND[np.float64, _AnyShape]: ...
+) -> _MannwhitneyuResult0D[np.float64 | Any]: ...
 @overload  # ?d ~f32, +f32
 def mannwhitneyu(
     x: onp.ArrayND[np.float32, _JustAnyShape],
@@ -89,7 +90,7 @@ def mannwhitneyu(
     *,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> _MannwhitneyuResult0D[np.float32] | _MannwhitneyuResultND[np.float32, _AnyShape]: ...
+) -> _MannwhitneyuResult0D[np.float32 | Any]: ...
 @overload  # ?d +f32, ~f32
 def mannwhitneyu(
     x: onp.ArrayND[_ToFloat32, _JustAnyShape],
@@ -101,7 +102,7 @@ def mannwhitneyu(
     *,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> _MannwhitneyuResult0D[np.float32] | _MannwhitneyuResultND[np.float32, _AnyShape]: ...
+) -> _MannwhitneyuResult0D[np.float32 | Any]: ...
 @overload  # 1d ~f64, +f64
 def mannwhitneyu(
     x: onp.ToArrayStrict1D[float, _AsFloat64],
@@ -257,7 +258,7 @@ def mannwhitneyu(
     *,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> _MannwhitneyuResult0D[np.float64] | _MannwhitneyuResultND[np.float64, _AnyShape]: ...
+) -> MannwhitneyuResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any]: ...
 @overload  # Nd +f64, ~f64
 def mannwhitneyu(
     x: onp.ToArrayND[float, _ToFloat64],
@@ -269,7 +270,7 @@ def mannwhitneyu(
     *,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> _MannwhitneyuResult0D[np.float64] | _MannwhitneyuResultND[np.float64, _AnyShape]: ...
+) -> MannwhitneyuResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any]: ...
 @overload  # Nd ~f64, +f64, axis=None
 def mannwhitneyu(
     x: onp.ToArrayND[float, _AsFloat64],
@@ -329,7 +330,7 @@ def mannwhitneyu(
     *,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> _MannwhitneyuResult0D[np.float32] | _MannwhitneyuResultND[np.float32, _AnyShape]: ...
+) -> MannwhitneyuResult[onp.ArrayND[np.float32] | Any, onp.ArrayND[np.float32] | Any]: ...
 @overload  # Nd +f32, ~f32
 def mannwhitneyu(
     x: onp.ArrayND[_ToFloat32],
@@ -341,7 +342,7 @@ def mannwhitneyu(
     *,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> _MannwhitneyuResult0D[np.float32] | _MannwhitneyuResultND[np.float32, _AnyShape]: ...
+) -> MannwhitneyuResult[onp.ArrayND[np.float32] | Any, onp.ArrayND[np.float32] | Any]: ...
 @overload  # Nd ~f32, +f32, axis=None
 def mannwhitneyu(
     x: onp.ArrayND[np.float32],
@@ -401,7 +402,7 @@ def mannwhitneyu(
     *,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> _MannwhitneyuResult0D[np.float64 | Any] | _MannwhitneyuResultND[np.float64 | Any, _AnyShape]: ...
+) -> _MannwhitneyuResult0D[np.float64 | Any]: ...
 @overload  # Nd +floating, axis=None  (keyword)
 def mannwhitneyu(
     x: onp.ToFloatND,
