@@ -442,7 +442,7 @@ def gmean(
 ) -> np.float64 | onp.ArrayND[np.float64]: ...
 @overload  # 1d T@inexact
 def gmean[InexactT: npc.inexact](
-    a: onp.Array1D[InexactT],
+    a: onp.ToArrayStrict1D[InexactT, InexactT],
     axis: int = 0,
     dtype: None = None,
     weights: onp.ToFloat1D | None = None,
@@ -472,7 +472,7 @@ def gmean(
 ) -> np.complex128: ...
 @overload  # 2d T@inexact
 def gmean[InexactT: npc.inexact](
-    a: onp.Array2D[InexactT],
+    a: onp.ToArrayStrict2D[InexactT, InexactT],
     axis: int = 0,
     dtype: None = None,
     weights: onp.ToFloat1D | onp.ToFloat2D | None = None,
@@ -502,7 +502,7 @@ def gmean(
 ) -> onp.Array1D[np.complex128]: ...
 @overload  # Nd T@inexact
 def gmean[InexactT: npc.inexact](
-    a: onp.ArrayND[InexactT],
+    a: _ToGenericND[InexactT],
     axis: int | tuple[int, ...] = 0,
     dtype: None = None,
     weights: onp.ToFloatND | None = None,
@@ -522,7 +522,7 @@ def gmean[InexactT: npc.inexact, ShapeT: tuple[int, ...]](
 ) -> onp.ArrayND[InexactT, ShapeT]: ...
 @overload  # Nd T@inexact, axis=None
 def gmean[InexactT: npc.inexact](
-    a: onp.ArrayND[InexactT],
+    a: _ToGenericND[InexactT],
     axis: None,
     dtype: None = None,
     weights: onp.ToFloatND | None = None,
@@ -714,7 +714,7 @@ def hmean(
 ) -> np.float64 | onp.ArrayND[np.float64]: ...
 @overload  # 1d T@inexact
 def hmean[InexactT: npc.inexact](
-    a: onp.Array1D[InexactT],
+    a: onp.ToArrayStrict1D[InexactT, InexactT],
     axis: int = 0,
     dtype: None = None,
     *,
@@ -744,7 +744,7 @@ def hmean(
 ) -> np.complex128: ...
 @overload  # 2d T@inexact
 def hmean[InexactT: npc.inexact](
-    a: onp.Array2D[InexactT],
+    a: onp.ToArrayStrict2D[InexactT, InexactT],
     axis: int = 0,
     dtype: None = None,
     *,
@@ -774,7 +774,7 @@ def hmean(
 ) -> onp.Array1D[np.complex128]: ...
 @overload  # Nd T@inexact
 def hmean[InexactT: npc.inexact](
-    a: onp.ArrayND[InexactT],
+    a: _ToGenericND[InexactT],
     axis: int | tuple[int, ...] = 0,
     dtype: None = None,
     *,
@@ -794,7 +794,7 @@ def hmean[InexactT: npc.inexact, ShapeT: tuple[int, ...]](
 ) -> onp.ArrayND[InexactT, ShapeT]: ...
 @overload  # Nd T@inexact, axis=None
 def hmean[InexactT: npc.inexact](
-    a: onp.ArrayND[InexactT],
+    a: _ToGenericND[InexactT],
     axis: None,
     dtype: None = None,
     *,
@@ -988,7 +988,7 @@ def pmean(
 ) -> np.float64 | onp.ArrayND[np.float64]: ...
 @overload  # 1d T@inexact
 def pmean[InexactT: npc.inexact](
-    a: onp.Array1D[InexactT],
+    a: onp.ToArrayStrict1D[InexactT, InexactT],
     p: float,
     *,
     axis: int = 0,
@@ -1021,7 +1021,7 @@ def pmean(
 ) -> np.complex128: ...
 @overload  # 2d T@inexact
 def pmean[InexactT: npc.inexact](
-    a: onp.Array2D[InexactT],
+    a: onp.ToArrayStrict2D[InexactT, InexactT],
     p: float,
     *,
     axis: int = 0,
@@ -1054,7 +1054,7 @@ def pmean(
 ) -> onp.Array1D[np.complex128]: ...
 @overload  # Nd T@inexact
 def pmean[InexactT: npc.inexact](
-    a: onp.ArrayND[InexactT],
+    a: _ToGenericND[InexactT],
     p: float,
     *,
     axis: int | tuple[int, ...] = 0,
@@ -1076,7 +1076,7 @@ def pmean[InexactT: npc.inexact, ShapeT: tuple[int, ...]](
 ) -> onp.ArrayND[InexactT, ShapeT]: ...
 @overload  # Nd T@inexact, axis=None
 def pmean[InexactT: npc.inexact](
-    a: onp.ArrayND[InexactT],
+    a: _ToGenericND[InexactT],
     p: float,
     *,
     axis: None,

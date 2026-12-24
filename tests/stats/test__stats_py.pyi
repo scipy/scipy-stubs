@@ -232,6 +232,11 @@ assert_type(gmean(_f64_3d, axis=(1, 2), dtype=float), Any)
 
 assert_type(gmean(_py_f_2d, axis=(0, 1)), np.float64 | onp.ArrayND[np.float64])
 
+assert_type(gmean([_f32_0d, _f32_0d]), np.float32)
+assert_type(gmean([_f64_1d, _f64_1d]), onp.Array1D[np.float64])
+assert_type(gmean([_f64_2d, _f64_2d]), np.float64 | onp.ArrayND[np.float64])
+assert_type(gmean([_f32_1d, _f32_1d], axis=None), np.float32)
+
 # hmean (same as above)
 
 assert_type(hmean(_py_i_1d), np.float64)
@@ -324,6 +329,11 @@ assert_type(hmean(_f64_3d, axis=(1, 2), dtype=float), Any)
 
 assert_type(hmean(_py_f_2d, axis=(0, 1)), np.float64 | onp.ArrayND[np.float64])
 
+assert_type(hmean([_f32_0d, _f32_0d]), np.float32)
+assert_type(hmean([_f64_1d, _f64_1d]), onp.Array1D[np.float64])
+assert_type(hmean([_f64_2d, _f64_2d]), np.float64 | onp.ArrayND[np.float64])
+assert_type(hmean([_f32_1d, _f32_1d], axis=None), np.float32)
+
 # pmean (same as above)
 
 assert_type(pmean(_py_i_1d, 2), np.float64)
@@ -415,6 +425,11 @@ assert_type(pmean(_f64_nd, 2, dtype=np.float16, axis=(1, 2), keepdims=True), onp
 assert_type(pmean(_f64_3d, 2, axis=(1, 2), dtype=float), Any)
 
 assert_type(pmean(_py_f_2d, 2, axis=(0, 1)), np.float64 | onp.ArrayND[np.float64])
+
+assert_type(pmean([_f32_0d, _f32_0d], 2), np.float32)
+assert_type(pmean([_f64_1d, _f64_1d], 2), onp.Array1D[np.float64])
+assert_type(pmean([_f64_2d, _f64_2d], 2), np.float64 | onp.ArrayND[np.float64])
+assert_type(pmean([_f32_1d, _f32_1d], 2, axis=None), np.float32)
 
 # tmean
 
