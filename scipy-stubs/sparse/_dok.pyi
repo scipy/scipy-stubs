@@ -581,7 +581,7 @@ class dok_matrix(_dok_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
     def __init__(
         self,
         /,
-        arg1: onp.ToComplex2D | _ToShape2D | _spbase,
+        arg1: onp.ToComplex2D | tuple[SupportsIndex, ...] | _spbase,
         shape: _ToShapeND | None = None,
         dtype: npt.DTypeLike | None = None,
         copy: bool = False,
