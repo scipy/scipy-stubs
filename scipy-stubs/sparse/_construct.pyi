@@ -84,9 +84,9 @@ type _DataRVS = Callable[[int], onp.ArrayND[_Numeric]]
 
 type _ToBlocks[T] = Seq[Seq[T | None]]
 type _ToBlocksSpArray[ScalarT: _Numeric] = _ToBlocks[_SpArray2D[ScalarT]]
-type _ToBlocksCanStackAs[ScalarT: _Numeric, T] = _ToBlocks[_CanStackAs[ScalarT, T]]
+type _ToBlocksCanStackAs[ScalarT: _Numeric, T] = Seq[Seq[_CanStackAs[ScalarT, T]]]
 type _ToBlocksSparse[ScalarT: _Numeric] = _ToBlocks[_spbase[ScalarT]]
-type _ToBlocksUnkown = _ToBlocksSpArray[_Numeric] | onp.ArrayND[np.object_]
+type _ToBlocksUnkown = _ToBlocksSparse[_Numeric] | onp.ArrayND[np.object_]
 
 type _ToMatsDiag[ScalarT: _Numeric] = Iterable[_spbase[ScalarT] | onp.ToArrayND[ScalarT]]
 type _ToMatsDiagUnknown = Iterable[_spbase | onp.ArrayND[_Numeric] | complex | Seq[onp.ToComplex] | Seq[onp.ToComplex1D]]
@@ -1852,16 +1852,16 @@ def vstack(
 ) -> Incomplete: ...
 
 #
-@overload  # type: ignore[performance-limit]  # blocks: <matrix | None, known>, format: <default>, dtype: <default>
+@overload  # type: ignore[performance-limit]  # blocks: <array, known>, format: <default>, dtype: <default>
+def block_array[T: sparray](blocks: Seq[Seq[_CanStack[T]]], *, format: None = None, dtype: None = None) -> T: ...
+@overload  # blocks: <sparse | None, known>, format: <default>, dtype: <default>
 def block_array[ScalarT: _Numeric](
-    blocks: _ToBlocks[spmatrix[ScalarT]], *, format: None = None, dtype: None = None
+    blocks: _ToBlocksSparse[ScalarT], *, format: None = None, dtype: None = None
 ) -> _COOArray2D[ScalarT] | Any: ...
 @overload  # blocks: <matrix | None, unknown>, format: <default>, dtype: <unknown>
 def block_array(
     blocks: _ToBlocks[spmatrix], *, format: None = None, dtype: _ToDType | onp.ToDType[_Numeric] | None
 ) -> _COOArray2D[Any] | Any: ...
-@overload  # blocks: <known, known>, format: <default>, dtype: <default>
-def block_array[T](blocks: _ToBlocks[_CanStack[T]], *, format: None = None, dtype: None = None) -> T: ...
 @overload  # blocks: <array, known>, format: "bsr", dtype: <default>
 def block_array[ScalarT: _Numeric](
     blocks: _ToBlocksSpArray[ScalarT], *, format: _FmtBSR, dtype: None = None
@@ -1990,8 +1990,10 @@ def block_array[ScalarT: _Numeric](
 def block_array[T](blocks: _ToBlocksCanStackAs[Any, T], *, format: None = None, dtype: _ToDType | None = None) -> T: ...
 @overload  # blocks: <unknown, unknown>, format: "bsr", dtype: <unknown>
 def block_array(blocks: _ToBlocksUnkown, *, format: _FmtBSR, dtype: _ToDType | None = None) -> bsr_array: ...
-@overload  # blocks: <unknown, unknown>, format: "coo", dtype: <unknown>
-def block_array(blocks: _ToBlocksUnkown, *, format: _FmtCOO, dtype: _ToDType | None = None) -> _COOArray2D[Any]: ...
+@overload  # blocks: <unknown, unknown>, format: "coo" | <default>, dtype: <unknown>
+def block_array(
+    blocks: _ToBlocksUnkown, *, format: _FmtCOO | None = None, dtype: _ToDType | None = None
+) -> _COOArray2D[Any] | Any: ...
 @overload  # blocks: <unknown, unknown>, format: "csc", dtype: <unknown>
 def block_array(blocks: _ToBlocksUnkown, *, format: _FmtCSC, dtype: _ToDType | None = None) -> csc_array: ...
 @overload  # blocks: <unknown, unknown>, format: "csr", dtype: <unknown>
