@@ -53,7 +53,7 @@ def mwu_result_object[StatT: npc.floating | onp.ArrayND[npc.floating], PValT: np
     statistic: StatT, pvalue: PValT, zstatistic: object | None = None
 ) -> MannwhitneyuResult[StatT, PValT]: ...
 
-#
+# NOTE: `axis=None` can also be passed positionally at runtime, but that isn't done in practice, so we only accept it as keyword.
 @overload  # ?d ~f64, +f64
 def mannwhitneyu(
     x: onp.ArrayND[_AsFloat64, _JustAnyShape],
