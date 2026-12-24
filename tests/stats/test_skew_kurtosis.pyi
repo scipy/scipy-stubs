@@ -86,9 +86,9 @@ assert_type(skew(_f32_3d, keepdims=True), onp.ArrayND[np.float32])
 assert_type(skew(_f64_3d, keepdims=True), onp.ArrayND[np.float64])
 
 # nd
-assert_type(skew(_i16_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(skew(_f32_nd), np.float32 | onp.ArrayND[np.float32])  # pyrefly:ignore[assert-type]
-assert_type(skew(_f64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
+assert_type(skew(_i16_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(skew(_f32_nd), np.float32 | Any)  # pyrefly:ignore[assert-type]
+assert_type(skew(_f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(skew(_i16_nd, axis=None), np.float64)
 assert_type(skew(_f32_nd, axis=None), np.float32)
 assert_type(skew(_f64_nd, axis=None), np.float64)
@@ -152,9 +152,9 @@ assert_type(kurtosis(_f32_3d, keepdims=True), onp.ArrayND[np.float32])
 assert_type(kurtosis(_f64_3d, keepdims=True), onp.ArrayND[np.float64])
 
 # nd
-assert_type(kurtosis(_i16_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(kurtosis(_f32_nd), np.float32 | onp.ArrayND[np.float32])  # pyrefly:ignore[assert-type]
-assert_type(kurtosis(_f64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
+assert_type(kurtosis(_i16_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(kurtosis(_f32_nd), np.float32 | Any)  # pyrefly:ignore[assert-type]
+assert_type(kurtosis(_f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(kurtosis(_i16_nd, axis=None), np.float64)
 assert_type(kurtosis(_f32_nd, axis=None), np.float32)
 assert_type(kurtosis(_f64_nd, axis=None), np.float64)

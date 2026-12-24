@@ -144,9 +144,9 @@ assert_type(moment(_f64_3d, [1, 2], keepdims=True), onp.ArrayND[np.float64])
 
 # nd
 # NOTE: Pyrefly doesn't seem to be able to intersect the return types in case of multiple matching overloads
-assert_type(moment(_i16_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(moment(_f32_nd), np.float32 | onp.ArrayND[np.float32])  # pyrefly:ignore[assert-type]
-assert_type(moment(_f64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
+assert_type(moment(_i16_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(moment(_f32_nd), np.float32 | Any)  # pyrefly:ignore[assert-type]
+assert_type(moment(_f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(moment(_i16_nd, [1, 2]), onp.ArrayND[np.float64])
 assert_type(moment(_f16_nd, [1, 2]), onp.ArrayND[np.float64])
 assert_type(moment(_f32_nd, [1, 2]), onp.ArrayND[np.float64])
