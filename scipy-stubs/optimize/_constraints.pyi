@@ -32,7 +32,7 @@ from scipy.sparse.linalg import LinearOperator
 _NumberT_co = TypeVar("_NumberT_co", bound=npc.number, default=np.float64 | Any, covariant=True)
 _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, *tuple[int, ...]], default=_AnyShape, covariant=True)
 _BoundT_co = TypeVar("_BoundT_co", bound=onp.ToFloat | onp.ToFloat1D, default=float | Any, covariant=True)
-_KeepFeasibleT_co = TypeVar("_KeepFeasibleT_co", default=bool, covariant=True)
+_KeepFeasibleT_co = TypeVar("_KeepFeasibleT_co", default=bool | Any, covariant=True)
 
 type _Tuple2[T] = tuple[T, T]
 type _MethodJac = Literal["2-point", "3-point", "cs"]

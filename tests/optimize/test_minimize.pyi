@@ -4,7 +4,7 @@ from typing import Any, Literal, assert_type, overload
 import numpy as np
 import optype.numpy as onp
 
-from scipy.optimize import Bounds, OptimizeResult, minimize
+from scipy.optimize import Bounds, NonlinearConstraint, OptimizeResult, minimize
 from scipy.sparse import csr_array
 from scipy.sparse.linalg import LinearOperator
 
@@ -31,6 +31,7 @@ def _f_jac_over(x: onp.Array1D[np.float64], extra: Literal[False] = False) -> tu
 @overload
 def _f_jac_over(x: onp.Array1D[np.float64], extra: Literal[True]) -> tuple[float, onp.Array1D[np.float64], np.float64]: ...
 
+_bool_1d: onp.Array1D[np.bool]
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 _f64_nd: onp.ArrayND[np.float64]
@@ -69,6 +70,7 @@ assert_type(minimize(_f_float, _f64_1d, bounds=[(0, None), (None, 1)]).fun, floa
 assert_type(minimize(_f_float, _f64_1d, bounds=Bounds(0, 1)).fun, float)
 
 assert_type(minimize(_f_float, _f64_1d, method="SLSQP", constraints={"type": "ineq", "fun": _g_1d, "jac": _dg_2d}).fun, float)
+assert_type(minimize(_f_float, _f64_1d, constraints=NonlinearConstraint(_g_1d, 0, 1, keep_feasible=_bool_1d)).fun, float)
 assert_type(minimize(_f_float, _f64_1d, constraints=[{"type": "eq", "fun": lambda x: x[0]}]).fun, float)
 
 assert_type(minimize(_f_float, _f64_1d, method="trust-constr").jac, onp.Array1D[np.float64] | Any)
