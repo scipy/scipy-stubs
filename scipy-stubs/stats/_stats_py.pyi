@@ -1302,7 +1302,7 @@ def mode(  # type: ignore[overload-overlap]
     a: Sequence[onp.SequenceND[op.JustFloat]], axis: int = 0, nan_policy: NanPolicy = "propagate", keepdims: bool = False
 ) -> ModeResult[onp.ArrayND[np.float64], onp.ArrayND[np.intp]]: ...
 @overload  # T@real ?d, keepdims=False (default)  (workaround)
-def mode[ST: _Real0D](  # type: ignore[overload-overlap]
+def mode[ST: _Real0D](  # type: ignore[overload-overlap,unused-ignore]
     a: onp.ArrayND[ST, _JustAnyShape], axis: int = 0, nan_policy: NanPolicy = "propagate", keepdims: L[False] = False
 ) -> ModeResult[ST | Any, np.intp | Any]: ...
 @overload  # T@real {0,1}d, keepdims=False (default)
