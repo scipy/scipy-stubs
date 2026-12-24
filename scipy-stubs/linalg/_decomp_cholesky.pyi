@@ -61,6 +61,10 @@ def cholesky(
     overwrite_a: bool = False,
     check_finite: bool = True,
 ) -> onp.ArrayND[np.complex128]: ...
+@overload  # fallback
+def cholesky(
+    a: onp.SequenceND[onp.ToComplex1D], lower: bool = False, overwrite_a: bool = False, check_finite: bool = True
+) -> onp.ArrayND[np.float64 | Any]: ...
 
 # keep in sync with `cholesky` (but swap `lower` and `overwrite_*`)
 @overload  # Nd +f64
@@ -102,6 +106,10 @@ def cholesky_banded(
     lower: bool = False,
     check_finite: bool = True,
 ) -> onp.ArrayND[np.complex128]: ...
+@overload  # fallback
+def cholesky_banded(
+    ab: onp.SequenceND[onp.ToComplex1D], overwrite_ab: bool = False, lower: bool = False, check_finite: bool = True
+) -> onp.ArrayND[np.float64 | Any]: ...
 
 # keep in sync with `cholesky`
 @overload  # Nd +f64
@@ -143,6 +151,10 @@ def cho_factor(
     overwrite_a: bool = False,
     check_finite: bool = True,
 ) -> tuple[onp.ArrayND[np.complex128], bool]: ...
+@overload  # fallback
+def cho_factor(
+    a: onp.SequenceND[onp.ToComplex1D], lower: bool = False, overwrite_a: bool = False, check_finite: bool = True
+) -> tuple[onp.ArrayND[np.float64 | Any], bool]: ...
 
 # keep in sync with `cho_solve_banded` and `lu_solve` in `_decomp_lu`
 @overload  # ?d +f64\+f32, ?d +f64
