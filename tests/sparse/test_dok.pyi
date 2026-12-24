@@ -125,11 +125,26 @@ assert_type(dok_arr.count_nonzero(axis=0), onp.Array1D[np.intp])
 
 # .get()
 assert_type(dok_vec.get((0,)), ScalarType | float)
+# pyrefly: ignore [incompatible-overload-argument]
 dok_arr.get((0,))  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
+# pyrefly: ignore [incompatible-overload-argument]
 dok_mat.get((0,))  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
+# pyrefly: ignore [incompatible-overload-argument]
 dok_vec.get((0, 1))  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
 assert_type(dok_arr.get((0, 0)), ScalarType | float)
 assert_type(dok_mat.get((0, 0)), ScalarType | float)
+assert_type(dok_vec.get(0), ScalarType | float)
+# pyrefly: ignore [incompatible-overload-argument]
+dok_arr.get(0)  # type: ignore[call-overload]  # pyright: ignore[reportArgumentType]
+
+# .setdefault()
+assert_type(dok_vec.setdefault(0, 1.0), ScalarType | float)
+
+# .pop()
+assert_type(dok_vec.pop(1), ScalarType)
+
+# .__delitem__()
+del dok_vec[1]
 
 # .update()
 assert_type(dok_arr.update(_dict_2d), None)
