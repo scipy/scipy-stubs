@@ -46,9 +46,8 @@ def crosstab[ScalarT: np.generic](
 @overload  # T@generic, sparse=True
 def crosstab[ScalarT: np.generic](
     arg0: onp.ToArrayND[ScalarT, ScalarT],
-    arg1: onp.ToArrayND[ScalarT, ScalarT],
     /,
-    *,
+    *args: onp.ToArrayND[ScalarT, ScalarT],
     levels: _ToLevels | None = None,
     sparse: Literal[True],
 ) -> CrosstabResult[ScalarT, coo_array[np.intp]]: ...
@@ -58,7 +57,7 @@ def crosstab(  # type: ignore[overload-overlap]
 ) -> CrosstabResult[np.bool, onp.ArrayND[np.intp]]: ...
 @overload  # bool, sparse=True
 def crosstab(  # type: ignore[overload-overlap]
-    arg0: list[bool], arg1: Sequence[bool], /, *, levels: _ToLevels | None = None, sparse: Literal[True]
+    arg0: list[bool], /, *args: Sequence[bool], levels: _ToLevels | None = None, sparse: Literal[True]
 ) -> CrosstabResult[np.bool, coo_array[np.intp]]: ...
 @overload  # int
 def crosstab(
@@ -66,7 +65,7 @@ def crosstab(
 ) -> CrosstabResult[np.int_, onp.ArrayND[np.intp]]: ...
 @overload  # int, sparse=True
 def crosstab(
-    arg0: list[int], arg1: Sequence[int], /, *, levels: _ToLevels | None = None, sparse: Literal[True]
+    arg0: list[int], /, *args: Sequence[int], levels: _ToLevels | None = None, sparse: Literal[True]
 ) -> CrosstabResult[np.int_, coo_array[np.intp]]: ...
 @overload  # float
 def crosstab(
@@ -74,7 +73,7 @@ def crosstab(
 ) -> CrosstabResult[np.float64, onp.ArrayND[np.intp]]: ...
 @overload  # float, sparse=True
 def crosstab(
-    arg0: list[float], arg1: Sequence[float], /, *, levels: _ToLevels | None = None, sparse: Literal[True]
+    arg0: list[float], /, *args: Sequence[float], levels: _ToLevels | None = None, sparse: Literal[True]
 ) -> CrosstabResult[np.float64, coo_array[np.intp]]: ...
 @overload  # complex
 def crosstab(
@@ -82,7 +81,7 @@ def crosstab(
 ) -> CrosstabResult[np.complex128, onp.ArrayND[np.intp]]: ...
 @overload  # complex, sparse=True
 def crosstab(
-    arg0: list[complex], arg1: Sequence[complex], /, *, levels: _ToLevels | None = None, sparse: Literal[True]
+    arg0: list[complex], /, *args: Sequence[complex], levels: _ToLevels | None = None, sparse: Literal[True]
 ) -> CrosstabResult[np.complex128, coo_array[np.intp]]: ...
 @overload  # bytes
 def crosstab(
@@ -90,7 +89,7 @@ def crosstab(
 ) -> CrosstabResult[np.bytes_, onp.ArrayND[np.intp]]: ...
 @overload  # bytes, sparse=True
 def crosstab(
-    arg0: Sequence[bytes], arg1: Sequence[bytes], /, *, levels: _ToLevels | None = None, sparse: Literal[True]
+    arg0: Sequence[bytes], /, *args: Sequence[bytes], levels: _ToLevels | None = None, sparse: Literal[True]
 ) -> CrosstabResult[np.bytes_, coo_array[np.intp]]: ...
 @overload  # str
 def crosstab(
@@ -98,7 +97,7 @@ def crosstab(
 ) -> CrosstabResult[np.str_, onp.ArrayND[np.intp]]: ...
 @overload  # str, sparse=True
 def crosstab(
-    arg0: Sequence[str], arg1: Sequence[str], /, *, levels: _ToLevels | None = None, sparse: Literal[True]
+    arg0: Sequence[str], /, *args: Sequence[str], levels: _ToLevels | None = None, sparse: Literal[True]
 ) -> CrosstabResult[np.str_, coo_array[np.intp]]: ...
 @overload  # fallback
 def crosstab(
@@ -106,5 +105,5 @@ def crosstab(
 ) -> CrosstabResult[Any, onp.ArrayND[np.intp]]: ...
 @overload  # fallback, sparse=True
 def crosstab(
-    arg0: onp.ToArrayND, arg1: onp.ToArrayND, /, *, levels: _ToLevels | None = None, sparse: Literal[True]
+    arg0: onp.ToArrayND, /, *args: onp.ToArrayND, levels: _ToLevels | None = None, sparse: Literal[True]
 ) -> CrosstabResult[Any, coo_array[np.intp]]: ...
