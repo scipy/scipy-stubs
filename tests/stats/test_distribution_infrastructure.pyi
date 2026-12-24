@@ -38,6 +38,7 @@ _uniform_0d_f64: Uniform[_0d, np.float64]
 _uniform_1d_f64: Uniform[_1d, np.float64]
 _uniform_2d_f64: Uniform[_2d, np.float64]
 _uniform_3d_f64: Uniform[_3d, np.float64]
+_uniform_1nd_f64: Uniform[_1nd, np.float64]
 
 _binomial_0d: Binomial[_0d]
 
@@ -119,6 +120,18 @@ assert_type(_uniform_1d_f64.entropy(), onp.Array1D[np.float64 | Any])
 # logentropy
 assert_type(_uniform_0d_f64.logentropy(), np.complex128 | Any)
 assert_type(_uniform_1d_f64.logentropy(), onp.Array1D[np.complex128 | Any])
+
+# pdf
+assert_type(_uniform_1d_f64.pdf(_f64_1d), onp.Array1D[np.float64])
+assert_type(_uniform_1d_f64.pdf(_f64_2d), onp.Array2D[np.float64])
+assert_type(_uniform_2d_f64.pdf(_f64_1d), onp.Array2D[np.float64])
+assert_type(_uniform_1nd_f64.pdf(_f64_1d), onp.ArrayND[np.float64, _1nd])
+
+# cdf
+assert_type(_uniform_1d_f64.cdf(_f64_1d, 0.5), onp.Array1D[np.float64])
+assert_type(_uniform_1d_f64.cdf(_f64_1d, _f64_2d), onp.Array2D[np.float64])
+assert_type(_uniform_2d_f64.cdf(_f64_1d, _f64_1d), onp.Array2D[np.float64])
+assert_type(_uniform_1nd_f64.cdf(_f64_1d, _f64_1d), onp.ArrayND[np.float64, _1nd])
 
 # __neg__
 assert_type(-_uniform_0d_f64, ShiftedScaledDistribution[Uniform[_0d, np.float64], np.float64, _0d])
