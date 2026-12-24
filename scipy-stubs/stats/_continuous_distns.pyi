@@ -5,7 +5,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._distn_infrastructure import _rv_continuous_0, rv_continuous
+from ._distn_infrastructure import _FitMethod, _FitOptimizer, _rv_continuous_0, rv_continuous
 from scipy.stats._censored_data import CensoredData
 
 __all__ = [
@@ -334,15 +334,33 @@ class norm_gen(_rv_continuous_0):
         *,
         floc: None = None,
         fscale: None = None,
+        optimizer: _FitOptimizer[Any, Any] | None = ...,
+        method: _FitMethod = "MLE",
         **kwds: onp.ToFloat64,
     ) -> tuple[np.float64, np.float64]: ...
     @overload  # floc=<given>
     def fit[LocT: onp.ToFloat64](
-        self, /, data: onp.ToFloat64_ND | CensoredData[np.float64], *, floc: LocT, fscale: None = None, **kwds: onp.ToFloat64
+        self,
+        /,
+        data: onp.ToFloat64_ND | CensoredData[np.float64],
+        *,
+        floc: LocT,
+        fscale: None = None,
+        optimizer: _FitOptimizer[Any, Any] | None = ...,
+        method: _FitMethod = "MLE",
+        **kwds: onp.ToFloat64,
     ) -> tuple[LocT, np.float64]: ...
     @overload  # fscale=<given>
     def fit[ScaleT: onp.ToFloat64](  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-method-override]
-        self, /, data: onp.ToFloat64_ND | CensoredData[np.float64], *, floc: None = None, fscale: ScaleT, **kwds: onp.ToFloat64
+        self,
+        /,
+        data: onp.ToFloat64_ND | CensoredData[np.float64],
+        *,
+        floc: None = None,
+        fscale: ScaleT,
+        optimizer: _FitOptimizer[Any, Any] | None = ...,
+        method: _FitMethod = "MLE",
+        **kwds: onp.ToFloat64,
     ) -> tuple[np.float64, ScaleT]: ...
 
 class rayleigh_gen(_rv_continuous_0): ...
