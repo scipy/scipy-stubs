@@ -52,6 +52,10 @@ assert_type(
 assert_type(bootstrap((_i64_1d,), np.mean), BootstrapResult[np.float64, onp.Array1D[np.float64]])
 assert_type(bootstrap((_f16_1d,), np.mean), BootstrapResult[np.float16, onp.Array1D[np.float16]])
 assert_type(bootstrap((_f32_1d,), np.mean), BootstrapResult[np.float32, onp.Array1D[np.float32]])
+assert_type(
+    bootstrap((_f32_1d,), np.mean, bootstrap_result=bootstrap((_f32_1d,), np.mean)),
+    BootstrapResult[np.float32, onp.Array1D[np.float32]],
+)
 assert_type(bootstrap((_f64_1d,), np.mean), BootstrapResult[np.float64, onp.Array1D[np.float64]])
 assert_type(bootstrap((_f64_1d, _f32_1d), np.mean), BootstrapResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64 | Any]])
 assert_type(bootstrap((_py_f_1d,), np.mean), BootstrapResult[np.float64, onp.Array1D[np.float64]])
