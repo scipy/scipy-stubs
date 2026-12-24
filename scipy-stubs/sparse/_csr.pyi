@@ -238,7 +238,7 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
     def __init__[ST: _Scalar, IndexT: onp.ToJustInt1D](
         self: csr_array[ST, tuple[int, int]],
         /,
-        arg1: _ToShape2D | _spbase[_Scalar, tuple[int, int]] | _ToData[onp.ToArray1D[_Scalar, _Scalar], IndexT],
+        arg1: _ToShape2D | _spbase[_Scalar, tuple[int, int]] | _ToData[onp.ToComplex1D, IndexT],
         shape: _ToShapeND | None = None,
         *,
         dtype: onp.ToDType[ST],
@@ -345,10 +345,10 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # shape: known
-    def __init__(
+    def __init__[IndexT: onp.ToJustInt1D](
         self,
         /,
-        arg1: onp.ToComplex1D | onp.ToComplex2D | _spbase[Any, _ShapeT_co],
+        arg1: onp.ToComplex1D | onp.ToComplex2D | _spbase[Any, _ShapeT_co] | _ToData[onp.ToComplex1D, IndexT],
         shape: _ToShapeND | None = None,
         dtype: npt.DTypeLike | None = None,
         copy: bool = False,

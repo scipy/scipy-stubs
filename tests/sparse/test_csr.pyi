@@ -127,6 +127,8 @@ assert_type(csr_array((_f32_1d, (_py_i_1d, _py_i_1d)), dtype=bool), csr_array[np
 assert_type(csr_array((_f32_1d, (_py_i_1d, _py_i_1d)), dtype=int), csr_array[np.int64, tuple[int, int]])
 assert_type(csr_array((_f32_1d, (_py_i_1d, _py_i_1d)), dtype=complex), csr_array[np.complex128, tuple[int, int]])
 assert_type(csr_array((_f32_1d, (_py_i_1d, _py_i_1d)), dtype=np.int8), csr_array[np.int8, tuple[int, int]])
+assert_type(csr_array((_py_i_1d, (_py_i_1d, _py_i_1d)), dtype=np.float32), csr_array[np.float32, tuple[int, int]])
+assert_type(csr_array((_py_i_1d, (_py_i_1d, _py_i_1d)), dtype=float), csr_array[Any, tuple[int, int]])
 
 assert_type(csr_matrix((_f32_nd, (_py_i_1d, _py_i_1d))), csr_matrix[np.float32])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(csr_matrix((_f32_1d, (_py_i_1d, _py_i_1d))), csr_matrix[np.float32])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
