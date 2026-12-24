@@ -1261,7 +1261,7 @@ class wishart_gen(multi_rv_generic):
         scale: _ToFloatMax2D,
         size: int | tuple[int, ...] = 1,
         random_state: onp.random.ToRNG | None = None,
-    ) -> _Array2ND[np.float64] | np.float64: ...
+    ) -> _ScalarOrArray_f8: ...
 
 class wishart_frozen(multi_rv_frozen[wishart_gen]):
     # pyrefly: ignore [bad-override]
