@@ -172,7 +172,7 @@ def bootstrap(
     confidence_level: float = 0.95,
     alternative: Alternative = "two-sided",
     method: _BootstrapMethod = "BCa",
-    bootstrap_result: BootstrapResult | None = None,
+    bootstrap_result: BootstrapResult[Any, Any] | None = None,
     rng: onp.random.ToRNG | None = None,
 ) -> BootstrapResult[onp.ArrayND[np.float64] | np.float64, onp.ArrayND[np.float64]]: ...
 @overload  # ?d floating
@@ -188,7 +188,7 @@ def bootstrap[FloatT: (np.float64, np.float32, np.float16)](
     confidence_level: float = 0.95,
     alternative: Alternative = "two-sided",
     method: _BootstrapMethod = "BCa",
-    bootstrap_result: BootstrapResult | None = None,
+    bootstrap_result: BootstrapResult[Any, Any] | None = None,
     rng: onp.random.ToRNG | None = None,
 ) -> BootstrapResult[onp.ArrayND[FloatT] | FloatT, onp.ArrayND[FloatT]]: ...
 @overload  # 1d +f64
@@ -204,7 +204,7 @@ def bootstrap(
     confidence_level: float = 0.95,
     alternative: Alternative = "two-sided",
     method: _BootstrapMethod = "BCa",
-    bootstrap_result: BootstrapResult | None = None,
+    bootstrap_result: BootstrapResult[Any, Any] | None = None,
     rng: onp.random.ToRNG | None = None,
 ) -> BootstrapResult[np.float64, onp.Array1D[np.float64]]: ...
 @overload  # 1d floating
@@ -220,7 +220,7 @@ def bootstrap[FloatT: (np.float64, np.float32, np.float16)](
     confidence_level: float = 0.95,
     alternative: Alternative = "two-sided",
     method: _BootstrapMethod = "BCa",
-    bootstrap_result: BootstrapResult | None = None,
+    bootstrap_result: BootstrapResult[Any, Any] | None = None,
     rng: onp.random.ToRNG | None = None,
 ) -> BootstrapResult[FloatT, onp.Array1D[FloatT]]: ...
 @overload  # 2d +f64
@@ -236,7 +236,7 @@ def bootstrap(
     confidence_level: float = 0.95,
     alternative: Alternative = "two-sided",
     method: _BootstrapMethod = "BCa",
-    bootstrap_result: BootstrapResult | None = None,
+    bootstrap_result: BootstrapResult[Any, Any] | None = None,
     rng: onp.random.ToRNG | None = None,
 ) -> BootstrapResult[onp.Array1D[np.float64], onp.Array2D[np.float64]]: ...
 @overload  # 2d floating
@@ -252,7 +252,7 @@ def bootstrap[FloatT: (np.float64, np.float32, np.float16)](
     confidence_level: float = 0.95,
     alternative: Alternative = "two-sided",
     method: _BootstrapMethod = "BCa",
-    bootstrap_result: BootstrapResult | None = None,
+    bootstrap_result: BootstrapResult[Any, Any] | None = None,
     rng: onp.random.ToRNG | None = None,
 ) -> BootstrapResult[onp.Array1D[FloatT], onp.Array2D[FloatT]]: ...
 @overload  # 3d +f64
@@ -268,7 +268,7 @@ def bootstrap(
     confidence_level: float = 0.95,
     alternative: Alternative = "two-sided",
     method: _BootstrapMethod = "BCa",
-    bootstrap_result: BootstrapResult | None = None,
+    bootstrap_result: BootstrapResult[Any, Any] | None = None,
     rng: onp.random.ToRNG | None = None,
 ) -> BootstrapResult[onp.Array2D[np.float64], onp.Array3D[np.float64]]: ...
 @overload  # 3d floating
@@ -284,7 +284,7 @@ def bootstrap[FloatT: (np.float64, np.float32, np.float16)](
     confidence_level: float = 0.95,
     alternative: Alternative = "two-sided",
     method: _BootstrapMethod = "BCa",
-    bootstrap_result: BootstrapResult | None = None,
+    bootstrap_result: BootstrapResult[Any, Any] | None = None,
     rng: onp.random.ToRNG | None = None,
 ) -> BootstrapResult[onp.Array2D[FloatT], onp.Array3D[FloatT]]: ...
 @overload  # Nd +f64
@@ -300,7 +300,7 @@ def bootstrap(
     confidence_level: float = 0.95,
     alternative: Alternative = "two-sided",
     method: _BootstrapMethod = "BCa",
-    bootstrap_result: BootstrapResult | None = None,
+    bootstrap_result: BootstrapResult[Any, Any] | None = None,
     rng: onp.random.ToRNG | None = None,
 ) -> BootstrapResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64]]: ...
 @overload  # Nd floating
@@ -316,7 +316,7 @@ def bootstrap[FloatT: (np.float64, np.float32, np.float16)](
     confidence_level: float = 0.95,
     alternative: Alternative = "two-sided",
     method: _BootstrapMethod = "BCa",
-    bootstrap_result: BootstrapResult | None = None,
+    bootstrap_result: BootstrapResult[Any, Any] | None = None,
     rng: onp.random.ToRNG | None = None,
 ) -> BootstrapResult[onp.ArrayND[FloatT] | Any, onp.ArrayND[FloatT]]: ...
 @overload  # fallback
@@ -332,7 +332,7 @@ def bootstrap(
     confidence_level: float = 0.95,
     alternative: Alternative = "two-sided",
     method: _BootstrapMethod = "BCa",
-    bootstrap_result: BootstrapResult | None = None,
+    bootstrap_result: BootstrapResult[Any, Any] | None = None,
     rng: onp.random.ToRNG | None = None,
 ) -> BootstrapResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64 | Any]]: ...
 @overload  # random_state=<given>
@@ -349,7 +349,7 @@ def bootstrap(
     confidence_level: float = 0.95,
     alternative: Alternative = "two-sided",
     method: _BootstrapMethod = "BCa",
-    bootstrap_result: BootstrapResult | None = None,
+    bootstrap_result: BootstrapResult[Any, Any] | None = None,
     random_state: onp.random.ToRNG | None,
 ) -> BootstrapResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64 | Any]]: ...
 
