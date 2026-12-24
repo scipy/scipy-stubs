@@ -47,7 +47,7 @@ type _EigHSubsetByValue = Iterable[onp.ToFloat]
 
 type _DriverGV = Literal["gv", "gvd", "gvx"]
 type _DriverEV = Literal["ev", "evd", "evx", "evr"]
-type _DriverSTE = Literal["stemr", "stebz", "sterf", "stev"]
+type _DriverSTE = Literal["stemr", "stebz", "sterf", "stev", "stevd"]
 type _DriverAuto = Literal["auto"]
 
 ###

@@ -101,6 +101,7 @@ assert_type(eigvalsh_tridiagonal(_f32_nd, _f32_nd), onp.ArrayND[np.float32])
 assert_type(eigvalsh_tridiagonal(_i32_nd, _i32_nd), onp.ArrayND[np.float64])
 assert_type(eigvalsh_tridiagonal(_f64_nd, _f64_nd), onp.ArrayND[np.float64])
 assert_type(eigvalsh_tridiagonal(_py_f_1d, _py_f_1d), onp.ArrayND[np.float64])
+assert_type(eigvalsh_tridiagonal(_f64_nd, _f64_nd, lapack_driver="stevd"), onp.ArrayND[np.float64])
 
 assert_type(eigvalsh_tridiagonal(_f32_nd, _i8_nd), onp.ArrayND[np.float32])
 assert_type(eigvalsh_tridiagonal(_f32_nd, _f64_nd), onp.ArrayND[np.float64])
