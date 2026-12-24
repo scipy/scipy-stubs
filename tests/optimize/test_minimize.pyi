@@ -77,6 +77,7 @@ assert_type(minimize(_f_float, _f64_1d, bounds=Bounds(0, 1)).fun, float)
 
 assert_type(minimize(_f_float, _f64_1d, method="SLSQP", constraints={"type": "ineq", "fun": _g_1d, "jac": _dg_2d}).fun, float)
 assert_type(minimize(_f_float, _f64_1d, constraints=[{"type": "eq", "fun": lambda x: x[0]}]).fun, float)
+assert_type(minimize(_f_float, _f64_1d, method="SLSQP", constraints=None).fun, float)
 
 assert_type(minimize(_f_float, _f64_1d, method="trust-constr").jac, onp.Array1D[np.float64] | Any)
 assert_type(minimize(_f_float, _f64_1d, method="BFGS").hess_inv, onp.Array2D[np.float64] | Any)
