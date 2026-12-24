@@ -439,7 +439,7 @@ class rv_histogram(rv_continuous):
     def __init__(
         self,
         /,
-        histogram: tuple[onp.ArrayND[npc.floating | npc.integer], onp.ArrayND[npc.number]],
+        histogram: tuple[onp.ToFloatND, onp.ToFloatND | onp.ArrayND[npc.number]],
         *args: float | str | onp.random.ToRNG | None,
         density: bool | None = None,
         **kwargs: float | str | onp.random.ToRNG | None,
