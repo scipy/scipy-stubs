@@ -70,6 +70,7 @@ class _InfoDictSolve(_InfoDictBase, TypedDict):
 
 @type_check_only
 class _InfoDictLSQ(_InfoDictBase, TypedDict):
+    njev: NotRequired[int]  # only if `Dfun` is given
     fjac: _Float2D
     ipvt: onp.Array1D[np.int32]
     qtf: _Float1D

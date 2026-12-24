@@ -43,6 +43,7 @@ assert_type(_info["fvec"], _Float1D | Any)
 assert_type(leastsq(_func_0d, 1.0), tuple[_Float1D, _IERFlag])
 assert_type(leastsq(_func, [1.0, 2.0], (), None, True), tuple[_Float1D, _Float2D | None, _InfoDictLSQ, str, _IERFlag])
 assert_type(leastsq(_func, [1.0, 2.0], full_output=True), tuple[_Float1D, _Float2D | None, _InfoDictLSQ, str, _IERFlag])
+assert_type(leastsq(_func, [1.0, 2.0], full_output=True)[2].get("njev"), int | None)
 
 ###
 # curve_fit, 1-d xdata
