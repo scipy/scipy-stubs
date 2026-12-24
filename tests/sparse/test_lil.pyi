@@ -1,6 +1,6 @@
 # regression tests for https://github.com/scipy/scipy-stubs/issues/817
 
-from typing import assert_type
+from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
@@ -44,6 +44,7 @@ assert_type(lil_matrix(shape2, dtype=bool), lil_matrix[np.bool])  # pyright:igno
 assert_type(lil_matrix(shape2, dtype=int), lil_matrix[np.int_])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(lil_matrix(shape2, dtype=float), lil_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(lil_matrix(shape2, dtype=complex), lil_matrix[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(lil_matrix(_shape_nd), lil_matrix[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 ###
 # LIL array constructor
@@ -71,6 +72,7 @@ assert_type(lil_array(shape2, dtype=bool), lil_array[np.bool])
 assert_type(lil_array(shape2, dtype=int), lil_array[np.int_])
 assert_type(lil_array(shape2, dtype=float), lil_array[np.float64])
 assert_type(lil_array(shape2, dtype=complex), lil_array[np.complex128])
+assert_type(lil_array(_shape_nd), lil_array[Any])
 
 # .getnnz() (only matrix)
 assert_type(lil_mat.getnnz(), int)
