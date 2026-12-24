@@ -524,7 +524,7 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     def __init__[IndexT: onp.ToJustInt1D](
         self,
         /,
-        arg1: onp.ToComplex2D | _ToShape2D | _spbase | _ToData[onp.ToComplex1D, IndexT],
+        arg1: onp.ToComplex2D | tuple[SupportsIndex, ...] | _spbase | _ToData[onp.ToComplex1D, IndexT],
         shape: _ToShapeND | None = None,
         dtype: npt.DTypeLike | None = None,
         copy: bool = False,

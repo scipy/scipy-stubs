@@ -128,6 +128,7 @@ assert_type(coo_matrix((2, 3), dtype=np.uint8), coo_matrix[np.uint8])  # pyright
 assert_type(coo_matrix((2, 3), dtype=np.float32), coo_matrix[np.float32])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(coo_matrix((2, 3), dtype=np.complex64), coo_matrix[np.complex64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(coo_matrix((2, 3), dtype=int), coo_matrix[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(coo_matrix(_shape_nd), coo_matrix[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 # .getnnz() (only matrix)
 assert_type(coo_mat.getnnz(), int)

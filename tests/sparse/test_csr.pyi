@@ -78,6 +78,7 @@ assert_type(csr_matrix((2, 3), dtype=np.uint8), csr_matrix[np.uint8])  # pyright
 assert_type(csr_matrix((2, 3), dtype=np.float32), csr_matrix[np.float32])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(csr_matrix((2, 3), dtype=np.complex64), csr_matrix[np.complex64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(csr_matrix((2, 3), dtype=int), csr_matrix[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(csr_matrix(_shape_nd), csr_matrix[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_type(csr_array(_py_b_1d), csr_array[np.bool, tuple[int]])
 assert_type(csr_array(_py_i_1d), csr_array[np.int64, tuple[int]])
