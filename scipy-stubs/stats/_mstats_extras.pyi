@@ -44,15 +44,10 @@ def hdquantiles(data: onp.ToFloatND, prob: _ToProb, axis: None, var: onp.ToTrue)
 def hdquantiles(
     data: onp.ToFloatND, prob: _ToProb = (0.25, 0.5, 0.75), axis: None = None, *, var: onp.ToTrue
 ) -> onp.MArray2D[np.float64]: ...
-@overload  # ?d, axis=<given>, var=False (default)
+@overload  # ?d, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.quantile` instead.")
 def hdquantiles(
-    data: _ToFloatStrictND, prob: _ToProb = (0.25, 0.5, 0.75), *, axis: SupportsIndex, var: onp.ToFalse = False
-) -> onp.MArray[np.float64]: ...
-@overload  # ?d, axis=<given>, var=True
-@deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.quantile` instead.")
-def hdquantiles(
-    data: _ToFloatStrictND, prob: _ToProb = (0.25, 0.5, 0.75), *, axis: SupportsIndex, var: onp.ToTrue
+    data: _ToFloatStrictND, prob: _ToProb = (0.25, 0.5, 0.75), *, axis: SupportsIndex, var: onp.ToFalse | onp.ToTrue = False
 ) -> onp.MArray[np.float64]: ...
 @overload  # 1d, axis=<given>, var=False (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.quantile` instead.")
