@@ -413,11 +413,10 @@ def eigh(
     subset_by_value: _EigHSubsetByValue | None = None,
     driver: _DriverEV | _DriverGV | None = None,
 ) -> tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]: ...
-@overload  # ~bool | ~f16, +f32 | None
-@deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
+@overload  # +f32, +f32 | None
 def eigh(
-    a: _ToBoolF16ND,
-    b: onp.ToFloat32_ND | None = None,
+    a: _ToF32ND,
+    b: _ToF32ND | None = None,
     *,
     lower: bool = True,
     eigvals_only: Literal[False] = False,
@@ -429,11 +428,11 @@ def eigh(
     subset_by_value: _EigHSubsetByValue | None = None,
     driver: _DriverEV | _DriverGV | None = None,
 ) -> tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32]]: ...
-@overload  # +f32, ~bool | ~f16
+@overload  # ~bool | ~f16 | +f32, ~bool | ~f16 | +f32 | None
 @deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
 def eigh(
     a: onp.ToFloat32_ND,
-    b: _ToBoolF16ND,
+    b: onp.ToFloat32_ND | None = None,
     *,
     lower: bool = True,
     eigvals_only: Literal[False] = False,
@@ -605,21 +604,6 @@ def eigh(
     subset_by_value: _EigHSubsetByValue | None = None,
     driver: _DriverEV | _DriverGV | None = None,
 ) -> tuple[onp.ArrayND[np.float64], onp.ArrayND[np.complex128]]: ...
-@overload  # +f32, +f32 | None
-def eigh(
-    a: onp.ToFloat32_ND,
-    b: onp.ToFloat32_ND | None = None,
-    *,
-    lower: bool = True,
-    eigvals_only: Literal[False] = False,
-    overwrite_a: bool = False,
-    overwrite_b: bool = False,
-    type: _EigHType = 1,
-    check_finite: bool = True,
-    subset_by_index: _EigHSubsetByIndex | None = None,
-    subset_by_value: _EigHSubsetByValue | None = None,
-    driver: _DriverEV | _DriverGV | None = None,
-) -> tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32]]: ...
 @overload  # ~c64, +c64 | None
 def eigh(
     a: onp.ToJustComplex64_ND,
