@@ -35,6 +35,7 @@ _edf = _ecdf_r.cdf
 assert_type(_edf.quantiles, onp.Array1D[np.float64])
 assert_type(_edf.probabilities, onp.Array1D[np.float64])
 assert_type(_edf.evaluate(_f64_nd), onp.ArrayND[np.float64])
+assert_type(_edf.evaluate(2.5), onp.ArrayND[np.float64])
 assert_type(_edf.confidence_interval(), ConfidenceInterval[EmpiricalDistributionFunction])
 assert_type(_edf.confidence_interval(0.99, method="log-log"), ConfidenceInterval[EmpiricalDistributionFunction])
 assert_type(_edf.plot(_ax, color="r"), list[Line2D])
