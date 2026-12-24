@@ -93,6 +93,11 @@ dok_vec[0, 0]  # type: ignore[index]  # pyright: ignore[reportArgumentType, repo
 assert_type(dok_arr[0, 0], ScalarType)
 assert_type(dok_mat[0, 0], ScalarType)
 assert_type(dok_arr[dok_arr > 0], coo_array[ScalarType, tuple[int]])
+assert_type(dok_arr[0, :], coo_array[ScalarType, tuple[int]])
+assert_type(dok_arr[_py_i_1d, _py_i_1d], coo_array[ScalarType, tuple[int]])
+assert_type(dok_arr[:, _py_i_1d], dok_array[ScalarType, tuple[int, int]])
+assert_type(dok_arr[0, :, None], Any)
+assert_type(dok_mat[0, :], dok_matrix[ScalarType])
 
 # .format
 assert_type(dok_arr.format, Literal["dok"])
