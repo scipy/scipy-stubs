@@ -1,6 +1,6 @@
 # type-tests for `mannwhitneyu` from `stats/_mannwhitneyu.pyi`
 
-from typing import assert_type
+from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
@@ -165,6 +165,7 @@ assert_type(mannwhitneyu(_f64_nd, _f64_nd).pvalue, np.float64 | onp.ArrayND[np.f
 assert_type(mannwhitneyu(_i16_nd, _i16_nd, axis=None).pvalue, np.float64)
 assert_type(mannwhitneyu(_f32_nd, _f32_nd, axis=None).pvalue, np.float32)
 assert_type(mannwhitneyu(_f64_nd, _f64_nd, axis=None).pvalue, np.float64)
+assert_type(mannwhitneyu(_f64_nd, _f64_nd, True, "two-sided", None).pvalue, np.float64 | Any)
 assert_type(mannwhitneyu(_i16_nd, _i16_nd, keepdims=True).pvalue, onp.ArrayND[np.float64])
 assert_type(mannwhitneyu(_f32_nd, _f32_nd, keepdims=True).pvalue, onp.ArrayND[np.float32])
 assert_type(mannwhitneyu(_f64_nd, _f64_nd, keepdims=True).pvalue, onp.ArrayND[np.float64])

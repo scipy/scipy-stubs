@@ -414,6 +414,18 @@ def mannwhitneyu(
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
 ) -> _MannwhitneyuResult0D[np.float64 | Any]: ...
+@overload  # Nd +floating, axis=None  (positional)
+def mannwhitneyu(
+    x: onp.ToFloatND,
+    y: onp.ToFloatND,
+    use_continuity: bool,
+    alternative: Alternative,
+    axis: None,
+    method: _MannWhitneyUMethod = "auto",
+    *,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: L[False] = False,
+) -> _MannwhitneyuResult0D[np.float64 | Any]: ...
 @overload  # Nd +floating, keepdims=True
 def mannwhitneyu(
     x: onp.ToFloatND,
