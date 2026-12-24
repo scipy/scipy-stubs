@@ -525,7 +525,7 @@ class _Kw41f(_KwBase, TypedDict, total=False):
 
 @type_check_only
 class _Kw41fc1(_KwBase, TypedDict, total=False):
-    dtype: _ToDType_FD
+    dtype: _ToDType_fdFD
     signature: (
         L["ffff->f", "iddd->d", "lddd->d", "qddd->d", "dddd->d", "fffF->F", "dddD->D"]
         | _ToDTypes_fffff
