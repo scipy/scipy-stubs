@@ -193,6 +193,39 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
 
     # NOTE: keep the 2d overloads in sync with `dok_matrix.__init__`
     # TODO(jorenham): Overloads for specific shape types.
+    @overload  # sparse or dense, dtype: <known> (keyword)
+    def __init__[ST: _Scalar, ShapeT: _1D | _2D](
+        self: dok_array[ST, ShapeT],
+        /,
+        arg1: _spbase[_Scalar, ShapeT] | onp.CanArrayND[_Scalar, ShapeT],
+        shape: _ToShapeND | None = None,
+        *,
+        dtype: onp.ToDType[ST],
+        copy: bool = False,
+        maxprint: int | None = None,
+    ) -> None: ...
+    @overload  # 2-d shape-like | 2-D, dtype: <known> (positional)
+    def __init__[ST: _Scalar](
+        self: dok_array[ST, _2D],
+        /,
+        arg1: _ToShape2D | onp.ToComplexStrict2D | _spbase[_Scalar, _2D],
+        shape: _ToShapeND | None,
+        dtype: onp.ToDType[ST],
+        copy: bool = False,
+        *,
+        maxprint: int | None = None,
+    ) -> None: ...
+    @overload  # 1-D, dtype: <known> (positional)
+    def __init__[ST: _Scalar](
+        self: dok_array[ST, _1D],
+        /,
+        arg1: onp.ToComplexStrict1D | _spbase[_Scalar, _1D],
+        shape: _ToShape1D | None,
+        dtype: onp.ToDType[ST],
+        copy: bool = False,
+        *,
+        maxprint: int | None = None,
+    ) -> None: ...
     @overload  # sparse or dense (know dtype & shape), dtype: None
     def __init__(
         self,
@@ -221,17 +254,6 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         /,
         arg1: Sequence[Sequence[ST] | onp.CanArrayND[ST]],  # assumes max. 2-d
         shape: _ToShapeND | None = None,
-        dtype: onp.ToDType[ST] | None = None,
-        copy: bool = False,
-        *,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # matrix-like (known dtype), dtype: None
-    def __init__[ST: _Scalar](
-        self: dok_array[ST, _AnyD],
-        /,
-        arg1: _ToMatrix[ST],
-        shape: _ToShape1D | _ToShapeND | None = None,
         dtype: onp.ToDType[ST] | None = None,
         copy: bool = False,
         *,
@@ -325,17 +347,6 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 2-d shape-like | 2-D, dtype: <known> (positional)
-    def __init__[ST: _Scalar](
-        self: dok_array[ST, _2D],
-        /,
-        arg1: _ToShape2D | onp.ToComplexStrict2D,
-        shape: _ToShapeND | None,
-        dtype: onp.ToDType[ST],
-        copy: bool = False,
-        *,
-        maxprint: int | None = None,
-    ) -> None: ...
     @overload  # 2-d shape-like | 2-D, dtype: <known> (keyword)
     def __init__[ST: _Scalar](
         self: dok_array[ST, _2D],
@@ -345,17 +356,6 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         *,
         dtype: onp.ToDType[ST],
         copy: bool = False,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # 1-D, dtype: <known> (positional)
-    def __init__[ST: _Scalar](
-        self: dok_array[ST, _1D],
-        /,
-        arg1: onp.ToComplexStrict1D,
-        shape: _ToShape1D | None,
-        dtype: onp.ToDType[ST],
-        copy: bool = False,
-        *,
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 1-d shape-like | 1-D, dtype: <known> (keyword)
@@ -373,7 +373,7 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
     def __init__(
         self: dok_array[Any, _AnyD],
         /,
-        arg1: onp.ToComplex1D | onp.ToComplex2D,
+        arg1: onp.ToComplex1D | onp.ToComplex2D | _spbase,
         shape: _ToShape1D | _ToShapeND | None = None,
         dtype: npt.DTypeLike | None = None,
         copy: bool = False,

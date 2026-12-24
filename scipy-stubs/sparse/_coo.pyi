@@ -195,6 +195,28 @@ class coo_array(_coo_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
     def __assoc_as_any__(self, /) -> coo_array[Any, _ShapeT_co]: ...
 
     # NOTE: keep in sync with `coo_array.__init__`
+    @overload  # sparse or dense, dtype: <known> (keyword)
+    def __init__[ST: _Scalar, ShapeT: tuple[int, *tuple[int, ...]]](
+        self: coo_array[ST, ShapeT],
+        /,
+        arg1: _spbase[_Scalar, ShapeT] | nptc.CanArray[ShapeT, np.dtype[_Scalar]],
+        shape: _ToShapeND | None = None,
+        *,
+        dtype: onp.ToDType[ST],
+        copy: bool = False,
+        maxprint: int | None = None,
+    ) -> None: ...
+    @overload  # sparse or dense, dtype: <known> (positional)
+    def __init__[ST: _Scalar, ShapeT: tuple[int, *tuple[int, ...]]](
+        self: coo_array[ST, ShapeT],
+        /,
+        arg1: _spbase[_Scalar, ShapeT] | nptc.CanArray[ShapeT, np.dtype[_Scalar]],
+        shape: _ToShapeND | None,
+        dtype: onp.ToDType[ST],
+        copy: bool = False,
+        *,
+        maxprint: int | None = None,
+    ) -> None: ...
     @overload  # matrix-like (known dtype), dtype: None
     def __init__(
         self,
@@ -316,11 +338,11 @@ class coo_array(_coo_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         copy: bool = False,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 2-d shape-like, dtype: <known>
+    @overload  # 2-d shape-like | 2-D, dtype: <known>
     def __init__[ST: _Scalar, IndexT: onp.ToJustInt1D](
         self: coo_array[ST, tuple[int, int]],
         /,
-        arg1: _ToShape2D | _ToData2D[_Scalar, IndexT],
+        arg1: _ToShape2D | onp.ToComplexStrict2D | _ToData2D[_Scalar, IndexT],
         shape: _ToShapeND | None = None,
         *,
         dtype: onp.ToDType[ST],
@@ -448,17 +470,6 @@ class coo_array(_coo_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 2-D, dtype: <known> (keyword)
-    def __init__[ST: _Scalar](
-        self: coo_array[ST, tuple[int, int]],
-        /,
-        arg1: onp.ToComplexStrict2D,
-        shape: _ToShape2D | None = None,
-        *,
-        dtype: onp.ToDType[ST],
-        copy: bool = False,
-        maxprint: int | None = None,
-    ) -> None: ...
     @overload  # >2-d shape-like | >2-D, dtype: <known> (positional)
     def __init__[ST: _Scalar](
         self: coo_array[ST, onp.AtLeast3D],
@@ -481,22 +492,11 @@ class coo_array(_coo_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # >2-D, dtype: <known> (keyword)
-    def __init__[ST: _Scalar](
-        self: coo_array[ST, onp.AtLeast3D],
-        /,
-        arg1: onp.ToComplexStrict2D,
-        shape: _ToShapeMin3D | None = None,
-        *,
-        dtype: onp.ToDType[ST],
-        copy: bool = False,
-        maxprint: int | None = None,
-    ) -> None: ...
     @overload
     def __init__(
         self,
         /,
-        arg1: onp.ToComplexND,
+        arg1: onp.ToComplexND | _spbase[Any, _ShapeT_co],
         shape: _ToShapeND | None = None,
         dtype: npt.DTypeLike | None = None,
         copy: bool = False,
