@@ -175,25 +175,17 @@ def asmatrix[ST: np.generic](data: onp.ToArray2D[ST], dtype: onp.ToDType[ST] | N
 def asmatrix(data: onp.ToArray2D[Any], dtype: npt.DTypeLike) -> onp.Matrix[Any]: ...
 
 #
-@overload  # BSR/CSC/CSR, dtype: <default>
+@overload  # BSR/CSC/CSR | 2d COO, dtype: <default>
 def safely_cast_index_arrays(
-    A: bsr_array | bsr_matrix | csc_array | csc_matrix | csr_array | csr_matrix,
+    A: bsr_array | bsr_matrix | csc_array | csc_matrix | csr_array | csr_matrix | coo_array[Any, tuple[int, int]] | coo_matrix,
     idx_dtype: onp.ToDType[np.int32] = ...,  # = np.int32
     msg: str = "",
 ) -> tuple[onp.Array1D[np.int32], onp.Array1D[np.int32]]: ...
-@overload  # BSR/CSC/CSR, dtype: <known>
+@overload  # BSR/CSC/CSR | 2d COO, dtype: <known>
 def safely_cast_index_arrays[IntT: npc.integer](
-    A: bsr_array | bsr_matrix | csc_array | csc_matrix | csr_array | csr_matrix, idx_dtype: onp.ToDType[IntT], msg: str = ""
-) -> tuple[onp.Array1D[IntT], onp.Array1D[IntT]]: ...
-@overload  # 2d COO, dtype: <default>
-def safely_cast_index_arrays(
-    A: coo_array[Any, tuple[int, int]] | coo_matrix,
-    idx_dtype: onp.ToDType[np.int32] = ...,  # = np.int32
+    A: bsr_array | bsr_matrix | csc_array | csc_matrix | csr_array | csr_matrix | coo_array[Any, tuple[int, int]] | coo_matrix,
+    idx_dtype: onp.ToDType[IntT],
     msg: str = "",
-) -> tuple[onp.Array1D[np.int32], onp.Array1D[np.int32]]: ...
-@overload  # 2d COO, dtype: <known>
-def safely_cast_index_arrays[IntT: npc.integer](
-    A: coo_array[Any, tuple[int, int]] | coo_matrix, idx_dtype: onp.ToDType[IntT], msg: str = ""
 ) -> tuple[onp.Array1D[IntT], onp.Array1D[IntT]]: ...
 @overload  # nd COO, dtype: <default>
 def safely_cast_index_arrays(
