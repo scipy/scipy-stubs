@@ -204,6 +204,11 @@ assert_type(cumulative_simpson(c128_1d), onp.Array1D[np.complex128])
 assert_type(cumulative_simpson(c128_2d), onp.Array2D[np.complex128])
 assert_type(cumulative_simpson(c128_nd), onp.ArrayND[np.complex128])
 
+assert_type(cumulative_simpson(float_2d, dx=float_2d), onp.Array2D[np.float64])
+assert_type(cumulative_simpson(f32_2d, dx=float_2d), onp.Array2D[np.float64])
+assert_type(cumulative_simpson(f64_2d, dx=f64_2d), onp.Array2D[np.float64])
+assert_type(cumulative_simpson(c64_2d, dx=f64_2d), onp.Array2D[np.complex128])
+
 ###
 # fixed_quad
 

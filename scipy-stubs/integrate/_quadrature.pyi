@@ -267,7 +267,7 @@ def cumulative_simpson[ShapeT: tuple[int, ...]](
     y: onp.ArrayND[npc.integer | np.bool, ShapeT],
     *,
     x: onp.ToFloatND | None = None,
-    dx: float = 1.0,
+    dx: float | onp.ToFloatND = 1.0,
     axis: int = -1,
     initial: float | onp.ToFloatND | None = None,
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
@@ -276,7 +276,7 @@ def cumulative_simpson(
     y: onp.ToArrayStrict1D[float, npc.integer | np.bool],
     *,
     x: onp.ToFloatND | None = None,
-    dx: float = 1.0,
+    dx: float | onp.ToFloatND = 1.0,
     axis: int = -1,
     initial: float | onp.ToFloatND | None = None,
 ) -> onp.Array1D[np.float64]: ...
@@ -285,7 +285,7 @@ def cumulative_simpson(
     y: onp.ToArrayStrict2D[float, npc.integer | np.bool],
     *,
     x: onp.ToFloatND | None = None,
-    dx: float = 1.0,
+    dx: float | onp.ToFloatND = 1.0,
     axis: int = -1,
     initial: float | onp.ToFloatND | None = None,
 ) -> onp.Array2D[np.float64]: ...
@@ -294,7 +294,7 @@ def cumulative_simpson(
     y: onp.SequenceND[float],
     *,
     x: onp.ToFloatND | None = None,
-    dx: float = 1.0,
+    dx: float | onp.ToFloatND = 1.0,
     axis: int = -1,
     initial: float | onp.ToFloatND | None = None,
 ) -> onp.ArrayND[np.float64]: ...
@@ -303,7 +303,7 @@ def cumulative_simpson[InexactT: npc.inexact64 | npc.inexact80, ShapeT: tuple[in
     y: onp.ArrayND[InexactT, ShapeT],
     *,
     x: onp.ToFloatND | None = None,
-    dx: float = 1.0,
+    dx: float | onp.ToFloatND = 1.0,
     axis: int = -1,
     initial: float | onp.ToFloatND | None = None,
 ) -> onp.ArrayND[InexactT, ShapeT]: ...
@@ -312,7 +312,7 @@ def cumulative_simpson[FloatT: (np.float16, np.float32), ShapeT: tuple[int, ...]
     y: onp.ArrayND[FloatT, ShapeT],
     *,
     x: onp.ArrayND[FloatT],
-    dx: float = 1.0,
+    dx: float | onp.ToFloatND = 1.0,
     axis: int = -1,
     initial: FloatT | onp.ArrayND[FloatT] | None = None,
 ) -> onp.ArrayND[FloatT, ShapeT]: ...
@@ -321,7 +321,7 @@ def cumulative_simpson[ShapeT: tuple[int, ...]](
     y: onp.ArrayND[np.complex64, ShapeT],
     *,
     x: onp.ArrayND[np.float32 | np.float16],
-    dx: float = 1.0,
+    dx: float | onp.ToFloatND = 1.0,
     axis: int = -1,
     initial: np.complex64 | onp.ArrayND[np.complex64] | None = None,
 ) -> onp.ArrayND[np.complex64, ShapeT]: ...
@@ -330,7 +330,7 @@ def cumulative_simpson[ShapeT: tuple[int, ...]](
     y: onp.ArrayND[np.float16 | np.float32, ShapeT],
     *,
     x: onp.ToJustFloat64_ND | None = None,
-    dx: float = 1.0,
+    dx: float | onp.ToJustFloat64_ND = 1.0,
     axis: int = -1,
     initial: float | onp.ToFloatND | None = None,
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
@@ -339,7 +339,7 @@ def cumulative_simpson[ShapeT: tuple[int, ...]](
     y: onp.ArrayND[np.complex64, ShapeT],
     *,
     x: onp.ToJustFloat64_ND | None = None,
-    dx: float = 1.0,
+    dx: float | onp.ToJustFloat64_ND = 1.0,
     axis: int = -1,
     initial: float | onp.ToFloatND | None = None,
 ) -> onp.ArrayND[np.complex128, ShapeT]: ...
@@ -348,7 +348,7 @@ def cumulative_simpson(
     y: onp.ToJustComplex128Strict1D,
     *,
     x: onp.ToFloatND | None = None,
-    dx: float = 1.0,
+    dx: float | onp.ToFloatND = 1.0,
     axis: int = -1,
     initial: float | onp.ToFloatND | None = None,
 ) -> onp.Array1D[np.complex128]: ...
@@ -357,7 +357,7 @@ def cumulative_simpson(
     y: onp.ToJustComplex128Strict2D,
     *,
     x: onp.ToFloatND | None = None,
-    dx: float = 1.0,
+    dx: float | onp.ToFloatND = 1.0,
     axis: int = -1,
     initial: float | onp.ToFloatND | None = None,
 ) -> onp.Array2D[np.complex128]: ...
@@ -366,7 +366,7 @@ def cumulative_simpson(
     y: onp.ToJustComplex128_ND,
     *,
     x: onp.ToFloatND | None = None,
-    dx: float = 1.0,
+    dx: float | onp.ToFloatND = 1.0,
     axis: int = -1,
     initial: float | onp.ToFloatND | None = None,
 ) -> onp.ArrayND[np.complex128]: ...
@@ -375,7 +375,7 @@ def cumulative_simpson(
     y: onp.ToComplexND,
     *,
     x: onp.ToFloatND | None = None,
-    dx: float = 1.0,
+    dx: float | onp.ToFloatND = 1.0,
     axis: int = -1,
     initial: float | onp.ToFloatND | None = None,
 ) -> onp.ArrayND[Any, tuple[Any, ...] | tuple[int]]: ...  # workaround for pyright on numpy<2.1
