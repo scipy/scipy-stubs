@@ -339,12 +339,12 @@ class bsr_matrix(_bsr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # matrix-like builtins.complex, dtype: complex128-like | None
+    @overload  # 2-d shape-like | matrix-like builtins.complex, dtype: complex128-like | None
     @deprecated("Will be removed in SciPy 2.2.0 or later. Use `bsr_array` instead.")
     def __init__(
         self: bsr_matrix[np.complex128],
         /,
-        arg1: _ToMatrixPy[op.JustComplex],
+        arg1: _ToShape2D | _ToMatrixPy[op.JustComplex],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyComplex128DType | None = None,
         copy: bool = False,
