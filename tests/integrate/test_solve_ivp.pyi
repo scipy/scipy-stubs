@@ -6,6 +6,7 @@ import numpy.typing as npt
 import optype.numpy as onp
 
 from scipy.integrate import DenseOutput, OdeSolution, OdeSolver, solve_ivp
+from scipy.sparse import csc_array
 
 type _VecF64 = onp.Array1D[np.float64]
 type _MatF64 = onp.Array2D[np.float64]
@@ -22,6 +23,9 @@ arr_f64: _ArrF64 = ...
 
 vec_c128: _VecC128 = ...
 arr_c128: _ArrC128 = ...
+
+_i64_2d: onp.Array2D[np.int64] = ...
+_i64_csc: csc_array[np.int64] = ...
 
 @type_check_only
 def _lv_vec(t: _VecF64, z: _MatF64, a: float, b: float, c: float, d: float) -> _MatF64: ...
@@ -76,6 +80,9 @@ assert_type(solve_ivp(lotkavolterra, list_float, list_float, args=(1.5, 1, 3, 1)
 assert_type(solve_ivp(lotkavolterra, list_float, list_float, events=_lv_event, args=(1.5, 1, 3, 1)).y, _MatF64)
 assert_type(solve_ivp(_lv_vec, list_float, list_float, events=_lv_event, vectorized=True, args=(1.5, 1, 3, 1)).y, _MatF64)
 assert_type(solve_ivp(lotkavolterra, list_float, list_float, method="Radau", jac=_lv_jac, args=(1.5, 1, 3, 1)).y, _MatF64)
+assert_type(solve_ivp(exponential_decay, list_float, list_float, method="BDF", jac=_i64_2d).y, _MatF64)
+assert_type(solve_ivp(exponential_decay, list_float, list_float, method="BDF", jac=_i64_csc).y, _MatF64)
+assert_type(solve_ivp(exponential_decay, list_float, list_float, method="BDF", jac_sparsity=_i64_csc).y, _MatF64)
 
 ###
 
