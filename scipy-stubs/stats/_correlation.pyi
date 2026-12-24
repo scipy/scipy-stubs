@@ -16,7 +16,8 @@ __all__ = ["chatterjeexi", "siegelslopes", "spearmanrho", "theilslopes"]
 type _PermutationMethod = L["asymptotic"] | _resampling.PermutationMethod
 type _Alternative = L["two-sided", "less", "greater"]
 
-type _SlopesMethod = L["hierarchical", "separate"]
+type _SiegelSlopesMethod = L["hierarchical", "separate"]
+type _TheilSlopesMethod = L["joint", "separate"]
 
 # workaround for https://github.com/microsoft/pyright/issues/10232
 type _JustAnyShape = tuple[Never, Never, Never, Never]
@@ -314,7 +315,7 @@ def spearmanrho(
 def siegelslopes(
     y: _AsF64_ND,
     x: _AsF64_ND | None = None,
-    method: _SlopesMethod = "hierarchical",
+    method: _SiegelSlopesMethod = "hierarchical",
     *,
     axis: None = None,
     keepdims: L[False] = False,
@@ -324,7 +325,7 @@ def siegelslopes(
 def siegelslopes(
     y: onp.ToJustFloat32_ND,
     x: onp.ToJustFloat32_ND | None = None,
-    method: _SlopesMethod = "hierarchical",
+    method: _SiegelSlopesMethod = "hierarchical",
     *,
     axis: None = None,
     keepdims: L[False] = False,
@@ -334,7 +335,7 @@ def siegelslopes(
 def siegelslopes(
     y: _AsF64_1D,
     x: _AsF64_1D | None = None,
-    method: _SlopesMethod = "hierarchical",
+    method: _SiegelSlopesMethod = "hierarchical",
     *,
     axis: int | None = None,
     keepdims: L[False] = False,
@@ -344,7 +345,7 @@ def siegelslopes(
 def siegelslopes(
     y: onp.ToJustFloat32Strict1D,
     x: onp.ToJustFloat32Strict1D | None = None,
-    method: _SlopesMethod = "hierarchical",
+    method: _SiegelSlopesMethod = "hierarchical",
     *,
     axis: int | None = None,
     keepdims: L[False] = False,
@@ -354,7 +355,7 @@ def siegelslopes(
 def siegelslopes(
     y: _AsF64_2D,
     x: _AsF64_2D | None = None,
-    method: _SlopesMethod = "hierarchical",
+    method: _SiegelSlopesMethod = "hierarchical",
     *,
     axis: int,
     keepdims: L[False] = False,
@@ -364,7 +365,7 @@ def siegelslopes(
 def siegelslopes(
     y: onp.ToJustFloat32Strict2D,
     x: onp.ToJustFloat32Strict2D | None = None,
-    method: _SlopesMethod = "hierarchical",
+    method: _SiegelSlopesMethod = "hierarchical",
     *,
     axis: int,
     keepdims: L[False] = False,
@@ -374,7 +375,7 @@ def siegelslopes(
 def siegelslopes(
     y: _AsF64_3D,
     x: _AsF64_3D | None = None,
-    method: _SlopesMethod = "hierarchical",
+    method: _SiegelSlopesMethod = "hierarchical",
     *,
     axis: int,
     keepdims: L[False] = False,
@@ -384,7 +385,7 @@ def siegelslopes(
 def siegelslopes(
     y: onp.ToJustFloat32Strict3D,
     x: onp.ToJustFloat32Strict3D | None = None,
-    method: _SlopesMethod = "hierarchical",
+    method: _SiegelSlopesMethod = "hierarchical",
     *,
     axis: int,
     keepdims: L[False] = False,
@@ -394,7 +395,7 @@ def siegelslopes(
 def siegelslopes(
     y: _AsF64_ND,
     x: _AsF64_ND | None = None,
-    method: _SlopesMethod = "hierarchical",
+    method: _SiegelSlopesMethod = "hierarchical",
     *,
     axis: int | tuple[int, ...] | None = None,
     keepdims: L[True],
@@ -404,7 +405,7 @@ def siegelslopes(
 def siegelslopes(
     y: onp.ToJustFloat32_ND,
     x: onp.ToJustFloat32_ND | None = None,
-    method: _SlopesMethod = "hierarchical",
+    method: _SiegelSlopesMethod = "hierarchical",
     *,
     axis: int | tuple[int, ...] | None = None,
     keepdims: L[True],
@@ -414,7 +415,7 @@ def siegelslopes(
 def siegelslopes(
     y: onp.ToFloatND,
     x: onp.ToFloatND | None = None,
-    method: _SlopesMethod = "hierarchical",
+    method: _SiegelSlopesMethod = "hierarchical",
     *,
     axis: int | tuple[int, ...] | None = None,
     keepdims: bool = False,
@@ -427,7 +428,7 @@ def theilslopes(
     y: _AsF64_ND,
     x: _AsF64_ND | None = None,
     alpha: float | npc.floating = 0.95,
-    method: _SlopesMethod = "separate",
+    method: _TheilSlopesMethod = "separate",
     *,
     axis: None = None,
     keepdims: L[False] = False,
@@ -438,7 +439,7 @@ def theilslopes(
     y: onp.ToJustFloat32_ND,
     x: onp.ToJustFloat32_ND | None = None,
     alpha: float | npc.floating = 0.95,
-    method: _SlopesMethod = "separate",
+    method: _TheilSlopesMethod = "separate",
     *,
     axis: None = None,
     keepdims: L[False] = False,
@@ -449,7 +450,7 @@ def theilslopes(
     y: _AsF64_1D,
     x: _AsF64_1D | None = None,
     alpha: float | npc.floating = 0.95,
-    method: _SlopesMethod = "separate",
+    method: _TheilSlopesMethod = "separate",
     *,
     axis: int | None = None,
     keepdims: L[False] = False,
@@ -460,7 +461,7 @@ def theilslopes(
     y: onp.ToJustFloat32Strict1D,
     x: onp.ToJustFloat32Strict1D | None = None,
     alpha: float | npc.floating = 0.95,
-    method: _SlopesMethod = "separate",
+    method: _TheilSlopesMethod = "separate",
     *,
     axis: int | None = None,
     keepdims: L[False] = False,
@@ -471,7 +472,7 @@ def theilslopes(
     y: _AsF64_2D,
     x: _AsF64_2D | None = None,
     alpha: float | npc.floating = 0.95,
-    method: _SlopesMethod = "separate",
+    method: _TheilSlopesMethod = "separate",
     *,
     axis: int,
     keepdims: L[False] = False,
@@ -482,7 +483,7 @@ def theilslopes(
     y: onp.ToJustFloat32Strict2D,
     x: onp.ToJustFloat32Strict2D | None = None,
     alpha: float | npc.floating = 0.95,
-    method: _SlopesMethod = "separate",
+    method: _TheilSlopesMethod = "separate",
     *,
     axis: int,
     keepdims: L[False] = False,
@@ -493,7 +494,7 @@ def theilslopes(
     y: _AsF64_3D,
     x: _AsF64_3D | None = None,
     alpha: float | npc.floating = 0.95,
-    method: _SlopesMethod = "separate",
+    method: _TheilSlopesMethod = "separate",
     *,
     axis: int,
     keepdims: L[False] = False,
@@ -504,7 +505,7 @@ def theilslopes(
     y: onp.ToJustFloat32Strict3D,
     x: onp.ToJustFloat32Strict3D | None = None,
     alpha: float | npc.floating = 0.95,
-    method: _SlopesMethod = "separate",
+    method: _TheilSlopesMethod = "separate",
     *,
     axis: int,
     keepdims: L[False] = False,
@@ -515,7 +516,7 @@ def theilslopes(
     y: _AsF64_ND,
     x: _AsF64_ND | None = None,
     alpha: float | npc.floating = 0.95,
-    method: _SlopesMethod = "separate",
+    method: _TheilSlopesMethod = "separate",
     *,
     axis: int | tuple[int, ...] | None = None,
     keepdims: L[True],
@@ -526,7 +527,7 @@ def theilslopes(
     y: onp.ToJustFloat32_ND,
     x: onp.ToJustFloat32_ND | None = None,
     alpha: float | npc.floating = 0.95,
-    method: _SlopesMethod = "separate",
+    method: _TheilSlopesMethod = "separate",
     *,
     axis: int | tuple[int, ...] | None = None,
     keepdims: L[True],
@@ -537,7 +538,7 @@ def theilslopes(
     y: onp.ToFloatND,
     x: onp.ToFloatND | None = None,
     alpha: float | npc.floating = 0.95,
-    method: _SlopesMethod = "separate",
+    method: _TheilSlopesMethod = "separate",
     *,
     axis: int | tuple[int, ...] | None = None,
     keepdims: bool = False,
