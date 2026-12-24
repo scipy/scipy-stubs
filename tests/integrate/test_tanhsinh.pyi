@@ -44,6 +44,7 @@ assert_type(tanhsinh(_integrand_cl, [0.0, 0.5], 1.0, preserve_shape=True).integr
 # nsum (only reals)
 
 assert_type(nsum(integrand_f, 0.0, 1.0).sum, np.float64)
+assert_type(nsum(integrand_f, 0.0, 1.0, maxterms=1e3).sum, np.float64)
 assert_type(nsum(integrand_f, [0.0], 1.0).sum, onp.ArrayND[np.float64])
 assert_type(nsum(integrand_f, 0.0, [1.0]).sum, onp.ArrayND[np.float64])
 assert_type(nsum(integrand_f, [0.0], [1.0]).sum, onp.ArrayND[np.float64])
