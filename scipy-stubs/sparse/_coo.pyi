@@ -40,6 +40,10 @@ type _ToShapeMin3D = tuple[SupportsIndex, SupportsIndex, SupportsIndex, *tuple[S
 type _IndexInts = slice | EllipsisType | list[int] | list[bool] | onp.ArrayND[npc.integer]
 type _IndexMask = _spbase[np.bool] | onp.ArrayND[np.bool]
 type _IndexSlice = _IndexInts | _IndexMask
+type _IndexAny = _AsInt | _IndexSlice | None
+type _IndexSlice1D = (
+    slice | EllipsisType | list[int] | list[bool] | onp.Array1D[npc.integer | np.bool] | _spbase[np.bool, tuple[int]]
+)
 
 _ScalarT_co = TypeVar("_ScalarT_co", bound=_Scalar, default=Any, covariant=True)
 _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, *tuple[int, ...]], default=ShapeND, covariant=True)
@@ -141,7 +145,7 @@ class _coo_base(_data_matrix[_ScalarT_co, _ShapeT_co], _minmax_mixin[_ScalarT_co
     @overload
     def __getitem__[ST: _Scalar](self: _coo_base[ST, tuple[int]], key: None, /) -> coo_array[ST, tuple[int, int]]: ...
     @overload
-    def __getitem__[ST: _Scalar](self: _coo_base[ST], key: _IndexMask, /) -> coo_array[ST]: ...
+    def __getitem__[ST: _Scalar](self: _coo_base[ST], key: _IndexMask | None, /) -> coo_array[ST]: ...
     @overload
     def __getitem__[ST: _Scalar](
         self: _coo_base[ST, tuple[int, int]], key: _AsInt | tuple[_AsInt, _IndexSlice] | tuple[_IndexSlice, _AsInt], /
@@ -151,17 +155,27 @@ class _coo_base(_data_matrix[_ScalarT_co, _ShapeT_co], _minmax_mixin[_ScalarT_co
     @overload
     def __getitem__[ST: _Scalar](
         self: _coo_base[ST, tuple[int, int, int, *tuple[int, ...]]],
-        key: tuple[_AsInt | _IndexSlice | None, *tuple[_AsInt | _IndexSlice | None, ...]] | _AsInt | None,
+        key: (
+            _AsInt
+            | tuple[_AsInt]
+            | tuple[_AsInt, _AsInt]
+            | tuple[_IndexSlice | None, *tuple[_IndexAny, ...]]
+            | tuple[_AsInt, _IndexSlice | None, *tuple[_IndexAny, ...]]
+            | tuple[_AsInt, _AsInt, _IndexSlice | None, *tuple[_IndexAny, ...]]
+        ),
         /,
     ) -> coo_array[ST]: ...
+    @overload
+    def __getitem__[ST: _Scalar](
+        self: _coo_base[ST, tuple[int, int]],
+        key: tuple[slice | EllipsisType, _IndexSlice1D] | tuple[_IndexSlice1D, slice | EllipsisType],
+        /,
+    ) -> coo_array[ST, tuple[int, int]]: ...
+    @overload
+    def __getitem__[ST: _Scalar](self: _coo_base[ST], key: tuple[_IndexAny, ...], /) -> coo_array[ST] | Any: ...
 
     #
-    def __setitem__(
-        self,
-        key: tuple[_AsInt | _IndexSlice | None, ...] | _AsInt | _IndexSlice | None,
-        val: onp.ToComplex | onp.ToComplexND | _spbase,
-        /,
-    ) -> None: ...
+    def __setitem__(self, key: tuple[_IndexAny, ...] | _IndexAny, val: onp.ToComplex | onp.ToComplexND | _spbase, /) -> None: ...
 
 class coo_array(_coo_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT_co], Generic[_ScalarT_co, _ShapeT_co]):
     # NOTE: These four methods do not exist at runtime.
