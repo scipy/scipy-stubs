@@ -328,6 +328,7 @@ See the [CONTRIBUTING.md](https://github.com/scipy/scipy-stubs/blob/master/CONTR
 
 [Agents](https://github.com/livekit/agents) |
 [AkkudoktorEOS](https://github.com/Akkudoktor-EOS/EOS) |
+[AlbumentationsX](https://github.com/albumentations-team/AlbumentationsX) |
 Apache Arrow ([PyArrow](https://github.com/apache/arrow)) |
 Apache Spark ([PySpark](https://github.com/apache/spark)) |
 [arch](https://github.com/bashtage/arch) |
