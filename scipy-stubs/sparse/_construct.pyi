@@ -1477,20 +1477,28 @@ def eye(
 
 #
 @overload  # A: spmatrix or 2d array-like, B: spmatrix, format: None (default)
+@deprecated("Returning a sparse matrix is deprecated. Use a sparse array as input instead.")
 def kron[ST: _Numeric](A: _ToSpMatrix[ST], B: _ToSpMatrix[ST], format: None = None) -> bsr_matrix[ST] | coo_matrix[ST]: ...
 @overload  # A: spmatrix or 2d array-like, B: spmatrix or 2d array-like, format: "bsr"
+@deprecated("Returning a sparse matrix is deprecated. Use a sparse array as input instead.")
 def kron[ST: _Numeric](A: _ToSpMatrix[ST], B: _ToSpMatrix[ST], format: _FmtBSR) -> bsr_matrix[ST]: ...
 @overload  # A: spmatrix or 2d array-like, B: spmatrix or 2d array-like, format: "coo"
+@deprecated("Returning a sparse matrix is deprecated. Use a sparse array as input instead.")
 def kron[ST: _Numeric](A: _ToSpMatrix[ST], B: _ToSpMatrix[ST], format: _FmtCOO) -> coo_matrix[ST]: ...
 @overload  # A: spmatrix or 2d array-like, B: spmatrix or 2d array-like, format: "csc"
+@deprecated("Returning a sparse matrix is deprecated. Use a sparse array as input instead.")
 def kron[ST: _Numeric](A: _ToSpMatrix[ST], B: _ToSpMatrix[ST], format: _FmtCSC) -> csc_matrix[ST]: ...
 @overload  # A: spmatrix or 2d array-like, B: spmatrix or 2d array-like, format: "csr"
+@deprecated("Returning a sparse matrix is deprecated. Use a sparse array as input instead.")
 def kron[ST: _Numeric](A: _ToSpMatrix[ST], B: _ToSpMatrix[ST], format: _FmtCSR) -> csr_matrix[ST]: ...
 @overload  # A: spmatrix or 2d array-like, B: spmatrix or 2d array-like, format: "dia"
+@deprecated("Returning a sparse matrix is deprecated. Use a sparse array as input instead.")
 def kron[ST: _Numeric](A: _ToSpMatrix[ST], B: _ToSpMatrix[ST], format: _FmtDIA) -> dia_matrix[ST]: ...
 @overload  # A: spmatrix or 2d array-like, B: spmatrix or 2d array-like, format: "dok"
+@deprecated("Returning a sparse matrix is deprecated. Use a sparse array as input instead.")
 def kron[ST: _Numeric](A: _ToSpMatrix[ST], B: _ToSpMatrix[ST], format: _FmtDOK) -> dok_matrix[ST]: ...
 @overload  # A: spmatrix or 2d array-like, B: spmatrix or 2d array-like, format: "lil"
+@deprecated("Returning a sparse matrix is deprecated. Use a sparse array as input instead.")
 def kron[ST: _Numeric](A: _ToSpMatrix[ST], B: _ToSpMatrix[ST], format: _FmtLIL) -> lil_matrix[ST]: ...
 @overload  # 1d, format: "coo" (default)
 def kron[ST: _Numeric, ShapeT: tuple[int]](
@@ -1545,20 +1553,27 @@ def kron(A: onp.ToComplex2D, B: onp.ToComplex2D, format: _Format | None = None) 
 
 #
 @overload  # A: spmatrix or 2d array-like, B: spmatrix or 2d array-like, format: "csr" | None
+@deprecated("Returning a sparse matrix is deprecated. Use a sparse array as input instead.")
 def kronsum[ScalarT: _Numeric](
     A: _ToSpMatrix[ScalarT], B: _ToSpMatrix[ScalarT], format: _FmtCSR | None = None
 ) -> csr_matrix[ScalarT]: ...
 @overload  # A: spmatrix or 2d array-like, B: spmatrix or 2d array-like, format: "bsr"
+@deprecated("Returning a sparse matrix is deprecated. Use a sparse array as input instead.")
 def kronsum[ScalarT: _Numeric](A: _ToSpMatrix[ScalarT], B: _ToSpMatrix[ScalarT], format: _FmtBSR) -> bsr_matrix[ScalarT]: ...
 @overload  # A: spmatrix or 2d array-like, B: spmatrix or 2d array-like, format: "coo"
+@deprecated("Returning a sparse matrix is deprecated. Use a sparse array as input instead.")
 def kronsum[ScalarT: _Numeric](A: _ToSpMatrix[ScalarT], B: _ToSpMatrix[ScalarT], format: _FmtCOO) -> coo_matrix[ScalarT]: ...
 @overload  # A: spmatrix or 2d array-like, B: spmatrix or 2d array-like, format: "csc"
+@deprecated("Returning a sparse matrix is deprecated. Use a sparse array as input instead.")
 def kronsum[ScalarT: _Numeric](A: _ToSpMatrix[ScalarT], B: _ToSpMatrix[ScalarT], format: _FmtCSC) -> csc_matrix[ScalarT]: ...
 @overload  # A: spmatrix or 2d array-like, B: spmatrix or 2d array-like, format: "dia"
+@deprecated("Returning a sparse matrix is deprecated. Use a sparse array as input instead.")
 def kronsum[ScalarT: _Numeric](A: _ToSpMatrix[ScalarT], B: _ToSpMatrix[ScalarT], format: _FmtDIA) -> dia_matrix[ScalarT]: ...
 @overload  # A: spmatrix or 2d array-like, B: spmatrix or 2d array-like, format: "dok"
+@deprecated("Returning a sparse matrix is deprecated. Use a sparse array as input instead.")
 def kronsum[ScalarT: _Numeric](A: _ToSpMatrix[ScalarT], B: _ToSpMatrix[ScalarT], format: _FmtDOK) -> dok_matrix[ScalarT]: ...
 @overload  # A: spmatrix or 2d array-like, B: spmatrix or 2d array-like, format: "lil"
+@deprecated("Returning a sparse matrix is deprecated. Use a sparse array as input instead.")
 def kronsum[ScalarT: _Numeric](A: _ToSpMatrix[ScalarT], B: _ToSpMatrix[ScalarT], format: _FmtLIL) -> lil_matrix[ScalarT]: ...
 @overload  # A: sparray, B: sparse, format: "csr" | None
 def kronsum[ScalarT: _Numeric](
