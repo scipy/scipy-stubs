@@ -173,17 +173,6 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 1-d shape-like, dtype: bool-like (keyword)
-    def __init__(
-        self: csr_array[np.bool, tuple[int]],
-        /,
-        arg1: _ToShape1D,
-        shape: _ToShape1D | None = None,
-        *,
-        dtype: onp.AnyBoolDType,
-        copy: bool = False,
-        maxprint: int | None = None,
-    ) -> None: ...
     @overload  # 2-d shape-like, dtype: bool-like
     def __init__[IndexT: onp.ToJustInt1D](
         self: csr_array[np.bool, tuple[int, int]],
@@ -195,15 +184,15 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         copy: bool = False,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 1-d shape-like, dtype: int-like
+    @overload  # 1-d shape-like | 1-d array-like bool, dtype: bool-like | None
     def __init__(
-        self: csr_array[np.int64, tuple[int]],
+        self: csr_array[np.bool, tuple[int]],
         /,
-        arg1: _ToShape1D,
+        arg1: _ToShape1D | onp.ToJustBoolStrict1D,
         shape: _ToShape1D | None = None,
-        *,
-        dtype: onp.AnyIntDType,
+        dtype: onp.AnyBoolDType | None = None,
         copy: bool = False,
+        *,
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like, dtype: int-like
@@ -261,17 +250,6 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         copy: bool = False,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 1-d array-like bool, dtype: bool-like | None
-    def __init__(
-        self: csr_array[np.bool, tuple[int]],
-        /,
-        arg1: onp.ToJustBoolStrict1D,
-        shape: _ToShape1D | None = None,
-        dtype: onp.AnyBoolDType | None = None,
-        copy: bool = False,
-        *,
-        maxprint: int | None = None,
-    ) -> None: ...
     @overload  # 2-d array-like bool, dtype: bool-like | None
     def __init__[IndexT: onp.ToJustInt1D](
         self: csr_array[np.bool, tuple[int, int]],
@@ -283,11 +261,11 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 1-d array-like ~int, dtype: int-like | None
+    @overload  # 1-d shape-like | 1-d array-like ~int, dtype: int-like | None
     def __init__(
         self: csr_array[np.int64, tuple[int]],
         /,
-        arg1: onp.ToJustInt64Strict1D,
+        arg1: _ToShape1D | onp.ToJustInt64Strict1D,
         shape: _ToShape1D | None = None,
         dtype: onp.AnyIntDType | None = None,
         copy: bool = False,
@@ -479,18 +457,6 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         copy: bool = False,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 2-d shape-like, dtype: <known>
-    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
-    def __init__[IndexT: onp.ToJustInt1D](
-        self,
-        /,
-        arg1: _ToShape2D | _ToData[onp.ToArray1D[_Scalar, _Scalar], IndexT],
-        shape: _ToShapeND | None = None,
-        *,
-        dtype: onp.ToDType[_ScalarT_co],
-        copy: bool = False,
-        maxprint: int | None = None,
-    ) -> None: ...
     @overload  # 2-d array-like bool, dtype: bool-like | None
     @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
     def __init__[IndexT: onp.ToJustInt1D](
@@ -551,12 +517,12 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 2-D, dtype: <known> (keyword)
+    @overload  # 2-d shape-like | 2-D, dtype: <known> (keyword)
     @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
-    def __init__(
+    def __init__[IndexT: onp.ToJustInt1D](
         self,
         /,
-        arg1: onp.ToComplex2D,
+        arg1: onp.ToComplex2D | _ToShape2D | _ToData[onp.ToArray1D[_Scalar, _Scalar], IndexT],
         shape: _ToShapeND | None = None,
         *,
         dtype: onp.ToDType[_ScalarT_co],
