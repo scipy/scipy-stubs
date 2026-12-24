@@ -1,9 +1,10 @@
 from collections.abc import Callable
-from typing import Final, Literal
+from typing import Any, Final, Literal, Self, overload, override
 
 import numpy as np
 import optype.numpy as onp
 
+from scipy.stats._distn_infrastructure import rv_continuous_frozen
 from scipy.stats.distributions import rv_continuous
 
 __all__ = ["levy_stable", "levy_stable_gen", "pdf_from_cf_with_fft"]
@@ -11,6 +12,8 @@ __all__ = ["levy_stable", "levy_stable_gen", "pdf_from_cf_with_fft"]
 Cotes: Final[onp.Array2D[np.float64]] = ...
 Cotes_table: Final[onp.Array1D[np.object_]] = ...
 levy_stable: Final[levy_stable_gen] = ...
+
+type _ToFloatOrND = onp.ToFloat | onp.ToFloatND
 
 class levy_stable_gen(rv_continuous):
     parameterization: Literal["S0", "S1"]
@@ -24,6 +27,28 @@ class levy_stable_gen(rv_continuous):
     pdf_fft_n_points_two_power: float | None
     pdf_fft_interpolation_level: int
     pdf_fft_interpolation_degree: int
+
+    # NOTE: `__call__` and `freeze` always use `Self` here, so that the attributes above can be set through `.dist`.
+    @override
+    @overload
+    def __call__(
+        self, /, *args: onp.ToFloat, loc: onp.ToFloat = 0, scale: onp.ToFloat = 1, **kwds: onp.ToFloat
+    ) -> rv_continuous_frozen[Self, np.float64]: ...
+    @overload
+    def __call__(
+        self, /, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1, **kwds: _ToFloatOrND
+    ) -> rv_continuous_frozen[Self, onp.ArrayND[np.float64] | Any]: ...
+
+    #
+    @override
+    @overload
+    def freeze(
+        self, /, *args: onp.ToFloat, loc: onp.ToFloat = 0, scale: onp.ToFloat = 1, **kwds: onp.ToFloat
+    ) -> rv_continuous_frozen[Self, np.float64]: ...
+    @overload
+    def freeze(
+        self, /, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1, **kwds: _ToFloatOrND
+    ) -> rv_continuous_frozen[Self, onp.ArrayND[np.float64] | Any]: ...
 
 def pdf_from_cf_with_fft(
     cf: Callable[[float], complex], h: float = 0.01, q: int = 9, level: int = 3
