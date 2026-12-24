@@ -997,7 +997,7 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     def maximum[SelfT: csc_array[npc.number] | csr_array[npc.number, Any] | csc_matrix[npc.number] | csr_matrix[npc.number]](
         self: SelfT, /, other: int
     ) -> SelfT: ...
-    @overload  # {csc,csr} T@inexact, scalar ~float | ~f32 | ~f16 | +i16
+    @overload  # {csc,csr} T@inexact, scalar ~float | +f32
     def maximum[SelfT: csc_array[npc.inexact] | csr_array[npc.inexact, Any] | csc_matrix[npc.inexact] | csr_matrix[npc.inexact]](
         self: SelfT, /, other: op.JustFloat | _AsFloat32
     ) -> SelfT: ...

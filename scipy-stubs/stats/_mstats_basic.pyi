@@ -1731,7 +1731,7 @@ def tmean[InexactT: npc.inexact80 | np.float16](
     inclusive: tuple[bool, bool] = (True, True),
     axis: None = None,
 ) -> InexactT: ...
-@overload  # ?d +integer | ~f32, axis=<given>
+@overload  # ?d +f64, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean(
     a: onp.ArrayND[_AsF64 | np.float32, _JustAnyShape],
@@ -1758,7 +1758,7 @@ def tmean[InexactT: npc.inexact80 | np.float16](
     *,
     axis: SupportsIndex,
 ) -> onp.MArray[InexactT] | Any: ...
-@overload  # 1d +f64 | ~f32, axis=<given>
+@overload  # 1d +f64, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean(
     a: onp.ToArrayStrict1D[float, _AsF64 | np.float32],

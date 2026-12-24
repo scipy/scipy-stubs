@@ -1402,7 +1402,7 @@ def tmean[InexactT: npc.inexact](
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
 ) -> InexactT: ...
-@overload  # 1d +float|integer, axis=<given>
+@overload  # 1d +f64, axis=<given>
 def tmean(
     a: onp.ToArrayStrict1D[float, npc.integer | np.bool],
     limits: _RealLimits | None = None,
@@ -1432,7 +1432,7 @@ def tmean[InexactT: npc.inexact](
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
 ) -> onp.Array1D[InexactT]: ...
-@overload  # 2d +float|integer, axis=<given>
+@overload  # 2d +f64, axis=<given>
 def tmean(
     a: onp.ToArrayStrict2D[float, npc.integer | np.bool],
     limits: _RealLimits | None = None,
@@ -1547,7 +1547,7 @@ def tvar[InexactT: npc.inexact](
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
 ) -> InexactT: ...
-@overload  # 1d +float|integer
+@overload  # 1d +f64
 def tvar(
     a: onp.ToArrayStrict1D[float, npc.integer | np.bool],
     limits: _RealLimits | None = None,
@@ -1580,7 +1580,7 @@ def tvar[InexactT: npc.inexact](
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
 ) -> onp.Array1D[InexactT]: ...
-@overload  # 2d +float|integer
+@overload  # 2d +f64
 def tvar(
     a: onp.ToArrayStrict2D[float, npc.integer | np.bool],
     limits: _RealLimits | None = None,
@@ -1757,7 +1757,7 @@ def tmin(
     *,
     keepdims: L[False] = False,
 ) -> np.int_: ...
-@overload  # 1d +float|integer
+@overload  # 1d +f64
 def tmin(
     a: onp.ToJustFloat64Strict1D,
     lowerlimit: _RealLimit | None = None,
@@ -1807,7 +1807,7 @@ def tmin(
     *,
     keepdims: L[False] = False,
 ) -> onp.Array1D[np.int_]: ...
-@overload  # 2d +float|integer
+@overload  # 2d +f64
 def tmin(
     a: onp.ToJustFloat64Strict2D,
     lowerlimit: _RealLimit | None = None,
@@ -1979,7 +1979,7 @@ def tmax(
     *,
     keepdims: L[False] = False,
 ) -> np.int_: ...
-@overload  # 1d +float|integer
+@overload  # 1d +f64
 def tmax(
     a: onp.ToJustFloat64Strict1D,
     upperlimit: _RealLimit | None = None,
@@ -2029,7 +2029,7 @@ def tmax(
     *,
     keepdims: L[False] = False,
 ) -> onp.Array1D[np.int_]: ...
-@overload  # 2d +float|integer
+@overload  # 2d +f64
 def tmax(
     a: onp.ToJustFloat64Strict2D,
     upperlimit: _RealLimit | None = None,
