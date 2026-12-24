@@ -92,9 +92,9 @@ class Normal(
         **kw: Unpack[_DistOpts],
     ) -> Normal[ShapeT, FloatT]: ...
     @overload  # mu, sigma: 0-d float
-    def __new__(cls, /, *, mu: float, sigma: float | onp.ToInt, **kw: Unpack[_DistOpts]) -> Normal[_0D, np.float64]: ...
-    @overload  # mu, sigma: 0-d float
-    def __new__(cls, /, *, mu: float | onp.ToInt, sigma: float, **kw: Unpack[_DistOpts]) -> Normal[_0D, np.float64]: ...
+    def __new__(
+        cls, /, *, mu: float | onp.ToInt, sigma: float | onp.ToInt, **kw: Unpack[_DistOpts]
+    ) -> Normal[_0D, np.float64]: ...
     @overload  # mu: 0-d <known dtype>, sigma: 0-d
     def __new__[FloatT: npc.floating](
         cls, /, *, mu: FloatT, sigma: FloatT | onp.ToInt, **kw: Unpack[_DistOpts]
@@ -162,9 +162,9 @@ class Normal(
         **kw: Unpack[_DistOpts],
     ) -> None: ...
     @overload  # mu, sigma: 0-d float
-    def __init__(self: Normal[_0D, np.float64], /, *, mu: float, sigma: float | onp.ToInt, **kw: Unpack[_DistOpts]) -> None: ...
-    @overload  # mu, sigma: 0-d float
-    def __init__(self: Normal[_0D, np.float64], /, *, mu: float | onp.ToInt, sigma: float, **kw: Unpack[_DistOpts]) -> None: ...
+    def __init__(
+        self: Normal[_0D, np.float64], /, *, mu: float | onp.ToInt, sigma: float | onp.ToInt, **kw: Unpack[_DistOpts]
+    ) -> None: ...
     @overload  # mu: 0-d <known dtype>, sigma: 0-d
     def __init__[FloatT: npc.floating](
         self: Normal[_0D, FloatT], /, *, mu: FloatT, sigma: FloatT | onp.ToInt, **kw: Unpack[_DistOpts]
@@ -254,10 +254,10 @@ class Uniform(
     def ab[T](self: __HasPhantomParam[T], /) -> T: ...  # b - a
 
     # NOTE: `a` and `b` are both required; the defaults are just there to confuse you or something...
-    @overload  # a: 0-d float, b: 0-d
-    def __init__(self: Uniform[_0D, np.float64], /, *, a: float, b: float | onp.ToInt, **kw: Unpack[_DistOpts]) -> None: ...
     @overload  # a, b: 0-d float
-    def __init__(self: Uniform[_0D, np.float64], /, *, a: float | onp.ToInt, b: float, **kw: Unpack[_DistOpts]) -> None: ...
+    def __init__(
+        self: Uniform[_0D, np.float64], /, *, a: float | onp.ToInt, b: float | onp.ToInt, **kw: Unpack[_DistOpts]
+    ) -> None: ...
     @overload  # a: 0-d <known dtype>, b: 0-d
     def __init__[FloatT: npc.floating](
         self: Uniform[_0D, FloatT], /, *, a: FloatT, b: FloatT | onp.ToInt, **kw: Unpack[_DistOpts]

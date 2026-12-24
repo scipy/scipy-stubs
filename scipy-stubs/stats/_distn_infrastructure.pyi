@@ -311,15 +311,11 @@ class rv_generic:
 
     #
     @overload
-    def __call__(self, /) -> rv_frozen[Self, np.float64]: ...
-    @overload
     def __call__(self, /, *args: onp.ToFloat, **kwds: onp.ToFloat) -> rv_frozen[Self, np.float64]: ...
     @overload
     def __call__(self, /, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> rv_frozen[Self]: ...
 
     #
-    @overload
-    def freeze(self, /) -> rv_frozen[Self, np.float64]: ...
     @overload
     def freeze(self, /, *args: onp.ToFloat, **kwds: onp.ToFloat) -> rv_frozen[Self, np.float64]: ...
     @overload
@@ -521,8 +517,6 @@ class rv_continuous(_rv_mixin, rv_generic):
     #
     @override
     @overload
-    def __call__(self, /) -> rv_continuous_frozen[Self, np.float64]: ...
-    @overload
     def __call__(
         self, /, *args: onp.ToFloat, loc: onp.ToFloat = 0, scale: onp.ToFloat = 1, **kwds: onp.ToFloat
     ) -> rv_continuous_frozen[Self, np.float64]: ...
@@ -533,8 +527,6 @@ class rv_continuous(_rv_mixin, rv_generic):
 
     #
     @override
-    @overload
-    def freeze(self, /) -> rv_continuous_frozen[Self, np.float64]: ...
     @overload
     def freeze(
         self, /, *args: onp.ToFloat, loc: onp.ToFloat = 0, scale: onp.ToFloat = 1, **kwds: onp.ToFloat
@@ -1029,8 +1021,6 @@ class rv_discrete(_rv_mixin, rv_generic):
     #
     @override
     @overload
-    def __call__(self, /) -> rv_discrete_frozen[Self, np.float64]: ...
-    @overload
     def __call__(
         self, /, *args: onp.ToFloat, loc: onp.ToFloat = 0, **kwds: onp.ToFloat
     ) -> rv_discrete_frozen[Self, np.float64]: ...
@@ -1039,8 +1029,6 @@ class rv_discrete(_rv_mixin, rv_generic):
 
     #
     @override
-    @overload
-    def freeze(self, /) -> rv_discrete_frozen[Self, np.float64]: ...
     @overload
     def freeze(
         self, /, *args: onp.ToFloat, loc: onp.ToFloat = 0, **kwds: onp.ToFloat
