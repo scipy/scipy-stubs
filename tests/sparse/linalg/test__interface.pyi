@@ -53,6 +53,8 @@ class _MatMatDType(_MatMat):
 class _Diag(LinearOperator[np.float64]):
     def __init__(self, /, n: int) -> None: ...
 
+class _Subclass(LinearOperator[np.float64]): ...
+
 _diag: _Diag
 
 ###
@@ -61,29 +63,33 @@ _diag: _Diag
 assert_type(_op_f64.ndim, int)
 
 ###
-# LinearOperator.__new__
+# LinearOperator.__init__
 
 def mv(v: npt.NDArray[np.float64 | np.complex128]) -> npt.NDArray[np.float64 | np.complex128]: ...
 def mm(V: onp.Array2D[np.float64 | np.complex128]) -> onp.Array2D[np.float64 | np.complex128]: ...
 
-assert_type(LinearOperator(_2d, matvec=mv, dtype=np.int16), _CustomLinearOperator[np.int16, tuple[int, int]])
-assert_type(LinearOperator(_2d, matvec=mv, dtype=int), _CustomLinearOperator[np.int_, tuple[int, int]])
-assert_type(LinearOperator(_2d, matvec=mv, dtype=float), _CustomLinearOperator[np.float64, tuple[int, int]])
-assert_type(LinearOperator(_2d, matvec=mv, dtype=complex), _CustomLinearOperator[np.complex128, tuple[int, int]])
-assert_type(LinearOperator(_2d, matvec=mv), _CustomLinearOperator[np.int8 | Any, tuple[int, int]])
+assert_type(LinearOperator(_2d, matvec=mv, dtype=np.int16), LinearOperator[np.int16, tuple[int, int]])
+assert_type(LinearOperator(_2d, matvec=mv, dtype=int), LinearOperator[np.int_, tuple[int, int]])
+assert_type(LinearOperator(_2d, matvec=mv, dtype=float), LinearOperator[np.float64, tuple[int, int]])
+assert_type(LinearOperator(_2d, matvec=mv, dtype=complex), LinearOperator[np.complex128, tuple[int, int]])
+assert_type(LinearOperator(_2d, matvec=mv), LinearOperator[np.int8 | Any, tuple[int, int]])
 
-assert_type(LinearOperator(_3d, matvec=mv, dtype=np.int16), _CustomLinearOperator[np.int16, tuple[int, int, int]])
-assert_type(LinearOperator(_3d, matvec=mv, dtype=int), _CustomLinearOperator[np.int_, tuple[int, int, int]])
-assert_type(LinearOperator(_3d, matvec=mv, dtype=float), _CustomLinearOperator[np.float64, tuple[int, int, int]])
-assert_type(LinearOperator(_3d, matvec=mv, dtype=complex), _CustomLinearOperator[np.complex128, tuple[int, int, int]])
-assert_type(LinearOperator(_3d, matvec=mv), _CustomLinearOperator[np.int8 | Any, tuple[int, int, int]])
+assert_type(LinearOperator(_3d, matvec=mv, dtype=np.int16), LinearOperator[np.int16, tuple[int, int, int]])
+assert_type(LinearOperator(_3d, matvec=mv, dtype=int), LinearOperator[np.int_, tuple[int, int, int]])
+assert_type(LinearOperator(_3d, matvec=mv, dtype=float), LinearOperator[np.float64, tuple[int, int, int]])
+assert_type(LinearOperator(_3d, matvec=mv, dtype=complex), LinearOperator[np.complex128, tuple[int, int, int]])
+assert_type(LinearOperator(_3d, matvec=mv), LinearOperator[np.int8 | Any, tuple[int, int, int]])
 
-assert_type(LinearOperator(_2d, matmat=mm, dtype=np.int16), _CustomLinearOperator[np.int16, tuple[int, int]])
-assert_type(LinearOperator(_2d, matmat=mm), _CustomLinearOperator[Any, tuple[int, int]])
+assert_type(LinearOperator(_2d, mv, None, None, np.int16), LinearOperator[np.int16, tuple[int, int]])
+assert_type(LinearOperator(_2d, mv, None, None, int), LinearOperator[np.int_, tuple[int, int]])
+assert_type(LinearOperator(_2d, mv, None, None, float), LinearOperator[np.float64, tuple[int, int]])
+assert_type(LinearOperator(_2d, mv, None, None, complex), LinearOperator[np.complex128, tuple[int, int]])
 
-###
-# LinearOperator.__init__
+assert_type(LinearOperator(_2d, matmat=mm, dtype=np.int16), LinearOperator[np.int16, tuple[int, int]])
+assert_type(LinearOperator(_2d, matmat=mm), LinearOperator[Any, tuple[int, int]])
 
+assert_type(_Diag(3), _Diag)
+assert_type(_Subclass(np.float64, _2d), _Subclass)
 assert_type(super(_Diag, _diag).__init__(np.float64, _2d), None)
 assert_type(super(_Diag, _diag).__init__(), None)
 
