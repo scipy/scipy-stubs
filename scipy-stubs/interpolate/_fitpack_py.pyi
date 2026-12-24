@@ -27,10 +27,8 @@ type _ToTCKSeq = Sequence[onp.ToFloat1D | onp.ToFloat2D | int]
 # NOTE: These functions (except spalde) also accept `BSpline` instances, unlike their duals in `_fitpack_impl`.
 
 # legacy
-@overload  # tck: BSpline
-def splev(x: onp.ToFloat | onp.ToFloatND, tck: BSpline, der: int = 0, ext: _Ext = 0) -> _FloatND: ...
-@overload  # tck: 1-d
-def splev(x: onp.ToFloat | onp.ToFloatND, tck: _ToTCK1D, der: int = 0, ext: _Ext = 0) -> _FloatND: ...
+@overload  # tck: BSpline | 1-d
+def splev(x: onp.ToFloat | onp.ToFloatND, tck: BSpline | _ToTCK1D, der: int = 0, ext: _Ext = 0) -> _FloatND: ...
 @overload  # tck: 2-d
 def splev(
     x: onp.ToFloat | onp.ToFloatND, tck: _ToTCK2D | list[_Float1D | list[_Float1D] | int], der: int = 0, ext: _Ext = 0
