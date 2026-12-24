@@ -490,6 +490,9 @@ assert_type(tmean(_i16_3d, axis=0), np.float64 | onp.ArrayND[np.float64])
 assert_type(tmean(_i64_1d, (3, None)), np.float64)
 assert_type(tmean(_c128_1d, (None, 17)), np.complex128)
 
+assert_type(tmean([_f32_1d, _f32_1d], axis=None), np.float32)
+assert_type(tmean([_f64_2d, _f64_2d], axis=0), np.float64 | onp.ArrayND[np.float64])
+
 # tvar
 
 assert_type(tvar(_py_i_1d), np.float64)
@@ -564,6 +567,9 @@ assert_type(tvar(_i16_3d), np.float64 | onp.ArrayND[np.float64])
 
 assert_type(tvar(_i64_1d, (3, None)), np.float64)
 assert_type(tvar(_c128_1d, (None, 17)), np.complex128)
+
+assert_type(tvar([_f32_1d, _f32_1d], axis=None), np.float32)
+assert_type(tvar([_f64_2d, _f64_2d]), np.float64 | onp.ArrayND[np.float64])
 
 # tstd (same as above)
 
@@ -783,6 +789,9 @@ assert_type(tmin((_f64_0d, 2.5)), np.float64)
 assert_type(tmin([1, 2.5], axis=None), np.float64)
 assert_type(tmin([[1, 2.5], [3, 4.5]]), onp.Array1D[np.float64])
 
+assert_type(tmin([_f32_1d, _f32_1d], axis=None), np.float32)
+assert_type(tmin([_f64_2d, _f64_2d]), np.float64 | onp.ArrayND[np.float64])
+
 # tmax (same as above)
 
 assert_type(tmax(_py_i_1d), np.int_)
@@ -862,6 +871,9 @@ assert_type(tmax([1, 2.5]), np.float64)
 assert_type(tmax((_f64_0d, 2.5)), np.float64)
 assert_type(tmax([1, 2.5], axis=None), np.float64)
 assert_type(tmax([[1, 2.5], [3, 4.5]]), onp.Array1D[np.float64])
+
+assert_type(tmax([_f32_1d, _f32_1d], axis=None), np.float32)
+assert_type(tmax([_f64_2d, _f64_2d]), np.float64 | onp.ArrayND[np.float64])
 
 # gstd
 

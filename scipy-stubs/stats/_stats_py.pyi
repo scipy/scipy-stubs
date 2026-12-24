@@ -165,6 +165,7 @@ type _ToFloat64StrictND = onp.ArrayND[npc.floating64 | npc.floating32 | npc.floa
 type _AsFloat64StrictND = onp.ArrayND[npc.floating64 | npc.integer, _JustAnyShape]
 type _AsFloat32StrictND = onp.ArrayND[np.float32, _JustAnyShape]
 
+type _ToGenericND[ScalarT: np.generic] = onp.ArrayND[ScalarT] | Sequence[onp.ArrayND[ScalarT] | ScalarT]
 type _ToFloatOrND = onp.ToFloat | onp.ToFloatND
 type _AsFloat64OrND = float | npc.floating64 | onp.ToInt | onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool]
 
@@ -1352,7 +1353,7 @@ def mode(
 #
 @overload  # ?d T@inexact, axis=None  (default)
 def tmean[InexactT: npc.inexact](
-    a: onp.ArrayND[InexactT],
+    a: _ToGenericND[InexactT],
     limits: _ComplexLimits | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     axis: None = None,
@@ -1462,7 +1463,7 @@ def tmean(
 ) -> onp.Array1D[np.complex128]: ...
 @overload  # Nd T@inexact, axis=<given>
 def tmean[InexactT: npc.inexact](
-    a: onp.ArrayND[InexactT],
+    a: _ToGenericND[InexactT],
     limits: _ComplexLimits | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     *,
@@ -1612,7 +1613,7 @@ def tvar(
 ) -> onp.Array1D[np.complex128]: ...
 @overload  # Nd T@inexact
 def tvar[InexactT: npc.inexact](
-    a: onp.ArrayND[InexactT],
+    a: _ToGenericND[InexactT],
     limits: _ComplexLimits | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     axis: int | tuple[int, ...] = 0,
@@ -1634,7 +1635,7 @@ def tvar(
 ) -> np.float64 | onp.ArrayND[np.float64]: ...
 @overload  # ?d T@inexact, axis=None
 def tvar[InexactT: npc.inexact](
-    a: onp.ArrayND[InexactT],
+    a: _ToGenericND[InexactT],
     limits: _ComplexLimits | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     *,
@@ -1837,7 +1838,7 @@ def tmin(
 ) -> onp.Array1D[np.complex128]: ...
 @overload  # Nd T@+number
 def tmin[ScalarT: npc.number | np.bool](
-    a: onp.ArrayND[ScalarT],
+    a: _ToGenericND[ScalarT],
     lowerlimit: _ComplexLimit | None = None,
     axis: int | tuple[int, ...] = 0,
     inclusive: bool = True,
@@ -1847,7 +1848,7 @@ def tmin[ScalarT: npc.number | np.bool](
 ) -> ScalarT | onp.ArrayND[ScalarT]: ...
 @overload  # ?d T@+number, axis=None
 def tmin[ScalarT: npc.number | np.bool](
-    a: onp.ArrayND[ScalarT],
+    a: _ToGenericND[ScalarT],
     lowerlimit: _ComplexLimit | None = None,
     *,
     axis: None,
@@ -2059,7 +2060,7 @@ def tmax(
 ) -> onp.Array1D[np.complex128]: ...
 @overload  # Nd T@+number
 def tmax[ScalarT: npc.number | np.bool](
-    a: onp.ArrayND[ScalarT],
+    a: _ToGenericND[ScalarT],
     upperlimit: _ComplexLimit | None = None,
     axis: int | tuple[int, ...] = 0,
     inclusive: bool = True,
@@ -2069,7 +2070,7 @@ def tmax[ScalarT: npc.number | np.bool](
 ) -> ScalarT | onp.ArrayND[ScalarT]: ...
 @overload  # ?d T@+number, axis=None
 def tmax[ScalarT: npc.number | np.bool](
-    a: onp.ArrayND[ScalarT],
+    a: _ToGenericND[ScalarT],
     upperlimit: _ComplexLimit | None = None,
     *,
     axis: None,
