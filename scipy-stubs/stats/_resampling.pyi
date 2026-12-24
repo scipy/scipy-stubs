@@ -19,6 +19,7 @@ type _BootstrapMethod = Literal["percentile", "basic", "bca", "BCa"]
 type _PermutationType = Literal["independent", "samples", "pairings"]
 
 type _Statistic = Callable[..., onp.ToFloat | onp.ToFloatND]
+type _PowerRVS = Callable[..., onp.ArrayND[npc.floating | npc.integer]]
 
 type _JustAnyShape = tuple[Never, Never, Never, Never]
 
@@ -145,7 +146,7 @@ class BootstrapMethod(ResamplingMethod):
 #
 def power(
     test: Callable[..., onp.ToFloat | onp.ToFloatND | _HasPValue],
-    rvs: _RVSCallable | Sequence[_RVSCallable],
+    rvs: _PowerRVS | Sequence[_PowerRVS],
     n_observations: onp.ToJustInt | onp.ToJustInt1D | onp.ToJustInt2D,
     *,
     significance: onp.ToFloat | onp.ToFloatND = 0.01,
