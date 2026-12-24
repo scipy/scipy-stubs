@@ -63,7 +63,9 @@ type _Axes = object  # placeholder for `matplotlib.axes.Axes`
 
 type _ValidationPolicy = L["skip_all"] | None
 type _CachePolicy = L["no_cache"] | None
-type _PlotQuantity = L["x", "pdf", "cdf", "ccdf", "icdf", "iccdf", "logpdf", "logcdf", "logccdf", "ilogcdf", "ilogccdf"]
+type _PlotQuantity = L[
+    "x", "pdf", "pmf", "cdf", "ccdf", "icdf", "iccdf", "logpdf", "logpmf", "logcdf", "logccdf", "ilogcdf", "ilogccdf"
+]
 type _SMomentMethod = L["formula", "general", "transform", "quadrature", "normalize", "cache"]
 type _CMomentMethod = L["formula", "transform", "quadrature", "cache", "normalize"]
 type _RMomentMethod = L["formula", "transform", "quadrature", "cache"]
