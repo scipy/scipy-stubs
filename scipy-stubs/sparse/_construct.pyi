@@ -139,11 +139,8 @@ def permute_dims[ScalarT: _Numeric](
     A: spmatrix[ScalarT], axes: Seq[int] | None = None, copy: bool = False
 ) -> coo_matrix[ScalarT]: ...
 
-# Since mypy 2.5.0, `overload-overlap` checks are skipped for many overloads and a `performance-limit` error is reported
-# mypy: disable-error-code=performance-limit
-
 ###
-@overload  # diagonals: <complex>, format: "dia" | None, dtype: None
+@overload  # type: ignore[performance-limit]  # diagonals: <complex>, format: "dia" | None, dtype: None
 def diags_array(
     diagonals: _ComplexSeq1D2D,
     /,
@@ -1507,7 +1504,7 @@ def kronsum[ScalarT: _Numeric](A: _ToSparse2D[ScalarT], B: _SpArray2D[ScalarT], 
 def kronsum(A: onp.ToComplex2D, B: onp.ToComplex2D, format: _Format | None = None) -> Incomplete: ...
 
 # NOTE: keep in sync with `vstack`
-@overload  # sparray, format: <default>, dtype: <default>
+@overload  # type: ignore[performance-limit]  # sparray, format: <default>, dtype: <default>
 def hstack[T](blocks: Seq[_CanStack[T]], format: None = None, dtype: None = None) -> T: ...
 @overload  # sparray, format: "bsr", dtype: <default>
 def hstack[ScalarT: _Numeric](blocks: Seq[_SpArray2D[ScalarT]], format: _FmtBSR, dtype: None = None) -> bsr_array[ScalarT]: ...
@@ -1629,7 +1626,7 @@ def hstack(
 ) -> Incomplete: ...
 
 # NOTE: keep in sync with `hstack`
-@overload  # sparray, format: <default>, dtype: <default>
+@overload  # type: ignore[performance-limit]  # sparray, format: <default>, dtype: <default>
 def vstack[T](blocks: Seq[_CanStack[T]], format: None = None, dtype: None = None) -> T: ...
 @overload  # sparray, format: "bsr", dtype: <default>
 def vstack[ScalarT: _Numeric](blocks: Seq[_SpArray2D[ScalarT]], format: _FmtBSR, dtype: None = None) -> bsr_array[ScalarT]: ...
@@ -1751,7 +1748,7 @@ def vstack(
 ) -> Incomplete: ...
 
 #
-@overload  # blocks: <matrix | None, known>, format: <default>, dtype: <default>
+@overload  # type: ignore[performance-limit]  # blocks: <matrix | None, known>, format: <default>, dtype: <default>
 def block_array[ScalarT: _Numeric](
     blocks: _ToBlocks[spmatrix[ScalarT]], *, format: None = None, dtype: None = None
 ) -> _COOArray2D[ScalarT] | Any: ...
@@ -1948,7 +1945,7 @@ def bmat(blocks: _ToBlocks[spmatrix[_Numeric]], format: _Format, *, dtype: _ToDT
 def bmat(blocks: _ToBlocksUnkown, format: _Format, *, dtype: _ToDType) -> _SpMatrix[Any] | _SpArray2D[Any]: ...
 
 #
-@overload  # mats: <array, known>, format: <default>, dtype: None
+@overload  # type: ignore[performance-limit]  # mats: <array, known>, format: <default>, dtype: None
 def block_diag[ScalarT: _Numeric](
     mats: Iterable[sparray[ScalarT]], format: _FmtCOO | None = None, dtype: None = None
 ) -> _COOArray2D[ScalarT]: ...
