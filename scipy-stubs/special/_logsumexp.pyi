@@ -30,7 +30,7 @@ def logsumexp[ComplexT: npc.complexfloating](
 ) -> ComplexT: ...
 @overload  # 0d/nd +float , axis=None (default), keepdims=False (default)
 def logsumexp(
-    a: onp.ToInt | onp.ToIntND | onp.ToJustFloat64 | onp.ToJustFloat64_ND,
+    a: onp.ToInt | onp.ToJustFloat64 | onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     axis: None = None,
     b: onp.ToFloat64 | onp.ToFloat64_ND | None = None,
     keepdims: onp.ToFalse = False,
@@ -141,7 +141,7 @@ def logsumexp[FloatingT: npc.floating](
 ) -> tuple[FloatingT, FloatingT]: ...
 @overload  # 0d/nd +float , axis=None (default), keepdims=False (default), return_sign=True
 def logsumexp(
-    a: onp.ToInt | onp.ToIntND | onp.ToJustFloat64 | onp.ToJustFloat64_ND,
+    a: onp.ToInt | onp.ToJustFloat64 | onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     axis: None = None,
     b: onp.ToFloat64 | onp.ToFloat64_ND | None = None,
     keepdims: onp.ToFalse = False,
