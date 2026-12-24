@@ -19,7 +19,11 @@ type _Float = float | np.float64
 type _Floating = float | npc.floating
 
 type _Fun0D = Callable[Concatenate[float, ...], onp.ToFloat] | Callable[Concatenate[np.float64, ...], onp.ToFloat]
-type _FunND[ShapeT: tuple[int, ...]] = Callable[Concatenate[onp.Array[ShapeT, np.float64], ...], onp.Array[ShapeT, np.float64]]
+# workaround for https://github.com/python/mypy/issues/22723
+type _FunND[ShapeT: tuple[int, ...]] = (
+    Callable[Concatenate[onp.Array[ShapeT, np.float64], ...], onp.Array[ShapeT, np.float64]]
+    | Callable[[onp.Array[ShapeT, np.float64]], onp.Array[ShapeT, np.float64]]
+)
 
 type _State = tuple[_FlagKey, _Float]
 type _Bracket = tuple[_Float, _Float]

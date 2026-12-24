@@ -215,3 +215,4 @@ assert_type(
     line_search(_f, _fprime, _f64_1d, _f64_1d, _f64_1d), tuple[_Float | None, int, int, _Float | None, _Float, _Float1D | None]
 )
 assert_type(line_search(_f, _fprime, _f64_1d, _f64_1d)[5], _Float1D | None)
+assert_type(line_search(lambda x: x[0], lambda x: x, _f64_1d, _f64_1d)[5], _Float1D | None)

@@ -39,8 +39,10 @@ __all__ = [
 
 type _Fn1[_XT, _YT] = Callable[Concatenate[_XT, ...], _YT]
 type _Fn1_0d[_YT] = _Fn1[float, _YT] | _Fn1[np.float64, _YT]
-type _Fn1_1d[_YT] = _Fn1[_Float1D, _YT] | Callable[[_Float1D], _YT]  # workaround for lambdas in mypy
-type _Fn2[_XT, _PT, _YT] = Callable[Concatenate[_XT, _PT, ...], _YT] | Callable[[_XT, _PT], _YT]  # workaround for lambdas in mypy
+# workaround for https://github.com/python/mypy/issues/22723
+type _Fn1_1d[_YT] = _Fn1[_Float1D, _YT] | Callable[[_Float1D], _YT]
+# workaround for https://github.com/python/mypy/issues/22723
+type _Fn2[_XT, _PT, _YT] = Callable[Concatenate[_XT, _PT, ...], _YT] | Callable[[_XT, _PT], _YT]
 type _Callback_1d = Callable[[_Float1D], None]
 
 type _Int1D = onp.Array1D[np.intp]

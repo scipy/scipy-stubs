@@ -32,9 +32,10 @@ type _StrategyName = Literal[
     "currenttobest1exp",
 ]
 
+# workaround for https://github.com/python/mypy/issues/22723
 type _Fun = (
     Callable[Concatenate[onp.ArrayND[np.float64], ...], onp.ToFloat | onp.ToFloat1D]
-    | Callable[[onp.ArrayND[np.float64]], onp.ToFloat | onp.ToFloat1D]  # workaround for lambdas in mypy
+    | Callable[[onp.ArrayND[np.float64]], onp.ToFloat | onp.ToFloat1D]
 )
 
 @type_check_only
