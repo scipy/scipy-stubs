@@ -100,6 +100,8 @@ class _ICDFDuckRV:
 
 # plot
 assert_type(_uniform_0d_f64.plot(t=("x", -1, 5), ax=_ax), Axes)
+assert_type(_binomial_0d.plot("x", "pmf", ax=_ax), Axes)
+assert_type(_binomial_0d.plot("x", "logpmf", ax=_ax), Axes)
 
 # kurtosis
 assert_type(_uniform_0d_f64.kurtosis(convention=None), np.float64)
