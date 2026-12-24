@@ -350,7 +350,7 @@ def dblquad(
     b: onp.ToFloat,
     gfun: _GHFunc,
     hfun: _GHFunc,
-    args: tuple[object, ...],
+    args: Iterable[object],
     epsabs: _FloatLike = 1.49e-08,
     epsrel: _FloatLike = 1.49e-08,
 ) -> tuple[float, float]: ...

@@ -92,8 +92,11 @@ def _f2_1(x: float, y: float, arg1: int) -> float: ...
 def _f2_nd_0(x: float, y: float) -> onp.ArrayND[np.float64]: ...
 def _f2_nd_1(x: float, y: float, arg1: int) -> onp.ArrayND[np.float64]: ...
 
+_args: list[int]
+
 assert_type(dblquad(_f2_0, 0, 1, 0, 1), tuple[float, float])
 assert_type(dblquad(_f2_1, 0, 1, 0, 1, args=(1,)), tuple[float, float])
+assert_type(dblquad(_f2_1, 0, 1, 0, 1, args=_args), tuple[float, float])
 assert_type(dblquad(_f2_nd_0, 0, 1, 0, 1), tuple[float, float])
 assert_type(dblquad(_f2_nd_1, 0, 1, 0, 1, args=(1,)), tuple[float, float])
 
