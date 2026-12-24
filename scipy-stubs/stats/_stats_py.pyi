@@ -4736,27 +4736,36 @@ def pointbiserialr(
     nan_policy: NanPolicy = "propagate",
     keepdims: bool = False,
 ) -> _CorrelationResult[np.float32 | Any]: ...
-@overload  # 2d +integer, +floating
+@overload  # 1d +floating, +floating
 def pointbiserialr(
-    x: onp.ToIntStrict2D,
+    x: onp.ToFloatStrict1D,
+    y: onp.ToFloatStrict1D,
+    *,
+    axis: int | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: L[False] = False,
+) -> _CorrelationResult[np.float64 | Any]: ...
+@overload  # 2d +floating, +floating
+def pointbiserialr(
+    x: onp.ToFloatStrict2D,
     y: onp.ToFloatStrict2D,
     *,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
 ) -> _CorrelationResult[onp.Array1D[np.float64 | Any]]: ...
-@overload  # 3d +integer, +floating
+@overload  # 3d +floating, +floating
 def pointbiserialr(
-    x: onp.ToIntStrict3D,
+    x: onp.ToFloatStrict3D,
     y: onp.ToFloatStrict3D,
     *,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
 ) -> _CorrelationResult[onp.Array2D[np.float64 | Any]]: ...
-@overload  # ?d +integer, +floating, keepdims=True
+@overload  # ?d +floating, +floating, keepdims=True
 def pointbiserialr(
-    x: onp.ToIntND,
+    x: onp.ToFloatND,
     y: onp.ToFloatND,
     *,
     axis: int | tuple[int, ...] | None = 0,
@@ -4765,7 +4774,7 @@ def pointbiserialr(
 ) -> _CorrelationResult[onp.ArrayND[np.float64 | Any]]: ...
 @overload  # fallback
 def pointbiserialr(
-    x: onp.ToIntND,
+    x: onp.ToFloatND,
     y: onp.ToFloatND,
     *,
     axis: int | tuple[int, ...] | None = 0,

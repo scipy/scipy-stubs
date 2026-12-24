@@ -1134,6 +1134,7 @@ assert_type(pointbiserialr(_bool_1d, _f16_1d), _CorrelationResult[np.float64 | A
 assert_type(pointbiserialr(_i16_1d, _i64_1d), _CorrelationResult[np.float64])
 assert_type(pointbiserialr(_i16_1d, _f64_1d), _CorrelationResult[np.float64])
 assert_type(pointbiserialr(_i16_1d, _f32_1d), _CorrelationResult[np.float64 | Any])
+assert_type(pointbiserialr(_f64_1d, _f64_1d), _CorrelationResult[np.float64 | Any])
 
 assert_type(pointbiserialr(_py_i_2d, _f64_2d), _CorrelationResult[onp.Array1D[np.float64]])
 assert_type(pointbiserialr(_bool_2d, _f64_2d), _CorrelationResult[onp.Array1D[np.float64]])
@@ -1141,10 +1142,12 @@ assert_type(pointbiserialr(_bool_2d, _f64_2d, axis=1), _CorrelationResult[onp.Ar
 assert_type(pointbiserialr(_bool_2d, _f32_2d), _CorrelationResult[onp.Array1D[np.float32]])
 assert_type(pointbiserialr(_bool_2d, _f16_2d), _CorrelationResult[onp.Array1D[np.float64 | Any]])
 assert_type(pointbiserialr(_i16_2d, _f32_2d), _CorrelationResult[onp.Array1D[np.float64 | Any]])
+assert_type(pointbiserialr(_f64_2d, _f64_2d), _CorrelationResult[onp.Array1D[np.float64 | Any]])
 
 assert_type(pointbiserialr(_bool_3d, _f64_3d), _CorrelationResult[onp.Array2D[np.float64]])
 assert_type(pointbiserialr(_bool_3d, _f32_3d), _CorrelationResult[onp.Array2D[np.float32]])
 assert_type(pointbiserialr(_i16_3d, _f32_3d), _CorrelationResult[onp.Array2D[np.float64 | Any]])
+assert_type(pointbiserialr(_f64_3d, _f64_3d), _CorrelationResult[onp.Array2D[np.float64 | Any]])
 
 assert_type(pointbiserialr(_bool_1d, _f64_1d, axis=None), _CorrelationResult[np.float64])
 assert_type(pointbiserialr(_bool_2d, _f64_2d, axis=None), _CorrelationResult[np.float64])
@@ -1155,6 +1158,7 @@ assert_type(pointbiserialr(_bool_nd, _i64_nd, keepdims=True), _CorrelationResult
 assert_type(pointbiserialr(_bool_nd, _f64_nd, axis=(1, 2), keepdims=True), _CorrelationResult[onp.ArrayND[np.float64]])
 assert_type(pointbiserialr(_bool_nd, _f32_nd, keepdims=True), _CorrelationResult[onp.ArrayND[np.float32]])
 assert_type(pointbiserialr(_i16_nd, _f32_nd, keepdims=True), _CorrelationResult[onp.ArrayND[np.float64 | Any]])
+assert_type(pointbiserialr(_f64_nd, _f64_nd, keepdims=True), _CorrelationResult[onp.ArrayND[np.float64 | Any]])
 assert_type(pointbiserialr(_bool_3d, _f64_3d, axis=(1, 2)), _CorrelationResult[np.float64 | Any])
 assert_type(pointbiserialr(_bool_1d, _f64_1d).correlation, np.float64)
 
