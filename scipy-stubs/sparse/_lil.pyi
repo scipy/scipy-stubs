@@ -22,7 +22,7 @@ type _Scalar = npc.number | np.bool
 
 type _ToMatrixPy[T] = list[T] | list[list[T]]  # intentionally invariant
 type _ToMatrix[ST: _Scalar] = _spbase[ST] | onp.CanArrayND[ST] | Sequence[onp.CanArrayND[ST]] | _ToMatrixPy[ST]
-type _ToAnyLIL = _ToShape2D | _ToMatrix[_Scalar]
+type _ToAnyLIL = _ToShape2D | _ToMatrix[Any]
 
 _ScalarT_co = TypeVar("_ScalarT_co", bound=_Scalar, default=Any, covariant=True)
 
@@ -121,7 +121,7 @@ class lil_array(_lil_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
         /,
         arg1: _ToMatrix[_ScalarT_co],
         shape: _ToShapeND | None = None,
-        dtype: onp.ToDType[_ScalarT_co] | None = None,
+        dtype: None = None,
         copy: bool = False,
         *,
         maxprint: int | None = None,
@@ -353,7 +353,7 @@ class lil_matrix(_lil_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         /,
         arg1: _ToMatrix[_ScalarT_co],
         shape: _ToShapeND | None = None,
-        dtype: onp.ToDType[_ScalarT_co] | None = None,
+        dtype: None = None,
         copy: bool = False,
         *,
         maxprint: int | None = None,

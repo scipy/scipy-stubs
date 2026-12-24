@@ -14,6 +14,8 @@ shape2: tuple[int, int]
 _shape_nd: tuple[int, ...]
 
 data2: np.ndarray[tuple[int, int], np.dtype[ScalarType]]
+_f64_2d: onp.Array2D[np.float64]
+_py_f_2d: list[list[float]]
 
 ###
 # LIL matrix constructor
@@ -27,6 +29,9 @@ assert_type(lil_matrix(data2, dtype=int), lil_matrix[np.int_])  # pyright:ignore
 assert_type(lil_matrix(data2, dtype=float), lil_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(lil_matrix(data2, dtype=complex), lil_matrix[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(lil_matrix(data2, shape=_shape_nd), lil_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(lil_matrix(_f64_2d, dtype=np.float32), lil_matrix[np.float32])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(lil_matrix(_py_f_2d, dtype=int), lil_matrix[np.int_])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(lil_matrix(_py_f_2d, dtype=complex), lil_matrix[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 # lil_matrix(S)
 assert_type(lil_matrix(lil_arr), lil_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
@@ -51,6 +56,9 @@ assert_type(lil_array(data2, dtype=int), lil_array[np.int_])
 assert_type(lil_array(data2, dtype=float), lil_array[np.float64])
 assert_type(lil_array(data2, dtype=complex), lil_array[np.complex128])
 assert_type(lil_array(data2, shape=_shape_nd), lil_array[ScalarType])
+assert_type(lil_array(_f64_2d, dtype=np.float32), lil_array[np.float32])
+assert_type(lil_array(_py_f_2d, dtype=int), lil_array[np.int_])
+assert_type(lil_array(_py_f_2d, dtype=complex), lil_array[np.complex128])
 
 # lil_array(S)
 assert_type(lil_array(lil_arr), lil_array[ScalarType])
