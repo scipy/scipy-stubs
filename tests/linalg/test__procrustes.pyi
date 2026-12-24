@@ -1,6 +1,6 @@
 # type-tests for `linalg/_procrustes.pyi`
 
-from typing import assert_type
+from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
@@ -18,15 +18,15 @@ _c128_nd: onp.ArrayND[np.complex128]
 ###
 # orthogonal_procrustes
 
-assert_type(orthogonal_procrustes(_py_i_2d, _f64_nd), tuple[onp.ArrayND[np.float64], np.float64])
-assert_type(orthogonal_procrustes(_f32_nd, _f32_nd), tuple[onp.ArrayND[np.float32], np.float32])
-assert_type(orthogonal_procrustes(_f32_nd, _f64_nd), tuple[onp.ArrayND[np.float64], np.float64])
-assert_type(orthogonal_procrustes(_f32_nd, _c64_nd), tuple[onp.ArrayND[np.complex64], np.float32])
-assert_type(orthogonal_procrustes(_f64_nd, _py_i_2d), tuple[onp.ArrayND[np.float64], np.float64])
-assert_type(orthogonal_procrustes(_f64_nd, _f64_nd), tuple[onp.ArrayND[np.float64], np.float64])
-assert_type(orthogonal_procrustes(_f64_nd, _c64_nd), tuple[onp.ArrayND[np.complex128], np.float64])
-assert_type(orthogonal_procrustes(_c64_nd, _f64_nd), tuple[onp.ArrayND[np.complex128], np.float64])
-assert_type(orthogonal_procrustes(_c64_nd, _c64_nd), tuple[onp.ArrayND[np.complex64], np.float32])
-assert_type(orthogonal_procrustes(_c64_nd, _c128_nd), tuple[onp.ArrayND[np.complex128], np.float64])
-assert_type(orthogonal_procrustes(_c128_nd, _f64_nd), tuple[onp.ArrayND[np.complex128], np.float64])
-assert_type(orthogonal_procrustes(_c128_nd, _c128_nd), tuple[onp.ArrayND[np.complex128], np.float64])
+assert_type(orthogonal_procrustes(_py_i_2d, _f64_nd), tuple[onp.ArrayND[np.float64], np.float64 | Any])
+assert_type(orthogonal_procrustes(_f32_nd, _f32_nd), tuple[onp.ArrayND[np.float32], np.float32 | Any])
+assert_type(orthogonal_procrustes(_f32_nd, _f64_nd), tuple[onp.ArrayND[np.float64], np.float64 | Any])
+assert_type(orthogonal_procrustes(_f32_nd, _c64_nd), tuple[onp.ArrayND[np.complex64], np.float32 | Any])
+assert_type(orthogonal_procrustes(_f64_nd, _py_i_2d), tuple[onp.ArrayND[np.float64], np.float64 | Any])
+assert_type(orthogonal_procrustes(_f64_nd, _f64_nd), tuple[onp.ArrayND[np.float64], np.float64 | Any])
+assert_type(orthogonal_procrustes(_f64_nd, _c64_nd), tuple[onp.ArrayND[np.complex128], np.float64 | Any])
+assert_type(orthogonal_procrustes(_c64_nd, _f64_nd), tuple[onp.ArrayND[np.complex128], np.float64 | Any])
+assert_type(orthogonal_procrustes(_c64_nd, _c64_nd), tuple[onp.ArrayND[np.complex64], np.float32 | Any])
+assert_type(orthogonal_procrustes(_c64_nd, _c128_nd), tuple[onp.ArrayND[np.complex128], np.float64 | Any])
+assert_type(orthogonal_procrustes(_c128_nd, _f64_nd), tuple[onp.ArrayND[np.complex128], np.float64 | Any])
+assert_type(orthogonal_procrustes(_c128_nd, _c128_nd), tuple[onp.ArrayND[np.complex128], np.float64 | Any])
