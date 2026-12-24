@@ -11,6 +11,7 @@ type _Float = np.float64
 
 _any: Any
 _f64_nd: onp.ArrayND[np.float64]
+_shape_list: list[int]
 _frozen: d.rv_frozen
 
 def _f2c(x: float, /) -> complex: ...
@@ -36,6 +37,8 @@ assert_type(d.gamma(_f64_nd).ppf(0.5), Any)
 assert_type(d.gamma.freeze(_any).ppf(0.5), Any)
 assert_type(d.gamma.freeze(_f64_nd).ppf(0.5), Any)
 assert_type(d.gamma(_f64_nd).ppf(_f64_nd), onp.ArrayND[np.float64])
+# .rvs()
+assert_type(d.uniform(0.5, 2).rvs(size=_shape_list), onp.ArrayND[np.float64] | Any)
 # .interval()
 assert_type(d.uniform(0.5, 2).interval(0.9), tuple[_Float, _Float])
 assert_type(d.uniform(0.5, 2).interval(_f64_nd), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])
