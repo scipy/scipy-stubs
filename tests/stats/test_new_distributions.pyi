@@ -48,6 +48,8 @@ assert_type(Normal(mu=[[[0.0]]], sigma=[[1.0]]), Normal[tuple[int, int, int], np
 assert_type(Normal(mu=[[[0.0]]], sigma=[[[1.0]]]), Normal[tuple[int, int, int], np.float64 | Any])
 assert_type(Normal(mu=_f64_4d, sigma=1.0), Normal[onp.AtLeast1D[Any], np.float64 | Any])
 assert_type(Normal(mu=0.0, sigma=_f64_4d), Normal[onp.AtLeast1D[Any], np.float64 | Any])
+assert_type(Normal(mu=0.0, sigma=1.0, dtype=np.float64), Normal[tuple[()], np.float64])
+assert_type(Normal(mu=0.0, sigma=1.0, dtype=np.float32), Normal[tuple[()], np.float64 | Any])
 
 ###
 # Logistic
@@ -86,6 +88,7 @@ assert_type(Uniform(a=[[[0.0]]], b=[[1.0]]), Uniform[tuple[int, int, int], np.fl
 assert_type(Uniform(a=[[[0.0]]], b=[[[1.0]]]), Uniform[tuple[int, int, int], np.float64 | Any])
 assert_type(Uniform(a=_f64_4d, b=1.0), Uniform[onp.AtLeast1D[Any], np.float64 | Any])
 assert_type(Uniform(a=0.0, b=_f64_4d), Uniform[onp.AtLeast1D[Any], np.float64 | Any])
+assert_type(Uniform(a=0.0, b=1.0, dtype=np.float64, device="cpu"), Uniform[tuple[()], np.float64])
 
 ###
 # Binomial
@@ -114,6 +117,7 @@ assert_type(Binomial(n=_f64_3d, p=0.5), Binomial[tuple[int, int, int]])
 assert_type(Binomial(n=[[[9]]], p=[0.5]), Binomial[tuple[int, int, int]])
 assert_type(Binomial(n=[[[9]]], p=[[0.5]]), Binomial[tuple[int, int, int]])
 assert_type(Binomial(n=[[[9]]], p=[[[0.5]]]), Binomial[tuple[int, int, int]])
+assert_type(Binomial(n=9, p=0.5, dtype=np.float64, xp=np), Binomial[tuple[()]])
 
 ###
 # VonMises
@@ -139,6 +143,7 @@ assert_type(VonMises(mu=_f64_3d, kappa=1.0), VonMises[tuple[int, int, int], np.f
 assert_type(VonMises(mu=0.0, kappa=_f64_3d), VonMises[tuple[int, int, int], np.float64 | Any])
 assert_type(VonMises(mu=_f64_4d, kappa=1.0), VonMises[onp.AtLeast1D[Any], np.float64 | Any])
 assert_type(VonMises(mu=0.0, kappa=_f64_4d), VonMises[onp.AtLeast1D[Any], np.float64 | Any])
+assert_type(VonMises(mu=0.0, kappa=1.0, dtype=np.float32), VonMises[tuple[()], np.float64 | Any])
 
 assert_type(_vonmises_0d_f64.pdf(0.5), np.float64)  # type:ignore[assert-type]  # mypy infers 0d
 assert_type(_vonmises_0d_f64.cdf(_f64_1d), onp.Array1D[np.float64])
