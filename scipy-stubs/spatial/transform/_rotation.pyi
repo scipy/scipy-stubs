@@ -377,15 +377,17 @@ class Rotation(Generic[_ShapeT_co]):
     #
     @overload
     @staticmethod
-    def from_davenport(
-        axes: onp.ToFloatND, order: _RotOrder, angles: onp.ToFloat, degrees: bool = False
-    ) -> Rotation[tuple[()]]: ...
-    @overload
-    @staticmethod
     def from_davenport(axes: onp.ToFloatND, order: _RotOrder, angles: _ToFloatStrictND, degrees: bool = False) -> Rotation: ...
     @overload
     @staticmethod
-    def from_davenport(axes: _ToFloatStrictND, order: _RotOrder, angles: onp.ToFloatND, degrees: bool = False) -> Rotation: ...
+    def from_davenport(
+        axes: _ToFloatStrictND, order: _RotOrder, angles: onp.ToFloat | onp.ToFloatND, degrees: bool = False
+    ) -> Rotation: ...
+    @overload
+    @staticmethod
+    def from_davenport(
+        axes: onp.ToFloatStrict1D | onp.ToFloatStrict2D, order: _RotOrder, angles: onp.ToFloat, degrees: bool = False
+    ) -> Rotation[tuple[()]]: ...
     @overload
     @staticmethod
     def from_davenport(
@@ -403,7 +405,9 @@ class Rotation(Generic[_ShapeT_co]):
     ) -> Rotation[tuple[int, int]]: ...
     @overload
     @staticmethod
-    def from_davenport(axes: onp.ToFloatND, order: _RotOrder, angles: onp.ToFloatND, degrees: bool = False) -> Rotation: ...
+    def from_davenport(
+        axes: onp.ToFloatND, order: _RotOrder, angles: onp.ToFloat | onp.ToFloatND, degrees: bool = False
+    ) -> Rotation: ...
 
     #
     @overload
