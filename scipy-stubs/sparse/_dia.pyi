@@ -260,14 +260,14 @@ class dia_matrix(_dia_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 2-d shape-like, dtype: None
+    @overload  # 2-d shape-like | matrix-like builtins.float, dtype: float64-like | None
     @deprecated("Will be removed in SciPy 2.2.0 or later. Use `dia_array` instead.")
     def __init__(
         self: dia_matrix[np.float64],
         /,
-        arg1: _ToShape2D,
-        shape: None = None,
-        dtype: None = None,
+        arg1: _ToShape2D | _ToMatrixPy[op.JustFloat],
+        shape: _ToShapeND | None = None,
+        dtype: onp.AnyFloat64DType | None = None,
         copy: bool = False,
         *,
         maxprint: int | None = None,
@@ -320,24 +320,12 @@ class dia_matrix(_dia_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # matrix-like builtins.float, dtype: float64-like | None
-    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `dia_array` instead.")
-    def __init__(
-        self: dia_matrix[np.float64],
-        /,
-        arg1: _ToMatrixPy[op.JustFloat],
-        shape: _ToShapeND | None = None,
-        dtype: onp.AnyFloat64DType | None = None,
-        copy: bool = False,
-        *,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # matrix-like builtins.complex, dtype: complex128-like | None
+    @overload  # 2-d shape-like | matrix-like builtins.complex, dtype: complex128-like | None
     @deprecated("Will be removed in SciPy 2.2.0 or later. Use `dia_array` instead.")
     def __init__(
         self: dia_matrix[np.complex128],
         /,
-        arg1: _ToMatrixPy[op.JustComplex],
+        arg1: _ToShape2D | _ToMatrixPy[op.JustComplex],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyComplex128DType | None = None,
         copy: bool = False,

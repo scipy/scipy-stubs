@@ -39,6 +39,9 @@ assert_type(dia_matrix(_shape2, dtype=np.int8), dia_matrix[np.int8])  # pyright:
 assert_type(dia_matrix(_shape2, dtype=np.uint8), dia_matrix[np.uint8])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(dia_matrix(_shape2, dtype=np.float32), dia_matrix[np.float32])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(dia_matrix(_shape2, dtype=np.complex64), dia_matrix[np.complex64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(dia_matrix(_shape2, dtype=float), dia_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(dia_matrix(_shape2, dtype=complex), dia_matrix[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(dia_matrix(_shape2, shape=_shape_nd), dia_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 ###
 # (data, offsets) constructor
