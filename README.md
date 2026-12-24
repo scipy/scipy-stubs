@@ -384,6 +384,7 @@ Mozilla ([mozanalysis](https://github.com/mozilla/mozanalysis)) |
 Pandas ([pandas](https://github.com/pandas-dev/pandas),
 [pandas-stubs](https://github.com/pandas-dev/pandas-stubs)) |
 [Pandera](https://github.com/unionai-oss/pandera) |
+[PennyLane](https://github.com/PennyLaneAI/pennylane) |
 [ProgressiVis](https://github.com/progressivis/progressivis) |
 [ProLIF](https://github.com/chemosim-lab/ProLIF) |
 [Ptera Software](https://github.com/camUrban/PteraSoftware) |
