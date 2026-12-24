@@ -98,7 +98,7 @@ def circmedian(
     keepdims: bool = False,
 ) -> Any: ...
 
-#
+# NOTE: we assume that explicitly passing `axis` implies that the input is >1d; for 1d input this returns a scalar
 @overload  # T:f32|f64, axis=None (default)
 def circmean[FloatT: np.float32 | np.float64](
     samples: onp.ArrayND[FloatT],
@@ -148,9 +148,9 @@ def circmean(
     nan_policy: NanPolicy = "propagate",
     *,
     keepdims: bool = False,
-) -> np.float64 | onp.ArrayND[np.float64] | Any: ...
+) -> onp.ArrayND[np.float64] | Any: ...
 
-#
+# NOTE: we assume that explicitly passing `axis` implies that the input is >1d; for 1d input this returns a scalar
 @overload  # T:f32|f64, axis=None (default)
 def circvar[FloatT: np.float32 | np.float64](
     samples: onp.ArrayND[FloatT],
@@ -200,9 +200,9 @@ def circvar(
     nan_policy: NanPolicy = "propagate",
     *,
     keepdims: bool = False,
-) -> np.float64 | onp.ArrayND[np.float64] | Any: ...
+) -> onp.ArrayND[np.float64] | Any: ...
 
-#
+# NOTE: we assume that explicitly passing `axis` implies that the input is >1d; for 1d input this returns a scalar
 @overload  # T:f32|f64, axis=None (default)
 def circstd[FloatT: np.float32 | np.float64](
     samples: onp.ArrayND[FloatT],
@@ -257,7 +257,7 @@ def circstd(
     *,
     normalize: bool = False,
     keepdims: bool = False,
-) -> np.float64 | onp.ArrayND[np.float64] | Any: ...
+) -> onp.ArrayND[np.float64] | Any: ...
 
 #
 @overload  # ?d +T@floating
