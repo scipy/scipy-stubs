@@ -42,29 +42,20 @@ class _Interpolator1D(Generic[_YT_co]):  # undocumented
     #
     @overload  # no yi (default); unknown dtype
     def __init__(self, /, xi: onp.ToFloatND | None = None, yi: None = None, axis: int | None = None) -> None: ...
-    @overload  # floating yi (positional)
+    @overload  # floating yi
     def __init__(
-        self: _Interpolator1D[np.float64], /, xi: onp.ToFloatND | None, yi: onp.ToFloatND, axis: int | None = None
-    ) -> None: ...
-    @overload  # floating yi (keyword)
-    def __init__(
-        self: _Interpolator1D[np.float64], /, xi: onp.ToFloatND | None = None, *, yi: onp.ToFloatND, axis: int | None = None
-    ) -> None: ...
-    @overload  # complex yi (positional)
-    def __init__(
-        self: _Interpolator1D[np.complex128],
+        self: _Interpolator1D[np.float64],
         /,
-        xi: onp.ToFloatND | None,
-        yi: onp.ToJustComplexND | None = None,
+        xi: onp.ToFloatND | None = None,
+        yi: onp.ToFloatND | None = None,
         axis: int | None = None,
     ) -> None: ...
-    @overload  # complex yi (keyword)
+    @overload  # complex yi
     def __init__(
         self: _Interpolator1D[np.complex128],
         /,
         xi: onp.ToFloatND | None = None,
-        *,
-        yi: onp.ToJustComplexND,
+        yi: onp.ToJustComplexND | None = None,
         axis: int | None = None,
     ) -> None: ...
 
