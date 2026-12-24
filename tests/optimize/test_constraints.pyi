@@ -67,3 +67,6 @@ assert_type(NonlinearConstraint(_con_0d, 0.0, 1.5), NonlinearConstraint[float, b
 assert_type(NonlinearConstraint(_con_0d, 0.0, 1.0, keep_feasible=bools_1d), NonlinearConstraint[float, list[bool]])
 assert_type(NonlinearConstraint(_con, 0.0, 1.5, hess=_con_hess), NonlinearConstraint[float, bool])
 assert_type(NonlinearConstraint(_con, 0.0, 1.0, hess=_con_hess, keep_feasible=bools_1d), NonlinearConstraint[float, list[bool]])
+
+_nlc = NonlinearConstraint(_con, 0.0, 1.5)
+_nlc.fun = _con_0d
