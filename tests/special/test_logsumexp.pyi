@@ -8,6 +8,7 @@ from scipy.special import log_softmax, logsumexp, softmax
 py_f_0d: float
 py_c_0d: complex
 py_f_1d: list[float]
+py_if_1d: list[int | float]
 py_c_1d: list[complex]
 
 f16_0d: np.float16
@@ -20,6 +21,7 @@ c64_1d: np.ndarray[tuple[int], np.dtype[np.complex64]]
 
 assert_type(logsumexp(py_f_0d), np.float64)
 assert_type(logsumexp(py_f_1d), np.float64)
+assert_type(logsumexp(py_if_1d), np.float64)
 assert_type(logsumexp(py_c_0d), np.complex128)
 assert_type(logsumexp(py_c_1d), np.complex128)
 assert_type(logsumexp(f16_0d), np.float16)
@@ -47,6 +49,7 @@ assert_type(logsumexp(c64_1d, axis=0), onp.ArrayND[np.complex64] | Any)
 
 assert_type(logsumexp(py_f_0d, return_sign=True), tuple[np.float64, np.float64])
 assert_type(logsumexp(py_f_1d, return_sign=True), tuple[np.float64, np.float64])
+assert_type(logsumexp(py_if_1d, return_sign=True), tuple[np.float64, np.float64])
 assert_type(logsumexp(py_c_0d, return_sign=True), tuple[np.float64, np.complex128])
 assert_type(logsumexp(py_c_1d, return_sign=True), tuple[np.float64, np.complex128])
 assert_type(logsumexp(f16_0d, return_sign=True), tuple[np.float16, np.float16])
