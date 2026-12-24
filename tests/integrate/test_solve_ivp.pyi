@@ -57,6 +57,7 @@ def _decay_vec(t: np.float64, y: _MatF64) -> _MatF64: ...
 assert_type(solve_ivp(exponential_decay, list_float, list_float).t, _VecF64)
 assert_type(solve_ivp(exponential_decay, list_float, list_float).y, _MatF64)
 assert_type(solve_ivp(exponential_decay, list_float, list_float, args=()).y, _MatF64)
+assert_type(solve_ivp(exponential_decay, vec_f64, list_float).y, _MatF64)
 assert_type(solve_ivp(_decay_vec, list_float, list_float, vectorized=True).y, _MatF64)
 assert_type(solve_ivp(exponential_decay, list_float, list_float, method=_Euler, num_t_steps=16).y, _MatF64)
 
