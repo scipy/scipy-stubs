@@ -299,7 +299,7 @@ def fixed_point(
     maxiter: int = 500,
     *,
     method: Literal["iteration"],
-) -> np.float64: ...
+) -> np.float64 | Any: ...
 @overload  # 0-d complex, method="del2"  (default)
 def fixed_point(
     func: _Fun[np.complex128, onp.ToComplex] | _Fun[complex, onp.ToComplex],
@@ -318,7 +318,7 @@ def fixed_point(
     maxiter: int = 500,
     *,
     method: Literal["iteration"],
-) -> np.complex128: ...
+) -> np.complex128 | Any: ...
 @overload  # 1-d real
 def fixed_point(
     func: _Fun[_Float1D, onp.ToFloat1D],

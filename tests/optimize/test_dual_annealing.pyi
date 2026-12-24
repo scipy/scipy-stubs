@@ -1,4 +1,4 @@
-from typing import assert_type
+from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
@@ -15,7 +15,7 @@ _f64_2d: onp.Array2D[np.float64]
 
 _res = dual_annealing(_obj, bounds=_f64_2d)
 assert_type(_res.x, onp.Array1D[np.float64])
-assert_type(_res.fun, np.float64)
+assert_type(_res.fun, np.float64 | Any)
 assert_type(_res.status, int)
 assert_type(_res.success, bool)
 assert_type(_res.message, list[str])

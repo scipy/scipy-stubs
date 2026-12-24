@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from typing import Concatenate, Literal, overload
+from typing import Any, Concatenate, Literal, overload
 from typing_extensions import deprecated
 
 import numpy as np
@@ -22,7 +22,7 @@ class OptimizeResult(_OptimizeResult):
     success: bool
     status: int
     x: onp.Array1D[np.float64]
-    fun: np.float64
+    fun: np.float64 | Any
     nit: int
     nfev: int
     njev: int
