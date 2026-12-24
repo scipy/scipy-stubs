@@ -352,7 +352,7 @@ def estimated_cdf(
 @overload  # Nd +f64, Nd ~f64
 def estimated_cdf(
     x: onp.ToFloat64_ND,
-    y: onp.ArrayND[npc.floating64],
+    y: onp.ToArrayND[float, npc.floating64],
     *,
     method: _QuantileMethod = "linear",
     axis: int | None = 0,
@@ -363,16 +363,6 @@ def estimated_cdf(
 def estimated_cdf(
     x: onp.ArrayND[npc.floating64],
     y: onp.ToFloat64_ND,
-    *,
-    method: _QuantileMethod = "linear",
-    axis: int | None = 0,
-    nan_policy: NanPolicy = "propagate",
-    keepdims: bool | None = None,
-) -> onp.ArrayND[np.float64]: ...
-@overload  # Nd ~f32, Nd float
-def estimated_cdf(
-    x: onp.ToArrayND[Never, npc.floating32 | npc.floating16],
-    y: onp.SequenceND[float],
     *,
     method: _QuantileMethod = "linear",
     axis: int | None = 0,
