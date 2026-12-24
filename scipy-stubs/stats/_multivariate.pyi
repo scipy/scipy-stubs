@@ -575,7 +575,7 @@ class multivariate_normal_gen(multi_rv_generic):
         /,
         mean: onp.ToFloat | None = None,
         cov: onp.ToFloat = 1,
-        size: Literal[1] = 1,
+        size: Literal[1] | None = 1,
         random_state: onp.random.ToRNG | None = None,
     ) -> np.float64: ...
     @overload
@@ -584,7 +584,7 @@ class multivariate_normal_gen(multi_rv_generic):
         /,
         mean: onp.ToFloat | onp.ToFloat1D | None,
         cov: _AsCov,
-        size: int | tuple[int, ...] = 1,
+        size: int | tuple[int, ...] | None = 1,
         random_state: onp.random.ToRNG | None = None,
     ) -> onp.ArrayND[np.float64]: ...
     @overload
@@ -594,7 +594,7 @@ class multivariate_normal_gen(multi_rv_generic):
         mean: onp.ToFloat1D | None = None,
         *,
         cov: _AsCov,
-        size: int | tuple[int, ...] = 1,
+        size: int | tuple[int, ...] | None = 1,
         random_state: onp.random.ToRNG | None = None,
     ) -> onp.ArrayND[np.float64]: ...
     @overload
@@ -617,7 +617,7 @@ class multivariate_normal_gen(multi_rv_generic):
         /,
         mean: onp.ToFloat | onp.ToFloat1D | None = None,
         cov: _ToCov = 1,
-        size: int | tuple[int, ...] = 1,
+        size: int | tuple[int, ...] | None = 1,
         random_state: onp.random.ToRNG | None = None,
     ) -> np.float64 | onp.ArrayND[np.float64]: ...
 
@@ -930,7 +930,7 @@ class multivariate_normal_frozen(multi_rv_frozen[multivariate_normal_gen], Gener
     def rvs(
         self: multivariate_normal_frozen[_JustAnyShape],
         /,
-        size: Literal[1] | tuple[()] = 1,
+        size: Literal[1] | tuple[()] | None = 1,
         random_state: onp.random.ToRNG | None = None,
     ) -> np.float64 | onp.Array1D[np.float64]: ...
     @overload  # ?d, 1d  (workaround)
@@ -941,7 +941,7 @@ class multivariate_normal_frozen(multi_rv_frozen[multivariate_normal_gen], Gener
     def rvs(
         self: multivariate_normal_frozen[tuple[()]],
         /,
-        size: Literal[1] | tuple[()] = 1,
+        size: Literal[1] | tuple[()] | None = 1,
         random_state: onp.random.ToRNG | None = None,
     ) -> np.float64: ...
     @overload  # 0d, 1d
@@ -952,7 +952,7 @@ class multivariate_normal_frozen(multi_rv_frozen[multivariate_normal_gen], Gener
     def rvs(
         self: multivariate_normal_frozen[tuple[int]],
         /,
-        size: Literal[1] | tuple[()] = 1,
+        size: Literal[1] | tuple[()] | None = 1,
         random_state: onp.random.ToRNG | None = None,
     ) -> onp.Array1D[np.float64]: ...
     @overload  # 1d, 1d
@@ -961,7 +961,7 @@ class multivariate_normal_frozen(multi_rv_frozen[multivariate_normal_gen], Gener
     ) -> onp.Array2D[np.float64]: ...
     @overload  # ?d, 0d  (fallback)
     def rvs(
-        self, /, size: Literal[1] | tuple[()] = 1, random_state: onp.random.ToRNG | None = None
+        self, /, size: Literal[1] | tuple[()] | None = 1, random_state: onp.random.ToRNG | None = None
     ) -> np.float64 | onp.Array1D[np.float64]: ...
     @overload  # ?d, 1d  (fallback)
     def rvs(self, /, size: int | tuple[int], random_state: onp.random.ToRNG | None = None) -> _Array1ND[np.float64]: ...
