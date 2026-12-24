@@ -162,7 +162,7 @@ class KDTree(cKDTree[_BoxSizeT_co, _BoxSizeDataT_co], Generic[_BoxSizeT_co, _Box
         p: onp.ToFloat = 2.0,
         distance_upper_bound: float = float("inf"),  # ruff: ignore[complex-default-for-annotated-parameter-in-stub]
         workers: int | None = 1,
-    ) -> tuple[onp.Array1D[np.float64], onp.Array1D[np.intp]] | Any: ...
+    ) -> tuple[onp.Array1D[np.float64] | Any, onp.Array1D[np.intp] | Any]: ...
     @overload  # 2d, k=1
     def query(
         self,
@@ -184,7 +184,7 @@ class KDTree(cKDTree[_BoxSizeT_co, _BoxSizeDataT_co], Generic[_BoxSizeT_co, _Box
         p: onp.ToFloat = 2.0,
         distance_upper_bound: float = float("inf"),  # ruff: ignore[complex-default-for-annotated-parameter-in-stub]
         workers: int | None = 1,
-    ) -> tuple[onp.Array2D[np.float64], onp.Array2D[np.intp]] | Any: ...
+    ) -> tuple[onp.Array2D[np.float64] | Any, onp.Array2D[np.intp] | Any]: ...
 
 @overload  # ?d, nd  (workaround)
 @deprecated("This function is deprecated in favor of `scipy.spatial.distance.minkowski` and will be removed in SciPy 2.1.0.")
