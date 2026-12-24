@@ -237,7 +237,7 @@ def minimize[Float1DT: _Float1D](
     constraints: Constraints = (),
     tol: onp.ToFloat | None = None,
     callback: _CallbackResult | _CallbackVector | _CallbackVectorState | None = None,
-    options: _MinimizeOptions | None = None,
+    options: _MinimizeOptions | dict[str, Any] | None = None,
 ) -> OptimizeResult[np.float64]: ...
 @overload  # method={COBYLA}  (positional)
 def minimize(
@@ -252,7 +252,7 @@ def minimize(
     constraints: Constraints = (),
     tol: onp.ToFloat | None = None,
     callback: _CallbackResult | _CallbackVector | _CallbackVectorState | None = None,
-    options: _MinimizeOptions | None = None,
+    options: _MinimizeOptions | dict[str, Any] | None = None,
 ) -> _CobylaResult: ...
 @overload  # method={COBYLA}  (keyword)
 def minimize(
@@ -268,7 +268,7 @@ def minimize(
     constraints: Constraints = (),
     tol: onp.ToFloat | None = None,
     callback: _CallbackResult | _CallbackVector | _CallbackVectorState | None = None,
-    options: _MinimizeOptions | None = None,
+    options: _MinimizeOptions | dict[str, Any] | None = None,
 ) -> _CobylaResult: ...
 @overload  # method={nelder-mead,COBYQA}  (positional)
 def minimize(
@@ -283,7 +283,7 @@ def minimize(
     constraints: Constraints = (),
     tol: onp.ToFloat | None = None,
     callback: _CallbackResult | _CallbackVector | _CallbackVectorState | None = None,
-    options: _MinimizeOptions | None = None,
+    options: _MinimizeOptions | dict[str, Any] | None = None,
 ) -> OptimizeResult[np.float64]: ...
 @overload  # method={nelder-mead,COBYQA}  (keyword)
 def minimize(
@@ -299,7 +299,7 @@ def minimize(
     constraints: Constraints = (),
     tol: onp.ToFloat | None = None,
     callback: _CallbackResult | _CallbackVector | _CallbackVectorState | None = None,
-    options: _MinimizeOptions | None = None,
+    options: _MinimizeOptions | dict[str, Any] | None = None,
 ) -> OptimizeResult[np.float64]: ...
 @overload  # `fun` return scalar, `jac` not truthy
 def minimize[FunT: onp.ToFloat](
@@ -314,7 +314,7 @@ def minimize[FunT: onp.ToFloat](
     constraints: Constraints = (),
     tol: onp.ToFloat | None = None,
     callback: _CallbackResult | _CallbackVector | _CallbackVectorState | None = None,
-    options: _MinimizeOptions | None = None,
+    options: _MinimizeOptions | dict[str, Any] | None = None,
 ) -> OptimizeResult[FunT]: ...
 @overload  # fun` return (scalar, vector), `jac` truthy  (positional)
 def minimize[FunT: onp.ToFloat](
@@ -329,7 +329,7 @@ def minimize[FunT: onp.ToFloat](
     constraints: Constraints = (),
     tol: onp.ToFloat | None = None,
     callback: _CallbackResult | _CallbackVector | _CallbackVectorState | None = None,
-    options: _MinimizeOptions | None = None,
+    options: _MinimizeOptions | dict[str, Any] | None = None,
 ) -> OptimizeResult[FunT]: ...
 @overload  # fun` return (scalar, vector), `jac` truthy  (keyword)
 def minimize[FunT: onp.ToFloat](
@@ -345,7 +345,7 @@ def minimize[FunT: onp.ToFloat](
     constraints: Constraints = (),
     tol: onp.ToFloat | None = None,
     callback: _CallbackResult | _CallbackVector | _CallbackVectorState | None = None,
-    options: _MinimizeOptions | None = None,
+    options: _MinimizeOptions | dict[str, Any] | None = None,
 ) -> OptimizeResult[FunT]: ...
 @overload  # method=<custom>  (positional)
 def minimize[ResultT: _OptimizeResult[Any]](
@@ -388,7 +388,7 @@ def minimize_scalar(
     args: _Args = (),
     method: Literal["brent", "golden"] | None = None,  # default: "brent"
     tol: onp.ToFloat | None = None,
-    options: _MinimizeScalarOptionsBracketed | None = None,
+    options: _MinimizeScalarOptionsBracketed | dict[str, Any] | None = None,
 ) -> _MinimizeScalarResult: ...
 @overload  # bound=<given>  (positional)
 def minimize_scalar(
@@ -398,7 +398,7 @@ def minimize_scalar(
     args: _Args = (),
     method: Literal["bounded"] | None = None,
     tol: onp.ToFloat | None = None,
-    options: _MinimizeScalarOptionsBounded | None = None,
+    options: _MinimizeScalarOptionsBounded | dict[str, Any] | None = None,
 ) -> _MinimizeScalarResult: ...
 @overload  # bound=<given>  (keyword)
 def minimize_scalar(
@@ -409,7 +409,7 @@ def minimize_scalar(
     args: _Args = (),
     method: Literal["bounded"] | None = None,
     tol: onp.ToFloat | None = None,
-    options: _MinimizeScalarOptionsBounded | None = None,
+    options: _MinimizeScalarOptionsBounded | dict[str, Any] | None = None,
 ) -> _MinimizeScalarResult: ...
 @overload  # method=<custom>  (positional)
 def minimize_scalar[ResultT: _OptimizeResult[Any]](
