@@ -242,103 +242,48 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 1-d shape-like, dtype: float64-like | None
-    def __init__(
-        self: dok_array[np.float64, _1D],
-        /,
-        arg1: _ToShape1D,
-        shape: _ToShape1D | None = None,
-        dtype: onp.AnyFloat64DType | None = None,
-        copy: bool = False,
-        *,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # 2-d shape-like, dtype: float64-like | None
+    @overload  # 2-d shape-like | 2-d array-like ~float, dtype: float64-like | None
     def __init__(
         self: dok_array[np.float64, _2D],
         /,
-        arg1: _ToShape2D,
+        arg1: _ToShape2D | onp.ToJustFloat64Strict2D,
         shape: _ToShapeND | None = None,
         dtype: onp.AnyFloat64DType | None = None,
         copy: bool = False,
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 1-d shape-like, dtype: bool-like
+    @overload  # 1-d shape-like | 1-d array-like ~float, dtype: float64-like | None
     def __init__(
-        self: dok_array[np.bool, _1D],
+        self: dok_array[np.float64, _1D],
         /,
-        arg1: _ToShape1D,
+        arg1: _ToShape1D | onp.ToJustFloat64Strict1D,
         shape: _ToShape1D | None = None,
-        *,
-        dtype: onp.AnyBoolDType,
+        dtype: onp.AnyFloat64DType | None = None,
         copy: bool = False,
+        *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 2-d shape-like, dtype: bool-like
+    @overload  # 2-d shape-like | 2-d array-like bool, dtype: bool-like | None
     def __init__(
         self: dok_array[np.bool, _2D],
         /,
-        arg1: _ToShape2D,
+        arg1: _ToShape2D | onp.ToJustBoolStrict2D,
         shape: _ToShapeND | None = None,
-        *,
-        dtype: onp.AnyBoolDType,
+        dtype: onp.AnyBoolDType | None = None,
         copy: bool = False,
+        *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 1-d shape-like, dtype: int-like
+    @overload  # 1-d shape-like | 1-d array-like bool, dtype: bool-like | None
     def __init__(
-        self: dok_array[np.int64, _1D],
+        self: dok_array[np.bool, _1D],
         /,
-        arg1: _ToShape1D,
+        arg1: _ToShape1D | onp.ToJustBoolStrict1D,
         shape: _ToShape1D | None = None,
-        *,
-        dtype: onp.AnyIntDType,
+        dtype: onp.AnyBoolDType | None = None,
         copy: bool = False,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # 2-d shape-like, dtype: int-like
-    def __init__(
-        self: dok_array[np.int64, _2D],
-        /,
-        arg1: _ToShape2D,
-        shape: _ToShapeND | None = None,
         *,
-        dtype: onp.AnyIntDType,
-        copy: bool = False,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # 1-d shape-like, dtype: complex128-like
-    def __init__(
-        self: dok_array[np.complex128, _1D],
-        /,
-        arg1: _ToShape1D,
-        shape: _ToShape1D | None = None,
-        *,
-        dtype: onp.AnyComplex128DType,
-        copy: bool = False,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # 2-d shape-like, dtype: complex128-like
-    def __init__(
-        self: dok_array[np.complex128, _2D],
-        /,
-        arg1: _ToShape2D,
-        shape: _ToShapeND | None = None,
-        *,
-        dtype: onp.AnyComplex128DType,
-        copy: bool = False,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # 1-d shape-like, dtype: <known>
-    def __init__[ST: _Scalar](
-        self: dok_array[ST, _1D],
-        /,
-        arg1: _ToShape1D,
-        shape: _ToShape1D | None = None,
-        *,
-        dtype: onp.ToDType[ST],
-        copy: bool = False,
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like, dtype: <known>
@@ -352,89 +297,45 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         copy: bool = False,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 1-d array-like bool, dtype: bool-like | None
-    def __init__(
-        self: dok_array[np.bool, _1D],
-        /,
-        arg1: onp.ToJustBoolStrict1D,
-        shape: _ToShape1D | None = None,
-        dtype: onp.AnyBoolDType | None = None,
-        copy: bool = False,
-        *,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # 2-d array-like bool, dtype: bool-like | None
-    def __init__(
-        self: dok_array[np.bool, _2D],
-        /,
-        arg1: onp.ToJustBoolStrict2D,
-        shape: _ToShapeND | None = None,
-        dtype: onp.AnyBoolDType | None = None,
-        copy: bool = False,
-        *,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # 1-d array-like ~int, dtype: int-like | None
-    def __init__(
-        self: dok_array[np.int64, _1D],
-        /,
-        arg1: onp.ToJustInt64Strict1D,
-        shape: _ToShape1D | None = None,
-        dtype: onp.AnyIntDType | None = None,
-        copy: bool = False,
-        *,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # 2-d array-like ~int, dtype: int-like | None
+    @overload  # 2-d shape-like | 2-d array-like ~int, dtype: int-like | None
     def __init__(
         self: dok_array[np.int64, _2D],
         /,
-        arg1: onp.ToJustInt64Strict2D,
+        arg1: _ToShape2D | onp.ToJustInt64Strict2D,
         shape: _ToShapeND | None = None,
         dtype: onp.AnyIntDType | None = None,
         copy: bool = False,
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 1-d array-like ~float, dtype: float64-like | None
+    @overload  # 1-d shape-like | 1-d array-like ~int, dtype: int-like | None
     def __init__(
-        self: dok_array[np.float64, _1D],
+        self: dok_array[np.int64, _1D],
         /,
-        arg1: onp.ToJustFloat64Strict1D,
+        arg1: _ToShape1D | onp.ToJustInt64Strict1D,
         shape: _ToShape1D | None = None,
-        dtype: onp.AnyFloat64DType | None = None,
+        dtype: onp.AnyIntDType | None = None,
         copy: bool = False,
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 2-d array-like ~float, dtype: float64-like | None
+    @overload  # 2-d shape-like | 2-d array-like ~complex, dtype: complex128-like | None
     def __init__(
-        self: dok_array[np.float64, _2D],
+        self: dok_array[np.complex128, _2D],
         /,
-        arg1: onp.ToJustFloat64Strict2D,
+        arg1: _ToShape2D | onp.ToJustComplex128Strict2D,
         shape: _ToShapeND | None = None,
-        dtype: onp.AnyFloat64DType | None = None,
-        copy: bool = False,
-        *,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # 1-d array-like ~complex, dtype: complex128-like | None
-    def __init__(
-        self: dok_array[np.complex128, _1D],
-        /,
-        arg1: onp.ToJustComplex128Strict1D,
-        shape: _ToShape1D | None = None,
         dtype: onp.AnyComplex128DType | None = None,
         copy: bool = False,
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 2-d array-like ~complex, dtype: complex128-like | None
+    @overload  # 1-d shape-like | 1-d array-like ~complex, dtype: complex128-like | None
     def __init__(
-        self: dok_array[np.complex128, _2D],
+        self: dok_array[np.complex128, _1D],
         /,
-        arg1: onp.ToJustComplex128Strict2D,
-        shape: _ToShapeND | None = None,
+        arg1: _ToShape1D | onp.ToJustComplex128Strict1D,
+        shape: _ToShape1D | None = None,
         dtype: onp.AnyComplex128DType | None = None,
         copy: bool = False,
         *,
@@ -451,11 +352,11 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 1-D, dtype: <known> (keyword)
+    @overload  # 1-d shape-like | 1-D, dtype: <known> (keyword)
     def __init__[ST: _Scalar](
         self: dok_array[ST, _1D],
         /,
-        arg1: onp.ToComplexStrict1D,
+        arg1: _ToShape1D | onp.ToComplexStrict1D,
         shape: _ToShape1D | None = None,
         *,
         dtype: onp.ToDType[ST],
@@ -624,48 +525,24 @@ class dok_matrix(_dok_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 2-d shape-like, dtype: None
+    @overload  # 2-d shape-like | matrix-like builtins.float, dtype: float64-like | None
     @deprecated("Will be removed in SciPy 2.2.0 or later. Use `dok_array` instead.")
     def __init__(
         self: dok_matrix[np.float64],
         /,
-        arg1: _ToShape2D,
+        arg1: _ToShape2D | onp.ToJustFloat64Strict2D,
         shape: _ToShapeND | None = None,
         dtype: onp.AnyFloat64DType | None = None,
         copy: bool = False,
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 2-d shape-like, dtype: bool-like
+    @overload  # 2-d shape-like | matrix-like builtins.bool, dtype: bool-like | None
     @deprecated("Will be removed in SciPy 2.2.0 or later. Use `dok_array` instead.")
     def __init__(
         self: dok_matrix[np.bool],
         /,
-        arg1: _ToShape2D,
-        shape: _ToShapeND | None = None,
-        *,
-        dtype: onp.AnyBoolDType,
-        copy: bool = False,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # 2-d shape-like, dtype: <known>
-    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `dok_array` instead.")
-    def __init__[ST: _Scalar](
-        self: dok_matrix[ST],
-        /,
-        arg1: _ToShape2D,
-        shape: _ToShapeND | None = None,
-        *,
-        dtype: onp.ToDType[ST],
-        copy: bool = False,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # matrix-like builtins.bool, dtype: bool-like | None
-    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `dok_array` instead.")
-    def __init__(
-        self: dok_matrix[np.bool],
-        /,
-        arg1: onp.ToJustBoolStrict2D,
+        arg1: _ToShape2D | onp.ToJustBoolStrict2D,
         shape: _ToShapeND | None = None,
         dtype: onp.AnyBoolDType | None = None,
         copy: bool = False,
@@ -680,18 +557,6 @@ class dok_matrix(_dok_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
         arg1: onp.ToJustInt64Strict2D,
         shape: _ToShapeND | None = None,
         dtype: onp.AnyIntDType | None = None,
-        copy: bool = False,
-        *,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # matrix-like builtins.float, dtype: float64-like | None
-    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `dok_array` instead.")
-    def __init__(
-        self: dok_matrix[np.float64],
-        /,
-        arg1: onp.ToJustFloat64Strict2D,
-        shape: _ToShapeND | None = None,
-        dtype: onp.AnyFloat64DType | None = None,
         copy: bool = False,
         *,
         maxprint: int | None = None,
@@ -720,12 +585,12 @@ class dok_matrix(_dok_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # dtype: <known> (keyword)
+    @overload  # 2-d shape-like | matrix-like, dtype: <known> (keyword)
     @deprecated("Will be removed in SciPy 2.2.0 or later. Use `dok_array` instead.")
     def __init__(
         self,
         /,
-        arg1: onp.ToComplex2D,
+        arg1: onp.ToComplex2D | _ToShape2D,
         shape: _ToShapeND | None = None,
         *,
         dtype: onp.ToDType[_ScalarT_co],

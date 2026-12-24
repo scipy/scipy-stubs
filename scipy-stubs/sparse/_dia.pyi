@@ -107,11 +107,11 @@ class dia_array(_dia_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 2-d shape-like, dtype: float64-like | None
+    @overload  # 2-d shape-like | matrix-like builtins.float, dtype: float64-like | None
     def __init__(
         self: dia_array[np.float64],
         /,
-        arg1: _ToShape2D,
+        arg1: _ToShape2D | _ToMatrixPy[op.JustFloat],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyFloat64DType | None = None,
         copy: bool = False,
@@ -137,17 +137,6 @@ class dia_array(_dia_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
         shape: _ToShapeND | None = None,
         *,
         dtype: onp.AnyIntDType,
-        copy: bool = False,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # 2-d shape-like, dtype: complex128-like
-    def __init__(
-        self: dia_array[np.complex128],
-        /,
-        arg1: _ToShape2D,
-        shape: _ToShapeND | None = None,
-        *,
-        dtype: onp.AnyComplex128DType,
         copy: bool = False,
         maxprint: int | None = None,
     ) -> None: ...
@@ -184,22 +173,11 @@ class dia_array(_dia_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # matrix-like builtins.float, dtype: float64-like | None
-    def __init__(
-        self: dia_array[np.float64],
-        /,
-        arg1: _ToMatrixPy[op.JustFloat],
-        shape: _ToShapeND | None = None,
-        dtype: onp.AnyFloat64DType | None = None,
-        copy: bool = False,
-        *,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # matrix-like builtins.complex, dtype: complex128-like | None
+    @overload  # 2-d shape-like | matrix-like builtins.complex, dtype: complex128-like | None
     def __init__(
         self: dia_array[np.complex128],
         /,
-        arg1: _ToMatrixPy[op.JustComplex],
+        arg1: _ToShape2D | _ToMatrixPy[op.JustComplex],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyComplex128DType | None = None,
         copy: bool = False,
