@@ -108,7 +108,7 @@ def expm_multiply(
     traceA: onp.ToComplex | None = None,
 ) -> _spbase[Any, tuple[int, int]]: ...
 @overload  # ~dense, +f64, +f64
-def expm_multiply[ShapeT: tuple[Any, ...]](
+def expm_multiply[ShapeT: tuple[int, ...]](
     A: _ToLinearOperator[_AsFloat64],
     B: onp.ArrayND[_ToFloat64, ShapeT],
     start: None = None,
@@ -118,7 +118,7 @@ def expm_multiply[ShapeT: tuple[Any, ...]](
     traceA: onp.ToFloat | None = None,
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # ~dense, T@inexact, +f32
-def expm_multiply[InexactT: npc.inexact, ShapeT: tuple[Any, ...]](
+def expm_multiply[InexactT: npc.inexact, ShapeT: tuple[int, ...]](
     A: _ToLinearOperator[InexactT],
     B: onp.ArrayND[np.float32 | np.float16 | npc.integer16 | npc.integer8 | np.bool, ShapeT],
     start: None = None,
@@ -128,7 +128,7 @@ def expm_multiply[InexactT: npc.inexact, ShapeT: tuple[Any, ...]](
     traceA: onp.ToComplex | None = None,
 ) -> onp.ArrayND[InexactT, ShapeT]: ...
 @overload  # ~dense, ~f32 | ~c64, ~c64
-def expm_multiply[ShapeT: tuple[Any, ...]](
+def expm_multiply[ShapeT: tuple[int, ...]](
     A: _ToLinearOperator[npc.inexact32],
     B: onp.ArrayND[npc.complexfloating64, ShapeT],
     start: None = None,
@@ -138,7 +138,7 @@ def expm_multiply[ShapeT: tuple[Any, ...]](
     traceA: onp.ToComplex | None = None,
 ) -> onp.ArrayND[np.complex64 | Any, ShapeT]: ...
 @overload  # ~dense, ~c128, +c128
-def expm_multiply[ShapeT: tuple[Any, ...]](
+def expm_multiply[ShapeT: tuple[int, ...]](
     A: _ToLinearOperator[np.complex128],
     B: onp.ArrayND[_ToComplex128, ShapeT],
     start: None = None,
@@ -148,7 +148,7 @@ def expm_multiply[ShapeT: tuple[Any, ...]](
     traceA: onp.ToComplex | None = None,
 ) -> onp.ArrayND[np.complex128, ShapeT]: ...
 @overload  # ~dense, +c128, ~c128
-def expm_multiply[ShapeT: tuple[Any, ...]](
+def expm_multiply[ShapeT: tuple[int, ...]](
     A: _ToLinearOperator[_ToComplex128],
     B: onp.ArrayND[np.complex128, ShapeT],
     start: None = None,
@@ -158,7 +158,7 @@ def expm_multiply[ShapeT: tuple[Any, ...]](
     traceA: onp.ToComplex | None = None,
 ) -> onp.ArrayND[np.complex128, ShapeT]: ...
 @overload  # ~dense, fallback
-def expm_multiply[ShapeT: tuple[Any, ...]](
+def expm_multiply[ShapeT: tuple[int, ...]](
     A: _ToLinearOperator[npc.number | np.bool],
     B: onp.ArrayND[npc.number | np.bool, ShapeT],
     start: None = None,
