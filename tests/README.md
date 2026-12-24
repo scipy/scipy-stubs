@@ -85,7 +85,7 @@ that are generated from the annotations of the test variables. Known mismatches 
 reported as failures. Assertions that can't be evaluated are skipped (use `-rs` to see why). Array ranks,
 the dtypes of masked arrays, and the type arguments of most SciPy classes aren't checked.
 
-This also runs weekly in CI, against the nightly build of SciPy.
+This also runs in CI, against the SciPy version in `uv.lock`.
 
 [assert_type]: https://docs.python.org/3/library/typing.html#typing.assert_type
 [beartype]: https://github.com/beartype/beartype
