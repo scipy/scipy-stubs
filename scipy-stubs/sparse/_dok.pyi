@@ -3,7 +3,20 @@
 
 from collections.abc import Iterable, Iterator, Sequence
 from types import EllipsisType
-from typing import Any, ClassVar, Generic, Literal, Never, Self, SupportsIndex, overload, override, type_check_only
+from typing import (
+    Any,
+    ClassVar,
+    Generic,
+    Literal,
+    Never,
+    Protocol,
+    Self,
+    SupportsIndex,
+    final,
+    overload,
+    override,
+    type_check_only,
+)
 from typing_extensions import TypeIs, TypeVar, deprecated
 
 import numpy as np
@@ -50,6 +63,12 @@ _ShapeT_co = TypeVar("_ShapeT_co", bound=_1D | _2D, default=_2D, covariant=True)
 
 ###
 
+@final
+@type_check_only
+class _CanKey[KeyT](Protocol):
+    @type_check_only
+    def __assoc_key__(self, key: KeyT, /) -> None: ...
+
 class _dok_base(  # pyright: ignore[reportIncompatibleMethodOverride]  # ty:ignore[incompatible-method-override]
     _spbase[_ScalarT_co, _ShapeT_co],
     IndexMixin[_ScalarT_co, _ShapeT_co],
@@ -70,6 +89,18 @@ class _dok_base(  # pyright: ignore[reportIncompatibleMethodOverride]  # ty:igno
     @property
     @override
     def shape(self, /) -> _ShapeT_co: ...
+
+    # NOTE: This method does not exist at runtime.
+    # See the relevant comment in `sparse._base._spbase` for more information.
+    @overload
+    @type_check_only
+    def __assoc_key__(self: _dok_base[Any, _NoD], key: Any, /) -> None: ...
+    @overload
+    @type_check_only
+    def __assoc_key__(self: _dok_base[Any, _1D], key: _ToKey1D, /) -> None: ...
+    @overload
+    @type_check_only
+    def __assoc_key__(self: _dok_base[Any, _2D], key: _ToKey2D, /) -> None: ...
 
     #
     def __init__(
@@ -117,7 +148,7 @@ class _dok_base(  # pyright: ignore[reportIncompatibleMethodOverride]  # ty:igno
     @override
     def __ior__(self, other: Never, /) -> Self: ...  # pyright: ignore[reportIncompatibleMethodOverride] # pyrefly: ignore[bad-override] # ty: ignore[incompatible-method-override]
     @override
-    def update(self, /, val: Never) -> Never: ...  # pyright: ignore[reportIncompatibleMethodOverride] # pyrefly: ignore[bad-override] # ty: ignore[incompatible-method-override]
+    def update[KeyT](self: _CanKey[KeyT], /, val: dict[Any, Any] | Iterable[tuple[KeyT, onp.ToComplex]]) -> None: ...  # pyright: ignore[reportIncompatibleMethodOverride] # pyrefly: ignore[bad-override] # ty: ignore[incompatible-method-override]
 
     #
     @override
