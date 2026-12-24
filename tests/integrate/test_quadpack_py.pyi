@@ -32,6 +32,10 @@ assert_type(quad(f0_f8_float, 0, 1), tuple[float, float])
 f1_float_float: Callable[[float, str], float]
 assert_type(quad(f1_float_float, 0, 1, args=("",)), tuple[float, float])
 
+# (float, float) -> float, scalar args
+_f1_float_float: Callable[[float, float], float]
+assert_type(quad(_f1_float_float, 0, 1, 0.4), tuple[float, float])
+
 # (float, str, str) -> float
 f2_float_float: Callable[[float, str, str], float]
 assert_type(quad(f2_float_float, 0, 1, args=("", "")), tuple[float, float])
@@ -75,6 +79,10 @@ assert_type(
 # NOTE: this test fails (only) in mypy due to some mypy bug
 z0_float_complex: Callable[[float], complex]
 assert_type(quad(z0_float_complex, 0, 1, complex_func=TRUE), tuple[complex, complex])
+
+# (float, float) -> complex, scalar args
+_z1_float_complex: Callable[[float, float], complex]
+assert_type(quad(_z1_float_complex, 0, 1, args=0.4, complex_func=TRUE), tuple[complex, complex])
 
 ###
 # dblquad
