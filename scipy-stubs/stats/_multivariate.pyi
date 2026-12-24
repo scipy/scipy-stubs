@@ -1096,6 +1096,7 @@ class matrix_t_gen(multi_rv_generic):
     ) -> _ScalarOrArray_f8: ...
 
     # If `size > 1` the output is 3-D, otherwise 2-D.
+    # NOTE: `size` can also be passed positionally at runtime, but that isn't done in practice, so we only accept it as keyword.
     @overload
     def rvs(
         self,
