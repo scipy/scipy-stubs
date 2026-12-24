@@ -1,4 +1,4 @@
-from typing import assert_type, type_check_only
+from typing import Any, assert_type, type_check_only
 
 import numpy as np
 import optype.numpy as onp
@@ -68,6 +68,7 @@ assert_type(_fgi.scale, float | np.float64)
 assert_type(_fgi.rvs(), np.float64)
 assert_type(_fgi.rvs(3), onp.ArrayND[np.float64])
 assert_type(_fgi.qrvs(), np.float64)
+assert_type(_fgi.qrvs(d=2), onp.Array1D[np.float64] | Any)
 assert_type(_fgi.qrvs(4, d=1, qmc_engine=Halton(1)), onp.ArrayND[np.float64])
 assert_type(_fgi.ppf(0.5), np.float64)
 assert_type(_fgi.ppf(_f64_1d), onp.ArrayND[np.float64])
@@ -125,6 +126,7 @@ assert_type(_pinv.cdf([0.25, 0.75]), onp.ArrayND[np.float64])
 assert_type(_pinv.u_error().max_error, float)
 assert_type(_pinv.u_error(1_000).mean_absolute_error, float)
 assert_type(_pinv.qrvs(), np.float64)
+assert_type(_pinv.qrvs(d=2), onp.Array1D[np.float64] | Any)
 assert_type(_pinv.qrvs(4), onp.ArrayND[np.float64])
 assert_type(_pinv.qrvs(4, d=1, qmc_engine=Halton(1)), onp.ArrayND[np.float64])
 assert_type(_pinv.rvs(), float)
@@ -146,6 +148,7 @@ assert_type(_hinv.ppf(0.5), np.float64)
 assert_type(_hinv.ppf([0.25, 0.75]), onp.ArrayND[np.float64])
 assert_type(_hinv.u_error().max_error, float)
 assert_type(_hinv.qrvs(), np.float64)
+assert_type(_hinv.qrvs(d=2), onp.Array1D[np.float64] | Any)
 assert_type(_hinv.qrvs(4, d=1, qmc_engine=Halton(1)), onp.ArrayND[np.float64])
 assert_type(_hinv.rvs(), float)
 assert_type(_hinv.rvs(3), onp.ArrayND[np.float64])
