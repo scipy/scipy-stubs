@@ -481,10 +481,6 @@ def softplus(
     where: onp.ToBool = True,
     **kwds: Unpack[_KwSoftplus],
 ) -> np.float64: ...
-@overload  # ~integer
-def softplus(
-    x: npc.integer, *, out: None = None, dtype: None = None, where: onp.ToBool = True, **kwds: Unpack[_KwSoftplus]
-) -> np.float64 | Any: ...
 @overload  # Nd +int
 def softplus(
     x: onp.ToIntND, *, out: None = None, dtype: None = None, **kwds: Unpack[_KwBase]
