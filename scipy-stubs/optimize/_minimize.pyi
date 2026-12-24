@@ -62,7 +62,9 @@ class _CallbackVectorState(Protocol):
 
 @type_check_only
 class _MinimizeMethodFun[ResultT: _OptimizeResult[Any]](Protocol):
-    def __call__(self, fun: Callable[Concatenate[_Float1D, ...], float], x0: _Float1D, /, args: tuple[Any, ...]) -> ResultT: ...
+    def __call__(
+        self, fun: Callable[Concatenate[_Float1D, ...], float], x0: _Float1D, /, *, args: tuple[Any, ...]
+    ) -> ResultT: ...
 
 @type_check_only
 class _MinimizeScalarMethodFun(Protocol[_MinimizeScalarResultT_co]):
