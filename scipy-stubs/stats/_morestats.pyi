@@ -236,7 +236,7 @@ def mvsdist(
     ]
 ): ...
 
-#
+# NOTE: we assume that explicitly passing `axis` implies that the input is >1d; for 1d input this returns a scalar
 @overload  # T:f32|f64, axis=None (default)
 def kstat[FloatT: np.float32 | np.float64](
     data: onp.ArrayND[FloatT],
@@ -281,9 +281,9 @@ def kstat(
     axis: SupportsIndex | tuple[int, ...] | None = None,
     nan_policy: NanPolicy = "propagate",
     keepdims: bool = False,
-) -> np.float64 | onp.ArrayND[np.float64] | Any: ...
+) -> onp.ArrayND[np.float64] | Any: ...
 
-#
+# NOTE: we assume that explicitly passing `axis` implies that the input is >1d; for 1d input this returns a scalar
 @overload  # T:f32|f64, axis=None (default)
 def kstatvar[FloatT: np.float32 | np.float64](
     data: onp.ArrayND[FloatT],
@@ -328,7 +328,7 @@ def kstatvar(
     axis: SupportsIndex | tuple[int, ...] | None = None,
     nan_policy: NanPolicy = "propagate",
     keepdims: bool = False,
-) -> np.float64 | onp.ArrayND[np.float64] | Any: ...
+) -> onp.ArrayND[np.float64] | Any: ...
 
 #
 @overload  # +f64
@@ -1019,7 +1019,7 @@ def anderson_ksamp(
     keepdims: bool = False,
 ) -> SignificanceResult[onp.ArrayND[np.float64] | Any]: ...
 
-#
+# NOTE: we assume that explicitly passing `axis` implies that the input is >1d; for 1d input this returns a scalar
 @overload  # T:f32|f64, axis=None (default)
 def shapiro[FloatT: np.float32 | np.float64](
     x: onp.ArrayND[FloatT], *, axis: None = None, nan_policy: NanPolicy = "propagate", keepdims: Literal[False] = False
@@ -1051,9 +1051,9 @@ def shapiro(
     axis: SupportsIndex | tuple[int, ...] | None = None,
     nan_policy: NanPolicy = "propagate",
     keepdims: bool = False,
-) -> ShapiroResult[np.float64 | onp.ArrayND[np.float64] | Any]: ...
+) -> ShapiroResult[onp.ArrayND[np.float64] | Any]: ...
 
-#
+# NOTE: we assume that `?d` input is 1d (0d result), and that the fallback is used for >1d input (>0d result)
 @overload  # ?d ~f64, ?d|1d ~f64  (workaround)
 def ansari(
     x: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
@@ -1174,9 +1174,9 @@ def ansari(
     method: _AnsariMethod = "auto",
     nan_policy: NanPolicy = "propagate",
     keepdims: bool = False,
-) -> AnsariResult[np.float64 | onp.ArrayND[np.float64] | Any]: ...
+) -> AnsariResult[onp.ArrayND[np.float64] | Any]: ...
 
-#
+# NOTE: we assume that `?d` input is 1d (0d result), and that the fallback is used for >1d input (>0d result)
 @overload  # ?d ~f64, ?d|1d ~f64  (workaround)
 def bartlett(
     sample1: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
@@ -1256,9 +1256,9 @@ def bartlett(
     axis: SupportsIndex | tuple[int, ...] | None = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: bool = False,
-) -> BartlettResult[np.float64 | onp.ArrayND[np.float64] | Any]: ...
+) -> BartlettResult[onp.ArrayND[np.float64] | Any]: ...
 
-#
+# NOTE: we assume that `?d` input is 1d (0d result), and that the fallback is used for >1d input (>0d result)
 @overload  # ?d ~f64, ?d|1d ~f64  (workaround)
 def levene(
     sample1: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
@@ -1369,9 +1369,9 @@ def levene(
     axis: SupportsIndex | tuple[int, ...] | None = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: bool = False,
-) -> LeveneResult[np.float64 | onp.ArrayND[np.float64] | Any]: ...
+) -> LeveneResult[onp.ArrayND[np.float64] | Any]: ...
 
-#
+# NOTE: we assume that `?d` input is 1d (0d result), and that the fallback is used for >1d input (>0d result)
 @overload  # ?d ~f64, ?d|1d ~f64  (workaround)
 def fligner(
     sample1: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
@@ -1482,9 +1482,9 @@ def fligner(
     axis: SupportsIndex | tuple[int, ...] | None = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: bool = False,
-) -> FlignerResult[np.float64 | onp.ArrayND[np.float64] | Any]: ...
+) -> FlignerResult[onp.ArrayND[np.float64] | Any]: ...
 
-#
+# NOTE: we assume that `?d` input is 1d (0d result), and that the fallback is used for >1d input (>0d result)
 @overload  # ?d ~f64, ?d|1d ~f64  (workaround)
 def mood(
     x: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
@@ -1594,9 +1594,9 @@ def mood(
     *,
     nan_policy: NanPolicy = "propagate",
     keepdims: bool = False,
-) -> SignificanceResult[np.float64 | onp.ArrayND[np.float64] | Any]: ...
+) -> SignificanceResult[onp.ArrayND[np.float64] | Any]: ...
 
-#
+# NOTE: we assume that `?d` input is 1d (0d result), and that the fallback is used for >1d input (>0d result)
 @overload  # ?d ~f64  (workaround)
 def wilcoxon(
     x: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
@@ -1739,7 +1739,7 @@ def wilcoxon(
     axis: SupportsIndex | tuple[int, ...] | None = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: bool = False,
-) -> WilcoxonResult[np.float64 | onp.ArrayND[np.float64] | Any]: ...
+) -> WilcoxonResult[onp.ArrayND[np.float64] | Any]: ...
 
 #
 def wilcoxon_result_object(
