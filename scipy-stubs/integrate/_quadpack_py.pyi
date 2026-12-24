@@ -1,5 +1,5 @@
 from collections.abc import Callable, Iterable, Iterator
-from typing import Concatenate, Final, Generic, Literal, Protocol, TypedDict, overload, type_check_only
+from typing import Any, Concatenate, Final, Generic, Literal, Protocol, TypedDict, overload, type_check_only
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -52,6 +52,8 @@ type _QuadFuncN = (
 
 type _GHFunc = _FloatLike | Callable[[float], _FloatLike] | Callable[[np.float64], _FloatLike]
 type _QRFunc = _FloatLike | Callable[[float, float], _FloatLike] | Callable[[np.float64, np.float64], _FloatLike]
+
+type _ToOpts = QuadOpts | dict[str, Any] | Callable[..., QuadOpts | dict[str, Any]]
 
 @type_check_only
 class _QuadOutput1C_1(TypedDict):
@@ -391,7 +393,7 @@ def nquad(
     func: _QuadFuncN,
     ranges: _SizedIterable[_QuadRange | Callable[..., _QuadRange]],
     args: Iterable[object] | None = None,
-    opts: QuadOpts | Callable[..., QuadOpts] | Iterable[QuadOpts | Callable[..., QuadOpts]] | None = None,
+    opts: _ToOpts | Iterable[_ToOpts] | None = None,
     full_output: onp.ToFalse = False,
 ) -> tuple[float, float]: ...
 @overload
@@ -399,7 +401,7 @@ def nquad(
     func: _QuadFuncN,
     ranges: _SizedIterable[_QuadRange | Callable[..., _QuadRange]],
     args: Iterable[object] | None,
-    opts: QuadOpts | Callable[..., QuadOpts] | Iterable[QuadOpts | Callable[..., QuadOpts]] | None,
+    opts: _ToOpts | Iterable[_ToOpts] | None,
     full_output: onp.ToTrue,
 ) -> tuple[float, float, _QuadOutputNC]: ...
 @overload
@@ -407,7 +409,7 @@ def nquad(
     func: _QuadFuncN,
     ranges: _SizedIterable[_QuadRange | Callable[..., _QuadRange]],
     args: Iterable[object] | None = None,
-    opts: QuadOpts | Callable[..., QuadOpts] | Iterable[QuadOpts | Callable[..., QuadOpts]] | None = None,
+    opts: _ToOpts | Iterable[_ToOpts] | None = None,
     *,
     full_output: onp.ToTrue,
 ) -> tuple[float, float, _QuadOutputNC]: ...
