@@ -232,7 +232,7 @@ def fmin(
 def fmin_bfgs(
     f: _Fn1_1d[onp.ToFloat],
     x0: onp.ToFloat | onp.ToFloat1D,
-    fprime: _Fn1_1d[onp.ToFloatND] | None = None,
+    fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND] | None = None,
     args: _Args = (),
     gtol: onp.ToFloat = 1e-05,
     norm: onp.ToFloat = ...,  # inf
@@ -251,7 +251,7 @@ def fmin_bfgs(
 def fmin_bfgs(
     f: _Fn1_1d[onp.ToFloat],
     x0: onp.ToFloat | onp.ToFloat1D,
-    fprime: _Fn1_1d[onp.ToFloatND] | None = None,
+    fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND] | None = None,
     args: _Args = (),
     gtol: onp.ToFloat = 1e-05,
     norm: onp.ToFloat = ...,  # inf
@@ -271,7 +271,7 @@ def fmin_bfgs(
 def fmin_bfgs(
     f: _Fn1_1d[onp.ToFloat],
     x0: onp.ToFloat | onp.ToFloat1D,
-    fprime: _Fn1_1d[onp.ToFloatND] | None = None,
+    fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND] | None = None,
     args: _Args = (),
     gtol: onp.ToFloat = 1e-05,
     norm: onp.ToFloat = ...,  # inf
@@ -291,7 +291,7 @@ def fmin_bfgs(
 def fmin_bfgs(
     f: _Fn1_1d[onp.ToFloat],
     x0: onp.ToFloat | onp.ToFloat1D,
-    fprime: _Fn1_1d[onp.ToFloatND] | None = None,
+    fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND] | None = None,
     args: _Args = (),
     gtol: onp.ToFloat = 1e-05,
     norm: onp.ToFloat = ...,  # inf
@@ -313,7 +313,7 @@ def fmin_bfgs(
 def fmin_cg(
     f: _Fn1_1d[onp.ToFloat],
     x0: onp.ToFloat | onp.ToFloat1D,
-    fprime: _Fn1_1d[onp.ToFloatND] | None = None,
+    fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND] | None = None,
     args: _Args = (),
     gtol: onp.ToFloat = 1e-05,
     norm: onp.ToFloat = ...,  # inf
@@ -330,7 +330,7 @@ def fmin_cg(
 def fmin_cg(
     f: _Fn1_1d[onp.ToFloat],
     x0: onp.ToFloat | onp.ToFloat1D,
-    fprime: _Fn1_1d[onp.ToFloatND] | None = None,
+    fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND] | None = None,
     args: _Args = (),
     gtol: onp.ToFloat = 1e-05,
     norm: onp.ToFloat = ...,  # inf
@@ -348,7 +348,7 @@ def fmin_cg(
 def fmin_cg(
     f: _Fn1_1d[onp.ToFloat],
     x0: onp.ToFloat | onp.ToFloat1D,
-    fprime: _Fn1_1d[onp.ToFloatND] | None = None,
+    fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND] | None = None,
     args: _Args = (),
     gtol: onp.ToFloat = 1e-05,
     norm: onp.ToFloat = ...,  # inf
@@ -366,7 +366,7 @@ def fmin_cg(
 def fmin_cg(
     f: _Fn1_1d[onp.ToFloat],
     x0: onp.ToFloat | onp.ToFloat1D,
-    fprime: _Fn1_1d[onp.ToFloatND] | None = None,
+    fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND] | None = None,
     args: _Args = (),
     gtol: onp.ToFloat = 1e-05,
     norm: onp.ToFloat = ...,  # inf
@@ -384,7 +384,7 @@ def fmin_cg(
 def fmin_ncg(
     f: _Fn1_1d[onp.ToFloat],
     x0: onp.ToFloat | onp.ToFloat1D,
-    fprime: _Fn1_1d[onp.ToFloatND],
+    fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND],
     fhess_p: _Fn2[_Float1D, _Float1D, onp.ToFloat | onp.ToFloat1D] | None = None,
     fhess: _Fn1_1d[onp.ToFloatND] | None = None,
     args: _Args = (),
@@ -402,7 +402,7 @@ def fmin_ncg(
 def fmin_ncg(
     f: _Fn1_1d[onp.ToFloat],
     x0: onp.ToFloat | onp.ToFloat1D,
-    fprime: _Fn1_1d[onp.ToFloatND],
+    fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND],
     fhess_p: _Fn2[_Float1D, _Float1D, onp.ToFloat | onp.ToFloat1D] | None = None,
     fhess: _Fn1_1d[onp.ToFloatND] | None = None,
     args: _Args = (),
@@ -421,7 +421,7 @@ def fmin_ncg(
 def fmin_ncg(
     f: _Fn1_1d[onp.ToFloat],
     x0: onp.ToFloat | onp.ToFloat1D,
-    fprime: _Fn1_1d[onp.ToFloatND],
+    fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND],
     fhess_p: _Fn2[_Float1D, _Float1D, onp.ToFloat | onp.ToFloat1D] | None = None,
     fhess: _Fn1_1d[onp.ToFloatND] | None = None,
     args: _Args = (),
@@ -440,7 +440,7 @@ def fmin_ncg(
 def fmin_ncg(
     f: _Fn1_1d[onp.ToFloat],
     x0: onp.ToFloat | onp.ToFloat1D,
-    fprime: _Fn1_1d[onp.ToFloatND],
+    fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND],
     fhess_p: _Fn2[_Float1D, _Float1D, onp.ToFloat | onp.ToFloat1D] | None = None,
     fhess: _Fn1_1d[onp.ToFloatND] | None = None,
     args: _Args = (),

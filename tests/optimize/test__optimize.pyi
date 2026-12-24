@@ -166,6 +166,7 @@ assert_type(fmin(_f, _x0, full_output=True, retall=True), tuple[_Float1D, np.flo
 # fmin_bfgs
 
 assert_type(fmin_bfgs(_f, _x0, _grad), _Float1D)
+assert_type(fmin_bfgs(_f, _x0, _f), _Float1D)
 assert_type(fmin_bfgs(_f, _x0, retall=True), tuple[_Float1D, _AllVecs])
 assert_type(fmin_bfgs(_f, _x0, full_output=True), tuple[_Float1D, _Float, _Float1D, _Float2D, int, int, _WarnFlag])
 assert_type(
@@ -176,6 +177,7 @@ assert_type(
 # fmin_cg
 
 assert_type(fmin_cg(_f, _x0, _grad, epsilon=_x0), _Float1D)
+assert_type(fmin_cg(_f, _x0, _f), _Float1D)
 assert_type(fmin_cg(_f, _x0, retall=True), tuple[_Float1D, _AllVecs])
 assert_type(fmin_cg(_f, _x0, full_output=True), tuple[_Float1D, _Float, int, int, _WarnFlag])
 assert_type(fmin_cg(_f, _x0, full_output=True, retall=True), tuple[_Float1D, _Float, int, int, _WarnFlag, _AllVecs])
@@ -184,6 +186,7 @@ assert_type(fmin_cg(_f, _x0, full_output=True, retall=True), tuple[_Float1D, _Fl
 # fmin_ncg
 
 assert_type(fmin_ncg(_f, _x0, _grad, fhess=_hess, epsilon=_x0), _Float1D)
+assert_type(fmin_ncg(_f, _x0, _f), _Float1D)
 assert_type(fmin_ncg(_f, _x0, _fprime, retall=True), tuple[_Float1D, _AllVecs])
 assert_type(fmin_ncg(_f, _x0, _fprime, full_output=True), tuple[_Float1D, _Float, int, int, int, _WarnFlag])
 assert_type(
