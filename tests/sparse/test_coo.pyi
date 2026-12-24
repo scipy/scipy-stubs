@@ -79,6 +79,13 @@ assert_type(coo_array((_f64_1d, (_py_i_1d, _py_i_1d)), dtype=np.float32), coo_ar
 assert_type(coo_array((_f64_1d, (_py_i_1d,)), None, np.float32), coo_array[np.float32, tuple[int]])
 assert_type(coo_array((_f64_1d, (_py_i_1d, _py_i_1d)), None, np.float32), coo_array[np.float32, tuple[int, int]])
 
+assert_type(coo_array(_f64_1d, dtype=np.float32), coo_array[np.float32, tuple[int]])
+assert_type(coo_array(coo_arr, dtype=np.float64), coo_array[np.float64, tuple[int, int]])
+assert_type(coo_array(coo_arr, None, np.float64), coo_array[np.float64, tuple[int, int]])
+assert_type(coo_array(coo_vec, None, np.float64), coo_array[np.float64, tuple[int]])
+assert_type(coo_array(_coo_3d, None, np.float64), coo_array[np.float64, tuple[int, int, int]])
+assert_type(coo_array(coo_arr, dtype=float), coo_array[Any, tuple[int, int]])
+
 assert_type(coo_vec.count_nonzero(), np.intp)
 assert_type(coo_arr.count_nonzero(), np.intp)
 assert_type(coo_arr.count_nonzero(axis=0), onp.Array1D[np.intp])

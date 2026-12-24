@@ -76,6 +76,11 @@ assert_type(dok_array(_py_f_2d, shape=_py_i_1d), dok_array[np.float64, tuple[int
 assert_type(dok_matrix(_py_f_2d, shape=_shape_nd), dok_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(dok_array(dok_arr, shape=_py_i_1d), dok_array[ScalarType, tuple[int, int]])
 
+assert_type(dok_array(dok_arr, dtype=np.float64), dok_array[np.float64, tuple[int, int]])
+assert_type(dok_array(dok_arr, None, np.float64), dok_array[np.float64, tuple[int, int]])
+assert_type(dok_array(dok_vec, None, np.float64), dok_array[np.float64, tuple[int]])
+assert_type(dok_array(dok_arr, dtype=float), dok_array[Any, tuple[Any, ...]])
+
 ###
 # DOK-specific tests
 
