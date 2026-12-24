@@ -30,6 +30,8 @@ type _ToData2[ScalarT: npc.number | np.bool] = tuple[
 type _ToData3[ScalarT: npc.number | np.bool] = tuple[onp.ArrayND[ScalarT], onp.ArrayND[npc.integer], onp.ArrayND[npc.integer]]
 type _ToData[ScalarT: npc.number | np.bool] = _ToData2[ScalarT] | _ToData3[ScalarT]
 
+type _ToAnyBSR = _ToShape2D | onp.ToComplex2D | _spbase
+
 _ScalarT_co = TypeVar("_ScalarT_co", bound=npc.number | np.bool, default=Any, covariant=True)
 
 ###
@@ -159,18 +161,6 @@ class bsr_array(_bsr_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
         blocksize: Sequence[int] | None = None,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 2-d shape-like, dtype: <known>
-    def __init__(
-        self,
-        /,
-        arg1: _ToShape2D,
-        shape: _ToShapeND | None = None,
-        *,
-        dtype: onp.ToDType[_ScalarT_co],
-        copy: bool = False,
-        blocksize: Sequence[int] | None = None,
-        maxprint: int | None = None,
-    ) -> None: ...
     @overload  # matrix-like builtins.int, dtype: int-like | None
     def __init__(
         self: bsr_array[np.int_],
@@ -199,7 +189,7 @@ class bsr_array(_bsr_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     def __init__(
         self,
         /,
-        arg1: onp.ToComplex2D,
+        arg1: _ToAnyBSR,
         shape: _ToShapeND | None,
         dtype: onp.ToDType[_ScalarT_co],
         copy: bool = False,
@@ -211,7 +201,7 @@ class bsr_array(_bsr_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     def __init__(
         self,
         /,
-        arg1: onp.ToComplex2D,
+        arg1: _ToAnyBSR,
         shape: _ToShapeND | None = None,
         *,
         dtype: onp.ToDType[_ScalarT_co],
@@ -223,7 +213,7 @@ class bsr_array(_bsr_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     def __init__(
         self,
         /,
-        arg1: onp.ToComplex2D,
+        arg1: _ToAnyBSR,
         shape: _ToShapeND | None = None,
         dtype: npt.DTypeLike | None = None,
         copy: bool = False,
@@ -347,7 +337,7 @@ class bsr_matrix(_bsr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     def __init__(
         self,
         /,
-        arg1: onp.ToComplex2D,
+        arg1: _ToAnyBSR,
         shape: _ToShapeND | None,
         dtype: onp.ToDType[_ScalarT_co],
         copy: bool = False,
@@ -360,7 +350,7 @@ class bsr_matrix(_bsr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     def __init__(
         self,
         /,
-        arg1: onp.ToComplex2D,
+        arg1: _ToAnyBSR,
         shape: _ToShapeND | None = None,
         *,
         dtype: onp.ToDType[_ScalarT_co],
@@ -373,7 +363,7 @@ class bsr_matrix(_bsr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     def __init__(
         self,
         /,
-        arg1: onp.ToComplex2D,
+        arg1: _ToAnyBSR,
         shape: _ToShapeND | None = None,
         dtype: npt.DTypeLike | None = None,
         copy: bool = False,

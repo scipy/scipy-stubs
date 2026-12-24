@@ -1,4 +1,4 @@
-from typing import Literal, assert_type
+from typing import Any, Literal, assert_type
 
 import numpy as np
 import optype.numpy as onp
@@ -101,8 +101,12 @@ assert_type(bsr_matrix(_data2_concrete, dtype=np.complex128), bsr_matrix[np.comp
 
 assert_type(bsr_array(csr_arr), bsr_array[ScalarType])
 assert_type(bsr_array(csr_mat), bsr_array[ScalarType])
+assert_type(bsr_array(csr_arr, dtype=np.float64), bsr_array[np.float64])
+assert_type(bsr_array(csr_arr, dtype=float), bsr_array[Any])
 assert_type(bsr_matrix(csr_arr), bsr_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(bsr_matrix(csr_mat), bsr_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(bsr_matrix(csr_mat, dtype=np.float64), bsr_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(bsr_matrix(csr_mat, dtype=float), bsr_matrix[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 ###
 # (data, (row, col)), [shape=(M, N)]
