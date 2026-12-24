@@ -98,6 +98,8 @@ assert_type(toeplitz(_f64_2d, _f64_2d), onp.Array3D[np.float64])
 assert_type(toeplitz(_f64_3d, _f64_3d), onp.ArrayND[np.float64])
 assert_type(toeplitz(_f64_nd, _f64_nd), onp.ArrayND[np.float64])
 
+assert_type(toeplitz(_py_i_1d, _py_f_1d), onp.ArrayND[Any])
+
 # circulant
 
 assert_type(circulant(_py_b_1d), onp.Array2D[np.bool])

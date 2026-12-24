@@ -91,6 +91,8 @@ def toeplitz(c: onp.ToJustComplex128_ND, r: onp.ToComplex128_ND | None = None) -
 def toeplitz[ScalarT: np.generic](
     c: onp.ToArrayND[ScalarT, ScalarT], r: onp.ToArrayND[ScalarT, ScalarT] | None = None
 ) -> onp.ArrayND[ScalarT]: ...
+@overload
+def toeplitz(c: onp.ToComplexND, r: onp.ToComplexND) -> onp.ArrayND[Any]: ...
 
 # keep in sync with convolution_matrix
 @overload
