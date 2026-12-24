@@ -2840,6 +2840,7 @@ def describe(
 ) -> DescribeResult[Any, Any]: ...
 
 # keep in sync with `kurtosistest` and `normaltest`
+# NOTE: in practice, `?d` input is mostly 1d (0d result), and `Nd` is mostly >2d input or a tuple `axis` (>0d result)
 @overload  # ?d ~f64, axis=None
 def skewtest(
     a: onp.ToArrayND[float, npc.floating64 | npc.integer],
@@ -3004,6 +3005,7 @@ def skewtest(
 ) -> SkewtestResult[onp.ArrayND[np.float64 | Any]]: ...
 
 # keep in sync with `skewtest` and `normaltest`
+# NOTE: in practice, `?d` input is mostly 1d (0d result), and `Nd` is mostly >2d input or a tuple `axis` (>0d result)
 @overload  # ?d ~f64, axis=None
 def kurtosistest(
     a: onp.ToArrayND[float, npc.floating64 | npc.integer],
@@ -3168,6 +3170,7 @@ def kurtosistest(
 ) -> KurtosistestResult[onp.ArrayND[np.float64 | Any]]: ...
 
 # keep in sync with `skewtest` and `kurtosistest`
+# NOTE: in practice, `?d` input is mostly 1d (0d result), and `Nd` is mostly >2d input or a tuple `axis` (>0d result)
 @overload  # ?d ~f64, axis=None
 def normaltest(
     a: onp.ToArrayND[float, npc.floating64 | npc.integer],
