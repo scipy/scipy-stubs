@@ -219,13 +219,14 @@ assert_type(dirichlet([1, 2]).rvs(size=_shape_nd), onp.Array[tuple[int, *tuple[A
 # wishart
 
 assert_type(wishart.rvs(1, 1).dtype, np.dtype[np.float64])
-assert_type(wishart().rvs().dtype, np.dtype[np.float64])
+assert_type(wishart.rvs(1, 1, size=5), onp.ArrayND[np.float64] | Any)
+assert_type(wishart().rvs(), onp.ArrayND[np.float64] | Any)
 assert_type(wishart(1, _f_2d).df, float)
 
 # invwishart
 
 assert_type(invwishart.rvs(1, 1).dtype, np.dtype[np.float64])
-assert_type(invwishart().rvs().dtype, np.dtype[np.float64])
+assert_type(invwishart().rvs(), onp.ArrayND[np.float64] | Any)
 assert_type(invwishart(1, _f_2d).dim, int)
 assert_type(invwishart(1, _f_2d).df, float)
 assert_type(invwishart(1, _f_2d).scale, onp.Array2D[np.float64])

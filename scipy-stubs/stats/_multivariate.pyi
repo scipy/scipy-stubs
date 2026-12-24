@@ -1251,7 +1251,7 @@ class wishart_gen(multi_rv_generic):
         scale: _ToFloatMax2D,
         size: int | tuple[int, ...] = 1,
         random_state: onp.random.ToRNG | None = None,
-    ) -> _Array2ND[np.float64] | np.float64: ...
+    ) -> onp.ArrayND[np.float64] | Any: ...
 
 class wishart_frozen(multi_rv_frozen[wishart_gen]):
     # pyrefly: ignore [bad-override]
@@ -1279,7 +1279,9 @@ class wishart_frozen(multi_rv_frozen[wishart_gen]):
     @overload
     def rvs(self, /, size: onp.AtLeast2D, random_state: onp.random.ToRNG | None = None) -> _Array2ND[np.float64]: ...
     @overload
-    def rvs(self, /, size: int | tuple[int, ...] = 1, random_state: onp.random.ToRNG | None = None) -> _ScalarOrArray_f8: ...
+    def rvs(
+        self, /, size: int | tuple[int, ...] = 1, random_state: onp.random.ToRNG | None = None
+    ) -> onp.ArrayND[np.float64] | Any: ...
 
 class invwishart_gen(wishart_gen):
     @override
@@ -1334,7 +1336,9 @@ class invwishart_frozen(multi_rv_frozen[invwishart_gen]):
     @overload
     def rvs(self, /, size: onp.AtLeast2D, random_state: onp.random.ToRNG | None = None) -> _Array2ND[np.float64]: ...
     @overload
-    def rvs(self, /, size: int | tuple[int, ...] = 1, random_state: onp.random.ToRNG | None = None) -> _ScalarOrArray_f8: ...
+    def rvs(
+        self, /, size: int | tuple[int, ...] = 1, random_state: onp.random.ToRNG | None = None
+    ) -> onp.ArrayND[np.float64] | Any: ...
 
 class multinomial_gen(multi_rv_generic):
     @overload  # n: 0d, p: Nd -> Nd
