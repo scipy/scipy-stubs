@@ -4,6 +4,7 @@ from typing_extensions import TypeVar
 
 import numpy as np
 import optype.numpy as onp
+import optype.numpy.compat as npc
 
 from scipy._lib._ccallback import LowLevelCallable
 
@@ -48,6 +49,42 @@ class RBFInterpolator(Generic[_Inexact64T_co, _ShapeT_co]):
 
     #
     @overload
+    def __init__[ShapeT: tuple[int, ...]](
+        self: RBFInterpolator[np.float64, ShapeT],
+        /,
+        y: onp.ToFloat2D,
+        d: onp.ArrayND[npc.floating | npc.integer | np.bool, ShapeT],
+        neighbors: onp.ToJustInt | None = None,
+        smoothing: onp.ToFloat | onp.ToFloat1D = 0.0,
+        kernel: _Kernel = "thin_plate_spline",
+        epsilon: onp.ToFloat | None = None,
+        degree: onp.ToJustInt | None = None,
+    ) -> None: ...
+    @overload
+    def __init__[ShapeT: tuple[int, ...]](
+        self: RBFInterpolator[np.complex128, ShapeT],
+        /,
+        y: onp.ToFloat2D,
+        d: onp.ArrayND[npc.complexfloating, ShapeT],
+        neighbors: onp.ToJustInt | None = None,
+        smoothing: onp.ToFloat | onp.ToFloat1D = 0.0,
+        kernel: _Kernel = "thin_plate_spline",
+        epsilon: onp.ToFloat | None = None,
+        degree: onp.ToJustInt | None = None,
+    ) -> None: ...
+    @overload
+    def __init__[ShapeT: tuple[int, ...]](
+        self: RBFInterpolator[Any, ShapeT],
+        /,
+        y: onp.ToFloat2D,
+        d: onp.ArrayND[npc.number | np.bool, ShapeT],
+        neighbors: onp.ToJustInt | None = None,
+        smoothing: onp.ToFloat | onp.ToFloat1D = 0.0,
+        kernel: _Kernel = "thin_plate_spline",
+        epsilon: onp.ToFloat | None = None,
+        degree: onp.ToJustInt | None = None,
+    ) -> None: ...
+    @overload
     def __init__(
         self: RBFInterpolator[np.float64, tuple[int]],
         /,
@@ -65,18 +102,6 @@ class RBFInterpolator(Generic[_Inexact64T_co, _ShapeT_co]):
         /,
         y: onp.ToFloat2D,
         d: onp.ToJustComplexStrict1D,
-        neighbors: onp.ToJustInt | None = None,
-        smoothing: onp.ToFloat | onp.ToFloat1D = 0.0,
-        kernel: _Kernel = "thin_plate_spline",
-        epsilon: onp.ToFloat | None = None,
-        degree: onp.ToJustInt | None = None,
-    ) -> None: ...
-    @overload
-    def __init__(
-        self: RBFInterpolator[Any, tuple[int]],
-        /,
-        y: onp.ToFloat2D,
-        d: onp.ToComplexStrict1D,
         neighbors: onp.ToJustInt | None = None,
         smoothing: onp.ToFloat | onp.ToFloat1D = 0.0,
         kernel: _Kernel = "thin_plate_spline",
@@ -109,18 +134,6 @@ class RBFInterpolator(Generic[_Inexact64T_co, _ShapeT_co]):
     ) -> None: ...
     @overload
     def __init__(
-        self: RBFInterpolator[Any, tuple[int, int]],
-        /,
-        y: onp.ToFloat2D,
-        d: onp.ToComplexStrict2D,
-        neighbors: onp.ToJustInt | None = None,
-        smoothing: onp.ToFloat | onp.ToFloat1D = 0.0,
-        kernel: _Kernel = "thin_plate_spline",
-        epsilon: onp.ToFloat | None = None,
-        degree: onp.ToJustInt | None = None,
-    ) -> None: ...
-    @overload
-    def __init__(
         self: RBFInterpolator[np.float64, tuple[int, int, int]],
         /,
         y: onp.ToFloat2D,
@@ -137,18 +150,6 @@ class RBFInterpolator(Generic[_Inexact64T_co, _ShapeT_co]):
         /,
         y: onp.ToFloat2D,
         d: onp.ToJustComplexStrict3D,
-        neighbors: onp.ToJustInt | None = None,
-        smoothing: onp.ToFloat | onp.ToFloat1D = 0.0,
-        kernel: _Kernel = "thin_plate_spline",
-        epsilon: onp.ToFloat | None = None,
-        degree: onp.ToJustInt | None = None,
-    ) -> None: ...
-    @overload
-    def __init__(
-        self: RBFInterpolator[Any, tuple[int, int, int]],
-        /,
-        y: onp.ToFloat2D,
-        d: onp.ToComplexStrict3D,
         neighbors: onp.ToJustInt | None = None,
         smoothing: onp.ToFloat | onp.ToFloat1D = 0.0,
         kernel: _Kernel = "thin_plate_spline",
