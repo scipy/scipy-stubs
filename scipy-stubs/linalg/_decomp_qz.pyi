@@ -34,7 +34,7 @@ type _NoValueType = op.JustObject
 # mypy: disable-error-code=overload-overlap
 
 # NOTE: `sort` will raise `ValueError` if not `None`.
-@overload  # +f64, +f32 | +f64
+@overload  # +f64, +f64
 def qz(
     A: _AsF64ND,
     B: onp.ToArrayND[float, npc.floating64 | npc.floating32 | npc.integer],
@@ -102,7 +102,7 @@ def qz(
     overwrite_b: bool = False,
     check_finite: bool = True,
 ) -> _Tuple4[onp.ArrayND[np.float64]]: ...
-@overload  # ~c64, +f32 | ~c64
+@overload  # ~c64, +c64
 def qz(
     A: onp.ToJustComplex64_ND,
     B: onp.ToArrayND[Never, npc.inexact32 | npc.integer16 | npc.integer8],
@@ -214,7 +214,7 @@ def qz(
 ) -> _Tuple4[onp.ArrayND[np.complex128 | Any]]: ...
 
 #
-@overload  # +f64, +f32 | +f64
+@overload  # +f64, +f64
 def ordqz(
     A: _AsF64ND,
     B: onp.ToArrayND[float, npc.floating64 | npc.floating32 | npc.integer],
@@ -287,7 +287,7 @@ def ordqz(
     overwrite_b: bool = False,
     check_finite: bool = True,
 ) -> _Tuple2C3[onp.ArrayND[np.float64], onp.ArrayND[np.complex128]]: ...
-@overload  # ~c64, +f32 | ~c64
+@overload  # ~c64, +c64
 def ordqz(
     A: onp.ToJustComplex64_ND,
     B: onp.ToArrayND[Never, npc.inexact32 | npc.integer16 | npc.integer8],

@@ -418,14 +418,14 @@ def fftconvolve[AnyShapeT: (_1D, _2D, _3D)](
 def fftconvolve[ScalarT: np.float32 | np.float64 | npc.floating80 | npc.complexfloating, AnyShapeT: (_1D, _2D, _3D)](
     in1: onp.ArrayND[ScalarT, AnyShapeT], in2: onp.ArrayND[ScalarT, AnyShapeT], mode: onp.ConvolveMode = "full", axes: None = None
 ) -> onp.ArrayND[ScalarT, AnyShapeT]: ...
-@overload  # +float | ~float64, +float64
+@overload  # ~float64, +float64
 def fftconvolve(
     in1: onp.ToArrayND[float, npc.floating64],
     in2: onp.ToFloat64_ND,
     mode: onp.ConvolveMode = "full",
     axes: AnyShape | None = None,
 ) -> onp.ArrayND[np.float64]: ...
-@overload  # +float64, +float | ~float64
+@overload  # +float64, ~float64
 def fftconvolve(
     in1: onp.ToFloat64_ND,
     in2: onp.ToArrayND[float, npc.floating64],
@@ -489,14 +489,14 @@ def oaconvolve[AnyShapeT: (_1D, _2D, _3D)](
 def oaconvolve[ScalarT: np.float32 | np.float64 | npc.floating80 | npc.complexfloating, AnyShapeT: (_1D, _2D, _3D)](
     in1: onp.ArrayND[ScalarT, AnyShapeT], in2: onp.ArrayND[ScalarT, AnyShapeT], mode: onp.ConvolveMode = "full", axes: None = None
 ) -> onp.ArrayND[ScalarT, AnyShapeT]: ...
-@overload  # +float | ~float64, +float64
+@overload  # ~float64, +float64
 def oaconvolve(
     in1: onp.ToArrayND[float, npc.floating64],
     in2: onp.ToFloat64_ND,
     mode: onp.ConvolveMode = "full",
     axes: AnyShape | None = None,
 ) -> onp.ArrayND[np.float64]: ...
-@overload  # +float64, +float | ~float64
+@overload  # +float64, ~float64
 def oaconvolve(
     in1: onp.ToFloat64_ND,
     in2: onp.ToArrayND[float, npc.floating64],

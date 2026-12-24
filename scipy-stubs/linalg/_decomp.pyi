@@ -79,7 +79,7 @@ def eig(
     check_finite: bool = True,
     homogeneous_eigvals: bool = False,
 ) -> onp.ArrayND[np.complex64]: ...
-@overload  # ~bool | ~f16 | +c64, ~bool | ~f16 | +c64 | None, right: False
+@overload  # +c64, +c64 | None, right: False
 @deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
 def eig(
     a: onp.ToComplex64_ND,
@@ -164,7 +164,7 @@ def eig(
     check_finite: bool = True,
     homogeneous_eigvals: bool = False,
 ) -> tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.complex64]]: ...
-@overload  # ~bool | ~f16 | +c64, ~bool | ~f16 | +c64 | None
+@overload  # +c64, +c64 | None
 @deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
 def eig(
     a: onp.ToComplex64_ND,
@@ -246,7 +246,7 @@ def eig(
     check_finite: bool = True,
     homogeneous_eigvals: bool = False,
 ) -> tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.complex64]]: ...
-@overload  # ~bool | ~f16 | +c64, ~bool | ~f16 | +c64 | None, left: True, right: False
+@overload  # +c64, +c64 | None, left: True, right: False
 @deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
 def eig(
     a: onp.ToComplex64_ND,
@@ -333,7 +333,7 @@ def eig(
     check_finite: bool = True,
     homogeneous_eigvals: bool = False,
 ) -> tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.complex64], onp.ArrayND[np.complex64]]: ...
-@overload  # ~bool | ~f16 | +c64, ~bool | ~f16 | +c64 | None, left: True
+@overload  # +c64, +c64 | None, left: True
 @deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
 def eig(
     a: onp.ToComplex64_ND,

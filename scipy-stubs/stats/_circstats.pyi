@@ -283,7 +283,7 @@ def directional_stats(
 def directional_stats[ScalarT: npc.floating](
     samples: onp.Array2D[ScalarT], *, axis: SupportsIndex = 0, normalize: bool = True
 ) -> DirectionalStats[onp.Array1D[ScalarT], ScalarT]: ...
-@overload  # 2d +integer | +float
+@overload  # 2d +f64
 def directional_stats(
     samples: onp.ToArrayStrict2D[float, npc.integer | np.bool], *, axis: SupportsIndex = 0, normalize: bool = True
 ) -> DirectionalStats[onp.Array1D[np.float64], np.float64]: ...
@@ -303,7 +303,7 @@ def directional_stats(
 def directional_stats[ScalarT: npc.floating](
     samples: onp.Array3D[ScalarT], *, axis: SupportsIndex = 0, normalize: bool = True
 ) -> DirectionalStats[onp.Array2D[ScalarT], onp.Array1D[ScalarT]]: ...
-@overload  # 3d +integer | +float
+@overload  # 3d +f64
 def directional_stats(
     samples: onp.ToArrayStrict3D[float, npc.integer | np.bool], *, axis: SupportsIndex = 0, normalize: bool = True
 ) -> DirectionalStats[onp.Array2D[np.float64], onp.Array1D[np.float64]]: ...
@@ -323,7 +323,7 @@ def directional_stats(
 def directional_stats[ScalarT: npc.floating](
     samples: onp.ArrayND[ScalarT], *, axis: SupportsIndex = 0, normalize: bool = True
 ) -> DirectionalStats[onp.ArrayND[ScalarT], ScalarT | onp.ArrayND[ScalarT]]: ...
-@overload  # Nd +integer | +float
+@overload  # Nd +f64
 def directional_stats(
     samples: onp.ToArrayND[float, npc.integer | np.bool], *, axis: SupportsIndex = 0, normalize: bool = True
 ) -> DirectionalStats[onp.ArrayND[np.float64], np.float64 | onp.ArrayND[np.float64]]: ...
