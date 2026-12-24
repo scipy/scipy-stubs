@@ -52,7 +52,7 @@ assert_type(circmedian(_f64_2d), Any)
 
 assert_type(circmean(_f64_nd), np.float64)
 assert_type(circmean(_f64_nd, axis=None), np.float64)
-assert_type(circmean(_f64_nd, axis=(1, 2)), np.float64 | onp.ArrayND[np.float64] | Any)
+assert_type(circmean(_f64_nd, axis=(1, 2)), onp.ArrayND[np.float64] | Any)
 assert_type(circmean(_f64_nd, axis=(1, 2), keepdims=True), onp.ArrayND[np.float64])
 assert_type(circmean(_f32_1d), np.float32)
 
@@ -61,7 +61,7 @@ assert_type(circmean(_f32_1d), np.float32)
 
 assert_type(circvar(_f64_nd), np.float64)
 assert_type(circvar(_f64_nd, axis=None), np.float64)
-assert_type(circvar(_f64_nd, axis=(1, 2)), np.float64 | onp.ArrayND[np.float64] | Any)
+assert_type(circvar(_f64_nd, axis=(1, 2)), onp.ArrayND[np.float64] | Any)
 assert_type(circvar(_f64_nd, axis=(1, 2), keepdims=True), onp.ArrayND[np.float64])
 assert_type(circvar(_f32_1d), np.float32)
 
@@ -70,7 +70,7 @@ assert_type(circvar(_f32_1d), np.float32)
 
 assert_type(circstd(_f64_nd), np.float64)
 assert_type(circstd(_f64_nd, axis=None), np.float64)
-assert_type(circstd(_f64_nd, axis=(1, 2)), np.float64 | onp.ArrayND[np.float64] | Any)
+assert_type(circstd(_f64_nd, axis=(1, 2)), onp.ArrayND[np.float64] | Any)
 assert_type(circstd(_f64_nd, axis=(1, 2), keepdims=True), onp.ArrayND[np.float64])
 assert_type(circstd(_f32_1d), np.float32)
 
