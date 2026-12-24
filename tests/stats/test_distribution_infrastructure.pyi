@@ -133,6 +133,19 @@ assert_type(_uniform_1d_f64.cdf(_f64_1d, _f64_2d), onp.Array2D[np.float64])
 assert_type(_uniform_2d_f64.cdf(_f64_1d, _f64_1d), onp.Array2D[np.float64])
 assert_type(_uniform_1nd_f64.cdf(_f64_1d, _f64_1d), onp.ArrayND[np.float64, _1nd])
 
+# logcdf
+assert_type(_uniform_0d_f64.logcdf(0.5), np.float64)
+assert_type(_uniform_1d_f64.logcdf(_f64_2d), onp.Array2D[np.float64])
+assert_type(_uniform_0d_f64.logcdf(0.2, 0.5), np.complex128 | Any)
+assert_type(_uniform_1d_f64.logcdf(0.2, 0.5), onp.Array1D[np.complex128 | Any])
+assert_type(_uniform_0d_f64.logcdf(_f64_1d, 0.5), onp.Array1D[np.complex128 | Any])
+assert_type(_uniform_0d_f64.logcdf(0.2, _f64_1d), onp.Array1D[np.complex128 | Any])
+assert_type(_uniform_0d_f64.logcdf(_f64_2d, 0.5), onp.Array2D[np.complex128 | Any])
+assert_type(_uniform_0d_f64.logcdf(0.2, _f64_2d), onp.Array2D[np.complex128 | Any])
+assert_type(_uniform_2d_f64.logcdf(_f64_1d, 0.5), onp.Array2D[np.complex128 | Any])
+assert_type(_uniform_3d_f64.logcdf(_f64_2d, 0.5), onp.ArrayND[np.complex128 | Any] | Any)
+assert_type(_uniform_1nd_f64.logcdf(_f64_1d, 0.5), onp.ArrayND[np.complex128 | Any, _1nd])
+
 # __neg__
 assert_type(-_uniform_0d_f64, ShiftedScaledDistribution[Uniform[_0d, np.float64], np.float64, _0d])
 assert_type(-_uniform_1d_f64, ShiftedScaledDistribution[Uniform[_1d, np.float64], np.float64, _1d])
