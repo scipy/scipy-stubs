@@ -24,8 +24,6 @@ type _ToMatF64 = onp.ToArray2D[float, _ToF64] | _MatOp[_ToF64]
 type _ToMatComplex = onp.ToComplex2D | _MatOp[_Numeric]
 type _ToMatC128 = onp.ToArray2D[complex, _ToC64] | _MatOp[_ToC64]
 
-type _AsMatF32 = onp.ToJustFloat32_2D | _MatOp[npc.floating32]
-type _AsMatC64 = onp.ToJustComplex64_2D | _MatOp[npc.complexfloating64]
 type _AsMatC128 = onp.ToJustComplex128_2D | _MatOp[npc.complexfloating128]
 type _AsMatF32C64 = onp.ToJustFloat32_2D | onp.ToJustComplex64_2D | _MatOp[npc.inexact32]
 
@@ -213,26 +211,9 @@ def eigsh(
     mode: _Mode = "normal",
     rng: onp.random.ToRNG | None = None,
 ) -> tuple[onp.Array1D[np.float64], onp.Array2D[np.float64 | np.complex128]]: ...
-@overload  # ~f32, returns_eigenvectors: truthy (default)
-def eigsh(
-    A: _AsMatF32,
-    k: int = 6,
-    M: _ToMatFloat | None = None,
-    sigma: onp.ToFloat | None = None,
-    which: _Which_eigsh = "LM",
-    v0: onp.ToFloat1D | None = None,
-    ncv: int | None = None,
-    maxiter: int | None = None,
-    tol: float = 0,
-    return_eigenvectors: onp.ToTrue = True,
-    Minv: _ToMatFloat | None = None,
-    OPinv: _ToMatFloat | None = None,
-    mode: _Mode = "normal",
-    rng: onp.random.ToRNG | None = None,
-) -> tuple[onp.Array1D[np.float32], onp.Array2D[np.float32]]: ...
-@overload  # ~c64, returns_eigenvectors: truthy (default)
-def eigsh(
-    A: _AsMatC64,
+@overload  # T@(f32 | c64), returns_eigenvectors: truthy (default)
+def eigsh[InexactT: npc.floating32 | npc.complexfloating64](
+    A: onp.ToArray2D[InexactT, InexactT] | _MatOp[InexactT],
     k: int = 6,
     M: _ToMatComplex | None = None,
     sigma: onp.ToFloat | None = None,
@@ -246,7 +227,7 @@ def eigsh(
     OPinv: _ToMatComplex | None = None,
     mode: _Mode = "normal",
     rng: onp.random.ToRNG | None = None,
-) -> tuple[onp.Array1D[np.float32], onp.Array2D[np.complex64]]: ...
+) -> tuple[onp.Array1D[np.float32], onp.Array2D[InexactT]]: ...
 @overload  # ~f32 | ~c64, returns_eigenvectors: truthy (default)
 def eigsh(
     A: _AsMatF32C64,
