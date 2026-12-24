@@ -5971,7 +5971,7 @@ def chisquare(
 def ks_1samp(
     x: _ToFloat64StrictND,
     cdf: _ToCDF,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     alternative: Alternative = "two-sided",
     method: _KS1TestMethod = "auto",
     *,
@@ -5983,7 +5983,7 @@ def ks_1samp(
 def ks_1samp(
     x: onp.ToArrayStrict1D[float, npc.floating64 | npc.integer | np.bool],
     cdf: _ToCDF,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     alternative: Alternative = "two-sided",
     method: _KS1TestMethod = "auto",
     *,
@@ -5995,7 +5995,7 @@ def ks_1samp(
 def ks_1samp(
     x: onp.ToFloat64Strict1D,
     cdf: _ToCDF,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     alternative: Alternative = "two-sided",
     method: _KS1TestMethod = "auto",
     *,
@@ -6007,7 +6007,7 @@ def ks_1samp(
 def ks_1samp(
     x: onp.ToArrayStrict2D[float, npc.floating64 | npc.integer | np.bool],
     cdf: _ToCDF,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     alternative: Alternative = "two-sided",
     method: _KS1TestMethod = "auto",
     *,
@@ -6019,7 +6019,7 @@ def ks_1samp(
 def ks_1samp(
     x: onp.ToFloat64Strict2D,
     cdf: _ToCDF,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     alternative: Alternative = "two-sided",
     method: _KS1TestMethod = "auto",
     *,
@@ -6031,7 +6031,7 @@ def ks_1samp(
 def ks_1samp(
     x: onp.ToArrayStrict3D[float, npc.floating64 | npc.integer | np.bool],
     cdf: _ToCDF,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     alternative: Alternative = "two-sided",
     method: _KS1TestMethod = "auto",
     *,
@@ -6043,7 +6043,7 @@ def ks_1samp(
 def ks_1samp(
     x: onp.ToFloat64Strict3D,
     cdf: _ToCDF,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     alternative: Alternative = "two-sided",
     method: _KS1TestMethod = "auto",
     *,
@@ -6055,7 +6055,7 @@ def ks_1samp(
 def ks_1samp(
     x: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     cdf: _ToCDF,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     alternative: Alternative = "two-sided",
     method: _KS1TestMethod = "auto",
     *,
@@ -6067,7 +6067,7 @@ def ks_1samp(
 def ks_1samp(
     x: onp.ToFloat64_ND,
     cdf: _ToCDF,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     alternative: Alternative = "two-sided",
     method: _KS1TestMethod = "auto",
     *,
@@ -6079,7 +6079,7 @@ def ks_1samp(
 def ks_1samp(
     x: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     cdf: _ToCDF,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     alternative: Alternative = "two-sided",
     method: _KS1TestMethod = "auto",
     *,
@@ -6091,7 +6091,7 @@ def ks_1samp(
 def ks_1samp(
     x: onp.ToFloat64_ND,
     cdf: _ToCDF,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     alternative: Alternative = "two-sided",
     method: _KS1TestMethod = "auto",
     *,
@@ -6103,7 +6103,7 @@ def ks_1samp(
 def ks_1samp(
     x: onp.ToFloat64_ND,
     cdf: _ToCDF,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     alternative: Alternative = "two-sided",
     method: _KS1TestMethod = "auto",
     *,
@@ -6339,7 +6339,7 @@ def ks_2samp(
 def kstest(
     rvs: _ToFloat64StrictND,
     cdf: str | _ToCDF,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS1TestMethod = "auto",
@@ -6352,7 +6352,7 @@ def kstest(
 def kstest(
     rvs: str | _RVSCallable | onp.ToArrayStrict1D[float, npc.floating64 | npc.integer | np.bool],
     cdf: str | _ToCDF,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS1TestMethod = "auto",
@@ -6365,7 +6365,7 @@ def kstest(
 def kstest(
     rvs: onp.ToFloat64Strict1D,
     cdf: str | _ToCDF,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS1TestMethod = "auto",
@@ -6378,7 +6378,7 @@ def kstest(
 def kstest(
     rvs: onp.ToArrayStrict2D[float, npc.floating64 | npc.integer | np.bool],
     cdf: str | _ToCDF,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS1TestMethod = "auto",
@@ -6391,7 +6391,7 @@ def kstest(
 def kstest(
     rvs: onp.ToFloat64Strict2D,
     cdf: str | _ToCDF,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS1TestMethod = "auto",
@@ -6404,7 +6404,7 @@ def kstest(
 def kstest(
     rvs: onp.ToArrayStrict3D[float, npc.floating64 | npc.integer | np.bool],
     cdf: str | _ToCDF,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS1TestMethod = "auto",
@@ -6417,7 +6417,7 @@ def kstest(
 def kstest(
     rvs: onp.ToFloat64Strict3D,
     cdf: str | _ToCDF,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS1TestMethod = "auto",
@@ -6430,7 +6430,7 @@ def kstest(
 def kstest(
     rvs: str | _RVSCallable | onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     cdf: str | _ToCDF,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS1TestMethod = "auto",
@@ -6443,7 +6443,7 @@ def kstest(
 def kstest(
     rvs: onp.ToFloat64_ND,
     cdf: str | _ToCDF,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS1TestMethod = "auto",
@@ -6456,7 +6456,7 @@ def kstest(
 def kstest(
     rvs: str | _RVSCallable | onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     cdf: str | _ToCDF,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS1TestMethod = "auto",
@@ -6469,7 +6469,7 @@ def kstest(
 def kstest(
     rvs: onp.ToFloat64_ND,
     cdf: str | _ToCDF,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS1TestMethod = "auto",
@@ -6482,7 +6482,7 @@ def kstest(
 def kstest(
     rvs: onp.ToFloat64_ND,
     cdf: str | _ToCDF,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS1TestMethod = "auto",
@@ -6495,7 +6495,7 @@ def kstest(
 def kstest(
     rvs: onp.ArrayND[npc.floating | npc.integer, _JustAnyShape],
     cdf: onp.ArrayND[npc.floating | npc.integer, _JustAnyShape] | onp.ToFloatStrict1D,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
@@ -6508,7 +6508,7 @@ def kstest(
 def kstest(
     rvs: onp.ArrayND[npc.floating | npc.integer, _JustAnyShape] | onp.ToFloatStrict1D,
     cdf: onp.ArrayND[npc.floating | npc.integer, _JustAnyShape],
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
@@ -6521,7 +6521,7 @@ def kstest(
 def kstest(
     rvs: onp.ArrayND[npc.floating | npc.integer, _JustAnyShape],
     cdf: onp.ToFloatStrict2D | onp.ToFloatStrict3D,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
@@ -6534,7 +6534,7 @@ def kstest(
 def kstest(
     rvs: onp.ToFloatStrict2D | onp.ToFloatStrict3D,
     cdf: onp.ArrayND[npc.floating | npc.integer, _JustAnyShape],
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
@@ -6547,7 +6547,7 @@ def kstest(
 def kstest(
     rvs: onp.ToArrayStrict1D[float, npc.floating64 | npc.integer | np.bool],
     cdf: onp.ToArrayStrict1D[float, npc.floating64 | npc.integer | np.bool],
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
@@ -6560,7 +6560,7 @@ def kstest(
 def kstest[FloatT: np.float32 | np.float16](
     rvs: onp.ToArrayStrict1D[FloatT, FloatT],
     cdf: onp.ToArrayStrict1D[FloatT, FloatT],
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
@@ -6573,7 +6573,7 @@ def kstest[FloatT: np.float32 | np.float16](
 def kstest(
     rvs: onp.ToFloatStrict1D,
     cdf: onp.ToFloatStrict1D,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
@@ -6587,7 +6587,7 @@ def kstest(
     rvs: onp.ToArrayStrict2D[float, npc.floating64 | npc.integer | np.bool],
     cdf: onp.ToArrayStrict2D[float, npc.floating64 | npc.integer | np.bool]
     | onp.ToArrayStrict1D[float, npc.floating64 | npc.integer | np.bool],
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
@@ -6601,7 +6601,7 @@ def kstest(
     rvs: onp.ToArrayStrict2D[float, npc.floating64 | npc.integer | np.bool]
     | onp.ToArrayStrict1D[float, npc.floating64 | npc.integer | np.bool],
     cdf: onp.ToArrayStrict2D[float, npc.floating64 | npc.integer | np.bool],
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
@@ -6614,7 +6614,7 @@ def kstest(
 def kstest[FloatT: np.float32 | np.float16](
     rvs: onp.ToArrayStrict2D[FloatT, FloatT],
     cdf: onp.ToArrayStrict2D[FloatT, FloatT],
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
@@ -6627,7 +6627,7 @@ def kstest[FloatT: np.float32 | np.float16](
 def kstest(
     rvs: onp.ToFloatStrict2D,
     cdf: onp.ToFloatStrict2D | onp.ToFloatStrict1D,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
@@ -6640,7 +6640,7 @@ def kstest(
 def kstest(
     rvs: onp.ToFloatStrict2D | onp.ToFloatStrict1D,
     cdf: onp.ToFloatStrict2D,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
@@ -6655,7 +6655,7 @@ def kstest(
     cdf: onp.ToArrayStrict3D[float, npc.floating64 | npc.integer | np.bool]
     | onp.ToArrayStrict2D[float, npc.floating64 | npc.integer | np.bool]
     | onp.ToArrayStrict1D[float, npc.floating64 | npc.integer | np.bool],
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
@@ -6670,7 +6670,7 @@ def kstest(
     | onp.ToArrayStrict2D[float, npc.floating64 | npc.integer | np.bool]
     | onp.ToArrayStrict1D[float, npc.floating64 | npc.integer | np.bool],
     cdf: onp.ToArrayStrict3D[float, npc.floating64 | npc.integer | np.bool],
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
@@ -6683,7 +6683,7 @@ def kstest(
 def kstest[FloatT: np.float32 | np.float16](
     rvs: onp.ToArrayStrict3D[FloatT, FloatT],
     cdf: onp.ToArrayStrict3D[FloatT, FloatT],
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
@@ -6696,7 +6696,7 @@ def kstest[FloatT: np.float32 | np.float16](
 def kstest(
     rvs: onp.ToFloatStrict3D,
     cdf: onp.ToFloatStrict3D | onp.ToFloatStrict2D | onp.ToFloatStrict1D,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
@@ -6709,7 +6709,7 @@ def kstest(
 def kstest(
     rvs: onp.ToFloatStrict3D | onp.ToFloatStrict2D | onp.ToFloatStrict1D,
     cdf: onp.ToFloatStrict3D,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
@@ -6722,7 +6722,7 @@ def kstest(
 def kstest(  # type: ignore[overload-overlap]
     rvs: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     cdf: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
@@ -6735,7 +6735,7 @@ def kstest(  # type: ignore[overload-overlap]
 def kstest[FloatT: np.float32 | np.float16](
     rvs: onp.ToArrayND[FloatT, FloatT],
     cdf: onp.ToArrayND[FloatT, FloatT],
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
@@ -6748,7 +6748,7 @@ def kstest[FloatT: np.float32 | np.float16](
 def kstest(
     rvs: onp.ToFloatND,
     cdf: onp.ToFloatND,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
@@ -6761,7 +6761,7 @@ def kstest(
 def kstest(  # type: ignore[overload-overlap]
     rvs: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     cdf: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
@@ -6774,7 +6774,7 @@ def kstest(  # type: ignore[overload-overlap]
 def kstest[FloatT: np.float32 | np.float16](
     rvs: onp.ToArrayND[FloatT, FloatT],
     cdf: onp.ToArrayND[FloatT, FloatT],
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
@@ -6787,7 +6787,7 @@ def kstest[FloatT: np.float32 | np.float16](
 def kstest(
     rvs: onp.ToFloatND,
     cdf: onp.ToFloatND,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
@@ -6800,7 +6800,7 @@ def kstest(
 def kstest(
     rvs: onp.ToFloatND,
     cdf: onp.ToFloatND,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
