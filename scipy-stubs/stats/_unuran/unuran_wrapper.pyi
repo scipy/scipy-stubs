@@ -1,5 +1,5 @@
 from collections.abc import Callable, Sequence
-from typing import Generic, NamedTuple, Protocol, Self, overload, type_check_only
+from typing import Any, Generic, Literal, NamedTuple, Protocol, Self, overload, type_check_only
 from typing_extensions import TypeVar, disjoint_base
 
 import numpy as np
@@ -133,7 +133,11 @@ class NumericalInversePolynomial(_PPFMethodMixin, Method[np.float64]):
 
     #
     @overload
-    def qrvs(self, /, size: None = None, d: int | None = None, qmc_engine: stats.qmc.QMCEngine | None = None) -> np.float64: ...
+    def qrvs(self, /, size: None = None, d: Literal[1] | None = None, qmc_engine: None = None) -> np.float64: ...
+    @overload
+    def qrvs(
+        self, /, size: None = None, d: int | None = None, qmc_engine: stats.qmc.QMCEngine | None = None
+    ) -> onp.Array1D[np.float64] | Any: ...
     @overload
     def qrvs(
         self, /, size: int | tuple[int, ...], d: int | None = None, qmc_engine: stats.qmc.QMCEngine | None = None
@@ -163,7 +167,11 @@ class NumericalInverseHermite(_PPFMethodMixin, Method[np.float64]):
 
     #
     @overload
-    def qrvs(self, /, size: None = None, d: int | None = None, qmc_engine: stats.qmc.QMCEngine | None = None) -> np.float64: ...
+    def qrvs(self, /, size: None = None, d: Literal[1] | None = None, qmc_engine: None = None) -> np.float64: ...
+    @overload
+    def qrvs(
+        self, /, size: None = None, d: int | None = None, qmc_engine: stats.qmc.QMCEngine | None = None
+    ) -> onp.Array1D[np.float64] | Any: ...
     @overload
     def qrvs(
         self, /, size: int | tuple[int, ...], d: int | None = None, qmc_engine: stats.qmc.QMCEngine | None = None
