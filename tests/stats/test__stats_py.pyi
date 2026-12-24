@@ -778,6 +778,11 @@ assert_type(tmin(_py_i_tuple), np.int_)
 assert_type(tmin([_py_i_tuple, _py_i_tuple]), onp.Array1D[np.int_])
 assert_type(tmin([_py_i_tuple, _py_i_tuple], axis=None), np.int_)
 
+assert_type(tmin([1, 2.5]), np.float64)
+assert_type(tmin((_f64_0d, 2.5)), np.float64)
+assert_type(tmin([1, 2.5], axis=None), np.float64)
+assert_type(tmin([[1, 2.5], [3, 4.5]]), onp.Array1D[np.float64])
+
 # tmax (same as above)
 
 assert_type(tmax(_py_i_1d), np.int_)
@@ -852,6 +857,11 @@ assert_type(tmax(_f64_3d), np.float64 | onp.ArrayND[np.float64])
 assert_type(tmax(_py_i_tuple), np.int_)
 assert_type(tmax([_py_i_tuple, _py_i_tuple]), onp.Array1D[np.int_])
 assert_type(tmax([_py_i_tuple, _py_i_tuple], axis=None), np.int_)
+
+assert_type(tmax([1, 2.5]), np.float64)
+assert_type(tmax((_f64_0d, 2.5)), np.float64)
+assert_type(tmax([1, 2.5], axis=None), np.float64)
+assert_type(tmax([[1, 2.5], [3, 4.5]]), onp.Array1D[np.float64])
 
 # gstd
 
