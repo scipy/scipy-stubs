@@ -700,14 +700,16 @@ class IdentityOperator(LinearOperator[_SCT_co, _ShapeT_co], Generic[_SCT_co, _Sh
     def __new__(cls, shape: _ShapeT_co, dtype: onp.ToDType[_SCT_co], xp: None = None) -> Self: ...
     @overload
     def __new__[ShapeT: _Shape](
-        cls, shape: ShapeT, dtype: onp.AnyFloat64DType | None = None, xp: None = None
+        cls, shape: ShapeT, dtype: onp.AnyFloat64DType, xp: None = None
     ) -> IdentityOperator[np.float64, ShapeT]: ...
     @overload
     def __new__[ShapeT: _Shape](
         cls, shape: ShapeT, dtype: onp.AnyComplex128DType, xp: None = None
     ) -> IdentityOperator[np.complex128, ShapeT]: ...
     @overload
-    def __new__[ShapeT: _Shape](cls, shape: ShapeT, dtype: str, xp: None = None) -> IdentityOperator[Any, ShapeT]: ...
+    def __new__[ShapeT: _Shape](
+        cls, shape: ShapeT, dtype: str | None = None, xp: None = None
+    ) -> IdentityOperator[Any, ShapeT]: ...
     @overload
     def __new__[ShapeT: _Shape](
         cls, shape: ShapeT, dtype: Incomplete | None = None, *, xp: ModuleType
@@ -718,14 +720,16 @@ class IdentityOperator(LinearOperator[_SCT_co, _ShapeT_co], Generic[_SCT_co, _Sh
     def __init__(self, /, shape: _ShapeT_co, dtype: onp.ToDType[_SCT_co], xp: None = None) -> None: ...
     @overload
     def __init__[ShapeT: _Shape](
-        self: IdentityOperator[np.float64, ShapeT], /, shape: ShapeT, dtype: onp.AnyFloat64DType | None = None, xp: None = None
+        self: IdentityOperator[np.float64, ShapeT], /, shape: ShapeT, dtype: onp.AnyFloat64DType, xp: None = None
     ) -> None: ...
     @overload
     def __init__[ShapeT: _Shape](
         self: IdentityOperator[np.complex128, ShapeT], /, shape: ShapeT, dtype: onp.AnyComplex128DType, xp: None = None
     ) -> None: ...
     @overload
-    def __init__[ShapeT: _Shape](self: IdentityOperator[Any, ShapeT], /, shape: ShapeT, dtype: str, xp: None = None) -> None: ...
+    def __init__[ShapeT: _Shape](
+        self: IdentityOperator[Any, ShapeT], /, shape: ShapeT, dtype: str | None = None, xp: None = None
+    ) -> None: ...
     @overload
     def __init__[ShapeT: _Shape](
         self: IdentityOperator[Any, ShapeT], /, shape: ShapeT, dtype: Incomplete | None = None, *, xp: ModuleType
