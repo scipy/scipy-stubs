@@ -95,6 +95,9 @@ assert_type(_coo_3d[_intp], coo_array[ScalarType])
 assert_type(coo_vec[_i32_1d], coo_array[ScalarType, tuple[int]])
 assert_type(coo_arr[_b_2d], coo_array[ScalarType])
 assert_type(coo_arr[coo_arr > 0], coo_array[ScalarType])
+assert_type(coo_arr[:, _i32_1d], coo_array[ScalarType, tuple[int, int]])
+assert_type(coo_arr[0, :, None], coo_array[ScalarType] | Any)
+assert_type(_coo_3d[_intp, :], coo_array[ScalarType])
 
 # __setitem__
 coo_arr[_intp] = 0
