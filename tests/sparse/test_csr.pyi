@@ -252,6 +252,8 @@ assert_type(csr_mat[0, _intp:_intp], csr_matrix[ScalarType])
 
 # __setitem__
 csr_vec[_intp] = 0
+csr_vec[1:3] = 0
+csr_vec[_py_i_1d] = _py_f_1d
 csr_arr[_intp] = 0
 
 # T
