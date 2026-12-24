@@ -1757,7 +1757,7 @@ def tmin[ScalarT: npc.integer | np.bool](
 ) -> ScalarT: ...
 @overload  # 1d ~int
 def tmin(
-    a: list[int],
+    a: Sequence[int],
     lowerlimit: _RealLimit | None = None,
     axis: int = 0,
     inclusive: bool = True,
@@ -1807,7 +1807,7 @@ def tmin[ScalarT: npc.integer | np.bool](
 ) -> onp.Array1D[ScalarT]: ...
 @overload  # 2d ~int
 def tmin(
-    a: Sequence[list[int]],
+    a: Sequence[Sequence[int]],
     lowerlimit: _RealLimit | None = None,
     axis: int = 0,
     inclusive: bool = True,
@@ -1857,7 +1857,7 @@ def tmin[ScalarT: npc.number | np.bool](
 ) -> ScalarT: ...
 @overload  # ?d ~int, axis=None
 def tmin(
-    a: onp.SequenceND[list[int]] | list[int],
+    a: onp.SequenceND[Sequence[int]] | Sequence[int],
     lowerlimit: _RealLimit | None = None,
     *,
     axis: None,
@@ -1979,7 +1979,7 @@ def tmax[ScalarT: npc.integer | np.bool](
 ) -> ScalarT: ...
 @overload  # 1d ~int
 def tmax(
-    a: list[int],
+    a: Sequence[int],
     upperlimit: _RealLimit | None = None,
     axis: int = 0,
     inclusive: bool = True,
@@ -2029,7 +2029,7 @@ def tmax[ScalarT: npc.integer | np.bool](
 ) -> onp.Array1D[ScalarT]: ...
 @overload  # 2d ~int
 def tmax(
-    a: Sequence[list[int]],
+    a: Sequence[Sequence[int]],
     upperlimit: _RealLimit | None = None,
     axis: int = 0,
     inclusive: bool = True,
@@ -2079,7 +2079,7 @@ def tmax[ScalarT: npc.number | np.bool](
 ) -> ScalarT: ...
 @overload  # ?d ~int, axis=None
 def tmax(
-    a: onp.SequenceND[list[int]] | list[int],
+    a: onp.SequenceND[Sequence[int]] | Sequence[int],
     upperlimit: _RealLimit | None = None,
     *,
     axis: None,

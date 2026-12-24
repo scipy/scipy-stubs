@@ -127,6 +127,7 @@ _c128_1d: onp.Array1D[np.complex128]
 _c128_2d: onp.Array2D[np.complex128]
 _c128_nd: onp.ArrayND[np.complex128]
 
+_py_i_tuple: tuple[int, ...]
 _py_i_1d: list[int]
 _py_f_1d: list[float]
 _py_c_1d: list[complex]
@@ -773,6 +774,10 @@ assert_type(tmin(_c128_nd, axis=None), np.complex128)
 
 assert_type(tmin(_f64_3d), np.float64 | onp.ArrayND[np.float64])
 
+assert_type(tmin(_py_i_tuple), np.int_)
+assert_type(tmin([_py_i_tuple, _py_i_tuple]), onp.Array1D[np.int_])
+assert_type(tmin([_py_i_tuple, _py_i_tuple], axis=None), np.int_)
+
 # tmax (same as above)
 
 assert_type(tmax(_py_i_1d), np.int_)
@@ -843,6 +848,10 @@ assert_type(tmax(_c64_nd, axis=None), np.complex64)
 assert_type(tmax(_c128_nd, axis=None), np.complex128)
 
 assert_type(tmax(_f64_3d), np.float64 | onp.ArrayND[np.float64])
+
+assert_type(tmax(_py_i_tuple), np.int_)
+assert_type(tmax([_py_i_tuple, _py_i_tuple]), onp.Array1D[np.int_])
+assert_type(tmax([_py_i_tuple, _py_i_tuple], axis=None), np.int_)
 
 # gstd
 
