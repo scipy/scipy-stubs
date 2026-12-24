@@ -2135,11 +2135,6 @@ def variation[InexactT: npc.inexact](a: onp.ToArrayND[InexactT, InexactT], axis:
 def variation(
     a: onp.ArrayND[_AsF64, _JustAnyShape], axis: SupportsIndex = 0, ddof: onp.ToInt = 0
 ) -> onp.MArray[np.float64] | Any: ...
-@overload  # ?d ~c128, axis=<given> (default)
-@deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.variation` instead.")
-def variation(
-    a: onp.ArrayND[np.complex128, _JustAnyShape], axis: SupportsIndex = 0, ddof: onp.ToInt = 0
-) -> onp.MArray[np.complex128] | Any: ...
 @overload  # ?d T@inexact, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.variation` instead.")
 def variation[InexactT: npc.inexact](
