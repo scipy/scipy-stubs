@@ -13,6 +13,7 @@ _py_i_1d: list[int]
 _py_f_1d: list[float]
 _py_c_1d: list[complex]
 _py_i_2d: list[list[int]]
+_f32_1d: onp.Array1D[np.float32]
 _f64_1d: onp.Array1D[np.float64]
 _shape_nd: tuple[int, ...]
 _intp: np.intp
@@ -65,6 +66,7 @@ assert_type(coo_array((_py_c_1d, (_py_i_1d, _py_i_1d))), coo_array[np.complex128
 assert_type(coo_array((_py_f_1d, (_py_i_1d, _py_i_1d)), shape=_py_i_1d), coo_array[np.float64, tuple[int, int]])
 assert_type(coo_array(coo_arr, shape=_py_i_1d), coo_array[ScalarType, tuple[int, int]])
 assert_type(coo_array((_f64_1d, [_py_i_1d, _py_i_1d])), coo_array[np.float64])
+assert_type(coo_array((_f32_1d, (_py_i_1d, _py_i_1d)), shape=_py_i_1d), coo_array[np.float32, tuple[int, int]])
 
 assert_type(coo_array((_f64_1d, (_py_i_1d,)), dtype=bool), coo_array[np.bool, tuple[int]])
 assert_type(coo_array((_f64_1d, (_py_i_1d, _py_i_1d)), dtype=bool), coo_array[np.bool, tuple[int, int]])

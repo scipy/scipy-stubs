@@ -217,6 +217,17 @@ class coo_array(_coo_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         *,
         maxprint: int | None = None,
     ) -> None: ...
+    @overload  # 2-d data (known dtype), shape: ?d, dtype: None
+    def __init__[ST: _Scalar, IndexT: onp.ToJustInt1D](
+        self: coo_array[ST, tuple[int, int]],
+        /,
+        arg1: _ToData2D[ST, IndexT],
+        shape: _ToShapeND,
+        dtype: None = None,
+        copy: bool = False,
+        *,
+        maxprint: int | None = None,
+    ) -> None: ...
     @overload  # >2-d shape-like, dtype: float64-like | None
     def __init__(
         self: coo_array[np.float64, onp.AtLeast3D],
