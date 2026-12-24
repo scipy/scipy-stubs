@@ -1553,6 +1553,11 @@ assert_type(median_abs_deviation(_i16_nd), onp.ArrayND[np.float64] | Any)  # pyr
 assert_type(median_abs_deviation(_f64_nd), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
 assert_type(median_abs_deviation(_f64_3d, axis=(1, 2)), onp.ArrayND[np.float64] | Any)
 
+assert_type(median_abs_deviation(_f64_1d, scale=_f32_0d), np.float64)
+assert_type(median_abs_deviation(_i64_2d, scale=_f64_1d), onp.ArrayND[np.float64] | Any)
+assert_type(median_abs_deviation(_f64_2d, scale=_py_f_1d), onp.ArrayND[np.float64] | Any)
+assert_type(median_abs_deviation(_f64_2d, scale=_f64_1d, keepdims=True), onp.ArrayND[np.float64])
+
 # zscore
 
 assert_type(zscore(_py_i_1d), onp.Array1D[np.float64])
