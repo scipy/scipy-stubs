@@ -7,6 +7,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy.sparse._base import _spbase
 from scipy.sparse.linalg import LinearOperator
 
 __all__ = [
@@ -25,6 +26,7 @@ __all__ = [
 
 type _IndexArray = onp.Array1D[npc.integer] | Sequence[int]
 type _ToLinOp[NumberT: npc.number] = onp.Array2D[NumberT] | LinearOperator[NumberT]
+type _ToLinOpOrSparse[NumberT: npc.number] = _ToLinOp[NumberT] | _spbase[NumberT, tuple[int, int]]
 
 ###
 
@@ -108,16 +110,19 @@ def svd(
 ) -> tuple[onp.Array2D[np.complex128], onp.Array1D[np.float64], onp.Array2D[np.complex128]]: ...
 
 #
-def estimate_spectral_norm(A: _ToLinOp[npc.inexact64], its: int = 20, rng: onp.random.ToRNG | None = None) -> float: ...
+def estimate_spectral_norm(A: _ToLinOpOrSparse[npc.inexact64], its: int = 20, rng: onp.random.ToRNG | None = None) -> float: ...
 
 #
 @overload
 def estimate_spectral_norm_diff(
-    A: _ToLinOp[npc.floating64], B: _ToLinOp[npc.floating64], its: int = 20, rng: onp.random.ToRNG | None = None
+    A: _ToLinOpOrSparse[npc.floating64], B: _ToLinOpOrSparse[npc.floating64], its: int = 20, rng: onp.random.ToRNG | None = None
 ) -> float: ...
 @overload
 def estimate_spectral_norm_diff(
-    A: _ToLinOp[npc.complexfloating128], B: _ToLinOp[npc.complexfloating128], its: int = 20, rng: onp.random.ToRNG | None = None
+    A: _ToLinOpOrSparse[npc.complexfloating128],
+    B: _ToLinOpOrSparse[npc.complexfloating128],
+    its: int = 20,
+    rng: onp.random.ToRNG | None = None,
 ) -> float: ...
 
 #
