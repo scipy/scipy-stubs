@@ -18,6 +18,8 @@ _f64_1d: onp.Array1D[np.float64]
 _shape_nd: tuple[int, ...]
 _intp: np.intp
 _coo_3d: coo_array[ScalarType, tuple[int, int, int]]
+_i32_1d: onp.Array1D[np.int32]
+_b_2d: onp.Array2D[np.bool]
 
 ###
 # coo_array
@@ -99,9 +101,13 @@ assert_type(coo_vec[_intp], ScalarType)
 assert_type(coo_arr[_intp], coo_array[ScalarType, tuple[int]])
 assert_type(coo_arr[_intp, _intp], ScalarType)
 assert_type(_coo_3d[_intp], coo_array[ScalarType])
+assert_type(coo_vec[_i32_1d], coo_array[ScalarType, tuple[int]])
+assert_type(coo_arr[_b_2d], coo_array[ScalarType])
+assert_type(coo_arr[coo_arr > 0], coo_array[ScalarType])
 
 # __setitem__
 coo_arr[_intp] = 0
+coo_arr[coo_arr > 0] = 0
 
 ###
 # coo_matrix
