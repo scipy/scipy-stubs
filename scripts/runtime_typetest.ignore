@@ -5,31 +5,15 @@
 # WRONG IN SCIPY-STUBS: the stubs and type-tests should be fixed
 ################################################################################
 
-# `f16` stays `f16`, also with `i8`
-stats/test_kendalltau\.pyi: kendalltau\(_f16_.+\)\.statistic
-stats/test_pearsonr\.pyi: pearsonr\((_i8_.d, _f16_.d|_f16_.d, _i8_.d).*\)\.statistic
-
 # `f16` with `i8` or `float` is `f32`
 stats/test_entropy\.pyi: entropy\((i8|py_f)_.d, f16_0d.*\)
-
-# `i8` with `f32` is `f32`
-linalg/test__solvers\.pyi: solve_sylvester\(_i8_nd, _f32_nd, _f32_nd\)
-linalg/test__solvers\.pyi: solve_continuous_lyapunov\(_i8_nd, _f32_nd\)
-
-# a function that returns `float` or `complex` gives `float` or `complex`
-optimize/test__minpack_py\.pyi: fixed_point\(.+, method='iteration'\)
-optimize/test_dual_annealing\.pyi: _res\.fun
-
-# a `c128` denominator stays `c128`
-signal/test_lti_conversion\.pyi: cont2discrete\(\(_c128_2d, _c128_1d\), 0\.01\)
 
 ################################################################################
 # TO INVESTIGATE
 ################################################################################
 
-# real zeros and poles often become complex, and so can a real denominator
+# real zeros and poles often become complex
 signal/test_lti_conversion\.pyi: cont2discrete\(\(_f64_1d, _f64_1d, 0\.5\), 0\.01\)
-signal/test_lti_conversion\.pyi: cont2discrete\(\(_py_c_1d, _py_f_1d\), 0\.01\)
 
 # object array for >1d `y`; should an unknown rank be assumed to be 1d?
 interpolate/test_cubic\.pyi: cs_nd\.solve\(\)
