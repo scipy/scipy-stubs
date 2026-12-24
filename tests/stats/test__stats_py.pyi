@@ -1060,6 +1060,8 @@ assert_type(trim1(_py_f_2d, 0.1, "left"), onp.ArrayND[np.float64])
 assert_type(trim_mean(_f64_1d, 0.1), np.float64)
 assert_type(trim_mean(_f32_nd, 0.1, axis=None), np.float32)
 assert_type(trim_mean(_f64_nd, 0.1, axis=(1, 2), keepdims=True), onp.ArrayND[np.float64])
+assert_type(trim_mean(_f32_nd, 0.1, axis=None, keepdims=True), onp.ArrayND[np.float32])
+assert_type(trim_mean(_i64_nd, 0.1, axis=None, keepdims=True), onp.ArrayND[np.float64])
 assert_type(trim_mean(_f64_nd, 0.1), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
 assert_type(trim_mean(_f64_3d, 0.1, axis=(1, 2)), np.float64 | onp.ArrayND[np.float64])
 assert_type(trim_mean(_py_f_1d, 0.1), np.float64)
