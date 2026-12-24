@@ -140,9 +140,10 @@ type _CombinePValuesMethod = L["fisher", "pearson", "tippett", "stouffer", "mudh
 type _RankMethod = L["average", "min", "max", "dense", "ordinal"]
 
 type _RealLimit = float | _Real0D
-type _RealLimits = tuple[_RealLimit, _RealLimit]
+type _RealLimits = tuple[_RealLimit | None, _RealLimit | None]
+type _RealRange = tuple[_RealLimit, _RealLimit]
 type _ComplexLimit = complex | npc.number
-type _ComplexLimits = tuple[_ComplexLimit, _ComplexLimit]
+type _ComplexLimits = tuple[_ComplexLimit | None, _ComplexLimit | None]
 
 type _Weigher = Callable[[int], float | _Real0D]
 type _ToCDF = Callable[Concatenate[onp.ArrayND[np.float64], ...], onp.ToFloat | onp.ToFloatND]
@@ -3387,7 +3388,7 @@ def jarque_bera(
 def scoreatpercentile(
     a: _ToFloatStrictND,
     per: onp.ToFloat | onp.ToFloatND,
-    limit: _RealLimits | tuple[()] = (),
+    limit: _RealRange | tuple[()] = (),
     interpolation_method: _QuantileInterpolation = "fraction",
     *,
     axis: int,
@@ -3396,7 +3397,7 @@ def scoreatpercentile(
 def scoreatpercentile(
     a: onp.ToFloatStrict1D,
     per: onp.ToFloat,
-    limit: _RealLimits | tuple[()] = (),
+    limit: _RealRange | tuple[()] = (),
     interpolation_method: _QuantileInterpolation = "fraction",
     axis: int | None = None,
 ) -> np.float64: ...
@@ -3404,7 +3405,7 @@ def scoreatpercentile(
 def scoreatpercentile(
     a: onp.ToFloatND,
     per: onp.ToFloat,
-    limit: _RealLimits | tuple[()] = (),
+    limit: _RealRange | tuple[()] = (),
     interpolation_method: _QuantileInterpolation = "fraction",
     axis: None = None,
 ) -> np.float64: ...
@@ -3412,7 +3413,7 @@ def scoreatpercentile(
 def scoreatpercentile(
     a: onp.ToFloatND,
     per: Sequence[onp.ToFloat],
-    limit: _RealLimits | tuple[()] = (),
+    limit: _RealRange | tuple[()] = (),
     interpolation_method: _QuantileInterpolation = "fraction",
     axis: None = None,
 ) -> onp.Array1D[np.float64]: ...
@@ -3420,7 +3421,7 @@ def scoreatpercentile(
 def scoreatpercentile[ShapeT: tuple[int, ...]](
     a: onp.ToFloatND,
     per: onp.ArrayND[npc.floating | npc.integer, ShapeT],
-    limit: _RealLimits | tuple[()] = (),
+    limit: _RealRange | tuple[()] = (),
     interpolation_method: _QuantileInterpolation = "fraction",
     axis: None = None,
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
@@ -3428,7 +3429,7 @@ def scoreatpercentile[ShapeT: tuple[int, ...]](
 def scoreatpercentile(
     a: onp.ToFloatND,
     per: onp.ToFloatND,
-    limit: _RealLimits | tuple[()] = (),
+    limit: _RealRange | tuple[()] = (),
     interpolation_method: _QuantileInterpolation = "fraction",
     axis: None = None,
 ) -> onp.ArrayND[np.float64]: ...
@@ -3436,7 +3437,7 @@ def scoreatpercentile(
 def scoreatpercentile(
     a: onp.ToFloatStrict2D | onp.ToFloatStrict3D,
     per: onp.ToFloat | onp.ToFloatND,
-    limit: _RealLimits | tuple[()] = (),
+    limit: _RealRange | tuple[()] = (),
     interpolation_method: _QuantileInterpolation = "fraction",
     *,
     axis: int,
@@ -3445,7 +3446,7 @@ def scoreatpercentile(
 def scoreatpercentile(
     a: onp.ToFloatND,
     per: onp.ToFloat | onp.ToFloatND,
-    limit: _RealLimits | tuple[()] = (),
+    limit: _RealRange | tuple[()] = (),
     interpolation_method: _QuantileInterpolation = "fraction",
     axis: int | None = None,
 ) -> onp.ArrayND[np.float64] | Any: ...
@@ -3473,12 +3474,12 @@ def percentileofscore(
 
 #
 def cumfreq(
-    a: onp.ToFloatND, numbins: int = 10, defaultreallimits: _RealLimits | None = None, weights: onp.ToFloatND | None = None
+    a: onp.ToFloatND, numbins: int = 10, defaultreallimits: _RealRange | None = None, weights: onp.ToFloatND | None = None
 ) -> CumfreqResult: ...
 
 #
 def relfreq(
-    a: onp.ToFloatND, numbins: int = 10, defaultreallimits: _RealLimits | None = None, weights: onp.ToFloatND | None = None
+    a: onp.ToFloatND, numbins: int = 10, defaultreallimits: _RealRange | None = None, weights: onp.ToFloatND | None = None
 ) -> RelfreqResult: ...
 
 #
