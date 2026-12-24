@@ -86,6 +86,9 @@ assert_type(firls(9, _i16_2d, _i16_2d), onp.Array1D[np.float64])
 assert_type(firls(9, _f32_2d, _f32_2d), onp.Array1D[np.float64])
 assert_type(firls(9, _f64_2d, _f64_2d), onp.Array1D[np.float64])
 
+assert_type(firls(9, _f64_1d, _f64_2d), onp.Array1D[np.float64])
+assert_type(firls(9, _f64_2d, _f64_1d), onp.Array1D[np.float64])
+
 # remez
 
 assert_type(remez(9, _py_i_1d, _py_i_1d), onp.Array1D[np.float64])

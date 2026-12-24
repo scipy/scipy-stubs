@@ -418,17 +418,19 @@ def fftconvolve[AnyShapeT: (_1D, _2D, _3D)](
 def fftconvolve[ScalarT: np.float32 | np.float64 | npc.floating80 | npc.complexfloating, AnyShapeT: (_1D, _2D, _3D)](
     in1: onp.ArrayND[ScalarT, AnyShapeT], in2: onp.ArrayND[ScalarT, AnyShapeT], mode: onp.ConvolveMode = "full", axes: None = None
 ) -> onp.ArrayND[ScalarT, AnyShapeT]: ...
-@overload  # ~float64, ~float64
+@overload  # +float | ~float64, +float64
 def fftconvolve(
-    in1: onp.SequenceND[float], in2: onp.SequenceND[float], mode: onp.ConvolveMode = "full", axes: AnyShape | None = None
+    in1: onp.ToArrayND[float, npc.floating64],
+    in2: onp.ToFloat64_ND,
+    mode: onp.ConvolveMode = "full",
+    axes: AnyShape | None = None,
 ) -> onp.ArrayND[np.float64]: ...
-@overload  # ~float64, +float64
+@overload  # +float64, +float | ~float64
 def fftconvolve(
-    in1: onp.ToJustFloat64_ND, in2: onp.ToFloat64_ND, mode: onp.ConvolveMode = "full", axes: AnyShape | None = None
-) -> onp.ArrayND[np.float64]: ...
-@overload  # ~float64, +float64
-def fftconvolve(
-    in1: onp.ToFloat64_ND, in2: onp.ToJustFloat64_ND, mode: onp.ConvolveMode = "full", axes: AnyShape | None = None
+    in1: onp.ToFloat64_ND,
+    in2: onp.ToArrayND[float, npc.floating64],
+    mode: onp.ConvolveMode = "full",
+    axes: AnyShape | None = None,
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # ~complex128, +complex128
 def fftconvolve(
@@ -487,17 +489,19 @@ def oaconvolve[AnyShapeT: (_1D, _2D, _3D)](
 def oaconvolve[ScalarT: np.float32 | np.float64 | npc.floating80 | npc.complexfloating, AnyShapeT: (_1D, _2D, _3D)](
     in1: onp.ArrayND[ScalarT, AnyShapeT], in2: onp.ArrayND[ScalarT, AnyShapeT], mode: onp.ConvolveMode = "full", axes: None = None
 ) -> onp.ArrayND[ScalarT, AnyShapeT]: ...
-@overload  # ~float64, ~float64
+@overload  # +float | ~float64, +float64
 def oaconvolve(
-    in1: onp.SequenceND[float], in2: onp.SequenceND[float], mode: onp.ConvolveMode = "full", axes: AnyShape | None = None
+    in1: onp.ToArrayND[float, npc.floating64],
+    in2: onp.ToFloat64_ND,
+    mode: onp.ConvolveMode = "full",
+    axes: AnyShape | None = None,
 ) -> onp.ArrayND[np.float64]: ...
-@overload  # ~float64, +float64
+@overload  # +float64, +float | ~float64
 def oaconvolve(
-    in1: onp.ToJustFloat64_ND, in2: onp.ToFloat64_ND, mode: onp.ConvolveMode = "full", axes: AnyShape | None = None
-) -> onp.ArrayND[np.float64]: ...
-@overload  # ~float64, +float64
-def oaconvolve(
-    in1: onp.ToFloat64_ND, in2: onp.ToJustFloat64_ND, mode: onp.ConvolveMode = "full", axes: AnyShape | None = None
+    in1: onp.ToFloat64_ND,
+    in2: onp.ToArrayND[float, npc.floating64],
+    mode: onp.ConvolveMode = "full",
+    axes: AnyShape | None = None,
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # ~complex128, +complex128
 def oaconvolve(
@@ -646,26 +650,16 @@ def lfilter(
 def lfilter(
     b: _ToF64Max1D, a: _ToF64Max1D, x: onp.ToArrayND[float, np.float64 | npc.integer], axis: int = -1, *, zi: onp.ToFloat64_ND
 ) -> _Tuple2[onp.ArrayND[np.float64]]: ...
-@overload  # ~float32, +float32, +float32, zi: None (default)
-def lfilter(
-    b: _ToJustF32Max1D, a: _ToF32Max1D, x: onp.ToFloat32_ND, axis: int = -1, zi: None = None
-) -> onp.ArrayND[np.float32]: ...
+@overload  # +float32, +float32, +float32, zi: None (default)
+def lfilter(b: _ToF32Max1D, a: _ToF32Max1D, x: onp.ToFloat32_ND, axis: int = -1, zi: None = None) -> onp.ArrayND[np.float32]: ...
 @overload  # ~float32, +float32, +float32, *, zi: +float32
 def lfilter(
     b: _ToJustF32Max1D, a: _ToF32Max1D, x: onp.ToFloat32_ND, axis: int = -1, *, zi: onp.ToFloat32_ND
 ) -> _Tuple2[onp.ArrayND[np.float32]]: ...
-@overload  # +float32, ~float32, +float32, zi: None (default)
-def lfilter(
-    b: _ToF32Max1D, a: _ToJustF32Max1D, x: onp.ToFloat32_ND, axis: int = -1, zi: None = None
-) -> onp.ArrayND[np.float32]: ...
 @overload  # +float32, ~float32, +float32, *, zi: +float32
 def lfilter(
     b: _ToF32Max1D, a: _ToJustF32Max1D, x: onp.ToFloat32_ND, axis: int = -1, *, zi: onp.ToFloat32_ND
 ) -> _Tuple2[onp.ArrayND[np.float32]]: ...
-@overload  # +float32, +float32, ~float32, zi: None (default)
-def lfilter(
-    b: _ToF32Max1D, a: _ToF32Max1D, x: onp.ToJustFloat32_ND, axis: int = -1, zi: None = None
-) -> onp.ArrayND[np.float32]: ...
 @overload  # +float32, +float32, ~float32, *, zi: +float32
 def lfilter(
     b: _ToF32Max1D, a: _ToF32Max1D, x: onp.ToJustFloat32_ND, axis: int = -1, *, zi: onp.ToFloat32_ND
@@ -897,14 +891,12 @@ def sosfilt(
 def sosfilt(
     sos: onp.ToFloat64_2D, x: onp.ToArrayND[float, np.float64 | npc.integer], *, axis: int = -1, zi: onp.ToFloat64_ND
 ) -> _Tuple2[onp.ArrayND[np.float64]]: ...
-@overload  # ~float32, +float32, zi: None (default)
-def sosfilt(sos: onp.ToJustFloat32_2D, x: onp.ToFloat32_ND, axis: int = -1, zi: None = None) -> onp.ArrayND[np.float32]: ...
+@overload  # +float32, +float32, zi: None (default)
+def sosfilt(sos: onp.ToFloat32_2D, x: onp.ToFloat32_ND, axis: int = -1, zi: None = None) -> onp.ArrayND[np.float32]: ...
 @overload  # ~float32, +float32, *, zi: +float32
 def sosfilt(
     sos: onp.ToJustFloat32_2D, x: onp.ToFloat32_ND, *, axis: int = -1, zi: onp.ToFloat32_ND
 ) -> _Tuple2[onp.ArrayND[np.float32]]: ...
-@overload  # +float32, ~float32, zi: None (default)
-def sosfilt(sos: onp.ToFloat32_2D, x: onp.ToJustFloat32_ND, axis: int = -1, zi: None = None) -> onp.ArrayND[np.float32]: ...
 @overload  # +float32, ~float32, *, zi: +float32
 def sosfilt(
     sos: onp.ToFloat32_2D, x: onp.ToJustFloat32_ND, *, axis: int = -1, zi: onp.ToFloat32_ND
@@ -959,13 +951,13 @@ def sosfiltfilt(
     padtype: _FiltFiltPadType = "odd",
     padlen: int | None = None,
 ) -> onp.ArrayND[np.float64]: ...
-@overload  # ~float32, +float32
+@overload  # ~float32 | ~float16, ~float32 | ~float16
 def sosfiltfilt(
-    sos: onp.ToJustFloat32_2D, x: onp.ToFloat32_ND, axis: int = -1, padtype: _FiltFiltPadType = "odd", padlen: int | None = None
-) -> onp.ArrayND[np.float32]: ...
-@overload  # +float32, ~float32
-def sosfiltfilt(
-    sos: onp.ToFloat32_2D, x: onp.ToJustFloat32_ND, axis: int = -1, padtype: _FiltFiltPadType = "odd", padlen: int | None = None
+    sos: onp.ToJustFloat32_2D | onp.ToJustFloat16_2D,
+    x: onp.ToJustFloat32_ND | onp.ToJustFloat16_ND,
+    axis: int = -1,
+    padtype: _FiltFiltPadType = "odd",
+    padlen: int | None = None,
 ) -> onp.ArrayND[np.float32]: ...
 @overload  # ~complex128, +complex128
 def sosfiltfilt(

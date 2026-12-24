@@ -160,17 +160,6 @@ def freqz(
     fs: float = 6.283185307179586,
     include_nyquist: bool = False,
 ) -> tuple[_ComplexND, _ComplexND]: ...
-@overload  # ~complex a; worN: complex  (keyword)
-def freqz(
-    b: onp.ToComplex | onp.ToComplexND,
-    a: onp.ToJustComplex | onp.ToJustComplexND,
-    *,
-    worN: onp.ToJustComplex1D,
-    whole: onp.ToBool = False,
-    plot: Callable[[_FloatND, _ComplexND], object] | None = None,
-    fs: float = 6.283185307179586,
-    include_nyquist: bool = False,
-) -> tuple[_ComplexND, _ComplexND]: ...
 @overload  # ~complex b; worN: complex  (positional)
 def freqz(
     b: onp.ToJustComplex | onp.ToJustComplexND,
@@ -181,7 +170,7 @@ def freqz(
     fs: float = 6.283185307179586,
     include_nyquist: bool = False,
 ) -> tuple[_ComplexND, _ComplexND]: ...
-@overload  # ~complex a; worN: complex  (positional)
+@overload  # ~complex a; worN: complex
 def freqz(
     b: onp.ToComplex | onp.ToComplexND,
     a: onp.ToJustComplex | onp.ToJustComplexND,
@@ -284,13 +273,9 @@ def tf2zpk(
 def tf2zpk(b: onp.ToJustComplex128_1D, a: onp.ToComplex128_1D) -> _ZPK[np.complex128, np.complex128, np.complex128]: ...
 @overload  # +c128, ~c128
 def tf2zpk(b: onp.ToComplex128_1D, a: onp.ToJustComplex128_1D) -> _ZPK[np.complex128, np.complex128, np.complex128]: ...
-@overload  # ~f32, +f32
+@overload  # ~f16 | ~f32, ~f16 | ~f32
 def tf2zpk(
-    b: onp.ToJustFloat32_1D, a: onp.ToFloat32_1D
-) -> _ZPK[np.float32 | np.complex64, np.float32 | np.complex64, np.float32]: ...
-@overload  # +f32, ~f32
-def tf2zpk(
-    b: onp.ToFloat32_1D, a: onp.ToJustFloat32_1D
+    b: onp.ToJustFloat32_1D | onp.ToJustFloat16_1D, a: onp.ToJustFloat32_1D | onp.ToJustFloat16_1D
 ) -> _ZPK[np.float32 | np.complex64, np.float32 | np.complex64, np.float32]: ...
 @overload  # ~c64, +c64
 def tf2zpk(b: onp.ToJustComplex64_1D, a: onp.ToComplex64_1D) -> _ZPK[np.complex64, np.complex64, np.complex64]: ...
