@@ -106,10 +106,8 @@ type _ContraInt32 = np.uint32 | np.int64 | np.uint64
 
 #
 @overload
-def get_index_dtype(arrays: tuple[()] = (), maxval: None = None, check_contents: bool = False) -> type[np.int32]: ...
-@overload
 def get_index_dtype(
-    arrays: onp.ArrayND[_CoInt32] | tuple[onp.CanArrayND[_CoInt32], *tuple[onp.CanArrayND[_CoInt32], ...]],
+    arrays: onp.ArrayND[_CoInt32] | tuple[onp.CanArrayND[_CoInt32], *tuple[onp.CanArrayND[_CoInt32], ...]] | tuple[()] = (),
     maxval: None = None,
     check_contents: bool = False,
 ) -> type[np.int32]: ...
