@@ -261,6 +261,9 @@ assert_subtype[rv_continuous](wrapcauchy)
 
 assert_subtype[type[rv_continuous]](rv_histogram)
 
+assert_type(rv_histogram(np.histogram(_f64_nd)), rv_histogram)
+assert_type(rv_histogram((_py_f_1d, _py_f_1d), density=False), rv_histogram)
+
 ###
 
 # .rvs
