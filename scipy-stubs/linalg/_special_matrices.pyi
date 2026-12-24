@@ -5,6 +5,7 @@ from typing import Any, Literal as L, Never, overload
 
 import numpy as np
 import numpy.typing as npt
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -311,8 +312,22 @@ def block_diag(
 def block_diag[ScalarT: np.generic](
     arr0: ScalarT | onp.ToArray1D[ScalarT, ScalarT] | onp.ToArray2D[ScalarT, ScalarT],
     /,
-    *arrs: ScalarT | onp.ToArray1D[ScalarT, ScalarT] | onp.ToArray2D[ScalarT, ScalarT],
+    *arrs: op.Just[ScalarT] | op.Just[onp.ArrayND[ScalarT]],
 ) -> onp.Array2D[ScalarT]: ...
+@overload
+def block_diag(
+    arr0: onp.ToFloat64 | onp.ToFloat64_1D | onp.ToFloat64_2D,
+    arr1: onp.ToJustFloat64 | onp.ToJustFloat64_1D | onp.ToJustFloat64_2D,
+    /,
+    *arrs: onp.ToFloat64 | onp.ToFloat64_1D | onp.ToFloat64_2D,
+) -> _Float2D: ...
+@overload
+def block_diag(
+    arr0: onp.ToComplex128 | onp.ToComplex128_1D | onp.ToComplex128_2D,
+    arr1: onp.ToJustComplex128 | onp.ToJustComplex128_1D | onp.ToJustComplex128_2D,
+    /,
+    *arrs: onp.ToComplex128 | onp.ToComplex128_1D | onp.ToComplex128_2D,
+) -> _Complex2D: ...
 @overload
 def block_diag(*arrs: onp.ToComplex | onp.ToComplex1D | onp.ToComplex2D) -> onp.Array2D[np.float64 | Any]: ...
 
