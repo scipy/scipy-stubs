@@ -524,7 +524,7 @@ class _BaseDistribution(_ProbabilityDistribution[_XT_co], Generic[_XT_co, _Shape
     ) -> _Float1ND: ...
 
     #
-    # NOTE: Apart from the `method` type, the signatures of `[log]cdf` and `[log]ccdf` are equivalent
+    # NOTE: Apart from the `method` type, the signatures of `cdf` and `[log]ccdf` are equivalent
     @override
     @overload  # self: ?-d, x: 0-d, y?: 0-d  (workaround)
     def cdf(
@@ -646,123 +646,99 @@ class _BaseDistribution(_ProbabilityDistribution[_XT_co], Generic[_XT_co, _Shape
 
     #
     @override
-    @overload  # self: ?-d, x: 0-d, y?: 0-d  (workaround)
+    @overload  # self: ?-d, x: 0-d  (workaround)
     def logcdf(
-        self: _BaseDistribution[Any, _JustAnyShape],
-        x: onp.ToFloat,
-        y: onp.ToFloat | None = None,
-        /,
-        *,
-        method: _CDFMethod | None = None,
+        self: _BaseDistribution[Any, _JustAnyShape], x: onp.ToFloat, y: None = None, /, *, method: _CDFMethod | None = None
     ) -> Any: ...
-    @overload  # self: 0-d, x: 0-d, y?: 0-d
+    @overload  # self: 0-d, x: 0-d
     def logcdf(
-        self: _BaseDist0[npc.number], x: onp.ToFloat, y: onp.ToFloat | None = None, /, *, method: _CDFMethod | None = None
+        self: _BaseDist0[npc.number], x: onp.ToFloat, y: None = None, /, *, method: _CDFMethod | None = None
     ) -> np.float64: ...
-    @overload  # self: T1-d, x: 0-d, y?: 0-d
+    @overload  # self: T1-d, x: 0-d
     def logcdf(
-        self: _BaseDistribution[Any, _ShapeT1],
-        x: onp.ToFloat,
-        y: onp.ToFloat | None = None,
-        /,
-        *,
-        method: _CDFMethod | None = None,
+        self: _BaseDistribution[Any, _ShapeT1], x: onp.ToFloat, y: None = None, /, *, method: _CDFMethod | None = None
     ) -> _FloatND[_ShapeT1]: ...
-    @overload  # self: >=1-d, x: >=0-d, y?: >=0-d  (workaround)
+    @overload  # self: >=1-d, x: >=0-d  (workaround)
     def logcdf(
-        self: _BaseDistribution[Any, _JustAtLeast1D],
-        x: _ToFloat0ND,
-        y: _ToFloat0ND | None = None,
-        /,
-        *,
-        method: _CDFMethod | None = None,
+        self: _BaseDistribution[Any, _JustAtLeast1D], x: _ToFloat0ND, y: None = None, /, *, method: _CDFMethod | None = None
     ) -> _Float1ND: ...
-    @overload  # self: <=1-d, x: 1-d, y?: <=1-d
+    @overload  # self: <=1-d, x: 1-d
     def logcdf(
-        self: _BaseDistMax1[npc.number],
-        x: onp.ToFloatStrict1D,
-        y: _ToFloatMax1D | None = None,
-        /,
-        *,
-        method: _CDFMethod | None = None,
+        self: _BaseDistMax1[npc.number], x: onp.ToFloatStrict1D, y: None = None, /, *, method: _CDFMethod | None = None
     ) -> _Float1D: ...
-    @overload  # self: <=1-d, x: <=1-d, y: 1-d
+    @overload  # self: <=1-d, x: 2-d
     def logcdf(
-        self: _BaseDistMax1[npc.number], x: _ToFloatMax1D, y: onp.ToFloatStrict1D, /, *, method: _CDFMethod | None = None
-    ) -> _Float1D: ...
-    @overload  # self: <=1-d, x: 2-d, y?: <=2-d
-    def logcdf(
-        self: _BaseDistMax1[npc.number],
-        x: onp.ToFloatStrict2D,
-        y: _ToFloatMax2D | None = None,
-        /,
-        *,
-        method: _CDFMethod | None = None,
+        self: _BaseDistMax1[npc.number], x: onp.ToFloatStrict2D, y: None = None, /, *, method: _CDFMethod | None = None
     ) -> _Float2D: ...
-    @overload  # self: <=1-d, x: <=2-d, y: 2-d
+    @overload  # self: 2-d, x: <=2-d
     def logcdf(
-        self: _BaseDistMax1[npc.number], x: _ToFloatMax2D, y: onp.ToFloatStrict2D, /, *, method: _CDFMethod | None = None
+        self: _BaseDist2[npc.number], x: _ToFloatMax2D, y: None = None, /, *, method: _CDFMethod | None = None
     ) -> _Float2D: ...
-    @overload  # self: 2-d, x: <=2-d, y?: <=2-d
+    @overload  # self: <=2-d, x: 3-d
     def logcdf(
-        self: _BaseDist2[npc.number], x: _ToFloatMax2D, y: _ToFloatMax2D | None = None, /, *, method: _CDFMethod | None = None
-    ) -> _Float2D: ...
-    @overload  # self: <=2-d, x: 3-d, y?: <=3-d
-    def logcdf(
-        self: _BaseDistMax2[npc.number],
-        x: onp.ToFloatStrict3D,
-        y: _ToFloatMax3D | None = None,
-        /,
-        *,
-        method: _CDFMethod | None = None,
+        self: _BaseDistMax2[npc.number], x: onp.ToFloatStrict3D, y: None = None, /, *, method: _CDFMethod | None = None
     ) -> _Float3D: ...
-    @overload  # self: <=2-d, x: <=3-d, y: 3-d
+    @overload  # self: 0-d, x: T1-d
     def logcdf(
-        self: _BaseDistMax2[npc.number], x: _ToFloatMax3D, y: onp.ToFloatStrict3D, /, *, method: _CDFMethod | None = None
-    ) -> _Float3D: ...
-    @overload  # self: 0-d, x: T1-d, y?: T1-d | <=1-d
-    def logcdf(
-        self: _BaseDist0[npc.number],
-        x: _ToFloatND[_ShapeT1],
-        y: _ToFloatMax1D | None = None,
-        /,
-        *,
-        method: _CDFMethod | None = None,
+        self: _BaseDist0[npc.number], x: _ToFloatND[_ShapeT1], y: None = None, /, *, method: _CDFMethod | None = None
     ) -> _FloatND[_ShapeT1]: ...
-    @overload  # self: 0-d, x: T1-d | <=1-d, y: T1-d
-    def logcdf(
-        self: _BaseDist0[npc.number], x: _ToFloatMaxND[_ShapeT1], y: _ToFloatND[_ShapeT1], /, *, method: _CDFMethod | None = None
-    ) -> _FloatND[_ShapeT1]: ...
-    @overload  # self: 0-d, x: >=1-d, y?: >=0-d
+    @overload  # self: 0-d, x: >=1-d
     def logcdf(  # first union type is needed on `numpy<2.1`
         self: _BaseDist0[npc.number],
         x: _ToFloatND[_ShapeT1] | onp.ToFloatND,
-        y: _ToFloat0ND | None = None,
+        y: None = None,
         /,
         *,
         method: _CDFMethod | None = None,
     ) -> _FloatND[_ShapeT1] | _Float1ND: ...
-    @overload  # self: 0-d, x: >=0-d, y: >=1-d
-    def logcdf(  # first union type is needed on `numpy<2.1`
-        self: _BaseDist0[npc.number],
-        x: _ToFloat0ND,
-        y: _ToFloatND[_ShapeT1] | onp.ToFloatND,
-        /,
-        *,
-        method: _CDFMethod | None = None,
-    ) -> _FloatND[_ShapeT1] | _Float1ND: ...
-    @overload  # self: 2-d, x: >=0-d, y?: >=0-d
+    @overload  # self: 2-d, x: >=1-d
     def logcdf(
-        self: _BaseDist2[npc.number], x: _ToFloat0ND, y: _ToFloat0ND | None = None, /, *, method: _CDFMethod | None = None
+        self: _BaseDist2[npc.number], x: onp.ToFloatND, y: None = None, /, *, method: _CDFMethod | None = None
     ) -> _Float2ND: ...
-    @overload  # self: 3-d, x: >=0-d, y?: >=0-d
+    @overload  # self: 3-d, x: >=1-d
     def logcdf(
-        self: _BaseDist3[npc.number], x: _ToFloat0ND, y: _ToFloat0ND | None = None, /, *, method: _CDFMethod | None = None
+        self: _BaseDist3[npc.number], x: onp.ToFloatND, y: None = None, /, *, method: _CDFMethod | None = None
     ) -> _Float3ND: ...
-    @overload  # self: >=1-d, x: >=0-d, y?: >=0-d
-    def logcdf(  # ty:ignore[incompatible-method-override]
-        self: _BaseDist1N[npc.number], x: _ToFloat0ND, y: _ToFloat0ND | None = None, /, *, method: _CDFMethod | None = None
+    @overload  # self: >=1-d, x: >=0-d
+    def logcdf(
+        self: _BaseDist1N[npc.number], x: _ToFloat0ND, y: None = None, /, *, method: _CDFMethod | None = None
     ) -> _Float1ND: ...
+    @overload  # self: 0-d, x: 0-d, y: 0-d
+    def logcdf(
+        self: _BaseDist0[npc.number], x: onp.ToFloat, y: onp.ToFloat, /, *, method: _CDFMethod | None = None
+    ) -> _Complex: ...
+    @overload  # self: T1-d, x: 0-d, y: 0-d
+    def logcdf(
+        self: _BaseDistribution[Any, _ShapeT1], x: onp.ToFloat, y: onp.ToFloat, /, *, method: _CDFMethod | None = None
+    ) -> _ComplexND[_ShapeT1]: ...
+    @overload  # self: >=1-d, x: >=0-d, y: >=0-d  (workaround)
+    def logcdf(
+        self: _BaseDistribution[Any, _JustAtLeast1D], x: _ToFloat0ND, y: _ToFloat0ND, /, *, method: _CDFMethod | None = None
+    ) -> _ComplexND[tuple[int, *tuple[Any, ...]]]: ...
+    @overload  # self: <=1-d, x: 1-d, y: <=1-d
+    def logcdf(
+        self: _BaseDistMax1[npc.number], x: onp.ToFloatStrict1D, y: _ToFloatMax1D, /, *, method: _CDFMethod | None = None
+    ) -> _ComplexND[_1D]: ...
+    @overload  # self: <=1-d, x: <=1-d, y: 1-d
+    def logcdf(
+        self: _BaseDistMax1[npc.number], x: _ToFloatMax1D, y: onp.ToFloatStrict1D, /, *, method: _CDFMethod | None = None
+    ) -> _ComplexND[_1D]: ...
+    @overload  # self: <=1-d, x: 2-d, y: <=2-d
+    def logcdf(
+        self: _BaseDistMax1[npc.number], x: onp.ToFloatStrict2D, y: _ToFloatMax2D, /, *, method: _CDFMethod | None = None
+    ) -> _ComplexND[_2D]: ...
+    @overload  # self: <=1-d, x: <=2-d, y: 2-d
+    def logcdf(
+        self: _BaseDistMax1[npc.number], x: _ToFloatMax2D, y: onp.ToFloatStrict2D, /, *, method: _CDFMethod | None = None
+    ) -> _ComplexND[_2D]: ...
+    @overload  # self: 2-d, x: <=2-d, y: <=2-d
+    def logcdf(
+        self: _BaseDist2[npc.number], x: _ToFloatMax2D, y: _ToFloatMax2D, /, *, method: _CDFMethod | None = None
+    ) -> _ComplexND[_2D]: ...
+    @overload  # self: >=0-d, x: >=0-d, y: >=0-d
+    def logcdf(  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-method-override]
+        self, x: _ToFloat0ND, y: _ToFloat0ND, /, *, method: _CDFMethod | None = None
+    ) -> onp.ArrayND[_Complex] | Any: ...
 
     #
     @override
