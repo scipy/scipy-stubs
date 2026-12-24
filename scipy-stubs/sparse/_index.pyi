@@ -39,16 +39,22 @@ type _ToIndex2 = tuple[_AsInt, _AsInt]
 # 1d multi-index of a 2d array
 type _ToIndex1Of2 = _ToIndex1 | tuple[_AsInt, _ToSlice | onp.ToInt1D] | tuple[_ToSlice | onp.ToInt1D, _AsInt]
 # 2d multi-index of a 2d array
-type _ToIndex2Of2 = tuple[onp.ToInt1D, onp.ToInt1D]
+type _ToIndex2Of2 = tuple[onp.ToInt1D, onp.ToInt1D] | _spbase[np.bool, _2D] | onp.Array2D[np.bool]
 
 # single slice-like index (maintains axis)
 type _ToSlice = slice[_AsInt | None, _AsInt | None, _AsInt | None] | EllipsisType
 # axis-wise slice (maintains 1d or 2d shape)
 type _ToSlice1 = (
-    _ToSlice | onp.ToInt1D | tuple[int, None] | tuple[None, int] | tuple[_ToSlice, onp.ToInt1D] | tuple[onp.ToInt1D, _ToSlice]
+    _ToSlice
+    | onp.ToJustInt1D
+    | onp.ToJustBoolStrict1D
+    | tuple[int, None]
+    | tuple[None, int]
+    | tuple[_ToSlice, onp.ToInt1D]
+    | tuple[onp.ToInt1D, _ToSlice]
 )
 # axis-wise slice for 2d arrays (maintains only 2d shape)
-type _ToSlice2 = _ToSlice | tuple[_ToSlice, _ToSlice] | _spbase[np.bool, _2D] | list[np.bool] | list[bool] | list[int]
+type _ToSlice2 = _ToSlice | tuple[_ToSlice, _ToSlice] | list[np.bool] | list[bool] | list[int]
 
 _ScalarT_co = TypeVar("_ScalarT_co", bound=_Scalar, default=Any, covariant=True)
 _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, *tuple[int, ...]], default=tuple[Any, ...], covariant=True)
