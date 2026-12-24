@@ -951,13 +951,13 @@ def sosfiltfilt(
     padtype: _FiltFiltPadType = "odd",
     padlen: int | None = None,
 ) -> onp.ArrayND[np.float64]: ...
-@overload  # ~float32, +float32
+@overload  # ~float32 | ~float16, ~float32 | ~float16
 def sosfiltfilt(
-    sos: onp.ToJustFloat32_2D, x: onp.ToFloat32_ND, axis: int = -1, padtype: _FiltFiltPadType = "odd", padlen: int | None = None
-) -> onp.ArrayND[np.float32]: ...
-@overload  # +float32, ~float32
-def sosfiltfilt(
-    sos: onp.ToFloat32_2D, x: onp.ToJustFloat32_ND, axis: int = -1, padtype: _FiltFiltPadType = "odd", padlen: int | None = None
+    sos: onp.ToJustFloat32_2D | onp.ToJustFloat16_2D,
+    x: onp.ToJustFloat32_ND | onp.ToJustFloat16_ND,
+    axis: int = -1,
+    padtype: _FiltFiltPadType = "odd",
+    padlen: int | None = None,
 ) -> onp.ArrayND[np.float32]: ...
 @overload  # ~complex128, +complex128
 def sosfiltfilt(
