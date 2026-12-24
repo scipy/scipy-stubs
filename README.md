@@ -360,6 +360,7 @@ Gurobi ([gurobi-logtools](https://github.com/Gurobi/gurobi-logtools)) |
 [librosa](https://github.com/librosa/librosa) |
 [linearmodels](https://github.com/bashtage/linearmodels) |
 [Lmo](https://github.com/jorenham/Lmo) |
+[Mammoth](https://github.com/aimagelab/mammoth) |
 [Manim](https://github.com/ManimCommunity/manim) |
 [Materialize](https://github.com/MaterializeInc/materialize) |
 [MaxText](https://github.com/AI-Hypercomputer/maxtext) |
