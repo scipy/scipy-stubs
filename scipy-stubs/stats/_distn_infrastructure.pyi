@@ -99,7 +99,9 @@ type _MomentType = L[0, 1]
 type _FitMethod = L["MLE", "mle", "MM", "mm"]
 # workaround for https://github.com/python/mypy/issues/22723
 type _FitOptimizer[FuncT: Callable[..., onp.ToFloat], X0T: onp.ToFloat | onp.ToFloat1D] = (
-    Callable[Concatenate[FuncT, X0T, ...], onp.ToFloat1D] | Callable[[FuncT, X0T], onp.ToFloat1D]
+    Callable[Concatenate[FuncT, X0T, ...], onp.ToFloat1D]
+    | Callable[[FuncT, X0T], onp.ToFloat1D]
+    | L["bfgs", "cg", "powell", "slsqp", "fmin_bfgs", "fmin_cg", "fmin_powell", "fmin_slsqp"]
 )
 
 _ShapeT = TypeVar("_ShapeT", bound=tuple[int, ...], default=tuple[int, ...])
