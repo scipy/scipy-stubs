@@ -918,6 +918,17 @@ class rv_continuous(_rv_mixin, rv_generic):
         random_state: onp.random.ToRNG | None = None,
         **kwds: onp.ToFloatND,
     ) -> _FloatND: ...
+    @overload  # size: <unknown>
+    def rvs(
+        self,
+        /,
+        *args: onp.ToFloat | onp.ToFloatND,
+        loc: onp.ToFloat | onp.ToFloatND = 0,
+        scale: onp.ToFloat | onp.ToFloatND = 1,
+        size: Sequence[SupportsIndex],
+        random_state: onp.random.ToRNG | None = None,
+        **kwds: onp.ToFloat | onp.ToFloatND,
+    ) -> _FloatND | Any: ...
 
 class rv_discrete(_rv_mixin, rv_generic):
     inc: Final[int]
