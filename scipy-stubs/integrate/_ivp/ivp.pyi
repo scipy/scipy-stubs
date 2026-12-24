@@ -38,7 +38,7 @@ type _Complex2D = onp.Array2D[np.complex128]
 type _ToFloatMax1D = onp.ToFloat1D | onp.ToFloat
 type _ToComplexMax1D = onp.ToComplex1D | onp.ToComplex
 
-type _ToJac = onp.ToArray2D[complex, npc.inexact] | _Sparse2D[npc.inexact]
+type _ToJac = onp.ToComplex2D | _Sparse2D[npc.number]
 
 type _IVPMethod = Literal["RK23", "RK45", "DOP853", "Radau", "BDF", "LSODA"] | type[OdeSolver]
 
@@ -55,7 +55,7 @@ class _SolverOptions(TypedDict, total=False):
     rtol: float | onp.ToFloat1D
     atol: float | onp.ToFloat1D
     jac: _ToJac | _Jac[np.float64] | _Jac[float] | None
-    jac_sparsity: onp.ToFloat2D | _Sparse2D[npc.floating] | None
+    jac_sparsity: onp.ToFloat2D | _Sparse2D[npc.floating | npc.integer | np.bool] | None
     lband: int | None
     uband: int | None
     min_step: float
