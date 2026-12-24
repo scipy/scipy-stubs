@@ -62,6 +62,10 @@ assert_subtype[onp.ArrayND[np.float64] | np.float64 | Any](quantile(_f32_1d, 0.5
 assert_type(quantile(_py_f_1d, 0.5, weights=_f64_1d), np.float64)
 assert_type(quantile(_f64_1d, 0.5, weights=_i64_1d), np.float64)
 assert_type(quantile(_f64_2d, 0.5, weights=_i64_1d), onp.Array1D[np.float64])
+assert_type(quantile(_f64_1d, 0.5, axis=None, weights=_f64_1d), np.float64)
+assert_type(quantile(_f32_1d, 0.5, axis=None, weights=_f32_1d), np.float64 | Any)
+assert_type(quantile(_f64_1d, 0.5, keepdims=True, weights=_f64_1d), onp.ArrayND[np.float64])
+assert_type(quantile(_f32_1d, 0.5, keepdims=True, weights=_f32_1d), onp.ArrayND[np.float64 | Any])
 
 assert_type(quantile(_py_f_1d, _f64_1d), onp.ArrayND[np.float64])
 assert_type(quantile(_py_f_2d, _f64_1d), onp.ArrayND[np.float64])
