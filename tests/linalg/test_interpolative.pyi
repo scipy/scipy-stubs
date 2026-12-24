@@ -79,6 +79,7 @@ assert_type(reconstruct_interp_matrix(_py_i_1d, _c128_2d), onp.Array2D[np.comple
 # reconstruct_skel_matrix
 assert_type(reconstruct_skel_matrix(_f64_2d, 3, _i64_1d), onp.Array2D[np.float64])
 assert_type(reconstruct_skel_matrix(_c128_2d, 3, _i64_1d), onp.Array2D[np.complex128])
+assert_type(reconstruct_skel_matrix(_csr_f64, 3, _i64_1d), csr_array[np.float64, tuple[int, int]])
 
 # id_to_svd
 assert_type(

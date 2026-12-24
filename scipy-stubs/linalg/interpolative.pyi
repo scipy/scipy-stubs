@@ -7,7 +7,12 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy.sparse import coo_array
 from scipy.sparse._base import _spbase
+from scipy.sparse._csc import _csc_base
+from scipy.sparse._csr import _csr_base
+from scipy.sparse._dok import _dok_base
+from scipy.sparse._lil import _lil_base
 from scipy.sparse.linalg import LinearOperator
 
 __all__ = [
@@ -85,9 +90,20 @@ def reconstruct_interp_matrix(idx: _IndexArray, proj: onp.Array2D[npc.floating64
 def reconstruct_interp_matrix(idx: _IndexArray, proj: onp.Array2D[npc.complexfloating128]) -> onp.Array2D[np.complex128]: ...
 
 #
+@overload
 def reconstruct_skel_matrix[NumberT: npc.number](
     A: onp.Array2D[NumberT], k: SupportsIndex, idx: _IndexArray
 ) -> onp.Array2D[NumberT]: ...
+@overload
+def reconstruct_skel_matrix[
+    SparseT: (
+        _csr_base[Any, tuple[int, int]]
+        | _csc_base[Any]
+        | coo_array[Any, tuple[int, int]]
+        | _dok_base[Any, tuple[int, int]]
+        | _lil_base[Any]
+    )
+](A: SparseT, k: SupportsIndex, idx: _IndexArray) -> SparseT: ...
 
 #
 @overload
