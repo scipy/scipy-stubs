@@ -2857,7 +2857,7 @@ def skewtest(
     alternative: Alternative = "two-sided",
     *,
     keepdims: L[False] = False,
-) -> SkewtestResult[onp.ArrayND[np.float64] | np.float64]: ...
+) -> SkewtestResult[np.float64 | Any]: ...
 @overload  # 1d ~f64, axis=<given>  (default)
 def skewtest(
     a: onp.ToArrayStrict1D[float, npc.floating64 | npc.integer],
@@ -2884,7 +2884,7 @@ def skewtest(
     alternative: Alternative = "two-sided",
     *,
     keepdims: L[False] = False,
-) -> SkewtestResult[onp.ArrayND[np.float64] | np.float64]: ...
+) -> SkewtestResult[onp.ArrayND[np.float64] | Any]: ...
 @overload  # Nd ~f64, keepdims=True
 def skewtest[ShapeT: tuple[int, ...]](
     a: onp.ArrayND[npc.floating64 | npc.integer, ShapeT],
@@ -2920,7 +2920,7 @@ def skewtest(
     alternative: Alternative = "two-sided",
     *,
     keepdims: L[False] = False,
-) -> SkewtestResult[onp.ArrayND[np.float32] | np.float32]: ...
+) -> SkewtestResult[np.float32 | Any]: ...
 @overload  # 1d ~f32, axis=<given>  (default)
 def skewtest(
     a: onp.ToJustFloat32Strict1D,
@@ -2947,7 +2947,7 @@ def skewtest(
     alternative: Alternative = "two-sided",
     *,
     keepdims: L[False] = False,
-) -> SkewtestResult[onp.ArrayND[np.float32] | np.float32]: ...
+) -> SkewtestResult[onp.ArrayND[np.float32] | Any]: ...
 @overload  # Nd ~f32, keepdims=True
 def skewtest[ShapeT: tuple[int, ...]](
     a: onp.ArrayND[np.float32, ShapeT],
@@ -3021,7 +3021,7 @@ def kurtosistest(
     alternative: Alternative = "two-sided",
     *,
     keepdims: L[False] = False,
-) -> KurtosistestResult[onp.ArrayND[np.float64] | np.float64]: ...
+) -> KurtosistestResult[np.float64 | Any]: ...
 @overload  # 1d ~f64, axis=<given>  (default)
 def kurtosistest(
     a: onp.ToArrayStrict1D[float, npc.floating64 | npc.integer],
@@ -3048,7 +3048,7 @@ def kurtosistest(
     alternative: Alternative = "two-sided",
     *,
     keepdims: L[False] = False,
-) -> KurtosistestResult[onp.ArrayND[np.float64] | np.float64]: ...
+) -> KurtosistestResult[onp.ArrayND[np.float64] | Any]: ...
 @overload  # Nd ~f64, keepdims=True
 def kurtosistest[ShapeT: tuple[int, ...]](
     a: onp.ArrayND[npc.floating64 | npc.integer, ShapeT],
@@ -3084,7 +3084,7 @@ def kurtosistest(
     alternative: Alternative = "two-sided",
     *,
     keepdims: L[False] = False,
-) -> KurtosistestResult[onp.ArrayND[np.float32] | np.float32]: ...
+) -> KurtosistestResult[np.float32 | Any]: ...
 @overload  # 1d ~f32, axis=<given>  (default)
 def kurtosistest(
     a: onp.ToJustFloat32Strict1D,
@@ -3111,7 +3111,7 @@ def kurtosistest(
     alternative: Alternative = "two-sided",
     *,
     keepdims: L[False] = False,
-) -> KurtosistestResult[onp.ArrayND[np.float32] | np.float32]: ...
+) -> KurtosistestResult[onp.ArrayND[np.float32] | Any]: ...
 @overload  # Nd ~f32, keepdims=True
 def kurtosistest[ShapeT: tuple[int, ...]](
     a: onp.ArrayND[np.float32, ShapeT],
@@ -3183,7 +3183,7 @@ def normaltest(
     nan_policy: NanPolicy = "propagate",
     *,
     keepdims: L[False] = False,
-) -> NormaltestResult[onp.ArrayND[np.float64] | np.float64]: ...
+) -> NormaltestResult[np.float64 | Any]: ...
 @overload  # 1d ~f64, axis=<given>  (default)
 def normaltest(
     a: onp.ToArrayStrict1D[float, npc.floating64 | npc.integer],
@@ -3207,7 +3207,7 @@ def normaltest(
     nan_policy: NanPolicy = "propagate",
     *,
     keepdims: L[False] = False,
-) -> NormaltestResult[onp.ArrayND[np.float64] | np.float64]: ...
+) -> NormaltestResult[onp.ArrayND[np.float64] | Any]: ...
 @overload  # Nd ~f64, keepdims=True
 def normaltest[ShapeT: tuple[int, ...]](
     a: onp.ArrayND[npc.floating64 | npc.integer, ShapeT],
@@ -3231,7 +3231,7 @@ def normaltest(
 @overload  # ?d ~f32, axis=<given>  (default)
 def normaltest(
     a: onp.ArrayND[np.float32, _JustAnyShape], axis: int = 0, nan_policy: NanPolicy = "propagate", *, keepdims: L[False] = False
-) -> NormaltestResult[onp.ArrayND[np.float32] | np.float32]: ...
+) -> NormaltestResult[np.float32 | Any]: ...
 @overload  # 1d ~f32, axis=<given>  (default)
 def normaltest(
     a: onp.ToJustFloat32Strict1D, axis: int = 0, nan_policy: NanPolicy = "propagate", *, keepdims: L[False] = False
@@ -3243,7 +3243,7 @@ def normaltest(
 @overload  # Nd ~f32, axis=<given>  (default)
 def normaltest(
     a: onp.ToJustFloat32_ND, axis: int | tuple[int, ...] = 0, nan_policy: NanPolicy = "propagate", *, keepdims: L[False] = False
-) -> NormaltestResult[onp.ArrayND[np.float32] | np.float32]: ...
+) -> NormaltestResult[onp.ArrayND[np.float32] | Any]: ...
 @overload  # Nd ~f32, keepdims=True
 def normaltest[ShapeT: tuple[int, ...]](
     a: onp.ArrayND[np.float32, ShapeT],

@@ -870,10 +870,10 @@ assert_type(skewtest(_py_f_2d), SkewtestResult[onp.Array1D[np.float64]])
 assert_type(skewtest(_i64_2d), SkewtestResult[onp.Array1D[np.float64]])
 assert_type(skewtest(_f32_2d), SkewtestResult[onp.Array1D[np.float32]])
 assert_type(skewtest(_f64_2d), SkewtestResult[onp.Array1D[np.float64]])
-assert_type(skewtest(_i64_nd), SkewtestResult[onp.ArrayND[np.float64] | np.float64])  # pyrefly:ignore[assert-type]
-assert_type(skewtest(_f32_nd), SkewtestResult[onp.ArrayND[np.float32] | np.float32])  # pyrefly:ignore[assert-type]
-assert_type(skewtest(_f64_nd), SkewtestResult[onp.ArrayND[np.float64] | np.float64])  # pyrefly:ignore[assert-type]
-assert_type(skewtest(_f64_3d, axis=(1, 2)), SkewtestResult[onp.ArrayND[np.float64] | np.float64])
+assert_type(skewtest(_i64_nd), SkewtestResult[np.float64 | Any])  # pyrefly:ignore[assert-type]
+assert_type(skewtest(_f32_nd), SkewtestResult[np.float32 | Any])  # pyrefly:ignore[assert-type]
+assert_type(skewtest(_f64_nd), SkewtestResult[np.float64 | Any])  # pyrefly:ignore[assert-type]
+assert_type(skewtest(_f64_3d, axis=(1, 2)), SkewtestResult[onp.ArrayND[np.float64] | Any])
 
 assert_type(skewtest(_py_f_1d, axis=None), SkewtestResult[np.float64])
 assert_type(skewtest(_i64_1d, axis=None), SkewtestResult[np.float64])
@@ -908,10 +908,10 @@ assert_type(kurtosistest(_py_f_2d), KurtosistestResult[onp.Array1D[np.float64]])
 assert_type(kurtosistest(_i64_2d), KurtosistestResult[onp.Array1D[np.float64]])
 assert_type(kurtosistest(_f32_2d), KurtosistestResult[onp.Array1D[np.float32]])
 assert_type(kurtosistest(_f64_2d), KurtosistestResult[onp.Array1D[np.float64]])
-assert_type(kurtosistest(_i64_nd), KurtosistestResult[onp.ArrayND[np.float64] | np.float64])  # pyrefly:ignore[assert-type]
-assert_type(kurtosistest(_f32_nd), KurtosistestResult[onp.ArrayND[np.float32] | np.float32])  # pyrefly:ignore[assert-type]
-assert_type(kurtosistest(_f64_nd), KurtosistestResult[onp.ArrayND[np.float64] | np.float64])  # pyrefly:ignore[assert-type]
-assert_type(kurtosistest(_f64_3d, axis=(1, 2)), KurtosistestResult[onp.ArrayND[np.float64] | np.float64])
+assert_type(kurtosistest(_i64_nd), KurtosistestResult[np.float64 | Any])  # pyrefly:ignore[assert-type]
+assert_type(kurtosistest(_f32_nd), KurtosistestResult[np.float32 | Any])  # pyrefly:ignore[assert-type]
+assert_type(kurtosistest(_f64_nd), KurtosistestResult[np.float64 | Any])  # pyrefly:ignore[assert-type]
+assert_type(kurtosistest(_f64_3d, axis=(1, 2)), KurtosistestResult[onp.ArrayND[np.float64] | Any])
 
 assert_type(kurtosistest(_py_f_1d, axis=None), KurtosistestResult[np.float64])
 assert_type(kurtosistest(_i64_1d, axis=None), KurtosistestResult[np.float64])
@@ -946,10 +946,10 @@ assert_type(normaltest(_py_f_2d), NormaltestResult[onp.Array1D[np.float64]])
 assert_type(normaltest(_i64_2d), NormaltestResult[onp.Array1D[np.float64]])
 assert_type(normaltest(_f32_2d), NormaltestResult[onp.Array1D[np.float32]])
 assert_type(normaltest(_f64_2d), NormaltestResult[onp.Array1D[np.float64]])
-assert_type(normaltest(_i64_nd), NormaltestResult[onp.ArrayND[np.float64] | np.float64])  # pyrefly:ignore[assert-type]
-assert_type(normaltest(_f32_nd), NormaltestResult[onp.ArrayND[np.float32] | np.float32])  # pyrefly:ignore[assert-type]
-assert_type(normaltest(_f64_nd), NormaltestResult[onp.ArrayND[np.float64] | np.float64])  # pyrefly:ignore[assert-type]
-assert_type(normaltest(_f64_3d, axis=(1, 2)), NormaltestResult[onp.ArrayND[np.float64] | np.float64])
+assert_type(normaltest(_i64_nd), NormaltestResult[np.float64 | Any])  # pyrefly:ignore[assert-type]
+assert_type(normaltest(_f32_nd), NormaltestResult[np.float32 | Any])  # pyrefly:ignore[assert-type]
+assert_type(normaltest(_f64_nd), NormaltestResult[np.float64 | Any])  # pyrefly:ignore[assert-type]
+assert_type(normaltest(_f64_3d, axis=(1, 2)), NormaltestResult[onp.ArrayND[np.float64] | Any])
 
 assert_type(normaltest(_py_f_1d, axis=None), NormaltestResult[np.float64])
 assert_type(normaltest(_i64_1d, axis=None), NormaltestResult[np.float64])
