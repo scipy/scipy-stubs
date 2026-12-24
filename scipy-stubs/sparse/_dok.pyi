@@ -385,11 +385,9 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
     @override
     @overload
     # pyrefly: ignore[bad-override]
-    def __getitem__(self, key: onp.CanArrayND[np.bool | npc.integer] | list[int] | slice, /) -> Self: ...
-    @overload
-    def __getitem__[ST: _Scalar, ShapeT: _1D | _2D](
-        self: dok_array[ST, ShapeT], key: _spbase[np.bool, ShapeT], /
-    ) -> dok_array[ST, ShapeT]: ...
+    def __getitem__(
+        self, key: onp.CanArrayND[npc.integer] | onp.CanArrayND[np.bool, _1D] | _spbase[np.bool, _1D] | list[int] | slice, /
+    ) -> Self: ...
     @overload
     def __getitem__[ST: _Scalar](self: dok_array[ST, _NoD], key: _ToKey1D, /) -> Any: ...
     @overload
@@ -397,7 +395,9 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
     @overload
     def __getitem__[ST: _Scalar](self: dok_array[ST, _1D], key: _ToKey1D, /) -> ST: ...
     @overload
-    def __getitem__[ST: _Scalar](self: dok_array[ST, _2D], key: _ToKey1D, /) -> coo_array[ST, _1D]: ...  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-method-override]
+    def __getitem__[ST: _Scalar](  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-method-override]
+        self: dok_array[ST, _2D], key: _ToKey1D | _spbase[np.bool, _2D] | onp.Array2D[np.bool], /
+    ) -> coo_array[ST, _1D]: ...
 
     # NOTE: This horrible code duplication is required due to the lack of higher-kinded typing (HKT) support.
     # https://github.com/python/typing/issues/548
