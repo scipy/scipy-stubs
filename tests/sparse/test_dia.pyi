@@ -48,7 +48,11 @@ assert_type(dia_matrix(_shape2, shape=_shape_nd), dia_matrix[np.float64])  # pyr
 # (data, offsets) constructor
 
 assert_type(dia_array((_f64_2d, _py_i_1d), shape=_shape2), dia_array[np.float64])
+assert_type(dia_array((_f64_1d, _py_i), shape=_shape2, dtype=np.float32), dia_array[np.float32])
+assert_type(dia_array((_py_i_1d, _py_i), shape=_shape2), dia_array[Any])
 assert_type(dia_matrix((_f64_1d, _py_i), shape=_shape2), dia_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(dia_matrix((_f64_1d, _py_i), shape=_shape2, dtype=np.float32), dia_matrix[np.float32])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(dia_matrix((_py_i_1d, _py_i), shape=_shape2), dia_matrix[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 ###
 # matrix-like constructor
