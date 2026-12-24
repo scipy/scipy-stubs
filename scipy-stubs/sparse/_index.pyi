@@ -48,6 +48,7 @@ type _ToSlice1 = (
     _ToSlice
     | onp.ToJustInt1D
     | onp.ToJustBoolStrict1D
+    | _spbase[np.bool, _1D]
     | tuple[int, None]
     | tuple[None, int]
     | tuple[_ToSlice, onp.ToInt1D]
