@@ -6,7 +6,15 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._core import CircularDistribution, ContinuousDistribution, DiscreteDistribution, _DistOpts
+from ._core import (
+    CircularDistribution,
+    ContinuousDistribution,
+    DiscreteDistribution,
+    _CachePolicy,
+    _DistOpts,
+    _DistOptsNoDType,
+    _ValidationPolicy,
+)
 from ._util import _IntegerInterval, _RealInterval, _RealParameter
 
 __all__ = ["Binomial", "Logistic", "Normal", "Uniform", "VonMises"]
@@ -72,7 +80,9 @@ class Normal(
     @overload
     def __new__(cls, mu: None = None, sigma: None = None) -> StandardNormal: ...
     @overload  # default
-    def __new__(cls, /, **kw: Unpack[_DistOpts]) -> Normal[_0D, np.float64]: ...
+    def __new__(
+        cls, /, *, dtype: onp.ToDType[np.float64] | None = None, **kw: Unpack[_DistOptsNoDType]
+    ) -> Normal[_0D, np.float64]: ...
     @overload  # mu: N-d <known shape, dtype>
     def __new__[FloatT: npc.floating, ShapeT: tuple[int, ...]](  # pyright: ignore[reportOverlappingOverload]
         cls,
@@ -80,7 +90,8 @@ class Normal(
         *,
         mu: onp.CanArrayND[FloatT, ShapeT],
         sigma: onp.CanArrayND[FloatT | npc.integer | np.bool, ShapeT] | onp.ToInt,
-        **kw: Unpack[_DistOpts],
+        dtype: None = None,
+        **kw: Unpack[_DistOptsNoDType],
     ) -> Normal[ShapeT, FloatT]: ...
     @overload  # sigma: N-d <known shape, dtype>
     def __new__[FloatT: npc.floating, ShapeT: tuple[int, ...]](  # pyright: ignore[reportOverlappingOverload]
@@ -89,19 +100,26 @@ class Normal(
         *,
         mu: onp.CanArrayND[FloatT | npc.integer | np.bool, ShapeT] | onp.ToInt,
         sigma: onp.CanArrayND[FloatT, ShapeT],
-        **kw: Unpack[_DistOpts],
+        dtype: None = None,
+        **kw: Unpack[_DistOptsNoDType],
     ) -> Normal[ShapeT, FloatT]: ...
     @overload  # mu, sigma: 0-d float
     def __new__(
-        cls, /, *, mu: float | onp.ToInt, sigma: float | onp.ToInt, **kw: Unpack[_DistOpts]
+        cls,
+        /,
+        *,
+        mu: float | onp.ToInt,
+        sigma: float | onp.ToInt,
+        dtype: onp.ToDType[np.float64] | None = None,
+        **kw: Unpack[_DistOptsNoDType],
     ) -> Normal[_0D, np.float64]: ...
     @overload  # mu: 0-d <known dtype>, sigma: 0-d
     def __new__[FloatT: npc.floating](
-        cls, /, *, mu: FloatT, sigma: FloatT | onp.ToInt, **kw: Unpack[_DistOpts]
+        cls, /, *, mu: FloatT, sigma: FloatT | onp.ToInt, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
     ) -> Normal[_0D, FloatT]: ...
     @overload  # a, sigma: 0-d <known dtype>
     def __new__[FloatT: npc.floating](
-        cls, /, *, mu: FloatT | onp.ToInt, sigma: FloatT, **kw: Unpack[_DistOpts]
+        cls, /, *, mu: FloatT | onp.ToInt, sigma: FloatT, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
     ) -> Normal[_0D, FloatT]: ...
     @overload  # a, sigma: 0-d
     def __new__(
@@ -142,7 +160,9 @@ class Normal(
 
     #
     @overload  # default
-    def __init__(self: Normal[_0D, np.float64], /, **kw: Unpack[_DistOpts]) -> None: ...
+    def __init__(
+        self: Normal[_0D, np.float64], /, *, dtype: onp.ToDType[np.float64] | None = None, **kw: Unpack[_DistOptsNoDType]
+    ) -> None: ...
     @overload  # mu: N-d <known shape, dtype>
     def __init__[FloatT: npc.floating, ShapeT: tuple[int, ...]](
         self: Normal[ShapeT, FloatT],
@@ -150,7 +170,8 @@ class Normal(
         *,
         mu: onp.CanArrayND[FloatT, ShapeT],
         sigma: onp.CanArrayND[FloatT | npc.integer | np.bool, ShapeT] | onp.ToInt,
-        **kw: Unpack[_DistOpts],
+        dtype: None = None,
+        **kw: Unpack[_DistOptsNoDType],
     ) -> None: ...
     @overload  # sigma: N-d <known shape, dtype>
     def __init__[FloatT: npc.floating, ShapeT: tuple[int, ...]](
@@ -159,19 +180,26 @@ class Normal(
         *,
         mu: onp.CanArrayND[FloatT | npc.integer | np.bool, ShapeT] | onp.ToInt,
         sigma: onp.CanArrayND[FloatT, ShapeT],
-        **kw: Unpack[_DistOpts],
+        dtype: None = None,
+        **kw: Unpack[_DistOptsNoDType],
     ) -> None: ...
     @overload  # mu, sigma: 0-d float
     def __init__(
-        self: Normal[_0D, np.float64], /, *, mu: float | onp.ToInt, sigma: float | onp.ToInt, **kw: Unpack[_DistOpts]
+        self: Normal[_0D, np.float64],
+        /,
+        *,
+        mu: float | onp.ToInt,
+        sigma: float | onp.ToInt,
+        dtype: onp.ToDType[np.float64] | None = None,
+        **kw: Unpack[_DistOptsNoDType],
     ) -> None: ...
     @overload  # mu: 0-d <known dtype>, sigma: 0-d
     def __init__[FloatT: npc.floating](
-        self: Normal[_0D, FloatT], /, *, mu: FloatT, sigma: FloatT | onp.ToInt, **kw: Unpack[_DistOpts]
+        self: Normal[_0D, FloatT], /, *, mu: FloatT, sigma: FloatT | onp.ToInt, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
     ) -> None: ...
     @overload  # a, sigma: 0-d <known dtype>
     def __init__[FloatT: npc.floating](
-        self: Normal[_0D, FloatT], /, *, mu: FloatT | onp.ToInt, sigma: FloatT, **kw: Unpack[_DistOpts]
+        self: Normal[_0D, FloatT], /, *, mu: FloatT | onp.ToInt, sigma: FloatT, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
     ) -> None: ...
     @overload  # a, sigma: 0-d
     def __init__(
@@ -227,7 +255,17 @@ class StandardNormal(Normal[tuple[()], np.float64]):  # undocumented
     mu: ClassVar[float] = ...  # type: ignore[assignment] # pyright: ignore[reportIncompatibleMethodOverride] # pyrefly: ignore[bad-override] # ty: ignore[incompatible-property-override]
     sigma: ClassVar[float] = ...  # type: ignore[assignment] # pyright: ignore[reportIncompatibleMethodOverride] # pyrefly: ignore[bad-override] # ty: ignore[incompatible-property-override]
 
-    def __init__(self, /, xp: ModuleType = ..., **kw: Unpack[_DistOpts]) -> None: ...
+    def __init__(
+        self,
+        /,
+        xp: ModuleType = ...,
+        *,
+        tol: float = ...,
+        validation_policy: _ValidationPolicy = None,
+        cache_policy: _CachePolicy = None,
+        dtype: onp.ToDType[npc.floating] | None = None,
+        device: object = None,
+    ) -> None: ...
 
 class Logistic(ContinuousDistribution[np.float64, tuple[()]]):
     _x_support: ClassVar[_RealInterval] = ...
@@ -256,15 +294,21 @@ class Uniform(
     # NOTE: `a` and `b` are both required; the defaults are just there to confuse you or something...
     @overload  # a, b: 0-d float
     def __init__(
-        self: Uniform[_0D, np.float64], /, *, a: float | onp.ToInt, b: float | onp.ToInt, **kw: Unpack[_DistOpts]
+        self: Uniform[_0D, np.float64],
+        /,
+        *,
+        a: float | onp.ToInt,
+        b: float | onp.ToInt,
+        dtype: onp.ToDType[np.float64] | None = None,
+        **kw: Unpack[_DistOptsNoDType],
     ) -> None: ...
     @overload  # a: 0-d <known dtype>, b: 0-d
     def __init__[FloatT: npc.floating](
-        self: Uniform[_0D, FloatT], /, *, a: FloatT, b: FloatT | onp.ToInt, **kw: Unpack[_DistOpts]
+        self: Uniform[_0D, FloatT], /, *, a: FloatT, b: FloatT | onp.ToInt, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
     ) -> None: ...
     @overload  # a, b: 0-d <known dtype>
     def __init__[FloatT: npc.floating](
-        self: Uniform[_0D, FloatT], /, *, a: FloatT | onp.ToInt, b: FloatT, **kw: Unpack[_DistOpts]
+        self: Uniform[_0D, FloatT], /, *, a: FloatT | onp.ToInt, b: FloatT, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
     ) -> None: ...
     @overload  # a, b: 0-d
     def __init__(self: Uniform[_0D, np.float64 | Any], /, *, a: onp.ToFloat, b: onp.ToFloat, **kw: Unpack[_DistOpts]) -> None: ...
@@ -361,15 +405,21 @@ class VonMises(
     #
     @overload  # mu, kappa: 0-d float64
     def __init__(
-        self: VonMises[_0D, np.float64], /, *, mu: float | onp.ToInt, kappa: float | onp.ToInt, **kw: Unpack[_DistOpts]
+        self: VonMises[_0D, np.float64],
+        /,
+        *,
+        mu: float | onp.ToInt,
+        kappa: float | onp.ToInt,
+        dtype: onp.ToDType[np.float64] | None = None,
+        **kw: Unpack[_DistOptsNoDType],
     ) -> None: ...
     @overload  # mu: 0-d <known dtype>, kappa: 0-d
     def __init__[FloatT: npc.floating](
-        self: VonMises[_0D, FloatT], /, *, mu: FloatT, kappa: FloatT | int, **kw: Unpack[_DistOpts]
+        self: VonMises[_0D, FloatT], /, *, mu: FloatT, kappa: FloatT | int, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
     ) -> None: ...
     @overload  # mu: 0-d, kappa: 0-d <known dtype>
     def __init__[FloatT: npc.floating](
-        self: VonMises[_0D, FloatT], /, *, mu: FloatT | int, kappa: FloatT, **kw: Unpack[_DistOpts]
+        self: VonMises[_0D, FloatT], /, *, mu: FloatT | int, kappa: FloatT, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
     ) -> None: ...
     @overload  # mu, kappa: 0-d
     def __init__(

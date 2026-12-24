@@ -91,10 +91,16 @@ class _ParamField(Protocol[_FloatT_co, _ShapeT_co]):
     def __get__(self: _ParamField[_FloatT, _ShapeT1], obj: object, tp: type | None = None, /) -> onp.Array[_ShapeT1, _FloatT]: ...
 
 @type_check_only
-class _DistOpts(TypedDict, total=False):
+class _DistOptsNoDType(TypedDict, total=False):
     tol: float | _Null
     validation_policy: _ValidationPolicy
     cache_policy: _CachePolicy
+    xp: ModuleType | None
+    device: object
+
+@type_check_only
+class _DistOpts(_DistOptsNoDType, total=False):
+    dtype: onp.ToDType[npc.floating] | None
 
 ###
 
