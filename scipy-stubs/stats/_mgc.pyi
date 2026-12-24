@@ -36,7 +36,7 @@ def multiscale_graphcorr[T, R](
     y: onp.ArrayND[npc.floating | npc.integer | np.bool],
     compute_distance: Callable[[onp.ArrayND[np.float64]], onp.ArrayND[npc.floating]] | None = ...,
     reps: int = 1000,
-    workers: int | Callable[[Callable[[T], R], Iterable[T]], Sequence[R]] = 1,
+    workers: int | Callable[[Callable[[T], R], Iterable[T]], Iterable[R]] = 1,
     is_twosamp: bool = False,
     random_state: onp.random.ToRNG | None = None,
 ) -> MGCResult: ...
