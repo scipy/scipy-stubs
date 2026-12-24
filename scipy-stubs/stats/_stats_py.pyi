@@ -84,7 +84,7 @@ __all__ = [
 
 ###
 
-_FloatT = TypeVar("_FloatT", bound=npc.floating, default=np.float64 | Any)
+_FloatOrArrayT = TypeVar("_FloatOrArrayT", bound=npc.floating | onp.ArrayND[npc.floating], default=np.float64 | Any)
 _FloatT_co = TypeVar("_FloatT_co", bound=npc.floating, default=np.float64 | Any, covariant=True)
 _RealT_co = TypeVar("_RealT_co", bound=_Real0D, default=np.float64 | Any, covariant=True)
 
@@ -263,16 +263,16 @@ else:
         pvalue: _FloatOrArrayT_co
 
 @dataclass
-class QuantileTestResult(Generic[_FloatT]):
-    statistic: _FloatT
-    statistic_type: _FloatT  # 1 or 2
-    pvalue: _FloatT
+class QuantileTestResult(Generic[_FloatOrArrayT]):
+    statistic: _FloatOrArrayT
+    statistic_type: _FloatOrArrayT  # 1 or 2
+    pvalue: _FloatOrArrayT
     _alternative: Alternative
-    _x: onp.ArrayND[_FloatT]
+    _x: onp.ArrayND[np.float64 | Any]
     _p: onp.Array1D[np.float32]
-    _statistic: _FloatT
-    _statistic_type: onp.Array1D[_FloatT]
-    _pvalue: onp.Array1D[_FloatT]
+    _statistic: onp.ArrayND[np.float64 | Any]
+    _statistic_type: onp.ArrayND[np.float64 | Any]
+    _pvalue: onp.ArrayND[np.float64 | Any]
     _axis: int
     _axis_none: bool
     _keepdims: bool
@@ -280,7 +280,7 @@ class QuantileTestResult(Generic[_FloatT]):
     _nan_out: onp.Array1D[np.bool_]
     _xp: ModuleType
 
-    def confidence_interval(self, /, confidence_level: float = 0.95) -> ConfidenceInterval[_FloatT]: ...
+    def confidence_interval(self, /, confidence_level: float = 0.95) -> ConfidenceInterval[_FloatOrArrayT]: ...
 
 class SignificanceResult(_TestResultBunch[_FloatOrArrayT_co, _FloatOrArrayT_co], Generic[_FloatOrArrayT_co]): ...
 
@@ -7732,27 +7732,47 @@ def quantile_test_iv(
 ) -> tuple[onp.ArrayND[_Real0D], _Real0D, npc.floating, Alternative]: ...
 
 #
-@overload
+@overload  # 1d T@floating
+def quantile_test[FloatT: npc.floating](
+    x: onp.Array1D[FloatT],
+    *,
+    q: float | _Real0D = 0.0,
+    p: float | npc.floating = 0.5,
+    alternative: Alternative = "two-sided",
+    axis: int | None = 0,
+    keepdims: L[False] | None = None,
+) -> QuantileTestResult[FloatT]: ...
+@overload  # 1d +integer | ~f64
+def quantile_test(
+    x: onp.ToIntStrict1D | onp.ToJustFloat64Strict1D,
+    *,
+    q: float | _Real0D = 0.0,
+    p: float | npc.floating = 0.5,
+    alternative: Alternative = "two-sided",
+    axis: int | None = 0,
+    keepdims: L[False] | None = None,
+) -> QuantileTestResult[np.float64]: ...
+@overload  # Nd T@floating, axis=None
 def quantile_test[FloatT: npc.floating](
     x: onp.ArrayND[FloatT],
     *,
     q: float | _Real0D = 0.0,
     p: float | npc.floating = 0.5,
     alternative: Alternative = "two-sided",
-    axis: int | None = 0,
-    keepdims: bool | None = None,
+    axis: None,
+    keepdims: L[False] | None = None,
 ) -> QuantileTestResult[FloatT]: ...
-@overload
+@overload  # Nd +integer | ~f64, axis=None
 def quantile_test(
     x: onp.ToIntND | onp.ToJustFloat64_ND,
     *,
     q: float | _Real0D = 0.0,
     p: float | npc.floating = 0.5,
     alternative: Alternative = "two-sided",
-    axis: int | None = 0,
-    keepdims: bool | None = None,
+    axis: None,
+    keepdims: L[False] | None = None,
 ) -> QuantileTestResult[np.float64]: ...
-@overload
+@overload  # fallback
 def quantile_test(
     x: onp.ToFloatND,
     *,
@@ -7761,7 +7781,7 @@ def quantile_test(
     alternative: Alternative = "two-sided",
     axis: int | None = 0,
     keepdims: bool | None = None,
-) -> QuantileTestResult[np.float64 | Any]: ...
+) -> QuantileTestResult[onp.ArrayND[np.float64 | Any] | Any]: ...
 
 #
 @overload  # 1d
