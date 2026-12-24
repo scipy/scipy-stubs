@@ -101,6 +101,7 @@ assert_type(orth(_py_f_2d), onp.Array2D[np.float64])
 assert_type(orth(_py_c_2d), onp.Array2D[np.complex128])
 assert_type(orth(_f32_nd), onp.Array2D[np.float32])
 assert_type(orth(_c64_nd), onp.Array2D[np.complex64])
+assert_type(orth(_f80_nd), onp.Array2D[np.float64 | Any])
 assert_type(orth(_f64_nd, overwrite_a=True, check_finite=False, lapack_driver="gesvd"), onp.Array2D[np.float64])
 orth(_py_f_3d)  # type:ignore[arg-type] # pyright:ignore[reportArgumentType,reportCallIssue] # pyrefly:ignore[no-matching-overload]
 
@@ -112,6 +113,7 @@ assert_type(null_space(_py_f_2d), onp.Array2D[np.float64])
 assert_type(null_space(_py_c_2d), onp.Array2D[np.complex128])
 assert_type(null_space(_f32_nd), onp.Array2D[np.float32])
 assert_type(null_space(_c64_nd), onp.Array2D[np.complex64])
+assert_type(null_space(_f80_nd), onp.Array2D[np.float64 | Any])
 null_space(_py_f_3d)  # type:ignore[arg-type] # pyright:ignore[reportArgumentType,reportCallIssue] # pyrefly:ignore[no-matching-overload]
 
 # subspace_angles
