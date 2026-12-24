@@ -270,6 +270,7 @@ assert_type(_csr_arr_f64 * i64_1d, sparse.coo_array[np.float64, tuple[int, int]]
 assert_type(_csr_arr_c64 * _c64_1d, sparse.coo_array[np.complex64, tuple[int, int]])
 assert_type(_csr_arr_c128 * _f64_1d, sparse.coo_array[np.complex128, tuple[int, int]])
 assert_type(_csr_arr_f32 * i64_1d, sparse.coo_array[Any, tuple[int, int]])
+_4: sparse.coo_array[np.float64, tuple[int, int]] = _csr_arr_any * i64_1d
 assert_type(_csr_arr_c64 * _f64_1d, sparse.coo_array[Any, tuple[int, int]])
 assert_type(_csr_arr_i64 * _f80_1d, sparse.coo_array[npc.floating80, tuple[int, int]])
 assert_type(_csr_arr_f80 * i64_1d, sparse.coo_array[npc.floating80, tuple[int, int]])

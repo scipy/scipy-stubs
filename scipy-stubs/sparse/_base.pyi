@@ -569,10 +569,6 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     def __mul__[ST: _Scalar, ShapeT: tuple[Any, ...]](
         self: sparray[ST, ShapeT], /, other: _To2DLike[bool, np.bool]
     ) -> coo_array[ST, ShapeT]: ...
-    @overload  # sparray ~i64, dense +i64
-    def __mul__[ShapeT: tuple[Any, ...]](
-        self: sparray[np.int64, ShapeT], /, other: _To2DLike[int, _ToInt64]
-    ) -> coo_array[np.int64, ShapeT]: ...
     @overload  # sparray T@inexact, dense +f32
     def __mul__[ShapeT: tuple[Any, ...]](
         self: sparray[npc.inexact, ShapeT], /, other: _To2DLike[bool, _AsFloat32]
@@ -581,6 +577,10 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     def __mul__[ShapeT: tuple[Any, ...]](
         self: sparray[_Float64Min, ShapeT], /, other: _To2DLike[float, _ToFloat64]
     ) -> coo_array[_ScalarT_co, ShapeT]: ...
+    @overload  # sparray ~i64, dense +i64
+    def __mul__[ShapeT: tuple[Any, ...]](
+        self: sparray[np.int64, ShapeT], /, other: _To2DLike[int, _ToInt64]
+    ) -> coo_array[np.int64, ShapeT]: ...
     @overload  # sparray T@complex, dense ~c64
     def __mul__[ShapeT: tuple[Any, ...]](
         self: sparray[npc.complexfloating, ShapeT], /, other: _To2DLike[bool, np.complex64]
