@@ -258,7 +258,12 @@ rules = { unused-ignore-comment = "ignore" }
 
 [[tool.basedpython.overrides]]
 include = ["scripts"]
-rules = { possibly-missing-attribute = "ignore", refutable-unpacking = "ignore", truthiness-test-of-none-union = "ignore", undeclared-dependency = "ignore" }
+
+[tool.basedpython.overrides.rules]
+possibly-missing-attribute = "ignore"
+refutable-unpacking = "ignore"
+truthiness-test-of-none-union = "ignore"
+undeclared-dependency = "ignore"
 
 # repo-review
 

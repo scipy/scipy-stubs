@@ -9,24 +9,17 @@
 stats/test_entropy\.pyi: entropy\((i8|py_f)_.d, f16_0d.*\)
 
 ################################################################################
-# TO INVESTIGATE
-################################################################################
-
-# real zeros and poles often become complex
-signal/test_lti_conversion\.pyi: cont2discrete\(\(_f64_1d, _f64_1d, 0\.5\), 0\.01\)
-
-# object array for >1d `y`; should an unknown rank be assumed to be 1d?
-interpolate/test_cubic\.pyi: cs_nd\.solve\(\)
-
-# 0-d array for 1d @ 1d; should an unknown rank be assumed to be 2d?
-sparse/test_spbase\.pyi: _csr_arr_nd_f(32|64)( @ |\.dot\()_csr_arr_nd_f64\)?
-
-################################################################################
 # INTENTIONAL
 ################################################################################
 
 # an explicit `axis` is assumed to imply >1d input
 linalg/test__misc\.pyi: norm\(\w+_nd, axis=0\)
+
+# `y` of unknown rank is assumed to be 1d; otherwise the output is an object array
+interpolate/test_cubic\.pyi: cs_nd\.solve\(\)
+
+# sparse arrays of unknown rank are assumed to be 2d; 1d @ 1d gives a 0-d array
+sparse/test_spbase\.pyi: _csr_arr_nd_f(32|64)( @ |\.dot\()_csr_arr_nd_f64\)?
 
 # the input is assumed to be masked, which promotes to `f64` or `c128`
 stats/test_mstats\.pyi: tmean\(_(m_)?(f32|c64)_.+\)

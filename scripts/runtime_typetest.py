@@ -4,48 +4,39 @@ The input values are built from the annotations of the test variables, for sever
 ranks and contents. Assertions that can't be evaluated with those are skipped. The known
 mismatches are listed in `runtime_typetest.ignore`.
 
-Usage: `uv run --with=beartype scripts/runtime_typetest.py [PATH...]`
+Usage: `just runtime-typetest [PYTEST_ARG...]`
 """
 
-# ruff: file-ignore[print, exec, eval, catch-exception-or-base-exception]
-# ruff: file-ignore[magic-value-comparison, suspicious-subprocess-import]
+# ruff: file-ignore[exec, eval, magic-value-comparison, catch-exception-or-base-exception]
 # pyright: reportUnknownArgumentType=false, reportUnknownVariableType=false
 
-import argparse
 import ast
 import collections.abc
 import contextlib
-import importlib.util
-import json
+import functools
 import os
 import re
 import resource
 import signal
-import subprocess
-import sys
-import tempfile
 import types
 import typing
-import warnings
-from collections import Counter
 from collections.abc import Callable, Generator, Iterator
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Final, Literal, NamedTuple
 
 import numpy as np
 import optype.test as opt_test
+import pytest
 
-from scipy import sparse
+from scipy import sparse, special
 from scipy.spatial.transform import RigidTransform, Rotation
 
 _TESTS: Final = Path(__file__).resolve().parent.parent / "tests"
 _IGNOREFILE: Final = Path(__file__).with_suffix(".ignore")
-_EXCLUDED: Final = "datasets", "io"  # these download or write files
+_EXCLUDED: Final = "datasets/", "io/"  # these download or write files
 
 _MEMORY_LIMIT: Final = 5 * 1024**3  # bytes, per process
-_TIMEOUT_CALL: Final = 2  # seconds
-_TIMEOUT_FILE: Final = 90  # seconds
+_TIMEOUT: Final = 2  # seconds, per call
 
 # these can corrupt the memory or (almost) never return for the generated input values
 _UNSAFE: Final = re.compile(
@@ -100,7 +91,6 @@ _ABSTRACT_DTYPES: Final[dict[Any, type[np.generic]]] = {
 
 type _Array = np.ndarray[Any, np.dtype[Any]]
 
-
 _assert_subtype: Final[Any] = opt_test.assert_subtype
 
 
@@ -108,31 +98,8 @@ class _UnsupportedError(Exception):
     pass
 
 
-class _Record(NamedTuple):
-    status: Literal["ok", "mismatch", "skipped", "undefined"]
-    lineno: int
-    expr: str
-    expected: str
-    actual: str
-
-
 ###
 # types
-
-
-def _substitute(tp: Any, args: dict[object, object]) -> Any:
-    if tp in args:
-        return args[tp]
-    origin, tp_args = typing.get_origin(tp), typing.get_args(tp)
-    if not tp_args or origin is Literal:
-        return tp
-    tp_args = tuple(_substitute(arg, args) for arg in tp_args)
-    if origin in _UNIONS:
-        union = tp_args[0]
-        for arg in tp_args[1:]:
-            union |= arg
-        return union
-    return types.GenericAlias(origin, tp_args)
 
 
 def _expand(tp: Any) -> Any:
@@ -146,7 +113,9 @@ def _expand(tp: Any) -> Any:
         elif isinstance(origin, typing.TypeAliasType):
             params, args = origin.__type_params__, typing.get_args(tp)
             args += tuple(getattr(p, "__default__", Any) for p in params[len(args) :])
-            tp = _substitute(origin.__value__, dict(zip(params, args, strict=True)))
+            mapping = dict(zip(params, args, strict=True))
+            tp = origin.__value__
+            tp = tp[tuple(mapping[param] for param in tp.__parameters__)]
         else:
             return tp
 
@@ -181,8 +150,6 @@ def _build_dtype(tp: Any) -> Any:
     if tp is Any:
         return np.float64
     cls = typing.get_origin(tp) or tp
-    if re.search(r"_(80|96|128)Bit", str(tp)):
-        return np.longdouble if cls is np.floating else np.clongdouble
     return _ABSTRACT_DTYPES.get(cls, cls)
 
 
@@ -301,19 +268,9 @@ def _build(tp: Any, profile: _Profile) -> object:
 # evaluation
 
 
-def _describe(value: Any) -> str:
-    name = type(value).__name__
-    if hasattr(value, "nonzero") and not isinstance(value, np.generic):
-        return f"{name}[{value.dtype}, {value.ndim}d]"
-    if isinstance(value, (tuple, list)):
-        items = typing.cast("list[object]", value)[:8]
-        return f"{name}[{', '.join(map(_describe, items))}]"
-    return name
-
-
 @contextlib.contextmanager
 def _time_limit() -> Generator[None]:
-    _ = signal.alarm(_TIMEOUT_CALL)
+    _ = signal.alarm(_TIMEOUT)
     try:
         yield
     finally:
@@ -324,214 +281,133 @@ def _on_alarm(*_: object) -> None:
     raise TimeoutError
 
 
-class _Module:
-    def __init__(self, path: Path, profile: _Profile, /) -> None:
-        super().__init__()
-        self.path: Path = path
-        self.profile: _Profile = profile
-        self.namespace: dict[str, Any] = {
-            "__name__": "__runtime_typetest__",
-            "__subscript__": _subscript,
-        }
+def _parse(path: Path) -> list[ast.stmt]:
+    return ast.parse(path.read_text(encoding="utf-8")).body
 
-    def _eval(self, node: ast.expr) -> Any:
-        code = compile(ast.Expression(node), self.path, "eval")
-        return eval(code, self.namespace)
 
-    def _eval_type(self, node: ast.expr) -> Any:
-        node = ast.parse(ast.unparse(node), mode="eval").body  # copy
-        return self._eval(
-            ast.fix_missing_locations(_SubscriptTransformer().visit(node))
-        )
+def _eval_type(tp: str, namespace: dict[str, Any]) -> Any:
+    tree = _SubscriptTransformer().visit(ast.parse(tp, mode="eval"))
+    return eval(compile(ast.fix_missing_locations(tree), tp, "eval"), namespace)
 
-    def _exec(self, node: ast.stmt) -> None:
-        exec(compile(ast.Module([node], []), self.path, "exec"), self.namespace)
 
-    def _import(self, node: ast.ImportFrom) -> None:
-        if node.level:
-            sibling = _Module(self.path.parent / f"{node.module}.pyi", self.profile)
-            _ = list(sibling.run())
-            for alias in node.names:
-                if alias.name in sibling.namespace:
-                    name = alias.asname or alias.name
-                    self.namespace[name] = sibling.namespace[alias.name]
-            return
-        for alias in node.names:
-            with contextlib.suppress(ImportError):  # only exists in the stubs
-                stmt = ast.ImportFrom(node.module, [alias], 0)
-                self._exec(ast.copy_location(stmt, node))
+def _define(node: ast.stmt, namespace: dict[str, Any], profile: _Profile) -> None:
+    match node:
+        case ast.AnnAssign(
+            ast.Name(name), tp, None | ast.Constant(value=types.EllipsisType())
+        ):
+            tp = _eval_type(ast.unparse(tp), namespace)
+            namespace[name] = _build(tp, profile)
+        case ast.FunctionDef(name=name, returns=ast.expr() as tp):
+            tp = _eval_type(ast.unparse(tp), namespace)
+            namespace[name] = _constant(_build(tp, profile))
+        case _:
+            exec(ast.unparse(node), namespace)
 
-    def _check(self, lineno: int, expr: ast.expr, tp: ast.expr) -> _Record:
-        record = _Record("skipped", lineno, ast.unparse(expr), ast.unparse(tp), "")
-        if _UNSAFE.match(record.expr):
-            return record._replace(actual="unsafe")
-        try:
-            expected = self._eval_type(tp)
-            with _time_limit():
-                value = self._eval(expr)
-        except Exception as e:
-            return record._replace(actual=f"{type(e).__name__}: {e}")
 
-        record = record._replace(actual=_describe(value))
-        try:
-            _ = _assert_subtype[expected](value)
-            if typing.get_origin(expected) is type(value) and sparse.issparse(value):
-                # beartype only checks the class
-                dtype = types.GenericAlias(np.dtype, typing.get_args(expected)[0])
-                array_type = types.GenericAlias(np.ndarray, (Any, dtype))
-                _ = _assert_subtype[array_type](np.empty(0, value.dtype))
-        except AssertionError:
-            return record._replace(status="mismatch")
-        except Exception as e:  # unsupported by beartype
-            return record._replace(actual=f"{type(e).__name__}: {e}")
-        return record._replace(status="ok")
+@functools.lru_cache(maxsize=8)
+def _load(path: Path, profile: _Profile) -> dict[str, Any]:
+    namespace = {"__name__": path.stem, "__subscript__": _subscript}
+    for node in _parse(path):
+        match node:
+            case ast.Expr():
+                continue
+            case ast.ImportFrom(module=str(module), level=1):
+                namespace |= _load(path.with_name(f"{module}.pyi"), profile)
+                continue
+            case ast.ImportFrom(names=names):  # some only exist in the stubs
+                nodes = [ast.ImportFrom(node.module, [name], 0) for name in names]
+            case _:
+                nodes = [node]
+        # an interrupted import would break the module for the entire process
+        is_import = isinstance(node, (ast.Import, ast.ImportFrom))
+        for node_ in nodes:
+            # assertions that use an undefined name are skipped
+            with (
+                contextlib.suppress(Exception),
+                contextlib.nullcontext() if is_import else _time_limit(),
+            ):
+                _define(node_, namespace, profile)
+    return namespace
 
-    def run(self) -> Iterator[_Record]:
-        for node in ast.parse(self.path.read_text(encoding="utf-8")).body:
+
+def _is_checked(value: object, tp: Any) -> bool:
+    """Whether beartype supports the type; raises an `AssertionError` on mismatch."""
+    try:
+        _ = _assert_subtype[tp](value)
+        if typing.get_origin(tp) is type(value) and sparse.issparse(value):
+            # beartype only checks the class
+            dtype = types.GenericAlias(np.dtype, typing.get_args(tp)[0])
+            array_type = types.GenericAlias(np.ndarray, (Any, dtype))
+            _ = _assert_subtype[array_type](np.empty(0, value.dtype))
+    except AssertionError:
+        raise
+    except Exception:
+        return False
+    return True
+
+
+###
+# tests
+
+
+def _find_assertions() -> Iterator[Any]:
+    lines = _IGNOREFILE.read_text("utf-8").splitlines()
+    ignored = [re.compile(line) for line in lines if line and line[0] != "#"]
+
+    for path in sorted(_TESTS.rglob("*.pyi")):
+        name = path.relative_to(_TESTS).as_posix()
+        if name.startswith(_EXCLUDED):
+            continue
+        for node in _parse(path):
             match node:
                 case ast.Expr(ast.Call(ast.Name("assert_type"), [expr, tp])) | ast.Expr(
                     ast.Call(ast.Subscript(ast.Name("assert_subtype"), tp), [expr])
                 ):
-                    yield self._check(node.lineno, expr, tp)
-                case ast.Expr():
-                    pass
+                    args = path, ast.unparse(expr), ast.unparse(tp)
+                    key = f"{name}: {args[1]}"
+                    is_ignored = any(pattern.fullmatch(key) for pattern in ignored)
+                    marks = [pytest.mark.xfail] if is_ignored else []
+                    id_ = f"{name}:{node.lineno}"
+                    yield pytest.param(*args, id=id_, marks=marks)
                 case _:
-                    # assertions that use an undefined name are skipped
-                    try:
-                        with _time_limit():
-                            self._define(node)
-                    except Exception as e:
-                        expr, actual = ast.unparse(node), f"{type(e).__name__}: {e}"
-                        yield _Record("undefined", node.lineno, expr, "", actual)
-
-    def _define(self, node: ast.stmt) -> None:
-        match node:
-            case ast.ImportFrom():
-                self._import(node)
-            case ast.AnnAssign(
-                ast.Name(name),
-                annotation,
-                None | ast.Constant(value=types.EllipsisType()),
-            ):
-                value = _build(self._eval_type(annotation), self.profile)
-                self.namespace[name] = value
-            case ast.FunctionDef(name=name, returns=ast.expr() as returns):
-                value = _build(self._eval_type(returns), self.profile)
-                self.namespace[name] = _constant(value)
-            case _:
-                self._exec(node)
+                    pass
 
 
-###
-# processes
-
-
-def _run_worker(path: Path, output: Path) -> typing.NoReturn:
+@pytest.fixture(scope="session")
+def worker_setup(tmp_path_factory: pytest.TempPathFactory) -> None:
+    with pytest.raises(AssertionError):  # `optype.test` checks nothing without beartype
+        _ = _assert_subtype[str](0)
+    os.chdir(tmp_path_factory.mktemp("cwd"))
     resource.setrlimit(resource.RLIMIT_AS, (_MEMORY_LIMIT, _MEMORY_LIMIT))
     _ = signal.signal(signal.SIGALRM, _on_alarm)
-    warnings.simplefilter("ignore")
-    _ = np.seterr(all="ignore")
-
-    with output.open("w", encoding="utf-8") as f:
-        for profile in _PROFILES:
-            for record in _Module(path, profile).run():
-                print(json.dumps(record), file=f, flush=True)
-    os._exit(0)  # don't wait for the subprocesses of interrupted calls
 
 
-def _run_file(path: Path) -> tuple[list[_Record], str | None]:
-    env = os.environ | {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1"}
-    with tempfile.TemporaryDirectory() as tmp:
-        output = Path(tmp, "output.jsonl")
-        cmd = [sys.executable, __file__, "--worker", str(output), str(path)]
+@pytest.mark.usefixtures("worker_setup")
+@pytest.mark.filterwarnings("ignore")
+@pytest.mark.parametrize(("path", "expr", "tp"), list(_find_assertions()))
+def test_runtime(path: Path, expr: str, tp: str) -> None:
+    if _UNSAFE.match(expr):
+        pytest.skip("unsafe")
+
+    is_checked, reason = False, "not supported by beartype"
+    for profile in _PROFILES:
+        namespace = _load(path, profile)
         try:
-            _ = subprocess.run(  # ruff: ignore[subprocess-without-shell-equals-true]
-                cmd,
-                cwd=tmp,
-                env=env,
-                capture_output=True,
-                timeout=_TIMEOUT_FILE,
-                check=True,
-            )
-        except subprocess.TimeoutExpired:
-            error = "timeout"
-        except subprocess.CalledProcessError as e:
-            error = f"exit code {e.returncode}\n{e.stderr.decode()}"
-        else:
-            error = None
-        lines = output.read_text("utf-8").splitlines() if output.exists() else []
-    records = [_Record(*json.loads(line)) for line in lines if line.endswith("]")]
-    return records, error
+            expected = _eval_type(tp, namespace)
+            with (
+                _time_limit(),
+                np.errstate(all="ignore"),
+                special.errstate(all="ignore"),
+            ):
+                value = eval(expr, namespace)
+        except Exception as e:
+            reason = f"{type(e).__name__}: {e}"
+            continue
+        try:
+            is_checked |= _is_checked(value, expected)
+        except AssertionError as e:
+            message = f"{expr}\nexpected: {tp}\n{e}"
+            raise pytest.fail.Exception(message, pytrace=False) from None
 
-
-def _find_files(paths: list[Path]) -> dict[str, Path]:
-    files = [file for p in paths for file in (p.rglob("*.pyi") if p.is_dir() else [p])]
-    names = {f.resolve().relative_to(_TESTS).as_posix(): f.resolve() for f in files}
-    return {k: names[k] for k in sorted(names) if k.split("/")[0] not in _EXCLUDED}
-
-
-def _parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n", 1)[0])
-    _ = parser.add_argument("paths", nargs="*", type=Path, default=[_TESTS])
-    _ = parser.add_argument("--jobs", "-j", type=int, default=4)
-    _ = parser.add_argument("--skipped", action="store_true", help="show skipped ones")
-    _ = parser.add_argument("--worker", type=Path, help=argparse.SUPPRESS)
-    if not importlib.util.find_spec("beartype"):
-        parser.error("beartype is required")  # `optype.test` checks nothing without it
-    return parser.parse_args()
-
-
-def _read_ignorefile() -> dict[str, re.Pattern[str]]:
-    lines = _IGNOREFILE.read_text("utf-8").splitlines()
-    return {line: re.compile(line) for line in lines if line and line[0] != "#"}
-
-
-def _merge_profiles(records: list[_Record]) -> list[_Record]:
-    order = "mismatch", "ok", "skipped", "undefined"
-    merged = dict[tuple[int, str], _Record]()
-    for record in sorted(records, key=lambda record: order.index(record.status)):
-        _ = merged.setdefault((record.lineno, record.expr), record)
-    return sorted(merged.values(), key=lambda record: record.lineno)
-
-
-def _main() -> int:
-    args = _parse_args()
-    if args.worker:
-        _run_worker(args.paths[0], args.worker)
-
-    files = _find_files(args.paths)
-    ignored = _read_ignorefile()
-    unused = set(ignored)
-    counts = Counter[str]()
-
-    pool = ThreadPoolExecutor(args.jobs)
-    try:
-        results = zip(files, pool.map(_run_file, files.values()), strict=True)
-        for name, (records, error) in results:
-            if error:
-                counts["incomplete files"] += 1
-                print(f"{name}: incomplete: {error}")
-
-            for status, lineno, expr, expected, actual in _merge_profiles(records):
-                if status == "mismatch":
-                    key = f"{name}: {expr}"
-                    if matches := {k for k, v in ignored.items() if v.fullmatch(key)}:
-                        unused -= matches
-                        counts["ignored"] += 1
-                        continue
-                counts[status] += 1
-                if status == "mismatch" or (args.skipped and status != "ok"):
-                    print(f"{name}:{lineno}: {status}: {expr}")
-                    print(f"    expected: {expected}\n    actual:   {actual}")
-    finally:
-        pool.shutdown(cancel_futures=True)
-
-    if [path.resolve() for path in args.paths] == [_TESTS]:
-        for line in sorted(unused):
-            print(f"unused ignore: {line}")
-    print(", ".join(f"{n} {status}" for status, n in counts.most_common()))
-    return int(counts["mismatch"] + counts["incomplete files"] > 0)
-
-
-if __name__ == "__main__":
-    sys.exit(_main())
+    if not is_checked:
+        pytest.skip(reason)
