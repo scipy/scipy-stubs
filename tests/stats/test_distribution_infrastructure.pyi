@@ -138,6 +138,9 @@ assert_type(_uniform_3d_f64 / 2.0, ShiftedScaledDistribution[Uniform[_3d, np.flo
 # __pow__
 assert_type(_uniform_1d_f64**2, MonotonicTransformedDistribution[Uniform[_1d, np.float64], _1d])
 
+# __rpow__
+assert_type(2.5**_uniform_1d_f64, MonotonicTransformedDistribution[Uniform[_1d, np.float64], _1d])
+
 # truncate
 assert_type(truncate(_uniform_0d_f64), TruncatedDistribution[Uniform[_0d, np.float64], _0d])
 assert_type(truncate(_uniform_0d_f64, 0, 1), TruncatedDistribution[Uniform[_0d, np.float64], _0d])

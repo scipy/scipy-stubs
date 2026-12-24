@@ -1410,7 +1410,9 @@ class UnivariateDistribution(_BaseDistribution[_XT_co, _ShapeT0_co], Generic[_XT
 
     #
     def __pow__(self, exp: onp.ToInt, /) -> MonotonicTransformedDistribution[Self, _ShapeT0_co]: ...
-    __rpow__ = __pow__
+    def __rpow__(  # type: ignore[misc,unused-ignore]  # mypy false positive on `numpy<2.2`
+        self, base: onp.ToFloat, /
+    ) -> MonotonicTransformedDistribution[Self, _ShapeT0_co]: ...
 
     #
     @overload
