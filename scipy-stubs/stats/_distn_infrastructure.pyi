@@ -1195,7 +1195,7 @@ class rv_discrete(_rv_mixin, rv_generic):
         size: AnyShape | None = None,
         random_state: onp.random.ToRNG | None = None,
         **kwds: _ToFloatOrND,
-    ) -> onp.ArrayND[np.int64] | int: ...
+    ) -> onp.ArrayND[np.int64] | Any: ...
 
 # returned by `rv_discrete.__new__` if `values` is specified
 class rv_sample(rv_discrete, Generic[_XKT_co, _PKT_co]):

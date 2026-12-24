@@ -65,6 +65,7 @@ assert_type(poisson.rvs(1.0), int)
 assert_type(poisson.rvs(1.0, size=None), int)
 assert_type(poisson.rvs(1.0, size=()), int)
 assert_type(poisson.rvs(1.0, size=4), onp.ArrayND[np.int64])
+assert_type(poisson.rvs(_py_f_1d), onp.ArrayND[np.int64] | Any)
 
 # .pmf (same as .logpmf, .cdf, .logcdf, .sf, .logsf, .ppf, .isf)
 
