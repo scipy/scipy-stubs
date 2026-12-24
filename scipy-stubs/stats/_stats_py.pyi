@@ -2,7 +2,7 @@ import sys
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from types import ModuleType
-from typing import Any, Generic, Literal as L, NamedTuple, Never, Protocol, Self, overload, type_check_only
+from typing import Any, Concatenate, Generic, Literal as L, NamedTuple, Never, Protocol, Self, overload, type_check_only
 from typing_extensions import TypeVar, deprecated
 
 import numpy as np
@@ -145,7 +145,7 @@ type _ComplexLimit = complex | npc.number
 type _ComplexLimits = tuple[_ComplexLimit, _ComplexLimit]
 
 type _Weigher = Callable[[int], float | _Real0D]
-type _ToCDF = Callable[[onp.ArrayND[np.float64]], onp.ToFloat | onp.ToFloatND]
+type _ToCDF = Callable[Concatenate[onp.ArrayND[np.float64], ...], onp.ToFloat | onp.ToFloatND]
 
 type _JustAnyShape = tuple[Never, Never, Never, Never]  # workaround for https://github.com/microsoft/pyright/issues/10232
 type _AsFloat64_1D = onp.ToArrayStrict1D[float, npc.floating64 | npc.integer]

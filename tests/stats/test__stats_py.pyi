@@ -1225,8 +1225,10 @@ assert_type(chisquare(_f64_1d, ddof=_py_i_1d), Power_divergenceResult[onp.ArrayN
 # ks_1samp
 
 def _f_id[T](x: T) -> T: ...
+def _f_args(x: onp.ArrayND[np.float64], loc: float, scale: float) -> onp.Array1D[np.float64]: ...
 
 assert_type(ks_1samp(_f64_1d, _f_id), KstestResult[np.float64, np.int8])
+assert_type(ks_1samp(_f64_1d, _f_args, args=(0.0, 1.0)), KstestResult[np.float64, np.int8])
 assert_type(ks_1samp(_f64_1d, norm.cdf), KstestResult[np.float64, np.int8])
 assert_type(ks_1samp(_py_f_1d, norm.cdf), KstestResult[np.float64, np.int8])
 assert_type(ks_1samp(_i64_2d, norm.cdf), KstestResult[onp.Array1D[np.float64], onp.Array1D[np.int8]])
@@ -1271,6 +1273,7 @@ assert_type(ks_2samp(_i64_1d, _i64_1d).statistic_location, np.float64 | Any)
 assert_type(kstest(_f64_1d, "norm"), KstestResult[np.float64, np.int8])
 assert_type(kstest(_f64_1d, norm.cdf), KstestResult[np.float64, np.int8])
 assert_type(kstest(_f64_1d, _f_id), KstestResult[np.float64, np.int8])
+assert_type(kstest(_f64_1d, _f_args, args=(0.0, 1.0)), KstestResult[np.float64, np.int8])
 assert_type(kstest(_py_f_1d, "norm"), KstestResult[np.float64, np.int8])
 assert_type(kstest(_i64_2d, "norm"), KstestResult[onp.Array1D[np.float64], onp.Array1D[np.int8]])
 assert_type(kstest(_f64_3d, "norm"), KstestResult[onp.Array2D[np.float64], onp.Array2D[np.int8]])
