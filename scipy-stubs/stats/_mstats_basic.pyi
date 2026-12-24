@@ -345,9 +345,6 @@ def pearsonr(x: onp.ToFloat32_ND, y: onp.ToJustFloat32_ND) -> PearsonRResult[np.
 @overload  # ~f16, +float16
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.pearsonr` instead.")
 def pearsonr(x: onp.ToJustFloat16_ND, y: onp.ToFloat16_ND) -> PearsonRResult[np.float16, np.float32]: ...
-@overload  # +float16, ~f16
-@deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.pearsonr` instead.")
-def pearsonr(x: onp.ToFloat16_ND, y: onp.ToJustFloat16_ND) -> PearsonRResult[np.float16, np.float32]: ...
 @overload  # +floating, +floating
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.pearsonr` instead.")
 def pearsonr(x: onp.ToFloatND, y: onp.ToFloatND) -> PearsonRResult[np.float64 | Any, np.float64 | Any]: ...
