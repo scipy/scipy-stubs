@@ -38,7 +38,7 @@ _f64_1d_list: list[onp.Array1D[np.float64]]
 
 ###
 
-minimize(lambda x: x**2, 0.0)  # type: ignore[misc]  # pyrefly: ignore[implicit-any-lambda]
+minimize(lambda x: x**2, 0.0)  # pyrefly: ignore[implicit-any-lambda]
 
 minimize(_f_f64_f64, x0=6400, args=(_f64_nd,), method="Nelder-Mead", options={"fatol": 1e-10})
 
@@ -69,6 +69,7 @@ assert_type(minimize(_f_float, _f64_1d, bounds=[(0, None), (None, 1)]).fun, floa
 assert_type(minimize(_f_float, _f64_1d, bounds=Bounds(0, 1)).fun, float)
 
 assert_type(minimize(_f_float, _f64_1d, method="SLSQP", constraints={"type": "ineq", "fun": _g_1d, "jac": _dg_2d}).fun, float)
+assert_type(minimize(_f_float, _f64_1d, constraints=[{"type": "eq", "fun": lambda x: x[0]}]).fun, float)
 
 assert_type(minimize(_f_float, _f64_1d, method="trust-constr").jac, onp.Array1D[np.float64] | Any)
 assert_type(minimize(_f_float, _f64_1d, method="BFGS").hess_inv, onp.Array2D[np.float64] | Any)
@@ -83,3 +84,4 @@ assert_type(minimize(_f_float, _f64_1d, (), _custmin), OptimizeResult)
 
 assert_type(minimize(_f_float, _f64_1d, method="trust-constr", hess=_hess_sparse).fun, float)
 assert_type(minimize(_f_float, _f64_1d, method="Newton-CG", hess=_hess_linop).fun, float)
+assert_type(minimize(_f_float, _f64_1d, method="Newton-CG", hessp=lambda x, p: x * p).fun, float)

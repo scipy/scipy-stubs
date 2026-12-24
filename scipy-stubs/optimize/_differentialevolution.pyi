@@ -32,6 +32,11 @@ type _StrategyName = Literal[
     "currenttobest1exp",
 ]
 
+type _Fun = (
+    Callable[Concatenate[onp.ArrayND[np.float64], ...], onp.ToFloat | onp.ToFloat1D]
+    | Callable[[onp.ArrayND[np.float64]], onp.ToFloat | onp.ToFloat1D]  # workaround for lambdas in mypy
+)
+
 @type_check_only
 class _DoesMap(Protocol):
     def __call__[VT, RT](self, func: Callable[[VT], RT], iterable: Iterable[VT], /) -> Iterable[RT]: ...
@@ -52,7 +57,7 @@ class OptimizeResult(_OptimizeResult, Generic[_JacT_co]):
 
 @overload  # constraints=() (default)
 def differential_evolution(
-    func: Callable[Concatenate[onp.ArrayND[np.float64], ...], onp.ToFloat | onp.ToFloat1D],
+    func: _Fun,
     bounds: onp.ToFloat2D | Bounds,
     args: tuple[object, ...] = (),
     strategy: _StrategyName | Callable[[int, onp.Array2D[np.float64], np.random.Generator], onp.ToFloat1D] = "best1bin",
@@ -77,7 +82,7 @@ def differential_evolution(
 ) -> OptimizeResult[onp.Array1D[np.float64] | None]: ...
 @overload  # constraints=<given>
 def differential_evolution(
-    func: Callable[Concatenate[onp.ArrayND[np.float64], ...], onp.ToFloat | onp.ToFloat1D],
+    func: _Fun,
     bounds: onp.ToFloat2D | Bounds,
     args: tuple[object, ...] = (),
     strategy: _StrategyName | Callable[[int, onp.Array2D[np.float64], np.random.Generator], onp.ToFloat1D] = "best1bin",
@@ -102,7 +107,7 @@ def differential_evolution(
 ) -> OptimizeResult[list[onp.Array2D[np.float64]] | None]: ...
 @overload  # constraints=[...]
 def differential_evolution(
-    func: Callable[Concatenate[onp.ArrayND[np.float64], ...], onp.ToFloat | onp.ToFloat1D],
+    func: _Fun,
     bounds: onp.ToFloat2D | Bounds,
     args: tuple[object, ...] = (),
     strategy: _StrategyName | Callable[[int, onp.Array2D[np.float64], np.random.Generator], onp.ToFloat1D] = "best1bin",
@@ -128,7 +133,7 @@ def differential_evolution(
 @overload  # seed=<given>
 @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
 def differential_evolution(
-    func: Callable[Concatenate[onp.ArrayND[np.float64], ...], onp.ToFloat | onp.ToFloat1D],
+    func: _Fun,
     bounds: onp.ToFloat2D | Bounds,
     args: tuple[object, ...] = (),
     strategy: _StrategyName | Callable[[int, onp.Array2D[np.float64], np.random.Generator], onp.ToFloat1D] = "best1bin",

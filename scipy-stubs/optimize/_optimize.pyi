@@ -39,8 +39,8 @@ __all__ = [
 
 type _Fn1[_XT, _YT] = Callable[Concatenate[_XT, ...], _YT]
 type _Fn1_0d[_YT] = _Fn1[float, _YT] | _Fn1[np.float64, _YT]
-type _Fn1_1d[_YT] = _Fn1[_Float1D, _YT]
-type _Fn2[_XT, _PT, _YT] = Callable[Concatenate[_XT, _PT, ...], _YT]
+type _Fn1_1d[_YT] = _Fn1[_Float1D, _YT] | Callable[[_Float1D], _YT]  # workaround for lambdas in mypy
+type _Fn2[_XT, _PT, _YT] = Callable[Concatenate[_XT, _PT, ...], _YT] | Callable[[_XT, _PT], _YT]  # workaround for lambdas in mypy
 type _Callback_1d = Callable[[_Float1D], None]
 
 type _Int1D = onp.Array1D[np.intp]
@@ -71,7 +71,7 @@ _JacT_co = TypeVar("_JacT_co", bound=onp.Array1D[npc.floating] | onp.Array2D[npc
 @type_check_only
 class _DoesFMin(Protocol):
     def __call__(
-        self, func: _Fn1_1d[onp.ToFloat], x0: _Float1D, /, *, args: _Args
+        self, func: _Fn1[_Float1D, onp.ToFloat], x0: _Float1D, /, *, args: _Args
     ) -> onp.ArrayND[npc.floating] | OptimizeResult: ...
 
 @type_check_only
