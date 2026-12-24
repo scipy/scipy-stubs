@@ -44,8 +44,8 @@ optimize/test__optimize\.pyi: fmin_bfgs\(.+, full_output=True.*\)
 # small problems: dense solver, without histories
 sparse/linalg/test__lobpcg\.pyi: lobpcg\(.+, ret\w+History=True\)
 sparse/linalg/test__lobpcg\.pyi: lobpcg\(_f32_2d, _c64_2d\)
-# singular matrix: keeps `c160`
-linalg/test__matfuncs\.pyi: signm\(c160_nd\)
+# singular matrix: complex, depending on the rounding errors
+linalg/test__matfuncs\.pyi: signm\((b1_2d|c160_nd)\)
 # 3 observations: `f64`
 stats/test__morestats\.pyi: shapiro\(_f32_1d.*\)\.statistic
 # invalid parameters: `float`
