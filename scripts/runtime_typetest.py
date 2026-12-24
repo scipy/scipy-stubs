@@ -36,7 +36,7 @@ _IGNOREFILE: Final = Path(__file__).with_suffix(".ignore")
 _EXCLUDED: Final = "datasets/", "io/"  # these download or write files
 
 _MEMORY_LIMIT: Final = 5 * 1024**3  # bytes, per process
-_TIMEOUT: Final = 2  # seconds, per call
+_TIMEOUT: Final = 2  # seconds of CPU time, per call
 
 # these can corrupt the memory or (almost) never return for the generated input values
 _UNSAFE: Final = re.compile(
@@ -270,14 +270,14 @@ def _build(tp: Any, profile: _Profile) -> object:
 
 @contextlib.contextmanager
 def _time_limit() -> Generator[None]:
-    _ = signal.alarm(_TIMEOUT)
+    _ = signal.setitimer(signal.ITIMER_PROF, _TIMEOUT)
     try:
         yield
     finally:
-        _ = signal.alarm(0)
+        _ = signal.setitimer(signal.ITIMER_PROF, 0)
 
 
-def _on_alarm(*_: object) -> None:
+def _on_timeout(*_: object) -> None:
     raise TimeoutError
 
 
@@ -379,7 +379,7 @@ def worker_setup(tmp_path_factory: pytest.TempPathFactory) -> None:
         _ = _assert_subtype[str](0)
     os.chdir(tmp_path_factory.mktemp("cwd"))
     resource.setrlimit(resource.RLIMIT_AS, (_MEMORY_LIMIT, _MEMORY_LIMIT))
-    _ = signal.signal(signal.SIGALRM, _on_alarm)
+    _ = signal.signal(signal.SIGPROF, _on_timeout)
 
 
 @pytest.mark.usefixtures("worker_setup")

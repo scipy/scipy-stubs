@@ -77,7 +77,7 @@ stubs with what SciPy actually returns, run
 just runtime-typetest [PYTEST_ARG...]
 ```
 
-For example, `just runtime-typetest -k stats/test_entropy` only evaluates that file.
+For example, `-k stats/test_entropy` only evaluates that file, and `-n 4` uses 4 processes instead of 1.
 
 This evaluates the assertions with [`optype.test`][optype] and [beartype][beartype], for input values
 that are generated from the annotations of the test variables. Known mismatches are listed in
