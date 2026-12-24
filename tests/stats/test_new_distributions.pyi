@@ -20,6 +20,7 @@ _f64_4d: onp.Array4D[np.float64]
 ###
 # Normal
 
+_norm: Normal
 _norm_0d_f32: Normal[tuple[()], np.float32]
 _norm_1d_f32: Normal[tuple[int], np.float32]
 
@@ -50,6 +51,9 @@ assert_type(Normal(mu=_f64_4d, sigma=1.0), Normal[onp.AtLeast1D[Any], np.float64
 assert_type(Normal(mu=0.0, sigma=_f64_4d), Normal[onp.AtLeast1D[Any], np.float64 | Any])
 assert_type(Normal(mu=0.0, sigma=1.0, dtype=np.float64), Normal[tuple[()], np.float64])
 assert_type(Normal(mu=0.0, sigma=1.0, dtype=np.float32), Normal[tuple[()], np.float64 | Any])
+
+assert_type(_norm.pdf(0.5), Any)
+assert_type(_norm.cdf(0.5), Any)
 
 ###
 # Logistic
@@ -145,7 +149,7 @@ assert_type(VonMises(mu=_f64_4d, kappa=1.0), VonMises[onp.AtLeast1D[Any], np.flo
 assert_type(VonMises(mu=0.0, kappa=_f64_4d), VonMises[onp.AtLeast1D[Any], np.float64 | Any])
 assert_type(VonMises(mu=0.0, kappa=1.0, dtype=np.float32), VonMises[tuple[()], np.float64 | Any])
 
-assert_type(_vonmises_0d_f64.pdf(0.5), np.float64)  # type:ignore[assert-type]  # mypy infers 0d
+assert_type(_vonmises_0d_f64.pdf(0.5), np.float64)
 assert_type(_vonmises_0d_f64.cdf(_f64_1d), onp.Array1D[np.float64])
 assert_type(_vonmises_1d_f64.pdf(0.5), onp.Array1D[np.float64])
 assert_type(_vonmises_0d_f32.mean(), np.float32)
