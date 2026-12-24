@@ -43,7 +43,7 @@ type _Array2ND[ScalarT: np.generic] = onp.Array[tuple[int, int, *tuple[Any, ...]
 type _Array3ND[ScalarT: np.generic] = onp.Array[tuple[int, int, int, *tuple[Any, ...]], ScalarT]
 
 type _AsCov = Covariance[npc.floating | npc.integer] | onp.ToFloat2D
-type _ToCov = _AsCov | onp.ToFloat
+type _ToCov = _AsCov | onp.ToFloat | onp.ToFloat1D
 
 type _ToIntStrict1D = onp.ToArrayStrict1D[int, npc.integer]
 type _ToIntStrict2D = onp.ToArrayStrict2D[int, npc.integer]
@@ -121,7 +121,7 @@ class multivariate_normal_gen(multi_rv_generic):
         abseps: float = 1e-5,
         releps: float = 1e-5,
     ) -> multivariate_normal_frozen[tuple[()]]: ...
-    @overload  # 1d, 0d|2d
+    @overload  # 1d, 0d|1d|2d
     def __call__(
         self,
         /,
@@ -684,7 +684,7 @@ class multivariate_normal_frozen(multi_rv_frozen[multivariate_normal_gen], Gener
         abseps: float = 1e-5,
         releps: float = 1e-5,
     ) -> None: ...
-    @overload  # 1d, 0d|2d
+    @overload  # 1d, 0d|1d|2d
     def __init__(
         self: multivariate_normal_frozen[tuple[int]],
         /,
