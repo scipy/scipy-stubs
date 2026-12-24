@@ -50,7 +50,7 @@ _FunT_co = TypeVar("_FunT_co", bound=onp.ToFloat, default=float, covariant=True)
 
 @type_check_only
 class _CallbackResult(Protocol):
-    def __call__(self, /, intermediate_result: OptimizeResult[Any]) -> None: ...
+    def __call__(self, /, *, intermediate_result: OptimizeResult[Any]) -> object: ...
 
 @type_check_only
 class _CallbackVector(Protocol):
