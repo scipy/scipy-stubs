@@ -586,6 +586,8 @@ assert_type(multivariate_t.rvs(_f_1d, df=_f, size=(2,)), onp.ArrayND[np.float64]
 assert_type(multivariate_t(_f_1d, df=_f).rvs(size=(2,)), onp.Array2D[np.float64])
 assert_type(multivariate_t.rvs(_f_1d, size=_shape_nd), onp.ArrayND[np.float64])
 assert_type(multivariate_t(_f_1d).rvs(size=_shape_nd), onp.ArrayND[np.float64])
+assert_type(multivariate_t.rvs(_f, size=(2,)), onp.ArrayND[np.float64])
+assert_type(multivariate_t.rvs(_f, size=3), np.float64 | onp.ArrayND[np.float64])
 
 assert_type(multivariate_t.marginal(0).rvs(), np.float64)
 assert_type(multivariate_t(_f_1d).marginal(0).rvs(), np.float64)
