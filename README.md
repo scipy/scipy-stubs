@@ -358,6 +358,7 @@ FEniCS ([DOLFINx](https://github.com/FEniCS/dolfinx)) |
 [Freqtrade](https://github.com/freqtrade/freqtrade) |
 [graphix](https://github.com/TeamGraphix/graphix) |
 Gurobi ([gurobi-logtools](https://github.com/Gurobi/gurobi-logtools)) |
+[GWpy](https://github.com/gwpy/gwpy) |
 [JAX](https://github.com/jax-ml/jax) |
 [LazySlide](https://github.com/rendeirolab/LazySlide) |
 [LensKit](https://github.com/lenskit/lkpy) |
