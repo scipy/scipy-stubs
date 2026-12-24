@@ -1516,6 +1516,8 @@ assert_type(iqr(_i64_nd, axis=1), onp.ArrayND[np.float64])
 assert_type(iqr(_f32_nd, axis=1), onp.ArrayND[np.float32])
 assert_type(iqr(_f64_nd, axis=1), onp.ArrayND[np.float64])
 
+assert_type(iqr(_f64_nd, rng=[10, 90]), np.float64)
+
 # median_abs_deviation
 
 assert_type(median_abs_deviation(_py_f_1d), np.float64)
