@@ -83,9 +83,6 @@ type _NonCSCMatrix[ST: _Scalar] = (
     bsr_matrix[ST] | coo_matrix[ST] | csr_matrix[ST] | dia_matrix[ST] | dok_matrix[ST] | lil_matrix[ST]
 )
 
-type _ToCSRArray[ST: _Scalar] = coo_array[ST] | csr_array[ST] | dia_array[ST] | dok_array[ST]
-type _ToCSRMatrix[ST: _Scalar] = coo_matrix[ST] | csr_matrix[ST] | dia_matrix[ST] | dok_matrix[ST]
-
 type _SparseLike[T, ST: _Scalar] = T | ST | _spbase[ST]
 type _To2DLike[T, ST: _Scalar] = Sequence[T | ST] | Sequence[Sequence[T | ST] | onp.CanArrayND[ST]] | onp.CanArrayND[ST]
 
@@ -111,6 +108,15 @@ _Complex128T = TypeVar("_Complex128T", bound=np.complex128 | npc.complexfloating
 @type_check_only
 class _CanTranspose(Protocol[_T_co]):
     def transpose(self, /) -> _T_co: ...
+
+# `np.ndarray` is not hashable
+@final
+@type_check_only
+class _ScalarLike[ST: np.generic](Protocol):
+    @property
+    def dtype(self, /) -> np.dtype[ST]: ...
+    @override
+    def __hash__(self, /) -> int: ...
 
 @final
 @type_check_only
@@ -987,38 +993,48 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     def dot(self, /, other: _To2DLike[complex, _Scalar] | _spbase) -> _spbase[Any] | onp.ArrayND[Any]: ...
 
     #
-    @overload  # Self[-Int], +Int8
-    def maximum[SelfT: _spbase[npc.number]](self: SelfT, /, other: bool | _ToInt8 | _spbase[_ToInt8]) -> SelfT: ...
-    @overload  # Self[-Float], +Float32
-    def maximum[SelfT: _spbase[npc.inexact]](self: SelfT, /, other: int | _ToFloat32 | _spbase[_ToFloat32]) -> SelfT: ...
-    @overload  # Self[-Complex], +Complex64
-    def maximum[SelfT: _spbase[npc.complexfloating]](
-        self: SelfT, /, other: float | _ToComplex64 | _spbase[_ToComplex64]
-    ) -> SelfT: ...
-    @overload  # bsr_array, sparse or scalar
-    def maximum[ST1: _Scalar, ST2: _Scalar](self: bsr_array[ST1], /, other: _spbase[ST2] | ST2) -> bsr_array[ST1 | ST2]: ...
-    @overload  # bsr_matrix, sparse or scalar
-    def maximum[ST1: _Scalar, ST2: _Scalar](self: bsr_matrix[ST1], /, other: _spbase[ST2] | ST2) -> bsr_matrix[ST1 | ST2]: ...
-    @overload  # csc_array, sparse or scalar
-    def maximum[ST1: _Scalar, ST2: _Scalar](self: csc_array[ST1], /, other: _spbase[ST2] | ST2) -> csc_array[ST1 | ST2]: ...
-    @overload  # csc_matrix, sparse or scalar
-    def maximum[ST1: _Scalar, ST2: _Scalar](self: csc_matrix[ST1], /, other: _spbase[ST2] | ST2) -> csc_matrix[ST1 | ST2]: ...
-    @overload  # other sparray, sparse or scalar
-    def maximum[ST1: _Scalar, ST2: _Scalar](self: _ToCSRArray[ST1], /, other: _spbase[ST2] | ST2) -> csr_array[ST1 | ST2]: ...
-    @overload  # other spmatrix, sparse or scalar
-    def maximum[ST1: _Scalar, ST2: _Scalar](self: _ToCSRMatrix[ST1], /, other: _spbase[ST2] | ST2) -> csr_matrix[ST1 | ST2]: ...
     @overload  # sparray, dense
     def maximum[ST1: _Scalar, ST2: _Scalar, ShapeT: tuple[int, *tuple[int, ...]]](
         self: sparray[ST1, ShapeT], /, other: onp.ArrayND[ST2]
     ) -> onp.ArrayND[ST1 | ST2, ShapeT]: ...
     @overload  # spmatrix, dense
     def maximum[ST1: _Scalar, ST2: _Scalar](self: spmatrix[ST1], /, other: onp.ArrayND[ST2]) -> onp.Matrix[ST1 | ST2]: ...
-    @overload  # sparse 1d|2d, sparse  (fallback)
+    @overload  # {csc,csr} T, sparse or scalar T | bool
+    def maximum[SelfT: csc_array[Any] | csr_array[Any, Any] | csc_matrix[Any] | csr_matrix[Any]](
+        self: SelfT, /, other: bool | _ScalarLike[np.bool | _ScalarT_co] | _spbase[np.bool | _ScalarT_co]
+    ) -> SelfT: ...
+    @overload  # {csc,csr} T@number, scalar ~int
+    def maximum[SelfT: csc_array[npc.number] | csr_array[npc.number, Any] | csc_matrix[npc.number] | csr_matrix[npc.number]](
+        self: SelfT, /, other: int
+    ) -> SelfT: ...
+    @overload  # {csc,csr} T@inexact, scalar ~float | ~f32 | ~f16 | +i16
+    def maximum[SelfT: csc_array[npc.inexact] | csr_array[npc.inexact, Any] | csc_matrix[npc.inexact] | csr_matrix[npc.inexact]](
+        self: SelfT, /, other: op.JustFloat | _AsFloat32
+    ) -> SelfT: ...
+    @overload  # csc_array, sparse
+    def maximum[ST: _Scalar](self: csc_array[Any], /, other: _CanPromote[_ScalarT_co, ST, Any]) -> csc_array[ST]: ...
+    @overload  # csc_matrix, sparse
+    def maximum[ST: _Scalar](self: csc_matrix[Any], /, other: _CanPromote[_ScalarT_co, ST, Any]) -> csc_matrix[ST]: ...
+    @overload  # other sparray 1d | 2d, sparse 1d | 2d
+    def maximum[ST: _Scalar, ShapeT: _1D | _2D](
+        self: _SpArray1D2D[Any] | _NonCSCArray2D[Any], /, other: _CanPromote[_ScalarT_co, ST, ShapeT]
+    ) -> csr_array[ST, ShapeT]: ...
+    @overload  # other spmatrix, sparse
+    def maximum[ST: _Scalar](self: _NonCSCMatrix[Any], /, other: _CanPromote[_ScalarT_co, ST, Any]) -> csr_matrix[ST]: ...
+    @overload  # other sparray 1d | 2d, sparse or scalar  (fallback)
+    def maximum(
+        self: bsr_array | coo_array[Any, _1D | _2D] | csr_array[Any, _1D] | dia_array | dok_array[Any, _1D | _2D] | lil_array,
+        /,
+        other: onp.ToComplex | _spbase,
+    ) -> csr_array[Any, tuple[Any, ...]] | Any: ...
+    @overload  # other spmatrix, sparse or scalar  (fallback)
+    def maximum(
+        self: bsr_matrix | coo_matrix | dia_matrix | dok_matrix | lil_matrix, /, other: onp.ToComplex | _spbase
+    ) -> csr_matrix[Any] | Any: ...
+    @overload  # sparse 1d | 2d, sparse  (fallback)
     def maximum[OutT](self: _CanCSAsAny[OutT, _1D | _2D], /, other: _spbase) -> OutT: ...
-    @overload  # sparray, unknown scalar
-    def maximum(self: sparray, /, other: onp.ToComplex) -> _SpArrayOut[Any]: ...
-    @overload  # spmatrix, unknown scalar
-    def maximum(self: spmatrix, /, other: onp.ToComplex) -> _SpMatrixOut[Any]: ...
+    @overload  # sparse, sparse or scalar  (fallback)
+    def maximum[OutT](self: _CanAsAny[OutT], /, other: onp.ToComplex | _spbase) -> OutT: ...
     minimum = maximum
 
     # NOTE: the `power` format mappings for don't always match with `__pow__`
