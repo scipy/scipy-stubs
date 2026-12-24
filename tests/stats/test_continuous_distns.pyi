@@ -5,6 +5,7 @@ import numpy as np
 import optype.numpy as onp
 from optype.test import assert_subtype
 
+from scipy.optimize import fmin_bfgs
 from scipy.stats import (
     alpha,
     anglit,
@@ -136,6 +137,7 @@ def _optimizer(
     args: tuple[onp.ArrayND[np.float64]],
     disp: int,
 ) -> onp.Array1D[np.float64]: ...
+def _optimizer_kwargs(func: Callable[..., Any], x0: onp.Array1D[np.float64], **kwargs: Any) -> onp.Array1D[np.float64]: ...
 
 ###
 
@@ -301,6 +303,8 @@ assert_type(norm.fit(_f64_nd, floc=_f32), tuple[np.float32, np.float64])
 assert_type(norm.fit(_f64_nd, fscale=1), tuple[np.float64, int])
 assert_type(norm.fit(_f64_nd, fscale=2.0), tuple[np.float64, float])
 assert_type(gamma.fit(_f64_nd, optimizer=_optimizer), tuple[float, ...])
+assert_type(gamma.fit(_f64_nd, optimizer=_optimizer_kwargs), tuple[float, ...])
+assert_type(gamma.fit(_f64_nd, optimizer=fmin_bfgs), tuple[float, ...])
 assert_type(gamma.fit(_f64_nd, method="mm"), tuple[float, ...])
 
 # .cdf (same as .pdf, .logpdf, .logcdf, .sf, .logsf, .ppf, .isf)
