@@ -30,6 +30,7 @@ from scipy.stats import (
 )
 
 _py_i_1d: list[int]
+_py_f_1d: list[float]
 
 assert_subtype[rv_discrete](bernoulli)
 assert_subtype[rv_discrete](betabinom)
