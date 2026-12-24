@@ -24,6 +24,9 @@ type _ToComplex128 = np.complex128 | np.complex64 | _ToFloat64
 
 ###
 
+# NOTE: mypy incorrectly sees disjoint dtypes like `np.complex64` and `np.complex128` as overlapping if `numpy>=2.2,<2.5`
+# mypy: disable-error-code=overload-overlap
+
 @overload  # start: <given>, +f64
 def expm_multiply(
     A: _ToLinearOperator[_ToFloat64],
