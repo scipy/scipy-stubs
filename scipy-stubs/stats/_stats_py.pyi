@@ -5175,10 +5175,10 @@ def ttest_1samp(
 def ttest_ind_from_stats(
     mean1: float | npc.floating64 | onp.ToInt,
     std1: float | npc.floating64 | onp.ToInt,
-    nobs1: onp.ToInt,
+    nobs1: float | npc.floating64 | onp.ToInt,
     mean2: float | npc.floating64 | onp.ToInt,
     std2: float | npc.floating64 | onp.ToInt,
-    nobs2: onp.ToInt,
+    nobs2: float | npc.floating64 | onp.ToInt,
     equal_var: bool = True,
     alternative: Alternative = "two-sided",
 ) -> Ttest_indResult[np.float64]: ...
@@ -5186,10 +5186,10 @@ def ttest_ind_from_stats(
 def ttest_ind_from_stats(
     mean1: onp.ToArrayND[float, npc.integer | np.bool],
     std1: _AsFloat64OrND,
-    nobs1: onp.ToInt | onp.ToIntND,
+    nobs1: _AsFloat64OrND,
     mean2: _AsFloat64OrND,
     std2: _AsFloat64OrND,
-    nobs2: onp.ToInt | onp.ToIntND,
+    nobs2: _AsFloat64OrND,
     equal_var: bool = True,
     alternative: Alternative = "two-sided",
 ) -> Ttest_indResult[onp.ArrayND[np.float64]]: ...
@@ -5197,10 +5197,10 @@ def ttest_ind_from_stats(
 def ttest_ind_from_stats(
     mean1: _AsFloat64OrND,
     std1: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
-    nobs1: onp.ToInt | onp.ToIntND,
+    nobs1: _AsFloat64OrND,
     mean2: _AsFloat64OrND,
     std2: _AsFloat64OrND,
-    nobs2: onp.ToInt | onp.ToIntND,
+    nobs2: _AsFloat64OrND,
     equal_var: bool = True,
     alternative: Alternative = "two-sided",
 ) -> Ttest_indResult[onp.ArrayND[np.float64]]: ...
@@ -5252,10 +5252,10 @@ def ttest_ind_from_stats[FloatT: npc.floating](
 def ttest_ind_from_stats(
     mean1: onp.ToFloat,
     std1: onp.ToFloat,
-    nobs1: onp.ToInt,
+    nobs1: onp.ToFloat,
     mean2: onp.ToFloat,
     std2: onp.ToFloat,
-    nobs2: onp.ToInt,
+    nobs2: onp.ToFloat,
     equal_var: bool = True,
     alternative: Alternative = "two-sided",
 ) -> Ttest_indResult[np.float64 | Any]: ...
@@ -5263,10 +5263,10 @@ def ttest_ind_from_stats(
 def ttest_ind_from_stats(
     mean1: onp.ToFloatND,
     std1: _ToFloatOrND,
-    nobs1: onp.ToInt | onp.ToIntND,
+    nobs1: _ToFloatOrND,
     mean2: _ToFloatOrND,
     std2: _ToFloatOrND,
-    nobs2: onp.ToInt | onp.ToIntND,
+    nobs2: _ToFloatOrND,
     equal_var: bool = True,
     alternative: Alternative = "two-sided",
 ) -> Ttest_indResult[onp.ArrayND[np.float64 | Any]]: ...
@@ -5274,10 +5274,10 @@ def ttest_ind_from_stats(
 def ttest_ind_from_stats(
     mean1: _ToFloatOrND,
     std1: onp.ToFloatND,
-    nobs1: onp.ToInt | onp.ToIntND,
+    nobs1: _ToFloatOrND,
     mean2: _ToFloatOrND,
     std2: _ToFloatOrND,
-    nobs2: onp.ToInt | onp.ToIntND,
+    nobs2: _ToFloatOrND,
     equal_var: bool = True,
     alternative: Alternative = "two-sided",
 ) -> Ttest_indResult[onp.ArrayND[np.float64 | Any]]: ...
@@ -5285,10 +5285,10 @@ def ttest_ind_from_stats(
 def ttest_ind_from_stats(
     mean1: _ToFloatOrND,
     std1: _ToFloatOrND,
-    nobs1: onp.ToInt | onp.ToIntND,
+    nobs1: _ToFloatOrND,
     mean2: _ToFloatOrND,
     std2: _ToFloatOrND,
-    nobs2: onp.ToInt | onp.ToIntND,
+    nobs2: _ToFloatOrND,
     equal_var: bool = True,
     alternative: Alternative = "two-sided",
 ) -> Ttest_indResult[onp.ArrayND[np.float64 | Any] | Any]: ...
