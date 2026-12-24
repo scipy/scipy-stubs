@@ -52,6 +52,7 @@ assert_type(minimize(_f_jac_f32, _f64_1d, (), "SLSQP", True).fun, np.float32)
 assert_type(minimize(_f_jac_over, _f64_1d, method="L-BFGS-B", jac=True).fun, float)
 assert_type(minimize(_f_jac_over, _f64_1d, (), "L-BFGS-B", True).fun, float)
 assert_type(minimize(_f_float, _f64_1d, method="L-BFGS-B", options={"workers": 2}).fun, float)
+assert_type(minimize(_f_float, _f64_1d, method="TNC", options={"scale": _f64_1d, "offset": _f64_1d}).fun, float)
 
 assert_type(minimize(_f_f32, _f64_1d, method="Nelder-Mead").fun, np.float64)
 assert_type(minimize(_f_f32, _f64_1d, method="cobyqa").fun, np.float64)
