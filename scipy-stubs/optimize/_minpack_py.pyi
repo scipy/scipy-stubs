@@ -12,7 +12,7 @@ __all__ = ["curve_fit", "fixed_point", "fsolve", "leastsq"]
 
 ###
 
-type _Fun[XT, FT] = Callable[Concatenate[XT, ...], FT]
+type _Fun[XT, FT] = Callable[Concatenate[XT, ...], FT] | Callable[[XT], FT]  # workaround for lambdas in mypy
 
 type _Float1D = onp.Array1D[np.float64]
 type _Float2D = onp.Array2D[np.float64]

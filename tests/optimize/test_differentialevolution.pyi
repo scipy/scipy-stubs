@@ -25,6 +25,7 @@ _lc: LinearConstraint
 ###
 
 assert_type(differential_evolution(_obj, bounds=([-5.0], [5.0])), _ResultUnconstrained)
+assert_type(differential_evolution(lambda x: x[0], _b), _ResultUnconstrained)
 assert_type(differential_evolution(_obj, bounds=[(-5.0, 5.0), (-2.0, 2.0)]), _ResultUnconstrained)
 assert_type(differential_evolution(_obj, bounds=[[-5.0, 5.0], [-2.0, 2.0]]), _ResultUnconstrained)
 assert_type(differential_evolution(_obj, _b, constraints=_nlc), _ResultConstrained)

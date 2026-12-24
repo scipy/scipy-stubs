@@ -26,8 +26,10 @@ type _Float2D = onp.Array2D[np.float64]
 
 # NOTE: `ABCPolyBase` is required to work around https://github.com/scipy/scipy-stubs/issues/465
 type _Fun0D[RT] = Callable[Concatenate[float, ...], RT] | Callable[Concatenate[np.float64, ...], RT] | ABCPolyBase
-type _Fun1D[RT] = Callable[Concatenate[_Float1D, ...], RT]
-type _Fun1Dp[RT] = Callable[Concatenate[_Float1D, _Float1D, ...], RT]
+type _Fun1D[RT] = Callable[Concatenate[_Float1D, ...], RT] | Callable[[_Float1D], RT]  # workaround for lambdas in mypy
+type _Fun1Dp[RT] = (
+    Callable[Concatenate[_Float1D, _Float1D, ...], RT] | Callable[[_Float1D, _Float1D], RT]  # workaround for lambdas in mypy
+)
 
 type _ToJac[T] = tuple[T, *tuple[onp.ToFloat1D, ...]]
 
@@ -60,7 +62,7 @@ class _CallbackVectorState(Protocol):
 
 @type_check_only
 class _MinimizeMethodFun[ResultT: _OptimizeResult[Any]](Protocol):
-    def __call__(self, fun: _Fun1D[float], x0: _Float1D, /, args: tuple[Any, ...]) -> ResultT: ...
+    def __call__(self, fun: Callable[Concatenate[_Float1D, ...], float], x0: _Float1D, /, args: tuple[Any, ...]) -> ResultT: ...
 
 @type_check_only
 class _MinimizeScalarMethodFun(Protocol[_MinimizeScalarResultT_co]):

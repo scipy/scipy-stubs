@@ -27,6 +27,7 @@ def _model_a(x: _Float1D, a: float) -> list[float]: ...
 # fsolve
 
 assert_type(fsolve(_func_0d, 1.0), _Float1D)
+assert_type(fsolve(lambda x: x**2, 1.0), _Float1D)
 assert_type(fsolve(_func, [1.0, 2.0], (), None, True), tuple[_Float1D, _InfoDictSolve, _IERFlag, str])
 assert_type(fsolve(_func, [1.0, 2.0], full_output=True), tuple[_Float1D, _InfoDictSolve, _IERFlag, str])
 
