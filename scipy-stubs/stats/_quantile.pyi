@@ -361,7 +361,7 @@ def estimated_cdf(
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # Nd ~f64, Nd +f64
 def estimated_cdf(
-    x: onp.ArrayND[npc.floating64],
+    x: onp.ToArrayND[float, npc.floating64],
     y: onp.ToFloat64_ND,
     *,
     method: _QuantileMethod = "linear",
