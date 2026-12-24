@@ -46,6 +46,7 @@ assert_type(dok_array((2, 3), dtype=np.int8), dok_array[np.int8, tuple[int, int]
 assert_type(dok_array((2, 3), dtype=np.uint8), dok_array[np.uint8, tuple[int, int]])
 assert_type(dok_array((2, 3), dtype=np.float32), dok_array[np.float32, tuple[int, int]])
 assert_type(dok_array((2, 3), dtype=np.complex64), dok_array[np.complex64, tuple[int, int]])
+assert_type(dok_array((2, 3), None, np.float32), dok_array[np.float32, tuple[int, int]])
 
 assert_type(dok_matrix((2, 3), dtype=np.bool), dok_matrix[np.bool])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(dok_matrix((2, 3), dtype=np.int64), dok_matrix[np.int64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
