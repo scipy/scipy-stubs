@@ -140,17 +140,6 @@ class dia_array(_dia_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
         copy: bool = False,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 2-d shape-like, dtype: <known>
-    def __init__(
-        self,
-        /,
-        arg1: _ToShape2D,
-        shape: _ToShapeND | None = None,
-        *,
-        dtype: onp.ToDType[_ScalarT_co],
-        copy: bool = False,
-        maxprint: int | None = None,
-    ) -> None: ...
     @overload  # matrix-like builtins.bool, dtype: bool-like | None
     def __init__(
         self: dia_array[np.bool],
@@ -184,26 +173,37 @@ class dia_array(_dia_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # dtype: <known> (positional)
+    @overload  # 2-d shape-like | 2-D, dtype: <known> (positional)
     def __init__(
         self,
         /,
-        arg1: onp.ToComplex2D,
+        arg1: _ToShape2D | onp.ToComplex2D,
         shape: _ToShapeND | None,
         dtype: onp.ToDType[_ScalarT_co],
         copy: bool = False,
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # dtype: <known> (keyword)
+    @overload  # 2-d shape-like | 2-D, dtype: <known> (keyword)
     def __init__(
         self,
         /,
-        arg1: onp.ToComplex2D,
+        arg1: _ToShape2D | onp.ToComplex2D,
         shape: _ToShapeND | None = None,
         *,
         dtype: onp.ToDType[_ScalarT_co],
         copy: bool = False,
+        maxprint: int | None = None,
+    ) -> None: ...
+    @overload  # 2-d shape-like | 2-D, dtype: <unknown>
+    def __init__(
+        self,
+        /,
+        arg1: _ToShape2D | onp.ToComplex2D,
+        shape: _ToShapeND | None = None,
+        dtype: npt.DTypeLike | None = None,
+        copy: bool = False,
+        *,
         maxprint: int | None = None,
     ) -> None: ...
 
