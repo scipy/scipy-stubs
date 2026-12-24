@@ -33,6 +33,8 @@ _c_2d: list[list[complex]]
 _aaa: AAA[np.float32]
 
 assert_type(AAA(_i64_1d, _i64_1d), AAA[np.float64])
+assert_type(AAA(_i64_1d, _f32_1d), AAA[np.float64])
+assert_type(AAA(_f32_1d, _i64_1d), AAA[np.float64])
 assert_type(AAA(_f16_1d, _f16_1d), AAA[np.float64])
 assert_type(AAA(_f32_1d, _f32_1d), AAA[np.float32])
 assert_type(AAA(_f64_1d, _f64_1d), AAA[np.float64])
