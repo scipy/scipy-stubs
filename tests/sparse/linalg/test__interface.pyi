@@ -6,7 +6,7 @@ import optype.numpy as onp
 
 from scipy.sparse import csr_array
 from scipy.sparse.linalg import LinearOperator, aslinearoperator
-from scipy.sparse.linalg._interface import MatrixLinearOperator, _CustomLinearOperator
+from scipy.sparse.linalg._interface import MatrixLinearOperator, _CustomLinearOperator, _ProductLinearOperator
 
 _type_int: type[int]
 _type_float: type[float]
@@ -29,6 +29,7 @@ _sp_f64: csr_array[np.float64]
 _sp_c128: csr_array[np.complex128]
 
 _op_f64: LinearOperator[np.float64, tuple[int, int]]
+_op_c128: LinearOperator[np.complex128, tuple[int, int]]
 
 class _MatVec:
     shape: tuple[int, int]
@@ -85,6 +86,16 @@ assert_type(LinearOperator(_2d, matmat=mm), _CustomLinearOperator[Any, tuple[int
 
 assert_type(super(_Diag, _diag).__init__(np.float64, _2d), None)
 assert_type(super(_Diag, _diag).__init__(), None)
+
+###
+# LinearOperator.rdot
+
+assert_type(_op_f64.rdot(_op_c128), _ProductLinearOperator[np.complex128, np.float64, tuple[int, int]])
+
+###
+# LinearOperator.__rmatmul__
+
+assert_type(_op_f64.__rmatmul__(_op_c128), _ProductLinearOperator[np.complex128, np.float64, tuple[int, int]])  # ruff: ignore[unnecessary-dunder-call]
 
 ###
 # aslinearoperator
