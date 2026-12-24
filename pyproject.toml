@@ -90,7 +90,7 @@ dev = [
 stubdefaulter = { git = "https://github.com/JelleZijlstra/stubdefaulter.git", rev = "866ecca" }
 
 [tool.typos]
-files = { extend-exclude = ["*.pyi", ".mypyignore"] }
+files = { extend-exclude = ["*.ignore", "*.pyi", ".mypyignore"] }
 default = { extend-ignore-identifiers-re = ["ND|Nd|PyBaMM|Theis|ttest|TtestResult|SeQUeNCe|whos"] }
 
 # mypy
@@ -258,7 +258,12 @@ rules = { unused-ignore-comment = "ignore" }
 
 [[tool.basedpython.overrides]]
 include = ["scripts"]
-rules = { refutable-unpacking = "ignore", truthiness-test-of-none-union = "ignore" }
+
+[tool.basedpython.overrides.rules]
+possibly-missing-attribute = "ignore"
+refutable-unpacking = "ignore"
+truthiness-test-of-none-union = "ignore"
+undeclared-dependency = "ignore"
 
 # repo-review
 
