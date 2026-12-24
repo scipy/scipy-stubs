@@ -1,45 +1,87 @@
 # Known mismatches of `runtime_typetest.py`: one regex per line, that must match the full
 # "{path}: {expression}"
 
-# 0-d arrays instead of scalars in SciPy 2.0.0rc1 (scipy/scipy#27396), which affects (almost) all functions
-ndimage/test__measurements\.pyi: .+
-ndimage/test__morphology\.pyi: iterate_structure\(.+, origin=_i32\)
+################################################################################
+# WRONG IN SCIPY-STUBS: the stubs and type-tests should be fixed
+################################################################################
+
+# `f16` stays `f16`, also with `i8`
+stats/test_kendalltau\.pyi: kendalltau\(_f16_.+\)\.statistic
+stats/test_pearsonr\.pyi: pearsonr\((_i8_.d, _f16_.d|_f16_.d, _i8_.d).*\)\.statistic
+
+# `f16` with `i8` or `float` is `f32`
+stats/test_entropy\.pyi: entropy\((i8|py_f)_.d, f16_0d.*\)
+
+# `i8` with `f32` is `f32`
+linalg/test__solvers\.pyi: solve_sylvester\(_i8_nd, _f32_nd, _f32_nd\)
+linalg/test__solvers\.pyi: solve_continuous_lyapunov\(_i8_nd, _f32_nd\)
+
+# a function that returns `float` or `complex` gives `float` or `complex`
+optimize/test__minpack_py\.pyi: fixed_point\(.+, method='iteration'\)
+optimize/test_dual_annealing\.pyi: _res\.fun
+
+# a `c128` denominator stays `c128`
+signal/test_lti_conversion\.pyi: cont2discrete\(\(_c128_2d, _c128_1d\), 0\.01\)
+
+################################################################################
+# TO INVESTIGATE
+################################################################################
+
+# real zeros and poles often become complex, and so can a real denominator
+signal/test_lti_conversion\.pyi: cont2discrete\(\(_f64_1d, _f64_1d, 0\.5\), 0\.01\)
+signal/test_lti_conversion\.pyi: cont2discrete\(\(_py_c_1d, _py_f_1d\), 0\.01\)
+
+# object array for >1d `y`; should an unknown rank be assumed to be 1d?
+interpolate/test_cubic\.pyi: cs_nd\.solve\(\)
+
+# 0-d array for 1d @ 1d; should an unknown rank be assumed to be 2d?
+sparse/test_spbase\.pyi: _csr_arr_nd_f(32|64)( @ |\.dot\()_csr_arr_nd_f64\)?
+
+################################################################################
+# INTENTIONAL
+################################################################################
 
 # an explicit `axis` is assumed to imply >1d input
 linalg/test__misc\.pyi: norm\(\w+_nd, axis=0\)
 
-# the matrix product of two 1d sparse arrays is a 0-d array
-sparse/test_spbase\.pyi: _csr_arr_nd_f(32|64)( @ |\.dot\()_csr_arr_nd_f64\)?
+# the input is assumed to be masked, which promotes to `f64` or `c128`
+stats/test_mstats\.pyi: tmean\(_(m_)?(f32|c64)_.+\)
 
-# `Any` input is evaluated as `float64`, but matches the first overload
+# these test that `Any` propagates, but at runtime the `Any` input is `f64`
 linalg/test__basic\.pyi: (solve|matmul)_toeplitz\(any_1d, any_2d\)
 linalg/test__expm_frechet\.pyi: expm_frechet\(_any_2d, _any_2d\)
 linalg/test__special_matrices\.pyi: fiedler\(_any_nd\)
 
-# uncommon dtypes and dtype combinations
-linalg/test__matfuncs\.pyi: signm\(c160_nd\)
-linalg/test__solvers\.pyi: solve_(sylvester|continuous_lyapunov)\(_i8_nd, _f32_nd.*\)
-stats/test_entropy\.pyi: entropy\(\w+, f16_0d.*\)
-stats/test_kendalltau\.pyi: kendalltau\(_f16_.+\)\.statistic
-stats/test_pearsonr\.pyi: pearsonr\((_i8_.d, _f16_.d|_f16_.d, _i8_.d).*\)\.statistic
+# the type depends on the values, and is different for the special cases below
 
-# the input is assumed to be masked, which promotes to `f64` or `c128`
-stats/test_mstats\.pyi: tmean\(_(m_)?(f32|c64)_.+\)
-
-# small problems are solved with a dense solver, without histories
+# the same array twice: real output
+signal/test_spectral\.pyi: csd\((\w+), \1.*\)
+# `up == down`: returns a copy
+signal/test_signaltools\.pyi: resample_poly\(\w+, 1, 1\)
+# complex zeros and poles in conjugate pairs, or without imaginary part: real output
+signal/test_lti_conversion\.pyi: zpk2ss\(_c128_1d, _c128_1d, 1\)
+# no peaks: `f64` indices
+signal/test_peak_finding\.pyi: find_peaks_cwt\(.+\)
+# no iterations: integer Hessian
+optimize/test__optimize\.pyi: fmin_bfgs\(.+, full_output=True.*\)
+# small problems: dense solver, without histories
 sparse/linalg/test__lobpcg\.pyi: lobpcg\(.+, ret\w+History=True\)
 sparse/linalg/test__lobpcg\.pyi: lobpcg\(_f32_2d, _c64_2d\)
-
-# the dtype or type depends on the values
-interpolate/test_cubic\.pyi: cs_nd\.solve\(\)
-optimize/test__minpack_py\.pyi: fixed_point\(.+, method='iteration'\)
-optimize/test__optimize\.pyi: fmin_bfgs\(.+, full_output=True.*\)
-optimize/test_dual_annealing\.pyi: _res\.fun
-signal/test_lti_conversion\.pyi: (zpk2ss|cont2discrete)\(.+\)
-signal/test_peak_finding\.pyi: find_peaks_cwt\(.+\)
-signal/test_signaltools\.pyi: resample_poly\(\w+, 1, 1\)
-signal/test_spectral\.pyi: csd\((\w+), \1.*\)
+# singular matrix: keeps `c160`
+linalg/test__matfuncs\.pyi: signm\(c160_nd\)
+# 3 observations: `f64`
 stats/test__morestats\.pyi: shapiro\(_f32_1d.*\)\.statistic
+# invalid parameters: `float`
 stats/test_continuous_distns\.pyi: gamma\.nnlf\(_py_f_1d, _py_f_1d\)
-stats/test_mstats\.pyi: (kendalltau|sen)_seasonal(_slopes)?\(_m_f64_nd\).+
 stats/test_multivariate\.pyi: multinomial(\(.+\))?\.(entropy|logpmf)\(.*\)
+# undefined result: `masked`
+stats/test_mstats\.pyi: (kendalltau|sen)_seasonal(_slopes)?\(_m_f64_nd\).+
+
+################################################################################
+# BUGS IN SCIPY
+################################################################################
+
+# 0-d arrays instead of scalars in (almost) all functions of `ndimage._measurements` in
+# SciPy 2.0.0rc1 (scipy/scipy#27396)
+ndimage/test__measurements\.pyi: .+
+ndimage/test__morphology\.pyi: iterate_structure\(.+, origin=_i32\)
