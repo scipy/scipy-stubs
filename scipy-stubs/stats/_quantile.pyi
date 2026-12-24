@@ -63,7 +63,7 @@ def quantile(
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] | None = None,
-    weights: onp.ToJustFloatStrict1D | None = None,
+    weights: onp.ToFloatStrict1D | None = None,
 ) -> np.float64: ...
 @overload  # 2d T, 0d float
 def quantile[FloatT: npc.floating](
@@ -85,7 +85,7 @@ def quantile(
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] | None = None,
-    weights: onp.ToJustFloatStrict1D | None = None,
+    weights: onp.ToFloatStrict1D | None = None,
 ) -> onp.Array1D[np.float64]: ...
 @overload  # 3d T, 0d float
 def quantile[FloatT: npc.floating](
@@ -107,7 +107,7 @@ def quantile(
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] | None = None,
-    weights: onp.ToJustFloatStrict1D | None = None,
+    weights: onp.ToFloatStrict1D | None = None,
 ) -> onp.Array2D[np.float64]: ...
 @overload  # Nd, >0d
 def quantile(
@@ -118,7 +118,7 @@ def quantile(
     axis: int | None = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: bool | None = None,
-    weights: onp.ToJustFloatND | None = None,
+    weights: onp.ToFloatND | None = None,
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # axis=None, ?d T, 0d float
 def quantile[FloatT: npc.floating](
@@ -140,7 +140,7 @@ def quantile(
     axis: None,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] | None = None,
-    weights: onp.ToJustFloatND | None = None,
+    weights: onp.ToFloatND | None = None,
 ) -> np.float64: ...
 @overload  # axis=None
 def quantile(
@@ -151,7 +151,7 @@ def quantile(
     axis: None,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] | None = None,
-    weights: onp.ToJustFloatND | None = None,
+    weights: onp.ToFloatND | None = None,
 ) -> np.float64: ...
 @overload  # keepdims=True, ?d T, 0d float
 def quantile[FloatT: npc.floating, ShapeT: tuple[int, ...]](
@@ -173,7 +173,7 @@ def quantile(
     axis: int | None = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[True],
-    weights: onp.ToJustFloatND | None = None,
+    weights: onp.ToFloatND | None = None,
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # keepdims=True
 def quantile(
@@ -184,7 +184,7 @@ def quantile(
     axis: int | None = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[True],
-    weights: onp.ToJustFloatND | None = None,
+    weights: onp.ToFloatND | None = None,
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # Nd, Nd  (fallback)
 def quantile(
@@ -195,7 +195,7 @@ def quantile(
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: bool | None = None,
-    weights: onp.ToJustFloatND | None = None,
+    weights: onp.ToFloatND | None = None,
 ) -> np.float64 | onp.ArrayND[np.float64] | Any: ...
 
 #
