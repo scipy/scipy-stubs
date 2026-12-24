@@ -3,6 +3,7 @@ from typing import Any, ClassVar, Generic, Literal, Self, SupportsIndex, overloa
 from typing_extensions import TypeIs, TypeVar, deprecated
 
 import numpy as np
+import numpy.typing as npt
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -265,7 +266,7 @@ class csc_array(_csc_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
         /,
         arg1: _ToAnyCSC[IndexT],
         shape: _ToShapeND | None = None,
-        dtype: onp.AnyDType | None = None,
+        dtype: npt.DTypeLike | None = None,
         copy: bool = False,
         *,
         maxprint: int | None = None,
@@ -496,7 +497,7 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         /,
         arg1: _ToAnyCSC[IndexT],
         shape: _ToShapeND | None = None,
-        dtype: onp.AnyDType | None = None,
+        dtype: npt.DTypeLike | None = None,
         copy: bool = False,
         *,
         maxprint: int | None = None,
