@@ -29,7 +29,6 @@ from ._core import (
 )
 from ._docs import _LMomentMethod
 from ._util import _IntegerInterval, _RealInterval, _RealParameter
-from scipy._typing import ShapeND
 from scipy.stats._distn_infrastructure import rv_continuous, rv_discrete
 
 __all__ = ["Mixture", "abs", "exp", "log", "make_distribution", "order_statistic", "truncate"]
@@ -399,7 +398,7 @@ class _CustomContinuousDistributionKind(Protocol):
         dtype: onp.ToDType[npc.floating] | None = None,
         device: object = None,
         **parameters: onp.ArrayND[npc.floating | npc.integer, tuple[Never, Never, Never]],
-    ) -> _CustomContinuousDistribution[ShapeND]: ...
+    ) -> _CustomContinuousDistribution[tuple[int, *tuple[Any, ...]]]: ...
     @overload
     def __call__(
         self,
@@ -468,7 +467,7 @@ class _CustomDiscreteDistributionKind(Protocol):
         dtype: onp.ToDType[npc.floating] | None = None,
         device: object = None,
         **parameters: onp.ArrayND[npc.floating | npc.integer, tuple[Never, Never, Never]],
-    ) -> _CustomDiscreteDistribution[ShapeND]: ...
+    ) -> _CustomDiscreteDistribution[tuple[int, *tuple[Any, ...]]]: ...
     @overload
     def __call__(
         self,
