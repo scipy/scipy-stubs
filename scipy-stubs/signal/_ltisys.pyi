@@ -521,15 +521,16 @@ class ZerosPolesGainContinuous(
 ):
     @override
     def to_zpk(self, /) -> Self: ...
-    @overload  # ~integer
+    # NOTE: real zeros and poles can become complex, depending on the values
+    @overload  # +f64
     @override
     def to_discrete[DTT: onp.ToComplex | None](
-        self: ZerosPolesGainContinuous[npc.integer, npc.integer],
+        self: ZerosPolesGainContinuous[npc.integer | np.float64, npc.integer | np.float64],
         /,
         dt: DTT,
         method: _DiscretizeMethod = "zoh",
         alpha: float | None = None,
-    ) -> ZerosPolesGainDiscrete[np.float64, np.float64, DTT]: ...
+    ) -> ZerosPolesGainDiscrete[np.float64 | Any, np.float64 | Any, DTT]: ...
     @overload  # fallback
     def to_discrete[DTT: onp.ToComplex | None](
         self, /, dt: DTT, method: _DiscretizeMethod = "zoh", alpha: float | None = None

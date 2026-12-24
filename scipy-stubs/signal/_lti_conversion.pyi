@@ -188,14 +188,14 @@ def ss2zpk(
     A: _ToComplexMax2D, B: _ToComplexMax2D, C: _ToComplexMax2D, D: _ToComplexMax2D, input: int = 0
 ) -> tuple[onp.Array1D[np.complex128 | Any], onp.Array1D[np.complex128 | Any], np.complex128 | Any]: ...
 
-#
+# NOTE: real zeros and poles can become complex, depending on the values
 @overload  # ZerosPolesGain: +f64, +f64
 def cont2discrete(
     system: ZerosPolesGainContinuous[npc.integer | np.float64, npc.integer | np.float64],
     dt: float,
     method: _DiscretizeMethod = "zoh",
     alpha: float | None = None,
-) -> ZerosPolesGainDiscrete[np.float64, np.float64, float]: ...
+) -> ZerosPolesGainDiscrete[np.float64 | Any, np.float64 | Any, float]: ...
 @overload  # lti: ~integer
 def cont2discrete(
     system: lti[npc.integer, npc.integer], dt: float, method: _DiscretizeMethod = "zoh", alpha: float | None = None
@@ -224,7 +224,7 @@ def cont2discrete(
     dt: float,
     method: _DiscretizeMethod = "zoh",
     alpha: float | None = None,
-) -> tuple[onp.Array1D[np.float64], onp.Array1D[np.float64], np.float64, float]: ...
+) -> tuple[onp.Array1D[np.float64 | Any], onp.Array1D[np.float64 | Any], np.float64, float]: ...
 @overload  # (+complex, +complex, complex)
 def cont2discrete(
     system: tuple[complex | onp.ToComplex1D, complex | onp.ToComplex1D, complex],
