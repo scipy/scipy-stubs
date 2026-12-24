@@ -22,7 +22,7 @@ type _Scalar = npc.number | np.bool
 
 type _ToMatrixPy[T] = list[T] | list[list[T]]  # intentionally invariant
 type _ToMatrix[ST: _Scalar] = _spbase[ST] | onp.CanArrayND[ST] | Sequence[onp.CanArrayND[ST]] | _ToMatrixPy[ST]
-type _ToAnyLIL = _ToShape2D | _ToMatrix[Any]
+type _ToAnyLIL = tuple[SupportsIndex, ...] | _ToMatrix[Any]
 
 _ScalarT_co = TypeVar("_ScalarT_co", bound=_Scalar, default=Any, covariant=True)
 

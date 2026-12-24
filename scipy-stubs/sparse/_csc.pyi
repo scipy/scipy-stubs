@@ -30,7 +30,9 @@ type _ToCSC[ST: _Scalar, IndexT] = (
     | Sequence[Sequence[ST]]
     | list[onp.ArrayND[ST]]
 )
-type _ToAnyCSC[IndexT] = _ToShape2D | _Sparse2D[_Scalar] | onp.ToArray2D[complex, _Scalar] | _RawCSC[onp.ToComplex1D, IndexT]
+type _ToAnyCSC[IndexT] = (
+    tuple[SupportsIndex, ...] | _Sparse2D[_Scalar] | onp.ToArray2D[complex, _Scalar] | _RawCSC[onp.ToComplex1D, IndexT]
+)
 type _ToBoolCSC[IndexT] = Sequence[Sequence[bool]] | _RawCSC[Sequence[bool], IndexT]
 type _ToIntCSC[IndexT] = Sequence[Sequence[int]] | _RawCSC[Sequence[int], IndexT]
 type _ToFloatCSC[IndexT] = Sequence[Sequence[float]] | _RawCSC[Sequence[float], IndexT] | _ToShape2D
