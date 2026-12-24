@@ -30,6 +30,7 @@ res = minimize_scalar(f, bracket=[0, 1, 2])
 res = minimize_scalar(f, bracket=arr_1d)
 res = minimize_scalar(f, bounds=[0, 2], method="bounded")
 res = minimize_scalar(f, bounds=arr_1d, method="bounded")
+res = minimize_scalar(f, options={"disp": True})
 
 # https://github.com/scipy/scipy-stubs/issues/465
 p = npp.Polynomial([3, -2, 1, 1, 0.2])

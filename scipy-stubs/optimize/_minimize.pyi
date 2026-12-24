@@ -75,7 +75,7 @@ class _MinimizeOptions(TypedDict, total=False):
     # Nelder-Mead, Powell, CG, BFGS, Newton-CG
     return_all: bool
     # Nelder-Mead, Powell, CG, BFGS, L-BFGS-B, Newton-CG, TNC, COBYLA, COBYQA, SLSQP, trust-constr
-    disp: bool
+    disp: bool | Literal[0, 1, 2, 3]
     # Nelder-Mead, Powell, CG, BFGS, L-BFGS-B, Newton-CG, COBYLA, SLSQP, trust-constr
     maxiter: int | None
     # Nelder-Mead, Powell, COBYQA
@@ -153,7 +153,7 @@ class _MinimizeOptions(TypedDict, total=False):
 @type_check_only
 class _MinimizeScalarOptionsCommon(TypedDict, total=False):
     maxiter: int
-    disp: Literal[0, 1, 2, 3]
+    disp: bool | Literal[0, 1, 2, 3]
 
 @type_check_only
 class _MinimizeScalarOptionsBracketed(_MinimizeScalarOptionsCommon, TypedDict, total=False):
