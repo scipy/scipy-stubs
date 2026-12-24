@@ -359,9 +359,6 @@ def firls_signature[ArrayT](
 ) -> _ArrayNamespace[ArrayT]: ...
 
 #
-@overload
-def firwin_signature(numtaps: _, cutoff: float, *args: _, **kwds: _) -> _NumpyModule: ...  # np_compat
-@overload
 def firwin_signature[ArrayT](numtaps: _, cutoff: ArrayT, *args: _, **kwds: _) -> _ArrayNamespace[ArrayT]: ...
 
 #
@@ -382,9 +379,6 @@ def freqz_sos_signature[ArrayT](sos: ArrayT, worN: ArrayT | int = 512, *args: _,
 
 sosfreqz_signature = freqz_sos_signature
 
-@overload
-def gausspulse_signature(t: str, *args: _, **kwds: _) -> _NumpyModule: ...
-@overload
 def gausspulse_signature[ArrayT](t: ArrayT, *args: _, **kwds: _) -> _ArrayNamespace[ArrayT]: ...
 
 #
