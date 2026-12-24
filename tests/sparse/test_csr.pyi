@@ -21,6 +21,7 @@ _py_c_2d: list[list[complex]]
 _f32_1d: onp.Array1D[np.float32]
 _f32_nd: onp.ArrayND[np.float32]
 _b_2d: onp.Array2D[np.bool]
+_i_2d: onp.Array2D[np.intp]
 
 _intp: np.intp
 _shape_nd: tuple[int, ...]
@@ -208,6 +209,7 @@ assert_type(csr_arr[_py_i_1d], csr_array[ScalarType, tuple[int, int]])
 assert_type(csr_arr[0, None], csr_array[ScalarType, tuple[int, int]])
 assert_type(csr_arr[None, 0], csr_array[ScalarType, tuple[int, int]])
 assert_type(csr_arr[_py_i_1d, _py_i_1d], np.ndarray[tuple[int], np.dtype[ScalarType]])
+assert_type(csr_arr[_i_2d, _i_2d], csr_array[ScalarType, tuple[int, int]])
 assert_type(csr_arr[csr_arr > 0], onp.Array1D[ScalarType])
 assert_type(csr_arr[_b_2d], onp.Array1D[ScalarType])
 
@@ -225,6 +227,7 @@ assert_type(csr_mat[_py_i_1d], csr_matrix[ScalarType])
 assert_type(csr_mat[0, None], csr_matrix[ScalarType])
 assert_type(csr_mat[None, 0], csr_matrix[ScalarType])
 assert_type(csr_mat[_py_i_1d, _py_i_1d], np.matrix[tuple[int, int], np.dtype[ScalarType]])
+assert_type(csr_mat[_i_2d, _i_2d], csr_matrix[ScalarType])
 assert_type(csr_mat[csr_mat > 0], onp.Matrix[ScalarType])
 
 assert_type(csr_arr[_ixs], Any)
