@@ -1,6 +1,18 @@
 from collections.abc import Buffer
 from types import EllipsisType
-from typing import Any, Generic, Self, SupportsComplex, SupportsFloat, SupportsIndex, SupportsInt, overload
+from typing import (
+    Any,
+    Generic,
+    Protocol,
+    Self,
+    SupportsComplex,
+    SupportsFloat,
+    SupportsIndex,
+    SupportsInt,
+    final,
+    overload,
+    type_check_only,
+)
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -41,6 +53,14 @@ type _ToSlice2 = _ToSlice | tuple[_ToSlice, _ToSlice] | _spbase[np.bool, _2D] | 
 _ScalarT_co = TypeVar("_ScalarT_co", bound=_Scalar, default=Any, covariant=True)
 _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, *tuple[int, ...]], default=tuple[Any, ...], covariant=True)
 
+@final
+@type_check_only
+class _CanInnerIndex[OutT, ShapeT](Protocol):
+    @property
+    def shape(self, /) -> ShapeT: ...
+    @type_check_only
+    def __assoc_inner_index__(self, /) -> OutT: ...
+
 ###
 
 INT_TYPES: tuple[type[int], type[npc.integer]] = ...
@@ -61,9 +81,7 @@ class IndexMixin(Generic[_ScalarT_co, _ShapeT_co]):
     @overload
     def __getitem__[ST: _Scalar](self: sparray[ST], ixs: _ToIndex1Of2, /) -> coo_array[ST, tuple[int]]: ...  # type: ignore[misc]
     @overload
-    def __getitem__[ST: _Scalar](self: spmatrix[ST], ixs: _ToIndex2Of2, /) -> onp.Matrix[ST]: ...  # type: ignore[misc]
-    @overload
-    def __getitem__[ST: _Scalar](self: sparray[ST, _2D], ixs: _ToIndex2Of2, /) -> onp.Array1D[ST]: ...  # type: ignore[misc]
+    def __getitem__[OutT](self: _CanInnerIndex[OutT, _2D], ixs: _ToIndex2Of2, /) -> OutT: ...
     @overload
     def __getitem__(self, ixs: tuple[int | _ToSlice | onp.ToInt1D, ...], /) -> Any: ...
 
