@@ -26,6 +26,7 @@ complex_2d: list[list[complex]]
 i64_1d: onp.Array1D[np.int64]
 i64_2d: onp.Array2D[np.int64]
 i64_nd: onp.ArrayND[np.int64]
+i64_2d_list: list[onp.Array2D[np.int64]]
 
 f32_1d: onp.Array1D[np.float32]
 f32_2d: onp.Array2D[np.float32]
@@ -158,6 +159,7 @@ assert_type(cumulative_trapezoid(complex_2d), onp.Array2D[np.complex128])
 assert_type(cumulative_trapezoid(i64_1d), onp.Array1D[np.float64])
 assert_type(cumulative_trapezoid(i64_2d), onp.Array2D[np.float64])
 assert_type(cumulative_trapezoid(i64_nd), onp.ArrayND[np.float64])
+assert_type(cumulative_trapezoid(i64_2d_list), onp.ArrayND[np.float64])
 
 assert_type(cumulative_trapezoid(f32_1d), onp.Array1D[np.float32])
 assert_type(cumulative_trapezoid(f32_1d, f32_1d), onp.Array1D[np.float32])
