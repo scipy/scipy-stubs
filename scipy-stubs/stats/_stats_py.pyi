@@ -6574,7 +6574,7 @@ def kstest(
 @overload  # 2-sample, 1d, 1d ~T
 def kstest[FloatT: np.float32 | np.float16](
     rvs: onp.ToArrayStrict1D[FloatT, FloatT],
-    cdf: onp.ToArrayStrict1D[FloatT, FloatT],
+    cdf: op.Just[onp.Array1D[FloatT]],
     args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
@@ -6628,7 +6628,7 @@ def kstest(
 @overload  # 2-sample, 2d, 2d ~T
 def kstest[FloatT: np.float32 | np.float16](
     rvs: onp.ToArrayStrict2D[FloatT, FloatT],
-    cdf: onp.ToArrayStrict2D[FloatT, FloatT],
+    cdf: op.Just[onp.Array2D[FloatT]],
     args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
@@ -6697,7 +6697,7 @@ def kstest(
 @overload  # 2-sample, 3d, 3d ~T
 def kstest[FloatT: np.float32 | np.float16](
     rvs: onp.ToArrayStrict3D[FloatT, FloatT],
-    cdf: onp.ToArrayStrict3D[FloatT, FloatT],
+    cdf: op.Just[onp.Array3D[FloatT]],
     args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
@@ -6734,7 +6734,7 @@ def kstest(
     keepdims: L[False] = False,
 ) -> KstestResult[onp.Array2D[np.float64 | Any], onp.Array2D[np.int8]]: ...
 @overload  # 2-sample, nd ~f64, axis=None
-def kstest(  # type: ignore[overload-overlap]
+def kstest(
     rvs: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     cdf: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     args: Sequence[object] = (),
@@ -6749,7 +6749,7 @@ def kstest(  # type: ignore[overload-overlap]
 @overload  # 2-sample, nd ~T, axis=None
 def kstest[FloatT: np.float32 | np.float16](
     rvs: onp.ToArrayND[FloatT, FloatT],
-    cdf: onp.ToArrayND[FloatT, FloatT],
+    cdf: op.Just[onp.ArrayND[FloatT]],
     args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
@@ -6773,7 +6773,7 @@ def kstest(
     keepdims: L[False] = False,
 ) -> KstestResult[np.float64 | Any, np.int8]: ...
 @overload  # 2-sample, nd ~f64, keepdims=True
-def kstest(  # type: ignore[overload-overlap]
+def kstest(
     rvs: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     cdf: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     args: Sequence[object] = (),
@@ -6788,7 +6788,7 @@ def kstest(  # type: ignore[overload-overlap]
 @overload  # 2-sample, nd ~T, keepdims=True
 def kstest[FloatT: np.float32 | np.float16](
     rvs: onp.ToArrayND[FloatT, FloatT],
-    cdf: onp.ToArrayND[FloatT, FloatT],
+    cdf: op.Just[onp.ArrayND[FloatT]],
     args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
