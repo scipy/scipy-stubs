@@ -13,6 +13,8 @@ def _callback(x: onp.Array1D[np.float64]) -> None: ...
 def _step_f64_1d(x: onp.Array1D[np.float64]) -> onp.Array1D[np.float64]: ...
 
 _f64_1d: onp.Array1D[np.float64]
+_kwargs: dict[str, str]
+_kwargs_jac: dict[str, str | bool]
 
 ###
 
@@ -43,3 +45,6 @@ assert_type(
 assert_type(basinhopping(_fn_f64_1d, _f64_1d, seed=0).x, onp.Array1D[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_type(basinhopping(lambda x: x[0], _f64_1d).x, onp.Array1D[np.float64])
+
+assert_type(basinhopping(_fn_f64_1d, _f64_1d, minimizer_kwargs=_kwargs).x, onp.Array1D[np.float64])
+assert_type(basinhopping(_fn_f64_1d_jac, _f64_1d, minimizer_kwargs=_kwargs_jac).x, onp.Array1D[np.float64])

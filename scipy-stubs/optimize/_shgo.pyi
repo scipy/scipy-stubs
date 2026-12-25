@@ -1,5 +1,5 @@
 from collections.abc import Callable, Iterable, Sequence
-from typing import Concatenate, Literal, Protocol, TypedDict, overload, type_check_only
+from typing import Any, Concatenate, Literal, Protocol, TypedDict, overload, type_check_only
 
 import numpy as np
 import optype.numpy as onp
@@ -64,7 +64,7 @@ def shgo(
     n: int = 100,
     iters: int = 1,
     callback: Callable[[onp.Array1D[np.float64]], None] | None = None,
-    minimizer_kwargs: MinimizerKwargsSHGO | None = None,
+    minimizer_kwargs: MinimizerKwargsSHGO | dict[str, Any] | None = None,
     options: _SHGOOptions | None = None,
     sampling_method: _SamplingMethod = "simplicial",
     *,
@@ -80,7 +80,7 @@ def shgo(
     iters: int = 1,
     callback: Callable[[onp.Array1D[np.float64]], None] | None = None,
     *,
-    minimizer_kwargs: MinimizerKwargsJacSHGO,
+    minimizer_kwargs: MinimizerKwargsJacSHGO | dict[str, Any],
     options: _SHGOOptions | None = None,
     sampling_method: _SamplingMethod = "simplicial",
     workers: int | _DoesMap = 1,
