@@ -43,6 +43,10 @@ def vq(
 def vq(
     obs: onp.ToJustFloat64_2D, code_book: _AsFloat64_2D, check_finite: bool = True
 ) -> tuple[onp.Array1D[np.int32], onp.Array1D[np.float64]]: ...
+@overload  # +integer
+def vq(
+    obs: onp.ToInt2D, code_book: onp.ToFloat64_2D, check_finite: bool = True
+) -> tuple[onp.Array1D[np.int32 | Any], onp.Array1D[np.float64 | Any]]: ...
 @overload  # fallback
 def vq(
     obs: onp.ToJustFloat2D, code_book: onp.ToFloat2D, check_finite: bool = True

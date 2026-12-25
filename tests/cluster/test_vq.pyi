@@ -34,6 +34,8 @@ assert_subtype[onp.ArrayND[np.float64]](vq.whiten(_f64_nd))
 assert_type(vq.vq(_f32_2d, _f32_2d), tuple[onp.Array1D[np.int32], onp.Array1D[np.float32]])
 assert_type(vq.vq(_f64_2d, _f64_2d), tuple[onp.Array1D[np.int32], onp.Array1D[np.float64]])
 assert_type(vq.vq(_f80_2d, _f80_2d), tuple[onp.Array1D[np.int32], onp.Array1D[np.float64 | Any]])
+assert_type(vq.vq(_i64_2d, _i64_2d), tuple[onp.Array1D[np.int32 | Any], onp.Array1D[np.float64 | Any]])
+assert_type(vq.vq(_i64_2d, _f64_2d), tuple[onp.Array1D[np.int32 | Any], onp.Array1D[np.float64 | Any]])
 
 # py_vq
 assert_type(vq.py_vq(_i64_2d, _i64_2d), tuple[onp.Array1D[np.intp], onp.Array1D[np.float64]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
