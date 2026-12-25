@@ -1,5 +1,6 @@
 # ruff: file-ignore[complex-default-for-annotated-parameter-in-stub]
 
+from _typeshed import Unused
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from typing import Any, Concatenate, Final, Generic, Literal, Never, Protocol, overload, type_check_only
 from typing_extensions import TypeVar, deprecated
@@ -43,7 +44,7 @@ type _Fn1_0d[_YT] = _Fn1[float, _YT] | _Fn1[np.float64, _YT]
 type _Fn1_1d[_YT] = _Fn1[_Float1D, _YT] | Callable[[_Float1D], _YT]
 # workaround for https://github.com/python/mypy/issues/22723
 type _Fn2[_XT, _PT, _YT] = Callable[Concatenate[_XT, _PT, ...], _YT] | Callable[[_XT, _PT], _YT]
-type _Callback_1d = Callable[[_Float1D], None]
+type _Callback_1d = Callable[[_Float1D], Unused]
 
 type _Int1D = onp.Array1D[np.intp]
 type _Float = float | np.float64  # equivalent to `np.float64` in `numpy>=2.2`

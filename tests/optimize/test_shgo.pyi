@@ -10,6 +10,7 @@ from scipy.optimize._shgo import OptimizeResult
 
 def _obj(x: onp.Array1D[np.float64]) -> float: ...
 def _obj_1d(x: onp.Array1D[np.float64]) -> onp.Array1D[np.float64]: ...
+def _callback(x: onp.Array1D[np.float64]) -> bool: ...
 def _obj_jac(x: onp.Array1D[np.float64]) -> tuple[float, onp.Array1D[np.float64]]: ...
 
 _f64_2d: onp.Array2D[np.float64]
@@ -33,4 +34,5 @@ assert_type(shgo(_obj, bounds=_f64_2d, options={"hess": _obj}), OptimizeResult)
 
 assert_type(shgo(_obj_1d, bounds=_f64_2d), OptimizeResult)
 assert_type(shgo(lambda x: x[0], bounds=_f64_2d), OptimizeResult)
+assert_type(shgo(_obj, bounds=_f64_2d, callback=_callback), OptimizeResult)
 assert_type(shgo(_obj, bounds=_f64_2d, options={"hessp": lambda x, p: p}), OptimizeResult)
