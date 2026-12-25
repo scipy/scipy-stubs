@@ -727,6 +727,11 @@ assert_type(tsem(_c128_nd, [0, 10], axis=None), np.complex128)
 
 # tmin (same as above)
 
+assert_type(tmin(1), np.int_)
+assert_type(tmin(1.5), np.float64)
+assert_type(tmin(1j), np.complex128)
+assert_type(tmin(_i64_0d), np.int64)
+assert_type(tmin(_f32_0d), np.float32)
 assert_type(tmin(_py_i_1d), np.int_)
 assert_type(tmin(_py_f_1d), np.float64)
 assert_type(tmin(_py_c_1d), np.complex128)
@@ -810,6 +815,11 @@ assert_type(tmin([_f64_2d, _f64_2d]), onp.ArrayND[np.float64] | Any)
 
 # tmax (same as above)
 
+assert_type(tmax(1), np.int_)
+assert_type(tmax(1.5), np.float64)
+assert_type(tmax(1j), np.complex128)
+assert_type(tmax(_i64_0d), np.int64)
+assert_type(tmax(_f32_0d), np.float32)
 assert_type(tmax(_py_i_1d), np.int_)
 assert_type(tmax(_py_f_1d), np.float64)
 assert_type(tmax(_py_c_1d), np.complex128)
@@ -904,6 +914,7 @@ assert_type(gstd(_py_f_2d), onp.Array1D[np.float64])
 
 # describe
 
+assert_type(describe(1.5), DescribeResult[Any, Any])
 assert_type(describe(_py_i_1d), DescribeResult[np.int_, np.float64])
 assert_type(describe(_py_f_1d), DescribeResult[np.float64, np.float64])
 assert_type(describe(_i64_1d), DescribeResult[np.int64, np.float64])
@@ -1588,6 +1599,8 @@ assert_type(expectile(_py_f_2d, keepdims=True), onp.ArrayND[np.float64])
 
 # iqr
 
+assert_type(iqr(1.5), np.float64)
+assert_type(iqr(_f32_0d), np.float32)
 assert_type(iqr(_py_i_1d), np.float64)
 assert_type(iqr(_py_f_1d), np.float64)
 assert_type(iqr(_i64_1d), np.float64)

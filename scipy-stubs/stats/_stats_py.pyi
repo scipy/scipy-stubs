@@ -1774,9 +1774,9 @@ def tmin[ScalarT: npc.integer | np.bool](
     *,
     keepdims: L[False] = False,
 ) -> ScalarT | Any: ...
-@overload  # 1d T@inexact
+@overload  # {0,1}d T@inexact
 def tmin[InexactT: npc.inexact](
-    a: onp.ToArrayStrict1D[InexactT, InexactT],
+    a: InexactT | onp.ToArrayStrict1D[InexactT, InexactT],
     lowerlimit: _ComplexLimit | None = None,
     axis: int = 0,
     inclusive: bool = True,
@@ -1784,9 +1784,9 @@ def tmin[InexactT: npc.inexact](
     *,
     keepdims: L[False] = False,
 ) -> InexactT: ...
-@overload  # 1d T@+integer
+@overload  # {0,1}d T@+integer
 def tmin[ScalarT: npc.integer | np.bool](
-    a: onp.ToArrayStrict1D[ScalarT, ScalarT],
+    a: ScalarT | onp.ToArrayStrict1D[ScalarT, ScalarT],
     lowerlimit: _RealLimit | None = None,
     axis: int = 0,
     inclusive: bool = True,
@@ -1794,9 +1794,9 @@ def tmin[ScalarT: npc.integer | np.bool](
     *,
     keepdims: L[False] = False,
 ) -> ScalarT: ...
-@overload  # 1d ~int
+@overload  # {0,1}d ~int
 def tmin(
-    a: Sequence[int],
+    a: int | Sequence[int],
     lowerlimit: _RealLimit | None = None,
     axis: int = 0,
     inclusive: bool = True,
@@ -1804,9 +1804,9 @@ def tmin(
     *,
     keepdims: L[False] = False,
 ) -> np.int_: ...
-@overload  # 1d +f64
+@overload  # {0,1}d +f64
 def tmin(
-    a: onp.ToJustFloat64Strict1D | list[float],
+    a: op.JustFloat | onp.ToJustFloat64Strict1D | list[float],
     lowerlimit: _RealLimit | None = None,
     axis: int | None = 0,
     inclusive: bool = True,
@@ -1814,9 +1814,9 @@ def tmin(
     *,
     keepdims: L[False] = False,
 ) -> np.float64: ...
-@overload  # 1d ~complex
+@overload  # {0,1}d ~complex
 def tmin(
-    a: list[complex],
+    a: op.JustComplex | list[complex],
     lowerlimit: _ComplexLimit | None = None,
     axis: int = 0,
     inclusive: bool = True,
@@ -1997,9 +1997,9 @@ def tmax[ScalarT: npc.integer | np.bool](
     *,
     keepdims: L[False] = False,
 ) -> ScalarT | Any: ...
-@overload  # 1d T@inexact
+@overload  # {0,1}d T@inexact
 def tmax[InexactT: npc.inexact](
-    a: onp.ToArrayStrict1D[InexactT, InexactT],
+    a: InexactT | onp.ToArrayStrict1D[InexactT, InexactT],
     upperlimit: _ComplexLimit | None = None,
     axis: int = 0,
     inclusive: bool = True,
@@ -2007,9 +2007,9 @@ def tmax[InexactT: npc.inexact](
     *,
     keepdims: L[False] = False,
 ) -> InexactT: ...
-@overload  # 1d T@+integer
+@overload  # {0,1}d T@+integer
 def tmax[ScalarT: npc.integer | np.bool](
-    a: onp.ToArrayStrict1D[ScalarT, ScalarT],
+    a: ScalarT | onp.ToArrayStrict1D[ScalarT, ScalarT],
     upperlimit: _RealLimit | None = None,
     axis: int = 0,
     inclusive: bool = True,
@@ -2017,9 +2017,9 @@ def tmax[ScalarT: npc.integer | np.bool](
     *,
     keepdims: L[False] = False,
 ) -> ScalarT: ...
-@overload  # 1d ~int
+@overload  # {0,1}d ~int
 def tmax(
-    a: Sequence[int],
+    a: int | Sequence[int],
     upperlimit: _RealLimit | None = None,
     axis: int = 0,
     inclusive: bool = True,
@@ -2027,9 +2027,9 @@ def tmax(
     *,
     keepdims: L[False] = False,
 ) -> np.int_: ...
-@overload  # 1d +f64
+@overload  # {0,1}d +f64
 def tmax(
-    a: onp.ToJustFloat64Strict1D | list[float],
+    a: op.JustFloat | onp.ToJustFloat64Strict1D | list[float],
     upperlimit: _RealLimit | None = None,
     axis: int | None = 0,
     inclusive: bool = True,
@@ -2037,9 +2037,9 @@ def tmax(
     *,
     keepdims: L[False] = False,
 ) -> np.float64: ...
-@overload  # 1d ~complex
+@overload  # {0,1}d ~complex
 def tmax(
-    a: list[complex],
+    a: op.JustComplex | list[complex],
     upperlimit: _ComplexLimit | None = None,
     axis: int = 0,
     inclusive: bool = True,
@@ -2885,7 +2885,7 @@ def describe[FloatT: npc.floating](
 ) -> DescribeResult[onp.Array1D[FloatT], onp.Array1D[FloatT]]: ...
 @overload  # fallback
 def describe(
-    a: onp.ToFloatND, axis: int | None = 0, ddof: int = 1, bias: bool = True, nan_policy: NanPolicy = "propagate"
+    a: _ToFloatOrND, axis: int | None = 0, ddof: int = 1, bias: bool = True, nan_policy: NanPolicy = "propagate"
 ) -> DescribeResult[Any, Any]: ...
 
 # keep in sync with `kurtosistest` and `normaltest`
@@ -3875,7 +3875,7 @@ def zmap(
 # NOTE: we assume that explicitly passing `axis` implies that the input is >1d; for 1d input this returns a scalar
 @overload  # T@floating, axis=None (default)
 def iqr[FloatT: npc.floating](
-    x: onp.ToArrayND[FloatT, FloatT],
+    x: FloatT | onp.ToArrayND[FloatT, FloatT],
     axis: None = None,
     rng: Sequence[float] = (25, 75),
     scale: L["normal"] | onp.ToFloat | onp.ToFloatND = 1.0,
@@ -3906,7 +3906,7 @@ def iqr[FloatT: npc.floating](
 ) -> onp.ArrayND[FloatT]: ...
 @overload  # +f64, axis=None (default)
 def iqr(
-    x: onp.ToArrayND[float, npc.integer],
+    x: float | npc.integer | onp.ToArrayND[float, npc.integer],
     axis: None = None,
     rng: Sequence[float] = (25, 75),
     scale: L["normal"] | onp.ToFloat | onp.ToFloatND = 1.0,
