@@ -88,9 +88,7 @@ class _data_matrix(_spbase[_ScalarT_co, _ShapeT_co], Generic[_ScalarT_co, _Shape
 
     #
     @override
-    def __imul__(self, rhs: _ScalarLike, /) -> Self: ...  # type: ignore[override]
-    @override
-    def __itruediv__(self, rhs: _ScalarLike, /) -> Self: ...  # type: ignore[override]
+    def __itruediv__(self, rhs: _ScalarLike, /) -> Self: ...  # type: ignore[override]  # pyrefly: ignore[bad-override]  # ty: ignore[incompatible-method-override]
 
     # NOTE: The following methods do not convert the scalar type
     def sign(self, /) -> Self: ...

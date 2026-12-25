@@ -108,6 +108,9 @@ class _CSRSub(sparse.csr_array[np.float64, tuple[int, int]]): ...
 
 _csr_sub: _CSRSub
 
+_csr_inplace: sparse.csr_array[np.float64, tuple[int, int]]
+_dok_inplace: sparse.dok_array[np.float64, tuple[int, int]]
+
 _dtype_str: str
 
 type _SpMatrix[ScalarT: npc.number | np.bool] = (
@@ -458,6 +461,15 @@ assert_type(_csr_arr_i64 - i64_2d, onp.Array2D[np.int64])
 assert_type(_csr_arr_f64 - dense_2d, onp.Array2D[np.float64])
 assert_type(_csr_arr_f64 - i64_2d, onp.Array2D[np.float64])
 assert_type(_csr_arr_i64 - dense_2d, onp.Array2D[Any])
+
+# __iadd__, __isub__, __imul__, __itruediv__
+
+_csr_inplace += _csr_arr_f64
+_csr_inplace -= _csr_arr_f64
+_csr_inplace *= _csr_arr_f64
+_csr_inplace *= 2
+_dok_inplace *= 2
+_dok_inplace /= 2
 
 # __matmul__ (same as dot, and spmatrix __mul__, __rmul__)
 
