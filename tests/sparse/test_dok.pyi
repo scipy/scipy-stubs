@@ -20,6 +20,7 @@ _py_f_2d: list[list[float]]
 _py_c_2d: list[list[complex]]
 _f64_list: list[onp.Array1D[np.float64]]
 
+_dtype_any: np.dtype[Any]
 _shape_nd: tuple[int, ...]
 _dict_2d: dict[tuple[int, int], float]
 _keys_1d: list[int]
@@ -57,6 +58,7 @@ assert_type(dok_array((2, 3), dtype=np.complex64), dok_array[np.complex64, tuple
 assert_type(dok_array((2, 3), None, np.float32), dok_array[np.float32, tuple[int, int]])
 
 assert_type(dok_matrix((2, 3), dtype=np.bool), dok_matrix[np.bool])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(dok_matrix((2, 3), dtype=_dtype_any), dok_matrix[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(dok_matrix((2, 3), dtype=np.int64), dok_matrix[np.int64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(dok_matrix((2, 3), dtype=np.float64), dok_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(dok_matrix((2, 3), dtype=np.complex128), dok_matrix[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
@@ -77,6 +79,7 @@ assert_type(dok_array(_py_f_2d), dok_array[np.float64, tuple[int, int]])
 assert_type(dok_array(_py_c_2d), dok_array[np.complex128, tuple[int, int]])
 
 assert_type(dok_matrix(_py_b_2d), dok_matrix[np.bool])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(dok_matrix(_py_b_2d, dtype=_dtype_any), dok_matrix[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(dok_matrix(_py_i_2d), dok_matrix[np.int64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(dok_matrix(_py_f_2d), dok_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(dok_matrix(_py_c_2d), dok_matrix[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
@@ -90,6 +93,7 @@ assert_type(dok_array(_f64_list, dtype=np.float32), dok_array[np.float32, tuple[
 assert_type(dok_array(dok_arr, None, np.float64), dok_array[np.float64, tuple[int, int]])
 assert_type(dok_array(dok_vec, None, np.float64), dok_array[np.float64, tuple[int]])
 assert_type(dok_array(dok_arr, dtype=float), dok_array[Any, tuple[Any, ...]])
+assert_type(dok_matrix(dok_mat, dtype=np.float64), dok_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 ###
 # DOK-specific tests
