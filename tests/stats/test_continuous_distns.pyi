@@ -288,6 +288,9 @@ assert_type(uniform.rvs(size=4), onp.Array1D[np.float64])
 assert_type(norm.rvs(size=_np_shape), onp.ArrayND[np.float64] | Any)
 
 assert_type(gamma.rvs(2.0, size=4), onp.Array1D[np.float64])
+assert_type(gamma.rvs(2.0, size=(_n, _n, _n)), onp.ArrayND[np.float64])
+assert_type(gamma.rvs(_f64_nd, size=4), onp.Array1D[np.float64])
+assert_type(gamma.rvs(_f64_nd, size=(_n, _n)), onp.Array2D[np.float64])
 
 assert_type(norm.rvs(_f64_nd), onp.ArrayND[np.float64])
 assert_type(gamma.rvs(_f64_nd, size=None), onp.ArrayND[np.float64])

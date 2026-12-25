@@ -828,27 +828,38 @@ class rv_continuous(_rv_mixin, rv_generic):
 
     #
     @override
+    @overload  # size: (int, int, int, ...)
+    def rvs(
+        self,
+        /,
+        *args: onp.ToFloat | onp.ToFloatND,
+        loc: onp.ToFloat | onp.ToFloatND = 0,
+        scale: onp.ToFloat | onp.ToFloatND = 1,
+        size: tuple[SupportsIndex, SupportsIndex, SupportsIndex, *tuple[SupportsIndex, ...]],
+        random_state: onp.random.ToRNG | None = None,
+        **kwds: onp.ToFloat | onp.ToFloatND,
+    ) -> _FloatND: ...
     @overload  # size: int | (int, )
     def rvs(
         self,
         /,
-        *args: onp.ToFloat,
-        loc: onp.ToFloat = 0,
-        scale: onp.ToFloat = 1,
+        *args: _ToFloatOrND,
+        loc: _ToFloatOrND = 0,
+        scale: _ToFloatOrND = 1,
         size: SupportsIndex | tuple[SupportsIndex],
         random_state: onp.random.ToRNG | None = None,
-        **kwds: onp.ToFloat,
+        **kwds: _ToFloatOrND,
     ) -> _Float1D: ...
     @overload  # size: (int, int)
     def rvs(
         self,
         /,
-        *args: onp.ToFloat,
-        loc: onp.ToFloat = 0,
-        scale: onp.ToFloat = 1,
+        *args: _ToFloatOrND,
+        loc: _ToFloatOrND = 0,
+        scale: _ToFloatOrND = 1,
         size: tuple[SupportsIndex, SupportsIndex],
         random_state: onp.random.ToRNG | None = None,
-        **kwds: onp.ToFloat,
+        **kwds: _ToFloatOrND,
     ) -> _Float2D: ...
     @overload  # size: () | None  (default)
     def rvs(
@@ -861,17 +872,6 @@ class rv_continuous(_rv_mixin, rv_generic):
         random_state: onp.random.ToRNG | None = None,
         **kwds: onp.ToFloat,
     ) -> np.float64: ...
-    @overload  # size: int | (int, [int, ...])
-    def rvs(
-        self,
-        /,
-        *args: onp.ToFloat | onp.ToFloatND,
-        loc: onp.ToFloat | onp.ToFloatND = 0,
-        scale: onp.ToFloat | onp.ToFloatND = 1,
-        size: SupportsIndex | tuple[SupportsIndex, *tuple[SupportsIndex, ...]],
-        random_state: onp.random.ToRNG | None = None,
-        **kwds: onp.ToFloat | onp.ToFloatND,
-    ) -> _FloatND: ...
     @overload  # arg0: Nd
     def rvs(
         self,
@@ -880,7 +880,7 @@ class rv_continuous(_rv_mixin, rv_generic):
         *args: onp.ToFloat | onp.ToFloatND,
         loc: onp.ToFloat | onp.ToFloatND = 0,
         scale: onp.ToFloat | onp.ToFloatND = 1,
-        size: SupportsIndex | tuple[SupportsIndex, ...] | None = None,
+        size: tuple[SupportsIndex, ...] | None = None,
         random_state: onp.random.ToRNG | None = None,
         **kwds: onp.ToFloat | onp.ToFloatND,
     ) -> _FloatND: ...
@@ -893,7 +893,7 @@ class rv_continuous(_rv_mixin, rv_generic):
         *args: onp.ToFloat | onp.ToFloatND,
         loc: onp.ToFloat | onp.ToFloatND = 0,
         scale: onp.ToFloat | onp.ToFloatND = 1,
-        size: SupportsIndex | tuple[SupportsIndex, ...] | None = None,
+        size: tuple[SupportsIndex, ...] | None = None,
         random_state: onp.random.ToRNG | None = None,
         **kwds: onp.ToFloat | onp.ToFloatND,
     ) -> _FloatND: ...
@@ -907,7 +907,7 @@ class rv_continuous(_rv_mixin, rv_generic):
         *args: onp.ToFloat | onp.ToFloatND,
         loc: onp.ToFloat | onp.ToFloatND = 0,
         scale: onp.ToFloat | onp.ToFloatND = 1,
-        size: SupportsIndex | tuple[SupportsIndex, ...] | None = None,
+        size: tuple[SupportsIndex, ...] | None = None,
         random_state: onp.random.ToRNG | None = None,
         **kwds: onp.ToFloat | onp.ToFloatND,
     ) -> _FloatND: ...
@@ -918,7 +918,7 @@ class rv_continuous(_rv_mixin, rv_generic):
         *args: onp.ToFloat | onp.ToFloatND,
         loc: onp.ToFloatND,
         scale: onp.ToFloat | onp.ToFloatND = 1,
-        size: SupportsIndex | tuple[SupportsIndex, ...] | None = None,
+        size: tuple[SupportsIndex, ...] | None = None,
         random_state: onp.random.ToRNG | None = None,
         **kwds: onp.ToFloat | onp.ToFloatND,
     ) -> _FloatND: ...
@@ -929,7 +929,7 @@ class rv_continuous(_rv_mixin, rv_generic):
         *args: onp.ToFloat | onp.ToFloatND,
         loc: onp.ToFloat | onp.ToFloatND = 0,
         scale: onp.ToFloatND,
-        size: SupportsIndex | tuple[SupportsIndex, ...] | None = None,
+        size: tuple[SupportsIndex, ...] | None = None,
         random_state: onp.random.ToRNG | None = None,
         **kwds: onp.ToFloat | onp.ToFloatND,
     ) -> _FloatND: ...
