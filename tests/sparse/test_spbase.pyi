@@ -273,6 +273,7 @@ assert_type(2 * _csr_arr_bool, sparse.csr_array[Any, tuple[int, int]])
 assert_type(_csr_arr_f32 * np.float64(2), sparse.csr_array[np.float64, tuple[int, int]])
 assert_type(_csr_arr_c64 * np.complex128(2), sparse.csr_array[np.complex128, tuple[int, int]])
 assert_type(_csr_arr_i64 * np.float32(2), sparse.csr_array[Any, tuple[int, int]])
+assert_type(_dia_arr_f64 * _coo_arr_f64, sparse.csr_array[np.float64, tuple[int, int]])
 assert_type(_csr_arr_i64.dot(0.5), sparse.csr_array[np.float64, tuple[int, int]])
 assert_type(_csr_arr_i64.dot(np.float32(2)), sparse.csr_array[Any, tuple[int, int]])
 assert_type(_csr_arr_f64.dot(1j), sparse.csr_array[np.complex128, tuple[int, int]])
@@ -468,6 +469,7 @@ assert_type(_csr_arr_i64 - dense_2d, onp.Array2D[Any])
 _csr_inplace += _csr_arr_f64
 _csr_inplace -= _csr_arr_f64
 _csr_inplace *= _csr_arr_f64
+assert_type(_csr_inplace, sparse.csr_array[np.float64, tuple[int, int]])
 _csr_inplace *= 2
 _csr_inplace_f32 *= np.float64(2)
 _coo_inplace *= _py_f_2d
