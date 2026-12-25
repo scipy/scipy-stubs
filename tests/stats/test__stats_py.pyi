@@ -1753,6 +1753,16 @@ assert_type(zmap(_f64_2d, _f64_2d, axis=None), onp.Array2D[np.float64])
 assert_type(zmap(_c64_2d, _c64_2d, axis=None), onp.Array2D[np.complex64])
 assert_type(zmap(_c128_2d, _c128_2d, axis=None), onp.Array2D[np.complex128])
 
+assert_type(zmap(_f32_1d, _f64_1d), onp.Array1D[np.float64])
+assert_type(zmap(_f32_2d, _f32_1d), onp.Array2D[np.float32])
+assert_type(zmap(_f32_nd, _f64_nd), onp.ArrayND[Any])
+assert_type(zmap(_f32_nd, _c128_nd), onp.ArrayND[Any])
+assert_type(zmap(_c64_nd, _c128_nd), onp.ArrayND[Any])
+assert_type(zmap(_f32_1d, _c64_1d), onp.ArrayND[np.complex128 | Any])
+assert_type(zmap(_c64_1d, _f64_1d), onp.ArrayND[np.complex128 | Any])
+assert_type(zmap(_f32_0d, _f32_1d), onp.ArrayND[np.float64 | Any, tuple[int] | tuple[Any, ...]])
+assert_type(zmap(1j, _c128_1d), onp.ArrayND[np.complex128 | Any])
+
 # siegelslopes
 
 assert_type(siegelslopes(_f64_1d), SiegelslopesResult[np.float64])

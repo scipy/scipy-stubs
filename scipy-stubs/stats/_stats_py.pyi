@@ -3730,12 +3730,20 @@ def zmap[ShapeT: tuple[int, ...]](  # type: ignore[overload-overlap]
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # known inexact dtype, known shape
 def zmap[ShapeT: tuple[int, ...], InexactT: npc.inexact](
-    scores: nptc.CanArray[ShapeT, np.dtype[InexactT]],
-    compare: nptc.CanArray[ShapeT, np.dtype[InexactT]],
+    scores: onp.ArrayND[InexactT, ShapeT],
+    compare: op.Just[onp.ArrayND[InexactT, ShapeT]] | op.Just[onp.Array1D[InexactT]],
     axis: int | None = 0,
     ddof: int = 0,
     nan_policy: NanPolicy = "propagate",
 ) -> onp.ArrayND[InexactT, ShapeT]: ...
+@overload  # ?d, nd  (workaround)
+def zmap(
+    scores: onp.ArrayND[npc.number | np.bool, _JustAnyShape],
+    compare: onp.ArrayND[npc.number | np.bool],
+    axis: int | None = 0,
+    ddof: int = 0,
+    nan_policy: NanPolicy = "propagate",
+) -> onp.ArrayND[Any]: ...
 @overload  # float 1d
 def zmap(
     scores: onp.ToArrayStrict1D[float, npc.floating64 | npc.integer | np.bool],
@@ -3802,19 +3810,15 @@ def zmap(
 ) -> onp.Array2D[np.complex128]: ...
 @overload  # floating fallback
 def zmap(  # the weird shape-type is a workaround for a bug in pyright's overlapping overload detection on numpy<2.1
-    scores: onp.ToFloatND, compare: onp.ToFloatND, axis: int | None = 0, ddof: int = 0, nan_policy: NanPolicy = "propagate"
-) -> onp.ArrayND[np.float64 | Any, tuple[int] | tuple[Any, ...]]: ...
-@overload  # complex fallback
-def zmap(
-    scores: onp.ToComplexND,
-    compare: onp.ToJustComplexND,
+    scores: onp.ToFloat | onp.ToFloatND,
+    compare: onp.ToFloatND,
     axis: int | None = 0,
     ddof: int = 0,
     nan_policy: NanPolicy = "propagate",
-) -> onp.ArrayND[np.complex128 | Any]: ...
+) -> onp.ArrayND[np.float64 | Any, tuple[int] | tuple[Any, ...]]: ...
 @overload  # complex fallback
 def zmap(
-    scores: onp.ToJustComplexND,
+    scores: onp.ToComplex | onp.ToComplexND,
     compare: onp.ToComplexND,
     axis: int | None = 0,
     ddof: int = 0,
