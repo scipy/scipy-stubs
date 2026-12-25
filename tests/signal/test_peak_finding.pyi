@@ -24,24 +24,24 @@ _f64_1d: onp.Array1D[np.float64]
 
 # argrelmin
 
-assert_type(argrelmin(_i64_1d), tuple[onp.ArrayND[np.intp], ...])
-assert_type(argrelmin(_f64_1d), tuple[onp.ArrayND[np.intp], ...])
-assert_type(argrelmin(_py_f_1d), tuple[onp.ArrayND[np.intp], ...])
+assert_type(argrelmin(_i64_1d), tuple[onp.Array1D[np.intp], ...])
+assert_type(argrelmin(_f64_1d), tuple[onp.Array1D[np.intp], ...])
+assert_type(argrelmin(_py_f_1d), tuple[onp.Array1D[np.intp], ...])
 
 # argrelmax
 
-assert_type(argrelmax(_i64_1d), tuple[onp.ArrayND[np.intp], ...])
-assert_type(argrelmax(_f64_1d), tuple[onp.ArrayND[np.intp], ...])
-assert_type(argrelmax(_py_f_1d), tuple[onp.ArrayND[np.intp], ...])
+assert_type(argrelmax(_i64_1d), tuple[onp.Array1D[np.intp], ...])
+assert_type(argrelmax(_f64_1d), tuple[onp.Array1D[np.intp], ...])
+assert_type(argrelmax(_py_f_1d), tuple[onp.Array1D[np.intp], ...])
 
 # argrelextrema
 
 def _cmp_i64(a: onp.ArrayND[np.int_], b: onp.ArrayND[np.int_]) -> onp.ArrayND[np.bool]: ...
 def _cmp_f64(a: onp.ArrayND[np.float64], b: onp.ArrayND[np.float64]) -> onp.ArrayND[np.bool]: ...
 
-assert_type(argrelextrema(_i64_1d, _cmp_i64), tuple[onp.ArrayND[np.intp], ...])
-assert_type(argrelextrema(_f64_1d, _cmp_f64), tuple[onp.ArrayND[np.intp], ...])
-assert_type(argrelextrema(_py_f_1d, np.greater), tuple[onp.ArrayND[np.intp], ...])
+assert_type(argrelextrema(_i64_1d, _cmp_i64), tuple[onp.Array1D[np.intp], ...])
+assert_type(argrelextrema(_f64_1d, _cmp_f64), tuple[onp.Array1D[np.intp], ...])
+assert_type(argrelextrema(_py_f_1d, np.greater), tuple[onp.Array1D[np.intp], ...])
 
 # peak_prominences
 
