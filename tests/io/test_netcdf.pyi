@@ -23,6 +23,8 @@ _i64_1d: onp.Array1D[np.int64]
 ###
 
 assert_type(netcdf_file(_gzip_file), netcdf_file)
+assert_type(_file.filename, str | Any)
+assert_type(_file.version_byte, int | Any)
 assert_type(_file.createDimension("time", 10), None)
 assert_type(_file.createVariable("temperature", np.float32, ("time",)), netcdf_variable[tuple[Any, ...], np.float32])
 assert_type(_file.history, Any)
