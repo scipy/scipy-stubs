@@ -31,6 +31,8 @@ _bsr_spec3: tuple[onp.ArrayND[ScalarType], onp.Array1D[np.intp], onp.Array1D[np.
 # pyrefly: ignore [no-matching-overload]
 bsr_array(1)  # type: ignore[call-overload]  # pyright: ignore[reportArgumentType, reportCallIssue]
 # pyrefly: ignore [no-matching-overload]
+bsr_array(_py_i_1d)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType, reportCallIssue]
+# pyrefly: ignore [no-matching-overload]
 bsr_matrix(1)  # type: ignore[call-overload]  # pyright: ignore[reportArgumentType, reportCallIssue]
 
 ###
@@ -54,6 +56,8 @@ assert_type(bsr_array(_shape2, dtype=np.uint8), bsr_array[np.uint8])
 assert_type(bsr_array(_shape2, dtype=np.float32), bsr_array[np.float32])
 assert_type(bsr_array(_shape2, dtype=np.complex64), bsr_array[np.complex64])
 assert_type(bsr_array(_shape2, dtype=np.int8, blocksize=(1, 1)), bsr_array[np.int8])
+assert_type(bsr_array(_shape_nd), bsr_array[np.float64])
+assert_type(bsr_array(_shape_nd, dtype=int), bsr_array[np.int64])
 assert_type(bsr_array(_shape_nd, dtype=np.int8), bsr_array[np.int8])
 
 assert_type(bsr_matrix(_shape2), bsr_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
@@ -71,10 +75,10 @@ assert_type(bsr_matrix(_shape2, dtype=np.int8, blocksize=(1, 1)), bsr_matrix[np.
 ###
 # matrix-like (sequences) # ruff: ignore[commented-out-code]
 
-assert_type(bsr_array(_py_b_2d), bsr_array[np.bool])  # type: ignore[assert-type]
-assert_type(bsr_array(_py_i_2d), bsr_array[np.int_])  # type: ignore[assert-type]
-assert_type(bsr_array(_py_f_2d), bsr_array[np.float64])  # type: ignore[assert-type]
-assert_type(bsr_array(_py_2d_c), bsr_array[np.complex128])  # type: ignore[assert-type]
+assert_type(bsr_array(_py_b_2d), bsr_array[np.bool])
+assert_type(bsr_array(_py_i_2d), bsr_array[np.int_])
+assert_type(bsr_array(_py_f_2d), bsr_array[np.float64])
+assert_type(bsr_array(_py_2d_c), bsr_array[np.complex128])
 
 assert_type(bsr_matrix(_py_b_2d), bsr_matrix[np.bool])  # type: ignore[assert-type] # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(bsr_matrix(_py_i_2d), bsr_matrix[np.int_])  # type: ignore[assert-type] # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
@@ -184,7 +188,7 @@ assert_type(isspmatrix_bsr(object()), bool)  # pyright:ignore[reportDeprecated] 
 ###
 # blocksize with matrix-like data (not just _bsr_spec3)
 
-assert_type(bsr_array(_py_i_2d, blocksize=(2, 2)), bsr_array[np.int_])  # type: ignore[assert-type]
+assert_type(bsr_array(_py_i_2d, blocksize=(2, 2)), bsr_array[np.int_])
 assert_type(bsr_array(_data2, blocksize=(2, 2)), bsr_array[ScalarType])
 assert_type(bsr_matrix(_py_i_2d, blocksize=(2, 2)), bsr_matrix[np.int_])  # type: ignore[assert-type] # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(bsr_matrix(_data2, blocksize=(2, 2)), bsr_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
