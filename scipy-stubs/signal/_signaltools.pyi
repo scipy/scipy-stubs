@@ -257,7 +257,7 @@ def correlate(
 @overload  # generic
 def convolve2d[ScalarT: npc.number | np.bool](
     in1: onp.CanArrayND[ScalarT],
-    in2: onp.CanArrayND[ScalarT],
+    in2: op.Just[onp.ArrayND[ScalarT]],
     mode: onp.ConvolveMode = "full",
     boundary: _BoundaryConditions = "fill",
     fillvalue: onp.ToComplex = 0,
@@ -323,7 +323,7 @@ def convolve2d(
 @overload  # generic
 def correlate2d[ScalarT: npc.number | np.bool](
     in1: onp.CanArrayND[ScalarT],
-    in2: onp.CanArrayND[ScalarT],
+    in2: op.Just[onp.ArrayND[ScalarT]],
     mode: onp.ConvolveMode = "full",
     boundary: _BoundaryConditions = "fill",
     fillvalue: onp.ToComplex = 0,

@@ -177,6 +177,8 @@ assert_type(convolve2d(_f32_1d, _f32_1d), onp.Array2D[np.float32])
 assert_type(convolve2d(_f64_1d, _f64_1d), onp.Array2D[np.float64])
 assert_type(convolve2d(_c64_1d, _c64_1d), onp.Array2D[np.complex64])
 assert_type(convolve2d(_c128_1d, _c128_1d), onp.Array2D[np.complex128])
+assert_type(convolve2d(_f32_2d, _f64_2d), onp.Array2D[np.float64])
+assert_type(convolve2d(_f64_2d, _c64_2d), onp.Array2D[Any])
 
 # correlate2d (same as convolve2d)
 
@@ -187,6 +189,8 @@ assert_type(correlate2d(_f32_1d, _f32_1d), onp.Array2D[np.float32])
 assert_type(correlate2d(_f64_1d, _f64_1d), onp.Array2D[np.float64])
 assert_type(correlate2d(_c64_1d, _c64_1d), onp.Array2D[np.complex64])
 assert_type(correlate2d(_c128_1d, _c128_1d), onp.Array2D[np.complex128])
+assert_type(correlate2d(_f32_2d, _f64_2d), onp.Array2D[np.float64])
+assert_type(correlate2d(_f64_2d, _c64_2d), onp.Array2D[Any])
 
 # fftconvolve
 
