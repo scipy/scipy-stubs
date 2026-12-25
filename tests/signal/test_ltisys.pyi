@@ -207,6 +207,9 @@ assert_type(_ss_cont_f64 * _f64_c128_2d, StateSpaceContinuous[np.float64, np.flo
 assert_type(_f64_c128_2d * _ss_cont_f64, StateSpaceContinuous[np.float64, np.float64] | Any)
 assert_type(_ss_cont_f64 + _ss_cont_c128, StateSpaceContinuous[np.float64, np.float64] | Any)
 assert_type(_ss_cont_f64 / _f64_0d, StateSpaceContinuous[np.float64, np.float64])
+assert_type(_ss_cont_f64 / 2, StateSpaceContinuous[np.float64, np.float64])
+assert_type(_ss_cont_f64 / 1j, StateSpaceContinuous[np.float64, np.float64] | Any)
+assert_type(_ss_cont_f64 / _c128, StateSpaceContinuous[np.float64, np.float64] | Any)
 
 # lti
 assert_type(lti(_f64, _f64_1d), TransferFunctionContinuous[np.float64 | Any])  # type: ignore[assert-type]
