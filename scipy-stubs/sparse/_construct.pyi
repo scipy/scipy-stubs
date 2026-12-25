@@ -88,7 +88,7 @@ type _ToBlocksCanStackAs[ScalarT: _Numeric, T] = Seq[Seq[_CanStackAs[ScalarT, T]
 type _ToBlocksSparse[ScalarT: _Numeric] = _ToBlocks[_spbase[ScalarT]]
 type _ToBlocksUnkown = _ToBlocksSparse[_Numeric] | onp.ArrayND[np.object_]
 
-type _ToMatsDiag[ScalarT: _Numeric] = Iterable[_spbase[ScalarT] | onp.ToArrayND[ScalarT]]
+type _ToMatsDiag[ScalarT: _Numeric] = Iterable[_spbase[ScalarT] | onp.ToArrayND[Never, ScalarT]]
 type _ToMatsDiagUnknown = Iterable[_spbase | onp.ArrayND[_Numeric] | complex | Seq[onp.ToComplex] | Seq[onp.ToComplex1D]]
 
 @type_check_only
