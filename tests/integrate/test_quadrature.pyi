@@ -165,6 +165,9 @@ assert_type(cumulative_trapezoid(c128_1d), onp.Array1D[np.complex128])
 assert_type(cumulative_trapezoid(c128_2d), onp.Array2D[np.complex128])
 assert_type(cumulative_trapezoid(c128_nd), onp.ArrayND[np.complex128])
 
+assert_type(cumulative_trapezoid(f32_1d, f32_1d), onp.Array1D[np.float32])
+assert_type(cumulative_trapezoid(f32_1d, f64_1d), onp.ArrayND[Any])
+
 assert_type(cumulative_trapezoid(f64_2d, initial=_f_0d), onp.Array2D[np.float64])
 
 ###
