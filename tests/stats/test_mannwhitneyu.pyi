@@ -39,6 +39,9 @@ _f64_nd: onp.ArrayND[np.float64]
 
 # statistic
 
+# 0d
+assert_type(mannwhitneyu(1, 2.5).statistic, np.float64 | Any)
+
 # 1d
 assert_type(mannwhitneyu(_py_i_1d, _py_i_1d).statistic, np.float64)
 assert_type(mannwhitneyu(_py_f_1d, _py_f_1d).statistic, np.float64)
