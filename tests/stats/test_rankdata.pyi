@@ -1,6 +1,6 @@
 # type-tests for `rankdata` from `stats/_stats_py.pyi`
 
-from typing import assert_type
+from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
@@ -32,6 +32,9 @@ _f64_2d: onp.Array2D[np.float64]
 _f64_3d: onp.Array3D[np.float64]
 _f64_nd: onp.ArrayND[np.float64]
 
+_py_c_1d: list[complex]
+_c64_2d: onp.Array2D[np.complex64]
+
 ###
 
 assert_type(rankdata(_py_i_1d), onp.Array1D[np.float64])
@@ -55,6 +58,10 @@ assert_type(rankdata(_f64_3d), onp.Array1D[np.float64])
 assert_type(rankdata(_i8_nd), onp.Array1D[np.float64])
 assert_type(rankdata(_f16_nd), onp.Array1D[np.float16])
 assert_type(rankdata(_f64_nd), onp.Array1D[np.float64])
+
+assert_type(rankdata(_py_c_1d), onp.ArrayND[np.float64 | Any])
+assert_type(rankdata(_c64_2d), onp.Array1D[np.complex64])
+assert_type(rankdata(_c64_2d, axis=0), onp.Array2D[np.complex64])
 
 assert_type(rankdata(_py_i_1d, axis=0), onp.Array1D[np.float64])
 assert_type(rankdata(_py_f_1d, axis=0), onp.Array1D[np.float64])
