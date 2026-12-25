@@ -26,6 +26,7 @@ c128_mat: csc_array[np.complex128] | np.ndarray[tuple[int, int], np.dtype[np.com
 fc_float_mat: csc_array[np.float32] | csc_array[np.float64]
 fc_complex_mat: csc_array[np.complex64] | csc_array[np.complex128]
 
+b_b: onp.Array1D[np.bool]
 b_f: onp.Array1D[np.float64]
 b_f2d: onp.Array2D[np.float64]
 b_f32: onp.Array1D[np.float32]
@@ -126,6 +127,7 @@ lu_f64 = splu(f64_mat)
 assert_type(lu_f64.solve(b_f), onp.Array1D[np.float64])
 assert_type(lu_f64.solve(b_f2d, "T"), onp.Array2D[np.float64])
 assert_type(lu_f64.solve(b_f, trans="H"), onp.Array1D[np.float64])
+assert_type(lu_f64.solve(b_b), onp.Array1D[np.float64])
 
 lu_c128 = splu(c128_mat)
 assert_type(lu_c128.solve(b_f2d, "T"), onp.Array2D[np.complex128])
