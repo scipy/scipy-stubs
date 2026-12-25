@@ -84,7 +84,7 @@ def shgo(
 ) -> OptimizeResult: ...
 @overload  # minimizer_kwargs={"jac": True, ...}
 def shgo(
-    func: _Fun1D[tuple[onp.ToFloat, onp.ToFloat1D]],
+    func: _Fun1D[tuple[onp.ToFloat | onp.ToFloat1D, onp.ToFloat1D]],
     bounds: _ToBounds,
     args: tuple[object, ...] = (),
     constraints: Constraints | None = None,
@@ -99,7 +99,7 @@ def shgo(
 ) -> OptimizeResult: ...
 @overload  # options={"jac": True, ...}
 def shgo(
-    func: _Fun1D[tuple[onp.ToFloat, onp.ToFloat1D]],
+    func: _Fun1D[tuple[onp.ToFloat | onp.ToFloat1D, onp.ToFloat1D]],
     bounds: _ToBounds,
     args: tuple[object, ...] = (),
     constraints: Constraints | None = None,

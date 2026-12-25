@@ -35,7 +35,10 @@ USERABORT: Final = 7
 RCSTRINGS: Final[dict[_ReturnCode, str]]
 
 def fmin_tnc(
-    func: Callable[..., onp.ToFloat | onp.ToFloat1D] | Callable[..., tuple[onp.ToFloat, onp.ToFloat | onp.ToFloat1D]],
+    func: (
+        Callable[..., onp.ToFloat | onp.ToFloat1D]
+        | Callable[..., tuple[onp.ToFloat | onp.ToFloat1D, onp.ToFloat | onp.ToFloat1D]]
+    ),
     x0: onp.ToFloat | onp.ToFloat1D,
     fprime: Callable[..., onp.ToFloat | onp.ToFloat1D] | None = None,
     args: tuple[object, ...] = (),

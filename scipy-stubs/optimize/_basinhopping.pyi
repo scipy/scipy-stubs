@@ -68,7 +68,7 @@ def basinhopping(
 ) -> _BasinhoppingResult: ...
 @overload  # minimizer_kwargs={"jac": True, ...}
 def basinhopping(
-    func: _Fun1D[tuple[onp.ToFloat, onp.ToFloat1D]],
+    func: _Fun1D[tuple[onp.ToFloat | onp.ToFloat1D, onp.ToFloat1D]],
     x0: onp.ToFloat | onp.ToFloat1D,
     niter: int = 100,
     T: onp.ToFloat = 1.0,
@@ -88,7 +88,7 @@ def basinhopping(
 @overload  # seed=<given>
 @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
 def basinhopping(
-    func: _Fun1D[onp.ToFloat | onp.ToFloat1D | tuple[onp.ToFloat, onp.ToFloat1D]],
+    func: _Fun1D[onp.ToFloat | onp.ToFloat1D | tuple[onp.ToFloat | onp.ToFloat1D, onp.ToFloat1D]],
     x0: onp.ToFloat | onp.ToFloat1D,
     niter: int = 100,
     T: onp.ToFloat = 1.0,
