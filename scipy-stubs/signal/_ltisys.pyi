@@ -63,7 +63,7 @@ type _ToC128Max2D = _ToC128Max1D | onp.ToComplex128_2D
 ###
 
 # numerator, denominator
-type _ToTFContFloat = tuple[_ToFloat012D, _ToComplex01D]
+type _ToTFContFloat = tuple[_ToFloat012D, _ToFloat01D]
 type _ToTFContInexact = tuple[_ToComplex012D, _ToComplex01D]
 type _ToTFContInexact64 = tuple[_ToC128Max2D, _ToC128Max1D]
 # numerator, denominator, dt
