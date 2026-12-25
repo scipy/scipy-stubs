@@ -13,6 +13,7 @@ __all__ = ["abcd_normalize", "cont2discrete", "ss2tf", "ss2zpk", "tf2ss", "zpk2s
 
 type _Tuple4[T] = tuple[T, T, T, T]
 
+type _JustMaxND[ScalarT: np.generic] = op.Just[onp.ArrayND[ScalarT]] | op.Just[ScalarT] | op.JustFloat | op.JustInt
 type _AsF64MaxND = float | npc.floating64 | npc.integer | onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool]
 type _AsF64Max2D = (
     npc.floating64 | onp.ToArray1D[float, npc.floating64 | npc.integer] | onp.ToArray2D[float, npc.floating64 | npc.integer]
@@ -77,10 +78,10 @@ def abcd_normalize(
 ) -> _SystemSS[np.float64]: ...
 @overload  # ~T
 def abcd_normalize[InexactT: npc.inexact](
-    A: op.Just[onp.ArrayND[InexactT]] | InexactT | float | None = None,
-    B: op.Just[onp.ArrayND[InexactT]] | InexactT | float | None = None,
-    C: op.Just[onp.ArrayND[InexactT]] | InexactT | float | None = None,
-    D: op.Just[onp.ArrayND[InexactT]] | InexactT | float | None = None,
+    A: _JustMaxND[InexactT] | None = None,
+    B: _JustMaxND[InexactT] | None = None,
+    C: _JustMaxND[InexactT] | None = None,
+    D: _JustMaxND[InexactT] | None = None,
 ) -> _SystemSS[InexactT]: ...
 @overload  # fallback
 def abcd_normalize(
