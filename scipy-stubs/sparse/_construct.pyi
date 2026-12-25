@@ -61,9 +61,7 @@ type _SpMatrix[ScalarT: _Numeric] = (
     | lil_matrix[ScalarT]
 )
 
-type _ToArray1D2D[ScalarT: _Numeric] = (
-    onp.CanArray[tuple[int] | tuple[int, int], np.dtype[ScalarT]] | Seq[ScalarT | Seq[ScalarT] | onp.CanArrayND[ScalarT]]
-)
+type _ToArray1D2D[ScalarT: _Numeric] = onp.CanArrayND[ScalarT] | Seq[ScalarT | Seq[ScalarT] | onp.CanArrayND[ScalarT]]
 type _ToSpMatrix[ScalarT: _Numeric] = spmatrix[ScalarT] | onp.ToArray2D[Never, ScalarT]
 type _ToSparse1D[ScalarT: _Numeric] = _spbase[ScalarT, tuple[int]] | onp.ToArray1D[Never, ScalarT]
 type _ToSparse2D[ScalarT: _Numeric] = _spbase[ScalarT, tuple[int, int]] | onp.ToArray2D[Never, ScalarT]
@@ -77,8 +75,8 @@ type _FmtDOK = Literal["dok"]
 type _FmtLIL = Literal["lil"]
 
 # TODO(julvandenbroeck): find a way to separate float and complex
-type _ToComplex1D2D = onp.CanArray[tuple[int] | tuple[int, int], np.dtype[_Numeric]] | Seq[complex | onp.ToComplex1D]
-type _Offsets = int | Seq[int] | onp.Array1D[npc.integer]
+type _ToComplex1D2D = onp.CanArrayND[_Numeric] | Seq[complex | onp.ToComplex1D]
+type _Offsets = int | Seq[int] | onp.CanArrayND[npc.integer]
 
 type _DataRVS = Callable[[int], onp.ArrayND[_Numeric]]
 
