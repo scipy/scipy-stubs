@@ -60,6 +60,8 @@ assert_type(firwin_2d((3, 4), "hann", fc=_u8_1d, circular=True), onp.Array2D[np.
 assert_type(firwin_2d((3, 4), "hann", fc=_i16_1d, circular=True), onp.Array2D[np.float64])
 assert_type(firwin_2d((3, 4), "hann", fc=_f32_1d, circular=True), onp.Array2D[np.float64])
 assert_type(firwin_2d((3, 4), "hann", fc=_f64_1d, circular=True), onp.Array2D[np.float64])
+assert_type(firwin_2d([3, 4], _py_str_1d, fc=0.5), onp.Array2D[np.float64])
+assert_type(firwin_2d([3, 4], "hann", fc=0.5, circular=True), onp.Array2D[np.float64])
 
 # firwin2
 
@@ -85,6 +87,9 @@ assert_type(firls(9, _u8_2d, _u8_2d), onp.Array1D[np.float64])
 assert_type(firls(9, _i16_2d, _i16_2d), onp.Array1D[np.float64])
 assert_type(firls(9, _f32_2d, _f32_2d), onp.Array1D[np.float64])
 assert_type(firls(9, _f64_2d, _f64_2d), onp.Array1D[np.float64])
+
+assert_type(firls(9, _f64_1d, _f64_2d), onp.Array1D[np.float64])
+assert_type(firls(9, _f64_2d, _f64_1d), onp.Array1D[np.float64])
 
 # remez
 

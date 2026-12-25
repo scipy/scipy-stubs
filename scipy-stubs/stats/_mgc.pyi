@@ -1,5 +1,6 @@
 from collections.abc import Callable, Iterable, Sequence
-from typing import Self, TypedDict, type_check_only
+from typing import Self, type_check_only
+from typing_extensions import TypedDict
 
 import numpy as np
 import optype.numpy as onp
@@ -12,7 +13,7 @@ __all__ = ["multiscale_graphcorr"]
 ###
 
 @type_check_only
-class _MGCDict(TypedDict):
+class _MGCDict(TypedDict, closed=True):
     mgc_map: onp.Array2D[np.float64]
     opt_scale: Sequence[int | np.intp]  # list of size 2
     null_dist: onp.Array1D[np.float64]
@@ -36,7 +37,7 @@ def multiscale_graphcorr[T, R](
     y: onp.ArrayND[npc.floating | npc.integer | np.bool],
     compute_distance: Callable[[onp.ArrayND[np.float64]], onp.ArrayND[npc.floating]] | None = ...,
     reps: int = 1000,
-    workers: int | Callable[[Callable[[T], R], Iterable[T]], Sequence[R]] = 1,
+    workers: int | Callable[[Callable[[T], R], Iterable[T]], Iterable[R]] = 1,
     is_twosamp: bool = False,
     random_state: onp.random.ToRNG | None = None,
 ) -> MGCResult: ...

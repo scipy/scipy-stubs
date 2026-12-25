@@ -2,6 +2,7 @@ import inspect
 import multiprocessing.pool as mpp
 import sys
 import types
+from _typeshed import Incomplete
 from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from contextlib import _GeneratorContextManager
 from typing import Any, Concatenate, Final, Generic, NamedTuple, Never, Self, SupportsIndex, overload, override
@@ -18,17 +19,15 @@ _T_contra = TypeVar("_T_contra", default=Never, contravariant=True)
 
 ###
 
-copy_if_needed: Final = None
+USING_ACCELERATE: Final[bool] = ...
+HAS_LP64: Final[bool] = ...
+HAS_ILP64: Final[bool] = ...
 
 # NOTE: These aliases are implictly exported at runtime (I don't like this).
 # NOTE: We can't use unions here because of a bug in mypy/stubtest
 type IntNumber = Any
 type DecimalNumber = Any
-type _RNG = Any
 type SeedType = Any
-
-# see https://github.com/scipy/scipy/pull/25225
-GeneratorType = TypeVar("GeneratorType", bound=_RNG)  # ruff: ignore[public-type-var-in-stub]
 
 if sys.version_info >= (3, 14):
     def wrapped_inspect_signature(callable: Callable[..., object]) -> inspect.Signature: ...
@@ -133,4 +132,21 @@ def normalize_axis_index[AxisT: npc.integer](axis: int | AxisT, ndim: AxisT) -> 
 def normalize_axis_index[AxisT: npc.integer](axis: AxisT, ndim: onp.NDim | AxisT) -> AxisT: ...
 
 #
-def broadcastable(shape_a: tuple[int, ...], shape_b: tuple[int, ...]) -> bool: ...
+def broadcastable(*shapes: tuple[int, ...]) -> bool: ...
+
+#
+def validate_from_signature(
+    names: Sequence[str], core_shapes: Sequence[tuple[int, ...]], signature: str
+) -> dict[str, int | Any]: ...
+def output_from_signature(
+    arrays: Sequence[Incomplete],
+    signature: str,
+    batch_shape: tuple[int, ...],
+    letter_to_length: dict[str, int | Any],
+    zero_size_fill: float | None,
+    ignore_dtypes: int,
+) -> Incomplete: ...
+
+#
+def get_pickle_state(obj: object, *, exclude: Iterable[str] = ()) -> Incomplete: ...
+def set_pickle_state(obj: object, state: Incomplete) -> None: ...

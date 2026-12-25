@@ -2,6 +2,7 @@ from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
+from optype.test import assert_subtype
 
 from scipy.special import (
     ai_zeros,
@@ -63,12 +64,17 @@ from scipy.special import (
 )
 
 _bool_nd: onp.ArrayND[np.bool]
+_i64_0d: onp.Array0D[np.int64]
 _i64_nd: onp.ArrayND[np.int64]
 _f32_1d: onp.Array1D[np.float32]
+_f32_dtype_opt: type[np.float32] | None
+_f32_1d_mmap: np.memmap[tuple[int], np.dtype[np.float32]]
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 _f64_nd: onp.ArrayND[np.float64]
 _c128_nd: onp.ArrayND[np.complex128]
+_any: Any
+_f_or_f64_nd: float | onp.ArrayND[np.float64]
 
 # sinc
 assert_type(sinc(np.float32(1.0)), np.float32)
@@ -184,15 +190,19 @@ assert_type(assoc_laguerre(1.0, 3), np.float64)
 assert_type(assoc_laguerre(1j, 3), np.complex128)
 assert_type(assoc_laguerre(1.0, 3, _f64_nd), onp.ArrayND[np.float64])
 assert_type(assoc_laguerre(1.0, _i64_nd), onp.ArrayND[np.float64])
+assert_type(assoc_laguerre(1.0, _f64_nd), onp.ArrayND[np.float64])
 assert_type(assoc_laguerre(_f64_nd, 3), onp.ArrayND[np.float64])
 assert_type(assoc_laguerre(1j, 3, _f64_nd), onp.ArrayND[np.complex128])
 assert_type(assoc_laguerre(1j, _i64_nd), onp.ArrayND[np.complex128])
+assert_type(assoc_laguerre(1j, _f64_nd), onp.ArrayND[np.complex128])
 assert_type(assoc_laguerre(_c128_nd, 3), onp.ArrayND[np.complex128])
 
 # polygamma
 assert_type(polygamma(1, 1.0), onp.Array0D[np.float64])
 assert_type(polygamma(1, _f64_nd), onp.ArrayND[np.float64])
 assert_type(polygamma(_i64_nd, 1.0), onp.ArrayND[np.float64])
+assert_subtype[onp.ArrayND[np.float64]](polygamma(1, _any))
+assert_type(polygamma(1, _f_or_f64_nd), onp.ArrayND[np.float64])
 
 # mathieu_even_coef
 assert_type(mathieu_even_coef(1, 1.0), onp.Array1D[np.float64])
@@ -289,6 +299,7 @@ assert_type(obl_cv_seq(1, 2, 1.0), onp.Array1D[np.float64])
 
 # comb
 assert_type(comb(5, 2, exact=True), int)
+assert_type(comb(5, _i64_0d, exact=True), int)
 assert_type(comb(5.0, 2.0), np.float64)
 assert_type(comb(5.0, _f64_nd), onp.ArrayND[np.float64])
 assert_type(comb(_f64_nd, 2.0), onp.ArrayND[np.float64])
@@ -323,8 +334,12 @@ assert_type(factorialk(5, 2, exact=True), int)
 assert_type(factorialk(5.0, 2), np.float64)
 assert_type(factorialk(_i64_nd, 2, exact=True), onp.ArrayND[np.int_ | np.object_])
 assert_type(factorialk(_f64_nd, 2), onp.ArrayND[np.float64])
-assert_type(factorialk(1j, 2, extend="complex"), np.complex128)
-assert_type(factorialk(_c128_nd, 2, extend="complex"), onp.ArrayND[np.complex128])
+assert_type(factorialk(5, 2.5, extend="complex"), np.float64 | Any)
+assert_type(factorialk(5, 1j, extend="complex"), np.complex128 | Any)
+assert_type(factorialk(1j, 2, extend="complex"), np.complex128 | Any)
+assert_type(factorialk(_f64_nd, 2.5, extend="complex"), onp.ArrayND[np.float64 | Any])
+assert_type(factorialk(_f64_nd, 1j, extend="complex"), onp.ArrayND[np.complex128 | Any])
+assert_type(factorialk(_c128_nd, 2, extend="complex"), onp.ArrayND[np.complex128 | Any])
 
 # stirling2
 assert_type(stirling2(5, 2, exact=True), int)
@@ -360,13 +375,21 @@ assert_type(softplus(np.int32(1)), np.float64 | Any)
 assert_type(softplus(np.float32(1.0)), np.float32)
 assert_type(softplus(_i64_nd), onp.ArrayND[np.float64 | Any])
 assert_type(softplus(_f32_1d), onp.Array1D[np.float32])
+assert_type(softplus(_f32_1d_mmap), onp.Array1D[np.float32])
 assert_type(softplus(_f64_1d), onp.Array1D[np.float64])
+assert_type(softplus(_f64_nd), onp.ArrayND[np.float64])
 assert_type(softplus(np.float32(1.0), dtype=np.float32), np.float32)
+assert_type(softplus(np.float32(1.0), dtype=np.float64), np.float64)
 assert_type(softplus(_f64_2d, dtype=np.float64), onp.Array2D[np.float64])
+assert_type(softplus(_f64_nd, dtype=np.float64), onp.ArrayND[np.float64])
+assert_type(softplus(_f32_1d, dtype=np.float32), onp.Array1D[np.float32])
+assert_type(softplus(_f32_1d, dtype=np.float64), onp.Array1D[np.float64])
+assert_type(softplus(_f32_1d, dtype=_f32_dtype_opt), onp.Array1D[np.float32])
 assert_type(softplus(1.0, where=True), np.float64)
 assert_type(softplus(1.0, where=_bool_nd), onp.ArrayND[np.float64 | Any])
 assert_type(softplus(_f64_nd, out=_f64_nd), onp.ArrayND[np.float64])
 assert_type(softplus(_f32_1d, out=_f64_nd), onp.ArrayND[np.float64])
+assert_type(softplus(_f64_nd, out=(_f64_nd,)), onp.ArrayND[np.float64])
 assert_type(softplus(1.0, dtype=np.float32), np.float32)
 assert_type(softplus(1.0, dtype="float32"), np.float64 | Any)
 assert_type(softplus(_i64_nd, dtype="float32"), onp.ArrayND[np.float64 | Any, tuple[int] | tuple[Any, ...]])

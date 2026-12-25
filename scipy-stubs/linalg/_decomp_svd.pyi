@@ -15,6 +15,8 @@ type _SVD_ND[ScalarT1: np.generic, ScalarT2: np.generic] = tuple[
     onp.ArrayND[ScalarT1],
 ]  # fmt: skip
 
+type _ToArrayMax2D[PyScalarT, ScalarT: np.generic] = onp.ToArray2D[PyScalarT, ScalarT] | onp.ToArray1D[PyScalarT, ScalarT]
+
 type _LapackDriver = Literal["gesdd", "gesvd"]
 
 # workaround for mypy & pyright's failure to conform to the overload typing specification
@@ -24,7 +26,7 @@ type _JustAnyShape = tuple[Never, Never, Never, Never]
 
 @overload  # nd float64
 def svd(
-    a: onp.ToArrayND[float, npc.floating80 | npc.floating64 | npc.integer | np.bool],
+    a: onp.ToArrayND[float, npc.floating80 | npc.floating64 | npc.integer64 | npc.integer32],
     full_matrices: bool = True,
     compute_uv: Literal[True] = True,
     overwrite_a: bool = False,
@@ -33,7 +35,7 @@ def svd(
 ) -> _SVD_ND[np.float64, np.float64]: ...
 @overload  # nd float32
 def svd(
-    a: onp.CanArrayND[np.float32 | np.float16],
+    a: onp.CanArrayND[np.float32 | np.float16 | npc.integer16 | npc.integer8 | np.bool],
     full_matrices: bool = True,
     compute_uv: Literal[True] = True,
     overwrite_a: bool = False,
@@ -60,7 +62,7 @@ def svd(
 ) -> _SVD_ND[np.complex64, np.float32]: ...
 @overload  # nd float64 | complex128, compute_uv=False (keyword)
 def svd(
-    a: onp.ToArrayND[complex, npc.inexact80 | npc.inexact64 | npc.integer | np.bool],
+    a: onp.ToArrayND[complex, npc.inexact80 | npc.inexact64 | npc.integer64 | npc.integer32],
     full_matrices: bool = True,
     *,
     compute_uv: Literal[False],
@@ -70,7 +72,7 @@ def svd(
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # nd float32 | complex64, compute_uv=False (keyword)
 def svd(
-    a: onp.CanArrayND[npc.inexact32 | np.float16],
+    a: onp.CanArrayND[npc.inexact32 | np.float16 | npc.integer16 | npc.integer8 | np.bool],
     full_matrices: bool = True,
     *,
     compute_uv: Literal[False],
@@ -114,9 +116,9 @@ def svdvals(a: onp.ToComplexND, overwrite_a: bool = False, check_finite: bool = 
 
 #
 @overload
-def diagsvd[RealT: np.bool | npc.integer | npc.floating](
-    s: onp.ToArrayND[RealT, RealT], M: SupportsIndex, N: SupportsIndex
-) -> onp.ArrayND[RealT]: ...
+def diagsvd[ScalarT: npc.number | np.bool](
+    s: onp.ToArrayND[ScalarT, ScalarT], M: SupportsIndex, N: SupportsIndex
+) -> onp.ArrayND[ScalarT]: ...
 @overload
 def diagsvd(s: onp.SequenceND[bool], M: SupportsIndex, N: SupportsIndex) -> onp.ArrayND[np.bool]: ...
 @overload
@@ -127,43 +129,78 @@ def diagsvd(s: onp.SequenceND[op.JustFloat], M: SupportsIndex, N: SupportsIndex)
 #
 @overload
 def orth(
-    A: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool], rcond: float | None = None
-) -> onp.ArrayND[np.float64]: ...
+    A: _ToArrayMax2D[float, npc.floating80 | npc.floating64 | npc.integer64 | npc.integer32],
+    rcond: float | None = None,
+    *,
+    overwrite_a: bool = False,
+    check_finite: bool = True,
+    lapack_driver: _LapackDriver = "gesdd",
+) -> onp.Array2D[np.float64]: ...
 @overload
-def orth(A: onp.ToJustComplex128_ND, rcond: float | None = None) -> onp.ArrayND[np.complex128]: ...
+def orth(
+    A: _ToArrayMax2D[op.JustComplex, npc.complexfloating160 | npc.complexfloating128],
+    rcond: float | None = None,
+    *,
+    overwrite_a: bool = False,
+    check_finite: bool = True,
+    lapack_driver: _LapackDriver = "gesdd",
+) -> onp.Array2D[np.complex128]: ...
 @overload
 def orth[InexactT: np.float32 | np.float64 | np.complex64 | np.complex128](
-    A: onp.ToArrayND[InexactT, InexactT], rcond: float | None = None
-) -> onp.ArrayND[InexactT]: ...
+    A: _ToArrayMax2D[InexactT, InexactT],
+    rcond: float | None = None,
+    *,
+    overwrite_a: bool = False,
+    check_finite: bool = True,
+    lapack_driver: _LapackDriver = "gesdd",
+) -> onp.Array2D[InexactT]: ...
+@overload
+def orth(
+    A: onp.ToComplex2D | onp.ToComplex1D,
+    rcond: float | None = None,
+    *,
+    overwrite_a: bool = False,
+    check_finite: bool = True,
+    lapack_driver: _LapackDriver = "gesdd",
+) -> onp.Array2D[np.float64 | Any]: ...
 
 #
 @overload
 def null_space(
-    A: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
+    A: _ToArrayMax2D[float, npc.floating80 | npc.floating64 | npc.integer64 | npc.integer32],
     rcond: float | None = None,
     *,
     overwrite_a: bool = False,
     check_finite: bool = True,
     lapack_driver: _LapackDriver = "gesdd",
-) -> onp.ArrayND[np.float64]: ...
+) -> onp.Array2D[np.float64]: ...
 @overload
 def null_space(
-    A: onp.ToJustComplex128_ND,
+    A: _ToArrayMax2D[op.JustComplex, npc.complexfloating160 | npc.complexfloating128],
     rcond: float | None = None,
     *,
     overwrite_a: bool = False,
     check_finite: bool = True,
     lapack_driver: _LapackDriver = "gesdd",
-) -> onp.ArrayND[np.complex128]: ...
+) -> onp.Array2D[np.complex128]: ...
 @overload
 def null_space[InexactT: np.float32 | np.float64 | np.complex64 | np.complex128](
-    A: onp.ToArrayND[InexactT, InexactT],
+    A: _ToArrayMax2D[InexactT, InexactT],
     rcond: float | None = None,
     *,
     overwrite_a: bool = False,
     check_finite: bool = True,
     lapack_driver: _LapackDriver = "gesdd",
-) -> onp.ArrayND[InexactT]: ...
+) -> onp.Array2D[InexactT]: ...
+@overload
+def null_space(
+    A: onp.ToComplex2D | onp.ToComplex1D,
+    rcond: float | None = None,
+    *,
+    overwrite_a: bool = False,
+    check_finite: bool = True,
+    lapack_driver: _LapackDriver = "gesdd",
+) -> onp.Array2D[np.float64 | Any]: ...
 
 #
 @overload  # ?d +f64  (workaround)

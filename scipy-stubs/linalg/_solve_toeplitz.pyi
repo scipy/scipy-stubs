@@ -4,7 +4,7 @@ import numpy as np
 import optype.numpy as onp
 
 def levinson[
-    dz: (np.float64, np.complex128)  # static-typing analogue of the `cdef fused dz: ...`
+    dz: (np.float32, np.float64, np.complex64, np.complex128)  # static-typing analogue of the `cdef fused dz: ...`
 ](
     a: onp.ArrayND[dz],  # shape: (2n - 1,)
     b: onp.ArrayND[dz],  # shape: (n,)

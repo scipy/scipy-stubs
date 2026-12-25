@@ -13,6 +13,8 @@ from scipy.integrate import cumulative_simpson, cumulative_trapezoid, fixed_quad
 ###
 
 _f_0d: float
+_i64_0d: np.int64
+_f32_0d: np.float32
 
 bool_1d: list[bool]
 int_1d: list[int]
@@ -77,6 +79,9 @@ assert_type(trapezoid(c64_nd), Any)
 assert_type(trapezoid(c128_1d), np.complex128)
 assert_type(trapezoid(c128_2d), onp.Array1D[np.complex128])
 assert_type(trapezoid(c128_nd), Any)
+
+assert_type(trapezoid(f32_1d, dx=_f32_0d), np.float32)
+assert_type(trapezoid(f64_2d, dx=_i64_0d), onp.Array1D[np.float64])
 
 ###
 # simpson
@@ -144,6 +149,8 @@ assert_type(romb(c64_nd), Any)
 assert_type(romb(c128_1d), np.complex128)
 assert_type(romb(c128_2d), onp.Array1D[np.complex128])
 assert_type(romb(c128_nd), Any)
+
+assert_type(romb(f64_1d, dx=_f32_0d), np.float64)
 
 ###
 # cumulative_trapezoid
@@ -242,9 +249,17 @@ assert_type(cumulative_simpson(c128_1d), onp.Array1D[np.complex128])
 assert_type(cumulative_simpson(c128_2d), onp.Array2D[np.complex128])
 assert_type(cumulative_simpson(c128_nd), onp.ArrayND[np.complex128])
 
+assert_type(cumulative_simpson(float_2d, dx=float_2d), onp.Array2D[np.float64])
+assert_type(cumulative_simpson(f32_2d, dx=float_2d), onp.Array2D[np.float64])
+assert_type(cumulative_simpson(f64_2d, dx=f64_2d), onp.Array2D[np.float64])
+assert_type(cumulative_simpson(c64_2d, dx=f64_2d), onp.Array2D[np.complex128])
+
+assert_type(cumulative_simpson(f64_1d, initial=_f32_0d), onp.Array1D[np.float64])
+
 ###
 # fixed_quad
 
+def _f_py_0(x: npt.NDArray[np.float64]) -> float: ...
 def _f_f16_1(x: npt.NDArray[np.float64]) -> onp.Array1D[np.float16]: ...
 def _f_f32_1(x: npt.NDArray[np.float64]) -> onp.Array1D[np.float32]: ...
 def _f_f64_1(x: npt.NDArray[np.float64]) -> onp.Array1D[np.float64]: ...
@@ -261,6 +276,7 @@ def _f_c64_2(x: npt.NDArray[np.float64]) -> onp.Array2D[np.complex64]: ...
 def _f_c128_2(x: npt.NDArray[np.float64]) -> onp.Array2D[np.complex128]: ...
 def _f_c160_2(x: npt.NDArray[np.float64]) -> onp.Array2D[npc.complexfloating160]: ...
 def _f_m64_2(x: npt.NDArray[np.float64]) -> onp.Array2D[np.timedelta64]: ...
+def _f_b1_n(x: npt.NDArray[np.float64]) -> npt.NDArray[np.bool]: ...
 def _f_f16_n(x: npt.NDArray[np.float64]) -> npt.NDArray[np.float16]: ...
 def _f_f32_n(x: npt.NDArray[np.float64]) -> npt.NDArray[np.float32]: ...
 def _f_f64_n(x: npt.NDArray[np.float64]) -> npt.NDArray[np.float64]: ...
@@ -270,6 +286,7 @@ def _f_c128_n(x: npt.NDArray[np.float64]) -> npt.NDArray[np.complex128]: ...
 def _f_c160_n(x: npt.NDArray[np.float64]) -> npt.NDArray[npc.complexfloating160]: ...
 def _f_m64_n(x: npt.NDArray[np.float64]) -> npt.NDArray[np.timedelta64]: ...
 def _f_obj_n(x: npt.NDArray[np.float64]) -> npt.NDArray[np.object_]: ...
+def _f_f64_0n(x: npt.NDArray[np.float64]) -> np.float64 | npt.NDArray[np.float64]: ...
 
 # https://github.com/facebook/pyrefly/issues/3974
 assert_type(fixed_quad(_f_f16_1, 0.0, 1.0), tuple[np.float64, None])  # pyrefly:ignore[assert-type]
@@ -305,6 +322,9 @@ _r = qmc_quad(lambda x: x, 0, 1)
 _r = qmc_quad(lambda x: x, [0, -1], [1, 1])
 assert_type(_r.integral, np.float64)
 assert_type(_r.standard_error, np.float64)
+assert_type(qmc_quad(_f_f64_0n, 0, 1).integral, np.float64)
+assert_type(qmc_quad(_f_b1_n, 0, 1).integral, np.float64)
+assert_type(qmc_quad(_f_py_0, 0, 1).integral, np.float64)
 
 ###
 # newton-cotes
@@ -314,4 +334,5 @@ assert_type(newton_cotes(rn=5), tuple[onp.Array1D[np.float64], float])
 assert_type(newton_cotes(5, 1), tuple[onp.Array1D[np.float64], float])
 assert_type(newton_cotes(5, equal=1), tuple[onp.Array1D[np.float64], float])
 assert_type(newton_cotes(rn=5, equal=1), tuple[onp.Array1D[np.float64], float])
+assert_type(newton_cotes(_i64_0d), tuple[onp.Array1D[np.float64], float])
 assert_type(newton_cotes(f64_1d), tuple[onp.Array1D[np.float64], float])

@@ -48,6 +48,7 @@ f64_nd: onp.ArrayND[np.float64]
 c64_nd: onp.ArrayND[np.complex64]
 c128_nd: onp.ArrayND[np.complex128]
 _axes: tuple[int]
+_axes_list: list[int]
 _i64: np.int64
 _i64_1d: onp.Array1D[np.int64]
 
@@ -130,6 +131,7 @@ assert_type(convolve(complex_2d, weights_nd, origin=(0, 1)), onp.ArrayND[np.comp
 assert_type(convolve(f64_nd, weights_nd, output=np.float32, origin=(0, 1)), onp.ArrayND[np.float32])
 assert_type(convolve(f64_nd, c128_nd, output="f4", origin=(0, 1)), onp.ArrayND[Any])
 assert_type(convolve(i32_2d, weights_nd, output=f64_2d), onp.ArrayND[np.float64])
+convolve(f64_2d, weights_nd, mode=["reflect", "wrap"])  # type: ignore[call-overload]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
 
 ###
 # prewitt
@@ -166,6 +168,7 @@ assert_type(laplace(complex_2d), onp.ArrayND[np.complex128])
 assert_type(laplace(f64_nd), onp.ArrayND[np.float64])
 assert_type(laplace(c128_nd), onp.ArrayND[np.complex128])
 assert_type(laplace(i32_2d, output=f64_2d), onp.ArrayND[np.float64])
+assert_type(laplace(f64_nd, axes=1), onp.ArrayND[np.float64])
 
 ###
 # gaussian_laplace
@@ -241,6 +244,7 @@ assert_type(uniform_filter(f64_nd), onp.ArrayND[np.float64])
 assert_type(uniform_filter(c128_nd), onp.ArrayND[np.complex128])
 assert_type(uniform_filter(i32_2d, output=f64_2d), onp.ArrayND[np.float64])
 assert_type(uniform_filter(f64_2d, size=_i64), onp.Array2D[np.float64])
+assert_type(uniform_filter(f64_2d, axes=_axes_list), onp.Array2D[np.float64])
 
 ###
 # maximum_filter1d
@@ -339,10 +343,12 @@ assert_type(uniform_filter(f64_nd, output=np.float32), onp.ArrayND[np.float32])
 # Callback-based filters: helper callables
 
 def _deriv(a: np.ndarray[Any, np.dtype[np.float64]], axis: int, output: Any, mode: Any, cval: Any) -> onp.ArrayND[Any]: ...
+def _deriv_opt(a: onp.ArrayND[np.float64], axis: int, output: Any, mode: str, cval: float) -> onp.ArrayND[np.float64] | None: ...
 def _filter1d(iline: onp.Array1D[np.float64], oline: onp.Array1D[np.float64]) -> None: ...
 def _filternd(buffer: onp.Array1D[np.float64]) -> float: ...
 def _vf_func(arr: onp.Array1D[Any]) -> np.float64: ...
 def _vf_func_nd(arr: onp.ArrayND[np.float64], *, axis: tuple[int, ...]) -> onp.ArrayND[np.float64]: ...
+def _vf_func_c128(arr: onp.ArrayND[np.complex128], *, axis: tuple[int, ...]) -> onp.ArrayND[np.complex128]: ...
 
 ###
 # generic_laplace
@@ -351,6 +357,7 @@ assert_type(generic_laplace(f64_2d, _deriv, axes=_axes), onp.Array2D[np.float64]
 assert_type(generic_laplace(float_2d, _deriv), onp.ArrayND[np.float64])  # type: ignore[assert-type]  # pyrefly: ignore[assert-type]
 assert_type(generic_laplace(complex_2d, _deriv), onp.ArrayND[Any])
 assert_subtype[onp.ArrayND[np.float64]](generic_laplace(i32_2d, _deriv, output=f64_2d))
+assert_subtype[onp.ArrayND[np.float64]](generic_laplace(f64_nd, _deriv_opt))
 
 ###
 # generic_gradient_magnitude
@@ -359,6 +366,7 @@ assert_type(generic_gradient_magnitude(f64_2d, _deriv, axes=_axes), onp.Array2D[
 assert_type(generic_gradient_magnitude(float_2d, _deriv), onp.ArrayND[np.float64])  # type: ignore[assert-type]  # pyrefly: ignore[assert-type]
 assert_type(generic_gradient_magnitude(complex_2d, _deriv), onp.ArrayND[Any])
 assert_subtype[onp.ArrayND[np.float64]](generic_gradient_magnitude(i32_2d, _deriv, output=f64_2d))
+assert_subtype[onp.ArrayND[np.float64]](generic_gradient_magnitude(f64_nd, _deriv_opt))
 
 ###
 # generic_filter1d
@@ -385,3 +393,7 @@ assert_type(generic_filter(i32_2d, _filternd, size=3, output=f64_2d), onp.ArrayN
 assert_type(vectorized_filter(f64_2d, _vf_func_nd, size=3, mode="valid", batch_memory=np.inf), onp.ArrayND[np.float64])
 assert_type(vectorized_filter(float_2d, _vf_func, size=3), onp.ArrayND[np.float64])  # type: ignore[assert-type]  # mypy bug
 assert_type(vectorized_filter(f64_2d, _vf_func_nd, size=3, output=f32_2d), onp.ArrayND[np.float32])
+assert_type(vectorized_filter(f64_nd, _vf_func_nd, size=3, axes=1), onp.ArrayND[np.float64])
+assert_type(vectorized_filter(_c128_1d, _vf_func_c128, size=3, mode="constant", cval=1j), onp.ArrayND[np.complex128])
+assert_type(vectorized_filter(f64_2d, _vf_func_nd, size=[3, 3]), onp.ArrayND[np.float64])
+assert_type(vectorized_filter(f64_2d, _vf_func_nd, footprint=[[True, False], [False, True]]), onp.ArrayND[np.float64])

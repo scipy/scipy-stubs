@@ -1,5 +1,5 @@
-from collections.abc import Callable, Mapping, Sequence
-from typing import Any, Concatenate, Generic, Literal, NamedTuple, Protocol, overload, type_check_only
+from collections.abc import Callable, Mapping
+from typing import Any, Concatenate, Final, Generic, Literal, NamedTuple, Protocol, Self, overload, type_check_only
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -12,7 +12,7 @@ from scipy.optimize import OptimizeResult
 ###
 
 type _Params = Mapping[str, onp.ToFloat]
-type _Bounds = Mapping[str, tuple[onp.ToFloat, onp.ToFloat]] | Sequence[tuple[onp.ToFloat, onp.ToFloat]]
+type _Bounds = Mapping[str, onp.ToFloat1D] | onp.ToFloat2D
 
 type _GOFStatName = Literal["ad", "ks", "cvm", "filliben"]
 type _FitMethod = Literal["mle", "mse"]
@@ -35,14 +35,23 @@ class _GOFStatFunc(Protocol):
         self, dist: rv_continuous_frozen, data: onp.ArrayND[np.float64], /, *, axis: int
     ) -> onp.ToFloat | onp.ToFloatND: ...
 
+# tuple of at least size 1
+@type_check_only
+class _FitParams(tuple[np.float64, *tuple[np.float64, ...]]):
+    loc: Final[np.float64]
+    _fields: Final[tuple[str, ...]]
+
+    def __getattr__(self, name: str, /) -> np.float64: ...
+    def _asdict(self, /) -> dict[str, np.float64]: ...
+    def _replace(self, /, **kwds: onp.ToFloat) -> Self: ...
+
 _PXFT_co = TypeVar("_PXFT_co", bound=Callable[Concatenate[onp.ToFloat, ...], np.float64], default=_PXF1n | _PXF2n, covariant=True)
 
 ###
 
 class FitResult(Generic[_PXFT_co]):
-    # tuple of at least size 1
     pxf: _PXFT_co
-    params: tuple[np.float64, *tuple[np.float64, ...]]
+    params: _FitParams
     success: bool | None
     message: str | None
     discrete: bool
@@ -74,7 +83,7 @@ def fit(
     *,
     guess: _Params | onp.ToFloat1D | None = None,
     method: _FitMethod = "mle",
-    optimizer: _Optimizer = ...,
+    optimizer: _Optimizer | None = None,
 ) -> FitResult[_PXF1n]: ...
 @overload
 def fit(
@@ -84,7 +93,7 @@ def fit(
     *,
     guess: _Params | onp.ToFloat1D | None = None,
     method: _FitMethod = "mle",
-    optimizer: _Optimizer = ...,
+    optimizer: _Optimizer | None = None,
 ) -> FitResult[_PXF2n]: ...
 
 #

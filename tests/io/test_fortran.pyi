@@ -5,6 +5,7 @@ import optype.numpy as onp
 
 from scipy.io import FortranFile
 
+_f32: np.float32
 _i32_1d: onp.Array1D[np.int32]
 
 ###
@@ -12,6 +13,7 @@ _i32_1d: onp.Array1D[np.int32]
 _f = FortranFile("test.unf", "w")
 assert_type(_f, FortranFile)
 assert_type(_f.write_record(_i32_1d), None)
+assert_type(_f.write_record(_f32, 1.0), None)
 
 _f.read_record()  # type:ignore[call-overload] # pyright:ignore[reportCallIssue] # pyrefly:ignore[no-matching-overload]
 

@@ -9,6 +9,8 @@ from scipy.linalg import qr_delete, qr_insert, qr_update
 
 ###
 
+i64_1d: onp.Array1D[np.int64]
+
 f32_nd: onp.ArrayND[np.float32]
 f64_nd: onp.ArrayND[np.float64]
 c64_nd: onp.ArrayND[np.complex64]
@@ -31,6 +33,7 @@ assert_type(qr_delete(c64_nd, c64_nd, 0), _QRc64)
 assert_type(qr_delete(c128_nd, c128_nd, 0), _QRc128)
 assert_type(qr_delete(py_float_2d, py_float_2d, 0), _QRf64)
 assert_type(qr_delete(py_complex_2d, py_complex_2d, 0), _QRc128)
+assert_type(qr_delete(f64_nd, f64_nd, i64_1d), _QRf64)
 
 ###
 # qr_insert
@@ -41,6 +44,7 @@ assert_type(qr_insert(c64_nd, c64_nd, c64_nd, 0), _QRc64)
 assert_type(qr_insert(c128_nd, c128_nd, c128_nd, 0), _QRc128)
 assert_type(qr_insert(py_float_2d, py_float_2d, py_float_2d, 0), _QRf64)
 assert_type(qr_insert(py_complex_2d, py_complex_2d, py_complex_2d, 0), _QRc128)
+assert_type(qr_insert(f64_nd, f64_nd, f64_nd, i64_1d), _QRf64)
 
 ###
 # qr_update

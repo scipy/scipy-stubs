@@ -1,4 +1,4 @@
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from typing import Any, Literal, TypedDict, Unpack, overload, type_check_only
 from typing_extensions import deprecated
 
@@ -43,7 +43,7 @@ class _ReaderKwargs(TypedDict, total=False):
     verify_compressed_data_integrity: bool
     uint16_codec: str | None
     simplify_cells: bool
-    variable_names: list[str] | tuple[str, ...] | None
+    variable_names: Iterable[str] | None
 
 ###
 
@@ -60,6 +60,16 @@ def loadmat(
     appendmat: bool = True,
     *,
     spmatrix: _NoValueType = ...,
+    **kwargs: Unpack[_ReaderKwargs],
+) -> dict[str, Any]: ...
+@overload
+@deprecated("The value `spmatrix=True` will no longer be supported in v2.2.")
+def loadmat(
+    file_name: FileLike[bytes],
+    mdict: Mapping[str, object] | None = None,
+    appendmat: bool = True,
+    *,
+    spmatrix: Literal[True],
     **kwargs: Unpack[_ReaderKwargs],
 ) -> dict[str, Any]: ...
 @overload

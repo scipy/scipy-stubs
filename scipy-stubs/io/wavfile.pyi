@@ -1,10 +1,11 @@
 from enum import IntEnum
+from typing import IO
 
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._typing import FileLike
+from ._typing import FileName
 
 __all__ = ["WavFileWarning", "read", "write"]
 
@@ -253,7 +254,7 @@ class WAVE_FORMAT(IntEnum):  # undocumented
     SPEEX_VOICE = 0xA109
     VIANIX_MASC = 0xA10A
     WM9_SPECTRUM_ANALYZER = 0xA10B
-    WMF_SPECTRUM_ANAYZER = 0xA10C
+    WMF_SPECTRUM_ANALYZER = 0xA10C
     GSM_610 = 0xA10D
     GSM_620 = 0xA10E
     GSM_660 = 0xA10F
@@ -282,7 +283,7 @@ class WAVE_FORMAT(IntEnum):  # undocumented
     EXTENSIBLE = 0xFFFE
     DEVELOPMENT = 0xFFFF
 
-def read(filename: FileLike[bytes], mmap: bool = False) -> tuple[int, onp.Array]: ...
+def read(filename: FileName | IO[bytes], mmap: bool = False) -> tuple[int, onp.Array]: ...
 def write(
-    filename: FileLike[bytes], rate: int, data: onp.ArrayND[npc.signedinteger | np.uint8 | np.float32 | np.float64]
+    filename: FileName | IO[bytes], rate: int, data: onp.ArrayND[npc.signedinteger | np.uint8 | np.float32 | np.float64]
 ) -> None: ...

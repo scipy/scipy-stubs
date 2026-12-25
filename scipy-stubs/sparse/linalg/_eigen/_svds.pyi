@@ -1,5 +1,6 @@
 from collections.abc import Mapping
-from typing import Literal, overload
+from typing import Any, Literal, overload
+from typing_extensions import deprecated
 
 import numpy as np
 import optype.numpy as onp
@@ -29,14 +30,12 @@ def svds[ScalarT: np.float64 | np.complex128](
     ncv: int | None = None,
     tol: float = 0,
     which: _Which = "LM",
-    v0: onp.ArrayND[ScalarT] | None = None,
+    v0: onp.ArrayND[ScalarT | npc.floating] | None = None,
     maxiter: int | None = None,
     return_singular_vectors: Literal[True] = True,
     solver: _Solver = "arpack",
     rng: onp.random.ToRNG | None = None,
     options: Mapping[str, object] | None = None,
-    *,
-    random_state: onp.random.ToRNG | None = None,
 ) -> tuple[onp.Array2D[ScalarT], onp.Array1D[np.float64], onp.Array2D[ScalarT]]: ...
 @overload  # return_singular_vectors=True  (default), f32|c64
 def svds[ScalarT: np.float32 | np.complex64](
@@ -45,14 +44,12 @@ def svds[ScalarT: np.float32 | np.complex64](
     ncv: int | None = None,
     tol: float = 0,
     which: _Which = "LM",
-    v0: onp.ArrayND[ScalarT] | None = None,
+    v0: onp.ArrayND[ScalarT | npc.floating] | None = None,
     maxiter: int | None = None,
     return_singular_vectors: Literal[True] = True,
     solver: _Solver = "arpack",
     rng: onp.random.ToRNG | None = None,
     options: Mapping[str, object] | None = None,
-    *,
-    random_state: onp.random.ToRNG | None = None,
 ) -> tuple[onp.Array2D[ScalarT], onp.Array1D[np.float32], onp.Array2D[ScalarT]]: ...
 @overload  # return_singular_vectors=True  (default), int
 def svds[IntT: npc.integer](  # `IntT` keeps mypy from matching `Any`-dtype input here
@@ -61,14 +58,12 @@ def svds[IntT: npc.integer](  # `IntT` keeps mypy from matching `Any`-dtype inpu
     ncv: int | None = None,
     tol: float = 0,
     which: _Which = "LM",
-    v0: onp.ArrayND[np.float64] | None = None,
+    v0: onp.ArrayND[npc.floating] | None = None,
     maxiter: int | None = None,
     return_singular_vectors: Literal[True] = True,
     solver: _Solver = "arpack",
     rng: onp.random.ToRNG | None = None,
     options: Mapping[str, object] | None = None,
-    *,
-    random_state: onp.random.ToRNG | None = None,
 ) -> tuple[onp.Array2D[np.float64], onp.Array1D[np.float64], onp.Array2D[np.float64]]: ...
 @overload  # return_singular_vectors=False, f64|c128|int
 def svds(
@@ -77,14 +72,13 @@ def svds(
     ncv: int | None = None,
     tol: float = 0,
     which: _Which = "LM",
-    v0: onp.ArrayND[np.float64 | np.complex128] | None = None,
+    v0: onp.ArrayND[npc.inexact] | None = None,
     maxiter: int | None = None,
     *,
     return_singular_vectors: Literal[False],
     solver: _Solver = "arpack",
     rng: onp.random.ToRNG | None = None,
     options: Mapping[str, object] | None = None,
-    random_state: onp.random.ToRNG | None = None,
 ) -> onp.Array1D[np.float64]: ...
 @overload  # return_singular_vectors=False, f32|c64
 def svds(
@@ -93,14 +87,13 @@ def svds(
     ncv: int | None = None,
     tol: float = 0,
     which: _Which = "LM",
-    v0: onp.ArrayND[np.float32 | np.complex64] | None = None,
+    v0: onp.ArrayND[npc.inexact] | None = None,
     maxiter: int | None = None,
     *,
     return_singular_vectors: Literal[False],
     solver: _Solver = "arpack",
     rng: onp.random.ToRNG | None = None,
     options: Mapping[str, object] | None = None,
-    random_state: onp.random.ToRNG | None = None,
 ) -> onp.Array1D[np.float32]: ...
 @overload  # return_singular_vectors="u", f64|c128
 def svds[ScalarT: np.float64 | np.complex128](
@@ -109,14 +102,13 @@ def svds[ScalarT: np.float64 | np.complex128](
     ncv: int | None = None,
     tol: float = 0,
     which: _Which = "LM",
-    v0: onp.ArrayND[ScalarT] | None = None,
+    v0: onp.ArrayND[ScalarT | npc.floating] | None = None,
     maxiter: int | None = None,
     *,
     return_singular_vectors: Literal["u"],
     solver: _Solver = "arpack",
     rng: onp.random.ToRNG | None = None,
     options: Mapping[str, object] | None = None,
-    random_state: onp.random.ToRNG | None = None,
 ) -> tuple[onp.Array2D[ScalarT], onp.Array1D[np.float64], None]: ...
 @overload  # return_singular_vectors="u", f32|c64
 def svds[ScalarT: np.float32 | np.complex64](
@@ -125,14 +117,13 @@ def svds[ScalarT: np.float32 | np.complex64](
     ncv: int | None = None,
     tol: float = 0,
     which: _Which = "LM",
-    v0: onp.ArrayND[ScalarT] | None = None,
+    v0: onp.ArrayND[ScalarT | npc.floating] | None = None,
     maxiter: int | None = None,
     *,
     return_singular_vectors: Literal["u"],
     solver: _Solver = "arpack",
     rng: onp.random.ToRNG | None = None,
     options: Mapping[str, object] | None = None,
-    random_state: onp.random.ToRNG | None = None,
 ) -> tuple[onp.Array2D[ScalarT], onp.Array1D[np.float32], None]: ...
 @overload  # return_singular_vectors="u", int
 def svds[IntT: npc.integer](  # `IntT` keeps mypy from matching `Any`-dtype input here
@@ -141,14 +132,13 @@ def svds[IntT: npc.integer](  # `IntT` keeps mypy from matching `Any`-dtype inpu
     ncv: int | None = None,
     tol: float = 0,
     which: _Which = "LM",
-    v0: onp.ArrayND[np.float64] | None = None,
+    v0: onp.ArrayND[npc.floating] | None = None,
     maxiter: int | None = None,
     *,
     return_singular_vectors: Literal["u"],
     solver: _Solver = "arpack",
     rng: onp.random.ToRNG | None = None,
     options: Mapping[str, object] | None = None,
-    random_state: onp.random.ToRNG | None = None,
 ) -> tuple[onp.Array2D[np.float64], onp.Array1D[np.float64], None]: ...
 @overload  # return_singular_vectors="vh", f64|c128
 def svds[ScalarT: np.float64 | np.complex128](
@@ -157,14 +147,13 @@ def svds[ScalarT: np.float64 | np.complex128](
     ncv: int | None = None,
     tol: float = 0,
     which: _Which = "LM",
-    v0: onp.ArrayND[ScalarT] | None = None,
+    v0: onp.ArrayND[ScalarT | npc.floating] | None = None,
     maxiter: int | None = None,
     *,
     return_singular_vectors: Literal["vh"],
     solver: _Solver = "arpack",
     rng: onp.random.ToRNG | None = None,
     options: Mapping[str, object] | None = None,
-    random_state: onp.random.ToRNG | None = None,
 ) -> tuple[None, onp.Array1D[np.float64], onp.Array2D[ScalarT]]: ...
 @overload  # return_singular_vectors="vh", f32|c64
 def svds[ScalarT: np.float32 | np.complex64](
@@ -173,14 +162,13 @@ def svds[ScalarT: np.float32 | np.complex64](
     ncv: int | None = None,
     tol: float = 0,
     which: _Which = "LM",
-    v0: onp.ArrayND[ScalarT] | None = None,
+    v0: onp.ArrayND[ScalarT | npc.floating] | None = None,
     maxiter: int | None = None,
     *,
     return_singular_vectors: Literal["vh"],
     solver: _Solver = "arpack",
     rng: onp.random.ToRNG | None = None,
     options: Mapping[str, object] | None = None,
-    random_state: onp.random.ToRNG | None = None,
 ) -> tuple[None, onp.Array1D[np.float32], onp.Array2D[ScalarT]]: ...
 @overload  # return_singular_vectors="vh", int
 def svds[IntT: npc.integer](  # `IntT` keeps mypy from matching `Any`-dtype input here
@@ -189,12 +177,27 @@ def svds[IntT: npc.integer](  # `IntT` keeps mypy from matching `Any`-dtype inpu
     ncv: int | None = None,
     tol: float = 0,
     which: _Which = "LM",
-    v0: onp.ArrayND[np.float64] | None = None,
+    v0: onp.ArrayND[npc.floating] | None = None,
     maxiter: int | None = None,
     *,
     return_singular_vectors: Literal["vh"],
     solver: _Solver = "arpack",
     rng: onp.random.ToRNG | None = None,
     options: Mapping[str, object] | None = None,
-    random_state: onp.random.ToRNG | None = None,
 ) -> tuple[None, onp.Array1D[np.float64], onp.Array2D[np.float64]]: ...
+@overload  # random_state=<given>
+@deprecated("The `random_state` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
+def svds(
+    A: _ToMatrix[npc.number],
+    k: int = 6,
+    ncv: int | None = None,
+    tol: float = 0,
+    which: _Which = "LM",
+    v0: onp.ArrayND[npc.inexact] | None = None,
+    maxiter: int | None = None,
+    return_singular_vectors: Literal["u", "vh"] | bool = True,
+    solver: _Solver = "arpack",
+    *,
+    random_state: onp.random.ToRNG | None,
+    options: Mapping[str, object] | None = None,
+) -> tuple[onp.Array2D[Any] | Any, onp.Array1D[np.float64 | Any], onp.Array2D[Any] | Any] | Any: ...

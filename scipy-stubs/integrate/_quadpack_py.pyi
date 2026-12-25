@@ -1,6 +1,6 @@
 from collections.abc import Callable, Iterable, Iterator
-from typing import Concatenate, Final, Generic, Literal, Protocol, TypedDict, overload, type_check_only
-from typing_extensions import TypeVar
+from typing import Any, Concatenate, Final, Generic, Literal, Protocol, overload, type_check_only
+from typing_extensions import TypeVar, TypedDict
 
 import numpy as np
 import optype as op
@@ -19,8 +19,8 @@ _BT_co = TypeVar("_BT_co", bound=bool, covariant=True, default=bool)
 # NOTE: Technically `integer[Any]` and `bool_` are also allowed, but there's no valid usecase for that.
 type _IntLike = int | npc.integer
 type _FloatLike = float | npc.floating
-type _ComplexLike = complex | npc.inexact
 type _FloatOrND = _FloatLike | onp.ArrayND[npc.floating]
+type _ComplexOrND = complex | npc.inexact | onp.ArrayND[npc.inexact]
 
 # NOTE: Technically allowing `x: float64` here is type-unsafe. But in practice that isn't likely to be a problem at all.
 type _QuadFunc10[_T] = Callable[[float], _T] | Callable[[np.float64], _T] | LowLevelCallable
@@ -50,26 +50,28 @@ type _QuadFuncN = (
     | LowLevelCallable
 )  # fmt: skip
 
-type _GHFunc = _FloatLike | Callable[[float], _FloatLike] | Callable[[np.float64], _FloatLike]
-type _QRFunc = _FloatLike | Callable[[float, float], _FloatLike] | Callable[[np.float64, np.float64], _FloatLike]
+type _GHFunc = onp.ToFloat | Callable[[float], _FloatOrND] | Callable[[np.float64], _FloatOrND]
+type _QRFunc = onp.ToFloat | Callable[[float, float], _FloatOrND] | Callable[[np.float64, np.float64], _FloatOrND]
+
+type _ToOpts = QuadOpts | dict[str, Any] | Callable[..., QuadOpts | dict[str, Any]]
 
 @type_check_only
-class _QuadOutput1C_1(TypedDict):
+class _QuadOutput1C_1(TypedDict, closed=True):
     real: tuple[QuadInfoDict]
     imag: tuple[QuadInfoDict]
 
 @type_check_only
-class _QuadOutput1C_2(TypedDict):
+class _QuadOutput1C_2(TypedDict, closed=True):
     real: tuple[QuadInfoDict, str]
     imag: tuple[QuadInfoDict, str]
 
 @type_check_only
-class _QuadOutput1C_3(TypedDict):
+class _QuadOutput1C_3(TypedDict, closed=True):
     real: tuple[QuadInfoDict, str, _QuadExplain]
     imag: tuple[QuadInfoDict, str, _QuadExplain]
 
 @type_check_only
-class _QuadOutputNC(TypedDict):
+class _QuadOutputNC(TypedDict, closed=True):
     neval: int
 
 type _QuadComplexFullOutput = _QuadOutput1C_1 | _QuadOutput1C_2 | _QuadOutput1C_3
@@ -82,7 +84,7 @@ class _CanLenAndIter(Protocol[_T_co]):
     def __iter__(self, /) -> Iterator[_T_co]: ...
 
 type _SizedIterable[_T] = _CanLenAndIter[_T] | op.CanSequence[int, _T]
-type _QuadRange = _SizedIterable[float]
+type _QuadRange = _SizedIterable[onp.ToFloat]
 _RangeT = TypeVar("_RangeT", bound=_QuadRange, default=_QuadRange)
 _OptT = TypeVar("_OptT", bound=QuadOpts, default=QuadOpts)
 
@@ -141,7 +143,7 @@ def quad(
     func: _QuadFunc1N[_FloatOrND],
     a: onp.ToFloat,
     b: onp.ToFloat,
-    args: tuple[object, ...],
+    args: object,
     full_output: onp.ToFalse = 0,
     epsabs: _FloatLike = 1.49e-08,
     epsrel: _FloatLike = 1.49e-08,
@@ -154,28 +156,6 @@ def quad(
     limlst: _IntLike = 50,
     complex_func: onp.ToFalse = False,
 ) -> tuple[float, float]: ...
-@overload
-def quad(
-    func: _QuadFunc10[_FloatOrND],
-    a: onp.ToFloat,
-    b: onp.ToFloat,
-    args: tuple[()],
-    full_output: onp.ToTrue,
-    epsabs: _FloatLike = 1.49e-08,
-    epsrel: _FloatLike = 1.49e-08,
-    limit: _IntLike = 50,
-    points: onp.ToFloat1D | None = None,
-    weight: QuadWeights | None = None,
-    wvar: _FloatLike | tuple[_FloatLike, _FloatLike] | None = None,
-    wopts: tuple[_IntLike, onp.ArrayND[np.float32 | np.float64]] | None = None,
-    maxp1: _IntLike = 50,
-    limlst: _IntLike = 50,
-    complex_func: onp.ToFalse = False,
-) -> (
-    tuple[float, float, QuadInfoDict]
-    | tuple[float, float, QuadInfoDict, str]
-    | tuple[float, float, QuadInfoDict, str, _QuadExplain]
-): ...
 @overload
 def quad(
     func: _QuadFunc10[_FloatOrND],
@@ -204,7 +184,7 @@ def quad(
     func: _QuadFunc1N[_FloatOrND],
     a: onp.ToFloat,
     b: onp.ToFloat,
-    args: tuple[object, ...],
+    args: object,
     full_output: onp.ToTrue,
     epsabs: _FloatLike = 1.49e-08,
     epsrel: _FloatLike = 1.49e-08,
@@ -223,7 +203,7 @@ def quad(
 ): ...
 @overload
 def quad(
-    func: _QuadFunc10[_ComplexLike],
+    func: _QuadFunc10[_ComplexOrND],
     a: onp.ToComplex,
     b: onp.ToComplex,
     args: tuple[()],
@@ -241,7 +221,7 @@ def quad(
 ) -> tuple[complex, complex]: ...
 @overload
 def quad(
-    func: _QuadFunc10[_ComplexLike],
+    func: _QuadFunc10[_ComplexOrND],
     a: onp.ToComplex,
     b: onp.ToComplex,
     args: tuple[()] = (),
@@ -260,44 +240,7 @@ def quad(
 ) -> tuple[complex, complex]: ...
 @overload
 def quad(
-    func: _QuadFunc10[_ComplexLike],
-    a: onp.ToComplex,
-    b: onp.ToComplex,
-    args: tuple[()],
-    full_output: onp.ToTrue,
-    epsabs: _FloatLike,
-    epsrel: _FloatLike,
-    limit: _IntLike,
-    points: onp.ToComplex1D | None,
-    weight: QuadWeights | None,
-    wvar: _FloatLike | tuple[_FloatLike, _FloatLike] | None,
-    wopts: tuple[_IntLike, onp.ArrayND[np.float32 | np.float64]] | None,
-    maxp1: _IntLike,
-    limlst: _IntLike,
-    complex_func: onp.ToTrue,
-) -> tuple[complex, complex, _QuadComplexFullOutput]: ...
-@overload
-def quad(
-    func: _QuadFunc10[_ComplexLike],
-    a: onp.ToComplex,
-    b: onp.ToComplex,
-    args: tuple[()],
-    full_output: onp.ToTrue,
-    epsabs: _FloatLike = 1.49e-08,
-    epsrel: _FloatLike = 1.49e-08,
-    limit: _IntLike = 50,
-    points: onp.ToComplex1D | None = None,
-    weight: QuadWeights | None = None,
-    wvar: _FloatLike | tuple[_FloatLike, _FloatLike] | None = None,
-    wopts: tuple[_IntLike, onp.ArrayND[np.float32 | np.float64]] | None = None,
-    maxp1: _IntLike = 50,
-    limlst: _IntLike = 50,
-    *,
-    complex_func: onp.ToTrue,
-) -> tuple[complex, complex, _QuadComplexFullOutput]: ...
-@overload
-def quad(
-    func: _QuadFunc10[_ComplexLike],
+    func: _QuadFunc10[_ComplexOrND],
     a: onp.ToComplex,
     b: onp.ToComplex,
     args: tuple[()] = (),
@@ -316,10 +259,10 @@ def quad(
 ) -> tuple[complex, complex, _QuadComplexFullOutput]: ...
 @overload
 def quad(
-    func: _QuadFunc1N[_ComplexLike],
+    func: _QuadFunc1N[_ComplexOrND],
     a: onp.ToComplex,
     b: onp.ToComplex,
-    args: tuple[object, ...],
+    args: object,
     full_output: onp.ToFalse,
     epsabs: _FloatLike,
     epsrel: _FloatLike,
@@ -334,10 +277,10 @@ def quad(
 ) -> tuple[complex, complex]: ...
 @overload
 def quad(
-    func: _QuadFunc1N[_ComplexLike],
+    func: _QuadFunc1N[_ComplexOrND],
     a: onp.ToComplex,
     b: onp.ToComplex,
-    args: tuple[object, ...],
+    args: object,
     full_output: onp.ToFalse = 0,
     epsabs: _FloatLike = 1.49e-08,
     epsrel: _FloatLike = 1.49e-08,
@@ -353,10 +296,10 @@ def quad(
 ) -> tuple[complex, complex]: ...
 @overload
 def quad(
-    func: _QuadFunc1N[_ComplexLike],
+    func: _QuadFunc1N[_ComplexOrND],
     a: onp.ToComplex,
     b: onp.ToComplex,
-    args: tuple[object, ...],
+    args: object,
     full_output: onp.ToTrue,
     epsabs: _FloatLike,
     epsrel: _FloatLike,
@@ -371,10 +314,10 @@ def quad(
 ) -> tuple[complex, complex, _QuadComplexFullOutput]: ...
 @overload
 def quad(
-    func: _QuadFunc1N[_ComplexLike],
+    func: _QuadFunc1N[_ComplexOrND],
     a: onp.ToComplex,
     b: onp.ToComplex,
-    args: tuple[object, ...],
+    args: object,
     full_output: onp.ToTrue,
     epsabs: _FloatLike = 1.49e-08,
     epsrel: _FloatLike = 1.49e-08,
@@ -409,7 +352,7 @@ def dblquad(
     b: onp.ToFloat,
     gfun: _GHFunc,
     hfun: _GHFunc,
-    args: tuple[object, ...],
+    args: Iterable[object],
     epsabs: _FloatLike = 1.49e-08,
     epsrel: _FloatLike = 1.49e-08,
 ) -> tuple[float, float]: ...
@@ -450,7 +393,7 @@ def nquad(
     func: _QuadFuncN,
     ranges: _SizedIterable[_QuadRange | Callable[..., _QuadRange]],
     args: Iterable[object] | None = None,
-    opts: QuadOpts | Callable[..., QuadOpts] | Iterable[QuadOpts | Callable[..., QuadOpts]] | None = None,
+    opts: _ToOpts | Iterable[_ToOpts] | None = None,
     full_output: onp.ToFalse = False,
 ) -> tuple[float, float]: ...
 @overload
@@ -458,7 +401,7 @@ def nquad(
     func: _QuadFuncN,
     ranges: _SizedIterable[_QuadRange | Callable[..., _QuadRange]],
     args: Iterable[object] | None,
-    opts: QuadOpts | Callable[..., QuadOpts] | Iterable[QuadOpts | Callable[..., QuadOpts]] | None,
+    opts: _ToOpts | Iterable[_ToOpts] | None,
     full_output: onp.ToTrue,
 ) -> tuple[float, float, _QuadOutputNC]: ...
 @overload
@@ -466,7 +409,7 @@ def nquad(
     func: _QuadFuncN,
     ranges: _SizedIterable[_QuadRange | Callable[..., _QuadRange]],
     args: Iterable[object] | None = None,
-    opts: QuadOpts | Callable[..., QuadOpts] | Iterable[QuadOpts | Callable[..., QuadOpts]] | None = None,
+    opts: _ToOpts | Iterable[_ToOpts] | None = None,
     *,
     full_output: onp.ToTrue,
 ) -> tuple[float, float, _QuadOutputNC]: ...

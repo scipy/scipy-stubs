@@ -1,4 +1,5 @@
 # type-tests for `stats/mstats.pyi`
+# pyright: reportDeprecated=false
 
 from typing import Any, assert_type
 
@@ -6,18 +7,22 @@ import numpy as np
 import optype.numpy as onp
 
 from scipy.stats._mstats_basic import F_onewayResult, FriedmanchisquareResult, KruskalResult
+from scipy.stats._stats_py import Power_divergenceResult
 from scipy.stats.mstats import (
     argstoarray,
     brunnermunzel,
+    chisquare,
     compare_medians_ms,
     count_tied_groups,
     describe,
     f_oneway,
     find_repeats,
     friedmanchisquare,
+    gmean,
     hdmedian,
     hdquantiles,
     hdquantiles_sd,
+    hmean,
     idealfourths,
     kendalltau,
     kendalltau_seasonal,
@@ -71,6 +76,8 @@ from scipy.stats.mstats import (
     tvar,
     variation,
     winsorize,
+    zmap,
+    zscore,
 )
 
 ###
@@ -109,10 +116,12 @@ _f32_2d: onp.Array2D[np.float32]
 _f32_3d: onp.Array3D[np.float32]
 _f32_nd: onp.ArrayND[np.float32]
 
+_f64: np.float64
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 _f64_3d: onp.Array3D[np.float64]
 _f64_nd: onp.ArrayND[np.float64]
+_f64_int_nd: onp.ArrayND[np.float64, tuple[int, ...]]
 
 _f80_1d: onp.Array1D[np.float128]
 _f80_2d: onp.Array2D[np.float128]
@@ -177,6 +186,7 @@ assert_type(mode(_m_f64_nd).mode, onp.ArrayND[np.float64 | Any])  # pyrefly:igno
 assert_type(msign(-1), onp.Array0D[np.int_])
 assert_type(msign(-1.0), onp.Array0D[np.float64])
 assert_type(msign(-1j), onp.Array0D[np.complex128])
+assert_type(msign(_f64), onp.ArrayND[np.float64, tuple[int] | tuple[Any, ...]])
 assert_type(msign(_py_i_1d), onp.Array1D[np.int_])
 assert_type(msign(_py_f_2d), onp.ArrayND[np.float64])
 assert_type(msign(_py_c_1d), onp.Array1D[np.complex128])
@@ -428,8 +438,8 @@ assert_type(trimmed_stde(_py_c_2d), np.float64)
 assert_type(trimmed_stde(_f80_2d), np.longdouble)
 assert_type(trimmed_stde(_i8_nd, axis=0), onp.MArray[np.float64] | Any)
 assert_type(trimmed_stde(_f80_nd, axis=0), onp.MArray[np.longdouble] | Any)
-assert_type(trimmed_stde(_c64_1d, axis=0), onp.MArray0D[np.float64])
-assert_type(trimmed_stde(_c160_1d, axis=0), onp.MArray0D[np.longdouble])
+assert_type(trimmed_stde(_c64_1d, axis=0), onp.MArray0D[np.float64] | Any)
+assert_type(trimmed_stde(_c160_1d, axis=0), onp.MArray0D[np.longdouble] | Any)
 assert_type(trimmed_stde(_f16_2d, axis=1), onp.MArray1D[np.float64])
 assert_type(trimmed_stde(_c160_2d, axis=1), onp.MArray1D[np.longdouble])
 
@@ -659,9 +669,9 @@ assert_type(describe(_f80_3d).kurtosis, onp.MArray[np.float128] | Any)
 assert_type(describe(_c64_3d).kurtosis, onp.MArray[np.complex128] | Any)
 assert_type(describe(_c128_3d).kurtosis, onp.MArray[np.complex128] | Any)
 
-assert_type(describe(_f64_1d).nobs, onp.Array0D[np.int_])
-assert_type(describe(_f64_2d).nobs, onp.Array1D[np.int_])
-assert_type(describe(_f64_nd).nobs, onp.ArrayND[np.int_])  # pyrefly:ignore[assert-type]
+assert_type(describe(_f64_1d).nobs, onp.Array0D[np.int_] | Any)
+assert_type(describe(_f64_2d).nobs, onp.Array1D[np.int_] | Any)
+assert_type(describe(_f64_nd).nobs, onp.ArrayND[np.int_] | Any)  # pyrefly:ignore[assert-type]
 assert_type(describe(_m_f32_nd).mean, onp.MArray[np.float32] | Any)  # pyrefly:ignore[assert-type]
 assert_type(describe(_i8_2d).minmax[0], onp.MArray1D[np.int8])
 assert_type(describe(_b_nd).kurtosis, onp.MArray[np.float64] | Any)  # pyrefly:ignore[assert-type]
@@ -711,6 +721,7 @@ assert_type(mquantiles(_i64_2d, axis=1), onp.MArray2D[np.float64])
 assert_type(mquantiles(_f80_2d, axis=0), onp.MArray2D[np.float128])
 assert_type(mquantiles(_f64_nd, axis=0), onp.MArray[np.float64] | Any)
 assert_type(mquantiles(_f80_nd, axis=0), onp.MArray[np.float128] | Any)
+assert_type(mquantiles(_f64_int_nd, axis=0), onp.MArray[np.float64] | Any)
 
 # scoreatpercentile
 assert_type(scoreatpercentile(_i8_nd, 50), onp.MArray[np.float64] | Any)
@@ -846,3 +857,18 @@ assert_type(rsh(_py_i_1d), onp.MArray1D[np.float64])
 assert_type(rsh(_f32_1d, 0.5), onp.MArray1D[np.float64])
 assert_type(rsh(_m_f64_nd, _f64_1d), onp.MArray1D[np.float64])
 assert_type(rsh(_f80_1d), onp.MArray1D[np.longdouble])
+
+# chisquare
+assert_type(chisquare(_f64_1d), Power_divergenceResult[np.float64 | Any])
+
+# gmean
+assert_type(gmean(_f64_1d), np.float64 | Any)
+
+# hmean
+assert_type(hmean(_f64_1d), np.float64 | Any)
+
+# zmap
+assert_type(zmap(_f64_1d, _f64_1d), onp.ArrayND[np.float64 | Any])
+
+# zscore
+assert_type(zscore(_f64_1d), onp.ArrayND[np.float64 | Any])

@@ -4,6 +4,8 @@ from typing import Final, Literal
 import numpy as np
 import optype.numpy as onp
 
+from ._typing import Bound
+
 __all__ = ["fmin_tnc"]
 
 ###
@@ -37,7 +39,7 @@ def fmin_tnc(
     fprime: Callable[..., onp.ToFloat | onp.ToFloat1D] | None = None,
     args: tuple[object, ...] = (),
     approx_grad: int = 0,
-    bounds: Sequence[tuple[float | None, float | None]] | None = None,
+    bounds: Sequence[Bound] | onp.ToFloat2D | None = None,
     epsilon: float = 1e-08,
     scale: onp.ToFloat | onp.ToFloat1D | None = None,
     offset: onp.ToFloat | onp.ToFloat1D | None = None,
@@ -52,6 +54,6 @@ def fmin_tnc(
     xtol: float = -1,
     pgtol: float = -1,
     rescale: float = -1,
-    disp: bool | None = None,
+    disp: int | None = None,
     callback: Callable[[onp.Array1D[np.float64]], None] | None = None,
 ) -> tuple[onp.Array1D[np.float64], int, _ReturnCode]: ...

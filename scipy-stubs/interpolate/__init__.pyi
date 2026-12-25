@@ -1,4 +1,3 @@
-from . import fitpack, fitpack2, interpnd, interpolate, ndgriddata, polyint, rbf  # deprecated
 from ._bary_rational import AAA, FloaterHormannInterpolator
 from ._bsplines import BSpline, make_interp_spline, make_lsq_spline, make_smoothing_spline
 from ._cubic import Akima1DInterpolator, CubicHermiteSpline, CubicSpline, PchipInterpolator, pchip_interpolate
@@ -16,8 +15,8 @@ from ._fitpack2 import (
 )
 from ._fitpack_py import bisplev, bisplrep, insert, spalde, splantider, splder, splev, splint, splprep, splrep, sproot
 from ._fitpack_repro import generate_knots, make_splprep, make_splrep
-from ._interpolate import BPoly, NdPPoly, PPoly, interp1d, interp2d, lagrange
-from ._ndbspline import NdBSpline
+from ._interpolate import BPoly, NdPPoly, PPoly, interp1d, lagrange
+from ._ndbspline import NdBSpline, make_lsq_ndbspline
 from ._ndgriddata import CloughTocher2DInterpolator, LinearNDInterpolator, NearestNDInterpolator, griddata
 from ._pade import pade
 from ._polyint import (
@@ -65,28 +64,21 @@ __all__ = [
     "barycentric_interpolate",
     "bisplev",
     "bisplrep",
-    "fitpack",
-    "fitpack2",
     "generate_knots",
     "griddata",
     "insert",
     "interp1d",
-    "interp2d",
     "interpn",
-    "interpnd",
-    "interpolate",
     "krogh_interpolate",
     "lagrange",
     "make_interp_spline",
+    "make_lsq_ndbspline",
     "make_lsq_spline",
     "make_smoothing_spline",
     "make_splprep",
     "make_splrep",
-    "ndgriddata",
     "pade",
     "pchip_interpolate",
-    "polyint",
-    "rbf",
     "spalde",
     "splantider",
     "splder",

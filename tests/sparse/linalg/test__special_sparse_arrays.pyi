@@ -7,9 +7,11 @@ from scipy.sparse import csr_array, dia_array
 from scipy.sparse.linalg import LaplacianNd
 
 gs: tuple[int, int]
+gs_i64: tuple[np.int64, np.int64]
 
 lap_i8 = LaplacianNd(gs)
 assert_type(lap_i8, LaplacianNd[np.int8])
+assert_type(LaplacianNd(gs_i64), LaplacianNd[np.int8])
 
 lap_f64 = LaplacianNd(gs, dtype=np.dtype(np.float64))
 assert_type(lap_f64, LaplacianNd[np.float64])

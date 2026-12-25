@@ -17,8 +17,10 @@ _tf_nd: RigidTransform
 
 _rot_0d: Rotation[tuple[()]]
 _rot_1d: Rotation[tuple[int]]
+_rot_2d: Rotation[tuple[int, int]]
 _rot_nd: Rotation[tuple[Any, ...]]
 
+_i64_2d: onp.Array2D[np.int64]
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 _f64_3d: onp.Array3D[np.float64]
@@ -57,6 +59,14 @@ assert_type(_tf_nd[0], RigidTransform)
 assert_type(_tf_1d[:1], RigidTransform[tuple[int]])
 assert_type(_tf_2d[:1], RigidTransform[tuple[int, int]])
 assert_type(_tf_nd[:1], RigidTransform)
+assert_type(_tf_1d[None], RigidTransform)
+assert_type(_tf_nd[None], RigidTransform)
+assert_type(_tf_1d[[[0, 1], [1, 0]]], RigidTransform)
+
+# __setitem__
+_tf_1d[...] = _tf_0d
+_tf_1d[None] = _tf_0d
+_tf_1d[_i64_2d] = _tf_0d
 
 # __iter__
 assert_type(next(iter(_tf_1d)), RigidTransform[tuple[()]])
@@ -104,7 +114,8 @@ assert_type(RigidTransform.from_components(_f64_1d, _rot_1d), RigidTransform[tup
 assert_type(RigidTransform.from_components(_f64_1d, _rot_nd), RigidTransform)
 assert_type(RigidTransform.from_components(_f64_2d, _rot_0d), RigidTransform[tuple[int]])
 assert_type(RigidTransform.from_components(_f64_2d, _rot_1d), RigidTransform[tuple[int]])
-assert_type(RigidTransform.from_components(_f64_2d, _rot_nd), RigidTransform[tuple[int]])
+assert_type(RigidTransform.from_components(_f64_2d, _rot_2d), RigidTransform)
+assert_subtype[RigidTransform](RigidTransform.from_components(_f64_2d, _rot_nd))
 assert_type(RigidTransform.from_components(_f64_nd, _rot_0d), RigidTransform)
 assert_type(RigidTransform.from_components(_f64_nd, _rot_1d), RigidTransform)
 assert_type(RigidTransform.from_components(_f64_nd, _rot_nd), RigidTransform)
@@ -164,6 +175,7 @@ assert_type(_tf_nd.mean(axis=0), RigidTransform)
 
 # apply
 assert_type(_tf_0d.apply(_f64_1d), onp.Array1D[np.float64])
+assert_type(_tf_0d.apply(_f64_2d), onp.Array2D[np.float64])
 assert_type(_tf_1d.apply(_f64_2d), onp.Array2D[np.float64])
 assert_type(_tf_nd.apply(_f64_nd), onp.ArrayND[np.float64])
 assert_type(_tf_0d.apply(_f64_nd), onp.ArrayND[np.float64])

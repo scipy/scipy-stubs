@@ -1,4 +1,4 @@
-from typing import Final, Literal, Protocol, overload
+from typing import Final, Literal
 
 import numpy as np
 import optype.numpy as onp
@@ -11,18 +11,10 @@ type _ToInitScale = Literal["auto"] | onp.ToFloat | onp.ToFloat2D
 
 ###
 
-# NOTE: this isn't a Protocol in practice, but it avoids having to deal with`abc`
-class HessianUpdateStrategy(Protocol):
+class HessianUpdateStrategy:
     #
-    @overload
     def __matmul__(self, p: onp.ToFloat1D, /) -> onp.Array1D[np.float64]: ...
-    @overload
-    def __matmul__(self, p: onp.ToComplex1D, /) -> onp.Array1D[np.float64 | np.complex128]: ...
-    #
-    @overload
     def dot(self, /, p: onp.ToFloat1D) -> onp.Array1D[np.float64]: ...
-    @overload
-    def dot(self, /, p: onp.ToComplex1D) -> onp.Array1D[np.float64 | np.complex128]: ...
     #
     def get_matrix(self, /) -> onp.Array2D[np.float64]: ...
     def initialize(self, /, n: int, approx_type: _HessApprox) -> None: ...

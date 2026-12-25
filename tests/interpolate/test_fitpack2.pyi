@@ -20,6 +20,7 @@ x: onp.Array1D[np.float64]
 y: onp.Array1D[np.float64]
 x2d: onp.Array2D[np.float64]
 _k: int
+_bbox: onp.Array1D[np.float64]
 
 # UnivariateSpline
 us = UnivariateSpline(x, y)
@@ -35,6 +36,7 @@ assert_type(us.derivative(), UnivariateSpline)
 assert_type(us.antiderivative(), UnivariateSpline)
 assert_type(us.integral(0.0, 1.0), float)
 assert_type(UnivariateSpline(x, y, k=_k), UnivariateSpline)
+assert_type(UnivariateSpline(x, y, bbox=_bbox), UnivariateSpline)
 
 # InterpolatedUnivariateSpline
 ius = InterpolatedUnivariateSpline(x, y)
@@ -92,6 +94,7 @@ assert_type(bvs(x, y), onp.Array2D[np.float64])
 assert_type(bvs(x, y, grid=True), onp.Array2D[np.float64])
 assert_type(bvs(x, y, grid=False), onp.Array1D[np.float64])
 assert_type(bvs.ev(x, y), onp.ArrayND[np.float64])
+assert_type(bvs.ev(x, 1.0), onp.ArrayND[np.float64])
 assert_type(bvs.integral(0.0, 1.0, 0.0, 1.0), float)
 assert_type(bvs.get_knots(), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
 assert_type(bvs.get_coeffs(), onp.Array1D[np.float64])
@@ -102,7 +105,9 @@ assert_type(bvs.get_residual(), float)
 ssbs = SmoothSphereBivariateSpline(x, y, y)
 assert_type(ssbs, SmoothSphereBivariateSpline)
 assert_type(ssbs(x, y), onp.ArrayND[np.float64])
+assert_type(ssbs(1.0, 1.0), onp.ArrayND[np.float64])
 assert_type(ssbs.ev(x, y), onp.ArrayND[np.float64])
+assert_type(ssbs.ev(x, 1.0), onp.ArrayND[np.float64])
 
 # LSQSphereBivariateSpline
 
@@ -117,3 +122,4 @@ rsbs = RectSphereBivariateSpline(x, y, x2d)
 assert_type(rsbs, RectSphereBivariateSpline)
 assert_type(rsbs(x, y), onp.ArrayND[np.float64])
 assert_type(rsbs.ev(x, y), onp.ArrayND[np.float64])
+assert_type(RectSphereBivariateSpline(x, y, x2d, pole_values=(None, 1.0)), RectSphereBivariateSpline)

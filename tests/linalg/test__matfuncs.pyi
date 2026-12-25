@@ -223,7 +223,7 @@ assert_type(logm(py_f_2d), onp.Array2D[np.float64 | np.complex128])
 assert_type(logm(py_c_2d), onp.Array2D[np.complex128])
 assert_type(logm(b1_2d), onp.Array2D[np.float64 | np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(logm(i32_2d), onp.Array2D[np.float64 | np.complex128])
-assert_type(logm(f32_2d), onp.Array2D[np.float64 | np.complex128])
+assert_type(logm(f32_2d), onp.Array2D[np.float32 | Any])
 assert_type(logm(f64_2d), onp.Array2D[np.float64 | np.complex128])
 assert_type(logm(c64_2d), onp.Array2D[np.complex128])
 assert_type(logm(c128_2d), onp.Array2D[np.complex128])
@@ -234,7 +234,7 @@ assert_type(logm(f64_3d), onp.Array3D[np.float64 | np.complex128])
 assert_type(logm(c128_3d), onp.Array3D[np.complex128])
 
 assert_type(logm(i32_nd), onp.ArrayND[np.float64 | np.complex128])
-assert_type(logm(f32_nd), onp.ArrayND[np.float64 | np.complex128])
+assert_type(logm(f32_nd), onp.ArrayND[np.float32 | Any])
 assert_type(logm(f64_nd), onp.ArrayND[np.float64 | np.complex128])
 assert_type(logm(c64_nd), onp.ArrayND[np.complex128])
 assert_type(logm(c128_nd), onp.ArrayND[np.complex128])
@@ -295,6 +295,10 @@ assert_subtype[tuple[onp.ArrayND[np.complex128], np.float64]](funm(c128_nd, func
 assert_subtype[tuple[onp.Array2D[np.float32 | np.complex64], np.float32]](funm(f32_2d, func_c64, False))
 assert_subtype[tuple[onp.ArrayND[np.complex64], np.float32]](funm(c64_nd, func_c64, False))
 assert_subtype[tuple[onp.Array2D[np.float64 | np.complex128], np.float64]](funm(i32_2d, func_c128, False))
+assert_type(funm(f64_3d, np.sin, False)[1], np.float64 | Any)
+assert_type(funm(f32_2d, np.sin, False)[1], np.float32 | Any)
+assert_type(funm(c128_3d, np.sin, False)[1], np.float64 | Any)
+assert_type(funm(c64_nd, np.sin, False)[1], np.float32 | Any)
 
 ###
 # khatri_rao
@@ -356,12 +360,12 @@ assert_type(fractional_matrix_power(i32_2d, -1), onp.Array2D[np.int32 | np.float
 assert_type(fractional_matrix_power(b1_2d, -1), onp.Array2D[np.bool_ | np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_type(fractional_matrix_power(i32_2d, 0.5), onp.Array2D[np.float64 | np.complex128])
-assert_type(fractional_matrix_power(f32_2d, 0.5), onp.Array2D[np.float64 | np.complex128])
+assert_type(fractional_matrix_power(f32_2d, 0.5), onp.Array2D[np.float32 | np.complex64])
 assert_type(fractional_matrix_power(f64_2d, 0.5), onp.Array2D[np.float64 | np.complex128])
-assert_type(fractional_matrix_power(c64_2d, 0.5), onp.Array2D[np.complex128])
+assert_type(fractional_matrix_power(c64_2d, 0.5), onp.Array2D[np.complex64])
 assert_type(fractional_matrix_power(c128_2d, 0.5), onp.Array2D[np.complex128])
 assert_type(fractional_matrix_power(b1_2d, 0.5), onp.Array2D[np.float64 | np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(fractional_matrix_power(f16_2d, 0.5), onp.Array2D[np.float64 | np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(fractional_matrix_power(f16_2d, 0.5), onp.Array2D[np.float32 | np.complex64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(fractional_matrix_power(f80_2d, 0.5), onp.Array2D[np.longdouble | np.clongdouble])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_type(fractional_matrix_power(py_f_2d, 2), onp.Array2D[np.float64])

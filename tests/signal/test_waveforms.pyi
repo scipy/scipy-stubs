@@ -69,20 +69,25 @@ assert_type(square(_f64_1d, _f64_1d), onp.ArrayND[np.float64 | Any, _WA])
 
 assert_type(chirp(1.0, 0.0, 1.0, 1.0), np.float64)
 assert_type(chirp(1.0, 0.0, 1.0, 1.0, complex=False), np.float64)
+assert_type(chirp(_f32_1d, 0.0, 1.0, 1.0), onp.Array1D[np.float32])
 assert_type(chirp(_f64_1d, 0.0, 1.0, 1.0), onp.Array1D[np.float64])
 assert_type(chirp(_f64_1d, 0.0, 1.0, 1.0, complex=False), onp.Array1D[np.float64])
 assert_type(chirp(_f64_2d, 0.0, 1.0, 1.0), onp.Array2D[np.float64])
+assert_type(chirp(_i64_1d, 0.0, 1.0, 1.0), onp.Array1D[np.float64])
+assert_type(chirp(_f64_1d, _f32_0d, _f32_0d, _f32_0d), onp.Array1D[np.float64])
 assert_type(chirp([0.0, 1.0], 0.0, 1.0, 1.0), onp.ArrayND[np.float64, _WA])
 assert_type(chirp(1.0, 0.0, 1.0, 1.0, complex=True), np.complex128)
+assert_type(chirp(_f32_1d, 0.0, 1.0, 1.0, complex=True), onp.Array1D[np.complex64])
 assert_type(chirp(_f64_1d, 0.0, 1.0, 1.0, complex=True), onp.Array1D[np.complex128])
 assert_type(chirp(_f64_2d, 0.0, 1.0, 1.0, complex=True), onp.Array2D[np.complex128])
 assert_type(chirp([0.0, 1.0], 0.0, 1.0, 1.0, complex=True), onp.ArrayND[np.complex128, _WA])
 assert_type(chirp(_c128_0d, 0.0, 1.0, 1.0), np.complex128)
-assert_type(chirp(_c64_1d, 0.0, 1.0, 1.0), onp.Array1D[np.complex128])
+assert_type(chirp(_c64_1d, 0.0, 1.0, 1.0), onp.Array1D[np.complex64])
 assert_type(chirp(_c128_1d, 0.0, 1.0, 1.0), onp.Array1D[np.complex128])
 assert_type(chirp(_c128_2d, 0.0, 1.0, 1.0), onp.Array2D[np.complex128])
 assert_type(chirp(_f64_2d, 0.0, 1.0, 1.0, complex=_bool), onp.Array2D[Any])
 assert_type(chirp([0.0, 1.0], 0.0, 1.0, 1.0, complex=_bool), onp.ArrayND[Any, _WA])
+assert_type(chirp(_f64_1d, 1.0, 1.0, 2.0, method="log"), onp.Array1D[np.float64])
 
 # sweep_poly
 
@@ -103,6 +108,8 @@ assert_type(unit_impulse(_i64_1d), onp.ArrayND[np.float64, _WA])
 assert_type(unit_impulse(10, 3, np.dtype(np.int32)), onp.Array1D[np.int32])
 assert_type(unit_impulse(_shape_2d, 3, np.dtype(np.complex128)), onp.Array2D[np.complex128])
 assert_type(unit_impulse([3, 3], 3, np.dtype(np.complex128)), onp.ArrayND[np.complex128, _WA])
+assert_type(unit_impulse(10, dtype=int), onp.ArrayND[Any, Any])
+assert_type(unit_impulse(10, xp=np), Any)
 
 # gausspulse
 
@@ -133,6 +140,7 @@ assert_type(gausspulse(t=1.0, retquad=False, retenv=True), tuple[np.float64, np.
 assert_type(gausspulse(t=1.0, retquad=True, retenv=False), tuple[np.float64, np.float64])
 assert_type(gausspulse(t=1.0, retquad=True, retenv=True), tuple[np.float64, np.float64, np.float64])
 
+assert_type(gausspulse(_f32_1d), onp.Array1D[np.float32])
 assert_type(gausspulse(_f64_1d), onp.Array1D[np.float64])
 assert_type(gausspulse(_f64_1d, 1.0, 1.0, 1.0, 1.0, False, False), onp.Array1D[np.float64])
 assert_type(gausspulse(_f64_1d, 1.0, 1.0, 1.0, 1.0, retquad=False, retenv=False), onp.Array1D[np.float64])
@@ -153,4 +161,12 @@ assert_type(gausspulse(t=_f64_2d, retquad=True, retenv=False), tuple[onp.Array2D
 assert_type(
     gausspulse(t=_f64_2d, retquad=True, retenv=True),
     tuple[onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array2D[np.float64]],
+)
+
+assert_type(gausspulse([0.0, 1.0]), onp.ArrayND[np.float64, _WA])
+assert_type(gausspulse([0.0, 1.0], retenv=True), tuple[onp.ArrayND[np.float64, _WA], onp.ArrayND[np.float64, _WA]])
+assert_type(gausspulse([0.0, 1.0], retquad=True), tuple[onp.ArrayND[np.float64, _WA], onp.ArrayND[np.float64, _WA]])
+assert_type(
+    gausspulse([0.0, 1.0], retquad=True, retenv=True),
+    tuple[onp.ArrayND[np.float64, _WA], onp.ArrayND[np.float64, _WA], onp.ArrayND[np.float64, _WA]],
 )

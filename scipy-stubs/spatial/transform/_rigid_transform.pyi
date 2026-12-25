@@ -1,5 +1,5 @@
-from collections.abc import Callable, Iterator, Sequence
-from types import GenericAlias
+from collections.abc import Iterator, Sequence
+from types import EllipsisType, GenericAlias
 from typing import Any, Generic, Never, Self, SupportsIndex, overload, override
 from typing_extensions import TypeVar
 
@@ -78,11 +78,16 @@ class RigidTransform(Generic[_ShapeT_co]):
     @overload
     def __getitem__(self: RigidTransform[tuple[int, int]], indexer: SupportsIndex, /) -> RigidTransform[tuple[int]]: ...
     @overload
-    def __getitem__(self: RigidTransform[tuple[int, *tuple[int, ...]]], indexer: SupportsIndex, /) -> RigidTransform: ...
+    def __getitem__(
+        self: RigidTransform[tuple[int, *tuple[int, ...]]], indexer: SupportsIndex | onp.ToIntND | None, /
+    ) -> RigidTransform: ...
 
     #
     def __setitem__(
-        self: RigidTransform[tuple[int, *tuple[int, ...]]], indexer: SupportsIndex | onp.ToInt1D | slice, value: RigidTransform, /
+        self: RigidTransform[tuple[int, *tuple[int, ...]]],
+        indexer: SupportsIndex | onp.ToIntND | slice | EllipsisType | None,
+        value: RigidTransform,
+        /,
     ) -> None: ...
 
     #
@@ -122,7 +127,8 @@ class RigidTransform(Generic[_ShapeT_co]):
 
     #
     @override
-    def __reduce__(self, /) -> tuple[Callable[[Self, onp.ToFloatND], RigidTransform], tuple[onp.ArrayND[np.float64]]]: ...
+    def __getstate__(self, /) -> dict[str, Any]: ...
+    def __setstate__(self, state: dict[str, Any], /) -> None: ...
 
     #
     @overload
@@ -167,7 +173,9 @@ class RigidTransform(Generic[_ShapeT_co]):
     ) -> RigidTransform[ShapeT]: ...
     @overload
     @staticmethod
-    def from_components(translation: onp.ToFloatStrict2D, rotation: Rotation) -> RigidTransform[tuple[int]]: ...
+    def from_components(
+        translation: onp.ToFloatStrict2D, rotation: Rotation[tuple[()] | tuple[int]]
+    ) -> RigidTransform[tuple[int]]: ...
     @overload
     @staticmethod
     def from_components(translation: onp.ToFloatND, rotation: Rotation) -> RigidTransform: ...
@@ -277,9 +285,7 @@ class RigidTransform(Generic[_ShapeT_co]):
     @overload
     def mean(self, /, weights: onp.ToFloatND | None = None, axis: None = None) -> RigidTransform[tuple[()]]: ...
     @overload
-    def mean(self, /, weights: onp.ToFloatND | None, axis: int | tuple[int, ...]) -> RigidTransform: ...
-    @overload
-    def mean(self, /, weights: onp.ToFloatND | None = None, *, axis: int | tuple[int, ...]) -> RigidTransform: ...
+    def mean(self, /, weights: onp.ToFloatND | None = None, axis: int | tuple[int, ...] = ...) -> RigidTransform: ...
 
     #
     @overload
@@ -294,7 +300,7 @@ class RigidTransform(Generic[_ShapeT_co]):
     ) -> onp.Array1D[np.float64]: ...
     @overload
     def apply(
-        self: RigidTransform[tuple[int]], /, vector: onp.ToFloatStrict2D, inverse: bool = False
+        self: RigidTransform[tuple[()] | tuple[int]], /, vector: onp.ToFloatStrict2D, inverse: bool = False
     ) -> onp.Array2D[np.float64]: ...
     @overload
     def apply(self, /, vector: onp.ToFloatND, inverse: bool = False) -> onp.ArrayND[np.float64]: ...

@@ -1,7 +1,7 @@
 from _typeshed import Incomplete
 from collections.abc import Sequence
 from types import ModuleType
-from typing import Literal, LiteralString, overload
+from typing import Any, Literal, LiteralString, NewType, overload
 
 import numpy as np
 import optype.numpy as onp
@@ -21,11 +21,14 @@ type _ToTCK = Sequence[onp.ToFloat1D | onp.ToFloat2D | int]
 # `(t, c, k)`
 type _OutTCK1 = tuple[_Float1D, _Float1D, int]
 # `[tx, ty, c, kx, ky]`
-type _OutTCK2 = list[_Float1D | _Float2D | int]
+type _OutTCK2 = list[Any]
 # `([t, c, k], u)`
-type _OutTCKU1 = tuple[list[_Float1D | list[_Float1D] | int], _Float1D]
+type _OutTCKU1 = tuple[_TCKList, _Float1D]
 
 ###
+
+# `[t, c, k]` where `c` is a list; distinct from `list[Any]`, so that `splev` etc. can recognize it
+_TCKList = NewType("_TCKList", list[Any])
 
 # NOTE: The docs are incorrect about the return type of `splgrep`
 @overload  # full_output: falsy = ...
@@ -219,7 +222,9 @@ def bisplrep(
 @overload
 def bisplev(x: onp.ToFloat, y: onp.ToFloat, tck: _ToTCK, dx: int = 0, dy: int = 0) -> np.float64: ...
 @overload
-def bisplev(x: onp.ToFloat1D, y: onp.ToFloat1D, tck: _ToTCK, dx: int = 0, dy: int = 0) -> _Float2D: ...
+def bisplev(x: onp.ToFloat, y: onp.ToFloat1D, tck: _ToTCK, dx: int = 0, dy: int = 0) -> _Float1D: ...
+@overload
+def bisplev(x: onp.ToFloat1D, y: onp.ToFloat | onp.ToFloat1D, tck: _ToTCK, dx: int = 0, dy: int = 0) -> _Float2D: ...
 
 #
 def dblint(xa: onp.ToFloat, xb: onp.ToFloat, ya: onp.ToFloat, yb: onp.ToFloat, tck: _ToTCK) -> float: ...

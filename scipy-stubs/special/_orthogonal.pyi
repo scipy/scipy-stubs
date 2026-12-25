@@ -86,7 +86,7 @@ class orthopoly1d(np.poly1d):  # undocumented
         wfunc: Callable[[float], float] | None = None,
         limits: tuple[float, float] | None = None,
         monic: bool = False,
-        eval_func: np.ufunc | None = None,
+        eval_func: Callable[[Any], Any] | None = None,
     ) -> None: ...
 
     #

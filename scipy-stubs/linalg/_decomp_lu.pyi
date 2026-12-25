@@ -87,6 +87,10 @@ def lu_factor(
 def lu_factor(
     a: onp.ToJustComplex64_ND, overwrite_a: bool = False, check_finite: bool = True
 ) -> tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.int32]]: ...
+@overload  # fallback
+def lu_factor(
+    a: onp.ToComplexND, overwrite_a: bool = False, check_finite: bool = True
+) -> tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.int32]]: ...
 
 # keep in sync with `cho_solve` in `_decomp_cholesky`
 @overload  # nd +f64\+f32, ?d +f64

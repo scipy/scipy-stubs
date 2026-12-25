@@ -13,7 +13,7 @@ type _Int2D = onp.Array2D[np.int32]
 type _Float1D = onp.Array1D[np.float64]
 type _Float2D = onp.Array2D[np.float64]
 
-type _ToGraphArray = onp.ToFloat2D | _spbase[np.bool | npc.integer | npc.floating]
+type _ToGraphArray = onp.ToFloat2D | _spbase[np.bool | npc.integer | npc.floating, tuple[int, int]]
 
 type _ShortestPathMethod = Literal["auto", "FW", "D", "BF", "J"]
 
@@ -323,9 +323,9 @@ def johnson(
 @overload
 def yen(
     csgraph: _ToGraphArray,
-    source: int,
-    sink: int,
-    K: int,
+    source: onp.ToInt,
+    sink: onp.ToInt,
+    K: onp.ToInt,
     *,
     directed: bool = True,
     return_predecessors: onp.ToFalse = False,
@@ -334,9 +334,9 @@ def yen(
 @overload
 def yen(
     csgraph: _ToGraphArray,
-    source: int,
-    sink: int,
-    K: int,
+    source: onp.ToInt,
+    sink: onp.ToInt,
+    K: onp.ToInt,
     *,
     directed: bool = True,
     return_predecessors: onp.ToTrue,

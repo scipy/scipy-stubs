@@ -4,7 +4,19 @@
 
 import types
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from typing import Any, Final, Generic, Literal as L, Self, SupportsIndex, Unpack, overload, override, type_check_only
+from typing import (
+    Any,
+    Concatenate,
+    Final,
+    Generic,
+    Literal as L,
+    Self,
+    SupportsIndex,
+    Unpack,
+    overload,
+    override,
+    type_check_only,
+)
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -84,12 +96,19 @@ type _Moment4 = L[
 ]  # fmt: skip
 
 type _MomentType = L[0, 1]
-type _FitMethod = L["MLE", "MM"]
+type _FitMethod = L["MLE", "mle", "MM", "mm"]
+# workaround for https://github.com/python/mypy/issues/22723
+type _FitOptimizer[FuncT: Callable[..., onp.ToFloat | onp.ToFloat1D], X0T: onp.ToFloat | onp.ToFloat1D] = (
+    Callable[Concatenate[FuncT, X0T, ...], onp.ToFloat1D]
+    | Callable[[FuncT, X0T], onp.ToFloat1D]
+    | L["bfgs", "cg", "powell", "slsqp", "fmin_bfgs", "fmin_cg", "fmin_powell", "fmin_slsqp"]
+)
 
 _ShapeT = TypeVar("_ShapeT", bound=tuple[int, ...], default=tuple[int, ...])
 _FloatNDT = TypeVar("_FloatNDT", bound=_FloatOrND, default=_FloatOrND)
 
-_FloatNDT_co = TypeVar("_FloatNDT_co", bound=_FloatOrND, default=_FloatND | Any, covariant=True)
+# NOTE: The default is for annotations without type arguments, e.g. `rv_frozen`. The parameters are usually scalars in practice.
+_FloatNDT_co = TypeVar("_FloatNDT_co", bound=_FloatOrND, default=np.float64 | Any, covariant=True)
 _RVT = TypeVar("_RVT", bound=rv_generic, default=rv_generic)
 _RVT_co = TypeVar("_RVT_co", bound=rv_generic, default=rv_generic, covariant=True)
 _CRVT_co = TypeVar("_CRVT_co", bound=rv_continuous, default=rv_continuous, covariant=True)
@@ -103,6 +122,11 @@ docheaders: Final[dict[str, str]] = ...
 docdict: Final[dict[str, str]] = ...
 docdict_discrete: Final[dict[str, str]] = ...
 parse_arg_template: Final[str] = ...
+
+@type_check_only
+class _ExpectOpts(_QuadOpts, total=False):
+    limlst: int | npc.integer
+    maxp1: int | npc.integer
 
 class rv_frozen(Generic[_RVT_co, _FloatNDT_co]):
     dist: _RVT_co
@@ -175,7 +199,7 @@ class rv_frozen(Generic[_RVT_co, _FloatNDT_co]):
         random_state: onp.random.ToRNG | None = None,
     ) -> _FloatND: ...
     @overload
-    def rvs(self, /, size: AnyShape | None = None, random_state: onp.random.ToRNG | None = None) -> _FloatOrND: ...
+    def rvs(self, /, size: AnyShape | None = None, random_state: onp.random.ToRNG | None = None) -> _FloatND | Any: ...
 
     #
     def median(self, /) -> _FloatNDT_co: ...
@@ -208,7 +232,7 @@ class rv_frozen(Generic[_RVT_co, _FloatNDT_co]):
         conditional: _Bool = False,
         *,
         complex_func: onp.ToFalse = False,
-        **kwds: Unpack[_QuadOpts],
+        **kwds: Unpack[_ExpectOpts],
     ) -> np.float64: ...
     @overload  # complex_func: True
     def expect(
@@ -220,12 +244,17 @@ class rv_frozen(Generic[_RVT_co, _FloatNDT_co]):
         conditional: _Bool = False,
         *,
         complex_func: onp.ToTrue,
-        **kwds: Unpack[_QuadOpts],
+        **kwds: Unpack[_ExpectOpts],
     ) -> np.complex128: ...
 
     #
     def support(self, /) -> _Tuple2[_FloatNDT_co | Any]: ...
+
+    #
+    @overload
     def interval(self, /, confidence: onp.ToFloat | None = None) -> _Tuple2[_FloatNDT_co]: ...
+    @overload
+    def interval(self, /, confidence: onp.ToFloatND) -> _Tuple2[_FloatND]: ...
 
 # undocumented
 class rv_continuous_frozen(rv_frozen[_CRVT_co, _FloatNDT_co], Generic[_CRVT_co, _FloatNDT_co]):
@@ -272,7 +301,7 @@ class rv_discrete_frozen(rv_frozen[_DRVT_co, _FloatNDT_co], Generic[_DRVT_co, _F
     def expect(
         self: rv_discrete_frozen[_DRVT_co, float | np.float64],
         /,
-        func: Callable[[onp.Array1D[np.int_]], onp.ToFloatND] | None = None,
+        func: Callable[[onp.Array1D[Any]], _ToFloatOrND] | None = None,
         lb: onp.ToInt | None = None,
         ub: onp.ToInt | None = None,
         conditional: _Bool = False,
@@ -310,20 +339,17 @@ class rv_generic:
     ) -> None: ...
 
     #
-    @overload
-    def __call__(self, /) -> rv_frozen[Self, np.float64]: ...
+    # NOTE: With `Self` in the `__call__` and `freeze` fallbacks, pyright would infer `float64` for `Any` parameters.
     @overload
     def __call__(self, /, *args: onp.ToFloat, **kwds: onp.ToFloat) -> rv_frozen[Self, np.float64]: ...
     @overload
-    def __call__(self, /, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> rv_frozen[Self]: ...
+    def __call__(self, /, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> rv_frozen[rv_generic, Any]: ...
 
     #
     @overload
-    def freeze(self, /) -> rv_frozen[Self, np.float64]: ...
-    @overload
     def freeze(self, /, *args: onp.ToFloat, **kwds: onp.ToFloat) -> rv_frozen[Self, np.float64]: ...
     @overload
-    def freeze(self, /, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> rv_frozen[Self]: ...
+    def freeze(self, /, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> rv_frozen[rv_generic, Any]: ...
     #
     def _stats(self, /, *args: onp.ToFloat, **kwds: object) -> _Tuple4[float | None] | _Tuple4[_FloatND | None]: ...
     def _munp(self, /, n: onp.ToInt | onp.ToIntND, *args: onp.ToFloat) -> _FloatND: ...
@@ -388,71 +414,71 @@ class rv_generic:
     @overload
     def stats(self, /, *args: onp.ToFloat, moments: _Moment4, **kwds: onp.ToFloat) -> _Tuple4[np.float64]: ...
     @overload
-    def stats(self, /, *args: _ToFloatOrND, moments: _Moment1, **kwds: _ToFloatOrND) -> _FloatOrND: ...
+    def stats(self, /, *args: _ToFloatOrND, moments: _Moment1, **kwds: _ToFloatOrND) -> _FloatND | Any: ...
     @overload
-    def stats(self, /, *args: _ToFloatOrND, moments: _Moment2 = ..., **kwds: _ToFloatOrND) -> _Tuple2[_FloatOrND]: ...
+    def stats(self, /, *args: _ToFloatOrND, moments: _Moment2 = ..., **kwds: _ToFloatOrND) -> _Tuple2[_FloatND | Any]: ...
     @overload
-    def stats(self, /, *args: _ToFloatOrND, moments: _Moment3, **kwds: _ToFloatOrND) -> _Tuple3[_FloatOrND]: ...
+    def stats(self, /, *args: _ToFloatOrND, moments: _Moment3, **kwds: _ToFloatOrND) -> _Tuple3[_FloatND | Any]: ...
     @overload
-    def stats(self, /, *args: _ToFloatOrND, moments: _Moment4, **kwds: _ToFloatOrND) -> _Tuple4[_FloatOrND]: ...
+    def stats(self, /, *args: _ToFloatOrND, moments: _Moment4, **kwds: _ToFloatOrND) -> _Tuple4[_FloatND | Any]: ...
 
     #
     @overload
     def entropy(self, /, *args: onp.ToFloat, **kwds: onp.ToFloat) -> np.float64: ...
     @overload
-    def entropy(self, /, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> _FloatOrND: ...
+    def entropy(self, /, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> _FloatND | Any: ...
 
     #
     @overload
     def moment(self, /, order: onp.ToInt, *args: onp.ToFloat, **kwds: onp.ToFloat) -> np.float64: ...
     @overload
-    def moment(self, /, order: onp.ToInt, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> _FloatOrND: ...
+    def moment(self, /, order: onp.ToInt, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> _FloatND | Any: ...
 
     #
     @overload
     def median(self, /, *args: onp.ToFloat, **kwds: onp.ToFloat) -> np.float64: ...
     @overload
-    def median(self, /, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> _FloatOrND: ...
+    def median(self, /, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> _FloatND | Any: ...
 
     #
     @overload
     def mean(self, /, *args: onp.ToFloat, **kwds: onp.ToFloat) -> np.float64: ...
     @overload
-    def mean(self, /, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> _FloatOrND: ...
+    def mean(self, /, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> _FloatND | Any: ...
 
     #
     @overload
     def var(self, /, *args: onp.ToFloat, **kwds: onp.ToFloat) -> np.float64: ...
     @overload
-    def var(self, /, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> _FloatOrND: ...
+    def var(self, /, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> _FloatND | Any: ...
 
     #
     @overload
     def std(self, /, *args: onp.ToFloat, **kwds: onp.ToFloat) -> np.float64: ...
     @overload
-    def std(self, /, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> _FloatOrND: ...
+    def std(self, /, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> _FloatND | Any: ...
 
     #
     @overload
     def interval(self, /, confidence: onp.ToFloat, *args: onp.ToFloat, **kwds: onp.ToFloat) -> _Tuple2[np.float64]: ...
     @overload
-    def interval(self, /, confidence: _ToFloatOrND, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> _Tuple2[_FloatOrND]: ...
+    def interval(self, /, confidence: _ToFloatOrND, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> _Tuple2[_FloatND | Any]: ...
 
     #
     @overload
     def support(self, /, *args: onp.ToFloat, **kwds: onp.ToFloat) -> _Tuple2[np.float64 | Any]: ...
     @overload
-    def support(self, /, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> _Tuple2[_FloatOrND]: ...
+    def support(self, /, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> _Tuple2[_FloatND | Any]: ...
 
     #
     @overload
-    def nnlf(self, /, theta: onp.ToFloat1D, x: onp.ToFloatStrict1D) -> np.float64 | _Float0D: ...
+    def nnlf(self, /, theta: onp.ToFloat1D, x: onp.ToFloatStrict1D) -> np.float64 | Any: ...
     @overload
     def nnlf(self, /, theta: onp.ToFloat1D, x: onp.ToFloatStrict2D) -> _Float1D: ...
     @overload
     def nnlf(self, /, theta: onp.ToFloat1D, x: onp.ToFloatStrict3D) -> _Float2D: ...
     @overload
-    def nnlf(self, /, theta: onp.ToFloat1D, x: onp.ToFloatND) -> _FloatOrND: ...
+    def nnlf(self, /, theta: onp.ToFloat1D, x: onp.ToFloatND) -> _FloatND | Any: ...
 
     #
     def _nnlf(self, /, x: _CoFloatND, *args: onp.ToFloat) -> float | _Float0D: ...
@@ -477,6 +503,7 @@ class _rv_mixin:
     b: Final[float]
     badvalue: Final[float]
     shapes: Final[str]
+    numargs: int
 
     def generic_moment(self, /, n: onp.ToInt | onp.ToIntND, *args: onp.ToFloat) -> _FloatND: ...
 
@@ -504,9 +531,9 @@ class rv_continuous(_rv_mixin, rv_generic):
         self,
         /,
         momtype: _MomentType = 1,
-        a: float | None = None,
-        b: float | None = None,
-        xtol: float = 1e-14,
+        a: onp.ToFloat64 | None = None,
+        b: onp.ToFloat64 | None = None,
+        xtol: onp.ToFloat64 = 1e-14,
         badvalue: float | None = None,
         name: str | None = None,
         longname: str | None = None,
@@ -521,28 +548,24 @@ class rv_continuous(_rv_mixin, rv_generic):
     #
     @override
     @overload
-    def __call__(self, /) -> rv_continuous_frozen[Self, np.float64]: ...
-    @overload
     def __call__(
         self, /, *args: onp.ToFloat, loc: onp.ToFloat = 0, scale: onp.ToFloat = 1, **kwds: onp.ToFloat
     ) -> rv_continuous_frozen[Self, np.float64]: ...
     @overload
     def __call__(
         self, /, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1, **kwds: _ToFloatOrND
-    ) -> rv_continuous_frozen[Self]: ...
+    ) -> rv_continuous_frozen[rv_continuous, Any]: ...
 
     #
     @override
     @overload
-    def freeze(self, /) -> rv_continuous_frozen[Self, np.float64]: ...
-    @overload
     def freeze(
         self, /, *args: onp.ToFloat, loc: onp.ToFloat = 0, scale: onp.ToFloat = 1, **kwds: onp.ToFloat
     ) -> rv_continuous_frozen[Self, np.float64]: ...
     @overload
     def freeze(
         self, /, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1, **kwds: _ToFloatOrND
-    ) -> rv_continuous_frozen[Self]: ...
+    ) -> rv_continuous_frozen[rv_continuous, Any]: ...
 
     #
     def _pdf(self, /, x: _FloatNDT, *args: onp.ToFloat) -> _FloatNDT: ...
@@ -766,12 +789,12 @@ class rv_continuous(_rv_mixin, rv_generic):
     def fit_loc_scale(self, /, data: _ToFloatOrND, *args: onp.ToFloat) -> _Tuple2[np.float64]: ...
 
     #
-    def fit[FuncT: Callable[..., onp.ToFloat], X0T: onp.ToFloat1D, ArgsT: tuple[Any, ...]](
+    def fit[FuncT: Callable[..., onp.ToFloat | onp.ToFloat1D], X0T: onp.ToFloat | onp.ToFloat1D](
         self,
         /,
         data: _ToFloatOrND | CensoredData[np.float64],
         *args: onp.ToFloat,
-        optimizer: Callable[[FuncT, X0T, ArgsT, int], onp.ToFloat1D] | None = ...,
+        optimizer: _FitOptimizer[FuncT, X0T] | None = ...,
         method: _FitMethod = "MLE",
         **kwds: onp.ToFloat,
     ) -> tuple[float, ...]: ...
@@ -790,7 +813,7 @@ class rv_continuous(_rv_mixin, rv_generic):
         conditional: bool = False,
         *,
         complex_func: onp.ToFalse = False,
-        **kwds: Unpack[_QuadOpts],
+        **kwds: Unpack[_ExpectOpts],
     ) -> np.float64: ...
     @overload  # complex_func: True
     def expect(
@@ -805,32 +828,43 @@ class rv_continuous(_rv_mixin, rv_generic):
         conditional: bool = False,
         *,
         complex_func: onp.ToTrue,
-        **kwds: Unpack[_QuadOpts],
+        **kwds: Unpack[_ExpectOpts],
     ) -> np.complex128: ...
 
     #
     @override
+    @overload  # size: (int, int, int, ...) | Nd
+    def rvs(
+        self,
+        /,
+        *args: _ToFloatOrND,
+        loc: _ToFloatOrND = 0,
+        scale: _ToFloatOrND = 1,
+        size: tuple[SupportsIndex, SupportsIndex, SupportsIndex, *tuple[SupportsIndex, ...]] | onp.ArrayND[npc.integer],
+        random_state: onp.random.ToRNG | None = None,
+        **kwds: _ToFloatOrND,
+    ) -> _FloatND: ...
     @overload  # size: int | (int, )
     def rvs(
         self,
         /,
-        *args: onp.ToFloat,
-        loc: onp.ToFloat = 0,
-        scale: onp.ToFloat = 1,
+        *args: _ToFloatOrND,
+        loc: _ToFloatOrND = 0,
+        scale: _ToFloatOrND = 1,
         size: SupportsIndex | tuple[SupportsIndex],
         random_state: onp.random.ToRNG | None = None,
-        **kwds: onp.ToFloat,
+        **kwds: _ToFloatOrND,
     ) -> _Float1D: ...
     @overload  # size: (int, int)
     def rvs(
         self,
         /,
-        *args: onp.ToFloat,
-        loc: onp.ToFloat = 0,
-        scale: onp.ToFloat = 1,
+        *args: _ToFloatOrND,
+        loc: _ToFloatOrND = 0,
+        scale: _ToFloatOrND = 1,
         size: tuple[SupportsIndex, SupportsIndex],
         random_state: onp.random.ToRNG | None = None,
-        **kwds: onp.ToFloat,
+        **kwds: _ToFloatOrND,
     ) -> _Float2D: ...
     @overload  # size: () | None  (default)
     def rvs(
@@ -843,17 +877,6 @@ class rv_continuous(_rv_mixin, rv_generic):
         random_state: onp.random.ToRNG | None = None,
         **kwds: onp.ToFloat,
     ) -> np.float64: ...
-    @overload  # size: int | (int, [int, ...])
-    def rvs(
-        self,
-        /,
-        *args: onp.ToFloat | onp.ToFloatND,
-        loc: onp.ToFloat | onp.ToFloatND = 0,
-        scale: onp.ToFloat | onp.ToFloatND = 1,
-        size: SupportsIndex | tuple[SupportsIndex, *tuple[SupportsIndex, ...]],
-        random_state: onp.random.ToRNG | None = None,
-        **kwds: onp.ToFloat | onp.ToFloatND,
-    ) -> _FloatND: ...
     @overload  # arg0: Nd
     def rvs(
         self,
@@ -862,7 +885,7 @@ class rv_continuous(_rv_mixin, rv_generic):
         *args: onp.ToFloat | onp.ToFloatND,
         loc: onp.ToFloat | onp.ToFloatND = 0,
         scale: onp.ToFloat | onp.ToFloatND = 1,
-        size: SupportsIndex | tuple[SupportsIndex, ...] | None = None,
+        size: tuple[SupportsIndex, ...] | None = None,
         random_state: onp.random.ToRNG | None = None,
         **kwds: onp.ToFloat | onp.ToFloatND,
     ) -> _FloatND: ...
@@ -875,7 +898,7 @@ class rv_continuous(_rv_mixin, rv_generic):
         *args: onp.ToFloat | onp.ToFloatND,
         loc: onp.ToFloat | onp.ToFloatND = 0,
         scale: onp.ToFloat | onp.ToFloatND = 1,
-        size: SupportsIndex | tuple[SupportsIndex, ...] | None = None,
+        size: tuple[SupportsIndex, ...] | None = None,
         random_state: onp.random.ToRNG | None = None,
         **kwds: onp.ToFloat | onp.ToFloatND,
     ) -> _FloatND: ...
@@ -889,7 +912,7 @@ class rv_continuous(_rv_mixin, rv_generic):
         *args: onp.ToFloat | onp.ToFloatND,
         loc: onp.ToFloat | onp.ToFloatND = 0,
         scale: onp.ToFloat | onp.ToFloatND = 1,
-        size: SupportsIndex | tuple[SupportsIndex, ...] | None = None,
+        size: tuple[SupportsIndex, ...] | None = None,
         random_state: onp.random.ToRNG | None = None,
         **kwds: onp.ToFloat | onp.ToFloatND,
     ) -> _FloatND: ...
@@ -900,7 +923,7 @@ class rv_continuous(_rv_mixin, rv_generic):
         *args: onp.ToFloat | onp.ToFloatND,
         loc: onp.ToFloatND,
         scale: onp.ToFloat | onp.ToFloatND = 1,
-        size: SupportsIndex | tuple[SupportsIndex, ...] | None = None,
+        size: tuple[SupportsIndex, ...] | None = None,
         random_state: onp.random.ToRNG | None = None,
         **kwds: onp.ToFloat | onp.ToFloatND,
     ) -> _FloatND: ...
@@ -911,7 +934,7 @@ class rv_continuous(_rv_mixin, rv_generic):
         *args: onp.ToFloat | onp.ToFloatND,
         loc: onp.ToFloat | onp.ToFloatND = 0,
         scale: onp.ToFloatND,
-        size: SupportsIndex | tuple[SupportsIndex, ...] | None = None,
+        size: tuple[SupportsIndex, ...] | None = None,
         random_state: onp.random.ToRNG | None = None,
         **kwds: onp.ToFloat | onp.ToFloatND,
     ) -> _FloatND: ...
@@ -926,6 +949,17 @@ class rv_continuous(_rv_mixin, rv_generic):
         random_state: onp.random.ToRNG | None = None,
         **kwds: onp.ToFloatND,
     ) -> _FloatND: ...
+    @overload  # size: <unknown>
+    def rvs(
+        self,
+        /,
+        *args: onp.ToFloat | onp.ToFloatND,
+        loc: onp.ToFloat | onp.ToFloatND = 0,
+        scale: onp.ToFloat | onp.ToFloatND = 1,
+        size: Sequence[SupportsIndex],
+        random_state: onp.random.ToRNG | None = None,
+        **kwds: onp.ToFloat | onp.ToFloatND,
+    ) -> _FloatND | Any: ...
 
 class rv_discrete(_rv_mixin, rv_generic):
     inc: Final[int]
@@ -1029,24 +1063,24 @@ class rv_discrete(_rv_mixin, rv_generic):
     #
     @override
     @overload
-    def __call__(self, /) -> rv_discrete_frozen[Self, np.float64]: ...
-    @overload
     def __call__(
         self, /, *args: onp.ToFloat, loc: onp.ToFloat = 0, **kwds: onp.ToFloat
     ) -> rv_discrete_frozen[Self, np.float64]: ...
     @overload
-    def __call__(self, /, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, **kwds: _ToFloatOrND) -> rv_discrete_frozen[Self]: ...
+    def __call__(
+        self, /, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, **kwds: _ToFloatOrND
+    ) -> rv_discrete_frozen[rv_discrete, Any]: ...
 
     #
     @override
-    @overload
-    def freeze(self, /) -> rv_discrete_frozen[Self, np.float64]: ...
     @overload
     def freeze(
         self, /, *args: onp.ToFloat, loc: onp.ToFloat = 0, **kwds: onp.ToFloat
     ) -> rv_discrete_frozen[Self, np.float64]: ...
     @overload
-    def freeze(self, /, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, **kwds: _ToFloatOrND) -> rv_discrete_frozen[Self]: ...
+    def freeze(
+        self, /, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, **kwds: _ToFloatOrND
+    ) -> rv_discrete_frozen[rv_discrete, Any]: ...
 
     #
     @overload
@@ -1148,7 +1182,7 @@ class rv_discrete(_rv_mixin, rv_generic):
     def expect(
         self,
         /,
-        func: Callable[[onp.Array1D[np.int_]], onp.ToFloatND] | None = None,
+        func: Callable[[onp.Array1D[Any]], _ToFloatOrND] | None = None,
         args: tuple[onp.ToFloat, ...] = (),
         loc: onp.ToFloat = 0,
         lb: onp.ToInt | None = None,
@@ -1190,7 +1224,7 @@ class rv_discrete(_rv_mixin, rv_generic):
         size: AnyShape | None = None,
         random_state: onp.random.ToRNG | None = None,
         **kwds: _ToFloatOrND,
-    ) -> onp.ArrayND[np.int64] | int: ...
+    ) -> onp.ArrayND[np.int64] | Any: ...
 
 # returned by `rv_discrete.__new__` if `values` is specified
 class rv_sample(rv_discrete, Generic[_XKT_co, _PKT_co]):
@@ -1341,34 +1375,34 @@ class _rv_continuous_0(rv_continuous):
     @overload
     def moment(self, /, order: onp.ToInt, loc: onp.ToFloat = 0, scale: onp.ToFloat = 1) -> np.float64: ...
     @overload
-    def moment(self, /, order: onp.ToInt, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _FloatOrND: ...
+    def moment(self, /, order: onp.ToInt, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _FloatND | Any: ...
 
     #
     @override
     @overload
     def median(self, /, loc: onp.ToFloat = 0, scale: onp.ToFloat = 1) -> np.float64: ...
     @overload
-    def median(self, /, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _FloatOrND: ...
+    def median(self, /, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _FloatND | Any: ...
 
     #
     @override
     @overload
     def mean(self, /, loc: onp.ToFloat = 0, scale: onp.ToFloat = 1) -> np.float64: ...
     @overload
-    def mean(self, /, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _FloatOrND: ...
+    def mean(self, /, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _FloatND | Any: ...
     #
     @override
     @overload
     def var(self, /, loc: onp.ToFloat = 0, scale: onp.ToFloat = 1) -> np.float64: ...
     @overload
-    def var(self, /, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _FloatOrND: ...
+    def var(self, /, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _FloatND | Any: ...
 
     #
     @override
     @overload
     def std(self, /, loc: onp.ToFloat = 0, scale: onp.ToFloat = 1) -> np.float64: ...
     @overload
-    def std(self, /, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _FloatOrND: ...
+    def std(self, /, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _FloatND | Any: ...
 
     #
     @override
@@ -1389,20 +1423,16 @@ class _rv_continuous_0(rv_continuous):
     # overrides of rv_continuous
     @override
     @overload
-    def __call__(self, /) -> rv_continuous_frozen[Self, np.float64]: ...
-    @overload
     def __call__(self, /, loc: onp.ToFloat = 0, scale: onp.ToFloat = 1) -> rv_continuous_frozen[Self, np.float64]: ...
     @overload
-    def __call__(self, /, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> rv_continuous_frozen[Self]: ...
+    def __call__(self, /, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> rv_continuous_frozen[rv_continuous, Any]: ...
 
     #
     @override
     @overload
-    def freeze(self, /) -> rv_continuous_frozen[Self, np.float64]: ...
-    @overload
     def freeze(self, /, loc: onp.ToFloat = 0, scale: onp.ToFloat = 1) -> rv_continuous_frozen[Self, np.float64]: ...
     @overload
-    def freeze(self, /, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> rv_continuous_frozen[Self]: ...
+    def freeze(self, /, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> rv_continuous_frozen[rv_continuous, Any]: ...
 
     #
     @override
@@ -1525,20 +1555,20 @@ class _rv_continuous_0(rv_continuous):
         size: tuple[()] | None = None,
         random_state: onp.random.ToRNG | None = None,
     ) -> np.float64: ...
+    @overload  # size: (int, [int, ...])
+    def rvs[ShapeT: tuple[int, *tuple[int, ...]]](
+        self, /, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1, *, size: ShapeT, random_state: onp.random.ToRNG | None = None
+    ) -> onp.ArrayND[np.float64, ShapeT]: ...
     @overload  # size: int
     def rvs(
         self,
         /,
-        loc: onp.ToFloat = 0,
-        scale: onp.ToFloat = 1,
+        loc: _ToFloatOrND = 0,
+        scale: _ToFloatOrND = 1,
         *,
         size: SupportsIndex,
         random_state: onp.random.ToRNG | None = None,
     ) -> onp.Array1D[np.float64]: ...
-    @overload  # size: (int, [int, ...])
-    def rvs[ShapeT: tuple[int, *tuple[int, ...]]](
-        self, /, loc: onp.ToFloat = 0, scale: onp.ToFloat = 1, *, size: ShapeT, random_state: onp.random.ToRNG | None = None
-    ) -> onp.ArrayND[np.float64, ShapeT]: ...
     @overload  # size: (index, ...)
     def rvs(
         self,

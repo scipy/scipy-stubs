@@ -135,6 +135,7 @@ class _CApiDict(TypedDict):
     __pyx_fuse_0xlog1py: ReadOnly[CapsuleType]
     __pyx_fuse_0xlogy: ReadOnly[CapsuleType]
     __pyx_fuse_0dawsn: ReadOnly[CapsuleType]
+    __pyx_fuse_0digammainv: ReadOnly[CapsuleType]
     __pyx_fuse_0erf: ReadOnly[CapsuleType]
     __pyx_fuse_0erfc: ReadOnly[CapsuleType]
     __pyx_fuse_0erfcx: ReadOnly[CapsuleType]
@@ -144,6 +145,8 @@ class _CApiDict(TypedDict):
     __pyx_fuse_0expm1: ReadOnly[CapsuleType]
     __pyx_fuse_0gamma: ReadOnly[CapsuleType]
     __pyx_fuse_0log1p: ReadOnly[CapsuleType]
+    __pyx_fuse_0log_gammainc: ReadOnly[CapsuleType]
+    __pyx_fuse_0log_gammaincc: ReadOnly[CapsuleType]
     __pyx_fuse_0log_ndtr: ReadOnly[CapsuleType]
     __pyx_fuse_0loggamma: ReadOnly[CapsuleType]
     __pyx_fuse_0ndtr: ReadOnly[CapsuleType]
@@ -351,6 +354,7 @@ class _CApiDict(TypedDict):
     __pyx_fuse_0log_expit: ReadOnly[CapsuleType]
     __pyx_fuse_0logit: ReadOnly[CapsuleType]
     __pyx_fuse_1dawsn: ReadOnly[CapsuleType]
+    __pyx_fuse_1digammainv: ReadOnly[CapsuleType]
     __pyx_fuse_1erf: ReadOnly[CapsuleType]
     __pyx_fuse_1erfc: ReadOnly[CapsuleType]
     __pyx_fuse_1erfcx: ReadOnly[CapsuleType]
@@ -360,6 +364,8 @@ class _CApiDict(TypedDict):
     __pyx_fuse_1expm1: ReadOnly[CapsuleType]
     __pyx_fuse_1gamma: ReadOnly[CapsuleType]
     __pyx_fuse_1log1p: ReadOnly[CapsuleType]
+    __pyx_fuse_1log_gammainc: ReadOnly[CapsuleType]
+    __pyx_fuse_1log_gammaincc: ReadOnly[CapsuleType]
     __pyx_fuse_1log_ndtr: ReadOnly[CapsuleType]
     __pyx_fuse_1loggamma: ReadOnly[CapsuleType]
     __pyx_fuse_1ndtr: ReadOnly[CapsuleType]
@@ -488,11 +494,13 @@ class _CApiDict(TypedDict):
     pbvv: ReadOnly[CapsuleType]
     pbwa: ReadOnly[CapsuleType]
     ellipj: ReadOnly[CapsuleType]
+    mathieu_ce: ReadOnly[CapsuleType]
     mathieu_cem: ReadOnly[CapsuleType]
     mathieu_modcem1: ReadOnly[CapsuleType]
     mathieu_modcem2: ReadOnly[CapsuleType]
     mathieu_modsem1: ReadOnly[CapsuleType]
     mathieu_modsem2: ReadOnly[CapsuleType]
+    mathieu_se: ReadOnly[CapsuleType]
     mathieu_sem: ReadOnly[CapsuleType]
     obl_ang1: ReadOnly[CapsuleType]
     obl_rad1: ReadOnly[CapsuleType]
@@ -550,6 +558,7 @@ cosdg: Final[_CythonFunctionOrMethod_1f] = ...
 cosm1: Final[_CythonFunctionOrMethod_1f] = ...
 cotdg: Final[_CythonFunctionOrMethod_1f] = ...
 dawsn: Final[_CythonFunctionOrMethod_1fc] = ...
+digammainv: Final[_CythonFunctionOrMethod_1f] = ...
 ellipe: Final[_CythonFunctionOrMethod_1f] = ...
 ellipeinc: Final[_CythonFunctionOrMethod_2f] = ...
 ellipk: Final[_CythonFunctionOrMethod_1f] = ...
@@ -646,6 +655,8 @@ kv: Final[_CythonFunctionOrMethod_2fc] = ...
 kve: Final[_CythonFunctionOrMethod_2fc] = ...
 log1p: Final[_CythonFunctionOrMethod_1fc] = ...
 log_expit: Final[_CythonFunctionOrMethod_1f] = ...
+log_gammainc: Final[_CythonFunctionOrMethod_2f] = ...
+log_gammaincc: Final[_CythonFunctionOrMethod_2f] = ...
 log_ndtr: Final[_CythonFunctionOrMethod_1fc] = ...
 log_wright_bessel: Final[_CythonFunctionOrMethod_3f] = ...
 loggamma: Final[_CythonFunctionOrMethod_1fc] = ...

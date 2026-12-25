@@ -1,8 +1,10 @@
+import io
 from typing import Any, Literal, assert_type
 
 from scipy.io import loadmat, savemat, whosmat
-from scipy.io.matlab import mat_struct
+from scipy.io.matlab import mat_struct, matfile_version
 
+_bytes_io: io.BytesIO
 _s: mat_struct
 
 ###
@@ -11,7 +13,7 @@ _s: mat_struct
 assert_type(loadmat("file.mat"), dict[str, Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(loadmat("file.mat", mdict={}), dict[str, Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(loadmat("file.mat", appendmat=False), dict[str, Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(loadmat("file.mat", spmatrix=True), dict[str, Any])
+assert_type(loadmat("file.mat", spmatrix=True), dict[str, Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(loadmat("file.mat", spmatrix=False), dict[str, Any])
 assert_type(loadmat("file.mat", byte_order="native"), dict[str, Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(loadmat("file.mat", mat_dtype=True), dict[str, Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
@@ -22,6 +24,7 @@ assert_type(loadmat("file.mat", struct_as_record=True), dict[str, Any])  # pyrig
 assert_type(loadmat("file.mat", verify_compressed_data_integrity=True), dict[str, Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(loadmat("file.mat", simplify_cells=True), dict[str, Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(loadmat("file.mat", variable_names=("a", "b")), dict[str, Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(loadmat("file.mat", spmatrix=False, variable_names="a"), dict[str, Any])
 assert_type(loadmat("file.mat", uint16_codec=None), dict[str, Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(loadmat("file.mat", spmatrix=False, uint16_codec="utf-8"), dict[str, Any])
 
@@ -68,3 +71,7 @@ assert_type(
 # mat_struct
 assert_type(_s._fieldnames, list[str])  # ruff: ignore[private-member-access]
 assert_type(_s.stringfield, Any)
+
+# matfile_version
+assert_type(matfile_version("file.mat"), tuple[Literal[0, 1, 2], int])
+assert_type(matfile_version(_bytes_io), tuple[Literal[0, 1, 2], int])

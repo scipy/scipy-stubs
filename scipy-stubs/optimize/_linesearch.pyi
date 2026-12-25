@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from typing import Concatenate, Literal
+from typing import Concatenate
 
 import numpy as np
 import optype.numpy as onp
@@ -18,7 +18,8 @@ __all__ = [
 type _Float = float | np.float64
 type _Float1D = onp.Array1D[np.float64]
 
-type _Fun1D[RT] = Callable[Concatenate[_Float1D, ...], RT]
+# workaround for https://github.com/python/mypy/issues/22723
+type _Fun1D[RT] = Callable[Concatenate[_Float1D, ...], RT] | Callable[[_Float1D], RT]
 
 ###
 
@@ -68,18 +69,6 @@ def line_search_armijo(
     c1: onp.ToFloat = 1e-4,
     alpha0: onp.ToFloat = 1,
 ) -> tuple[_Float | None, int, _Float]: ...
-
-# undocumented
-def line_search_BFGS(
-    f: _Fun1D[onp.ToFloat],
-    xk: onp.ToFloat1D,
-    pk: onp.ToFloat1D,
-    gfk: onp.ToFloat1D,
-    old_fval: onp.ToFloat,
-    args: tuple[object, ...] = (),
-    c1: onp.ToFloat = 1e-4,
-    alpha0: onp.ToFloat = 1,
-) -> tuple[_Float | None, int, Literal[0], _Float]: ...
 
 #
 def scalar_search_wolfe1(

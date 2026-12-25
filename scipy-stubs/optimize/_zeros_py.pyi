@@ -1,5 +1,5 @@
 from collections.abc import Callable, Sequence
-from typing import Concatenate, Final, Generic, Literal, TypeVar, overload
+from typing import Any, Concatenate, Final, Generic, Literal, TypeVar, overload
 
 import numpy as np
 import optype.numpy as onp
@@ -16,15 +16,21 @@ type _Flag = Literal["converged", "sign error", "convergence error", "value erro
 type _FlagKey = Literal[0, -1, -2, -3, -4, 1]
 
 type _Float = float | np.float64
-type _Floating = float | npc.floating
+type _ToF64 = npc.floating64 | npc.floating32 | npc.floating16 | npc.integer | np.bool
 
-type _Fun0D = Callable[Concatenate[float, ...], onp.ToFloat] | Callable[Concatenate[np.float64, ...], onp.ToFloat]
-type _FunND[ShapeT: tuple[int, ...]] = Callable[Concatenate[onp.Array[ShapeT, np.float64], ...], onp.Array[ShapeT, np.float64]]
+type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
+type _Fun0D = Callable[Concatenate[float, ...], _ToFloat0D] | Callable[Concatenate[np.float64, ...], _ToFloat0D]
+type _FunComplex0D = Callable[Concatenate[complex, ...], onp.ToComplex] | Callable[Concatenate[np.complex128, ...], onp.ToComplex]
+# workaround for https://github.com/python/mypy/issues/22723
+type _FunND[ShapeT: tuple[int, ...]] = (
+    Callable[Concatenate[onp.Array[ShapeT, np.float64], ...], onp.Array[ShapeT, np.float64]]
+    | Callable[[onp.Array[ShapeT, np.float64]], onp.Array[ShapeT, np.float64]]
+)
 
 type _State = tuple[_FlagKey, _Float]
 type _Bracket = tuple[_Float, _Float]
 
-_RT_co = TypeVar("_RT_co", bound=_Floating, default=_Float, covariant=True)
+_RT_co = TypeVar("_RT_co", bound=float | npc.inexact, default=_Float, covariant=True)
 
 ###
 
@@ -98,7 +104,7 @@ def _update_bracket(ab: list[_Float] | _Bracket, fab: list[_Float] | _Bracket, c
 @overload
 def results_c[T](full_output: onp.ToFalse, r: T, method: MethodRootScalar) -> T: ...
 @overload
-def results_c[RT: _Floating](
+def results_c[RT: float | npc.floating](
     full_output: onp.ToTrue, r: tuple[RT, int, int, _FlagKey], method: MethodRootScalar
 ) -> tuple[RT, RootResults[RT]]: ...
 
@@ -108,7 +114,7 @@ def newton(
     func: _Fun0D,
     x0: onp.ToFloat,
     fprime: _Fun0D | None = None,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     tol: onp.ToFloat = 1.48e-08,
     maxiter: onp.ToJustInt = 50,
     fprime2: _Fun0D | None = None,
@@ -122,7 +128,7 @@ def newton(
     func: _Fun0D,
     x0: onp.ToFloat,
     fprime: _Fun0D | None = None,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     tol: onp.ToFloat = 1.48e-08,
     maxiter: onp.ToJustInt = 50,
     fprime2: _Fun0D | None = None,
@@ -133,15 +139,44 @@ def newton(
     disp: bool = True,
 ) -> tuple[_Float, RootResults[_Float]]: ...
 @overload
+def newton(
+    func: _FunComplex0D,
+    x0: onp.ToJustComplex,
+    fprime: _FunComplex0D | None = None,
+    args: Sequence[object] = (),
+    tol: onp.ToFloat = 1.48e-08,
+    maxiter: onp.ToJustInt = 50,
+    fprime2: _FunComplex0D | None = None,
+    x1: onp.ToComplex | None = None,
+    rtol: onp.ToFloat = 0.0,
+    full_output: onp.ToFalse = False,
+    disp: bool = True,
+) -> np.complex128 | Any: ...
+@overload
+def newton(
+    func: _FunComplex0D,
+    x0: onp.ToJustComplex,
+    fprime: _FunComplex0D | None = None,
+    args: Sequence[object] = (),
+    tol: onp.ToFloat = 1.48e-08,
+    maxiter: onp.ToJustInt = 50,
+    fprime2: _FunComplex0D | None = None,
+    x1: onp.ToComplex | None = None,
+    rtol: onp.ToFloat = 0.0,
+    *,
+    full_output: onp.ToTrue,
+    disp: bool = True,
+) -> tuple[np.complex128 | Any, RootResults[np.complex128 | Any]]: ...
+@overload
 def newton[ShapeT: tuple[int, ...]](
     func: _FunND[ShapeT],
-    x0: onp.Array[ShapeT, np.float64],
+    x0: onp.Array[ShapeT, _ToF64],
     fprime: _FunND[ShapeT] | None = None,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     tol: onp.ToFloat = 1.48e-08,
     maxiter: onp.ToJustInt = 50,
     fprime2: _FunND[ShapeT] | None = None,
-    x1: onp.Array[ShapeT, np.float64] | None = None,
+    x1: onp.Array[ShapeT, _ToF64] | None = None,
     rtol: onp.ToFloat = 0.0,
     full_output: onp.ToFalse = False,
     disp: bool = True,
@@ -149,13 +184,13 @@ def newton[ShapeT: tuple[int, ...]](
 @overload
 def newton[ShapeT: tuple[int, ...]](
     func: _FunND[ShapeT],
-    x0: onp.Array[ShapeT, np.float64],
+    x0: onp.Array[ShapeT, _ToF64],
     fprime: _FunND[ShapeT] | None = None,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     tol: onp.ToFloat = 1.48e-08,
     maxiter: onp.ToJustInt = 50,
     fprime2: _FunND[ShapeT] | None = None,
-    x1: onp.Array[ShapeT, np.float64] | None = None,
+    x1: onp.Array[ShapeT, _ToF64] | None = None,
     rtol: onp.ToFloat = 0.0,
     *,
     full_output: onp.ToTrue,
@@ -166,7 +201,7 @@ def newton(
     func: _FunND[tuple[int]],
     x0: Sequence[onp.ToFloat],
     fprime: _FunND[tuple[int]] | None = None,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     tol: onp.ToFloat = 1.48e-08,
     maxiter: onp.ToJustInt = 50,
     fprime2: _FunND[tuple[int]] | None = None,
@@ -180,7 +215,7 @@ def newton(
     func: _FunND[tuple[int]],
     x0: Sequence[onp.ToFloat],
     fprime: _FunND[tuple[int]] | None = None,
-    args: tuple[object, ...] = (),
+    args: Sequence[object] = (),
     tol: onp.ToFloat = 1.48e-08,
     maxiter: onp.ToJustInt = 50,
     fprime2: _FunND[tuple[int]] | None = None,

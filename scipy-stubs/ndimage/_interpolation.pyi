@@ -22,7 +22,7 @@ __all__ = [
 ###
 
 type _Mode = Literal["reflect", "grid-mirror", "constant", "grid-constant", "nearest", "mirror", "wrap", "grid-wrap"]
-type _MappingFunc = Callable[Concatenate[tuple[int, ...], ...], tuple[onp.ToFloat, ...]] | LowLevelCallable[Any, Any]
+type _MappingFunc = Callable[Concatenate[tuple[Any, ...], ...], tuple[onp.ToFloat, ...]] | LowLevelCallable[Any, Any]
 type _ArrayOrDType[ScalarT: np.generic] = onp.ArrayND[ScalarT] | type[ScalarT] | np.dtype[ScalarT]
 
 #
@@ -46,6 +46,10 @@ def spline_filter1d[ScalarT: np.generic](
 def spline_filter1d[ScalarT: np.generic](
     input: onp.ToComplexND, order: onp.ToInt = 3, axis: int = -1, *, output: _ArrayOrDType[ScalarT], mode: _Mode = "mirror"
 ) -> onp.ArrayND[ScalarT]: ...
+@overload
+def spline_filter1d(
+    input: onp.ToComplexND, order: onp.ToInt = 3, axis: int = -1, *, output: str, mode: _Mode = "mirror"
+) -> onp.ArrayND[Any]: ...
 
 #
 @overload
@@ -67,13 +71,15 @@ def spline_filter[ScalarT: np.generic](
 def spline_filter[ScalarT: np.generic](
     input: onp.ToComplexND, order: onp.ToInt = 3, *, output: _ArrayOrDType[ScalarT], mode: _Mode = "mirror"
 ) -> onp.ArrayND[ScalarT]: ...
+@overload
+def spline_filter(input: onp.ToComplexND, order: onp.ToInt = 3, *, output: str, mode: _Mode = "mirror") -> onp.ArrayND[Any]: ...
 
 #
 @overload
 def geometric_transform[ArrayT: onp.ArrayND[np.bool | npc.integer | npc.inexact32 | npc.inexact64]](
     input: ArrayT,
     mapping: _MappingFunc,
-    output_shape: Sequence[int] | None = None,
+    output_shape: None = None,
     output: None = None,
     order: onp.ToInt = 3,
     mode: _Mode = "constant",
@@ -82,6 +88,19 @@ def geometric_transform[ArrayT: onp.ArrayND[np.bool | npc.integer | npc.inexact3
     extra_arguments: tuple[object, ...] = (),
     extra_keywords: dict[str, Any] | None = None,
 ) -> ArrayT: ...
+@overload
+def geometric_transform[ScalarT: np.bool | npc.integer | npc.inexact32 | npc.inexact64](
+    input: onp.ArrayND[ScalarT],
+    mapping: _MappingFunc,
+    output_shape: Sequence[int] | None,
+    output: None = None,
+    order: onp.ToInt = 3,
+    mode: _Mode = "constant",
+    cval: onp.ToFloat = 0.0,
+    prefilter: bool = True,
+    extra_arguments: tuple[object, ...] = (),
+    extra_keywords: dict[str, Any] | None = None,
+) -> onp.ArrayND[ScalarT]: ...
 @overload
 def geometric_transform(
     input: onp.SequenceND[int],
@@ -126,7 +145,7 @@ def geometric_transform(
     input: onp.ToComplexND,
     mapping: _MappingFunc,
     output_shape: Sequence[int] | None = None,
-    output: None = None,
+    output: str | None = None,
     order: onp.ToInt = 3,
     mode: _Mode = "constant",
     cval: onp.ToComplex = 0.0,
@@ -167,7 +186,21 @@ def geometric_transform(
     mapping: _MappingFunc,
     output_shape: Sequence[int] | None = None,
     *,
-    output: type[int],
+    output: type[bool],
+    order: onp.ToInt = 3,
+    mode: _Mode = "constant",
+    cval: onp.ToComplex = 0.0,
+    prefilter: bool = True,
+    extra_arguments: tuple[object, ...] = (),
+    extra_keywords: dict[str, Any] | None = None,
+) -> onp.ArrayND[np.bool]: ...
+@overload
+def geometric_transform(
+    input: onp.ToComplexND,
+    mapping: _MappingFunc,
+    output_shape: Sequence[int] | None = None,
+    *,
+    output: type[op.JustInt],
     order: onp.ToInt = 3,
     mode: _Mode = "constant",
     cval: onp.ToComplex = 0.0,
@@ -206,15 +239,15 @@ def geometric_transform(
 
 #
 @overload
-def map_coordinates[NumberT: npc.number](
-    input: onp.ArrayND[NumberT],
+def map_coordinates[ScalarT: npc.number | np.bool](
+    input: onp.ArrayND[ScalarT],
     coordinates: onp.ToFloatND,
     output: None = None,
     order: onp.ToInt = 3,
     mode: _Mode = "constant",
     cval: onp.ToFloat = 0.0,
     prefilter: bool = True,
-) -> onp.ArrayND[NumberT]: ...
+) -> onp.ArrayND[ScalarT]: ...
 @overload
 def map_coordinates(
     input: onp.SequenceND[int],
@@ -249,7 +282,7 @@ def map_coordinates(
 def map_coordinates(
     input: onp.ToComplexND,
     coordinates: onp.ToFloatND,
-    output: None = None,
+    output: str | None = None,
     order: onp.ToInt = 3,
     mode: _Mode = "constant",
     cval: onp.ToComplex = 0.0,
@@ -308,8 +341,8 @@ def map_coordinates(
 
 #
 @overload
-def affine_transform[NumberT: npc.number](
-    input: onp.ArrayND[NumberT],
+def affine_transform[ScalarT: npc.number | np.bool](
+    input: onp.ArrayND[ScalarT],
     matrix: onp.ToFloat1D | onp.ToFloat2D,
     offset: onp.ToFloat | onp.ToFloat1D = 0.0,
     output_shape: Sequence[int] | None = None,
@@ -318,7 +351,7 @@ def affine_transform[NumberT: npc.number](
     mode: _Mode = "constant",
     cval: onp.ToFloat = 0.0,
     prefilter: bool = True,
-) -> onp.ArrayND[NumberT]: ...
+) -> onp.ArrayND[ScalarT]: ...
 @overload
 def affine_transform(
     input: onp.SequenceND[int],
@@ -361,7 +394,7 @@ def affine_transform(
     matrix: onp.ToFloat1D | onp.ToFloat2D,
     offset: onp.ToFloat | onp.ToFloat1D = 0.0,
     output_shape: Sequence[int] | None = None,
-    output: None = None,
+    output: str | None = None,
     order: onp.ToInt = 3,
     mode: _Mode = "constant",
     cval: onp.ToComplex = 0.0,
@@ -387,7 +420,20 @@ def affine_transform(
     offset: onp.ToFloat | onp.ToFloat1D = 0.0,
     output_shape: Sequence[int] | None = None,
     *,
-    output: type[int],
+    output: type[bool],
+    order: onp.ToInt = 3,
+    mode: _Mode = "constant",
+    cval: onp.ToFloat = 0.0,
+    prefilter: bool = True,
+) -> onp.ArrayND[np.bool]: ...
+@overload
+def affine_transform(
+    input: onp.ToComplexND,
+    matrix: onp.ToFloat1D | onp.ToFloat2D,
+    offset: onp.ToFloat | onp.ToFloat1D = 0.0,
+    output_shape: Sequence[int] | None = None,
+    *,
+    output: type[op.JustInt],
     order: onp.ToInt = 3,
     mode: _Mode = "constant",
     cval: onp.ToFloat = 0.0,
@@ -465,7 +511,7 @@ def shift(
 def shift(
     input: onp.ToComplexND,
     shift: onp.ToFloat | onp.ToFloatND,
-    output: None = None,
+    output: str | None = None,
     order: onp.ToInt = 3,
     mode: _Mode = "constant",
     cval: onp.ToComplex = 0.0,
@@ -485,7 +531,17 @@ def shift[ScalarT: np.generic](
 def shift(
     input: onp.ToComplexND,
     shift: onp.ToFloat | onp.ToFloatND,
-    output: type[int],
+    output: type[bool],
+    order: onp.ToInt = 3,
+    mode: _Mode = "constant",
+    cval: onp.ToFloat = 0.0,
+    prefilter: bool = True,
+) -> onp.ArrayND[np.bool]: ...
+@overload
+def shift(
+    input: onp.ToComplexND,
+    shift: onp.ToFloat | onp.ToFloatND,
+    output: type[op.JustInt],
     order: onp.ToInt = 3,
     mode: _Mode = "constant",
     cval: onp.ToFloat = 0.0,
@@ -565,7 +621,7 @@ def zoom(
 def zoom(
     input: onp.ToComplexND,
     zoom: onp.ToFloat | onp.ToFloatND,
-    output: None = None,
+    output: str | None = None,
     order: onp.ToInt = 3,
     mode: _Mode = "constant",
     cval: onp.ToComplex = 0.0,
@@ -589,7 +645,19 @@ def zoom[ScalarT: np.generic](
 def zoom(
     input: onp.ToComplexND,
     zoom: onp.ToFloat | onp.ToFloatND,
-    output: type[int],
+    output: type[bool],
+    order: onp.ToInt = 3,
+    mode: _Mode = "constant",
+    cval: onp.ToFloat = 0.0,
+    prefilter: bool = True,
+    *,
+    grid_mode: bool = False,
+) -> onp.ArrayND[np.bool]: ...
+@overload
+def zoom(
+    input: onp.ToComplexND,
+    zoom: onp.ToFloat | onp.ToFloatND,
+    output: type[op.JustInt],
     order: onp.ToInt = 3,
     mode: _Mode = "constant",
     cval: onp.ToFloat = 0.0,
@@ -677,7 +745,7 @@ def rotate(
     angle: onp.ToFloat,
     axes: tuple[int, int] = (1, 0),
     reshape: bool = True,
-    output: None = None,
+    output: str | None = None,
     order: onp.ToInt = 3,
     mode: _Mode = "constant",
     cval: onp.ToComplex = 0.0,
@@ -703,7 +771,20 @@ def rotate(
     axes: tuple[int, int] = (1, 0),
     reshape: bool = True,
     *,
-    output: type[int],
+    output: type[bool],
+    order: onp.ToInt = 3,
+    mode: _Mode = "constant",
+    cval: onp.ToComplex = 0.0,
+    prefilter: bool = True,
+) -> onp.ArrayND[np.bool]: ...
+@overload
+def rotate(
+    input: onp.ToComplexND,
+    angle: onp.ToFloat,
+    axes: tuple[int, int] = (1, 0),
+    reshape: bool = True,
+    *,
+    output: type[op.JustInt],
     order: onp.ToInt = 3,
     mode: _Mode = "constant",
     cval: onp.ToComplex = 0.0,

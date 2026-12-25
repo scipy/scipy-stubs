@@ -1,4 +1,4 @@
-from typing import Any, assert_type
+from typing import Any, Literal, assert_type
 
 import numpy as np
 import optype.numpy as onp
@@ -47,7 +47,12 @@ _u8_2d: onp.Array2D[np.uint8]
 _u8_3d: onp.Array3D[np.uint8]
 _u8_nd: onp.ArrayND[np.uint8]
 
+_u64_1d: onp.Array1D[np.uint64]
+
 _f32_1d: onp.Array1D[np.float32]
+_f32_1d_lit: onp.ArrayND[np.float32, tuple[Literal[3]]]
+_f32_1d_list: list[np.float32]
+_f32_2d_list: list[list[np.float32]]
 _f32_2d: onp.Array2D[np.float32]
 _f32_3d: onp.Array3D[np.float32]
 _f32_nd: onp.ArrayND[np.float32]
@@ -97,6 +102,24 @@ assert_type(toeplitz(_f64_1d, _f64_1d), onp.Array2D[np.float64])
 assert_type(toeplitz(_f64_2d, _f64_2d), onp.Array3D[np.float64])
 assert_type(toeplitz(_f64_3d, _f64_3d), onp.ArrayND[np.float64])
 assert_type(toeplitz(_f64_nd, _f64_nd), onp.ArrayND[np.float64])
+
+assert_type(toeplitz(_f32_1d, _f32_1d_lit), onp.Array2D[np.float32])
+assert_type(toeplitz(_f32_2d, _f32_2d_list), onp.Array3D[np.float32])
+assert_type(toeplitz(_f32_nd, _f32_1d_list), onp.ArrayND[np.float32])
+
+assert_type(toeplitz(_py_b_1d, _u8_1d), onp.ArrayND[Any])
+assert_type(toeplitz(_py_i_1d, _u8_1d), onp.Array2D[np.int_])
+assert_type(toeplitz(_py_i_1d, _u64_1d), onp.ArrayND[Any])
+assert_type(toeplitz(_py_i_2d, _u64_1d), onp.ArrayND[Any])
+assert_type(toeplitz(range(2), _u8_1d), onp.ArrayND[np.int_])
+assert_type(toeplitz(_f32_1d, _f64_1d), onp.ArrayND[Any])
+assert_type(toeplitz(_f64_1d, _f32_1d), onp.ArrayND[np.float64])
+assert_type(toeplitz(_f64_2d, _f32_2d), onp.ArrayND[np.float64])
+assert_type(toeplitz(_f32_nd, _f64_nd), onp.ArrayND[Any])
+
+assert_type(toeplitz(_py_i_1d, _py_f_1d), onp.ArrayND[Any])
+assert_type(toeplitz(_py_f_0d), onp.ArrayND[Any])
+assert_type(toeplitz(_f64_1d, _py_f_0d), onp.ArrayND[Any])
 
 # circulant
 
@@ -246,7 +269,9 @@ assert_type(leslie(_py_c_1d, _py_f_1d), onp.Array2D[np.complex128])
 assert_type(leslie(_py_c_1d, _py_c_1d), onp.Array2D[np.complex128])
 assert_type(leslie(_u8_1d, _u8_1d), onp.Array2D[np.uint8])
 assert_type(leslie(_f32_1d, _f32_1d), onp.Array2D[np.float32])
+assert_type(leslie(_u8_1d, _f32_1d), onp.Array2D[Any])
 assert_type(leslie(_f32_2d, _f32_1d), onp.ArrayND[np.float32])
+assert_type(leslie(_u8_2d, _f32_1d), onp.ArrayND[Any])
 assert_type(leslie(_py_f_2d, _py_i_1d), onp.ArrayND[Any])
 assert_subtype[onp.ArrayND[np.float64 | Any]](leslie(_f64_nd, _py_f_1d))
 assert_subtype[onp.ArrayND[np.float64 | Any]](leslie(_py_f_1d, _f64_nd))
@@ -273,12 +298,17 @@ assert_type(block_diag(_py_c_2d, _py_f_1d), onp.Array2D[np.complex128])
 assert_type(block_diag(_u8_2d), onp.Array2D[np.uint8])
 assert_type(block_diag(_f32_2d), onp.Array2D[np.float32])
 assert_type(block_diag(_py_f_0d, _py_i_1d, _py_i_2d), onp.Array2D[np.float64])
-assert_type(block_diag(_py_i_1d, _py_f_1d), onp.Array2D[np.float64 | Any])
+assert_type(block_diag(_py_i_1d, _py_f_1d), onp.Array2D[np.float64])
+assert_type(block_diag(_f32_1d, _f32_2d), onp.Array2D[np.float32])
+assert_type(block_diag(_u8_1d, _f64_1d), onp.Array2D[np.float64])
+assert_type(block_diag(_f64_1d, _c128_1d), onp.Array2D[np.complex128])
+assert_type(block_diag(_u8_1d, _f32_1d), onp.Array2D[np.float64 | Any])
 
 # dft
 
 assert_type(dft(4), onp.Array2D[np.complex128])
-assert_type(dft(4.0), onp.Array2D[np.complex128])
+assert_type(dft(4, device="cpu"), onp.Array2D[np.complex128])
+assert_type(dft(4, xp=np), Any)
 
 # hadamard
 
@@ -288,6 +318,8 @@ assert_type(hadamard(4, float), onp.Array2D[np.float64])
 assert_type(hadamard(4, complex), onp.Array2D[np.complex128])
 assert_type(hadamard(4, object), onp.Array2D[np.object_])
 assert_type(hadamard(4, np.float16), onp.Array2D[np.float16])
+assert_type(hadamard(4, device="cpu"), onp.Array2D[np.int_])
+assert_type(hadamard(4, xp=np), Any)
 
 # hankel
 
@@ -295,16 +327,25 @@ assert_type(hankel(_py_i_1d), onp.Array2D[np.int_])
 assert_type(hankel(_py_f_1d), onp.Array2D[np.float64])
 assert_type(hankel(_py_c_1d), onp.Array2D[np.complex128])
 assert_type(hankel(_f64_1d), onp.Array2D[np.float64])
-assert_type(hankel(_f64_nd), onp.Array2D[np.float64])
+assert_subtype[onp.ArrayND[np.float64 | Any]](hankel(_f64_nd))
 assert_type(hankel(_f64_1d, _f64_1d), onp.Array2D[np.float64])
-assert_type(hankel(_f64_1d, _f64_nd), onp.Array2D[np.float64])
-assert_type(hankel(_f64_nd, _f64_nd), onp.Array2D[np.float64])
+assert_subtype[onp.ArrayND[np.float64 | Any]](hankel(_f64_1d, _f64_nd))
+assert_subtype[onp.ArrayND[np.float64 | Any]](hankel(_f64_nd, _f64_nd))
+assert_subtype[onp.ArrayND[np.float32 | Any]](hankel(_f32_nd, _py_f_1d))
+assert_subtype[onp.ArrayND[np.float64 | Any]](hankel(_py_f_1d, _f64_nd))
 assert_type(hankel(_py_b_1d), onp.Array2D[np.bool_])
 assert_type(hankel(_f32_1d), onp.Array2D[np.float32])
 assert_type(hankel(_f32_1d, _f32_1d), onp.Array2D[np.float32])
+assert_type(hankel(_u8_1d, _f32_1d), onp.Array2D[Any])
 assert_type(hankel(_f32_1d, _py_f_1d), onp.Array2D[np.float64])
-assert_type(hankel(_py_i_2d), onp.Array2D[np.int_])  # pyright: ignore[reportDeprecated]  # pyrefly: ignore[deprecated]
-assert_type(hankel(_py_i_3d), onp.Array2D[np.int_])  # pyright: ignore[reportDeprecated]  # pyrefly: ignore[deprecated]
+assert_type(hankel(_py_i_2d), onp.ArrayND[np.int_])
+assert_type(hankel(_py_i_3d), onp.ArrayND[np.int_])
+assert_type(hankel(_py_b_2d), onp.ArrayND[np.bool])
+assert_type(hankel(_py_f_2d), onp.ArrayND[np.float64])
+assert_type(hankel(_py_c_2d), onp.ArrayND[np.complex128])
+assert_type(hankel(_f32_2d), onp.ArrayND[np.float32])
+assert_type(hankel(_u8_2d, _f32_2d), onp.ArrayND[Any])
+assert_type(hankel(_py_i_2d, _py_f_2d), onp.ArrayND[Any])
 assert_subtype[onp.Array2D[np.float64]](hankel(_any_1d))
 
 # helmert
@@ -312,10 +353,14 @@ assert_subtype[onp.Array2D[np.float64]](hankel(_any_1d))
 assert_type(helmert(4), onp.Array2D[np.float64])
 assert_type(helmert(4, True), onp.Array2D[np.float64])
 assert_type(helmert(4, full=True), onp.Array2D[np.float64])
+assert_type(helmert(4, device="cpu"), onp.Array2D[np.float64])
+assert_type(helmert(4, xp=np), Any)
 
 # hilbert
 
 assert_type(hilbert(4), onp.Array2D[np.float64])
+assert_type(hilbert(4, device="cpu"), onp.Array2D[np.float64])
+assert_type(hilbert(4, xp=np), Any)
 
 # invhilbert
 

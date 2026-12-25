@@ -9,7 +9,7 @@ source-include = [".mypyignore"] # for scipy-stubs-feedstock
 
 [project]
 name = "scipy-stubs"
-version = "1.18.1.2.dev0"
+version = "2.0.0.0.dev0"
 description = "The official type stubs for SciPy"
 readme = "README.md"
 authors = [
@@ -49,7 +49,7 @@ requires-python = ">=3.12"
 dependencies = ["optype[numpy]>=0.19.0,<0.22"]
 
 [project.optional-dependencies]
-scipy = ["scipy>=1.18.1,<1.19"]
+scipy = ["scipy>=2.0.0rc1,<2.1"]
 
 [project.urls]
 Homepage = "https://scipy.org/"
@@ -80,6 +80,11 @@ type = [
   "ty==1.5.0",
   "zuban==0.11.2",
 ]
+runtime = [
+  { include-group = "type" },
+  "beartype==0.23.1",
+  "pytest-xdist==3.9.0",
+]
 dev = [
   { include-group = "lint" },
   { include-group = "type" },
@@ -90,8 +95,8 @@ dev = [
 stubdefaulter = { git = "https://github.com/JelleZijlstra/stubdefaulter.git", rev = "866ecca" }
 
 [tool.typos]
-files = { extend-exclude = ["*.pyi", ".mypyignore"] }
-default = { extend-ignore-identifiers-re = ["ND|Nd|Theis|ttest|TtestResult|SeQUeNCe|whos"] }
+files = { extend-exclude = ["*.ignore", "*.pyi", ".mypyignore"] }
+default = { extend-ignore-identifiers-re = ["ND|Nd|PyBaMM|Theis|ttest|TtestResult|SeQUeNCe|whos"] }
 
 # mypy
 
@@ -190,6 +195,10 @@ matches = "scipy-stubs/special/orthogonal.pyi"
 errors = { deprecated = "ignore" }
 
 [[tool.pyrefly.sub-config]]
+matches = "tests/stats/test_mstats.pyi"
+errors = { deprecated = "ignore" }
+
+[[tool.pyrefly.sub-config]]
 matches = "scipy-stubs/stats/_distn_infrastructure.pyi"
 errors = { bad-override = "ignore" }
 
@@ -215,7 +224,7 @@ unused-ignore-comment = "error"
 
 [[tool.ty.overrides]]
 include = [
-  "scipy-stubs/*/__init__.pyi",
+  "scipy-stubs/**/__init__.pyi",
   "scipy-stubs/odr/*.pyi",
   "scipy-stubs/special/orthogonal.pyi",
 ]
@@ -254,7 +263,12 @@ rules = { unused-ignore-comment = "ignore" }
 
 [[tool.basedpython.overrides]]
 include = ["scripts"]
-rules = { refutable-unpacking = "ignore", truthiness-test-of-none-union = "ignore" }
+
+[tool.basedpython.overrides.rules]
+possibly-missing-attribute = "ignore"
+refutable-unpacking = "ignore"
+truthiness-test-of-none-union = "ignore"
+undeclared-dependency = "ignore"
 
 # repo-review
 

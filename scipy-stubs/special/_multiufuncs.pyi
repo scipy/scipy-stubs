@@ -36,6 +36,8 @@ type _ToComplex_D = onp.ToComplex | onp.ToComplexND
 type _ArrayMin1D[ScalarT: np.generic] = onp.ArrayND[ScalarT, tuple[int, *tuple[Any, ...]]]
 type _ArrayMin2D[ScalarT: np.generic] = onp.ArrayND[ScalarT, tuple[int, int, *tuple[Any, ...]]]
 type _ArrayMin3D[ScalarT: np.generic] = onp.ArrayND[ScalarT, tuple[int, int, int, *tuple[Any, ...]]]
+type _ArrayMin4D[ScalarT: np.generic] = onp.ArrayND[ScalarT, tuple[int, int, int, int, *tuple[Any, ...]]]
+type _ArrayMin5D[ScalarT: np.generic] = onp.ArrayND[ScalarT, tuple[int, int, int, int, int, *tuple[Any, ...]]]
 
 type _Branch = L[2, 3]
 type _Branch_D = _Branch | onp.SequenceND[_Branch] | onp.CanArrayND[npc.integer]
@@ -65,46 +67,48 @@ class MultiUFunc:  # undocumented
 class _LegendreP(MultiUFunc):
     @override
     @overload  # 0d, 0d +f64
-    def __call__(self, /, n: int, z: _AsF64, *, diff_n: int = 0) -> onp.Array1D[np.float64]: ...
+    def __call__(self, /, n: onp.ToInt, z: _AsF64, *, diff_n: onp.ToInt = 0) -> onp.Array1D[np.float64]: ...
     @overload  # 0d, 0d ~f32
-    def __call__(self, /, n: int, z: onp.ToJustFloat32, *, diff_n: int = 0) -> onp.Array1D[np.float32]: ...
+    def __call__(self, /, n: onp.ToInt, z: onp.ToJustFloat32, *, diff_n: onp.ToInt = 0) -> onp.Array1D[np.float32]: ...
     @overload  # 0d, >0d +f64
-    def __call__(self, /, n: int, z: _AsF64ND, *, diff_n: int = 0) -> _ArrayMin2D[np.float64]: ...
+    def __call__(self, /, n: onp.ToInt, z: _AsF64ND, *, diff_n: onp.ToInt = 0) -> _ArrayMin2D[np.float64]: ...
     @overload  # 0d, >0d ~f32
-    def __call__(self, /, n: int, z: onp.ToJustFloat32_ND, *, diff_n: int = 0) -> _ArrayMin2D[np.float32]: ...
+    def __call__(self, /, n: onp.ToInt, z: onp.ToJustFloat32_ND, *, diff_n: onp.ToInt = 0) -> _ArrayMin2D[np.float32]: ...
     @overload  # >0d, >=0d +f64
-    def __call__(self, /, n: onp.ToIntND, z: _AsF64_D, *, diff_n: int = 0) -> _ArrayMin2D[np.float64]: ...
+    def __call__(self, /, n: onp.ToIntND, z: _AsF64_D, *, diff_n: onp.ToInt = 0) -> _ArrayMin2D[np.float64]: ...
     @overload  # >0d, >=0d ~f32
-    def __call__(self, /, n: onp.ToIntND, z: _ToJustFloat32_D, *, diff_n: int = 0) -> _ArrayMin2D[np.float32]: ...
+    def __call__(self, /, n: onp.ToIntND, z: _ToJustFloat32_D, *, diff_n: onp.ToInt = 0) -> _ArrayMin2D[np.float32]: ...
     @overload  # fallback
-    def __call__(self, /, n: _ToInt_D, z: _ToFloat_D, *, diff_n: int = 0) -> onp.ArrayND[Any]: ...
+    def __call__(self, /, n: _ToInt_D, z: _ToFloat_D, *, diff_n: onp.ToInt = 0) -> onp.ArrayND[Any]: ...
 
 @type_check_only
 class _LegendrePAll(MultiUFunc):
     @override
     @overload  # 0d +f64
-    def __call__(self, /, n: onp.ToInt, z: _AsF64, *, diff_n: int = 0) -> onp.Array2D[np.float64]: ...
+    def __call__(self, /, n: onp.ToInt, z: _AsF64, *, diff_n: onp.ToInt = 0) -> onp.Array2D[np.float64]: ...
     @overload  # 0d ~c128
-    def __call__(self, /, n: onp.ToInt, z: onp.ToJustComplex128, *, diff_n: int = 0) -> onp.Array2D[np.complex128]: ...
+    def __call__(self, /, n: onp.ToInt, z: onp.ToJustComplex128, *, diff_n: onp.ToInt = 0) -> onp.Array2D[np.complex128]: ...
     @overload  # 0d T:f32|c64
-    def __call__[InexactT: npc.inexact32](self, /, n: onp.ToInt, z: InexactT, *, diff_n: int = 0) -> onp.Array2D[InexactT]: ...
+    def __call__[InexactT: npc.inexact32](
+        self, /, n: onp.ToInt, z: InexactT, *, diff_n: onp.ToInt = 0
+    ) -> onp.Array2D[InexactT]: ...
     @overload  # >0d +f64
-    def __call__(self, /, n: onp.ToInt, z: _AsF64ND, *, diff_n: int = 0) -> _ArrayMin3D[np.float64]: ...
+    def __call__(self, /, n: onp.ToInt, z: _AsF64ND, *, diff_n: onp.ToInt = 0) -> _ArrayMin3D[np.float64]: ...
     @overload  # >0d ~c128
-    def __call__(self, /, n: onp.ToInt, z: onp.ToJustComplex128_ND, *, diff_n: int = 0) -> _ArrayMin3D[np.complex128]: ...
+    def __call__(self, /, n: onp.ToInt, z: onp.ToJustComplex128_ND, *, diff_n: onp.ToInt = 0) -> _ArrayMin3D[np.complex128]: ...
     @overload  # >0d T:f32|c64
     def __call__[InexactT: npc.inexact32](
-        self, /, n: onp.ToInt, z: onp.ToArrayND[InexactT, InexactT], *, diff_n: int = 0
+        self, /, n: onp.ToInt, z: onp.ToArrayND[InexactT, InexactT], *, diff_n: onp.ToInt = 0
     ) -> _ArrayMin3D[InexactT]: ...
     @overload  # fallback
-    def __call__(self, /, n: onp.ToInt, z: _ToComplex_D, *, diff_n: int = 0) -> onp.ArrayND[Any]: ...
+    def __call__(self, /, n: onp.ToInt, z: _ToComplex_D, *, diff_n: onp.ToInt = 0) -> onp.ArrayND[Any]: ...
 
 @type_check_only
 class _AssocLegendreP(MultiUFunc):
     @override
     @overload  # +f64
     def __call__(
-        self, /, n: _ToInt_D, m: _ToInt_D, z: _AsF64_D, *, branch_cut: _Branch_D = 2, norm: bool = False, diff_n: int = 0
+        self, /, n: _ToInt_D, m: _ToInt_D, z: _AsF64_D, *, branch_cut: _Branch_D = 2, norm: bool = False, diff_n: onp.ToInt = 0
     ) -> _ArrayMin1D[np.float64]: ...
     @overload  # ~c128
     def __call__(
@@ -116,7 +120,7 @@ class _AssocLegendreP(MultiUFunc):
         *,
         branch_cut: _Branch_D = 2,
         norm: bool = False,
-        diff_n: int = 0,
+        diff_n: onp.ToInt = 0,
     ) -> _ArrayMin1D[np.complex128]: ...
     @overload  # T:f32|c64
     def __call__[InexactT: npc.inexact32](
@@ -128,11 +132,19 @@ class _AssocLegendreP(MultiUFunc):
         *,
         branch_cut: _Branch_D = 2,
         norm: bool = False,
-        diff_n: int = 0,
+        diff_n: onp.ToInt = 0,
     ) -> _ArrayMin1D[InexactT]: ...
     @overload  # fallback
     def __call__(
-        self, /, n: _ToInt_D, m: _ToInt_D, z: _ToComplex_D, *, branch_cut: _Branch_D = 2, norm: bool = False, diff_n: int = 0
+        self,
+        /,
+        n: _ToInt_D,
+        m: _ToInt_D,
+        z: _ToComplex_D,
+        *,
+        branch_cut: _Branch_D = 2,
+        norm: bool = False,
+        diff_n: onp.ToInt = 0,
     ) -> onp.ArrayND[Any]: ...
 
 @type_check_only
@@ -140,7 +152,7 @@ class _AssocLegendrePAll(MultiUFunc):
     @override
     @overload  # 0d +f64
     def __call__(
-        self, /, n: onp.ToInt, m: onp.ToInt, z: _AsF64, *, branch_cut: _Branch = 2, norm: bool = False, diff_n: int = 0
+        self, /, n: onp.ToInt, m: onp.ToInt, z: _AsF64, *, branch_cut: _Branch = 2, norm: bool = False, diff_n: onp.ToInt = 0
     ) -> onp.Array3D[np.float64]: ...
     @overload  # 0d ~c128
     def __call__(
@@ -152,15 +164,15 @@ class _AssocLegendrePAll(MultiUFunc):
         *,
         branch_cut: _Branch = 2,
         norm: bool = False,
-        diff_n: int = 0,
+        diff_n: onp.ToInt = 0,
     ) -> onp.Array3D[np.complex128]: ...
     @overload  # 0d T:f32|c64
     def __call__[InexactT: npc.inexact32](
-        self, /, n: onp.ToInt, m: onp.ToInt, z: InexactT, *, branch_cut: _Branch = 2, norm: bool = False, diff_n: int = 0
+        self, /, n: onp.ToInt, m: onp.ToInt, z: InexactT, *, branch_cut: _Branch = 2, norm: bool = False, diff_n: onp.ToInt = 0
     ) -> onp.Array3D[InexactT]: ...
     @overload  # >=0d +f64
     def __call__(
-        self, /, n: onp.ToInt, m: onp.ToInt, z: _AsF64_D, *, branch_cut: _Branch_D = 2, norm: bool = False, diff_n: int = 0
+        self, /, n: onp.ToInt, m: onp.ToInt, z: _AsF64_D, *, branch_cut: _Branch_D = 2, norm: bool = False, diff_n: onp.ToInt = 0
     ) -> _ArrayMin3D[np.float64]: ...
     @overload  # >=0d ~c128
     def __call__(
@@ -172,7 +184,7 @@ class _AssocLegendrePAll(MultiUFunc):
         *,
         branch_cut: _Branch_D = 2,
         norm: bool = False,
-        diff_n: int = 0,
+        diff_n: onp.ToInt = 0,
     ) -> _ArrayMin3D[np.complex128]: ...
     @overload  # >=0d T:f32|c64
     def __call__[InexactT: npc.inexact32](
@@ -184,65 +196,85 @@ class _AssocLegendrePAll(MultiUFunc):
         *,
         branch_cut: _Branch_D = 2,
         norm: bool = False,
-        diff_n: int = 0,
+        diff_n: onp.ToInt = 0,
     ) -> _ArrayMin3D[InexactT]: ...
     @overload  # fallback
     def __call__(
-        self, /, n: onp.ToInt, m: onp.ToInt, z: _ToComplex_D, *, branch_cut: _Branch_D = 2, norm: bool = False, diff_n: int = 0
+        self,
+        /,
+        n: onp.ToInt,
+        m: onp.ToInt,
+        z: _ToComplex_D,
+        *,
+        branch_cut: _Branch_D = 2,
+        norm: bool = False,
+        diff_n: onp.ToInt = 0,
     ) -> onp.ArrayND[Any]: ...
 
 @type_check_only
 class _SphLegendreP(MultiUFunc):
     @override
     @overload  # 0d, 0d, 0d
-    def __call__(self, /, n: int, m: int, theta: onp.ToFloat, *, diff_n: int = 0) -> onp.Array1D[np.float64]: ...
+    def __call__(
+        self, /, n: onp.ToInt, m: onp.ToInt, theta: onp.ToFloat, *, diff_n: onp.ToInt = 0
+    ) -> onp.Array1D[np.float64]: ...
     @overload  # >=0d, >=0d, >0d
-    def __call__(self, /, n: _ToInt_D, m: _ToInt_D, theta: onp.ToFloatND, *, diff_n: int = 0) -> _ArrayMin2D[np.float64]: ...
+    def __call__(
+        self, /, n: _ToInt_D, m: _ToInt_D, theta: onp.ToFloatND, *, diff_n: onp.ToInt = 0
+    ) -> _ArrayMin2D[np.float64]: ...
     @overload  # >=0d, >0d, >=0d
-    def __call__(self, /, n: _ToInt_D, m: onp.ToIntND, theta: _ToFloat_D, *, diff_n: int = 0) -> _ArrayMin2D[np.float64]: ...
+    def __call__(
+        self, /, n: _ToInt_D, m: onp.ToIntND, theta: _ToFloat_D, *, diff_n: onp.ToInt = 0
+    ) -> _ArrayMin2D[np.float64]: ...
     @overload  # >0d, >=0d, >=0d
-    def __call__(self, /, n: onp.ToIntND, m: _ToInt_D, theta: _ToFloat_D, *, diff_n: int = 0) -> _ArrayMin2D[np.float64]: ...
+    def __call__(
+        self, /, n: onp.ToIntND, m: _ToInt_D, theta: _ToFloat_D, *, diff_n: onp.ToInt = 0
+    ) -> _ArrayMin2D[np.float64]: ...
 
 @type_check_only
 class _SphLegendrePAll(MultiUFunc):
     @override
     @overload  # 0d +f64
-    def __call__(self, /, n: onp.ToInt, m: onp.ToInt, theta: _AsF64, *, diff_n: int = 0) -> onp.Array3D[np.float64]: ...
+    def __call__(self, /, n: onp.ToInt, m: onp.ToInt, theta: _AsF64, *, diff_n: onp.ToInt = 0) -> onp.Array3D[np.float64]: ...
     @overload  # 0d ~f32
     def __call__(
-        self, /, n: onp.ToInt, m: onp.ToInt, theta: onp.ToJustFloat32, *, diff_n: int = 0
+        self, /, n: onp.ToInt, m: onp.ToInt, theta: onp.ToJustFloat32, *, diff_n: onp.ToInt = 0
     ) -> onp.Array3D[np.float32]: ...
     @overload  # >=0d +f64
-    def __call__(self, /, n: onp.ToInt, m: onp.ToInt, theta: _AsF64_D, *, diff_n: int = 0) -> _ArrayMin3D[np.float64]: ...
+    def __call__(self, /, n: onp.ToInt, m: onp.ToInt, theta: _AsF64_D, *, diff_n: onp.ToInt = 0) -> _ArrayMin3D[np.float64]: ...
     @overload  # >=0d ~f32
-    def __call__(self, /, n: onp.ToInt, m: onp.ToInt, theta: _ToJustFloat32_D, *, diff_n: int = 0) -> _ArrayMin3D[np.float32]: ...
+    def __call__(
+        self, /, n: onp.ToInt, m: onp.ToInt, theta: _ToJustFloat32_D, *, diff_n: onp.ToInt = 0
+    ) -> _ArrayMin3D[np.float32]: ...
     @overload  # fallback
-    def __call__(self, /, n: onp.ToInt, m: onp.ToInt, theta: _ToFloat_D, *, diff_n: int = 0) -> onp.ArrayND[Any]: ...
+    def __call__(self, /, n: onp.ToInt, m: onp.ToInt, theta: _ToFloat_D, *, diff_n: onp.ToInt = 0) -> onp.ArrayND[Any]: ...
 
 @type_check_only
 class _SphHarmY(MultiUFunc):
     @override
     @overload  # 0d, 0d, 0d +f64, 0d +f64, diff_n=0
-    def __call__(self, /, n: int, m: int, theta: _AsF64, phi: _AsF64, *, diff_n: L[0] = 0) -> onp.Array0D[np.complex128]: ...
+    def __call__(
+        self, /, n: onp.ToInt, m: onp.ToInt, theta: _AsF64, phi: _AsF64, *, diff_n: L[0] = 0
+    ) -> onp.Array0D[np.complex128]: ...
     @overload  # 0d, 0d, 0d +f64, 0d +f64, diff_n=1
     def __call__(
-        self, /, n: int, m: int, theta: _AsF64, phi: _AsF64, *, diff_n: L[1]
+        self, /, n: onp.ToInt, m: onp.ToInt, theta: _AsF64, phi: _AsF64, *, diff_n: L[1]
     ) -> tuple[onp.Array0D[np.complex128], onp.Array1D[np.complex128]]: ...
     @overload  # 0d, 0d, 0d +f64, 0d +f64, diff_n=2
     def __call__(
-        self, /, n: int, m: int, theta: _AsF64, phi: _AsF64, *, diff_n: L[2]
+        self, /, n: onp.ToInt, m: onp.ToInt, theta: _AsF64, phi: _AsF64, *, diff_n: L[2]
     ) -> tuple[onp.Array0D[np.complex128], onp.Array1D[np.complex128], onp.Array2D[np.complex128]]: ...
     @overload  # 0d, 0d, 0d ~f32, 0d ~f32, diff_n=0
     def __call__(
-        self, /, n: int, m: int, theta: onp.ToJustFloat32, phi: onp.ToJustFloat32, *, diff_n: L[0] = 0
+        self, /, n: onp.ToInt, m: onp.ToInt, theta: onp.ToJustFloat32, phi: onp.ToJustFloat32, *, diff_n: L[0] = 0
     ) -> onp.Array0D[np.complex64]: ...
     @overload  # 0d, 0d, 0d ~f32, 0d ~f32, diff_n=1
     def __call__(
-        self, /, n: int, m: int, theta: onp.ToJustFloat32, phi: onp.ToJustFloat32, *, diff_n: L[1]
+        self, /, n: onp.ToInt, m: onp.ToInt, theta: onp.ToJustFloat32, phi: onp.ToJustFloat32, *, diff_n: L[1]
     ) -> tuple[onp.Array0D[np.complex64], onp.Array1D[np.complex64]]: ...
     @overload  # 0d, 0d, 0d ~f32, 0d ~f32, diff_n=2
     def __call__(
-        self, /, n: int, m: int, theta: onp.ToJustFloat32, phi: onp.ToJustFloat32, *, diff_n: L[2]
+        self, /, n: onp.ToInt, m: onp.ToInt, theta: onp.ToJustFloat32, phi: onp.ToJustFloat32, *, diff_n: L[2]
     ) -> tuple[onp.Array0D[np.complex64], onp.Array1D[np.complex64], onp.Array2D[np.complex64]]: ...
     @overload  # >=0d, >=0d, >=0d +f64, >0d +f64, diff_n=0
     def __call__(
@@ -352,8 +384,8 @@ class _SphHarmY(MultiUFunc):
     def __call__(
         self, /, n: _ToInt_D, m: _ToInt_D, theta: _ToFloat_D, phi: _ToFloat_D, *, diff_n: L[2]
     ) -> tuple[onp.ArrayND[Any], onp.ArrayND[Any], onp.ArrayND[Any]]: ...
-    @overload  # fallback, diff_n: int
-    def __call__(self, /, n: _ToInt_D, m: _ToInt_D, theta: _ToFloat_D, phi: _ToFloat_D, *, diff_n: int) -> Any: ...
+    @overload  # fallback, diff_n: +int
+    def __call__(self, /, n: _ToInt_D, m: _ToInt_D, theta: _ToFloat_D, phi: _ToFloat_D, *, diff_n: onp.ToInt) -> Any: ...
 
 @type_check_only
 class _SphHarmYAll(MultiUFunc):
@@ -389,11 +421,11 @@ class _SphHarmYAll(MultiUFunc):
     @overload  # >=0d +f64, >0d +f64, diff_n=1
     def __call__(
         self, /, n: onp.ToInt, m: onp.ToInt, theta: _AsF64_D, phi: _AsF64ND, *, diff_n: L[1]
-    ) -> tuple[_ArrayMin3D[np.complex128], _ArrayMin3D[np.complex128]]: ...
+    ) -> tuple[_ArrayMin3D[np.complex128], _ArrayMin4D[np.complex128]]: ...
     @overload  # >=0d +f64, >0d +f64, diff_n=2
     def __call__(
         self, /, n: onp.ToInt, m: onp.ToInt, theta: _AsF64_D, phi: _AsF64ND, *, diff_n: L[2]
-    ) -> tuple[_ArrayMin3D[np.complex128], _ArrayMin3D[np.complex128], _ArrayMin3D[np.complex128]]: ...
+    ) -> tuple[_ArrayMin3D[np.complex128], _ArrayMin4D[np.complex128], _ArrayMin5D[np.complex128]]: ...
     @overload  # >=0d ~f32, >0d ~f32, diff_n=0
     def __call__(
         self, /, n: onp.ToInt, m: onp.ToInt, theta: _ToJustFloat32_D, phi: onp.ToJustFloat32_ND, *, diff_n: L[0] = 0
@@ -401,11 +433,11 @@ class _SphHarmYAll(MultiUFunc):
     @overload  # >=0d ~f32, >0d ~f32, diff_n=1
     def __call__(
         self, /, n: onp.ToInt, m: onp.ToInt, theta: _ToJustFloat32_D, phi: onp.ToJustFloat32_ND, *, diff_n: L[1]
-    ) -> tuple[_ArrayMin3D[np.complex64], _ArrayMin3D[np.complex64]]: ...
+    ) -> tuple[_ArrayMin3D[np.complex64], _ArrayMin4D[np.complex64]]: ...
     @overload  # >=0d ~f32, >0d ~f32, diff_n=2
     def __call__(
         self, /, n: onp.ToInt, m: onp.ToInt, theta: _ToJustFloat32_D, phi: onp.ToJustFloat32_ND, *, diff_n: L[2]
-    ) -> tuple[_ArrayMin3D[np.complex64], _ArrayMin3D[np.complex64], _ArrayMin3D[np.complex64]]: ...
+    ) -> tuple[_ArrayMin3D[np.complex64], _ArrayMin4D[np.complex64], _ArrayMin5D[np.complex64]]: ...
     @overload  # >0d +f64, >=0d +f64, diff_n=0
     def __call__(
         self, /, n: onp.ToInt, m: onp.ToInt, theta: _AsF64ND, phi: _AsF64_D, *, diff_n: L[0] = 0
@@ -413,11 +445,11 @@ class _SphHarmYAll(MultiUFunc):
     @overload  # >0d +f64, >=0d +f64, diff_n=1
     def __call__(
         self, /, n: onp.ToInt, m: onp.ToInt, theta: _AsF64ND, phi: _AsF64_D, *, diff_n: L[1]
-    ) -> tuple[_ArrayMin3D[np.complex128], _ArrayMin3D[np.complex128]]: ...
+    ) -> tuple[_ArrayMin3D[np.complex128], _ArrayMin4D[np.complex128]]: ...
     @overload  # >0d +f64, >=0d +f64, diff_n=2
     def __call__(
         self, /, n: onp.ToInt, m: onp.ToInt, theta: _AsF64ND, phi: _AsF64_D, *, diff_n: L[2]
-    ) -> tuple[_ArrayMin3D[np.complex128], _ArrayMin3D[np.complex128], _ArrayMin3D[np.complex128]]: ...
+    ) -> tuple[_ArrayMin3D[np.complex128], _ArrayMin4D[np.complex128], _ArrayMin5D[np.complex128]]: ...
     @overload  # >0d ~f32, >=0d ~f32, diff_n=0
     def __call__(
         self, /, n: onp.ToInt, m: onp.ToInt, theta: onp.ToJustFloat32_ND, phi: _ToJustFloat32_D, *, diff_n: L[0] = 0
@@ -425,11 +457,11 @@ class _SphHarmYAll(MultiUFunc):
     @overload  # >0d ~f32, >=0d ~f32, diff_n=1
     def __call__(
         self, /, n: onp.ToInt, m: onp.ToInt, theta: onp.ToJustFloat32_ND, phi: _ToJustFloat32_D, *, diff_n: L[1]
-    ) -> tuple[_ArrayMin3D[np.complex64], _ArrayMin3D[np.complex64]]: ...
+    ) -> tuple[_ArrayMin3D[np.complex64], _ArrayMin4D[np.complex64]]: ...
     @overload  # >0d ~f32, >=0d ~f32, diff_n=2
     def __call__(
         self, /, n: onp.ToInt, m: onp.ToInt, theta: onp.ToJustFloat32_ND, phi: _ToJustFloat32_D, *, diff_n: L[2]
-    ) -> tuple[_ArrayMin3D[np.complex64], _ArrayMin3D[np.complex64], _ArrayMin3D[np.complex64]]: ...
+    ) -> tuple[_ArrayMin3D[np.complex64], _ArrayMin4D[np.complex64], _ArrayMin5D[np.complex64]]: ...
     @overload  # fallback, diff_n=0
     def __call__(
         self, /, n: onp.ToInt, m: onp.ToInt, theta: _ToFloat_D, phi: _ToFloat_D, *, diff_n: L[0] = 0
@@ -442,8 +474,8 @@ class _SphHarmYAll(MultiUFunc):
     def __call__(
         self, /, n: onp.ToInt, m: onp.ToInt, theta: _ToFloat_D, phi: _ToFloat_D, *, diff_n: L[2]
     ) -> tuple[onp.ArrayND[Any], onp.ArrayND[Any], onp.ArrayND[Any]]: ...
-    @overload  # fallback, diff_n: int
-    def __call__(self, /, n: onp.ToInt, m: onp.ToInt, theta: _ToFloat_D, phi: _ToFloat_D, *, diff_n: int) -> Any: ...
+    @overload  # fallback, diff_n: +int
+    def __call__(self, /, n: onp.ToInt, m: onp.ToInt, theta: _ToFloat_D, phi: _ToFloat_D, *, diff_n: onp.ToInt) -> Any: ...
 
 ###
 

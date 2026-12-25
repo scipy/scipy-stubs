@@ -103,6 +103,7 @@ __all__ = [
     "iirnotch",
     "iirpeak",
     "impulse",
+    "invfreqz",
     "invres",
     "invresz",
     "istft",

@@ -52,31 +52,37 @@ type _AsInt64OrND = int | npc.signedinteger | np.bool | onp.ToArrayND[int, npc.s
 # Mypy reports false positive `overload-overlap` errors on `numpy<2.5`, so we're forced to disable the error module-wide.
 # mypy: disable-error-code="overload-overlap"
 
+# NOTE: On numpy<2.1, pyright reports a false positive incompatible overload error for `label`.
+# pyright: reportOverlappingOverload=false
+
 #
 @overload  # output=<array>
 def label(
-    input: onp.ToComplex | onp.ToComplexND,
+    input: onp.ToFloat | onp.ToFloatND,
     structure: onp.ToComplex | onp.ToComplexND | None = None,
     *,
-    output: onp.ArrayND[np.int32 | np.intp],
+    output: onp.ArrayND[npc.floating64 | npc.floating32 | npc.integer],
 ) -> int: ...
 @overload  # output=<known dtype>
 def label[ScalarT: npc.number | np.bool](
-    input: onp.ToComplex | onp.ToComplexND,
+    input: onp.ToFloat | onp.ToFloatND,
     structure: onp.ToComplex | onp.ToComplexND | None = None,
     *,
     output: type[ScalarT] | np.dtype[ScalarT],
 ) -> tuple[onp.ArrayND[ScalarT], int]: ...
+@overload  # output: None  (default), known shape
+def label[ShapeT: tuple[int, ...]](
+    input: onp.ArrayND[npc.floating | npc.integer | np.bool, ShapeT],
+    structure: onp.ToComplex | onp.ToComplexND | None = None,
+    output: None = None,
+) -> tuple[onp.ArrayND[np.int32, ShapeT], int]: ...
 @overload  # output: None  (default)
 def label(
-    input: onp.ToComplex | onp.ToComplexND, structure: onp.ToComplex | onp.ToComplexND | None = None, output: None = None
+    input: onp.ToFloat | onp.ToFloatND, structure: onp.ToComplex | onp.ToComplexND | None = None, output: None = None
 ) -> tuple[onp.ArrayND[np.int32], int]: ...
 @overload  # output=<unknown dtype>
 def label(
-    input: onp.ToComplex | onp.ToComplexND,
-    structure: onp.ToComplex | onp.ToComplexND | None = None,
-    *,
-    output: type[complex] | str,
+    input: onp.ToFloat | onp.ToFloatND, structure: onp.ToComplex | onp.ToComplexND | None = None, *, output: type[complex] | str
 ) -> tuple[onp.ArrayND[Any], int]: ...
 
 #
@@ -86,18 +92,9 @@ def find_objects(input: onp.ToInt, max_label: int = 0) -> list[tuple[()] | None]
 def find_objects(input: onp.ToIntND, max_label: int = 0) -> list[tuple[slice[int, int, None], ...] | None]: ...
 
 #
-@overload  # <known integer scalar-type>
-def value_indices[IntT: npc.integer](
-    arr: onp.ArrayND[IntT], *, ignore_value: int | None = None
-) -> dict[IntT, tuple[onp.ArrayND[np.intp], ...]]: ...
-@overload  # ~int
-def value_indices(
-    arr: int | onp.ToJustInt64_ND, *, ignore_value: int | None = None
-) -> dict[np.int_, tuple[onp.ArrayND[np.intp], ...]]: ...
-@overload  # +int
 def value_indices(
     arr: onp.ToInt | onp.ToIntND, *, ignore_value: int | None = None
-) -> dict[np.int_ | Any, tuple[onp.ArrayND[np.intp], ...]]: ...
+) -> dict[int | Any, tuple[onp.ArrayND[np.intp], ...]]: ...
 
 #
 @overload
@@ -157,7 +154,7 @@ def labeled_comprehension(
     index: onp.ToInt,
     func: _ComprehensionFunc[onp.ToComplex],
     out_dtype: onp.AnyFloat64DType | None,
-    default: onp.ToFloat,
+    default: onp.ToFloat | None,
     pass_positions: bool = False,
 ) -> np.float64: ...
 @overload
@@ -167,7 +164,7 @@ def labeled_comprehension(
     index: onp.ToIntND,
     func: _ComprehensionFunc[onp.ToComplex],
     out_dtype: onp.AnyFloat64DType | None,
-    default: onp.ToFloat,
+    default: onp.ToFloat | None,
     pass_positions: bool = False,
 ) -> onp.ArrayND[np.float64]: ...
 @overload
@@ -177,7 +174,7 @@ def labeled_comprehension(
     index: onp.ToInt,
     func: _ComprehensionFunc[onp.ToComplex],
     out_dtype: onp.AnyComplex128DType,
-    default: onp.ToComplex,
+    default: onp.ToComplex | None,
     pass_positions: bool = False,
 ) -> np.complex128: ...
 @overload
@@ -187,9 +184,19 @@ def labeled_comprehension(
     index: onp.ToIntND,
     func: _ComprehensionFunc[onp.ToComplex],
     out_dtype: onp.AnyComplex128DType,
-    default: onp.ToComplex,
+    default: onp.ToComplex | None,
     pass_positions: bool = False,
 ) -> onp.ArrayND[np.complex128]: ...
+@overload
+def labeled_comprehension(
+    input: onp.ToComplex | onp.ToComplexND,
+    labels: onp.ToComplex | onp.ToComplexND,
+    index: onp.ToInt | onp.ToIntND,
+    func: _ComprehensionFunc[object],
+    out_dtype: onp.AnyObjectDType | type[bool] | str,
+    default: object,
+    pass_positions: bool = False,
+) -> onp.ArrayND[Any] | Any: ...
 
 #
 @overload
@@ -236,10 +243,6 @@ def sum_labels(
 def sum_labels(
     input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None
 ) -> Any: ...
-@overload
-def sum_labels(
-    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND
-) -> onp.ArrayND[Any]: ...
 
 sum = sum_labels
 
@@ -322,8 +325,6 @@ def mean(input: _AsComplex128OrND, labels: onp.ToInt | onp.ToIntND, index: onp.T
 def mean(input: onp.ToComplex | onp.ToComplexND, labels: None = None, index: onp.ToInt | onp.ToIntND | None = None) -> Any: ...
 @overload
 def mean(input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None) -> Any: ...
-@overload
-def mean(input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND) -> onp.ArrayND[Any]: ...
 
 # keep in sync with `mean` and `standard_deviation`
 @overload
@@ -356,8 +357,6 @@ def variance(
 ) -> Any: ...
 @overload
 def variance(input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None) -> Any: ...
-@overload
-def variance(input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND) -> onp.ArrayND[Any]: ...
 
 # keep in sync with `mean` and `variance`
 @overload
@@ -396,10 +395,6 @@ def standard_deviation(
 def standard_deviation(
     input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None
 ) -> Any: ...
-@overload
-def standard_deviation(
-    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND
-) -> onp.ArrayND[Any]: ...
 
 # keep in sync with `maximum`
 @overload
@@ -522,30 +517,14 @@ def extrema(
 ) -> _ExtremaND[np.float64]: ...
 @overload
 def extrema(
-    input: onp.ToJustFloat64 | onp.ToJustFloat64_ND, labels: onp.ToInt | onp.ToIntND | None = None, *, index: onp.ToIntND
-) -> _ExtremaND[np.float64]: ...
-@overload
-def extrema(
     input: onp.ToJustComplex128 | onp.ToJustComplex128_ND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND
-) -> _ExtremaND[np.complex128]: ...
-@overload
-def extrema(
-    input: onp.ToJustComplex128 | onp.ToJustComplex128_ND, labels: onp.ToInt | onp.ToIntND | None = None, *, index: onp.ToIntND
 ) -> _ExtremaND[np.complex128]: ...
 @overload
 def extrema[ScalarT: npc.number | np.bool](
     input: _ArrayLike[ScalarT], labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND
 ) -> _ExtremaND[ScalarT]: ...
 @overload
-def extrema[ScalarT: npc.number | np.bool](
-    input: _ArrayLike[ScalarT], labels: onp.ToInt | onp.ToIntND | None = None, *, index: onp.ToIntND
-) -> _ExtremaND[ScalarT]: ...
-@overload
 def extrema(input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND) -> _ExtremaND[Any]: ...
-@overload
-def extrema(
-    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND | None = None, *, index: onp.ToIntND
-) -> _ExtremaND[Any]: ...
 @overload
 def extrema[ScalarT: npc.number | np.bool](
     input: _ArrayLike[ScalarT], labels: onp.ToInt | onp.ToIntND | None = None, index: onp.ToInt | onp.ToIntND | None = None
@@ -618,7 +597,7 @@ def histogram(
     bins: onp.ToInt,
     labels: onp.ToInt | onp.ToIntND | None = None,
     index: onp.ToInt | None = None,
-) -> onp.ArrayND[np.intp]: ...
+) -> onp.Array1D[np.intp]: ...
 @overload
 def histogram(
     input: onp.ToComplex | onp.ToComplexND,
@@ -626,16 +605,6 @@ def histogram(
     max: onp.ToFloat,
     bins: onp.ToInt,
     labels: onp.ToInt | onp.ToIntND,
-    index: onp.ToIntND,
-) -> onp.ArrayND[np.object_]: ...
-@overload
-def histogram(
-    input: onp.ToComplex | onp.ToComplexND,
-    min: onp.ToFloat,
-    max: onp.ToFloat,
-    bins: onp.ToInt,
-    labels: onp.ToInt | onp.ToIntND | None = None,
-    *,
     index: onp.ToIntND,
 ) -> onp.ArrayND[np.object_]: ...
 @overload

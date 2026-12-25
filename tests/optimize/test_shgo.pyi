@@ -9,8 +9,10 @@ from scipy.optimize._shgo import OptimizeResult
 ###
 
 def _obj(x: onp.Array1D[np.float64]) -> float: ...
+def _obj_jac(x: onp.Array1D[np.float64]) -> tuple[float, onp.Array1D[np.float64]]: ...
 
 _f64_2d: onp.Array2D[np.float64]
+_kwargs: dict[str, str]
 
 ###
 
@@ -22,3 +24,8 @@ assert_type(shgo(_obj, bounds=[(0.0, None), (None, 1.0)]), OptimizeResult)
 assert_type(shgo(_obj, bounds=_f64_2d), OptimizeResult)
 assert_type(shgo(_obj, bounds=Bounds([-5.0], [5.0])), OptimizeResult)
 assert_type(shgo(_obj, bounds=_f64_2d, options={"maxtime": 1.0}), OptimizeResult)
+assert_type(shgo(_obj, bounds=_f64_2d, minimizer_kwargs={"jac": None, "bounds": None}), OptimizeResult)
+assert_type(shgo(_obj, bounds=_f64_2d, minimizer_kwargs=_kwargs), OptimizeResult)
+assert_type(shgo(_obj_jac, bounds=_f64_2d, options={"jac": True}), OptimizeResult)
+
+assert_type(shgo(lambda x: x[0], bounds=_f64_2d), OptimizeResult)

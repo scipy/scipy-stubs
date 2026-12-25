@@ -7,11 +7,14 @@ import optype.numpy as onp
 
 from scipy.stats import fit, goodness_of_fit
 from scipy.stats._distn_infrastructure import rv_continuous, rv_continuous_frozen, rv_discrete
-from scipy.stats._fit import FitResult, GoodnessOfFitResult, _PXF1n, _PXF2n
+from scipy.stats._fit import FitResult, GoodnessOfFitResult, _FitParams, _PXF1n, _PXF2n
 
 ###
 
 _f64_1d: onp.Array1D[np.float64]
+_f64_2d: onp.Array2D[np.float64]
+_py_f_2d: list[list[float]]
+_bounds_map: dict[str, onp.Array1D[np.float64]]
 
 _rv_c: rv_continuous
 _rv_d: rv_discrete
@@ -26,8 +29,10 @@ assert_type(_fit_c, FitResult[_PXF2n])
 assert_type(_fit_c.success, bool | None)
 assert_type(_fit_c.message, str | None)
 assert_type(_fit_c.discrete, bool)
-assert_type(_fit_c.params, tuple[np.float64, *tuple[np.float64, ...]])
+assert_type(_fit_c.params, _FitParams)
 assert_type(_fit_c.params[0], np.float64)
+assert_type(_fit_c.params.loc, np.float64)
+assert_type(_fit_c.params.scale, np.float64)
 assert_type(_fit_c.nllf(), np.float64)
 assert_type(_fit_c.nllf(_fit_c.params), np.float64)
 
@@ -35,6 +40,11 @@ _fit_d = fit(_rv_d, _f64_1d)
 assert_type(_fit_d, FitResult[_PXF1n])
 
 assert_type(fit(_rv_c, _f64_1d, method="mse"), FitResult[_PXF2n])
+assert_type(fit(_rv_c, _f64_1d, optimizer=None), FitResult[_PXF2n])
+assert_type(fit(_rv_d, _f64_1d, optimizer=None), FitResult[_PXF1n])
+assert_type(fit(_rv_c, _f64_1d, _f64_2d), FitResult[_PXF2n])
+assert_type(fit(_rv_c, _f64_1d, _py_f_2d), FitResult[_PXF2n])
+assert_type(fit(_rv_c, _f64_1d, _bounds_map), FitResult[_PXF2n])
 
 ###
 # goodness_of_fit

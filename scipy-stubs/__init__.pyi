@@ -76,6 +76,6 @@ type _SubModule = Literal[
 ###
 
 np_minversion: Final = "2.0.0"  # undocumented
-np_maxversion: Final = "2.8.0"  # undocumented
+np_maxversion: Final = "2.9.0"  # undocumented
 test: Final[PytestTester] = ...  # undocumented
 submodules: Final[Sequence[_SubModule]] = ...  # undocumented

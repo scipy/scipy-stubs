@@ -1,4 +1,4 @@
-from typing import assert_type
+from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
@@ -7,13 +7,17 @@ from scipy.stats import rv_continuous
 
 ###
 
+_i64: np.int64
+_f32: np.float32
 _f64_nd: onp.ArrayND[np.float64]
+_shape_nd: tuple[int, ...]
 
 def _f2c(x: float, /) -> complex: ...
 
 ###
 
 mydist = rv_continuous(name="mydist")
+assert_type(rv_continuous(a=_i64, b=_f32, xtol=_f32), rv_continuous)
 
 ###
 # rvs
@@ -32,6 +36,7 @@ assert_type(mydist.rvs(size=()), np.float64)
 assert_type(mydist.rvs(size=4), onp.Array1D[np.float64])
 assert_type(mydist.rvs(size=(4,)), onp.Array1D[np.float64])
 assert_type(mydist.rvs(size=(4, 2)), onp.Array2D[np.float64])
+assert_type(mydist.rvs(s=0.5, size=_shape_nd), onp.ArrayND[np.float64] | Any)
 
 # batching
 assert_type(mydist.rvs(_f64_nd), onp.ArrayND[np.float64])
@@ -45,4 +50,5 @@ assert_type(mydist.rvs(s=_f64_nd), onp.ArrayND[np.float64])
 # expect
 
 assert_type(mydist.expect(), np.float64)
+assert_type(mydist.expect(limlst=100, maxp1=100), np.float64)
 assert_type(mydist.expect(_f2c, complex_func=True), np.complex128)

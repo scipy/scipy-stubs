@@ -6,6 +6,7 @@ from typing_extensions import TypeVar
 
 import numpy as np
 import optype.numpy as onp
+import optype.numpy.compat as npc
 
 from scipy.sparse._base import _spbase
 from scipy.sparse.linalg import LinearOperator
@@ -32,14 +33,15 @@ type _Inexact1D = onp.Array1D[_Inexact]
 type _InexactND = onp.ArrayND[_Inexact]
 
 type _JacobianMethod = Literal["anderson", "krylov", "broyden1", "broyden2", "diagbroyden", "excitingmixing", "linearmixing"]
-type _KrylovMethod = Literal["lgmres", "gmres", "bicgstab", "cgs", "minres", "tfqmr"]
-type _ReductionMethod = Literal["restart", "simple", "svd"]
+type _KrylovSolver = Callable[..., tuple[_InexactND, int]]
+type _KrylovMethod = Literal["lgmres", "gmres", "bicgstab", "cgs", "minres", "tfqmr"] | _KrylovSolver
+type _ReductionMethod = Literal["restart", "simple", "svd"] | tuple[Literal["svd"], int]
 type _LineSearch = Literal["armijo", "wolfe"]
 type _TolNorm = Callable[[onp.Array1D[np.float64]], onp.ToFloat] | Callable[[onp.Array1D[np.complex128]], onp.ToFloat]
 
 type _Callback = (
-    Callable[[onp.ArrayND[np.float64, Any], np.float64], Unused]
-    | Callable[[onp.ArrayND[np.complex128, Any], np.float64], Unused]
+    Callable[[onp.Array1D[np.float64], onp.Array1D[np.float64]], Unused]
+    | Callable[[onp.Array1D[np.complex128], onp.Array1D[np.complex128]], Unused]
 )  # fmt: skip
 type _ResidFunc = (
     Callable[[onp.ArrayND[np.float64, Any]], onp.ToComplex | onp.ToComplexND]
@@ -48,6 +50,7 @@ type _ResidFunc = (
 
 _InexactT_co = TypeVar("_InexactT_co", bound=_Inexact, default=_Inexact, covariant=True)
 
+type _Preconditioner = LinearOperator | InverseJacobian | onp.Array2D[npc.number] | _spbase
 type _ArrayOrSparse[ST: _Inexact] = onp.ArrayND[ST] | _spbase[ST]
 type _JacobianLike[ST: _Inexact] = (
     Jacobian[ST]
@@ -180,7 +183,7 @@ class LowRankMatrix(Generic[_InexactT_co]):
     def svd_reduce(self, /, max_rank: int, to_retain: int | None = None) -> None: ...
 
 class BroydenFirst(GenericBroyden[_InexactT_co], Generic[_InexactT_co]):
-    max_rank: Final[int]
+    max_rank: Final[float]
     Gm: LowRankMatrix[_InexactT_co] | None
 
     def __init__(
@@ -247,9 +250,9 @@ class ExcitingMixing(GenericBroyden[_InexactT_co], Generic[_InexactT_co]):
 
 class KrylovJacobian(Jacobian[_InexactT_co], Generic[_InexactT_co]):
     rdiff: Final[float]
-    method: Final[_KrylovMethod]
+    method: Final[_KrylovSolver]
     method_kw: Final[dict[str, object]]
-    preconditioner: LinearOperator | InverseJacobian | None
+    preconditioner: LinearOperator | InverseJacobian | Any | None
     x0: _Inexact1D
     f0: _Inexact1D
     op: LinearOperator
@@ -260,7 +263,7 @@ class KrylovJacobian(Jacobian[_InexactT_co], Generic[_InexactT_co]):
         rdiff: float | None = None,
         method: _KrylovMethod = "lgmres",
         inner_maxiter: int = 20,
-        inner_M: LinearOperator | InverseJacobian | None = None,
+        inner_M: _Preconditioner | None = None,
         outer_k: int = 10,
         **kw: object,
     ) -> None: ...
@@ -323,12 +326,12 @@ def nonlin_solve(
 #
 def broyden1(
     F: _ResidFunc,
-    xin: onp.ToComplexND,
+    xin: onp.ToComplex | onp.ToComplexND,
     iter: onp.ToInt | None = None,
     alpha: onp.ToFloat | None = None,
     reduction_method: _ReductionMethod = "restart",
     max_rank: onp.ToInt | None = None,
-    verbose: bool = False,
+    verbose: onp.ToBool = False,
     maxiter: onp.ToInt | None = None,
     f_tol: onp.ToFloat | None = None,
     f_rtol: onp.ToFloat | None = None,
@@ -340,12 +343,12 @@ def broyden1(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 def broyden2(
     F: _ResidFunc,
-    xin: onp.ToComplexND,
+    xin: onp.ToComplex | onp.ToComplexND,
     iter: onp.ToInt | None = None,
     alpha: onp.ToFloat | None = None,
     reduction_method: _ReductionMethod = "restart",
     max_rank: onp.ToInt | None = None,
-    verbose: bool = False,
+    verbose: onp.ToBool = False,
     maxiter: onp.ToInt | None = None,
     f_tol: onp.ToFloat | None = None,
     f_rtol: onp.ToFloat | None = None,
@@ -357,12 +360,12 @@ def broyden2(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 def anderson(
     F: _ResidFunc,
-    xin: onp.ToComplexND,
+    xin: onp.ToComplex | onp.ToComplexND,
     iter: onp.ToInt | None = None,
     alpha: onp.ToFloat | None = None,
     w0: onp.ToFloat = 0.01,
     M: onp.ToInt = 5,
-    verbose: bool = False,
+    verbose: onp.ToBool = False,
     maxiter: onp.ToInt | None = None,
     f_tol: onp.ToFloat | None = None,
     f_rtol: onp.ToFloat | None = None,
@@ -374,10 +377,10 @@ def anderson(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 def linearmixing(
     F: _ResidFunc,
-    xin: onp.ToComplexND,
+    xin: onp.ToComplex | onp.ToComplexND,
     iter: onp.ToInt | None = None,
     alpha: onp.ToFloat | None = None,
-    verbose: bool = False,
+    verbose: onp.ToBool = False,
     maxiter: int | None = None,
     f_tol: onp.ToFloat | None = None,
     f_rtol: onp.ToFloat | None = None,
@@ -389,10 +392,10 @@ def linearmixing(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 def diagbroyden(
     F: _ResidFunc,
-    xin: onp.ToComplexND,
+    xin: onp.ToComplex | onp.ToComplexND,
     iter: onp.ToInt | None = None,
     alpha: onp.ToFloat | None = None,
-    verbose: bool = False,
+    verbose: onp.ToBool = False,
     maxiter: onp.ToInt | None = None,
     f_tol: onp.ToFloat | None = None,
     f_rtol: onp.ToFloat | None = None,
@@ -404,11 +407,11 @@ def diagbroyden(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 def excitingmixing(
     F: _ResidFunc,
-    xin: onp.ToComplexND,
+    xin: onp.ToComplex | onp.ToComplexND,
     iter: onp.ToInt | None = None,
     alpha: onp.ToFloat | None = None,
     alphamax: onp.ToFloat = 1.0,
-    verbose: bool = False,
+    verbose: onp.ToBool = False,
     maxiter: onp.ToInt | None = None,
     f_tol: onp.ToFloat | None = None,
     f_rtol: onp.ToFloat | None = None,
@@ -420,14 +423,14 @@ def excitingmixing(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 def newton_krylov(
     F: _ResidFunc,
-    xin: onp.ToComplexND,
+    xin: onp.ToComplex | onp.ToComplexND,
     iter: onp.ToInt | None = None,
     rdiff: onp.ToFloat | None = None,
     method: _KrylovMethod = "lgmres",
     inner_maxiter: onp.ToInt = 20,
-    inner_M: LinearOperator | InverseJacobian | None = None,
+    inner_M: _Preconditioner | None = None,
     outer_k: onp.ToInt = 10,
-    verbose: bool = False,
+    verbose: onp.ToBool = False,
     maxiter: onp.ToInt | None = None,
     f_tol: onp.ToFloat | None = None,
     f_rtol: onp.ToFloat | None = None,
@@ -436,4 +439,5 @@ def newton_krylov(
     tol_norm: _TolNorm | None = None,
     line_search: _LineSearch | None = "armijo",
     callback: _Callback | None = None,
+    **kw: object,
 ) -> onp.ArrayND[np.float64 | Any]: ...

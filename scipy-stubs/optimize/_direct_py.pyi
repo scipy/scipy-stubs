@@ -1,3 +1,4 @@
+from _typeshed import Unused
 from collections.abc import Callable
 from typing import Concatenate
 
@@ -24,7 +25,10 @@ ERROR_MESSAGES: tuple[str, str, str, str, str, str, str, str, str, str, str] = .
 SUCCESS_MESSAGES: tuple[str, str, str] = ...
 
 def direct(
-    func: Callable[Concatenate[onp.Array1D[np.float64], ...], onp.ToFloat],
+    func: (
+        Callable[Concatenate[onp.Array1D[np.float64], ...], onp.ToFloat]
+        | Callable[[onp.Array1D[np.float64]], onp.ToFloat]  # workaround for https://github.com/python/mypy/issues/22723
+    ),
     bounds: onp.ToFloat2D | Bounds,
     *,
     args: tuple[object, ...] = (),
@@ -36,5 +40,5 @@ def direct(
     f_min_rtol: onp.ToFloat = 0.0001,
     vol_tol: onp.ToFloat = 1e-16,
     len_tol: onp.ToFloat = 1e-06,
-    callback: Callable[[onp.ToArray1D], None] | None = None,
+    callback: Callable[[onp.Array1D[np.float64]], Unused] | None = None,
 ) -> OptimizeResult: ...

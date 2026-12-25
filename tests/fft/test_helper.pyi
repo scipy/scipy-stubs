@@ -1,4 +1,4 @@
-from typing import assert_type
+from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
@@ -11,6 +11,9 @@ _list_int: list[int] = ...
 _list_bool: list[bool] = ...
 _list_float: list[float] = ...
 _list_complex: list[complex] = ...
+
+_i64: np.int64
+_f32: np.float32
 
 _arr_i64: onp.ArrayND[np.int64]
 _arr_bool: onp.ArrayND[np.bool]
@@ -38,11 +41,13 @@ assert_type(fftfreq(8), onp.Array1D[np.float64])
 assert_type(fftfreq(8, 2.0), onp.Array1D[np.float64])
 assert_type(fftfreq(8, d=2.0), onp.Array1D[np.float64])
 assert_type(fftfreq(8, 1j), onp.Array1D[np.complex128])
+assert_type(fftfreq(_i64, _f32, xp=np), Any)
 # rfftfreq (same as fftfreq)
 assert_type(rfftfreq(8), onp.Array1D[np.float64])
 assert_type(rfftfreq(8, 2.0), onp.Array1D[np.float64])
 assert_type(rfftfreq(8, d=2.0), onp.Array1D[np.float64])
 assert_type(rfftfreq(8, 1j), onp.Array1D[np.complex128])
+assert_type(rfftfreq(_i64, _f32, xp=np), Any)
 
 # fftshift (same as ifftshift)
 assert_type(fftshift(_list_bool), onp.ArrayND[np.bool])

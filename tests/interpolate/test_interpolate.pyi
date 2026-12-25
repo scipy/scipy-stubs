@@ -5,7 +5,7 @@ from typing import Any, assert_type
 import numpy as np
 import optype.numpy as onp
 
-from scipy.interpolate import BPoly, BSpline, NdPPoly, PPoly, interp1d, interp2d, lagrange  # pyrefly:ignore[deprecated]
+from scipy.interpolate import BPoly, BSpline, NdPPoly, PPoly, interp1d, lagrange  # pyrefly:ignore[deprecated]
 
 ###
 
@@ -70,9 +70,14 @@ assert_type(BPoly.from_derivatives(_f64_1d, _f64_nd), BPoly[np.float64])
 
 _ndppoly: NdPPoly[np.float64]
 assert_type(_ndppoly(0.5), onp.ArrayND[np.float64])
+assert_type(_ndppoly(0.5, nu=[1]), onp.ArrayND[np.float64])
 assert_type(_ndppoly.derivative((1,)), NdPPoly[np.float64])
+assert_type(_ndppoly.derivative([1]), NdPPoly[np.float64])
 assert_type(_ndppoly.antiderivative((1,)), NdPPoly[np.float64])
+assert_type(_ndppoly.antiderivative([1]), NdPPoly[np.float64])
+assert_type(_ndppoly.integrate_1d(0.0, 1.0, 0), NdPPoly[np.float64] | Any)
 assert_type(_ndppoly.integrate(((0.0, 1.0),)), onp.ArrayND[np.float64])
+assert_type(_ndppoly.integrate([(0.0, 1.0)]), onp.ArrayND[np.float64])
 
 ###
 # interp1d
@@ -80,6 +85,9 @@ assert_type(_ndppoly.integrate(((0.0, 1.0),)), onp.ArrayND[np.float64])
 interp1d_f: interp1d
 assert_type(interp1d(_f64_1d, _i64_1d), interp1d[np.float64])
 assert_type(interp1d(_f64_1d, _f32_1d), interp1d[np.float64])
+assert_type(interp1d(_f32_1d, _f32_1d), interp1d[Any])
+assert_type(interp1d(_f32_1d, _c64_1d), interp1d[Any])
+assert_type(interp1d(_f32_1d, _f32_1d, "cubic"), interp1d[np.float64])
 assert_type(interp1d(_f64_1d, _f32_1d, "nearest")(0.5), onp.ArrayND[np.float32])
 assert_type(interp1d(_f64_1d, _f64_1d), interp1d[np.float64])
 assert_type(interp1d(_f64_1d, _f80_1d), interp1d[np.float128])
@@ -90,11 +98,6 @@ assert_type(interp1d(_f64_1d, _c128_1d)(0.5), onp.ArrayND[np.complex128])
 assert_type(interp1d_f(0.5), onp.ArrayND[Any])
 assert_type(interp1d(_f64_1d, _c128_1d, bounds_error=False, fill_value=(1j, 2j)), interp1d[np.complex128])
 interp1d_f.fill_value = 1j
-
-###
-# interp2d (deprecated, __init__ takes Never)
-
-_interp2d_type: type[interp2d]  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 ###
 # lagrange

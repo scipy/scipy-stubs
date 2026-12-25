@@ -13,6 +13,7 @@ type _JustAnyShape = tuple[Never, Never, Never, Never]
 
 ###
 
+# NOTE: `?d` input can be 1d (0d result), but `Nd` input is mostly >3d (>0d result)
 @overload  # Nd +f64, axis: None
 def bws_test(
     x: onp.ToArrayND[float, npc.integer],
@@ -39,7 +40,7 @@ def bws_test(
     alternative: Alternative = "two-sided",
     axis: int = 0,
     method: PermutationMethod | None = None,
-) -> PermutationTestResult[onp.ArrayND[np.float64] | np.float64, onp.ArrayND[np.float64]]: ...
+) -> PermutationTestResult[np.float64 | Any, onp.ArrayND[np.float64]]: ...
 @overload  # ?d floating
 def bws_test[FloatT: (np.float64, np.float32, np.float16)](
     x: onp.ArrayND[FloatT, _JustAnyShape],
@@ -48,7 +49,7 @@ def bws_test[FloatT: (np.float64, np.float32, np.float16)](
     alternative: Alternative = "two-sided",
     axis: int = 0,
     method: PermutationMethod | None = None,
-) -> PermutationTestResult[onp.ArrayND[FloatT] | FloatT, onp.ArrayND[FloatT]]: ...
+) -> PermutationTestResult[FloatT | Any, onp.ArrayND[FloatT]]: ...
 @overload  # 1d +f64
 def bws_test(
     x: onp.ToArrayStrict1D[float, npc.integer],

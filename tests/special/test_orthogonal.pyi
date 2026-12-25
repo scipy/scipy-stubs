@@ -90,6 +90,7 @@ assert_type(sh_legendre(3), orthopoly1d)
 assert_type(sh_chebyt(3), orthopoly1d)
 assert_type(sh_chebyu(3), orthopoly1d)
 assert_type(sh_jacobi(3, 2, 1), orthopoly1d)
+assert_type(orthopoly1d(_py_f_1d, _py_f_1d, wfunc=lambda _: 1.0, eval_func=np.ones_like), orthopoly1d)
 
 assert_type(_orthopoly.limits, tuple[float, float])
 assert_type(_orthopoly.weights, onp.Array2D[np.float64])

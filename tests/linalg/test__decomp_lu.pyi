@@ -103,6 +103,7 @@ assert_type(lu_factor(_f80_nd), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.in
 assert_type(lu_factor(_c64_nd), tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.int32]])
 assert_type(lu_factor(_c128_nd), tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.int32]])
 assert_type(lu_factor(_c160_nd), tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.int32]])
+assert_type(lu_factor(_f_nd), tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.int32]])
 
 ###
 # lu_solve

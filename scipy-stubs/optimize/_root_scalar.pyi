@@ -4,22 +4,24 @@ from typing_extensions import TypeVar
 
 import numpy as np
 import optype.numpy as onp
+import optype.numpy.compat as npc
 
 from ._typing import MethodRootScalar
 from ._zeros_py import RootResults
 
 __all__ = ["root_scalar"]
 
+type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
 type _ToFloat2 = tuple[onp.ToFloat, onp.ToFloat]
 type _ToFloat3 = tuple[onp.ToFloat, onp.ToFloat, onp.ToFloat]
 
 _RT2_co = TypeVar("_RT2_co", bound=_ToFloat2 | _ToFloat3, default=_ToFloat2 | _ToFloat3, covariant=True)
 
-type _Fun[_RT: onp.ToFloat | _ToFloat2 | _ToFloat3] = (
+type _Fun[_RT: _ToFloat0D | _ToFloat2 | _ToFloat3] = (
     Callable[Concatenate[float, ...], _RT] |
     Callable[Concatenate[np.float64, ...], _RT]
 )  # fmt: skip
-type _Fun1 = _Fun[onp.ToFloat]
+type _Fun1 = _Fun[_ToFloat0D]
 type _Fun2 = _Fun[_ToFloat2]
 type _Fun3 = _Fun[_ToFloat3]
 
@@ -45,10 +47,10 @@ def root_scalar(
     args: tuple[object, ...],
     method: Literal["bisect", "brentq", "brenth", "ridder", "toms748"] | None,
     bracket: onp.ToFloat1D,
-    fprime: onp.ToFalse | None = None,
-    fprime2: onp.ToFalse | None = None,
-    x0: None = None,
-    x1: None = None,
+    fprime: _Fun1 | onp.ToFalse | None = None,
+    fprime2: _Fun1 | onp.ToFalse | None = None,
+    x0: onp.ToFloat | None = None,
+    x1: onp.ToFloat | None = None,
     xtol: onp.ToFloat | None = None,
     rtol: onp.ToFloat | None = None,
     maxiter: onp.ToJustInt | None = None,
@@ -61,10 +63,10 @@ def root_scalar(
     method: Literal["bisect", "brentq", "brenth", "ridder", "toms748"] | None = None,
     *,
     bracket: onp.ToFloat1D,
-    fprime: onp.ToFalse | None = None,
-    fprime2: onp.ToFalse | None = None,
-    x0: None = None,
-    x1: None = None,
+    fprime: _Fun1 | onp.ToFalse | None = None,
+    fprime2: _Fun1 | onp.ToFalse | None = None,
+    x0: onp.ToFloat | None = None,
+    x1: onp.ToFloat | None = None,
     xtol: onp.ToFloat | None = None,
     rtol: onp.ToFloat | None = None,
     maxiter: onp.ToJustInt | None = None,
@@ -150,14 +152,14 @@ def root_scalar(
     maxiter: onp.ToJustInt | None = None,
     options: Mapping[str, object] | None = None,
 ) -> RootResults[float]: ...
-@overload  # halley (fprime=True, fprime2=True)
+@overload  # halley (fprime2=True)
 def root_scalar(
     f: _Fun3,
     args: tuple[object, ...] = (),
     method: Literal["halley"] | None = None,
     bracket: None = None,
     *,
-    fprime: onp.ToTrue,
+    fprime: onp.ToTrue | None = None,
     fprime2: onp.ToTrue,
     x0: onp.ToFloat,
     x1: None = None,

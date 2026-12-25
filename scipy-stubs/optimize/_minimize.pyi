@@ -1,4 +1,4 @@
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from typing import Any, Concatenate, Final, Generic, Literal, LiteralString, Protocol, TypedDict, overload, type_check_only
 from typing_extensions import TypeVar
 
@@ -7,9 +7,10 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 from numpy_typing_compat import ABCPolyBase
 
+from ._constraints import Bounds, standardize_bounds as standardize_bounds
 from ._hessian_update_strategy import HessianUpdateStrategy
 from ._optimize import OptimizeResult as _OptimizeResult, _DoesMap
-from ._typing import Bound, Bounds, Constraint, Constraints, MethodMimimize, MethodMinimizeScalar
+from ._typing import Constraint, Constraints, MethodMimimize, MethodMinimizeScalar
 from scipy.sparse._base import _spbase
 from scipy.sparse.linalg import LinearOperator
 
@@ -17,19 +18,22 @@ __all__ = ["minimize", "minimize_scalar"]
 
 ###
 
-type _Args = tuple[object, ...]
-
 type _Floating = float | npc.floating
 type _Float1D = onp.Array1D[np.float64]
 type _Float2D = onp.Array2D[np.float64]
 
 # NOTE: `ABCPolyBase` is required to work around https://github.com/scipy/scipy-stubs/issues/465
 type _Fun0D[RT] = Callable[Concatenate[float, ...], RT] | Callable[Concatenate[np.float64, ...], RT] | ABCPolyBase
-type _Fun1D[RT] = Callable[Concatenate[_Float1D, ...], RT]
-type _Fun1Dp[RT] = Callable[Concatenate[_Float1D, _Float1D, ...], RT]
+# workaround for https://github.com/python/mypy/issues/22723
+type _Fun1D[RT] = Callable[Concatenate[_Float1D, ...], RT] | Callable[[_Float1D], RT]
+# workaround for https://github.com/python/mypy/issues/22723
+type _Fun1Dp[RT] = Callable[Concatenate[_Float1D, _Float1D, ...], RT] | Callable[[_Float1D, _Float1D], RT]
 
-type _ToJac[T] = tuple[T, *tuple[onp.ToFloat1D, ...]]
+type _ToFloatOrArray = onp.ToFloat | onp.ArrayND[npc.floating | npc.integer]
+type _ToJac[T] = tuple[T, *tuple[onp.ToFloat | onp.ToFloat1D, ...]]
 
+type _RealND = onp.CanArrayND[npc.floating | npc.integer | np.bool]
+type _ToBounds = Iterable[Iterable[onp.ToFloat | None] | _RealND] | _RealND | Bounds
 type _FDMethod = Literal["2-point", "3-point", "cs"]
 type _ToHess = (
     _Fun1D[onp.ToFloat2D | _spbase[Any, tuple[int, int]] | LinearOperator[Any, tuple[int, int]]]
@@ -47,7 +51,7 @@ _FunT_co = TypeVar("_FunT_co", bound=onp.ToFloat, default=float, covariant=True)
 
 @type_check_only
 class _CallbackResult(Protocol):
-    def __call__(self, /, intermediate_result: OptimizeResult[Any]) -> None: ...
+    def __call__(self, /, *, intermediate_result: OptimizeResult[Any]) -> object: ...
 
 @type_check_only
 class _CallbackVector(Protocol):
@@ -59,12 +63,14 @@ class _CallbackVectorState(Protocol):
 
 @type_check_only
 class _MinimizeMethodFun[ResultT: _OptimizeResult[Any]](Protocol):
-    def __call__(self, fun: _Fun1D[float], x0: _Float1D, /, args: tuple[Any, ...]) -> ResultT: ...
+    def __call__(
+        self, fun: Callable[Concatenate[_Float1D, ...], float], x0: _Float1D, /, *, args: tuple[Any, ...]
+    ) -> ResultT: ...
 
 @type_check_only
 class _MinimizeScalarMethodFun(Protocol[_MinimizeScalarResultT_co]):
     def __call__(
-        self, fun: _Fun0D[onp.ToFloat], /, *, args: _Args, bracket: onp.ToFloat1D, bounds: onp.ToFloat1D
+        self, fun: _Fun0D[onp.ToFloat], /, *, args: tuple[object, ...], bracket: onp.ToFloat1D, bounds: onp.ToFloat1D
     ) -> _MinimizeScalarResultT_co: ...
 
 @type_check_only
@@ -72,26 +78,26 @@ class _MinimizeOptions(TypedDict, total=False):
     # Nelder-Mead, Powell, CG, BFGS, Newton-CG
     return_all: bool
     # Nelder-Mead, Powell, CG, BFGS, L-BFGS-B, Newton-CG, TNC, COBYLA, COBYQA, SLSQP, trust-constr
-    disp: bool
+    disp: bool | Literal[0, 1, 2, 3]
     # Nelder-Mead, Powell, CG, BFGS, L-BFGS-B, Newton-CG, COBYLA, SLSQP, trust-constr
     maxiter: int | None
     # Nelder-Mead, Powell, COBYQA
-    maxfev: int
+    maxfev: int | None
     # TNC
     maxCGit: int
-    offset: _Floating
+    offset: _Floating | _Float1D | None
     stepmx: _Floating
     accuracy: _Floating
     minfev: _Floating
     rescale: _Floating
     # L-BFGS-B, TNC
-    maxfun: int
+    maxfun: int | None
     # L-BFGS-B
     maxcor: int
     iprint: int
     maxls: int
     # Nelder-Mead
-    initial_simplex: onp.ToFloatND
+    initial_simplex: onp.ToFloatND | None
     adaptive: bool
     xatol: _Floating
     fatol: _Floating
@@ -103,7 +109,7 @@ class _MinimizeOptions(TypedDict, total=False):
     ftol: _Floating
     # BFGS
     xrtol: _Floating
-    hess_inv0: onp.ArrayND[npc.floating]
+    hess_inv0: onp.ArrayND[npc.floating] | None
     # COBYLA
     tol: _Floating
     catol: _Floating
@@ -113,7 +119,7 @@ class _MinimizeOptions(TypedDict, total=False):
     feasibility_tol: _Floating
     final_tr_radius: _Floating
     # Powell
-    direc: onp.ArrayND[npc.floating]
+    direc: onp.ArrayND[npc.floating] | None
     # CG, BFGS, Newton-CG, L-BFGS-B, TNC, SLSQP
     eps: _Floating | onp.ArrayND[npc.floating]
     # CG, BFGS, Newton-CG
@@ -122,9 +128,9 @@ class _MinimizeOptions(TypedDict, total=False):
     # CG, BFGS
     norm: _Floating
     # CG, BFGS, L-BFGS-B, TNC, SLSQP, trust-constr
-    finite_diff_rel_step: onp.ToFloat | onp.ToFloatND
+    finite_diff_rel_step: onp.ToFloat | onp.ToFloatND | None
     # CG, BFGS, Newton-CG, L-BFGS-B, TNC, SLSQP, trust-constr
-    workers: int | _DoesMap
+    workers: int | _DoesMap | None
     # dogleg, trust-ncg, trust-exact
     initial_trust_radius: _Floating
     max_trust_radius: _Floating
@@ -132,25 +138,25 @@ class _MinimizeOptions(TypedDict, total=False):
     initial_tr_radius: _Floating
     # trust-constr
     barrier_tol: _Floating
-    sparse_jacobian: bool
+    sparse_jacobian: bool | None
     initial_constr_penalty: _Floating
     initial_barrier_parameter: _Floating
     initial_barrier_tolerance: _Floating
-    factorization_method: Literal["NormalEquation", "AugmentedSystem", "QRFactorization", "SVDFactorization"]
+    factorization_method: Literal["NormalEquation", "AugmentedSystem", "QRFactorization", "SVDFactorization"] | None
     verbose: Literal[0, 1, 2, 3]
     # dogleg, trust-ncg, trust-exact, TNC
     eta: _Floating
     # trust-krylov
     inexact: bool
-    # TNC (list of floats), COBYQA (bool)
-    scale: Sequence[_Floating] | bool
+    # TNC (1d array), COBYQA (bool)
+    scale: Sequence[_Floating] | _Float1D | bool | None
     # trust-exact
     subproblem_maxiter: float
 
 @type_check_only
 class _MinimizeScalarOptionsCommon(TypedDict, total=False):
     maxiter: int
-    disp: Literal[0, 1, 2, 3]
+    disp: bool | Literal[0, 1, 2, 3]
 
 @type_check_only
 class _MinimizeScalarOptionsBracketed(_MinimizeScalarOptionsCommon, TypedDict, total=False):
@@ -171,6 +177,7 @@ class _MinimizeScalarResult(_MinimizeScalarResultBase):
     message: LiteralString
     nit: int
     nfev: int
+    status: int  # requires `bounds`
 
 ###
 
@@ -193,6 +200,7 @@ class OptimizeResult(_OptimizeResult, Generic[_FunT_co]):
     hess: _Float2D  # requires `hess` or `hessp`
     hess_inv: _Float2D | Any  # requires `hess` or `hessp`, depends on solver
     nhev: int  # requires `hess` or `hessp`
+    allvecs: list[onp.Array1D[np.float64 | Any]]  # requires `options={"return_all": True}`
     final_simplex: tuple[_Float2D, _Float1D]  # requires method="Nelder-Mead"
     direc: _Float2D  # requires method="Powell"
     multipliers: _Float1D  # requires method="SLSQP"
@@ -221,140 +229,140 @@ class OptimizeResult(_OptimizeResult, Generic[_FunT_co]):
 class _CobylaResult(OptimizeResult[np.float64]):
     nfev: np.intp  # type:ignore[assignment]  # pyright:ignore[reportIncompatibleVariableOverride] # pyrefly:ignore[bad-override] # ty:ignore[incompatible-attribute-override]
 
-@overload  # identity function with and one parameter, `jac` not truthy
-def minimize[Float1DT: _Float1D](
-    fun: Callable[Concatenate[Float1DT, ...], Float1DT],
-    x0: onp.ToFloat,
-    args: _Args = (),
-    method: MethodMimimize | None = None,
-    jac: _Fun1D[onp.ToFloat1D] | _FDMethod | onp.ToFalse | None = None,
-    hess: _ToHess | None = None,
-    hessp: _Fun1Dp[onp.ToFloat1D] | None = None,
-    bounds: Bounds | None = None,
-    constraints: Constraints = (),
-    tol: onp.ToFloat | None = None,
-    callback: _CallbackResult | _CallbackVector | _CallbackVectorState | None = None,
-    options: _MinimizeOptions | None = None,
-) -> OptimizeResult[np.float64]: ...
 @overload  # method={COBYLA}  (positional)
 def minimize(
-    fun: _Fun1D[onp.ToFloat],
+    fun: _Fun1D[_ToFloatOrArray],
     x0: onp.ToFloat | onp.ToFloat1D,
-    args: _Args,
+    args: object,
     method: _MethodCobyla,
-    jac: _Fun1D[onp.ToFloat1D] | _FDMethod | onp.ToFalse | None = None,
+    jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | _FDMethod | onp.ToFalse | None = None,
     hess: _ToHess | None = None,
     hessp: _Fun1Dp[onp.ToFloat1D] | None = None,
-    bounds: Bounds | None = None,
-    constraints: Constraints = (),
+    bounds: _ToBounds | None = None,
+    constraints: Constraints | None = (),
     tol: onp.ToFloat | None = None,
     callback: _CallbackResult | _CallbackVector | _CallbackVectorState | None = None,
-    options: _MinimizeOptions | None = None,
+    options: _MinimizeOptions | dict[str, Any] | None = None,
 ) -> _CobylaResult: ...
 @overload  # method={COBYLA}  (keyword)
 def minimize(
-    fun: _Fun1D[onp.ToFloat],
+    fun: _Fun1D[_ToFloatOrArray],
     x0: onp.ToFloat | onp.ToFloat1D,
-    args: _Args = (),
+    args: object = (),
     *,
     method: _MethodCobyla,
-    jac: _Fun1D[onp.ToFloat1D] | _FDMethod | onp.ToFalse | None = None,
+    jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | _FDMethod | onp.ToFalse | None = None,
     hess: _ToHess | None = None,
     hessp: _Fun1Dp[onp.ToFloat1D] | None = None,
-    bounds: Bounds | None = None,
-    constraints: Constraints = (),
+    bounds: _ToBounds | None = None,
+    constraints: Constraints | None = (),
     tol: onp.ToFloat | None = None,
     callback: _CallbackResult | _CallbackVector | _CallbackVectorState | None = None,
-    options: _MinimizeOptions | None = None,
+    options: _MinimizeOptions | dict[str, Any] | None = None,
 ) -> _CobylaResult: ...
 @overload  # method={nelder-mead,COBYQA}  (positional)
 def minimize(
-    fun: _Fun1D[onp.ToFloat],
+    fun: _Fun1D[_ToFloatOrArray],
     x0: onp.ToFloat | onp.ToFloat1D,
-    args: _Args,
+    args: object,
     method: _MethodF64,
-    jac: _Fun1D[onp.ToFloat1D] | _FDMethod | onp.ToFalse | None = None,
+    jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | _FDMethod | onp.ToFalse | None = None,
     hess: _ToHess | None = None,
     hessp: _Fun1Dp[onp.ToFloat1D] | None = None,
-    bounds: Bounds | None = None,
-    constraints: Constraints = (),
+    bounds: _ToBounds | None = None,
+    constraints: Constraints | None = (),
     tol: onp.ToFloat | None = None,
     callback: _CallbackResult | _CallbackVector | _CallbackVectorState | None = None,
-    options: _MinimizeOptions | None = None,
+    options: _MinimizeOptions | dict[str, Any] | None = None,
 ) -> OptimizeResult[np.float64]: ...
 @overload  # method={nelder-mead,COBYQA}  (keyword)
 def minimize(
-    fun: _Fun1D[onp.ToFloat],
+    fun: _Fun1D[_ToFloatOrArray],
     x0: onp.ToFloat | onp.ToFloat1D,
-    args: _Args = (),
+    args: object = (),
     *,
     method: _MethodF64,
-    jac: _Fun1D[onp.ToFloat1D] | _FDMethod | onp.ToFalse | None = None,
+    jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | _FDMethod | onp.ToFalse | None = None,
     hess: _ToHess | None = None,
     hessp: _Fun1Dp[onp.ToFloat1D] | None = None,
-    bounds: Bounds | None = None,
-    constraints: Constraints = (),
+    bounds: _ToBounds | None = None,
+    constraints: Constraints | None = (),
     tol: onp.ToFloat | None = None,
     callback: _CallbackResult | _CallbackVector | _CallbackVectorState | None = None,
-    options: _MinimizeOptions | None = None,
+    options: _MinimizeOptions | dict[str, Any] | None = None,
 ) -> OptimizeResult[np.float64]: ...
 @overload  # `fun` return scalar, `jac` not truthy
 def minimize[FunT: onp.ToFloat](
     fun: _Fun1D[FunT],
     x0: onp.ToFloat | onp.ToFloat1D,
-    args: _Args = (),
+    args: object = (),
     method: MethodMimimize | None = None,
-    jac: _Fun1D[onp.ToFloat1D] | _FDMethod | onp.ToFalse | None = None,
+    jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | _FDMethod | onp.ToFalse | None = None,
     hess: _ToHess | None = None,
     hessp: _Fun1Dp[onp.ToFloat1D] | None = None,
-    bounds: Bounds | None = None,
-    constraints: Constraints = (),
+    bounds: _ToBounds | None = None,
+    constraints: Constraints | None = (),
     tol: onp.ToFloat | None = None,
     callback: _CallbackResult | _CallbackVector | _CallbackVectorState | None = None,
-    options: _MinimizeOptions | None = None,
+    options: _MinimizeOptions | dict[str, Any] | None = None,
+) -> OptimizeResult[FunT]: ...
+@overload  # `fun` return size-1 array, `jac` not truthy
+def minimize[FunT: npc.floating | npc.integer](
+    fun: _Fun1D[onp.ArrayND[FunT]],
+    x0: onp.ToFloat | onp.ToFloat1D,
+    args: object = (),
+    method: MethodMimimize | None = None,
+    jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | _FDMethod | onp.ToFalse | None = None,
+    hess: _ToHess | None = None,
+    hessp: _Fun1Dp[onp.ToFloat1D] | None = None,
+    bounds: _ToBounds | None = None,
+    constraints: Constraints | None = (),
+    tol: onp.ToFloat | None = None,
+    callback: _CallbackResult | _CallbackVector | _CallbackVectorState | None = None,
+    options: _MinimizeOptions | dict[str, Any] | None = None,
 ) -> OptimizeResult[FunT]: ...
 @overload  # fun` return (scalar, vector), `jac` truthy  (positional)
 def minimize[FunT: onp.ToFloat](
     fun: _Fun1D[_ToJac[FunT]],
     x0: onp.ToFloat | onp.ToFloat1D,
-    args: _Args,
+    args: object,
     method: MethodMimimize | None,
     jac: onp.ToTrue,
     hess: _ToHess | None = None,
     hessp: _Fun1Dp[onp.ToFloat1D] | None = None,
-    bounds: Bounds | None = None,
-    constraints: Constraints = (),
+    bounds: _ToBounds | None = None,
+    constraints: Constraints | None = (),
     tol: onp.ToFloat | None = None,
     callback: _CallbackResult | _CallbackVector | _CallbackVectorState | None = None,
-    options: _MinimizeOptions | None = None,
+    options: _MinimizeOptions | dict[str, Any] | None = None,
 ) -> OptimizeResult[FunT]: ...
 @overload  # fun` return (scalar, vector), `jac` truthy  (keyword)
 def minimize[FunT: onp.ToFloat](
     fun: _Fun1D[_ToJac[FunT]],
     x0: onp.ToFloat | onp.ToFloat1D,
-    args: _Args = (),
+    args: object = (),
     method: MethodMimimize | None = None,
     *,
     jac: onp.ToTrue,
     hess: _ToHess | None = None,
     hessp: _Fun1Dp[onp.ToFloat1D] | None = None,
-    bounds: Bounds | None = None,
-    constraints: Constraints = (),
+    bounds: _ToBounds | None = None,
+    constraints: Constraints | None = (),
     tol: onp.ToFloat | None = None,
     callback: _CallbackResult | _CallbackVector | _CallbackVectorState | None = None,
-    options: _MinimizeOptions | None = None,
+    options: _MinimizeOptions | dict[str, Any] | None = None,
 ) -> OptimizeResult[FunT]: ...
 @overload  # method=<custom>  (positional)
 def minimize[ResultT: _OptimizeResult[Any]](
     fun: _Fun1D[object],
     x0: onp.ToFloat | onp.ToFloat1D,
-    args: _Args,
+    args: object,
     method: _MinimizeMethodFun[ResultT],
-    jac: _Fun1D[onp.ToFloat1D] | _FDMethod | onp.ToBool | None = None,
+    jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | _FDMethod | onp.ToBool | None = None,
     hess: _ToHess | None = None,
     hessp: _Fun1Dp[onp.ToFloat1D] | None = None,
-    bounds: Bounds | None = None,
-    constraints: Constraints = (),
+    bounds: _ToBounds | None = None,
+    constraints: Constraints | None = (),
     tol: onp.ToFloat | None = None,
     callback: _CallbackResult | _CallbackVector | _CallbackVectorState | None = None,
     options: Mapping[str, object] | None = None,
@@ -363,14 +371,14 @@ def minimize[ResultT: _OptimizeResult[Any]](
 def minimize[ResultT: _OptimizeResult[Any]](
     fun: _Fun1D[object],
     x0: onp.ToFloat | onp.ToFloat1D,
-    args: _Args = (),
+    args: object = (),
     *,
     method: _MinimizeMethodFun[ResultT],
-    jac: _Fun1D[onp.ToFloat1D] | _FDMethod | onp.ToBool | None = None,
+    jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | _FDMethod | onp.ToBool | None = None,
     hess: _ToHess | None = None,
     hessp: _Fun1Dp[onp.ToFloat1D] | None = None,
-    bounds: Bounds | None = None,
-    constraints: Constraints = (),
+    bounds: _ToBounds | None = None,
+    constraints: Constraints | None = (),
     tol: onp.ToFloat | None = None,
     callback: _CallbackResult | _CallbackVector | _CallbackVectorState | None = None,
     options: Mapping[str, object] | None = None,
@@ -379,51 +387,51 @@ def minimize[ResultT: _OptimizeResult[Any]](
 #
 @overload  # method="brent" or method="golden"
 def minimize_scalar(
-    fun: _Fun0D[onp.ToFloat],
+    fun: _Fun0D[onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]],
     bracket: onp.ToFloat1D | None = None,
     bounds: None = None,
-    args: _Args = (),
-    method: Literal["brent", "golden"] | None = None,  # default: "brent"
+    args: object = (),
+    method: Literal["Brent", "brent", "Golden", "golden"] | None = None,  # default: "brent"
     tol: onp.ToFloat | None = None,
-    options: _MinimizeScalarOptionsBracketed | None = None,
+    options: _MinimizeScalarOptionsBracketed | dict[str, Any] | None = None,
 ) -> _MinimizeScalarResult: ...
 @overload  # bound=<given>  (positional)
 def minimize_scalar(
-    fun: _Fun0D[onp.ToFloat],
+    fun: _Fun0D[onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]],
     bracket: _Ignored | None,
     bounds: onp.ToFloat1D,
-    args: _Args = (),
-    method: Literal["bounded"] | None = None,
+    args: object = (),
+    method: Literal["Bounded", "bounded"] | None = None,
     tol: onp.ToFloat | None = None,
-    options: _MinimizeScalarOptionsBounded | None = None,
+    options: _MinimizeScalarOptionsBounded | dict[str, Any] | None = None,
 ) -> _MinimizeScalarResult: ...
 @overload  # bound=<given>  (keyword)
 def minimize_scalar(
-    fun: _Fun0D[onp.ToFloat],
+    fun: _Fun0D[onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]],
     bracket: _Ignored | None = None,
     *,
     bounds: onp.ToFloat1D,
-    args: _Args = (),
-    method: Literal["bounded"] | None = None,
+    args: object = (),
+    method: Literal["Bounded", "bounded"] | None = None,
     tol: onp.ToFloat | None = None,
-    options: _MinimizeScalarOptionsBounded | None = None,
+    options: _MinimizeScalarOptionsBounded | dict[str, Any] | None = None,
 ) -> _MinimizeScalarResult: ...
 @overload  # method=<custom>  (positional)
 def minimize_scalar[ResultT: _OptimizeResult[Any]](
-    fun: _Fun0D[onp.ToFloat],
+    fun: _Fun0D[onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]],
     bracket: onp.ToFloat1D | None,
     bounds: onp.ToFloat1D | None,
-    args: _Args,
+    args: object,
     method: _MinimizeScalarMethodFun[ResultT],
     tol: onp.ToFloat | None = None,
     options: Mapping[str, object] | None = None,
 ) -> ResultT: ...
 @overload  # method=<custom>  (keyword)
 def minimize_scalar[ResultT: _OptimizeResult[Any]](
-    fun: _Fun0D[onp.ToFloat],
+    fun: _Fun0D[onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]],
     bracket: onp.ToFloat1D | None = None,
     bounds: onp.ToFloat1D | None = None,
-    args: _Args = (),
+    args: object = (),
     *,
     method: _MinimizeScalarMethodFun[ResultT],
     tol: onp.ToFloat | None = None,
@@ -431,5 +439,4 @@ def minimize_scalar[ResultT: _OptimizeResult[Any]](
 ) -> ResultT: ...
 
 # undocumented
-def standardize_bounds(bounds: Bounds, x0: onp.ToFloat1D, meth: MethodMimimize) -> Bounds | list[Bound]: ...
-def standardize_constraints(constraints: Constraints, x0: onp.ToFloat1D, meth: MethodMimimize) -> list[Constraint]: ...
+def standardize_constraints(constraints: Constraints | None, x0: onp.ToFloat1D, meth: MethodMimimize) -> list[Constraint]: ...

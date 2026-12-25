@@ -23,7 +23,6 @@ IGNORED = (
     "scipy._lib._uarray",
     "scipy.fft._duccfft",
     "scipy.io._fast_matrix_market._fmm_core",
-    "scipy.odr.__odrpack",
     "scipy.optimize._highspy",
     "scipy.sparse.linalg._eigen.arpack",
     "scipy.sparse.linalg._propack",

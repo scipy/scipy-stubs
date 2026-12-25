@@ -1,11 +1,12 @@
-from collections.abc import Callable
-from typing import Generic, NamedTuple, Protocol, Self, overload, type_check_only
+from collections.abc import Callable, Sequence
+from typing import Any, Generic, Literal, NamedTuple, Protocol, Self, overload, type_check_only
 from typing_extensions import TypeVar, disjoint_base
 
 import numpy as np
 import optype.numpy as onp
 
 import scipy.stats as stats
+from scipy._typing import AnyShape
 
 __all__ = ["DiscreteAliasUrn", "NumericalInversePolynomial", "TransformedDensityRejection", "UNURANError"]
 
@@ -58,7 +59,7 @@ class Method(Generic[_ScalarT_co]):
     @overload
     def rvs(self: Method[np.float64], /, size: None = None, random_state: onp.random.ToRNG | None = None) -> float: ...
     @overload
-    def rvs(self, /, size: int | tuple[int, ...], random_state: onp.random.ToRNG | None = None) -> onp.ArrayND[_ScalarT_co]: ...
+    def rvs(self, /, size: AnyShape, random_state: onp.random.ToRNG | None = None) -> onp.ArrayND[_ScalarT_co]: ...
 
     #
     def set_random_state(self, /, random_state: onp.random.ToRNG | None = None) -> None: ...
@@ -71,7 +72,7 @@ class TransformedDensityRejection(Method[np.float64]):
         *,
         mode: float | None = None,
         center: float | None = None,
-        domain: tuple[float, float] | None = None,
+        domain: Sequence[onp.ToFloat] | None = None,
         c: float = -0.5,
         construction_points: int | onp.ToFloatND = 30,
         use_dars: bool = True,
@@ -100,7 +101,7 @@ class SimpleRatioUniforms(Method[np.float64]):
         *,
         mode: float | None = None,
         pdf_area: float = 1,
-        domain: tuple[float, float] | None = None,
+        domain: Sequence[onp.ToFloat] | None = None,
         cdf_at_mode: float | None = None,
         random_state: onp.random.ToRNG | None = None,
     ) -> Self: ...
@@ -112,7 +113,7 @@ class NumericalInversePolynomial(_PPFMethodMixin, Method[np.float64]):
         *,
         mode: float | None = None,
         center: float | None = None,
-        domain: tuple[float, float] | None = None,
+        domain: Sequence[onp.ToFloat] | None = None,
         order: int = 5,
         u_resolution: float = 1e-10,
         random_state: onp.random.ToRNG | None = None,
@@ -133,10 +134,14 @@ class NumericalInversePolynomial(_PPFMethodMixin, Method[np.float64]):
 
     #
     @overload
-    def qrvs(self, /, size: None = None, d: int | None = None, qmc_engine: stats.qmc.QMCEngine | None = None) -> np.float64: ...
+    def qrvs(self, /, size: None = None, d: Literal[1] | None = None, qmc_engine: None = None) -> np.float64: ...
     @overload
     def qrvs(
-        self, /, size: int | tuple[int, ...], d: int | None = None, qmc_engine: stats.qmc.QMCEngine | None = None
+        self, /, size: None = None, d: int | None = None, qmc_engine: stats.qmc.QMCEngine | None = None
+    ) -> onp.Array1D[np.float64] | Any: ...
+    @overload
+    def qrvs(
+        self, /, size: AnyShape, d: int | None = None, qmc_engine: stats.qmc.QMCEngine | None = None
     ) -> onp.ArrayND[np.float64]: ...
 
 @disjoint_base
@@ -145,7 +150,7 @@ class NumericalInverseHermite(_PPFMethodMixin, Method[np.float64]):
         cls,
         dist: _HasCDF,
         *,
-        domain: tuple[float, float] | None = None,
+        domain: Sequence[onp.ToFloat] | None = None,
         order: int = 3,
         u_resolution: float = 1e-12,
         construction_points: onp.ToFloatND | None = None,
@@ -163,10 +168,14 @@ class NumericalInverseHermite(_PPFMethodMixin, Method[np.float64]):
 
     #
     @overload
-    def qrvs(self, /, size: None = None, d: int | None = None, qmc_engine: stats.qmc.QMCEngine | None = None) -> np.float64: ...
+    def qrvs(self, /, size: None = None, d: Literal[1] | None = None, qmc_engine: None = None) -> np.float64: ...
     @overload
     def qrvs(
-        self, /, size: int | tuple[int, ...], d: int | None = None, qmc_engine: stats.qmc.QMCEngine | None = None
+        self, /, size: None = None, d: int | None = None, qmc_engine: stats.qmc.QMCEngine | None = None
+    ) -> onp.Array1D[np.float64] | Any: ...
+    @overload
+    def qrvs(
+        self, /, size: AnyShape, d: int | None = None, qmc_engine: stats.qmc.QMCEngine | None = None
     ) -> onp.ArrayND[np.float64]: ...
 
 @disjoint_base
@@ -175,7 +184,7 @@ class DiscreteAliasUrn(Method[np.int32]):
         cls,
         dist: onp.ToFloat1D | _HasPMF,
         *,
-        domain: tuple[float, float] | None = None,
+        domain: Sequence[onp.ToFloat] | None = None,
         urn_factor: float = 1,
         random_state: onp.random.ToRNG | None = None,
     ) -> Self: ...
@@ -186,7 +195,7 @@ class DiscreteGuideTable(_PPFMethodMixin, Method[np.int32]):
         cls,
         dist: onp.ToFloat1D | _HasPMF,
         *,
-        domain: tuple[float, float] | None = None,
+        domain: Sequence[onp.ToFloat] | None = None,
         guide_factor: float = 1,
         random_state: onp.random.ToRNG | None = None,
     ) -> Self: ...

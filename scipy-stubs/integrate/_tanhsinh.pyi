@@ -52,9 +52,11 @@ type _TanhSinhResultN_[ScalarT: np.generic] = _TanhSinhResult[
 ]  # fmt: skip
 
 @type_check_only
-class _Tolerances(TypedDict, total=False):
+class _TolerancesDict(TypedDict, total=False):
     rtol: float
     atol: float
+
+type _Tolerances = _TolerancesDict | Mapping[str, onp.ToFloat]
 
 @type_check_only
 class _NSumResult0(_RichResult[np.bool | np.int32 | np.float64]):
@@ -212,10 +214,10 @@ def nsum(
     b: onp.ToFloat,
     *,
     step: onp.ToFloat = 1,
-    args: tuple[onp.ToScalar, ...] = (),
+    args: tuple[onp.ToScalar, ...] | onp.ToComplex = (),
     kwargs: Mapping[str, onp.ToScalar] | None = None,
     log: bool = False,
-    maxterms: int = 0x10_00_00,
+    maxterms: float = 0x10_00_00,
     tolerances: _Tolerances | None = None,
 ) -> _NSumResult0: ...
 @overload  # scalar/array a, array b, scalar/array step
@@ -225,10 +227,10 @@ def nsum(
     b: onp.ToFloatND,
     *,
     step: onp.ToFloat | onp.ToFloatND = 1,
-    args: _ArgsND = (),
+    args: _ArgsND | onp.ToComplex = (),
     kwargs: _KwargsND | None = None,
     log: bool = False,
-    maxterms: int = 0x10_00_00,
+    maxterms: float = 0x10_00_00,
     tolerances: _Tolerances | None = None,
 ) -> _NSumResultN: ...
 @overload  # array a, scalar/array b, array step
@@ -238,10 +240,10 @@ def nsum(
     b: onp.ToFloat | onp.ToFloatND,
     *,
     step: onp.ToFloat | onp.ToFloatND = 1,
-    args: _ArgsND = (),
+    args: _ArgsND | onp.ToComplex = (),
     kwargs: _KwargsND | None = None,
     log: bool = False,
-    maxterms: int = 0x10_00_00,
+    maxterms: float = 0x10_00_00,
     tolerances: _Tolerances | None = None,
 ) -> _NSumResultN: ...
 @overload  # scalar/array a, scalar/array b, array step
@@ -251,10 +253,10 @@ def nsum(
     b: onp.ToFloat | onp.ToFloatND,
     *,
     step: onp.ToFloatND,
-    args: _ArgsND = (),
+    args: _ArgsND | onp.ToComplex = (),
     kwargs: _KwargsND | None = None,
     log: bool = False,
-    maxterms: int = 0x10_00_00,
+    maxterms: float = 0x10_00_00,
     tolerances: _Tolerances | None = None,
 ) -> _NSumResultN: ...
 @overload  # fallback
@@ -264,9 +266,9 @@ def nsum(
     b: onp.ToFloat | onp.ToFloatND,
     *,
     step: onp.ToFloat | onp.ToFloatND = 1,
-    args: _ArgsND = (),
+    args: _ArgsND | onp.ToComplex = (),
     kwargs: _KwargsND | None = None,
     log: bool = False,
-    maxterms: int = 0x10_00_00,
+    maxterms: float = 0x10_00_00,
     tolerances: _Tolerances | None = None,
 ) -> _NSumResultN | Any: ...

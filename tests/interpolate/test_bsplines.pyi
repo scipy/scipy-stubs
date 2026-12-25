@@ -1,4 +1,4 @@
-from typing import assert_type
+from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
@@ -14,6 +14,7 @@ c: list[int]
 spl = BSpline(t, c, k)
 assert_type(spl, BSpline[np.float64])
 assert_type(spl(2.5), onp.ArrayND[np.float64])
+assert_type(BSpline.basis_element(t), BSpline[np.float64])
 
 c_complex: list[complex]
 spl_complex = BSpline(t, c_complex, k)
@@ -24,7 +25,9 @@ assert_type(spl_complex(2.5), onp.ArrayND[np.complex128])
 # make_interp_spline
 
 _f64_1d: onp.Array1D[np.float64]
+_f64_2d: onp.Array2D[np.float64]
 _c128_1d: onp.Array1D[np.complex128]
+_f64_c128_1d: onp.Array1D[np.float64 | np.complex128]
 _deriv: list[tuple[int, float]]
 
 assert_type(make_interp_spline(_f64_1d, _f64_1d), BSpline[np.float64])
@@ -37,8 +40,13 @@ assert_type(make_interp_spline(_f64_1d, _c128_1d, bc_type=(_deriv, "natural")), 
 
 assert_type(make_lsq_spline(_f64_1d, _f64_1d, _f64_1d), BSpline[np.float64])
 assert_type(make_lsq_spline(_f64_1d, _c128_1d, _f64_1d), BSpline[np.complex128])
+assert_type(make_lsq_spline(_f64_1d, _f64_2d, _f64_1d, clamp_values=(_f64_1d, None)), BSpline[np.float64])
+assert_type(make_lsq_spline(_f64_1d, _c128_1d, _f64_1d, clamp_values=(0.0, 1.0)), BSpline[np.complex128])
+assert_type(make_lsq_spline(_f64_1d, _f64_1d, _f64_1d, clamp_values=[0.0, None]), BSpline[np.float64])
+assert_type(make_lsq_spline(_f64_1d, _f64_c128_1d, _f64_1d, bc_type="periodic"), BSpline[Any])
 
 ###
 # make_smoothing_spline
 
 assert_type(make_smoothing_spline(_f64_1d, _f64_1d), BSpline[np.float64])
+assert_type(make_smoothing_spline(_f64_1d, _f64_2d, t=_f64_1d, axis=1), BSpline[np.float64])

@@ -1,3 +1,4 @@
+from collections.abc import Sequence
 from typing import Any, Literal, Never, SupportsIndex, overload
 from typing_extensions import deprecated
 
@@ -48,14 +49,14 @@ def norm(
 def norm(
     a: _BoolF16Inexact80, ord: _Order | None = None, axis: None = None, keepdims: bool = False, check_finite: bool = True
 ) -> np.float64 | Any: ...
+@overload  # Nd +inexact64  (before `~integer`: workaround)
+def norm(
+    a: _AsInexact64ND, ord: _Order | None = None, axis: None = None, keepdims: Literal[False] = False, check_finite: bool = True
+) -> float: ...
 @overload  # Nd ~integer
 def norm(
     a: _ToIntND, ord: _Order | None = None, axis: None = None, keepdims: Literal[False] = False, check_finite: bool = True
 ) -> np.float64: ...
-@overload  # Nd +inexact64
-def norm(
-    a: _AsInexact64ND, ord: _Order | None = None, axis: None = None, keepdims: Literal[False] = False, check_finite: bool = True
-) -> float: ...
 @overload  # Nd ~inexact32
 def norm(
     a: _AsInexact32ND, ord: _Order | None = None, axis: None = None, keepdims: Literal[False] = False, check_finite: bool = True
@@ -96,6 +97,15 @@ def norm(
     keepdims: Literal[False] = False,
     check_finite: bool = True,
 ) -> np.float64: ...
+@overload  # 2d +inexact64, axis: 0d
+def norm(
+    a: onp.Array2D[_SubScalar] | Sequence[Sequence[complex | _SubScalar]],
+    ord: _Order | None = None,
+    *,
+    axis: SupportsIndex,
+    keepdims: Literal[False] = False,
+    check_finite: bool = True,
+) -> onp.Array1D[np.float64]: ...
 @overload  # 2d +inexact64, axis: 2-tuple
 def norm(
     a: onp.ToArrayStrict2D[complex, _SubScalar],

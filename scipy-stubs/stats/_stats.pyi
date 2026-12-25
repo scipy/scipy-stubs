@@ -42,7 +42,6 @@ class _CApiDict(TypedDict):
 
 __pyx_capi__: Final[_CApiDict] = ...  # undocumented
 
-def von_mises_cdf(k_obj: onp.ToFloatND, x_obj: onp.ToFloatND) -> onp.ArrayND[np.float64]: ...  # undocumented
 def _kendall_dis(x: onp.Array1D[np.intp], y: onp.Array1D[np.intp]) -> int: ...  # undocumented
 def _toint64(x: onp.ToIntND) -> onp.Array1D[np.int64]: ...  # undocumented
 def _weightedrankedtau(

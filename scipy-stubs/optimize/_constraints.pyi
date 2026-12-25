@@ -22,6 +22,7 @@ import optype.numpy.compat as npc
 
 from scipy.optimize._differentiable_functions import LinearVectorFunction, VectorFunction
 from scipy.optimize._hessian_update_strategy import HessianUpdateStrategy
+from scipy.optimize._typing import Bound
 from scipy.sparse._base import _spbase
 from scipy.sparse._typing import _Sparse2D
 from scipy.sparse.linalg import LinearOperator
@@ -31,12 +32,12 @@ from scipy.sparse.linalg import LinearOperator
 _NumberT_co = TypeVar("_NumberT_co", bound=npc.number, default=np.float64 | Any, covariant=True)
 _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, *tuple[int, ...]], default=_AnyShape, covariant=True)
 _BoundT_co = TypeVar("_BoundT_co", bound=onp.ToFloat | onp.ToFloat1D, default=float | Any, covariant=True)
-_KeepFeasibleT_co = TypeVar("_KeepFeasibleT_co", default=bool, covariant=True)
+_KeepFeasibleT_co = TypeVar("_KeepFeasibleT_co", default=bool | Any, covariant=True)
 
 type _Tuple2[T] = tuple[T, T]
 type _MethodJac = Literal["2-point", "3-point", "cs"]
 
-type _ToJac = Callable[[onp.Array1D[np.float64]], _ToFloat2D] | _MethodJac
+type _ToJac = Callable[[onp.Array1D[np.float64]], onp.ToFloat | onp.ToFloat1D | _ToFloat2D] | _MethodJac
 type _ToHess = (
     Callable[[onp.Array1D[np.float64], onp.Array1D[np.float64]], _ToFloat2D | LinearOperator] | _MethodJac | HessianUpdateStrategy
 )
@@ -75,12 +76,12 @@ class Bounds(_Constraint[_ShapeT_co, _NumberT_co], Generic[_ShapeT_co, _NumberT_
         ub: int | Sequence[int],
         keep_feasible: bool | onp.ToBoolStrict1D = False,
     ) -> None: ...
-    @overload
+    @overload  # mypy accepts `list[float]` literals as `onp.SequenceND[int]`  (workaround)
     def __init__(
         self: Bounds[_AnyShape, np.int_],
         /,
-        lb: onp.SequenceND[int],
-        ub: onp.SequenceND[int],
+        lb: Sequence[Sequence[int]],
+        ub: Sequence[Sequence[int]],
         keep_feasible: bool | onp.ToBoolStrict1D = False,
     ) -> None: ...
     @overload
@@ -206,15 +207,19 @@ class LinearConstraint(_Constraint[tuple[int], np.float64]):
     def residual(self, /, x: onp.ToFloat1D) -> _Tuple2[onp.Array1D[np.float64]]: ...
 
 class NonlinearConstraint(Generic[_BoundT_co, _KeepFeasibleT_co]):
-    fun: Final[Callable[[onp.Array1D[np.float64]], onp.ToFloat | onp.ToFloat1D]]
+    fun: Callable[[onp.Array1D[np.float64]], onp.ToFloat | onp.ToFloat1D]
     lb: _BoundT_co
     ub: _BoundT_co
     keep_feasible: _KeepFeasibleT_co
-    finite_diff_rel_step: Final[onp.ToFloat | onp.ToFloat1D | None]
-    finite_diff_jac_sparsity: Final[_ToFloat2D | None]
+    finite_diff_rel_step: onp.ToFloat | onp.ToFloat1D | None
+    finite_diff_jac_sparsity: _ToFloat2D | None
     jac: _ToJac
     hess: _ToHess
 
+    @classmethod
+    def __class_getitem__(cls, arg: object, /) -> types.GenericAlias: ...
+
+    #
     @overload
     def __init__[BoundT: onp.ToFloat | onp.ToFloat1D](
         self: NonlinearConstraint[BoundT, bool],
@@ -265,6 +270,9 @@ def old_bound_to_new(bounds: Iterable[_Tuple2[float]]) -> _Tuple2[onp.Array1D[np
 def strict_bounds(
     lb: onp.ToFloat1D, ub: onp.ToFloat1D, keep_feasible: onp.ToBool1D, n_vars: SupportsIndex
 ) -> _Tuple2[onp.Array1D[np.float64]]: ...  # undocumented
+def standardize_bounds(
+    bounds: Bounds | Iterable[Bound], x0: onp.ArrayND[npc.floating], meth: str
+) -> Bounds | Iterable[Bound]: ...  # undocumented
 
 # undocumented
 def new_constraint_to_old(con: LinearConstraint | NonlinearConstraint, x0: onp.ToFloatND) -> list[_OldConstraint]: ...

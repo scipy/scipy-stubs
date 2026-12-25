@@ -1,4 +1,8 @@
-from typing import ClassVar, Final, Literal, final
+from collections.abc import Callable
+from typing import Any, ClassVar, Final, Literal, final, override
+
+import numpy as np
+import optype.numpy as onp
 
 from ._biasedurn import _PyFishersNCHypergeometric, _PyWalleniusNCHypergeometric
 from ._distn_infrastructure import rv_discrete
@@ -64,7 +68,23 @@ class randint_gen(rv_discrete): ...
 class zipf_gen(rv_discrete): ...
 class zipfian_gen(rv_discrete): ...
 class dlaplace_gen(rv_discrete): ...
-class poisson_binom_gen(rv_discrete): ...
+
+class poisson_binom_gen(rv_discrete):
+    @override
+    def expect(
+        self,
+        /,
+        func: Callable[[onp.Array1D[Any]], onp.ToFloat | onp.ToFloatND] | None = None,
+        args: tuple[onp.ToFloat | onp.ToFloat1D, ...] = (),
+        loc: onp.ToFloat = 0,
+        lb: onp.ToInt | None = None,
+        ub: onp.ToInt | None = None,
+        conditional: bool = False,
+        maxcount: onp.ToInt = 1000,
+        tolerance: onp.ToFloat = 1e-10,
+        chunksize: onp.ToInt = 32,
+    ) -> np.float64: ...
+
 class skellam_gen(rv_discrete): ...
 class yulesimon_gen(rv_discrete): ...
 

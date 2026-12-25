@@ -95,7 +95,14 @@ def ellipap_signature[ModuleT: ModuleType](N: _, rp: _, rs: _, *, xp: ModuleT, d
 def correlation_lags_signature(in1_len: _, in2_len: _, mode: _ = "full") -> _NumpyModule: ...
 
 #
-def czt_points_signature(m: _, w: _ = None, a: _ = 1 + 0j) -> _NumpyModule: ...
+@overload
+def czt_points_signature(
+    m: _, w: _ = None, a: _ = 1 + 0j, *, xp: None = None, device: _ = None, dtype: _ = None
+) -> _NumpyModule: ...
+@overload
+def czt_points_signature[ModuleT: ModuleType](
+    m: _, w: _ = None, a: _ = 1 + 0j, *, xp: ModuleT, device: _ = None, dtype: _ = None
+) -> ModuleT: ...
 
 #
 @overload
@@ -143,7 +150,12 @@ def savgol_coeffs_signature[ModuleT: ModuleType](
 ) -> ModuleT: ...
 
 #
-def unit_impulse_signature(shape: _, idx: _ = None, dtype: _ = float) -> _NumpyModule: ...  # ruff: ignore[complex-default-for-annotated-parameter-in-stub]
+@overload
+def unit_impulse_signature(shape: _, idx: _ = None, dtype: _ = None, *, xp: None = None, device: _ = None) -> _NumpyModule: ...
+@overload
+def unit_impulse_signature[ModuleT: ModuleType](
+    shape: _, idx: _ = None, dtype: _ = None, *, xp: ModuleT, device: _ = None
+) -> ModuleT: ...
 
 #
 def buttord_signature[ArrayT](
@@ -178,8 +190,12 @@ def freqresp_signature[ArrayT](
     system: ArrayT | tuple[ArrayT, ...], w: ArrayT | None = None, n: _ = 10_000
 ) -> _ArrayNamespace[ArrayT]: ...
 
-dfreqresp_signature = freqresp_signature
+#
+def dfreqresp_signature[ArrayT](
+    system: ArrayT | tuple[ArrayT, ...], w: ArrayT | None = None, n: _ = 10_000, whole: _ = False
+) -> _ArrayNamespace[ArrayT]: ...
 
+#
 def impulse_signature[ArrayT](
     system: ArrayT | tuple[ArrayT, ...], X0: ArrayT | None = None, T: ArrayT | None = None, N: _ = None
 ) -> _ArrayNamespace[ArrayT]: ...
@@ -285,11 +301,19 @@ def check_NOLA_signature[ArrayT](
 ) -> _ArrayNamespace[ArrayT]: ...
 
 #
-def czt_signature[ArrayT](x: ArrayT, *args: _, **kwds: _) -> _ArrayNamespace[ArrayT]: ...
+def czt_signature[ArrayT](
+    x: ArrayT, m: _ = None, w: ArrayT | None = None, a: ArrayT | complex = 1 + 0j, *, axis: _ = -1
+) -> _ArrayNamespace[ArrayT]: ...
 
-decimate_signature = czt_signature
-gauss_spline_signature = czt_signature
+#
+def decimate_signature[ArrayT](
+    x: ArrayT, q: _, n: _ = None, ftype: _ = "iir", axis: _ = -1, zero_phase: _ = True
+) -> _ArrayNamespace[ArrayT]: ...
 
+#
+def gauss_spline_signature[ArrayT](x: ArrayT, n: _) -> _ArrayNamespace[ArrayT]: ...
+
+#
 def deconvolve_signature[ArrayT](signal: ArrayT, divisor: ArrayT) -> _ArrayNamespace[ArrayT]: ...
 
 #
@@ -335,9 +359,6 @@ def firls_signature[ArrayT](
 ) -> _ArrayNamespace[ArrayT]: ...
 
 #
-@overload
-def firwin_signature(numtaps: _, cutoff: float, *args: _, **kwds: _) -> _NumpyModule: ...  # np_compat
-@overload
 def firwin_signature[ArrayT](numtaps: _, cutoff: ArrayT, *args: _, **kwds: _) -> _ArrayNamespace[ArrayT]: ...
 
 #
@@ -358,9 +379,6 @@ def freqz_sos_signature[ArrayT](sos: ArrayT, worN: ArrayT | int = 512, *args: _,
 
 sosfreqz_signature = freqz_sos_signature
 
-@overload
-def gausspulse_signature(t: str, *args: _, **kwds: _) -> _NumpyModule: ...
-@overload
 def gausspulse_signature[ArrayT](t: ArrayT, *args: _, **kwds: _) -> _ArrayNamespace[ArrayT]: ...
 
 #
@@ -379,6 +397,9 @@ def invres_signature[ArrayT](r: ArrayT, p: ArrayT, k: ArrayT, tol: _ = 0.001, rt
 
 invresz_signature = invres_signature
 
+def invfreqz_signature[ArrayT](
+    H: ArrayT, n_zeros: _, n_poles: _, *, U: ArrayT | None = None, w: ArrayT | None = None, **kwds: _
+) -> _ArrayNamespace[ArrayT]: ...
 def lfilter_zi_signature[ArrayT](b: ArrayT, a: ArrayT) -> _ArrayNamespace[ArrayT]: ...
 def sosfilt_zi_signature[ArrayT](sos: ArrayT) -> _ArrayNamespace[ArrayT]: ...
 
@@ -392,14 +413,7 @@ def lfiltic_signature[ArrayT](b: ArrayT, a: ArrayT, y: ArrayT, x: ArrayT | None 
 
 #
 def lombscargle_signature[ArrayT](
-    x: ArrayT,
-    y: ArrayT,
-    freqs: ArrayT,
-    precenter: _ = False,
-    normalize: _ = False,
-    *,
-    weights: ArrayT | None = None,
-    floating_mean: _ = False,
+    x: ArrayT, y: ArrayT, freqs: ArrayT, *, normalize: _ = False, weights: ArrayT | None = None, floating_mean: _ = False
 ) -> _ArrayNamespace[ArrayT]: ...
 
 #
@@ -442,10 +456,14 @@ def minimum_phase_signature[ArrayT](h: ArrayT, *args: _, **kwds: _) -> _ArrayNam
 def order_filter_signature[ArrayT](a: ArrayT, domain: ArrayT, rank: _) -> _ArrayNamespace[ArrayT]: ...
 
 #
-def peak_prominences_signature[ArrayT](x: ArrayT, peaks: ArrayT, *args: _, **kwds: _) -> _ArrayNamespace[ArrayT]: ...
+def peak_prominences_signature[ArrayT](x: ArrayT, peaks: ArrayT, wlen: _ = None) -> _ArrayNamespace[ArrayT]: ...
 
-peak_widths_signature = peak_prominences_signature
+#
+def peak_widths_signature[ArrayT](
+    x: ArrayT, peaks: ArrayT, rel_height: _ = 0.5, prominence_data: tuple[ArrayT, ArrayT, ArrayT] | None = None, wlen: _ = None
+) -> _ArrayNamespace[ArrayT]: ...
 
+#
 def place_poles_signature[ArrayT](
     A: ArrayT, B: ArrayT, poles: ArrayT, method: _ = "YT", rtol: _ = 0.001, maxiter: _ = 30
 ) -> _ArrayNamespace[ArrayT]: ...

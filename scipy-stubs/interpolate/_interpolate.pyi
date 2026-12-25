@@ -1,4 +1,5 @@
 import types
+from collections.abc import Sequence
 from typing import Any, Final, Generic, Literal, Never, Self, SupportsIndex, overload, override
 from typing_extensions import TypeVar, deprecated
 
@@ -10,11 +11,11 @@ from ._bsplines import BSpline
 from ._polyint import _Interpolator1D
 from scipy._typing import ShapeND
 
-__all__ = ["BPoly", "NdPPoly", "PPoly", "interp1d", "interp2d", "lagrange"]
+__all__ = ["BPoly", "NdPPoly", "PPoly", "interp1d", "lagrange"]
 
 ###
 
-_CT_co = TypeVar("_CT_co", bound=np.float64 | np.complex128, default=np.float64, covariant=True)
+_CT_co = TypeVar("_CT_co", bound=npc.inexact, default=np.float64, covariant=True)
 _YT_co = TypeVar("_YT_co", bound=npc.inexact, default=Any, covariant=True)
 _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, ...], default=ShapeND, covariant=True)
 
@@ -33,35 +34,6 @@ type _Array2ND[NumberT: npc.number] = onp.Array[tuple[int, int, *tuple[Any, ...]
 type _JustAnyShape = tuple[Never, Never, Never]
 
 ###
-
-err_mesg: Final = """\
-`interp2d` has been removed in SciPy 1.14.0.
-
-For legacy code, nearly bug-for-bug compatible replacements are
-`RectBivariateSpline` on regular grids, and `bisplrep`/`bisplev` for
-scattered 2D data.
-
-In new code, for regular grids use `RegularGridInterpolator` instead.
-For scattered data, prefer `LinearNDInterpolator` or
-`CloughTocher2DInterpolator`.
-
-For more details see
-https://scipy.github.io/devdocs/tutorial/interpolate/interp_transition_guide.html
-"""  # ruff: ignore[string-or-bytes-too-long-in-stub]  # undocumented
-
-@deprecated(err_mesg)
-class interp2d:
-    def __init__(
-        self,
-        /,
-        x: Never,
-        y: Never,
-        z: Never,
-        kind: object = "linear",
-        copy: object = True,
-        bounds_error: object = False,
-        fill_value: object = None,
-    ) -> Never: ...
 
 class interp1d(_Interpolator1D[Any], Generic[_YT_co]):  # legacy
     copy: bool
@@ -129,6 +101,19 @@ class interp1d(_Interpolator1D[Any], Generic[_YT_co]):  # legacy
         fill_value: _Interp1dFillValue | Literal["extrapolate"] = ...,  # np.nan
         assume_sorted: bool = False,
     ) -> None: ...
+    @overload  # x: ~f16|f32, y: ~f16|f32|c64, kind: linear
+    def __init__(
+        self: interp1d[Any],
+        /,
+        x: onp.ToJustFloat32_1D | onp.ToJustFloat16_1D,
+        y: onp.ToJustComplex64_ND | onp.ToJustFloat32_ND | onp.ToJustFloat16_ND,
+        kind: Literal["linear"] = "linear",
+        axis: _ToAxis = -1,
+        copy: bool = True,
+        bounds_error: bool | None = None,
+        fill_value: _Interp1dFillValue | Literal["extrapolate"] = ...,  # np.nan
+        assume_sorted: bool = False,
+    ) -> None: ...
     @overload  # ~f16|f32, kind: linear|slinear|quadratic|cubic|zero
     def __init__(
         self: interp1d[np.float64],
@@ -142,20 +127,7 @@ class interp1d(_Interpolator1D[Any], Generic[_YT_co]):  # legacy
         fill_value: _Interp1dFillValue | Literal["extrapolate"] = ...,  # np.nan
         assume_sorted: bool = False,
     ) -> None: ...
-    @overload  # ~c64, kind: linear|slinear|quadratic|cubic|zero
-    def __init__(
-        self: interp1d[np.complex128],
-        /,
-        x: onp.ToFloat1D,
-        y: onp.ToJustComplex128_ND,
-        kind: _Interp1dKindPoly | int = "linear",
-        axis: _ToAxis = -1,
-        copy: bool = True,
-        bounds_error: bool | None = None,
-        fill_value: _Interp1dFillValue | Literal["extrapolate"] = ...,  # np.nan
-        assume_sorted: bool = False,
-    ) -> None: ...
-    @overload  # ~c128
+    @overload  # ~c64|c128
     def __init__(
         self: interp1d[np.complex128],
         /,
@@ -331,6 +303,11 @@ class PPoly(_PPolyBase[_CT_co, _ShapeT_co], Generic[_CT_co, _ShapeT_co]):
     ) -> None: ...
 
     #
+    @override
+    def __getstate__(self, /) -> dict[str, Any]: ...
+    def __setstate__(self, state: dict[str, Any], /) -> None: ...
+
+    #
     @classmethod
     def from_spline(
         cls, tck: BSpline[np.float64] | tuple[onp.ToFloat1D, onp.ToFloat1D, int], extrapolate: _Extrapolate | None = None
@@ -448,6 +425,11 @@ class BPoly(_PPolyBase[_CT_co, _ShapeT_co], Generic[_CT_co, _ShapeT_co]):
     ) -> None: ...
 
     #
+    @override
+    def __getstate__(self, /) -> dict[str, Any]: ...
+    def __setstate__(self, state: dict[str, Any], /) -> None: ...
+
+    #
     @classmethod
     def from_power_basis(cls, pp: PPoly[_CT_co, _ShapeT_co], extrapolate: _Extrapolate | None = None) -> Self: ...  # ty: ignore[invalid-generic-class]
 
@@ -521,22 +503,27 @@ class NdPPoly(Generic[_CT_co]):
     ) -> None: ...
 
     #
+    @override
+    def __getstate__(self, /) -> dict[str, Any]: ...
+    def __setstate__(self, state: dict[str, Any], /) -> None: ...
+
+    #
     def __call__(
-        self, /, x: onp.ToFloat | onp.ToFloatND, nu: tuple[_ToAxis, ...] | None = None, extrapolate: bool | None = None
+        self, /, x: onp.ToFloat | onp.ToFloatND, nu: onp.ToInt1D | None = None, extrapolate: bool | None = None
     ) -> onp.ArrayND[_CT_co]: ...
 
     #
-    def derivative(self, /, nu: tuple[int, ...]) -> Self: ...
-    def antiderivative(self, /, nu: tuple[int, ...]) -> Self: ...
+    def derivative(self, /, nu: onp.ToInt1D) -> Self: ...
+    def antiderivative(self, /, nu: onp.ToInt1D) -> Self: ...
 
     #
     def integrate_1d(
         self, /, a: onp.ToFloat, b: onp.ToFloat, axis: SupportsIndex, extrapolate: bool | None = None
-    ) -> Self | onp.ArrayND[_CT_co]: ...
+    ) -> Self | Any: ...
 
     #
     def integrate(
-        self, /, ranges: tuple[tuple[onp.ToFloat, onp.ToFloat], ...], extrapolate: bool | None = None
+        self, /, ranges: Sequence[tuple[onp.ToFloat, onp.ToFloat]], extrapolate: bool | None = None
     ) -> onp.ArrayND[_CT_co]: ...
 
 #

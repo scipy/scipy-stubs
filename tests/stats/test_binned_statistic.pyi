@@ -59,6 +59,7 @@ assert_type(binned_statistic(_f64_1d, _c128_1d, _to_c128_c).statistic, onp.Array
 assert_subtype[onp.Array[tuple[int] | tuple[int, int], np.float64 | np.complex128]](
     binned_statistic(_f64_nd, _c128_nd, "sum").statistic
 )
+assert_type(binned_statistic(_f64_1d, _f64_nd).statistic, onp.ArrayND[np.float64, tuple[int, *tuple[Any, ...]]])
 
 # unsupported `values` dtypes fall back to a gradual result; on numpy<2.2 `longdouble` is `floating[Any]`, so it matches `_AsF64`
 assert_subtype[onp.ArrayND[np.float64 | np.complex128]](binned_statistic(_f64_1d, _g_1d, "median").statistic)
@@ -100,6 +101,7 @@ assert_type(binned_statistic_2d(_f64_1d, _f64_1d, _c128_2d, "sum", expand_binnum
 assert_subtype[onp.Array[tuple[int, int] | tuple[int, int, int], np.float64 | np.complex128]](
     binned_statistic_2d(_f64_1d, _f64_1d, _c128_nd, "sum").statistic
 )
+assert_type(binned_statistic_2d(_f64_1d, _f64_1d, _f64_nd).statistic, onp.ArrayND[np.float64, tuple[int, int, *tuple[Any, ...]]])
 assert_subtype[onp.ArrayND[np.float64 | np.complex128]](binned_statistic_2d(_f64_1d, _f64_1d, _g_1d, "median").statistic)
 
 assert_type(binned_statistic_2d(_f64_1d, _f64_1d, _f64_1d, range=_py_i_2d).statistic, onp.Array2D[np.float64])

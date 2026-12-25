@@ -1,6 +1,7 @@
 from typing import Any, SupportsIndex, overload
 
 import numpy as np
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -15,7 +16,8 @@ __all__ = ["dct", "dctn", "dst", "dstn", "idct", "idctn", "idst", "idstn"]
 type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
 
 type _ToIntOrND = onp.ToInt | onp.ToIntND
-type _FloatND = onp.ArrayND[np.float32 | np.float64 | np.longdouble, _WorkaroundForPyright]
+type _AsComplex128ND = onp.SequenceND[list[complex] | op.JustComplex | npc.complexfloating128] | list[complex]
+type _InexactND = onp.ArrayND[np.float64 | Any, _WorkaroundForPyright]
 
 ###
 # NOTE: These have (almost) identical signatures, so be sure to keep them in sync.
@@ -70,7 +72,7 @@ def dctn(
 ) -> onp.ArrayND[np.float64]: ...
 @overload
 def dctn(
-    x: onp.SequenceND[list[complex]] | list[complex],
+    x: _AsComplex128ND,
     type: DCTType = 2,
     s: _ToIntOrND | None = None,
     axes: AnyShape | None = None,
@@ -82,7 +84,7 @@ def dctn(
 ) -> onp.ArrayND[np.complex128]: ...
 @overload
 def dctn(
-    x: onp.ToFloatND,
+    x: onp.ToComplexND,
     type: DCTType = 2,
     s: _ToIntOrND | None = None,
     axes: AnyShape | None = None,
@@ -91,7 +93,7 @@ def dctn(
     workers: int | None = None,
     *,
     orthogonalize: bool | None = None,
-) -> _FloatND: ...
+) -> _InexactND: ...
 
 #
 @overload
@@ -103,6 +105,7 @@ def idctn[ShapeT: tuple[int, ...]](
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
     workers: int | None = None,
+    *,
     orthogonalize: bool | None = None,
 ) -> onp.Array[ShapeT, np.float64]: ...
 @overload
@@ -114,6 +117,7 @@ def idctn[ShapeT: tuple[int, ...]](
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
     workers: int | None = None,
+    *,
     orthogonalize: bool | None = None,
 ) -> onp.Array[ShapeT, np.float32]: ...
 @overload
@@ -125,6 +129,7 @@ def idctn[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | np
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
     workers: int | None = None,
+    *,
     orthogonalize: bool | None = None,
 ) -> np.ndarray[ShapeT, DTypeT]: ...
 @overload
@@ -136,30 +141,33 @@ def idctn(
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
     workers: int | None = None,
+    *,
     orthogonalize: bool | None = None,
 ) -> onp.ArrayND[np.float64]: ...
 @overload
 def idctn(
-    x: onp.SequenceND[list[complex]] | list[complex],
+    x: _AsComplex128ND,
     type: DCTType = 2,
     s: _ToIntOrND | None = None,
     axes: AnyShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
     workers: int | None = None,
+    *,
     orthogonalize: bool | None = None,
 ) -> onp.ArrayND[np.complex128]: ...
 @overload
 def idctn(
-    x: onp.ToFloatND,
+    x: onp.ToComplexND,
     type: DCTType = 2,
     s: _ToIntOrND | None = None,
     axes: AnyShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
     workers: int | None = None,
+    *,
     orthogonalize: bool | None = None,
-) -> _FloatND: ...
+) -> _InexactND: ...
 
 #
 @overload
@@ -208,7 +216,7 @@ def dstn(
 ) -> onp.ArrayND[np.float64]: ...
 @overload
 def dstn(
-    x: onp.SequenceND[list[complex]] | list[complex],
+    x: _AsComplex128ND,
     type: DCTType = 2,
     s: _ToIntOrND | None = None,
     axes: AnyShape | None = None,
@@ -219,7 +227,7 @@ def dstn(
 ) -> onp.ArrayND[np.complex128]: ...
 @overload
 def dstn(
-    x: onp.ToFloatND,
+    x: onp.ToComplexND,
     type: DCTType = 2,
     s: _ToIntOrND | None = None,
     axes: AnyShape | None = None,
@@ -227,7 +235,7 @@ def dstn(
     overwrite_x: bool = False,
     workers: int | None = None,
     orthogonalize: bool | None = None,
-) -> _FloatND: ...
+) -> _InexactND: ...
 
 #
 @overload
@@ -239,6 +247,7 @@ def idstn[ShapeT: tuple[int, ...]](
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
     workers: int | None = None,
+    *,
     orthogonalize: bool | None = None,
 ) -> onp.Array[ShapeT, np.float64]: ...
 @overload
@@ -250,6 +259,7 @@ def idstn[ShapeT: tuple[int, ...]](
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
     workers: int | None = None,
+    *,
     orthogonalize: bool | None = None,
 ) -> onp.Array[ShapeT, np.float32]: ...
 @overload
@@ -261,6 +271,7 @@ def idstn[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | np
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
     workers: int | None = None,
+    *,
     orthogonalize: bool | None = None,
 ) -> np.ndarray[ShapeT, DTypeT]: ...
 @overload
@@ -272,30 +283,33 @@ def idstn(
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
     workers: int | None = None,
+    *,
     orthogonalize: bool | None = None,
 ) -> onp.ArrayND[np.float64]: ...
 @overload
 def idstn(
-    x: onp.SequenceND[list[complex]] | list[complex],
+    x: _AsComplex128ND,
     type: DCTType = 2,
     s: _ToIntOrND | None = None,
     axes: AnyShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
     workers: int | None = None,
+    *,
     orthogonalize: bool | None = None,
 ) -> onp.ArrayND[np.complex128]: ...
 @overload
 def idstn(
-    x: onp.ToFloatND,
+    x: onp.ToComplexND,
     type: DCTType = 2,
     s: _ToIntOrND | None = None,
     axes: AnyShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
     workers: int | None = None,
+    *,
     orthogonalize: bool | None = None,
-) -> _FloatND: ...
+) -> _InexactND: ...
 
 #
 @overload
@@ -344,7 +358,7 @@ def dct(
 ) -> onp.ArrayND[np.float64]: ...
 @overload
 def dct(
-    x: onp.SequenceND[list[complex]] | list[complex],
+    x: _AsComplex128ND,
     type: DCTType = 2,
     n: int | None = None,
     axis: SupportsIndex = -1,
@@ -355,7 +369,7 @@ def dct(
 ) -> onp.ArrayND[np.complex128]: ...
 @overload
 def dct(
-    x: onp.ToFloatND,
+    x: onp.ToComplexND,
     type: DCTType = 2,
     n: int | None = None,
     axis: SupportsIndex = -1,
@@ -363,7 +377,7 @@ def dct(
     overwrite_x: bool = False,
     workers: int | None = None,
     orthogonalize: bool | None = None,
-) -> _FloatND: ...
+) -> _InexactND: ...
 
 #
 @overload
@@ -412,7 +426,7 @@ def idct(
 ) -> onp.ArrayND[np.float64]: ...
 @overload
 def idct(
-    x: onp.SequenceND[list[complex]] | list[complex],
+    x: _AsComplex128ND,
     type: DCTType = 2,
     n: int | None = None,
     axis: SupportsIndex = -1,
@@ -423,7 +437,7 @@ def idct(
 ) -> onp.ArrayND[np.complex128]: ...
 @overload
 def idct(
-    x: onp.ToFloatND,
+    x: onp.ToComplexND,
     type: DCTType = 2,
     n: int | None = None,
     axis: SupportsIndex = -1,
@@ -431,7 +445,7 @@ def idct(
     overwrite_x: bool = False,
     workers: int | None = None,
     orthogonalize: bool | None = None,
-) -> _FloatND: ...
+) -> _InexactND: ...
 
 #
 @overload
@@ -480,7 +494,7 @@ def dst(
 ) -> onp.ArrayND[np.float64]: ...
 @overload
 def dst(
-    x: onp.SequenceND[list[complex]] | list[complex],
+    x: _AsComplex128ND,
     type: DCTType = 2,
     n: int | None = None,
     axis: SupportsIndex = -1,
@@ -491,7 +505,7 @@ def dst(
 ) -> onp.ArrayND[np.complex128]: ...
 @overload
 def dst(
-    x: onp.ToFloatND,
+    x: onp.ToComplexND,
     type: DCTType = 2,
     n: int | None = None,
     axis: SupportsIndex = -1,
@@ -499,7 +513,7 @@ def dst(
     overwrite_x: bool = False,
     workers: int | None = None,
     orthogonalize: bool | None = None,
-) -> _FloatND: ...
+) -> _InexactND: ...
 
 #
 @overload
@@ -548,7 +562,7 @@ def idst(
 ) -> onp.ArrayND[np.float64]: ...
 @overload
 def idst(
-    x: onp.SequenceND[list[complex]] | list[complex],
+    x: _AsComplex128ND,
     type: DCTType = 2,
     n: int | None = None,
     axis: SupportsIndex = -1,
@@ -559,7 +573,7 @@ def idst(
 ) -> onp.ArrayND[np.complex128]: ...
 @overload
 def idst(
-    x: onp.ToFloatND,
+    x: onp.ToComplexND,
     type: DCTType = 2,
     n: int | None = None,
     axis: SupportsIndex = -1,
@@ -567,4 +581,4 @@ def idst(
     overwrite_x: bool = False,
     workers: int | None = None,
     orthogonalize: bool | None = None,
-) -> _FloatND: ...
+) -> _InexactND: ...

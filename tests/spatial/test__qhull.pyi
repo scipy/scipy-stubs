@@ -9,6 +9,7 @@ from scipy.spatial import ConvexHull, Delaunay, HalfspaceIntersection, Voronoi, 
 
 ###
 
+_bool_2d: onp.Array2D[np.bool]
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 _f64_3d: onp.Array3D[np.float64]
@@ -47,6 +48,7 @@ assert_type(_tri.plane_distance(_f64_1d), onp.Array1D[np.float64])
 assert_type(_tri.plane_distance(_f64_2d), onp.Array2D[np.float64])
 assert_type(_tri.plane_distance(_f64_3d), onp.Array3D[np.float64])
 assert_type(_tri.plane_distance(_f64_nd), onp.ArrayND[np.float64])
+assert_type(_tri.plane_distance(_bool_2d), onp.Array2D[np.float64])
 
 assert_type(_tri.lift_points(_f64_1d), onp.Array1D[np.float64])
 assert_type(_tri.lift_points(_f64_2d), onp.Array2D[np.float64])

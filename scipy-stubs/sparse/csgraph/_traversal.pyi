@@ -36,38 +36,40 @@ def connected_components(
 
 #
 @overload
-def breadth_first_tree(csgraph: spmatrix[_Real], i_start: int, directed: bool = True) -> csr_matrix[np.float64]: ...
+def breadth_first_tree(csgraph: spmatrix[_Real], i_start: onp.ToInt, directed: bool = True) -> csr_matrix[np.float64]: ...
 @overload
 def breadth_first_tree(
-    csgraph: onp.ToFloat2D | sparray[_Real, tuple[int, int]], i_start: int, directed: bool = True
+    csgraph: onp.ToFloat2D | sparray[_Real, tuple[int, int]], i_start: onp.ToInt, directed: bool = True
 ) -> csr_array[np.float64, tuple[int, int]]: ...
 
 #
 @overload
-def depth_first_tree(csgraph: spmatrix[_Real], i_start: int, directed: bool = True) -> csr_matrix[np.float64]: ...
+def depth_first_tree(csgraph: spmatrix[_Real], i_start: onp.ToInt, directed: bool = True) -> csr_matrix[np.float64]: ...
 @overload
 def depth_first_tree(
-    csgraph: onp.ToFloat2D | sparray[_Real, tuple[int, int]], i_start: int, directed: bool = True
+    csgraph: onp.ToFloat2D | sparray[_Real, tuple[int, int]], i_start: onp.ToInt, directed: bool = True
 ) -> csr_array[np.float64, tuple[int, int]]: ...
 
 #
 @overload
 def breadth_first_order(
-    csgraph: _ToGraph, i_start: int, directed: bool = True, return_predecessors: onp.ToTrue = True
+    csgraph: _ToGraph, i_start: onp.ToInt, directed: bool = True, return_predecessors: onp.ToTrue = True
 ) -> _Pair[_Int1D]: ...
 @overload
-def breadth_first_order(csgraph: _ToGraph, i_start: int, directed: bool, return_predecessors: onp.ToFalse) -> _Int1D: ...
+def breadth_first_order(csgraph: _ToGraph, i_start: onp.ToInt, directed: bool, return_predecessors: onp.ToFalse) -> _Int1D: ...
 @overload
 def breadth_first_order(
-    csgraph: _ToGraph, i_start: int, directed: bool = True, *, return_predecessors: onp.ToFalse
+    csgraph: _ToGraph, i_start: onp.ToInt, directed: bool = True, *, return_predecessors: onp.ToFalse
 ) -> _Int1D: ...
 
 #
 @overload
 def depth_first_order(
-    csgraph: _ToGraph, i_start: int, directed: bool = True, return_predecessors: onp.ToTrue = True
+    csgraph: _ToGraph, i_start: onp.ToInt, directed: bool = True, return_predecessors: onp.ToTrue = True
 ) -> _Pair[_Int1D]: ...
 @overload
-def depth_first_order(csgraph: _ToGraph, i_start: int, directed: bool, return_predecessors: onp.ToFalse) -> _Int1D: ...
+def depth_first_order(csgraph: _ToGraph, i_start: onp.ToInt, directed: bool, return_predecessors: onp.ToFalse) -> _Int1D: ...
 @overload
-def depth_first_order(csgraph: _ToGraph, i_start: int, directed: bool = True, *, return_predecessors: onp.ToFalse) -> _Int1D: ...
+def depth_first_order(
+    csgraph: _ToGraph, i_start: onp.ToInt, directed: bool = True, *, return_predecessors: onp.ToFalse
+) -> _Int1D: ...

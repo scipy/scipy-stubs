@@ -4,7 +4,8 @@
 # mypy: disable-error-code=overload-overlap
 
 from collections.abc import Callable, Sequence
-from typing import Any, Literal as L, Never, TypedDict, overload, type_check_only
+from typing import Any, Literal as L, Never, overload, type_check_only
+from typing_extensions import TypedDict
 
 import numpy as np
 import numpy_typing_compat as nptc
@@ -61,17 +62,20 @@ type _JustAnyShape = tuple[Never, Never, Never, Never]
 
 type _Tuple2[_T] = tuple[_T, _T]
 
-type _ConvMethod = L["direct", "fft"]
+type _ConvMethod = L["direct", "fft", "oa"]
 type _ToConvMethod = L["auto", _ConvMethod]
 type _BoundaryConditions = L["fill", "wrap", "symm"]
 type _ResidueType = L["avg", "mean", "min", "minimum", "max", "maximum"]
 type _Domain = L["time", "freq"]
 type _TrendType = L["linear", "constant"]
-type _PadType = L["constant", "line", "mean", "median", "maximum", "minimum", "symmetric", "reflect", "edge", "wrap"]
+type _PadType = L[
+    "constant", "line", "mean", "median", "maximum", "minimum",
+    "symmetric", "antisymmetric", "reflect", "antireflect", "edge", "smooth", "wrap",
+]  # fmt: skip
 type _FiltFiltPadType = L["odd", "even", "constant"] | None
 type _FiltFiltMethod = L["pad", "gust"]
 type _ResidualKind = L["lowpass", "all"]
-type _FilterType = L["iir", "fir"] | dlti
+type _FilterType = L["iir", "fir"]
 
 type _C64_128 = np.complex128 | np.complex64
 
@@ -80,10 +84,12 @@ type _ToF32Max1D = onp.ToFloat32 | onp.ToFloat32_1D
 type _ToF64Max1D = onp.ToFloat64 | onp.ToFloat64_1D
 type _ToC64Max1D = onp.ToComplex64 | onp.ToComplex64_1D
 type _ToC128Max1D = onp.ToComplex128 | onp.ToComplex128_1D
+type _ToFloatMax1D = onp.ToFloat | onp.ToFloat1D
 type _ToComplexMax1D = onp.ToComplex | onp.ToComplex1D
 type _ToJustF32Max1D = onp.ToJustFloat32 | onp.ToJustFloat32_1D
 type _ToJustC64Max1D = onp.ToJustComplex64 | onp.ToJustComplex64_1D
 type _ToJustC128Max1D = onp.ToJustComplex128 | onp.ToJustComplex128_1D
+type _ToJustComplexMax1D = onp.ToJustComplex | onp.ToJustComplex1D
 
 type _ToWindowOrArray = _ToWindow | onp.ToFloat1D
 type _ToResampleWindow[InexactT: npc.inexact] = Callable[[onp.Array1D[InexactT]], onp.ToFloat1D] | onp.ToFloat1D | _ToWindow
@@ -92,9 +98,10 @@ type _ToResampleWindow[InexactT: npc.inexact] = Callable[[onp.Array1D[InexactT]]
 type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
 
 @type_check_only
-class _ConvMeasureDict(TypedDict):
+class _ConvMeasureDict(TypedDict, closed=True):
     direct: float
     fft: float
+    oa: float
 
 ###
 
@@ -123,12 +130,8 @@ def _bvalfromboundary(boundary: str) -> int: ...
 #
 @overload
 def choose_conv_method(
-    in1: onp.ToIntND, in2: onp.ToIntND, mode: onp.ConvolveMode = "full", measure: onp.ToFalse = False
-) -> L["direct"]: ...
-@overload
-def choose_conv_method(
     in1: onp.ToComplexND, in2: onp.ToComplexND, mode: onp.ConvolveMode = "full", measure: onp.ToFalse = False
-) -> _ConvMethod: ...
+) -> L["direct", "fft"]: ...
 @overload
 def choose_conv_method(
     in1: onp.ToComplexND, in2: onp.ToComplexND, mode: onp.ConvolveMode, measure: onp.ToTrue
@@ -142,13 +145,13 @@ def choose_conv_method(
 @overload  # ?d, Nd generic  (workaround)
 def convolve[ScalarT: npc.number | np.bool](
     in1: onp.ArrayND[ScalarT, _JustAnyShape],
-    in2: onp.CanArrayND[ScalarT],
+    in2: op.Just[onp.ArrayND[ScalarT]],
     mode: onp.ConvolveMode = "full",
     method: _ToConvMethod = "auto",
 ) -> onp.ArrayND[ScalarT]: ...
 @overload  # Nd, ?d generic  (workaround)
 def convolve[ScalarT: npc.number | np.bool](
-    in1: onp.CanArrayND[ScalarT],
+    in1: op.Just[onp.ArrayND[ScalarT]],
     in2: onp.ArrayND[ScalarT, _JustAnyShape],
     mode: onp.ConvolveMode = "full",
     method: _ToConvMethod = "auto",
@@ -156,7 +159,7 @@ def convolve[ScalarT: npc.number | np.bool](
 @overload  # generic
 def convolve[AnyShapeT: (_1D, _2D, _3D), ScalarT: npc.number | np.bool](
     in1: nptc.CanArray[AnyShapeT, np.dtype[ScalarT]],
-    in2: nptc.CanArray[AnyShapeT, np.dtype[ScalarT]],
+    in2: op.Just[onp.ArrayND[ScalarT]],
     mode: onp.ConvolveMode = "full",
     method: _ToConvMethod = "auto",
 ) -> onp.ArrayND[ScalarT, AnyShapeT]: ...
@@ -197,13 +200,13 @@ def convolve(
 @overload  # ?d, Nd generic  (workaround)
 def correlate[ScalarT: npc.number | np.bool](
     in1: onp.ArrayND[ScalarT, _JustAnyShape],
-    in2: onp.CanArrayND[ScalarT],
+    in2: op.Just[onp.ArrayND[ScalarT]],
     mode: onp.ConvolveMode = "full",
     method: _ToConvMethod = "auto",
 ) -> onp.ArrayND[ScalarT]: ...
 @overload  # Nd, ?d generic  (workaround)
 def correlate[ScalarT: npc.number | np.bool](
-    in1: onp.CanArrayND[ScalarT],
+    in1: op.Just[onp.ArrayND[ScalarT]],
     in2: onp.ArrayND[ScalarT, _JustAnyShape],
     mode: onp.ConvolveMode = "full",
     method: _ToConvMethod = "auto",
@@ -211,7 +214,7 @@ def correlate[ScalarT: npc.number | np.bool](
 @overload  # generic
 def correlate[AnyShapeT: (_1D, _2D, _3D), ScalarT: npc.number | np.bool](
     in1: nptc.CanArray[AnyShapeT, np.dtype[ScalarT]],
-    in2: nptc.CanArray[AnyShapeT, np.dtype[ScalarT]],
+    in2: op.Just[onp.ArrayND[ScalarT]],
     mode: onp.ConvolveMode = "full",
     method: _ToConvMethod = "auto",
 ) -> onp.ArrayND[ScalarT, AnyShapeT]: ...
@@ -252,7 +255,7 @@ def correlate(
 @overload  # generic
 def convolve2d[ScalarT: npc.number | np.bool](
     in1: onp.CanArrayND[ScalarT],
-    in2: onp.CanArrayND[ScalarT],
+    in2: op.Just[onp.ArrayND[ScalarT]],
     mode: onp.ConvolveMode = "full",
     boundary: _BoundaryConditions = "fill",
     fillvalue: onp.ToComplex = 0,
@@ -318,7 +321,7 @@ def convolve2d(
 @overload  # generic
 def correlate2d[ScalarT: npc.number | np.bool](
     in1: onp.CanArrayND[ScalarT],
-    in2: onp.CanArrayND[ScalarT],
+    in2: op.Just[onp.ArrayND[ScalarT]],
     mode: onp.ConvolveMode = "full",
     boundary: _BoundaryConditions = "fill",
     fillvalue: onp.ToComplex = 0,
@@ -397,7 +400,10 @@ def fftconvolve(
 ) -> onp.ArrayND[np.float32]: ...
 @overload  # ?d, Nd generic dtype  (workaround)
 def fftconvolve[ScalarT: np.float32 | np.float64 | npc.floating80 | npc.complexfloating](
-    in1: onp.ArrayND[ScalarT, _JustAnyShape], in2: onp.ArrayND[ScalarT], mode: onp.ConvolveMode = "full", axes: None = None
+    in1: onp.ArrayND[ScalarT, _JustAnyShape],
+    in2: op.Just[onp.ArrayND[ScalarT]],
+    mode: onp.ConvolveMode = "full",
+    axes: None = None,
 ) -> onp.ArrayND[ScalarT]: ...
 @overload  # float64 | integer | bool, float64 | integer | bool, generic shape
 def fftconvolve[AnyShapeT: (_1D, _2D, _3D)](
@@ -415,19 +421,21 @@ def fftconvolve[AnyShapeT: (_1D, _2D, _3D)](
 ) -> onp.ArrayND[np.float32, AnyShapeT]: ...
 @overload  # generic dtype, generic, shape
 def fftconvolve[ScalarT: np.float32 | np.float64 | npc.floating80 | npc.complexfloating, AnyShapeT: (_1D, _2D, _3D)](
-    in1: onp.ArrayND[ScalarT, AnyShapeT], in2: onp.ArrayND[ScalarT, AnyShapeT], mode: onp.ConvolveMode = "full", axes: None = None
+    in1: onp.ArrayND[ScalarT, AnyShapeT], in2: op.Just[onp.ArrayND[ScalarT]], mode: onp.ConvolveMode = "full", axes: None = None
 ) -> onp.ArrayND[ScalarT, AnyShapeT]: ...
-@overload  # ~float64, ~float64
-def fftconvolve(
-    in1: onp.SequenceND[float], in2: onp.SequenceND[float], mode: onp.ConvolveMode = "full", axes: AnyShape | None = None
-) -> onp.ArrayND[np.float64]: ...
 @overload  # ~float64, +float64
 def fftconvolve(
-    in1: onp.ToJustFloat64_ND, in2: onp.ToFloat64_ND, mode: onp.ConvolveMode = "full", axes: AnyShape | None = None
+    in1: onp.ToArrayND[float, npc.floating64],
+    in2: onp.ToFloat64_ND,
+    mode: onp.ConvolveMode = "full",
+    axes: AnyShape | None = None,
 ) -> onp.ArrayND[np.float64]: ...
-@overload  # ~float64, +float64
+@overload  # +float64, ~float64
 def fftconvolve(
-    in1: onp.ToFloat64_ND, in2: onp.ToJustFloat64_ND, mode: onp.ConvolveMode = "full", axes: AnyShape | None = None
+    in1: onp.ToFloat64_ND,
+    in2: onp.ToArrayND[float, npc.floating64],
+    mode: onp.ConvolveMode = "full",
+    axes: AnyShape | None = None,
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # ~complex128, +complex128
 def fftconvolve(
@@ -466,7 +474,10 @@ def oaconvolve(
 ) -> onp.ArrayND[np.float32]: ...
 @overload  # ?d, Nd generic dtype  (workaround)
 def oaconvolve[ScalarT: np.float32 | np.float64 | npc.floating80 | npc.complexfloating](
-    in1: onp.ArrayND[ScalarT, _JustAnyShape], in2: onp.ArrayND[ScalarT], mode: onp.ConvolveMode = "full", axes: None = None
+    in1: onp.ArrayND[ScalarT, _JustAnyShape],
+    in2: op.Just[onp.ArrayND[ScalarT]],
+    mode: onp.ConvolveMode = "full",
+    axes: None = None,
 ) -> onp.ArrayND[ScalarT]: ...
 @overload  # float64 | integer | bool, float64 | integer | bool, generic shape
 def oaconvolve[AnyShapeT: (_1D, _2D, _3D)](
@@ -484,19 +495,21 @@ def oaconvolve[AnyShapeT: (_1D, _2D, _3D)](
 ) -> onp.ArrayND[np.float32, AnyShapeT]: ...
 @overload  # generic dtype, generic, shape
 def oaconvolve[ScalarT: np.float32 | np.float64 | npc.floating80 | npc.complexfloating, AnyShapeT: (_1D, _2D, _3D)](
-    in1: onp.ArrayND[ScalarT, AnyShapeT], in2: onp.ArrayND[ScalarT, AnyShapeT], mode: onp.ConvolveMode = "full", axes: None = None
+    in1: onp.ArrayND[ScalarT, AnyShapeT], in2: op.Just[onp.ArrayND[ScalarT]], mode: onp.ConvolveMode = "full", axes: None = None
 ) -> onp.ArrayND[ScalarT, AnyShapeT]: ...
-@overload  # ~float64, ~float64
-def oaconvolve(
-    in1: onp.SequenceND[float], in2: onp.SequenceND[float], mode: onp.ConvolveMode = "full", axes: AnyShape | None = None
-) -> onp.ArrayND[np.float64]: ...
 @overload  # ~float64, +float64
 def oaconvolve(
-    in1: onp.ToJustFloat64_ND, in2: onp.ToFloat64_ND, mode: onp.ConvolveMode = "full", axes: AnyShape | None = None
+    in1: onp.ToArrayND[float, npc.floating64],
+    in2: onp.ToFloat64_ND,
+    mode: onp.ConvolveMode = "full",
+    axes: AnyShape | None = None,
 ) -> onp.ArrayND[np.float64]: ...
-@overload  # ~float64, +float64
+@overload  # +float64, ~float64
 def oaconvolve(
-    in1: onp.ToFloat64_ND, in2: onp.ToJustFloat64_ND, mode: onp.ConvolveMode = "full", axes: AnyShape | None = None
+    in1: onp.ToFloat64_ND,
+    in2: onp.ToArrayND[float, npc.floating64],
+    mode: onp.ConvolveMode = "full",
+    axes: AnyShape | None = None,
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # ~complex128, +complex128
 def oaconvolve(
@@ -573,54 +586,42 @@ def lfilter_zi(b: _ToComplexMax1D, a: _ToComplexMax1D) -> onp.Array1D[Any]: ...
 #
 @overload  # ~float64 | integer, +float64, +float64, +float64 | None
 def lfiltic(
-    b: _ToArrayMax1D[float, np.float64 | npc.integer], a: _ToF64Max1D, y: onp.ToFloat64_1D, x: onp.ToFloat64_1D | None = None
+    b: _ToArrayMax1D[float, np.float64 | npc.integer], a: _ToF64Max1D, y: _ToF64Max1D, x: _ToF64Max1D | None = None
 ) -> onp.Array1D[np.float64]: ...
 @overload  # +float64, ~float64 | integer, +float64, +float64 | None
 def lfiltic(
-    b: _ToF64Max1D, a: _ToArrayMax1D[float, np.float64 | npc.integer], y: onp.ToFloat64_1D, x: onp.ToFloat64_1D | None = None
+    b: _ToF64Max1D, a: _ToArrayMax1D[float, np.float64 | npc.integer], y: _ToF64Max1D, x: _ToF64Max1D | None = None
 ) -> onp.Array1D[np.float64]: ...
 @overload  # +float64, +float64, ~float64 | integer, +float64 | None
 def lfiltic(
-    b: _ToF64Max1D, a: _ToF64Max1D, y: onp.ToArray1D[float, np.float64 | npc.integer], x: onp.ToFloat64_1D | None = None
+    b: _ToF64Max1D, a: _ToF64Max1D, y: _ToArrayMax1D[float, np.float64 | npc.integer], x: _ToF64Max1D | None = None
 ) -> onp.Array1D[np.float64]: ...
 @overload  # ~float32, +float32, +float32, +float32 | None
-def lfiltic(
-    b: _ToJustF32Max1D, a: _ToF32Max1D, y: onp.ToFloat32_1D, x: onp.ToFloat32_1D | None = None
-) -> onp.Array1D[np.float32]: ...
+def lfiltic(b: _ToJustF32Max1D, a: _ToF32Max1D, y: _ToF32Max1D, x: _ToF32Max1D | None = None) -> onp.Array1D[np.float32]: ...
 @overload  # +float32, ~float32, +float32, +float32 | None
-def lfiltic(
-    b: _ToF32Max1D, a: _ToJustF32Max1D, y: onp.ToFloat32_1D, x: onp.ToFloat32_1D | None = None
-) -> onp.Array1D[np.float32]: ...
+def lfiltic(b: _ToF32Max1D, a: _ToJustF32Max1D, y: _ToF32Max1D, x: _ToF32Max1D | None = None) -> onp.Array1D[np.float32]: ...
 @overload  # +float32, +float32, ~float32, +float32 | None
-def lfiltic(
-    b: _ToF32Max1D, a: _ToF32Max1D, y: onp.ToJustFloat32_1D, x: onp.ToFloat32_1D | None = None
-) -> onp.Array1D[np.float32]: ...
+def lfiltic(b: _ToF32Max1D, a: _ToF32Max1D, y: _ToJustF32Max1D, x: _ToF32Max1D | None = None) -> onp.Array1D[np.float32]: ...
 @overload  # ~complex128, +complex128, +complex128, +complex128 | None
 def lfiltic(
-    b: _ToJustC128Max1D, a: _ToC128Max1D, y: onp.ToComplex128_1D, x: onp.ToComplex128_1D | None = None
+    b: _ToJustC128Max1D, a: _ToC128Max1D, y: _ToC128Max1D, x: _ToC128Max1D | None = None
 ) -> onp.Array1D[np.complex128]: ...
 @overload  # +complex128, ~complex128, +complex128, +complex128 | None
 def lfiltic(
-    b: _ToC128Max1D, a: _ToJustC128Max1D, y: onp.ToComplex128_1D, x: onp.ToComplex128_1D | None = None
+    b: _ToC128Max1D, a: _ToJustC128Max1D, y: _ToC128Max1D, x: _ToC128Max1D | None = None
 ) -> onp.Array1D[np.complex128]: ...
 @overload  # +complex128, +complex128, ~complex128, +complex128 | None
 def lfiltic(
-    b: _ToC128Max1D, a: _ToC128Max1D, y: onp.ToJustComplex128_1D, x: onp.ToComplex128_1D | None = None
+    b: _ToC128Max1D, a: _ToC128Max1D, y: _ToJustC128Max1D, x: _ToC128Max1D | None = None
 ) -> onp.Array1D[np.complex128]: ...
 @overload  # ~complex64, +complex64, +complex64, +complex64 | None
-def lfiltic(
-    b: _ToJustC64Max1D, a: _ToC64Max1D, y: onp.ToComplex64_1D, x: onp.ToComplex64_1D | None = None
-) -> onp.Array1D[np.complex64]: ...
+def lfiltic(b: _ToJustC64Max1D, a: _ToC64Max1D, y: _ToC64Max1D, x: _ToC64Max1D | None = None) -> onp.Array1D[np.complex64]: ...
 @overload  # +complex64, ~complex64, +complex64, +complex64 | None
-def lfiltic(
-    b: _ToC64Max1D, a: _ToJustC64Max1D, y: onp.ToComplex64_1D, x: onp.ToComplex64_1D | None = None
-) -> onp.Array1D[np.complex64]: ...
+def lfiltic(b: _ToC64Max1D, a: _ToJustC64Max1D, y: _ToC64Max1D, x: _ToC64Max1D | None = None) -> onp.Array1D[np.complex64]: ...
 @overload  # +complex64, +complex64, ~complex64, +complex64 | None
-def lfiltic(
-    b: _ToC64Max1D, a: _ToC64Max1D, y: onp.ToJustComplex64_1D, x: onp.ToComplex64_1D | None = None
-) -> onp.Array1D[np.complex64]: ...
+def lfiltic(b: _ToC64Max1D, a: _ToC64Max1D, y: _ToJustC64Max1D, x: _ToC64Max1D | None = None) -> onp.Array1D[np.complex64]: ...
 @overload  # fallback
-def lfiltic(b: _ToComplexMax1D, a: _ToComplexMax1D, y: onp.ToComplex1D, x: onp.ToComplex1D | None = None) -> onp.Array1D[Any]: ...
+def lfiltic(b: _ToComplexMax1D, a: _ToComplexMax1D, y: _ToComplexMax1D, x: _ToComplexMax1D | None = None) -> onp.Array1D[Any]: ...
 
 #
 @overload  # ~float64 | integer, +float64, +float64, zi: None (default)
@@ -657,26 +658,16 @@ def lfilter(
 def lfilter(
     b: _ToF64Max1D, a: _ToF64Max1D, x: onp.ToArrayND[float, np.float64 | npc.integer], axis: int = -1, *, zi: onp.ToFloat64_ND
 ) -> _Tuple2[onp.ArrayND[np.float64]]: ...
-@overload  # ~float32, +float32, +float32, zi: None (default)
-def lfilter(
-    b: _ToJustF32Max1D, a: _ToF32Max1D, x: onp.ToFloat32_ND, axis: int = -1, zi: None = None
-) -> onp.ArrayND[np.float32]: ...
+@overload  # +float32, +float32, +float32, zi: None (default)
+def lfilter(b: _ToF32Max1D, a: _ToF32Max1D, x: onp.ToFloat32_ND, axis: int = -1, zi: None = None) -> onp.ArrayND[np.float32]: ...
 @overload  # ~float32, +float32, +float32, *, zi: +float32
 def lfilter(
     b: _ToJustF32Max1D, a: _ToF32Max1D, x: onp.ToFloat32_ND, axis: int = -1, *, zi: onp.ToFloat32_ND
 ) -> _Tuple2[onp.ArrayND[np.float32]]: ...
-@overload  # +float32, ~float32, +float32, zi: None (default)
-def lfilter(
-    b: _ToF32Max1D, a: _ToJustF32Max1D, x: onp.ToFloat32_ND, axis: int = -1, zi: None = None
-) -> onp.ArrayND[np.float32]: ...
 @overload  # +float32, ~float32, +float32, *, zi: +float32
 def lfilter(
     b: _ToF32Max1D, a: _ToJustF32Max1D, x: onp.ToFloat32_ND, axis: int = -1, *, zi: onp.ToFloat32_ND
 ) -> _Tuple2[onp.ArrayND[np.float32]]: ...
-@overload  # +float32, +float32, ~float32, zi: None (default)
-def lfilter(
-    b: _ToF32Max1D, a: _ToF32Max1D, x: onp.ToJustFloat32_ND, axis: int = -1, zi: None = None
-) -> onp.ArrayND[np.float32]: ...
 @overload  # +float32, +float32, ~float32, *, zi: +float32
 def lfilter(
     b: _ToF32Max1D, a: _ToF32Max1D, x: onp.ToJustFloat32_ND, axis: int = -1, *, zi: onp.ToFloat32_ND
@@ -908,14 +899,12 @@ def sosfilt(
 def sosfilt(
     sos: onp.ToFloat64_2D, x: onp.ToArrayND[float, np.float64 | npc.integer], *, axis: int = -1, zi: onp.ToFloat64_ND
 ) -> _Tuple2[onp.ArrayND[np.float64]]: ...
-@overload  # ~float32, +float32, zi: None (default)
-def sosfilt(sos: onp.ToJustFloat32_2D, x: onp.ToFloat32_ND, axis: int = -1, zi: None = None) -> onp.ArrayND[np.float32]: ...
+@overload  # +float32, +float32, zi: None (default)
+def sosfilt(sos: onp.ToFloat32_2D, x: onp.ToFloat32_ND, axis: int = -1, zi: None = None) -> onp.ArrayND[np.float32]: ...
 @overload  # ~float32, +float32, *, zi: +float32
 def sosfilt(
     sos: onp.ToJustFloat32_2D, x: onp.ToFloat32_ND, *, axis: int = -1, zi: onp.ToFloat32_ND
 ) -> _Tuple2[onp.ArrayND[np.float32]]: ...
-@overload  # +float32, ~float32, zi: None (default)
-def sosfilt(sos: onp.ToFloat32_2D, x: onp.ToJustFloat32_ND, axis: int = -1, zi: None = None) -> onp.ArrayND[np.float32]: ...
 @overload  # +float32, ~float32, *, zi: +float32
 def sosfilt(
     sos: onp.ToFloat32_2D, x: onp.ToJustFloat32_ND, *, axis: int = -1, zi: onp.ToFloat32_ND
@@ -970,13 +959,13 @@ def sosfiltfilt(
     padtype: _FiltFiltPadType = "odd",
     padlen: int | None = None,
 ) -> onp.ArrayND[np.float64]: ...
-@overload  # ~float32, +float32
+@overload  # ~float32 | ~float16, ~float32 | ~float16
 def sosfiltfilt(
-    sos: onp.ToJustFloat32_2D, x: onp.ToFloat32_ND, axis: int = -1, padtype: _FiltFiltPadType = "odd", padlen: int | None = None
-) -> onp.ArrayND[np.float32]: ...
-@overload  # +float32, ~float32
-def sosfiltfilt(
-    sos: onp.ToFloat32_2D, x: onp.ToJustFloat32_ND, axis: int = -1, padtype: _FiltFiltPadType = "odd", padlen: int | None = None
+    sos: onp.ToJustFloat32_2D | onp.ToJustFloat16_2D,
+    x: onp.ToJustFloat32_ND | onp.ToJustFloat16_ND,
+    axis: int = -1,
+    padtype: _FiltFiltPadType = "odd",
+    padlen: int | None = None,
 ) -> onp.ArrayND[np.float32]: ...
 @overload  # ~complex128, +complex128
 def sosfiltfilt(
@@ -1074,9 +1063,9 @@ def wiener(
 def wiener(im: onp.ToComplexND, mysize: int | onp.ToInt1D | None = None, noise: float | None = None) -> onp.ArrayND[Any]: ...
 
 #
-@overload  # float64 | integer, known shape
+@overload  # float64 | integer | bool, known shape
 def hilbert[ShapeT: tuple[int, ...]](
-    x: nptc.CanArray[ShapeT, np.dtype[np.float64 | npc.integer]], N: int | None = None, axis: int = -1
+    x: nptc.CanArray[ShapeT, np.dtype[np.float64 | npc.integer | np.bool]], N: int | None = None, axis: int = -1
 ) -> onp.ArrayND[np.complex128, ShapeT]: ...
 @overload  # float32 | float16, known shape
 def hilbert[ShapeT: tuple[int, ...]](
@@ -1108,22 +1097,43 @@ def hilbert(
 ) -> onp.ArrayND[np.complex128 | Any, _WorkaroundForPyright]: ...
 
 #
-@overload  # float64 | integer
+# the `| tuple[Any, ...]` in the fallback avoids a false positive overlap in pyright with `numpy<2.1`
+@overload  # float64 | integer | bool, known shape
+def hilbert2[Shape2T: tuple[int, int, *tuple[int, ...]]](
+    x: nptc.CanArray[Shape2T, np.dtype[np.float64 | npc.integer | np.bool]],
+    N: int | tuple[int, int] | None = None,
+    axes: tuple[int, int] = (-2, -1),
+) -> onp.ArrayND[np.complex128, Shape2T]: ...
+@overload  # float32 | float16, known shape
+def hilbert2[Shape2T: tuple[int, int, *tuple[int, ...]]](
+    x: nptc.CanArray[Shape2T, np.dtype[np.float32 | np.float16]],
+    N: int | tuple[int, int] | None = None,
+    axes: tuple[int, int] = (-2, -1),
+) -> onp.ArrayND[np.complex64, Shape2T]: ...
+@overload  # longdouble, known shape
+def hilbert2[Shape2T: tuple[int, int, *tuple[int, ...]]](
+    x: nptc.CanArray[Shape2T, np.dtype[npc.floating80]], N: int | tuple[int, int] | None = None, axes: tuple[int, int] = (-2, -1)
+) -> onp.ArrayND[np.clongdouble, Shape2T]: ...
+@overload  # 2d float64 | integer, unknown shape
 def hilbert2(
     x: onp.ToArray2D[float, np.float64 | npc.integer], N: int | tuple[int, int] | None = None, axes: tuple[int, int] = (-2, -1)
 ) -> onp.Array2D[np.complex128]: ...
-@overload  # float32 | float16
+@overload  # 2d float32 | float16, unknown shape
 def hilbert2(
     x: onp.ToJustFloat32_2D | onp.ToJustFloat16_2D, N: int | tuple[int, int] | None = None, axes: tuple[int, int] = (-2, -1)
 ) -> onp.Array2D[np.complex64]: ...
-@overload  # longdouble
+@overload  # 2d longdouble, unknown shape
 def hilbert2(
-    x: onp.ToJustLongDouble2D, N: int | tuple[int, int] | None = None, axes: tuple[int, int] = (-2, -1)
+    x: onp.ToJustLongDoubleStrict1D | onp.ToJustLongDoubleStrict2D,
+    N: int | tuple[int, int] | None = None,
+    axes: tuple[int, int] = (-2, -1),
 ) -> onp.Array2D[np.clongdouble]: ...
 @overload  # fallback
 def hilbert2(
-    x: onp.ToFloat2D, N: int | tuple[int, int] | None = None, axes: tuple[int, int] = (-2, -1)
-) -> onp.Array2D[np.complex128 | Any]: ...
+    x: onp.ToFloat1D | onp.ToFloat2D | onp.ToFloat3D | Sequence[onp.ToFloat3D],
+    N: int | tuple[int, int] | None = None,
+    axes: tuple[int, int] = (-2, -1),
+) -> onp.ArrayND[np.complex128 | Any, tuple[int, int, *tuple[Any, ...]] | tuple[Any, ...]]: ...
 
 ###
 
@@ -1188,72 +1198,88 @@ def unique_roots[InexactT: npc.inexact](
 ) -> tuple[onp.Array1D[InexactT], onp.Array1D[np.int_]]: ...
 @overload  # fallback
 def unique_roots(
-    p: onp.ToFloat1D, tol: float = 0.001, rtype: _ResidueType = "min"
+    p: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "min"
 ) -> tuple[onp.Array1D[Any], onp.Array1D[np.int_]]: ...
 
 #
 @overload  # real
 def residue(
-    b: onp.ToFloat1D, a: onp.ToFloat1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    b: _ToFloatMax1D, a: onp.ToFloat1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.float64 | np.complex128], onp.Array1D[np.float64 | np.complex128], onp.Array1D[np.float64]]: ...
 @overload  # complex b
 def residue(
-    b: onp.ToJustComplex1D, a: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    b: _ToJustComplexMax1D, a: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128], onp.Array1D[np.float64 | np.complex128]]: ...
 @overload  # complex a
 def residue(
-    b: onp.ToComplex1D, a: onp.ToJustComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    b: _ToComplexMax1D, a: onp.ToJustComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128], onp.Array1D[np.float64 | np.complex128]]: ...
+@overload  # fallback
+def residue(
+    b: _ToComplexMax1D, a: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+) -> tuple[onp.Array1D[np.complex128 | Any], onp.Array1D[np.complex128 | Any], onp.Array1D[np.float64 | np.complex128]]: ...
 
 #
 @overload  # real
 def residuez(
-    b: onp.ToFloat1D, a: onp.ToFloat1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    b: _ToFloatMax1D, a: onp.ToFloat1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.float64 | np.complex128], onp.Array1D[np.float64 | np.complex128], onp.Array1D[np.float64]]: ...
 @overload  # complex b
 def residuez(
-    b: onp.ToJustComplex1D, a: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    b: _ToJustComplexMax1D, a: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128], onp.Array1D[np.float64 | np.complex128]]: ...
 @overload  # complex a
 def residuez(
-    b: onp.ToComplex1D, a: onp.ToJustComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    b: _ToComplexMax1D, a: onp.ToJustComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128], onp.Array1D[np.float64 | np.complex128]]: ...
+@overload  # fallback
+def residuez(
+    b: _ToComplexMax1D, a: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+) -> tuple[onp.Array1D[np.complex128 | Any], onp.Array1D[np.complex128 | Any], onp.Array1D[np.float64 | np.complex128]]: ...
 
 #
 @overload  # real
 def invres(
-    r: onp.ToFloat1D, p: onp.ToFloat1D, k: onp.ToFloat1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    r: _ToFloatMax1D, p: _ToFloatMax1D, k: _ToFloatMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]]: ...
 @overload  # complex r
 def invres(
-    r: onp.ToJustComplex1D, p: onp.ToFloat1D, k: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    r: _ToJustComplexMax1D, p: _ToFloatMax1D, k: _ToComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.float64]]: ...
 @overload  # complex k
 def invres(
-    r: onp.ToComplex1D, p: onp.ToFloat1D, k: onp.ToJustComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    r: _ToComplexMax1D, p: _ToFloatMax1D, k: _ToJustComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.float64]]: ...
 @overload  # complex p
 def invres(
-    r: onp.ToComplex1D, p: onp.ToJustComplex1D, k: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    r: _ToComplexMax1D, p: _ToJustComplexMax1D, k: _ToComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128]]: ...
+@overload  # fallback
+def invres(
+    r: _ToComplexMax1D, p: _ToComplexMax1D, k: _ToComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+) -> tuple[onp.Array1D[Any], onp.Array1D[Any]]: ...
 
 #
 @overload  # real
 def invresz(
-    r: onp.ToFloat1D, p: onp.ToFloat1D, k: onp.ToFloat1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    r: _ToFloatMax1D, p: _ToFloatMax1D, k: _ToFloatMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]]: ...
 @overload  # complex r
 def invresz(
-    r: onp.ToJustComplex1D, p: onp.ToFloat1D, k: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    r: _ToJustComplexMax1D, p: _ToFloatMax1D, k: _ToComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.float64]]: ...
 @overload  # complex k
 def invresz(
-    r: onp.ToComplex1D, p: onp.ToFloat1D, k: onp.ToJustComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    r: _ToComplexMax1D, p: _ToFloatMax1D, k: _ToJustComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.float64]]: ...
 @overload  # complex p
 def invresz(
-    r: onp.ToComplex1D, p: onp.ToJustComplex1D, k: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    r: _ToComplexMax1D, p: _ToJustComplexMax1D, k: _ToComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128]]: ...
+@overload  # fallback
+def invresz(
+    r: _ToComplexMax1D, p: _ToComplexMax1D, k: _ToComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+) -> tuple[onp.Array1D[Any], onp.Array1D[Any]]: ...
 
 # NOTE: We use `AnyInexact64T` as "free" type parameter, which behaves exactly as
 # the (hypothetical) `AnyOf[np.float64, np.complex128]` gradual type.
@@ -1468,7 +1494,12 @@ def decimate(
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # c128
 def decimate(
-    x: onp.ToJustComplex128_ND, q: int, n: int | None = None, ftype: _FilterType = "iir", axis: int = -1, zero_phase: bool = True
+    x: onp.ToJustComplex128_ND,
+    q: int,
+    n: int | None = None,
+    ftype: _FilterType | dlti = "iir",
+    axis: int = -1,
+    zero_phase: bool = True,
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # T: inexact
 def decimate[InexactT: npc.inexact](
@@ -1476,14 +1507,14 @@ def decimate[InexactT: npc.inexact](
 ) -> onp.ArrayND[InexactT]: ...
 @overload  # fallback
 def decimate(
-    x: onp.ToComplexND, q: int, n: int | None = None, ftype: _FilterType = "iir", axis: int = -1, zero_phase: bool = True
+    x: onp.ToComplexND, q: int, n: int | None = None, ftype: _FilterType | dlti = "iir", axis: int = -1, zero_phase: bool = True
 ) -> onp.ArrayND[Any]: ...
 
 # complex periods are always cast to float64, and therefore not supported here
 @overload  # 0d
-def vectorstrength(events: float | onp.ToFloat1D, period: float) -> _Tuple2[np.float64]: ...
+def vectorstrength(events: _ToFloatMax1D, period: float | npc.integer) -> _Tuple2[np.float64]: ...
 @overload  # 1d
-def vectorstrength(events: float | onp.ToFloat1D, period: onp.ToFloat1D) -> _Tuple2[onp.Array1D[np.float64]]: ...
+def vectorstrength(events: _ToFloatMax1D, period: onp.ToFloat1D) -> _Tuple2[onp.Array1D[np.float64]]: ...
 
 #
 @overload  # ?d f16  (workaround)
@@ -1567,6 +1598,16 @@ def envelope[ScalarT: np.float32 | np.float64 | npc.floating80 | npc.complexfloa
     axis: int = -1,
 ) -> onp.ArrayND[ScalarT]: ...
 @overload
+def envelope(
+    z: onp.ArrayND[npc.integer | np.bool],
+    bp_in: tuple[int | None, int | None] = (1, None),
+    *,
+    n_out: int | None = None,
+    squared: bool = False,
+    residual: _ResidualKind = "lowpass",
+    axis: int = -1,
+) -> onp.ArrayND[np.float64]: ...
+@overload
 def envelope[ShapeT: tuple[int, ...]](
     z: onp.ArrayND[np.float16 | np.complex64, ShapeT],
     bp_in: tuple[int | None, int | None] = (1, None),
@@ -1588,7 +1629,7 @@ def envelope[FloatT: np.float32 | np.float64 | npc.floating80, ShapeT: tuple[int
 ) -> onp.ArrayND[FloatT, ShapeT]: ...
 @overload
 def envelope[ShapeT: tuple[int, ...]](
-    z: onp.ArrayND[npc.complexfloating128, ShapeT],
+    z: onp.ArrayND[npc.complexfloating128 | npc.integer | np.bool, ShapeT],
     bp_in: tuple[int | None, int | None] = (1, None),
     *,
     n_out: int | None = None,

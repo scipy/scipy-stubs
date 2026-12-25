@@ -5,6 +5,7 @@ from typing import Any, assert_type
 import numpy as np
 import optype.numpy as onp
 
+from scipy.stats._common import ConfidenceInterval
 from scipy.stats.contingency import (
     Chi2ContingencyResult,
     association,
@@ -25,6 +26,7 @@ _f32_2d: onp.Array2D[np.float32]
 _f64_2d: onp.Array2D[np.float64]
 _f64_3d: onp.Array3D[np.float64]
 _f64_nd: onp.ArrayND[np.float64]
+_any_2d: onp.Array2D[Any]
 
 _py_f_2d: list[list[float]]
 _py_i_2d: list[list[int]]
@@ -42,10 +44,12 @@ assert_type(margins(_bool_2d), list[onp.ArrayND[np.int_]])
 
 # expected_freq
 assert_type(expected_freq(_py_f_2d), onp.ArrayND[np.float64])
-assert_type(expected_freq(_f32_2d), onp.Array2D[np.float64])  # always casts to float64
+assert_type(expected_freq(_i64_2d), onp.Array2D[np.float64])
+assert_type(expected_freq(_f32_2d), onp.Array2D[np.float32])
 assert_type(expected_freq(_f64_2d), onp.Array2D[np.float64])
 assert_type(expected_freq(_f64_3d), onp.Array3D[np.float64])
 assert_type(expected_freq(_f64_nd), onp.ArrayND[np.float64])
+assert_type(expected_freq(_any_2d), onp.Array2D[Any])
 
 # chi2_contingency
 assert_type(chi2_contingency(_f32_2d, correction=False), Chi2ContingencyResult[tuple[int, int]])
@@ -60,6 +64,7 @@ assert_type(association(_i64_2d), float)
 # odds_ratio
 _or = odds_ratio(_py_i_2d)
 assert_type(_or.statistic, float)
+assert_type(_or.confidence_interval(alternative="less"), ConfidenceInterval[float])
 
 # relative_risk
 _rr = relative_risk(_i64, 100, 5, 100)

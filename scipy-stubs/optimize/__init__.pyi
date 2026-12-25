@@ -1,5 +1,5 @@
-from . import cobyla, lbfgsb, linesearch, minpack, minpack2, moduleTNC, nonlin, optimize, slsqp, tnc, zeros
 from ._basinhopping import basinhopping
+from ._biteopt_py import biteopt
 from ._cobyla_py import fmin_cobyla
 from ._constraints import Bounds, LinearConstraint, NonlinearConstraint
 from ._differentialevolution import differential_evolution
@@ -82,6 +82,7 @@ __all__ = [
     "approx_fprime",
     "basinhopping",
     "bisect",
+    "biteopt",
     "bracket",
     "brent",
     "brenth",
@@ -90,7 +91,6 @@ __all__ = [
     "broyden2",
     "brute",
     "check_grad",
-    "cobyla",
     "curve_fit",
     "diagbroyden",
     "differential_evolution",
@@ -111,27 +111,20 @@ __all__ = [
     "fsolve",
     "golden",
     "isotonic_regression",
-    "lbfgsb",
     "least_squares",
     "leastsq",
     "line_search",
     "linear_sum_assignment",
     "linearmixing",
-    "linesearch",
     "linprog",
     "linprog_verbose_callback",
     "lsq_linear",
     "milp",
     "minimize",
     "minimize_scalar",
-    "minpack",
-    "minpack2",
-    "moduleTNC",
     "newton",
     "newton_krylov",
     "nnls",
-    "nonlin",
-    "optimize",
     "quadratic_assignment",
     "ridder",
     "root",
@@ -142,8 +135,5 @@ __all__ = [
     "rosen_hess_prod",
     "shgo",
     "show_options",
-    "slsqp",
-    "tnc",
     "toms748",
-    "zeros",
 ]

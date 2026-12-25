@@ -1,6 +1,6 @@
 # type-tests for `signal/_short_time_fft.pyi`
 
-from typing import assert_type
+from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
@@ -9,9 +9,11 @@ from scipy.signal import ShortTimeFFT, closest_STFT_dual_window
 
 ###
 
+_f32_1d: onp.Array1D[np.float32]
 f64_1d: onp.Array1D[np.float64]
 f64_2d: onp.Array2D[np.float64]
 c128_1d: onp.Array1D[np.complex128]
+_i64: np.int64
 _i64_1d: onp.Array1D[np.int64]
 _i64_3d: onp.Array3D[np.int64]
 
@@ -93,3 +95,5 @@ assert_type(stft_f64_1.extent(128), tuple[float, float, float, float])
 
 assert_type(closest_STFT_dual_window(f64_1d, 32, scaled=True), tuple[onp.Array1D[np.float64], np.float64])
 assert_type(closest_STFT_dual_window(f64_1d, 32, scaled=False), tuple[onp.Array1D[np.float64], float])
+assert_type(closest_STFT_dual_window(f64_1d, _i64), tuple[onp.Array1D[np.float64], np.float64])
+assert_type(closest_STFT_dual_window(_f32_1d, 32, f64_1d), tuple[onp.Array1D[Any], Any])

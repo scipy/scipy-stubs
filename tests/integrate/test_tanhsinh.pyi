@@ -12,6 +12,7 @@ def _integrand_fl(x: onp.ArrayND[np.float64]) -> list[onp.ArrayND[np.float64]]: 
 def _integrand_cl(x: onp.ArrayND[np.float64 | np.complex128]) -> list[onp.ArrayND[np.complex128]]: ...
 
 _i64_1d: onp.Array1D[np.int64]
+_tolerances: dict[str, float]
 
 ###
 # tanhsinh
@@ -44,9 +45,13 @@ assert_type(tanhsinh(_integrand_cl, [0.0, 0.5], 1.0, preserve_shape=True).integr
 # nsum (only reals)
 
 assert_type(nsum(integrand_f, 0.0, 1.0).sum, np.float64)
+assert_type(nsum(integrand_f, 0.0, 1.0, maxterms=1e3).sum, np.float64)
 assert_type(nsum(integrand_f, [0.0], 1.0).sum, onp.ArrayND[np.float64])
 assert_type(nsum(integrand_f, 0.0, [1.0]).sum, onp.ArrayND[np.float64])
 assert_type(nsum(integrand_f, [0.0], [1.0]).sum, onp.ArrayND[np.float64])
 assert_type(nsum(integrand_f, 0.0, 1.0, step=[1, 2]).sum, onp.ArrayND[np.float64])
 assert_type(nsum(integrand_f, [0.0], [1.0], step=[1, 2]).sum, onp.ArrayND[np.float64])
 assert_type(nsum(_integrand_fp, 1, np.inf, args=(_i64_1d,)).sum, onp.ArrayND[np.float64] | Any)
+assert_type(nsum(_integrand_fp, 1, np.inf, args=2).sum, np.float64)
+assert_type(nsum(_integrand_fp, [1.0], np.inf, args=2).sum, onp.ArrayND[np.float64])
+assert_type(nsum(integrand_f, 0.0, 1.0, tolerances=_tolerances).sum, np.float64)

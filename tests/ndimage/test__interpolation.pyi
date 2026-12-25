@@ -1,7 +1,7 @@
 # type-tests for `ndimage/_interpolation.pyi`
 
 import ctypes as ct
-from typing import assert_type
+from typing import Any, assert_type
 from typing_extensions import CapsuleType
 
 import numpy as np
@@ -22,7 +22,9 @@ from scipy.ndimage import (
 ###
 
 _i: int
+_shape: list[int] | None
 
+_bool_2d: onp.Array2D[np.bool]
 _i16_2d: onp.Array2D[np.int16]
 _f32_2d: onp.Array2D[np.float32]
 _f64_2d: onp.Array2D[np.float64]
@@ -34,7 +36,10 @@ _py_i_2d: list[list[int]]
 _py_f_2d: list[list[float]]
 _py_c_2d: list[list[complex]]
 
+_dtype: str
+
 def _mapping(output_coords: tuple[int, ...]) -> tuple[float, ...]: ...
+def _mapping_2d(output_coords: tuple[int, int]) -> tuple[float, float]: ...
 
 _mapping_llc: LowLevelCallable[CapsuleType, ct.c_void_p]
 
@@ -46,6 +51,7 @@ assert_type(spline_filter1d(_f64_2d), onp.ArrayND[np.float64])
 assert_type(spline_filter1d(_py_f_2d), onp.ArrayND[np.float64])
 
 assert_type(spline_filter1d(_f64_2d, output=complex), onp.ArrayND[np.complex128])
+assert_type(spline_filter1d(_f64_2d, output=_dtype), onp.ArrayND[Any])
 
 assert_type(spline_filter1d(_f64_2d, 3, -1, np.dtype(np.float32)), onp.ArrayND[np.float32])
 assert_type(spline_filter1d(_f64_2d, output=np.dtype(np.complex64)), onp.ArrayND[np.complex64])
@@ -57,6 +63,7 @@ assert_type(spline_filter(_f64_2d), onp.ArrayND[np.float64])
 assert_type(spline_filter(_py_f_2d), onp.ArrayND[np.float64])
 
 assert_type(spline_filter(_f64_2d, output=complex), onp.ArrayND[np.complex128])
+assert_type(spline_filter(_f64_2d, output=_dtype), onp.ArrayND[Any])
 
 assert_type(spline_filter(_f64_2d, 3, np.dtype(np.float32)), onp.ArrayND[np.float32])
 assert_type(spline_filter(_f64_2d, output=np.dtype(np.complex64)), onp.ArrayND[np.complex64])
@@ -72,18 +79,24 @@ assert_type(geometric_transform(_c128_2d, _mapping), onp.Array2D[np.complex128])
 assert_type(geometric_transform(_py_i_2d, _mapping), onp.ArrayND[np.int_])
 assert_type(geometric_transform(_py_f_2d, _mapping), onp.ArrayND[np.float64])
 assert_type(geometric_transform(_py_c_2d, _mapping), onp.ArrayND[np.complex128])
+assert_type(geometric_transform(_f64_2d, _mapping_2d), onp.Array2D[np.float64])
 
+assert_type(geometric_transform(_f64_2d, _mapping, output=bool), onp.ArrayND[np.bool])
 assert_type(geometric_transform(_f64_2d, _mapping, output=int), onp.ArrayND[np.int_])
 assert_type(geometric_transform(_f64_2d, _mapping, output=float), onp.ArrayND[np.float64])
 assert_type(geometric_transform(_f64_2d, _mapping, output=complex), onp.ArrayND[np.complex128])
+assert_type(geometric_transform(_f64_2d, _mapping, output=_dtype), onp.ArrayND[Any])
+assert_type(geometric_transform(_f64_2d, _mapping, None, _dtype), onp.ArrayND[Any])
 assert_type(geometric_transform(_f64_2d, _mapping, None, np.dtype(np.float32)), onp.ArrayND[np.float32])
 assert_type(geometric_transform(_f64_2d, _mapping, output=np.dtype(np.float32)), onp.ArrayND[np.float32])
 assert_type(geometric_transform(_f64_2d, _mapping_llc), onp.Array2D[np.float64])
 assert_type(geometric_transform(_f64_2d, _mapping, order=_i), onp.Array2D[np.float64])
-assert_type(geometric_transform(_f64_2d, _mapping, output_shape=_py_i_1d), onp.Array2D[np.float64])
+assert_type(geometric_transform(_f64_2d, _mapping, output_shape=_py_i_1d), onp.ArrayND[np.float64])
+assert_type(geometric_transform(_f64_2d, _mapping, output_shape=_shape), onp.ArrayND[np.float64])
 
 # map_coordinates
 
+assert_type(map_coordinates(_bool_2d, _f64_2d), onp.ArrayND[np.bool])
 assert_type(map_coordinates(_i16_2d, _f64_2d), onp.ArrayND[np.int16])
 assert_type(map_coordinates(_f32_2d, _f64_2d), onp.ArrayND[np.float32])
 assert_type(map_coordinates(_f64_2d, _f64_2d), onp.ArrayND[np.float64])
@@ -97,11 +110,13 @@ assert_type(map_coordinates(_f64_2d, _f64_2d, output=bool), onp.ArrayND[np.bool]
 assert_type(map_coordinates(_f64_2d, _f64_2d, output=int), onp.ArrayND[np.int_])
 assert_type(map_coordinates(_f64_2d, _f64_2d, output=float), onp.ArrayND[np.float64])
 assert_type(map_coordinates(_f64_2d, _f64_2d, output=complex), onp.ArrayND[np.complex128])
+assert_type(map_coordinates(_f64_2d, _f64_2d, output=_dtype), onp.ArrayND[Any])
 assert_type(map_coordinates(_f64_2d, _f64_2d, np.dtype(np.float32)), onp.ArrayND[np.float32])
 assert_type(map_coordinates(_f64_2d, _f64_2d, order=_i), onp.ArrayND[np.float64])
 
 # affine_transform
 
+assert_type(affine_transform(_bool_2d, _f64_2d), onp.ArrayND[np.bool])
 assert_type(affine_transform(_i16_2d, _f64_2d), onp.ArrayND[np.int16])
 assert_type(affine_transform(_f32_2d, _f64_2d), onp.ArrayND[np.float32])
 assert_type(affine_transform(_f64_2d, _f64_2d), onp.ArrayND[np.float64])
@@ -111,9 +126,12 @@ assert_type(affine_transform(_py_i_2d, _f64_2d), onp.ArrayND[np.int_])
 assert_type(affine_transform(_py_f_2d, _f64_2d), onp.ArrayND[np.float64])
 assert_type(affine_transform(_py_c_2d, _f64_2d), onp.ArrayND[np.complex128])
 
+assert_type(affine_transform(_f64_2d, _f64_2d, output=bool), onp.ArrayND[np.bool])
 assert_type(affine_transform(_f64_2d, _f64_2d, output=int), onp.ArrayND[np.int_])
 assert_type(affine_transform(_f64_2d, _f64_2d, output=float), onp.ArrayND[np.float64])
 assert_type(affine_transform(_f64_2d, _f64_2d, output=complex), onp.ArrayND[np.complex128])
+assert_type(affine_transform(_f64_2d, _f64_2d, output=_dtype), onp.ArrayND[Any])
+assert_type(affine_transform(_f64_2d, _f64_2d, 0.0, None, _dtype), onp.ArrayND[Any])
 assert_type(affine_transform(_f64_2d, _f64_2d, output=np.dtype(np.float32)), onp.ArrayND[np.float32])
 assert_type(affine_transform(_f64_2d, _f64_2d, order=_i), onp.ArrayND[np.float64])
 assert_type(affine_transform(_f64_2d, _f64_2d, output_shape=_py_i_1d), onp.ArrayND[np.float64])
@@ -129,9 +147,11 @@ assert_type(shift(_py_i_2d, 1.0), onp.ArrayND[np.int_])
 assert_type(shift(_py_f_2d, 1.0), onp.ArrayND[np.float64])
 assert_type(shift(_py_c_2d, 1.0), onp.ArrayND[np.complex128])
 
+assert_type(shift(_f64_2d, 1.0, output=bool), onp.ArrayND[np.bool])
 assert_type(shift(_f64_2d, 1.0, output=int), onp.ArrayND[np.int_])
 assert_type(shift(_f64_2d, 1.0, output=float), onp.ArrayND[np.float64])
 assert_type(shift(_f64_2d, 1.0, output=complex), onp.ArrayND[np.complex128])
+assert_type(shift(_f64_2d, 1.0, output=_dtype), onp.ArrayND[Any])
 assert_type(shift(_f64_2d, 1.0, np.dtype(np.float32)), onp.ArrayND[np.float32])
 assert_type(shift(_f64_2d, 1.0, order=_i), onp.Array2D[np.float64])
 
@@ -146,9 +166,11 @@ assert_type(zoom(_py_i_2d, 2.0), onp.ArrayND[np.int_])
 assert_type(zoom(_py_f_2d, 2.0), onp.ArrayND[np.float64])
 assert_type(zoom(_py_c_2d, 2.0), onp.ArrayND[np.complex128])
 
+assert_type(zoom(_f64_2d, 2.0, output=bool), onp.ArrayND[np.bool])
 assert_type(zoom(_f64_2d, 2.0, output=int), onp.ArrayND[np.int_])
 assert_type(zoom(_f64_2d, 2.0, output=float), onp.ArrayND[np.float64])
 assert_type(zoom(_f64_2d, 2.0, output=complex), onp.ArrayND[np.complex128])
+assert_type(zoom(_f64_2d, 2.0, output=_dtype), onp.ArrayND[Any])
 assert_type(zoom(_f64_2d, 2.0, np.dtype(np.float32)), onp.ArrayND[np.float32])
 assert_type(zoom(_f64_2d, 2.0, order=_i), onp.Array2D[np.float64])
 
@@ -163,8 +185,11 @@ assert_type(rotate(_py_i_2d, 2.0), onp.ArrayND[np.int_])
 assert_type(rotate(_py_f_2d, 2.0), onp.ArrayND[np.float64])
 assert_type(rotate(_py_c_2d, 2.0), onp.ArrayND[np.complex128])
 
+assert_type(rotate(_f64_2d, 2.0, output=bool), onp.ArrayND[np.bool])
 assert_type(rotate(_f64_2d, 2.0, output=int), onp.ArrayND[np.int_])
 assert_type(rotate(_f64_2d, 2.0, output=float), onp.ArrayND[np.float64])
 assert_type(rotate(_f64_2d, 2.0, output=complex), onp.ArrayND[np.complex128])
+assert_type(rotate(_f64_2d, 2.0, output=_dtype), onp.ArrayND[Any])
+assert_type(rotate(_f64_2d, 2.0, (1, 0), True, _dtype), onp.ArrayND[Any])
 assert_type(rotate(_f64_2d, 2.0, output=np.dtype(np.float32)), onp.ArrayND[np.float32])
 assert_type(rotate(_f64_2d, 2.0, order=_i), onp.Array2D[np.float64])

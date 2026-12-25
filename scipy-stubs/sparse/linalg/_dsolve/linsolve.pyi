@@ -1,4 +1,4 @@
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from typing import Any, Literal, Protocol, overload, type_check_only
 from typing_extensions import TypeVar, deprecated
 
@@ -8,7 +8,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._superlu import SuperLU
-from scipy.sparse import csc_array, csc_matrix, csr_array, csr_matrix
+from scipy.sparse import coo_array, csc_array, csc_matrix, sparray, spmatrix
 from scipy.sparse._base import SparseEfficiencyWarning, _spbase
 from scipy.sparse._bsr import _bsr_base
 from scipy.sparse._lil import _lil_base
@@ -26,12 +26,16 @@ __all__ = [
     "use_solver",
 ]
 
+# pyright reports a false positive `reportOverlappingOverload` error on numpy<2.1
+# pyright: reportOverlappingOverload=false
+
 ###
 
 _NumberT_contra = TypeVar("_NumberT_contra", bound=npc.number, contravariant=True)
 _InexactT_co = TypeVar("_InexactT_co", bound=np.float32 | np.float64 | np.complex64 | np.complex128, covariant=True)
 
 type _PermcSpec = Literal["COLAMD", "NATURAL", "MMD_ATA", "MMD_AT_PLUS_A"]
+type _Trans = Literal["N", "T", "H"]
 
 type _ToF32Mat = _Sparse2D[np.float32] | nptc.CanArray[tuple[Any, ...], np.dtype[np.float32]]
 type _ToF64Mat = _Sparse2D[np.float64 | npc.integer] | onp.ToInt2D | onp.ToJustFloat64_2D
@@ -44,7 +48,9 @@ type _ToComplexMat = _Sparse2D[npc.complexfloating] | onp.ToJustComplex2D
 type _ToInexactMat = _Sparse2D[Any] | onp.ToComplex128_2D
 type _ToInexactMatStrict = _Sparse2D[Any] | onp.ToComplex128Strict2D
 
+type _F64 = npc.floating64 | npc.integer64 | npc.integer32
 type _ToFloat = npc.floating | npc.integer | np.bool
+type _ToC64 = npc.inexact32 | np.float16 | npc.integer16 | npc.integer8 | np.bool
 type _ToFloatSparse2D = _spbase[_ToFloat, tuple[int, int]]
 type _ToInexactSparse2D = _spbase[Any, tuple[int, int]]
 
@@ -55,119 +61,234 @@ type _AsC128 = npc.integer | np.float16 | npc.inexact32 | npc.inexact64
 
 @type_check_only
 class _SuperLU_solve(Protocol[_NumberT_contra, _InexactT_co]):
-    @overload
-    def __call__(self, rhs: onp.Array1D[_NumberT_contra | np.bool]) -> onp.Array1D[_InexactT_co]: ...
-    @overload
-    def __call__(self, rhs: onp.Array2D[_NumberT_contra | np.bool]) -> onp.Array2D[_InexactT_co]: ...
-    @overload
-    def __call__(self, rhs: onp.ArrayND[_NumberT_contra | np.bool]) -> onp.ArrayND[_InexactT_co]: ...
+    def __call__[ShapeT: tuple[int, ...]](
+        self, rhs: onp.ArrayND[_NumberT_contra | np.bool, ShapeT]
+    ) -> onp.ArrayND[_InexactT_co, ShapeT]: ...
 
 ###
 
 class MatrixRankWarning(UserWarning): ...
 
+@deprecated(
+    "`use_solver` is deprecated and will be removed in SciPy 2.2.0. "
+    "Use the `use_umfpack` argument in `spsolve` and `factorized` instead. "
+    "The ``assumeSortedIndices`` argument is no longer supported, "
+    "since scikit-umfpack automatically detects whether the input matrix has sorted indices."
+)
 def use_solver(*, useUmfpack: bool = True, assumeSortedIndices: bool = False) -> None: ...
 
 # NOTE: the mypy ignores work around a mypy bug in overload overlap checking
 @overload
-def factorized(A: _ToF64Mat) -> _SuperLU_solve[_AsF64, np.float64]: ...  # type: ignore[overload-overlap]
+def factorized(A: _ToF64Mat, use_umfpack: bool = True) -> _SuperLU_solve[_AsF64, np.float64]: ...  # type: ignore[overload-overlap]
 @overload
-def factorized(A: _ToC128Mat) -> _SuperLU_solve[_AsC128, np.complex128]: ...  # type: ignore[overload-overlap]
+def factorized(A: _ToC128Mat, use_umfpack: bool = True) -> _SuperLU_solve[_AsC128, np.complex128]: ...  # type: ignore[overload-overlap]
 @overload
-def factorized(A: _ToF32Mat) -> _SuperLU_solve[_AsF32, np.float32]: ...
+def factorized(A: _ToF32Mat | _Sparse2D[np.bool], use_umfpack: bool = True) -> _SuperLU_solve[_AsF32, np.float32]: ...
 @overload
-def factorized(A: _ToC64Mat) -> _SuperLU_solve[_AsC64, np.complex64]: ...
+def factorized(A: _ToC64Mat, use_umfpack: bool = True) -> _SuperLU_solve[_AsC64, np.complex64]: ...
 
 #
-@overload  # csc array, 2d float sparse
+@overload  # 2d ~f64 array, 2d float sparse
 def spsolve(
-    A: csc_array[_ToFloat], b: _ToFloatSparse2D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
+    A: sparray[_F64] | onp.ToArray2D[float, _F64],
+    b: _ToFloatSparse2D,
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
 ) -> csc_array[np.float64]: ...
-@overload  # csc array, 2d complex sparse
+@overload  # 2d ~f64 array, 2d complex sparse
 def spsolve(
-    A: csc_array[npc.complexfloating], b: _ToInexactSparse2D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
-) -> csc_array[np.complex128]: ...
-@overload  # csr array, 2d float sparse
-def spsolve(
-    A: csr_array[_ToFloat], b: _ToFloatSparse2D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
-) -> csr_array[np.float64]: ...
-@overload  # csr array, 2d complex sparse
-def spsolve(
-    A: csr_array[npc.complexfloating], b: _ToInexactSparse2D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
-) -> csr_array[np.complex128]: ...
-@overload  # csc matrix, 2d float sparse
-def spsolve(
-    A: csc_matrix[_ToFloat], b: _ToFloatSparse2D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
-) -> csc_matrix[np.float64]: ...
-@overload  # csc matrix, 2d complex sparse
-def spsolve(
-    A: csc_matrix[npc.complexfloating], b: _ToInexactSparse2D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
-) -> csc_matrix[np.complex128]: ...
-@overload  # csr matrix, 2d float sparse
-def spsolve(
-    A: csr_matrix[_ToFloat], b: _ToFloatSparse2D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
-) -> csr_matrix[np.float64]: ...
-@overload  # csr matrix, 2d complex sparse
-def spsolve(
-    A: csr_matrix[npc.complexfloating], b: _ToInexactSparse2D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
-) -> csr_matrix[np.complex128]: ...
-@overload  # 2d float, 2d float sparse
-def spsolve(
-    A: _ToFloatMat, b: _ToFloatSparse2D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
-) -> _spbase[np.float64, tuple[int, int]]: ...
-@overload  # 2d complex, 2d sparse
-def spsolve(
-    A: _ToComplexMat, b: _ToInexactSparse2D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
-) -> _spbase[np.complex128, tuple[int, int]]: ...
-@overload  # 2d float, 2d complex sparse
-def spsolve(
-    A: _ToFloatMat,
+    A: sparray[_F64] | onp.ToArray2D[float, _F64],
     b: _spbase[npc.complexfloating, tuple[int, int]],
     permc_spec: _PermcSpec | None = None,
     use_umfpack: bool = True,
-) -> _spbase[np.complex128, tuple[int, int]]: ...
-@overload  # 2d float, 1d float sparse
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
+) -> csc_array[np.complex128]: ...
+@overload  # 2d ~c128 array, 2d sparse
 def spsolve(
-    A: _ToFloatMat, b: _spbase[_ToFloat, tuple[int]], permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
-) -> onp.Array1D[np.float64]: ...
-@overload  # 2d complex, 1d sparse
+    A: sparray[np.complex128] | onp.ToJustComplex128_2D,
+    b: _ToInexactSparse2D,
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
+) -> csc_array[np.complex128]: ...
+@overload  # 2d array, 2d sparse
 def spsolve(
-    A: _ToComplexMat, b: _spbase[Any, tuple[int]], permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
-) -> onp.Array1D[np.complex128]: ...
-@overload  # 2d float, 1d complex sparse
+    A: sparray[Any] | onp.ToComplex2D,
+    b: _ToInexactSparse2D,
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
+) -> csc_array[Any]: ...
+@overload  # 2d ~f64 matrix, 2d float sparse
 def spsolve(
-    A: _ToFloatMat, b: _spbase[npc.complexfloating, tuple[int]], permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
-) -> onp.Array1D[np.complex128]: ...
+    A: spmatrix[_F64],
+    b: _ToFloatSparse2D,
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
+) -> csc_matrix[np.float64]: ...
+@overload  # 2d ~c128 matrix, 2d sparse
+def spsolve(
+    A: spmatrix[np.complex128],
+    b: _ToInexactSparse2D,
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
+) -> csc_matrix[np.complex128]: ...
+@overload  # 2d matrix, 2d sparse
+def spsolve(
+    A: spmatrix[Any],
+    b: _ToInexactSparse2D,
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
+) -> csc_matrix[Any]: ...
+@overload  # 2d unknown sparse, 2d sparse
+def spsolve(
+    A: _ToInexactSparse2D,
+    b: _ToInexactSparse2D,
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
+) -> _spbase[np.float64 | Any, tuple[int, int]]: ...
+@overload  # 2d ~f64, 1d float sparse
+def spsolve(
+    A: _Sparse2D[_F64] | onp.ToArray2D[float, _F64],
+    b: _spbase[_ToFloat, tuple[int]],
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
+) -> coo_array[np.float64, tuple[int]]: ...
+@overload  # 2d ~c128, 1d sparse
+def spsolve(
+    A: _ToC128Mat,
+    b: _spbase[Any, tuple[int]],
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
+) -> coo_array[np.complex128, tuple[int]]: ...
+@overload  # 2d, 1d sparse
+def spsolve(
+    A: _Sparse2D[Any] | onp.ToComplex2D,
+    b: _spbase[Any, tuple[int]],
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
+) -> coo_array[Any, tuple[int]]: ...
+@overload  # 2d +c64, 1d or 2d +c64
+def spsolve[ShapeT: tuple[int, ...]](  # type: ignore[overload-overlap,unused-ignore]  # mypy false positive with numpy<2.1
+    A: _Sparse2D[_ToC64] | nptc.CanArray[tuple[Any, ...], np.dtype[_ToC64]],
+    b: onp.ArrayND[_ToC64, ShapeT],
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
+) -> onp.ArrayND[Any, ShapeT]: ...
 @overload  # 2d float, 1d float
 def spsolve(
-    A: _ToFloatMat, b: onp.ToFloatStrict1D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
+    A: _ToFloatMat,
+    b: onp.ToFloatStrict1D,
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
 ) -> onp.Array1D[np.float64]: ...
 @overload  # 2d float, 2d float
 def spsolve(
-    A: _ToFloatMat, b: onp.ToFloatStrict2D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
+    A: _ToFloatMat,
+    b: onp.ToFloatStrict2D,
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
 ) -> onp.Array2D[np.float64]: ...
 @overload  # 2d float, 1d or 2d float
 def spsolve(
-    A: _ToFloatMat, b: onp.ToFloat2D | onp.ToFloat1D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
+    A: _ToFloatMat,
+    b: onp.ToFloat2D | onp.ToFloat1D,
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # 2d complex, 1d complex
 def spsolve(
-    A: _ToComplexMat, b: onp.ToComplexStrict1D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
+    A: _ToComplexMat,
+    b: onp.ToComplexStrict1D,
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
 ) -> onp.Array1D[np.complex128]: ...
 @overload  # 2d complex, 2d complex
 def spsolve(
-    A: _ToComplexMat, b: onp.ToComplexStrict2D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
+    A: _ToComplexMat,
+    b: onp.ToComplexStrict2D,
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
 ) -> onp.Array2D[np.complex128]: ...
 @overload  # 2d complex, 1d or 2d complex
 def spsolve(
-    A: _ToComplexMat, b: onp.ToComplex2D | onp.ToComplex1D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
+    A: _ToComplexMat,
+    b: onp.ToComplex2D | onp.ToComplex1D,
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # 2d inexact, 1d or 2d inexact
 def spsolve(
-    A: _ToInexactMat, b: onp.ToComplex2D | onp.ToComplex1D, permc_spec: _PermcSpec | None = None, use_umfpack: bool = True
-) -> onp.ArrayND[np.float64 | np.complex128]: ...
+    A: _ToInexactMat,
+    b: onp.ToComplex2D | onp.ToComplex1D,
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
+) -> onp.ArrayND[np.complex128 | Any]: ...
 
 #
+@overload  # 2d +c64, 1d or 2d +c64
+def spsolve_triangular[ShapeT: tuple[int, ...]](  # type: ignore[overload-overlap,unused-ignore]  # mypy false positive with numpy<2.1
+    A: _Sparse2D[_ToC64] | nptc.CanArray[tuple[Any, ...], np.dtype[_ToC64]],
+    b: onp.ArrayND[_ToC64, ShapeT],
+    lower: bool = True,
+    overwrite_A: bool = False,
+    overwrite_b: bool = False,
+    unit_diagonal: bool = False,
+) -> onp.ArrayND[Any, ShapeT]: ...
 @overload  # 2d float, 1d float
 def spsolve_triangular(
     A: _ToFloatMat,
@@ -230,7 +351,7 @@ def spsolve_triangular(
     overwrite_A: bool = False,
     overwrite_b: bool = False,
     unit_diagonal: bool = False,
-) -> onp.ArrayND[np.float64 | np.complex128]: ...
+) -> onp.ArrayND[np.complex128 | Any]: ...
 
 # NOTE: keep in sync with `spilu`
 # NOTE: the mypy ignores work around a mypy bug in overload overlap checking
@@ -304,7 +425,7 @@ def spilu(  # type: ignore[overload-overlap]
     A: _ToF64Mat,
     drop_tol: onp.ToFloat | None = None,
     fill_factor: onp.ToFloat | None = None,
-    drop_rule: str | None = None,
+    drop_rule: str | Sequence[str] | None = None,
     permc_spec: _PermcSpec | None = None,
     diag_pivot_thresh: onp.ToFloat | None = None,
     relax: int | None = None,
@@ -316,7 +437,7 @@ def spilu(  # type: ignore[overload-overlap]
     A: _ToC128Mat,
     drop_tol: onp.ToFloat | None = None,
     fill_factor: onp.ToFloat | None = None,
-    drop_rule: str | None = None,
+    drop_rule: str | Sequence[str] | None = None,
     permc_spec: _PermcSpec | None = None,
     diag_pivot_thresh: onp.ToFloat | None = None,
     relax: int | None = None,
@@ -328,7 +449,7 @@ def spilu(
     A: _ToF32Mat,
     drop_tol: onp.ToFloat | None = None,
     fill_factor: onp.ToFloat | None = None,
-    drop_rule: str | None = None,
+    drop_rule: str | Sequence[str] | None = None,
     permc_spec: _PermcSpec | None = None,
     diag_pivot_thresh: onp.ToFloat | None = None,
     relax: int | None = None,
@@ -340,7 +461,7 @@ def spilu(
     A: _ToC64Mat,
     drop_tol: onp.ToFloat | None = None,
     fill_factor: onp.ToFloat | None = None,
-    drop_rule: str | None = None,
+    drop_rule: str | Sequence[str] | None = None,
     permc_spec: _PermcSpec | None = None,
     diag_pivot_thresh: onp.ToFloat | None = None,
     relax: int | None = None,
@@ -352,7 +473,7 @@ def spilu(
     A: _ToFloatMat,
     drop_tol: onp.ToFloat | None = None,
     fill_factor: onp.ToFloat | None = None,
-    drop_rule: str | None = None,
+    drop_rule: str | Sequence[str] | None = None,
     permc_spec: _PermcSpec | None = None,
     diag_pivot_thresh: onp.ToFloat | None = None,
     relax: int | None = None,
@@ -364,7 +485,7 @@ def spilu(
     A: _ToComplexMat,
     drop_tol: onp.ToFloat | None = None,
     fill_factor: onp.ToFloat | None = None,
-    drop_rule: str | None = None,
+    drop_rule: str | Sequence[str] | None = None,
     permc_spec: _PermcSpec | None = None,
     diag_pivot_thresh: onp.ToFloat | None = None,
     relax: int | None = None,
@@ -376,7 +497,7 @@ def spilu(
     A: _ToInexactMat,
     drop_tol: onp.ToFloat | None = None,
     fill_factor: onp.ToFloat | None = None,
-    drop_rule: str | None = None,
+    drop_rule: str | Sequence[str] | None = None,
     permc_spec: _PermcSpec | None = None,
     diag_pivot_thresh: onp.ToFloat | None = None,
     relax: int | None = None,

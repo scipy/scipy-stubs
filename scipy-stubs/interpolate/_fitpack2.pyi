@@ -25,7 +25,7 @@ type _ExtInt = Literal[0, 1, 2, 3]
 type _ExtStr = Literal["extrapolate", "zeros", "raise", "const"]
 type _Ext = _ExtInt | _ExtStr
 
-type _ToBBox = Sequence[onp.ToFloat | None]
+type _ToBBox = Sequence[onp.ToFloat | None] | onp.ToFloat1D
 
 ###
 
@@ -153,7 +153,7 @@ class _BivariateSplineBase:  # undocumented
     def partial_derivative(self, /, dx: int, dy: int) -> _DerivedBivariateSpline: ...
 
 class BivariateSpline(_BivariateSplineBase):
-    def ev(self, /, xi: onp.ToFloatND, yi: onp.ToFloatND, dx: int = 0, dy: int = 0) -> _FloatND: ...
+    def ev(self, /, xi: onp.ToFloat | onp.ToFloatND, yi: onp.ToFloat | onp.ToFloatND, dx: int = 0, dy: int = 0) -> _FloatND: ...
     def integral(self, /, xa: onp.ToFloat, xb: onp.ToFloat, ya: onp.ToFloat, yb: onp.ToFloat) -> float: ...
 
 class _DerivedBivariateSpline(_BivariateSplineBase):  # undocumented
@@ -221,10 +221,18 @@ class RectBivariateSpline(BivariateSpline):
 
 class SphereBivariateSpline(_BivariateSplineBase):
     @override
-    def __call__(  # type: ignore[override]  # pyright: ignore[reportIncompatibleMethodOverride]  # pyrefly: ignore[bad-override]  # ty: ignore[incompatible-method-override]
-        self, /, theta: onp.ToFloat1D, phi: onp.ToFloat1D, dtheta: int = 0, dphi: int = 0, grid: bool = True
+    def __call__(  # type: ignore[override,unused-ignore]  # pyright: ignore[reportIncompatibleMethodOverride]  # pyrefly: ignore[bad-override]  # ty: ignore[incompatible-method-override, lost-keyword-for-regular-parameter, unused-ignore-comment]
+        self,
+        /,
+        theta: onp.ToFloat | onp.ToFloatND,
+        phi: onp.ToFloat | onp.ToFloatND,
+        dtheta: int = 0,
+        dphi: int = 0,
+        grid: bool = True,
     ) -> _FloatND: ...
-    def ev(self, /, theta: onp.ToFloatND, phi: onp.ToFloatND, dtheta: int = 0, dphi: int = 0) -> _FloatND: ...
+    def ev(
+        self, /, theta: onp.ToFloat | onp.ToFloatND, phi: onp.ToFloat | onp.ToFloatND, dtheta: int = 0, dphi: int = 0
+    ) -> _FloatND: ...
 
 class SmoothSphereBivariateSpline(SphereBivariateSpline):
     fp: Final[float]
@@ -273,7 +281,7 @@ class RectSphereBivariateSpline(SphereBivariateSpline):
         r: onp.ToFloat2D,
         s: float = 0.0,
         pole_continuity: bool | tuple[bool, bool] = False,
-        pole_values: onp.ToFloat | tuple[onp.ToFloat, onp.ToFloat] | None = None,
+        pole_values: onp.ToFloat | tuple[onp.ToFloat | None, onp.ToFloat | None] | None = None,
         pole_exact: bool | tuple[bool, bool] = False,
         pole_flat: bool | tuple[bool, bool] = False,
     ) -> None: ...

@@ -1,7 +1,10 @@
 # mypy reports false positive `overload-overlap` errors for `zeta`, which vary per numpy version
 # mypy: disable-error-code=overload-overlap
 
-from typing import Any, Literal as L, Never, Unpack, overload, type_check_only
+# pyright reports a false positive `reportOverlappingOverload` error on numpy<2.1
+# pyright: reportOverlappingOverload=false
+
+from typing import Any, Literal as L, Unpack, overload, type_check_only
 from typing_extensions import TypedDict
 
 import numpy as np
@@ -9,7 +12,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._ufuncs import _KwBase, psi as digamma
+from ._ufuncs import _KwBase
 
 __all__ = [
     "ai_zeros",
@@ -21,7 +24,6 @@ __all__ = [
     "berp_zeros",
     "bi_zeros",
     "comb",
-    "digamma",
     "diric",
     "erf_zeros",
     "euler",
@@ -55,11 +57,9 @@ __all__ = [
     "pbdv_seq",
     "pbvv_seq",
     "perm",
-    "polygamma",
     "pro_cv_seq",
     "riccati_jn",
     "riccati_yn",
-    "sinc",
     "softplus",
     "stirling2",
     "y0_zeros",
@@ -108,32 +108,11 @@ class _KwSoftplus(TypedDict, total=False, closed=True):
 
 ###
 
-@overload
-def sinc[InexactT: npc.inexact](x: InexactT) -> InexactT: ...
-@overload
-def sinc(x: float | onp.ToInt) -> np.float64: ...
-@overload
-def sinc(x: op.JustComplex) -> np.complex128: ...
-@overload
-def sinc(x: complex) -> np.float64 | np.complex128: ...  # type: ignore[overload-cannot-match]  # pyright: ignore[reportOverlappingOverload]
-@overload
-def sinc[InexactT: npc.inexact, ShapeT: tuple[int, ...]](x: onp.ArrayND[InexactT, ShapeT]) -> onp.ArrayND[InexactT, ShapeT]: ...
-@overload
-def sinc[InexactT: npc.inexact](x: onp.ToArrayND[Never, InexactT]) -> onp.ArrayND[InexactT, _WorkaroundForPyright]: ...
-@overload
-def sinc(x: onp.ToFloat64_ND) -> onp.ArrayND[np.float64]: ...
-@overload
-def sinc(x: onp.ToJustComplex128_ND) -> onp.ArrayND[np.complex128]: ...
-@overload
-def sinc(x: onp.ToComplexND) -> onp.ArrayND[Any, _WorkaroundForPyright]: ...
-
 #
 @overload
 def diric(x: onp.ToFloat, n: onp.ToInt) -> onp.Array0D[np.float64]: ...
 @overload
-def diric(x: _ToFloatOrND, n: onp.ToIntND) -> onp.ArrayND[np.float64]: ...
-@overload
-def diric(x: onp.ToFloatND, n: _ToIntOrND) -> onp.ArrayND[np.float64]: ...
+def diric(x: _ToFloatOrND, n: _ToIntOrND) -> onp.ArrayND[np.float64]: ...
 
 #
 def jnjnp_zeros(nt: onp.ToInt) -> _tuple4[_f8_1d, onp.Array1D[np.int32]]: ...
@@ -264,31 +243,29 @@ def assoc_laguerre(x: onp.ToComplex, n: onp.ToInt, k: onp.ToFloat = 0.0) -> np.f
 @overload
 def assoc_laguerre(x: _ToFloatOrND, n: _ToIntOrND, k: onp.ToFloatND) -> onp.ArrayND[np.float64]: ...
 @overload
-def assoc_laguerre(x: _ToFloatOrND, n: onp.ToIntND, k: _ToFloatOrND = 0.0) -> onp.ArrayND[np.float64]: ...
+def assoc_laguerre(x: _ToFloatOrND, n: onp.ToIntND | onp.ToJustFloat64_ND, k: _ToFloatOrND = 0.0) -> onp.ArrayND[np.float64]: ...
 @overload
 def assoc_laguerre(x: onp.ToFloatND, n: _ToIntOrND, k: _ToFloatOrND = 0.0) -> onp.ArrayND[np.float64]: ...
 @overload
 def assoc_laguerre(x: _ToJustComplexOrND, n: _ToIntOrND, k: onp.ToFloatND) -> onp.ArrayND[np.complex128]: ...
 @overload
-def assoc_laguerre(x: _ToJustComplexOrND, n: onp.ToIntND, k: _ToFloatOrND = 0.0) -> onp.ArrayND[np.complex128]: ...
+def assoc_laguerre(
+    x: _ToJustComplexOrND, n: onp.ToIntND | onp.ToJustFloat64_ND, k: _ToFloatOrND = 0.0
+) -> onp.ArrayND[np.complex128]: ...
 @overload
 def assoc_laguerre(x: onp.ToJustComplexND, n: _ToIntOrND, k: _ToFloatOrND = 0.0) -> onp.ArrayND[np.complex128]: ...
 @overload
 def assoc_laguerre(x: _ToComplexOrND, n: _ToIntOrND, k: onp.ToFloatND) -> onp.ArrayND[np.float64 | np.complex128]: ...
 @overload
-def assoc_laguerre(x: _ToComplexOrND, n: onp.ToIntND, k: _ToFloatOrND = 0.0) -> onp.ArrayND[np.float64 | np.complex128]: ...
+def assoc_laguerre(
+    x: _ToComplexOrND, n: onp.ToIntND | onp.ToJustFloat64_ND, k: _ToFloatOrND = 0.0
+) -> onp.ArrayND[np.float64 | np.complex128]: ...
 @overload
 def assoc_laguerre(x: onp.ToComplexND, n: _ToIntOrND, k: _ToFloatOrND = 0.0) -> onp.ArrayND[np.float64 | np.complex128]: ...
 @overload
 def assoc_laguerre(
     x: _ToComplexOrND, n: _ToIntOrND, k: _ToFloatOrND = 0.0
 ) -> np.float64 | np.complex128 | onp.ArrayND[np.float64 | np.complex128]: ...
-
-#
-@overload
-def polygamma(n: onp.ToInt, x: onp.ToFloat) -> onp.Array0D[np.float64]: ...
-@overload
-def polygamma(n: _ToIntOrND, x: _ToFloatOrND) -> onp.ArrayND[np.float64]: ...
 
 #
 def mathieu_even_coef(m: onp.ToInt, q: onp.ToFloat) -> _f8_1d: ...
@@ -347,7 +324,13 @@ def obl_cv_seq(m: onp.ToInt, n: onp.ToInt, c: onp.ToFloat) -> _f8_1d: ...
 
 #
 @overload
-def comb(N: onp.ToInt | onp.Array0D[npc.integer], k: onp.ToInt, *, exact: onp.ToTrue, repetition: bool = False) -> int: ...
+def comb(
+    N: onp.ToInt | onp.Array0D[npc.integer],
+    k: onp.ToInt | onp.Array0D[npc.integer],
+    *,
+    exact: onp.ToTrue,
+    repetition: bool = False,
+) -> int: ...
 @overload
 def comb(N: onp.ToFloat, k: onp.ToFloat, *, exact: onp.ToFalse = False, repetition: bool = False) -> np.float64: ...
 @overload
@@ -416,12 +399,18 @@ def factorialk(n: onp.ToFloat, k: onp.ToInt, exact: onp.ToFalse = False, extend:
 def factorialk(
     n: onp.ToFloatND, k: onp.ToInt, exact: onp.ToFalse = False, extend: _Extend = "zero"
 ) -> onp.ArrayND[np.float64]: ...
-@overload  # 0d ~complex
-def factorialk(n: onp.ToJustComplex, k: onp.ToInt, exact: onp.ToFalse = False, *, extend: _ExtendC) -> np.complex128: ...
-@overload  # Nd ~complex
+@overload  # 0d +float, k: +float
+def factorialk(n: onp.ToFloat, k: onp.ToFloat, exact: onp.ToFalse = False, *, extend: _ExtendC) -> np.float64 | Any: ...
+@overload  # Nd +float, k: +float
 def factorialk(
-    n: onp.ToJustComplexND, k: onp.ToInt, exact: onp.ToFalse = False, *, extend: _ExtendC
-) -> onp.ArrayND[np.complex128]: ...
+    n: onp.ToFloatND, k: onp.ToFloat, exact: onp.ToFalse = False, *, extend: _ExtendC
+) -> onp.ArrayND[np.float64 | Any]: ...
+@overload  # 0d +complex
+def factorialk(n: onp.ToComplex, k: onp.ToComplex, exact: onp.ToFalse = False, *, extend: _ExtendC) -> np.complex128 | Any: ...
+@overload  # Nd +complex
+def factorialk(
+    n: onp.ToComplexND, k: onp.ToComplex, exact: onp.ToFalse = False, *, extend: _ExtendC
+) -> onp.ArrayND[np.complex128 | Any]: ...
 
 #
 @overload
@@ -501,7 +490,9 @@ def zeta(x: onp.ToComplex, q: onp.ToFloatND, out: None = None) -> onp.ArrayND[np
 
 #
 @overload  # out=
-def softplus[ArrayT: onp.ArrayND](x: _ToFloatOrND, *, out: ArrayT, dtype: None = None, **kwds: Unpack[_KwBase]) -> ArrayT: ...
+def softplus[ArrayT: onp.ArrayND](
+    x: _ToFloatOrND, *, out: ArrayT | tuple[ArrayT], dtype: None = None, **kwds: Unpack[_KwBase]
+) -> ArrayT: ...
 @overload  # +f64
 def softplus(
     x: float | np.float64 | np.bool,
@@ -511,14 +502,14 @@ def softplus(
     where: onp.ToBool = True,
     **kwds: Unpack[_KwSoftplus],
 ) -> np.float64: ...
-@overload  # ~integer
-def softplus(
-    x: npc.integer, *, out: None = None, dtype: None = None, where: onp.ToBool = True, **kwds: Unpack[_KwSoftplus]
-) -> np.float64 | Any: ...
 @overload  # Nd +int
 def softplus(
     x: onp.ToIntND, *, out: None = None, dtype: None = None, **kwds: Unpack[_KwBase]
 ) -> onp.ArrayND[np.float64 | Any]: ...
+@overload  # +float, dtype=T:floating
+def softplus[FloatingT: npc.floating](
+    x: onp.ToFloat, *, out: None = None, dtype: onp.ToDType[FloatingT], where: onp.ToBool = True, **kwds: Unpack[_KwSoftplus]
+) -> FloatingT: ...
 @overload  # T:floating
 def softplus[FloatingT: npc.floating](
     x: FloatingT,
@@ -527,10 +518,6 @@ def softplus[FloatingT: npc.floating](
     dtype: onp.ToDType[FloatingT] | None = None,
     where: onp.ToBool = True,
     **kwds: Unpack[_KwSoftplus],
-) -> FloatingT: ...
-@overload  # +float, dtype=T:floating
-def softplus[FloatingT: npc.floating](
-    x: onp.ToFloat, *, out: None = None, dtype: onp.ToDType[FloatingT], where: onp.ToBool = True, **kwds: Unpack[_KwSoftplus]
 ) -> FloatingT: ...
 @overload  # +float, dtype=
 def softplus(
@@ -550,6 +537,14 @@ def softplus(
     where: onp.ToBoolND,
     **kwds: Unpack[_KwSoftplus],
 ) -> onp.ArrayND[np.float64 | Any]: ...
+@overload  # Nd +floating, dtype=T:floating  (before 1d as workaround)
+def softplus[FloatingT: npc.floating, ShapeT: tuple[int, ...]](
+    x: onp.ArrayND[npc.floating, ShapeT], *, out: None = None, dtype: onp.ToDType[FloatingT], **kwds: Unpack[_KwBase]
+) -> onp.ArrayND[FloatingT, ShapeT]: ...
+@overload  # Nd T:floating  (before 1d as workaround)
+def softplus[FloatingT: npc.floating, ShapeT: tuple[int, ...]](
+    x: onp.ArrayND[FloatingT, ShapeT], *, out: None = None, dtype: onp.ToDType[FloatingT] | None = None, **kwds: Unpack[_KwBase]
+) -> onp.ArrayND[FloatingT, ShapeT]: ...
 @overload  # 1d ~f64
 def softplus(
     x: onp.ToJustFloat64Strict1D, *, out: None = None, dtype: onp.AnyFloat64DType | None = None, **kwds: Unpack[_KwBase]
@@ -566,10 +561,6 @@ def softplus(
 def softplus(
     x: onp.ToJustFloat64_ND, *, out: None = None, dtype: onp.AnyFloat64DType | None = None, **kwds: Unpack[_KwBase]
 ) -> onp.ArrayND[np.float64]: ...
-@overload  # Nd T:floating
-def softplus[FloatingT: npc.floating, ShapeT: tuple[int, ...]](
-    x: onp.ArrayND[FloatingT, ShapeT], *, out: None = None, dtype: onp.ToDType[FloatingT] | None = None, **kwds: Unpack[_KwBase]
-) -> onp.ArrayND[FloatingT, ShapeT]: ...
 @overload  # Nd +float, dtype=T:floating
 def softplus[FloatingT: npc.floating](
     x: onp.ToFloatND, *, out: None = None, dtype: onp.ToDType[FloatingT], **kwds: Unpack[_KwBase]

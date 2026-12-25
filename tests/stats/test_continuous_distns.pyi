@@ -5,6 +5,7 @@ import numpy as np
 import optype.numpy as onp
 from optype.test import assert_subtype
 
+from scipy.optimize import fmin_bfgs
 from scipy.stats import (
     alpha,
     anglit,
@@ -21,6 +22,7 @@ from scipy.stats import (
     cosine,
     crystalball,
     dgamma,
+    distributions,
     dpareto_lognorm,
     dweibull,
     erlang,
@@ -123,6 +125,7 @@ from scipy.stats import (
 ###
 
 _f32: np.float32
+_i64_1d: onp.Array1D[np.int64]
 _f64_nd: onp.ArrayND[np.float64]
 _py_f_1d: list[float]
 
@@ -136,6 +139,7 @@ def _optimizer(
     args: tuple[onp.ArrayND[np.float64]],
     disp: int,
 ) -> onp.Array1D[np.float64]: ...
+def _optimizer_kwargs(func: Callable[..., Any], x0: onp.Array1D[np.float64], **kwargs: Any) -> onp.Array1D[np.float64]: ...
 
 ###
 
@@ -260,6 +264,10 @@ assert_subtype[rv_continuous](weibull_min)
 assert_subtype[rv_continuous](wrapcauchy)
 
 assert_subtype[type[rv_continuous]](rv_histogram)
+assert_subtype[type[rv_continuous]](distributions.norm_gen)
+
+assert_type(rv_histogram(np.histogram(_f64_nd)), rv_histogram)
+assert_type(rv_histogram((_py_f_1d, _py_f_1d), density=False), rv_histogram)
 
 ###
 
@@ -283,11 +291,17 @@ assert_type(uniform.rvs(size=4), onp.Array1D[np.float64])
 assert_type(norm.rvs(size=_np_shape), onp.ArrayND[np.float64] | Any)
 
 assert_type(gamma.rvs(2.0, size=4), onp.Array1D[np.float64])
+assert_type(gamma.rvs(2.0, size=(_n, _n, _n)), onp.ArrayND[np.float64])
+assert_type(gamma.rvs(_f64_nd, size=4), onp.Array1D[np.float64])
+assert_type(gamma.rvs(_f64_nd, size=(_n, _n)), onp.Array2D[np.float64])
+assert_type(gamma.rvs(_f64_nd, size=_i64_1d), onp.ArrayND[np.float64])
 
 assert_type(norm.rvs(_f64_nd), onp.ArrayND[np.float64])
 assert_type(gamma.rvs(_f64_nd, size=None), onp.ArrayND[np.float64])
 assert_type(norm.rvs(loc=_f64_nd), onp.ArrayND[np.float64])
 assert_type(norm.rvs(scale=_f64_nd), onp.ArrayND[np.float64])
+assert_type(norm.rvs(loc=_f64_nd, size=4), onp.Array1D[np.float64])
+assert_type(norm.rvs(scale=_f64_nd, size=(_n, _n)), onp.Array2D[np.float64])
 
 # .fit
 
@@ -297,7 +311,14 @@ assert_type(norm.fit(_f64_nd, floc=0.0), tuple[float, np.float64])
 assert_type(norm.fit(_f64_nd, floc=_f32), tuple[np.float32, np.float64])
 assert_type(norm.fit(_f64_nd, fscale=1), tuple[np.float64, int])
 assert_type(norm.fit(_f64_nd, fscale=2.0), tuple[np.float64, float])
+assert_type(norm.fit(_f64_nd, optimizer=_optimizer, method="MM"), tuple[np.float64, np.float64])
+assert_type(norm.fit(_f64_nd, floc=0, method="MM"), tuple[int, np.float64])
+assert_type(norm.fit(_f64_nd, fscale=1, method="MM"), tuple[np.float64, int])
 assert_type(gamma.fit(_f64_nd, optimizer=_optimizer), tuple[float, ...])
+assert_type(gamma.fit(_f64_nd, optimizer=_optimizer_kwargs), tuple[float, ...])
+assert_type(gamma.fit(_f64_nd, optimizer=fmin_bfgs), tuple[float, ...])
+assert_type(gamma.fit(_f64_nd, optimizer="powell"), tuple[float, ...])
+assert_type(gamma.fit(_f64_nd, method="mm"), tuple[float, ...])
 
 # .cdf (same as .pdf, .logpdf, .logcdf, .sf, .logsf, .ppf, .isf)
 
@@ -313,32 +334,54 @@ assert_type(norm.pdf(0.5, _f64_nd), onp.ArrayND[np.float64])
 
 assert_type(gamma.mean(2.0), np.float64)
 assert_type(norm.mean(), np.float64)
+assert_type(gamma.mean(_f64_nd), onp.ArrayND[np.float64] | Any)
+assert_type(norm.mean(_f64_nd), onp.ArrayND[np.float64] | Any)
 
 # .moment
 
 assert_type(gamma.moment(2, 2.0), np.float64)
 assert_type(norm.moment(2), np.float64)
+assert_type(gamma.moment(2, _f64_nd), onp.ArrayND[np.float64] | Any)
+assert_type(norm.moment(2, _f64_nd), onp.ArrayND[np.float64] | Any)
 
 # .stats
 
 assert_type(gamma.stats(2.0), tuple[np.float64, np.float64])
 assert_type(norm.stats(), tuple[np.float64, np.float64])
+assert_type(gamma.stats(_f64_nd, moments="m"), onp.ArrayND[np.float64] | Any)
+assert_type(gamma.stats(_f64_nd), tuple[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any])
+assert_type(
+    gamma.stats(_f64_nd, moments="mvs"),
+    tuple[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any],
+)
+assert_type(
+    gamma.stats(_f64_nd, moments="mvsk"),
+    tuple[
+        onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any
+    ],
+)
 
 # .interval
 
 assert_type(gamma.interval(0.9, 2.0), tuple[np.float64, np.float64])
+assert_type(gamma.interval(0.9, _f64_nd), tuple[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any])
 assert_type(norm.interval(0.9), tuple[np.float64, np.float64])
 assert_type(norm.interval(0.9, _f64_nd), tuple[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any])
 
 # .support
 
 assert_type(gamma.support(2.0), tuple[np.float64 | Any, np.float64 | Any])
+assert_type(gamma.support(_f64_nd), tuple[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any])
 assert_type(norm.support(), tuple[np.float64, np.float64])
 assert_type(norm.support(_f64_nd), tuple[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any])
 
 # .nnlf
 
-assert_type(gamma.nnlf(_py_f_1d, _py_f_1d), np.float64 | onp.Array0D[np.float64])
+assert_type(gamma.nnlf(_py_f_1d, _py_f_1d), np.float64 | Any)
+
+# .numargs
+
+assert_type(gamma.numargs, int)
 
 # .fit_loc_scale
 

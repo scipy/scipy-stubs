@@ -1,4 +1,4 @@
-from typing import Any, Final, Generic, Literal, overload
+from typing import Any, Final, Generic, Literal, SupportsIndex, overload
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -13,6 +13,7 @@ __all__ = ["LaplacianNd"]
 
 ###
 
+type _ToShape = tuple[SupportsIndex, *tuple[SupportsIndex, ...]]
 type _BCs = Literal["dirichlet", "neumann", "periodic"]
 
 _SCT = TypeVar("_SCT", bound=npc.integer | npc.floating, default=Any)
@@ -24,25 +25,23 @@ class LaplacianNd(LinearOperator[_SCT], Generic[_SCT]):
     boundary_conditions: Final[_BCs]
 
     @overload  # default dtype (int8)
-    def __new__(cls, /, grid_shape: onp.AtLeast1D, *, boundary_conditions: _BCs = "neumann") -> LaplacianNd[np.int8]: ...
+    def __new__(cls, /, grid_shape: _ToShape, *, boundary_conditions: _BCs = "neumann") -> LaplacianNd[np.int8]: ...
     @overload  # know dtype
     def __new__(
-        cls, /, grid_shape: onp.AtLeast1D, *, boundary_conditions: _BCs = "neumann", dtype: onp.ToDType[_SCT]
+        cls, /, grid_shape: _ToShape, *, boundary_conditions: _BCs = "neumann", dtype: onp.ToDType[_SCT]
     ) -> LaplacianNd[_SCT]: ...
     @overload  # unknow dtype
     def __new__(
-        cls, /, grid_shape: onp.AtLeast1D, *, boundary_conditions: _BCs = "neumann", dtype: npt.DTypeLike
+        cls, /, grid_shape: _ToShape, *, boundary_conditions: _BCs = "neumann", dtype: npt.DTypeLike
     ) -> LaplacianNd[Any]: ...
 
     #
     @overload  # default dtype (int8)
-    def __init__(self: LaplacianNd[np.int8], /, grid_shape: onp.AtLeast1D, *, boundary_conditions: _BCs = "neumann") -> None: ...
+    def __init__(self: LaplacianNd[np.int8], /, grid_shape: _ToShape, *, boundary_conditions: _BCs = "neumann") -> None: ...
     @overload  # know dtype
-    def __init__(
-        self, /, grid_shape: onp.AtLeast1D, *, boundary_conditions: _BCs = "neumann", dtype: onp.ToDType[_SCT]
-    ) -> None: ...
+    def __init__(self, /, grid_shape: _ToShape, *, boundary_conditions: _BCs = "neumann", dtype: onp.ToDType[_SCT]) -> None: ...
     @overload  # unknow dtype
-    def __init__(self, /, grid_shape: onp.AtLeast1D, *, boundary_conditions: _BCs = "neumann", dtype: npt.DTypeLike) -> None: ...
+    def __init__(self, /, grid_shape: _ToShape, *, boundary_conditions: _BCs = "neumann", dtype: npt.DTypeLike) -> None: ...
 
     #
     def eigenvalues(self, /, m: onp.ToJustInt | None = None) -> onp.Array1D[np.float64]: ...

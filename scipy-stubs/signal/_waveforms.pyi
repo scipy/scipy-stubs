@@ -1,7 +1,10 @@
+from _typeshed import Incomplete
 from collections.abc import Iterable
+from types import ModuleType
 from typing import Any, Literal, SupportsIndex, overload
 
 import numpy as np
+import numpy.typing as npt
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -21,7 +24,7 @@ type _ToFloat = npc.floating | npc.integer | np.bool
 type _ToFloat0ND = onp.ToFloat | onp.ToFloatND
 
 type _ToIdx = SupportsIndex | Iterable[SupportsIndex] | Literal["mid"]
-type _ChirpMethod = Literal["linear", "quadratic", "logarithmic", "hyperbolic"]
+type _ChirpMethod = Literal["linear", "lin", "li", "quadratic", "quad", "q", "logarithmic", "log", "lo", "hyperbolic", "hyp"]
 
 ###
 
@@ -73,33 +76,45 @@ def square(t: _ToFloat0ND, duty: _ToFloat0ND = 0.5) -> onp.ArrayND[np.float64 | 
 @overload  # +f64 0d, complex: False
 def chirp(
     t: onp.ToFloat64,
-    f0: float,
-    t1: float,
-    f1: float,
+    f0: onp.ToFloat,
+    t1: onp.ToFloat,
+    f1: onp.ToFloat,
     method: _ChirpMethod = "linear",
     phi: float = 0,
     vertex_zero: bool = True,
     *,
     complex: Literal[False] = False,
 ) -> np.float64: ...
-@overload  # +f64 Nd, complex: False
+@overload  # Nd T, complex: False
+def chirp[FloatT: npc.floating, ShapeT: tuple[int, ...]](
+    t: onp.ArrayND[FloatT, ShapeT],
+    f0: onp.ToFloat,
+    t1: onp.ToFloat,
+    f1: onp.ToFloat,
+    method: _ChirpMethod = "linear",
+    phi: float = 0,
+    vertex_zero: bool = True,
+    *,
+    complex: Literal[False] = False,
+) -> onp.ArrayND[FloatT, ShapeT]: ...
+@overload  # +int Nd, complex: False
 def chirp[ShapeT: tuple[int, ...]](
-    t: onp.ArrayND[npc.floating64 | npc.floating32 | npc.floating16 | npc.integer | np.bool, ShapeT],
-    f0: float,
-    t1: float,
-    f1: float,
+    t: onp.ArrayND[npc.integer | np.bool, ShapeT],
+    f0: onp.ToFloat,
+    t1: onp.ToFloat,
+    f1: onp.ToFloat,
     method: _ChirpMethod = "linear",
     phi: float = 0,
     vertex_zero: bool = True,
     *,
     complex: Literal[False] = False,
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
-@overload  # +f64 nd, complex: False
+@overload  # +int | ~f64 nd, complex: False
 def chirp(
-    t: onp.ToFloat64_ND,
-    f0: float,
-    t1: float,
-    f1: float,
+    t: onp.ToArrayND[float, np.float64 | npc.integer | np.bool],
+    f0: onp.ToFloat,
+    t1: onp.ToFloat,
+    f1: onp.ToFloat,
     method: _ChirpMethod = "linear",
     phi: float = 0,
     vertex_zero: bool = True,
@@ -109,33 +124,45 @@ def chirp(
 @overload  # +c128 0d, complex: True
 def chirp(
     t: onp.ToComplex128,
-    f0: float,
-    t1: float,
-    f1: float,
+    f0: onp.ToFloat,
+    t1: onp.ToFloat,
+    f1: onp.ToFloat,
     method: _ChirpMethod = "linear",
     phi: float = 0,
     vertex_zero: bool = True,
     *,
     complex: Literal[True],
 ) -> np.complex128: ...
-@overload  # +c128 Nd, complex: True
+@overload  # +int | ~f64 | ~c128 Nd, complex: True
 def chirp[ShapeT: tuple[int, ...]](
-    t: onp.ArrayND[npc.number64 | npc.number32 | npc.number16 | npc.integer | np.bool, ShapeT],
-    f0: float,
-    t1: float,
-    f1: float,
+    t: onp.ArrayND[npc.inexact64 | npc.integer | np.bool, ShapeT],
+    f0: onp.ToFloat,
+    t1: onp.ToFloat,
+    f1: onp.ToFloat,
     method: _ChirpMethod = "linear",
     phi: float = 0,
     vertex_zero: bool = True,
     *,
     complex: Literal[True],
 ) -> onp.ArrayND[np.complex128, ShapeT]: ...
-@overload  # +c128 nd, complex: True
+@overload  # ~f16 | ~f32 | ~c64 Nd, complex: True
+def chirp[ShapeT: tuple[int, ...]](
+    t: onp.ArrayND[npc.inexact32 | np.float16, ShapeT],
+    f0: onp.ToFloat,
+    t1: onp.ToFloat,
+    f1: onp.ToFloat,
+    method: _ChirpMethod = "linear",
+    phi: float = 0,
+    vertex_zero: bool = True,
+    *,
+    complex: Literal[True],
+) -> onp.ArrayND[np.complex64, ShapeT]: ...
+@overload  # +int | ~f64 | ~c128 nd, complex: True
 def chirp(
-    t: onp.ToComplex128_ND,
-    f0: float,
-    t1: float,
-    f1: float,
+    t: onp.ToArrayND[complex, npc.inexact64 | npc.integer | np.bool],
+    f0: onp.ToFloat,
+    t1: onp.ToFloat,
+    f1: onp.ToFloat,
     method: _ChirpMethod = "linear",
     phi: float = 0,
     vertex_zero: bool = True,
@@ -145,33 +172,33 @@ def chirp(
 @overload  # ~c128 0d
 def chirp(
     t: onp.ToJustComplex128 | np.complex64,
-    f0: float,
-    t1: float,
-    f1: float,
+    f0: onp.ToFloat,
+    t1: onp.ToFloat,
+    f1: onp.ToFloat,
     method: _ChirpMethod = "linear",
     phi: float = 0,
     vertex_zero: bool = True,
     *,
     complex: bool = False,
 ) -> np.complex128: ...
-@overload  # ~c128 Nd
-def chirp[ShapeT: tuple[int, ...]](
-    t: onp.ArrayND[npc.complexfloating128 | npc.complexfloating64, ShapeT],
-    f0: float,
-    t1: float,
-    f1: float,
+@overload  # Nd T
+def chirp[ComplexT: npc.complexfloating, ShapeT: tuple[int, ...]](
+    t: onp.ArrayND[ComplexT, ShapeT],
+    f0: onp.ToFloat,
+    t1: onp.ToFloat,
+    f1: onp.ToFloat,
     method: _ChirpMethod = "linear",
     phi: float = 0,
     vertex_zero: bool = True,
     *,
     complex: bool = False,
-) -> onp.ArrayND[np.complex128, ShapeT]: ...
+) -> onp.ArrayND[ComplexT, ShapeT]: ...
 @overload  # ~c128 nd
 def chirp(
     t: onp.ToJustComplex128_ND | onp.ToJustComplex64_ND,
-    f0: float,
-    t1: float,
-    f1: float,
+    f0: onp.ToFloat,
+    t1: onp.ToFloat,
+    f1: onp.ToFloat,
     method: _ChirpMethod = "linear",
     phi: float = 0,
     vertex_zero: bool = True,
@@ -181,9 +208,9 @@ def chirp(
 @overload  # fallback (known shape)
 def chirp[ShapeT: tuple[int, ...]](
     t: onp.ArrayND[npc.number | np.bool, ShapeT],
-    f0: float,
-    t1: float,
-    f1: float,
+    f0: onp.ToFloat,
+    t1: onp.ToFloat,
+    f1: onp.ToFloat,
     method: _ChirpMethod = "linear",
     phi: float = 0,
     vertex_zero: bool = True,
@@ -193,9 +220,9 @@ def chirp[ShapeT: tuple[int, ...]](
 @overload  # fallback (unknown shape)
 def chirp(
     t: onp.ToComplexND,
-    f0: float,
-    t1: float,
-    f1: float,
+    f0: onp.ToFloat,
+    t1: onp.ToFloat,
+    f1: onp.ToFloat,
     method: _ChirpMethod = "linear",
     phi: float = 0,
     vertex_zero: bool = True,
@@ -217,27 +244,62 @@ def sweep_poly(
 
 #
 @overload  # shape: 1d, dtype is not given
-def unit_impulse(shape: onp.ToInt, idx: _ToIdx | None = None, dtype: type[float] = ...) -> onp.Array1D[np.float64]: ...
+def unit_impulse(
+    shape: onp.ToInt,
+    idx: _ToIdx | None = None,
+    dtype: onp.AnyFloat64DType | None = None,
+    *,
+    xp: None = None,
+    device: Literal["cpu"] | None = None,
+) -> onp.Array1D[np.float64]: ...
 @overload  # shape: T, dtype is not given
 def unit_impulse[ShapeT: tuple[int, ...]](
-    shape: ShapeT, idx: _ToIdx | None = None, dtype: type[float] = ...
+    shape: ShapeT,
+    idx: _ToIdx | None = None,
+    dtype: onp.AnyFloat64DType | None = None,
+    *,
+    xp: None = None,
+    device: Literal["cpu"] | None = None,
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # shape: nd, dtype is not given
 def unit_impulse(
-    shape: AnyShape, idx: _ToIdx | None = None, dtype: type[float] = ...
+    shape: AnyShape,
+    idx: _ToIdx | None = None,
+    dtype: onp.AnyFloat64DType | None = None,
+    *,
+    xp: None = None,
+    device: Literal["cpu"] | None = None,
 ) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
 @overload  # shape: 1d, dtype is given
 def unit_impulse[ScalarT: np.generic](
-    shape: onp.ToInt, idx: _ToIdx | None, dtype: onp.ToDType[ScalarT]
+    shape: onp.ToInt, idx: _ToIdx | None, dtype: onp.ToDType[ScalarT], *, xp: None = None, device: Literal["cpu"] | None = None
 ) -> onp.Array1D[ScalarT]: ...
 @overload  # shape: T, dtype is given
 def unit_impulse[ScalarT: np.generic, ShapeT: tuple[int, ...]](
-    shape: ShapeT, idx: _ToIdx | None, dtype: onp.ToDType[ScalarT]
+    shape: ShapeT, idx: _ToIdx | None, dtype: onp.ToDType[ScalarT], *, xp: None = None, device: Literal["cpu"] | None = None
 ) -> onp.ArrayND[ScalarT, ShapeT]: ...
 @overload  # shape: nd, dtype is given
 def unit_impulse[ScalarT: np.generic](
-    shape: AnyShape, idx: _ToIdx | None, dtype: onp.ToDType[ScalarT]
+    shape: AnyShape, idx: _ToIdx | None, dtype: onp.ToDType[ScalarT], *, xp: None = None, device: Literal["cpu"] | None = None
 ) -> onp.ArrayND[ScalarT, _WorkaroundForPyright]: ...
+@overload  # fallback
+def unit_impulse(
+    shape: onp.ToInt | AnyShape,
+    idx: _ToIdx | None = None,
+    dtype: npt.DTypeLike | None = None,
+    *,
+    xp: None = None,
+    device: Literal["cpu"] | None = None,
+) -> onp.ArrayND[Any, Any]: ...
+@overload  # xp: ModuleType
+def unit_impulse(
+    shape: onp.ToInt | AnyShape,
+    idx: _ToIdx | None = None,
+    dtype: object | None = None,
+    *,
+    xp: ModuleType,
+    device: object | None = None,
+) -> Incomplete: ...
 
 #
 @overload  # "cutoff"
@@ -293,19 +355,19 @@ def gausspulse(
     retquad: onp.ToTrue,
     retenv: onp.ToTrue,
 ) -> tuple[np.float64, np.float64, np.float64]: ...
-@overload  # Nd
-def gausspulse[ShapeT: tuple[int, ...]](
-    t: onp.ArrayND[_ToFloat, ShapeT],
+@overload  # Nd T
+def gausspulse[FloatT: npc.floating, ShapeT: tuple[int, ...]](
+    t: onp.ArrayND[FloatT, ShapeT],
     fc: onp.ToFloat = 1000,
     bw: onp.ToFloat = 0.5,
     bwr: onp.ToFloat = -6,
     tpr: onp.ToFloat = -60,
     retquad: onp.ToFalse = False,
     retenv: onp.ToFalse = False,
-) -> onp.ArrayND[np.float64, ShapeT]: ...
-@overload  # Nd, retenv
-def gausspulse[ShapeT: tuple[int, ...]](
-    t: onp.ArrayND[_ToFloat, ShapeT],
+) -> onp.ArrayND[FloatT, ShapeT]: ...
+@overload  # Nd T, retenv
+def gausspulse[FloatT: npc.floating, ShapeT: tuple[int, ...]](
+    t: onp.ArrayND[FloatT, ShapeT],
     fc: onp.ToFloat = 1000,
     bw: onp.ToFloat = 0.5,
     bwr: onp.ToFloat = -6,
@@ -313,10 +375,10 @@ def gausspulse[ShapeT: tuple[int, ...]](
     retquad: onp.ToFalse = False,
     *,
     retenv: onp.ToTrue,
-) -> _Tuple2[onp.ArrayND[np.float64, ShapeT]]: ...
-@overload  # Nd, retquad
-def gausspulse[ShapeT: tuple[int, ...]](
-    t: onp.ArrayND[_ToFloat, ShapeT],
+) -> _Tuple2[onp.ArrayND[FloatT, ShapeT]]: ...
+@overload  # Nd T, retquad
+def gausspulse[FloatT: npc.floating, ShapeT: tuple[int, ...]](
+    t: onp.ArrayND[FloatT, ShapeT],
     fc: onp.ToFloat = 1000,
     bw: onp.ToFloat = 0.5,
     bwr: onp.ToFloat = -6,
@@ -324,10 +386,10 @@ def gausspulse[ShapeT: tuple[int, ...]](
     *,
     retquad: onp.ToTrue,
     retenv: onp.ToFalse = False,
-) -> _Tuple2[onp.ArrayND[np.float64, ShapeT]]: ...
-@overload  # Nd, retquad, retenv
-def gausspulse[ShapeT: tuple[int, ...]](
-    t: onp.ArrayND[_ToFloat, ShapeT],
+) -> _Tuple2[onp.ArrayND[FloatT, ShapeT]]: ...
+@overload  # Nd T, retquad, retenv
+def gausspulse[FloatT: npc.floating, ShapeT: tuple[int, ...]](
+    t: onp.ArrayND[FloatT, ShapeT],
     fc: onp.ToFloat = 1000,
     bw: onp.ToFloat = 0.5,
     bwr: onp.ToFloat = -6,
@@ -335,10 +397,10 @@ def gausspulse[ShapeT: tuple[int, ...]](
     *,
     retquad: onp.ToTrue,
     retenv: onp.ToTrue,
-) -> _Tuple3[onp.ArrayND[np.float64, ShapeT]]: ...
+) -> _Tuple3[onp.ArrayND[FloatT, ShapeT]]: ...
 @overload  # nd
 def gausspulse(
-    t: onp.ToFloatND,
+    t: onp.ToArrayND[float, np.float64 | npc.integer | np.bool],
     fc: onp.ToFloat = 1000,
     bw: onp.ToFloat = 0.5,
     bwr: onp.ToFloat = -6,
@@ -348,7 +410,7 @@ def gausspulse(
 ) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
 @overload  # nd, retenv
 def gausspulse(
-    t: onp.ToFloatND,
+    t: onp.ToArrayND[float, np.float64 | npc.integer | np.bool],
     fc: onp.ToFloat = 1000,
     bw: onp.ToFloat = 0.5,
     bwr: onp.ToFloat = -6,
@@ -359,7 +421,7 @@ def gausspulse(
 ) -> _Tuple2[onp.ArrayND[np.float64, _WorkaroundForPyright]]: ...
 @overload  # nd, retquad
 def gausspulse(
-    t: onp.ToFloatND,
+    t: onp.ToArrayND[float, np.float64 | npc.integer | np.bool],
     fc: onp.ToFloat = 1000,
     bw: onp.ToFloat = 0.5,
     bwr: onp.ToFloat = -6,
@@ -370,7 +432,7 @@ def gausspulse(
 ) -> _Tuple2[onp.ArrayND[np.float64, _WorkaroundForPyright]]: ...
 @overload  # nd, retquad, retenv
 def gausspulse(
-    t: onp.ToFloatND,
+    t: onp.ToArrayND[float, np.float64 | npc.integer | np.bool],
     fc: onp.ToFloat = 1000,
     bw: onp.ToFloat = 0.5,
     bwr: onp.ToFloat = -6,

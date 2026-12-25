@@ -1,3 +1,6 @@
+from collections.abc import Sequence
+from typing import Any
+
 import numpy as np
 import optype.numpy as onp
 from optype.test import assert_subtype
@@ -26,6 +29,10 @@ from .test_basic import (
 )
 from scipy.fft import dct, dctn, dst, dstn, idct, idctn, idst, idstn
 
+_c64_1d_list: list[onp.Array1D[np.complex64]]
+_py_c_seq: Sequence[complex]
+_any_nd_list: list[onp.ArrayND[Any]]
+
 ###
 # NOTE: the signatures are practically equivalent
 
@@ -51,6 +58,9 @@ assert_subtype[onp.Array2D[np.longdouble]](dct(f80_2d))
 assert_subtype[onp.Array2D[np.complex64]](dct(c64_2d))
 assert_subtype[onp.Array2D[np.complex128]](dct(c128_2d))
 assert_subtype[onp.Array2D[np.clongdouble]](dct(c160_2d))
+assert_subtype[onp.ArrayND[np.float64 | Any]](dct(_c64_1d_list))
+assert_subtype[onp.ArrayND[np.complex128]](dct(_py_c_seq))
+assert_subtype[onp.ArrayND[np.float64]](dct(_any_nd_list))
 # idct
 assert_subtype[onp.Array1D[np.float64]](idct(int_1d))
 assert_subtype[onp.Array1D[np.float64]](idct(float_1d))
@@ -73,6 +83,8 @@ assert_subtype[onp.Array2D[np.longdouble]](idct(f80_2d))
 assert_subtype[onp.Array2D[np.complex64]](idct(c64_2d))
 assert_subtype[onp.Array2D[np.complex128]](idct(c128_2d))
 assert_subtype[onp.Array2D[np.clongdouble]](idct(c160_2d))
+assert_subtype[onp.ArrayND[np.float64 | Any]](idct(_c64_1d_list))
+assert_subtype[onp.ArrayND[np.complex128]](idct(_py_c_seq))
 
 # dst
 assert_subtype[onp.Array1D[np.float64]](dst(int_1d))
@@ -96,6 +108,8 @@ assert_subtype[onp.Array2D[np.longdouble]](dst(f80_2d))
 assert_subtype[onp.Array2D[np.complex64]](dst(c64_2d))
 assert_subtype[onp.Array2D[np.complex128]](dst(c128_2d))
 assert_subtype[onp.Array2D[np.clongdouble]](dst(c160_2d))
+assert_subtype[onp.ArrayND[np.float64 | Any]](dst(_c64_1d_list))
+assert_subtype[onp.ArrayND[np.complex128]](dst(_py_c_seq))
 # idst
 assert_subtype[onp.Array1D[np.float64]](idst(int_1d))
 assert_subtype[onp.Array1D[np.float64]](idst(float_1d))
@@ -118,6 +132,8 @@ assert_subtype[onp.Array2D[np.longdouble]](idst(f80_2d))
 assert_subtype[onp.Array2D[np.complex64]](idst(c64_2d))
 assert_subtype[onp.Array2D[np.complex128]](idst(c128_2d))
 assert_subtype[onp.Array2D[np.clongdouble]](idst(c160_2d))
+assert_subtype[onp.ArrayND[np.float64 | Any]](idst(_c64_1d_list))
+assert_subtype[onp.ArrayND[np.complex128]](idst(_py_c_seq))
 
 # dctn
 assert_subtype[onp.Array1D[np.float64]](dctn(int_1d))
@@ -141,6 +157,8 @@ assert_subtype[onp.Array2D[np.longdouble]](dctn(f80_2d))
 assert_subtype[onp.Array2D[np.complex64]](dctn(c64_2d))
 assert_subtype[onp.Array2D[np.complex128]](dctn(c128_2d))
 assert_subtype[onp.Array2D[np.clongdouble]](dctn(c160_2d))
+assert_subtype[onp.ArrayND[np.float64 | Any]](dctn(_c64_1d_list))
+assert_subtype[onp.ArrayND[np.complex128]](dctn(_py_c_seq))
 # idctn
 assert_subtype[onp.Array1D[np.float64]](idctn(int_1d))
 assert_subtype[onp.Array1D[np.float64]](idctn(float_1d))
@@ -163,6 +181,8 @@ assert_subtype[onp.Array2D[np.longdouble]](idctn(f80_2d))
 assert_subtype[onp.Array2D[np.complex64]](idctn(c64_2d))
 assert_subtype[onp.Array2D[np.complex128]](idctn(c128_2d))
 assert_subtype[onp.Array2D[np.clongdouble]](idctn(c160_2d))
+assert_subtype[onp.ArrayND[np.float64 | Any]](idctn(_c64_1d_list))
+assert_subtype[onp.ArrayND[np.complex128]](idctn(_py_c_seq))
 
 # dstn
 assert_subtype[onp.Array1D[np.float64]](dstn(int_1d))
@@ -186,6 +206,8 @@ assert_subtype[onp.Array2D[np.longdouble]](dstn(f80_2d))
 assert_subtype[onp.Array2D[np.complex64]](dstn(c64_2d))
 assert_subtype[onp.Array2D[np.complex128]](dstn(c128_2d))
 assert_subtype[onp.Array2D[np.clongdouble]](dstn(c160_2d))
+assert_subtype[onp.ArrayND[np.float64 | Any]](dstn(_c64_1d_list))
+assert_subtype[onp.ArrayND[np.complex128]](dstn(_py_c_seq))
 # idstn
 assert_subtype[onp.Array1D[np.float64]](idstn(int_1d))
 assert_subtype[onp.Array1D[np.float64]](idstn(float_1d))
@@ -208,3 +230,5 @@ assert_subtype[onp.Array2D[np.longdouble]](idstn(f80_2d))
 assert_subtype[onp.Array2D[np.complex64]](idstn(c64_2d))
 assert_subtype[onp.Array2D[np.complex128]](idstn(c128_2d))
 assert_subtype[onp.Array2D[np.clongdouble]](idstn(c160_2d))
+assert_subtype[onp.ArrayND[np.float64 | Any]](idstn(_c64_1d_list))
+assert_subtype[onp.ArrayND[np.complex128]](idstn(_py_c_seq))

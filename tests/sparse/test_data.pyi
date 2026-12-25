@@ -1,6 +1,7 @@
-from typing import assert_type
+from typing import Any, assert_type
 
 import numpy as np
+import optype.numpy.compat as npc
 
 from ._types import ScalarType, bsr_arr, bsr_mat, coo_arr, coo_mat, csc_arr, csc_mat, csr_arr, csr_mat, dia_arr, dia_mat
 from scipy import sparse
@@ -22,10 +23,12 @@ csc_arr_ui32_64: sparse.csc_array[np.uint32 | np.int32 | np.uint64 | np.int64]
 csc_mat_ui16: sparse.csc_matrix[np.uint16 | np.int16]
 csc_mat_ui32_64: sparse.csc_matrix[np.uint32 | np.int32 | np.uint64 | np.int64]
 
+csr_arr_integer: sparse.csr_array[npc.integer]
 csr_arr_ui16: sparse.csr_array[np.uint16 | np.int16]
 csr_arr_ui32_64: sparse.csr_array[np.uint32 | np.int32 | np.uint64 | np.int64]
 csr_mat_ui16: sparse.csr_matrix[np.uint16 | np.int16]
 csr_mat_ui32_64: sparse.csr_matrix[np.uint32 | np.int32 | np.uint64 | np.int64]
+csr_mat_any: sparse.csr_matrix
 
 dia_arr_ui16: sparse.dia_array[np.uint16 | np.int16]
 dia_arr_ui32_64: sparse.dia_array[np.uint32 | np.int32 | np.uint64 | np.int64]
@@ -34,9 +37,9 @@ dia_mat_ui32_64: sparse.dia_matrix[np.uint32 | np.int32 | np.uint64 | np.int64]
 
 ###
 
-# NOTE: the sign method shares the same signature with ceil, floor, rint, and trunc
+# NOTE: the sign method shares the same signature with ceil, floor, and trunc
 
-# NOTE: the sqrt method shares the same signature with expm1, log1p, sin, arcsin,
+# NOTE: the sqrt method shares the same signature with rint, expm1, log1p, sin, arcsin,
 #   sinh, arcsinh, tan, arctan, tanh, arctanh, deg2rad, and rad2deg
 
 ###
@@ -85,11 +88,15 @@ assert_type(csr_arr.sign(), sparse.csr_array[ScalarType])
 assert_type(csr_arr.sqrt(), sparse.csr_array[ScalarType])
 assert_type(csr_arr_ui16.sqrt(), sparse.csr_array[np.float32])
 assert_type(csr_arr_ui32_64.sqrt(), sparse.csr_array[np.float64])
+assert_type(csr_arr_integer.sqrt(), sparse.csr_array[Any])
+assert_type(csr_arr_ui16.rint(), sparse.csr_array[np.float32])
+assert_type(csr_arr_ui32_64.rint(), sparse.csr_array[np.float64])
 
 assert_type(csr_mat.sign(), sparse.csr_matrix[ScalarType])
 assert_type(csr_mat.sqrt(), sparse.csr_matrix[ScalarType])
 assert_type(csr_mat_ui16.sqrt(), sparse.csr_matrix[np.float32])
 assert_type(csr_mat_ui32_64.sqrt(), sparse.csr_matrix[np.float64])
+assert_type(csr_mat_any.sqrt(), sparse.csr_matrix[Any])
 
 ###
 # DIA

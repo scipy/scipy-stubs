@@ -15,6 +15,7 @@ _csr_arr: sparse.csr_array[_ScalarType, tuple[int, int]]
 _csr_mat: sparse.csr_matrix[_ScalarType]
 _csr_arr_bool: sparse.csr_array[np.bool, tuple[int, int]]
 _csr_mat_bool: sparse.csr_matrix[np.bool]
+_i32: np.int32
 
 ###
 
@@ -81,3 +82,4 @@ assert_type(bellman_ford(_csr_arr, indices=0, return_predecessors=True), tuple[o
 
 assert_type(yen(_csr_arr, 0, 1, 2), onp.Array1D[np.float64])
 assert_type(yen(_csr_arr, 0, 1, 2, return_predecessors=True), tuple[onp.Array1D[np.float64], onp.Array2D[np.int32]])
+assert_type(yen(_csr_arr, 0, _i32, _i32), onp.Array1D[np.float64])

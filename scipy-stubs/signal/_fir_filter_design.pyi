@@ -37,7 +37,7 @@ def firwin(
 #
 @overload  # `fc` required, `circular=True`
 def firwin_2d(
-    hsize: tuple[int, int],
+    hsize: tuple[int, int] | list[int],
     window: _ToWindow,
     *,
     fc: float | onp.ToFloat1D,
@@ -48,7 +48,7 @@ def firwin_2d(
 ) -> onp.Array2D[np.float64]: ...
 @overload  # `fc` optional, `circular=False` (default)
 def firwin_2d(
-    hsize: tuple[int, int],
+    hsize: tuple[int, int] | list[int],
     window: Sequence[_ToWindow],
     *,
     fc: float | onp.ToFloat1D | None = None,
@@ -71,13 +71,13 @@ def firwin2(
 ) -> onp.Array1D[np.float64]: ...
 
 #
-@overload
 def firls(
-    numtaps: int, bands: onp.ToFloat1D, desired: onp.ToFloat1D, *, weight: onp.ToFloat1D | None = None, fs: float | None = None
-) -> onp.Array1D[np.float64]: ...
-@overload
-def firls(
-    numtaps: int, bands: onp.ToFloat2D, desired: onp.ToFloat2D, *, weight: onp.ToFloat1D | None = None, fs: float | None = None
+    numtaps: int,
+    bands: onp.ToFloat1D | onp.ToFloat2D,
+    desired: onp.ToFloat1D | onp.ToFloat2D,
+    *,
+    weight: onp.ToFloat1D | None = None,
+    fs: float | None = None,
 ) -> onp.Array1D[np.float64]: ...
 
 #

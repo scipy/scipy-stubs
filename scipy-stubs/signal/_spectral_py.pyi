@@ -1,9 +1,7 @@
 from collections.abc import Callable
 from typing import Any, Literal, overload
-from typing_extensions import deprecated
 
 import numpy as np
-import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -30,36 +28,29 @@ type _Scaling = Literal["density", "spectrum"]
 type _LegacyScaling = Literal["psd", "spectrum"]
 type _Average = Literal["mean", "median"]
 type _Boundary = Literal["even", "odd", "constant", "zeros"] | None
-type _Normalize = Literal["power", "normalize", "amplitude"] | bool
 
 ###
 
-@overload
+@overload  # normalize=<other> (default)
 def lombscargle(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
     freqs: onp.ToFloat1D,
     *,
-    precenter: op.JustObject = ...,
-    normalize: _Normalize = False,
+    normalize: Literal["power", "normalize"] | bool = False,
     weights: onp.ToFloat1D | None = None,
     floating_mean: bool = False,
 ) -> _float64_1d: ...
-@overload
-@deprecated(
-    "The `precenter` argument is deprecated and will be removed in SciPy 2.0. "
-    "The functionality can be substituted by passing `y - y.mean()` to `y`."
-)
+@overload  # normalize="amplitude"
 def lombscargle(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
     freqs: onp.ToFloat1D,
     *,
-    precenter: bool,
-    normalize: _Normalize = False,
+    normalize: Literal["amplitude"],
     weights: onp.ToFloat1D | None = None,
     floating_mean: bool = False,
-) -> _float64_1d: ...
+) -> onp.Array1D[np.complex128]: ...
 
 # NOTE: 9/9 of mypy's false positive `overload-overlap` errors in this module are only reported with numpy<2.5
 # mypy: disable-error-code=overload-overlap
@@ -499,7 +490,7 @@ def istft(
     noverlap: int | None = None,
     nfft: int | None = None,
     *,
-    input_onesided: bool,
+    input_onesided: bool = True,
     boundary: bool = True,
     time_axis: int = -1,
     freq_axis: int = -2,

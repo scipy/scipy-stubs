@@ -63,7 +63,7 @@ def quantile(
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] | None = None,
-    weights: onp.ToJustFloatStrict1D | None = None,
+    weights: onp.ToFloatStrict1D | None = None,
 ) -> np.float64: ...
 @overload  # 2d T, 0d float
 def quantile[FloatT: npc.floating](
@@ -85,7 +85,7 @@ def quantile(
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] | None = None,
-    weights: onp.ToJustFloatStrict1D | None = None,
+    weights: onp.ToFloatStrict1D | None = None,
 ) -> onp.Array1D[np.float64]: ...
 @overload  # 3d T, 0d float
 def quantile[FloatT: npc.floating](
@@ -107,7 +107,7 @@ def quantile(
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] | None = None,
-    weights: onp.ToJustFloatStrict1D | None = None,
+    weights: onp.ToFloatStrict1D | None = None,
 ) -> onp.Array2D[np.float64]: ...
 @overload  # Nd, >0d
 def quantile(
@@ -118,7 +118,7 @@ def quantile(
     axis: int | None = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: bool | None = None,
-    weights: onp.ToJustFloatND | None = None,
+    weights: onp.ToFloatND | None = None,
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # axis=None, ?d T, 0d float
 def quantile[FloatT: npc.floating](
@@ -133,25 +133,14 @@ def quantile[FloatT: npc.floating](
 ) -> FloatT: ...
 @overload  # axis=None, ?d +f64, 0d float
 def quantile(
-    x: onp.ToArrayND[float, npc.integer],
+    x: onp.ToArrayND[float, npc.integer | npc.floating64],
     p: onp.ToJustFloat,
     *,
     method: _QuantileMethodAll = "linear",
     axis: None,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] | None = None,
-    weights: onp.ToJustFloatND | None = None,
-) -> np.float64: ...
-@overload  # axis=None
-def quantile(
-    x: onp.ToFloatND,
-    p: npc.floating,
-    *,
-    method: _QuantileMethodAll = "linear",
-    axis: None,
-    nan_policy: NanPolicy = "propagate",
-    keepdims: Literal[False] | None = None,
-    weights: onp.ToJustFloatND | None = None,
+    weights: onp.ToFloatND | None = None,
 ) -> np.float64: ...
 @overload  # keepdims=True, ?d T, 0d float
 def quantile[FloatT: npc.floating, ShapeT: tuple[int, ...]](
@@ -166,37 +155,37 @@ def quantile[FloatT: npc.floating, ShapeT: tuple[int, ...]](
 ) -> onp.ArrayND[FloatT, ShapeT]: ...
 @overload  # keepdims=True, ?d +f64
 def quantile(
-    x: onp.ToArrayND[float, npc.integer],
+    x: onp.ToArrayND[float, npc.integer | npc.floating64],
     p: onp.ToJustFloat | onp.ToJustFloatND,
     *,
     method: _QuantileMethodAll = "linear",
     axis: int | None = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[True],
-    weights: onp.ToJustFloatND | None = None,
+    weights: onp.ToFloatND | None = None,
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # keepdims=True
 def quantile(
     x: onp.ToFloatND,
-    p: npc.floating | onp.ToJustFloatND,
+    p: onp.ToJustFloat | onp.ToJustFloatND,
     *,
     method: _QuantileMethodAll = "linear",
     axis: int | None = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[True],
-    weights: onp.ToJustFloatND | None = None,
-) -> onp.ArrayND[np.float64]: ...
-@overload  # Nd, Nd  (fallback)
+    weights: onp.ToFloatND | None = None,
+) -> onp.ArrayND[np.float64 | Any]: ...
+@overload  # ?d, 0d  (fallback)
 def quantile(
     x: onp.ToFloatND,
-    p: onp.ToJustFloat | onp.ToJustFloatND,
+    p: onp.ToJustFloat,
     *,
     method: _QuantileMethodAll = "linear",
-    axis: int = 0,
+    axis: int | None = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: bool | None = None,
-    weights: onp.ToJustFloatND | None = None,
-) -> np.float64 | onp.ArrayND[np.float64] | Any: ...
+    weights: onp.ToFloatND | None = None,
+) -> np.float64 | Any: ...
 
 #
 @overload  # ?d T, 0d float (workaround)
@@ -211,8 +200,8 @@ def estimated_cdf[FloatT: npc.floating](
 ) -> FloatT | onp.ArrayND[FloatT]: ...
 @overload  # ?d +f64, 0d float (workaround)
 def estimated_cdf(
-    x: onp.ArrayND[npc.integer, _JustND],
-    y: float,
+    x: onp.ArrayND[npc.integer | npc.floating64, _JustND],
+    y: float | npc.integer,
     *,
     method: _QuantileMethod = "linear",
     axis: int | None = 0,
@@ -231,8 +220,8 @@ def estimated_cdf[FloatT: npc.floating](
 ) -> FloatT: ...
 @overload  # 1d +f64, 0d float
 def estimated_cdf(
-    x: onp.ToArrayStrict1D[float, npc.integer],
-    y: float,
+    x: onp.ToArrayStrict1D[float, npc.integer | npc.floating64],
+    y: float | npc.integer,
     *,
     method: _QuantileMethod = "linear",
     axis: int | None = 0,
@@ -255,17 +244,17 @@ def estimated_cdf[FloatT: npc.floating](
     y: float,
     *,
     method: _QuantileMethod = "linear",
-    axis: int | None = 0,
+    axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] | None = None,
 ) -> onp.Array1D[FloatT]: ...
 @overload  # 2d +f64, 0d float
 def estimated_cdf(
-    x: onp.ToArrayStrict2D[float, npc.integer],
-    y: float,
+    x: onp.ToArrayStrict2D[float, npc.integer | npc.floating64],
+    y: float | npc.integer,
     *,
     method: _QuantileMethod = "linear",
-    axis: int | None = 0,
+    axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] | None = None,
 ) -> onp.Array1D[np.float64]: ...
@@ -285,17 +274,17 @@ def estimated_cdf[FloatT: npc.floating](
     y: float,
     *,
     method: _QuantileMethod = "linear",
-    axis: int | None = 0,
+    axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] | None = None,
 ) -> onp.Array2D[FloatT]: ...
 @overload  # 3d +f64, 0d float
 def estimated_cdf(
-    x: onp.ToArrayStrict3D[float, npc.integer],
-    y: float,
+    x: onp.ToArrayStrict3D[float, npc.integer | npc.floating64],
+    y: float | npc.integer,
     *,
     method: _QuantileMethod = "linear",
-    axis: int | None = 0,
+    axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] | None = None,
 ) -> onp.Array2D[np.float64]: ...
@@ -309,6 +298,16 @@ def estimated_cdf(
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[True],
 ) -> onp.Array3D[np.float64]: ...
+@overload  # Nd, 0d float, axis=None
+def estimated_cdf(
+    x: onp.ToFloatND,
+    y: float,
+    *,
+    method: _QuantileMethod = "linear",
+    axis: None,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: Literal[False] | None = None,
+) -> np.float64 | Any: ...
 @overload  # Nd T, 0d float
 def estimated_cdf[FloatT: npc.floating](
     x: onp.ToArrayND[FloatT, FloatT],
@@ -321,8 +320,8 @@ def estimated_cdf[FloatT: npc.floating](
 ) -> onp.ArrayND[FloatT] | Any: ...
 @overload  # Nd +f64, 0d float
 def estimated_cdf(
-    x: onp.ToArrayND[float, npc.integer],
-    y: float,
+    x: onp.ToArrayND[float, npc.integer | npc.floating64],
+    y: float | npc.integer,
     *,
     method: _QuantileMethod = "linear",
     axis: int | None = 0,
@@ -352,7 +351,7 @@ def estimated_cdf(
 @overload  # Nd +f64, Nd ~f64
 def estimated_cdf(
     x: onp.ToFloat64_ND,
-    y: onp.ArrayND[npc.floating64],
+    y: onp.ToArrayND[float, npc.floating64],
     *,
     method: _QuantileMethod = "linear",
     axis: int | None = 0,
@@ -361,18 +360,8 @@ def estimated_cdf(
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # Nd ~f64, Nd +f64
 def estimated_cdf(
-    x: onp.ArrayND[npc.floating64],
+    x: onp.ToArrayND[float, npc.floating64],
     y: onp.ToFloat64_ND,
-    *,
-    method: _QuantileMethod = "linear",
-    axis: int | None = 0,
-    nan_policy: NanPolicy = "propagate",
-    keepdims: bool | None = None,
-) -> onp.ArrayND[np.float64]: ...
-@overload  # Nd ~f32, Nd float
-def estimated_cdf(
-    x: onp.ToArrayND[Never, npc.floating32 | npc.floating16],
-    y: onp.SequenceND[float],
     *,
     method: _QuantileMethod = "linear",
     axis: int | None = 0,
@@ -382,7 +371,7 @@ def estimated_cdf(
 @overload  # Nd float, Nd T
 def estimated_cdf[FloatT: npc.floating](
     x: onp.ToArrayND[float, FloatT],
-    y: onp.ToArrayND[FloatT, FloatT],
+    y: op.Just[onp.ArrayND[FloatT]],
     *,
     method: _QuantileMethod = "linear",
     axis: int | None = 0,
@@ -409,3 +398,13 @@ def estimated_cdf(
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[True],
 ) -> onp.ArrayND[np.float64 | Any]: ...
+@overload  # Nd +floating, 0d +floating  (fallback)
+def estimated_cdf(
+    x: onp.ToFloatND,
+    y: onp.ToFloat,
+    *,
+    method: _QuantileMethod = "linear",
+    axis: int | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool | None = None,
+) -> np.float64 | Any: ...

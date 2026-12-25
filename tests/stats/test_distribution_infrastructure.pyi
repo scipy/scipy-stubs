@@ -1,5 +1,6 @@
 # type-tests for `stats/_distribution_infrastructure.pyi`
 
+from collections.abc import Callable
 from typing import Any, assert_type, type_check_only
 
 import numpy as np
@@ -7,15 +8,15 @@ import optype.numpy as onp
 from matplotlib.axes import Axes
 from optype.test import assert_subtype
 
-from scipy.stats import Mixture, Uniform, abs, distributions, exp, log, make_distribution, order_statistic, truncate
-from scipy.stats._distribution_infrastructure import (
+from scipy.stats import Binomial, Mixture, Uniform, abs, distributions, exp, log, make_distribution, order_statistic, truncate
+from scipy.stats._univariate_distribution._core import (
     ContinuousDistribution,
+    DiscreteDistribution,
     FoldedDistribution,
     MonotonicTransformedDistribution,
-    OrderStatisticDistribution,
     ShiftedScaledDistribution,
-    TruncatedDistribution,
 )
+from scipy.stats._univariate_distribution._extensions import OrderStatisticDistribution, TruncatedDistribution
 
 ###
 
@@ -23,9 +24,11 @@ type _0d = tuple[()]  # ruff: ignore[snake-case-type-alias]
 type _1d = tuple[int]  # ruff: ignore[snake-case-type-alias]
 type _2d = tuple[int, int]  # ruff: ignore[snake-case-type-alias]
 type _3d = tuple[int, int, int]  # ruff: ignore[snake-case-type-alias]
+type _1nd = tuple[int, *tuple[Any, ...]]  # ruff: ignore[snake-case-type-alias]
 
 ###
 
+_i64: np.int64
 _i64_1d: onp.Array1D[np.int64]
 _i64_2d: onp.Array2D[np.int64]
 
@@ -37,6 +40,10 @@ _uniform_0d_f64: Uniform[_0d, np.float64]
 _uniform_1d_f64: Uniform[_1d, np.float64]
 _uniform_2d_f64: Uniform[_2d, np.float64]
 _uniform_3d_f64: Uniform[_3d, np.float64]
+_uniform_1nd_f64: Uniform[_1nd, np.float64]
+_uniform_nd_f64: Uniform[tuple[Any, ...], np.float64]
+
+_binomial_0d: Binomial[_0d]
 
 _ax: Axes
 
@@ -63,10 +70,69 @@ class _MultiDuckRV:
     def support(self) -> dict[str, tuple[float, float]]: ...
     def pdf(self, x: float, /, *, quack: float, swim: float) -> np.float64: ...
 
+@type_check_only
+class _DiscreteDuckRV:
+    @property
+    def __make_distribution_version__(self) -> str: ...
+    @property
+    def parameters(self) -> dict[str, dict[str, str | tuple[float, float]]]: ...
+    @property
+    def support(self) -> tuple[int, str]: ...
+    def pmf(self, x: onp.ArrayND[np.float64], n: float, p: float) -> onp.ArrayND[np.float64]: ...
+    def cdf(self, x: onp.ArrayND[np.float64], n: float, p: float) -> onp.ArrayND[np.float64]: ...
+
+@type_check_only
+class _CDFDuckRV:
+    @property
+    def __make_distribution_version__(self) -> str: ...
+    @property
+    def parameters(self) -> dict[str, tuple[float, float]]: ...
+    @property
+    def support(self) -> tuple[float, float]: ...
+    def cdf(self, x: onp.ArrayND[np.float64], quack: float) -> onp.ArrayND[np.float64]: ...
+
+@type_check_only
+class _ICDFDuckRV:
+    @property
+    def __make_distribution_version__(self) -> str: ...
+    @property
+    def parameters(self) -> dict[str, tuple[float, float]]: ...
+    @property
+    def support(self) -> tuple[float, float]: ...
+    def icdf(self, x: onp.ArrayND[np.float64], quack: float) -> onp.ArrayND[np.float64]: ...
+
+@type_check_only
+class _ArraySupportDuckRV:
+    @property
+    def __make_distribution_version__(self) -> str: ...
+    @property
+    def parameters(self) -> dict[str, tuple[float, float]]: ...
+    @property
+    def support(self) -> tuple[float, Callable[..., onp.ArrayND[np.float64]]]: ...
+    def cdf(self, x: onp.ArrayND[np.float64], quack: float) -> onp.ArrayND[np.float64]: ...
+
 ###
 
 # plot
 assert_type(_uniform_0d_f64.plot(t=("x", -1, 5), ax=_ax), Axes)
+assert_type(_binomial_0d.plot("x", "pmf", ax=_ax), Axes)
+assert_type(_binomial_0d.plot("x", "logpmf", ax=_ax), Axes)
+
+# kurtosis
+assert_type(_uniform_0d_f64.kurtosis(convention=None), np.float64)
+assert_type(_uniform_1d_f64.kurtosis(convention=None), onp.Array1D[np.float64])
+
+# moment
+assert_type(_uniform_0d_f64.moment(0, method="general"), np.float64)
+assert_type(_uniform_1d_f64.moment(0, method="general"), onp.Array1D[np.float64])
+assert_type(_uniform_0d_f64.moment(1, "central", method="general"), np.float64)
+assert_type(_uniform_1d_f64.moment(1, "central", method="general"), onp.Array1D[np.float64])
+
+# lmoment
+assert_type(_uniform_0d_f64.lmoment(2), np.float64)
+assert_type(_uniform_1d_f64.lmoment(2), onp.Array1D[np.float64])
+assert_type(_uniform_0d_f64.lmoment(_i64), np.float64)
+assert_type(_uniform_1d_f64.lmoment(_i64), onp.Array1D[np.float64])
 
 # entropy
 assert_type(_uniform_0d_f64.entropy(), np.float64 | Any)
@@ -75,6 +141,31 @@ assert_type(_uniform_1d_f64.entropy(), onp.Array1D[np.float64 | Any])
 # logentropy
 assert_type(_uniform_0d_f64.logentropy(), np.complex128 | Any)
 assert_type(_uniform_1d_f64.logentropy(), onp.Array1D[np.complex128 | Any])
+
+# pdf
+assert_type(_uniform_1d_f64.pdf(_f64_1d), onp.Array1D[np.float64])
+assert_type(_uniform_1d_f64.pdf(_f64_2d), onp.Array2D[np.float64])
+assert_type(_uniform_2d_f64.pdf(_f64_1d), onp.Array2D[np.float64])
+assert_type(_uniform_1nd_f64.pdf(_f64_1d), onp.ArrayND[np.float64, _1nd])
+
+# cdf
+assert_type(_uniform_1d_f64.cdf(_f64_1d, 0.5), onp.Array1D[np.float64])
+assert_type(_uniform_1d_f64.cdf(_f64_1d, _f64_2d), onp.Array2D[np.float64])
+assert_type(_uniform_2d_f64.cdf(_f64_1d, _f64_1d), onp.Array2D[np.float64])
+assert_type(_uniform_1nd_f64.cdf(_f64_1d, _f64_1d), onp.ArrayND[np.float64, _1nd])
+
+# logcdf
+assert_type(_uniform_0d_f64.logcdf(0.5), np.float64)
+assert_type(_uniform_1d_f64.logcdf(_f64_2d), onp.Array2D[np.float64])
+assert_type(_uniform_0d_f64.logcdf(0.2, 0.5), np.complex128 | Any)
+assert_type(_uniform_1d_f64.logcdf(0.2, 0.5), onp.Array1D[np.complex128 | Any])
+assert_type(_uniform_0d_f64.logcdf(_f64_1d, 0.5), onp.Array1D[np.complex128 | Any])
+assert_type(_uniform_0d_f64.logcdf(0.2, _f64_1d), onp.Array1D[np.complex128 | Any])
+assert_type(_uniform_0d_f64.logcdf(_f64_2d, 0.5), onp.Array2D[np.complex128 | Any])
+assert_type(_uniform_0d_f64.logcdf(0.2, _f64_2d), onp.Array2D[np.complex128 | Any])
+assert_type(_uniform_2d_f64.logcdf(_f64_1d, 0.5), onp.Array2D[np.complex128 | Any])
+assert_type(_uniform_3d_f64.logcdf(_f64_2d, 0.5), onp.ArrayND[np.complex128 | Any] | Any)
+assert_type(_uniform_1nd_f64.logcdf(_f64_1d, 0.5), onp.ArrayND[np.complex128 | Any, _1nd])
 
 # __neg__
 assert_type(-_uniform_0d_f64, ShiftedScaledDistribution[Uniform[_0d, np.float64], np.float64, _0d])
@@ -97,6 +188,9 @@ assert_type(_uniform_3d_f64 / 2.0, ShiftedScaledDistribution[Uniform[_3d, np.flo
 # __pow__
 assert_type(_uniform_1d_f64**2, MonotonicTransformedDistribution[Uniform[_1d, np.float64], _1d])
 
+# __rpow__
+assert_type(2.5**_uniform_1d_f64, MonotonicTransformedDistribution[Uniform[_1d, np.float64], _1d])
+
 # truncate
 assert_type(truncate(_uniform_0d_f64), TruncatedDistribution[Uniform[_0d, np.float64], _0d])
 assert_type(truncate(_uniform_0d_f64, 0, 1), TruncatedDistribution[Uniform[_0d, np.float64], _0d])
@@ -107,6 +201,8 @@ assert_type(truncate(_uniform_2d_f64), TruncatedDistribution[Uniform[_2d, np.flo
 assert_type(truncate(_uniform_2d_f64, 0, 1), TruncatedDistribution[Uniform[_2d, np.float64], _2d])
 assert_type(truncate(_uniform_2d_f64, _f64_1d, _f64_1d), TruncatedDistribution[Uniform[_2d, np.float64], _2d])
 assert_type(truncate(_uniform_2d_f64, _f64_2d, _f64_2d), TruncatedDistribution[Uniform[_2d, np.float64], _2d])
+assert_type(truncate(_uniform_0d_f64, 0, _f64_1d), TruncatedDistribution[Uniform[_0d, np.float64], _1nd] | Any)
+assert_type(truncate(_uniform_0d_f64, 0, _f64_1d).mean(), onp.ArrayND[np.float64, _1nd] | Any)
 
 # order_statistic
 assert_type(order_statistic(_uniform_0d_f64, r=0, n=1), OrderStatisticDistribution[Uniform[_0d, np.float64], _0d])
@@ -115,6 +211,8 @@ assert_type(order_statistic(_uniform_1d_f64, r=_i64_1d, n=_i64_1d), OrderStatist
 assert_type(order_statistic(_uniform_2d_f64, r=0, n=1), OrderStatisticDistribution[Uniform[_2d, np.float64], _2d])
 assert_type(order_statistic(_uniform_2d_f64, r=_i64_1d, n=_i64_1d), OrderStatisticDistribution[Uniform[_2d, np.float64], _2d])
 assert_type(order_statistic(_uniform_2d_f64, r=_i64_2d, n=_i64_2d), OrderStatisticDistribution[Uniform[_2d, np.float64], _2d])
+assert_type(order_statistic(_uniform_0d_f64, r=_i64_1d, n=1), OrderStatisticDistribution[Uniform[_0d, np.float64], _1nd] | Any)
+assert_type(order_statistic(_uniform_0d_f64, r=_i64_1d, n=1).mean(), onp.ArrayND[np.float64, _1nd] | Any)
 
 # exp
 assert_type(exp(_uniform_0d_f64), MonotonicTransformedDistribution[Uniform[_0d, np.float64], _0d])
@@ -133,24 +231,40 @@ assert_type(abs(_uniform_0d_f64), FoldedDistribution[Uniform[_0d, np.float64], n
 assert_type(abs(_uniform_1d_f64), FoldedDistribution[Uniform[_1d, np.float64], np.float64, _1d])
 assert_type(abs(_uniform_2d_f64), FoldedDistribution[Uniform[_2d, np.float64], np.float64, _2d])
 assert_type(abs(_uniform_3d_f64), FoldedDistribution[Uniform[_3d, np.float64], np.float64, _3d])
+assert_type(abs(_uniform_1nd_f64), FoldedDistribution[Uniform[_1nd, np.float64], np.float64, _1nd])
+assert_type(abs(_uniform_nd_f64), FoldedDistribution[Uniform[tuple[Any, ...], np.float64], np.float64, tuple[Any, ...]])
 
 # Mixture
 assert_type(Mixture([_uniform_0d_f64, _uniform_0d_f64]), Mixture[np.float64])
+assert_type(Mixture([_uniform_0d_f64, _binomial_0d]), Mixture[np.float64])
 
 ###
 # make_distribution
 
-assert_subtype[type[ContinuousDistribution]](make_distribution(_DuckRV()))
-assert_subtype[type[ContinuousDistribution]](make_distribution(_MultiDuckRV()))
+assert_subtype[ContinuousDistribution[np.float64, _0d]](make_distribution(_DuckRV())(quack=1.0))
+assert_type(make_distribution(_DuckRV())(quack=_f64_1d).cdf(1.0), onp.Array1D[np.float64])
+assert_subtype[ContinuousDistribution[np.float64, _0d]](make_distribution(_MultiDuckRV())(quack=1.0))
+assert_type(make_distribution(_CDFDuckRV())(quack=_f64_1d).cdf(1.0), onp.Array1D[np.float64])
+assert_subtype[ContinuousDistribution[np.float64, _0d]](make_distribution(_ICDFDuckRV())(quack=1.0))
+assert_subtype[ContinuousDistribution[np.float64, _0d]](make_distribution(_ArraySupportDuckRV())(quack=1.0))
+assert_subtype[DiscreteDistribution[np.float64, _0d]](make_distribution(_DiscreteDuckRV())(n=9, p=0.5))
+assert_type(make_distribution(_DiscreteDuckRV())(n=_i64_1d, p=_f64_1d).cdf(1.0), onp.Array1D[np.float64])
 
 _LogUniform = make_distribution(distributions.loguniform)
-assert_type(_LogUniform(a=1.0, b=2.0).cdf(1.0), np.float64)  # type:ignore[assert-type]  # mypy infers 0d
+assert_type(_LogUniform(a=1.0, b=2.0).cdf(1.0), np.float64)
 assert_type(_LogUniform(a=_f64_1d, b=_f64_1d, cache_policy="no_cache").cdf(1.0), onp.Array1D[np.float64])
+assert_type(_LogUniform(a=_f64_1d, b=_f64_1d, dtype=np.float64, xp=np).cdf(1.0), onp.Array1D[np.float64])
 assert_type(_LogUniform(a=_f64_2d, b=_f64_2d).cdf(1.0), onp.Array2D[np.float64])
-assert_type(_LogUniform(a=_f64_nd, b=_f64_nd).cdf(1.0), onp.ArrayND[np.float64])
+assert_type(_LogUniform(a=_f64_nd, b=_f64_nd).cdf(1.0), onp.ArrayND[np.float64, _1nd])  # pyrefly:ignore[assert-type]
+assert_type(_LogUniform(a=_f64_nd, b=_f64_nd).mean(), onp.ArrayND[np.float64, _1nd])  # pyrefly:ignore[assert-type]
+assert_type(_LogUniform(a=1.0, b=_f64_1d).mean(), onp.ArrayND[np.float64, tuple[int, *tuple[Any, ...]]] | Any)
+assert_type(_LogUniform(a=1.0, b=2.0).a, Any)
 
 _Geometric = make_distribution(distributions.geom)
-assert_type(_Geometric(p=0.5).cdf(1.0), np.float64)  # type:ignore[assert-type]  # mypy infers 0d
+assert_type(_Geometric(p=0.5).cdf(1.0), np.float64)
 assert_type(_Geometric(p=_f64_1d, validation_policy="skip_all").cdf(1.0), onp.Array1D[np.float64])
+assert_type(_Geometric(p=_f64_1d, dtype=np.float64, device="cpu").cdf(1.0), onp.Array1D[np.float64])
 assert_type(_Geometric(p=_f64_2d).cdf(1.0), onp.Array2D[np.float64])
-assert_type(_Geometric(p=_f64_nd).cdf(1.0), onp.ArrayND[np.float64])
+assert_type(_Geometric(p=_f64_nd).cdf(1.0), onp.ArrayND[np.float64, _1nd])  # pyrefly:ignore[assert-type]
+assert_type(_Geometric(p=_f64_nd).mean(), onp.ArrayND[np.float64, _1nd])  # pyrefly:ignore[assert-type]
+assert_type(_Geometric(p=0.5).p, Any)

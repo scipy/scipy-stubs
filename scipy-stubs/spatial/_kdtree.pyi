@@ -14,23 +14,50 @@ __all__ = ["KDTree", "Rectangle", "distance_matrix", "minkowski_distance", "mink
 type _Float1D = onp.Array1D[np.float64]
 type _JustAnyShape = tuple[Never, Never, Never, Never]
 
+_FloatT_co = TypeVar("_FloatT_co", bound=npc.floating, default=np.float64 | Any, covariant=True)
 _BoxSizeT_co = TypeVar("_BoxSizeT_co", bound=_Float1D | None, default=_Float1D | None, covariant=True)
 _BoxSizeDataT_co = TypeVar("_BoxSizeDataT_co", bound=_Float1D | None, default=_Float1D | None, covariant=True)
 
 ###
 
-class Rectangle:
-    maxes: Final[onp.Array1D[np.float64]]
-    mins: Final[onp.Array1D[np.float64]]
+class Rectangle(Generic[_FloatT_co]):
+    maxes: onp.Array1D[_FloatT_co]
+    mins: onp.Array1D[_FloatT_co]
     m: Final[int]
 
-    def __init__(self, /, maxes: onp.ToFloat1D, mins: onp.ToFloat1D) -> None: ...
-    def volume(self, /) -> np.float64: ...
+    @overload  # ~f32, ~f32
+    def __init__(self: Rectangle[np.float32], /, maxes: onp.ToJustFloat32_1D, mins: onp.ToJustFloat32_1D) -> None: ...
+    @overload  # fallback
+    def __init__(self: Rectangle[np.float64], /, maxes: onp.ToFloat1D, mins: onp.ToFloat1D) -> None: ...
+    @override
+    def __getstate__(self, /) -> dict[str, Any]: ...
+    def __setstate__(self, state: dict[str, Any], /) -> None: ...
+    def volume(self, /) -> _FloatT_co: ...
     def split(self, /, d: SupportsIndex, split: onp.ToFloat) -> tuple[Self, Self]: ...
-    def min_distance_point(self, /, x: onp.ToFloat | onp.ToFloatND, p: onp.ToFloat = 2.0) -> np.float64: ...
-    def max_distance_point(self, /, x: onp.ToFloat | onp.ToFloatND, p: onp.ToFloat = 2.0) -> np.float64: ...
-    def min_distance_rectangle(self, /, other: Rectangle, p: onp.ToFloat = 2.0) -> np.float64: ...
-    def max_distance_rectangle(self, /, other: Rectangle, p: onp.ToFloat = 2.0) -> np.float64: ...
+
+    #
+    @overload  # ?d  (workaround)
+    def min_distance_point(
+        self, /, x: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape], p: onp.ToFloat = 2.0
+    ) -> np.float64 | Any: ...
+    @overload  # 0d | 1d
+    def min_distance_point(self, /, x: onp.ToFloat | onp.ToFloatStrict1D, p: onp.ToFloat = 2.0) -> np.float64: ...
+    @overload  # fallback
+    def min_distance_point(self, /, x: onp.ToFloatND, p: onp.ToFloat = 2.0) -> onp.ArrayND[np.float64] | Any: ...
+
+    #
+    @overload  # ?d  (workaround)
+    def max_distance_point(
+        self, /, x: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape], p: onp.ToFloat = 2.0
+    ) -> np.float64 | Any: ...
+    @overload  # 0d | 1d
+    def max_distance_point(self, /, x: onp.ToFloat | onp.ToFloatStrict1D, p: onp.ToFloat = 2.0) -> np.float64: ...
+    @overload  # fallback
+    def max_distance_point(self, /, x: onp.ToFloatND, p: onp.ToFloat = 2.0) -> onp.ArrayND[np.float64] | Any: ...
+
+    #
+    def min_distance_rectangle(self, /, other: Rectangle[npc.floating], p: onp.ToFloat = 2.0) -> np.float64: ...
+    def max_distance_rectangle(self, /, other: Rectangle[npc.floating], p: onp.ToFloat = 2.0) -> np.float64: ...
 
 class KDTree(cKDTree[_BoxSizeT_co, _BoxSizeDataT_co], Generic[_BoxSizeT_co, _BoxSizeDataT_co]):
     class node:
@@ -71,7 +98,7 @@ class KDTree(cKDTree[_BoxSizeT_co, _BoxSizeDataT_co], Generic[_BoxSizeT_co, _Box
     def __init__(
         self: KDTree[None, None],
         /,
-        data: onp.ToComplexND,
+        data: onp.ToFloat2D,
         leafsize: onp.ToInt = 10,
         compact_nodes: bool = True,
         copy_data: bool = False,
@@ -82,30 +109,18 @@ class KDTree(cKDTree[_BoxSizeT_co, _BoxSizeDataT_co], Generic[_BoxSizeT_co, _Box
     def __init__(
         self: KDTree[_Float1D, _Float1D],
         /,
-        data: onp.ToComplexND,
-        leafsize: onp.ToInt,
-        compact_nodes: bool,
-        copy_data: bool,
-        balanced_tree: bool,
-        boxsize: onp.ToFloat | onp.ToFloat1D,
-    ) -> None: ...
-    @overload
-    def __init__(
-        self: KDTree[_Float1D, _Float1D],
-        /,
-        data: onp.ToComplexND,
+        data: onp.ToFloat2D,
         leafsize: onp.ToInt = 10,
         compact_nodes: bool = True,
         copy_data: bool = False,
         balanced_tree: bool = True,
-        *,
-        boxsize: onp.ToFloat | onp.ToFloat1D,
+        boxsize: onp.ToFloat | onp.ToFloat1D = ...,
     ) -> None: ...
     @overload
     def __init__(
         self,
         /,
-        data: onp.ToComplexND,
+        data: onp.ToFloat2D,
         leafsize: onp.ToInt = 10,
         compact_nodes: bool = True,
         copy_data: bool = False,
@@ -147,7 +162,7 @@ class KDTree(cKDTree[_BoxSizeT_co, _BoxSizeDataT_co], Generic[_BoxSizeT_co, _Box
         p: onp.ToFloat = 2.0,
         distance_upper_bound: float = float("inf"),  # ruff: ignore[complex-default-for-annotated-parameter-in-stub]
         workers: int | None = 1,
-    ) -> tuple[onp.Array1D[np.float64], onp.Array1D[np.intp]] | Any: ...
+    ) -> tuple[onp.Array1D[np.float64] | Any, onp.Array1D[np.intp] | Any]: ...
     @overload  # 2d, k=1
     def query(
         self,
@@ -160,7 +175,7 @@ class KDTree(cKDTree[_BoxSizeT_co, _BoxSizeDataT_co], Generic[_BoxSizeT_co, _Box
         workers: int | None = 1,
     ) -> tuple[onp.Array1D[np.float64], onp.Array1D[np.intp]]: ...
     @overload  # 2d
-    def query(  # pyright:ignore[reportIncompatibleMethodOverride]  # ty:ignore[incompatible-method-override]
+    def query(
         self,
         /,
         x: onp.ToFloatStrict2D,
@@ -169,7 +184,18 @@ class KDTree(cKDTree[_BoxSizeT_co, _BoxSizeDataT_co], Generic[_BoxSizeT_co, _Box
         p: onp.ToFloat = 2.0,
         distance_upper_bound: float = float("inf"),  # ruff: ignore[complex-default-for-annotated-parameter-in-stub]
         workers: int | None = 1,
-    ) -> tuple[onp.Array2D[np.float64], onp.Array2D[np.intp]] | Any: ...
+    ) -> tuple[onp.Array2D[np.float64] | Any, onp.Array2D[np.intp] | Any]: ...
+    @overload  # fallback
+    def query(  # pyright:ignore[reportIncompatibleMethodOverride]  # ty:ignore[incompatible-method-override]
+        self,
+        /,
+        x: onp.ToFloatND,
+        k: onp.ToInt | onp.ToInt1D = 1,
+        eps: onp.ToFloat = 0.0,
+        p: onp.ToFloat = 2.0,
+        distance_upper_bound: float = float("inf"),  # ruff: ignore[complex-default-for-annotated-parameter-in-stub]
+        workers: int | None = 1,
+    ) -> tuple[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.intp] | Any]: ...
 
 @overload  # ?d, nd  (workaround)
 @deprecated("This function is deprecated in favor of `scipy.spatial.distance.minkowski` and will be removed in SciPy 2.1.0.")

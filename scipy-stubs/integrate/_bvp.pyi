@@ -11,15 +11,17 @@ from scipy.sparse import csc_matrix
 
 ###
 
-_InexactT = TypeVar("_InexactT", bound=npc.inexact, default=np.float64 | np.complex128)
+_InexactT = TypeVar("_InexactT", bound=npc.inexact, default=np.float64 | Any)
 
-type _FunRHS[_InexactT: npc.inexact] = Callable[[onp.Array1D, onp.Array2D[_InexactT]], onp.ArrayND[_InexactT]]
-type _FunRHS_p[_InexactT: npc.inexact] = Callable[[onp.Array1D, onp.Array2D[_InexactT], onp.Array1D], onp.ArrayND[_InexactT]]
+type _FunRHS[_InexactT: npc.inexact] = Callable[[onp.Array1D, onp.Array2D[_InexactT]], onp.ToArrayND[_InexactT, _InexactT]]
+type _FunRHS_p[_InexactT: npc.inexact] = Callable[
+    [onp.Array1D, onp.Array2D[_InexactT], onp.Array1D], onp.ToArrayND[_InexactT, _InexactT]
+]
 type _FunRHS_x[_InexactT: npc.inexact] = Callable[[onp.Array1D, onp.Array2D[_InexactT], onp.Array1D], onp.Array2D[_InexactT]]
-type _FunBCR[_InexactT: npc.inexact] = Callable[[onp.Array1D[_InexactT], onp.Array1D[_InexactT]], onp.ArrayND[_InexactT]]
+type _FunBCR[_InexactT: npc.inexact] = Callable[[onp.Array1D[_InexactT], onp.Array1D[_InexactT]], onp.ToComplexND]
 type _FunBCR_p[_InexactT: npc.inexact] = Callable[
     [onp.Array1D[_InexactT], onp.Array1D[_InexactT], onp.Array1D],
-    onp.ArrayND[_InexactT],
+    onp.ToComplexND,
 ]  # fmt: skip
 type _FunBCR_x[_InexactT: npc.inexact] = Callable[
     [onp.Array1D[_InexactT], onp.Array1D[_InexactT], onp.Array1D],
@@ -34,11 +36,11 @@ type _Funs_x[_InexactT: npc.inexact] = tuple[
 
 type _FunRHS_jac[_InexactT: npc.inexact] = Callable[
     [onp.Array1D[np.float64], onp.Array2D[_InexactT]],
-    onp.ArrayND[_InexactT],
+    onp.ToComplexND,
 ]  # fmt: skip
 type _FunRHS_jac_p[_InexactT: npc.inexact] = Callable[
-    [onp.Array1D[np.float64], onp.Array2D[_InexactT], onp.Array1D[np.float64]],
-    tuple[onp.ArrayND[_InexactT], onp.ArrayND[_InexactT]],
+    [onp.Array1D[np.float64], onp.Array2D[_InexactT], onp.Array1D[_InexactT]],
+    tuple[onp.ToComplexND, onp.ToComplexND],
 ]  # fmt: skip
 type _FunRHS_jac_x[_InexactT: npc.inexact] = Callable[
     [onp.Array1D[np.float64], onp.Array2D[_InexactT], onp.Array1D[np.float64]],
@@ -47,11 +49,11 @@ type _FunRHS_jac_x[_InexactT: npc.inexact] = Callable[
 
 type _FunBCR_jac[_InexactT: npc.inexact] = Callable[
     [onp.Array1D[_InexactT], onp.Array1D[_InexactT]],
-    tuple[onp.ArrayND[_InexactT], onp.ArrayND[_InexactT]]
+    tuple[onp.ToComplexND, onp.ToComplexND],
 ]  # fmt: skip
 type _FunBCR_jac_p[_InexactT: npc.inexact] = Callable[
-    [onp.Array1D[_InexactT], onp.Array1D[_InexactT], onp.Array1D[np.float64]],
-    tuple[onp.ArrayND[_InexactT], onp.ArrayND[_InexactT], onp.ArrayND[_InexactT]],
+    [onp.Array1D[_InexactT], onp.Array1D[_InexactT], onp.Array1D[_InexactT]],
+    tuple[onp.ToComplexND, onp.ToComplexND, onp.ToComplexND],
 ]
 type _FunBCR_jac_x[_InexactT: npc.inexact] = Callable[
     [onp.Array1D[_InexactT], onp.Array1D[_InexactT], onp.Array1D[np.float64]],
@@ -83,15 +85,15 @@ TERMINATION_MESSAGES: Final[dict[Literal[0, 1, 2, 3], str]] = ...
 # But because `BVPResult` doesn't share all members (and optional attributes
 # still aren't a thing), it was omitted as a base class here.
 class BVPResult(Generic[_InexactT]):
-    sol: Final[PPoly]
-    p: Final[onp.Array1D[np.float64] | Any]
     x: Final[onp.Array1D[np.float64]]
     rms_residuals: Final[onp.Array1D[np.float64]]
     niter: Final[int]
-    status: Final[Literal[0, 1, 2]]
+    status: Final[Literal[0, 1, 2, 3]]
     message: Final[str]
     success: Final[bool]
 
+    sol: PPoly[_InexactT, tuple[int]]
+    p: onp.Array1D[_InexactT] | Any
     y: onp.Array2D[_InexactT]
     yp: onp.Array2D[_InexactT]
 
@@ -207,7 +209,7 @@ def solve_bvp(
     x: onp.ToFloat1D,
     y: onp.ToComplex2D,
     p: None = None,
-    S: onp.ToFloat2D | None = None,
+    S: onp.ToComplex2D | None = None,
     fun_jac: _FunRHS_jac[_InexactT] | None = None,
     bc_jac: _FunBCR_jac[_InexactT] | None = None,
     tol: float = 0.001,
@@ -221,8 +223,8 @@ def solve_bvp(
     bc: _FunBCR_p[_InexactT],
     x: onp.ToFloat1D,
     y: onp.ToComplex2D,
-    p: onp.ToFloat1D,
-    S: onp.ToFloat2D | None = None,
+    p: onp.ToComplex1D,
+    S: onp.ToComplex2D | None = None,
     fun_jac: _FunRHS_jac_p[_InexactT] | None = None,
     bc_jac: _FunBCR_jac_p[_InexactT] | None = None,
     tol: float = 0.001,

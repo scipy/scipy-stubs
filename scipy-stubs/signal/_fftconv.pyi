@@ -1,0 +1,9 @@
+from typing import Any
+
+import optype.numpy as onp
+
+def oaconvolve(in1: object, in2: object, mode: str, axes: object) -> onp.ArrayND[Any] | None: ...
+
+#
+def _lambertw_wm1(x: float) -> float: ...
+def _calc_oa_lens(s1: int, s2: int) -> tuple[int, int | None, int, int]: ...

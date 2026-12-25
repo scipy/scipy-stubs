@@ -1,9 +1,10 @@
 from _typeshed import Unused
 from collections.abc import Callable, Sequence
-from typing import Literal, overload
+from typing import Any, Literal, overload
 from typing_extensions import TypeVar
 
 import numpy as np
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -25,50 +26,32 @@ type _ToLinearOperator[_NumericT: npc.number | np.bool] = (
 
 type _Callback[_NumericT: npc.number | np.bool] = Callable[[onp.Array1D[_NumericT]], Unused]
 
-type _Truncate = Literal["oldest", "newest"]
+type _Truncate = Literal["oldest", "smallest"]
 
-_FloatT = TypeVar("_FloatT", bound=_Float, default=np.float64)
-_ComplexT = TypeVar("_ComplexT", bound=_Complex, default=np.complex128)
+_Inexact64T = TypeVar("_Inexact64T", bound=np.float64 | np.complex128, default=np.float64)
 
 ###
 
-@overload
+@overload  # f64 | c128 | int, real
 def gcrotmk(
-    A: _ToLinearOperator[_FloatT | _ToInt],
+    A: _ToLinearOperator[_Inexact64T | _ToInt],
     b: onp.ToFloat1D,
-    x0: onp.ToFloat1D | None = None,
-    *,
-    rtol: onp.ToFloat = 1e-5,
-    atol: onp.ToFloat = 0.0,
-    maxiter: int = 1_000,
-    M: _ToLinearOperator[_FloatT | _ToInt] | None = None,
-    callback: _Callback[_FloatT] | None = None,
-    m: int = 20,
-    k: int | None = None,
-    CU: Sequence[tuple[Sequence[onp.ArrayND[_Float]], Sequence[onp.ArrayND[_Float]] | None]] | None = None,
-    discard_C: bool = False,
-    truncate: _Truncate = "oldest",
-) -> tuple[onp.Array1D[_FloatT], int]: ...
-@overload
-def gcrotmk(
-    A: _ToLinearOperator[_ComplexT],
-    b: onp.ToComplex1D,
     x0: onp.ToComplex1D | None = None,
     *,
     rtol: onp.ToFloat = 1e-5,
     atol: onp.ToFloat = 0.0,
     maxiter: int = 1_000,
     M: _ToLinearOperator[_Inexact | _ToInt] | None = None,
-    callback: _Callback[_ComplexT] | None = None,
+    callback: _Callback[_Inexact64T] | None = None,
     m: int = 20,
     k: int | None = None,
-    CU: Sequence[tuple[Sequence[onp.ArrayND[_Inexact]], Sequence[onp.ArrayND[_Inexact]] | None]] | None = None,
+    CU: Sequence[tuple[onp.ArrayND[_Inexact] | None, onp.ArrayND[_Inexact]]] | None = None,
     discard_C: bool = False,
     truncate: _Truncate = "oldest",
-) -> tuple[onp.Array1D[_ComplexT], int]: ...
-@overload
+) -> tuple[onp.Array1D[_Inexact64T], int]: ...
+@overload  # f64 | c128 | int, complex
 def gcrotmk(
-    A: _ToLinearOperator[_Float | _ToInt],
+    A: _ToLinearOperator[np.float64 | np.complex128 | _ToInt],
     b: onp.ToJustComplex1D,
     x0: onp.ToComplex1D | None = None,
     *,
@@ -79,7 +62,41 @@ def gcrotmk(
     callback: _Callback[np.complex128] | None = None,
     m: int = 20,
     k: int | None = None,
-    CU: Sequence[tuple[Sequence[onp.ArrayND[_Inexact]], Sequence[onp.ArrayND[_Inexact]] | None]] | None = None,
+    CU: Sequence[tuple[onp.ArrayND[_Inexact] | None, onp.ArrayND[_Inexact]]] | None = None,
     discard_C: bool = False,
     truncate: _Truncate = "oldest",
 ) -> tuple[onp.Array1D[np.complex128], int]: ...
+@overload  # f32 | c64, same or f32
+def gcrotmk[Inexact32T: np.float32 | np.complex64](
+    A: _ToLinearOperator[Inexact32T],
+    b: op.Just[onp.ArrayND[Inexact32T]] | onp.ToJustFloat32_1D,
+    x0: onp.ToComplex1D | None = None,
+    *,
+    rtol: onp.ToFloat = 1e-5,
+    atol: onp.ToFloat = 0.0,
+    maxiter: int = 1_000,
+    M: _ToLinearOperator[_Inexact | _ToInt] | None = None,
+    callback: _Callback[Inexact32T] | None = None,
+    m: int = 20,
+    k: int | None = None,
+    CU: Sequence[tuple[onp.ArrayND[_Inexact] | None, onp.ArrayND[_Inexact]]] | None = None,
+    discard_C: bool = False,
+    truncate: _Truncate = "oldest",
+) -> tuple[onp.Array1D[Inexact32T], int]: ...
+@overload  # fallback
+def gcrotmk(
+    A: _ToLinearOperator[_Inexact | _ToInt],
+    b: onp.ToComplex1D,
+    x0: onp.ToComplex1D | None = None,
+    *,
+    rtol: onp.ToFloat = 1e-5,
+    atol: onp.ToFloat = 0.0,
+    maxiter: int = 1_000,
+    M: _ToLinearOperator[_Inexact | _ToInt] | None = None,
+    callback: _Callback[Any] | None = None,
+    m: int = 20,
+    k: int | None = None,
+    CU: Sequence[tuple[onp.ArrayND[_Inexact] | None, onp.ArrayND[_Inexact]]] | None = None,
+    discard_C: bool = False,
+    truncate: _Truncate = "oldest",
+) -> tuple[onp.Array1D[np.float64 | Any], int]: ...

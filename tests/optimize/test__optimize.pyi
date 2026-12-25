@@ -1,9 +1,11 @@
+from collections.abc import Callable
 from typing import Any, Literal, assert_type
 
 import numpy as np
 import optype.numpy as onp
 
 from scipy.optimize import (
+    OptimizeResult,
     approx_fprime,
     bracket,
     brent,
@@ -17,6 +19,7 @@ from scipy.optimize import (
     fminbound,
     golden,
     line_search,
+    minimize,
     rosen,
     rosen_der,
     rosen_hess,
@@ -43,10 +46,18 @@ _c64_1d: onp.Array1D[np.complex64]
 
 def _f(x: _Float1D, /) -> float: ...
 def _f_vec(x: _Float1D, /) -> _Float1D: ...
+def _f_size1(x: _Float1D, /) -> onp.Array1D[np.float64]: ...
+def _f_f32(x: _Float1D, /) -> np.float32: ...
 def _f0d(x: float, /) -> float: ...
+def _f0d_arr(x: float, /) -> onp.Array0D[np.float64]: ...
 def _fprime(x: _Float1D, /) -> _Float1D: ...
 def _grad(x: _Float1D, /) -> list[float]: ...
 def _hess(x: _Float1D, /) -> list[list[float]]: ...
+
+###
+# OptimizeResult
+
+assert_type(OptimizeResult(x=_f64_1d, fun=0.0, success=True), OptimizeResult)
 
 ###
 # rosen
@@ -57,6 +68,7 @@ assert_type(rosen(_f32_1d), np.float32)
 assert_type(rosen(_c64_1d), np.complex64)
 assert_type(rosen(_f32_2d), onp.Array1D[np.float32])
 assert_type(rosen((_f64_2d, _f64_2d)), onp.ArrayND[np.float64] | Any)
+assert_type(minimize(rosen, _x0, jac=rosen_der).fun, np.float64)
 
 ###
 # rosen_der
@@ -89,12 +101,15 @@ assert_type(rosen_hess_prod(_c64_1d, _c64_1d), onp.Array1D[np.complex64])
 
 assert_type(approx_fprime([1.0, 2.0], _f, _x0), _Float1D)
 assert_type(approx_fprime([1.0, 2.0], _f_vec, 1e-8), _Float2D)
+assert_type(approx_fprime([1.0, 2.0], _f_f32), _Float1D)
+assert_type(approx_fprime([1.0, 2.0], _grad), _Float2D)
 
 ###
 # check_grad
 
 assert_type(check_grad(_f, _grad, [1.0, 2.0]), _Float)
 assert_type(check_grad(_f_vec, _hess, _x0), _Float)
+assert_type(check_grad(_f, _grad, [1.0, 2.0], seed=0), _Float)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 ###
 # bracket
@@ -112,6 +127,7 @@ assert_type(brent(_f0d, full_output=True), tuple[_Float, _Float, int, int])
 assert_type(brent(_f0d, brack=[0, 2]), _Float)
 assert_type(brent(_f0d, brack=[0, 1, 2]), _Float)
 assert_type(brent(_f0d, brack=_f64_1d), _Float)
+assert_type(brent(_f0d_arr), _Float)
 
 ###
 # golden
@@ -121,12 +137,14 @@ assert_type(golden(_f0d, (), None, 1e-5, True), tuple[_Float, _Float, int])
 assert_type(golden(_f0d, full_output=True), tuple[_Float, _Float, int])
 assert_type(golden(_f0d, brack=[0, 2]), _Float)
 assert_type(golden(_f0d, brack=_f64_1d), _Float)
+assert_type(golden(_f0d_arr), _Float)
 
 ###
 # fminbound
 
 assert_type(fminbound(_f0d, 0.0, 1.0), _Float)
 assert_type(fminbound(_f0d, 0.0, 1.0, full_output=True), tuple[_Float, _Float, _WarnFlag, int])
+assert_type(fminbound(_f0d_arr, 0.0, 1.0), _Float)
 
 ###
 # brute
@@ -136,20 +154,31 @@ _py_f2_2: tuple[tuple[float, float], tuple[float, float]]
 _py_f2_3: tuple[tuple[float, float], tuple[float, float], tuple[float, float]]
 _py_f2_n: list[tuple[float, float]]
 
+def _finish(func: Callable[..., float], x0: _Float1D, args: tuple[object, ...] = ()) -> tuple[_Float1D, float, int]: ...
+
 assert_type(brute(_f, _py_f2_1), _Float1D)
 assert_type(brute(_f, _py_f2_2), _Float1D)
+assert_type(brute(_f_size1, _py_f2_1), _Float1D)
 assert_type(brute(_f, _py_f2_1, finish=None), np.float64)
 assert_type(brute(_f, _py_f2_1, full_output=True, finish=None), tuple[np.float64, np.float64, _Float1D, _Float1D])
 assert_type(brute(_f, _py_f2_2, full_output=True), tuple[_Float1D, np.float64, _Float3D, onp.Array2D[np.float64 | Any]])
 assert_type(brute(_f, _py_f2_1, full_output=True), tuple[_Float1D, np.float64, _Float1D, _Float1D])
 assert_type(brute(_f, _py_f2_3, full_output=True), tuple[_Float1D, np.float64, _FloatND, onp.ArrayND[np.float64 | Any]])
-assert_type(brute(_f, _py_f2_n), _Float1D | Any)
+assert_type(brute(_f, _py_f2_n), _Float1D)
+assert_type(brute(_f, _py_f2_n, finish=None), _Float1D | Any)
+assert_type(brute(_f, _f64_2d), _Float1D)
+assert_type(brute(_f, _f64_2d, finish=None), _Float1D | Any)
+assert_type(brute(_f, _py_f2_n, finish=minimize), _Float1D)
+assert_type(brute(_f, _py_f2_n, finish=_finish), _Float1D)
 assert_type(brute(_f, _py_f2_n, full_output=True), tuple[_Float1D | Any, np.float64, _FloatND, onp.ArrayND[np.float64 | Any]])
+assert_type(brute(_f, _f64_2d, full_output=True), tuple[_Float1D | Any, np.float64, _FloatND, onp.ArrayND[np.float64 | Any]])
 
 ###
 # fmin
 
 assert_type(fmin(_f, _x0), _Float1D)
+assert_type(fmin(lambda x: x[0], _x0), _Float1D)
+assert_type(fmin(_f_size1, _x0), _Float1D)
 assert_type(fmin(_f, _x0, retall=True), tuple[_Float1D, _AllVecs])
 assert_type(fmin(_f, _x0, full_output=True), tuple[_Float1D, np.float64, int, int, _WarnFlag])
 assert_type(fmin(_f, _x0, full_output=True, retall=True), tuple[_Float1D, np.float64, int, int, _WarnFlag, _AllVecs])
@@ -158,6 +187,7 @@ assert_type(fmin(_f, _x0, full_output=True, retall=True), tuple[_Float1D, np.flo
 # fmin_bfgs
 
 assert_type(fmin_bfgs(_f, _x0, _grad), _Float1D)
+assert_type(fmin_bfgs(_f, _x0, _f), _Float1D)
 assert_type(fmin_bfgs(_f, _x0, retall=True), tuple[_Float1D, _AllVecs])
 assert_type(fmin_bfgs(_f, _x0, full_output=True), tuple[_Float1D, _Float, _Float1D, _Float2D, int, int, _WarnFlag])
 assert_type(
@@ -168,6 +198,7 @@ assert_type(
 # fmin_cg
 
 assert_type(fmin_cg(_f, _x0, _grad, epsilon=_x0), _Float1D)
+assert_type(fmin_cg(_f, _x0, _f), _Float1D)
 assert_type(fmin_cg(_f, _x0, retall=True), tuple[_Float1D, _AllVecs])
 assert_type(fmin_cg(_f, _x0, full_output=True), tuple[_Float1D, _Float, int, int, _WarnFlag])
 assert_type(fmin_cg(_f, _x0, full_output=True, retall=True), tuple[_Float1D, _Float, int, int, _WarnFlag, _AllVecs])
@@ -176,12 +207,14 @@ assert_type(fmin_cg(_f, _x0, full_output=True, retall=True), tuple[_Float1D, _Fl
 # fmin_ncg
 
 assert_type(fmin_ncg(_f, _x0, _grad, fhess=_hess, epsilon=_x0), _Float1D)
+assert_type(fmin_ncg(_f, _x0, _f), _Float1D)
 assert_type(fmin_ncg(_f, _x0, _fprime, retall=True), tuple[_Float1D, _AllVecs])
 assert_type(fmin_ncg(_f, _x0, _fprime, full_output=True), tuple[_Float1D, _Float, int, int, int, _WarnFlag])
 assert_type(
     fmin_ncg(_f, _x0, _fprime, full_output=True, retall=True), tuple[_Float1D, _Float, int, int, int, _WarnFlag, _AllVecs]
 )
 assert_type(fmin_ncg(_f, _x0, _fprime, fhess_p=rosen_hess_prod), _Float1D)
+assert_type(fmin_ncg(_f, _x0, _fprime, fhess_p=lambda x, p: x * p), _Float1D)
 
 ###
 # fmin_powell
@@ -206,3 +239,4 @@ assert_type(
     line_search(_f, _fprime, _f64_1d, _f64_1d, _f64_1d), tuple[_Float | None, int, int, _Float | None, _Float, _Float1D | None]
 )
 assert_type(line_search(_f, _fprime, _f64_1d, _f64_1d)[5], _Float1D | None)
+assert_type(line_search(lambda x: x[0], lambda x: x, _f64_1d, _f64_1d)[5], _Float1D | None)

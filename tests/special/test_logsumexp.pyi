@@ -8,8 +8,10 @@ from scipy.special import log_softmax, logsumexp, softmax
 py_f_0d: float
 py_c_0d: complex
 py_f_1d: list[float]
+py_if_1d: list[int | float]
 py_c_1d: list[complex]
 
+b1_1d: onp.Array1D[np.bool]
 f16_0d: np.float16
 f16_1d: np.ndarray[tuple[int], np.dtype[np.float16]]
 c64_0d: np.complex64
@@ -20,6 +22,7 @@ c64_1d: np.ndarray[tuple[int], np.dtype[np.complex64]]
 
 assert_type(logsumexp(py_f_0d), np.float64)
 assert_type(logsumexp(py_f_1d), np.float64)
+assert_type(logsumexp(py_if_1d), np.float64)
 assert_type(logsumexp(py_c_0d), np.complex128)
 assert_type(logsumexp(py_c_1d), np.complex128)
 assert_type(logsumexp(f16_0d), np.float16)
@@ -47,6 +50,7 @@ assert_type(logsumexp(c64_1d, axis=0), onp.ArrayND[np.complex64] | Any)
 
 assert_type(logsumexp(py_f_0d, return_sign=True), tuple[np.float64, np.float64])
 assert_type(logsumexp(py_f_1d, return_sign=True), tuple[np.float64, np.float64])
+assert_type(logsumexp(py_if_1d, return_sign=True), tuple[np.float64, np.float64])
 assert_type(logsumexp(py_c_0d, return_sign=True), tuple[np.float64, np.complex128])
 assert_type(logsumexp(py_c_1d, return_sign=True), tuple[np.float64, np.complex128])
 assert_type(logsumexp(f16_0d, return_sign=True), tuple[np.float16, np.float16])
@@ -73,6 +77,16 @@ assert_type(logsumexp(c64_0d, axis=0, return_sign=True), tuple[onp.ArrayND[np.fl
 assert_type(logsumexp(c64_1d, axis=0, return_sign=True), tuple[onp.ArrayND[np.float32] | Any, onp.ArrayND[np.complex64] | Any])
 
 assert_type(logsumexp(f16_1d, b=py_f_1d), onp.ArrayND[np.float64 | Any] | Any)
+assert_type(logsumexp(f16_1d, b=f16_1d, return_sign=True), tuple[np.float16, np.float16])
+assert_type(logsumexp(f16_1d, b=b1_1d, return_sign=True), tuple[np.float16, np.float16])
+assert_type(
+    logsumexp(f16_1d, b=py_f_1d, return_sign=True),
+    tuple[onp.ArrayND[np.float64 | Any] | Any, onp.ArrayND[np.float64 | Any] | Any],
+)
+assert_type(
+    logsumexp(f16_1d, b=[1.0, -1.0], return_sign=True),
+    tuple[onp.ArrayND[np.float64 | Any] | Any, onp.ArrayND[np.float64 | Any] | Any],
+)
 
 # softmax
 

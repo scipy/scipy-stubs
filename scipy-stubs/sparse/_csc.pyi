@@ -1,8 +1,9 @@
 from collections.abc import Sequence
 from typing import Any, ClassVar, Generic, Literal, Self, SupportsIndex, overload, override, type_check_only
-from typing_extensions import TypeIs, TypeVar
+from typing_extensions import TypeIs, TypeVar, deprecated
 
 import numpy as np
+import numpy.typing as npt
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -21,7 +22,9 @@ type _Scalar = npc.number | np.bool
 type _ToIndices = onp.CanArrayND[npc.integer] | Sequence[int]
 
 # `(data, (row_ind, col_ind))` or `(data, indices, indptr)`
-type _RawCSC[T, IndexT] = tuple[T, tuple[_ToIndices, _ToIndices] | list[IndexT]] | tuple[T, _ToIndices, _ToIndices]
+type _RawCSC[T, IndexT] = (
+    tuple[T, tuple[_ToIndices, _ToIndices] | list[IndexT] | onp.ArrayND[npc.integer]] | tuple[T, _ToIndices, _ToIndices]
+)
 type _ToCSC[ST: _Scalar, IndexT] = (
     _Sparse2D[ST]
     | onp.CanArrayND[ST]
@@ -29,7 +32,9 @@ type _ToCSC[ST: _Scalar, IndexT] = (
     | Sequence[Sequence[ST]]
     | list[onp.ArrayND[ST]]
 )
-type _ToAnyCSC[IndexT] = _ToShape2D | _Sparse2D[_Scalar] | onp.ToArray2D[complex, _Scalar] | _RawCSC[onp.ToComplex1D, IndexT]
+type _ToAnyCSC[IndexT] = (
+    tuple[SupportsIndex, ...] | _Sparse2D[_Scalar] | onp.ToArray2D[complex, _Scalar] | _RawCSC[onp.ToComplex1D, IndexT]
+)
 type _ToBoolCSC[IndexT] = Sequence[Sequence[bool]] | _RawCSC[Sequence[bool], IndexT]
 type _ToIntCSC[IndexT] = Sequence[Sequence[int]] | _RawCSC[Sequence[int], IndexT]
 type _ToFloatCSC[IndexT] = Sequence[Sequence[float]] | _RawCSC[Sequence[float], IndexT] | _ToShape2D
@@ -76,16 +81,11 @@ class csc_array(_csc_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     def __assoc_cs__(self, /) -> Self: ...
     @override
     @type_check_only
-    def __assoc_cs_as_int64__(self, /) -> csc_array[np.int64]: ...
-    @override
-    @type_check_only
-    def __assoc_cs_as_float64__(self, /) -> csc_array[np.float64]: ...
-    @override
-    @type_check_only
-    def __assoc_cs_as_complex128__(self, /) -> csc_array[np.complex128]: ...
-    @override
-    @type_check_only
     def __assoc_cs_as_any__(self, /) -> csc_array[Any]: ...
+    @type_check_only
+    def __assoc_add_sub__(self, /) -> Self: ...
+    @type_check_only
+    def __assoc_add_sub_as_any__(self, /) -> csc_array[Any]: ...
     @override
     @type_check_only
     def __assoc_as_float32__(self, /) -> csc_array[np.float32]: ...
@@ -97,6 +97,8 @@ class csc_array(_csc_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     @override
     @type_check_only
     def __assoc_as_any__(self, /) -> csc_array[Any]: ...
+    @type_check_only
+    def __assoc_inner_index__(self, /) -> onp.Array1D[_ScalarT_co]: ...
 
     # NOTE: keep in sync with `csc_matrix.__init__`
     @overload  # matrix-like (known dtype)
@@ -154,6 +156,28 @@ class csc_array(_csc_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
         *,
         maxprint: int | None = None,
     ) -> None: ...
+    @overload  # dtype: float-like (positional)
+    def __init__[IndexT: _ToIndices](
+        self: csc_array[np.float64],
+        /,
+        arg1: _ToAnyCSC[IndexT],
+        shape: _ToShapeND | None,
+        dtype: onp.AnyFloat64DType,
+        copy: bool = False,
+        *,
+        maxprint: int | None = None,
+    ) -> None: ...
+    @overload  # dtype: float-like (keyword)
+    def __init__[IndexT: _ToIndices](
+        self: csc_array[np.float64],
+        /,
+        arg1: _ToAnyCSC[IndexT],
+        shape: _ToShapeND | None = None,
+        *,
+        dtype: onp.AnyFloat64DType,
+        copy: bool = False,
+        maxprint: int | None = None,
+    ) -> None: ...
     @overload  # dtype: bool-like (positional)
     def __init__[IndexT: _ToIndices](
         self: csc_array[np.bool],
@@ -195,28 +219,6 @@ class csc_array(_csc_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
         shape: _ToShapeND | None = None,
         *,
         dtype: onp.AnyIntDType,
-        copy: bool = False,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # dtype: float-like (positional)
-    def __init__[IndexT: _ToIndices](
-        self: csc_array[np.float64],
-        /,
-        arg1: _ToAnyCSC[IndexT],
-        shape: _ToShapeND | None,
-        dtype: onp.AnyFloat64DType,
-        copy: bool = False,
-        *,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # dtype: float-like (keyword)
-    def __init__[IndexT: _ToIndices](
-        self: csc_array[np.float64],
-        /,
-        arg1: _ToAnyCSC[IndexT],
-        shape: _ToShapeND | None = None,
-        *,
-        dtype: onp.AnyFloat64DType,
         copy: bool = False,
         maxprint: int | None = None,
     ) -> None: ...
@@ -270,7 +272,7 @@ class csc_array(_csc_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
         /,
         arg1: _ToAnyCSC[IndexT],
         shape: _ToShapeND | None = None,
-        dtype: onp.AnyDType | None = None,
+        dtype: npt.DTypeLike | None = None,
         copy: bool = False,
         *,
         maxprint: int | None = None,
@@ -278,11 +280,11 @@ class csc_array(_csc_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
 
     #
     @override
-    def transpose(  # type: ignore[override]
+    def transpose(  # type: ignore[override]  # pyrefly: ignore[bad-override]
         self, /, axes: tuple[Literal[1, -1], Literal[0]] | None = None, copy: bool = False
     ) -> csr_array[_ScalarT_co, tuple[int, int]]: ...
 
-class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT_co]):  # type: ignore[misc]
+class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT_co]):
     # NOTE: These four methods do not exist at runtime.
     # See the relevant comment in `sparse._base._spbase` for more information.
     @override
@@ -296,16 +298,11 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     def __assoc_cs__(self, /) -> Self: ...
     @override
     @type_check_only
-    def __assoc_cs_as_int64__(self, /) -> csc_matrix[np.int64]: ...
-    @override
-    @type_check_only
-    def __assoc_cs_as_float64__(self, /) -> csc_matrix[np.float64]: ...
-    @override
-    @type_check_only
-    def __assoc_cs_as_complex128__(self, /) -> csc_matrix[np.complex128]: ...
-    @override
-    @type_check_only
     def __assoc_cs_as_any__(self, /) -> csc_matrix[Any]: ...
+    @type_check_only
+    def __assoc_add_sub__(self, /) -> Self: ...
+    @type_check_only
+    def __assoc_add_sub_as_any__(self, /) -> csc_matrix[Any]: ...
     @override
     @type_check_only
     def __assoc_as_float32__(self, /) -> csc_matrix[np.float32]: ...
@@ -317,9 +314,12 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     @override
     @type_check_only
     def __assoc_as_any__(self, /) -> csc_matrix[Any]: ...
+    @type_check_only
+    def __assoc_inner_index__(self, /) -> onp.Matrix[_ScalarT_co]: ...
 
     # NOTE: keep in sync with `csc_array.__init__`
     @overload  # matrix-like (known dtype)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
     def __init__[IndexT: _ToIndices](
         self,
         /,
@@ -331,6 +331,7 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d array-like bool
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
     def __init__[IndexT: _ToIndices](
         self: csc_matrix[np.bool],
         /,
@@ -342,6 +343,7 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d array-like ~int
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
     def __init__[IndexT: _ToIndices](
         self: csc_matrix[np.int_],
         /,
@@ -353,6 +355,7 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d array-like ~float
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
     def __init__[IndexT: _ToIndices](
         self: csc_matrix[np.float64],
         /,
@@ -364,6 +367,7 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d array-like ~complex
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
     def __init__[IndexT: _ToIndices](
         self: csc_matrix[np.complex128],
         /,
@@ -374,51 +378,8 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # dtype: bool-like (positional)
-    def __init__[IndexT: _ToIndices](
-        self: csc_matrix[np.bool],
-        /,
-        arg1: _ToAnyCSC[IndexT],
-        shape: _ToShapeND | None,
-        dtype: onp.AnyBoolDType,
-        copy: bool = False,
-        *,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # dtype: bool-like (keyword)
-    def __init__[IndexT: _ToIndices](
-        self: csc_matrix[np.bool],
-        /,
-        arg1: _ToAnyCSC[IndexT],
-        shape: _ToShapeND | None = None,
-        *,
-        dtype: onp.AnyBoolDType,
-        copy: bool = False,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # dtype: int-like (positional)
-    def __init__[IndexT: _ToIndices](
-        self: csc_matrix[np.int_],
-        /,
-        arg1: _ToAnyCSC[IndexT],
-        shape: _ToShapeND | None,
-        dtype: onp.AnyIntDType,
-        copy: bool = False,
-        *,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # dtype: int-like (keyword)
-    def __init__[IndexT: _ToIndices](
-        self: csc_matrix[np.int_],
-        /,
-        arg1: _ToAnyCSC[IndexT],
-        shape: _ToShapeND | None = None,
-        *,
-        dtype: onp.AnyIntDType,
-        copy: bool = False,
-        maxprint: int | None = None,
-    ) -> None: ...
     @overload  # dtype: float-like (positional)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
     def __init__[IndexT: _ToIndices](
         self: csc_matrix[np.float64],
         /,
@@ -430,6 +391,7 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # dtype: float-like (keyword)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
     def __init__[IndexT: _ToIndices](
         self: csc_matrix[np.float64],
         /,
@@ -440,7 +402,56 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         copy: bool = False,
         maxprint: int | None = None,
     ) -> None: ...
+    @overload  # dtype: bool-like (positional)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
+    def __init__[IndexT: _ToIndices](
+        self: csc_matrix[np.bool],
+        /,
+        arg1: _ToAnyCSC[IndexT],
+        shape: _ToShapeND | None,
+        dtype: onp.AnyBoolDType,
+        copy: bool = False,
+        *,
+        maxprint: int | None = None,
+    ) -> None: ...
+    @overload  # dtype: bool-like (keyword)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
+    def __init__[IndexT: _ToIndices](
+        self: csc_matrix[np.bool],
+        /,
+        arg1: _ToAnyCSC[IndexT],
+        shape: _ToShapeND | None = None,
+        *,
+        dtype: onp.AnyBoolDType,
+        copy: bool = False,
+        maxprint: int | None = None,
+    ) -> None: ...
+    @overload  # dtype: int-like (positional)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
+    def __init__[IndexT: _ToIndices](
+        self: csc_matrix[np.int_],
+        /,
+        arg1: _ToAnyCSC[IndexT],
+        shape: _ToShapeND | None,
+        dtype: onp.AnyIntDType,
+        copy: bool = False,
+        *,
+        maxprint: int | None = None,
+    ) -> None: ...
+    @overload  # dtype: int-like (keyword)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
+    def __init__[IndexT: _ToIndices](
+        self: csc_matrix[np.int_],
+        /,
+        arg1: _ToAnyCSC[IndexT],
+        shape: _ToShapeND | None = None,
+        *,
+        dtype: onp.AnyIntDType,
+        copy: bool = False,
+        maxprint: int | None = None,
+    ) -> None: ...
     @overload  # dtype: complex128-like (positional)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
     def __init__[IndexT: _ToIndices](
         self: csc_matrix[np.complex128],
         /,
@@ -452,6 +463,7 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # dtype: complex128-like (keyword)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
     def __init__[IndexT: _ToIndices](
         self: csc_matrix[np.complex128],
         /,
@@ -463,6 +475,7 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-D, dtype: <known> (positional)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
     def __init__[IndexT: _ToIndices](
         self,
         /,
@@ -474,6 +487,7 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-D, dtype: <known> (keyword)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
     def __init__[IndexT: _ToIndices](
         self,
         /,
@@ -485,12 +499,13 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # dtype: <unknown>
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
     def __init__[IndexT: _ToIndices](
         self,
         /,
         arg1: _ToAnyCSC[IndexT],
         shape: _ToShapeND | None = None,
-        dtype: onp.AnyDType | None = None,
+        dtype: npt.DTypeLike | None = None,
         copy: bool = False,
         *,
         maxprint: int | None = None,
@@ -498,7 +513,7 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
 
     #
     @override
-    def transpose(  # type: ignore[override]
+    def transpose(  # type: ignore[override]  # pyrefly: ignore[bad-override]
         self, /, axes: tuple[Literal[1, -1], Literal[0]] | None = None, copy: bool = False
     ) -> csr_matrix[_ScalarT_co]: ...
 
@@ -511,4 +526,5 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     @overload
     def getnnz(self, /, axis: SupportsIndex) -> onp.Array1D[np.int32 | Any]: ...
 
+@deprecated("Will be removed in SciPy 2.2.0 or later. Use `issparse(x) and x.format == 'csc'` instead.")
 def isspmatrix_csc(x: object) -> TypeIs[csc_matrix[Any]]: ...

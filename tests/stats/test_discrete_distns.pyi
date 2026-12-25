@@ -10,6 +10,7 @@ from scipy.stats import (
     betanbinom,
     binom,
     boltzmann,
+    distributions,
     dlaplace,
     geom,
     hypergeom,
@@ -30,6 +31,9 @@ from scipy.stats import (
 )
 
 _py_i_1d: list[int]
+_py_f_1d: list[float]
+
+def _f64_1d_to_f(x: onp.Array1D[np.float64], /) -> float: ...
 
 assert_subtype[rv_discrete](bernoulli)
 assert_subtype[rv_discrete](betabinom)
@@ -57,6 +61,8 @@ assert_subtype[rv_discrete](zipfian)
 assert_subtype[rv_discrete](yulesimon)
 assert_subtype[rv_discrete](nhypergeom)
 
+assert_subtype[type[rv_discrete]](distributions.poisson_gen)
+
 ###
 
 # .rvs
@@ -65,12 +71,17 @@ assert_type(poisson.rvs(1.0), int)
 assert_type(poisson.rvs(1.0, size=None), int)
 assert_type(poisson.rvs(1.0, size=()), int)
 assert_type(poisson.rvs(1.0, size=4), onp.ArrayND[np.int64])
+assert_type(poisson.rvs(_py_f_1d), onp.ArrayND[np.int64] | Any)
 
 # .pmf (same as .logpmf, .cdf, .logcdf, .sf, .logsf, .ppf, .isf)
 
 assert_type(binom.pmf(_py_i_1d, 10, 0.3), onp.ArrayND[np.float64, tuple[int] | tuple[Any, ...]])
 assert_type(binom.pmf(3, 10, 0.3), np.float64)
 assert_type(binom.pmf(3, _py_i_1d, 0.3), onp.ArrayND[np.float64, tuple[int] | tuple[Any, ...]] | Any)
+
+# .numargs
+
+assert_type(poisson.numargs, int)
 
 # .expect
 
@@ -81,3 +92,8 @@ assert_type(_frozen.expect(lambda k: k, lb=0, ub=5, conditional=True), np.float6
 assert_type(_frozen.expect(lambda k: k, maxcount=2000), np.float64)
 assert_type(_frozen.expect(lambda k: k, tolerance=1e-8), np.float64)
 assert_type(_frozen.expect(lambda k: k, chunksize=64), np.float64)
+assert_type(_frozen.expect(lambda _: 1), np.float64)
+assert_type(_frozen.expect(_f64_1d_to_f), np.float64)
+assert_type(poisson.expect(lambda _: 1, args=(2,), lb=3), np.float64)
+assert_type(poisson.expect(_f64_1d_to_f, args=(2,)), np.float64)
+assert_type(poisson_binom.expect(lambda k: k, args=(_py_f_1d,)), np.float64)

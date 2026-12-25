@@ -1,7 +1,7 @@
 from collections.abc import Iterator, Sequence
 from types import EllipsisType, GenericAlias, ModuleType
-from typing import Final, Generic, Literal as L, Never, Self, SupportsIndex, overload, override
-from typing_extensions import TypeVar
+from typing import Any, Final, Generic, Literal as L, Never, Self, SupportsIndex, overload, override
+from typing_extensions import TypeVar, deprecated
 
 import numpy as np
 import optype.numpy as onp
@@ -70,8 +70,8 @@ class Rotation(Generic[_ShapeT_co]):
 
     #
     @override
-    def __getstate__(self) -> tuple[onp.ArrayND[np.float64], bool]: ...
-    def __setstate__(self, state: tuple[onp.ArrayND[np.float64], bool]) -> None: ...
+    def __getstate__(self, /) -> dict[str, Any]: ...
+    def __setstate__(self, state: dict[str, Any], /) -> None: ...
 
     #
     def __bool__(self, /) -> L[True]: ...
@@ -83,10 +83,10 @@ class Rotation(Generic[_ShapeT_co]):
     @overload
     def __getitem__(self: Rotation[tuple[int]], key: int | npc.integer, /) -> Rotation[tuple[()]]: ...
     @overload
-    def __getitem__(self, key: SupportsIndex | onp.SequenceND[SupportsIndex] | onp.ToIntND | slice, /) -> Rotation: ...
+    def __getitem__(self, key: SupportsIndex | onp.SequenceND[SupportsIndex] | onp.ToIntND | slice | None, /) -> Rotation: ...
 
     #
-    def __setitem__(self, indexer: int | slice | EllipsisType | None, value: Rotation, /) -> None: ...
+    def __setitem__(self, indexer: SupportsIndex | onp.ToIntND | slice | EllipsisType | None, value: Rotation, /) -> None: ...
 
     #
     @overload  # ?d  (workaround)
@@ -106,10 +106,14 @@ class Rotation(Generic[_ShapeT_co]):
     @overload
     def __mul__[ShapeT: tuple[int, ...]](self: Rotation[tuple[()]], other: Rotation[ShapeT], /) -> Rotation[ShapeT]: ...
     @overload
+    def __mul__(self: Rotation[tuple[int]], other: Rotation[tuple[int]], /) -> Rotation[tuple[int]]: ...
+    @overload
     def __mul__(self, other: Rotation[tuple[int, ...]], /) -> Rotation: ...
 
     #
-    def __pow__(self, n: onp.ToFloat, /, modulus: None = None) -> Rotation[_ShapeT_co]: ...
+    def __pow__(
+        self, n: onp.ToFloat | onp.ArrayND[npc.floating | npc.integer], /, modulus: None = None
+    ) -> Rotation[_ShapeT_co]: ...
 
     #
     def inv(self, /) -> Self: ...
@@ -118,9 +122,7 @@ class Rotation(Generic[_ShapeT_co]):
     @overload
     def mean(self, /, weights: onp.ToFloatND | None = None, axis: None = None) -> Rotation[tuple[()]]: ...
     @overload
-    def mean(self, /, weights: onp.ToFloatND | None, axis: int | tuple[int, ...]) -> Rotation: ...
-    @overload
-    def mean(self, /, weights: onp.ToFloatND | None = None, *, axis: int | tuple[int, ...]) -> Rotation: ...
+    def mean(self, /, weights: onp.ToFloatND | None = None, axis: int | tuple[int, ...] = ...) -> Rotation: ...
 
     #
     @overload
@@ -224,7 +226,7 @@ class Rotation(Generic[_ShapeT_co]):
 
     #
     @overload
-    def magnitude(self: Rotation[_JustAnyShape], /) -> np.float64 | onp.ArrayND[np.float64]: ...
+    def magnitude(self: Rotation[_JustAnyShape], /) -> onp.ArrayND[np.float64] | Any: ...
     @overload
     def magnitude(self: Rotation[tuple[()]], /) -> np.float64: ...
     @overload
@@ -232,7 +234,7 @@ class Rotation(Generic[_ShapeT_co]):
     @overload
     def magnitude(self: Rotation[tuple[int, int]], /) -> onp.Array2D[np.float64]: ...
     @overload
-    def magnitude(self, /) -> np.float64 | onp.ArrayND[np.float64]: ...
+    def magnitude(self, /) -> onp.ArrayND[np.float64] | Any: ...
 
     #
     @overload
@@ -242,15 +244,25 @@ class Rotation(Generic[_ShapeT_co]):
     @overload
     def apply(self: Rotation[tuple[()]], /, vectors: onp.ToFloatStrict1D, inverse: bool = False) -> onp.Array1D[np.float64]: ...
     @overload
-    def apply(self: Rotation[tuple[int]], /, vectors: onp.ToFloatStrict2D, inverse: bool = False) -> onp.Array2D[np.float64]: ...
+    def apply(
+        self: Rotation[tuple[()] | tuple[int]], /, vectors: onp.ToFloatStrict2D, inverse: bool = False
+    ) -> onp.Array2D[np.float64]: ...
     @overload
     def apply(self, /, vectors: onp.ToFloatND, inverse: bool = False) -> onp.ArrayND[np.float64]: ...
 
     # returns `np.bool` if both are single since 1.18.0
-    @overload
+    @overload  # ?d, 0d|?d  (workaround)
     def approx_equal(
-        self: Rotation[_JustAnyShape], /, other: Rotation[_JustAnyShape], atol: float | None = None, degrees: bool = False
-    ) -> onp.ArrayND[np.bool] | np.bool: ...
+        self: Rotation[_JustAnyShape],
+        /,
+        other: Rotation[tuple[()] | _JustAnyShape],
+        atol: float | None = None,
+        degrees: bool = False,
+    ) -> onp.ArrayND[np.bool] | Any: ...
+    @overload  # 0d, ?d  (workaround)
+    def approx_equal(
+        self: Rotation[tuple[()]], /, other: Rotation[_JustAnyShape], atol: float | None = None, degrees: bool = False
+    ) -> onp.ArrayND[np.bool] | Any: ...
     @overload
     def approx_equal(
         self: Rotation[tuple[()]], /, other: Rotation[tuple[()]], atol: float | None = None, degrees: bool = False
@@ -377,15 +389,17 @@ class Rotation(Generic[_ShapeT_co]):
     #
     @overload
     @staticmethod
-    def from_davenport(
-        axes: onp.ToFloatND, order: _RotOrder, angles: onp.ToFloat, degrees: bool = False
-    ) -> Rotation[tuple[()]]: ...
-    @overload
-    @staticmethod
     def from_davenport(axes: onp.ToFloatND, order: _RotOrder, angles: _ToFloatStrictND, degrees: bool = False) -> Rotation: ...
     @overload
     @staticmethod
-    def from_davenport(axes: _ToFloatStrictND, order: _RotOrder, angles: onp.ToFloatND, degrees: bool = False) -> Rotation: ...
+    def from_davenport(
+        axes: _ToFloatStrictND, order: _RotOrder, angles: onp.ToFloat | onp.ToFloatND, degrees: bool = False
+    ) -> Rotation: ...
+    @overload
+    @staticmethod
+    def from_davenport(
+        axes: onp.ToFloatStrict1D | onp.ToFloatStrict2D, order: _RotOrder, angles: onp.ToFloat, degrees: bool = False
+    ) -> Rotation[tuple[()]]: ...
     @overload
     @staticmethod
     def from_davenport(
@@ -403,7 +417,9 @@ class Rotation(Generic[_ShapeT_co]):
     ) -> Rotation[tuple[int, int]]: ...
     @overload
     @staticmethod
-    def from_davenport(axes: onp.ToFloatND, order: _RotOrder, angles: onp.ToFloatND, degrees: bool = False) -> Rotation: ...
+    def from_davenport(
+        axes: onp.ToFloatND, order: _RotOrder, angles: onp.ToFloat | onp.ToFloatND, degrees: bool = False
+    ) -> Rotation: ...
 
     #
     @overload
@@ -440,19 +456,21 @@ class Rotation(Generic[_ShapeT_co]):
     #
     @overload
     @staticmethod
-    def random(
-        num: None = None, rng: onp.random.ToRNG | None = None, *, shape: None = None, random_state: onp.random.ToRNG | None = None
-    ) -> Rotation[tuple[()]]: ...
+    def random(num: None = None, rng: onp.random.ToRNG | None = None, *, shape: None = None) -> Rotation[tuple[()]]: ...
     @overload
     @staticmethod
-    def random(
-        num: int, rng: onp.random.ToRNG | None = None, *, shape: None = None, random_state: onp.random.ToRNG | None = None
-    ) -> Rotation[tuple[int]]: ...
+    def random(num: int, rng: onp.random.ToRNG | None = None, *, shape: None = None) -> Rotation[tuple[int]]: ...
     @overload
     @staticmethod
     def random[ShapeT: tuple[int, ...]](
-        num: None = None, rng: onp.random.ToRNG | None = None, *, shape: ShapeT, random_state: onp.random.ToRNG | None = None
+        num: None = None, rng: onp.random.ToRNG | None = None, *, shape: ShapeT
     ) -> Rotation[ShapeT]: ...
+    @overload  # random_state=<given>
+    @staticmethod
+    @deprecated("The `random_state` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
+    def random(
+        num: int | None = None, *, shape: int | tuple[int, ...] | None = None, random_state: onp.random.ToRNG | None
+    ) -> Rotation: ...
 
     #
     @overload

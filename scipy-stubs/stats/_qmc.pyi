@@ -1,7 +1,9 @@
 import abc
 import numbers
 from collections.abc import Callable, Mapping
+from types import ModuleType
 from typing import (
+    Any,
     ClassVar,
     Concatenate,
     Final,
@@ -14,7 +16,7 @@ from typing import (
     override,
     type_check_only,
 )
-from typing_extensions import TypeVar
+from typing_extensions import TypeVar, deprecated
 
 import numpy as np
 import optype as op
@@ -22,7 +24,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 import optype.typing as opt
 
-from scipy.spatial.distance import _Metric
+from scipy.spatial.distance._distance import _Metric
 
 __all__ = [
     "Halton",
@@ -84,7 +86,8 @@ class QMCEngine(abc.ABC, Generic[_InexactT_co]):
     def __init__(
         self, /, d: onp.ToJustInt, *, optimization: _MethodQMC | None = None, rng: onp.random.ToRNG | None = None
     ) -> None: ...
-    @overload  # will be deprecated in the future
+    @overload
+    @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
     @abc.abstractmethod
     def __init__(self, /, d: onp.ToJustInt, *, optimization: _MethodQMC | None = None, seed: onp.random.ToRNG | None) -> None: ...
 
@@ -127,7 +130,8 @@ class Halton(QMCEngine[np.float64]):
         optimization: _MethodQMC | None = None,
         rng: onp.random.ToRNG | None = None,
     ) -> None: ...
-    @overload  # will be deprecated in the future
+    @overload
+    @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
     def __init__(
         self, /, d: onp.ToJustInt, *, scramble: bool = True, optimization: _MethodQMC | None = None, seed: onp.random.ToRNG | None
     ) -> None: ...
@@ -152,7 +156,8 @@ class LatinHypercube(QMCEngine[np.float64]):
         optimization: _MethodQMC | None = None,
         rng: onp.random.ToRNG | None = None,
     ) -> None: ...
-    @overload  # will be deprecated in the future
+    @overload
+    @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
     def __init__(
         self,
         /,
@@ -190,7 +195,8 @@ class Sobol(QMCEngine[np.float64]):
         optimization: _MethodQMC | None = None,
         rng: onp.random.ToRNG | None = None,
     ) -> None: ...
-    @overload  # will be deprecated in the future
+    @overload
+    @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
     def __init__(
         self,
         /,
@@ -222,7 +228,7 @@ class PoissonDisk(QMCEngine[np.float64]):
     grid_size: Final[onp.Array1D[np.int_]]
 
     sample_pool: list[onp.Array1D]
-    sample_grid: onp.Array2D[np.float32]
+    sample_grid: onp.ArrayND[np.float32]
 
     @overload
     def __init__(
@@ -235,10 +241,11 @@ class PoissonDisk(QMCEngine[np.float64]):
         ncandidates: onp.ToJustInt = 30,
         optimization: _MethodQMC | None = None,
         rng: onp.random.ToRNG | None = None,
-        l_bounds: onp.ToFloat1D | None = None,
-        u_bounds: onp.ToFloat1D | None = None,
+        l_bounds: onp.ToFloat1D | onp.ToFloat | None = None,
+        u_bounds: onp.ToFloat1D | onp.ToFloat | None = None,
     ) -> None: ...
-    @overload  # will be deprecated in the future
+    @overload
+    @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
     def __init__(
         self,
         /,
@@ -249,8 +256,8 @@ class PoissonDisk(QMCEngine[np.float64]):
         ncandidates: onp.ToJustInt = 30,
         optimization: _MethodQMC | None = None,
         seed: onp.random.ToRNG | None,
-        l_bounds: onp.ToFloat1D | None = None,
-        u_bounds: onp.ToFloat1D | None = None,
+        l_bounds: onp.ToFloat1D | onp.ToFloat | None = None,
+        u_bounds: onp.ToFloat1D | onp.ToFloat | None = None,
     ) -> None: ...
 
     #
@@ -274,10 +281,10 @@ class MultivariateNormalQMC(_QMCDistribution[_EngineT_co], Generic[_EngineT_co])
     def __init__(
         self: MultivariateNormalQMC[Sobol],
         /,
-        mean: onp.ToFloat1D,
-        cov: onp.ToFloat2D | None = None,
+        mean: onp.ToFloat | onp.ToFloat1D,
+        cov: onp.ToFloat | onp.ToFloat2D | None = None,
         *,
-        cov_root: onp.ToFloat2D | None = None,
+        cov_root: onp.ToFloat | onp.ToFloat2D | None = None,
         inv_transform: bool = True,
         engine: None = None,
         rng: onp.random.ToRNG | None = None,
@@ -286,34 +293,36 @@ class MultivariateNormalQMC(_QMCDistribution[_EngineT_co], Generic[_EngineT_co])
     def __init__(
         self,
         /,
-        mean: onp.ToFloat1D,
-        cov: onp.ToFloat2D | None = None,
+        mean: onp.ToFloat | onp.ToFloat1D,
+        cov: onp.ToFloat | onp.ToFloat2D | None = None,
         *,
-        cov_root: onp.ToFloat2D | None = None,
+        cov_root: onp.ToFloat | onp.ToFloat2D | None = None,
         inv_transform: bool = True,
         engine: _EngineT_co,
         rng: onp.random.ToRNG | None = None,
     ) -> None: ...
-    @overload  # will be deprecated in the future
+    @overload
+    @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
     def __init__(
         self: MultivariateNormalQMC[Sobol],
         /,
-        mean: onp.ToFloat1D,
-        cov: onp.ToFloat2D | None = None,
+        mean: onp.ToFloat | onp.ToFloat1D,
+        cov: onp.ToFloat | onp.ToFloat2D | None = None,
         *,
-        cov_root: onp.ToFloat2D | None = None,
+        cov_root: onp.ToFloat | onp.ToFloat2D | None = None,
         inv_transform: bool = True,
         engine: None = None,
         seed: onp.random.ToRNG | None,
     ) -> None: ...
-    @overload  # will be deprecated in the future
+    @overload
+    @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
     def __init__(
         self,
         /,
-        mean: onp.ToFloat1D,
-        cov: onp.ToFloat2D | None = None,
+        mean: onp.ToFloat | onp.ToFloat1D,
+        cov: onp.ToFloat | onp.ToFloat2D | None = None,
         *,
-        cov_root: onp.ToFloat2D | None = None,
+        cov_root: onp.ToFloat | onp.ToFloat2D | None = None,
         inv_transform: bool = True,
         engine: _EngineT_co,
         seed: onp.random.ToRNG | None,
@@ -327,14 +336,14 @@ class MultivariateNormalQMC(_QMCDistribution[_EngineT_co], Generic[_EngineT_co])
     ) -> onp.Array2D[InexactT]: ...
 
 class MultinomialQMC(_QMCDistribution[_EngineT_co], Generic[_EngineT_co]):
-    pvals: Final[onp.Array1D[np.float32 | np.float64]]
+    pvals: Final[onp.Array1D[np.float64 | Any]]
     n_trials: Final[int | npc.integer]
 
     @overload
     def __init__(
         self: MultinomialQMC[Sobol],
         /,
-        pvals: onp.ToJustFloat | onp.ToJustFloat1D,
+        pvals: onp.ToFloat | onp.ToFloat1D,
         n_trials: onp.ToJustInt,
         *,
         engine: None = None,
@@ -344,27 +353,29 @@ class MultinomialQMC(_QMCDistribution[_EngineT_co], Generic[_EngineT_co]):
     def __init__(
         self,
         /,
-        pvals: onp.ToJustFloat | onp.ToJustFloat1D,
+        pvals: onp.ToFloat | onp.ToFloat1D,
         n_trials: onp.ToJustInt,
         *,
         engine: _EngineT_co,
         rng: onp.random.ToRNG | None = None,
     ) -> None: ...
-    @overload  # will be deprecated in the future
+    @overload
+    @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
     def __init__(
         self: MultinomialQMC[Sobol],
         /,
-        pvals: onp.ToJustFloat | onp.ToJustFloat1D,
+        pvals: onp.ToFloat | onp.ToFloat1D,
         n_trials: onp.ToJustInt,
         *,
         engine: None = None,
         seed: onp.random.ToRNG | None,
     ) -> None: ...
-    @overload  # will be deprecated in the future
+    @overload
+    @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
     def __init__(
         self,
         /,
-        pvals: onp.ToJustFloat | onp.ToJustFloat1D,
+        pvals: onp.ToFloat | onp.ToFloat1D,
         n_trials: onp.ToJustInt,
         *,
         engine: _EngineT_co,
@@ -385,15 +396,15 @@ def scale(
 #
 def discrepancy(
     sample: onp.ToFloat2D, *, iterative: bool = False, method: _MethodDisc = "CD", workers: onp.ToJustInt = 1
-) -> float | np.float64: ...
+) -> float: ...
 
 #
 def geometric_discrepancy(
-    sample: onp.ToJustFloat2D, method: _MethodDist = "mindist", metric: _Metric = "euclidean"
-) -> float | np.float64: ...
+    sample: onp.ToFloat2D, method: _MethodDist = "mindist", metric: _Metric = "euclidean"
+) -> np.float64: ...
 
 #
-def update_discrepancy(x_new: onp.ToJustFloat1D, sample: onp.ToJustFloat2D, initial_disc: opt.AnyFloat) -> float: ...
+def update_discrepancy(x_new: onp.ToFloat1D, sample: onp.ToFloat2D, initial_disc: opt.AnyFloat) -> float: ...
 def primes_from_2_to(n: onp.ToInt) -> onp.Array1D[np.int_]: ...
 def n_primes(n: onp.ToInt) -> list[int] | onp.Array1D[np.int_]: ...
 
@@ -444,5 +455,5 @@ def _van_der_corput_permutation(
 #
 def _validate_workers(workers: onp.ToJustInt = 1) -> int: ...
 def _validate_bounds(
-    l_bounds: onp.ToFloat1D, u_bounds: onp.ToFloat1D, d: onp.ToJustInt
+    l_bounds: onp.ToFloat1D, u_bounds: onp.ToFloat1D, d: onp.ToJustInt, *, xp: ModuleType = ...
 ) -> tuple[onp.Array1D[_Real], onp.Array1D[_Real]]: ...

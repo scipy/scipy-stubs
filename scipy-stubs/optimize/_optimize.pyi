@@ -1,8 +1,8 @@
 # ruff: file-ignore[complex-default-for-annotated-parameter-in-stub]
 
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from typing import Any, Concatenate, Final, Generic, Literal, Protocol, overload, type_check_only
-from typing_extensions import TypeVar
+from typing_extensions import TypeVar, deprecated
 
 import numpy as np
 import optype.numpy as onp
@@ -39,14 +39,17 @@ __all__ = [
 
 type _Fn1[_XT, _YT] = Callable[Concatenate[_XT, ...], _YT]
 type _Fn1_0d[_YT] = _Fn1[float, _YT] | _Fn1[np.float64, _YT]
-type _Fn1_1d[_YT] = _Fn1[_Float1D, _YT]
-type _Fn2[_XT, _PT, _YT] = Callable[Concatenate[_XT, _PT, ...], _YT]
+# workaround for https://github.com/python/mypy/issues/22723
+type _Fn1_1d[_YT] = _Fn1[_Float1D, _YT] | Callable[[_Float1D], _YT]
+# workaround for https://github.com/python/mypy/issues/22723
+type _Fn2[_XT, _PT, _YT] = Callable[Concatenate[_XT, _PT, ...], _YT] | Callable[[_XT, _PT], _YT]
 type _Callback_1d = Callable[[_Float1D], None]
 
 type _Int1D = onp.Array1D[np.intp]
 type _Float = float | np.float64  # equivalent to `np.float64` in `numpy>=2.2`
 type _Float1D = onp.Array1D[np.float64]
 type _Float2D = onp.Array2D[np.float64]
+type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
 type _ToFloatingND = onp.ArrayND[npc.floating | npc.integer | np.bool]
 type _ToNumber1D = onp.Array1D[npc.number | np.bool]
 type _ToNumericND = onp.ArrayND[npc.number | np.bool | np.timedelta64 | np.object_]
@@ -70,7 +73,9 @@ _JacT_co = TypeVar("_JacT_co", bound=onp.Array1D[npc.floating] | onp.Array2D[npc
 
 @type_check_only
 class _DoesFMin(Protocol):
-    def __call__(self, func: _Fn1_1d[onp.ToFloat], x0: _Float1D, /, *, args: _Args) -> onp.ArrayND[npc.floating]: ...
+    def __call__(
+        self, func: _Fn1[_Float1D, float], x0: _Float1D, /, *, args: _Args
+    ) -> onp.ArrayND[npc.floating] | tuple[Any, ...] | OptimizeResult: ...
 
 @type_check_only
 class _DoesMap(Protocol):
@@ -81,7 +86,8 @@ class _DoesMap(Protocol):
 # NOTE: Unlike the docs suggest, `OptimizeResult` has no attributes by default:
 #   For example, `RootResult` does not have any of the documented attributes,
 #   even though it is a subclass of `OptimizeResult`
-class OptimizeResult(_RichResult[_ResultValueT_co], Generic[_ResultValueT_co]): ...
+class OptimizeResult(_RichResult[_ResultValueT_co], Generic[_ResultValueT_co]):
+    def __init__(self, arg: Mapping[str, Any] = ..., /, **kwargs: Any) -> None: ...
 
 #
 class OptimizeWarning(UserWarning): ...
@@ -161,7 +167,7 @@ def approx_fhess_p(
 #
 @overload  # full_output: False = ..., retall: False = ...
 def fmin(
-    func: _Fn1_1d[onp.ToFloat],
+    func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     x0: onp.ToFloat | onp.ToFloat1D,
     args: _Args = (),
     xtol: onp.ToFloat = 1e-4,
@@ -176,7 +182,7 @@ def fmin(
 ) -> _Float1D: ...
 @overload  # full_output: False = ..., retall: True (keyword)
 def fmin(
-    func: _Fn1_1d[onp.ToFloat],
+    func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     x0: onp.ToFloat | onp.ToFloat1D,
     args: _Args = (),
     xtol: onp.ToFloat = 1e-4,
@@ -192,7 +198,7 @@ def fmin(
 ) -> tuple[_Float1D, _AllVecs]: ...
 @overload  # full_output: True  (keyword), retall: False = ...
 def fmin(
-    func: _Fn1_1d[onp.ToFloat],
+    func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     x0: onp.ToFloat | onp.ToFloat1D,
     args: _Args = (),
     xtol: onp.ToFloat = 1e-4,
@@ -208,7 +214,7 @@ def fmin(
 ) -> tuple[_Float1D, np.float64, int, int, _WarnFlag]: ...  # x, fun, nit, nfev, status
 @overload  # full_output: True  (keyword), retall: True
 def fmin(
-    func: _Fn1_1d[onp.ToFloat],
+    func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     x0: onp.ToFloat | onp.ToFloat1D,
     args: _Args = (),
     xtol: onp.ToFloat = 1e-4,
@@ -226,9 +232,9 @@ def fmin(
 #
 @overload  # full_output: False = ..., retall: False = ...
 def fmin_bfgs(
-    f: _Fn1_1d[onp.ToFloat],
+    f: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     x0: onp.ToFloat | onp.ToFloat1D,
-    fprime: _Fn1_1d[onp.ToFloatND] | None = None,
+    fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND] | None = None,
     args: _Args = (),
     gtol: onp.ToFloat = 1e-05,
     norm: onp.ToFloat = ...,  # inf
@@ -245,9 +251,9 @@ def fmin_bfgs(
 ) -> _Float1D: ...
 @overload  # full_output: False = ..., retall: True  (keyword)
 def fmin_bfgs(
-    f: _Fn1_1d[onp.ToFloat],
+    f: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     x0: onp.ToFloat | onp.ToFloat1D,
-    fprime: _Fn1_1d[onp.ToFloatND] | None = None,
+    fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND] | None = None,
     args: _Args = (),
     gtol: onp.ToFloat = 1e-05,
     norm: onp.ToFloat = ...,  # inf
@@ -265,9 +271,9 @@ def fmin_bfgs(
 ) -> tuple[_Float1D, _AllVecs]: ...
 @overload  # full_output: True (keyword), retall: False = ...
 def fmin_bfgs(
-    f: _Fn1_1d[onp.ToFloat],
+    f: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     x0: onp.ToFloat | onp.ToFloat1D,
-    fprime: _Fn1_1d[onp.ToFloatND] | None = None,
+    fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND] | None = None,
     args: _Args = (),
     gtol: onp.ToFloat = 1e-05,
     norm: onp.ToFloat = ...,  # inf
@@ -285,9 +291,9 @@ def fmin_bfgs(
 ) -> tuple[_Float1D, _Float, _Float1D, _Float2D, int, int, _WarnFlag]: ...
 @overload  # full_output: True (keyword), retall: True (keyword)
 def fmin_bfgs(
-    f: _Fn1_1d[onp.ToFloat],
+    f: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     x0: onp.ToFloat | onp.ToFloat1D,
-    fprime: _Fn1_1d[onp.ToFloatND] | None = None,
+    fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND] | None = None,
     args: _Args = (),
     gtol: onp.ToFloat = 1e-05,
     norm: onp.ToFloat = ...,  # inf
@@ -307,9 +313,9 @@ def fmin_bfgs(
 #
 @overload  # full_output: False = ..., retall: False = ...
 def fmin_cg(
-    f: _Fn1_1d[onp.ToFloat],
+    f: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     x0: onp.ToFloat | onp.ToFloat1D,
-    fprime: _Fn1_1d[onp.ToFloatND] | None = None,
+    fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND] | None = None,
     args: _Args = (),
     gtol: onp.ToFloat = 1e-05,
     norm: onp.ToFloat = ...,  # inf
@@ -324,9 +330,9 @@ def fmin_cg(
 ) -> _Float1D: ...
 @overload  # full_output: False = ..., retall: True  (keyword)
 def fmin_cg(
-    f: _Fn1_1d[onp.ToFloat],
+    f: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     x0: onp.ToFloat | onp.ToFloat1D,
-    fprime: _Fn1_1d[onp.ToFloatND] | None = None,
+    fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND] | None = None,
     args: _Args = (),
     gtol: onp.ToFloat = 1e-05,
     norm: onp.ToFloat = ...,  # inf
@@ -342,9 +348,9 @@ def fmin_cg(
 ) -> tuple[_Float1D, _AllVecs]: ...
 @overload  # full_output: True (keyword), retall: False = ...
 def fmin_cg(
-    f: _Fn1_1d[onp.ToFloat],
+    f: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     x0: onp.ToFloat | onp.ToFloat1D,
-    fprime: _Fn1_1d[onp.ToFloatND] | None = None,
+    fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND] | None = None,
     args: _Args = (),
     gtol: onp.ToFloat = 1e-05,
     norm: onp.ToFloat = ...,  # inf
@@ -360,9 +366,9 @@ def fmin_cg(
 ) -> tuple[_Float1D, _Float, int, int, _WarnFlag]: ...
 @overload  # full_output: True (keyword), retall: True (keyword)
 def fmin_cg(
-    f: _Fn1_1d[onp.ToFloat],
+    f: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     x0: onp.ToFloat | onp.ToFloat1D,
-    fprime: _Fn1_1d[onp.ToFloatND] | None = None,
+    fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND] | None = None,
     args: _Args = (),
     gtol: onp.ToFloat = 1e-05,
     norm: onp.ToFloat = ...,  # inf
@@ -378,9 +384,9 @@ def fmin_cg(
 ) -> tuple[_Float1D, _Float, int, int, _WarnFlag, _AllVecs]: ...
 @overload  # full_output: False = ..., retall: False = ...
 def fmin_ncg(
-    f: _Fn1_1d[onp.ToFloat],
+    f: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     x0: onp.ToFloat | onp.ToFloat1D,
-    fprime: _Fn1_1d[onp.ToFloatND],
+    fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND],
     fhess_p: _Fn2[_Float1D, _Float1D, onp.ToFloat | onp.ToFloat1D] | None = None,
     fhess: _Fn1_1d[onp.ToFloatND] | None = None,
     args: _Args = (),
@@ -396,9 +402,9 @@ def fmin_ncg(
 ) -> _Float1D: ...
 @overload  # full_output: False = ..., retall: True  (keyword)
 def fmin_ncg(
-    f: _Fn1_1d[onp.ToFloat],
+    f: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     x0: onp.ToFloat | onp.ToFloat1D,
-    fprime: _Fn1_1d[onp.ToFloatND],
+    fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND],
     fhess_p: _Fn2[_Float1D, _Float1D, onp.ToFloat | onp.ToFloat1D] | None = None,
     fhess: _Fn1_1d[onp.ToFloatND] | None = None,
     args: _Args = (),
@@ -415,9 +421,9 @@ def fmin_ncg(
 ) -> tuple[_Float1D, _AllVecs]: ...
 @overload  # full_output: True (keyword), retall: False = ...
 def fmin_ncg(
-    f: _Fn1_1d[onp.ToFloat],
+    f: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     x0: onp.ToFloat | onp.ToFloat1D,
-    fprime: _Fn1_1d[onp.ToFloatND],
+    fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND],
     fhess_p: _Fn2[_Float1D, _Float1D, onp.ToFloat | onp.ToFloat1D] | None = None,
     fhess: _Fn1_1d[onp.ToFloatND] | None = None,
     args: _Args = (),
@@ -434,9 +440,9 @@ def fmin_ncg(
 ) -> tuple[_Float1D, _Float, int, int, int, _WarnFlag]: ...
 @overload  # full_output: True (keyword), retall: True (keyword)
 def fmin_ncg(
-    f: _Fn1_1d[onp.ToFloat],
+    f: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     x0: onp.ToFloat | onp.ToFloat1D,
-    fprime: _Fn1_1d[onp.ToFloatND],
+    fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND],
     fhess_p: _Fn2[_Float1D, _Float1D, onp.ToFloat | onp.ToFloat1D] | None = None,
     fhess: _Fn1_1d[onp.ToFloatND] | None = None,
     args: _Args = (),
@@ -455,7 +461,7 @@ def fmin_ncg(
 #
 @overload  # full_output: False = ..., retall: False = ...
 def fmin_powell(
-    func: _Fn1_1d[onp.ToFloat],
+    func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     x0: onp.ToFloat | onp.ToFloat1D,
     args: _Args = (),
     xtol: onp.ToFloat = 1e-4,
@@ -470,7 +476,7 @@ def fmin_powell(
 ) -> _Float1D: ...
 @overload  # full_output: False = ..., retall: True  (keyword)
 def fmin_powell(
-    func: _Fn1_1d[onp.ToFloat],
+    func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     x0: onp.ToFloat | onp.ToFloat1D,
     args: _Args = (),
     xtol: onp.ToFloat = 1e-4,
@@ -486,7 +492,7 @@ def fmin_powell(
 ) -> tuple[_Float1D, _AllVecs]: ...
 @overload  # full_output: True (keyword), retall: False = ...
 def fmin_powell(
-    func: _Fn1_1d[onp.ToFloat],
+    func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     x0: onp.ToFloat | onp.ToFloat1D,
     args: _Args = (),
     xtol: onp.ToFloat = 1e-4,
@@ -502,7 +508,7 @@ def fmin_powell(
 ) -> tuple[_Float1D, _Float, _Float2D, int, int, _WarnFlag]: ...
 @overload  # full_output: True (keyword), retall: True (keyword)
 def fmin_powell(
-    func: _Fn1_1d[onp.ToFloat],
+    func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     x0: onp.ToFloat | onp.ToFloat1D,
     args: _Args = (),
     xtol: onp.ToFloat = 1e-4,
@@ -520,7 +526,7 @@ def fmin_powell(
 #
 @overload  # full_output: False = ...
 def fminbound(
-    func: _Fn1_0d[onp.ToFloat],
+    func: _Fn1_0d[_ToFloat0D],
     x1: onp.ToFloat,
     x2: onp.ToFloat,
     args: _Args = (),
@@ -545,7 +551,7 @@ def fminbound(
 #
 @overload  # ranges: 1, finish=None
 def brute(
-    func: _Fn1_1d[onp.ToFloat],
+    func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     ranges: tuple[_ToRange],
     args: _Args = (),
     Ns: int = 20,
@@ -555,10 +561,10 @@ def brute(
     disp: bool = False,
     workers: int | _DoesMap = 1,
 ) -> np.float64: ...
-@overload  # ranges: 1
+@overload  # ranges: >0
 def brute(
-    func: _Fn1_1d[onp.ToFloat],
-    ranges: tuple[_ToRange],
+    func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
+    ranges: Sequence[_ToRange] | onp.ToFloat2D,
     args: _Args = (),
     Ns: int = 20,
     full_output: onp.ToFalse = 0,
@@ -568,7 +574,7 @@ def brute(
 ) -> onp.Array1D[np.float64]: ...
 @overload  # ranges: 1, finish=None, full_output=True
 def brute(
-    func: _Fn1_1d[onp.ToFloat],
+    func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     ranges: tuple[_ToRange],
     args: _Args = (),
     Ns: int = 20,
@@ -580,7 +586,7 @@ def brute(
 ) -> tuple[np.float64, np.float64, onp.Array1D[np.float64], onp.Array1D[np.float64]]: ...
 @overload  # ranges: 1, full_output=True
 def brute(
-    func: _Fn1_1d[onp.ToFloat],
+    func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     ranges: tuple[_ToRange],
     args: _Args = (),
     Ns: int = 20,
@@ -592,7 +598,7 @@ def brute(
 ) -> tuple[onp.Array1D[np.float64], np.float64, onp.Array1D[np.float64], onp.Array1D[np.float64]]: ...
 @overload  # ranges: 2, full_output=True
 def brute(
-    func: _Fn1_1d[onp.ToFloat],
+    func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     ranges: tuple[_ToRange, _ToRange],
     args: _Args = (),
     Ns: int = 20,
@@ -602,20 +608,20 @@ def brute(
     disp: bool = False,
     workers: int | _DoesMap = 1,
 ) -> tuple[onp.Array1D[np.float64], np.float64, onp.Array3D[np.float64], onp.Array2D[np.float64 | Any]]: ...
-@overload  # ranges: >1
+@overload  # ranges: >1, finish=None
 def brute(
-    func: _Fn1_1d[onp.ToFloat],
+    func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     ranges: tuple[_ToRange, _ToRange, *tuple[_ToRange, ...]],
     args: _Args = (),
     Ns: int = 20,
     full_output: onp.ToFalse = 0,
-    finish: _DoesFMin | None = fmin,
+    finish: None = ...,
     disp: bool = False,
     workers: int | _DoesMap = 1,
 ) -> onp.Array1D[np.float64]: ...
 @overload  # ranges: >2, full_output=True
 def brute(
-    func: _Fn1_1d[onp.ToFloat],
+    func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     ranges: tuple[_ToRange, _ToRange, _ToRange, *tuple[_ToRange, ...]],
     args: _Args = (),
     Ns: int = 20,
@@ -625,21 +631,21 @@ def brute(
     disp: bool = False,
     workers: int | _DoesMap = 1,
 ) -> tuple[onp.Array1D[np.float64], np.float64, onp.ArrayND[np.float64], onp.ArrayND[np.float64 | Any]]: ...
-@overload  # ?d
+@overload  # ?d, finish=None
 def brute(
-    func: _Fn1_1d[onp.ToFloat],
-    ranges: Sequence[_ToRange],
+    func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
+    ranges: Sequence[_ToRange] | onp.ToFloat2D,
     args: _Args = (),
     Ns: int = 20,
     full_output: onp.ToFalse = 0,
-    finish: _DoesFMin | None = fmin,
+    finish: None = ...,
     disp: bool = False,
     workers: int | _DoesMap = 1,
 ) -> onp.Array1D[np.float64] | Any: ...
 @overload  # ?d, full_output=True
 def brute(
-    func: _Fn1_1d[onp.ToFloat],
-    ranges: Sequence[_ToRange],
+    func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
+    ranges: Sequence[_ToRange] | onp.ToFloat2D,
     args: _Args = (),
     Ns: int = 20,
     *,
@@ -652,7 +658,7 @@ def brute(
 #
 @overload  # full_output: False = ...
 def brent(
-    func: _Fn1_0d[onp.ToFloat],
+    func: _Fn1_0d[_ToFloat0D],
     args: _Args = (),
     brack: onp.ToFloat1D | None = None,
     tol: onp.ToFloat = 1.48e-08,
@@ -682,7 +688,7 @@ def brent(
 #
 @overload  # full_output: False = ...
 def golden(
-    func: _Fn1_0d[onp.ToFloat],
+    func: _Fn1_0d[_ToFloat0D],
     args: _Args = (),
     brack: onp.ToFloat1D | None = None,
     tol: onp.ToFloat = ...,
@@ -723,14 +729,14 @@ def bracket(
 
 @overload
 def rosen[ScalarT: npc.inexact](x: onp.Array1D[ScalarT]) -> ScalarT: ...
+@overload  # includes `~f64`, and before `>1d`  (workaround for pyrefly)
+def rosen(x: onp.ToArrayStrict1D[float, np.float64 | npc.integer | np.bool]) -> np.float64: ...
 @overload
 def rosen[ScalarT: npc.inexact](x: onp.Array2D[ScalarT]) -> onp.Array1D[ScalarT]: ...
 @overload
 def rosen[ScalarT: npc.inexact](x: onp.Array3D[ScalarT]) -> onp.Array2D[ScalarT]: ...
 @overload
 def rosen[ScalarT: npc.inexact](x: onp.ArrayND[ScalarT]) -> onp.ArrayND[ScalarT] | ScalarT: ...
-@overload
-def rosen(x: onp.ToArrayStrict1D[float, npc.integer | np.bool]) -> np.float64: ...
 @overload
 def rosen(x: onp.ToArrayStrict2D[float, npc.integer | np.bool]) -> onp.Array1D[np.float64]: ...
 @overload
@@ -771,14 +777,15 @@ def show_options(solver: Solver | None = None, method: MethodAll | None = None, 
 #
 @overload
 def approx_fprime(
-    xk: onp.ToFloat1D, f: _Fn1_1d[_Float], epsilon: onp.ToFloat | onp.ToFloat1D = ..., *args: object
+    xk: onp.ToFloat1D, f: _Fn1_1d[onp.ToFloat64], epsilon: onp.ToFloat | onp.ToFloat1D = ..., *args: object
 ) -> _Float1D: ...
 @overload
 def approx_fprime(
-    xk: onp.ToFloat1D, f: _Fn1_1d[_Float1D], epsilon: onp.ToFloat | onp.ToFloat1D = ..., *args: object
+    xk: onp.ToFloat1D, f: _Fn1_1d[onp.ToFloat64_1D], epsilon: onp.ToFloat | onp.ToFloat1D = ..., *args: object
 ) -> _Float2D: ...
 
 #
+@overload
 def check_grad(
     func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     grad: _Fn1_1d[onp.ToFloatND],
@@ -787,5 +794,15 @@ def check_grad(
     epsilon: onp.ToFloat = ...,
     direction: Literal["all", "random"] = "all",
     rng: onp.random.ToRNG | None = None,
-    seed: onp.random.ToRNG | None = None,
+) -> _Float: ...
+@overload  # seed=<given>
+@deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
+def check_grad(
+    func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
+    grad: _Fn1_1d[onp.ToFloatND],
+    x0: onp.ToFloat | onp.ToFloat1D,
+    *args: object,
+    epsilon: onp.ToFloat = ...,
+    direction: Literal["all", "random"] = "all",
+    seed: onp.random.ToRNG | None,
 ) -> _Float: ...

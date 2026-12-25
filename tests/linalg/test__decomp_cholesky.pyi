@@ -34,6 +34,8 @@ _c128_nd: onp.ArrayND[np.complex128]
 
 _number_2d: onp.Array2D[npc.number]
 
+_f64_1d_list: list[onp.Array1D[np.float64]]
+
 _py_f_2d: list[list[float]]
 _py_f_3d: list[list[list[float]]]
 _py_c_2d: list[list[complex]]
@@ -64,32 +66,34 @@ assert_type(cholesky(_py_f_2d), onp.Array2D[np.float64])
 assert_type(cholesky(_py_f_3d), onp.ArrayND[np.float64])
 assert_type(cholesky(_py_c_2d), onp.Array2D[np.complex128])
 assert_type(cholesky(_py_c_3d), onp.ArrayND[np.complex128])
+assert_type(cholesky(_f64_1d_list), onp.ArrayND[np.float64 | Any])
 
 ###
 # cho_factor (congruent with cholesky)
 
-assert_type(cho_factor(_bool_2d), tuple[onp.Array2D[np.float32], onp.ArrayND[np.bool]])
-assert_type(cho_factor(_i8_2d), tuple[onp.Array2D[np.float32], onp.ArrayND[np.bool]])
-assert_type(cho_factor(_i16_2d), tuple[onp.Array2D[np.float32], onp.ArrayND[np.bool]])
-assert_type(cho_factor(_i32_2d), tuple[onp.Array2D[np.float64], onp.ArrayND[np.bool]])
-assert_type(cho_factor(_i64_2d), tuple[onp.Array2D[np.float64], onp.ArrayND[np.bool]])
-assert_type(cho_factor(_f16_2d), tuple[onp.Array2D[np.float32], onp.ArrayND[np.bool]])
-assert_type(cho_factor(_f32_2d), tuple[onp.Array2D[np.float32], onp.ArrayND[np.bool]])
-assert_type(cho_factor(_f64_2d), tuple[onp.Array2D[np.float64], onp.ArrayND[np.bool]])
-assert_type(cho_factor(_f80_2d), tuple[onp.Array2D[np.float64], onp.ArrayND[np.bool]])
-assert_type(cho_factor(_c64_2d), tuple[onp.Array2D[np.complex64], onp.ArrayND[np.bool]])
-assert_type(cho_factor(_c128_2d), tuple[onp.Array2D[np.complex128], onp.ArrayND[np.bool]])
-assert_type(cho_factor(_c160_2d), tuple[onp.Array2D[np.complex128], onp.ArrayND[np.bool]])
-assert_type(cho_factor(_number_2d), tuple[onp.Array2D[Any], onp.ArrayND[np.bool]])
+assert_type(cho_factor(_bool_2d), tuple[onp.Array2D[np.float32], bool])
+assert_type(cho_factor(_i8_2d), tuple[onp.Array2D[np.float32], bool])
+assert_type(cho_factor(_i16_2d), tuple[onp.Array2D[np.float32], bool])
+assert_type(cho_factor(_i32_2d), tuple[onp.Array2D[np.float64], bool])
+assert_type(cho_factor(_i64_2d), tuple[onp.Array2D[np.float64], bool])
+assert_type(cho_factor(_f16_2d), tuple[onp.Array2D[np.float32], bool])
+assert_type(cho_factor(_f32_2d), tuple[onp.Array2D[np.float32], bool])
+assert_type(cho_factor(_f64_2d), tuple[onp.Array2D[np.float64], bool])
+assert_type(cho_factor(_f80_2d), tuple[onp.Array2D[np.float64], bool])
+assert_type(cho_factor(_c64_2d), tuple[onp.Array2D[np.complex64], bool])
+assert_type(cho_factor(_c128_2d), tuple[onp.Array2D[np.complex128], bool])
+assert_type(cho_factor(_c160_2d), tuple[onp.Array2D[np.complex128], bool])
+assert_type(cho_factor(_number_2d), tuple[onp.Array2D[Any], bool])
 
 cho_factor(_f64_1d)  # type:ignore[type-var] # pyright:ignore[reportArgumentType,reportCallIssue] # pyrefly:ignore[no-matching-overload]
-assert_type(cho_factor(_f64_3d), tuple[onp.Array3D[np.float64], onp.ArrayND[np.bool]])
-assert_type(cho_factor(_f64_nd), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.bool]])  # pyrefly:ignore[assert-type]
+assert_type(cho_factor(_f64_3d), tuple[onp.Array3D[np.float64], bool])
+assert_type(cho_factor(_f64_nd), tuple[onp.ArrayND[np.float64], bool])  # pyrefly:ignore[assert-type]
 
-assert_type(cho_factor(_py_f_2d), tuple[onp.Array2D[np.float64], onp.ArrayND[np.bool]])
-assert_type(cho_factor(_py_f_3d), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.bool]])
-assert_type(cho_factor(_py_c_2d), tuple[onp.Array2D[np.complex128], onp.ArrayND[np.bool]])
-assert_type(cho_factor(_py_c_3d), tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.bool]])
+assert_type(cho_factor(_py_f_2d), tuple[onp.Array2D[np.float64], bool])
+assert_type(cho_factor(_py_f_3d), tuple[onp.ArrayND[np.float64], bool])
+assert_type(cho_factor(_py_c_2d), tuple[onp.Array2D[np.complex128], bool])
+assert_type(cho_factor(_py_c_3d), tuple[onp.ArrayND[np.complex128], bool])
+assert_type(cho_factor(_f64_1d_list), tuple[onp.ArrayND[np.float64 | Any], bool])
 
 ###
 # cholesky_banded (same signature as cholesky)
@@ -116,6 +120,7 @@ assert_type(cholesky_banded(_py_f_2d), onp.Array2D[np.float64])
 assert_type(cholesky_banded(_py_f_3d), onp.ArrayND[np.float64])
 assert_type(cholesky_banded(_py_c_2d), onp.Array2D[np.complex128])
 assert_type(cholesky_banded(_py_c_3d), onp.ArrayND[np.complex128])
+assert_type(cholesky_banded(_f64_1d_list), onp.ArrayND[np.float64 | Any])
 
 ###
 # cho_solve
@@ -165,7 +170,7 @@ assert_type(cho_solve((_py_c_2d, False), _py_f_2d), onp.ArrayND[np.complex128])
 assert_type(cho_solve((_py_c_2d, False), _py_c_2d), onp.ArrayND[np.complex128])
 
 ###
-# cho_solve_banded (same signature as cho_solve)
+# cho_solve_banded (congruent with cho_solve)
 
 assert_type(cho_solve_banded((_bool_2d, False), _bool_2d), onp.ArrayND[np.float32])
 assert_type(cho_solve_banded((_i8_2d, False), _i8_2d), onp.ArrayND[np.float32])

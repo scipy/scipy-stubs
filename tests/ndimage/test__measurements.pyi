@@ -35,6 +35,7 @@ _f16_2d: onp.Array2D[np.float16]
 _f32_2d: onp.Array2D[np.float32]
 _f64_0d: np.float64
 _f64_2d: onp.Array2D[np.float64]
+_f64_nd: onp.ArrayND[np.float64]
 _f80_2d: onp.Array2D[np.float128]
 _c64_2d: onp.Array2D[np.complex64]
 _c128_2d: onp.Array2D[np.complex128]
@@ -46,6 +47,8 @@ _py_c_1d: list[complex]
 
 _i32_i64_nd: onp.ArrayND[np.int32 | np.int64]
 
+_dtype: str
+
 # helper function for labeled_comprehension
 def _stat_func(x: onp.ArrayND[np.float64]) -> np.float64: ...
 def _stat_func_with_positions(x: onp.ArrayND[np.float64], positions: onp.ArrayND[np.intp]) -> np.float64: ...
@@ -56,16 +59,23 @@ def _stat_func_with_positions(x: onp.ArrayND[np.float64], positions: onp.ArrayND
 # output array provided -> returns feature count
 assert_type(label(_f64_2d, output=_i32_i64_nd), int)
 assert_type(label(_i32_2d, output=_i32_i64_nd), int)
+assert_type(label(_u8_2d, output=_u8_2d), int)
+assert_type(label(_u8_2d, output=_f64_2d), int)
 
 # no output -> (labeled_array, num_features)
-assert_type(label(_f64_2d), tuple[onp.ArrayND[np.int32], int])
-assert_type(label(_i32_2d), tuple[onp.ArrayND[np.int32], int])
+assert_type(label(_f64_2d), tuple[onp.Array2D[np.int32], int])
+assert_type(label(_i32_2d), tuple[onp.Array2D[np.int32], int])
+assert_type(label(_f64_nd), tuple[onp.ArrayND[np.int32], int])
+assert_type(label(_py_i_2d), tuple[onp.ArrayND[np.int32], int])
 
 # output dtype -> (labeled_array of that dtype, num_features)
 assert_type(label(_f64_2d, output=np.uint32), tuple[onp.ArrayND[np.uint32], int])
 assert_type(label(_f64_2d, output=np.dtype(np.int64)), tuple[onp.ArrayND[np.int64], int])
 assert_type(label(_f64_2d, output=int), tuple[onp.ArrayND[Any], int])
 assert_type(label(_f64_2d, output="int32"), tuple[onp.ArrayND[Any], int])
+
+# complex input raises a TypeError at runtime
+label(_c128_2d, output="int32")  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
 
 ###
 # find_objects
@@ -76,9 +86,7 @@ assert_type(find_objects(_i32_2d), list[tuple[slice[int, int, None], ...] | None
 ###
 # value_indices
 
-assert_type(value_indices(_i32_2d), dict[np.int32, tuple[onp.ArrayND[np.intp], ...]])
-assert_type(value_indices(_u8_2d), dict[np.uint8, tuple[onp.ArrayND[np.intp], ...]])
-assert_type(value_indices(_py_i_2d), dict[np.intp, tuple[onp.ArrayND[np.intp], ...]])
+assert_type(value_indices(_i32_2d), dict[int | Any, tuple[onp.ArrayND[np.intp], ...]])
 
 ###
 # labeled_comprehension
@@ -102,6 +110,7 @@ assert_type(labeled_comprehension(_f64_2d, _i32_1d, 1, _stat_func, np.intp, 0), 
 # out_dtype: AnyFloat64DType | None -> np.float64
 assert_type(labeled_comprehension(_f64_2d, _i32_1d, 1, _stat_func, None, 0.0), np.float64)
 assert_type(labeled_comprehension(_f64_2d, _i32_1d, 1, _stat_func, np.float64, 0.0), np.float64)
+assert_type(labeled_comprehension(_f64_2d, _i32_1d, 1, _stat_func, np.float64, None), np.float64)
 # out_dtype: AnyComplex128DType -> np.complex128
 assert_type(labeled_comprehension(_f64_2d, _i32_1d, 1, _stat_func, np.complex128, 0.0), np.complex128)
 
@@ -114,8 +123,12 @@ assert_type(labeled_comprehension(_f64_2d, _i32_1d, _intp_1d, _stat_func, np.int
 # out_dtype: AnyFloat64DType | None -> ArrayND[np.float64]
 assert_type(labeled_comprehension(_f64_2d, _i32_1d, _intp_1d, _stat_func, None, 0.0), onp.ArrayND[np.float64])
 assert_type(labeled_comprehension(_f64_2d, _i32_1d, _intp_1d, np.mean, np.float64, 0.0), onp.ArrayND[np.float64])
+assert_type(labeled_comprehension(_f64_2d, _i32_1d, _intp_1d, _stat_func, float, None), onp.ArrayND[np.float64])
 # out_dtype: AnyComplex128DType -> ArrayND[np.complex128]
 assert_type(labeled_comprehension(_f64_2d, _i32_1d, _intp_1d, _stat_func, np.complex128, 0.0), onp.ArrayND[np.complex128])
+# out_dtype: other dtype-likes -> unknown dtype
+assert_type(labeled_comprehension(_f64_2d, _i32_1d, _intp_1d, _stat_func, _dtype, 0.0), onp.ArrayND[Any] | Any)
+assert_type(labeled_comprehension(_f64_2d, _i32_1d, _intp_1d, _stat_func, object, None), onp.ArrayND[Any] | Any)
 
 # labels=None with a non-None index raises ValueError at runtime
 labeled_comprehension(_f64_2d, None, 1, _stat_func, np.float64, 0.0)  # type: ignore[call-overload]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
@@ -225,9 +238,9 @@ assert_type(sum(_f32_2d, None, _intp_1d), np.float32)
 assert_type(median(_f32_2d, None, _intp_1d), np.float32)
 
 # complex or longdouble input with labels and an array index raises a TypeError at runtime
-assert_type(mean(_c128_2d, _i32_1d, _intp_1d), onp.ArrayND[Any])
-assert_type(mean(_py_c_1d, [1, 2], [1, 2]), onp.ArrayND[Any])
-assert_type(sum(_f80_2d, _i32_1d, _intp_1d), onp.ArrayND[Any])
+mean(_c128_2d, _i32_1d, _intp_1d)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
+mean(_py_c_1d, [1, 2], [1, 2])  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
+sum(_f80_2d, _i32_1d, _intp_1d)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
 
 ###
 # minimum / maximum
@@ -258,8 +271,15 @@ assert_type(
     tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64], list[tuple[np.intp, ...]], list[tuple[np.intp, ...]]],
 )
 assert_type(
-    extrema(_f32_2d, index=_intp_1d),
+    extrema(_f32_2d, labels=_i32_1d, index=_intp_1d),
     tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32], list[tuple[np.intp, ...]], list[tuple[np.intp, ...]]],
+)
+
+# array index without labels -> _Extrema0D[_SCT] | _ExtremaND[_SCT]
+assert_type(
+    extrema(_f32_2d, index=_intp_1d),
+    tuple[np.float32, np.float32, tuple[np.intp, ...], tuple[np.intp, ...]]
+    | tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32], list[tuple[np.intp, ...]], list[tuple[np.intp, ...]]],
 )
 
 ###
@@ -288,13 +308,16 @@ assert_type(center_of_mass(_f64_2d, _i32_1d, _intp_1d), list[tuple[np.float64, .
 ###
 # histogram
 
-# no index / scalar index -> ArrayND[np.intp]
-assert_type(histogram(_f64_2d, _f64_0d, _f64_0d, 10), onp.ArrayND[np.intp])
-assert_type(histogram(_f64_2d, 0, 100, 10, _i32_1d, 1), onp.ArrayND[np.intp])
+# no index / scalar index -> Array1D[np.intp]
+assert_type(histogram(_f64_2d, _f64_0d, _f64_0d, 10), onp.Array1D[np.intp])
+assert_type(histogram(_f64_2d, 0, 100, 10, _i32_1d, 1), onp.Array1D[np.intp])
 
 # array index -> ArrayND[np.object_]
 assert_type(histogram(_f64_2d, _f64_0d, _f64_0d, 10, _i32_1d, _intp_1d), onp.ArrayND[np.object_])
 assert_type(histogram(_f64_2d, 0, 100, 10, _i32_1d, index=_intp_1d), onp.ArrayND[np.object_])
+
+# array index without labels raises a ValueError at runtime
+histogram(_f64_2d, 0, 100, 10, index=_intp_1d)  # type: ignore[call-overload]  # pyright: ignore[reportArgumentType]  # pyrefly: ignore[bad-argument-type]
 
 ###
 # watershed_ift

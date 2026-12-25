@@ -8,6 +8,8 @@ from optype.test import assert_subtype
 
 from scipy.spatial.transform import Rotation, Slerp
 
+_i64_1d: onp.Array1D[np.int64]
+_f64_0d: onp.Array0D[np.float64]
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 _f64_3d: onp.Array3D[np.float64]
@@ -61,6 +63,8 @@ assert_type(Rotation.from_davenport(_f64_2d, "intrinsic", _f64_3d), Rotation[tup
 assert_type(Rotation.from_davenport(_f64_2d, "intrinsic", _f64_nd), Rotation)
 assert_type(Rotation.from_davenport(_f64_nd, "intrinsic", _f64_1d), Rotation)
 assert_type(Rotation.from_davenport(_f64_3d, "intrinsic", _f64_1d), Rotation)
+assert_type(Rotation.from_davenport(_f64_3d, "intrinsic", 0.0), Rotation)
+assert_type(Rotation.from_davenport(_f64_nd, "intrinsic", 0.0), Rotation)
 
 # identity
 
@@ -77,6 +81,7 @@ assert_type(Rotation.random(4), Rotation[tuple[int]])
 assert_type(Rotation.random(shape=_1d), Rotation[tuple[int]])
 assert_type(Rotation.random(shape=_2d), Rotation[tuple[int, int]])
 assert_type(Rotation.random(shape=_3d), Rotation[tuple[int, int, int]])
+assert_type(Rotation.random(4, random_state=0), Rotation)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 # concatenate
 
@@ -104,12 +109,16 @@ assert_type(len(_rot_nd), int)
 assert_type(_rot_nd * _rot_nd, Rotation)
 assert_type(_rot_1d * _rot_0d, Rotation[tuple[int]])
 assert_type(_rot_0d * _rot_2d, Rotation[tuple[int, int]])
+assert_type(_rot_1d * _rot_1d, Rotation[tuple[int]])
 assert_type(_rot_nd * _rot_1d, Rotation)
 assert_type(_rot_nd**2.0, Rotation)
+assert_type(_rot_1d**_f64_0d, Rotation[tuple[int]])
 assert_type(_rot_1d[0], Rotation[tuple[()]])
 assert_type(_rot_2d[0], Rotation)
 assert_type(_rot_nd[0], Rotation)
 assert_type(_rot_nd[0:2], Rotation)
+assert_type(_rot_1d[None], Rotation)
+_rot_1d[_i64_1d] = _rot_0d
 assert_type(next(iter(_rot_1d)), Rotation[tuple[()]])
 assert_type(next(iter(_rot_2d)), Rotation)
 assert_type(next(iter(_rot_nd)), Rotation)
@@ -160,11 +169,12 @@ assert_type(_rot_nd.mean(axis=0), Rotation)
 assert_type(_rot_0d.magnitude(), np.float64)
 assert_type(_rot_1d.magnitude(), onp.Array1D[np.float64])
 assert_type(_rot_2d.magnitude(), onp.Array2D[np.float64])
-assert_type(_rot_nd.magnitude(), np.float64 | onp.ArrayND[np.float64])
+assert_type(_rot_nd.magnitude(), onp.ArrayND[np.float64] | Any)
 
 # apply
 
 assert_type(_rot_0d.apply(_f64_1d), onp.Array1D[np.float64])
+assert_type(_rot_0d.apply(_f64_2d), onp.Array2D[np.float64])
 assert_type(_rot_1d.apply(_f64_2d), onp.Array2D[np.float64])
 assert_type(_rot_nd.apply(_f64_nd), onp.ArrayND[np.float64])
 assert_type(_rot_0d.apply(_f64_nd), onp.ArrayND[np.float64])
@@ -174,7 +184,10 @@ assert_type(_rot_0d.apply(_f64_nd), onp.ArrayND[np.float64])
 assert_type(_rot_0d.approx_equal(_rot_0d), np.bool)
 assert_type(_rot_1d.approx_equal(_rot_1d), onp.ArrayND[np.bool])
 # pyrefly:ignore[assert-type]  # https://github.com/facebook/pyrefly/issues/4910
-assert_type(_rot_nd.approx_equal(_rot_nd), np.bool | onp.ArrayND[np.bool])
+assert_type(_rot_nd.approx_equal(_rot_nd), onp.ArrayND[np.bool] | Any)
+assert_type(_rot_nd.approx_equal(_rot_0d), onp.ArrayND[np.bool] | Any)
+# pyrefly:ignore[assert-type]  # https://github.com/facebook/pyrefly/issues/4910
+assert_type(_rot_0d.approx_equal(_rot_nd), onp.ArrayND[np.bool] | Any)
 
 # as_* with known shapes
 

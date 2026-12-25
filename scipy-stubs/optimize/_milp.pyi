@@ -11,16 +11,15 @@ from scipy.sparse._base import _spbase
 
 ###
 
-type _Max3 = Literal[0, 1, 2, 3]
-type _Max4 = Literal[_Max3, 4]
+type _Max4 = Literal[0, 1, 2, 3, 4]
 
 type _Float = float | np.float64
 type _ToFloat2D = onp.ToFloat2D | _spbase[np.bool | npc.integer | np.float32 | np.float64 | npc.floating80]
 type _ToLinearConstraint = (
     LinearConstraint
-    | tuple[_ToFloat2D]
-    | tuple[_ToFloat2D, onp.ToFloat | onp.ToFloat1D]
-    | tuple[_ToFloat2D, onp.ToFloat | onp.ToFloat1D, onp.ToFloat | onp.ToFloat1D]
+    | tuple[onp.ToFloat1D | _ToFloat2D]
+    | tuple[onp.ToFloat1D | _ToFloat2D, onp.ToFloat | onp.ToFloat1D]
+    | tuple[onp.ToFloat1D | _ToFloat2D, onp.ToFloat | onp.ToFloat1D, onp.ToFloat | onp.ToFloat1D]
 )
 
 @type_check_only
@@ -44,8 +43,8 @@ class _OptimizeResultSucess(_OptimizeResult):
 
 @type_check_only
 class _OptimizeResultNoSolution(_OptimizeResult):
-    x: None
-    fun: None
+    x: onp.Array1D[np.float64] | None
+    fun: _Float | None
     status: Literal[1, 2, 3, 4]
     message: LiteralString
     success: Literal[False]
@@ -69,7 +68,7 @@ class OptimizeResult(_OptimizeResult):
 def milp(
     c: onp.ToFloat1D,
     *,
-    integrality: _Max3 | bool | npc.integer | Sequence[_Max3 | npc.integer] | onp.CanArrayND[npc.integer] | None = None,
+    integrality: onp.ToFloat | onp.ToFloat1D | None = None,
     bounds: Bounds | tuple[onp.ToFloat | onp.ToFloat1D, onp.ToFloat | onp.ToFloat1D] | None = None,
     constraints: _ToLinearConstraint | Sequence[_ToLinearConstraint] | None = None,
     options: _OptionsMILP | None = None,

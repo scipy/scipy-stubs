@@ -1,6 +1,6 @@
 # type-tests for `linalg/_basic.pyi`
 
-from typing import Any, assert_type
+from typing import Any, Literal, assert_type
 
 import numpy as np
 import optype.numpy as onp
@@ -36,6 +36,8 @@ i32_2d: onp.Array2D[np.int32]
 i32_3d: onp.Array3D[np.int32]
 i32_nd: onp.ArrayND[np.int32]
 
+i64: np.int64
+
 f16_1d: onp.Array1D[np.float16]
 f16_2d: onp.Array2D[np.float16]
 f16_3d: onp.Array3D[np.float16]
@@ -45,11 +47,15 @@ f32_1d: onp.Array1D[np.float32]
 f32_2d: onp.Array2D[np.float32]
 f32_3d: onp.Array3D[np.float32]
 f32_nd: onp.ArrayND[np.float32]
+f32_1d_lit: onp.ArrayND[np.float32, tuple[Literal[3]]]
+f32_1d_mmap: np.memmap[tuple[int], np.dtype[np.float32]]
 
 f64_1d: onp.Array1D[np.float64]
 f64_2d: onp.Array2D[np.float64]
 f64_3d: onp.Array3D[np.float64]
+f64_4d: onp.ArrayND[np.float64, tuple[int, int, int, int]]
 f64_nd: onp.ArrayND[np.float64]
+f64_2d_list: list[onp.Array2D[np.float64]]
 f_nd: onp.ArrayND[np.float32 | np.float64]
 
 f80_1d: onp.Array1D[np.float128]
@@ -65,6 +71,7 @@ c64_nd: onp.ArrayND[np.complex64]
 c128_1d: onp.Array1D[np.complex128]
 c128_2d: onp.Array2D[np.complex128]
 c128_3d: onp.Array3D[np.complex128]
+c128_4d: onp.ArrayND[np.complex128, tuple[int, int, int, int]]
 c128_nd: onp.ArrayND[np.complex128]
 
 c160_1d: onp.Array1D[np.complex256]
@@ -72,6 +79,8 @@ c160_2d: onp.Array2D[np.complex256]
 c160_3d: onp.Array3D[np.complex256]
 c160_nd: onp.ArrayND[np.complex256]
 
+any_1d: onp.Array1D[Any]
+any_2d: onp.Array2D[Any]
 any_nd: onp.ArrayND[Any]
 
 py_f: float
@@ -108,6 +117,7 @@ assert_type(solve(f16_2d, f16_3d), onp.ArrayND[np.float64 | Any])
 assert_type(solve(f16_3d, f16_1d), onp.ArrayND[np.float64 | Any])
 
 assert_type(solve(f32_2d, f32_1d), onp.Array1D[np.float32])
+assert_type(solve(f32_2d, f32_1d_lit), onp.ArrayND[np.float32, tuple[Literal[3]]])
 assert_type(solve(f32_2d, f32_2d), onp.Array2D[np.float32])
 assert_type(solve(f32_2d, f32_3d), onp.ArrayND[np.float32])
 assert_type(solve(f32_3d, f32_1d), onp.ArrayND[np.float32])
@@ -148,9 +158,13 @@ assert_type(solve(py_c_2d, py_c_3d), onp.ArrayND[np.complex128])
 assert_type(solve(py_c_3d, py_c_1d), onp.ArrayND[np.complex128])
 
 assert_type(solve(f64_2d, f64_nd), onp.ArrayND[np.float64])
+assert_subtype[onp.ArrayND[np.complex128]](solve(c128_nd, c128_nd))
 assert_type(solve(f16_2d, f16_nd), onp.ArrayND[Any])
 assert_type(solve(py_f, py_f_1d), onp.ArrayND[np.float64 | Any])
 assert_type(solve(py_c, py_c_1d), onp.ArrayND[Any])
+
+assert_type(solve(f32_2d, c64_1d), onp.Array1D[np.complex128 | Any])
+assert_type(solve(c64_2d, f32_1d), onp.ArrayND[Any])
 
 ###
 # solve_triangular
@@ -166,6 +180,7 @@ assert_type(solve_triangular(f16_2d, f16_3d), onp.ArrayND[np.float32])
 assert_type(solve_triangular(f16_3d, f16_1d), onp.ArrayND[np.float32])
 
 assert_type(solve_triangular(f32_2d, f32_1d), onp.Array1D[np.float32])
+assert_type(solve_triangular(f32_2d, f32_1d_lit), onp.ArrayND[np.float32, tuple[Literal[3]]])
 assert_type(solve_triangular(f32_2d, f32_2d), onp.Array2D[np.float32])
 assert_type(solve_triangular(f32_2d, f32_3d), onp.ArrayND[np.float32])
 assert_type(solve_triangular(f32_3d, f32_1d), onp.ArrayND[np.float32])
@@ -213,6 +228,9 @@ assert_type(solve_triangular(i8_3d, i32_1d), onp.ArrayND[np.float64])
 assert_type(solve_triangular(f64_2d, f64_nd), onp.ArrayND[np.float64])
 assert_type(solve_triangular(f16_2d, f16_nd), onp.ArrayND[Any])
 
+assert_type(solve_triangular(f32_2d, c64_1d), onp.Array1D[np.complex128 | Any])
+assert_type(solve_triangular(c64_2d, f32_1d), onp.ArrayND[Any])
+
 ###
 # solve_banded  (equivalent overload structure to `solveh_banded`)
 
@@ -227,6 +245,7 @@ assert_type(solve_banded((1, 2), f16_2d, f16_3d), onp.ArrayND[np.float64 | Any])
 assert_type(solve_banded((1, 2), f16_3d, f16_1d), onp.ArrayND[np.float64 | Any])
 
 assert_type(solve_banded((1, 2), f32_2d, f32_1d), onp.Array1D[np.float32])
+assert_type(solve_banded((1, 2), f32_2d, f32_1d_lit), onp.ArrayND[np.float32, tuple[Literal[3]]])
 assert_type(solve_banded((1, 2), f32_2d, f32_2d), onp.Array2D[np.float32])
 assert_type(solve_banded((1, 2), f32_2d, f32_3d), onp.ArrayND[np.float32])
 assert_type(solve_banded((1, 2), f32_3d, f32_1d), onp.ArrayND[np.float32])
@@ -269,23 +288,29 @@ assert_type(solve_banded((1, 2), py_c_3d, py_c_1d), onp.ArrayND[np.complex128])
 assert_type(solve_banded((1, 2), f64_2d, f64_nd), onp.ArrayND[np.float64])
 assert_type(solve_banded((1, 2), f16_2d, f16_nd), onp.ArrayND[Any])
 
+assert_type(solve_banded((i64, i64), f64_2d, f64_1d), onp.Array1D[np.float64])
+assert_type(solve_banded((py_i_1d, i32_1d), f64_2d, f64_1d), onp.ArrayND[np.float64])
+
+assert_type(solve_banded((1, 2), f32_2d, c64_1d), onp.Array1D[np.complex128 | Any])
+assert_type(solve_banded((1, 2), c64_2d, f32_1d), onp.ArrayND[Any])
+
 ###
 # solve_toeplitz
 
-assert_type(solve_toeplitz(i8_1d, i8_1d), onp.Array1D[np.float64])
-assert_type(solve_toeplitz(i8_1d, i8_2d), onp.Array2D[np.float64])
-assert_type(solve_toeplitz(i8_1d, i8_3d), onp.ArrayND[np.float64])
-assert_type(solve_toeplitz(i8_2d, i8_1d), onp.ArrayND[np.float64])
+assert_type(solve_toeplitz(i8_1d, i8_1d), onp.ArrayND[np.float64 | Any])
+assert_type(solve_toeplitz(i8_1d, i8_2d), onp.ArrayND[np.float64 | Any])
+assert_type(solve_toeplitz(i8_1d, i8_3d), onp.ArrayND[np.float64 | Any])
+assert_type(solve_toeplitz(i8_2d, i8_1d), onp.ArrayND[np.float64 | Any])
 
-assert_type(solve_toeplitz(f16_1d, f16_1d), onp.Array1D[np.float64])
-assert_type(solve_toeplitz(f16_1d, f16_2d), onp.Array2D[np.float64])
-assert_type(solve_toeplitz(f16_1d, f16_3d), onp.ArrayND[np.float64])
-assert_type(solve_toeplitz(f16_2d, f16_1d), onp.ArrayND[np.float64])
+assert_type(solve_toeplitz(f16_1d, f16_1d), onp.ArrayND[np.float64 | Any])
+assert_type(solve_toeplitz(f16_1d, f16_2d), onp.ArrayND[np.float64 | Any])
+assert_type(solve_toeplitz(f16_1d, f16_3d), onp.ArrayND[np.float64 | Any])
+assert_type(solve_toeplitz(f16_2d, f16_1d), onp.ArrayND[np.float64 | Any])
 
-assert_type(solve_toeplitz(f32_1d, f32_1d), onp.Array1D[np.float64])
-assert_type(solve_toeplitz(f32_1d, f32_2d), onp.Array2D[np.float64])
-assert_type(solve_toeplitz(f32_1d, f32_3d), onp.ArrayND[np.float64])
-assert_type(solve_toeplitz(f32_2d, f32_1d), onp.ArrayND[np.float64])
+assert_type(solve_toeplitz(f32_1d, f32_1d), onp.ArrayND[np.float32])
+assert_type(solve_toeplitz(f32_1d, f32_2d), onp.ArrayND[np.float32])
+assert_type(solve_toeplitz(f32_1d, f32_3d), onp.ArrayND[np.float32])
+assert_type(solve_toeplitz(f32_2d, f32_1d), onp.ArrayND[np.float32])
 
 assert_type(solve_toeplitz(f64_1d, f64_1d), onp.Array1D[np.float64])
 assert_type(solve_toeplitz(f64_1d, f64_2d), onp.Array2D[np.float64])
@@ -297,18 +322,18 @@ assert_type(solve_toeplitz(f80_1d, f80_2d), onp.Array2D[np.float64])
 assert_type(solve_toeplitz(f80_1d, f80_3d), onp.ArrayND[np.float64])
 assert_type(solve_toeplitz(f80_2d, f80_1d), onp.ArrayND[np.float64])
 
-assert_type(solve_toeplitz(c64_1d, c64_1d), onp.Array1D[np.complex128])
-assert_type(solve_toeplitz(c64_1d, c64_2d), onp.Array2D[np.complex128])
-assert_type(solve_toeplitz(c64_1d, c64_3d), onp.ArrayND[np.complex128])
-assert_type(solve_toeplitz(c64_2d, c64_1d), onp.ArrayND[np.complex128])
+assert_type(solve_toeplitz(c64_1d, c64_1d), onp.ArrayND[np.complex64])
+assert_type(solve_toeplitz(c64_1d, c64_2d), onp.ArrayND[np.complex64])
+assert_type(solve_toeplitz(c64_1d, c64_3d), onp.ArrayND[np.complex64])
+assert_type(solve_toeplitz(c64_2d, c64_1d), onp.ArrayND[np.complex64])
 
-assert_type(solve_toeplitz(c128_1d, c128_1d), onp.Array1D[np.complex128])
-assert_type(solve_toeplitz(c128_1d, c128_2d), onp.Array2D[np.complex128])
+assert_type(solve_toeplitz(c128_1d, c128_1d), onp.ArrayND[np.complex128])
+assert_type(solve_toeplitz(c128_1d, c128_2d), onp.ArrayND[np.complex128])
 assert_type(solve_toeplitz(c128_1d, c128_3d), onp.ArrayND[np.complex128])
 assert_type(solve_toeplitz(c128_2d, c128_1d), onp.ArrayND[np.complex128])
 
-assert_type(solve_toeplitz(c160_1d, c160_1d), onp.Array1D[np.complex128])
-assert_type(solve_toeplitz(c160_1d, c160_2d), onp.Array2D[np.complex128])
+assert_type(solve_toeplitz(c160_1d, c160_1d), onp.ArrayND[np.complex128])
+assert_type(solve_toeplitz(c160_1d, c160_2d), onp.ArrayND[np.complex128])
 assert_type(solve_toeplitz(c160_1d, c160_3d), onp.ArrayND[np.complex128])
 assert_type(solve_toeplitz(c160_2d, c160_1d), onp.ArrayND[np.complex128])
 
@@ -317,10 +342,18 @@ assert_type(solve_toeplitz(py_f_1d, py_f_2d), onp.Array2D[np.float64])
 assert_type(solve_toeplitz(py_f_1d, py_f_3d), onp.ArrayND[np.float64])
 assert_type(solve_toeplitz(py_f_2d, py_f_1d), onp.ArrayND[np.float64])
 
-assert_type(solve_toeplitz(py_c_1d, py_c_1d), onp.Array1D[np.complex128])
-assert_type(solve_toeplitz(py_c_1d, py_c_2d), onp.Array2D[np.complex128])
+assert_type(solve_toeplitz(py_c_1d, py_c_1d), onp.ArrayND[np.complex128])
+assert_type(solve_toeplitz(py_c_1d, py_c_2d), onp.ArrayND[np.complex128])
 assert_type(solve_toeplitz(py_c_1d, py_c_3d), onp.ArrayND[np.complex128])
 assert_type(solve_toeplitz(py_c_2d, py_c_1d), onp.ArrayND[np.complex128])
+
+assert_type(solve_toeplitz(f64_1d, c128_1d), onp.ArrayND[np.complex128])
+assert_type(solve_toeplitz(f32_1d, f64_1d), onp.ArrayND[np.float64 | Any])
+assert_type(solve_toeplitz(f32_1d, c64_1d), onp.ArrayND[np.complex64])
+assert_type(solve_toeplitz(c64_1d, f32_1d), onp.ArrayND[np.complex128 | Any])
+assert_type(solve_toeplitz(f64_nd, f64_1d), onp.ArrayND[np.float64])
+assert_type(solve_toeplitz(f64_1d, f64_nd), onp.ArrayND[np.float64])
+assert_subtype[onp.Array2D[np.float32]](solve_toeplitz(any_1d, any_2d))
 
 ###
 # solve_circulant
@@ -336,9 +369,11 @@ assert_type(solve_circulant(f16_1d, f16_3d), onp.ArrayND[np.float64 | Any])
 assert_type(solve_circulant(f16_2d, f16_1d), onp.ArrayND[np.float64 | Any])
 
 assert_type(solve_circulant(f32_1d, f32_1d), onp.Array1D[np.float32])
+assert_type(solve_circulant(f32_1d, f32_1d_lit), onp.Array1D[np.float32])
 assert_type(solve_circulant(f32_1d, f32_2d), onp.Array2D[np.float32])
 assert_type(solve_circulant(f32_1d, f32_3d), onp.ArrayND[np.float32])
-assert_type(solve_circulant(f32_2d, f32_1d), onp.ArrayND[np.float64 | Any])
+assert_type(solve_circulant(f32_2d, f32_1d), onp.ArrayND[np.float32])
+assert_type(solve_circulant(f32_1d_mmap, f32_3d), onp.ArrayND[np.float32])
 
 assert_type(solve_circulant(f64_1d, f64_1d), onp.Array1D[np.float64])
 assert_type(solve_circulant(f64_1d, f64_2d), onp.Array2D[np.float64])
@@ -353,7 +388,7 @@ assert_type(solve_circulant(f80_2d, f80_1d), onp.ArrayND[np.float64 | Any])
 assert_type(solve_circulant(c64_1d, c64_1d), onp.Array1D[np.complex64])
 assert_type(solve_circulant(c64_1d, c64_2d), onp.Array2D[np.complex64])
 assert_type(solve_circulant(c64_1d, c64_3d), onp.ArrayND[np.complex64])
-assert_type(solve_circulant(c64_2d, c64_1d), onp.ArrayND[np.complex128 | Any])
+assert_type(solve_circulant(c64_2d, c64_1d), onp.ArrayND[np.complex64])
 
 assert_type(solve_circulant(c128_1d, c128_1d), onp.Array1D[np.complex128])
 assert_type(solve_circulant(c128_1d, c128_2d), onp.Array2D[np.complex128])
@@ -375,6 +410,9 @@ assert_type(solve_circulant(py_c_1d, py_c_2d), onp.Array2D[np.complex128])
 assert_type(solve_circulant(py_c_1d, py_c_3d), onp.ArrayND[np.complex128])
 assert_type(solve_circulant(py_c_2d, py_c_1d), onp.ArrayND[np.complex128])
 
+assert_type(solve_circulant(f32_1d, c64_1d), onp.Array1D[np.complex128 | Any])
+assert_type(solve_circulant(c64_1d, f32_1d), onp.ArrayND[Any])
+
 ###
 # inv
 
@@ -382,21 +420,25 @@ assert_subtype[onp.Array2D[np.float32]](inv(f32_2d))
 assert_subtype[onp.Array2D[np.float64]](inv(f64_2d))
 assert_subtype[onp.Array2D[np.complex64]](inv(c64_2d))
 assert_subtype[onp.Array2D[np.complex128]](inv(c128_2d))
+assert_subtype[onp.Array2D[np.float64]](inv(f64_2d, assume_a="pos"))
 
 assert_type(inv(py_b_2d), onp.Array2D[np.float32])
 assert_type(inv(py_i_2d), onp.Array2D[np.float64])
 assert_type(inv(py_f_2d), onp.Array2D[np.float64])
 assert_type(inv(py_c_2d), onp.Array2D[np.complex128])
+assert_type(inv([[1.0, 2.0], [3.0, 4.0]]), onp.Array2D[np.float64])
+assert_type(inv([[True, 0.5], [0.5, 1.0]]), onp.Array2D[np.float64])
+assert_type(inv([[2, 1j], [-1j, 2]]), onp.Array2D[np.complex128])
 
 assert_subtype[onp.Array3D[np.float32]](inv(f32_3d))
 assert_subtype[onp.Array3D[np.float64]](inv(f64_3d))
 assert_subtype[onp.Array3D[np.complex64]](inv(c64_3d))
 assert_subtype[onp.Array3D[np.complex128]](inv(c128_3d))
 
-assert_type(inv(py_b_3d), onp.ArrayND[np.float32])
-assert_type(inv(py_i_3d), onp.ArrayND[np.float64])
-assert_type(inv(py_f_3d), onp.ArrayND[np.float64])
-assert_type(inv(py_c_3d), onp.ArrayND[np.complex128])
+assert_type(inv(py_b_3d), onp.Array3D[np.float32])
+assert_type(inv(py_i_3d), onp.Array3D[np.float64])
+assert_type(inv(py_f_3d), onp.Array3D[np.float64])
+assert_type(inv(py_c_3d), onp.Array3D[np.complex128])
 
 assert_subtype[onp.ArrayND[np.float32]](inv(b1_nd))
 assert_subtype[onp.ArrayND[np.float32]](inv(i8_nd))
@@ -411,6 +453,8 @@ assert_subtype[onp.ArrayND[np.complex128]](inv(c160_nd))
 
 assert_subtype[onp.ArrayND[np.float64]](inv(any_nd))
 assert_subtype[onp.ArrayND[np.float64 | Any]](inv(f_nd))
+
+assert_type(inv(f64_2d_list), onp.ArrayND[np.float64 | Any])
 
 ###
 # det
@@ -434,6 +478,9 @@ assert_type(det(py_b_3d), onp.Array1D[np.float64])
 assert_type(det(py_i_3d), onp.Array1D[np.float64])
 assert_type(det(py_f_3d), onp.Array1D[np.float64])
 assert_type(det(py_c_3d), onp.Array1D[np.complex128])
+
+assert_type(det(f64_4d), onp.ArrayND[np.float64] | Any)
+assert_type(det(c128_4d), onp.ArrayND[np.complex128] | Any)
 
 ###
 # lstsq
@@ -484,6 +531,13 @@ assert_type(
 )
 assert_type(
     lstsq(c128_3d, c128_1d),
+    tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128], np.int64 | Any, onp.ArrayND[np.float64]],
+)
+assert_type(
+    lstsq(py_f_3d, py_f_2d), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64], np.int64 | Any, onp.ArrayND[np.float64]]
+)
+assert_type(
+    lstsq(py_c_3d, py_c_1d),
     tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128], np.int64 | Any, onp.ArrayND[np.float64]],
 )
 
@@ -538,6 +592,7 @@ assert_type(solveh_banded(f16_2d, f16_3d), onp.ArrayND[np.float32])
 assert_type(solveh_banded(f16_3d, f16_1d), onp.ArrayND[np.float32])
 
 assert_type(solveh_banded(f32_2d, f32_1d), onp.Array1D[np.float32])
+assert_type(solveh_banded(f32_2d, f32_1d_lit), onp.ArrayND[np.float32, tuple[Literal[3]]])
 assert_type(solveh_banded(f32_2d, f32_2d), onp.Array2D[np.float32])
 assert_type(solveh_banded(f32_2d, f32_3d), onp.ArrayND[np.float32])
 assert_type(solveh_banded(f32_3d, f32_1d), onp.ArrayND[np.float32])
@@ -584,6 +639,9 @@ assert_type(solveh_banded(i8_3d, i32_1d), onp.ArrayND[np.float64])
 
 assert_type(solveh_banded(f64_2d, f64_nd), onp.ArrayND[np.float64])
 assert_type(solveh_banded(f16_2d, f16_nd), onp.ArrayND[Any])
+
+assert_type(solveh_banded(f32_2d, c64_1d), onp.Array1D[np.complex128 | Any])
+assert_type(solveh_banded(c64_2d, f32_1d), onp.ArrayND[Any])
 
 ###
 # pinv
@@ -694,17 +752,17 @@ assert_type(pinvh(c64_nd), onp.ArrayND[np.complex64])
 assert_type(pinvh(c128_nd), onp.ArrayND[np.complex128])
 assert_type(pinvh(c160_nd), onp.ArrayND[np.complex128])
 
-assert_type(pinvh(py_f_2d, return_rank=True), tuple[onp.Array2D[np.float64], int])
-assert_type(pinvh(py_c_2d, return_rank=True), tuple[onp.Array2D[np.complex128], int])
-assert_type(pinvh(i8_2d, return_rank=True), tuple[onp.Array2D[np.float32], int])
-assert_type(pinvh(i32_2d, return_rank=True), tuple[onp.Array2D[np.float64], int])
-assert_type(pinvh(f16_2d, return_rank=True), tuple[onp.Array2D[np.float32], int])
-assert_type(pinvh(f32_2d, return_rank=True), tuple[onp.Array2D[np.float32], int])
-assert_type(pinvh(f64_2d, return_rank=True), tuple[onp.Array2D[np.float64], int])
-assert_type(pinvh(f80_2d, return_rank=True), tuple[onp.Array2D[np.float64], int])
-assert_type(pinvh(c64_2d, return_rank=True), tuple[onp.Array2D[np.complex64], int])
-assert_type(pinvh(c128_2d, return_rank=True), tuple[onp.Array2D[np.complex128], int])
-assert_type(pinvh(c160_2d, return_rank=True), tuple[onp.Array2D[np.complex128], int])
+assert_type(pinvh(py_f_2d, return_rank=True), tuple[onp.Array2D[np.float64], np.int_])
+assert_type(pinvh(py_c_2d, return_rank=True), tuple[onp.Array2D[np.complex128], np.int_])
+assert_type(pinvh(i8_2d, return_rank=True), tuple[onp.Array2D[np.float32], np.int_])
+assert_type(pinvh(i32_2d, return_rank=True), tuple[onp.Array2D[np.float64], np.int_])
+assert_type(pinvh(f16_2d, return_rank=True), tuple[onp.Array2D[np.float32], np.int_])
+assert_type(pinvh(f32_2d, return_rank=True), tuple[onp.Array2D[np.float32], np.int_])
+assert_type(pinvh(f64_2d, return_rank=True), tuple[onp.Array2D[np.float64], np.int_])
+assert_type(pinvh(f80_2d, return_rank=True), tuple[onp.Array2D[np.float64], np.int_])
+assert_type(pinvh(c64_2d, return_rank=True), tuple[onp.Array2D[np.complex64], np.int_])
+assert_type(pinvh(c128_2d, return_rank=True), tuple[onp.Array2D[np.complex128], np.int_])
+assert_type(pinvh(c160_2d, return_rank=True), tuple[onp.Array2D[np.complex128], np.int_])
 
 assert_type(pinvh(py_f_3d, return_rank=True), tuple[onp.Array3D[np.float64], onp.Array1D[np.int_]])
 assert_type(pinvh(py_c_3d, return_rank=True), tuple[onp.Array3D[np.complex128], onp.Array1D[np.int_]])
@@ -719,76 +777,77 @@ assert_type(pinvh(c128_3d, return_rank=True), tuple[onp.Array3D[np.complex128], 
 assert_type(pinvh(c160_3d, return_rank=True), tuple[onp.Array3D[np.complex128], onp.Array1D[np.int_]])
 
 # https://github.com/facebook/pyrefly/issues/4910
-assert_type(pinvh(i8_nd, return_rank=True), tuple[onp.ArrayND[np.float32], int | Any])  # pyrefly:ignore[assert-type]
-assert_type(pinvh(i32_nd, return_rank=True), tuple[onp.ArrayND[np.float64], int | Any])  # pyrefly:ignore[assert-type]
-assert_type(pinvh(f16_nd, return_rank=True), tuple[onp.ArrayND[np.float32], int | Any])  # pyrefly:ignore[assert-type]
-assert_type(pinvh(f32_nd, return_rank=True), tuple[onp.ArrayND[np.float32], int | Any])  # pyrefly:ignore[assert-type]
-assert_type(pinvh(f64_nd, return_rank=True), tuple[onp.ArrayND[np.float64], int | Any])  # pyrefly:ignore[assert-type]
-assert_type(pinvh(f80_nd, return_rank=True), tuple[onp.ArrayND[np.float64], int | Any])  # pyrefly:ignore[assert-type]
-assert_type(pinvh(c64_nd, return_rank=True), tuple[onp.ArrayND[np.complex64], int | Any])  # pyrefly:ignore[assert-type]
-assert_type(pinvh(c128_nd, return_rank=True), tuple[onp.ArrayND[np.complex128], int | Any])  # pyrefly:ignore[assert-type]
-assert_type(pinvh(c160_nd, return_rank=True), tuple[onp.ArrayND[np.complex128], int | Any])  # pyrefly:ignore[assert-type]
+assert_type(pinvh(i8_nd, return_rank=True), tuple[onp.ArrayND[np.float32], np.int_ | Any])  # pyrefly:ignore[assert-type]
+assert_type(pinvh(i32_nd, return_rank=True), tuple[onp.ArrayND[np.float64], np.int_ | Any])  # pyrefly:ignore[assert-type]
+assert_type(pinvh(f16_nd, return_rank=True), tuple[onp.ArrayND[np.float32], np.int_ | Any])  # pyrefly:ignore[assert-type]
+assert_type(pinvh(f32_nd, return_rank=True), tuple[onp.ArrayND[np.float32], np.int_ | Any])  # pyrefly:ignore[assert-type]
+assert_type(pinvh(f64_nd, return_rank=True), tuple[onp.ArrayND[np.float64], np.int_ | Any])  # pyrefly:ignore[assert-type]
+assert_type(pinvh(f80_nd, return_rank=True), tuple[onp.ArrayND[np.float64], np.int_ | Any])  # pyrefly:ignore[assert-type]
+assert_type(pinvh(c64_nd, return_rank=True), tuple[onp.ArrayND[np.complex64], np.int_ | Any])  # pyrefly:ignore[assert-type]
+assert_type(pinvh(c128_nd, return_rank=True), tuple[onp.ArrayND[np.complex128], np.int_ | Any])  # pyrefly:ignore[assert-type]
+assert_type(pinvh(c160_nd, return_rank=True), tuple[onp.ArrayND[np.complex128], np.int_ | Any])  # pyrefly:ignore[assert-type]
 
 ###
 # matrix_balance
 
 assert_type(matrix_balance(py_f_2d), tuple[onp.Array2D[np.float64], onp.Array2D[np.float64]])
-assert_type(matrix_balance(py_c_2d), tuple[onp.Array2D[np.complex128], onp.Array2D[np.float64]])
-assert_type(matrix_balance(i8_2d), tuple[onp.Array2D[np.float32], onp.Array2D[np.float64]])
+assert_type(matrix_balance(py_c_2d), tuple[onp.Array2D[np.complex128], onp.Array2D[np.complex128]])
+assert_type(matrix_balance(i8_2d), tuple[onp.Array2D[np.float32], onp.Array2D[np.float32]])
 assert_type(matrix_balance(i32_2d), tuple[onp.Array2D[np.float64], onp.Array2D[np.float64]])
-assert_type(matrix_balance(f32_2d), tuple[onp.Array2D[np.float32], onp.Array2D[np.float64]])
+assert_type(matrix_balance(f32_2d), tuple[onp.Array2D[np.float32], onp.Array2D[np.float32]])
 assert_type(matrix_balance(f64_2d), tuple[onp.Array2D[np.float64], onp.Array2D[np.float64]])
-assert_type(matrix_balance(c64_2d), tuple[onp.Array2D[np.complex64], onp.Array2D[np.float64]])
-assert_type(matrix_balance(c128_2d), tuple[onp.Array2D[np.complex128], onp.Array2D[np.float64]])
+assert_type(matrix_balance(c64_2d), tuple[onp.Array2D[np.complex64], onp.Array2D[np.complex64]])
+assert_type(matrix_balance(c128_2d), tuple[onp.Array2D[np.complex128], onp.Array2D[np.complex128]])
 
 assert_type(matrix_balance(py_f_3d), tuple[onp.Array3D[np.float64], onp.Array3D[np.float64]])
-assert_type(matrix_balance(py_c_3d), tuple[onp.Array3D[np.complex128], onp.Array3D[np.float64]])
-assert_type(matrix_balance(i8_3d), tuple[onp.Array3D[np.float32], onp.Array3D[np.float64]])
+assert_type(matrix_balance(py_c_3d), tuple[onp.Array3D[np.complex128], onp.Array3D[np.complex128]])
+assert_type(matrix_balance(i8_3d), tuple[onp.Array3D[np.float32], onp.Array3D[np.float32]])
 assert_type(matrix_balance(i32_3d), tuple[onp.Array3D[np.float64], onp.Array3D[np.float64]])
-assert_type(matrix_balance(f32_3d), tuple[onp.Array3D[np.float32], onp.Array3D[np.float64]])
+assert_type(matrix_balance(f32_3d), tuple[onp.Array3D[np.float32], onp.Array3D[np.float32]])
 assert_type(matrix_balance(f64_3d), tuple[onp.Array3D[np.float64], onp.Array3D[np.float64]])
-assert_type(matrix_balance(c64_3d), tuple[onp.Array3D[np.complex64], onp.Array3D[np.float64]])
-assert_type(matrix_balance(c128_3d), tuple[onp.Array3D[np.complex128], onp.Array3D[np.float64]])
+assert_type(matrix_balance(c64_3d), tuple[onp.Array3D[np.complex64], onp.Array3D[np.complex64]])
+assert_type(matrix_balance(c128_3d), tuple[onp.Array3D[np.complex128], onp.Array3D[np.complex128]])
 
-assert_type(matrix_balance(i8_nd), tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float64]])
+assert_type(matrix_balance(i8_nd), tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32]])
 assert_type(matrix_balance(i32_nd), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])
-assert_type(matrix_balance(f32_nd), tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float64]])
+assert_type(matrix_balance(f32_nd), tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32]])
 assert_type(matrix_balance(f64_nd), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])
-assert_type(matrix_balance(c64_nd), tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.float64]])
-assert_type(matrix_balance(c128_nd), tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.float64]])
+assert_type(matrix_balance(c64_nd), tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.complex64]])
+assert_type(matrix_balance(c128_nd), tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]])
 
-type _ScalePerm1D = tuple[onp.Array1D[np.float64], onp.Array1D[np.intp]]
-assert_type(matrix_balance(py_f_2d, separate=True), tuple[onp.Array2D[np.float64], _ScalePerm1D])
-assert_type(matrix_balance(py_c_2d, separate=True), tuple[onp.Array2D[np.complex128], _ScalePerm1D])
-assert_type(matrix_balance(i8_2d, separate=True), tuple[onp.Array2D[np.float32], _ScalePerm1D])
-assert_type(matrix_balance(i32_2d, separate=True), tuple[onp.Array2D[np.float64], _ScalePerm1D])
-assert_type(matrix_balance(f32_2d, separate=True), tuple[onp.Array2D[np.float32], _ScalePerm1D])
-assert_type(matrix_balance(f64_2d, separate=True), tuple[onp.Array2D[np.float64], _ScalePerm1D])
-assert_type(matrix_balance(c64_2d, separate=True), tuple[onp.Array2D[np.complex64], _ScalePerm1D])
-assert_type(matrix_balance(c128_2d, separate=True), tuple[onp.Array2D[np.complex128], _ScalePerm1D])
+type _ScalePerm1D[ScalarT: np.generic] = tuple[onp.Array1D[ScalarT], onp.Array1D[np.int32]]
+type _ScalePermND[ScalarT: np.generic] = tuple[onp.ArrayND[ScalarT], onp.ArrayND[np.int32]]
+assert_type(matrix_balance(py_f_2d, separate=True), tuple[onp.Array2D[np.float64], _ScalePerm1D[np.float64]])
+assert_type(matrix_balance(py_c_2d, separate=True), tuple[onp.Array2D[np.complex128], _ScalePerm1D[np.complex128]])
+assert_type(matrix_balance(i8_2d, separate=True), tuple[onp.Array2D[np.float32], _ScalePerm1D[np.float32]])
+assert_type(matrix_balance(i32_2d, separate=True), tuple[onp.Array2D[np.float64], _ScalePerm1D[np.float64]])
+assert_type(matrix_balance(f32_2d, separate=True), tuple[onp.Array2D[np.float32], _ScalePerm1D[np.float32]])
+assert_type(matrix_balance(f64_2d, separate=True), tuple[onp.Array2D[np.float64], _ScalePerm1D[np.float64]])
+assert_type(matrix_balance(c64_2d, separate=True), tuple[onp.Array2D[np.complex64], _ScalePerm1D[np.complex64]])
+assert_type(matrix_balance(c128_2d, separate=True), tuple[onp.Array2D[np.complex128], _ScalePerm1D[np.complex128]])
 
-assert_type(matrix_balance(py_f_3d, separate=True), tuple[onp.Array3D[np.float64], onp.Array3D[np.float64]])
-assert_type(matrix_balance(py_c_3d, separate=True), tuple[onp.Array3D[np.complex128], onp.Array3D[np.float64]])
-assert_type(matrix_balance(i8_3d, separate=True), tuple[onp.Array3D[np.float32], onp.Array3D[np.float64]])
-assert_type(matrix_balance(i32_3d, separate=True), tuple[onp.Array3D[np.float64], onp.Array3D[np.float64]])
-assert_type(matrix_balance(f32_3d, separate=True), tuple[onp.Array3D[np.float32], onp.Array3D[np.float64]])
-assert_type(matrix_balance(f64_3d, separate=True), tuple[onp.Array3D[np.float64], onp.Array3D[np.float64]])
-assert_type(matrix_balance(c64_3d, separate=True), tuple[onp.Array3D[np.complex64], onp.Array3D[np.float64]])
-assert_type(matrix_balance(c128_3d, separate=True), tuple[onp.Array3D[np.complex128], onp.Array3D[np.float64]])
+assert_type(matrix_balance(py_f_3d, separate=True), tuple[onp.Array3D[np.float64], _ScalePermND[np.float64]])
+assert_type(matrix_balance(py_c_3d, separate=True), tuple[onp.Array3D[Any], _ScalePermND[Any]])
+assert_type(matrix_balance(i8_3d, separate=True), tuple[onp.Array3D[np.float32], _ScalePermND[np.float32]])
+assert_type(matrix_balance(i32_3d, separate=True), tuple[onp.Array3D[np.float64], _ScalePermND[np.float64]])
+assert_type(matrix_balance(f32_3d, separate=True), tuple[onp.Array3D[np.float32], _ScalePermND[np.float32]])
+assert_type(matrix_balance(f64_3d, separate=True), tuple[onp.Array3D[np.float64], _ScalePermND[np.float64]])
+assert_type(matrix_balance(c64_3d, separate=True), tuple[onp.Array3D[np.complex64], _ScalePermND[np.complex64]])
+assert_type(matrix_balance(c128_3d, separate=True), tuple[onp.Array3D[np.complex128], _ScalePermND[np.complex128]])
 
 ###
 # matmul_toeplitz
 
 assert_type(matmul_toeplitz(py_f_1d, py_f_1d), onp.Array1D[np.float64])
 assert_type(matmul_toeplitz(i32_1d, i32_1d), onp.Array1D[np.float64])
-assert_type(matmul_toeplitz(f32_1d, f32_1d), onp.Array1D[np.float64])
+assert_type(matmul_toeplitz(f32_1d, f32_1d), onp.ArrayND[np.float32])
 assert_type(matmul_toeplitz(f64_1d, f64_1d), onp.Array1D[np.float64])
 assert_type(matmul_toeplitz((f64_1d, f64_1d), f64_1d), onp.Array1D[np.float64])
 assert_type(matmul_toeplitz(py_c_1d, py_c_1d), onp.Array1D[np.complex128])
-assert_type(matmul_toeplitz(c64_1d, c64_1d), onp.Array1D[np.complex128])
+assert_type(matmul_toeplitz(c64_1d, c64_1d), onp.ArrayND[np.complex64])
 assert_type(matmul_toeplitz(c128_1d, c128_1d), onp.Array1D[np.complex128])
 assert_type(matmul_toeplitz((c128_1d, c128_1d), c128_1d), onp.Array1D[np.complex128])
-assert_type(matmul_toeplitz(f64_1d, c128_1d), onp.Array1D[np.complex128])
+assert_type(matmul_toeplitz(f64_1d, c128_1d), onp.ArrayND[np.complex128])
 assert_type(matmul_toeplitz(c128_1d, f64_1d), onp.Array1D[np.complex128])
 assert_type(matmul_toeplitz((f64_1d, c128_1d), f64_1d), onp.Array1D[np.complex128])
 assert_type(matmul_toeplitz((c128_1d, f64_1d), f64_1d), onp.Array1D[np.complex128])
@@ -798,15 +857,15 @@ assert_type(matmul_toeplitz(f64_1d, f64_2d), onp.Array2D[np.float64])
 assert_type(matmul_toeplitz(f64_2d, f64_1d), onp.Array2D[np.float64])
 assert_type(matmul_toeplitz(c128_1d, c128_2d), onp.Array2D[np.complex128])
 assert_type(matmul_toeplitz(c128_2d, c128_1d), onp.Array2D[np.complex128])
-assert_type(matmul_toeplitz(f64_1d, c128_2d), onp.Array2D[np.complex128])
+assert_type(matmul_toeplitz(f64_1d, c128_2d), onp.ArrayND[np.complex128])
 assert_type(matmul_toeplitz(c128_2d, f64_1d), onp.Array2D[np.complex128])
 assert_type(matmul_toeplitz((f64_1d, c128_1d), f64_2d), onp.Array2D[np.complex128])
 
-assert_type(matmul_toeplitz(f64_1d, f64_3d), onp.Array3D[np.float64])
+assert_type(matmul_toeplitz(f64_1d, f64_3d), onp.ArrayND[np.float64])
 assert_type(matmul_toeplitz(f64_2d, f64_2d), onp.Array3D[np.float64])
 assert_type(matmul_toeplitz(f64_2d, f64_3d), onp.Array3D[np.float64])
 assert_type(matmul_toeplitz(f64_3d, f64_1d), onp.Array3D[np.float64])
-assert_type(matmul_toeplitz(c128_1d, c128_3d), onp.Array3D[np.complex128])
+assert_type(matmul_toeplitz(c128_1d, c128_3d), onp.ArrayND[np.complex128])
 assert_type(matmul_toeplitz(c128_2d, c128_2d), onp.Array3D[np.complex128])
 assert_type(matmul_toeplitz(c128_2d, c128_3d), onp.Array3D[np.complex128])
 assert_type(matmul_toeplitz(c128_3d, c128_1d), onp.Array3D[np.complex128])
@@ -818,3 +877,9 @@ assert_type(matmul_toeplitz(c128_nd, c128_1d), onp.ArrayND[np.complex128])
 assert_type(matmul_toeplitz(c128_1d, c128_nd), onp.ArrayND[np.complex128])
 assert_type(matmul_toeplitz(f64_nd, c128_1d), onp.ArrayND[np.complex128])
 assert_type(matmul_toeplitz((f64_nd, c128_nd), f64_1d), onp.ArrayND[np.complex128])
+assert_type(matmul_toeplitz(i32_nd, i32_1d), onp.ArrayND[np.float64])
+assert_type(matmul_toeplitz(i32_1d, i32_nd), onp.ArrayND[np.float64])
+assert_type(matmul_toeplitz(f32_1d, f64_1d), onp.ArrayND[np.float64 | Any])
+assert_type(matmul_toeplitz(i8_1d, i8_1d), onp.ArrayND[np.float64 | Any])
+assert_type(matmul_toeplitz(i8_1d, c64_1d), onp.ArrayND[np.complex128 | Any])
+assert_subtype[onp.Array2D[np.float32]](matmul_toeplitz(any_1d, any_2d))

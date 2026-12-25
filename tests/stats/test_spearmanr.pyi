@@ -1,6 +1,6 @@
 # type-tests for `spearmanr` from `stats/_stats_py.pyi`
 
-from typing import assert_type
+from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
@@ -41,19 +41,22 @@ assert_type(spearmanr(_i8_2d, _i8_2d).statistic, onp.Array2D[np.float64])
 assert_type(spearmanr(_f16_2d, _f16_2d).statistic, onp.Array2D[np.float64])
 assert_type(spearmanr(_f64_2d, _f64_2d).statistic, onp.Array2D[np.float64])
 
-assert_type(spearmanr(_py_i_2d).statistic, np.float64 | onp.Array2D[np.float64])
-assert_type(spearmanr(_py_f_2d).statistic, np.float64 | onp.Array2D[np.float64])
-assert_type(spearmanr(_i8_2d).statistic, np.float64 | onp.Array2D[np.float64])
-assert_type(spearmanr(_f16_2d).statistic, np.float64 | onp.Array2D[np.float64])
-assert_type(spearmanr(_f64_2d).statistic, np.float64 | onp.Array2D[np.float64])
+assert_type(spearmanr(_f64_1d, _f64_2d).statistic, onp.Array2D[np.float64] | Any)
+assert_type(spearmanr(_f64_2d, _f64_1d).statistic, onp.Array2D[np.float64] | Any)
+
+assert_type(spearmanr(_py_i_2d).statistic, onp.Array2D[np.float64] | Any)
+assert_type(spearmanr(_py_f_2d).statistic, onp.Array2D[np.float64] | Any)
+assert_type(spearmanr(_i8_2d).statistic, onp.Array2D[np.float64] | Any)
+assert_type(spearmanr(_f16_2d).statistic, onp.Array2D[np.float64] | Any)
+assert_type(spearmanr(_f64_2d).statistic, onp.Array2D[np.float64] | Any)
 
 # https://github.com/facebook/pyrefly/issues/4910
-assert_type(spearmanr(_i8_nd, _i8_nd).statistic, np.float64 | onp.Array2D[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(spearmanr(_f16_nd, _f16_nd).statistic, np.float64 | onp.Array2D[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(spearmanr(_f64_nd, _f64_nd).statistic, np.float64 | onp.Array2D[np.float64])  # pyrefly:ignore[assert-type]
+assert_type(spearmanr(_i8_nd, _i8_nd).statistic, np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(spearmanr(_f16_nd, _f16_nd).statistic, np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(spearmanr(_f64_nd, _f64_nd).statistic, np.float64 | Any)  # pyrefly:ignore[assert-type]
 
-assert_type(spearmanr(_i8_nd).statistic, np.float64 | onp.Array2D[np.float64])
-assert_type(spearmanr(_f16_nd).statistic, np.float64 | onp.Array2D[np.float64])
-assert_type(spearmanr(_f64_nd).statistic, np.float64 | onp.Array2D[np.float64])
+assert_type(spearmanr(_i8_nd).statistic, onp.Array2D[np.float64] | Any)
+assert_type(spearmanr(_f16_nd).statistic, onp.Array2D[np.float64] | Any)
+assert_type(spearmanr(_f64_nd).statistic, onp.Array2D[np.float64] | Any)
 
 assert_type(spearmanr(_f64_1d, _f64_1d).correlation, np.float64)

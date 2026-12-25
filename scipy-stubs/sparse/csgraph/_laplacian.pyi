@@ -258,9 +258,9 @@ def laplacian(
     dtype: npt.DTypeLike | None = None,
     symmetrized: bool = False,
 ) -> tuple[LinearOperator[Any, tuple[int, int]], onp.Array1D[Any]]: ...
-@overload  # dia_array, normed: False, form: "array"
-def laplacian[ScalarT: _Numeric](
-    csgraph: dia_array[ScalarT],
+@overload  # dia_array | dia_matrix, normed: False, form: "array"
+def laplacian[DiaT: dia_array | dia_matrix](
+    csgraph: DiaT,
     normed: onp.ToFalse = False,
     return_diag: onp.ToFalse = False,
     use_out_degree: bool = False,
@@ -269,19 +269,7 @@ def laplacian[ScalarT: _Numeric](
     form: Literal["array"] = "array",
     dtype: None = None,
     symmetrized: bool = False,
-) -> dia_array[ScalarT]: ...
-@overload  # dia_matrix, normed: False, form: "array"
-def laplacian[ScalarT: _Numeric](
-    csgraph: dia_matrix[ScalarT],
-    normed: onp.ToFalse = False,
-    return_diag: onp.ToFalse = False,
-    use_out_degree: bool = False,
-    *,
-    copy: bool = True,
-    form: Literal["array"] = "array",
-    dtype: None = None,
-    symmetrized: bool = False,
-) -> dia_matrix[ScalarT]: ...
+) -> DiaT: ...
 @overload  # dia_array, normed: False, form: "array", dtype: <known>
 def laplacian[ScalarT: _Numeric](
     csgraph: dia_array[Any],

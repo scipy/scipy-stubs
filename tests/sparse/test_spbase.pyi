@@ -25,7 +25,7 @@ from ._types import (
     lil_arr,
     lil_mat,
 )
-from scipy.sparse._base import _CanAsComplex128, _CanAsFloat64, _CanDIA, _CanDIAAsAny, _CanDataAsFloat64, _CanPromote, _spbase
+from scipy.sparse._base import _CanAsComplex128, _CanAsFloat64, _CanDataAsFloat64, _CanPromote, _spbase
 
 i64_1d: np.ndarray[tuple[int], np.dtype[np.int64]]
 i64_2d: np.ndarray[tuple[int, int], np.dtype[np.int64]]
@@ -36,12 +36,16 @@ dense_2d: np.ndarray[tuple[int, int], np.dtype[ScalarType]]
 
 _b_1d: np.ndarray[tuple[int], np.dtype[np.bool]]
 _i8_1d: np.ndarray[tuple[int], np.dtype[np.int8]]
+_i32_1d: np.ndarray[tuple[int], np.dtype[np.int32]]
 _f32_1d: np.ndarray[tuple[int], np.dtype[np.float32]]
 _f64_1d: np.ndarray[tuple[int], np.dtype[np.float64]]
+_f80_1d: np.ndarray[tuple[int], np.dtype[npc.floating80]]
 _c64_1d: np.ndarray[tuple[int], np.dtype[np.complex64]]
 _c128_1d: np.ndarray[tuple[int], np.dtype[np.complex128]]
+_any_1d: onp.Array1D[Any]
 
 _csr_mat_bool: sparse.csr_matrix[np.bool]
+_csr_mat_u8: sparse.csr_matrix[np.uint8]
 _csr_mat_i8: sparse.csr_matrix[np.int8]
 _csr_mat_i16: sparse.csr_matrix[np.int16]
 _csr_mat_i64: sparse.csr_matrix[np.int64]
@@ -50,21 +54,28 @@ _csr_mat_f64: sparse.csr_matrix[np.float64]
 _csr_mat_c64: sparse.csr_matrix[np.complex64]
 _csr_mat_c128: sparse.csr_matrix[np.complex128]
 _csr_mat_f80: sparse.csr_matrix[npc.floating80]
+_csr_mat_c160: sparse.csr_matrix[npc.complexfloating160]
 _dia_mat_f32: sparse.dia_matrix[np.float32]
 _dia_mat_f64: sparse.dia_matrix[np.float64]
 _spmat_f32: sparse.spmatrix[np.float32]
 _spmat_i64: sparse.spmatrix[np.int64]
 _spmat_f64: sparse.spmatrix[np.float64]
 _spmat_c128: sparse.spmatrix[np.complex128]
+_sparr_1d_f64: sparse.sparray[np.float64, tuple[int]]
+_sparr_f64: sparse.sparray[np.float64, tuple[int, int]]
 _csr_arr_bool: sparse.csr_array[np.bool, tuple[int, int]]
 _csr_arr_i8: sparse.csr_array[np.int8, tuple[int, int]]
 _csr_arr_i64: sparse.csr_array[np.int64, tuple[int, int]]
 _csr_arr_f32: sparse.csr_array[np.float32, tuple[int, int]]
 _csr_arr_f64: sparse.csr_array[np.float64, tuple[int, int]]
+_csr_arr_f80: sparse.csr_array[npc.floating80, tuple[int, int]]
 _csr_arr_c128: sparse.csr_array[np.complex128, tuple[int, int]]
+_csr_arr_c160: sparse.csr_array[npc.complexfloating160, tuple[int, int]]
 
 _coo_arr_f64: sparse.coo_array[np.float64]
 _csc_arr_f64: sparse.csc_array[np.float64]
+_csc_mat_f64: sparse.csc_matrix[np.float64]
+_bsr_mat_f64: sparse.bsr_matrix[np.float64]
 _bsr_arr_f64: sparse.bsr_array[np.float64]
 _dia_arr_f32: sparse.dia_array[np.float32]
 _dia_arr_f64: sparse.dia_array[np.float64]
@@ -76,15 +87,23 @@ _csr_arr_1d_f32: sparse.csr_array[np.float32, tuple[int]]
 _csr_arr_1d_f64: sparse.csr_array[np.float64, tuple[int]]
 _csr_arr_1d_c64: sparse.csr_array[np.complex64, tuple[int]]
 _csr_arr_1d_c128: sparse.csr_array[np.complex128, tuple[int]]
+_coo_arr_1d_u8: sparse.coo_array[np.uint8, tuple[int]]
 _coo_arr_1d_f32: sparse.coo_array[np.float32, tuple[int]]
 _coo_arr_1d_f64: sparse.coo_array[np.float64, tuple[int]]
 _dok_arr_1d_f64: sparse.dok_array[np.float64, tuple[int]]
 _csr_arr_1d2d_f32: sparse.csr_array[np.float32, tuple[int] | tuple[int, int]]
+_coo_arr_1d2d_f32: sparse.coo_array[np.float32, tuple[int] | tuple[int, int]]
 _coo_arr_3d_u8: sparse.coo_array[np.uint8, tuple[int, int, int]]
 _coo_arr_3d_f32: sparse.coo_array[np.float32, tuple[int, int, int]]
 _coo_arr_3d_f64: sparse.coo_array[np.float64, tuple[int, int, int]]
+_coo_arr_nd_f32: sparse.coo_array[np.float32, tuple[int, *tuple[int, ...]]]
+_coo_arr_nd_f64: sparse.coo_array[np.float64, tuple[int, *tuple[int, ...]]]
+_py_f_1d: list[float]
+_py_f_2d: list[list[float]]
 _f32_nd: onp.ArrayND[np.float32]
 _f64_nd: onp.ArrayND[np.float64]
+_f64_0d2d: float | onp.Array2D[np.float64]
+_f64_np_0d2d: np.float64 | onp.Array2D[np.float64]
 _csr_arr_nd_f32 = sparse.csr_array(_f32_nd)
 _csr_arr_nd_f64 = sparse.csr_array(_f64_nd)
 
@@ -92,17 +111,13 @@ class _CSRSub(sparse.csr_array[np.float64, tuple[int, int]]): ...
 
 _csr_sub: _CSRSub
 
-_dtype_str: str
+_csr_inplace: sparse.csr_array[np.float64, tuple[int, int]]
+_csr_inplace_f32: sparse.csr_array[np.float32, tuple[int, int]]
+_coo_inplace: sparse.coo_array[np.float64, tuple[int, int]]
+_dok_inplace: sparse.dok_array[np.float64, tuple[int, int]]
 
-type _SpMatrix[ScalarT: npc.number | np.bool] = (
-    sparse.bsr_matrix[ScalarT]
-    | sparse.coo_matrix[ScalarT]
-    | sparse.csc_matrix[ScalarT]
-    | sparse.csr_matrix[ScalarT]
-    | sparse.dia_matrix[ScalarT]
-    | sparse.dok_matrix[ScalarT]
-    | sparse.lil_matrix[ScalarT]
-)
+_dtype_str: str
+_i64: np.int64
 
 ###
 # utility functions
@@ -111,29 +126,29 @@ assert_type(sparse.issparse(coo_mat), bool)
 assert_type(sparse.issparse(coo_arr), bool)
 assert_type(sparse.issparse(i64_2d), bool)
 
-assert_type(sparse.isspmatrix_csr(csr_mat), bool)
-assert_type(sparse.isspmatrix_csc(csr_mat), bool)
-assert_type(sparse.isspmatrix_coo(coo_mat), bool)
-assert_type(sparse.isspmatrix_dia(dia_mat), bool)
-assert_type(sparse.isspmatrix_dok(dok_mat), bool)
-assert_type(sparse.isspmatrix_lil(lil_mat), bool)
+assert_type(sparse.isspmatrix_csr(csr_mat), bool)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.isspmatrix_csc(csr_mat), bool)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.isspmatrix_coo(coo_mat), bool)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.isspmatrix_dia(dia_mat), bool)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.isspmatrix_dok(dok_mat), bool)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.isspmatrix_lil(lil_mat), bool)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_type(sparse.issparse("duck"), bool)
 
 ###
 # constructors with different formats
 
-assert_type(sparse.coo_matrix((i64_1d, (i64_1d, i64_1d)), shape=shape_2d), sparse.coo_matrix[np.int64])
-assert_type(sparse.csr_matrix(f64_2d), sparse.csr_matrix[np.float64])
-assert_type(sparse.csc_matrix(f64_2d), sparse.csc_matrix[np.float64])
+assert_type(sparse.coo_matrix((i64_1d, (i64_1d, i64_1d)), shape=shape_2d), sparse.coo_matrix[np.int64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.csr_matrix(f64_2d), sparse.csr_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.csc_matrix(f64_2d), sparse.csc_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
-assert_type(sparse.bsr_matrix(shape_2d), sparse.bsr_matrix[np.float64])
-assert_type(sparse.coo_matrix(shape_2d), sparse.coo_matrix[np.float64])
-assert_type(sparse.csc_matrix(shape_2d), sparse.csc_matrix[np.float64])
-assert_type(sparse.csr_matrix(shape_2d), sparse.csr_matrix[np.float64])
-assert_type(sparse.dia_matrix(shape_2d), sparse.dia_matrix[np.float64])
-assert_type(sparse.dok_matrix(shape_2d), sparse.dok_matrix[np.float64])
-assert_type(sparse.lil_matrix(shape_2d), sparse.lil_matrix[np.float64])
+assert_type(sparse.bsr_matrix(shape_2d), sparse.bsr_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.coo_matrix(shape_2d), sparse.coo_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.csc_matrix(shape_2d), sparse.csc_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.csr_matrix(shape_2d), sparse.csr_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.dia_matrix(shape_2d), sparse.dia_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.dok_matrix(shape_2d), sparse.dok_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.lil_matrix(shape_2d), sparse.lil_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_type(sparse.coo_array((i64_1d, (i64_1d, i64_1d)), shape=shape_2d), sparse.coo_array[np.int64, tuple[int, int]])
 assert_type(sparse.bsr_array(f64_2d), sparse.bsr_array[np.float64])
@@ -155,6 +170,7 @@ assert_type(coo_mat.todok(), sparse.dok_matrix[ScalarType])
 assert_type(coo_mat.toarray(), np.ndarray[tuple[int, int], np.dtype[ScalarType]])
 
 assert_type(any_arr.tobsr(), sparse.bsr_array[ScalarType])
+assert_type(csr_arr.tobsr((_i64, 1)), sparse.bsr_array[ScalarType])
 assert_type(any_arr.tocoo(), sparse.coo_array[ScalarType, tuple[int, int]])
 assert_type(any_arr.tocsc(), sparse.csc_array[ScalarType])
 assert_type(any_arr.tocsr(), sparse.csr_array[ScalarType, tuple[int, int]])
@@ -186,25 +202,26 @@ assert_type(csr_mat.multiply(3), sparse.csr_matrix[ScalarType])
 assert_type(csr_mat.multiply(csr_mat), sparse.csr_matrix[ScalarType])
 assert_type(coo_mat.multiply(coo_mat), sparse.csr_matrix[ScalarType])
 assert_type(csr_mat.multiply(dense_2d), sparse.coo_matrix[ScalarType])
-assert_type(_csr_mat_bool.multiply(3), _SpMatrix[np.int_])
+assert_type(_csr_mat_bool.multiply(3), sparse.csr_matrix[Any])
 assert_type(_csr_mat_bool.multiply(_csr_mat_i64), sparse.csr_matrix[np.int64])
 assert_type(_csr_mat_bool.multiply(i64_2d), sparse.coo_matrix[np.int64])
 assert_type(_csr_mat_i64.multiply(0.5), sparse.csr_matrix[np.float64])
 assert_type(csr_mat.multiply(_c128_1d), sparse.coo_matrix[np.complex128])
 assert_type(_csr_mat_i64.multiply(dense_2d), sparse.coo_matrix[np.float64])
-assert_type(_csr_mat_i64.multiply(np.float32(2)), _SpMatrix[np.float64])
-assert_type(csr_mat.multiply(1.5j), _SpMatrix[np.complex64])
+assert_type(_csr_mat_i64.multiply(np.float32(2)), sparse.csr_matrix[Any])
+assert_type(csr_mat.multiply(1.5j), sparse.csr_matrix[Any])
 assert_type(lil_mat.multiply(3), sparse.lil_matrix[ScalarType])
 assert_type(dia_mat.multiply(dia_mat), sparse.dia_matrix[ScalarType])
-assert_type(csr_mat.multiply(np.complex64(1j)), _SpMatrix[np.complex64])
-assert_type(_csr_mat_bool.multiply(np.int8(1)), _SpMatrix[np.int8])
+assert_type(csr_mat.multiply(np.complex64(1j)), sparse.csr_matrix[Any])
+assert_type(_csr_mat_bool.multiply(np.int8(1)), sparse.csr_matrix[Any])
 assert_type(_csr_mat_bool.multiply(i64_1d), sparse.coo_matrix[np.int64])
-assert_type(_csr_mat_i16.multiply(np.float32(2)), _SpMatrix[np.float32])
+assert_type(_csr_mat_i16.multiply(np.float32(2)), sparse.csr_matrix[Any])
 assert_type(_csr_mat_i64.multiply(csc_mat), sparse.csr_matrix[np.float64])
 assert_type(_csr_mat_i64.multiply(1j), sparse.csr_matrix[np.complex128])
-assert_type(_csr_mat_f64.multiply(np.complex64(1j)), _SpMatrix[np.complex128])
-assert_type(_csr_mat_f80.multiply(1j), _SpMatrix[np.clongdouble])
+assert_type(_csr_mat_f64.multiply(np.complex64(1j)), sparse.csr_matrix[Any])
+assert_type(_csr_mat_f80.multiply(1j), sparse.csr_matrix[Any])
 assert_type(_csr_mat_i64 * 0.5, sparse.csr_matrix[np.float64])
+assert_type(_csr_mat_i64 * np.float32(2), sparse.csr_matrix[Any])
 assert_type(1j * _csr_mat_f64, sparse.csr_matrix[np.complex128])
 assert_type(_csr_mat_bool.dot(2), sparse.csr_matrix[Any])
 assert_type(_csr_mat_i64.multiply(i64_1d), sparse.coo_matrix[np.int64])
@@ -215,6 +232,18 @@ assert_type(_csr_mat_i64.multiply(_c128_1d), sparse.coo_matrix[np.complex128])
 assert_type(_csr_mat_f64.multiply(_b_1d), sparse.coo_matrix[np.float64])
 assert_type(_csr_mat_i64.multiply(_i8_1d), sparse.coo_matrix[np.int64])
 assert_type(_csr_mat_c128.multiply(_c64_1d), sparse.coo_matrix[np.complex128])
+assert_type(_csr_mat_i64.multiply(_i32_1d), sparse.coo_matrix[np.int64])
+assert_type(_csr_mat_f32.multiply(_f64_1d), sparse.coo_matrix[np.float64])
+assert_type(_csr_mat_f32.multiply(_f32_1d), sparse.coo_matrix[np.float32])
+assert_type(_csr_mat_f64.multiply(i64_1d), sparse.coo_matrix[np.float64])
+assert_type(_csr_mat_c64.multiply(_c64_1d), sparse.coo_matrix[np.complex64])
+assert_type(_csr_mat_c128.multiply(_f64_1d), sparse.coo_matrix[np.complex128])
+assert_type(_csr_mat_f32.multiply(i64_1d), sparse.coo_matrix[Any])
+assert_type(_csr_mat_c64.multiply(_f64_1d), sparse.coo_matrix[Any])
+assert_type(_csr_mat_u8.multiply(_i8_1d), sparse.coo_matrix[Any])
+assert_type(_csr_mat_f64.multiply(_f80_1d), sparse.coo_matrix[npc.floating80])
+_5: sparse.coo_matrix[np.float64] = _csr_mat_f32.multiply(_any_1d)
+_6: sparse.coo_matrix[np.float64] = _csr_mat_any.multiply(i64_1d)
 
 # CSR array
 # assert_type(sparse.csr_array(dense_2d), sparse.csr_array[ScalarType])
@@ -244,15 +273,44 @@ assert_type(_csr_arr_f64 * 1j, sparse.csr_array[np.complex128, tuple[int, int]])
 assert_type(_csr_arr_bool * 2, sparse.csr_array[Any, tuple[int, int]])
 assert_type(0.5 * _csr_arr_i64, sparse.csr_array[np.float64, tuple[int, int]])
 assert_type(2 * _csr_arr_bool, sparse.csr_array[Any, tuple[int, int]])
+assert_type(_csr_arr_f32 * np.float64(2), sparse.csr_array[np.float64, tuple[int, int]])
+assert_type(_csr_arr_c64 * np.complex128(2), sparse.csr_array[np.complex128, tuple[int, int]])
+assert_type(_csr_arr_i64 * np.float32(2), sparse.csr_array[Any, tuple[int, int]])
+assert_type(_dia_arr_f64 * _coo_arr_f64, sparse.csr_array[np.float64, tuple[int, int]])
 assert_type(_csr_arr_i64.dot(0.5), sparse.csr_array[np.float64, tuple[int, int]])
+assert_type(_csr_arr_i64.dot(np.float32(2)), sparse.csr_array[Any, tuple[int, int]])
 assert_type(_csr_arr_f64.dot(1j), sparse.csr_array[np.complex128, tuple[int, int]])
 assert_type(_csr_arr_bool.multiply(2), sparse.csr_array[Any, tuple[int, int]])
+assert_type(_csr_arr_i64.multiply(np.int8(2)), sparse.csr_array[np.int64, tuple[int, int]])
+assert_type(_csr_arr_c64.multiply(np.float64(2)), sparse.csr_array[Any, tuple[int, int]])
 assert_type(_csr_arr_i64 * i64_1d, sparse.coo_array[np.int64, tuple[int, int]])
 assert_type(_csr_arr_f64 * _f64_1d, sparse.coo_array[np.float64, tuple[int, int]])
 assert_type(_csr_arr_c128 * _c128_1d, sparse.coo_array[np.complex128, tuple[int, int]])
+assert_type(_csr_arr_i64 * _f64_1d, sparse.coo_array[np.float64, tuple[int, int]])
+assert_type(_csr_arr_i64 * _i32_1d, sparse.coo_array[np.int64, tuple[int, int]])
+assert_type(_csr_arr_f32 * _f32_1d, sparse.coo_array[np.float32, tuple[int, int]])
+assert_type(_csr_arr_f64 * i64_1d, sparse.coo_array[np.float64, tuple[int, int]])
+assert_type(_csr_arr_c64 * _c64_1d, sparse.coo_array[np.complex64, tuple[int, int]])
+assert_type(_csr_arr_c128 * _f64_1d, sparse.coo_array[np.complex128, tuple[int, int]])
+assert_type(_csr_arr_f32 * i64_1d, sparse.coo_array[Any, tuple[int, int]])
+_4: sparse.coo_array[np.float64, tuple[int, int]] = _csr_arr_any * i64_1d
+assert_type(_csr_arr_c64 * _f64_1d, sparse.coo_array[Any, tuple[int, int]])
+assert_type(_csr_arr_i64 * _f80_1d, sparse.coo_array[npc.floating80, tuple[int, int]])
+assert_type(_csr_arr_f80 * i64_1d, sparse.coo_array[npc.floating80, tuple[int, int]])
+assert_type(_csr_arr_c160 * i64_1d, sparse.coo_array[npc.complexfloating160, tuple[int, int]])
 assert_type(_csr_arr_i64.multiply(i64_1d), sparse.coo_array[np.int64, tuple[int, int]])
 assert_type(_csr_arr_f64.multiply(_f64_1d), sparse.coo_array[np.float64, tuple[int, int]])
 assert_type(_csr_arr_c128.multiply(_c128_1d), sparse.coo_array[np.complex128, tuple[int, int]])
+assert_type(_csr_arr_i64.multiply(_f64_1d), sparse.coo_array[np.float64, tuple[int, int]])
+assert_type(_csr_arr_i64.multiply(_i32_1d), sparse.coo_array[np.int64, tuple[int, int]])
+assert_type(_csr_arr_f32.multiply(_f32_1d), sparse.coo_array[np.float32, tuple[int, int]])
+assert_type(_csr_arr_f64.multiply(i64_1d), sparse.coo_array[np.float64, tuple[int, int]])
+assert_type(_csr_arr_c64.multiply(_c64_1d), sparse.coo_array[np.complex64, tuple[int, int]])
+assert_type(_csr_arr_c128.multiply(_f64_1d), sparse.coo_array[np.complex128, tuple[int, int]])
+assert_type(_csr_arr_f32.multiply(i64_1d), sparse.coo_array[Any, tuple[int, int]])
+assert_type(_csr_arr_c64.multiply(_f64_1d), sparse.coo_array[Any, tuple[int, int]])
+assert_type(_csr_arr_i64.multiply(_f80_1d), sparse.coo_array[npc.floating80, tuple[int, int]])
+_7: sparse.coo_array[np.float64, tuple[int, int]] = _csr_arr_any.multiply(i64_1d)
 assert_type(_csr_arr_i8 * _csr_arr_i64, sparse.csr_array[np.int64, tuple[int, int]])
 assert_type(_csr_arr_f32 * _csr_arr_f64, sparse.csr_array[np.float64, tuple[int, int]])
 assert_type(_csr_arr_c64 * _csr_arr_c128, sparse.csr_array[np.complex128, tuple[int, int]])
@@ -264,14 +322,20 @@ assert_type(_csr_arr_f32 * _csr_arr_i64, sparse.csr_array[np.float64, tuple[int,
 assert_type(_csr_arr_i64 * _csr_arr_f32, sparse.csr_array[np.float64, tuple[int, int]])
 assert_type(_csr_arr_c64 * _csr_arr_f64, sparse.csr_array[np.complex128, tuple[int, int]])
 assert_type(_csr_arr_f64 * _csr_arr_c64, sparse.csr_array[np.complex128, tuple[int, int]])
-assert_type(_csr_arr_i8 * _csr_arr_f32, sparse.csr_array[Any, tuple[int, int]])
+assert_type(_csr_arr_i8 * _csr_arr_f32, sparse.csr_array[np.float32, tuple[int, int]])
 assert_type(_dia_arr_f64 * _dia_arr_f64, sparse.dia_array[np.float64])
 assert_type(_dia_arr_f64 * _dia_arr_f32, sparse.dia_array[Any])
 assert_type(_dia_mat_f64 * _dia_mat_f32, sparse.dia_matrix[Any])
+assert_type(_dia_arr_f32 * f64_2d, sparse.dia_array[np.float64])
+assert_type(_dia_arr_f32 * _f32_1d, sparse.dia_array[np.float32])
+assert_type(_dia_arr_f64 * _f32_1d, sparse.dia_array[np.float64])
+assert_type(_dia_mat_f64 * f64_2d, onp.ArrayND[np.float64])
 assert_type(_dia_arr_f64 * _csr_arr_f64, sparse.csr_array[np.float64, tuple[int, int]])
 assert_type(_dia_arr_f32 * _csr_arr_f64, sparse.csr_array[np.float64, tuple[int, int]])
 assert_type(_csc_arr_f64 * _csr_arr_f32, sparse.csc_array[np.float64])
 assert_type(_bsr_arr_f64 * _csr_arr_f32, sparse.bsr_array[np.float64])
+assert_type(_bsr_mat_f64 * _csr_mat_f32, sparse.bsr_matrix[np.float64])
+assert_type(_csc_mat_f64 * _csr_mat_f32, sparse.csc_matrix[np.float64])
 assert_type(_csr_arr_1d_f64 * _csr_arr_f64, sparse.csr_array[np.float64, tuple[int, int]])
 assert_type(_csr_arr_1d_f64 * _csr_arr_f32, sparse.csr_array[np.float64, tuple[int, int]])
 assert_type(_csr_arr_1d_f64 * _csr_arr_1d_f64, sparse.csr_array[np.float64, tuple[int]])
@@ -298,7 +362,7 @@ assert_type(_coo_arr_1d_f64 * _coo_arr_1d_f64, sparse.csr_array[np.float64, tupl
 assert_type(_dok_arr_1d_f64 * _coo_arr_1d_f32, sparse.csr_array[np.float64, tuple[int]])
 assert_type(_coo_arr_1d_f32 * _csr_arr_f64, sparse.csr_array[np.float64, tuple[int, int]])
 assert_type(_csr_arr_f32 * _coo_arr_1d_f64, sparse.csr_array[np.float64, tuple[int, int]])
-assert_type(_csr_arr_i8 * _coo_arr_1d_f32, sparse.csr_array[Any, tuple[int, int]])
+assert_type(_csr_arr_i8 * _coo_arr_1d_f32, sparse.csr_array[np.float32, tuple[int, int]])
 assert_type(_csr_arr_1d_i8 * _csr_arr_u8, sparse.csr_array[Any, tuple[int, int]])
 assert_type(_coo_arr_3d_u8 * _coo_arr_3d_u8, sparse.coo_array[Any, tuple[int, int, int]])
 assert_type(_coo_arr_3d_f32 * _coo_arr_3d_f64, sparse.coo_array[np.float64, tuple[int, int, int]])
@@ -318,14 +382,19 @@ assert_type(_csr_mat_f32.multiply(_csr_mat_i64), sparse.csr_matrix[np.float64])
 assert_type(_csr_mat_i64.multiply(_csr_mat_f32), sparse.csr_matrix[np.float64])
 assert_type(_csr_mat_c64.multiply(_csr_mat_f64), sparse.csr_matrix[np.complex128])
 assert_type(_csr_mat_f64.multiply(_csr_mat_c64), sparse.csr_matrix[np.complex128])
-assert_type(_csr_mat_i8.multiply(_csr_mat_f32), _SpMatrix[np.float32])
+assert_type(_csr_mat_i8.multiply(_csr_mat_f32), sparse.csr_matrix[np.float32])
 assert_type(_dia_arr_f64.multiply(_dia_arr_f64), sparse.dia_array[np.float64])
 assert_type(_dia_arr_f64.multiply(_dia_arr_f32), sparse.dia_array[Any])
 assert_type(_dia_mat_f64.multiply(_dia_mat_f32), sparse.dia_matrix[Any])
+assert_type(_dia_arr_f64.multiply(f64_2d), sparse.dia_array[np.float64])
+assert_type(_dia_arr_f32.multiply(f64_2d), sparse.dia_array[Any])
+assert_type(_dia_mat_f64.multiply(f64_2d), sparse.dia_matrix[np.float64])
 assert_type(_dia_arr_f64.multiply(_csr_arr_f64), sparse.csr_array[np.float64, tuple[int, int]])
 assert_type(_dia_arr_f32.multiply(_csr_arr_f64), sparse.csr_array[np.float64, tuple[int, int]])
 assert_type(_csc_arr_f64.multiply(_csr_arr_f32), sparse.csc_array[np.float64])
 assert_type(_bsr_arr_f64.multiply(_csr_arr_f32), sparse.bsr_array[np.float64])
+assert_type(_bsr_mat_f64.multiply(_csr_mat_f32), sparse.bsr_matrix[np.float64])
+assert_type(_csc_mat_f64.multiply(_csr_mat_f32), sparse.csc_matrix[np.float64])
 assert_type(_csr_arr_1d_f64.multiply(_csr_arr_f64), sparse.csr_array[np.float64, tuple[int, int]])
 assert_type(_csr_arr_1d_f64.multiply(_csr_arr_f32), sparse.csr_array[np.float64, tuple[int, int]])
 assert_type(_csr_arr_1d_f64.multiply(_csr_arr_1d_f64), sparse.csr_array[np.float64, tuple[int]])
@@ -335,7 +404,7 @@ assert_type(_coo_arr_1d_f64.multiply(_coo_arr_1d_f64), sparse.csr_array[np.float
 assert_type(_dok_arr_1d_f64.multiply(_coo_arr_1d_f32), sparse.csr_array[np.float64, tuple[int]])
 assert_type(_coo_arr_1d_f32.multiply(_csr_arr_f64), sparse.csr_array[np.float64, tuple[int, int]])
 assert_type(_csr_arr_f32.multiply(_coo_arr_1d_f64), sparse.csr_array[np.float64, tuple[int, int]])
-assert_type(_csr_arr_i8.multiply(_coo_arr_1d_f32), sparse.csr_array[Any, tuple[int, int]])
+assert_type(_csr_arr_i8.multiply(_coo_arr_1d_f32), sparse.csr_array[np.float32, tuple[int, int]])
 assert_type(_csr_arr_1d_i8.multiply(_csr_arr_u8), sparse.csr_array[Any, tuple[int, int]])
 assert_type(_csr_arr_1d2d_f32.multiply(_csr_arr_f64), sparse.csr_array[np.float64, tuple[int, int]])
 assert_type(_coo_arr_3d_f64.multiply(_coo_arr_3d_f64), sparse.coo_array[np.float64, tuple[int, int, int]])
@@ -345,12 +414,45 @@ assert_type(_csr_sub.multiply(_csr_sub), _CSRSub)
 
 # TODO(jorenham): test other arithmetic operations for all formats
 
+# __truediv__
+
+assert_type(_csr_arr_f64 / _py_f_1d, sparse.coo_array[Any])
+assert_type(_csr_mat_f64 / _py_f_2d, sparse.coo_matrix[Any])
+assert_type(_dia_arr_f64 / f64_2d, sparse.dia_array[Any])
+assert_type(_dia_mat_f64 / f64_2d, sparse.dia_matrix[Any])
+assert_type(_csr_arr_f80 / _csr_arr_f80, onp.Array2D[Any])
+assert_type(_csr_arr_f64 / _csr_arr_f80, onp.Array2D[np.float64])
+assert_type(_csr_mat_f80 / _csr_mat_f80, onp.Matrix[Any])
+
 # __add__ (same as __radd__)
 
 assert_type(coo_arr + coo_arr, sparse.csr_array[ScalarType, tuple[int, int]])
 assert_type(lil_arr + lil_arr, sparse.csr_array[ScalarType, tuple[int, int]])
 assert_type(coo_mat + lil_mat, sparse.csr_matrix[ScalarType])
 assert_type(lil_mat + lil_mat, sparse.csr_matrix[ScalarType])
+assert_type(_csr_arr_f64 + _csr_arr_f32, sparse.csr_array[np.float64, tuple[int, int]])
+assert_type(_csr_arr_f64 + _csr_arr_i64, sparse.csr_array[np.float64, tuple[int, int]])
+assert_type(_csr_arr_f32 + _csr_arr_i64, sparse.csr_array[Any, tuple[int, int]])
+assert_type(_dia_arr_f64 + _dia_arr_f64, sparse.dia_array[np.float64])
+assert_type(_dia_arr_f32 + _dia_arr_f64, sparse.dia_array[Any])
+assert_type(_dia_arr_f32 + _csc_arr_f64, sparse.csc_array[Any])
+assert_type(_dia_arr_f64 + _csr_arr_f64, sparse.csr_array[np.float64, tuple[int, int]])
+assert_type(_dia_arr_f64 + _sparr_f64, Any)
+assert_type(dok_arr + csr_arr, sparse.dok_array[ScalarType, tuple[int, int]])
+assert_type(dok_arr + _csr_arr_f64, sparse.dok_array[Any, tuple[int, int]])
+assert_type(_dok_inplace + 0, sparse.dok_array[np.float64, tuple[int, int]])
+assert_type(_dok_inplace + 1, sparse.dok_array[Any, tuple[int, int]])
+assert_type(_coo_arr_1d2d_f32 + _coo_arr_1d2d_f32, sparse.csr_array[np.float32, tuple[int] | tuple[int, int]])
+assert_type(_csr_arr_i64 + _csr_arr_i8, sparse.csr_array[np.int64, tuple[int, int]])
+assert_type(_coo_arr_1d_u8 + _csr_arr_1d_i8, sparse.csr_array[Any, tuple[int]])
+assert_type(_coo_arr_3d_f64 + _coo_arr_3d_f32, sparse.coo_array[Any, tuple[int, int, int]])
+assert_type(_csr_mat_i64 + i64_2d, onp.Matrix[np.int64])
+assert_type(_csr_mat_f64 + dense_2d, onp.Matrix[np.float64])
+assert_type(_csr_mat_f64 + i64_2d, onp.Matrix[np.float64])
+assert_type(_csr_arr_i64 + i64_2d, onp.Array2D[np.int64])
+assert_type(_csr_arr_f64 + dense_2d, onp.Array2D[np.float64])
+assert_type(_csr_arr_f64 + i64_2d, onp.Array2D[np.float64])
+assert_type(_csr_arr_i64 + dense_2d, onp.Array2D[Any])
 
 # __sub__ (same as __rsub__)
 
@@ -360,6 +462,38 @@ assert_type(lil_arr - lil_arr, sparse.csr_array[ScalarType, tuple[int, int]])
 assert_type(coo_mat - coo_mat, sparse.csr_matrix[ScalarType])
 assert_type(dok_mat - dok_mat, sparse.csr_matrix[ScalarType])
 assert_type(lil_mat - lil_mat, sparse.csr_matrix[ScalarType])
+assert_type(_csr_arr_f64 - _csr_arr_f32, sparse.csr_array[np.float64, tuple[int, int]])
+assert_type(_csr_arr_f64 - _csr_arr_i64, sparse.csr_array[np.float64, tuple[int, int]])
+assert_type(_csr_arr_f32 - _csr_arr_i64, sparse.csr_array[Any, tuple[int, int]])
+assert_type(_dia_arr_f64 - _dia_arr_f64, sparse.dia_array[np.float64])
+assert_type(_dia_arr_f32 - _dia_arr_f64, sparse.dia_array[Any])
+assert_type(_dia_arr_f32 - _csr_arr_f64, sparse.csr_array[Any, tuple[int, int]])
+assert_type(_dia_arr_f64 - _csr_arr_f64, sparse.csr_array[np.float64, tuple[int, int]])
+assert_type(_dia_arr_f64 - _sparr_f64, Any)
+assert_type(_sparr_f64 - _csr_arr_f64, sparse.sparray[np.float64, tuple[int, int]])
+assert_type(_coo_arr_1d2d_f32 - _coo_arr_1d2d_f32, sparse.csr_array[np.float32, tuple[int] | tuple[int, int]])
+assert_type(_csr_arr_i64 - _csr_arr_i8, sparse.csr_array[np.int64, tuple[int, int]])
+assert_type(_coo_arr_1d_u8 - _csr_arr_1d_i8, sparse.csr_array[Any, tuple[int]])
+assert_type(_coo_arr_3d_f64 - _coo_arr_3d_f32, sparse.coo_array[Any, tuple[int, int, int]])
+assert_type(_csr_mat_i64 - i64_2d, onp.Matrix[np.int64])
+assert_type(_csr_mat_f64 - dense_2d, onp.Matrix[np.float64])
+assert_type(_csr_mat_f64 - i64_2d, onp.Matrix[np.float64])
+assert_type(_csr_arr_i64 - i64_2d, onp.Array2D[np.int64])
+assert_type(_csr_arr_f64 - dense_2d, onp.Array2D[np.float64])
+assert_type(_csr_arr_f64 - i64_2d, onp.Array2D[np.float64])
+assert_type(_csr_arr_i64 - dense_2d, onp.Array2D[Any])
+
+# __iadd__, __isub__, __imul__, __itruediv__
+
+_csr_inplace += _csr_arr_f64
+_csr_inplace -= _csr_arr_f64
+_csr_inplace *= _csr_arr_f64
+assert_type(_csr_inplace, sparse.csr_array[np.float64, tuple[int, int]])
+_csr_inplace *= 2
+_csr_inplace_f32 *= np.float64(2)
+_coo_inplace *= _py_f_2d
+_dok_inplace *= 2
+_dok_inplace /= 2
 
 # __matmul__ (same as dot, and spmatrix __mul__, __rmul__)
 
@@ -373,6 +507,22 @@ assert_type(_csr_mat_f64 @ _c64_1d, np.ndarray[tuple[Any, ...], np.dtype[np.comp
 assert_type(_csr_arr_i64 @ i64_1d, np.ndarray[tuple[Any, ...], np.dtype[np.int64]])
 assert_type(_csr_arr_f64 @ _f64_1d, np.ndarray[tuple[Any, ...], np.dtype[np.float64]])
 assert_type(_csr_arr_c128 @ _c128_1d, np.ndarray[tuple[Any, ...], np.dtype[np.complex128]])
+assert_type(_csr_arr_i64 @ _f64_1d, np.ndarray[tuple[Any, ...], np.dtype[np.float64]])
+assert_type(_csr_arr_f32 @ _f64_1d, np.ndarray[tuple[Any, ...], np.dtype[np.float64]])
+assert_type(_csr_arr_bool @ i64_1d, np.ndarray[tuple[Any, ...], np.dtype[np.int_ | Any]])
+assert_type(_csr_arr_i64 @ _f32_1d, np.ndarray[tuple[Any, ...], np.dtype[np.float64 | Any]])
+assert_type(_csr_arr_f64 @ _c128_1d, np.ndarray[tuple[Any, ...], np.dtype[np.complex128 | Any]])
+assert_type(_csr_arr_i64 @ _i32_1d, np.ndarray[tuple[Any, ...], np.dtype[np.int64]])
+assert_type(_csr_arr_f64 @ i64_1d, np.ndarray[tuple[Any, ...], np.dtype[np.float64]])
+assert_type(_csr_arr_c128 @ _f64_1d, np.ndarray[tuple[Any, ...], np.dtype[np.complex128]])
+assert_type(_csr_arr_f32 @ i64_1d, np.ndarray[tuple[Any, ...], np.dtype[Any]])
+assert_type(_csr_arr_c64 @ _f64_1d, np.ndarray[tuple[Any, ...], np.dtype[Any]])
+assert_type(_csr_mat_i64 @ _f64_1d, np.ndarray[tuple[int], np.dtype[np.float64]])
+assert_type(_csc_arr_f64 @ f64_2d, np.ndarray[tuple[int, int], np.dtype[np.float64]])
+assert_type(_csr_arr_i64 @ _f80_1d, np.ndarray[tuple[Any, ...], np.dtype[npc.floating80]])
+assert_type(_csr_arr_f80 @ i64_1d, np.ndarray[tuple[Any, ...], np.dtype[npc.floating80]])
+assert_type(_csr_arr_c160 @ i64_1d, np.ndarray[tuple[Any, ...], np.dtype[npc.complexfloating160]])
+assert_type(_csr_arr_u8 @ _i8_1d, np.ndarray[tuple[Any, ...], np.dtype[Any]])
 assert_type(_csr_arr_i8 @ _csr_arr_i64, sparse.csr_array[np.int64, tuple[int, int]])
 assert_type(_csr_arr_f32 @ _csr_arr_f64, sparse.csr_array[np.float64, tuple[int, int]])
 assert_type(_csr_arr_c64 @ _csr_arr_c128, sparse.csr_array[np.complex128, tuple[int, int]])
@@ -384,7 +534,7 @@ assert_type(_csr_arr_f32 @ _csr_arr_i64, sparse.csr_array[np.float64, tuple[int,
 assert_type(_csr_arr_i64 @ _csr_arr_f32, sparse.csr_array[np.float64, tuple[int, int]])
 assert_type(_csr_arr_c64 @ _csr_arr_f64, sparse.csr_array[np.complex128, tuple[int, int]])
 assert_type(_csr_arr_f64 @ _csr_arr_c64, sparse.csr_array[np.complex128, tuple[int, int]])
-assert_type(_csr_arr_i8 @ _csr_arr_f32, sparse.csr_array[Any, tuple[int, int]])
+assert_type(_csr_arr_i8 @ _csr_arr_f32, sparse.csr_array[np.float32, tuple[int, int]])
 assert_type(coo_arr @ coo_arr, sparse.csr_array[ScalarType, tuple[int, int]])
 assert_type(dia_mat @ dia_mat, sparse.dia_matrix[ScalarType])
 assert_type(_dia_arr_f64 @ _dia_arr_f64, sparse.dia_array[np.float64])
@@ -394,9 +544,32 @@ assert_type(_dia_arr_f64 @ _csr_arr_f64, sparse.csr_array[np.float64, tuple[int,
 assert_type(_dia_arr_f32 @ _csr_arr_f64, sparse.csr_array[np.float64, tuple[int, int]])
 assert_type(_csc_arr_f64 @ _csr_arr_f32, sparse.csc_array[np.float64])
 assert_type(_bsr_arr_f64 @ _csr_arr_f32, sparse.bsr_array[np.float64])
+assert_type(_bsr_mat_f64 @ _csr_mat_f32, sparse.bsr_matrix[np.float64])
+assert_type(_csc_mat_f64 @ _csr_mat_f32, sparse.csc_matrix[np.float64])
 assert_type(_csr_arr_nd_f64 @ _csr_arr_nd_f64, sparse.csr_array[np.float64, tuple[Any, ...]])
 assert_type(_csr_arr_nd_f32 @ _csr_arr_nd_f64, sparse.csr_array[np.float64, tuple[int, int]])
 assert_type(_csr_sub @ _csr_sub, _CSRSub)
+assert_type(_coo_arr_3d_f64 @ _coo_arr_3d_f64, sparse.coo_array[np.float64])
+assert_type(_coo_arr_3d_f32 @ _coo_arr_3d_f64, sparse.coo_array[Any])
+assert_type(_coo_arr_nd_f64 @ _coo_arr_nd_f64, sparse.csr_array[np.float64] | Any)
+assert_type(_coo_arr_nd_f32 @ _coo_arr_nd_f64, sparse.csr_array[Any] | Any)
+assert_type(_csr_arr_i64.dot(_i8_1d), np.ndarray[tuple[Any, ...], np.dtype[np.int64]])
+assert_type(_csr_arr_i64.dot(_f64_1d), np.ndarray[tuple[Any, ...], np.dtype[np.float64]])
+assert_type(_csr_arr_bool.dot(i64_1d), np.ndarray[tuple[Any, ...], np.dtype[np.int_ | Any]])
+assert_type(_csr_arr_i64.dot(_f32_1d), np.ndarray[tuple[Any, ...], np.dtype[np.float64 | Any]])
+assert_type(_csr_arr_f64.dot(_c128_1d), np.ndarray[tuple[Any, ...], np.dtype[np.complex128 | Any]])
+assert_type(_csr_arr_i64.dot(_i32_1d), np.ndarray[tuple[Any, ...], np.dtype[np.int64]])
+assert_type(_csr_arr_f32.dot(_f32_1d), np.ndarray[tuple[Any, ...], np.dtype[np.float32]])
+assert_type(_csr_arr_f64.dot(i64_1d), np.ndarray[tuple[Any, ...], np.dtype[np.float64]])
+assert_type(_csr_arr_c64.dot(_c64_1d), np.ndarray[tuple[Any, ...], np.dtype[np.complex64]])
+assert_type(_csr_arr_c128.dot(_f64_1d), np.ndarray[tuple[Any, ...], np.dtype[np.complex128]])
+assert_type(_csr_arr_f32.dot(i64_1d), np.ndarray[tuple[Any, ...], np.dtype[Any]])
+assert_type(_csr_arr_c64.dot(_f64_1d), np.ndarray[tuple[Any, ...], np.dtype[Any]])
+assert_type(_csr_arr_i64.dot(_f80_1d), np.ndarray[tuple[Any, ...], np.dtype[npc.floating80]])
+assert_type(_csr_arr_f80.dot(i64_1d), np.ndarray[tuple[Any, ...], np.dtype[npc.floating80]])
+assert_type(_csr_arr_c160.dot(i64_1d), np.ndarray[tuple[Any, ...], np.dtype[npc.complexfloating160]])
+assert_type(_csr_arr_u8.dot(_i8_1d), np.ndarray[tuple[Any, ...], np.dtype[Any]])
+assert_type(_csr_mat_i64.dot(_f64_1d), np.ndarray[tuple[int], np.dtype[np.float64]])
 assert_type(_csr_mat_i8.dot(_csr_mat_i64), sparse.csr_matrix[np.int64])
 assert_type(_csr_mat_f32.dot(_csr_mat_f64), sparse.csr_matrix[np.float64])
 assert_type(_csr_mat_c64.dot(_csr_mat_c128), sparse.csr_matrix[np.complex128])
@@ -408,7 +581,11 @@ assert_type(_csr_mat_f32.dot(_csr_mat_i64), sparse.csr_matrix[np.float64])
 assert_type(_csr_mat_i64.dot(_csr_mat_f32), sparse.csr_matrix[np.float64])
 assert_type(_csr_mat_c64.dot(_csr_mat_f64), sparse.csr_matrix[np.complex128])
 assert_type(_csr_mat_f64.dot(_csr_mat_c64), sparse.csr_matrix[np.complex128])
-assert_type(_csr_mat_i8.dot(_csr_mat_f32), sparse.csr_matrix[Any])
+assert_type(_csr_mat_i8.dot(_csr_mat_f32), sparse.csr_matrix[np.float32])
+assert_type(_csr_mat_f80.dot(_csr_mat_f64), sparse.csr_matrix[npc.floating80])
+assert_type(_csr_mat_f64.dot(_csr_mat_f80), sparse.csr_matrix[npc.floating80])
+assert_type(_csr_mat_c160.dot(_csr_mat_c128), sparse.csr_matrix[npc.complexfloating160])
+assert_type(_csr_mat_c128.dot(_csr_mat_c160), sparse.csr_matrix[npc.complexfloating160])
 assert_type(dia_mat.dot(dia_mat), sparse.dia_matrix[ScalarType])
 assert_type(_dia_arr_f64.dot(_dia_arr_f64), sparse.dia_array[np.float64])
 assert_type(_dia_arr_f64.dot(_dia_arr_f32), sparse.dia_array[Any])
@@ -417,9 +594,13 @@ assert_type(_dia_arr_f64.dot(_csr_arr_f64), sparse.csr_array[np.float64, tuple[i
 assert_type(_dia_arr_f32.dot(_csr_arr_f64), sparse.csr_array[np.float64, tuple[int, int]])
 assert_type(_csc_arr_f64.dot(_csr_arr_f32), sparse.csc_array[np.float64])
 assert_type(_bsr_arr_f64.dot(_csr_arr_f32), sparse.bsr_array[np.float64])
+assert_type(_bsr_mat_f64.dot(_csr_mat_f32), sparse.bsr_matrix[np.float64])
+assert_type(_csc_mat_f64.dot(_csr_mat_f32), sparse.csc_matrix[np.float64])
 assert_type(_csr_arr_nd_f64.dot(_csr_arr_nd_f64), sparse.csr_array[np.float64, tuple[Any, ...]])
 assert_type(_csr_arr_nd_f32.dot(_csr_arr_nd_f64), sparse.csr_array[np.float64, tuple[int, int]])
 assert_type(_csr_sub.dot(_csr_sub), _CSRSub)
+assert_type(_coo_arr_3d_f64.dot(_coo_arr_3d_f64), sparse.coo_array[np.float64])
+assert_type(_coo_arr_nd_f64.dot(_coo_arr_nd_f64), sparse.csr_array[np.float64] | Any)
 
 # spmatrix.__mul__ (same as spmatrix.__rmul__)
 
@@ -427,6 +608,19 @@ assert_type(_spmat_f32 * _f32_1d, np.ndarray[tuple[Any, ...], np.dtype[np.float3
 assert_type(_csr_mat_i64 * i64_1d, np.ndarray[tuple[Any, ...], np.dtype[np.int64]])
 assert_type(_csr_mat_f64 * _f64_1d, np.ndarray[tuple[Any, ...], np.dtype[np.float64]])
 assert_type(_csr_mat_c128 * _c128_1d, np.ndarray[tuple[Any, ...], np.dtype[np.complex128]])
+assert_type(_csr_mat_i64 * _i8_1d, np.ndarray[tuple[Any, ...], np.dtype[np.int64]])
+assert_type(_csr_mat_i64 * _f64_1d, np.ndarray[tuple[Any, ...], np.dtype[np.float64]])
+assert_type(_csr_mat_i64 * _i32_1d, np.ndarray[tuple[Any, ...], np.dtype[np.int64]])
+assert_type(_csr_mat_f64 * i64_1d, np.ndarray[tuple[Any, ...], np.dtype[np.float64]])
+assert_type(_csr_mat_c64 * _c64_1d, np.ndarray[tuple[Any, ...], np.dtype[np.complex64]])
+assert_type(_csr_mat_c128 * _f64_1d, np.ndarray[tuple[Any, ...], np.dtype[np.complex128]])
+assert_type(_csr_mat_i64 * _f32_1d, np.ndarray[tuple[Any, ...], np.dtype[Any]])
+assert_type(_csr_mat_f32 * i64_1d, np.ndarray[tuple[Any, ...], np.dtype[Any]])
+assert_type(_csr_mat_c64 * _f64_1d, np.ndarray[tuple[Any, ...], np.dtype[Any]])
+assert_type(_csr_mat_i64 * _f80_1d, np.ndarray[tuple[Any, ...], np.dtype[npc.floating80]])
+assert_type(_csr_mat_f80 * i64_1d, np.ndarray[tuple[Any, ...], np.dtype[npc.floating80]])
+assert_type(_csr_mat_c160 * i64_1d, np.ndarray[tuple[Any, ...], np.dtype[npc.complexfloating160]])
+assert_type(_csr_mat_u8 * _i8_1d, np.ndarray[tuple[Any, ...], np.dtype[Any]])
 assert_type(_spmat_i64 * i64_1d, np.ndarray[tuple[Any, ...], np.dtype[np.int64]])
 assert_type(_spmat_f64 * _f64_1d, np.ndarray[tuple[Any, ...], np.dtype[np.float64]])
 assert_type(_spmat_c128 * _c128_1d, np.ndarray[tuple[Any, ...], np.dtype[np.complex128]])
@@ -457,6 +651,7 @@ assert_type(csr_mat < dense_2d, np.matrix[tuple[int, int], np.dtype[np.bool]])
 
 _csr_arr_u8: sparse.csr_array[np.uint8, tuple[int, int]]
 _csr_arr_c64: sparse.csr_array[np.complex64, tuple[int, int]]
+_csr_mat_any: sparse.csr_matrix[Any]
 _csr_arr_any: sparse.csr_array[Any, tuple[int, int]]
 
 assert_type(_csr_mat_bool.trace(), np.int_)
@@ -466,6 +661,99 @@ assert_type(_csr_arr_u8.trace(), np.uint64)
 assert_type(_csr_mat_f64.trace(), np.float64)
 assert_type(_csr_arr_c64.trace(), np.complex64)
 assert_type(_csr_arr_any.trace(), Any)
+assert_type(_csr_mat_f64.trace(_i64), np.float64)
+
+assert_type(_csr_mat_f64.sum(), np.float64)
+assert_type(_csr_mat_i8.sum(0), onp.Matrix[np.int_])
+assert_type(_csr_mat_f64.sum(0), onp.Matrix[np.float64])
+assert_type(_csr_arr_1d_i8.sum(0), np.int_)
+assert_type(_csr_arr_1d_f64.sum(0), np.float64)
+assert_type(_coo_arr_3d_f64.sum(0), onp.ArrayND[np.float64])
+assert_type(_csr_arr_f64.sum((0, 1)), onp.ArrayND[np.float64] | Any)
+
+assert_type(_csr_mat_f64.mean(), np.float64)
+assert_type(_csr_mat_i8.mean(0), onp.Matrix[np.float64])
+assert_type(_csr_mat_f32.mean(0), onp.Matrix[np.float32])
+assert_type(_csr_arr_1d_i8.mean(0), np.float64)
+assert_type(_csr_arr_1d_f64.mean(0), np.float64)
+assert_type(_coo_arr_3d_f64.mean(0), onp.ArrayND[np.float64])
+assert_type(_csr_arr_f64.mean((0, 1)), onp.ArrayND[np.float64] | Any)
+
+###
+# real (same as imag and __abs__)
+
+assert_type(_csr_arr_f64.real, sparse.csr_array[np.float64, tuple[int, int]])
+assert_type(_csr_arr_c128.real, sparse.csr_array[np.float64, tuple[int, int]])
+assert_type(_csr_arr_c64.real, sparse.csr_array[Any, tuple[int, int]])
+assert_type(_csr_arr_c128.imag, sparse.csr_array[np.float64, tuple[int, int]])
+assert_type(abs(_csr_arr_c128), sparse.csr_array[np.float64, tuple[int, int]])
+
+###
+# __iter__
+
+assert_type(next(iter(_coo_arr_f64)), Any)
+assert_type(next(iter(csr_arr)), sparse.csr_array[ScalarType, tuple[int]])
+assert_type(next(iter(_csr_arr_1d_f64)), np.float64)
+assert_type(next(iter(_coo_arr_1d_f64)), np.float64)
+assert_type(next(iter(csr_mat)), sparse.csr_matrix[ScalarType])
+assert_type(list(csr_arr), list[sparse.csr_array[ScalarType, tuple[int]]])
+assert_type(list(coo_arr), list[sparse.coo_array[ScalarType, tuple[int]]])
+assert_type(list(coo_vec), list[ScalarType])
+
+###
+# __pow__
+
+assert_type(coo_mat**2, sparse.csr_matrix[ScalarType])
+assert_type(dok_mat**2, sparse.csr_matrix[ScalarType])
+assert_type(_csr_arr_1d_f64**2, sparse.csr_array[np.float64, tuple[int]])
+
+###
+# power
+
+class _CSRSubclass(sparse.csr_array[np.float64]): ...
+
+_csr_arr_sub: _CSRSubclass
+
+assert_type(csr_arr.power(2), sparse.csr_array[ScalarType, tuple[int, int]])
+assert_type(csr_mat.power(2), sparse.csr_matrix[ScalarType])
+assert_type(_csr_arr_sub.power(2), _CSRSubclass)
+assert_type(csr_arr.power(2, np.float64), sparse.csr_array[np.float64, tuple[int, int]])
+assert_type(csr_mat.power(2, np.float64), sparse.csr_matrix[np.float64])
+assert_type(csr_arr.power(2, _dtype_str), sparse.csr_array[Any, tuple[int, int]])
+assert_type(coo_arr.power(2, np.float64), sparse.coo_array[Any, tuple[int, int]])
+
+###
+# getcol
+
+assert_type(coo_mat.getcol(0), sparse.csr_matrix[ScalarType])
+assert_type(csc_mat.getcol(0), sparse.csc_matrix[ScalarType])
+
+###
+# getH
+
+_dok_mat_c128: sparse.dok_matrix[np.complex128]
+_lil_mat_c128: sparse.lil_matrix[np.complex128]
+
+assert_type(csc_mat.getH(), sparse.csr_matrix[ScalarType])
+assert_type(csr_mat.getH(), sparse.csc_matrix[ScalarType])
+assert_type(lil_mat.getH(), sparse.lil_matrix[ScalarType])
+assert_type(_dok_mat_c128.getH(), sparse.csc_matrix[np.complex128])
+assert_type(_lil_mat_c128.getH(), sparse.csc_matrix[np.complex128])
+
+class _GetH[ST: npc.number]:
+    csr_mat: sparse.csr_matrix[ST]
+    assert_type(csr_mat.getH(), sparse.csc_matrix[ST])
+
+###
+# nonzero
+
+assert_type(_coo_arr_3d_f64.nonzero(), tuple[onp.Array1D[np.int64 | Any], ...])
+
+###
+# diagonal, setdiag
+
+assert_type(csr_arr.diagonal(_i64), onp.Array1D[ScalarType])
+assert_type(csr_arr.setdiag(1, _i64), None)
 
 ###
 # reshape
@@ -473,25 +761,39 @@ assert_type(_csr_arr_any.trace(), Any)
 _shape_1d: tuple[int]
 _shape_3d: tuple[int, int, int]
 _shape_nd: tuple[int, ...]
+_shape_list: list[int]
 
 assert_type(csr_arr.reshape(_shape_1d), sparse.coo_array[ScalarType, tuple[int]])
 assert_type(csr_arr.reshape(shape_2d), sparse.coo_array[ScalarType, tuple[int, int]])
 assert_type(csr_arr.reshape(3, 2), sparse.coo_array[ScalarType, tuple[int, int]])
 assert_type(csr_arr.reshape(_shape_3d), sparse.coo_array[ScalarType, tuple[int, int, int, *tuple[Any, ...]]])
 assert_type(csr_arr.reshape(_shape_nd), sparse.coo_array[ScalarType])
+assert_type(csr_arr.reshape(_shape_list), sparse.coo_array[ScalarType])
 assert_type(csr_mat.reshape(3, 2), sparse.coo_matrix[ScalarType])
 assert_type(lil_arr.reshape(3, 2), sparse.lil_array[ScalarType])
+assert_type(lil_arr.reshape(_shape_list), sparse.lil_array[ScalarType])
 assert_type(lil_mat.reshape(3, 2), sparse.lil_matrix[ScalarType])
 
 ###
 # astype
 
 assert_type(_csr_arr_f64.astype(_dtype_str), sparse.csr_array[Any, tuple[int, int]])
+assert_type(_csr_arr_i64.astype(float), sparse.csr_array[np.float64, tuple[int, int]])
 
 ###
 # asformat
 
 assert_type(_csr_arr_f64.asformat(None), sparse.csr_array[np.float64, tuple[int, int]])
+assert_type(_csr_arr_f64.asformat("array"), onp.Array2D[np.float64])
+assert_type(_csr_mat_f64.asformat("dense"), onp.Matrix[np.float64])
+
+###
+# asfptype
+assert_type(_csr_mat_bool.asfptype(), sparse.csr_matrix[np.float32])
+assert_type(_csr_mat_i16.asfptype(), sparse.csr_matrix[np.float32])
+assert_type(_csr_mat_i64.asfptype(), sparse.csr_matrix[np.float64])
+assert_type(_csr_mat_c64.asfptype(), sparse.csr_matrix[np.complex64])
+assert_type(_csr_mat_any.asfptype(), sparse.csr_matrix[Any])
 
 ###
 # __assoc_promote__
@@ -512,11 +814,45 @@ assert_subtype[_CanDataAsFloat64[np.generic, int]](_can_data_as_f64)
 _can_as_c128: _CanAsComplex128[np.float64, bool]
 assert_subtype[_CanAsComplex128[np.generic, int]](_can_as_c128)
 
-_can_dia: _CanDIA[bool]
-assert_subtype[_CanDIA[int]](_can_dia)
-
-_can_dia_as_any: _CanDIAAsAny[bool]
-assert_subtype[_CanDIAAsAny[int]](_can_dia_as_any)
-
 _can_promote: _CanPromote[np.generic, bool, tuple[bool]]
 assert_subtype[_CanPromote[np.float64, int, tuple[int]]](_can_promote)
+
+# sparray, spmatrix
+assert_type(_sparr_f64.tocsr(), sparse.csr_array[np.float64, tuple[int, int]])
+assert_type(_spmat_f64.tocsr(), sparse.csr_matrix[np.float64])
+assert_type(_spmat_i64 * 2.5, sparse.spmatrix[Any])
+assert_type(_spmat_f64 @ _spmat_f64, sparse.spmatrix[Any])
+assert_type(_spmat_f64**2, sparse.spmatrix[np.float64])
+assert_type(_sparr_f64 @ _sparr_f64, sparse.sparray[Any])
+assert_type(_sparr_f64.astype(_dtype_str), sparse.sparray[Any, tuple[int, int]])
+assert_type(_sparr_f64.sum(axis=0), onp.Array1D[np.float64])
+assert_type(_sparr_f64.mean(axis=0), onp.Array1D[np.float64])
+assert_type(_sparr_1d_f64.maximum(_sparr_1d_f64), sparse.sparray[Any])
+assert_type(_sparr_f64.maximum(_sparr_f64), sparse.sparray[Any])
+assert_type(_sparr_1d_f64.minimum(_sparr_1d_f64), sparse.sparray[Any])
+assert_type(_sparr_f64.minimum(_sparr_f64), sparse.sparray[Any])
+assert_type(_spmat_f64.maximum(_spmat_f64), sparse.spmatrix[Any])
+assert_type(_spmat_f64.minimum(_spmat_f64), sparse.spmatrix[Any])
+assert_type(_csr_arr_f64.maximum(_csr_arr_f64), sparse.csr_array[np.float64, tuple[int, int]])
+assert_type(_csr_arr_f64.maximum(0), sparse.csr_array[np.float64, tuple[int, int]])
+assert_type(_csr_arr_f64.maximum(1.5), sparse.csr_array[np.float64, tuple[int, int]])
+assert_type(_csr_arr_i64.maximum(1.5), sparse.csr_array[Any, tuple[int, int]])
+assert_type(_csc_arr_f64.maximum(_csc_arr_f64), sparse.csc_array[np.float64])
+assert_type(_csc_arr_f64.maximum(_csr_arr_c128), sparse.csc_array[np.complex128])
+assert_type(_csc_mat_f64.maximum(_csr_mat_c128), sparse.csc_matrix[np.complex128])
+assert_type(_bsr_arr_f64.maximum(_bsr_arr_f64), sparse.csr_array[np.float64, tuple[int, int]])
+assert_type(_bsr_arr_f64.maximum(0), sparse.csr_array[Any, tuple[Any, ...]] | Any)
+assert_type(_coo_arr_1d_f64.maximum(_coo_arr_1d_f64), sparse.csr_array[np.float64, tuple[int]])
+assert_type(_dia_mat_f32.maximum(_dia_mat_f64), sparse.csr_matrix[np.float64])
+assert_type(_dia_mat_f64.maximum(0), sparse.csr_matrix[Any] | Any)
+assert_type(_coo_arr_3d_f64.maximum(_coo_arr_3d_f64), sparse.coo_array[Any, tuple[int, int, int]])
+assert_type(_csr_arr_f64.maximum(f64_2d), onp.Array2D[np.float64])
+assert_type(_csr_mat_f64.maximum(f64_2d), onp.Matrix[np.float64])
+assert_type(_csr_arr_any.maximum(f64_2d), onp.Array2D[Any])
+assert_type(_csr_arr_f32.maximum(f64_2d), onp.Array2D[Any])
+assert_type(_csr_arr_f32.maximum(_any_1d), onp.Array2D[Any])
+assert_type(_csr_mat_i64.maximum(_f32_nd), onp.Matrix[Any])
+assert_type(_csr_arr_f64.maximum(_py_f_2d), onp.Array2D[Any])
+assert_type(_coo_arr_1d2d_f32.maximum(0), sparse.csr_array[Any, tuple[Any, ...]] | Any)
+assert_type(_csr_arr_f64.maximum(_f64_np_0d2d), onp.Array2D[np.float64] | sparse.csr_array[np.float64, tuple[int, int]])
+assert_type(_csr_arr_any.maximum(_f64_0d2d), onp.Array2D[Any] | sparse.csr_array[Any, tuple[int, int]])

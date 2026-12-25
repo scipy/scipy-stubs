@@ -35,6 +35,7 @@ from ._fblas import (
     csscal as csscal,
     cswap as cswap,
     csymm as csymm,
+    csymv as csymv,
     csyr as csyr,
     csyr2k as csyr2k,
     csyrk as csyrk,
@@ -147,6 +148,7 @@ from ._fblas import (
     zspr as zspr,
     zswap as zswap,
     zsymm as zsymm,
+    zsymv as zsymv,
     zsyr as zsyr,
     zsyr2k as zsyr2k,
     zsyrk as zsyrk,
@@ -184,6 +186,8 @@ class _SequenceNotStr(Protocol[_VT_co]):
 # NOTE: used in `lapack.pyi`
 @type_check_only
 class _FortranFunction(Protocol):
+    @property
+    def __name__(self, /) -> str: ...
     @property
     def dtype(self, /) -> np.dtype[Incomplete]: ...
     @property

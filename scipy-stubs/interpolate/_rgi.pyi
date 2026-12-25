@@ -1,6 +1,6 @@
 import types
 from collections.abc import Iterable, Mapping
-from typing import Any, Generic, Literal, overload
+from typing import Any, Generic, Literal, overload, override
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -15,7 +15,7 @@ __all__ = ["RegularGridInterpolator", "interpn"]
 
 _CT_co = TypeVar("_CT_co", bound=np.float64 | np.complex128, default=np.float64, covariant=True)
 
-type _MethodReal = Literal["linear", "nearest", "slinear", "cubic", "quintic"]
+type _MethodReal = Literal["linear", "nearest", "slinear", "cubic", "quintic", "slinear_legacy", "cubic_legacy", "quintic_legacy"]
 type _Method = Literal[_MethodReal, "pchip"]
 type _MethodN = Literal[_Method, "splinef2d"]
 
@@ -50,7 +50,7 @@ class RegularGridInterpolator(Generic[_CT_co]):
         bounds_error: bool = True,
         fill_value: onp.ToFloat | None = ...,  # np.nan
         *,
-        solver: _SolverFunc[npc.floating | npc.integer] | None = None,
+        solver: _SolverFunc[npc.number] | None = None,
         solver_args: Mapping[str, object] | None = None,
     ) -> None: ...
     @overload
@@ -81,10 +81,24 @@ class RegularGridInterpolator(Generic[_CT_co]):
     ) -> None: ...
 
     #
+    @override
+    def __getstate__(self, /) -> dict[str, Any]: ...
+    def __setstate__(self, state: dict[str, Any], /) -> None: ...
+
+    #
     def __call__(
         self, /, xi: onp.ToFloatND, method: _Method | None = None, *, nu: onp.ToJustInt1D | None = None
     ) -> onp.ArrayND[_CT_co]: ...
 
+@overload
+def interpn[InexactT: npc.inexact](  # type: ignore[overload-overlap,unused-ignore]  # mypy with numpy<2.5
+    points: _ToPoints,
+    values: onp.ToArrayND[InexactT, InexactT],
+    xi: onp.ToFloatND,
+    method: Literal["nearest"],
+    bounds_error: bool = True,
+    fill_value: onp.ToComplex | None = ...,  # np.nan
+) -> onp.ArrayND[InexactT]: ...
 @overload
 def interpn(
     points: _ToPoints,
@@ -99,7 +113,7 @@ def interpn(
     points: _ToPoints,
     values: onp.ToJustComplexND,
     xi: onp.ToFloatND,
-    method: _MethodN = "linear",
+    method: _MethodReal = "linear",
     bounds_error: bool = True,
     fill_value: onp.ToComplex | None = ...,  # np.nan
 ) -> onp.ArrayND[np.complex128]: ...

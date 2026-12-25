@@ -5,7 +5,6 @@ from typing_extensions import deprecated
 
 import numpy as np
 import optype.numpy as onp
-import optype.numpy.compat as npc
 
 from ._optimize import OptimizeResult as _OptimizeResult
 from ._typing import Bound, MethodLinprog, MethodLinprogLegacy
@@ -14,8 +13,6 @@ from scipy.sparse._base import _spbase
 __all__ = ["linprog", "linprog_terse_callback", "linprog_verbose_callback"]
 
 ###
-
-type _Max3 = Literal[0, 1, 2, 3]
 
 type _Int = int | np.int32 | np.int64
 type _Float = float | np.float64
@@ -121,42 +118,12 @@ def linprog(
     b_ub: onp.ToFloat1D | None = None,
     A_eq: onp.ToFloat2D | _spbase[Any, tuple[int, int]] | None = None,
     b_eq: onp.ToFloat1D | None = None,
-    bounds: _ToBounds = (0, None),
+    bounds: _ToBounds | None = (0, None),
     method: Literal["highs"] = "highs",
     callback: Callable[[OptimizeResult], Unused] | None = None,
     options: _OptionsHighs | None = None,
     x0: onp.ToFloat1D | None = None,
-    integrality: _Max3 | Sequence[_Max3] | onp.CanArrayND[npc.integer] | None = None,
-) -> _OptimizeResultHighs: ...
-@overload  # highs-ds
-def linprog(
-    c: onp.ToFloat1D,
-    A_ub: onp.ToFloat2D | _spbase[Any, tuple[int, int]] | None = None,
-    b_ub: onp.ToFloat1D | None = None,
-    A_eq: onp.ToFloat2D | _spbase[Any, tuple[int, int]] | None = None,
-    b_eq: onp.ToFloat1D | None = None,
-    bounds: _ToBounds = (0, None),
-    *,
-    method: Literal["highs-ds"],
-    callback: Callable[[OptimizeResult], Unused] | None = None,
-    options: _OptionsHighsDS | None = None,
-    x0: onp.ToFloat1D | None = None,
-    integrality: _Max3 | Sequence[_Max3] | onp.CanArrayND[npc.integer] | None = None,
-) -> _OptimizeResultHighs: ...
-@overload  # highs-ipm
-def linprog(
-    c: onp.ToFloat1D,
-    A_ub: onp.ToFloat2D | _spbase[Any, tuple[int, int]] | None = None,
-    b_ub: onp.ToFloat1D | None = None,
-    A_eq: onp.ToFloat2D | _spbase[Any, tuple[int, int]] | None = None,
-    b_eq: onp.ToFloat1D | None = None,
-    bounds: _ToBounds = (0, None),
-    *,
-    method: Literal["highs-ipm"],
-    callback: Callable[[OptimizeResult], Unused] | None = None,
-    options: _OptionsHighsIPM | None = None,
-    x0: onp.ToFloat1D | None = None,
-    integrality: _Max3 | Sequence[_Max3] | onp.CanArrayND[npc.integer] | None = None,
+    integrality: onp.ToFloat | onp.ToFloat1D | None = None,
 ) -> _OptimizeResultHighs: ...
 @overload  # interior-point (legacy, see https://github.com/scipy/scipy/issues/15707)
 @deprecated("`method='interior-point'` is deprecated. Please use one of the HIGHS solvers.")
@@ -166,13 +133,13 @@ def linprog(
     b_ub: onp.ToFloat1D | None = None,
     A_eq: onp.ToFloat2D | _spbase[Any, tuple[int, int]] | None = None,
     b_eq: onp.ToFloat1D | None = None,
-    bounds: _ToBounds = (0, None),
+    bounds: _ToBounds | None = (0, None),
     *,
     method: Literal["interior-point"],
     callback: Callable[[OptimizeResult], Unused] | None = None,
     options: _OptionsInteriorPoint | None = None,
     x0: onp.ToFloat1D | None = None,
-    integrality: _Max3 | Sequence[_Max3] | onp.CanArrayND[npc.integer] | None = None,
+    integrality: onp.ToFloat | onp.ToFloat1D | None = None,
 ) -> OptimizeResult: ...
 @overload  # revised simplex (legacy, see https://github.com/scipy/scipy/issues/15707)
 @deprecated("`method='revised simplex'` is deprecated. Please use one of the HIGHS solvers.")
@@ -182,13 +149,13 @@ def linprog(
     b_ub: onp.ToFloat1D | None = None,
     A_eq: onp.ToFloat2D | None = None,
     b_eq: onp.ToFloat1D | None = None,
-    bounds: _ToBounds = (0, None),
+    bounds: _ToBounds | None = (0, None),
     *,
     method: Literal["revised simplex"],
     callback: Callable[[OptimizeResult], Unused] | None = None,
     options: _OptionsRevisedSimplex | None = None,
     x0: onp.ToFloat1D | None = None,
-    integrality: _Max3 | Sequence[_Max3] | onp.CanArrayND[npc.integer] | None = None,
+    integrality: onp.ToFloat | onp.ToFloat1D | None = None,
 ) -> OptimizeResult: ...
 @overload  # simplex (legacy, see https://github.com/scipy/scipy/issues/15707)
 @deprecated("`method='simplex'` is deprecated. Please use one of the HIGHS solvers.")
@@ -198,13 +165,13 @@ def linprog(
     b_ub: onp.ToFloat1D | None = None,
     A_eq: onp.ToFloat2D | None = None,
     b_eq: onp.ToFloat1D | None = None,
-    bounds: _ToBounds = (0, None),
+    bounds: _ToBounds | None = (0, None),
     *,
     method: Literal["simplex"],
     callback: Callable[[OptimizeResult], Unused] | None = None,
     options: _OptionsSimplex | None = None,
     x0: onp.ToFloat1D | None = None,
-    integrality: _Max3 | Sequence[_Max3] | onp.CanArrayND[npc.integer] | None = None,
+    integrality: onp.ToFloat | onp.ToFloat1D | None = None,
 ) -> OptimizeResult: ...
 @overload  # any "highs"
 def linprog(
@@ -213,10 +180,10 @@ def linprog(
     b_ub: onp.ToFloat1D | None = None,
     A_eq: onp.ToFloat2D | _spbase[Any, tuple[int, int]] | None = None,
     b_eq: onp.ToFloat1D | None = None,
-    bounds: _ToBounds = (0, None),
+    bounds: _ToBounds | None = (0, None),
     method: MethodLinprog = "highs",
     callback: Callable[[OptimizeResult], Unused] | None = None,
     options: _OptionsHighs | None = None,
     x0: onp.ToFloat1D | None = None,
-    integrality: _Max3 | Sequence[_Max3] | onp.CanArrayND[npc.integer] | None = None,
+    integrality: onp.ToFloat | onp.ToFloat1D | None = None,
 ) -> _OptimizeResultHighs: ...

@@ -26,7 +26,8 @@ def _initialize[FuncT: Callable[Concatenate[onp.ArrayND[np.float64], ...], objec
     args: tuple[onp.ToFloat1D, ...],
     kwargs: dict[str, Any] | None = None,
     complex_ok: Literal[False] = False,
-    preserve_shape: bool | None = None,
+    multi_output_ok: bool = False,
+    preserve_shape: bool = False,
     xp: ModuleT | None = None,
 ) -> tuple[
     FuncT,  # func

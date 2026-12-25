@@ -174,13 +174,13 @@ def epps_singleton_2samp(
     nan_policy: NanPolicy = "propagate",
     keepdims: onp.ToFalse = False,
 ) -> Epps_Singleton_2sampResult[np.float32]: ...
-@overload  # keepdims: True
+@overload  # +f64, keepdims: True
 def epps_singleton_2samp(
-    x: onp.ToFloatND,
-    y: onp.ToFloatND,
+    x: _AsF64ND,
+    y: _AsF64ND,
     t: onp.ToFloatND = (0.4, 0.8),
     *,
-    axis: int | tuple[int, ...] = 0,
+    axis: int | tuple[int, ...] | None = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: onp.ToTrue,
 ) -> Epps_Singleton_2sampResult[onp.ArrayND[np.float64]]: ...
@@ -192,7 +192,7 @@ def epps_singleton_2samp(
     *,
     axis: int | tuple[int, ...] | None = 0,
     nan_policy: NanPolicy = "propagate",
-    keepdims: bool = False,
+    keepdims: onp.ToBool | onp.ToTrue = False,
 ) -> Epps_Singleton_2sampResult: ...
 @overload  # ?d  (workaround)
 def cramervonmises(
@@ -326,13 +326,13 @@ def cramervonmises_2samp(
     nan_policy: NanPolicy = "propagate",
     keepdims: onp.ToFalse = False,
 ) -> CramerVonMisesResult[np.float32]: ...
-@overload  # keepdims: True
+@overload  # +f64, keepdims: True
 def cramervonmises_2samp(
-    x: onp.ToFloatND,
-    y: onp.ToFloatND,
+    x: _AsF64ND,
+    y: _AsF64ND,
     method: _CV2Method = "auto",
     *,
-    axis: int | tuple[int, ...] = 0,
+    axis: int | tuple[int, ...] | None = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: onp.ToTrue,
 ) -> CramerVonMisesResult[onp.ArrayND[np.float64]]: ...
@@ -344,7 +344,7 @@ def cramervonmises_2samp(
     *,
     axis: int | tuple[int, ...] | None = 0,
     nan_policy: NanPolicy = "propagate",
-    keepdims: bool = False,
+    keepdims: onp.ToBool | onp.ToTrue = False,
 ) -> CramerVonMisesResult: ...
 
 #

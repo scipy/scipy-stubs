@@ -19,6 +19,8 @@ type _BCType = Literal["not-a-knot", "natural", "clamped", "periodic"]
 type _ToBCSide = Literal["clamped", "natural"] | Iterable[tuple[int, onp.ToComplex | onp.ToComplexND]] | None
 type _ToBCType = tuple[_ToBCSide, _ToBCSide] | _BCType
 type _LSQMethod = Literal["qr", "norm-eq"]
+type _ToClampValue = onp.ToFloat | onp.ToFloatND | None
+type _ToClampValues = tuple[_ToClampValue, _ToClampValue] | list[_ToClampValue]
 
 ###
 
@@ -75,8 +77,8 @@ class BSpline(Generic[_CT_co]):
 
     #
     @override
-    def __getstate__(self) -> tuple[type, onp.Array0D[np.float64]]: ...
-    def __setstate__(self, state: tuple[type, onp.Array0D[np.float64]], /) -> None: ...
+    def __getstate__(self, /) -> dict[str, Any]: ...
+    def __setstate__(self, state: dict[str, Any], /) -> None: ...
 
     #
     def derivative(self, /, nu: int = 1) -> Self: ...
@@ -91,15 +93,8 @@ class BSpline(Generic[_CT_co]):
     ) -> onp.ArrayND[np.float64]: ...
 
     #
-    @overload
     @classmethod
-    def basis_element(cls, t: onp.ToFloatND, extrapolate: _Extrapolate = True) -> BSpline[np.float64]: ...
-    @overload
-    @classmethod
-    def basis_element(cls, t: onp.ToJustComplexND, extrapolate: _Extrapolate = True) -> BSpline[np.complex128]: ...
-    @overload
-    @classmethod
-    def basis_element(cls, t: onp.ToComplexND, extrapolate: _Extrapolate = True) -> BSpline[Any]: ...
+    def basis_element(cls, t: onp.ToFloat1D, extrapolate: _Extrapolate = True) -> BSpline[np.float64]: ...
 
     #
     @classmethod
@@ -166,6 +161,8 @@ def make_lsq_spline(
     check_finite: bool = True,
     *,
     method: _LSQMethod = "qr",
+    clamp_values: _ToClampValues | None = None,
+    bc_type: Literal["periodic"] | None = None,
 ) -> BSpline[np.float64]: ...
 @overload
 def make_lsq_spline(
@@ -178,6 +175,8 @@ def make_lsq_spline(
     check_finite: bool = True,
     *,
     method: _LSQMethod = "qr",
+    clamp_values: _ToClampValues | None = None,
+    bc_type: Literal["periodic"] | None = None,
 ) -> BSpline[np.complex128]: ...
 @overload
 def make_lsq_spline(
@@ -190,6 +189,8 @@ def make_lsq_spline(
     check_finite: bool = True,
     *,
     method: _LSQMethod = "qr",
+    clamp_values: _ToClampValues | None = None,
+    bc_type: Literal["periodic"] | None = None,
 ) -> BSpline[Any]: ...
 
 # NOTE: will unsafely cast complex input to float64
@@ -199,6 +200,7 @@ def make_smoothing_spline(
     w: onp.ToFloat1D | None = None,
     lam: onp.ToFloat | None = None,
     *,
+    t: onp.ToFloat1D | None = None,
     axis: SupportsIndex = 0,
 ) -> BSpline[np.float64]: ...
 

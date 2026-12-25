@@ -10,8 +10,10 @@ from scipy.spatial import KDTree, Rectangle, cKDTree, distance_matrix, minkowski
 
 ###
 
+_f32_1d: onp.Array1D[np.float32]
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
+_f64_3d: onp.Array3D[np.float64]
 _f64_nd: onp.ArrayND[np.float64]
 _c128_1d: onp.Array1D[np.complex128]
 _c128_2d: onp.Array2D[np.complex128]
@@ -40,8 +42,9 @@ assert_type(_ctree.boxsize, None)
 
 assert_type(_ctree.query(_f64_1d), tuple[float, int])
 assert_type(_ctree.query(_f64_2d), tuple[onp.Array1D[np.float64], onp.Array1D[np.intp]])
-assert_type(_ctree.query(_f64_1d, k=3), tuple[onp.Array1D[np.float64], onp.Array1D[np.intp]] | Any)
-assert_type(_ctree.query(_f64_2d, k=3), tuple[onp.Array2D[np.float64], onp.Array2D[np.intp]] | Any)
+assert_type(_ctree.query(_f64_1d, k=3), tuple[onp.Array1D[np.float64] | Any, onp.Array1D[np.intp] | Any])
+assert_type(_ctree.query(_f64_2d, k=3), tuple[onp.Array2D[np.float64] | Any, onp.Array2D[np.intp] | Any])
+assert_type(_ctree.query(_f64_3d), tuple[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.intp] | Any])
 assert_type(_ctree.query(_f64_nd), tuple[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.intp] | Any])  # pyrefly:ignore[assert-type]
 
 # cKDTree.query_ball_point
@@ -49,8 +52,9 @@ assert_type(_ctree.query(_f64_nd), tuple[onp.ArrayND[np.float64] | Any, onp.Arra
 assert_type(_ctree.query_ball_point(_f64_1d, 1.0), list[int])
 assert_type(_ctree.query_ball_point(_f64_1d, 1.0, return_length=True), np.intp)
 assert_type(_ctree.query_ball_point(_f64_2d, _f64_1d), onp.ArrayND[np.object_])
-assert_type(_ctree.query_ball_point(_f64_2d, _f64_1d, return_length=True), onp.ArrayND[np.intp])
-assert_type(_ctree.query_ball_point(_f64_2d, 1.0), onp.Array1D[np.object_])
+assert_type(next(iter(_ctree.query_ball_point(_f64_2d, _f64_1d))), Any)
+assert_type(_ctree.query_ball_point(_f64_2d, _f64_1d, return_length=True), onp.Array1D[np.intp])
+assert_type(_ctree.query_ball_point(_f64_2d, 1.0), onp.ArrayND[np.object_])
 assert_type(_ctree.query_ball_point(_f64_2d, 1.0, return_length=True), onp.Array1D[np.intp])
 assert_type(_ctree.query_ball_point(_f64_nd, 1.0), onp.ArrayND[np.object_] | Any)  # pyrefly:ignore[assert-type]
 assert_type(_ctree.query_ball_point(_f64_nd, 1.0, return_length=True), onp.ArrayND[np.intp] | Any)  # pyrefly:ignore[assert-type]
@@ -72,10 +76,10 @@ assert_type(_ctree.count_neighbors(_ctree, _f64_1d, weights=(None, _f64_1d)), on
 
 # cKDTree.sparse_distance_matrix
 
-assert_type(_ctree.sparse_distance_matrix(_ctree, 1.0), dok_matrix[np.float64])
-assert_type(_ctree.sparse_distance_matrix(_ctree, 1.0, output_type="dok_matrix"), dok_matrix[np.float64])
+assert_type(_ctree.sparse_distance_matrix(_ctree, 1.0), dok_matrix[np.float64])  # pyright:ignore[reportDeprecated]  # pyrefly:ignore[deprecated]
+assert_type(_ctree.sparse_distance_matrix(_ctree, 1.0, output_type="dok_matrix"), dok_matrix[np.float64])  # pyright:ignore[reportDeprecated]  # pyrefly:ignore[deprecated]
 assert_type(_ctree.sparse_distance_matrix(_ctree, 1.0, output_type="dok_array"), dok_array[np.float64])
-assert_type(_ctree.sparse_distance_matrix(_ctree, 1.0, output_type="coo_matrix"), coo_matrix[np.float64])
+assert_type(_ctree.sparse_distance_matrix(_ctree, 1.0, output_type="coo_matrix"), coo_matrix[np.float64])  # pyright:ignore[reportDeprecated]  # pyrefly:ignore[deprecated]
 assert_type(_ctree.sparse_distance_matrix(_ctree, 1.0, output_type="coo_array"), coo_array[np.float64, tuple[int, int]])
 assert_type(_ctree.sparse_distance_matrix(_ctree, 1.0, output_type="dict"), dict[tuple[int, int], float])
 assert_type(_ctree.sparse_distance_matrix(_ctree, 1.0, output_type="ndarray"), onp.Array1D[np.void])
@@ -88,12 +92,24 @@ _rect = Rectangle(maxes=[1.0, 2.0, 3.0], mins=[0.0, 0.0, 0.0])
 assert_type(_rect.maxes, onp.Array1D[np.float64])
 assert_type(_rect.mins, onp.Array1D[np.float64])
 assert_type(_rect.volume(), np.float64)
-assert_type(_rect.split(0, 0.5), tuple[Rectangle, Rectangle])
+assert_type(_rect.split(0, 0.5), tuple[Rectangle[np.float64], Rectangle[np.float64]])
+assert_type(_rect.min_distance_point(_f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(_rect.max_distance_point(_f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(_rect.min_distance_point(_f64_1d), np.float64)
 assert_type(_rect.max_distance_point(_f64_1d), np.float64)
+assert_type(_rect.min_distance_point(_f64_2d), onp.ArrayND[np.float64] | Any)
+assert_type(_rect.max_distance_point(_f64_2d), onp.ArrayND[np.float64] | Any)
 assert_type(_rect.min_distance_point(0.5), np.float64)
 assert_type(_rect.min_distance_rectangle(_rect), np.float64)
 assert_type(_rect.max_distance_rectangle(_rect), np.float64)
+
+_rect_f32 = Rectangle(_f32_1d, _f32_1d)
+
+assert_type(_rect_f32, Rectangle[np.float32])
+assert_type(_rect_f32.maxes, onp.Array1D[np.float32])
+assert_type(_rect_f32.mins, onp.Array1D[np.float32])
+assert_type(_rect_f32.volume(), np.float32)
+assert_type(_rect.min_distance_rectangle(_rect_f32), np.float64)
 
 ###
 # KDTree
@@ -121,9 +137,10 @@ assert_type(_tree_box.boxsize, onp.Array1D[np.float64])
 # KDTree.query
 
 assert_type(_tree.query(_f64_1d), tuple[float, np.intp])
-assert_type(_tree.query(_f64_1d, k=3), tuple[onp.Array1D[np.float64], onp.Array1D[np.intp]] | Any)
+assert_type(_tree.query(_f64_1d, k=3), tuple[onp.Array1D[np.float64] | Any, onp.Array1D[np.intp] | Any])
 assert_type(_tree.query(_f64_2d), tuple[onp.Array1D[np.float64], onp.Array1D[np.intp]])
-assert_type(_tree.query(_f64_2d, k=3), tuple[onp.Array2D[np.float64], onp.Array2D[np.intp]] | Any)
+assert_type(_tree.query(_f64_2d, k=3), tuple[onp.Array2D[np.float64] | Any, onp.Array2D[np.intp] | Any])
+assert_type(_tree.query(_f64_3d), tuple[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.intp] | Any])
 assert_type(_tree.query(_f64_nd), tuple[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.intp] | Any])  # pyrefly:ignore[assert-type]
 
 # KDTree.query_ball_point
@@ -131,7 +148,7 @@ assert_type(_tree.query(_f64_nd), tuple[onp.ArrayND[np.float64] | Any, onp.Array
 assert_type(_tree.query_ball_point(_f64_1d, r=1.0), list[int])
 assert_type(_tree.query_ball_point(_f64_1d, r=1.0, return_length=True), np.intp)
 assert_type(_tree.query_ball_point(_f64_2d, r=_f64_1d), onp.ArrayND[np.object_])
-assert_type(_tree.query_ball_point(_f64_2d, r=_f64_1d, return_length=True), onp.ArrayND[np.intp])
+assert_type(_tree.query_ball_point(_f64_2d, r=_f64_1d, return_length=True), onp.Array1D[np.intp])
 
 # KDTree.query_ball_tree
 
@@ -150,9 +167,9 @@ assert_type(_tree.count_neighbors(_tree, r=1.0, weights=(_f64_1d, _f64_1d)), np.
 
 # KDTree.sparse_distance_matrix
 
-assert_type(_tree.sparse_distance_matrix(_tree, max_distance=1.0), dok_matrix[np.float64])
-assert_type(_tree.sparse_distance_matrix(_tree, max_distance=1.0, output_type="dok_matrix"), dok_matrix[np.float64])
-assert_type(_tree.sparse_distance_matrix(_tree, max_distance=1.0, output_type="coo_matrix"), coo_matrix[np.float64])
+assert_type(_tree.sparse_distance_matrix(_tree, max_distance=1.0), dok_matrix[np.float64])  # pyright:ignore[reportDeprecated]  # pyrefly:ignore[deprecated]
+assert_type(_tree.sparse_distance_matrix(_tree, max_distance=1.0, output_type="dok_matrix"), dok_matrix[np.float64])  # pyright:ignore[reportDeprecated]  # pyrefly:ignore[deprecated]
+assert_type(_tree.sparse_distance_matrix(_tree, max_distance=1.0, output_type="coo_matrix"), coo_matrix[np.float64])  # pyright:ignore[reportDeprecated]  # pyrefly:ignore[deprecated]
 assert_type(_tree.sparse_distance_matrix(_tree, max_distance=1.0, output_type="dict"), dict[tuple[int, int], float])
 assert_type(_tree.sparse_distance_matrix(_tree, max_distance=1.0, output_type="ndarray"), onp.Array1D[np.void])
 

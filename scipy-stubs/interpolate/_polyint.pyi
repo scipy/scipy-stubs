@@ -19,6 +19,7 @@ __all__ = [
 _XT_co = TypeVar("_XT_co", bound=npc.integer | npc.floating, default=Any, covariant=True)
 _YT_co = TypeVar("_YT_co", bound=np.float64 | np.complex128, default=np.float64 | np.complex128, covariant=True)
 
+type _ToAxis = int | npc.integer
 type _MultiIndex = SupportsIndex | tuple[SupportsIndex, ...]
 
 @type_check_only
@@ -42,29 +43,20 @@ class _Interpolator1D(Generic[_YT_co]):  # undocumented
     #
     @overload  # no yi (default); unknown dtype
     def __init__(self, /, xi: onp.ToFloatND | None = None, yi: None = None, axis: int | None = None) -> None: ...
-    @overload  # floating yi (positional)
+    @overload  # floating yi
     def __init__(
-        self: _Interpolator1D[np.float64], /, xi: onp.ToFloatND | None, yi: onp.ToFloatND, axis: int | None = None
-    ) -> None: ...
-    @overload  # floating yi (keyword)
-    def __init__(
-        self: _Interpolator1D[np.float64], /, xi: onp.ToFloatND | None = None, *, yi: onp.ToFloatND, axis: int | None = None
-    ) -> None: ...
-    @overload  # complex yi (positional)
-    def __init__(
-        self: _Interpolator1D[np.complex128],
+        self: _Interpolator1D[np.float64],
         /,
-        xi: onp.ToFloatND | None,
-        yi: onp.ToJustComplexND | None = None,
+        xi: onp.ToFloatND | None = None,
+        yi: onp.ToFloatND | None = None,
         axis: int | None = None,
     ) -> None: ...
-    @overload  # complex yi (keyword)
+    @overload  # complex yi
     def __init__(
         self: _Interpolator1D[np.complex128],
         /,
         xi: onp.ToFloatND | None = None,
-        *,
-        yi: onp.ToJustComplexND,
+        yi: onp.ToJustComplexND | None = None,
         axis: int | None = None,
     ) -> None: ...
 
@@ -130,7 +122,7 @@ class KroghInterpolator(_Interpolator1DWithDerivatives[_YT_co], Generic[_YT_co, 
         /,
         xi: onp.CanArray[Any, np.dtype[XT]] | Sequence[XT],
         yi: onp.ToFloatND,
-        axis: int = 0,
+        axis: _ToAxis = 0,
     ) -> None: ...
     @overload  # xi: T, yi: c128
     def __init__[XT: npc.integer | npc.floating](
@@ -138,23 +130,23 @@ class KroghInterpolator(_Interpolator1DWithDerivatives[_YT_co], Generic[_YT_co, 
         /,
         xi: onp.CanArray[Any, np.dtype[XT]] | Sequence[XT],
         yi: onp.ToJustComplexND,
-        axis: int = 0,
+        axis: _ToAxis = 0,
     ) -> None: ...
-    @overload  # xi: i64, yi: f64
+    @overload  # xi: i64|f64, yi: f64
     def __init__(
-        self: KroghInterpolator[np.float64, np.float64], /, xi: onp.ToJustInt64_1D, yi: onp.ToFloatND, axis: int = 0
+        self: KroghInterpolator[np.float64, np.float64],
+        /,
+        xi: onp.ToJustFloat64_1D | onp.ToJustInt64_1D | Sequence[float],
+        yi: onp.ToFloatND,
+        axis: _ToAxis = 0,
     ) -> None: ...
-    @overload  # xi: i64, yi: c128
+    @overload  # xi: i64|f64, yi: c128
     def __init__(
-        self: KroghInterpolator[np.complex128, np.float64], /, xi: onp.ToJustInt64_1D, yi: onp.ToJustComplexND, axis: int = 0
-    ) -> None: ...
-    @overload  # xi: f64, yi: f64
-    def __init__(
-        self: KroghInterpolator[np.float64, np.float64], /, xi: onp.ToJustFloat64_1D, yi: onp.ToFloatND, axis: int = 0
-    ) -> None: ...
-    @overload  # xi: f64, yi: c128
-    def __init__(
-        self: KroghInterpolator[np.complex128, np.float64], /, xi: onp.ToJustFloat64_1D, yi: onp.ToJustComplexND, axis: int = 0
+        self: KroghInterpolator[np.complex128, np.float64],
+        /,
+        xi: onp.ToJustFloat64_1D | onp.ToJustInt64_1D | Sequence[float],
+        yi: onp.ToJustComplexND,
+        axis: _ToAxis = 0,
     ) -> None: ...
 
     #
@@ -180,11 +172,10 @@ class BarycentricInterpolator(_Interpolator1DWithDerivatives[_YT_co], Generic[_Y
         /,
         xi: onp.ToFloat1D,
         yi: onp.ToFloatND | None = None,
-        axis: int = 0,
+        axis: _ToAxis = 0,
         *,
-        wi: onp.ArrayND[npc.floating] | None = None,
+        wi: onp.ArrayND[npc.floating | npc.integer] | None = None,
         rng: onp.random.ToRNG | None = None,
-        random_state: onp.random.ToRNG | None = None,  # legacy
     ) -> None: ...
     @overload  # yi: c128
     def __init__(
@@ -192,24 +183,35 @@ class BarycentricInterpolator(_Interpolator1DWithDerivatives[_YT_co], Generic[_Y
         /,
         xi: onp.ToFloat1D,
         yi: onp.ToJustComplexND,
-        axis: int = 0,
+        axis: _ToAxis = 0,
         *,
-        wi: onp.ArrayND[npc.floating] | None = None,
+        wi: onp.ArrayND[npc.floating | npc.integer] | None = None,
         rng: onp.random.ToRNG | None = None,
-        random_state: onp.random.ToRNG | None = None,  # legacy
+    ) -> None: ...
+    @overload  # random_state=<given>
+    @deprecated("The `random_state` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
+    def __init__(
+        self: BarycentricInterpolator[Any],
+        /,
+        xi: onp.ToFloat1D,
+        yi: onp.ToComplexND | None = None,
+        axis: _ToAxis = 0,
+        *,
+        wi: onp.ArrayND[npc.floating | npc.integer] | None = None,
+        random_state: onp.random.ToRNG | None,
     ) -> None: ...
 
     #
     @overload
-    def set_yi(self: BarycentricInterpolator[np.float64], /, yi: onp.ToFloatND, axis: int | None = None) -> None: ...
+    def set_yi(self: BarycentricInterpolator[np.float64], /, yi: onp.ToFloatND, axis: _ToAxis | None = None) -> None: ...
     @overload
-    def set_yi(self: BarycentricInterpolator[np.complex128], /, yi: onp.ToJustComplexND, axis: int | None = None) -> None: ...
+    def set_yi(self: BarycentricInterpolator[np.complex128], /, yi: onp.ToJustComplexND, axis: _ToAxis | None = None) -> None: ...
 
     #
     @overload
-    def add_xi(self: BarycentricInterpolator[np.float64], /, xi: onp.ToFloat1D, yi: onp.ToFloat2D | None = None) -> None: ...
+    def add_xi(self: BarycentricInterpolator[np.float64], /, xi: onp.ToFloat1D, yi: onp.ToFloatND | None = None) -> None: ...
     @overload
-    def add_xi(self: BarycentricInterpolator[np.complex128], /, xi: onp.ToFloat1D, yi: onp.ToComplex2D | None = None) -> None: ...
+    def add_xi(self: BarycentricInterpolator[np.complex128], /, xi: onp.ToFloat1D, yi: onp.ToComplexND | None = None) -> None: ...
 
     #
     @override
@@ -223,15 +225,19 @@ def _isscalar(x: object) -> TypeIs[np.generic | complex | str | bytes | _HasShap
 #
 @overload
 def krogh_interpolate(
-    xi: onp.ToFloat1D, yi: onp.ToFloatND, x: onp.ToFloat | onp.ToFloat1D, der: int | list[int] | None = 0, axis: int = 0
+    xi: onp.ToFloat1D, yi: onp.ToFloatND, x: onp.ToFloat | onp.ToFloatND, der: _ToAxis | list[int] | None = 0, axis: _ToAxis = 0
 ) -> onp.ArrayND[np.float64]: ...
 @overload
 def krogh_interpolate(
-    xi: onp.ToFloat1D, yi: onp.ToJustComplexND, x: onp.ToFloat | onp.ToFloat1D, der: int | list[int] | None = 0, axis: int = 0
+    xi: onp.ToFloat1D,
+    yi: onp.ToJustComplexND,
+    x: onp.ToFloat | onp.ToFloatND,
+    der: _ToAxis | list[int] | None = 0,
+    axis: _ToAxis = 0,
 ) -> onp.ArrayND[np.complex128]: ...
 @overload
 def krogh_interpolate(
-    xi: onp.ToFloat1D, yi: onp.ToComplexND, x: onp.ToFloat | onp.ToFloat1D, der: int | list[int] | None = 0, axis: int = 0
+    xi: onp.ToFloat1D, yi: onp.ToComplexND, x: onp.ToFloat | onp.ToFloatND, der: _ToAxis | list[int] | None = 0, axis: _ToAxis = 0
 ) -> onp.ArrayND[np.float64 | np.complex128]: ...
 
 #
@@ -250,9 +256,9 @@ def barycentric_interpolate(
     xi: onp.ToFloat1D,
     yi: onp.ToFloatND,
     x: onp.ToFloat | onp.ToFloatND,
-    axis: int = 0,
+    axis: _ToAxis = 0,
     *,
-    der: int | list[int] | None = 0,
+    der: _ToAxis | list[int] | None = 0,
     rng: onp.random.ToRNG | None = None,
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # nd c128
@@ -260,9 +266,9 @@ def barycentric_interpolate(
     xi: onp.ToFloat1D,
     yi: onp.ToJustComplexND,
     x: onp.ToFloat | onp.ToFloatND,
-    axis: int = 0,
+    axis: _ToAxis = 0,
     *,
-    der: int | list[int] | None = 0,
+    der: _ToAxis | list[int] | None = 0,
     rng: onp.random.ToRNG | None = None,
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # nd f64 or c128
@@ -270,8 +276,8 @@ def barycentric_interpolate(
     xi: onp.ToFloat1D,
     yi: onp.ToComplexND,
     x: onp.ToFloat | onp.ToFloatND,
-    axis: int = 0,
+    axis: _ToAxis = 0,
     *,
-    der: int | list[int] | None = 0,
+    der: _ToAxis | list[int] | None = 0,
     rng: onp.random.ToRNG | None = None,
 ) -> onp.ArrayND[np.float64 | np.complex128]: ...

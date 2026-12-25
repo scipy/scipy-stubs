@@ -42,6 +42,15 @@ assert_type(least_squares(_f_f64_0d, 0.0, method="dogbox", loss=_rho).x, onp.Arr
 assert_type(least_squares(_f_f64_0d, 0.0, "2-point", (0, 1), "dogbox", loss=_rho).x, onp.Array1D[np.float64])
 
 ###
+# callable `jac`
+
+def _jac_0d(x: onp.Array1D[np.float64]) -> float: ...
+def _jac_1d(x: onp.Array1D[np.float64]) -> list[float]: ...
+
+assert_type(least_squares(_f_f64_0d, 0.0, jac=_jac_0d).x, onp.Array1D[np.float64])
+assert_type(least_squares(_f_f64_0d, _f64_nd, jac=_jac_1d).x, onp.Array1D[np.float64])
+
+###
 # scalar `diff_step`
 
 assert_type(least_squares(_f_f64_0d, 0.0, diff_step=0.1).x, onp.Array1D[np.float64])
@@ -64,3 +73,5 @@ assert_type(least_squares(_f_f64_nd, _f64_nd).optimality, np.float64)
 
 assert_type(least_squares(_f_f64_nd, _f64_nd, bounds=_lb_ub).x, onp.Array1D[np.float64])
 assert_type(least_squares(_f_f64_nd, _f64_nd, bounds=_f64_2d).x, onp.Array1D[np.float64])
+
+assert_type(least_squares(lambda x: x, _f64_nd, jac=lambda _: _f64_2d).x, onp.Array1D[np.float64])

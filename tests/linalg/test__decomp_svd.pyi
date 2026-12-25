@@ -2,14 +2,17 @@ from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
+import optype.numpy.compat as npc
 from optype.test import assert_subtype
 
 from scipy.linalg import diagsvd, null_space, orth, subspace_angles, svd, svdvals
 
 ###
 
+_py_f_1d: list[float]
 _py_i_2d: list[list[int]]
 _py_f_2d: list[list[float]]
+_py_f_3d: list[list[list[float]]]
 _py_c_2d: list[list[complex]]
 
 _bool_nd: onp.ArrayND[np.bool]
@@ -25,6 +28,7 @@ _c64_nd: onp.ArrayND[np.complex64]
 _c128_nd: onp.ArrayND[np.complex128]
 _c160_nd: onp.ArrayND[np.complex256]
 _f_nd: onp.ArrayND[np.float32 | np.float64]
+_n_nd: onp.ArrayND[npc.number]
 
 _bool_2d: onp.Array2D[np.bool]
 _i8_2d: onp.Array2D[np.int8]
@@ -47,6 +51,8 @@ _f64_3d: onp.Array3D[np.float64]
 assert_type(svd(_py_i_2d), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64], onp.ArrayND[np.float64]])
 assert_type(svd(_py_f_2d), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64], onp.ArrayND[np.float64]])
 assert_type(svd(_py_c_2d), tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.float64], onp.ArrayND[np.complex128]])
+assert_type(svd(_bool_nd), tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32], onp.ArrayND[np.float32]])
+assert_type(svd(_i8_nd), tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32], onp.ArrayND[np.float32]])
 assert_type(svd(_f16_nd), tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32], onp.ArrayND[np.float32]])
 assert_type(svd(_f32_nd), tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32], onp.ArrayND[np.float32]])
 assert_type(svd(_f64_nd), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64], onp.ArrayND[np.float64]])
@@ -59,6 +65,8 @@ assert_type(svd(_f_nd), tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.floa
 assert_type(svd(_py_i_2d, compute_uv=False), onp.ArrayND[np.float64])
 assert_type(svd(_py_f_2d, compute_uv=False), onp.ArrayND[np.float64])
 assert_type(svd(_py_c_2d, compute_uv=False), onp.ArrayND[np.float64])
+assert_type(svd(_bool_nd, compute_uv=False), onp.ArrayND[np.float32])
+assert_type(svd(_i8_nd, compute_uv=False), onp.ArrayND[np.float32])
 assert_type(svd(_f16_nd, compute_uv=False), onp.ArrayND[np.float32])
 assert_type(svd(_f32_nd, compute_uv=False), onp.ArrayND[np.float32])
 assert_type(svd(_f64_nd, compute_uv=False), onp.ArrayND[np.float64])
@@ -67,6 +75,7 @@ assert_type(svd(_c64_nd, compute_uv=False), onp.ArrayND[np.float32])
 assert_type(svd(_c128_nd, compute_uv=False), onp.ArrayND[np.float64])
 assert_type(svd(_c160_nd, compute_uv=False), onp.ArrayND[np.float64])
 assert_type(svd(_f_nd, compute_uv=False), onp.ArrayND[np.float64 | Any])
+assert_type(svd(_n_nd, compute_uv=False), onp.ArrayND[np.float64 | Any])
 
 # svdvals
 
@@ -87,25 +96,37 @@ assert_type(svdvals(_py_c_2d), onp.ArrayND[np.float64])
 
 assert_type(diagsvd(_f64_nd, 3, 4), onp.ArrayND[np.float64])
 assert_type(diagsvd(_f32_nd, 3, 4), onp.ArrayND[np.float32])
+assert_type(diagsvd(_c128_nd, 3, 4), onp.ArrayND[np.complex128])
 assert_type(diagsvd([True, False], 2, 3), onp.ArrayND[np.bool])  # type: ignore[assert-type]  # mypy bug
 assert_type(diagsvd([1, 2], 2, 3), onp.ArrayND[np.intp])  # type: ignore[assert-type]  # mypy bug
 assert_type(diagsvd([1.0, 2.0], 2, 3), onp.ArrayND[np.float64])  # type: ignore[assert-type]  # mypy bug
 
 # orth
 
-assert_type(orth(_f64_nd), onp.ArrayND[np.float64])
-assert_type(orth(_py_f_2d), onp.ArrayND[np.float64])
-assert_type(orth(_py_c_2d), onp.ArrayND[np.complex128])
-assert_type(orth(_f32_nd), onp.ArrayND[np.float32])
-assert_type(orth(_c64_nd), onp.ArrayND[np.complex64])
+assert_type(orth(_f64_nd), onp.Array2D[np.float64])
+assert_type(orth(_py_f_1d), onp.Array2D[np.float64])
+assert_type(orth(_py_f_2d), onp.Array2D[np.float64])
+assert_type(orth(_py_c_2d), onp.Array2D[np.complex128])
+assert_type(orth(_f32_nd), onp.Array2D[np.float32])
+assert_type(orth(_c64_nd), onp.Array2D[np.complex64])
+assert_type(orth(_f80_nd), onp.Array2D[np.float64])
+assert_type(orth(_c160_nd), onp.Array2D[np.complex128])
+assert_type(orth(_i8_nd), onp.Array2D[np.float64 | Any])
+assert_type(orth(_f64_nd, overwrite_a=True, check_finite=False, lapack_driver="gesvd"), onp.Array2D[np.float64])
+orth(_py_f_3d)  # type:ignore[arg-type] # pyright:ignore[reportArgumentType,reportCallIssue] # pyrefly:ignore[no-matching-overload]
 
 # null_space
 
-assert_type(null_space(_f64_nd), onp.ArrayND[np.float64])
-assert_type(null_space(_py_f_2d), onp.ArrayND[np.float64])
-assert_type(null_space(_py_c_2d), onp.ArrayND[np.complex128])
-assert_type(null_space(_f32_nd), onp.ArrayND[np.float32])
-assert_type(null_space(_c64_nd), onp.ArrayND[np.complex64])
+assert_type(null_space(_f64_nd), onp.Array2D[np.float64])
+assert_type(null_space(_py_f_1d), onp.Array2D[np.float64])
+assert_type(null_space(_py_f_2d), onp.Array2D[np.float64])
+assert_type(null_space(_py_c_2d), onp.Array2D[np.complex128])
+assert_type(null_space(_f32_nd), onp.Array2D[np.float32])
+assert_type(null_space(_c64_nd), onp.Array2D[np.complex64])
+assert_type(null_space(_f80_nd), onp.Array2D[np.float64])
+assert_type(null_space(_c160_nd), onp.Array2D[np.complex128])
+assert_type(null_space(_i8_nd), onp.Array2D[np.float64 | Any])
+null_space(_py_f_3d)  # type:ignore[arg-type] # pyright:ignore[reportArgumentType,reportCallIssue] # pyrefly:ignore[no-matching-overload]
 
 # subspace_angles
 
