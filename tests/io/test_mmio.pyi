@@ -31,9 +31,9 @@ assert_type(
 )
 
 # mmread
-assert_type(mmread("file.mtx"), onp.Array2D | coo_matrix)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(mmread(_str_io, spmatrix=True), onp.Array2D | coo_matrix)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(mmread(_str_io, spmatrix=False), onp.Array2D | coo_array[Any, tuple[int, int]])
+assert_type(mmread("file.mtx"), coo_matrix | Any)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(mmread(_str_io, spmatrix=True), coo_matrix | Any)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(mmread(_str_io, spmatrix=False), coo_array[Any, tuple[int, int]] | Any)
 
 # mmwrite
 assert_type(mmwrite("file_out.mtx", _arr_f64_2d), None)
