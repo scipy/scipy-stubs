@@ -107,7 +107,7 @@ _SignOrArrayT_co = TypeVar(
 _FloatOrArrayT2_co = TypeVar(
     "_FloatOrArrayT2_co", bound=float | _ScalarOrND[npc.floating], default=float | onp.ArrayND[np.float64], covariant=True
 )
-_RealOrArrayT_co = TypeVar("_RealOrArrayT_co", bound=_ScalarOrND[_Real0D], default=_ScalarOrND[Any], covariant=True)
+_ScalarOrArrayT_co = TypeVar("_ScalarOrArrayT_co", bound=_ScalarOrND[npc.number], default=_ScalarOrND[Any], covariant=True)
 
 type _Real0D = npc.integer | npc.floating
 
@@ -217,16 +217,16 @@ class ConfidenceInterval(NamedTuple, Generic[_FloatOrArrayT_co]):
     low: _FloatOrArrayT_co
     high: _FloatOrArrayT_co
 
-class DescribeResult(NamedTuple, Generic[_RealOrArrayT_co, _FloatOrArrayT_co]):
+class DescribeResult(NamedTuple, Generic[_ScalarOrArrayT_co, _FloatOrArrayT_co]):
     nobs: np.int64
-    minmax: tuple[_RealOrArrayT_co, _RealOrArrayT_co]
+    minmax: tuple[_ScalarOrArrayT_co, _ScalarOrArrayT_co]
     mean: _FloatOrArrayT_co
     variance: _FloatOrArrayT_co
     skewness: _FloatOrArrayT_co
     kurtosis: _FloatOrArrayT_co
 
-class ModeResult(NamedTuple, Generic[_RealOrArrayT_co, _IntOrArrayT_co]):
-    mode: _RealOrArrayT_co
+class ModeResult(NamedTuple, Generic[_ScalarOrArrayT_co, _IntOrArrayT_co]):
+    mode: _ScalarOrArrayT_co
     count: _IntOrArrayT_co  # type: ignore[assignment]  # pyright: ignore[reportIncompatibleMethodOverride]
 
 class HistogramResult(NamedTuple):
@@ -1311,28 +1311,28 @@ def mode(
 def mode(  # type: ignore[overload-overlap]
     a: Sequence[onp.SequenceND[op.JustFloat]], axis: int = 0, nan_policy: NanPolicy = "propagate", keepdims: bool = False
 ) -> ModeResult[onp.ArrayND[np.float64], onp.ArrayND[np.intp]]: ...
-@overload  # T@real ?d, keepdims=False (default)  (workaround)
-def mode[ST: _Real0D](  # type: ignore[overload-overlap,unused-ignore]
+@overload  # T@number ?d, keepdims=False (default)  (workaround)
+def mode[ST: npc.number](  # type: ignore[overload-overlap,unused-ignore]
     a: onp.ArrayND[ST, _JustAnyShape], axis: int = 0, nan_policy: NanPolicy = "propagate", keepdims: L[False] = False
 ) -> ModeResult[ST | Any, np.intp | Any]: ...
-@overload  # T@real {0,1}d, keepdims=False (default)
-def mode[ST: _Real0D](
+@overload  # T@number {0,1}d, keepdims=False (default)
+def mode[ST: npc.number](
     a: ST | onp.ToArrayStrict1D[Never, ST], axis: int | None = 0, nan_policy: NanPolicy = "propagate", keepdims: L[False] = False
 ) -> ModeResult[ST, np.intp]: ...
-@overload  # T@real ?d, axis=None, keepdims=False (default)
-def mode[ST: _Real0D](
+@overload  # T@number ?d, axis=None, keepdims=False (default)
+def mode[ST: npc.number](
     a: ST | onp.ToArrayND[Never, ST], axis: None, nan_policy: NanPolicy = "propagate", keepdims: L[False] = False
 ) -> ModeResult[ST, np.intp]: ...
-@overload  # T@real ?d, keepdims=True (keyword)
-def mode[ST: _Real0D](
+@overload  # T@number ?d, keepdims=True (keyword)
+def mode[ST: npc.number](
     a: ST | onp.ToArrayND[Never, ST],
     axis: int | tuple[int, ...] | None = 0,
     nan_policy: NanPolicy = "propagate",
     *,
     keepdims: L[True],
 ) -> ModeResult[onp.ArrayND[ST], onp.ArrayND[np.intp]]: ...
-@overload  # T@real >1d, axis: int (default)
-def mode[ST: _Real0D](
+@overload  # T@number >1d, axis: int (default)
+def mode[ST: npc.number](
     a: onp.CanArray[onp.AtLeast2D, np.dtype[ST]], axis: int = 0, nan_policy: NanPolicy = "propagate", keepdims: bool = False
 ) -> ModeResult[onp.ArrayND[ST], onp.ArrayND[np.intp]]: ...
 @overload  # real ?d, axis=None, keepdims=False (default)
@@ -1350,9 +1350,9 @@ def mode(
     *,
     keepdims: L[True],
 ) -> ModeResult[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.intp]]: ...
-@overload  # real ?d
+@overload  # number ?d
 def mode(
-    a: float | _Real0D | onp.ToArrayND[float, _Real0D],
+    a: complex | npc.number | onp.ToArrayND[complex, npc.number],
     axis: int | tuple[int, ...] | None = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: bool = False,
