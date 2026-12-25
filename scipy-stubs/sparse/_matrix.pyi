@@ -2,22 +2,23 @@
 # mypy: disable-error-code="overload-overlap"
 
 from types import GenericAlias
-from typing import Any, Generic, Literal, Never, Self, SupportsIndex, overload, override, type_check_only
+from typing import Any, Generic, Literal, Never, SupportsIndex, overload, override, type_check_only
 from typing_extensions import TypeVar
 
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._base import _CanCS, _CanDTypeToCSR, _CanTranspose, _spbase
+from ._base import _CanAsFloat64, _CanCS, _CanDTypeToCSR, _CanTranspose, _spbase
 from ._bsr import bsr_matrix
 from ._coo import coo_matrix
 from ._csc import csc_matrix
 from ._csr import csr_matrix
+from ._data import _CanAsFloat32
 from ._dia import dia_matrix
 from ._dok import dok_matrix
 from ._lil import lil_matrix
-from ._typing import _Format
+from ._typing import _CanAsAny, _Format
 
 ###
 
@@ -89,13 +90,15 @@ class spmatrix(_spbase[_ScalarT_co, tuple[int, int]], Generic[_ScalarT_co]):
     #
     def getrow(self, /, i: onp.ToJustInt) -> csr_matrix[_ScalarT_co]: ...
 
-    # NOTE: mypy reports a false positive for overlapping overloads
-    @overload
-    def asfptype(self: spmatrix[np.bool | npc.integer8 | npc.integer16], /) -> spmatrix[np.float32]: ...
-    @overload
-    def asfptype(self: spmatrix[npc.integer32 | npc.integer64], /) -> spmatrix[np.float64]: ...
-    @overload
-    def asfptype(self, /) -> Self: ...
+    #
+    @overload  # ~inexact
+    def asfptype[SelfT: spmatrix[npc.inexact]](self: SelfT, /) -> SelfT: ...
+    @overload  # +int16
+    def asfptype[OutT](self: _CanAsFloat32[npc.integer16 | npc.integer8 | np.bool, OutT], /) -> OutT: ...
+    @overload  # ~int32 | ~int64
+    def asfptype[OutT](self: _CanAsFloat64[npc.integer64 | npc.integer32, OutT], /) -> OutT: ...
+    @overload  # fallback
+    def asfptype[OutT](self: _CanAsAny[OutT, Any], /) -> OutT: ...
 
     #
     @classmethod
