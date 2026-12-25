@@ -8,6 +8,7 @@ import optype.numpy as onp
 from scipy.optimize import OptimizeResult, minimize_scalar
 
 def f(x: float, /) -> float: ...
+def f_args(x: float, a: float, /) -> float: ...
 def _custmin(
     fun: Callable[..., object], args: tuple[object, ...] = (), bracket: object = None, bounds: object = None
 ) -> OptimizeResult: ...
@@ -24,6 +25,8 @@ assert_type(res.nfev, int)
 # https://github.com/scipy/scipy-stubs/issues/949
 res = minimize_scalar(f, bounds=bounds)
 res = minimize_scalar(f, bracket, bounds)
+
+res = minimize_scalar(f_args, args=1.5)
 
 res = minimize_scalar(f, method="Brent")
 res = minimize_scalar(f, bounds=bounds, method="Bounded")
