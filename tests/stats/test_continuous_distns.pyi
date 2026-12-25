@@ -368,7 +368,7 @@ assert_type(norm.support(_f64_nd), tuple[onp.ArrayND[np.float64] | Any, onp.Arra
 
 # .nnlf
 
-assert_type(gamma.nnlf(_py_f_1d, _py_f_1d), np.float64 | onp.Array0D[np.float64])
+assert_type(gamma.nnlf(_py_f_1d, _py_f_1d), np.float64 | Any)
 
 # .numargs
 

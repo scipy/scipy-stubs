@@ -49,7 +49,6 @@ linalg/test__matfuncs\.pyi: signm\((b1_2d|c160_nd)\)
 # 3 observations: `f64`
 stats/test__morestats\.pyi: shapiro\(_f32_1d.*\)\.statistic
 # invalid parameters: `float`
-stats/test_continuous_distns\.pyi: gamma\.nnlf\(_py_f_1d, _py_f_1d\)
 stats/test_multivariate\.pyi: multinomial(\(.+\))?\.(entropy|logpmf)\(.*\)
 # undefined result: `masked`
 stats/test_mstats\.pyi: (kendalltau|sen)_seasonal(_slopes)?\(_m_f64_nd\).+
