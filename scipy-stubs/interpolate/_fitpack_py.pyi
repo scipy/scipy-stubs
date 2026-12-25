@@ -1,5 +1,5 @@
 from collections.abc import Sequence
-from typing import Any, Literal, overload
+from typing import Any, Literal, Never, overload
 
 import numpy as np
 import optype.numpy as onp
@@ -19,6 +19,7 @@ type _TCK2D = tuple[_Float1D, list[_Float1D], int]
 type _ToTCK = tuple[onp.ToFloat1D, onp.ToFloat1D | onp.ToFloat2D, int]
 type _ToTCK1D = tuple[onp.ToFloat1D, onp.ToFloatStrict1D, int]
 type _ToTCK2D = tuple[onp.ToFloat1D, onp.ToFloatStrict2D, int]
+type _ToTCKAny = tuple[onp.ToFloat1D, Never, int]
 type _ToTCKSeq = Sequence[onp.ToFloat1D | onp.ToFloat2D | int]
 
 ###
@@ -26,6 +27,8 @@ type _ToTCKSeq = Sequence[onp.ToFloat1D | onp.ToFloat2D | int]
 # NOTE: These functions (except spalde) also accept `BSpline` instances, unlike their duals in `_fitpack_impl`.
 
 # legacy
+@overload  # tck: Any
+def splev(x: onp.ToFloat | onp.ToFloatND, tck: _ToTCKAny, der: int = 0, ext: _Ext = 0) -> Any: ...
 @overload  # tck: BSpline | 1-d
 def splev(x: onp.ToFloat | onp.ToFloatND, tck: BSpline | _ToTCK1D, der: int = 0, ext: _Ext = 0) -> _FloatND: ...
 @overload  # tck: 2-d
@@ -36,6 +39,8 @@ def splev(
 def splev(x: onp.ToFloat | onp.ToFloatND, tck: _ToTCKSeq, der: int = 0, ext: _Ext = 0) -> _FloatND | list[_FloatND]: ...
 
 # legacy
+@overload  # tck: Any
+def splint(a: onp.ToFloat, b: onp.ToFloat, tck: _ToTCKAny, full_output: bool | Literal[0, 1] = 0) -> Any: ...
 @overload  # tck: BSpline, full_output: <ignored>
 def splint(a: onp.ToFloat, b: onp.ToFloat, tck: BSpline, full_output: Literal[False, 0] = 0) -> onp.Array0D[np.float64]: ...
 @overload  # tck: 1-d, full_output: falsy
@@ -50,6 +55,8 @@ def splint(a: onp.ToFloat, b: onp.ToFloat, tck: _ToTCKSeq, full_output: Literal[
 def splint(a: onp.ToFloat, b: onp.ToFloat, tck: _ToTCKSeq, full_output: Literal[True, 1]) -> tuple[float, None] | list[float]: ...
 
 # legacy
+@overload  # tck: Any
+def sproot(tck: _ToTCKAny, mest: int = 10) -> Any: ...
 @overload  # tck: BSpline | 1-d
 def sproot(tck: BSpline | _ToTCK1D, mest: int = 10) -> _Float1D: ...
 @overload  # tck: 2-d
@@ -58,6 +65,8 @@ def sproot(tck: _ToTCK2D, mest: int = 10) -> list[_Float1D]: ...
 def sproot(tck: _ToTCKSeq, mest: int = 10) -> _Float1D | list[_Float1D]: ...
 
 #
+@overload  # tck: Any
+def spalde(x: onp.ToFloat | onp.ToFloatND, tck: _ToTCKAny) -> Any: ...
 @overload  # x: 0-d, tck: 1-d
 def spalde(x: onp.ToFloat, tck: _ToTCK1D) -> _Float1D: ...
 @overload  # x: 0-d, tck: 2-d
@@ -80,6 +89,8 @@ def spalde(x: onp.ToFloatStrict2D, tck: _ToTCKSeq) -> list[list[_Float1D]] | lis
 def spalde(x: onp.ToFloatND, tck: _ToTCKSeq) -> _Float1D | list[_Float1D] | list[list[_Float1D]] | list[list[list[Any]]]: ...
 
 #
+@overload  # tck: Any
+def insert(x: onp.ToFloat, tck: _ToTCKAny, m: int = 1, per: bool | Literal[0, 1] = 0) -> Any: ...
 @overload  # tck: BSpline
 def insert(x: onp.ToFloat, tck: BSpline, m: int = 1, per: bool | Literal[0, 1] = 0) -> BSpline[np.float64]: ...
 @overload  # tck: 1-d

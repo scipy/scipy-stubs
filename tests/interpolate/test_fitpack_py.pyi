@@ -36,6 +36,7 @@ type _OutTCKU1 = tuple[list[Any], _Float1D]
 tck_1d: _TCK1D
 tck_2d: _TCK2D
 tck_nd: list[_Float1D | list[_Float1D] | int]
+tck_any: tuple[Any, Any, Any]
 bspl: BSpline[np.float64]
 
 ###
@@ -48,6 +49,7 @@ assert_type(splev(_f64_1d, tck_1d), _FloatND)
 assert_type(splev(2.5, tck_2d), list[_FloatND])
 assert_type(splev(_f64_1d, tck_2d), list[_FloatND])
 assert_type(splev(_f64_1d, tck_nd), list[_FloatND])
+assert_type(splev(_f64_1d, tck_any), Any)
 
 ###
 # splint
@@ -60,6 +62,7 @@ assert_type(splint(0.0, 1.0, tck_2d), list[float])
 assert_type(splint(0.0, 1.0, tck_2d, full_output=True), list[float])
 assert_type(splint(0.0, 1.0, tck_nd), float | list[float])
 assert_type(splint(0.0, 1.0, tck_nd, full_output=True), tuple[float, None] | list[float])
+assert_type(splint(0.0, 1.0, tck_any), Any)
 
 ###
 # sproot
@@ -68,6 +71,7 @@ assert_type(sproot(bspl), _Float1D)
 assert_type(sproot(tck_1d), _Float1D)
 assert_type(sproot(tck_2d), list[_Float1D])
 assert_type(sproot(tck_nd), _Float1D | list[_Float1D])
+assert_type(sproot(tck_any), Any)
 
 ###
 # spalde
@@ -81,6 +85,7 @@ assert_type(spalde(_f64_2d, tck_2d), list[list[list[_Float1D]]])
 assert_type(spalde(0.5, tck_nd), _Float1D | list[_Float1D])
 assert_type(spalde(_f64_1d, tck_nd), list[_Float1D] | list[list[_Float1D]])
 assert_type(spalde(_f64_2d, tck_nd), list[list[_Float1D]] | list[list[list[_Float1D]]])
+assert_type(spalde(0.5, tck_any), Any)
 
 ###
 # insert
@@ -89,6 +94,7 @@ assert_type(insert(0.5, bspl), BSpline[np.float64])
 assert_type(insert(0.5, tck_1d), _TCK1D)
 assert_type(insert(0.5, tck_2d), _TCK2D)
 assert_type(insert(0.5, tck_nd), _TCK1D | _TCK2D)
+assert_type(insert(0.5, tck_any), Any)
 
 ###
 # splder / splantider
