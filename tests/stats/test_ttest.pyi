@@ -9,6 +9,8 @@ from scipy.stats import PermutationMethod, ttest_1samp, ttest_ind, ttest_rel
 
 ###
 
+_bool_0d: np.bool
+
 _py_i_1d: list[int]
 _py_i_2d: list[list[int]]
 _py_i_3d: list[list[list[int]]]
@@ -115,6 +117,7 @@ assert_type(ttest_ind(_f64_3d, _f64_3d).statistic, onp.Array2D[np.float64])
 assert_type(ttest_ind(_f64_3d, _f64_3d, axis=(1, 2)).statistic, onp.ArrayND[np.float64 | Any] | np.float64 | Any)
 
 assert_type(ttest_ind(_f64_1d, _f64_1d, method=PermutationMethod(99)).pvalue, np.float64)
+assert_type(ttest_ind(_f64_1d, _f64_1d, equal_var=_bool_0d).statistic, np.float64)
 
 # https://github.com/facebook/pyrefly/issues/4910
 assert_type(ttest_ind(_i8_nd, _i8_nd).statistic, np.float64 | Any)  # pyrefly:ignore[assert-type]
