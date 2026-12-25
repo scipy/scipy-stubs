@@ -15,10 +15,12 @@ def _f_c128_list(t: float, y: onp.ArrayND[np.complex128]) -> list[complex]: ...
 
 _f64_nd: onp.ArrayND[np.float64]
 _c128_nd: onp.ArrayND[np.complex128]
+_any_nd: onp.ArrayND[Any]
 _f: float
 _f80: np.float128
 _f_list: list[float]
 _c_list: list[complex]
+_rk45: RK45
 
 ###
 # BDF
@@ -38,7 +40,10 @@ assert_type(RK23(_f_c128_list, 0.0, _c_list, 10.0), RK23[np.complex128])
 # RK45
 assert_type(RK45(_f_f64, 0.0, _f64_nd, 10.0, rtol=_f64_nd, atol=_f64_nd), RK45[np.float64])
 assert_type(RK45(_f_c128, 0.0, _c128_nd, 10.0, rtol=_f64_nd, atol=_f64_nd), RK45[np.complex128])
-assert_type(RK45(_f_f64, 0.0, _f64_nd, 10.0).dense_output(), DenseOutput[np.float64 | Any])
+assert_type(RK45(_f_f64, 0.0, _f64_nd, 10.0).dense_output(), DenseOutput[np.float64])
+assert_type(RK45(_f_c128, 0.0, _c128_nd, 10.0).dense_output(), DenseOutput[np.complex128])
+assert_type(_rk45.dense_output(), DenseOutput[np.float64 | Any])
+assert_type(RK45(_f_f64, 0.0, _any_nd, 10.0).dense_output(), DenseOutput[np.float64 | Any])
 assert_type(RK45(_f_f64_list, 0.0, _f_list, 10.0), RK45[np.float64])
 assert_type(RK45(_f_c128_list, 0.0, _c_list, 10.0), RK45[np.complex128])
 

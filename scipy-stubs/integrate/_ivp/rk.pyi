@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from typing import ClassVar, Final, Generic, Never, overload
+from typing import Any, ClassVar, Final, Generic, Never, overload
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -7,7 +7,7 @@ import optype.numpy as onp
 
 from .base import DenseOutput, OdeSolver
 
-_SCT_fc = TypeVar("_SCT_fc", bound=np.float64 | np.complex128, default=np.float64 | np.complex128)
+_SCT_fc = TypeVar("_SCT_fc", bound=np.float64 | np.complex128, default=np.float64 | Any)
 
 ###
 
@@ -15,7 +15,7 @@ SAFETY: Final = 0.9
 MIN_FACTOR: Final = 0.2
 MAX_FACTOR: Final = 10
 
-class RungeKutta(OdeSolver, Generic[_SCT_fc]):
+class RungeKutta(OdeSolver[_SCT_fc], Generic[_SCT_fc]):
     C: ClassVar[onp.ArrayND[np.float64]]
     A: ClassVar[onp.ArrayND[np.float64]]
     B: ClassVar[onp.ArrayND[np.float64]]
@@ -67,6 +67,21 @@ class RungeKutta(OdeSolver, Generic[_SCT_fc]):
     ) -> None: ...
 
 class RK23(RungeKutta[_SCT_fc], Generic[_SCT_fc]):
+    @overload  # unknown dtype  (workaround)
+    def __init__(
+        self: RK23[np.float64 | Any],
+        /,
+        fun: Callable[[float, onp.ArrayND[Any]], onp.ToComplexND],
+        t0: float,
+        y0: onp.ArrayND[Never],
+        t_bound: float,
+        max_step: float = ...,
+        rtol: float | onp.ToFloat1D = 0.001,
+        atol: float | onp.ToFloat1D = 1e-06,
+        vectorized: bool = False,
+        first_step: float | None = None,
+        **extraneous: Never,
+    ) -> None: ...
     @overload
     def __init__(
         self: RK23[np.float64],
@@ -99,6 +114,21 @@ class RK23(RungeKutta[_SCT_fc], Generic[_SCT_fc]):
     ) -> None: ...
 
 class RK45(RungeKutta[_SCT_fc], Generic[_SCT_fc]):
+    @overload  # unknown dtype  (workaround)
+    def __init__(
+        self: RK45[np.float64 | Any],
+        /,
+        fun: Callable[[float, onp.ArrayND[Any]], onp.ToComplexND],
+        t0: float,
+        y0: onp.ArrayND[Never],
+        t_bound: float,
+        max_step: float = ...,
+        rtol: float | onp.ToFloat1D = 0.001,
+        atol: float | onp.ToFloat1D = 1e-06,
+        vectorized: bool = False,
+        first_step: float | None = None,
+        **extraneous: Never,
+    ) -> None: ...
     @overload
     def __init__(
         self: RK45[np.float64],
@@ -139,6 +169,21 @@ class DOP853(RungeKutta[_SCT_fc], Generic[_SCT_fc]):
 
     K_extended: onp.ArrayND[_SCT_fc]
 
+    @overload  # unknown dtype  (workaround)
+    def __init__(
+        self: DOP853[np.float64 | Any],
+        /,
+        fun: Callable[[float, onp.ArrayND[Any]], onp.ToComplexND],
+        t0: float,
+        y0: onp.ArrayND[Never],
+        t_bound: float,
+        max_step: float = ...,
+        rtol: float | onp.ToFloat1D = 0.001,
+        atol: float | onp.ToFloat1D = 1e-06,
+        vectorized: bool = False,
+        first_step: float | None = None,
+        **extraneous: Never,
+    ) -> None: ...
     @overload
     def __init__(
         self: DOP853[np.float64],
