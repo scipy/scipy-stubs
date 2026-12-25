@@ -140,6 +140,13 @@ def qspline1d_eval[ShapeT: tuple[int, ...]](
 ) -> onp.ArrayND[np.longdouble, ShapeT]: ...
 @overload
 def qspline1d_eval(
+    cj: onp.Array1D[np.float64 | npc.floating80],
+    newx: onp.ToJustFloat64 | onp.ToInt | onp.ToJustFloat64_ND | onp.ToIntND,
+    dx: onp.ToFloat = 1.0,
+    x0: onp.ToFloat = 0,
+) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
+@overload
+def qspline1d_eval(
     cj: onp.Array1D[np.float64 | npc.floating80], newx: onp.ToFloat | onp.ToFloatND, dx: onp.ToFloat = 1.0, x0: onp.ToFloat = 0
 ) -> onp.ArrayND[np.float64 | Any, _WorkaroundForPyright]: ...
 
