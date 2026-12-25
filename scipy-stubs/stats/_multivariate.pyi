@@ -1144,7 +1144,7 @@ class matrix_t_frozen(multi_rv_frozen[matrix_t_gen]):
     mean: Final[onp.Array2D[np.float64]]
     row_spread: Final[onp.Array2D[np.float64]]
     col_spread: Final[onp.Array2D[np.float64]]
-    df: Final[float]
+    df: Final[float | Any]
 
     def __init__(
         self,
@@ -1273,7 +1273,7 @@ class wishart_frozen(multi_rv_frozen[wishart_gen]):
     __class_getitem__: ClassVar[None] = None  # type:ignore[assignment]  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-attribute-override]
 
     dim: Final[int]
-    df: Final[float]
+    df: Final[float | Any]
     scale: Final[onp.Array2D[np.float64]]
     C: Final[onp.Array2D[np.float64]]
     log_det_scale: Final[float]
@@ -1330,7 +1330,7 @@ class invwishart_frozen(multi_rv_frozen[invwishart_gen]):
     __class_getitem__: ClassVar[None] = None  # type:ignore[assignment]  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-attribute-override]
 
     dim: Final[int]
-    df: Final[float]
+    df: Final[float | Any]
     scale: Final[onp.Array2D[np.float64]]
     C: Final[onp.Array2D[np.float64]]
     log_det_scale: Final[np.float64]
@@ -1683,7 +1683,7 @@ class _group_rv_gen_mixin(Generic[_RVF_co, _ScalarT_co]):
 class _group_rv_frozen_mixin(Generic[_ScalarT_co]):
     __class_getitem__: ClassVar[None] = None
 
-    dim: Final[int]
+    dim: Final[int | Any]
 
     # NOTE: Contrary to what the `dim` default suggests, it is required.
     def __init__(self, /, dim: onp.ToInt | None = None, seed: onp.random.ToRNG | None = None) -> None: ...
@@ -3109,8 +3109,8 @@ class dirichlet_multinomial_gen(multi_rv_generic):
 
 # `_ShapeT_co` represents the shape of the mean
 class dirichlet_multinomial_frozen(multi_rv_frozen[dirichlet_multinomial_gen], Generic[_ShapeT_co]):
-    alpha: _Array1ND[np.float64]
-    n: onp.ArrayND[np.int_]  # broadcasted against alpha
+    alpha: _Array1ND[np.float64 | Any]
+    n: onp.ArrayND[np.int_ | Any]  # broadcasted against alpha
 
     @overload  # Nd, 0d
     def __init__[ShapeT: tuple[int, ...]](
@@ -3359,7 +3359,7 @@ class vonmises_fisher_gen(multi_rv_generic):
 class vonmises_fisher_frozen(multi_rv_frozen[vonmises_fisher_gen]):
     dim: Final[int]
     mu: Final[onp.Array1D[np.float64 | Any]]
-    kappa: Final[float]
+    kappa: Final[float | Any]
 
     def __init__(
         self, /, mu: onp.ToFloat1D | None = None, kappa: onp.ToFloat = 1, seed: onp.random.ToRNG | None = None
