@@ -1,6 +1,7 @@
 from typing import Any, overload
 
 import numpy as np
+import numpy_typing_compat as nptc
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -24,6 +25,9 @@ __all__ = [
 
 type _FloatQ = np.float64 | np.longdouble
 type _ComplexQ = np.complex128 | np.clongdouble
+
+# workaround for a strange bug in pyright's overlapping overload detection with `numpy<2.1`
+type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
 
 ###
 
@@ -100,30 +104,44 @@ def qspline2d(
 ) -> onp.Array2D[np.complex128]: ...
 
 #
+@overload
+def cspline1d_eval[InexactT: npc.inexact, ShapeT: tuple[int, ...]](
+    cj: onp.Array1D[InexactT],
+    newx: nptc.CanArray[ShapeT, np.dtype[npc.floating | npc.integer | np.bool]],
+    dx: onp.ToFloat = 1.0,
+    x0: onp.ToFloat = 0,
+) -> onp.ArrayND[InexactT, ShapeT]: ...
+@overload
 def cspline1d_eval[InexactT: npc.inexact](
-    cj: onp.Array1D[InexactT], newx: onp.ToFloatND, dx: onp.ToFloat = 1.0, x0: onp.ToFloat = 0
-) -> onp.Array1D[InexactT]: ...
+    cj: onp.Array1D[InexactT], newx: onp.ToFloat | onp.ToFloatND, dx: onp.ToFloat = 1.0, x0: onp.ToFloat = 0
+) -> onp.ArrayND[InexactT, _WorkaroundForPyright]: ...
 
 #
 @overload
-def qspline1d_eval(
+def qspline1d_eval[ShapeT: tuple[int, ...]](
     cj: onp.Array1D[np.float64 | npc.floating80],
-    newx: onp.ToJustFloat64_ND | onp.ToIntND,
+    newx: nptc.CanArray[ShapeT, np.dtype[npc.floating64 | npc.integer | np.bool]],
     dx: onp.ToFloat = 1.0,
     x0: onp.ToFloat = 0,
-) -> onp.Array1D[np.float64]: ...
+) -> onp.ArrayND[np.float64, ShapeT]: ...
+@overload
+def qspline1d_eval[ShapeT: tuple[int, ...]](
+    cj: onp.Array1D[np.float64 | npc.floating80],
+    newx: nptc.CanArray[ShapeT, np.dtype[npc.floating32]],
+    dx: onp.ToFloat = 1.0,
+    x0: onp.ToFloat = 0,
+) -> onp.ArrayND[np.float32, ShapeT]: ...
+@overload
+def qspline1d_eval[ShapeT: tuple[int, ...]](
+    cj: onp.Array1D[np.float64 | npc.floating80],
+    newx: nptc.CanArray[ShapeT, np.dtype[npc.floating80]],
+    dx: onp.ToFloat = 1.0,
+    x0: onp.ToFloat = 0,
+) -> onp.ArrayND[np.longdouble, ShapeT]: ...
 @overload
 def qspline1d_eval(
-    cj: onp.Array1D[np.float64 | npc.floating80], newx: onp.ToJustFloat32_ND, dx: onp.ToFloat = 1.0, x0: onp.ToFloat = 0
-) -> onp.Array1D[np.float32]: ...
-@overload
-def qspline1d_eval(
-    cj: onp.Array1D[np.float64 | npc.floating80], newx: onp.ToJustLongDoubleND, dx: onp.ToFloat = 1.0, x0: onp.ToFloat = 0
-) -> onp.Array1D[np.longdouble]: ...
-@overload
-def qspline1d_eval(
-    cj: onp.Array1D[np.float64 | npc.floating80], newx: onp.ToFloatND, dx: onp.ToFloat = 1.0, x0: onp.ToFloat = 0
-) -> onp.Array1D[np.float64 | Any]: ...
+    cj: onp.Array1D[np.float64 | npc.floating80], newx: onp.ToFloat | onp.ToFloatND, dx: onp.ToFloat = 1.0, x0: onp.ToFloat = 0
+) -> onp.ArrayND[np.float64 | Any, _WorkaroundForPyright]: ...
 
 #
 @overload
