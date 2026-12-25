@@ -118,28 +118,33 @@ def id_to_svd(
 #
 @overload
 def svd(
-    A: _ToLinOp[npc.floating64], eps_or_k: float, rand: bool = True, rng: onp.random.ToRNG | None = None
+    A: _ToLinOp[npc.floating64], eps_or_k: onp.ToFloat, rand: bool = True, rng: onp.random.ToRNG | None = None
 ) -> tuple[onp.Array2D[np.float64], onp.Array1D[np.float64], onp.Array2D[np.float64]]: ...
 @overload
 def svd(
-    A: _ToLinOp[npc.complexfloating128], eps_or_k: float, rand: bool = True, rng: onp.random.ToRNG | None = None
+    A: _ToLinOp[npc.complexfloating128], eps_or_k: onp.ToFloat, rand: bool = True, rng: onp.random.ToRNG | None = None
 ) -> tuple[onp.Array2D[np.complex128], onp.Array1D[np.float64], onp.Array2D[np.complex128]]: ...
 
 #
-def estimate_spectral_norm(A: _ToLinOpOrSparse[npc.inexact64], its: int = 20, rng: onp.random.ToRNG | None = None) -> float: ...
+def estimate_spectral_norm(
+    A: _ToLinOpOrSparse[npc.inexact64], its: onp.ToInt = 20, rng: onp.random.ToRNG | None = None
+) -> float: ...
 
 #
 @overload
 def estimate_spectral_norm_diff(
-    A: _ToLinOpOrSparse[npc.floating64], B: _ToLinOpOrSparse[npc.floating64], its: int = 20, rng: onp.random.ToRNG | None = None
+    A: _ToLinOpOrSparse[npc.floating64],
+    B: _ToLinOpOrSparse[npc.floating64],
+    its: onp.ToInt = 20,
+    rng: onp.random.ToRNG | None = None,
 ) -> float: ...
 @overload
 def estimate_spectral_norm_diff(
     A: _ToLinOpOrSparse[npc.complexfloating128],
     B: _ToLinOpOrSparse[npc.complexfloating128],
-    its: int = 20,
+    its: onp.ToInt = 20,
     rng: onp.random.ToRNG | None = None,
 ) -> float: ...
 
 #
-def estimate_rank(A: _ToLinOp[npc.inexact64], eps: float, rng: onp.random.ToRNG | None = None) -> int: ...
+def estimate_rank(A: _ToLinOp[npc.inexact64], eps: onp.ToFloat, rng: onp.random.ToRNG | None = None) -> int: ...
