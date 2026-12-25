@@ -8060,7 +8060,7 @@ def linregress(
 # multivariate L- and TL-comoments, theoretical L- and TL-moments or `scipy.stats` distributions, and much more ;)
 
 #
-# NOTE: `?d` input is assumed to be 1d (0d result), and `Nd` to be >2d input or a tuple `axis` (>0d result)
+# NOTE: for scalar `order`, `?d` input is assumed to be 1d (0d result), and `Nd` to be >2d input or a tuple `axis` (>0d result)
 @overload  # ?d f64, order: 1d
 def lmoment(
     sample: onp.ArrayND[npc.floating64 | npc.integer, _JustAnyShape],
