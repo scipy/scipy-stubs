@@ -340,7 +340,7 @@ def probplot[ScalarT: npc.floating | npc.integer | np.bool](
     fit: Literal[True] = True,
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> tuple[tuple[onp.ArrayND[np.float64], onp.ArrayND[ScalarT]], _Tuple3[np.float64]]: ...
+) -> tuple[tuple[_Float1D, onp.ArrayND[ScalarT]], _Tuple3[np.float64]]: ...
 @overload  # +f64, fit=False
 def probplot[ScalarT: npc.floating | npc.integer | np.bool](
     x: onp.ToArrayND[ScalarT, ScalarT],
@@ -350,7 +350,7 @@ def probplot[ScalarT: npc.floating | npc.integer | np.bool](
     fit: Literal[False],
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> tuple[onp.ArrayND[np.float64], onp.ArrayND[ScalarT]]: ...
+) -> tuple[_Float1D, onp.ArrayND[ScalarT]]: ...
 @overload  # +f64, sparams
 def probplot[ScalarT: npc.floating | npc.integer | np.bool](
     x: onp.ToArrayND[ScalarT, ScalarT],
@@ -359,7 +359,7 @@ def probplot[ScalarT: npc.floating | npc.integer | np.bool](
     fit: Literal[True] = True,
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> tuple[tuple[onp.ArrayND[np.float64], onp.ArrayND[ScalarT]], _Tuple3[np.float64]]: ...
+) -> tuple[tuple[_Float1D, onp.ArrayND[ScalarT]], _Tuple3[np.float64]]: ...
 @overload  # +f64, sparams, fit=False
 def probplot[ScalarT: npc.floating | npc.integer | np.bool](
     x: onp.ToArrayND[ScalarT, ScalarT],
@@ -369,7 +369,7 @@ def probplot[ScalarT: npc.floating | npc.integer | np.bool](
     fit: Literal[False],
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> tuple[onp.ArrayND[np.float64], onp.ArrayND[ScalarT]]: ...
+) -> tuple[_Float1D, onp.ArrayND[ScalarT]]: ...
 @overload  # ~f64
 def probplot(
     x: onp.ToJustFloat64_ND,
@@ -378,7 +378,7 @@ def probplot(
     fit: Literal[True] = True,
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> tuple[_Tuple2[onp.ArrayND[np.float64]], _Tuple3[np.float64]]: ...
+) -> tuple[tuple[_Float1D, onp.ArrayND[np.float64]], _Tuple3[np.float64]]: ...
 @overload  # ~f64, fit=False
 def probplot(
     x: onp.ToJustFloat64_ND,
@@ -388,7 +388,7 @@ def probplot(
     fit: Literal[False],
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> _Tuple2[onp.ArrayND[np.float64]]: ...
+) -> tuple[_Float1D, onp.ArrayND[np.float64]]: ...
 @overload  # ~f64, sparams
 def probplot(
     x: onp.ToJustFloat64_ND,
@@ -397,7 +397,7 @@ def probplot(
     fit: Literal[True] = True,
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> tuple[_Tuple2[onp.ArrayND[np.float64]], _Tuple3[np.float64]]: ...
+) -> tuple[tuple[_Float1D, onp.ArrayND[np.float64]], _Tuple3[np.float64]]: ...
 @overload  # ~f64, sparams, fit=False
 def probplot(
     x: onp.ToJustFloat64_ND,
@@ -407,7 +407,7 @@ def probplot(
     fit: Literal[False],
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> _Tuple2[onp.ArrayND[np.float64]]: ...
+) -> tuple[_Float1D, onp.ArrayND[np.float64]]: ...
 @overload  # fallback
 def probplot(
     x: onp.ToFloat | onp.ToFloatND,
@@ -416,7 +416,7 @@ def probplot(
     fit: Literal[True] = True,
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> tuple[tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64 | Any]], _Tuple3[np.float64]]: ...
+) -> tuple[tuple[_Float1D, onp.ArrayND[np.float64 | Any]], _Tuple3[np.float64]]: ...
 @overload  # fallback, fit=False
 def probplot(
     x: onp.ToFloat | onp.ToFloatND,
@@ -426,7 +426,7 @@ def probplot(
     fit: Literal[False],
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64 | Any]]: ...
+) -> tuple[_Float1D, onp.ArrayND[np.float64 | Any]]: ...
 @overload  # fallback, sparams
 def probplot(
     x: onp.ToFloat | onp.ToFloatND,
@@ -435,7 +435,7 @@ def probplot(
     fit: Literal[True] = True,
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> tuple[tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64 | Any]], _Tuple3[np.float64]]: ...
+) -> tuple[tuple[_Float1D, onp.ArrayND[np.float64 | Any]], _Tuple3[np.float64]]: ...
 @overload  # fallback, sparams, fit=False
 def probplot(
     x: onp.ToFloat | onp.ToFloatND,
@@ -445,7 +445,7 @@ def probplot(
     fit: Literal[False],
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64 | Any]]: ...
+) -> tuple[_Float1D, onp.ArrayND[np.float64 | Any]]: ...
 
 #
 def ppcc_max(
