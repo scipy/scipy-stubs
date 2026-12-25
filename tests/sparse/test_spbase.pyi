@@ -664,6 +664,27 @@ assert_type(_csr_arr_c128.imag, sparse.csr_array[np.float64, tuple[int, int]])
 assert_type(abs(_csr_arr_c128), sparse.csr_array[np.float64, tuple[int, int]])
 
 ###
+# __pow__
+
+assert_type(coo_mat**2, sparse.csr_matrix[ScalarType])
+assert_type(dok_mat**2, sparse.csr_matrix[ScalarType])
+
+###
+# power
+
+class _CSRSubclass(sparse.csr_array[np.float64]): ...
+
+_csr_arr_sub: _CSRSubclass
+
+assert_type(csr_arr.power(2), sparse.csr_array[ScalarType, tuple[int, int]])
+assert_type(csr_mat.power(2), sparse.csr_matrix[ScalarType])
+assert_type(_csr_arr_sub.power(2), _CSRSubclass)
+assert_type(csr_arr.power(2, np.float64), sparse.csr_array[np.float64, tuple[int, int]])
+assert_type(csr_mat.power(2, np.float64), sparse.csr_matrix[np.float64])
+assert_type(csr_arr.power(2, _dtype_str), sparse.csr_array[Any, tuple[int, int]])
+assert_type(coo_arr.power(2, np.float64), sparse.coo_array[Any, tuple[int, int]])
+
+###
 # reshape
 
 _shape_1d: tuple[int]
