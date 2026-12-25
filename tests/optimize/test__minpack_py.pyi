@@ -67,6 +67,7 @@ assert_type(curve_fit(_model, [1.0, 2.0], [3.0, 4.0], method="trf", loss=_rho), 
 assert_type(curve_fit(_model, [1.0, 2.0], [3.0, 4.0], diff_step=1e-6), tuple[_Float1D, _Float2D])
 assert_type(curve_fit(_model, [1.0, 2.0], [3.0, 4.0], bounds=_lb_ub), tuple[_Float1D, _Float2D])
 assert_type(curve_fit(_model_a, [1.0, 2.0], [3.0, 4.0], _p0), tuple[_Float1D, _Float2D])
+assert_type(curve_fit(_model_a, [1.0, 2.0], 0), tuple[_Float1D, _Float2D])
 
 ###
 # fixed_point
