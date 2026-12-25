@@ -56,6 +56,8 @@ def exponential_decay(t: float, y: _ArrF64) -> _ArrF64: ...
 def _decay_vec(t: np.float64, y: _MatF64) -> _MatF64: ...
 @type_check_only
 def _decay_rate(t: float, y: _VecF64, a: float) -> _VecF64: ...
+@type_check_only
+def _decay_yt(y: _VecF64, t: float, a: float) -> _VecF64: ...
 
 assert_type(solve_ivp(exponential_decay, list_float, list_float).t, _VecF64)
 assert_type(solve_ivp(exponential_decay, list_float, list_float).y, _MatF64)
@@ -64,6 +66,7 @@ assert_type(solve_ivp(exponential_decay, vec_f64, list_float).y, _MatF64)
 assert_type(solve_ivp(_decay_vec, list_float, list_float, vectorized=True).y, _MatF64)
 assert_type(solve_ivp(exponential_decay, list_float, list_float, method=_Euler, num_t_steps=16).y, _MatF64)
 assert_type(solve_ivp(_decay_rate, list_float, list_float, events=lambda _t, y, a: y[0] - a, args=(1.0,)).y, _MatF64)
+solve_ivp(_decay_yt, list_float, list_float, args=(1.0,))  # type: ignore[arg-type, type-var]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
 
 ###
 
@@ -112,6 +115,7 @@ assert_type(solve_ivp(deriv_vec, list_float, list_complex, t_eval=vec_f64).y, _M
 assert_type(solve_ivp(deriv_vec, list_float, vec_c128, t_eval=arr_f64).y, _MatC128)
 
 assert_type(solve_ivp(_rot, list_float, list_complex, events=_rot_event, args=(1.0,)).y, _MatC128)
+assert_type(solve_ivp(_rot, list_float, list_complex, events=_rot_event, args=_params).y, _MatC128)
 assert_type(solve_ivp(_deriv_mat, list_float, list_complex, vectorized=True).y, _MatC128)
 assert_type(solve_ivp(_rot_vec, list_float, list_complex, events=_rot_event, vectorized=True, args=(1.0,)).y, _MatC128)
 assert_type(solve_ivp(deriv_vec, list_float, list_complex, dense_output=True).sol, OdeSolution[DenseOutput[np.complex128]] | Any)
