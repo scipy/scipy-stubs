@@ -225,19 +225,19 @@ def _isscalar(x: object) -> TypeIs[np.generic | complex | str | bytes | _HasShap
 #
 @overload
 def krogh_interpolate(
-    xi: onp.ToFloat1D, yi: onp.ToFloatND, x: onp.ToFloat | onp.ToFloat1D, der: _ToAxis | list[int] | None = 0, axis: _ToAxis = 0
+    xi: onp.ToFloat1D, yi: onp.ToFloatND, x: onp.ToFloat | onp.ToFloatND, der: _ToAxis | list[int] | None = 0, axis: _ToAxis = 0
 ) -> onp.ArrayND[np.float64]: ...
 @overload
 def krogh_interpolate(
     xi: onp.ToFloat1D,
     yi: onp.ToJustComplexND,
-    x: onp.ToFloat | onp.ToFloat1D,
+    x: onp.ToFloat | onp.ToFloatND,
     der: _ToAxis | list[int] | None = 0,
     axis: _ToAxis = 0,
 ) -> onp.ArrayND[np.complex128]: ...
 @overload
 def krogh_interpolate(
-    xi: onp.ToFloat1D, yi: onp.ToComplexND, x: onp.ToFloat | onp.ToFloat1D, der: _ToAxis | list[int] | None = 0, axis: _ToAxis = 0
+    xi: onp.ToFloat1D, yi: onp.ToComplexND, x: onp.ToFloat | onp.ToFloatND, der: _ToAxis | list[int] | None = 0, axis: _ToAxis = 0
 ) -> onp.ArrayND[np.float64 | np.complex128]: ...
 
 #

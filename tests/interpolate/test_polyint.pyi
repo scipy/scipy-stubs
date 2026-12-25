@@ -107,6 +107,7 @@ assert_type(krogh_interpolate(py_float_1d, f32_2d, f64_1d, der=1, axis=1), onp.A
 assert_type(krogh_interpolate(py_float_1d, f64_2d, f64_1d, der=i64, axis=i64), onp.ArrayND[np.float64])
 assert_type(krogh_interpolate(py_float_1d, py_complex_2d, 0.0), onp.ArrayND[np.complex128])
 assert_type(krogh_interpolate(py_float_1d, c64_2d, 0.0, der=[0, 1]), onp.ArrayND[np.complex128])
+assert_type(krogh_interpolate(py_float_1d, py_float_1d, py_float_2d), onp.ArrayND[np.float64])
 
 ###
 # barycentric_interpolate
