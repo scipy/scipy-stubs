@@ -429,7 +429,7 @@ def gmean[InexactT: npc.inexact](
     *,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> InexactT | onp.ArrayND[InexactT]: ...
+) -> onp.ArrayND[InexactT] | Any: ...
 @overload  # ?d +int
 def gmean(
     a: onp.ArrayND[npc.integer | np.bool, _JustAnyShape],
@@ -439,7 +439,7 @@ def gmean(
     *,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> np.float64 | onp.ArrayND[np.float64]: ...
+) -> onp.ArrayND[np.float64] | Any: ...
 @overload  # 1d T@inexact
 def gmean[InexactT: npc.inexact](
     a: onp.ToArrayStrict1D[InexactT, InexactT],
@@ -509,7 +509,7 @@ def gmean[InexactT: npc.inexact](
     *,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> InexactT | onp.ArrayND[InexactT]: ...
+) -> onp.ArrayND[InexactT] | Any: ...
 @overload  # Nd T@inexact, keepdims=True
 def gmean[InexactT: npc.inexact, ShapeT: tuple[int, ...]](
     a: onp.ArrayND[InexactT, ShapeT],
@@ -549,7 +549,7 @@ def gmean(
     *,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> np.float64 | onp.ArrayND[np.float64]: ...
+) -> onp.ArrayND[np.float64] | Any: ...
 @overload  # Nd float, keepdims=True
 def gmean(
     a: onp.SequenceND[float],
@@ -599,7 +599,7 @@ def gmean(
     *,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> np.float64 | onp.ArrayND[np.float64]: ...
+) -> onp.ArrayND[np.float64] | Any: ...
 @overload  # Nd +int, keepdims=True
 def gmean[ShapeT: tuple[int, ...]](
     a: onp.ArrayND[npc.integer | np.bool, ShapeT],
@@ -629,7 +629,7 @@ def gmean[InexactT: npc.inexact](
     weights: onp.ToFloatND | None = None,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> InexactT | onp.ArrayND[InexactT]: ...
+) -> onp.ArrayND[InexactT] | Any: ...
 @overload  # 1d, dtype=<known>
 def gmean[InexactT: npc.inexact](
     a: onp.ToComplexStrict1D,
@@ -659,7 +659,7 @@ def gmean[InexactT: npc.inexact](
     weights: onp.ToFloatND | None = None,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> InexactT | onp.ArrayND[InexactT]: ...
+) -> onp.ArrayND[InexactT] | Any: ...
 @overload  # Nd, dtype=<known>, keepdims=True
 def gmean[InexactT: npc.inexact](
     a: onp.ToComplexND,
@@ -701,7 +701,7 @@ def hmean[InexactT: npc.inexact](
     weights: onp.ToFloatND | None = None,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> InexactT | onp.ArrayND[InexactT]: ...
+) -> onp.ArrayND[InexactT] | Any: ...
 @overload  # ?d +int
 def hmean(
     a: onp.ArrayND[npc.integer | np.bool, _JustAnyShape],
@@ -711,7 +711,7 @@ def hmean(
     weights: onp.ToFloatND | None = None,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> np.float64 | onp.ArrayND[np.float64]: ...
+) -> onp.ArrayND[np.float64] | Any: ...
 @overload  # 1d T@inexact
 def hmean[InexactT: npc.inexact](
     a: onp.ToArrayStrict1D[InexactT, InexactT],
@@ -781,7 +781,7 @@ def hmean[InexactT: npc.inexact](
     weights: onp.ToFloatND | None = None,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> InexactT | onp.ArrayND[InexactT]: ...
+) -> onp.ArrayND[InexactT] | Any: ...
 @overload  # Nd T@inexact, keepdims=True
 def hmean[InexactT: npc.inexact, ShapeT: tuple[int, ...]](
     a: onp.ArrayND[InexactT, ShapeT],
@@ -821,7 +821,7 @@ def hmean(
     weights: onp.ToFloatND | None = None,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> np.float64 | onp.ArrayND[np.float64]: ...
+) -> onp.ArrayND[np.float64] | Any: ...
 @overload  # Nd float, keepdims=True
 def hmean(
     a: onp.SequenceND[float],
@@ -871,7 +871,7 @@ def hmean(
     weights: onp.ToFloatND | None = None,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> np.float64 | onp.ArrayND[np.float64]: ...
+) -> onp.ArrayND[np.float64] | Any: ...
 @overload  # Nd +int, keepdims=True
 def hmean[ShapeT: tuple[int, ...]](
     a: onp.ArrayND[npc.integer | np.bool, ShapeT],
@@ -901,7 +901,7 @@ def hmean[InexactT: npc.inexact](
     weights: onp.ToFloatND | None = None,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> InexactT | onp.ArrayND[InexactT]: ...
+) -> onp.ArrayND[InexactT] | Any: ...
 @overload  # 1d, dtype=<known>
 def hmean[InexactT: npc.inexact](
     a: onp.ToComplexStrict1D,
@@ -931,7 +931,7 @@ def hmean[InexactT: npc.inexact](
     weights: onp.ToFloatND | None = None,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> InexactT | onp.ArrayND[InexactT]: ...
+) -> onp.ArrayND[InexactT] | Any: ...
 @overload  # Nd, dtype=<known>, keepdims=True
 def hmean[InexactT: npc.inexact](
     a: onp.ToComplexND,
@@ -974,7 +974,7 @@ def pmean[InexactT: npc.inexact](
     weights: onp.ToFloatND | None = None,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> InexactT | onp.ArrayND[InexactT]: ...
+) -> onp.ArrayND[InexactT] | Any: ...
 @overload  # ?d +int
 def pmean(
     a: onp.ArrayND[npc.integer | np.bool, _JustAnyShape],
@@ -985,7 +985,7 @@ def pmean(
     weights: onp.ToFloatND | None = None,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> np.float64 | onp.ArrayND[np.float64]: ...
+) -> onp.ArrayND[np.float64] | Any: ...
 @overload  # 1d T@inexact
 def pmean[InexactT: npc.inexact](
     a: onp.ToArrayStrict1D[InexactT, InexactT],
@@ -1062,7 +1062,7 @@ def pmean[InexactT: npc.inexact](
     weights: onp.ToFloatND | None = None,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> InexactT | onp.ArrayND[InexactT]: ...
+) -> onp.ArrayND[InexactT] | Any: ...
 @overload  # Nd T@inexact, keepdims=True
 def pmean[InexactT: npc.inexact, ShapeT: tuple[int, ...]](
     a: onp.ArrayND[InexactT, ShapeT],
@@ -1106,7 +1106,7 @@ def pmean(
     weights: onp.ToFloatND | None = None,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> np.float64 | onp.ArrayND[np.float64]: ...
+) -> onp.ArrayND[np.float64] | Any: ...
 @overload  # Nd float, keepdims=True
 def pmean(
     a: onp.SequenceND[float],
@@ -1161,7 +1161,7 @@ def pmean(
     weights: onp.ToFloatND | None = None,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> np.float64 | onp.ArrayND[np.float64]: ...
+) -> onp.ArrayND[np.float64] | Any: ...
 @overload  # Nd +int, keepdims=True
 def pmean[ShapeT: tuple[int, ...]](
     a: onp.ArrayND[npc.integer | np.bool, ShapeT],
@@ -1194,7 +1194,7 @@ def pmean[InexactT: npc.inexact](
     weights: onp.ToFloatND | None = None,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> InexactT | onp.ArrayND[InexactT]: ...
+) -> onp.ArrayND[InexactT] | Any: ...
 @overload  # 1d, dtype=<known>
 def pmean[InexactT: npc.inexact](
     a: onp.ToComplexStrict1D,
@@ -1227,7 +1227,7 @@ def pmean[InexactT: npc.inexact](
     weights: onp.ToFloatND | None = None,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> InexactT | onp.ArrayND[InexactT]: ...
+) -> onp.ArrayND[InexactT] | Any: ...
 @overload  # Nd, dtype=<known>, keepdims=True
 def pmean[InexactT: npc.inexact](
     a: onp.ToComplexND,
