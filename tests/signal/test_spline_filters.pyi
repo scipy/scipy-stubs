@@ -95,6 +95,8 @@ assert_type(cspline2d(_f64_1d), _F64_2D)
 assert_type(cspline2d(_f64_2d), _F64_2D)
 assert_type(cspline2d(_c128_1d), _C128_2D)
 assert_type(cspline2d(_c128_2d), _C128_2D)
+assert_type(cspline2d(_f32_2d), _F32_2D)
+assert_type(cspline2d(_c64_2d), _C64_2D)
 
 # gauss_spline
 
@@ -158,7 +160,8 @@ assert_type(qspline2d(_f64_2d, _n), _F64_2D)
 assert_type(qspline2d(_c128_1d, _n), _C128_2D)
 assert_type(qspline2d(_c128_2d, _n), _C128_2D)
 assert_type(qspline2d(_py_f_2d, _n), _F64_2D)
-assert_type(qspline2d(_py_c_2d, _n), _C128_2D)
+assert_type(qspline2d(_f32_2d, _n), _F32_2D)
+assert_type(qspline2d(_c64_2d, _n), _C64_2D)
 
 # symiirorder1
 
