@@ -3,9 +3,6 @@
 
 # mypy: disable-error-code=overload-overlap
 
-# pyright reports a false positive `reportOverlappingOverload` error on numpy<2.1
-# pyright: reportOverlappingOverload=false
-
 from collections.abc import Callable, Sequence
 from typing import Any, Literal as L, Never, overload, type_check_only
 from typing_extensions import TypedDict
