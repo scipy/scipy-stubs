@@ -1,3 +1,4 @@
+from _typeshed import Unused
 from collections.abc import Callable
 from typing import Any, Concatenate, Literal, Protocol, TypeVar, overload, type_check_only
 from typing_extensions import deprecated
@@ -18,7 +19,7 @@ type _Float1D = onp.Array1D[np.float64]
 
 # workaround for https://github.com/python/mypy/issues/22723
 type _Fun1D[RT] = Callable[Concatenate[_Float1D, ...], RT] | Callable[[_Float1D], RT]
-type _CallbackFun[FloatT: onp.ToFloat | onp.ToFloatND] = Callable[[_Float1D, FloatT, bool], bool | None]
+type _CallbackFun[FloatT: onp.ToFloat | onp.ToFloatND] = Callable[[_Float1D, FloatT, bool], Unused]
 
 _FT_contra = TypeVar("_FT_contra", bound=onp.ToFloat | onp.ToFloatND, contravariant=True)
 
