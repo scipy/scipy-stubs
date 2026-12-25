@@ -793,6 +793,19 @@ def iirfilter(
     output: L["zpk"],
     fs: float | None = None,
 ) -> _ZPK[np.complex128, np.complex128, np.float64]: ...
+@overload  # btype={"lowpass", "highpass"} (positional), output="zpk"
+def iirfilter(
+    N: int,
+    Wn: float,
+    rp: float | None,
+    rs: float | None,
+    btype: _BTypeSingle,
+    analog: onp.ToBool = False,
+    ftype: _FType = "butter",
+    *,
+    output: L["zpk"],
+    fs: float | None = None,
+) -> _ZPK[np.complex128 | Any, np.complex128, float]: ...
 @overload  # output="sos"
 def iirfilter(
     N: int,
