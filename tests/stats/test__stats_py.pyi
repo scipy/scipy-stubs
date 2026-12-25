@@ -1531,9 +1531,11 @@ assert_type(quantile_test(_f64_1d, q=_f64_1d, p=_f64_1d), QuantileTestResult[onp
 # wasserstein_distance, wasserstein_distance_nd, energy_distance
 
 assert_type(wasserstein_distance(_f64_1d, _f64_1d), np.float64)
+assert_type(wasserstein_distance(_py_f_1d, _py_f_1d), np.float64)
 assert_type(wasserstein_distance_nd(_f64_1d, _f64_1d), np.float64)
 assert_type(wasserstein_distance_nd(_f64_2d, _f64_2d), float | np.float64)
 assert_type(energy_distance(_f64_1d, _f64_1d), np.float64)
+assert_type(energy_distance(_py_f_1d, _py_f_1d), np.float64)
 
 # expectile
 

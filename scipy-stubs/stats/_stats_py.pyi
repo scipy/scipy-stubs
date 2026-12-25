@@ -7813,16 +7813,16 @@ def wasserstein_distance_nd(
 
 #
 def wasserstein_distance(
-    u_values: onp.ToFloatND,
-    v_values: onp.ToFloatND,
+    u_values: onp.ToFloat1D,
+    v_values: onp.ToFloat1D,
     u_weights: onp.ToFloatND | None = None,
     v_weights: onp.ToFloatND | None = None,
 ) -> np.float64: ...
 
 #
 def energy_distance(
-    u_values: onp.ToFloatND,
-    v_values: onp.ToFloatND,
+    u_values: onp.ToFloat1D,
+    v_values: onp.ToFloat1D,
     u_weights: onp.ToFloatND | None = None,
     v_weights: onp.ToFloatND | None = None,
 ) -> np.float64: ...
