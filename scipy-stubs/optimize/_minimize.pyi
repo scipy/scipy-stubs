@@ -81,7 +81,7 @@ class _MinimizeOptions(TypedDict, total=False):
     # Nelder-Mead, Powell, CG, BFGS, L-BFGS-B, Newton-CG, COBYLA, SLSQP, trust-constr
     maxiter: int | None
     # Nelder-Mead, Powell, COBYQA
-    maxfev: int
+    maxfev: int | None
     # TNC
     maxCGit: int
     offset: _Floating
@@ -90,13 +90,13 @@ class _MinimizeOptions(TypedDict, total=False):
     minfev: _Floating
     rescale: _Floating
     # L-BFGS-B, TNC
-    maxfun: int
+    maxfun: int | None
     # L-BFGS-B
     maxcor: int
     iprint: int
     maxls: int
     # Nelder-Mead
-    initial_simplex: onp.ToFloatND
+    initial_simplex: onp.ToFloatND | None
     adaptive: bool
     xatol: _Floating
     fatol: _Floating
@@ -108,7 +108,7 @@ class _MinimizeOptions(TypedDict, total=False):
     ftol: _Floating
     # BFGS
     xrtol: _Floating
-    hess_inv0: onp.ArrayND[npc.floating]
+    hess_inv0: onp.ArrayND[npc.floating] | None
     # COBYLA
     tol: _Floating
     catol: _Floating
@@ -118,7 +118,7 @@ class _MinimizeOptions(TypedDict, total=False):
     feasibility_tol: _Floating
     final_tr_radius: _Floating
     # Powell
-    direc: onp.ArrayND[npc.floating]
+    direc: onp.ArrayND[npc.floating] | None
     # CG, BFGS, Newton-CG, L-BFGS-B, TNC, SLSQP
     eps: _Floating | onp.ArrayND[npc.floating]
     # CG, BFGS, Newton-CG
@@ -127,9 +127,9 @@ class _MinimizeOptions(TypedDict, total=False):
     # CG, BFGS
     norm: _Floating
     # CG, BFGS, L-BFGS-B, TNC, SLSQP, trust-constr
-    finite_diff_rel_step: onp.ToFloat | onp.ToFloatND
+    finite_diff_rel_step: onp.ToFloat | onp.ToFloatND | None
     # CG, BFGS, Newton-CG, L-BFGS-B, TNC, SLSQP, trust-constr
-    workers: int | _DoesMap
+    workers: int | _DoesMap | None
     # dogleg, trust-ncg, trust-exact
     initial_trust_radius: _Floating
     max_trust_radius: _Floating
@@ -137,11 +137,11 @@ class _MinimizeOptions(TypedDict, total=False):
     initial_tr_radius: _Floating
     # trust-constr
     barrier_tol: _Floating
-    sparse_jacobian: bool
+    sparse_jacobian: bool | None
     initial_constr_penalty: _Floating
     initial_barrier_parameter: _Floating
     initial_barrier_tolerance: _Floating
-    factorization_method: Literal["NormalEquation", "AugmentedSystem", "QRFactorization", "SVDFactorization"]
+    factorization_method: Literal["NormalEquation", "AugmentedSystem", "QRFactorization", "SVDFactorization"] | None
     verbose: Literal[0, 1, 2, 3]
     # dogleg, trust-ncg, trust-exact, TNC
     eta: _Floating
