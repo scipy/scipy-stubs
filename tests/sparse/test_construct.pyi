@@ -513,6 +513,7 @@ assert_type(sparse.random_array(shape_1d, format="dok"), sparse.dok_array[np.flo
 assert_type(sparse.random_array(shape_3d, format="coo"), sparse.coo_array[np.float64, tuple[int, int, int]])
 assert_type(sparse.random_array(shape_nd), sparse.coo_array[Any, tuple[Any, ...]] | Any)
 assert_type(sparse.random_array(shape_nd, format="csr", dtype=sctype), sparse.coo_array[Any, tuple[Any, ...]] | Any)
+assert_type(sparse.random_array([5, 5], format="csc"), sparse.coo_array[Any, tuple[Any, ...]] | Any)
 assert_type(
     sparse.random_array(shape_2d, random_state=0),  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
     sparse.coo_array[Any, tuple[Any, ...]] | Any,
