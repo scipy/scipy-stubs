@@ -828,14 +828,14 @@ class rv_continuous(_rv_mixin, rv_generic):
 
     #
     @override
-    @overload  # size: (int, int, int, ...)
+    @overload  # size: (int, int, int, ...) | Nd
     def rvs(
         self,
         /,
         *args: _ToFloatOrND,
         loc: _ToFloatOrND = 0,
         scale: _ToFloatOrND = 1,
-        size: tuple[SupportsIndex, SupportsIndex, SupportsIndex, *tuple[SupportsIndex, ...]],
+        size: tuple[SupportsIndex, SupportsIndex, SupportsIndex, *tuple[SupportsIndex, ...]] | onp.ArrayND[npc.integer],
         random_state: onp.random.ToRNG | None = None,
         **kwds: _ToFloatOrND,
     ) -> _FloatND: ...
