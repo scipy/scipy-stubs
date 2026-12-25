@@ -36,6 +36,8 @@ type _ToComplex_D = onp.ToComplex | onp.ToComplexND
 type _ArrayMin1D[ScalarT: np.generic] = onp.ArrayND[ScalarT, tuple[int, *tuple[Any, ...]]]
 type _ArrayMin2D[ScalarT: np.generic] = onp.ArrayND[ScalarT, tuple[int, int, *tuple[Any, ...]]]
 type _ArrayMin3D[ScalarT: np.generic] = onp.ArrayND[ScalarT, tuple[int, int, int, *tuple[Any, ...]]]
+type _ArrayMin4D[ScalarT: np.generic] = onp.ArrayND[ScalarT, tuple[int, int, int, int, *tuple[Any, ...]]]
+type _ArrayMin5D[ScalarT: np.generic] = onp.ArrayND[ScalarT, tuple[int, int, int, int, int, *tuple[Any, ...]]]
 
 type _Branch = L[2, 3]
 type _Branch_D = _Branch | onp.SequenceND[_Branch] | onp.CanArrayND[npc.integer]
@@ -391,11 +393,11 @@ class _SphHarmYAll(MultiUFunc):
     @overload  # >=0d +f64, >0d +f64, diff_n=1
     def __call__(
         self, /, n: onp.ToInt, m: onp.ToInt, theta: _AsF64_D, phi: _AsF64ND, *, diff_n: L[1]
-    ) -> tuple[_ArrayMin3D[np.complex128], _ArrayMin3D[np.complex128]]: ...
+    ) -> tuple[_ArrayMin3D[np.complex128], _ArrayMin4D[np.complex128]]: ...
     @overload  # >=0d +f64, >0d +f64, diff_n=2
     def __call__(
         self, /, n: onp.ToInt, m: onp.ToInt, theta: _AsF64_D, phi: _AsF64ND, *, diff_n: L[2]
-    ) -> tuple[_ArrayMin3D[np.complex128], _ArrayMin3D[np.complex128], _ArrayMin3D[np.complex128]]: ...
+    ) -> tuple[_ArrayMin3D[np.complex128], _ArrayMin4D[np.complex128], _ArrayMin5D[np.complex128]]: ...
     @overload  # >=0d ~f32, >0d ~f32, diff_n=0
     def __call__(
         self, /, n: onp.ToInt, m: onp.ToInt, theta: _ToJustFloat32_D, phi: onp.ToJustFloat32_ND, *, diff_n: L[0] = 0
@@ -403,11 +405,11 @@ class _SphHarmYAll(MultiUFunc):
     @overload  # >=0d ~f32, >0d ~f32, diff_n=1
     def __call__(
         self, /, n: onp.ToInt, m: onp.ToInt, theta: _ToJustFloat32_D, phi: onp.ToJustFloat32_ND, *, diff_n: L[1]
-    ) -> tuple[_ArrayMin3D[np.complex64], _ArrayMin3D[np.complex64]]: ...
+    ) -> tuple[_ArrayMin3D[np.complex64], _ArrayMin4D[np.complex64]]: ...
     @overload  # >=0d ~f32, >0d ~f32, diff_n=2
     def __call__(
         self, /, n: onp.ToInt, m: onp.ToInt, theta: _ToJustFloat32_D, phi: onp.ToJustFloat32_ND, *, diff_n: L[2]
-    ) -> tuple[_ArrayMin3D[np.complex64], _ArrayMin3D[np.complex64], _ArrayMin3D[np.complex64]]: ...
+    ) -> tuple[_ArrayMin3D[np.complex64], _ArrayMin4D[np.complex64], _ArrayMin5D[np.complex64]]: ...
     @overload  # >0d +f64, >=0d +f64, diff_n=0
     def __call__(
         self, /, n: onp.ToInt, m: onp.ToInt, theta: _AsF64ND, phi: _AsF64_D, *, diff_n: L[0] = 0
@@ -415,11 +417,11 @@ class _SphHarmYAll(MultiUFunc):
     @overload  # >0d +f64, >=0d +f64, diff_n=1
     def __call__(
         self, /, n: onp.ToInt, m: onp.ToInt, theta: _AsF64ND, phi: _AsF64_D, *, diff_n: L[1]
-    ) -> tuple[_ArrayMin3D[np.complex128], _ArrayMin3D[np.complex128]]: ...
+    ) -> tuple[_ArrayMin3D[np.complex128], _ArrayMin4D[np.complex128]]: ...
     @overload  # >0d +f64, >=0d +f64, diff_n=2
     def __call__(
         self, /, n: onp.ToInt, m: onp.ToInt, theta: _AsF64ND, phi: _AsF64_D, *, diff_n: L[2]
-    ) -> tuple[_ArrayMin3D[np.complex128], _ArrayMin3D[np.complex128], _ArrayMin3D[np.complex128]]: ...
+    ) -> tuple[_ArrayMin3D[np.complex128], _ArrayMin4D[np.complex128], _ArrayMin5D[np.complex128]]: ...
     @overload  # >0d ~f32, >=0d ~f32, diff_n=0
     def __call__(
         self, /, n: onp.ToInt, m: onp.ToInt, theta: onp.ToJustFloat32_ND, phi: _ToJustFloat32_D, *, diff_n: L[0] = 0
@@ -427,11 +429,11 @@ class _SphHarmYAll(MultiUFunc):
     @overload  # >0d ~f32, >=0d ~f32, diff_n=1
     def __call__(
         self, /, n: onp.ToInt, m: onp.ToInt, theta: onp.ToJustFloat32_ND, phi: _ToJustFloat32_D, *, diff_n: L[1]
-    ) -> tuple[_ArrayMin3D[np.complex64], _ArrayMin3D[np.complex64]]: ...
+    ) -> tuple[_ArrayMin3D[np.complex64], _ArrayMin4D[np.complex64]]: ...
     @overload  # >0d ~f32, >=0d ~f32, diff_n=2
     def __call__(
         self, /, n: onp.ToInt, m: onp.ToInt, theta: onp.ToJustFloat32_ND, phi: _ToJustFloat32_D, *, diff_n: L[2]
-    ) -> tuple[_ArrayMin3D[np.complex64], _ArrayMin3D[np.complex64], _ArrayMin3D[np.complex64]]: ...
+    ) -> tuple[_ArrayMin3D[np.complex64], _ArrayMin4D[np.complex64], _ArrayMin5D[np.complex64]]: ...
     @overload  # fallback, diff_n=0
     def __call__(
         self, /, n: onp.ToInt, m: onp.ToInt, theta: _ToFloat_D, phi: _ToFloat_D, *, diff_n: L[0] = 0
