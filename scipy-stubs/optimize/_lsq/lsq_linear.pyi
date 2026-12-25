@@ -2,6 +2,7 @@ from typing import Any, Final, Literal, SupportsIndex, type_check_only
 
 import numpy as np
 import optype.numpy as onp
+import optype.numpy.compat as npc
 
 from scipy.optimize import Bounds, OptimizeResult
 from scipy.optimize._typing import Bound
@@ -13,7 +14,7 @@ from scipy.sparse.linalg import LinearOperator
 type _Float = float | np.float64
 type _Float1D = onp.Array1D[np.float64]
 
-type _ToBounds = tuple[float | onp.ToFloat1D, float | onp.ToFloat1D] | Bound | onp.ToFloat2D
+type _ToBounds = tuple[float | onp.ToFloat1D, float | onp.ToFloat1D] | Bound | onp.Array2D[npc.floating | npc.integer]
 type _TerminationStatus = Literal[-1, 0, 1, 2, 3]
 
 @type_check_only
