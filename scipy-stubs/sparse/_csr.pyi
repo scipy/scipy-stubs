@@ -507,7 +507,19 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     def __init__[IndexT: onp.ToJustInt1D](
         self: csr_matrix[np.int64],
         /,
-        arg1: list[int] | onp.ToJustInt64Strict2D | _ToData[list[int], IndexT],
+        arg1: list[int] | onp.CanArrayND[np.int64] | _ToData[list[int], IndexT],
+        shape: _ToShapeND | None = None,
+        dtype: onp.AnyIntDType | None = None,
+        copy: bool = False,
+        *,
+        maxprint: int | None = None,
+    ) -> None: ...
+    @overload  # 2-d sequence ~int, dtype: int-like | None  (separate for pyright)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
+    def __init__(
+        self: csr_matrix[np.int64],
+        /,
+        arg1: Sequence[Sequence[int] | onp.CanArrayND[np.int64]],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyIntDType | None = None,
         copy: bool = False,
@@ -519,7 +531,12 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     def __init__[IndexT: onp.ToJustInt1D](
         self: csr_matrix[np.float64],
         /,
-        arg1: list[float] | onp.ToJustFloat64Strict2D | _ToData[list[float], IndexT],
+        arg1: (
+            list[float]
+            | onp.CanArrayND[npc.floating64]
+            | Sequence[Sequence[float] | onp.CanArrayND[npc.floating64]]
+            | _ToData[list[float], IndexT]
+        ),
         shape: _ToShapeND | None = None,
         dtype: onp.AnyFloat64DType | None = None,
         copy: bool = False,
@@ -531,7 +548,7 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     def __init__[IndexT: onp.ToJustInt1D](
         self: csr_matrix[np.complex128],
         /,
-        arg1: list[complex] | onp.ToJustComplex128Strict2D | _ToData[list[complex], IndexT],
+        arg1: list[complex] | onp.ToArray2D[complex, npc.complexfloating128] | _ToData[list[complex], IndexT],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyComplex128DType | None = None,
         copy: bool = False,

@@ -2,6 +2,7 @@ from typing import Any, Literal, SupportsIndex, assert_type
 
 import numpy as np
 import optype.numpy as onp
+from optype.test import assert_subtype
 
 from ._types import ScalarType, csr_arr, csr_mat, csr_vec
 from scipy.sparse import coo_array, csc_array, csc_matrix, csr_array, csr_matrix, isspmatrix
@@ -103,6 +104,7 @@ assert_type(csr_array([[0, 1j], [1, 0]]), csr_array[np.complex128, tuple[int, in
 assert_type(csr_matrix(_py_b_2d), csr_matrix[np.bool])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(csr_matrix(_py_i_2d), csr_matrix[np.int64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(csr_matrix(_py_f_2d), csr_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_subtype[csr_matrix[np.float64]](csr_matrix([[1.0, 0], [0, 2]]))  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(csr_matrix(_py_c_2d), csr_matrix[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(csr_matrix(_py_i_1d), csr_matrix[np.int64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
