@@ -301,7 +301,7 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         /,
         arg1: Sequence[ST],
         shape: _ToShape1D | None = None,
-        dtype: onp.ToDType[ST] | None = None,
+        dtype: None = None,
         copy: bool = False,
         *,
         maxprint: int | None = None,
@@ -312,7 +312,7 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         /,
         arg1: Sequence[Sequence[ST] | onp.CanArrayND[ST]],  # assumes max. 2-d
         shape: _ToShapeND | None = None,
-        dtype: onp.ToDType[ST] | None = None,
+        dtype: None = None,
         copy: bool = False,
         *,
         maxprint: int | None = None,

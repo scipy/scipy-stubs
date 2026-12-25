@@ -18,6 +18,7 @@ _py_b_2d: list[list[bool]]
 _py_i_2d: list[list[int]]
 _py_f_2d: list[list[float]]
 _py_c_2d: list[list[complex]]
+_f64_list: list[onp.Array1D[np.float64]]
 
 _shape_nd: tuple[int, ...]
 _dict_2d: dict[tuple[int, int], float]
@@ -82,6 +83,7 @@ assert_type(dok_matrix(_py_f_2d, shape=_shape_nd), dok_matrix[np.float64])  # py
 assert_type(dok_array(dok_arr, shape=_py_i_1d), dok_array[ScalarType, tuple[int, int]])
 
 assert_type(dok_array(dok_arr, dtype=np.float64), dok_array[np.float64, tuple[int, int]])
+assert_type(dok_array(_f64_list, dtype=np.float32), dok_array[np.float32, tuple[int, int]])
 assert_type(dok_array(dok_arr, None, np.float64), dok_array[np.float64, tuple[int, int]])
 assert_type(dok_array(dok_vec, None, np.float64), dok_array[np.float64, tuple[int]])
 assert_type(dok_array(dok_arr, dtype=float), dok_array[Any, tuple[Any, ...]])
