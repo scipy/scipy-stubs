@@ -25,7 +25,6 @@ _i8_2d: onp.Array2D[np.int8]
 _f16_2d: onp.Array2D[np.float16]
 _f32_2d: onp.Array2D[np.float32]
 _f64_2d: onp.Array2D[np.float64]
-_f80_2d: onp.Array2D[np.float128]
 
 _i8_nd: onp.ArrayND[np.int8]
 _f16_nd: onp.ArrayND[np.float16]
@@ -104,19 +103,11 @@ assert_type(yeojohnson_normmax(_f32_1d), np.float64)
 assert_type(yeojohnson_normmax(_f64_1d), np.float64)
 assert_type(yeojohnson_normmax(_f80_1d), np.longdouble)
 
-assert_type(yeojohnson_normmax(_py_float_2d), onp.Array1D[np.float64])
-assert_type(yeojohnson_normmax(_i8_2d), onp.Array1D[np.float64])
-assert_type(yeojohnson_normmax(_f16_2d), onp.Array1D[np.float64])
-assert_type(yeojohnson_normmax(_f32_2d), onp.Array1D[np.float64])
-assert_type(yeojohnson_normmax(_f64_2d), onp.Array1D[np.float64])
-assert_type(yeojohnson_normmax(_f80_2d), onp.Array1D[np.longdouble])
-
-# https://github.com/facebook/pyrefly/issues/4910
-assert_type(yeojohnson_normmax(_i8_nd), onp.Array1D[np.float64] | np.float64)  # pyrefly:ignore[assert-type]
-assert_type(yeojohnson_normmax(_f16_nd), onp.Array1D[np.float64] | np.float64)  # pyrefly:ignore[assert-type]
-assert_type(yeojohnson_normmax(_f32_nd), onp.Array1D[np.float64] | np.float64)  # pyrefly:ignore[assert-type]
-assert_type(yeojohnson_normmax(_f64_nd), onp.Array1D[np.float64] | np.float64)  # pyrefly:ignore[assert-type]
-assert_type(yeojohnson_normmax(_f80_nd), onp.Array1D[np.longdouble] | np.longdouble)  # pyrefly:ignore[assert-type]
+assert_type(yeojohnson_normmax(_i8_nd), np.float64)
+assert_type(yeojohnson_normmax(_f16_nd), np.float64)
+assert_type(yeojohnson_normmax(_f32_nd), np.float64)
+assert_type(yeojohnson_normmax(_f64_nd), np.float64)
+assert_type(yeojohnson_normmax(_f80_nd), np.longdouble)
 
 # yeojohnson_plot
 
