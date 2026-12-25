@@ -115,6 +115,7 @@ assert_type(_rot_1d[0], Rotation[tuple[()]])
 assert_type(_rot_2d[0], Rotation)
 assert_type(_rot_nd[0], Rotation)
 assert_type(_rot_nd[0:2], Rotation)
+assert_type(_rot_1d[None], Rotation)
 _rot_1d[_i64_1d] = _rot_0d
 assert_type(next(iter(_rot_1d)), Rotation[tuple[()]])
 assert_type(next(iter(_rot_2d)), Rotation)
