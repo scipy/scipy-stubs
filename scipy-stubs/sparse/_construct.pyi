@@ -76,6 +76,8 @@ type _FmtLIL = Literal["lil"]
 
 # TODO(julvandenbroeck): find a way to separate float and complex
 type _ToComplex1D2D = onp.CanArrayND[_Numeric] | Seq[complex | onp.ToComplex1D]
+type _ToDenseItem = onp.ToComplex | onp.ToComplex1D | onp.ToComplex2D
+type _ToDense = onp.CanArrayND[_Numeric] | Seq[_ToDenseItem]
 type _Offsets = int | Seq[int] | onp.CanArrayND[npc.integer]
 
 type _DataRVS = Callable[[int], onp.ArrayND[_Numeric]]
@@ -1547,8 +1549,10 @@ def kron[ST: _Numeric](A: _ToSparse2D[ST], B: _SpArray2D[ST], format: _FmtDIA) -
 def kron[ST: _Numeric](A: _ToSparse2D[ST], B: _SpArray2D[ST], format: _FmtDOK) -> _DOKArray2D[ST]: ...
 @overload  # A: sparray, B: sparse, format: "lil"
 def kron[ST: _Numeric](A: _ToSparse2D[ST], B: _SpArray2D[ST], format: _FmtLIL) -> lil_array[ST]: ...
-@overload  # fallback
-def kron(A: onp.ToComplex2D, B: onp.ToComplex2D, format: _Format | None = None) -> Any: ...
+@overload  # A: sparse or array-like, B: sequence  (fallback)
+def kron(A: _spbase | _ToDense, B: Seq[_ToDenseItem], format: _Format | None = None) -> Any: ...
+@overload  # A: sequence, B: sparse or array-like  (fallback)
+def kron(A: Seq[_ToDenseItem], B: _spbase | _ToDense, format: _Format | None = None) -> Any: ...
 
 #
 @overload  # A: spmatrix or 2d array-like, B: spmatrix or 2d array-like, format: "csr" | None
@@ -1606,8 +1610,14 @@ def kronsum[ScalarT: _Numeric](A: _ToSparse2D[ScalarT], B: _SpArray2D[ScalarT], 
 def kronsum[ScalarT: _Numeric](A: _ToSparse2D[ScalarT], B: _SpArray2D[ScalarT], format: _FmtDOK) -> _DOKArray2D[ScalarT]: ...
 @overload  # A: sparse, B: sparray, format: "lil"
 def kronsum[ScalarT: _Numeric](A: _ToSparse2D[ScalarT], B: _SpArray2D[ScalarT], format: _FmtLIL) -> lil_array[ScalarT]: ...
-@overload  # A: unknown array-like, B: unknown array-like  (catch-all)
-def kronsum(A: onp.ToComplex2D, B: onp.ToComplex2D, format: _Format | None = None) -> Incomplete: ...
+@overload  # A: sparse or 2d array-like, B: nested sequence  (fallback)
+def kronsum(
+    A: _spbase[Any, tuple[int, int]] | onp.ToComplex2D, B: Seq[onp.ToComplex1D], format: _Format | None = None
+) -> Any: ...
+@overload  # A: nested sequence, B: sparse or 2d array-like  (fallback)
+def kronsum(
+    A: Seq[onp.ToComplex1D], B: _spbase[Any, tuple[int, int]] | onp.ToComplex2D, format: _Format | None = None
+) -> Any: ...
 
 # NOTE: keep in sync with `vstack`
 @overload  # type: ignore[performance-limit]  # sparray, format: <default>, dtype: <default>

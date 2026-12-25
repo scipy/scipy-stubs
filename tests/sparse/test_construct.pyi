@@ -51,6 +51,7 @@ _dtype_str: str
 _dtype_str_opt: str | None
 
 int_list: list[int]
+_int_2d: list[list[int]]
 _i64: np.int64
 _i64_nd: np.ndarray[tuple[int, ...], np.dtype[np.int64]]
 
@@ -251,6 +252,11 @@ assert_type(sparse.kron(_coo_3d, _coo_3d, format="coo"), sparse.coo_array[Scalar
 assert_type(sparse.kron(_sparray_nd, _sparray_nd, format="coo"), sparse.coo_array[ScalarType, tuple[Any, ...]])
 assert_type(sparse.kron(_sparray_nd, _sparray_nd, format="csr"), sparse.csr_array[ScalarType, tuple[Any, ...]])
 assert_type(sparse.kron(_sparray_nd, _sparray_nd, format="dok"), sparse.dok_array[ScalarType, tuple[Any, ...]])
+assert_type(sparse.kron(csr_arr, _int_2d), Any)
+assert_type(sparse.kron(_int_2d, csr_mat), Any)
+assert_type(sparse.kron(csr_arr, int_list), Any)
+assert_type(sparse.kron(int_list, csr_mat), Any)
+sparse.kron(csr_arr, [[csr_arr, None]])  # type: ignore[type-var]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
 
 # kronsum
 assert_type(sparse.kronsum(any_mat, any_mat), sparse.csr_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
@@ -269,6 +275,8 @@ assert_type(sparse.kronsum(any_arr, any_arr, format="dok"), sparse.dok_array[Sca
 assert_type(sparse.kronsum(any_arr, any_arr, format="lil"), sparse.lil_array[ScalarType])
 assert_type(sparse.kronsum(any_arr, dense_2d, format="lil"), sparse.lil_array[ScalarType])
 assert_type(sparse.kronsum(dense_2d, any_arr, format="lil"), sparse.lil_array[ScalarType])
+assert_type(sparse.kronsum(csr_arr, _int_2d), Any)
+assert_type(sparse.kronsum(_int_2d, csr_mat), Any)
 
 ###
 # expand_dims
