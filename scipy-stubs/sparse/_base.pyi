@@ -1348,6 +1348,10 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     def astype[ST: _Scalar](
         self: lil_matrix, /, dtype: onp.ToDType[ST], casting: _Casting = "unsafe", copy: bool = True
     ) -> lil_matrix[ST]: ...
+    @overload  # dtype: float64-like
+    def astype[OutT](
+        self: _CanAsFloat64[Any, OutT], /, dtype: onp.AnyFloat64DType, casting: _Casting = "unsafe", copy: bool = True
+    ) -> OutT: ...
     @overload  # catch-all
     def astype[OutT](self: _CanAsAny[OutT], /, dtype: npt.DTypeLike, casting: _Casting = "unsafe", copy: bool = True) -> OutT: ...
 
