@@ -31,7 +31,7 @@ type _Result[ScalarT: npc.inexact64] = tuple[
 @overload
 def lsmr(
     A: _ToMatrix[_Real],
-    b: onp.ToFloat1D,
+    b: onp.ToFloat | onp.ToFloat1D,
     damp: float | npc.floating = 0.0,
     atol: float | npc.floating = 1e-6,
     btol: float | npc.floating = 1e-6,
@@ -43,7 +43,7 @@ def lsmr(
 @overload
 def lsmr(
     A: _ToMatrix[npc.number | np.bool],
-    b: onp.ToJustComplex1D,
+    b: onp.ToJustComplex | onp.ToJustComplex1D,
     damp: float | npc.floating = 0.0,
     atol: float | npc.floating = 1e-6,
     btol: float | npc.floating = 1e-6,
