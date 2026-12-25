@@ -247,10 +247,18 @@ class Rotation(Generic[_ShapeT_co]):
     def apply(self, /, vectors: onp.ToFloatND, inverse: bool = False) -> onp.ArrayND[np.float64]: ...
 
     # returns `np.bool` if both are single since 1.18.0
-    @overload
+    @overload  # ?d, 0d|?d  (workaround)
     def approx_equal(
-        self: Rotation[_JustAnyShape], /, other: Rotation[_JustAnyShape], atol: float | None = None, degrees: bool = False
-    ) -> onp.ArrayND[np.bool] | np.bool: ...
+        self: Rotation[_JustAnyShape],
+        /,
+        other: Rotation[tuple[()] | _JustAnyShape],
+        atol: float | None = None,
+        degrees: bool = False,
+    ) -> onp.ArrayND[np.bool] | Any: ...
+    @overload  # 0d, ?d  (workaround)
+    def approx_equal(
+        self: Rotation[tuple[()]], /, other: Rotation[_JustAnyShape], atol: float | None = None, degrees: bool = False
+    ) -> onp.ArrayND[np.bool] | Any: ...
     @overload
     def approx_equal(
         self: Rotation[tuple[()]], /, other: Rotation[tuple[()]], atol: float | None = None, degrees: bool = False
