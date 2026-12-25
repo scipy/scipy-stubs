@@ -1,4 +1,4 @@
-from typing import Any, assert_type
+from typing import Any, Literal, assert_type
 
 import numpy as np
 import numpy.typing as npt
@@ -21,6 +21,7 @@ assert_type(res0.sol, PPoly)
 assert_type(res0.x, onp.Array1D[np.float64])
 assert_type(res0.y, onp.Array2D[np.float64])
 assert_type(res0.yp, onp.Array2D[np.float64])
+assert_type(res0.status, Literal[0, 1, 2, 3])
 
 # second example from the `solve_bvp` docstring
 
