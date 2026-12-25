@@ -77,6 +77,9 @@ assert_type(yeojohnson_llf(0.5, _f32_2d, keepdims=True), onp.ArrayND[np.float32]
 assert_type(yeojohnson_llf(0.5, _f64_2d, axis=(0, 1), keepdims=True), onp.ArrayND[np.float64])
 assert_type(yeojohnson_llf(0.5, _f64_2d, axis=(0, 1)), onp.ArrayND[np.float64 | Any] | Any)
 
+assert_type(yeojohnson_llf(0.5, _i8_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(yeojohnson_llf(0.5, _f32_nd), np.float32 | Any)  # pyrefly:ignore[assert-type]
+
 # yeojohnson
 
 assert_type(yeojohnson(_i8_1d), tuple[onp.Array1D[np.float64], np.float64])
