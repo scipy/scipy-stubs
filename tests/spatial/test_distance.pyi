@@ -168,12 +168,14 @@ assert_type(jaccard(_f64_2d, _f64_1d), onp.ArrayND[np.float64] | Any)
 assert_type(braycurtis(_f64_nd, _f64_1d), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(braycurtis(_f64_1d, _f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(braycurtis(_f64_1d, _f64_1d), np.float64)
+assert_type(braycurtis(_c128_1d, _f64_1d), onp.ArrayND[np.float64] | Any)
 assert_type(braycurtis(_f64_2d, _f64_1d), onp.ArrayND[np.float64] | Any)
 
 # canberra
 assert_type(canberra(_f64_nd, _f64_1d), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(canberra(_f64_1d, _f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(canberra(_f64_1d, _f64_1d), np.float64)
+assert_type(canberra(_c128_1d, _f64_1d), onp.ArrayND[np.float64] | Any)
 assert_type(canberra(_f64_2d, _f64_1d), onp.ArrayND[np.float64] | Any)
 
 # chebyshev
@@ -181,6 +183,7 @@ assert_type(chebyshev(_f64_nd, _f64_1d), np.float64 | Any)  # pyrefly:ignore[ass
 assert_type(chebyshev(_f64_1d, _f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(chebyshev(_f32_1d, _f32_1d), np.float32)
 assert_type(chebyshev(_f64_1d, _f64_1d), np.float64)
+assert_type(chebyshev(_c128_1d, _f64_1d), np.float64)
 assert_type(chebyshev(_f64_2d, _f64_1d), onp.ArrayND[np.float64] | Any)
 
 # cityblock
@@ -188,6 +191,7 @@ assert_type(cityblock(_f64_nd, _f64_1d), np.float64 | Any)  # pyrefly:ignore[ass
 assert_type(cityblock(_f64_1d, _f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(cityblock(_f32_1d, _f32_1d), np.float32)
 assert_type(cityblock(_f64_1d, _f64_1d), np.float64)
+assert_type(cityblock(_c128_1d, _f64_1d), onp.ArrayND[np.float64] | Any)
 assert_type(cityblock(_f64_2d, _f64_1d), onp.ArrayND[np.float64] | Any)
 
 # dice
@@ -216,6 +220,7 @@ assert_type(russellrao(_f64_2d, _f64_1d), onp.ArrayND[np.float64] | Any)
 assert_type(seuclidean(_f64_nd, _f64_1d, V=_f64_1d), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(seuclidean(_f64_1d, _f64_nd, V=_f64_1d), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(seuclidean(_f64_1d, _f64_1d, V=_f64_1d), np.float64)
+assert_type(seuclidean(_c128_1d, _f64_1d, V=_f64_1d), np.float64)
 assert_type(seuclidean(_f64_2d, _f64_1d, V=_f64_1d), onp.ArrayND[np.float64] | Any)
 
 # yule
@@ -273,6 +278,7 @@ assert_type(is_valid_y(_f64_1d), bool)
 assert_type(minkowski(_f64_nd, _f64_1d), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(minkowski(_f64_1d, _f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(minkowski(_f64_1d, _f64_1d), np.float64)
+assert_type(minkowski(_c128_1d, _f64_1d), np.float64)
 assert_type(minkowski(_f64_1d, _f64_2d), onp.Array1D[np.float64])
 assert_type(minkowski(_f64_1d, _f64_3d), onp.Array2D[np.float64])
 assert_type(minkowski(_f64_2d, _f64_1d), onp.Array1D[np.float64])
@@ -287,6 +293,7 @@ assert_type(minkowski(_f64_1d, _f64_1d, w=_f64_2d), onp.ArrayND[np.float64] | An
 assert_type(euclidean(_f64_nd, _f64_1d), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(euclidean(_f64_1d, _f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(euclidean(_f64_1d, _f64_1d), np.float64)
+assert_type(euclidean(_c128_1d, _f64_1d), np.float64)
 assert_type(euclidean(_f64_1d, _f64_2d), onp.Array1D[np.float64])
 assert_type(euclidean(_f64_1d, _f64_3d), onp.Array2D[np.float64])
 assert_type(euclidean(_f64_2d, _f64_1d), onp.Array1D[np.float64])
