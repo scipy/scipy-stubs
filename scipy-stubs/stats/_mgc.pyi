@@ -6,7 +6,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._typing import BaseBunch
+from ._typing import BunchMixin
 
 __all__ = ["multiscale_graphcorr"]
 
@@ -20,7 +20,7 @@ class _MGCDict(TypedDict, closed=True):
 
 ###
 
-class MGCResult(BaseBunch[np.float64, np.float64, _MGCDict]):
+class MGCResult(BunchMixin[tuple[np.float64, np.float64, _MGCDict]], tuple[np.float64, np.float64, _MGCDict]):
     @property
     def statistic(self, /) -> np.float64: ...
     @property

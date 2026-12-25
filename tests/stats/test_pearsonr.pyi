@@ -124,5 +124,6 @@ assert_type(pearsonr(_f16_1d, _f16_1d).pvalue, np.float64 | Any)
 assert_type(pearsonr(_f16_2d, _f16_2d, axis=None).pvalue, np.float64 | Any)
 assert_type(pearsonr(_f16_2d, _f16_2d).pvalue, onp.ArrayND[np.float64 | Any])
 assert_type(pearsonr(_f64_1d, _f64_1d).pvalue, np.float64)
+assert_type(pearsonr(_f64_1d, _f64_1d)[1], np.float64)
 
 assert_type(pearsonr(_f64_1d, _f64_1d, method=MonteCarloMethod(99)).pvalue, np.float64)

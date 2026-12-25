@@ -253,6 +253,7 @@ assert_type(sen_seasonal_slopes(_f32_3d).inter_slope, np.float64)
 assert_type(sen_seasonal_slopes(_m_f64_nd).inter_slope, np.float64)
 assert_type(sen_seasonal_slopes(_py_c_2d).intra_slope, onp.MArray1D[np.complex128])
 assert_type(sen_seasonal_slopes(_c64_2d).inter_slope, np.complex128)
+assert_type(sen_seasonal_slopes(_i8_2d)[0], onp.MArray1D[np.float64])
 assert_type(sen_seasonal_slopes(_f80_2d).intra_slope, onp.MArray1D[np.float128])
 assert_type(sen_seasonal_slopes(_c160_2d).inter_slope, np.complex256)
 
@@ -298,6 +299,7 @@ assert_type(kruskal(_py_f_1d, _f32_1d, _f16_1d), KruskalResult)
 
 # ks_1samp
 assert_type(ks_1samp(_f64_1d, _cdf1).statistic, np.float64)
+assert_type(ks_1samp(_f64_1d, _cdf1)[0], np.float64)
 assert_type(ks_1samp(_f64_2d, _cdf1).statistic_sign, onp.Array1D[np.int8])
 assert_type(ks_1samp(_f64_nd, _cdf1).statistic, np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(ks_1samp(_py_f_1d, _cdf2, (1.0,)).statistic, np.float64)
