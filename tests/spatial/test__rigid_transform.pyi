@@ -164,6 +164,7 @@ assert_type(_tf_nd.mean(axis=0), RigidTransform)
 
 # apply
 assert_type(_tf_0d.apply(_f64_1d), onp.Array1D[np.float64])
+assert_type(_tf_0d.apply(_f64_2d), onp.Array2D[np.float64])
 assert_type(_tf_1d.apply(_f64_2d), onp.Array2D[np.float64])
 assert_type(_tf_nd.apply(_f64_nd), onp.ArrayND[np.float64])
 assert_type(_tf_0d.apply(_f64_nd), onp.ArrayND[np.float64])
