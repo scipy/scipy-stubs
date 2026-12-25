@@ -292,7 +292,19 @@ class rv_discrete_frozen(rv_frozen[_DRVT_co, _FloatNDT_co], Generic[_DRVT_co, _F
         random_state: onp.random.ToRNG | None = None,
     ) -> onp.ArrayND[np.int64]: ...
     @overload
-    def rvs(self, /, size: tuple[()] | None = None, random_state: onp.random.ToRNG | None = None) -> int: ...
+    def rvs(
+        self: rv_discrete_frozen[_DRVT_co, _FloatND],
+        /,
+        size: tuple[()] | None = None,
+        random_state: onp.random.ToRNG | None = None,
+    ) -> onp.ArrayND[np.int64] | Any: ...
+    @overload
+    def rvs(
+        self: rv_discrete_frozen[_DRVT_co, float | np.float64],
+        /,
+        size: tuple[()] | None = None,
+        random_state: onp.random.ToRNG | None = None,
+    ) -> int: ...
     @overload
     def rvs(
         self, /, size: AnyShape | None = None, random_state: onp.random.ToRNG | None = None
