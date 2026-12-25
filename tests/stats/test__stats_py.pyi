@@ -1098,6 +1098,8 @@ assert_type(sigmaclip(_f32_1d), SigmaclipResult[np.float32, np.float32])
 assert_type(sigmaclip(_f64_1d), SigmaclipResult[np.float64, np.float64])
 assert_type(sigmaclip(_py_i_1d), SigmaclipResult[np.int_, np.float64])
 assert_type(sigmaclip(_py_f_1d), SigmaclipResult[np.float64, np.float64])
+assert_type(sigmaclip(_f32_1d, _f64_0d, 3.0), SigmaclipResult[np.float32, np.float64 | Any])
+assert_type(sigmaclip(_f64_1d, _f32_0d, 3.0), SigmaclipResult[np.float64, np.float64 | Any])
 
 # trimboth
 

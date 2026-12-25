@@ -3990,23 +3990,35 @@ def median_abs_deviation[FloatT: npc.floating](
 #
 @overload
 def sigmaclip[IntT: npc.integer](
-    a: onp.ArrayND[IntT], low: float = 4.0, high: float = 4.0, *, nan_policy: NanPolicy = "propagate"
+    a: onp.ArrayND[IntT], low: onp.ToFloat64 = 4.0, high: onp.ToFloat64 = 4.0, *, nan_policy: NanPolicy = "propagate"
 ) -> SigmaclipResult[IntT, np.float64]: ...
 @overload
 def sigmaclip[FloatT: npc.floating](
-    a: onp.ArrayND[FloatT], low: float = 4.0, high: float = 4.0, *, nan_policy: NanPolicy = "propagate"
+    a: onp.ArrayND[FloatT],
+    low: op.JustFloat | op.JustInt = ...,  # 4.0
+    high: op.JustFloat | op.JustInt = ...,  # 4.0
+    *,
+    nan_policy: NanPolicy = "propagate",
 ) -> SigmaclipResult[FloatT, FloatT]: ...
 @overload
+def sigmaclip[RealT: npc.integer | npc.floating](
+    a: onp.ArrayND[RealT], low: onp.ToFloat = 4.0, high: onp.ToFloat = 4.0, *, nan_policy: NanPolicy = "propagate"
+) -> SigmaclipResult[RealT, np.float64 | Any]: ...
+@overload
 def sigmaclip(
-    a: onp.SequenceND[int], low: float = 4.0, high: float = 4.0, *, nan_policy: NanPolicy = "propagate"
+    a: onp.SequenceND[int], low: onp.ToFloat64 = 4.0, high: onp.ToFloat64 = 4.0, *, nan_policy: NanPolicy = "propagate"
 ) -> SigmaclipResult[np.int_, np.float64]: ...
 @overload
 def sigmaclip(
-    a: onp.SequenceND[list[float]] | list[float], low: float = 4.0, high: float = 4.0, *, nan_policy: NanPolicy = "propagate"
+    a: onp.SequenceND[list[float]] | list[float],
+    low: onp.ToFloat64 = 4.0,
+    high: onp.ToFloat64 = 4.0,
+    *,
+    nan_policy: NanPolicy = "propagate",
 ) -> SigmaclipResult[np.float64, np.float64]: ...
 @overload
 def sigmaclip(
-    a: onp.ToFloatND, low: float = 4.0, high: float = 4.0, *, nan_policy: NanPolicy = "propagate"
+    a: onp.ToFloatND, low: onp.ToFloat = 4.0, high: onp.ToFloat = 4.0, *, nan_policy: NanPolicy = "propagate"
 ) -> SigmaclipResult: ...
 
 #
