@@ -18,6 +18,8 @@ _f64_nd: onp.ArrayND[np.float64]
 _f80_2d: onp.Array2D[np.float128]
 _c128_2d: onp.Array2D[np.complex128]
 
+_any_nd: onp.ArrayND[Any]
+
 _py_f_1d: list[float]
 
 ###
@@ -33,9 +35,11 @@ assert_subtype[onp.ArrayND[np.float64]](vq.whiten(_f64_nd))
 # vq
 assert_type(vq.vq(_f32_2d, _f32_2d), tuple[onp.Array1D[np.int32], onp.Array1D[np.float32]])
 assert_type(vq.vq(_f64_2d, _f64_2d), tuple[onp.Array1D[np.int32], onp.Array1D[np.float64]])
+assert_type(vq.vq(_f64_2d, _f32_2d), tuple[onp.Array1D[np.int32], onp.Array1D[np.float64]])
 assert_type(vq.vq(_f80_2d, _f80_2d), tuple[onp.Array1D[np.int32], onp.Array1D[np.float64 | Any]])
 assert_type(vq.vq(_i64_2d, _i64_2d), tuple[onp.Array1D[np.int32 | Any], onp.Array1D[np.float64 | Any]])
 assert_type(vq.vq(_i64_2d, _f64_2d), tuple[onp.Array1D[np.int32 | Any], onp.Array1D[np.float64 | Any]])
+assert_subtype[tuple[onp.Array1D[np.int32], onp.Array1D[np.float64]]](vq.vq(_any_nd, _any_nd))
 
 # py_vq
 assert_type(vq.py_vq(_i64_2d, _i64_2d), tuple[onp.Array1D[np.intp], onp.Array1D[np.float64]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
@@ -51,6 +55,7 @@ assert_type(vq.kmeans(_f64_1d, 2), tuple[onp.Array1D[np.float64], np.float64])
 assert_type(vq.kmeans(_f32_1d, _py_f_1d), tuple[onp.Array1D[np.float64 | Any], np.float64 | Any])
 assert_type(vq.kmeans(_f64_1d, _py_f_1d), tuple[onp.Array1D[np.float64], np.float64])
 assert_subtype[tuple[onp.ArrayND[np.float64 | Any], np.float64 | Any]](vq.kmeans(_f64_nd, 2))
+assert_subtype[tuple[onp.ArrayND[np.float64], np.float64]](vq.kmeans(_any_nd, 2))
 assert_type(vq.kmeans(_f64_2d, 2, seed=0), tuple[onp.ArrayND[np.float64 | Any], np.float64 | Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(vq.kmeans(_f64_1d, _py_f_1d, seed=0), tuple[onp.ArrayND[np.float64 | Any], np.float64 | Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
@@ -63,5 +68,6 @@ assert_type(vq.kmeans2(_py_f_1d, 2), tuple[onp.Array1D[np.float64], onp.Array1D[
 assert_type(vq.kmeans2(_f32_1d, _py_f_1d), tuple[onp.Array1D[np.float64 | Any], onp.Array1D[np.int32]])
 assert_type(vq.kmeans2(_f64_1d, _py_f_1d), tuple[onp.Array1D[np.float64], onp.Array1D[np.int32]])
 assert_subtype[tuple[onp.ArrayND[np.float64 | Any], onp.Array1D[np.int32]]](vq.kmeans2(_f64_nd, 2))
+assert_subtype[tuple[onp.ArrayND[np.float64], onp.Array1D[np.int32]]](vq.kmeans2(_any_nd, 2))
 assert_type(vq.kmeans2(_f64_2d, 2, seed=0), tuple[onp.ArrayND[np.float64 | Any], onp.Array1D[np.int32]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(vq.kmeans2(_f64_1d, _py_f_1d, seed=0), tuple[onp.ArrayND[np.float64 | Any], onp.Array1D[np.int32]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
