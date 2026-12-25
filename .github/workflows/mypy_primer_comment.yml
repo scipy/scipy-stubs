@@ -67,13 +67,27 @@ jobs:
           echo '## `mypy_primer` results' >> comment.md
           if [ -s "$RUNNER_TEMP/artifacts/mypy_primer.diff" ]; then
             echo "has-changes=true" >> "$GITHUB_OUTPUT"
-            echo '<details>' >> comment.md
-            echo '<summary>⚠️ Changes were detected when running mypy on open source projects</summary>' >> comment.md
+            echo '⚠️ Changes were detected when running mypy on open source projects' >> comment.md
             echo '' >> comment.md
-            echo '```diff' >> comment.md
-            cat "$RUNNER_TEMP/artifacts/mypy_primer.diff" >> comment.md
-            echo '```' >> comment.md
-            echo '</details>' >> comment.md
+            # Write a separate diff for each project
+            awk '
+              function flush() {
+                if (diff) {
+                  printf "<details>\n<summary>%s: +%d -%d</summary>\n\n", project, added, removed
+                  printf "```diff\n%s```\n\n</details>\n\n", diff
+                }
+                diff = ""; added = removed = 0
+              }
+              /^[A-Za-z0-9._-]+ \(https:[A-Za-z0-9.\/_-]+\)$/ {
+                flush()
+                project = "<a href=\"" substr($2, 2, length($2) - 2) "\">" $1 "</a>"
+                next
+              }
+              /^\+/ { added++ }
+              /^-/ { removed++ }
+              { diff = diff $0 "\n" }
+              END { flush() }
+            ' "$RUNNER_TEMP/artifacts/mypy_primer.diff" >> comment.md
           else
             echo "has-changes=false" >> "$GITHUB_OUTPUT"
             echo '✅ No ecosystem changes detected' >> comment.md
