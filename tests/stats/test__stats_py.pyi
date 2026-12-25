@@ -917,6 +917,8 @@ assert_type(describe(_f32_1d, axis=None), DescribeResult[np.float32, np.float32]
 assert_type(describe(_f64_1d, axis=None), DescribeResult[np.float64, np.float64])
 assert_type(describe(_f64_2d, axis=None), DescribeResult[np.float64, np.float64])
 
+assert_type(describe(_f64_2d, nan_policy="omit").nobs, np.int64 | Any)
+
 # skewtest
 
 assert_type(skewtest(_py_f_1d), SkewtestResult[np.float64])
