@@ -123,6 +123,11 @@ docdict: Final[dict[str, str]] = ...
 docdict_discrete: Final[dict[str, str]] = ...
 parse_arg_template: Final[str] = ...
 
+@type_check_only
+class _ExpectOpts(_QuadOpts, total=False):
+    limlst: int | npc.integer
+    maxp1: int | npc.integer
+
 class rv_frozen(Generic[_RVT_co, _FloatNDT_co]):
     dist: _RVT_co
     args: _RVArgs[float | _FloatNDT_co]
@@ -227,7 +232,7 @@ class rv_frozen(Generic[_RVT_co, _FloatNDT_co]):
         conditional: _Bool = False,
         *,
         complex_func: onp.ToFalse = False,
-        **kwds: Unpack[_QuadOpts],
+        **kwds: Unpack[_ExpectOpts],
     ) -> np.float64: ...
     @overload  # complex_func: True
     def expect(
@@ -239,7 +244,7 @@ class rv_frozen(Generic[_RVT_co, _FloatNDT_co]):
         conditional: _Bool = False,
         *,
         complex_func: onp.ToTrue,
-        **kwds: Unpack[_QuadOpts],
+        **kwds: Unpack[_ExpectOpts],
     ) -> np.complex128: ...
 
     #
@@ -808,7 +813,7 @@ class rv_continuous(_rv_mixin, rv_generic):
         conditional: bool = False,
         *,
         complex_func: onp.ToFalse = False,
-        **kwds: Unpack[_QuadOpts],
+        **kwds: Unpack[_ExpectOpts],
     ) -> np.float64: ...
     @overload  # complex_func: True
     def expect(
@@ -823,7 +828,7 @@ class rv_continuous(_rv_mixin, rv_generic):
         conditional: bool = False,
         *,
         complex_func: onp.ToTrue,
-        **kwds: Unpack[_QuadOpts],
+        **kwds: Unpack[_ExpectOpts],
     ) -> np.complex128: ...
 
     #

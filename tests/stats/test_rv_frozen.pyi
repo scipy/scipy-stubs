@@ -57,6 +57,7 @@ assert_type(d.levy_stable(_f64_nd, 0.5).parameterization, Literal["S0", "S1"])
 assert_type(d.uniform().expect(), _Float)
 assert_type(d.uniform(0).expect(), _Float)
 assert_type(d.uniform(0.5, 2).expect(), _Float)
+assert_type(d.uniform().expect(limlst=100, maxp1=100), _Float)
 assert_type(d.uniform().expect(_f2c, complex_func=True), np.complex128)
 ###
 
