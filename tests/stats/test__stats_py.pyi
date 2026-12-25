@@ -1211,6 +1211,7 @@ assert_type(pointbiserialr(_bool_2d, _f64_2d, axis=None), _CorrelationResult[np.
 assert_type(pointbiserialr(_bool_2d, _f32_2d, axis=None), _CorrelationResult[np.float32])
 assert_type(pointbiserialr(_i16_2d, _f32_2d, axis=None), _CorrelationResult[np.float64 | Any])
 
+assert_type(pointbiserialr(_bool_nd, _f64_nd), _CorrelationResult[np.float64 | Any])  # pyrefly:ignore[assert-type]
 assert_type(pointbiserialr(_bool_nd, _i64_nd, keepdims=True), _CorrelationResult[onp.ArrayND[np.float64]])
 assert_type(pointbiserialr(_bool_nd, _f64_nd, axis=(1, 2), keepdims=True), _CorrelationResult[onp.ArrayND[np.float64]])
 assert_type(pointbiserialr(_bool_nd, _f32_nd, keepdims=True), _CorrelationResult[onp.ArrayND[np.float32]])
