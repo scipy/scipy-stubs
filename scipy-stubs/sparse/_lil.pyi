@@ -324,7 +324,7 @@ class lil_array(_lil_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     #
     @override
     def reshape(  # type: ignore[override]  # pyright: ignore[reportIncompatibleMethodOverride]  # ty: ignore[incompatible-method-override]
-        self, /, *shape: SupportsIndex | tuple[SupportsIndex, ...], order: Literal["C", "F"] = "C", copy: bool = False
+        self, /, *shape: SupportsIndex | Sequence[SupportsIndex], order: Literal["C", "F"] = "C", copy: bool = False
     ) -> lil_array[_ScalarT_co]: ...
 
 class lil_matrix(_lil_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT_co]):  # pyright: ignore[reportIncompatibleMethodOverride]  # zuban: ignore[misc]
@@ -569,7 +569,7 @@ class lil_matrix(_lil_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     #
     @override
     def reshape(  # type: ignore[override]  # pyright: ignore[reportIncompatibleMethodOverride]  # ty: ignore[incompatible-method-override]
-        self, /, *shape: SupportsIndex | tuple[SupportsIndex, ...], order: Literal["C", "F"] = "C", copy: bool = False
+        self, /, *shape: SupportsIndex | Sequence[SupportsIndex], order: Literal["C", "F"] = "C", copy: bool = False
     ) -> lil_matrix[_ScalarT_co]: ...
 
     # NOTE: using `@override` together with `@overload` causes stubtest to crash...
