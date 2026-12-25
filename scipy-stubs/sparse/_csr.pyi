@@ -1,3 +1,4 @@
+from collections.abc import Sequence
 from typing import Any, ClassVar, Generic, Literal, Never, Self, SupportsIndex, overload, override, type_check_only
 from typing_extensions import TypeIs, TypeVar, deprecated
 
@@ -181,11 +182,15 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 2-d shape-like, dtype: float64-like | None
+    @overload  # 2-d shape-like | 2-d ~float64, dtype: float64-like | None
     def __init__[IndexT: onp.ToJustInt1D](
         self: csr_array[np.float64, tuple[int, int]],
         /,
-        arg1: _ToShape2D | _ToData[onp.ToArray1D[_Scalar, _Scalar], IndexT],
+        arg1: (
+            _ToShape2D
+            | nptc.CanArray[tuple[int, int], np.dtype[npc.floating64]]
+            | _ToData[onp.ToArray1D[_Scalar, _Scalar], IndexT]
+        ),
         shape: _ToShapeND | None = None,
         dtype: onp.AnyFloat64DType | None = None,
         copy: bool = False,
@@ -212,28 +217,6 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         dtype: onp.AnyBoolDType | None = None,
         copy: bool = False,
         *,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # 2-d shape-like, dtype: int-like
-    def __init__[IndexT: onp.ToJustInt1D](
-        self: csr_array[np.int64, tuple[int, int]],
-        /,
-        arg1: _ToShape2D | _ToData[onp.ToArray1D[_Scalar, _Scalar], IndexT],
-        shape: _ToShapeND | None = None,
-        *,
-        dtype: onp.AnyIntDType,
-        copy: bool = False,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # 1-d shape-like, dtype: complex128-like
-    def __init__(
-        self: csr_array[np.complex128, tuple[int]],
-        /,
-        arg1: _ToShape1D,
-        shape: _ToShape1D | None = None,
-        *,
-        dtype: onp.AnyComplex128DType,
-        copy: bool = False,
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like, dtype: complex128-like
@@ -269,11 +252,27 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 2-d shape-like | 2-d array-like ~int, dtype: int-like | None
+    @overload  # 2-d shape-like | 2-d ~int, dtype: int-like | None
     def __init__[IndexT: onp.ToJustInt1D](
         self: csr_array[np.int64, tuple[int, int]],
         /,
-        arg1: _ToShape2D | onp.ToJustInt64Strict2D | _ToData[list[int], IndexT],
+        arg1: (
+            _ToShape2D
+            | nptc.CanArray[tuple[int, int], np.dtype[np.int64]]
+            | _ToData[onp.ToArray1D[_Scalar, _Scalar], IndexT]
+            | _ToData[list[int], IndexT]
+        ),
+        shape: _ToShapeND | None = None,
+        dtype: onp.AnyIntDType | None = None,
+        copy: bool = False,
+        *,
+        maxprint: int | None = None,
+    ) -> None: ...
+    @overload  # 2-d sequence ~int, dtype: int-like | None  (separate for pyright)
+    def __init__(
+        self: csr_array[np.int64, tuple[int, int]],
+        /,
+        arg1: Sequence[Sequence[int | np.int64] | onp.CanArrayND[np.int64]],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyIntDType | None = None,
         copy: bool = False,
@@ -291,22 +290,33 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 2-d array-like ~float, dtype: float64-like | None
+    @overload  # (data, ij) | (data, indices, indptr) ~float, dtype: float64-like | None
     def __init__[IndexT: onp.ToJustInt1D](
         self: csr_array[np.float64, tuple[int, int]],
         /,
-        arg1: onp.ToJustFloat64Strict2D | _ToData[list[float], IndexT],
+        arg1: _ToData[list[float], IndexT],
         shape: _ToShape1D | _ToShapeND | None = None,
         dtype: onp.AnyFloat64DType | None = None,
         copy: bool = False,
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 1-d array-like ~complex, dtype: complex128-like | None
+    @overload  # 2-d sequence +float, dtype: float64-like | None  (separate for pyright)
+    def __init__(
+        self: csr_array[np.float64, tuple[int, int]],
+        /,
+        arg1: Sequence[Sequence[float] | onp.CanArrayND[npc.floating64]],
+        shape: _ToShape1D | _ToShapeND | None = None,
+        dtype: onp.AnyFloat64DType | None = None,
+        copy: bool = False,
+        *,
+        maxprint: int | None = None,
+    ) -> None: ...
+    @overload  # 1-d shape-like | 1-d array-like ~complex, dtype: complex128-like | None
     def __init__(
         self: csr_array[np.complex128, tuple[int]],
         /,
-        arg1: onp.ToJustComplex128Strict1D,
+        arg1: _ToShape1D | onp.ToJustComplex128Strict1D,
         shape: _ToShape1D | None = None,
         dtype: onp.AnyComplex128DType | None = None,
         copy: bool = False,
@@ -317,7 +327,7 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
     def __init__[IndexT: onp.ToJustInt1D](
         self: csr_array[np.complex128, tuple[int, int]],
         /,
-        arg1: onp.ToJustComplex128Strict2D | _ToData[list[complex], IndexT],
+        arg1: onp.ToArray2D[complex, npc.complexfloating128] | _ToData[list[complex], IndexT],
         shape: _ToShape1D | _ToShapeND | None = None,
         dtype: onp.AnyComplex128DType | None = None,
         copy: bool = False,
@@ -350,7 +360,12 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
     def __init__[IndexT: onp.ToJustInt1D](
         self,
         /,
-        arg1: onp.ToComplex1D | onp.ToComplex2D | _spbase[Any, _ShapeT_co] | _ToData[onp.ToComplex1D, IndexT],
+        arg1: (
+            onp.CanArrayND[_Scalar]
+            | Sequence[onp.ToComplex | onp.ToComplex1D]
+            | _spbase[Any, _ShapeT_co]
+            | _ToData[onp.ToComplex1D, IndexT]
+        ),
         shape: _ToShapeND | None = None,
         dtype: npt.DTypeLike | None = None,
         copy: bool = False,
