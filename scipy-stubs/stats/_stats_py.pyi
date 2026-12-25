@@ -1426,7 +1426,7 @@ def tmean[InexactT: npc.inexact](
     axis: int,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> InexactT | onp.ArrayND[InexactT]: ...
+) -> onp.ArrayND[InexactT] | Any: ...
 @overload  # ?d +integer, axis=<given>
 def tmean(
     a: onp.ArrayND[npc.integer | np.bool, _JustAnyShape],
@@ -1436,7 +1436,7 @@ def tmean(
     axis: int,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> np.float64 | onp.ArrayND[np.float64]: ...
+) -> onp.ArrayND[np.float64] | Any: ...
 @overload  # 1d T@inexact, axis=<given>
 def tmean[InexactT: npc.inexact](
     a: onp.ToArrayStrict1D[InexactT, InexactT],
@@ -1506,7 +1506,7 @@ def tmean[InexactT: npc.inexact](
     axis: int | tuple[int, ...],
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> InexactT | onp.ArrayND[InexactT]: ...
+) -> onp.ArrayND[InexactT] | Any: ...
 @overload  # Nd +integer, axis=<given>
 def tmean(
     a: onp.ArrayND[npc.integer | np.bool],
@@ -1516,7 +1516,7 @@ def tmean(
     axis: int | tuple[int, ...],
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> np.float64 | onp.ArrayND[np.float64]: ...
+) -> onp.ArrayND[np.float64] | Any: ...
 @overload  # S@Nd T@inexact, keepdims=True
 def tmean[InexactT: npc.inexact, ShapeT: tuple[int, ...]](
     a: onp.ArrayND[InexactT, ShapeT],
@@ -1559,6 +1559,7 @@ def tmean(
 ) -> onp.ArrayND[np.complex128]: ...
 
 #
+# NOTE: `?d` input is assumed to be 1d (0d result), and `Nd` to be >2d input or a tuple `axis` (>0d result)
 @overload  # ?d T@inexact
 def tvar[InexactT: npc.inexact](
     a: onp.ArrayND[InexactT, _JustAnyShape],
@@ -1569,7 +1570,7 @@ def tvar[InexactT: npc.inexact](
     *,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> InexactT | onp.ArrayND[InexactT]: ...
+) -> InexactT | Any: ...
 @overload  # ?d +integer
 def tvar(
     a: onp.ArrayND[npc.integer | np.bool, _JustAnyShape],
@@ -1580,7 +1581,7 @@ def tvar(
     *,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> np.float64 | onp.ArrayND[np.float64]: ...
+) -> np.float64 | Any: ...
 @overload  # 1d T@inexact
 def tvar[InexactT: npc.inexact](
     a: onp.ToArrayStrict1D[InexactT, InexactT],
@@ -1657,7 +1658,7 @@ def tvar[InexactT: npc.inexact](
     *,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> InexactT | onp.ArrayND[InexactT]: ...
+) -> onp.ArrayND[InexactT] | Any: ...
 @overload  # Nd +integer
 def tvar(
     a: onp.ArrayND[npc.integer | np.bool],
@@ -1668,7 +1669,7 @@ def tvar(
     *,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> np.float64 | onp.ArrayND[np.float64]: ...
+) -> onp.ArrayND[np.float64] | Any: ...
 @overload  # ?d T@inexact, axis=None
 def tvar[InexactT: npc.inexact](
     a: _ToGenericND[InexactT],
@@ -1752,6 +1753,7 @@ tstd = tvar
 tsem = tvar
 
 # keep in sync with `tmax`, and structurally with `tvar` and `tmean`
+# NOTE: `?d` input is assumed to be 1d (0d result), and `Nd` to be >2d input or a tuple `axis` (>0d result)
 @overload  # ?d T@inexact
 def tmin[InexactT: npc.inexact](
     a: onp.ArrayND[InexactT, _JustAnyShape],
@@ -1761,7 +1763,7 @@ def tmin[InexactT: npc.inexact](
     nan_policy: NanPolicy = "propagate",
     *,
     keepdims: L[False] = False,
-) -> InexactT | onp.ArrayND[InexactT]: ...
+) -> InexactT | Any: ...
 @overload  # ?d T@+integer
 def tmin[ScalarT: npc.integer | np.bool](
     a: onp.ArrayND[ScalarT, _JustAnyShape],
@@ -1771,7 +1773,7 @@ def tmin[ScalarT: npc.integer | np.bool](
     nan_policy: NanPolicy = "propagate",
     *,
     keepdims: L[False] = False,
-) -> ScalarT | onp.ArrayND[ScalarT]: ...
+) -> ScalarT | Any: ...
 @overload  # 1d T@inexact
 def tmin[InexactT: npc.inexact](
     a: onp.ToArrayStrict1D[InexactT, InexactT],
@@ -1881,7 +1883,7 @@ def tmin[ScalarT: npc.number | np.bool](
     nan_policy: NanPolicy = "propagate",
     *,
     keepdims: L[False] = False,
-) -> ScalarT | onp.ArrayND[ScalarT]: ...
+) -> onp.ArrayND[ScalarT] | Any: ...
 @overload  # ?d T@+number, axis=None
 def tmin[ScalarT: npc.number | np.bool](
     a: _ToGenericND[ScalarT],
@@ -1974,6 +1976,7 @@ def tmin(
 ) -> onp.ArrayND[np.complex128]: ...
 
 # keep in sync with `tmin`, and structurally with `tvar` and `tmean`
+# NOTE: `?d` input is assumed to be 1d (0d result), and `Nd` to be >2d input or a tuple `axis` (>0d result)
 @overload  # ?d T@inexact
 def tmax[InexactT: npc.inexact](
     a: onp.ArrayND[InexactT, _JustAnyShape],
@@ -1983,7 +1986,7 @@ def tmax[InexactT: npc.inexact](
     nan_policy: NanPolicy = "propagate",
     *,
     keepdims: L[False] = False,
-) -> InexactT | onp.ArrayND[InexactT]: ...
+) -> InexactT | Any: ...
 @overload  # ?d T@+integer
 def tmax[ScalarT: npc.integer | np.bool](
     a: onp.ArrayND[ScalarT, _JustAnyShape],
@@ -1993,7 +1996,7 @@ def tmax[ScalarT: npc.integer | np.bool](
     nan_policy: NanPolicy = "propagate",
     *,
     keepdims: L[False] = False,
-) -> ScalarT | onp.ArrayND[ScalarT]: ...
+) -> ScalarT | Any: ...
 @overload  # 1d T@inexact
 def tmax[InexactT: npc.inexact](
     a: onp.ToArrayStrict1D[InexactT, InexactT],
@@ -2103,7 +2106,7 @@ def tmax[ScalarT: npc.number | np.bool](
     nan_policy: NanPolicy = "propagate",
     *,
     keepdims: L[False] = False,
-) -> ScalarT | onp.ArrayND[ScalarT]: ...
+) -> onp.ArrayND[ScalarT] | Any: ...
 @overload  # ?d T@+number, axis=None
 def tmax[ScalarT: npc.number | np.bool](
     a: _ToGenericND[ScalarT],
