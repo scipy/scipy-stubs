@@ -57,6 +57,7 @@ assert_type(_tri.lift_points(_f64_1d), onp.Array1D[np.float64])
 assert_type(_tri.lift_points(_f64_2d), onp.Array2D[np.float64])
 assert_type(_tri.lift_points(_f64_3d), onp.Array3D[np.float64])
 assert_type(_tri.lift_points(_f64_nd), onp.ArrayND[np.float64])
+assert_type(_tri.lift_points(_bool_2d), onp.Array2D[np.float64])
 
 ###
 # ConvexHull
