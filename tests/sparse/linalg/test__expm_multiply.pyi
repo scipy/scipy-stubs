@@ -86,9 +86,9 @@ assert_type(expm_multiply(_sparse_f32_2d, _dense_f32_1d), onp.Array1D[np.float32
 assert_type(expm_multiply(_sparse_f32_2d, _dense_f32_2d), onp.Array2D[np.float32])
 assert_type(expm_multiply(_sparse_f32_2d, _dense_f32_nd), onp.ArrayND[np.float32])
 
-assert_type(expm_multiply(_linop_f32, _dense_f32_1d), onp.Array1D[np.float32])
-assert_type(expm_multiply(_linop_f32, _dense_f32_2d), onp.Array2D[np.float32])
-assert_type(expm_multiply(_linop_f32, _dense_f32_nd), onp.ArrayND[np.float32])
+assert_type(expm_multiply(_linop_f32, _dense_f32_1d), onp.Array1D[Any])
+assert_type(expm_multiply(_linop_f32, _dense_f32_2d), onp.Array2D[Any])
+assert_type(expm_multiply(_linop_f32, _dense_f32_nd), onp.ArrayND[Any])
 
 assert_type(expm_multiply(_dense_f32_2d, _dense_i64_2d), onp.Array2D[Any])
 assert_type(expm_multiply(_dense_f32_2d, _dense_c64_2d), onp.Array2D[np.complex64 | Any])
@@ -98,6 +98,7 @@ assert_type(expm_multiply(_dense_f32_2d, _dense_c128_2d), onp.Array2D[np.complex
 assert_type(expm_multiply(_dense_i8_2d, _sparse_f32_2d), _spbase[np.float64, tuple[int, int]])
 assert_type(expm_multiply(_dense_f32_2d, _sparse_f32_2d), _spbase[np.float32, tuple[int, int]])
 assert_type(expm_multiply(_linop_i8, _sparse_i8_2d), _spbase[np.float64, tuple[int, int]])
+assert_type(expm_multiply(_linop_f32, _sparse_f32_2d), _spbase[Any, tuple[int, int]])
 assert_type(expm_multiply(_dense_f32_2d, _sparse_i64_2d), _spbase[Any, tuple[int, int]])
 assert_type(expm_multiply(_dense_f32_2d, _sparse_c64_2d), _spbase[np.complex64 | Any, tuple[int, int]])
 assert_type(expm_multiply(_dense_c128_2d, _sparse_f64_2d), _spbase[np.complex128, tuple[int, int]])

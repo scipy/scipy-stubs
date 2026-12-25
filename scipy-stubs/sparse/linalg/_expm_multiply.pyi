@@ -59,7 +59,7 @@ def expm_multiply(
 ) -> _spbase[np.float64, tuple[int, int]]: ...
 @overload  # ~sparse, T@inexact, +f32
 def expm_multiply[InexactT: npc.inexact](
-    A: _ToLinearOperator[InexactT],
+    A: _spbase[InexactT, tuple[int, int]] | onp.ArrayND[InexactT],
     B: _spbase[np.float32 | np.float16 | npc.integer16 | npc.integer8 | np.bool, tuple[int, int]],
     start: None = None,
     stop: None = None,
@@ -119,7 +119,7 @@ def expm_multiply[ShapeT: tuple[int, ...]](
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # ~dense, T@inexact, +f32
 def expm_multiply[InexactT: npc.inexact, ShapeT: tuple[int, ...]](
-    A: _ToLinearOperator[InexactT],
+    A: _spbase[InexactT, tuple[int, int]] | onp.ArrayND[InexactT],
     B: onp.ArrayND[np.float32 | np.float16 | npc.integer16 | npc.integer8 | np.bool, ShapeT],
     start: None = None,
     stop: None = None,
