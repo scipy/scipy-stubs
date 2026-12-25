@@ -73,7 +73,7 @@ class _VectorizedFunc[InputT: np.bool | npc.signedinteger | npc.inexact, OutputT
 @type_check_only
 class _GaussianKwargs(TypedDict, total=False):
     truncate: float
-    radius: _Ints
+    radius: _Ints | None
 
 ###
 # On numpy<2.1, pyright reports 40 false positive incompatible overload errors here.

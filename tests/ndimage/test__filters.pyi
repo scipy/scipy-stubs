@@ -176,6 +176,7 @@ assert_type(laplace(f64_nd, axes=1), onp.ArrayND[np.float64])
 # gaussian_laplace
 
 assert_type(gaussian_laplace(f64_2d, sigma=1), onp.Array2D[np.float64])
+assert_type(gaussian_laplace(f64_2d, sigma=1, radius=None), onp.Array2D[np.float64])
 assert_type(gaussian_laplace(f32_2d, sigma=1, axes=_axes), onp.Array2D[np.float32])
 assert_type(gaussian_laplace(int_2d, sigma=1), onp.ArrayND[np.intp])
 assert_type(gaussian_laplace(float_2d, sigma=1), onp.ArrayND[np.float64])
@@ -188,6 +189,7 @@ assert_type(gaussian_laplace(i32_2d, sigma=1, output=f64_2d), onp.ArrayND[np.flo
 # gaussian_gradient_magnitude
 
 assert_type(gaussian_gradient_magnitude(f64_2d, sigma=1), onp.Array2D[np.float64])
+assert_type(gaussian_gradient_magnitude(f64_2d, sigma=1, radius=None), onp.Array2D[np.float64])
 assert_type(gaussian_gradient_magnitude(f32_2d, sigma=1, axes=_axes), onp.Array2D[np.float32])
 assert_type(gaussian_gradient_magnitude(int_2d, sigma=1), onp.ArrayND[np.intp])
 assert_type(gaussian_gradient_magnitude(float_2d, sigma=1), onp.ArrayND[np.float64])
