@@ -32,11 +32,14 @@ type _Float2D = onp.Array2D[np.float64]
 type _FloatND = onp.ArrayND[np.float64]
 type _TCK1D = tuple[_Float1D, _Float1D, int]
 type _TCK2D = tuple[_Float1D, list[_Float1D], int]
+type _TCKND = tuple[_Float1D, _FloatND, int]
 type _OutTCK2 = list[Any]
 type _OutTCKU1 = tuple[list[Any], _Float1D]
 
 tck_1d: _TCK1D
 tck_2d: _TCK2D
+tck_a2d: tuple[_Float1D, _Float2D, int]
+tck_and: _TCKND
 tck_nd: list[_Float1D | list[_Float1D] | int]
 tck_any: tuple[Any, Any, Any]
 tck_prep, _ = splprep(_f64_2d)
@@ -116,12 +119,14 @@ assert_type(insert(0.5, tck_any), Any)
 assert_type(splder(bspl), BSpline[np.float64])
 assert_type(splder(tck_1d), _TCK1D)
 assert_type(splder(tck_1d, _i64), _TCK1D)
-assert_type(splder(tck_2d), _TCK2D)
+assert_type(splder(tck_a2d), _TCKND)
+assert_subtype[_TCKND](splder(tck_and))
 
 assert_type(splantider(bspl), BSpline[np.float64])
 assert_type(splantider(tck_1d), _TCK1D)
 assert_type(splantider(tck_1d, _i64), _TCK1D)
-assert_type(splantider(tck_2d), _TCK2D)
+assert_type(splantider(tck_a2d), _TCKND)
+assert_subtype[_TCKND](splantider(tck_and))
 
 ###
 # splrep
