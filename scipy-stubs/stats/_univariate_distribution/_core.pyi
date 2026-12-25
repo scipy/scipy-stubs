@@ -206,17 +206,17 @@ class _BaseDistribution(_ProbabilityDistribution[_XT_co], Generic[_XT_co, _Shape
     ) -> onp.ArrayND[_XT, _ShapeT1]: ...
     @overload
     def sample(
-        self: _BaseDistribution[_XT, _ShapeT1],
+        self: _BaseDistribution[_XT, onp.AtLeast1D],
         /,
         shape: SupportsIndex | Iterable[SupportsIndex],
         *,
         method: _SampleMethod | None = None,
         rng: _ToQRNG = None,
-    ) -> onp.ArrayND[_XT, _ShapeT1] | onp.ArrayND[_XT]: ...  # first union type is needed on `numpy<2.1`
+    ) -> onp.ArrayND[_XT]: ...
     @overload
     def sample(
         self, /, shape: SupportsIndex | Iterable[SupportsIndex], *, method: _SampleMethod | None = None, rng: _ToQRNG = None
-    ) -> _XT_co | onp.ArrayND[_XT_co, _ShapeT1] | onp.ArrayND[_XT_co]: ...  # first union type is needed on `numpy<2.1`
+    ) -> onp.ArrayND[_XT_co] | Any: ...
 
     #
     @override
