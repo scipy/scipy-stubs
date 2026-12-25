@@ -31,7 +31,13 @@ type _ToData2[ScalarT: npc.number | np.bool, IndexT] = tuple[
 type _ToData3[ScalarT: npc.number | np.bool] = tuple[onp.ArrayND[ScalarT], onp.ArrayND[npc.integer], onp.ArrayND[npc.integer]]
 type _ToData[ScalarT: npc.number | np.bool, IndexT] = _ToData2[ScalarT, IndexT] | _ToData3[ScalarT]
 
-type _ToAnyBSR = tuple[SupportsIndex, ...] | onp.ToComplex2D | _spbase | tuple[onp.ToComplex1D, onp.ToJustInt2D]
+type _ToAnyBSR = (
+    tuple[SupportsIndex, ...]
+    | onp.ToComplex2D
+    | _spbase
+    | tuple[onp.ToComplex1D, onp.ToJustInt2D]
+    | tuple[onp.ToComplex3D, onp.ToJustInt1D, onp.ToJustInt1D]
+)
 
 _ScalarT_co = TypeVar("_ScalarT_co", bound=npc.number | np.bool, default=Any, covariant=True)
 

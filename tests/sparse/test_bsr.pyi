@@ -14,6 +14,7 @@ _py_b_2d: list[list[bool]]
 _py_i_2d: list[list[int]]
 _py_f_2d: list[list[float]]
 _py_2d_c: list[list[complex]]
+_py_i_3d: list[list[list[int]]]
 
 _dtype: np.dtype[ScalarType]
 
@@ -141,6 +142,7 @@ assert_type(bsr_array(_bsr_spec3, _shape2), bsr_array[ScalarType])  # type: igno
 assert_type(bsr_array(_bsr_spec3, shape=_shape2), bsr_array[ScalarType])  # type: ignore[assert-type]
 # pyrefly: ignore [assert-type]
 assert_type(bsr_array(_bsr_spec3, blocksize=(2, 2)), bsr_array[ScalarType])  # type: ignore[assert-type]
+assert_type(bsr_array((_py_i_3d, _py_i_1d, _py_i_1d)), bsr_array[Any])
 
 # pyrefly: ignore [assert-type]
 assert_type(bsr_matrix(_bsr_spec3), bsr_matrix[ScalarType])  # type: ignore[assert-type] # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
