@@ -18,7 +18,7 @@ def fmin_cobyla(
         Callable[Concatenate[onp.Array1D[np.float64], ...], onp.ToFloat]
         | Callable[[onp.Array1D[np.float64]], onp.ToFloat]  # workaround for https://github.com/python/mypy/issues/22723
     ),
-    x0: onp.ToArray1D,
+    x0: onp.ToFloat1D,
     cons: _Constraint | Sequence[_Constraint],
     args: tuple[object, ...] = (),
     consargs: tuple[object, ...] | None = None,
