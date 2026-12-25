@@ -1090,6 +1090,7 @@ def hilbert(
 ) -> onp.ArrayND[np.complex128 | Any, _WorkaroundForPyright]: ...
 
 #
+# the `| tuple[Any, ...]` in the fallback avoids a false positive overlap in pyright with `numpy<2.1`
 @overload  # float64 | integer | bool, known shape
 def hilbert2[Shape2T: tuple[int, int, *tuple[int, ...]]](
     x: nptc.CanArray[Shape2T, np.dtype[np.float64 | npc.integer | np.bool]],
@@ -1117,7 +1118,7 @@ def hilbert2(
 @overload  # fallback
 def hilbert2(
     x: onp.ToFloatND, N: int | tuple[int, int] | None = None, axes: tuple[int, int] = (-2, -1)
-) -> onp.ArrayND[np.complex128 | Any, tuple[int, int, *tuple[Any, ...]]]: ...
+) -> onp.ArrayND[np.complex128 | Any, tuple[int, int, *tuple[Any, ...]] | tuple[Any, ...]]: ...
 
 ###
 
