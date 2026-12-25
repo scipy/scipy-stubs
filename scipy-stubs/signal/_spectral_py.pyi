@@ -23,7 +23,7 @@ type _ToInexact32ND = onp.ToArrayND[npc.inexact32, npc.inexact32 | npc.floating1
 type _ToInexact64ND = onp.ToArrayND[complex, npc.inexact64 | npc.integer64 | npc.integer32]
 type _ToInexact80ND = onp.ToArrayND[npc.inexact80, npc.inexact80]
 
-type _Detrend = _TrendType | Literal[False] | Callable[[onp.ArrayND], onp.ArrayND]
+type _Detrend = _TrendType | Literal[False] | Callable[[onp.ArrayND], onp.ArrayND] | None
 type _Scaling = Literal["density", "spectrum"]
 type _LegacyScaling = Literal["psd", "spectrum"]
 type _Average = Literal["mean", "median"]

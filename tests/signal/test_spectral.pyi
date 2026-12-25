@@ -69,6 +69,7 @@ assert_type(welch(_c160_1d), tuple[_F64_1D, _F80_ND])
 assert_type(welch(_f64_1d, window=_f64_1d), tuple[_F64_1D, _F64_ND])
 assert_type(welch(_f64_1d, window=[1.0, 2.0, 3.0]), tuple[_F64_1D, _F64_ND])
 assert_type(welch(_num_1d), tuple[_F64_1D, onp.ArrayND[np.float64 | Any]])
+assert_type(welch(_f64_1d, detrend=None), tuple[_F64_1D, _F64_ND])
 
 # csd
 
@@ -103,6 +104,7 @@ assert_type(spectrogram(_c128_1d, mode="complex"), tuple[_F64_1D, _F64_1D, _C128
 assert_type(spectrogram(_c160_1d, mode="complex"), tuple[_F64_1D, _F64_1D, _C160_ND])
 
 assert_type(spectrogram(_f64_1d, window=_f64_1d), tuple[_F64_1D, _F64_1D, _F64_ND])
+assert_type(spectrogram(_f64_1d, detrend=None), tuple[_F64_1D, _F64_1D, _F64_ND])
 
 # check_{COLA,NOLA}
 
