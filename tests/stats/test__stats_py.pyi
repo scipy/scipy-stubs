@@ -1228,6 +1228,7 @@ assert_type(weightedtau(_f64_1d, _f64_1d, rank=False), _CorrelationResult[np.flo
 assert_type(weightedtau(_f64_1d, _f64_1d, rank=[0, 1, 2]), _CorrelationResult[np.float64])
 assert_type(weightedtau(_f64_2d, _f64_2d, axis=0), _CorrelationResult[onp.Array1D[np.float64]])
 assert_type(weightedtau(_f64_3d, _f64_3d, axis=0), _CorrelationResult[onp.Array2D[np.float64]])
+assert_type(weightedtau(_f64_nd, _f64_nd, axis=0), _CorrelationResult[np.float64 | Any])  # pyrefly:ignore[assert-type]
 assert_type(weightedtau(_f64_nd, _f64_nd, axis=(1, 2), keepdims=True), _CorrelationResult[onp.ArrayND[np.float64]])
 assert_type(weightedtau(_f64_3d, _f64_3d, axis=(1, 2)), _CorrelationResult[np.float64 | Any])
 assert_type(weightedtau(_f64_1d, _f64_1d).correlation, np.float64)
