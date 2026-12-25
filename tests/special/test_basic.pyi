@@ -64,6 +64,7 @@ from scipy.special import (
 )
 
 _bool_nd: onp.ArrayND[np.bool]
+_i64_0d: onp.Array0D[np.int64]
 _i64_nd: onp.ArrayND[np.int64]
 _f32_1d: onp.Array1D[np.float32]
 _f64_1d: onp.Array1D[np.float64]
@@ -296,6 +297,7 @@ assert_type(obl_cv_seq(1, 2, 1.0), onp.Array1D[np.float64])
 
 # comb
 assert_type(comb(5, 2, exact=True), int)
+assert_type(comb(5, _i64_0d, exact=True), int)
 assert_type(comb(5.0, 2.0), np.float64)
 assert_type(comb(5.0, _f64_nd), onp.ArrayND[np.float64])
 assert_type(comb(_f64_nd, 2.0), onp.ArrayND[np.float64])
