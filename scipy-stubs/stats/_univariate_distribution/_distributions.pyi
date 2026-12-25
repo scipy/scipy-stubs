@@ -85,20 +85,14 @@ class Normal(
         cls,
         /,
         *,
-        mu: onp.CanArrayND[FloatT, ShapeT],
-        sigma: onp.CanArrayND[FloatT | npc.integer | np.bool, ShapeT] | onp.ToInt,
+        mu: onp.ArrayND[FloatT, ShapeT],
+        sigma: op.Just[onp.ArrayND[FloatT, ShapeT]] | int,
         dtype: None = None,
         **kw: Unpack[_DistOptsNoDType],
     ) -> Normal[ShapeT, FloatT]: ...
     @overload  # sigma: N-d <known shape, dtype>
     def __new__[FloatT: npc.floating, ShapeT: tuple[int, ...]](  # pyright: ignore[reportOverlappingOverload]
-        cls,
-        /,
-        *,
-        mu: onp.CanArrayND[FloatT | npc.integer | np.bool, ShapeT] | onp.ToInt,
-        sigma: onp.CanArrayND[FloatT, ShapeT],
-        dtype: None = None,
-        **kw: Unpack[_DistOptsNoDType],
+        cls, /, *, mu: int, sigma: onp.CanArrayND[FloatT, ShapeT], dtype: None = None, **kw: Unpack[_DistOptsNoDType]
     ) -> Normal[ShapeT, FloatT]: ...
     @overload  # mu: 0-d <known dtype>, sigma: 0-d
     def __new__[FloatT: npc.floating](
@@ -161,8 +155,8 @@ class Normal(
         self: Normal[ShapeT, FloatT],
         /,
         *,
-        mu: onp.CanArrayND[FloatT, ShapeT],
-        sigma: onp.CanArrayND[FloatT | npc.integer | np.bool, ShapeT] | onp.ToInt,
+        mu: onp.ArrayND[FloatT, ShapeT],
+        sigma: op.Just[onp.ArrayND[FloatT, ShapeT]] | int,
         dtype: None = None,
         **kw: Unpack[_DistOptsNoDType],
     ) -> None: ...
@@ -171,7 +165,7 @@ class Normal(
         self: Normal[ShapeT, FloatT],
         /,
         *,
-        mu: onp.CanArrayND[FloatT | npc.integer | np.bool, ShapeT] | onp.ToInt,
+        mu: int,
         sigma: onp.CanArrayND[FloatT, ShapeT],
         dtype: None = None,
         **kw: Unpack[_DistOptsNoDType],
