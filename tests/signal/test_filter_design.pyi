@@ -199,6 +199,8 @@ assert_type(normalize(_f64_1d, _f32_1d), tuple[onp.ArrayND[Any], onp.Array1D[Any
 assert_type(normalize(_c128_1d, _c128_1d), tuple[onp.ArrayND[np.complex128], onp.Array1D[np.complex128]])
 assert_type(normalize(_f32, _f64_1d), tuple[onp.ArrayND[np.float64], onp.Array1D[np.float64]])
 assert_type(normalize(_f32, _f32_1d), tuple[onp.ArrayND[Any], onp.Array1D[Any]])
+assert_type(normalize(_f64_1d, 2.0), tuple[onp.ArrayND[Any], onp.Array1D[Any]])
+assert_type(normalize(_f64_1d, _f32), tuple[onp.ArrayND[Any], onp.Array1D[Any]])
 
 # sos2tf
 assert_type(sos2tf(_i64_2d), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
