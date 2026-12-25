@@ -3,6 +3,7 @@ from typing import Any, Literal, SupportsIndex, overload
 from typing_extensions import TypeVar
 
 import numpy as np
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -585,9 +586,9 @@ def grey_closing(
     axes: _Ints | None = None,
 ) -> onp.ArrayND[Any]: ...
 
-# keep in sync with `grey_erosion`
+# keep roughly in sync with `grey_erosion`
 @overload
-def morphological_gradient[OutputArrayT: onp.ArrayND[np.bool | npc.integer | npc.floating]](
+def morphological_gradient[OutputArrayT: onp.ArrayND[npc.integer | npc.floating]](
     input: OutputArrayT,
     size: _Ints | None = None,
     footprint: onp.ToFloatND | None = None,
@@ -612,19 +613,6 @@ def morphological_gradient[OutputArrayT: onp.ArrayND[np.bool | npc.integer | npc
     origin: _Origin = 0,
     axes: _Ints | None = None,
 ) -> OutputArrayT: ...
-@overload
-def morphological_gradient(
-    input: onp.SequenceND[bool],
-    size: _Ints | None = None,
-    footprint: onp.ToFloatND | None = None,
-    structure: onp.ToFloatND | None = None,
-    output: None = None,
-    mode: _Mode = "reflect",
-    cval: float = 0.0,
-    origin: _Origin = 0,
-    *,
-    axes: _Ints | None = None,
-) -> onp.ArrayND[np.bool]: ...
 @overload
 def morphological_gradient(
     input: onp.SequenceND[list[int]] | list[int],
@@ -653,7 +641,7 @@ def morphological_gradient(
 ) -> onp.ArrayND[np.float64]: ...
 @overload
 def morphological_gradient(
-    input: onp.ToFloatND,
+    input: onp.ToArrayND[op.JustFloat | op.JustInt, npc.floating | npc.integer],
     size: _Ints | None = None,
     footprint: onp.ToFloatND | None = None,
     structure: onp.ToFloatND | None = None,
@@ -665,9 +653,9 @@ def morphological_gradient(
     axes: _Ints | None = None,
 ) -> onp.ArrayND[Any]: ...
 
-# keep in sync with `grey_erosion`
+# keep roughly in sync with `grey_erosion`
 @overload
-def morphological_laplace[OutputArrayT: onp.ArrayND[np.bool | npc.integer | npc.floating]](
+def morphological_laplace[OutputArrayT: onp.ArrayND[npc.integer | npc.floating]](
     input: OutputArrayT,
     size: _Ints | None = None,
     footprint: onp.ToFloatND | None = None,
@@ -692,19 +680,6 @@ def morphological_laplace[OutputArrayT: onp.ArrayND[np.bool | npc.integer | npc.
     origin: _Origin = 0,
     axes: _Ints | None = None,
 ) -> OutputArrayT: ...
-@overload
-def morphological_laplace(
-    input: onp.SequenceND[bool],
-    size: _Ints | None = None,
-    footprint: onp.ToFloatND | None = None,
-    structure: onp.ToFloatND | None = None,
-    output: None = None,
-    mode: _Mode = "reflect",
-    cval: float = 0.0,
-    origin: _Origin = 0,
-    *,
-    axes: _Ints | None = None,
-) -> onp.ArrayND[np.bool]: ...
 @overload
 def morphological_laplace(
     input: onp.SequenceND[list[int]] | list[int],
@@ -733,7 +708,7 @@ def morphological_laplace(
 ) -> onp.ArrayND[np.float64]: ...
 @overload
 def morphological_laplace(
-    input: onp.ToFloatND,
+    input: onp.ToArrayND[op.JustFloat | op.JustInt, npc.floating | npc.integer],
     size: _Ints | None = None,
     footprint: onp.ToFloatND | None = None,
     structure: onp.ToFloatND | None = None,
