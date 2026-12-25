@@ -29,8 +29,8 @@ class CZT:
         /,
         n: SupportsIndex,
         m: SupportsIndex | None = None,
-        w: onp.ToComplex128 | None = None,
-        a: onp.ToComplex128 = 1 + 0j,
+        w: onp.ToComplex | None = None,
+        a: onp.ToComplex = 1 + 0j,
         *,
         xp: ModuleType | None = None,
         device: object | None = None,
@@ -85,10 +85,20 @@ def czt_points(
     dtype: None = None,
 ) -> onp.Array1D[np.complex128]: ...
 @overload
+def czt_points(
+    m: SupportsIndex,
+    w: onp.ToComplex | None = None,
+    a: onp.ToComplex = 1 + 0j,
+    *,
+    xp: None = None,
+    device: Literal["cpu"] | None = None,
+    dtype: None = None,
+) -> onp.Array1D[np.complex128 | Any]: ...
+@overload
 def czt_points[ComplexT: npc.complexfloating](
     m: SupportsIndex,
-    w: onp.ToComplex128 | None = None,
-    a: onp.ToComplex128 = 1 + 0j,
+    w: onp.ToComplex | None = None,
+    a: onp.ToComplex = 1 + 0j,
     *,
     xp: None = None,
     device: Literal["cpu"] | None = None,
@@ -97,8 +107,8 @@ def czt_points[ComplexT: npc.complexfloating](
 @overload
 def czt_points(
     m: SupportsIndex,
-    w: onp.ToComplex128 | None = None,
-    a: onp.ToComplex128 = 1 + 0j,
+    w: onp.ToComplex | None = None,
+    a: onp.ToComplex = 1 + 0j,
     *,
     xp: ModuleType,
     device: object | None = None,
@@ -146,8 +156,8 @@ def czt(
 def czt(
     x: _ToInexact80ND,
     m: SupportsIndex | None = None,
-    w: onp.ToComplex128 | None = None,
-    a: onp.ToComplex128 = 1 + 0j,
+    w: onp.ToComplex | None = None,
+    a: onp.ToComplex = 1 + 0j,
     *,
     axis: SupportsIndex = -1,
 ) -> onp.ArrayND[np.clongdouble]: ...
@@ -155,8 +165,8 @@ def czt(
 def czt(
     x: onp.ToComplexND,
     m: SupportsIndex | None = None,
-    w: onp.ToComplex128 | None = None,
-    a: onp.ToComplex128 = 1 + 0j,
+    w: onp.ToComplex | None = None,
+    a: onp.ToComplex = 1 + 0j,
     *,
     axis: SupportsIndex = -1,
 ) -> onp.ArrayND[np.complex128 | Any]: ...

@@ -13,6 +13,7 @@ from scipy.signal import CZT, ZoomFFT, czt, czt_points, zoom_fft
 _i64: np.int64
 _f32: np.float32
 _c64: np.complex64
+_f80: np.float128
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 _f64_3d: onp.Array3D[np.float64]
@@ -34,6 +35,7 @@ assert_subtype[onp.ArrayND[np.complex128 | Any]](_czt_transform(_f64_nd))
 assert_type(_czt_transform(_f80_nd), onp.ArrayND[np.clongdouble])
 assert_type(CZT(16, xp=np, device="cpu", dtype=np.complex64), CZT)
 assert_type(CZT(_i64, _i64, _c64, _c64), CZT)
+assert_type(CZT(_i64, _i64, _f80, _f80), CZT)
 
 # ZoomFFT
 
@@ -52,6 +54,7 @@ assert_type(czt_points(16), onp.Array1D[np.complex128])
 assert_type(czt_points(16, dtype=np.complex64), onp.Array1D[np.complex64])
 assert_type(czt_points(16, xp=np), Any)
 assert_type(czt_points(_i64, _c64, _c64), onp.Array1D[np.complex128])
+assert_type(czt_points(_i64, _f80, _f80), onp.Array1D[np.complex128 | Any])
 
 # czt
 
@@ -61,6 +64,7 @@ assert_type(czt(_f64_3d), onp.Array3D[np.complex128])
 assert_subtype[onp.ArrayND[np.complex128]](czt(_f64_nd))
 assert_type(czt(_f80_nd), onp.ArrayND[np.clongdouble])
 assert_type(czt(_f64_1d, _i64, _c64, _c64), onp.Array1D[np.complex128])
+assert_type(czt(_f64_1d, _i64, _f80, _f80), onp.ArrayND[np.complex128 | Any])
 
 # zoom_fft
 
