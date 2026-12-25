@@ -95,3 +95,6 @@ assert_type(lil_mat.getnnz(0), onp.Array1D[np.intp])
 assert_type(lil_arr[_py_i_1d, _py_i_1d], coo_array[ScalarType, tuple[int]])
 assert_type(lil_mat[_py_i_1d, _py_i_1d], lil_matrix[ScalarType])
 assert_type(lil_arr[lil_arr > 0], coo_array[ScalarType, tuple[int]])
+
+# .resize()
+assert_type(lil_arr.resize(shape2), None)
