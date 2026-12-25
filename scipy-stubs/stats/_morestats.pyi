@@ -844,44 +844,14 @@ def boxcox_normmax(
 ) -> onp.Array1D[np.float64]: ...
 
 #
-@overload  # ?d +f64 (workaround)
-def yeojohnson_normmax(
-    x: onp.ArrayND[npc.floating64 | npc.floating32 | npc.floating16 | npc.integer, _JustAnyShape],
-    brack: _Tuple2[onp.ToFloat] | None = None,
-    *,
-    nan_policy: NanPolicy = "propagate",
-) -> onp.Array1D[np.float64] | np.float64: ...
-@overload  # ?d ~f80 (workaround)
-def yeojohnson_normmax(
-    x: onp.ArrayND[npc.floating80, _JustAnyShape],
-    brack: _Tuple2[onp.ToFloat] | None = None,
-    *,
-    nan_policy: NanPolicy = "propagate",
-) -> onp.Array1D[np.longdouble] | np.longdouble: ...
-@overload  # +f64, 1d
-def yeojohnson_normmax(
-    x: onp.ToFloat64Strict1D, brack: _Tuple2[onp.ToFloat] | None = None, *, nan_policy: NanPolicy = "propagate"
-) -> np.float64: ...
-@overload  # ~f80, 1d
-def yeojohnson_normmax(
-    x: onp.ToJustLongDoubleStrict1D, brack: _Tuple2[onp.ToFloat] | None = None, *, nan_policy: NanPolicy = "propagate"
-) -> np.longdouble: ...
-@overload  # +f64, 2d
-def yeojohnson_normmax(
-    x: onp.ToFloat64Strict2D, brack: _Tuple2[onp.ToFloat] | None = None, *, nan_policy: NanPolicy = "propagate"
-) -> onp.Array1D[np.float64]: ...
-@overload  # ~f80, 2d
-def yeojohnson_normmax(
-    x: onp.ToJustLongDoubleStrict2D, brack: _Tuple2[onp.ToFloat] | None = None, *, nan_policy: NanPolicy = "propagate"
-) -> onp.Array1D[np.longdouble]: ...
-@overload  # +f64, ?d
+@overload  # +f64
 def yeojohnson_normmax(
     x: onp.ToFloat64_ND, brack: _Tuple2[onp.ToFloat] | None = None, *, nan_policy: NanPolicy = "propagate"
-) -> onp.Array1D[np.float64] | np.float64: ...
-@overload  # ~f80, ?d
+) -> np.float64: ...
+@overload  # ~f80
 def yeojohnson_normmax(
     x: onp.ToJustLongDoubleND, brack: _Tuple2[onp.ToFloat] | None = None, *, nan_policy: NanPolicy = "propagate"
-) -> onp.Array1D[np.longdouble] | np.longdouble: ...
+) -> np.longdouble: ...
 
 #
 def boxcox_normplot(
