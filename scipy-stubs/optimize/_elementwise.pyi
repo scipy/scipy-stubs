@@ -13,6 +13,12 @@ from scipy._lib._util import _RichResult
 type _Tuple2[T] = tuple[T, T]
 type _Tuple3[T] = tuple[T, T, T]
 
+# workaround for https://github.com/python/mypy/issues/22723
+type _FunArgs[ShapeT: tuple[int, ...]] = (
+    Callable[Concatenate[onp.ArrayND[np.float64, ShapeT], ...], onp.ArrayND[npc.floating]]
+    | Callable[[onp.ArrayND[np.float64, ShapeT]], onp.ArrayND[npc.floating]]
+)
+
 type _F64OrND[ShapeT: tuple[int, ...]] = np.float64 | onp.ArrayND[np.float64, ShapeT] | Any
 
 @type_check_only
@@ -71,7 +77,7 @@ def find_root[ShapeT: tuple[int, ...]](
 ) -> _FindRootResult[ShapeT]: ...
 @overload
 def find_root[ShapeT: tuple[int, ...]](
-    f: Callable[Concatenate[onp.ArrayND[np.float64, ShapeT], ...], onp.ArrayND[npc.floating]],
+    f: _FunArgs[ShapeT],
     init: _Tuple2[onp.ToFloat | onp.ToFloatND],
     /,
     *,
@@ -84,7 +90,7 @@ def find_root[ShapeT: tuple[int, ...]](
 ) -> _FindRootResult[ShapeT]: ...
 @overload
 def find_root[ShapeT: tuple[int, ...]](
-    f: Callable[Concatenate[onp.ArrayND[np.float64, ShapeT], ...], onp.ArrayND[npc.floating]],
+    f: _FunArgs[ShapeT],
     init: _Tuple2[onp.ToFloat | onp.ToFloatND],
     /,
     *,
@@ -97,7 +103,7 @@ def find_root[ShapeT: tuple[int, ...]](
 ) -> _FindRootResult[ShapeT]: ...
 @overload
 def find_root(
-    f: Callable[Concatenate[onp.ArrayND[np.float64], ...], onp.ArrayND[npc.floating]],
+    f: _FunArgs[tuple[Any, ...]],
     init: _Tuple2[onp.ToFloat | onp.ToFloatND],
     /,
     *,
@@ -125,7 +131,7 @@ def find_minimum[ShapeT: tuple[int, ...]](
 ) -> _FindMinResult[ShapeT]: ...
 @overload
 def find_minimum[ShapeT: tuple[int, ...]](
-    f: Callable[Concatenate[onp.ArrayND[np.float64, ShapeT], ...], onp.ArrayND[npc.floating]],
+    f: _FunArgs[ShapeT],
     init: _Tuple3[onp.ToFloat | onp.ToFloatND],
     /,
     *,
@@ -138,7 +144,7 @@ def find_minimum[ShapeT: tuple[int, ...]](
 ) -> _FindMinResult[ShapeT]: ...
 @overload
 def find_minimum[ShapeT: tuple[int, ...]](
-    f: Callable[Concatenate[onp.ArrayND[np.float64, ShapeT], ...], onp.ArrayND[npc.floating]],
+    f: _FunArgs[ShapeT],
     init: _Tuple3[onp.ToFloat | onp.ToFloatND],
     /,
     *,
@@ -151,7 +157,7 @@ def find_minimum[ShapeT: tuple[int, ...]](
 ) -> _FindMinResult[ShapeT]: ...
 @overload
 def find_minimum(
-    f: Callable[Concatenate[onp.ArrayND[np.float64], ...], onp.ArrayND[npc.floating]],
+    f: _FunArgs[tuple[Any, ...]],
     init: _Tuple3[onp.ToFloat | onp.ToFloatND],
     /,
     *,
@@ -180,7 +186,7 @@ def bracket_root[ShapeT: tuple[int, ...]](
 ) -> _BracketRootResult[ShapeT]: ...
 @overload
 def bracket_root[ShapeT: tuple[int, ...]](
-    f: Callable[Concatenate[onp.ArrayND[np.float64, ShapeT], ...], onp.ArrayND[npc.floating]],
+    f: _FunArgs[ShapeT],
     xl0: onp.ToFloat | onp.ToFloatND,
     xr0: onp.ToFloat | onp.ToFloatND | None = None,
     *,
@@ -194,7 +200,7 @@ def bracket_root[ShapeT: tuple[int, ...]](
 ) -> _BracketRootResult[ShapeT]: ...
 @overload
 def bracket_root[ShapeT: tuple[int, ...]](
-    f: Callable[Concatenate[onp.ArrayND[np.float64, ShapeT], ...], onp.ArrayND[npc.floating]],
+    f: _FunArgs[ShapeT],
     xl0: onp.ToFloat | onp.ToFloatND,
     xr0: onp.ToFloat | onp.ToFloatND | None = None,
     *,
@@ -208,7 +214,7 @@ def bracket_root[ShapeT: tuple[int, ...]](
 ) -> _BracketRootResult[ShapeT]: ...
 @overload
 def bracket_root(
-    f: Callable[Concatenate[onp.ArrayND[np.float64], ...], onp.ArrayND[npc.floating]],
+    f: _FunArgs[tuple[Any, ...]],
     xl0: onp.ToFloat | onp.ToFloatND,
     xr0: onp.ToFloat | onp.ToFloatND | None = None,
     *,
@@ -239,7 +245,7 @@ def bracket_minimum[ShapeT: tuple[int, ...]](
 ) -> _BracketMinResult[ShapeT]: ...
 @overload
 def bracket_minimum[ShapeT: tuple[int, ...]](
-    f: Callable[Concatenate[onp.ArrayND[np.float64, ShapeT], ...], onp.ArrayND[npc.floating]],
+    f: _FunArgs[ShapeT],
     xm0: onp.ToFloat | onp.ToFloatND,
     *,
     xl0: onp.ToFloat | onp.ToFloatND | None = None,
@@ -254,7 +260,7 @@ def bracket_minimum[ShapeT: tuple[int, ...]](
 ) -> _BracketMinResult[ShapeT]: ...
 @overload
 def bracket_minimum[ShapeT: tuple[int, ...]](
-    f: Callable[Concatenate[onp.ArrayND[np.float64, ShapeT], ...], onp.ArrayND[npc.floating]],
+    f: _FunArgs[ShapeT],
     xm0: onp.ToFloat | onp.ToFloatND,
     *,
     xl0: onp.ToFloat | onp.ToFloatND | None = None,
@@ -269,7 +275,7 @@ def bracket_minimum[ShapeT: tuple[int, ...]](
 ) -> _BracketMinResult[ShapeT]: ...
 @overload
 def bracket_minimum(
-    f: Callable[Concatenate[onp.ArrayND[np.float64], ...], onp.ArrayND[npc.floating]],
+    f: _FunArgs[tuple[Any, ...]],
     xm0: onp.ToFloat | onp.ToFloatND,
     *,
     xl0: onp.ToFloat | onp.ToFloatND | None = None,

@@ -16,3 +16,4 @@ _f64_2d: onp.Array2D[np.float64]
 # biteopt
 
 assert_type(biteopt(_obj, _f64_2d), OptimizeResult)
+assert_type(biteopt(lambda x: x[0], _f64_2d), OptimizeResult)

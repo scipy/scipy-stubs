@@ -30,7 +30,11 @@ class _SHGOOptions(TypedDict, total=False):
     symmetry: Sequence[int] | bool
     jac: _Fun1D[onp.ToFloat1D] | bool  # gradient
     hess: _Fun1D[onp.ToFloat2D]
-    hessp: Callable[Concatenate[onp.Array1D[np.float64], onp.Array1D[np.float64], ...], onp.ToFloat1D]
+    hessp: (
+        Callable[Concatenate[onp.Array1D[np.float64], onp.Array1D[np.float64], ...], onp.ToFloat1D]
+        # workaround for https://github.com/python/mypy/issues/22723
+        | Callable[[onp.Array1D[np.float64], onp.Array1D[np.float64]], onp.ToFloat1D]
+    )
     minimize_every_iter: bool
     local_iter: int
     infty_constraints: bool
