@@ -57,29 +57,34 @@ type _ToFloat01D = onp.ToFloat | onp.ToFloat1D
 type _ToComplex12D = onp.ToComplex1D | onp.ToComplex2D
 type _ToComplex012D = onp.ToComplex | _ToComplex12D
 type _ToComplex01D = onp.ToComplex | onp.ToComplex1D
+type _ToC128Max1D = onp.ToComplex128 | onp.ToComplex128_1D
+type _ToC128Max2D = _ToC128Max1D | onp.ToComplex128_2D
 
 ###
 
 # numerator, denominator
-type _ToTFContFloat = tuple[_ToFloat12D, onp.ToComplex1D]
-type _ToTFContInexact = tuple[_ToComplex12D, onp.ToComplex1D]
-type _ToTFContInexact64 = tuple[onp.ToComplex128_1D | onp.ToComplex128_2D, onp.ToComplex128_1D]
+type _ToTFContFloat = tuple[_ToFloat012D, _ToComplex01D]
+type _ToTFContInexact = tuple[_ToComplex012D, _ToComplex01D]
+type _ToTFContInexact64 = tuple[_ToC128Max2D, _ToC128Max1D]
 # numerator, denominator, dt
-type _ToTFDisc = tuple[_ToFloat12D, onp.ToComplex1D, onp.ToFloat]
+type _ToTFDisc = tuple[_ToFloat012D, _ToComplex01D, onp.ToFloat]
 
 # zeros, poles, gain
-type _ToZPKContFloat = tuple[onp.ToFloat1D, onp.ToFloat1D, onp.ToFloat]
-type _ToZPKContInexact = tuple[onp.ToComplex1D, onp.ToComplex1D, onp.ToFloat]
-type _ToZPKContInexact64 = tuple[onp.ToComplex128_1D, onp.ToComplex128_1D, onp.ToFloat]
+type _ToZPKContFloat = tuple[_ToFloat01D, _ToFloat01D, onp.ToFloat]
+type _ToZPKContInexact = tuple[_ToComplex01D, _ToComplex01D, onp.ToFloat]
+type _ToZPKContInexact64 = tuple[_ToC128Max1D, _ToC128Max1D, onp.ToFloat]
 # zeros, poles, gain, dt
-type _ToZPKDisc = tuple[onp.ToComplex1D, onp.ToComplex1D, onp.ToFloat, onp.ToFloat]
+type _ToZPKDisc = tuple[_ToComplex01D, _ToComplex01D, onp.ToFloat, onp.ToFloat]
 
 # A, B, C, D
-type _ToSSContFloat = _Tuple4[onp.ToFloat2D]
-type _ToSSContInexact = _Tuple4[onp.ToComplex2D]
-type _ToSSContInexact64 = _Tuple4[onp.ToComplex128_2D]
+type _ToSSContInexact32[InexactT: npc.inexact32] = tuple[
+    onp.Array2D[InexactT], onp.Array2D[InexactT], onp.Array2D[InexactT], onp.Array2D[InexactT] | float
+]
+type _ToSSContFloat = _Tuple4[_ToFloat012D]
+type _ToSSContInexact = _Tuple4[_ToComplex012D]
+type _ToSSContInexact64 = _Tuple4[_ToC128Max2D]
 # A, B, C, D, dt
-type _ToSSDisc = tuple[onp.ToFloat2D, onp.ToFloat2D, onp.ToFloat2D, onp.ToFloat2D, onp.ToFloat]
+type _ToSSDisc = tuple[_ToFloat012D, _ToFloat012D, _ToFloat012D, _ToFloat012D, onp.ToFloat]
 
 type _ToLTIFloat = _ToTFContFloat | _ToZPKContFloat | _ToSSContFloat
 type _ToLTIInexact = _ToTFContInexact | _ToZPKContInexact | _ToSSContInexact
@@ -991,7 +996,7 @@ def place_poles(
 # keep in sync with impulse and step
 @overload
 def lsim[InexactT: npc.inexact32](
-    system: _Tuple4[onp.Array2D[InexactT]],
+    system: _ToSSContInexact32[InexactT],
     U: _ToFloat012D | None,
     T: onp.ToFloat1D,
     X0: _ToComplex01D | None = None,
@@ -1021,7 +1026,7 @@ def lsim(
 # keep in sync with lsim and step
 @overload
 def impulse[InexactT: npc.inexact32](
-    system: _Tuple4[onp.Array2D[InexactT]], X0: _ToComplex01D | None = None, T: onp.ToFloat1D | None = None, N: int | None = None
+    system: _ToSSContInexact32[InexactT], X0: _ToComplex01D | None = None, T: onp.ToFloat1D | None = None, N: int | None = None
 ) -> tuple[onp.Array1D[Any], onp.ArrayND[InexactT]]: ...
 @overload
 def impulse(
@@ -1045,7 +1050,7 @@ def impulse(
 # keep in sync with lsim and impulse
 @overload
 def step[InexactT: npc.inexact32](
-    system: _Tuple4[onp.Array2D[InexactT]], X0: _ToComplex01D | None = None, T: onp.ToFloat1D | None = None, N: int | None = None
+    system: _ToSSContInexact32[InexactT], X0: _ToComplex01D | None = None, T: onp.ToFloat1D | None = None, N: int | None = None
 ) -> tuple[onp.Array1D[Any], onp.ArrayND[InexactT]]: ...
 @overload
 def step(
