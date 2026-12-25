@@ -123,6 +123,7 @@ assert_type(freqz(_f64_1d, _f64_1d, whole=1), tuple[onp.Array1D[np.float64], onp
 assert_type(freqz(_f64_1d, worN=8.0), tuple[onp.Array1D[np.float64], onp.ArrayND[np.complex128]])
 assert_type(freqz(_f64_1d, worN=8j), tuple[onp.Array1D[np.float64], onp.ArrayND[np.complex128]])
 assert_type(freqz(_f64_1d, fs=_i64), tuple[onp.Array1D[np.float64], onp.ArrayND[np.complex128]])
+assert_type(freqz(_f32_1d), tuple[onp.Array1D[np.float64 | Any], onp.ArrayND[np.complex128 | Any]])
 
 # freqz_zpk
 assert_type(freqz_zpk(_f64_1d, _f64_1d, _f64), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]])
