@@ -239,15 +239,15 @@ def geometric_transform(
 
 #
 @overload
-def map_coordinates[NumberT: npc.number](
-    input: onp.ArrayND[NumberT],
+def map_coordinates[ScalarT: npc.number | np.bool](
+    input: onp.ArrayND[ScalarT],
     coordinates: onp.ToFloatND,
     output: None = None,
     order: onp.ToInt = 3,
     mode: _Mode = "constant",
     cval: onp.ToFloat = 0.0,
     prefilter: bool = True,
-) -> onp.ArrayND[NumberT]: ...
+) -> onp.ArrayND[ScalarT]: ...
 @overload
 def map_coordinates(
     input: onp.SequenceND[int],
@@ -341,8 +341,8 @@ def map_coordinates(
 
 #
 @overload
-def affine_transform[NumberT: npc.number](
-    input: onp.ArrayND[NumberT],
+def affine_transform[ScalarT: npc.number | np.bool](
+    input: onp.ArrayND[ScalarT],
     matrix: onp.ToFloat1D | onp.ToFloat2D,
     offset: onp.ToFloat | onp.ToFloat1D = 0.0,
     output_shape: Sequence[int] | None = None,
@@ -351,7 +351,7 @@ def affine_transform[NumberT: npc.number](
     mode: _Mode = "constant",
     cval: onp.ToFloat = 0.0,
     prefilter: bool = True,
-) -> onp.ArrayND[NumberT]: ...
+) -> onp.ArrayND[ScalarT]: ...
 @overload
 def affine_transform(
     input: onp.SequenceND[int],
