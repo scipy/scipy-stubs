@@ -11,7 +11,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._resampling import BootstrapMethod, ResamplingMethod
+from ._resampling import BootstrapMethod, MonteCarloMethod, PermutationMethod, ResamplingMethod
 from ._typing import Alternative, BaseBunch, BunchMixin, NanPolicy, PowerDivergenceStatistic
 
 __all__ = [
@@ -145,6 +145,7 @@ type _RealRange = tuple[_RealLimit, _RealLimit]
 type _ComplexLimit = complex | npc.number
 type _ComplexLimits = tuple[_ComplexLimit | None, _ComplexLimit | None]
 
+type _MonteCarloOrPermutation = MonteCarloMethod | PermutationMethod
 type _Weigher = Callable[[int], float | _Real0D]
 type _ToCDF = Callable[Concatenate[onp.ArrayND[np.float64], ...], onp.ToFloat | onp.ToFloatND]
 
@@ -4503,7 +4504,7 @@ def pearsonr(
     *,
     axis: int = 0,
     alternative: Alternative = "two-sided",
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
 ) -> PearsonRResult[np.float64 | Any, np.float64 | Any]: ...
 @overload  # ?d|1d +float, ?d +float  (workaround)
 def pearsonr(
@@ -4512,7 +4513,7 @@ def pearsonr(
     *,
     axis: int = 0,
     alternative: Alternative = "two-sided",
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
 ) -> PearsonRResult[np.float64 | Any, np.float64 | Any]: ...
 @overload  # 1d ~float64, +floating
 def pearsonr(
@@ -4521,7 +4522,7 @@ def pearsonr(
     *,
     axis: L[0, -1] | None = 0,
     alternative: Alternative = "two-sided",
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
 ) -> PearsonRResult[np.float64, np.float64]: ...
 @overload  # 1d +floating, ~float64
 def pearsonr(
@@ -4530,7 +4531,7 @@ def pearsonr(
     *,
     axis: L[0, -1] | None = 0,
     alternative: Alternative = "two-sided",
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
 ) -> PearsonRResult[np.float64, np.float64]: ...
 @overload  # 1d +floating, +floating
 def pearsonr(
@@ -4539,7 +4540,7 @@ def pearsonr(
     *,
     axis: L[0, -1] | None = 0,
     alternative: Alternative = "two-sided",
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
 ) -> PearsonRResult[np.float64 | Any, np.float64 | Any]: ...
 @overload  # ?d ~float64, +floating, axis=None
 def pearsonr(
@@ -4548,7 +4549,7 @@ def pearsonr(
     *,
     axis: None,
     alternative: Alternative = "two-sided",
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
 ) -> PearsonRResult[np.float64, np.float64]: ...
 @overload  # ?d +floating, ~float64, axis=None
 def pearsonr(
@@ -4557,7 +4558,7 @@ def pearsonr(
     *,
     axis: None,
     alternative: Alternative = "two-sided",
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
 ) -> PearsonRResult[np.float64, np.float64]: ...
 @overload  # ?d +floating, +floating, axis=None
 def pearsonr(
@@ -4566,7 +4567,7 @@ def pearsonr(
     *,
     axis: None,
     alternative: Alternative = "two-sided",
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
 ) -> PearsonRResult[np.float64 | Any, np.float64 | Any]: ...
 @overload  # >=2d ~float64, +floating
 def pearsonr(
@@ -4575,7 +4576,7 @@ def pearsonr(
     *,
     axis: int = 0,
     alternative: Alternative = "two-sided",
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
 ) -> PearsonRResult[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]: ...
 @overload  # >=2d +floating, ~float64
 def pearsonr(
@@ -4584,7 +4585,7 @@ def pearsonr(
     *,
     axis: int = 0,
     alternative: Alternative = "two-sided",
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
 ) -> PearsonRResult[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]: ...
 @overload  # >=2d +floating, +floating
 def pearsonr(
@@ -4593,7 +4594,7 @@ def pearsonr(
     *,
     axis: int = 0,
     alternative: Alternative = "two-sided",
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
 ) -> PearsonRResult[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any]]: ...
 @overload  # fallback
 def pearsonr(
@@ -4602,7 +4603,7 @@ def pearsonr(
     *,
     axis: int | None = 0,
     alternative: Alternative = "two-sided",
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
 ) -> PearsonRResult[np.float64 | Any, np.float64 | Any]: ...
 
 # NOTE: in practice, `spearmanr(a, b)` is mostly used with 1d input (0d result), and `spearmanr(a)` with >2 variables (2d result)
@@ -5306,7 +5307,7 @@ def ttest_ind(
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
     trim: onp.ToFloat = 0,
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
     keepdims: L[False] = False,
 ) -> TtestResult[np.float64 | Any]: ...
 @overload  # ?d ~T
@@ -5319,7 +5320,7 @@ def ttest_ind[FloatT: np.float32 | np.float16](
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
     trim: onp.ToFloat = 0,
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
     keepdims: L[False] = False,
 ) -> TtestResult[FloatT | Any]: ...
 @overload  # 1d ~f64
@@ -5332,7 +5333,7 @@ def ttest_ind(
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
     trim: onp.ToFloat = 0,
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
     keepdims: L[False] = False,
 ) -> TtestResult[np.float64]: ...
 @overload  # 1d ~T
@@ -5345,7 +5346,7 @@ def ttest_ind[FloatT: np.float32 | np.float16](
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
     trim: onp.ToFloat = 0,
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
     keepdims: L[False] = False,
 ) -> TtestResult[FloatT]: ...
 @overload  # 1d +floating
@@ -5358,7 +5359,7 @@ def ttest_ind(
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
     trim: onp.ToFloat = 0,
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
     keepdims: L[False] = False,
 ) -> TtestResult[np.float64 | Any]: ...
 @overload  # 2d ~f64
@@ -5371,7 +5372,7 @@ def ttest_ind(
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
     trim: onp.ToFloat = 0,
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
     keepdims: L[False] = False,
 ) -> TtestResult[onp.Array1D[np.float64]]: ...
 @overload  # 2d ~T
@@ -5384,7 +5385,7 @@ def ttest_ind[FloatT: np.float32 | np.float16](
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
     trim: onp.ToFloat = 0,
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
     keepdims: L[False] = False,
 ) -> TtestResult[onp.Array1D[FloatT]]: ...
 @overload  # 2d +floating
@@ -5397,7 +5398,7 @@ def ttest_ind(
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
     trim: onp.ToFloat = 0,
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
     keepdims: L[False] = False,
 ) -> TtestResult[onp.Array1D[np.float64 | Any]]: ...
 @overload  # 3d ~f64
@@ -5410,7 +5411,7 @@ def ttest_ind(
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
     trim: onp.ToFloat = 0,
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
     keepdims: L[False] = False,
 ) -> TtestResult[onp.Array2D[np.float64]]: ...
 @overload  # 3d ~T
@@ -5423,7 +5424,7 @@ def ttest_ind[FloatT: np.float32 | np.float16](
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
     trim: onp.ToFloat = 0,
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
     keepdims: L[False] = False,
 ) -> TtestResult[onp.Array2D[FloatT]]: ...
 @overload  # 3d +floating
@@ -5436,7 +5437,7 @@ def ttest_ind(
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
     trim: onp.ToFloat = 0,
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
     keepdims: L[False] = False,
 ) -> TtestResult[onp.Array2D[np.float64 | Any]]: ...
 @overload  # nd ~f64, axis=None
@@ -5449,7 +5450,7 @@ def ttest_ind(  # type: ignore[overload-overlap]
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
     trim: onp.ToFloat = 0,
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
     keepdims: L[False] = False,
 ) -> TtestResult[np.float64]: ...
 @overload  # nd ~f64, keepdims=True
@@ -5462,7 +5463,7 @@ def ttest_ind(  # type: ignore[overload-overlap]
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
     trim: onp.ToFloat = 0,
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
     keepdims: L[True],
 ) -> TtestResult[onp.ArrayND[np.float64]]: ...
 @overload  # nd ~T, axis=None
@@ -5475,7 +5476,7 @@ def ttest_ind[FloatT: np.float32 | np.float16](
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
     trim: onp.ToFloat = 0,
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
     keepdims: L[False] = False,
 ) -> TtestResult[FloatT]: ...
 @overload  # nd ~T, keepdims=True
@@ -5488,7 +5489,7 @@ def ttest_ind[FloatT: np.float32 | np.float16](
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
     trim: onp.ToFloat = 0,
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
     keepdims: L[True],
 ) -> TtestResult[onp.ArrayND[FloatT]]: ...
 @overload  # nd +floating, axis=None
@@ -5501,7 +5502,7 @@ def ttest_ind(
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
     trim: onp.ToFloat = 0,
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
     keepdims: L[False] = False,
 ) -> TtestResult[np.float64 | Any]: ...
 @overload  # nd +floating, keepdims=True
@@ -5514,7 +5515,7 @@ def ttest_ind(
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
     trim: onp.ToFloat = 0,
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
     keepdims: L[True],
 ) -> TtestResult[onp.ArrayND[np.float64 | Any]]: ...
 @overload  # nd +floating
@@ -5527,7 +5528,7 @@ def ttest_ind(
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
     trim: onp.ToFloat = 0,
-    method: ResamplingMethod | None = None,
+    method: _MonteCarloOrPermutation | None = None,
     keepdims: L[False] = False,
 ) -> TtestResult[onp.ArrayND[np.float64 | Any] | np.float64 | Any]: ...
 
