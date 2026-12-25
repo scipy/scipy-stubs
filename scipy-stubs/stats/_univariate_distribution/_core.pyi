@@ -274,15 +274,30 @@ class _BaseDistribution(_ProbabilityDistribution[_XT_co], Generic[_XT_co, _Shape
     @override
     @overload
     def moment(
-        self: _BaseDist0[npc.number], /, order: onp.ToInt = 1, kind: L["raw"] = "raw", *, method: _RMomentMethod | None = None
+        self: _BaseDist0[npc.number],
+        /,
+        order: onp.ToInt = 1,
+        kind: L["raw"] = "raw",
+        *,
+        method: _RMomentMethod | L["general"] | None = None,
     ) -> np.float64: ...
     @overload
     def moment(
-        self: _BaseDist0[npc.number], /, order: onp.ToInt, kind: L["central"], *, method: _CMomentMethod | None = None
+        self: _BaseDist0[npc.number],
+        /,
+        order: onp.ToInt,
+        kind: L["central"],
+        *,
+        method: _CMomentMethod | L["general"] | None = None,
     ) -> np.float64: ...
     @overload
     def moment(
-        self: _BaseDist0[npc.number], /, order: onp.ToInt = 1, *, kind: L["central"], method: _CMomentMethod | None = None
+        self: _BaseDist0[npc.number],
+        /,
+        order: onp.ToInt = 1,
+        *,
+        kind: L["central"],
+        method: _CMomentMethod | L["general"] | None = None,
     ) -> np.float64: ...
     @overload
     def moment(
@@ -299,11 +314,16 @@ class _BaseDistribution(_ProbabilityDistribution[_XT_co], Generic[_XT_co, _Shape
         order: onp.ToInt = 1,
         kind: L["raw"] = "raw",
         *,
-        method: _RMomentMethod | None = None,
+        method: _RMomentMethod | L["general"] | None = None,
     ) -> _FloatND[_ShapeT1]: ...
     @overload
     def moment(
-        self: _BaseDistribution[Any, _ShapeT1], /, order: onp.ToInt, kind: L["central"], *, method: _CMomentMethod | None = None
+        self: _BaseDistribution[Any, _ShapeT1],
+        /,
+        order: onp.ToInt,
+        kind: L["central"],
+        *,
+        method: _CMomentMethod | L["general"] | None = None,
     ) -> _FloatND[_ShapeT1]: ...
     @overload
     def moment(
@@ -312,7 +332,7 @@ class _BaseDistribution(_ProbabilityDistribution[_XT_co], Generic[_XT_co, _Shape
         order: onp.ToInt = 1,
         *,
         kind: L["central"],
-        method: _CMomentMethod | None = None,
+        method: _CMomentMethod | L["general"] | None = None,
     ) -> _FloatND[_ShapeT1]: ...
     @overload
     def moment(
