@@ -76,7 +76,7 @@ class _InfoDictLSQ(_InfoDictBase, TypedDict, closed=True):
     ipvt: onp.Array1D[np.int32]
     qtf: _Float1D
 
-type _InfoDictCurveFit = _InfoDictBase | _InfoDictLSQ
+type _InfoDictCurveFit = _InfoDictLSQ | Any  # only `nfev` and `fvec` if `method != "lm"`
 
 ###
 
