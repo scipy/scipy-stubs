@@ -6,12 +6,14 @@ import numpy as np
 import optype.numpy as onp
 
 from scipy.linalg import find_best_blas_type, get_blas_funcs
-from scipy.linalg.blas import _FortranFunction, csymv, zsymv
+from scipy.linalg.blas import _FortranFunction, csymv, dtrsm, zsymv
 
 _c64_1d: onp.Array1D[np.complex64]
 _c64_2d: onp.Array2D[np.complex64]
 _c128_1d: onp.Array1D[np.complex128]
 _c128_2d: onp.Array2D[np.complex128]
+_f64_1d: onp.Array1D[np.float64]
+_f64_2d: onp.Array2D[np.float64]
 
 ###
 # find_best_blas_type
@@ -36,6 +38,11 @@ assert_type(get_blas_funcs(iter(["gemm"])), list[_FortranFunction] | _FortranFun
 ###
 # csymv
 assert_type(csymv(1j, _c64_2d, _c64_1d), onp.Array1D[np.complex64])
+
+###
+# dtrsm
+assert_type(dtrsm(1, _f64_2d, _f64_1d), onp.Array1D[np.float64])
+assert_type(dtrsm(1, _f64_2d, _f64_2d), onp.Array2D[np.float64])
 
 ###
 # zsymv
