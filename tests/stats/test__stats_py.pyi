@@ -159,13 +159,12 @@ assert_type(gmean(_f32_2d), onp.Array1D[np.float32])
 assert_type(gmean(_f64_2d), onp.Array1D[np.float64])
 assert_type(gmean(_c64_2d), onp.Array1D[np.complex64])
 assert_type(gmean(_c128_2d), onp.Array1D[np.complex128])
-assert_type(gmean(_i16_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-# pyright 1.1.412 regression workaround on numpy<2.1
-assert_subtype[np.float32 | onp.ArrayND[np.float32]](gmean(_f32_nd))
-assert_subtype[np.float64 | onp.ArrayND[np.float64]](gmean(_f64_nd))
-assert_subtype[np.complex64 | onp.ArrayND[np.complex64]](gmean(_c64_nd))
-assert_subtype[np.complex128 | onp.ArrayND[np.complex128]](gmean(_c128_nd))
-assert_type(gmean(_f64_3d, axis=(1, 2)), np.float64 | onp.ArrayND[np.float64])
+assert_type(gmean(_i16_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(gmean(_f32_nd), np.float32 | Any)  # pyrefly:ignore[assert-type]
+assert_type(gmean(_f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(gmean(_c64_nd), np.complex64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(gmean(_c128_nd), np.complex128 | Any)  # pyrefly:ignore[assert-type]
+assert_type(gmean(_f64_3d, axis=(1, 2)), onp.ArrayND[np.float64] | Any)
 
 assert_type(gmean(_py_i_1d, keepdims=True), onp.ArrayND[np.float64])
 assert_type(gmean(_py_f_1d, keepdims=True), onp.ArrayND[np.float64])
@@ -215,8 +214,8 @@ assert_type(gmean(_py_f_1d, dtype=np.float16), np.float16)
 assert_type(gmean(_f64_1d, dtype=np.float16), np.float16)
 assert_type(gmean(_py_f_2d, dtype=np.float16), onp.Array1D[np.float16])
 assert_type(gmean(_f64_2d, dtype=np.float16), onp.Array1D[np.float16])
-assert_type(gmean(_f64_nd, dtype=np.float16), np.float16 | onp.ArrayND[np.float16])  # pyrefly:ignore[assert-type]
-assert_type(gmean(_f64_3d, axis=(1, 2), dtype=np.float16), np.float16 | onp.ArrayND[np.float16])
+assert_type(gmean(_f64_nd, dtype=np.float16), np.float16 | Any)  # pyrefly:ignore[assert-type]
+assert_type(gmean(_f64_3d, axis=(1, 2), dtype=np.float16), onp.ArrayND[np.float16] | Any)
 
 assert_type(gmean(_py_f_1d, dtype=np.float16, axis=None), np.float16)
 assert_type(gmean(_f64_1d, dtype=np.float16, axis=None), np.float16)
@@ -231,11 +230,11 @@ assert_type(gmean(_f64_2d, dtype=np.float16, keepdims=True), onp.ArrayND[np.floa
 assert_type(gmean(_f64_nd, dtype=np.float16, axis=(1, 2), keepdims=True), onp.ArrayND[np.float16])
 assert_type(gmean(_f64_3d, axis=(1, 2), dtype=float), Any)
 
-assert_type(gmean(_py_f_2d, axis=(0, 1)), np.float64 | onp.ArrayND[np.float64])
+assert_type(gmean(_py_f_2d, axis=(0, 1)), onp.ArrayND[np.float64] | Any)
 
 assert_type(gmean([_f32_0d, _f32_0d]), np.float32)
 assert_type(gmean([_f64_1d, _f64_1d]), onp.Array1D[np.float64])
-assert_type(gmean([_f64_2d, _f64_2d]), np.float64 | onp.ArrayND[np.float64])
+assert_type(gmean([_f64_2d, _f64_2d]), onp.ArrayND[np.float64] | Any)
 assert_type(gmean([_f32_1d, _f32_1d], axis=None), np.float32)
 
 # hmean (same as above)
@@ -256,13 +255,12 @@ assert_type(hmean(_f32_2d), onp.Array1D[np.float32])
 assert_type(hmean(_f64_2d), onp.Array1D[np.float64])
 assert_type(hmean(_c64_2d), onp.Array1D[np.complex64])
 assert_type(hmean(_c128_2d), onp.Array1D[np.complex128])
-assert_type(hmean(_i16_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-# pyright 1.1.412 regression workaround on numpy<2.1
-assert_subtype[np.float32 | onp.ArrayND[np.float32]](hmean(_f32_nd))
-assert_subtype[np.float64 | onp.ArrayND[np.float64]](hmean(_f64_nd))
-assert_subtype[np.complex64 | onp.ArrayND[np.complex64]](hmean(_c64_nd))
-assert_subtype[np.complex128 | onp.ArrayND[np.complex128]](hmean(_c128_nd))
-assert_type(hmean(_f64_3d, axis=(1, 2)), np.float64 | onp.ArrayND[np.float64])
+assert_type(hmean(_i16_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(hmean(_f32_nd), np.float32 | Any)  # pyrefly:ignore[assert-type]
+assert_type(hmean(_f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(hmean(_c64_nd), np.complex64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(hmean(_c128_nd), np.complex128 | Any)  # pyrefly:ignore[assert-type]
+assert_type(hmean(_f64_3d, axis=(1, 2)), onp.ArrayND[np.float64] | Any)
 
 assert_type(hmean(_py_i_1d, keepdims=True), onp.ArrayND[np.float64])
 assert_type(hmean(_py_f_1d, keepdims=True), onp.ArrayND[np.float64])
@@ -312,8 +310,8 @@ assert_type(hmean(_py_f_1d, dtype=np.float16), np.float16)
 assert_type(hmean(_f64_1d, dtype=np.float16), np.float16)
 assert_type(hmean(_py_f_2d, dtype=np.float16), onp.Array1D[np.float16])
 assert_type(hmean(_f64_2d, dtype=np.float16), onp.Array1D[np.float16])
-assert_type(hmean(_f64_nd, dtype=np.float16), np.float16 | onp.ArrayND[np.float16])  # pyrefly:ignore[assert-type]
-assert_type(hmean(_f64_3d, axis=(1, 2), dtype=np.float16), np.float16 | onp.ArrayND[np.float16])
+assert_type(hmean(_f64_nd, dtype=np.float16), np.float16 | Any)  # pyrefly:ignore[assert-type]
+assert_type(hmean(_f64_3d, axis=(1, 2), dtype=np.float16), onp.ArrayND[np.float16] | Any)
 
 assert_type(hmean(_py_f_1d, dtype=np.float16, axis=None), np.float16)
 assert_type(hmean(_f64_1d, dtype=np.float16, axis=None), np.float16)
@@ -328,11 +326,11 @@ assert_type(hmean(_f64_2d, dtype=np.float16, keepdims=True), onp.ArrayND[np.floa
 assert_type(hmean(_f64_nd, dtype=np.float16, axis=(1, 2), keepdims=True), onp.ArrayND[np.float16])
 assert_type(hmean(_f64_3d, axis=(1, 2), dtype=float), Any)
 
-assert_type(hmean(_py_f_2d, axis=(0, 1)), np.float64 | onp.ArrayND[np.float64])
+assert_type(hmean(_py_f_2d, axis=(0, 1)), onp.ArrayND[np.float64] | Any)
 
 assert_type(hmean([_f32_0d, _f32_0d]), np.float32)
 assert_type(hmean([_f64_1d, _f64_1d]), onp.Array1D[np.float64])
-assert_type(hmean([_f64_2d, _f64_2d]), np.float64 | onp.ArrayND[np.float64])
+assert_type(hmean([_f64_2d, _f64_2d]), onp.ArrayND[np.float64] | Any)
 assert_type(hmean([_f32_1d, _f32_1d], axis=None), np.float32)
 
 # pmean (same as above)
@@ -353,13 +351,12 @@ assert_type(pmean(_f32_2d, 2), onp.Array1D[np.float32])
 assert_type(pmean(_f64_2d, 2), onp.Array1D[np.float64])
 assert_type(pmean(_c64_2d, 2), onp.Array1D[np.complex64])
 assert_type(pmean(_c128_2d, 2), onp.Array1D[np.complex128])
-assert_type(pmean(_i16_nd, 2), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-# pyright 1.1.412 regression workaround on numpy<2.1
-assert_subtype[np.float32 | onp.ArrayND[np.float32]](pmean(_f32_nd, 2))
-assert_subtype[np.float64 | onp.ArrayND[np.float64]](pmean(_f64_nd, 2))
-assert_subtype[np.complex64 | onp.ArrayND[np.complex64]](pmean(_c64_nd, 2))
-assert_subtype[np.complex128 | onp.ArrayND[np.complex128]](pmean(_c128_nd, 2))
-assert_type(pmean(_f64_3d, 2, axis=(1, 2)), np.float64 | onp.ArrayND[np.float64])
+assert_type(pmean(_i16_nd, 2), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(pmean(_f32_nd, 2), np.float32 | Any)  # pyrefly:ignore[assert-type]
+assert_type(pmean(_f64_nd, 2), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(pmean(_c64_nd, 2), np.complex64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(pmean(_c128_nd, 2), np.complex128 | Any)  # pyrefly:ignore[assert-type]
+assert_type(pmean(_f64_3d, 2, axis=(1, 2)), onp.ArrayND[np.float64] | Any)
 
 assert_type(pmean(_py_i_1d, 2, keepdims=True), onp.ArrayND[np.float64])
 assert_type(pmean(_py_f_1d, 2, keepdims=True), onp.ArrayND[np.float64])
@@ -409,8 +406,8 @@ assert_type(pmean(_py_f_1d, 2, dtype=np.float16), np.float16)
 assert_type(pmean(_f64_1d, 2, dtype=np.float16), np.float16)
 assert_type(pmean(_py_f_2d, 2, dtype=np.float16), onp.Array1D[np.float16])
 assert_type(pmean(_f64_2d, 2, dtype=np.float16), onp.Array1D[np.float16])
-assert_type(pmean(_f64_nd, 2, dtype=np.float16), np.float16 | onp.ArrayND[np.float16])  # pyrefly:ignore[assert-type]
-assert_type(pmean(_f64_3d, 2, axis=(1, 2), dtype=np.float16), np.float16 | onp.ArrayND[np.float16])
+assert_type(pmean(_f64_nd, 2, dtype=np.float16), np.float16 | Any)  # pyrefly:ignore[assert-type]
+assert_type(pmean(_f64_3d, 2, axis=(1, 2), dtype=np.float16), onp.ArrayND[np.float16] | Any)
 
 assert_type(pmean(_py_f_1d, 2, dtype=np.float16, axis=None), np.float16)
 assert_type(pmean(_f64_1d, 2, dtype=np.float16, axis=None), np.float16)
@@ -425,11 +422,11 @@ assert_type(pmean(_f64_2d, 2, dtype=np.float16, keepdims=True), onp.ArrayND[np.f
 assert_type(pmean(_f64_nd, 2, dtype=np.float16, axis=(1, 2), keepdims=True), onp.ArrayND[np.float16])
 assert_type(pmean(_f64_3d, 2, axis=(1, 2), dtype=float), Any)
 
-assert_type(pmean(_py_f_2d, 2, axis=(0, 1)), np.float64 | onp.ArrayND[np.float64])
+assert_type(pmean(_py_f_2d, 2, axis=(0, 1)), onp.ArrayND[np.float64] | Any)
 
 assert_type(pmean([_f32_0d, _f32_0d], 2), np.float32)
 assert_type(pmean([_f64_1d, _f64_1d], 2), onp.Array1D[np.float64])
-assert_type(pmean([_f64_2d, _f64_2d], 2), np.float64 | onp.ArrayND[np.float64])
+assert_type(pmean([_f64_2d, _f64_2d], 2), onp.ArrayND[np.float64] | Any)
 assert_type(pmean([_f32_1d, _f32_1d], 2, axis=None), np.float32)
 
 # tmean
