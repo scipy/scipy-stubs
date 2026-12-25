@@ -13,10 +13,13 @@ from scipy.interpolate import AAA, FloaterHormannInterpolator
 _i64_1d: onp.Array1D[np.int64]
 _f16_1d: onp.Array1D[np.float16]
 _f32_1d: onp.Array1D[np.float32]
+_f32_nd: onp.ArrayND[np.float32]
 _f64_1d: onp.Array1D[np.float64]
+_f64_nd: onp.ArrayND[np.float64]
 _f80_1d: onp.Array1D[npc.floating80]
 _c64_1d: onp.Array1D[np.complex64]
 _c128_1d: onp.Array1D[np.complex128]
+_c128_nd: onp.ArrayND[np.complex128]
 _c160_1d: onp.Array1D[npc.complexfloating160]
 _f16_0d: np.float16
 _f32_0d: np.float32
@@ -94,6 +97,12 @@ assert_type(FloaterHormannInterpolator(_f64_1d, _c128_1d), FloaterHormannInterpo
 assert_type(FloaterHormannInterpolator(_f32_1d, _f16_1d), FloaterHormannInterpolator[np.float32, tuple[int]])
 assert_type(FloaterHormannInterpolator(_f16_1d, _f32_1d), FloaterHormannInterpolator[np.float32, tuple[int]])
 assert_type(FloaterHormannInterpolator(_f32_1d, _c64_1d), FloaterHormannInterpolator[Any])
+assert_type(FloaterHormannInterpolator(_f64_1d, _f64_nd), FloaterHormannInterpolator[np.float64])
+assert_type(FloaterHormannInterpolator(_i64_1d, _f32_nd), FloaterHormannInterpolator[Any])
+assert_type(FloaterHormannInterpolator(_i64_1d, _f64_nd), FloaterHormannInterpolator[np.float64])
+assert_type(FloaterHormannInterpolator(_f64_1d, _c128_nd), FloaterHormannInterpolator[np.complex128])
+
+assert_type(FloaterHormannInterpolator(_f64_1d, _f64_nd)(_f64_1d), onp.ArrayND[np.float64])
 
 assert_type(_fhi(1), onp.ArrayND[np.float64])
 assert_type(_fhi(1.0), onp.ArrayND[np.float64])
