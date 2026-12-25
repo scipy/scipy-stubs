@@ -386,12 +386,18 @@ def factorialk(n: onp.ToFloat, k: onp.ToInt, exact: onp.ToFalse = False, extend:
 def factorialk(
     n: onp.ToFloatND, k: onp.ToInt, exact: onp.ToFalse = False, extend: _Extend = "zero"
 ) -> onp.ArrayND[np.float64]: ...
-@overload  # 0d ~complex
-def factorialk(n: onp.ToJustComplex, k: onp.ToInt, exact: onp.ToFalse = False, *, extend: _ExtendC) -> np.complex128: ...
-@overload  # Nd ~complex
+@overload  # 0d +float, k: +float
+def factorialk(n: onp.ToFloat, k: onp.ToFloat, exact: onp.ToFalse = False, *, extend: _ExtendC) -> np.float64 | Any: ...
+@overload  # Nd +float, k: +float
 def factorialk(
-    n: onp.ToJustComplexND, k: onp.ToInt, exact: onp.ToFalse = False, *, extend: _ExtendC
-) -> onp.ArrayND[np.complex128]: ...
+    n: onp.ToFloatND, k: onp.ToFloat, exact: onp.ToFalse = False, *, extend: _ExtendC
+) -> onp.ArrayND[np.float64 | Any]: ...
+@overload  # 0d +complex
+def factorialk(n: onp.ToComplex, k: onp.ToComplex, exact: onp.ToFalse = False, *, extend: _ExtendC) -> np.complex128 | Any: ...
+@overload  # Nd +complex
+def factorialk(
+    n: onp.ToComplexND, k: onp.ToComplex, exact: onp.ToFalse = False, *, extend: _ExtendC
+) -> onp.ArrayND[np.complex128 | Any]: ...
 
 #
 @overload
