@@ -167,4 +167,4 @@ assert_type(_vonmises_0d_f64.kurtosis(method="quadrature"), np.float64)
 # order_statistic
 
 assert_type(order_statistic(Normal(mu=0.0, sigma=1.0), r=3, n=5).r, np.float64)
-assert_type(order_statistic(Normal(mu=_f64_1d, sigma=_f64_1d), r=3, n=5).n, onp.Array1D[np.float64])
+assert_type(order_statistic(_norm_1d_f32, r=3, n=5).n, onp.Array1D[np.float64])
