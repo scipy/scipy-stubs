@@ -87,7 +87,8 @@ type _BTypeDouble = L["bp", "band", "pass", "bandpass", "bs", "bands", "stop", "
 type _Pairing = L["nearest", "keep_odd", "minimal"]
 type _Norm = L["phase", "delay", "mag"]
 
-type _WorNReal = int | onp.ToFloat1D | None
+type _WorNReal = onp.ToFloat | onp.ToFloat1D | None
+type _WorNComplex = onp.ToJustComplex | onp.ToJustComplex1D
 
 ###
 
@@ -105,7 +106,7 @@ def freqs(
 def freqs(
     b: onp.ToComplex1D,
     a: onp.ToComplex1D,
-    worN: onp.ToJustComplex1D,
+    worN: _WorNComplex,
     plot: Callable[[_Float1D, _Complex1D], object] | Callable[[_Complex1D, _Complex1D], object] | None = None,
 ) -> tuple[_Complex1D, _Complex1D]: ...
 
@@ -113,9 +114,7 @@ def freqs(
 @overload  # worN: real
 def freqs_zpk(z: onp.ToComplex1D, p: onp.ToComplex1D, k: onp.ToFloat, worN: _WorNReal = 200) -> tuple[_Float1D, _Complex1D]: ...
 @overload  # worN: complex
-def freqs_zpk(
-    z: onp.ToComplex1D, p: onp.ToComplex1D, k: onp.ToFloat, worN: onp.ToJustComplex1D
-) -> tuple[_Complex1D, _Complex1D]: ...
+def freqs_zpk(z: onp.ToComplex1D, p: onp.ToComplex1D, k: onp.ToFloat, worN: _WorNComplex) -> tuple[_Complex1D, _Complex1D]: ...
 
 #
 @overload  # worN: real
@@ -133,7 +132,7 @@ def freqz(
     b: onp.ToFloat | onp.ToFloatND,
     a: onp.ToFloat | onp.ToFloatND = 1,
     *,
-    worN: onp.ToJustComplex1D,
+    worN: _WorNComplex,
     whole: onp.ToBool = False,
     plot: Callable[[_FloatND, _ComplexND], object] | None = None,
     fs: float = 6.283185307179586,
@@ -143,7 +142,7 @@ def freqz(
 def freqz(
     b: onp.ToFloat | onp.ToFloatND,
     a: onp.ToFloat | onp.ToFloatND,
-    worN: onp.ToJustComplex1D,
+    worN: _WorNComplex,
     whole: onp.ToBool = False,
     plot: Callable[[_FloatND, _ComplexND], object] | None = None,
     fs: float = 6.283185307179586,
@@ -154,7 +153,7 @@ def freqz(
     b: onp.ToJustComplex | onp.ToJustComplexND,
     a: onp.ToComplex | onp.ToComplexND = 1,
     *,
-    worN: onp.ToJustComplex1D,
+    worN: _WorNComplex,
     whole: onp.ToBool = False,
     plot: Callable[[_FloatND, _ComplexND], object] | None = None,
     fs: float = 6.283185307179586,
@@ -164,7 +163,7 @@ def freqz(
 def freqz(
     b: onp.ToJustComplex | onp.ToJustComplexND,
     a: onp.ToComplex | onp.ToComplexND,
-    worN: onp.ToJustComplex1D,
+    worN: _WorNComplex,
     whole: onp.ToBool = False,
     plot: Callable[[_FloatND, _ComplexND], object] | None = None,
     fs: float = 6.283185307179586,
@@ -174,7 +173,7 @@ def freqz(
 def freqz(
     b: onp.ToComplex | onp.ToComplexND,
     a: onp.ToJustComplex | onp.ToJustComplexND,
-    worN: onp.ToJustComplex1D,
+    worN: _WorNComplex,
     whole: onp.ToBool = False,
     plot: Callable[[_FloatND, _ComplexND], object] | None = None,
     fs: float = 6.283185307179586,
@@ -196,7 +195,7 @@ def freqz_zpk(
     z: onp.ToComplex1D,
     p: onp.ToComplex1D,
     k: onp.ToFloat,
-    worN: onp.ToJustComplex1D,
+    worN: _WorNComplex,
     whole: onp.ToBool = False,
     fs: float = 6.283185307179586,
 ) -> tuple[_ComplexND, _ComplexND]: ...
@@ -240,14 +239,17 @@ def group_delay(
 @overload  # w: complex
 def group_delay(
     system: tuple[onp.ToComplex | onp.ToComplex1D, onp.ToComplex | onp.ToComplex1D],
-    w: onp.ToJustComplex1D,
+    w: _WorNComplex,
     whole: onp.ToBool = False,
     fs: float = 6.283185307179586,
 ) -> tuple[_Complex1D, _Float1D]: ...
 
 #
 def freqz_sos(
-    sos: onp.ToFloat2D, worN: int | onp.ToComplex1D | None = 512, whole: onp.ToBool = False, fs: float = 6.283185307179586
+    sos: onp.ToFloat2D,
+    worN: onp.ToComplex | onp.ToComplex1D | None = 512,
+    whole: onp.ToBool = False,
+    fs: float = 6.283185307179586,
 ) -> tuple[_Float1D, _Complex1D]: ...
 
 sosfreqz = freqz_sos
