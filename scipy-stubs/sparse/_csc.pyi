@@ -156,6 +156,28 @@ class csc_array(_csc_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
         *,
         maxprint: int | None = None,
     ) -> None: ...
+    @overload  # dtype: float-like (positional)
+    def __init__[IndexT: _ToIndices](
+        self: csc_array[np.float64],
+        /,
+        arg1: _ToAnyCSC[IndexT],
+        shape: _ToShapeND | None,
+        dtype: onp.AnyFloat64DType,
+        copy: bool = False,
+        *,
+        maxprint: int | None = None,
+    ) -> None: ...
+    @overload  # dtype: float-like (keyword)
+    def __init__[IndexT: _ToIndices](
+        self: csc_array[np.float64],
+        /,
+        arg1: _ToAnyCSC[IndexT],
+        shape: _ToShapeND | None = None,
+        *,
+        dtype: onp.AnyFloat64DType,
+        copy: bool = False,
+        maxprint: int | None = None,
+    ) -> None: ...
     @overload  # dtype: bool-like (positional)
     def __init__[IndexT: _ToIndices](
         self: csc_array[np.bool],
@@ -197,28 +219,6 @@ class csc_array(_csc_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
         shape: _ToShapeND | None = None,
         *,
         dtype: onp.AnyIntDType,
-        copy: bool = False,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # dtype: float-like (positional)
-    def __init__[IndexT: _ToIndices](
-        self: csc_array[np.float64],
-        /,
-        arg1: _ToAnyCSC[IndexT],
-        shape: _ToShapeND | None,
-        dtype: onp.AnyFloat64DType,
-        copy: bool = False,
-        *,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # dtype: float-like (keyword)
-    def __init__[IndexT: _ToIndices](
-        self: csc_array[np.float64],
-        /,
-        arg1: _ToAnyCSC[IndexT],
-        shape: _ToShapeND | None = None,
-        *,
-        dtype: onp.AnyFloat64DType,
         copy: bool = False,
         maxprint: int | None = None,
     ) -> None: ...
@@ -378,6 +378,30 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         *,
         maxprint: int | None = None,
     ) -> None: ...
+    @overload  # dtype: float-like (positional)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
+    def __init__[IndexT: _ToIndices](
+        self: csc_matrix[np.float64],
+        /,
+        arg1: _ToAnyCSC[IndexT],
+        shape: _ToShapeND | None,
+        dtype: onp.AnyFloat64DType,
+        copy: bool = False,
+        *,
+        maxprint: int | None = None,
+    ) -> None: ...
+    @overload  # dtype: float-like (keyword)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
+    def __init__[IndexT: _ToIndices](
+        self: csc_matrix[np.float64],
+        /,
+        arg1: _ToAnyCSC[IndexT],
+        shape: _ToShapeND | None = None,
+        *,
+        dtype: onp.AnyFloat64DType,
+        copy: bool = False,
+        maxprint: int | None = None,
+    ) -> None: ...
     @overload  # dtype: bool-like (positional)
     @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
     def __init__[IndexT: _ToIndices](
@@ -423,30 +447,6 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         shape: _ToShapeND | None = None,
         *,
         dtype: onp.AnyIntDType,
-        copy: bool = False,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # dtype: float-like (positional)
-    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
-    def __init__[IndexT: _ToIndices](
-        self: csc_matrix[np.float64],
-        /,
-        arg1: _ToAnyCSC[IndexT],
-        shape: _ToShapeND | None,
-        dtype: onp.AnyFloat64DType,
-        copy: bool = False,
-        *,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # dtype: float-like (keyword)
-    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
-    def __init__[IndexT: _ToIndices](
-        self: csc_matrix[np.float64],
-        /,
-        arg1: _ToAnyCSC[IndexT],
-        shape: _ToShapeND | None = None,
-        *,
-        dtype: onp.AnyFloat64DType,
         copy: bool = False,
         maxprint: int | None = None,
     ) -> None: ...

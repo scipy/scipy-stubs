@@ -10,6 +10,7 @@ from ._types import ScalarType, csc_mat, csr_arr, csr_mat
 from scipy.sparse import coo_array, csc_array, csc_matrix
 
 _dtype: np.dtype[ScalarType]
+_dtype_any: np.dtype[Any]
 _dtype_str: str
 _dtype_like: npt.DTypeLike
 _shape_2d: tuple[int, int]
@@ -87,6 +88,7 @@ assert_type(csc_matrix(_shape_2d, dtype=bool), csc_matrix[np.bool])  # pyright:i
 assert_type(csc_matrix(_shape_2d, dtype=int), csc_matrix[np.int_])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(csc_matrix(_shape_2d, dtype=float), csc_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(csc_matrix(_shape_2d, dtype=complex), csc_matrix[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_subtype[csc_matrix[np.float64]](csc_matrix(_shape_2d, dtype=_dtype_any))  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(csc_matrix(_shape_2d, dtype=_dtype_str), csc_matrix[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(csc_matrix(_shape_2d, dtype=_dtype_like), csc_matrix[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(csc_matrix(_shape_nd), csc_matrix[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
@@ -138,6 +140,7 @@ assert_type(csc_array(_shape_2d, dtype=bool), csc_array[np.bool])
 assert_type(csc_array(_shape_2d, dtype=int), csc_array[np.int_])
 assert_type(csc_array(_shape_2d, dtype=float), csc_array[np.float64])
 assert_type(csc_array(_shape_2d, dtype=complex), csc_array[np.complex128])
+assert_subtype[csc_array[np.float64]](csc_array(_shape_2d, dtype=_dtype_any))
 assert_type(csc_array(_shape_2d, dtype=_dtype_str), csc_array[Any])
 assert_type(csc_array(_shape_2d, dtype=_dtype_like), csc_array[Any])
 assert_type(csc_array(_shape_nd), csc_array[Any])
