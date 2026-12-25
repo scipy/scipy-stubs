@@ -35,6 +35,7 @@ _py_f_2d: list[list[float]]
 _py_c_2d: list[list[complex]]
 
 def _mapping(output_coords: tuple[int, ...]) -> tuple[float, ...]: ...
+def _mapping_2d(output_coords: tuple[int, int]) -> tuple[float, float]: ...
 
 _mapping_llc: LowLevelCallable[CapsuleType, ct.c_void_p]
 
@@ -72,6 +73,7 @@ assert_type(geometric_transform(_c128_2d, _mapping), onp.Array2D[np.complex128])
 assert_type(geometric_transform(_py_i_2d, _mapping), onp.ArrayND[np.int_])
 assert_type(geometric_transform(_py_f_2d, _mapping), onp.ArrayND[np.float64])
 assert_type(geometric_transform(_py_c_2d, _mapping), onp.ArrayND[np.complex128])
+assert_type(geometric_transform(_f64_2d, _mapping_2d), onp.Array2D[np.float64])
 
 assert_type(geometric_transform(_f64_2d, _mapping, output=bool), onp.ArrayND[np.bool])
 assert_type(geometric_transform(_f64_2d, _mapping, output=int), onp.ArrayND[np.int_])
