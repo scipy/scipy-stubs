@@ -8,6 +8,8 @@ from scipy.cluster import vq
 
 ###
 
+_i64: np.int64
+
 _i64_1d: onp.Array1D[np.int64]
 _i64_2d: onp.Array2D[np.int64]
 _f32_2d: onp.Array2D[np.float32]
@@ -55,6 +57,7 @@ assert_type(vq.kmeans(_f32_2d, 2), tuple[onp.Array2D[np.float32], np.float32])
 assert_type(vq.kmeans(_f64_2d, 2), tuple[onp.Array2D[np.float64], np.float64])
 assert_type(vq.kmeans(_f32_1d, 2), tuple[onp.Array1D[np.float32], np.float32])
 assert_type(vq.kmeans(_f64_1d, 2), tuple[onp.Array1D[np.float64], np.float64])
+assert_type(vq.kmeans(_f64_2d, _i64), tuple[onp.Array2D[np.float64], np.float64])
 assert_type(vq.kmeans(_f32_1d, _py_f_1d), tuple[onp.Array1D[np.float32], np.float32])
 assert_type(vq.kmeans(_f64_1d, _py_f_1d), tuple[onp.Array1D[np.float64], np.float64])
 assert_subtype[tuple[onp.ArrayND[np.float64], np.float64]](vq.kmeans(_f64_nd, 2))
@@ -70,6 +73,7 @@ assert_type(vq.kmeans2(_f32_2d, 2), tuple[onp.Array2D[np.float32], onp.Array1D[n
 assert_type(vq.kmeans2(_f64_2d, 2), tuple[onp.Array2D[np.float64], onp.Array1D[np.int32]])
 assert_type(vq.kmeans2(_f32_1d, 2), tuple[onp.Array1D[np.float32], onp.Array1D[np.int32]])
 assert_type(vq.kmeans2(_f64_1d, 2), tuple[onp.Array1D[np.float64], onp.Array1D[np.int32]])
+assert_type(vq.kmeans2(_f64_2d, _i64), tuple[onp.Array2D[np.float64], onp.Array1D[np.int32]])
 assert_type(vq.kmeans2(_py_f_1d, 2), tuple[onp.Array1D[np.float64], onp.Array1D[np.int32]])
 assert_type(vq.kmeans2(_f32_1d, _py_f_1d), tuple[onp.Array1D[np.float32], onp.Array1D[np.int32]])
 assert_type(vq.kmeans2(_f64_1d, _py_f_1d), tuple[onp.Array1D[np.float64], onp.Array1D[np.int32]])
