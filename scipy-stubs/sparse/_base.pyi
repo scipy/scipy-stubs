@@ -637,6 +637,10 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     def __mul__[ST: _Inexact64Min](
         self: _CanAsFloat64[_ToFloat64, dia_array[np.float64]], /, other: onp.ArrayND[ST]
     ) -> dia_array[ST]: ...
+    @overload  # dia_array T, dense T | bool  (assumes size > 1)
+    def __mul__(
+        self: _CanAsFloat64[Any, dia_array[np.float64]], /, other: onp.ArrayND[np.bool | _ScalarT_co]
+    ) -> dia_array[_ScalarT_co]: ...
     @overload  # dia_array, dense  (assumes size > 1)
     def __mul__(self: _CanAsFloat64[Any, dia_array[np.float64]], /, other: onp.ArrayND[_Scalar]) -> dia_array[Any]: ...
     @overload  # {bsr,csc,csr} T, sparse T | bool
