@@ -277,6 +277,7 @@ assert_type(lsim(_lti_c128, None, _f64_1d), tuple[_VecF64, _ArrC128, _ArrC128])
 assert_type(lsim(_to_tf_cont_c128, None, _f64_1d), tuple[_VecF64, _ArrC128ish, _ArrC128ish])
 assert_type(lsim((_f64_1d, _c128_1d), None, _f64_1d), tuple[_VecF64, _ArrC128ish, _ArrC128ish])
 assert_type(lsim(_to_zpk_cont_c128, None, _f64_1d), tuple[_VecF64, _ArrC128ish, _ArrC128ish])
+assert_type(lsim((_f64_1d, _f64_1d, 1j), None, _f64_1d), tuple[_VecF64, _ArrC128ish, _ArrC128ish])
 assert_type(lsim(_to_ss_cont_c128, None, _f64_1d), tuple[_VecF64, _ArrC128ish, _ArrC128ish])
 
 # lti.output method
@@ -309,6 +310,7 @@ assert_type(impulse(_lti_c128), tuple[_VecF64, _ArrC128])
 assert_type(impulse(_to_tf_cont_c128), tuple[_VecF64, _ArrC128ish])
 assert_type(impulse((_f64_1d, _c128_1d)), tuple[_VecF64, _ArrC128ish])
 assert_type(impulse(_to_zpk_cont_c128), tuple[_VecF64, _ArrC128ish])
+assert_type(impulse((_f64_1d, _f64_1d, 1j)), tuple[_VecF64, _ArrC128ish])
 assert_type(impulse(_to_ss_cont_c128), tuple[_VecF64, _ArrC128ish])
 
 # lti.impulse method
@@ -344,6 +346,7 @@ assert_type(step(_lti_c128), tuple[_VecF64, _ArrC128])
 assert_type(step(_to_tf_cont_c128), tuple[_VecF64, _ArrC128ish])
 assert_type(step((_f64_1d, _c128_1d)), tuple[_VecF64, _ArrC128ish])
 assert_type(step(_to_zpk_cont_c128), tuple[_VecF64, _ArrC128ish])
+assert_type(step((_f64_1d, _f64_1d, 1j)), tuple[_VecF64, _ArrC128ish])
 assert_type(step(_to_ss_cont_c128), tuple[_VecF64, _ArrC128ish])
 
 # lti.step method
