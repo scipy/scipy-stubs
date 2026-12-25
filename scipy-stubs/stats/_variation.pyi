@@ -1,5 +1,5 @@
 from collections.abc import Sequence
-from typing import Any, Literal, Never, overload
+from typing import Any, Literal, Never, SupportsIndex, overload
 
 import numpy as np
 import optype.numpy as onp
@@ -32,9 +32,9 @@ def variation(
     *,
     keepdims: Literal[False] = False,
 ) -> onp.ArrayND[np.float64] | Any: ...
-@overload  # 1d +float64
+@overload  # 0d | 1d +float64
 def variation(
-    a: onp.ToArrayStrict1D[float, _co_integer],
+    a: float | npc.floating64 | npc.integer | onp.ToArrayStrict1D[float, _co_integer],
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     ddof: int = 0,
@@ -104,9 +104,9 @@ def variation[FloatingT: npc.floating](
     *,
     keepdims: Literal[False] = False,
 ) -> onp.ArrayND[FloatingT] | Any: ...
-@overload  # 1d ~T:floating
+@overload  # 0d | 1d ~T:floating
 def variation[FloatingT: npc.floating](
-    a: onp.ToArrayStrict1D[FloatingT, FloatingT],
+    a: FloatingT | onp.ToArrayStrict1D[FloatingT, FloatingT],
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     ddof: int = 0,
@@ -161,9 +161,9 @@ def variation[FloatingT: npc.floating](
 @overload  # fallback
 def variation(
     a: onp.ToFloatND,
-    axis: int | tuple[int, ...] | None = 0,
+    axis: SupportsIndex | tuple[int, ...] | None = 0,
     nan_policy: NanPolicy = "propagate",
-    ddof: int = 0,
+    ddof: onp.ToInt = 0,
     *,
     keepdims: bool = False,
 ) -> onp.ArrayND[np.float64 | Any] | Any: ...
