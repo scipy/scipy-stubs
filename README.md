@@ -273,6 +273,12 @@ See the `scipy` columns below for which classes are subscriptable at runtime.
 | `dopc[T: scalar, S: (int, int, ...)]` | `>=1.18.0.0`  | `>=1.18` | [docs](https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.linalg.LinearOperator.html) |
 | `SuperLU[T: inexact]`                 | `>=1.16.0.1`  | `>=1.17` | [docs](https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.linalg.SuperLU.html)        |
 
+### `scipy.spatial`
+
+| generic type             | `scipy-stubs` | `scipy`   |                                                                                           |
+| ------------------------ | ------------- | --------- | ----------------------------------------------------------------------------------------- |
+| `Rectangle[T: floating]` | `>=2.0.0.0`   | `>=2.0.1` | [docs](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.Rectangle.html) |
+
 ### `scipy.spatial.transform`
 
 | generic type                    | `scipy-stubs` | `scipy`  |                                                                                                          |
@@ -287,6 +293,7 @@ See the `scipy` columns below for which classes are subscriptable at runtime.
 | `Covariance[T: real]`                                                          | `>=1.14.0.0`  | `>=1.17` | [docs](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.Covariance.html)                     |
 | `Uniform[S: (int, ...), T: floating]`                                          | `>=1.15.0.0`  | `>=1.17` | [docs](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.Uniform.html)                        |
 | `Normal[S: (int, ...), T: floating]`                                           | `>=1.15.0.0`  | `>=1.17` | [docs](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.Normal.html)                         |
+| `VonMises[S: (int, ...), T: floating]`                                         | `>=2.0.0.0`   | `>=2.0`  | [docs](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.VonMises.html)                       |
 | `Binomial[S: (int, ...)]`                                                      | `>=1.16.0.0`  | `>=1.17` | [docs](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.Binomial.html)                       |
 | `Mixture[T: floating]`                                                         | `>=1.15.0.0`  | `>=1.17` | [docs](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.Mixture.html)                        |
 | `rv_frozen[D: rv_generic, T: scalar or array]`                                 | `>=1.14.0.0`  | `>=1.17` |                                                                                                              |
