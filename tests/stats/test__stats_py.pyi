@@ -909,6 +909,8 @@ assert_type(describe(_i64_1d), DescribeResult[np.int64, np.float64])
 assert_type(describe(_f32_1d), DescribeResult[np.float32, np.float32])
 assert_type(describe(_f64_1d), DescribeResult[np.float64, np.float64])
 assert_type(describe(_f64_2d), DescribeResult[onp.Array1D[np.float64], onp.Array1D[np.float64]])
+assert_type(describe(_i64_nd), DescribeResult[np.int64 | Any, np.float64 | Any])  # pyrefly:ignore[assert-type]
+assert_type(describe(_f64_nd), DescribeResult[np.float64 | Any, np.float64 | Any])  # pyrefly:ignore[assert-type]
 
 assert_type(describe(_py_i_1d, axis=None), DescribeResult[np.int_, np.float64])
 assert_type(describe(_py_f_1d, axis=None), DescribeResult[np.float64, np.float64])
