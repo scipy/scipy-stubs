@@ -37,7 +37,7 @@ def idctn[ShapeT: tuple[int, ...], DTypeT: np.dtype[_Inexact]](
 ) -> np.ndarray[ShapeT, DTypeT]: ...
 @overload
 def idctn[ShapeT: tuple[int, ...]](
-    x: onp.CanArrayND[npc.integer, ShapeT],
+    x: onp.CanArrayND[npc.integer | np.bool, ShapeT],
     type: DCTType = 2,
     s: onp.ToInt | onp.ToIntND | None = None,
     axes: AnyShape | None = None,
@@ -99,7 +99,7 @@ def idstn[ShapeT: tuple[int, ...], DTypeT: np.dtype[_Inexact]](
 ) -> np.ndarray[ShapeT, DTypeT]: ...
 @overload
 def idstn[ShapeT: tuple[int, ...]](
-    x: onp.CanArrayND[npc.integer, ShapeT],
+    x: onp.CanArrayND[npc.integer | np.bool, ShapeT],
     type: DCTType = 2,
     s: onp.ToInt | onp.ToIntND | None = None,
     axes: AnyShape | None = None,
