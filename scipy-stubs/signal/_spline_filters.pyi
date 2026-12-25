@@ -126,11 +126,21 @@ def qspline1d_eval(
 ) -> onp.Array1D[np.float64 | Any]: ...
 
 #
+@overload
 def symiirorder1[InexactDT: npc.inexact32 | npc.inexact64, ShapeT: tuple[int, ...]](
     signal: onp.ArrayND[InexactDT, ShapeT], c0: onp.ToComplex, z1: onp.ToComplex, precision: onp.ToFloat = -1.0
 ) -> onp.ArrayND[InexactDT, ShapeT]: ...
+@overload
+def symiirorder1[ShapeT: tuple[int, ...]](
+    signal: onp.ArrayND[npc.integer | np.bool, ShapeT], c0: onp.ToFloat, z1: onp.ToFloat, precision: onp.ToFloat = -1.0
+) -> onp.ArrayND[np.float64, ShapeT]: ...
 
 #
+@overload
 def symiirorder2[FloatDT: np.float32 | np.float64, ShapeT: tuple[int, ...]](
     input: onp.ArrayND[FloatDT, ShapeT], r: onp.ToFloat, omega: onp.ToFloat, precision: onp.ToFloat = -1.0
 ) -> onp.ArrayND[FloatDT, ShapeT]: ...
+@overload
+def symiirorder2[ShapeT: tuple[int, ...]](
+    input: onp.ArrayND[npc.integer | np.bool, ShapeT], r: onp.ToFloat, omega: onp.ToFloat, precision: onp.ToFloat = -1.0
+) -> onp.ArrayND[np.float64, ShapeT]: ...
