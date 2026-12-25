@@ -160,10 +160,12 @@ type _ToQRNG = QMCEngine | onp.random.ToRNG | None
 @type_check_only
 class _BaseDistribution(_ProbabilityDistribution[_XT_co], Generic[_XT_co, _ShapeT0_co]):
     @override
+    @overload  # self: ?-d  (workaround)
+    def support(self: _BaseDistribution[Any, _JustAnyShape], /) -> _Tuple2[Any]: ...
     @overload
     def support(self: _BaseDist0[_XT], /) -> _Tuple2[_XT]: ...
     @overload
-    def support(self: _BaseDistribution[_XT, _ShapeT1], /) -> _Tuple2[onp.Array[_ShapeT1, _XT]]: ...  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-method-override]
+    def support(self: _BaseDistribution[_XT, _ShapeT1], /) -> _Tuple2[onp.Array[_ShapeT1, _XT]]: ...  # ty:ignore[incompatible-method-override]
 
     #
     @override
@@ -185,6 +187,15 @@ class _BaseDistribution(_ProbabilityDistribution[_XT_co], Generic[_XT_co, _Shape
 
     #
     @override
+    @overload  # self: ?-d  (workaround)
+    def sample(
+        self: _BaseDistribution[Any, _JustAnyShape],
+        /,
+        shape: SupportsIndex | Iterable[SupportsIndex] = (),
+        *,
+        method: _SampleMethod | None = None,
+        rng: _ToQRNG = None,
+    ) -> Any: ...
     @overload  # shape: >=1-d  (first for mypy and pyright)
     def sample(
         self: _BaseDist0[_XT], /, shape: _ShapeT1, *, method: _SampleMethod | None = None, rng: _ToQRNG = None
@@ -268,6 +279,15 @@ class _BaseDistribution(_ProbabilityDistribution[_XT_co], Generic[_XT_co, _Shape
 
     #
     @override
+    @overload  # self: ?-d  (workaround)
+    def moment(
+        self: _BaseDistribution[Any, _JustAnyShape],
+        /,
+        order: onp.ToInt = 1,
+        kind: L["raw", "central", "standardized"] = "raw",
+        *,
+        method: _SMomentMethod | None = None,
+    ) -> Any: ...
     @overload
     def moment(
         self: _BaseDist0[npc.number],
@@ -351,6 +371,15 @@ class _BaseDistribution(_ProbabilityDistribution[_XT_co], Generic[_XT_co, _Shape
 
     #
     @override
+    @overload  # self: ?-d  (workaround)
+    def lmoment(
+        self: _BaseDistribution[Any, _JustAnyShape],
+        /,
+        order: onp.ToInt = 1,
+        *,
+        standardize: bool = True,
+        method: _LMomentMethod | None = None,
+    ) -> Any: ...
     @overload
     def lmoment(
         self: _BaseDist0[npc.number], /, order: onp.ToInt = 1, *, standardize: bool = True, method: _LMomentMethod | None = None
