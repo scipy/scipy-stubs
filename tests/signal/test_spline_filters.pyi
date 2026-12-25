@@ -126,6 +126,7 @@ assert_type(spline_filter(_f64_1d, _n), _F64_2D)
 assert_type(spline_filter(_f64_2d, _n), _F64_2D)
 assert_type(spline_filter(_c64_2d, 0), _C64_2D)
 assert_type(spline_filter(_c128_2d, 0), _C128_2D)
+assert_type(spline_filter(_py_f_2d, 0.1), _F64_2D)
 
 # qspline1d
 
