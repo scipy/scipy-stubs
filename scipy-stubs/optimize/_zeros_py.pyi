@@ -347,7 +347,7 @@ def toms748(
     maxiter: onp.ToJustInt = 100,
     full_output: onp.ToFalse = False,
     disp: bool = True,
-) -> np.float64: ...
+) -> float: ...
 @overload
 def toms748(
     f: _Fun0D,
@@ -361,4 +361,4 @@ def toms748(
     *,
     full_output: onp.ToTrue,
     disp: bool = True,
-) -> tuple[np.float64, RootResults[_Float]]: ...
+) -> tuple[float, RootResults[_Float]]: ...

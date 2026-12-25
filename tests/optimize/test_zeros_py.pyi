@@ -47,8 +47,9 @@ assert_type(brenth(f, 0.0, 1.0), float)
 assert_type(brenth(f, 0.0, 1.0, full_output=True), tuple[float, _RR])
 
 # toms748
-assert_type(toms748(f, 0.0, 1.0), np.float64)
-assert_type(toms748(f, 0.0, 1.0, full_output=True), tuple[np.float64, _RR])
+assert_type(toms748(f, 0.0, 1.0), float)
+assert_type(toms748(fa, 0.0, 1.0, args=(0.5,)), float)
+assert_type(toms748(f, 0.0, 1.0, full_output=True), tuple[float, _RR])
 
 # newton
 assert_type(newton(f, 0.5), _Float)
