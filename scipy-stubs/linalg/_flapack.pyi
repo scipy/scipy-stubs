@@ -3068,7 +3068,7 @@ class _function_tgsen_sd[ST: np.generic](Protocol):
     def __call__(
         self,
         /,
-        select: onp.Array1D[np.int32],
+        select: onp.ToFloatStrict1D,
         a: onp.Array2D[ST],
         b: onp.Array2D[ST],
         q: onp.Array2D[ST],
@@ -3107,7 +3107,7 @@ class _function_tgsen_cz[CT: np.generic, RT: np.generic](Protocol):
     def __call__(
         self,
         /,
-        select: onp.Array1D[np.int32],
+        select: onp.ToFloatStrict1D,
         a: onp.Array2D[CT],
         b: onp.Array2D[CT],
         q: onp.Array2D[CT],
@@ -3142,7 +3142,7 @@ ztgsen: _function_tgsen_cz[np.complex128, np.float64] = ...
 # (select, a, [ijob]) -> (work, iwork, info)
 @type_check_only
 class _function_tgsen_lwork_sd[ST: np.generic](Protocol):
-    def __call__(self, /, select: onp.Array1D[np.int32], a: onp.Array2D[ST], *, ijob: int = 4) -> tuple[float, int, _info]: ...
+    def __call__(self, /, select: onp.ToFloatStrict1D, a: onp.Array2D[ST], *, ijob: int = 4) -> tuple[float, int, _info]: ...
 
 stgsen_lwork: _function_tgsen_lwork_sd[np.float32] = ...
 dtgsen_lwork: _function_tgsen_lwork_sd[np.float64] = ...
@@ -3151,7 +3151,7 @@ dtgsen_lwork: _function_tgsen_lwork_sd[np.float64] = ...
 @type_check_only
 class _function_tgsen_lwork_cz[ST: np.generic](Protocol):
     def __call__(
-        self, /, select: onp.Array1D[np.int32], a: onp.Array2D[ST], b: onp.Array2D[ST], *, ijob: int = 4
+        self, /, select: onp.ToFloatStrict1D, a: onp.Array2D[ST], b: onp.Array2D[ST], *, ijob: int = 4
     ) -> tuple[complex, int, _info]: ...
 
 ctgsen_lwork: _function_tgsen_lwork_cz[np.complex64] = ...
@@ -3276,7 +3276,7 @@ class _function_trsen_sd[ST: np.generic](Protocol):
     def __call__(
         self,
         /,
-        select: onp.Array1D[np.int32],
+        select: onp.ToFloatStrict1D,
         t: onp.Array2D[ST],
         q: onp.Array2D[ST],
         *,
@@ -3297,7 +3297,7 @@ class _function_trsen_cz[ST: np.generic](Protocol):
     def __call__(
         self,
         /,
-        select: onp.Array1D[np.int32],
+        select: onp.ToFloatStrict1D,
         t: onp.Array2D[ST],
         q: onp.Array2D[ST],
         *,
@@ -3315,7 +3315,7 @@ ztrsen: _function_trsen_cz[np.complex128] = ...
 @type_check_only
 class _function_trsen_lwork_sd[ST: np.generic](Protocol):
     def __call__(
-        self, /, select: onp.Array1D[np.int32], t: onp.Array2D[ST], *, job: str | bytes = "B"
+        self, /, select: onp.ToFloatStrict1D, t: onp.Array2D[ST], *, job: str | bytes = "B"
     ) -> tuple[float, int, _info]: ...
 
 strsen_lwork: _function_trsen_lwork_sd[np.float32] = ...
@@ -3325,7 +3325,7 @@ dtrsen_lwork: _function_trsen_lwork_sd[np.float64] = ...
 @type_check_only
 class _function_trsen_lwork_cz[ST: np.generic](Protocol):
     def __call__(
-        self, /, select: onp.Array1D[np.int32], t: onp.Array2D[ST], *, job: str | bytes = "B"
+        self, /, select: onp.ToFloatStrict1D, t: onp.Array2D[ST], *, job: str | bytes = "B"
     ) -> tuple[complex, _info]: ...
 
 ctrsen_lwork: _function_trsen_lwork_cz[np.complex64] = ...
