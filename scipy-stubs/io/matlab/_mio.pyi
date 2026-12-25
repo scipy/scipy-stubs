@@ -1,4 +1,4 @@
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from typing import Any, Literal, TypedDict, Unpack, overload, type_check_only
 from typing_extensions import deprecated
 
@@ -43,7 +43,7 @@ class _ReaderKwargs(TypedDict, total=False):
     verify_compressed_data_integrity: bool
     uint16_codec: str | None
     simplify_cells: bool
-    variable_names: list[str] | tuple[str, ...] | None
+    variable_names: Iterable[str] | None
 
 ###
 
