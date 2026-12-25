@@ -20,7 +20,8 @@ __all__ = ["dia_array", "dia_matrix", "isspmatrix_dia"]
 type _Scalar = npc.number | np.bool
 
 type _ToMatrixPy[T] = Sequence[T] | Sequence[Sequence[T]]
-type _ToMatrix[ST: _Scalar] = _spbase[ST] | onp.CanArrayND[ST] | Sequence[onp.CanArrayND[ST]] | _ToMatrixPy[ST]
+type _ToArray[ST: _Scalar] = _spbase[ST] | onp.CanArrayND[ST] | Sequence[onp.CanArrayND[ST]] | Sequence[Sequence[ST]]
+type _ToMatrix[ST: _Scalar] = _ToArray[ST] | Sequence[ST]
 type _ToData[ST: _Scalar] = tuple[onp.ArrayND[ST] | Sequence[onp.CanArray1D[ST]], onp.ToJustInt | onp.ToJustInt1D]
 type _ToAnyDIA = (
     tuple[SupportsIndex, ...]
@@ -88,12 +89,12 @@ class dia_array(_dia_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     @type_check_only
     def __assoc_as_any__(self, /) -> dia_array[Any]: ...
 
-    # NOTE: keep in sync with `dia_matrix.__init__`
+    # NOTE: keep in sync with `dia_matrix.__init__` (which also accepts 1d sequences)
     @overload  # matrix-like (known dtype), dtype: None
     def __init__(
         self,
         /,
-        arg1: _ToMatrix[_ScalarT_co] | _ToData[_ScalarT_co],
+        arg1: _ToArray[_ScalarT_co] | _ToData[_ScalarT_co],
         shape: _ToShapeND | None = None,
         dtype: None = None,
         copy: bool = False,
@@ -104,7 +105,7 @@ class dia_array(_dia_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     def __init__(
         self: dia_array[np.float64],
         /,
-        arg1: _ToShape2D | _ToMatrixPy[op.JustFloat],
+        arg1: _ToShape2D | Sequence[Sequence[op.JustFloat]],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyFloat64DType | None = None,
         copy: bool = False,
@@ -137,7 +138,7 @@ class dia_array(_dia_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     def __init__(
         self: dia_array[np.bool],
         /,
-        arg1: _ToMatrixPy[bool],
+        arg1: Sequence[Sequence[bool]],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyBoolDType | None = None,
         copy: bool = False,
@@ -148,7 +149,7 @@ class dia_array(_dia_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     def __init__(
         self: dia_array[np.int_],
         /,
-        arg1: _ToMatrixPy[op.JustInt],
+        arg1: Sequence[Sequence[op.JustInt]],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyIntDType | None = None,
         copy: bool = False,
@@ -159,7 +160,7 @@ class dia_array(_dia_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     def __init__(
         self: dia_array[np.complex128],
         /,
-        arg1: _ToShape2D | _ToMatrixPy[op.JustComplex],
+        arg1: _ToShape2D | Sequence[Sequence[op.JustComplex]],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyComplex128DType | None = None,
         copy: bool = False,

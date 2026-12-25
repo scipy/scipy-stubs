@@ -20,9 +20,10 @@ __all__ = ["bsr_array", "bsr_matrix", "isspmatrix_bsr"]
 ###
 
 type _ToMatrixPy[T] = Sequence[T] | Sequence[Sequence[T]]
-type _ToMatrix[ScalarT: npc.number | np.bool] = (
-    _spbase[ScalarT] | onp.CanArrayND[ScalarT] | Sequence[onp.CanArrayND[ScalarT]] | _ToMatrixPy[ScalarT]
+type _ToArray[ScalarT: npc.number | np.bool] = (
+    _spbase[ScalarT] | onp.CanArrayND[ScalarT] | Sequence[onp.CanArrayND[ScalarT]] | Sequence[Sequence[ScalarT]]
 )
+type _ToMatrix[ScalarT: npc.number | np.bool] = _ToArray[ScalarT] | Sequence[ScalarT]
 
 type _ToData2[ScalarT: npc.number | np.bool] = tuple[
     onp.ArrayND[ScalarT], onp.ArrayND[npc.integer] | tuple[onp.ToJustInt1D, onp.ToJustInt1D]
@@ -114,12 +115,12 @@ class bsr_array(_bsr_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     @type_check_only
     def __assoc_as_any__(self, /) -> bsr_array[Any]: ...
 
-    # NOTE: keep in sync with `bsr_matrix.__init__`
+    # NOTE: keep in sync with `bsr_matrix.__init__` (which also accepts 1d sequences)
     @overload  # matrix-like (known dtype), dtype: None
     def __init__(
         self,
         /,
-        arg1: _ToMatrix[_ScalarT_co] | _ToData[_ScalarT_co],
+        arg1: _ToArray[_ScalarT_co] | _ToData[_ScalarT_co],
         shape: _ToShapeND | None = None,
         dtype: None = None,
         copy: bool = False,
@@ -131,7 +132,7 @@ class bsr_array(_bsr_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     def __init__(
         self: bsr_array[np.float64],
         /,
-        arg1: _ToShape2D | _ToMatrixPy[op.JustFloat],
+        arg1: _ToShape2D | Sequence[Sequence[op.JustFloat]],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyFloat64DType | None = None,
         copy: bool = False,
@@ -143,7 +144,7 @@ class bsr_array(_bsr_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     def __init__(
         self: bsr_array[np.bool],
         /,
-        arg1: _ToShape2D | _ToMatrixPy[bool],
+        arg1: _ToShape2D | Sequence[Sequence[bool]],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyBoolDType | None = None,
         copy: bool = False,
@@ -167,7 +168,7 @@ class bsr_array(_bsr_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     def __init__(
         self: bsr_array[np.int_],
         /,
-        arg1: _ToMatrixPy[op.JustInt],
+        arg1: Sequence[Sequence[op.JustInt]],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyIntDType | None = None,
         copy: bool = False,
@@ -179,7 +180,7 @@ class bsr_array(_bsr_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     def __init__(
         self: bsr_array[np.complex128],
         /,
-        arg1: _ToShape2D | _ToMatrixPy[op.JustComplex],
+        arg1: _ToShape2D | Sequence[Sequence[op.JustComplex]],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyComplex128DType | None = None,
         copy: bool = False,
