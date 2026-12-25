@@ -1,6 +1,6 @@
 # type-tests for `stats/_multicomp.pyi`
 
-from typing import assert_type
+from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
@@ -27,6 +27,7 @@ assert_type(_d.confidence_interval(), ConfidenceInterval[onp.Array1D[np.float64]
 assert_type(dunnett(_f1d, control=_f1d), DunnettResult[np.float64])
 assert_type(dunnett(_f1d, _f1d, _f1d, control=_f1d, alternative="less"), DunnettResult[np.float64])
 assert_type(dunnett(_f80_1d, control=_f80_1d), DunnettResult[np.longdouble])
-assert_type(dunnett(_f1d, control=_f80_1d), DunnettResult[np.float64])
+assert_type(dunnett(_f1d, control=_f80_1d), DunnettResult[np.float64 | Any])
 assert_type(dunnett(_f80_1d, control=_f1d), DunnettResult[np.longdouble])
 assert_type(dunnett(_f1d, _f80_1d, control=_f1d), DunnettResult[np.longdouble])
+assert_type(dunnett(_f1d, _f1d, _f80_1d, control=_f1d), DunnettResult[np.float64 | Any])

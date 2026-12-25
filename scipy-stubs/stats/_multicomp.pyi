@@ -11,7 +11,7 @@
 
 from dataclasses import dataclass
 from types import GenericAlias
-from typing import Generic, overload
+from typing import Any, Generic, overload
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -56,7 +56,7 @@ def dunnett(
     sample: onp.ToFloat64_1D,
     /,
     *samples: onp.ToFloat64_1D,
-    control: onp.ToFloat1D,
+    control: onp.ToFloat64_1D,
     alternative: Alternative = "two-sided",
     rng: onp.random.ToRNG | None = None,
     random_state: onp.random.ToRNG | None = None,
@@ -82,3 +82,13 @@ def dunnett(
     rng: onp.random.ToRNG | None = None,
     random_state: onp.random.ToRNG | None = None,
 ) -> DunnettResult[np.longdouble]: ...
+@overload
+def dunnett(
+    sample: onp.ToFloat1D,
+    /,
+    *samples: onp.ToFloat1D,
+    control: onp.ToFloat1D,
+    alternative: Alternative = "two-sided",
+    rng: onp.random.ToRNG | None = None,
+    random_state: onp.random.ToRNG | None = None,
+) -> DunnettResult[np.float64 | Any]: ...
