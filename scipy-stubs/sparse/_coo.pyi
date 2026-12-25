@@ -25,6 +25,7 @@ __all__ = ["coo_array", "coo_matrix", "isspmatrix_coo"]
 
 type _Scalar = npc.number | np.bool
 type _AsInt = int | npc.integer
+type _AtLeast3D = tuple[int, int, int, *tuple[int, ...]]
 
 type _ToData1D[ST: _Scalar] = tuple[onp.ArrayND[ST], tuple[onp.ToJustInt1D]]
 type _ToData2D[ST: _Scalar, IndexT] = tuple[onp.ArrayND[ST], tuple[onp.ToJustInt1D, onp.ToJustInt1D] | list[IndexT]]
@@ -190,10 +191,20 @@ class coo_array(_coo_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
     def __assoc_stacked_as__[ST: _Scalar](self, sctype: ST, /) -> coo_array[ST, tuple[int, int]]: ...
     @override
     @type_check_only
-    def __assoc_cs__(self, /) -> csr_array[_ScalarT_co]: ...
+    @overload  # 1d | 2d
+    def __assoc_cs__(self: coo_array[_ScalarT_co, tuple[int] | tuple[int, int]], /) -> csr_array[_ScalarT_co]: ...
+    @overload  # >2d
+    def __assoc_cs__(self: coo_array[_ScalarT_co, _AtLeast3D], /) -> coo_array[_ScalarT_co]: ...
+    @overload  # Nd
+    def __assoc_cs__(self, /) -> csr_array[_ScalarT_co] | Any: ...
     @override
     @type_check_only
-    def __assoc_cs_as_any__(self, /) -> csr_array[Any]: ...
+    @overload  # 1d | 2d
+    def __assoc_cs_as_any__(self: coo_array[Any, tuple[int] | tuple[int, int]], /) -> csr_array[Any]: ...
+    @overload  # >2d
+    def __assoc_cs_as_any__(self: coo_array[Any, _AtLeast3D], /) -> coo_array[Any]: ...
+    @overload  # Nd
+    def __assoc_cs_as_any__(self, /) -> csr_array[Any] | Any: ...
     @type_check_only
     def __assoc_add_sub__[ShapeT: tuple[int] | tuple[int, int]](
         self: coo_array[_ScalarT_co, ShapeT], /
