@@ -313,6 +313,9 @@ assert_type(histogram(_f64_2d, 0, 100, 10, _i32_1d, 1), onp.Array1D[np.intp])
 assert_type(histogram(_f64_2d, _f64_0d, _f64_0d, 10, _i32_1d, _intp_1d), onp.ArrayND[np.object_])
 assert_type(histogram(_f64_2d, 0, 100, 10, _i32_1d, index=_intp_1d), onp.ArrayND[np.object_])
 
+# array index without labels raises a ValueError at runtime
+histogram(_f64_2d, 0, 100, 10, index=_intp_1d)  # type: ignore[call-overload]  # pyright: ignore[reportArgumentType]  # pyrefly: ignore[bad-argument-type]
+
 ###
 # watershed_ift
 

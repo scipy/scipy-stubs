@@ -604,16 +604,6 @@ def histogram(
     min: onp.ToFloat,
     max: onp.ToFloat,
     bins: onp.ToInt,
-    labels: onp.ToInt | onp.ToIntND | None = None,
-    *,
-    index: onp.ToIntND,
-) -> onp.ArrayND[np.object_]: ...
-@overload
-def histogram(
-    input: onp.ToComplex | onp.ToComplexND,
-    min: onp.ToFloat,
-    max: onp.ToFloat,
-    bins: onp.ToInt,
     labels: onp.ToInt | onp.ToIntND | None,
     index: onp.ToInt | onp.ToIntND | None,
 ) -> onp.ArrayND[Any]: ...
