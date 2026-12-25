@@ -695,6 +695,12 @@ assert_type(csr_arr.power(2, _dtype_str), sparse.csr_array[Any, tuple[int, int]]
 assert_type(coo_arr.power(2, np.float64), sparse.coo_array[Any, tuple[int, int]])
 
 ###
+# getcol
+
+assert_type(coo_mat.getcol(0), sparse.csr_matrix[ScalarType])
+assert_type(csc_mat.getcol(0), sparse.csc_matrix[ScalarType])
+
+###
 # reshape
 
 _shape_1d: tuple[int]

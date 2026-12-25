@@ -9,7 +9,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._base import _spbase
+from ._base import _CanCS, _spbase
 from ._bsr import bsr_matrix
 from ._coo import coo_matrix
 from ._csc import csc_matrix
@@ -79,12 +79,7 @@ class spmatrix(_spbase[_ScalarT_co, tuple[int, int]], Generic[_ScalarT_co]):
     def getH(self, /) -> Self: ...
 
     #
-    @overload
-    def getcol[SelfT: bsr_matrix | csc_matrix | csr_matrix](self: SelfT, /, j: onp.ToJustInt) -> SelfT: ...  # type: ignore[misc]
-    @overload
-    def getcol[ST: _Scalar](  # type: ignore[misc]
-        self: coo_matrix[ST] | dia_matrix[ST] | dok_matrix[ST] | lil_matrix[ST], /, j: onp.ToJustInt
-    ) -> csr_matrix[ST]: ...
+    def getcol[OutT](self: _CanCS[Any, OutT], /, j: onp.ToJustInt) -> OutT: ...
 
     #
     def getrow(self, /, i: onp.ToJustInt) -> csr_matrix[_ScalarT_co]: ...
