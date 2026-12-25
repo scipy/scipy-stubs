@@ -24,6 +24,18 @@ type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
 
 #
 @overload
+def idctn[ShapeT: tuple[int, ...], DTypeT: np.dtype[_Inexact]](
+    x: nptc.CanArray[ShapeT, DTypeT],
+    type: DCTType = 2,
+    s: onp.ToInt | onp.ToIntND | None = None,
+    axes: AnyShape | None = None,
+    norm: NormalizationMode | None = None,
+    overwrite_x: bool = False,
+    workers: onp.ToInt | None = None,
+    *,
+    orthogonalize: bool | None = None,
+) -> np.ndarray[ShapeT, DTypeT]: ...
+@overload
 def idctn[ShapeT: tuple[int, ...]](
     x: onp.CanArrayND[npc.integer, ShapeT],
     type: DCTType = 2,
@@ -47,18 +59,6 @@ def idctn[ShapeT: tuple[int, ...]](
     *,
     orthogonalize: bool | None = None,
 ) -> onp.Array[ShapeT, np.float32]: ...
-@overload
-def idctn[ShapeT: tuple[int, ...], DTypeT: np.dtype[_Inexact]](
-    x: nptc.CanArray[ShapeT, DTypeT],
-    type: DCTType = 2,
-    s: onp.ToInt | onp.ToIntND | None = None,
-    axes: AnyShape | None = None,
-    norm: NormalizationMode | None = None,
-    overwrite_x: bool = False,
-    workers: onp.ToInt | None = None,
-    *,
-    orthogonalize: bool | None = None,
-) -> np.ndarray[ShapeT, DTypeT]: ...
 @overload
 def idctn(
     x: onp.ToJustFloat64_ND,
@@ -86,6 +86,18 @@ def idctn(
 
 #
 @overload
+def idstn[ShapeT: tuple[int, ...], DTypeT: np.dtype[_Inexact]](
+    x: nptc.CanArray[ShapeT, DTypeT],
+    type: DCTType = 2,
+    s: onp.ToInt | onp.ToIntND | None = None,
+    axes: AnyShape | None = None,
+    norm: NormalizationMode | None = None,
+    overwrite_x: bool = False,
+    workers: onp.ToInt | None = None,
+    *,
+    orthogonalize: bool | None = None,
+) -> np.ndarray[ShapeT, DTypeT]: ...
+@overload
 def idstn[ShapeT: tuple[int, ...]](
     x: onp.CanArrayND[npc.integer, ShapeT],
     type: DCTType = 2,
@@ -109,18 +121,6 @@ def idstn[ShapeT: tuple[int, ...]](
     *,
     orthogonalize: bool | None = None,
 ) -> onp.Array[ShapeT, np.float32]: ...
-@overload
-def idstn[ShapeT: tuple[int, ...], DTypeT: np.dtype[_Inexact]](
-    x: nptc.CanArray[ShapeT, DTypeT],
-    type: DCTType = 2,
-    s: onp.ToInt | onp.ToIntND | None = None,
-    axes: AnyShape | None = None,
-    norm: NormalizationMode | None = None,
-    overwrite_x: bool = False,
-    workers: onp.ToInt | None = None,
-    *,
-    orthogonalize: bool | None = None,
-) -> np.ndarray[ShapeT, DTypeT]: ...
 @overload
 def idstn(
     x: onp.ToJustFloat64_ND,

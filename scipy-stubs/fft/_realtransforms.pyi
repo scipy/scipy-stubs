@@ -24,6 +24,18 @@ type _InexactND = onp.ArrayND[np.float64 | Any, _WorkaroundForPyright]
 # NOTE: These have (almost) identical signatures, so be sure to keep them in sync.
 
 @overload
+def dctn[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc.floating80 | npc.complexfloating]](
+    x: nptc.CanArray[ShapeT, DTypeT],
+    type: DCTType = 2,
+    s: _ToIntOrND | None = None,
+    axes: AnyShape | None = None,
+    norm: NormalizationMode | None = None,
+    overwrite_x: bool = False,
+    workers: int | None = None,
+    *,
+    orthogonalize: bool | None = None,
+) -> np.ndarray[ShapeT, DTypeT]: ...
+@overload
 def dctn[ShapeT: tuple[int, ...]](
     x: onp.CanArrayND[npc.integer, ShapeT],
     type: DCTType = 2,
@@ -47,18 +59,6 @@ def dctn[ShapeT: tuple[int, ...]](
     *,
     orthogonalize: bool | None = None,
 ) -> onp.Array[ShapeT, np.float32]: ...
-@overload
-def dctn[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc.floating80 | npc.complexfloating]](
-    x: nptc.CanArray[ShapeT, DTypeT],
-    type: DCTType = 2,
-    s: _ToIntOrND | None = None,
-    axes: AnyShape | None = None,
-    norm: NormalizationMode | None = None,
-    overwrite_x: bool = False,
-    workers: int | None = None,
-    *,
-    orthogonalize: bool | None = None,
-) -> np.ndarray[ShapeT, DTypeT]: ...
 @overload
 def dctn(
     x: onp.SequenceND[float],
@@ -97,30 +97,6 @@ def dctn(
 ) -> _InexactND: ...
 
 #
-@overload
-def idctn[ShapeT: tuple[int, ...]](
-    x: onp.CanArrayND[npc.integer, ShapeT],
-    type: DCTType = 2,
-    s: _ToIntOrND | None = None,
-    axes: AnyShape | None = None,
-    norm: NormalizationMode | None = None,
-    overwrite_x: bool = False,
-    workers: int | None = None,
-    *,
-    orthogonalize: bool | None = None,
-) -> onp.Array[ShapeT, np.float64]: ...
-@overload
-def idctn[ShapeT: tuple[int, ...]](
-    x: onp.CanArrayND[np.float16, ShapeT],
-    type: DCTType = 2,
-    s: _ToIntOrND | None = None,
-    axes: AnyShape | None = None,
-    norm: NormalizationMode | None = None,
-    overwrite_x: bool = False,
-    workers: int | None = None,
-    *,
-    orthogonalize: bool | None = None,
-) -> onp.Array[ShapeT, np.float32]: ...
 @overload
 def idctn[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc.floating80 | npc.complexfloating]](
     x: nptc.CanArray[ShapeT, DTypeT],
@@ -134,6 +110,30 @@ def idctn[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | np
     orthogonalize: bool | None = None,
 ) -> np.ndarray[ShapeT, DTypeT]: ...
 @overload
+def idctn[ShapeT: tuple[int, ...]](
+    x: onp.CanArrayND[npc.integer, ShapeT],
+    type: DCTType = 2,
+    s: _ToIntOrND | None = None,
+    axes: AnyShape | None = None,
+    norm: NormalizationMode | None = None,
+    overwrite_x: bool = False,
+    workers: int | None = None,
+    *,
+    orthogonalize: bool | None = None,
+) -> onp.Array[ShapeT, np.float64]: ...
+@overload
+def idctn[ShapeT: tuple[int, ...]](
+    x: onp.CanArrayND[np.float16, ShapeT],
+    type: DCTType = 2,
+    s: _ToIntOrND | None = None,
+    axes: AnyShape | None = None,
+    norm: NormalizationMode | None = None,
+    overwrite_x: bool = False,
+    workers: int | None = None,
+    *,
+    orthogonalize: bool | None = None,
+) -> onp.Array[ShapeT, np.float32]: ...
+@overload
 def idctn(
     x: onp.SequenceND[float],
     type: DCTType = 2,
@@ -171,28 +171,6 @@ def idctn(
 ) -> _InexactND: ...
 
 #
-@overload
-def dstn[ShapeT: tuple[int, ...]](
-    x: onp.CanArrayND[npc.integer, ShapeT],
-    type: DCTType = 2,
-    s: _ToIntOrND | None = None,
-    axes: AnyShape | None = None,
-    norm: NormalizationMode | None = None,
-    overwrite_x: bool = False,
-    workers: int | None = None,
-    orthogonalize: bool | None = None,
-) -> onp.Array[ShapeT, np.float64]: ...
-@overload
-def dstn[ShapeT: tuple[int, ...]](
-    x: onp.CanArrayND[np.float16, ShapeT],
-    type: DCTType = 2,
-    s: _ToIntOrND | None = None,
-    axes: AnyShape | None = None,
-    norm: NormalizationMode | None = None,
-    overwrite_x: bool = False,
-    workers: int | None = None,
-    orthogonalize: bool | None = None,
-) -> onp.Array[ShapeT, np.float32]: ...
 @overload
 def dstn[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc.floating80 | npc.complexfloating]](
     x: nptc.CanArray[ShapeT, DTypeT],
@@ -205,6 +183,28 @@ def dstn[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc
     orthogonalize: bool | None = None,
 ) -> np.ndarray[ShapeT, DTypeT]: ...
 @overload
+def dstn[ShapeT: tuple[int, ...]](
+    x: onp.CanArrayND[npc.integer, ShapeT],
+    type: DCTType = 2,
+    s: _ToIntOrND | None = None,
+    axes: AnyShape | None = None,
+    norm: NormalizationMode | None = None,
+    overwrite_x: bool = False,
+    workers: int | None = None,
+    orthogonalize: bool | None = None,
+) -> onp.Array[ShapeT, np.float64]: ...
+@overload
+def dstn[ShapeT: tuple[int, ...]](
+    x: onp.CanArrayND[np.float16, ShapeT],
+    type: DCTType = 2,
+    s: _ToIntOrND | None = None,
+    axes: AnyShape | None = None,
+    norm: NormalizationMode | None = None,
+    overwrite_x: bool = False,
+    workers: int | None = None,
+    orthogonalize: bool | None = None,
+) -> onp.Array[ShapeT, np.float32]: ...
+@overload
 def dstn(
     x: onp.SequenceND[float],
     type: DCTType = 2,
@@ -239,30 +239,6 @@ def dstn(
 ) -> _InexactND: ...
 
 #
-@overload
-def idstn[ShapeT: tuple[int, ...]](
-    x: onp.CanArrayND[npc.integer, ShapeT],
-    type: DCTType = 2,
-    s: _ToIntOrND | None = None,
-    axes: AnyShape | None = None,
-    norm: NormalizationMode | None = None,
-    overwrite_x: bool = False,
-    workers: int | None = None,
-    *,
-    orthogonalize: bool | None = None,
-) -> onp.Array[ShapeT, np.float64]: ...
-@overload
-def idstn[ShapeT: tuple[int, ...]](
-    x: onp.CanArrayND[np.float16, ShapeT],
-    type: DCTType = 2,
-    s: _ToIntOrND | None = None,
-    axes: AnyShape | None = None,
-    norm: NormalizationMode | None = None,
-    overwrite_x: bool = False,
-    workers: int | None = None,
-    *,
-    orthogonalize: bool | None = None,
-) -> onp.Array[ShapeT, np.float32]: ...
 @overload
 def idstn[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc.floating80 | npc.complexfloating]](
     x: nptc.CanArray[ShapeT, DTypeT],
@@ -276,6 +252,30 @@ def idstn[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | np
     orthogonalize: bool | None = None,
 ) -> np.ndarray[ShapeT, DTypeT]: ...
 @overload
+def idstn[ShapeT: tuple[int, ...]](
+    x: onp.CanArrayND[npc.integer, ShapeT],
+    type: DCTType = 2,
+    s: _ToIntOrND | None = None,
+    axes: AnyShape | None = None,
+    norm: NormalizationMode | None = None,
+    overwrite_x: bool = False,
+    workers: int | None = None,
+    *,
+    orthogonalize: bool | None = None,
+) -> onp.Array[ShapeT, np.float64]: ...
+@overload
+def idstn[ShapeT: tuple[int, ...]](
+    x: onp.CanArrayND[np.float16, ShapeT],
+    type: DCTType = 2,
+    s: _ToIntOrND | None = None,
+    axes: AnyShape | None = None,
+    norm: NormalizationMode | None = None,
+    overwrite_x: bool = False,
+    workers: int | None = None,
+    *,
+    orthogonalize: bool | None = None,
+) -> onp.Array[ShapeT, np.float32]: ...
+@overload
 def idstn(
     x: onp.SequenceND[float],
     type: DCTType = 2,
@@ -313,28 +313,6 @@ def idstn(
 ) -> _InexactND: ...
 
 #
-@overload
-def dct[ShapeT: tuple[int, ...]](
-    x: onp.CanArrayND[npc.integer, ShapeT],
-    type: DCTType = 2,
-    n: int | None = None,
-    axis: SupportsIndex = -1,
-    norm: NormalizationMode | None = None,
-    overwrite_x: bool = False,
-    workers: int | None = None,
-    orthogonalize: bool | None = None,
-) -> onp.Array[ShapeT, np.float64]: ...
-@overload
-def dct[ShapeT: tuple[int, ...]](
-    x: onp.CanArrayND[np.float16, ShapeT],
-    type: DCTType = 2,
-    n: int | None = None,
-    axis: SupportsIndex = -1,
-    norm: NormalizationMode | None = None,
-    overwrite_x: bool = False,
-    workers: int | None = None,
-    orthogonalize: bool | None = None,
-) -> onp.Array[ShapeT, np.float32]: ...
 @overload
 def dct[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc.floating80 | npc.complexfloating]](
     x: nptc.CanArray[ShapeT, DTypeT],
@@ -347,6 +325,28 @@ def dct[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc.
     orthogonalize: bool | None = None,
 ) -> np.ndarray[ShapeT, DTypeT]: ...
 @overload
+def dct[ShapeT: tuple[int, ...]](
+    x: onp.CanArrayND[npc.integer, ShapeT],
+    type: DCTType = 2,
+    n: int | None = None,
+    axis: SupportsIndex = -1,
+    norm: NormalizationMode | None = None,
+    overwrite_x: bool = False,
+    workers: int | None = None,
+    orthogonalize: bool | None = None,
+) -> onp.Array[ShapeT, np.float64]: ...
+@overload
+def dct[ShapeT: tuple[int, ...]](
+    x: onp.CanArrayND[np.float16, ShapeT],
+    type: DCTType = 2,
+    n: int | None = None,
+    axis: SupportsIndex = -1,
+    norm: NormalizationMode | None = None,
+    overwrite_x: bool = False,
+    workers: int | None = None,
+    orthogonalize: bool | None = None,
+) -> onp.Array[ShapeT, np.float32]: ...
+@overload
 def dct(
     x: onp.SequenceND[float],
     type: DCTType = 2,
@@ -381,28 +381,6 @@ def dct(
 ) -> _InexactND: ...
 
 #
-@overload
-def idct[ShapeT: tuple[int, ...]](
-    x: onp.CanArrayND[npc.integer, ShapeT],
-    type: DCTType = 2,
-    n: int | None = None,
-    axis: SupportsIndex = -1,
-    norm: NormalizationMode | None = None,
-    overwrite_x: bool = False,
-    workers: int | None = None,
-    orthogonalize: bool | None = None,
-) -> onp.Array[ShapeT, np.float64]: ...
-@overload
-def idct[ShapeT: tuple[int, ...]](
-    x: onp.CanArrayND[np.float16, ShapeT],
-    type: DCTType = 2,
-    n: int | None = None,
-    axis: SupportsIndex = -1,
-    norm: NormalizationMode | None = None,
-    overwrite_x: bool = False,
-    workers: int | None = None,
-    orthogonalize: bool | None = None,
-) -> onp.Array[ShapeT, np.float32]: ...
 @overload
 def idct[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc.floating80 | npc.complexfloating]](
     x: nptc.CanArray[ShapeT, DTypeT],
@@ -415,6 +393,28 @@ def idct[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc
     orthogonalize: bool | None = None,
 ) -> np.ndarray[ShapeT, DTypeT]: ...
 @overload
+def idct[ShapeT: tuple[int, ...]](
+    x: onp.CanArrayND[npc.integer, ShapeT],
+    type: DCTType = 2,
+    n: int | None = None,
+    axis: SupportsIndex = -1,
+    norm: NormalizationMode | None = None,
+    overwrite_x: bool = False,
+    workers: int | None = None,
+    orthogonalize: bool | None = None,
+) -> onp.Array[ShapeT, np.float64]: ...
+@overload
+def idct[ShapeT: tuple[int, ...]](
+    x: onp.CanArrayND[np.float16, ShapeT],
+    type: DCTType = 2,
+    n: int | None = None,
+    axis: SupportsIndex = -1,
+    norm: NormalizationMode | None = None,
+    overwrite_x: bool = False,
+    workers: int | None = None,
+    orthogonalize: bool | None = None,
+) -> onp.Array[ShapeT, np.float32]: ...
+@overload
 def idct(
     x: onp.SequenceND[float],
     type: DCTType = 2,
@@ -449,28 +449,6 @@ def idct(
 ) -> _InexactND: ...
 
 #
-@overload
-def dst[ShapeT: tuple[int, ...]](
-    x: onp.CanArrayND[npc.integer, ShapeT],
-    type: DCTType = 2,
-    n: int | None = None,
-    axis: SupportsIndex = -1,
-    norm: NormalizationMode | None = None,
-    overwrite_x: bool = False,
-    workers: int | None = None,
-    orthogonalize: bool | None = None,
-) -> onp.Array[ShapeT, np.float64]: ...
-@overload
-def dst[ShapeT: tuple[int, ...]](
-    x: onp.CanArrayND[np.float16, ShapeT],
-    type: DCTType = 2,
-    n: int | None = None,
-    axis: SupportsIndex = -1,
-    norm: NormalizationMode | None = None,
-    overwrite_x: bool = False,
-    workers: int | None = None,
-    orthogonalize: bool | None = None,
-) -> onp.Array[ShapeT, np.float32]: ...
 @overload
 def dst[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc.floating80 | npc.complexfloating]](
     x: nptc.CanArray[ShapeT, DTypeT],
@@ -483,6 +461,28 @@ def dst[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc.
     orthogonalize: bool | None = None,
 ) -> np.ndarray[ShapeT, DTypeT]: ...
 @overload
+def dst[ShapeT: tuple[int, ...]](
+    x: onp.CanArrayND[npc.integer, ShapeT],
+    type: DCTType = 2,
+    n: int | None = None,
+    axis: SupportsIndex = -1,
+    norm: NormalizationMode | None = None,
+    overwrite_x: bool = False,
+    workers: int | None = None,
+    orthogonalize: bool | None = None,
+) -> onp.Array[ShapeT, np.float64]: ...
+@overload
+def dst[ShapeT: tuple[int, ...]](
+    x: onp.CanArrayND[np.float16, ShapeT],
+    type: DCTType = 2,
+    n: int | None = None,
+    axis: SupportsIndex = -1,
+    norm: NormalizationMode | None = None,
+    overwrite_x: bool = False,
+    workers: int | None = None,
+    orthogonalize: bool | None = None,
+) -> onp.Array[ShapeT, np.float32]: ...
+@overload
 def dst(
     x: onp.SequenceND[float],
     type: DCTType = 2,
@@ -518,6 +518,17 @@ def dst(
 
 #
 @overload
+def idst[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc.floating80 | npc.complexfloating]](
+    x: nptc.CanArray[ShapeT, DTypeT],
+    type: DCTType = 2,
+    n: int | None = None,
+    axis: SupportsIndex = -1,
+    norm: NormalizationMode | None = None,
+    overwrite_x: bool = False,
+    workers: int | None = None,
+    orthogonalize: bool | None = None,
+) -> np.ndarray[ShapeT, DTypeT]: ...
+@overload
 def idst[ShapeT: tuple[int, ...]](
     x: onp.CanArrayND[npc.integer, ShapeT],
     type: DCTType = 2,
@@ -539,17 +550,6 @@ def idst[ShapeT: tuple[int, ...]](
     workers: int | None = None,
     orthogonalize: bool | None = None,
 ) -> onp.Array[ShapeT, np.float32]: ...
-@overload
-def idst[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc.floating80 | npc.complexfloating]](
-    x: nptc.CanArray[ShapeT, DTypeT],
-    type: DCTType = 2,
-    n: int | None = None,
-    axis: SupportsIndex = -1,
-    norm: NormalizationMode | None = None,
-    overwrite_x: bool = False,
-    workers: int | None = None,
-    orthogonalize: bool | None = None,
-) -> np.ndarray[ShapeT, DTypeT]: ...
 @overload
 def idst(
     x: onp.SequenceND[float],
