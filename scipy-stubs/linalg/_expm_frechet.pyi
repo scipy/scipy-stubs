@@ -1,6 +1,7 @@
 from typing import Any, Literal, Never, overload
 
 import numpy as np
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -16,7 +17,7 @@ type _AsF64ND = onp.ToArrayND[float, npc.floating64 | npc.integer32 | npc.intege
 @overload  # Nd T, Nd T
 def expm_frechet[ScalarT: npc.inexact32 | npc.complexfloating128](
     A: onp.ArrayND[ScalarT],
-    E: onp.ArrayND[ScalarT],
+    E: op.Just[onp.ArrayND[ScalarT]],
     method: _Method | None = None,
     compute_expm: onp.ToTrue = True,
     check_finite: bool = True,
@@ -35,7 +36,11 @@ def expm_frechet(
 ) -> tuple[onp.ArrayND[Any], onp.ArrayND[Any]]: ...
 @overload  # Nd T, Nd T, compute_expm=False
 def expm_frechet[ScalarT: npc.inexact32 | npc.complexfloating128](
-    A: onp.ArrayND[ScalarT], E: onp.ArrayND[ScalarT], method: _Method | None, compute_expm: onp.ToFalse, check_finite: bool = True
+    A: onp.ArrayND[ScalarT],
+    E: op.Just[onp.ArrayND[ScalarT]],
+    method: _Method | None,
+    compute_expm: onp.ToFalse,
+    check_finite: bool = True,
 ) -> onp.ArrayND[ScalarT]: ...
 @overload  # ~f64, +float, compute_expm=False
 def expm_frechet(
@@ -48,7 +53,7 @@ def expm_frechet(
 @overload  # Nd T, Nd T, compute_expm=False (keyword)
 def expm_frechet[ScalarT: npc.inexact32 | npc.complexfloating128](
     A: onp.ArrayND[ScalarT],
-    E: onp.ArrayND[ScalarT],
+    E: op.Just[onp.ArrayND[ScalarT]],
     method: _Method | None = None,
     *,
     compute_expm: onp.ToFalse,

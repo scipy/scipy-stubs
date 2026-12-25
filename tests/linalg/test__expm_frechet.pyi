@@ -28,6 +28,7 @@ assert_type(expm_frechet(_c64_2d, _c64_2d), tuple[onp.ArrayND[np.complex64], onp
 assert_type(expm_frechet(_c128_2d, _c128_2d), tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]])
 assert_type(expm_frechet(_i32_2d, _f32_2d), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])
 assert_type(expm_frechet(_f64_2d, _c128_2d), tuple[onp.ArrayND[Any], onp.ArrayND[Any]])
+assert_type(expm_frechet(_c64_2d, _f32_2d), tuple[onp.ArrayND[Any], onp.ArrayND[Any]])
 assert_subtype[tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32]]](expm_frechet(_any_2d, _any_2d))
 
 assert_type(expm_frechet(_f64_2d, _f64_2d, "SPS", False), onp.ArrayND[np.float64])
@@ -37,6 +38,7 @@ assert_type(expm_frechet(_c128_2d, _c128_2d, "SPS", False), onp.ArrayND[np.compl
 assert_type(expm_frechet(_i32_2d, _f32_2d, "SPS", False), onp.ArrayND[np.float64])
 assert_type(expm_frechet(_f64_2d, _c128_2d, "SPS", False), onp.ArrayND[Any])
 assert_type(expm_frechet(_f32_2d, _f64_2d, "SPS", False), onp.ArrayND[Any])
+assert_type(expm_frechet(_c64_2d, _f32_2d, "SPS", False), onp.ArrayND[Any])
 
 assert_type(expm_frechet(_f64_2d, _f64_2d, compute_expm=False), onp.ArrayND[np.float64])
 assert_type(expm_frechet(_f32_2d, _f32_2d, compute_expm=False), onp.ArrayND[np.float32])
@@ -45,6 +47,7 @@ assert_type(expm_frechet(_c128_2d, _c128_2d, compute_expm=False), onp.ArrayND[np
 assert_type(expm_frechet(_i32_2d, _f32_2d, compute_expm=False), onp.ArrayND[np.float64])
 assert_type(expm_frechet(_f64_2d, _c128_2d, compute_expm=False), onp.ArrayND[Any])
 assert_type(expm_frechet(_f32_2d, _f64_2d, compute_expm=False), onp.ArrayND[Any])
+assert_type(expm_frechet(_c64_2d, _f32_2d, compute_expm=False), onp.ArrayND[Any])
 
 ###
 # expm_cond
