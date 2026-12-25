@@ -32,27 +32,27 @@ type _ArrayOrDType[ScalarT: np.generic] = onp.ArrayND[ScalarT] | type[ScalarT] |
 #
 @overload
 def spline_filter1d(
-    input: onp.ToComplexND, order: onp.ToInt = 3, axis: int = -1, *, output: type[int] | str, mode: _Mode = "mirror"
+    input: onp.ToComplexND, order: onp.ToInt = 3, axis: onp.ToInt = -1, *, output: type[int] | str, mode: _Mode = "mirror"
 ) -> onp.ArrayND[Any]: ...
 @overload
 def spline_filter1d(
     input: onp.ToFloatND,
     order: onp.ToInt = 3,
-    axis: int = -1,
+    axis: onp.ToInt = -1,
     output: type[float | np.float64] = np.float64,  # ruff: ignore[complex-default-for-annotated-parameter-in-stub]
     mode: _Mode = "mirror",
 ) -> onp.ArrayND[np.float64]: ...
 @overload
 def spline_filter1d(
-    input: onp.ToComplexND, order: onp.ToInt = 3, axis: int = -1, *, output: type[op.JustComplex], mode: _Mode = "mirror"
+    input: onp.ToComplexND, order: onp.ToInt = 3, axis: onp.ToInt = -1, *, output: type[op.JustComplex], mode: _Mode = "mirror"
 ) -> onp.ArrayND[np.complex128]: ...
 @overload
 def spline_filter1d[ScalarT: np.generic](
-    input: onp.ToComplexND, order: onp.ToInt, axis: int, output: _ArrayOrDType[ScalarT], mode: _Mode = "mirror"
+    input: onp.ToComplexND, order: onp.ToInt, axis: onp.ToInt, output: _ArrayOrDType[ScalarT], mode: _Mode = "mirror"
 ) -> onp.ArrayND[ScalarT]: ...
 @overload
 def spline_filter1d[ScalarT: np.generic](
-    input: onp.ToComplexND, order: onp.ToInt = 3, axis: int = -1, *, output: _ArrayOrDType[ScalarT], mode: _Mode = "mirror"
+    input: onp.ToComplexND, order: onp.ToInt = 3, axis: onp.ToInt = -1, *, output: _ArrayOrDType[ScalarT], mode: _Mode = "mirror"
 ) -> onp.ArrayND[ScalarT]: ...
 
 #
@@ -701,7 +701,7 @@ def zoom(
 def rotate[ArrayT: onp.ArrayND[np.bool | npc.integer | npc.inexact32 | npc.inexact64]](
     input: ArrayT,
     angle: onp.ToFloat,
-    axes: tuple[int, int] = (1, 0),
+    axes: tuple[onp.ToInt, onp.ToInt] = (1, 0),
     reshape: bool = True,
     output: None = None,
     order: onp.ToInt = 3,
@@ -713,7 +713,7 @@ def rotate[ArrayT: onp.ArrayND[np.bool | npc.integer | npc.inexact32 | npc.inexa
 def rotate(
     input: onp.SequenceND[int],
     angle: onp.ToFloat,
-    axes: tuple[int, int] = (1, 0),
+    axes: tuple[onp.ToInt, onp.ToInt] = (1, 0),
     reshape: bool = True,
     output: None = None,
     order: onp.ToInt = 3,
@@ -725,7 +725,7 @@ def rotate(
 def rotate(
     input: onp.SequenceND[list[float]] | list[float],
     angle: onp.ToFloat,
-    axes: tuple[int, int] = (1, 0),
+    axes: tuple[onp.ToInt, onp.ToInt] = (1, 0),
     reshape: bool = True,
     output: None = None,
     order: onp.ToInt = 3,
@@ -737,7 +737,7 @@ def rotate(
 def rotate(
     input: onp.SequenceND[list[complex]] | list[complex],
     angle: onp.ToFloat,
-    axes: tuple[int, int] = (1, 0),
+    axes: tuple[onp.ToInt, onp.ToInt] = (1, 0),
     reshape: bool = True,
     output: None = None,
     order: onp.ToInt = 3,
@@ -749,7 +749,7 @@ def rotate(
 def rotate(
     input: onp.ToComplexND,
     angle: onp.ToFloat,
-    axes: tuple[int, int] = (1, 0),
+    axes: tuple[onp.ToInt, onp.ToInt] = (1, 0),
     reshape: bool = True,
     output: str | None = None,
     order: onp.ToInt = 3,
@@ -761,7 +761,7 @@ def rotate(
 def rotate[ScalarT: np.generic](
     input: onp.ToComplexND,
     angle: onp.ToFloat,
-    axes: tuple[int, int] = (1, 0),
+    axes: tuple[onp.ToInt, onp.ToInt] = (1, 0),
     reshape: bool = True,
     *,
     output: _ArrayOrDType[ScalarT],
@@ -774,7 +774,7 @@ def rotate[ScalarT: np.generic](
 def rotate(
     input: onp.ToComplexND,
     angle: onp.ToFloat,
-    axes: tuple[int, int] = (1, 0),
+    axes: tuple[onp.ToInt, onp.ToInt] = (1, 0),
     reshape: bool = True,
     *,
     output: type[bool],
@@ -787,7 +787,7 @@ def rotate(
 def rotate(
     input: onp.ToComplexND,
     angle: onp.ToFloat,
-    axes: tuple[int, int] = (1, 0),
+    axes: tuple[onp.ToInt, onp.ToInt] = (1, 0),
     reshape: bool = True,
     *,
     output: type[op.JustInt],
@@ -800,7 +800,7 @@ def rotate(
 def rotate(
     input: onp.ToComplexND,
     angle: onp.ToFloat,
-    axes: tuple[int, int] = (1, 0),
+    axes: tuple[onp.ToInt, onp.ToInt] = (1, 0),
     reshape: bool = True,
     *,
     output: type[op.JustFloat],
@@ -813,7 +813,7 @@ def rotate(
 def rotate(
     input: onp.ToComplexND,
     angle: onp.ToFloat,
-    axes: tuple[int, int] = (1, 0),
+    axes: tuple[onp.ToInt, onp.ToInt] = (1, 0),
     reshape: bool = True,
     *,
     output: type[op.JustComplex],

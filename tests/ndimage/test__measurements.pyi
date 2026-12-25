@@ -28,6 +28,7 @@ from scipy.ndimage import (
 
 _bool_2d: onp.Array2D[np.bool]
 _u8_2d: onp.Array2D[np.uint8]
+_i32: np.int32
 _i32_1d: onp.Array1D[np.int32]
 _i32_2d: onp.Array2D[np.int32]
 _intp_1d: onp.Array1D[np.intp]
@@ -82,11 +83,13 @@ label(_c128_2d, output="int32")  # type: ignore[arg-type]  # pyright: ignore[rep
 
 assert_type(find_objects(1), list[tuple[()] | None])
 assert_type(find_objects(_i32_2d), list[tuple[slice[int, int, None], ...] | None])
+assert_type(find_objects(_i32_2d, _i32), list[tuple[slice[int, int, None], ...] | None])
 
 ###
 # value_indices
 
 assert_type(value_indices(_i32_2d), dict[int | Any, tuple[onp.ArrayND[np.intp], ...]])
+assert_type(value_indices(_i32_2d, ignore_value=_i32), dict[int | Any, tuple[onp.ArrayND[np.intp], ...]])
 
 ###
 # labeled_comprehension

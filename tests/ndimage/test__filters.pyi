@@ -87,6 +87,7 @@ assert_type(correlate1d(f64_nd, weights_1d), onp.ArrayND[np.float64])
 assert_type(correlate1d(c128_nd, weights_1d), onp.ArrayND[np.complex128])
 assert_type(correlate1d(i32_2d, weights_1d, output=f64_2d), onp.ArrayND[np.float64])
 assert_type(correlate1d(f64_nd, _c128_1d), onp.ArrayND[Any])
+assert_type(correlate1d(f64_2d, weights_1d, axis=_i64, origin=_i64), onp.Array2D[np.float64])
 
 ###
 # correlate
@@ -158,6 +159,7 @@ assert_type(sobel(complex_2d), onp.ArrayND[np.complex128])
 assert_type(sobel(f64_nd), onp.ArrayND[np.float64])
 assert_type(sobel(c128_nd), onp.ArrayND[np.complex128])
 assert_type(sobel(i32_2d, output=f64_2d), onp.ArrayND[np.float64])
+assert_type(sobel(f64_2d, axis=_i64), onp.Array2D[np.float64])
 
 ###
 # laplace
@@ -209,6 +211,7 @@ assert_type(gaussian_filter1d(complex_2d, sigma=1), onp.ArrayND[np.complex128])
 assert_type(gaussian_filter1d(f64_nd, sigma=1), onp.ArrayND[np.float64])
 assert_type(gaussian_filter1d(c128_nd, sigma=1), onp.ArrayND[np.complex128])
 assert_type(gaussian_filter1d(i32_2d, sigma=1, output=f64_2d), onp.ArrayND[np.float64])
+assert_type(gaussian_filter1d(f64_2d, 1, _i64, _i64, truncate=_i64, radius=_i64), onp.Array2D[np.float64])
 
 ###
 # gaussian_filter
@@ -324,6 +327,7 @@ assert_type(rank_filter(c128_nd, rank=1, size=3), onp.ArrayND[np.complex128])
 assert_type(rank_filter(f64_nd, rank=1, size=3), onp.ArrayND[np.float64])
 assert_type(rank_filter(f64_2d, rank=1, footprint=f64_2d), onp.Array2D[np.float64])
 assert_type(rank_filter(i32_2d, rank=1, size=3, output=f64_2d), onp.ArrayND[np.float64])
+assert_type(rank_filter(f64_2d, rank=_i64, size=3), onp.Array2D[np.float64])
 
 ###
 # percentile_filter
@@ -385,6 +389,7 @@ assert_type(generic_filter1d(f64_nd, _filter1d, 3), onp.ArrayND[np.float64])
 assert_type(generic_filter1d(f64_2d, _llc, 3), onp.Array2D[np.float64])
 assert_type(generic_filter1d(i32_2d, _filter1d, 3, output=f64_2d), onp.ArrayND[np.float64])
 assert_type(generic_filter1d(f64_2d, lambda iline, oline: None, 3), onp.Array2D[np.float64])
+assert_type(generic_filter1d(f64_2d, _filter1d, _i64), onp.Array2D[np.float64])
 
 ###
 # generic_filter

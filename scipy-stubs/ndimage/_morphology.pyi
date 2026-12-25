@@ -58,32 +58,32 @@ def iterate_structure(  # type: ignore[overload-overlap]
 ) -> onp.ArrayND[Any]: ...
 @overload  # known shape
 def iterate_structure(
-    structure: onp.ArrayND[np.bool | npc.integer | npc.floating, _ShapeT], iterations: int, origin: None = None
+    structure: onp.ArrayND[np.bool | npc.integer | npc.floating, _ShapeT], iterations: onp.ToInt, origin: None = None
 ) -> onp.ArrayND[np.bool, _ShapeT]: ...
 @overload  # known shape, origin=<given>
 def iterate_structure(
     structure: onp.ArrayND[np.bool | npc.integer | npc.floating, _ShapeT],
-    iterations: int,
+    iterations: int | _OriginScalarT,
     origin: _OriginScalarT | Iterable[_OriginScalarT],
 ) -> tuple[onp.ArrayND[np.bool, _ShapeT], list[_OriginScalarT]]: ...
 @overload  # unknown shape
-def iterate_structure(structure: onp.ToFloatND, iterations: int, origin: None = None) -> onp.ArrayND[np.bool]: ...
+def iterate_structure(structure: onp.ToFloatND, iterations: onp.ToInt, origin: None = None) -> onp.ArrayND[np.bool]: ...
 @overload  # unknown shape, origin=<given>
 def iterate_structure(
-    structure: onp.ToFloatND, iterations: int, origin: _OriginScalarT | Iterable[_OriginScalarT]
+    structure: onp.ToFloatND, iterations: int | _OriginScalarT, origin: _OriginScalarT | Iterable[_OriginScalarT]
 ) -> tuple[onp.ArrayND[np.bool], list[_OriginScalarT]]: ...
 
 #
 @overload
-def generate_binary_structure(rank: Literal[0, -1, -2, -3], connectivity: int) -> onp.Array0D[np.bool]: ...
+def generate_binary_structure(rank: Literal[0, -1, -2, -3], connectivity: onp.ToInt) -> onp.Array0D[np.bool]: ...
 @overload
-def generate_binary_structure(rank: Literal[1], connectivity: int) -> onp.Array1D[np.bool]: ...
+def generate_binary_structure(rank: Literal[1], connectivity: onp.ToInt) -> onp.Array1D[np.bool]: ...
 @overload
-def generate_binary_structure(rank: Literal[2], connectivity: int) -> onp.Array2D[np.bool]: ...
+def generate_binary_structure(rank: Literal[2], connectivity: onp.ToInt) -> onp.Array2D[np.bool]: ...
 @overload
-def generate_binary_structure(rank: Literal[3], connectivity: int) -> onp.Array3D[np.bool]: ...
+def generate_binary_structure(rank: Literal[3], connectivity: onp.ToInt) -> onp.Array3D[np.bool]: ...
 @overload
-def generate_binary_structure(rank: int, connectivity: int) -> onp.ArrayND[np.bool]: ...
+def generate_binary_structure(rank: onp.ToInt, connectivity: onp.ToInt) -> onp.ArrayND[np.bool]: ...
 
 #
 @overload
@@ -93,7 +93,7 @@ def binary_erosion(
     iterations: SupportsIndex = 1,
     mask: onp.ToFloatND | None = None,
     output: None = None,
-    border_value: int = 0,
+    border_value: SupportsIndex = 0,
     origin: _Origin = 0,
     brute_force: bool = False,
     *,
@@ -107,7 +107,7 @@ def binary_erosion[OutputArrayT: onp.ArrayND[np.bool | npc.integer | npc.floatin
     mask: onp.ToFloatND | None = None,
     *,
     output: OutputArrayT,
-    border_value: int = 0,
+    border_value: SupportsIndex = 0,
     origin: _Origin = 0,
     brute_force: bool = False,
     axes: _Ints | None = None,
@@ -121,7 +121,7 @@ def binary_dilation(
     iterations: SupportsIndex = 1,
     mask: onp.ToFloatND | None = None,
     output: None = None,
-    border_value: int = 0,
+    border_value: SupportsIndex = 0,
     origin: _Origin = 0,
     brute_force: bool = False,
     *,
@@ -135,7 +135,7 @@ def binary_dilation[OutputArrayT: onp.ArrayND[np.bool | npc.integer | npc.floati
     mask: onp.ToFloatND | None = None,
     *,
     output: OutputArrayT,
-    border_value: int = 0,
+    border_value: SupportsIndex = 0,
     origin: _Origin = 0,
     brute_force: bool = False,
     axes: _Ints | None = None,
@@ -150,7 +150,7 @@ def binary_opening(
     output: None = None,
     origin: _Origin = 0,
     mask: onp.ToFloatND | None = None,
-    border_value: int = 0,
+    border_value: SupportsIndex = 0,
     brute_force: bool = False,
     *,
     axes: _Ints | None = None,
@@ -164,7 +164,7 @@ def binary_opening[OutputArrayT: onp.ArrayND[np.bool | npc.integer | npc.floatin
     output: OutputArrayT,
     origin: _Origin = 0,
     mask: onp.ToFloatND | None = None,
-    border_value: int = 0,
+    border_value: SupportsIndex = 0,
     brute_force: bool = False,
     axes: _Ints | None = None,
 ) -> OutputArrayT: ...
@@ -178,7 +178,7 @@ def binary_closing(
     output: None = None,
     origin: _Origin = 0,
     mask: onp.ToFloatND | None = None,
-    border_value: int = 0,
+    border_value: SupportsIndex = 0,
     brute_force: bool = False,
     *,
     axes: _Ints | None = None,
@@ -192,7 +192,7 @@ def binary_closing[OutputArrayT: onp.ArrayND[np.bool | npc.integer | npc.floatin
     output: OutputArrayT,
     origin: _Origin = 0,
     mask: onp.ToFloatND | None = None,
-    border_value: int = 0,
+    border_value: SupportsIndex = 0,
     brute_force: bool = False,
     axes: _Ints | None = None,
 ) -> OutputArrayT: ...
@@ -228,7 +228,7 @@ def binary_propagation(
     structure: onp.ToFloatND | None = None,
     mask: onp.ToFloatND | None = None,
     output: None = None,
-    border_value: int = 0,
+    border_value: SupportsIndex = 0,
     origin: _Origin = 0,
     *,
     axes: _Ints | None = None,
@@ -240,7 +240,7 @@ def binary_propagation[OutputArrayT: onp.ArrayND[np.bool | npc.integer | npc.flo
     mask: onp.ToFloatND | None = None,
     *,
     output: OutputArrayT,
-    border_value: int = 0,
+    border_value: SupportsIndex = 0,
     origin: _Origin = 0,
     axes: _Ints | None = None,
 ) -> OutputArrayT: ...

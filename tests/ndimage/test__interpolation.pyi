@@ -22,6 +22,7 @@ from scipy.ndimage import (
 ###
 
 _i: int
+_i64: np.int64
 _shape: list[int] | None
 _shape_np: tuple[np.int64, np.int64]
 
@@ -60,6 +61,7 @@ assert_type(spline_filter1d(_f64_2d, output=_dtype), onp.ArrayND[Any])
 assert_type(spline_filter1d(_f64_2d, 3, -1, np.dtype(np.float32)), onp.ArrayND[np.float32])
 assert_type(spline_filter1d(_f64_2d, output=np.dtype(np.complex64)), onp.ArrayND[np.complex64])
 assert_type(spline_filter1d(_f64_2d, _i), onp.ArrayND[np.float64])
+assert_type(spline_filter1d(_f64_2d, axis=_i64), onp.ArrayND[np.float64])
 
 # spline_filter
 
@@ -202,3 +204,4 @@ assert_type(rotate(_f64_2d, 2.0, output=_dtype), onp.ArrayND[Any])
 assert_type(rotate(_f64_2d, 2.0, (1, 0), True, _dtype), onp.ArrayND[Any])
 assert_type(rotate(_f64_2d, 2.0, output=np.dtype(np.float32)), onp.ArrayND[np.float32])
 assert_type(rotate(_f64_2d, 2.0, order=_i), onp.Array2D[np.float64])
+assert_type(rotate(_f64_2d, 2.0, axes=(_i64, 0)), onp.Array2D[np.float64])

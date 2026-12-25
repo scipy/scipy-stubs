@@ -68,7 +68,9 @@ assert_type(iterate_structure(_py_f_2d, 1), onp.ArrayND[Any])
 assert_type(iterate_structure(_py_f_2d, 1, origin=0), onp.ArrayND[Any])
 assert_type(iterate_structure(_f64_2d, 2), onp.Array2D[np.bool])
 assert_type(iterate_structure(_py_f_2d, 2), onp.ArrayND[np.bool])
+assert_type(iterate_structure(_b_2d, _i32), onp.Array2D[np.bool])
 assert_type(iterate_structure(_b_2d, 2, origin=0), tuple[onp.Array2D[np.bool], list[int]])
+assert_type(iterate_structure(_b_2d, _i32, origin=_i32), tuple[onp.Array2D[np.bool], list[np.int32]])
 assert_type(iterate_structure(_py_f_2d, 2, origin=_i32), tuple[onp.ArrayND[np.bool], list[np.int32]])
 
 # generate_binary_structure
@@ -80,6 +82,8 @@ assert_type(generate_binary_structure(1, 1), onp.Array1D[np.bool])
 assert_type(generate_binary_structure(2, 1), onp.Array2D[np.bool])
 assert_type(generate_binary_structure(3, 2), onp.Array3D[np.bool])
 assert_type(generate_binary_structure(42, 2), onp.ArrayND[np.bool])
+assert_type(generate_binary_structure(2, _i32), onp.Array2D[np.bool])
+assert_type(generate_binary_structure(_i32, 1), onp.ArrayND[np.bool])
 
 # binary_erosion
 assert_type(binary_erosion(_py_i_2d), onp.ArrayND[np.bool])
@@ -92,6 +96,7 @@ assert_type(binary_erosion(_f64_2d, structure=_f64_2d, mask=_f64_2d), onp.ArrayN
 assert_type(binary_erosion(_f64_2d, structure=_f64_2d, mask=_f64_2d, output=_f64_2d), onp.Array2D[np.float64])
 assert_type(binary_erosion(_f64_2d, origin=_i32_1d), onp.ArrayND[np.bool])
 assert_type(binary_erosion(_f64_2d, axes=_axes), onp.ArrayND[np.bool])
+assert_type(binary_erosion(_f64_2d, border_value=_i32), onp.ArrayND[np.bool])
 
 # binary_dilation (same as above)
 assert_type(binary_dilation(_py_i_2d), onp.ArrayND[np.bool])
