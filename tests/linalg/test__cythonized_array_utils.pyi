@@ -10,6 +10,8 @@ from scipy.linalg import ishermitian, issymmetric
 
 ###
 
+_f32: np.float32
+
 _b1_2d: onp.Array2D[np.bool]
 f64_2d: onp.Array2D[np.float64]
 c128_2d: onp.Array2D[np.complex128]
@@ -23,6 +25,7 @@ assert_type(issymmetric(_b1_2d), bool)
 assert_type(issymmetric(f64_2d), bool)
 assert_type(issymmetric(f64_2d, atol=1e-6), bool)
 assert_type(issymmetric(f64_2d, rtol=1e-6), bool)
+assert_type(issymmetric(f64_2d, atol=_f32, rtol=_f32), bool)
 assert_type(issymmetric(_f64_3d), onp.ArrayND[np.bool])
 assert_subtype[bool | Any](issymmetric(_f64_nd))
 
@@ -33,5 +36,6 @@ assert_type(ishermitian(_b1_2d), bool)
 assert_type(ishermitian(c128_2d), bool)
 assert_type(ishermitian(c128_2d, atol=1e-6), bool)
 assert_type(ishermitian(c128_2d, rtol=1e-6), bool)
+assert_type(ishermitian(c128_2d, atol=_f32, rtol=_f32), bool)
 assert_type(ishermitian(_f64_3d), onp.ArrayND[np.bool])
 assert_subtype[bool | Any](ishermitian(_f64_nd))

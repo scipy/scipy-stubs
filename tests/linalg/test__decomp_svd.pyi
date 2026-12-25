@@ -15,6 +15,8 @@ _py_f_2d: list[list[float]]
 _py_f_3d: list[list[list[float]]]
 _py_c_2d: list[list[complex]]
 
+_f32: np.float32
+
 _bool_nd: onp.ArrayND[np.bool]
 _i8_nd: onp.ArrayND[np.int8]
 _i16_nd: onp.ArrayND[np.int16]
@@ -108,6 +110,7 @@ assert_type(orth(_py_f_1d), onp.Array2D[np.float64])
 assert_type(orth(_py_f_2d), onp.Array2D[np.float64])
 assert_type(orth(_py_c_2d), onp.Array2D[np.complex128])
 assert_type(orth(_f32_nd), onp.Array2D[np.float32])
+assert_type(orth(_f32_nd, rcond=_f32), onp.Array2D[np.float32])
 assert_type(orth(_c64_nd), onp.Array2D[np.complex64])
 assert_type(orth(_f80_nd), onp.Array2D[np.float64])
 assert_type(orth(_c160_nd), onp.Array2D[np.complex128])
@@ -122,6 +125,7 @@ assert_type(null_space(_py_f_1d), onp.Array2D[np.float64])
 assert_type(null_space(_py_f_2d), onp.Array2D[np.float64])
 assert_type(null_space(_py_c_2d), onp.Array2D[np.complex128])
 assert_type(null_space(_f32_nd), onp.Array2D[np.float32])
+assert_type(null_space(_f32_nd, rcond=_f32), onp.Array2D[np.float32])
 assert_type(null_space(_c64_nd), onp.Array2D[np.complex64])
 assert_type(null_space(_f80_nd), onp.Array2D[np.float64])
 assert_type(null_space(_c160_nd), onp.Array2D[np.complex128])

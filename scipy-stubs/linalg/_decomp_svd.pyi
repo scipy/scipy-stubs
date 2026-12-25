@@ -130,7 +130,7 @@ def diagsvd(s: onp.SequenceND[op.JustFloat], M: SupportsIndex, N: SupportsIndex)
 @overload
 def orth(
     A: _ToArrayMax2D[float, npc.floating80 | npc.floating64 | npc.integer64 | npc.integer32],
-    rcond: float | None = None,
+    rcond: onp.ToFloat | None = None,
     *,
     overwrite_a: bool = False,
     check_finite: bool = True,
@@ -139,7 +139,7 @@ def orth(
 @overload
 def orth(
     A: _ToArrayMax2D[op.JustComplex, npc.complexfloating160 | npc.complexfloating128],
-    rcond: float | None = None,
+    rcond: onp.ToFloat | None = None,
     *,
     overwrite_a: bool = False,
     check_finite: bool = True,
@@ -148,7 +148,7 @@ def orth(
 @overload
 def orth[InexactT: np.float32 | np.float64 | np.complex64 | np.complex128](
     A: _ToArrayMax2D[InexactT, InexactT],
-    rcond: float | None = None,
+    rcond: onp.ToFloat | None = None,
     *,
     overwrite_a: bool = False,
     check_finite: bool = True,
@@ -157,7 +157,7 @@ def orth[InexactT: np.float32 | np.float64 | np.complex64 | np.complex128](
 @overload
 def orth(
     A: onp.ToComplex2D | onp.ToComplex1D,
-    rcond: float | None = None,
+    rcond: onp.ToFloat | None = None,
     *,
     overwrite_a: bool = False,
     check_finite: bool = True,
@@ -168,7 +168,7 @@ def orth(
 @overload
 def null_space(
     A: _ToArrayMax2D[float, npc.floating80 | npc.floating64 | npc.integer64 | npc.integer32],
-    rcond: float | None = None,
+    rcond: onp.ToFloat | None = None,
     *,
     overwrite_a: bool = False,
     check_finite: bool = True,
@@ -177,7 +177,7 @@ def null_space(
 @overload
 def null_space(
     A: _ToArrayMax2D[op.JustComplex, npc.complexfloating160 | npc.complexfloating128],
-    rcond: float | None = None,
+    rcond: onp.ToFloat | None = None,
     *,
     overwrite_a: bool = False,
     check_finite: bool = True,
@@ -186,7 +186,7 @@ def null_space(
 @overload
 def null_space[InexactT: np.float32 | np.float64 | np.complex64 | np.complex128](
     A: _ToArrayMax2D[InexactT, InexactT],
-    rcond: float | None = None,
+    rcond: onp.ToFloat | None = None,
     *,
     overwrite_a: bool = False,
     check_finite: bool = True,
@@ -195,7 +195,7 @@ def null_space[InexactT: np.float32 | np.float64 | np.complex64 | np.complex128]
 @overload
 def null_space(
     A: onp.ToComplex2D | onp.ToComplex1D,
-    rcond: float | None = None,
+    rcond: onp.ToFloat | None = None,
     *,
     overwrite_a: bool = False,
     check_finite: bool = True,
