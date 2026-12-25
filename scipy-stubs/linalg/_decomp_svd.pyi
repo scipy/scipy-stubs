@@ -146,7 +146,7 @@ def orth(
     lapack_driver: _LapackDriver = "gesdd",
 ) -> onp.Array2D[np.complex128]: ...
 @overload
-def orth[InexactT: np.float32 | np.float64 | np.complex64 | np.complex128](
+def orth[InexactT: npc.inexact64 | npc.inexact32](
     A: _ToArrayMax2D[InexactT, InexactT],
     rcond: float | None = None,
     *,
@@ -184,7 +184,7 @@ def null_space(
     lapack_driver: _LapackDriver = "gesdd",
 ) -> onp.Array2D[np.complex128]: ...
 @overload
-def null_space[InexactT: np.float32 | np.float64 | np.complex64 | np.complex128](
+def null_space[InexactT: npc.inexact64 | npc.inexact32](
     A: _ToArrayMax2D[InexactT, InexactT],
     rcond: float | None = None,
     *,

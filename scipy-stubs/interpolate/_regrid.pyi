@@ -3,6 +3,7 @@ from typing import Final
 
 import numpy as np
 import optype.numpy as onp
+import optype.numpy.compat as npc
 
 from ._ndbspline import NdBSpline
 from scipy.sparse import csr_array
@@ -65,7 +66,7 @@ class F:
     def __call__(self, /, p: float) -> float: ...
 
 #
-def _ndbspline_call_like_bivariate[ScalarT: np.float64 | np.complex128](
+def _ndbspline_call_like_bivariate[ScalarT: npc.inexact64](
     ndbs: NdBSpline[ScalarT], x: onp.ToFloat1D, y: onp.ToFloat1D, dx: int = 0, dy: int = 0, grid: bool = True
 ) -> onp.ArrayND[ScalarT]: ...
 

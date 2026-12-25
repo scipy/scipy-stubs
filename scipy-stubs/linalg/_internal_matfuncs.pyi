@@ -2,12 +2,12 @@
 
 from typing import Literal
 
-import numpy as np
 import optype.numpy as onp
+import optype.numpy.compat as npc
 
 ###
 
-type _Inexact = np.float32 | np.float64 | np.complex64 | np.complex128
+type _Inexact = npc.inexact64 | npc.inexact32
 
 ###
 

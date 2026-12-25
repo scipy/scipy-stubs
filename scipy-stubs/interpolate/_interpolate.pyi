@@ -326,7 +326,7 @@ class PPoly(_PPolyBase[_CT_co, _ShapeT_co], Generic[_CT_co, _ShapeT_co]):
     def antiderivative(self, /, nu: _ToAxis = 1) -> Self: ...
 
     #
-    def integrate[CT: np.float64 | np.complex128, ShapeT: tuple[int, ...]](
+    def integrate[CT: npc.inexact64, ShapeT: tuple[int, ...]](
         self: PPoly[CT, ShapeT], /, a: onp.ToFloat, b: onp.ToFloat, extrapolate: _Extrapolate | None = None
     ) -> onp.ArrayND[CT, ShapeT]: ...
 
@@ -479,7 +479,7 @@ class BPoly(_PPolyBase[_CT_co, _ShapeT_co], Generic[_CT_co, _ShapeT_co]):
     def antiderivative(self, /, nu: _ToAxis = 1) -> Self: ...
 
     #
-    def integrate[CT: np.float64 | np.complex128, ShapeT: tuple[int, ...]](
+    def integrate[CT: npc.inexact64, ShapeT: tuple[int, ...]](
         self: BPoly[CT, ShapeT], /, a: onp.ToFloat, b: onp.ToFloat, extrapolate: _Extrapolate | None = None
     ) -> onp.ArrayND[CT, ShapeT]: ...
 

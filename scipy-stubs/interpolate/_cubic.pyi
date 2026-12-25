@@ -28,7 +28,7 @@ type _ToFloatBCType = _CubicBCType[
 ]
 type _ToComplexBCType = _CubicBCType[onp.ToComplex | onp.ToComplexND]
 
-type _PreparedInput[CT: np.float64 | np.complex128, AxisT: _ToAxis] = tuple[
+type _PreparedInput[CT: npc.inexact64, AxisT: _ToAxis] = tuple[
     onp.Array1D[np.float64],  # x
     onp.Array1D[np.float64],  # dx
     onp.ArrayND[CT],  # y

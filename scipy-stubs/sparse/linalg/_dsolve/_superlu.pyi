@@ -12,11 +12,11 @@ from scipy.sparse import csc_array, csc_matrix, csr_matrix
 ###
 
 type _Int1D = onp.Array1D[np.int32]
-type _Inexact2D = onp.Array2D[np.float32 | np.float64 | np.complex64 | np.complex128]
+type _Inexact2D = onp.Array2D[npc.inexact64 | npc.inexact32]
 
 type _Trans = Literal["N", "T", "H"]
 
-_InexactT_co = TypeVar("_InexactT_co", bound=np.float32 | np.float64 | np.complex64 | np.complex128, default=Any, covariant=True)
+_InexactT_co = TypeVar("_InexactT_co", bound=npc.inexact64 | npc.inexact32, default=Any, covariant=True)
 
 ###
 

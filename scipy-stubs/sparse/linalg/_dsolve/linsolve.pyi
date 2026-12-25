@@ -32,7 +32,7 @@ __all__ = [
 ###
 
 _NumberT_contra = TypeVar("_NumberT_contra", bound=npc.number, contravariant=True)
-_InexactT_co = TypeVar("_InexactT_co", bound=np.float32 | np.float64 | np.complex64 | np.complex128, covariant=True)
+_InexactT_co = TypeVar("_InexactT_co", bound=npc.inexact64 | npc.inexact32, covariant=True)
 
 type _PermcSpec = Literal["COLAMD", "NATURAL", "MMD_ATA", "MMD_AT_PLUS_A"]
 type _Trans = Literal["N", "T", "H"]

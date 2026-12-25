@@ -35,7 +35,7 @@ type _SystemSS[InexactT: npc.inexact] = tuple[
 ]  # fmt: skip
 
 type _DiscretizeMethod = Literal["gbt", "bilinear", "euler", "backward_diff", "foh", "impulse", "zoh"]
-type _DiscreteSS[SafeInexactT: np.float32 | np.float64 | np.complex64 | np.complex128, InexactT: npc.inexact] = tuple[
+type _DiscreteSS[SafeInexactT: npc.inexact64 | npc.inexact32, InexactT: npc.inexact] = tuple[
     onp.Array2D[SafeInexactT],
     onp.Array2D[SafeInexactT],
     onp.Array2D[InexactT],

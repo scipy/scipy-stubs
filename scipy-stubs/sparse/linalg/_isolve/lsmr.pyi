@@ -15,7 +15,7 @@ type _Real = np.bool | npc.integer | npc.floating
 type _ToMatrix[ScalarT: npc.number | np.bool] = onp.CanArrayND[ScalarT] | _spbase[ScalarT] | LinearOperator[ScalarT]
 
 type _IStop = Literal[0, 1, 2, 3, 4, 5, 6, 7]
-type _Result[ScalarT: np.float64 | np.complex128] = tuple[
+type _Result[ScalarT: npc.inexact64] = tuple[
     onp.Array1D[ScalarT],  # x
     _IStop,  # istop
     int,  # itn

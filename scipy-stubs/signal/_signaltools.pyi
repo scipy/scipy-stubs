@@ -1402,7 +1402,7 @@ def resample[AnyInexact64T: (np.float64, np.complex128)](
 
 # NOTE: This does not support the (useless) `up == down` case, which at runtime can return ANY dtype.
 @overload  # known dtype, known shape
-def resample_poly[ShapeT: tuple[int, ...], InexactT2: np.float32 | np.float64 | np.complex64 | np.complex128](
+def resample_poly[ShapeT: tuple[int, ...], InexactT2: npc.inexact64 | npc.inexact32](
     x: nptc.CanArray[ShapeT, np.dtype[InexactT2]],
     up: int,
     down: int,

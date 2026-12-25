@@ -16,7 +16,7 @@ __all__ = ["ShortTimeFFT", "closest_STFT_dual_window"]
 
 _InexactT_co = TypeVar("_InexactT_co", bound=npc.inexact, default=Any, covariant=True)
 # `float64` if `fft_mode in {"onesided", "onesided2X"}` otherwise `complex128`; only affects `istft`
-_Inexact128T_co = TypeVar("_Inexact128T_co", bound=np.float64 | np.complex128, default=Any, covariant=True)
+_Inexact128T_co = TypeVar("_Inexact128T_co", bound=npc.inexact64, default=Any, covariant=True)
 
 type _PadType = Literal["zeros", "edge", "even", "odd"]
 

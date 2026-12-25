@@ -263,7 +263,7 @@ def solve(
     transposed: bool = False,
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # 2d T:inexact32, 1d|2d T:inexact32
-def solve[InexactT: np.float32 | np.complex64, ShapeT: tuple[int] | tuple[int, int]](
+def solve[InexactT: npc.inexact32, ShapeT: tuple[int] | tuple[int, int]](
     a: onp.Array2D[InexactT],
     b: op.Just[onp.ArrayND[InexactT, ShapeT]],
     lower: bool = False,
@@ -274,7 +274,7 @@ def solve[InexactT: np.float32 | np.complex64, ShapeT: tuple[int] | tuple[int, i
     transposed: bool = False,
 ) -> onp.ArrayND[InexactT, ShapeT]: ...
 @overload  # Nd T:inexact32, Nd T:inexact32
-def solve[InexactT: np.float32 | np.complex64](
+def solve[InexactT: npc.inexact32](
     a: onp.ArrayND[InexactT],
     b: op.Just[onp.ArrayND[InexactT]],
     lower: bool = False,
@@ -504,7 +504,7 @@ def solve_triangular(
     check_finite: bool = True,
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # 2d T:inexact32, 1d|2d T:inexact32
-def solve_triangular[InexactT: np.float32 | np.complex64, ShapeT: tuple[int] | tuple[int, int]](
+def solve_triangular[InexactT: npc.inexact32, ShapeT: tuple[int] | tuple[int, int]](
     a: onp.Array2D[InexactT],
     b: op.Just[onp.ArrayND[InexactT, ShapeT]],
     trans: _TransSystem = 0,
@@ -514,7 +514,7 @@ def solve_triangular[InexactT: np.float32 | np.complex64, ShapeT: tuple[int] | t
     check_finite: bool = True,
 ) -> onp.ArrayND[InexactT, ShapeT]: ...
 @overload  # Nd T:inexact32, Nd T:inexact32
-def solve_triangular[InexactT: np.float32 | np.complex64](
+def solve_triangular[InexactT: npc.inexact32](
     a: onp.ArrayND[InexactT],
     b: op.Just[onp.ArrayND[InexactT]],
     trans: _TransSystem = 0,
@@ -732,7 +732,7 @@ def solve_banded(
     check_finite: bool = True,
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # 2d T:inexact32, 1d|2d T:inexact32
-def solve_banded[InexactT: np.float32 | np.complex64, ShapeT: tuple[int] | tuple[int, int]](
+def solve_banded[InexactT: npc.inexact32, ShapeT: tuple[int] | tuple[int, int]](
     l_and_u: _Tuple2[onp.ToInt],
     ab: onp.Array2D[InexactT],
     b: op.Just[onp.ArrayND[InexactT, ShapeT]],
@@ -741,7 +741,7 @@ def solve_banded[InexactT: np.float32 | np.complex64, ShapeT: tuple[int] | tuple
     check_finite: bool = True,
 ) -> onp.ArrayND[InexactT, ShapeT]: ...
 @overload  # Nd T:inexact32, Nd T:inexact32
-def solve_banded[InexactT: np.float32 | np.complex64](
+def solve_banded[InexactT: npc.inexact32](
     l_and_u: _Tuple2[_ToIntMaxND],
     ab: onp.ArrayND[InexactT],
     b: op.Just[onp.ArrayND[InexactT]],
@@ -941,7 +941,7 @@ def solveh_banded(
     check_finite: bool = True,
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # 2d T:inexact32, 1d|2d T:inexact32
-def solveh_banded[InexactT: np.float32 | np.complex64, ShapeT: tuple[int] | tuple[int, int]](
+def solveh_banded[InexactT: npc.inexact32, ShapeT: tuple[int] | tuple[int, int]](
     ab: onp.Array2D[InexactT],
     b: op.Just[onp.ArrayND[InexactT, ShapeT]],
     overwrite_ab: bool = False,
@@ -950,7 +950,7 @@ def solveh_banded[InexactT: np.float32 | np.complex64, ShapeT: tuple[int] | tupl
     check_finite: bool = True,
 ) -> onp.ArrayND[InexactT, ShapeT]: ...
 @overload  # Nd T:inexact32, Nd T:inexact32
-def solveh_banded[InexactT: np.float32 | np.complex64](
+def solveh_banded[InexactT: npc.inexact32](
     ab: onp.ArrayND[InexactT],
     b: op.Just[onp.ArrayND[InexactT]],
     overwrite_ab: bool = False,
@@ -1201,7 +1201,7 @@ def solve_circulant(
     outaxis: int = 0,
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # 1d T:inexact32, 1d T:inexact32
-def solve_circulant[InexactT: np.float32 | np.complex64, ShapeT: tuple[int]](
+def solve_circulant[InexactT: npc.inexact32, ShapeT: tuple[int]](
     c: onp.Array1D[InexactT],
     b: op.Just[onp.ArrayND[InexactT, ShapeT]],
     singular: _Singular = "raise",
@@ -1211,7 +1211,7 @@ def solve_circulant[InexactT: np.float32 | np.complex64, ShapeT: tuple[int]](
     outaxis: int = 0,
 ) -> onp.Array1D[InexactT]: ...
 @overload  # 1d T:inexact32, 2d T:inexact32
-def solve_circulant[InexactT: np.float32 | np.complex64, ShapeT: tuple[int, int]](
+def solve_circulant[InexactT: npc.inexact32, ShapeT: tuple[int, int]](
     c: onp.Array1D[InexactT],
     b: op.Just[onp.ArrayND[InexactT, ShapeT]],
     singular: _Singular = "raise",
@@ -1221,7 +1221,7 @@ def solve_circulant[InexactT: np.float32 | np.complex64, ShapeT: tuple[int, int]
     outaxis: int = 0,
 ) -> onp.Array2D[InexactT]: ...
 @overload  # Nd T:inexact32, Nd T:inexact32
-def solve_circulant[InexactT: np.float32 | np.complex64](
+def solve_circulant[InexactT: npc.inexact32](
     c: onp.ArrayND[InexactT],
     b: op.Just[onp.ArrayND[InexactT]],
     singular: _Singular = "raise",

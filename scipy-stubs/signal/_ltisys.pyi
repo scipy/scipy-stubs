@@ -39,7 +39,7 @@ type _Tuple4[T] = tuple[T, T, T, T]
 
 type _Float = np.float32 | np.float64
 type _Complex = np.complex64 | np.complex128
-type _Inexact = _Float | _Complex
+type _Inexact = npc.inexact64 | npc.inexact32
 type _Number = npc.integer | _Inexact
 
 type _ToNumber = complex | _Number

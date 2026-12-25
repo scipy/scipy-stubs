@@ -13,7 +13,7 @@ __all__ = ["NdBSpline", "make_lsq_ndbspline"]
 
 ###
 
-_CT_co = TypeVar("_CT_co", bound=np.float64 | np.complex128, default=np.float64, covariant=True)
+_CT_co = TypeVar("_CT_co", bound=npc.inexact64, default=np.float64, covariant=True)
 
 type _ToKnots = tuple[onp.ToFloat1D, ...]
 type _ToDegrees = SupportsIndex | Sequence[SupportsIndex]
