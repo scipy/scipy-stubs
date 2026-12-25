@@ -25,15 +25,13 @@ type _ToArray[ScalarT: npc.number | np.bool] = (
 )
 type _ToMatrix[ScalarT: npc.number | np.bool] = _ToArray[ScalarT] | Sequence[ScalarT]
 
-type _ToData2[ScalarT: npc.number | np.bool] = tuple[
-    onp.ArrayND[ScalarT], onp.ArrayND[npc.integer] | tuple[onp.ToJustInt1D, onp.ToJustInt1D]
+type _ToData2[ScalarT: npc.number | np.bool, IndexT] = tuple[
+    onp.ArrayND[ScalarT], onp.ArrayND[npc.integer] | tuple[onp.ToJustInt1D, onp.ToJustInt1D] | list[IndexT]
 ]
 type _ToData3[ScalarT: npc.number | np.bool] = tuple[onp.ArrayND[ScalarT], onp.ArrayND[npc.integer], onp.ArrayND[npc.integer]]
-type _ToData[ScalarT: npc.number | np.bool] = _ToData2[ScalarT] | _ToData3[ScalarT]
+type _ToData[ScalarT: npc.number | np.bool, IndexT] = _ToData2[ScalarT, IndexT] | _ToData3[ScalarT]
 
-type _ToAnyBSR = (
-    tuple[SupportsIndex, ...] | onp.ToComplex2D | _spbase | tuple[onp.ToComplex1D, tuple[onp.ToJustInt1D, onp.ToJustInt1D]]
-)
+type _ToAnyBSR = tuple[SupportsIndex, ...] | onp.ToComplex2D | _spbase | tuple[onp.ToComplex1D, onp.ToJustInt2D]
 
 _ScalarT_co = TypeVar("_ScalarT_co", bound=npc.number | np.bool, default=Any, covariant=True)
 
@@ -117,10 +115,10 @@ class bsr_array(_bsr_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
 
     # NOTE: keep in sync with `bsr_matrix.__init__` (which also accepts 1d sequences)
     @overload  # matrix-like (known dtype), dtype: None
-    def __init__(
+    def __init__[IndexT: onp.ToJustInt1D](
         self,
         /,
-        arg1: _ToArray[_ScalarT_co] | _ToData[_ScalarT_co],
+        arg1: _ToArray[_ScalarT_co] | _ToData[_ScalarT_co, IndexT],
         shape: _ToShapeND | None = None,
         dtype: None = None,
         copy: bool = False,
@@ -259,10 +257,10 @@ class bsr_matrix(_bsr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     # NOTE: keep in sync with `bsr_array.__init__`
     @overload  # matrix-like (known dtype), dtype: None
     @deprecated("Will be removed in SciPy 2.2.0 or later. Use `bsr_array` instead.")
-    def __init__(
+    def __init__[IndexT: onp.ToJustInt1D](
         self,
         /,
-        arg1: _ToMatrix[_ScalarT_co] | _ToData[_ScalarT_co],
+        arg1: _ToMatrix[_ScalarT_co] | _ToData[_ScalarT_co, IndexT],
         shape: _ToShapeND | None = None,
         dtype: None = None,
         copy: bool = False,
