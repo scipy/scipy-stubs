@@ -16,7 +16,6 @@ type _Flag = Literal["converged", "sign error", "convergence error", "value erro
 type _FlagKey = Literal[0, -1, -2, -3, -4, 1]
 
 type _Float = float | np.float64
-type _Floating = float | npc.floating
 type _ToF64 = npc.floating64 | npc.floating32 | npc.floating16 | npc.integer | np.bool
 
 type _Fun0D = Callable[Concatenate[float, ...], onp.ToFloat] | Callable[Concatenate[np.float64, ...], onp.ToFloat]
@@ -30,7 +29,7 @@ type _FunND[ShapeT: tuple[int, ...]] = (
 type _State = tuple[_FlagKey, _Float]
 type _Bracket = tuple[_Float, _Float]
 
-_RT_co = TypeVar("_RT_co", bound=_Floating | npc.complexfloating, default=_Float, covariant=True)
+_RT_co = TypeVar("_RT_co", bound=float | npc.inexact, default=_Float, covariant=True)
 
 ###
 
@@ -104,7 +103,7 @@ def _update_bracket(ab: list[_Float] | _Bracket, fab: list[_Float] | _Bracket, c
 @overload
 def results_c[T](full_output: onp.ToFalse, r: T, method: MethodRootScalar) -> T: ...
 @overload
-def results_c[RT: _Floating](
+def results_c[RT: float | npc.floating](
     full_output: onp.ToTrue, r: tuple[RT, int, int, _FlagKey], method: MethodRootScalar
 ) -> tuple[RT, RootResults[RT]]: ...
 
