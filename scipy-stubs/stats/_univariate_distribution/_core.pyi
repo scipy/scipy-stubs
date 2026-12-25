@@ -1261,6 +1261,10 @@ class DiscreteDistribution(UnivariateDistribution[_RealT_co, _ShapeT_co], Generi
 #
 class CircularDistribution(UnivariateDistribution[_XT_co, _ShapeT0_co], Generic[_XT_co, _ShapeT0_co]):
     @override
+    def median[T](self: _HasPhantomParam[T], /, *, method: _MedianMethod | L["optimization"] | None = None) -> T: ...
+
+    #
+    @override
     @overload
     def moment(
         self: _BaseDist0[npc.number],
