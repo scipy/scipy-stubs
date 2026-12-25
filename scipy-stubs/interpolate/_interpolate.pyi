@@ -298,8 +298,14 @@ class PPoly(_PPolyBase[_CT_co, _ShapeT_co], Generic[_CT_co, _ShapeT_co]):
     def from_spline(
         cls, tck: BSpline[np.float64] | tuple[onp.ToFloat1D, onp.ToFloat1D, int], extrapolate: _Extrapolate | None = None
     ) -> Self: ...
+    @overload
     @classmethod
-    def from_bernstein_basis(cls, bp: BPoly[_CT_co, _ShapeT_co], extrapolate: _Extrapolate | None = None) -> Self: ...  # ty: ignore[invalid-generic-class]
+    def from_bernstein_basis(cls, bp: BPoly[_CT_co, _ShapeT_co], extrapolate: _Extrapolate | None = None) -> Self: ...
+    @overload
+    @classmethod
+    def from_bernstein_basis[CT: np.float64 | np.complex128, ShapeT: tuple[int, ...]](
+        cls, bp: BPoly[CT, ShapeT], extrapolate: _Extrapolate | None = None
+    ) -> PPoly[CT, ShapeT]: ...
 
     #
     def derivative(self, /, nu: _ToAxis = 1) -> Self: ...
@@ -416,8 +422,14 @@ class BPoly(_PPolyBase[_CT_co, _ShapeT_co], Generic[_CT_co, _ShapeT_co]):
     def __setstate__(self, state: dict[str, Any], /) -> None: ...
 
     #
+    @overload
     @classmethod
-    def from_power_basis(cls, pp: PPoly[_CT_co, _ShapeT_co], extrapolate: _Extrapolate | None = None) -> Self: ...  # ty: ignore[invalid-generic-class]
+    def from_power_basis(cls, pp: PPoly[_CT_co, _ShapeT_co], extrapolate: _Extrapolate | None = None) -> Self: ...
+    @overload
+    @classmethod
+    def from_power_basis[CT: np.float64 | np.complex128, ShapeT: tuple[int, ...]](
+        cls, pp: PPoly[CT, ShapeT], extrapolate: _Extrapolate | None = None
+    ) -> BPoly[CT, ShapeT]: ...
 
     #
     @overload
