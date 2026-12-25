@@ -67,7 +67,7 @@ type _ToConvMethod = L["auto", _ConvMethod]
 type _BoundaryConditions = L["fill", "wrap", "symm"]
 type _ResidueType = L["avg", "mean", "min", "minimum", "max", "maximum"]
 type _Domain = L["time", "freq"]
-type _TrendType = L["linear", "constant"]
+type _TrendType = L["linear", "l", "constant", "c"]
 type _PadType = L[
     "constant", "line", "mean", "median", "maximum", "minimum",
     "symmetric", "antisymmetric", "reflect", "antireflect", "edge", "smooth", "wrap",
