@@ -85,9 +85,9 @@ def qspline1d(signal: onp.ToJustComplexND, lamb: onp.ToFloat = 0.0) -> onp.Array
 
 #
 @overload
-def cspline2d[InexactDT: npc.inexact32 | npc.inexact64](
-    signal: onp.ArrayND[InexactDT], lamb: onp.ToFloat = 0.0, precision: onp.ToFloat = -1.0
-) -> onp.Array2D[InexactDT]: ...
+def cspline2d[InexactDT: npc.inexact32 | npc.inexact64, ShapeT: tuple[int, ...]](
+    signal: onp.ArrayND[InexactDT, ShapeT], lamb: onp.ToFloat = 0.0, precision: onp.ToFloat = -1.0
+) -> onp.ArrayND[InexactDT, ShapeT]: ...
 @overload
 def cspline2d(signal: onp.ToFloatND, lamb: onp.ToFloat = 0.0, precision: onp.ToFloat = -1.0) -> onp.Array2D[np.float64]: ...
 @overload
@@ -97,9 +97,9 @@ def cspline2d(
 
 #
 @overload
-def qspline2d[InexactDT: npc.inexact32 | npc.inexact64](
-    signal: onp.ArrayND[InexactDT], lamb: onp.ToFloat = 0.0, precision: onp.ToFloat = -1.0
-) -> onp.Array2D[InexactDT]: ...
+def qspline2d[InexactDT: npc.inexact32 | npc.inexact64, ShapeT: tuple[int, ...]](
+    signal: onp.ArrayND[InexactDT, ShapeT], lamb: onp.ToFloat = 0.0, precision: onp.ToFloat = -1.0
+) -> onp.ArrayND[InexactDT, ShapeT]: ...
 @overload
 def qspline2d(signal: onp.ToFloatND, lamb: onp.ToFloat = 0.0, precision: onp.ToFloat = -1.0) -> onp.Array2D[np.float64]: ...
 
