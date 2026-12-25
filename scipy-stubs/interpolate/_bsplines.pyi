@@ -92,15 +92,8 @@ class BSpline(Generic[_CT_co]):
     ) -> onp.ArrayND[np.float64]: ...
 
     #
-    @overload
     @classmethod
-    def basis_element(cls, t: onp.ToFloatND, extrapolate: _Extrapolate = True) -> BSpline[np.float64]: ...
-    @overload
-    @classmethod
-    def basis_element(cls, t: onp.ToJustComplexND, extrapolate: _Extrapolate = True) -> BSpline[np.complex128]: ...
-    @overload
-    @classmethod
-    def basis_element(cls, t: onp.ToComplexND, extrapolate: _Extrapolate = True) -> BSpline[Any]: ...
+    def basis_element(cls, t: onp.ToFloat1D, extrapolate: _Extrapolate = True) -> BSpline[np.float64]: ...
 
     #
     @classmethod
