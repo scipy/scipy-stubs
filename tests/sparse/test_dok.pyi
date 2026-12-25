@@ -21,6 +21,7 @@ _py_f_2d: list[list[float]]
 _py_c_2d: list[list[complex]]
 _f64_list: list[onp.Array1D[np.float64]]
 
+_i64: np.int64
 _dtype_any: np.dtype[Any]
 _i64_2d: onp.Array2D[np.int64]
 _shape_nd: tuple[int, ...]
@@ -44,6 +45,8 @@ dok_matrix(1)  # type: ignore[call-overload]  # pyright: ignore[reportArgumentTy
 
 assert_type(dok_array((2,)), dok_array[np.float64, tuple[int]])
 assert_type(dok_array((2, 3)), dok_array[np.float64, tuple[int, int]])
+assert_type(dok_array((_i64, _i64)), dok_array[np.float64, tuple[int, int]])
+assert_type(dok_array(_shape_nd), dok_array[Any, tuple[Any, ...]])
 assert_type(dok_matrix((2, 3)), dok_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_type(dok_array((2,), dtype=np.bool), dok_array[np.bool, tuple[int]])
