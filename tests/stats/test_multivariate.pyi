@@ -485,6 +485,8 @@ assert_type(special_ortho_group().rvs(3).dtype, np.dtype[np.float64])
 
 assert_type(unitary_group.rvs(3).dtype, np.dtype[np.complex128])
 assert_type(unitary_group().rvs(3).dtype, np.dtype[np.complex128])
+assert_type(unitary_group.rvs(_i64), onp.Array2D[np.complex128])
+assert_type(unitary_group(_i64).rvs(_i64), onp.Array[tuple[int, int, *tuple[Any, ...]], np.complex128])
 
 # uniform_direction
 
@@ -497,6 +499,8 @@ assert_type(uniform_direction.rvs(2, size=(2,)), onp.Array2D[np.float64])
 assert_type(uniform_direction(2).rvs(size=(2,)), onp.Array2D[np.float64])
 assert_type(uniform_direction.rvs(2, size=(2, 3)), onp.Array3D[np.float64])
 assert_type(uniform_direction(2).rvs(size=(2, 3)), onp.Array3D[np.float64])
+assert_type(uniform_direction.rvs(_i64, size=(2, 3)), onp.Array3D[np.float64])
+assert_type(uniform_direction(_i64).rvs(size=(2, 3)), onp.Array3D[np.float64])
 assert_type(uniform_direction.rvs(2, size=(2, 3, 4)), onp.Array[tuple[int, int, int, *tuple[Any, ...]], np.float64])
 assert_type(uniform_direction(2).rvs(size=(2, 3, 4)), onp.Array[tuple[int, int, int, *tuple[Any, ...]], np.float64])
 assert_type(uniform_direction.rvs(2, size=_shape_nd), onp.Array[tuple[int, int, *tuple[Any, ...]], np.float64])
