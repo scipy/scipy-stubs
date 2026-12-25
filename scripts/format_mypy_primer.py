@@ -30,4 +30,4 @@ def format_project(project: str) -> str:
 
 if __name__ == "__main__":
     projects = sys.stdin.read().strip().split("\n\n")
-    sys.stdout.writelines(map(format_project, projects))
+    _ = sys.stdout.write("".join(map(format_project, projects)))
