@@ -13,7 +13,7 @@ __all__ = ["BSpline", "make_interp_spline", "make_lsq_spline", "make_smoothing_s
 
 ###
 
-_CT_co = TypeVar("_CT_co", bound=np.float64 | np.complex128, default=np.float64, covariant=True)
+_CT_co = TypeVar("_CT_co", bound=npc.inexact64, default=np.float64, covariant=True)
 
 type _Extrapolate = Literal["periodic"] | bool
 type _BCType = Literal["not-a-knot", "natural", "clamped", "periodic"]
