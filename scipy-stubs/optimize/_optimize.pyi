@@ -1,7 +1,7 @@
 # ruff: file-ignore[complex-default-for-annotated-parameter-in-stub]
 
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from typing import Any, Concatenate, Final, Generic, Literal, Protocol, overload, type_check_only
+from typing import Any, Concatenate, Final, Generic, Literal, Never, Protocol, overload, type_check_only
 from typing_extensions import TypeVar, deprecated
 
 import numpy as np
@@ -53,6 +53,9 @@ type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool
 type _ToFloatingND = onp.ArrayND[npc.floating | npc.integer | np.bool]
 type _ToNumber1D = onp.Array1D[npc.number | np.bool]
 type _ToNumericND = onp.ArrayND[npc.number | np.bool | np.timedelta64 | np.object_]
+
+# workaround for mypy & pyright's failure to conform to the overload typing specification
+type _JustAnyShape = tuple[Never, Never, Never]
 
 type _Args = tuple[object, ...]
 type _ToRange = tuple[float, float] | slice[float, float, complex | None]
@@ -779,6 +782,13 @@ def show_options(solver: Solver | None = None, method: MethodAll | None = None, 
 def approx_fprime(
     xk: onp.ToFloat1D, f: _Fn1_1d[onp.ToFloat64], epsilon: onp.ToFloat | onp.ToFloat1D = ..., *args: object
 ) -> _Float1D: ...
+@overload  # f: ?d  (workaround)
+def approx_fprime(
+    xk: onp.ToFloat1D,
+    f: _Fn1_1d[onp.ArrayND[npc.floating64 | npc.floating32 | npc.floating16 | npc.integer | np.bool, _JustAnyShape]],
+    epsilon: onp.ToFloat | onp.ToFloat1D = ...,
+    *args: object,
+) -> onp.ArrayND[np.float64]: ...
 @overload
 def approx_fprime(
     xk: onp.ToFloat1D, f: _Fn1_1d[onp.ToFloat64_1D], epsilon: onp.ToFloat | onp.ToFloat1D = ..., *args: object
