@@ -18,7 +18,8 @@ type _FlagKey = Literal[0, -1, -2, -3, -4, 1]
 type _Float = float | np.float64
 type _ToF64 = npc.floating64 | npc.floating32 | npc.floating16 | npc.integer | np.bool
 
-type _Fun0D = Callable[Concatenate[float, ...], onp.ToFloat] | Callable[Concatenate[np.float64, ...], onp.ToFloat]
+type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
+type _Fun0D = Callable[Concatenate[float, ...], _ToFloat0D] | Callable[Concatenate[np.float64, ...], _ToFloat0D]
 type _FunComplex0D = Callable[Concatenate[complex, ...], onp.ToComplex] | Callable[Concatenate[np.complex128, ...], onp.ToComplex]
 # workaround for https://github.com/python/mypy/issues/22723
 type _FunND[ShapeT: tuple[int, ...]] = (
