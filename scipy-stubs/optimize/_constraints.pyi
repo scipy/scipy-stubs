@@ -178,6 +178,10 @@ class Bounds(_Constraint[_ShapeT_co, _NumberT_co], Generic[_ShapeT_co, _NumberT_
     def residual[ShapeT: tuple[int, *tuple[int, ...]]](
         self: Bounds[ShapeT, npc.integer | np.float64], /, x: onp.ToJustFloat64 | onp.ToJustFloat64_1D
     ) -> _Tuple2[onp.ArrayND[np.float64, ShapeT]]: ...
+    @overload  # f16 | f32 scalar type
+    def residual[ShapeT: tuple[int, *tuple[int, ...]]](
+        self: Bounds[ShapeT, npc.floating32 | np.float16], /, x: onp.ToFloat | onp.ToFloat1D
+    ) -> _Tuple2[onp.ArrayND[np.float64 | Any, ShapeT]]: ...
     @overload  # known floating type
     def residual[ST: npc.floating64 | npc.floating80, ShapeT: tuple[int, *tuple[int, ...]]](
         self: Bounds[ShapeT, ST], /, x: onp.ToFloat64 | onp.ToFloat64_1D
