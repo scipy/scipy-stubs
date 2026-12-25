@@ -24,6 +24,7 @@ _b_2d: onp.Array2D[np.bool]
 _i_2d: onp.Array2D[np.intp]
 
 _intp: np.intp
+_float_opt: type[float] | None
 _shape_nd: tuple[int, ...]
 _ixs: tuple[slice | int, ...]
 
@@ -108,6 +109,7 @@ assert_type(csr_array(csr_arr, dtype=np.float64), csr_array[np.float64, tuple[in
 assert_type(csr_array(csr_arr, dtype=float), csr_array[np.float64, tuple[int, int]])
 assert_type(csr_array(_f32_nd, dtype=np.float64), csr_array[np.float64, tuple[Any, ...]])
 assert_type(csr_array(_f32_nd, dtype=float), csr_array[np.float64, tuple[Any, ...]])
+assert_type(csr_array(_i_2d, dtype=_float_opt), csr_array[Any])
 
 # https://github.com/scipy/scipy-stubs/issues/1060
 

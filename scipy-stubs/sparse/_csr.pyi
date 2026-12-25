@@ -121,9 +121,9 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         /,
         arg1: _spbase[_Scalar, ShapeT] | nptc.CanArray[ShapeT, np.dtype[_Scalar]],
         shape: None = None,
-        dtype: onp.AnyFloat64DType | None = None,
-        copy: bool = False,
         *,
+        dtype: onp.AnyFloat64DType,
+        copy: bool = False,
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 1-d array-like (know dtype)
