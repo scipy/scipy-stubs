@@ -2031,10 +2031,8 @@ def bmat[ScalarT: _Numeric](
 def bmat[ScalarT: _Numeric](
     blocks: _ToBlocksSparse[Any], format: None = None, *, dtype: onp.ToDType[ScalarT]
 ) -> _COOArray2D[ScalarT] | Any: ...
-@overload  # blocks: <matrix, known>, format: <otherwise>, dtype: <known>
-def bmat[ScalarT: _Numeric](
-    blocks: _ToBlocks[spmatrix[ScalarT]], format: _Format, dtype: onp.ToDType[ScalarT]
-) -> _SpMatrix[ScalarT]: ...
+@overload  # blocks: <matrix, unknown>, format: <otherwise>, dtype: <known>
+def bmat[ScalarT: _Numeric](blocks: _ToBlocks[spmatrix], format: _Format, dtype: onp.ToDType[ScalarT]) -> _SpMatrix[ScalarT]: ...
 @overload  # blocks: <unknown, unknown>, format: <otherwise>, dtype: <known>
 def bmat[ScalarT: _Numeric](
     blocks: _ToBlocksUnkown, format: _Format, dtype: onp.ToDType[ScalarT]

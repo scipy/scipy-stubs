@@ -430,6 +430,7 @@ assert_type(sparse.bmat([[_spbase_2d, None]], dtype=np.complex64), sparse.coo_ar
 assert_type(sparse.bmat(_blocks_mixed, dtype=np.complex64), sparse.coo_array[np.complex64, tuple[int, int]] | Any)
 assert_type(sparse.bmat([[csr_mat]], format="csr"), _SpMatrix[ScalarType])
 assert_type(sparse.bmat([[csr_mat]], format="csc", dtype=sctype), _SpMatrix[ScalarType])
+assert_type(sparse.bmat([[csr_mat]], format="csc", dtype=np.float64), _SpMatrix[np.float64])
 assert_type(
     sparse.bmat([[csr_arr]], format="csc", dtype=np.complex64),
     _SpMatrix[np.complex64] | sparse.sparray[np.complex64, tuple[int, int]],
