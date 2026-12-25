@@ -17,6 +17,7 @@ type _FlagKey = Literal[0, -1, -2, -3, -4, 1]
 
 type _Float = float | np.float64
 type _Floating = float | npc.floating
+type _ToF64 = npc.floating64 | npc.floating32 | npc.floating16 | npc.integer | np.bool
 
 type _Fun0D = Callable[Concatenate[float, ...], onp.ToFloat] | Callable[Concatenate[np.float64, ...], onp.ToFloat]
 # workaround for https://github.com/python/mypy/issues/22723
@@ -139,13 +140,13 @@ def newton(
 @overload
 def newton[ShapeT: tuple[int, ...]](
     func: _FunND[ShapeT],
-    x0: onp.Array[ShapeT, np.float64],
+    x0: onp.Array[ShapeT, _ToF64],
     fprime: _FunND[ShapeT] | None = None,
     args: Sequence[object] = (),
     tol: onp.ToFloat = 1.48e-08,
     maxiter: onp.ToJustInt = 50,
     fprime2: _FunND[ShapeT] | None = None,
-    x1: onp.Array[ShapeT, np.float64] | None = None,
+    x1: onp.Array[ShapeT, _ToF64] | None = None,
     rtol: onp.ToFloat = 0.0,
     full_output: onp.ToFalse = False,
     disp: bool = True,
@@ -153,13 +154,13 @@ def newton[ShapeT: tuple[int, ...]](
 @overload
 def newton[ShapeT: tuple[int, ...]](
     func: _FunND[ShapeT],
-    x0: onp.Array[ShapeT, np.float64],
+    x0: onp.Array[ShapeT, _ToF64],
     fprime: _FunND[ShapeT] | None = None,
     args: Sequence[object] = (),
     tol: onp.ToFloat = 1.48e-08,
     maxiter: onp.ToJustInt = 50,
     fprime2: _FunND[ShapeT] | None = None,
-    x1: onp.Array[ShapeT, np.float64] | None = None,
+    x1: onp.Array[ShapeT, _ToF64] | None = None,
     rtol: onp.ToFloat = 0.0,
     *,
     full_output: onp.ToTrue,
