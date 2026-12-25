@@ -2,6 +2,7 @@
 # mypy: disable-error-code=overload-overlap
 
 import types
+from collections.abc import Sequence
 from typing import Any, ClassVar, Final, Generic, Literal, Never, SupportsIndex, overload, override, type_check_only
 from typing_extensions import TypeVar
 
@@ -82,7 +83,7 @@ type _ToFloatJustND = onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAny
 type _ToSize1D = onp.ToJustInt | tuple[SupportsIndex]
 type _ToSize2D = tuple[SupportsIndex, SupportsIndex]
 type _ToSize3ND = tuple[SupportsIndex, SupportsIndex, SupportsIndex, *tuple[SupportsIndex, ...]]
-type _ToSizeND = SupportsIndex | tuple[SupportsIndex, ...]
+type _ToSizeND = SupportsIndex | Sequence[SupportsIndex]
 
 # workaround for a strange bug in pyright's overlapping overload detection with `numpy<2.1`
 type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
