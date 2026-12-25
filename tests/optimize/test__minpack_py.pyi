@@ -88,6 +88,10 @@ def _fp_c(x: complex, /) -> complex: ...
 def _fp1d(x: _Float1D, /) -> list[float]: ...
 def _fp1d_c(x: onp.Array1D[np.complex128], /) -> list[complex]: ...
 def _fp2d(x: _Float2D, /) -> list[list[float]]: ...
+def _fp_nd[ArrayT: onp.ArrayND[np.float64]](x: ArrayT, /) -> ArrayT: ...
+
+_x0_2d: _Float2D
+_x0_3d: onp.Array3D[np.float64]
 
 # https://github.com/scipy/scipy-stubs/issues/1797
 assert_type(fixed_point(_fp, 0.5), onp.Array0D[np.float64])
@@ -101,3 +105,5 @@ assert_type(fixed_point(_fp_c, 0.5 + 0j, method="iteration"), complex)
 assert_type(fixed_point(_fp1d, [0.5, 1.0]), _Float1D)
 assert_type(fixed_point(_fp1d_c, [0.5 + 0j, 1.0 + 0j]), onp.Array1D[np.complex128])
 assert_type(fixed_point(_fp2d, [[0.5, 1.0], [1.5, 2.0]]), _Float2D)
+assert_type(fixed_point(_fp_nd, _x0_2d), _Float2D)
+assert_type(fixed_point(_fp_nd, _x0_3d), onp.Array3D[np.float64])
