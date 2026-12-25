@@ -49,6 +49,7 @@ type _Int1D = onp.Array1D[np.intp]
 type _Float = float | np.float64  # equivalent to `np.float64` in `numpy>=2.2`
 type _Float1D = onp.Array1D[np.float64]
 type _Float2D = onp.Array2D[np.float64]
+type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
 type _ToFloatingND = onp.ArrayND[npc.floating | npc.integer | np.bool]
 type _ToNumber1D = onp.Array1D[npc.number | np.bool]
 type _ToNumericND = onp.ArrayND[npc.number | np.bool | np.timedelta64 | np.object_]
@@ -524,7 +525,7 @@ def fmin_powell(
 #
 @overload  # full_output: False = ...
 def fminbound(
-    func: _Fn1_0d[onp.ToFloat],
+    func: _Fn1_0d[_ToFloat0D],
     x1: onp.ToFloat,
     x2: onp.ToFloat,
     args: _Args = (),
@@ -656,7 +657,7 @@ def brute(
 #
 @overload  # full_output: False = ...
 def brent(
-    func: _Fn1_0d[onp.ToFloat],
+    func: _Fn1_0d[_ToFloat0D],
     args: _Args = (),
     brack: onp.ToFloat1D | None = None,
     tol: onp.ToFloat = 1.48e-08,
@@ -686,7 +687,7 @@ def brent(
 #
 @overload  # full_output: False = ...
 def golden(
-    func: _Fn1_0d[onp.ToFloat],
+    func: _Fn1_0d[_ToFloat0D],
     args: _Args = (),
     brack: onp.ToFloat1D | None = None,
     tol: onp.ToFloat = ...,
