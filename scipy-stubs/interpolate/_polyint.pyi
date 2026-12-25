@@ -17,7 +17,7 @@ __all__ = [
 ]
 
 _XT_co = TypeVar("_XT_co", bound=npc.integer | npc.floating, default=Any, covariant=True)
-_YT_co = TypeVar("_YT_co", bound=np.float64 | np.complex128, default=Any, covariant=True)
+_YT_co = TypeVar("_YT_co", bound=npc.inexact64, default=Any, covariant=True)
 
 type _ToAxis = int | npc.integer
 type _MultiIndex = SupportsIndex | tuple[SupportsIndex, ...]
