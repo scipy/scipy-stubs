@@ -504,6 +504,9 @@ assert_type(
     residue(_py_f, _f64_1d),
     tuple[onp.Array1D[np.float64 | np.complex128], onp.Array1D[np.float64 | np.complex128], onp.Array1D[np.float64]],
 )
+assert_subtype[tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128], onp.Array1D[np.float64 | np.complex128]]](
+    residue(_py_fc_1d, _f64_1d)
+)
 
 # residuez
 
@@ -522,6 +525,9 @@ assert_type(
 assert_type(
     residuez(_py_f, _f64_1d),
     tuple[onp.Array1D[np.float64 | np.complex128], onp.Array1D[np.float64 | np.complex128], onp.Array1D[np.float64]],
+)
+assert_subtype[tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128], onp.Array1D[np.float64 | np.complex128]]](
+    residuez(_py_fc_1d, _f64_1d)
 )
 
 # invres

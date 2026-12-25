@@ -1208,6 +1208,10 @@ def residue(
 def residue(
     b: _ToComplexMax1D, a: onp.ToJustComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128], onp.Array1D[np.float64 | np.complex128]]: ...
+@overload  # fallback
+def residue(
+    b: _ToComplexMax1D, a: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+) -> tuple[onp.Array1D[np.complex128 | Any], onp.Array1D[np.complex128 | Any], onp.Array1D[np.float64 | np.complex128]]: ...
 
 #
 @overload  # real
@@ -1222,6 +1226,10 @@ def residuez(
 def residuez(
     b: _ToComplexMax1D, a: onp.ToJustComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128], onp.Array1D[np.float64 | np.complex128]]: ...
+@overload  # fallback
+def residuez(
+    b: _ToComplexMax1D, a: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+) -> tuple[onp.Array1D[np.complex128 | Any], onp.Array1D[np.complex128 | Any], onp.Array1D[np.float64 | np.complex128]]: ...
 
 #
 @overload  # real
