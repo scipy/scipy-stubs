@@ -25,6 +25,9 @@ assert_type(res.nfev, int)
 res = minimize_scalar(f, bounds=bounds)
 res = minimize_scalar(f, bracket, bounds)
 
+res = minimize_scalar(f, method="Brent")
+res = minimize_scalar(f, bounds=bounds, method="Bounded")
+
 res = minimize_scalar(f, bracket=[0, 2])
 res = minimize_scalar(f, bracket=[0, 1, 2])
 res = minimize_scalar(f, bracket=arr_1d)

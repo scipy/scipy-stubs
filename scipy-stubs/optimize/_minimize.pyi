@@ -386,7 +386,7 @@ def minimize_scalar(
     bracket: onp.ToFloat1D | None = None,
     bounds: None = None,
     args: _Args = (),
-    method: Literal["brent", "golden"] | None = None,  # default: "brent"
+    method: Literal["Brent", "brent", "Golden", "golden"] | None = None,  # default: "brent"
     tol: onp.ToFloat | None = None,
     options: _MinimizeScalarOptionsBracketed | None = None,
 ) -> _MinimizeScalarResult: ...
@@ -396,7 +396,7 @@ def minimize_scalar(
     bracket: _Ignored | None,
     bounds: onp.ToFloat1D,
     args: _Args = (),
-    method: Literal["bounded"] | None = None,
+    method: Literal["Bounded", "bounded"] | None = None,
     tol: onp.ToFloat | None = None,
     options: _MinimizeScalarOptionsBounded | None = None,
 ) -> _MinimizeScalarResult: ...
@@ -407,7 +407,7 @@ def minimize_scalar(
     *,
     bounds: onp.ToFloat1D,
     args: _Args = (),
-    method: Literal["bounded"] | None = None,
+    method: Literal["Bounded", "bounded"] | None = None,
     tol: onp.ToFloat | None = None,
     options: _MinimizeScalarOptionsBounded | None = None,
 ) -> _MinimizeScalarResult: ...
