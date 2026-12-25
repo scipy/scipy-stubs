@@ -22,6 +22,7 @@ from scipy.stats import (
     cosine,
     crystalball,
     dgamma,
+    distributions,
     dpareto_lognorm,
     dweibull,
     erlang,
@@ -262,6 +263,7 @@ assert_subtype[rv_continuous](weibull_min)
 assert_subtype[rv_continuous](wrapcauchy)
 
 assert_subtype[type[rv_continuous]](rv_histogram)
+assert_subtype[type[rv_continuous]](distributions.norm_gen)
 
 assert_type(rv_histogram(np.histogram(_f64_nd)), rv_histogram)
 assert_type(rv_histogram((_py_f_1d, _py_f_1d), density=False), rv_histogram)

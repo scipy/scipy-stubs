@@ -10,6 +10,7 @@ from scipy.stats import (
     betanbinom,
     binom,
     boltzmann,
+    distributions,
     dlaplace,
     geom,
     hypergeom,
@@ -57,6 +58,8 @@ assert_subtype[rv_discrete](zipfian)
 assert_subtype[rv_discrete](zipfian)
 assert_subtype[rv_discrete](yulesimon)
 assert_subtype[rv_discrete](nhypergeom)
+
+assert_subtype[type[rv_discrete]](distributions.poisson_gen)
 
 ###
 
