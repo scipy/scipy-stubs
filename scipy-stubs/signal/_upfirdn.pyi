@@ -9,7 +9,7 @@ __all__ = ["_output_len", "upfirdn"]
 
 ###
 
-type _FIRMode = Literal["constant", "symmetric", "reflect", "wrap"]
+type _FIRMode = Literal["constant", "symmetric", "edge", "smooth", "wrap", "reflect", "antisymmetric", "antireflect", "line"]
 type _int64_t = int | np.int64  # ruff: ignore[snake-case-type-alias]
 
 ###
