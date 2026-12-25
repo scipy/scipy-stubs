@@ -1,7 +1,7 @@
 # type-tests for `signal/_savitzky_golay.pyi`
 
 from _typeshed import Incomplete
-from typing import assert_type
+from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
@@ -15,6 +15,7 @@ _py_f_1d: list[float]
 _i16_1d: onp.Array1D[np.int16]
 _f32_1d: onp.Array1D[np.float32]
 _f64_1d: onp.Array1D[np.float64]
+_c128_1d: onp.Array1D[np.complex128]
 
 _py_i_2d: list[list[int]]
 _py_f_2d: list[list[float]]
@@ -49,6 +50,7 @@ assert_type(savgol_filter(_py_f_1d, 10, 3), onp.Array1D[np.float64])
 assert_type(savgol_filter(_i16_1d, 10, 3), onp.Array1D[np.float64])
 assert_type(savgol_filter(_f32_1d, 10, 3), onp.Array1D[np.float32])
 assert_type(savgol_filter(_f64_1d, 10, 3), onp.Array1D[np.float64])
+assert_type(savgol_filter(_c128_1d, 10, 3), onp.ArrayND[np.float64 | Any])
 
 assert_type(savgol_filter(_py_i_2d, 10, 3), onp.Array2D[np.float64])
 assert_type(savgol_filter(_py_f_2d, 10, 3), onp.Array2D[np.float64])
