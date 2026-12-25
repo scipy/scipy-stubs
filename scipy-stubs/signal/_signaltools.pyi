@@ -91,6 +91,15 @@ type _ToJustC64Max1D = onp.ToJustComplex64 | onp.ToJustComplex64_1D
 type _ToJustC128Max1D = onp.ToJustComplex128 | onp.ToJustComplex128_1D
 type _ToJustComplexMax1D = onp.ToJustComplex | onp.ToJustComplex1D
 
+# NOTE: mypy accepts any list literal for the recursive `onp.To*ND` aliases
+type _ToJustBool123D = onp.ToJustBool1D | onp.ToJustBool2D | onp.ToJustBool3D
+type _ToInt123D = onp.ToInt1D | onp.ToInt2D | onp.ToInt3D
+type _ToJustI64_123D = onp.ToJustInt64_1D | onp.ToJustInt64_2D | onp.ToJustInt64_3D
+type _ToF64_123D = onp.ToFloat64_1D | onp.ToFloat64_2D | onp.ToFloat64_3D
+type _ToJustF64_123D = onp.ToJustFloat64_1D | onp.ToJustFloat64_2D | onp.ToJustFloat64_3D
+type _ToC128_123D = onp.ToComplex128_1D | onp.ToComplex128_2D | onp.ToComplex128_3D
+type _ToJustC128_123D = onp.ToJustComplex128_1D | onp.ToJustComplex128_2D | onp.ToJustComplex128_3D
+
 type _ToWindowOrArray = _ToWindow | onp.ToFloat1D
 type _ToResampleWindow[InexactT: npc.inexact] = Callable[[onp.Array1D[InexactT]], onp.ToFloat1D] | onp.ToFloat1D | _ToWindow
 
@@ -163,33 +172,33 @@ def convolve[AnyShapeT: (_1D, _2D, _3D), ScalarT: npc.number | np.bool](
     mode: onp.ConvolveMode = "full",
     method: _ToConvMethod = "auto",
 ) -> onp.ArrayND[ScalarT, AnyShapeT]: ...
-@overload  # ~bool, ~bool
-def convolve(
-    in1: onp.ToJustBoolND, in2: onp.ToJustBoolND, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
-) -> onp.ArrayND[np.bool]: ...
-@overload  # ~int64, +int64
-def convolve(
-    in1: onp.ToJustInt64_ND, in2: onp.ToIntND, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
-) -> onp.ArrayND[np.int64]: ...
-@overload  # +int64, ~int64
-def convolve(
-    in1: onp.ToIntND, in2: onp.ToJustInt64_ND, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
-) -> onp.ArrayND[np.int64]: ...
 @overload  # ~float64, +float64
 def convolve(
-    in1: onp.ToJustFloat64_ND, in2: onp.ToFloat64_ND, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
+    in1: _ToJustF64_123D, in2: _ToF64_123D, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # +float64, ~float64
 def convolve(
-    in1: onp.ToFloat64_ND, in2: onp.ToJustFloat64_ND, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
+    in1: _ToF64_123D, in2: _ToJustF64_123D, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
 ) -> onp.ArrayND[np.float64]: ...
+@overload  # ~bool, ~bool
+def convolve(
+    in1: _ToJustBool123D, in2: _ToJustBool123D, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
+) -> onp.ArrayND[np.bool]: ...
+@overload  # ~int64, +int64
+def convolve(
+    in1: _ToJustI64_123D, in2: _ToInt123D, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
+) -> onp.ArrayND[np.int64]: ...
+@overload  # +int64, ~int64
+def convolve(
+    in1: _ToInt123D, in2: _ToJustI64_123D, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
+) -> onp.ArrayND[np.int64]: ...
 @overload  # ~complex128, +complex128
 def convolve(
-    in1: onp.ToJustComplex128_ND, in2: onp.ToComplex128_ND, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
+    in1: _ToJustC128_123D, in2: _ToC128_123D, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # +complex128, ~complex128
 def convolve(
-    in1: onp.ToComplex128_ND, in2: onp.ToJustComplex128_ND, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
+    in1: _ToC128_123D, in2: _ToJustC128_123D, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # fallback
 def convolve(
@@ -218,33 +227,33 @@ def correlate[AnyShapeT: (_1D, _2D, _3D), ScalarT: npc.number | np.bool](
     mode: onp.ConvolveMode = "full",
     method: _ToConvMethod = "auto",
 ) -> onp.ArrayND[ScalarT, AnyShapeT]: ...
-@overload  # ~bool, ~bool
-def correlate(
-    in1: onp.ToJustBoolND, in2: onp.ToJustBoolND, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
-) -> onp.ArrayND[np.bool]: ...
-@overload  # ~int64, +int64
-def correlate(
-    in1: onp.ToJustInt64_ND, in2: onp.ToIntND, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
-) -> onp.ArrayND[np.int64]: ...
-@overload  # +int64, ~int64
-def correlate(
-    in1: onp.ToIntND, in2: onp.ToJustInt64_ND, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
-) -> onp.ArrayND[np.int64]: ...
 @overload  # ~float64, +float64
 def correlate(
-    in1: onp.ToJustFloat64_ND, in2: onp.ToFloat64_ND, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
+    in1: _ToJustF64_123D, in2: _ToF64_123D, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # +float64, ~float64
 def correlate(
-    in1: onp.ToFloat64_ND, in2: onp.ToJustFloat64_ND, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
+    in1: _ToF64_123D, in2: _ToJustF64_123D, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
 ) -> onp.ArrayND[np.float64]: ...
+@overload  # ~bool, ~bool
+def correlate(
+    in1: _ToJustBool123D, in2: _ToJustBool123D, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
+) -> onp.ArrayND[np.bool]: ...
+@overload  # ~int64, +int64
+def correlate(
+    in1: _ToJustI64_123D, in2: _ToInt123D, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
+) -> onp.ArrayND[np.int64]: ...
+@overload  # +int64, ~int64
+def correlate(
+    in1: _ToInt123D, in2: _ToJustI64_123D, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
+) -> onp.ArrayND[np.int64]: ...
 @overload  # ~complex128, +complex128
 def correlate(
-    in1: onp.ToJustComplex128_ND, in2: onp.ToComplex128_ND, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
+    in1: _ToJustC128_123D, in2: _ToC128_123D, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # +complex128, ~complex128
 def correlate(
-    in1: onp.ToComplex128_ND, in2: onp.ToJustComplex128_ND, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
+    in1: _ToC128_123D, in2: _ToJustC128_123D, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # fallback
 def correlate(
@@ -260,50 +269,50 @@ def convolve2d[ScalarT: npc.number | np.bool](
     boundary: _BoundaryConditions = "fill",
     fillvalue: onp.ToComplex = 0,
 ) -> onp.Array2D[ScalarT]: ...
-@overload  # ~int64, +int64
-def convolve2d(
-    in1: onp.ToJustInt64_ND,
-    in2: onp.ToIntND,
-    mode: onp.ConvolveMode = "full",
-    boundary: _BoundaryConditions = "fill",
-    fillvalue: onp.ToFloat = 0,
-) -> onp.Array2D[np.int64]: ...
-@overload  # +int64, ~int64
-def convolve2d(
-    in1: onp.ToIntND,
-    in2: onp.ToJustInt64_ND,
-    mode: onp.ConvolveMode = "full",
-    boundary: _BoundaryConditions = "fill",
-    fillvalue: onp.ToFloat = 0,
-) -> onp.Array2D[np.int64]: ...
 @overload  # ~float64, +float64
 def convolve2d(
-    in1: onp.ToJustFloat64_ND,
-    in2: onp.ToFloat64_ND,
+    in1: onp.ToJustFloat64_2D,
+    in2: onp.ToFloat64_2D,
     mode: onp.ConvolveMode = "full",
     boundary: _BoundaryConditions = "fill",
     fillvalue: onp.ToFloat = 0,
 ) -> onp.Array2D[np.float64]: ...
 @overload  # +float64, ~float64
 def convolve2d(
-    in1: onp.ToFloat64_ND,
-    in2: onp.ToJustFloat64_ND,
+    in1: onp.ToFloat64_2D,
+    in2: onp.ToJustFloat64_2D,
     mode: onp.ConvolveMode = "full",
     boundary: _BoundaryConditions = "fill",
     fillvalue: onp.ToFloat = 0,
 ) -> onp.Array2D[np.float64]: ...
+@overload  # ~int64, +int64
+def convolve2d(
+    in1: onp.ToJustInt64_2D,
+    in2: onp.ToInt2D,
+    mode: onp.ConvolveMode = "full",
+    boundary: _BoundaryConditions = "fill",
+    fillvalue: onp.ToFloat = 0,
+) -> onp.Array2D[np.int64]: ...
+@overload  # +int64, ~int64
+def convolve2d(
+    in1: onp.ToInt2D,
+    in2: onp.ToJustInt64_2D,
+    mode: onp.ConvolveMode = "full",
+    boundary: _BoundaryConditions = "fill",
+    fillvalue: onp.ToFloat = 0,
+) -> onp.Array2D[np.int64]: ...
 @overload  # ~complex128, +complex128
 def convolve2d(
-    in1: onp.ToJustComplex128_ND,
-    in2: onp.ToComplex128_ND,
+    in1: onp.ToJustComplex128_2D,
+    in2: onp.ToComplex128_2D,
     mode: onp.ConvolveMode = "full",
     boundary: _BoundaryConditions = "fill",
     fillvalue: onp.ToComplex = 0,
 ) -> onp.Array2D[np.complex128]: ...
 @overload  # +complex128, ~complex128
 def convolve2d(
-    in1: onp.ToComplex128_ND,
-    in2: onp.ToJustComplex128_ND,
+    in1: onp.ToComplex128_2D,
+    in2: onp.ToJustComplex128_2D,
     mode: onp.ConvolveMode = "full",
     boundary: _BoundaryConditions = "fill",
     fillvalue: onp.ToComplex = 0,
@@ -326,50 +335,50 @@ def correlate2d[ScalarT: npc.number | np.bool](
     boundary: _BoundaryConditions = "fill",
     fillvalue: onp.ToComplex = 0,
 ) -> onp.Array2D[ScalarT]: ...
-@overload  # ~int64, +int64
-def correlate2d(
-    in1: onp.ToJustInt64_ND,
-    in2: onp.ToIntND,
-    mode: onp.ConvolveMode = "full",
-    boundary: _BoundaryConditions = "fill",
-    fillvalue: onp.ToFloat = 0,
-) -> onp.Array2D[np.int64]: ...
-@overload  # +int64, ~int64
-def correlate2d(
-    in1: onp.ToIntND,
-    in2: onp.ToJustInt64_ND,
-    mode: onp.ConvolveMode = "full",
-    boundary: _BoundaryConditions = "fill",
-    fillvalue: onp.ToFloat = 0,
-) -> onp.Array2D[np.int64]: ...
 @overload  # ~float64, +float64
 def correlate2d(
-    in1: onp.ToJustFloat64_ND,
-    in2: onp.ToFloat64_ND,
+    in1: onp.ToJustFloat64_2D,
+    in2: onp.ToFloat64_2D,
     mode: onp.ConvolveMode = "full",
     boundary: _BoundaryConditions = "fill",
     fillvalue: onp.ToFloat = 0,
 ) -> onp.Array2D[np.float64]: ...
 @overload  # +float64, ~float64
 def correlate2d(
-    in1: onp.ToFloat64_ND,
-    in2: onp.ToJustFloat64_ND,
+    in1: onp.ToFloat64_2D,
+    in2: onp.ToJustFloat64_2D,
     mode: onp.ConvolveMode = "full",
     boundary: _BoundaryConditions = "fill",
     fillvalue: onp.ToFloat = 0,
 ) -> onp.Array2D[np.float64]: ...
+@overload  # ~int64, +int64
+def correlate2d(
+    in1: onp.ToJustInt64_2D,
+    in2: onp.ToInt2D,
+    mode: onp.ConvolveMode = "full",
+    boundary: _BoundaryConditions = "fill",
+    fillvalue: onp.ToFloat = 0,
+) -> onp.Array2D[np.int64]: ...
+@overload  # +int64, ~int64
+def correlate2d(
+    in1: onp.ToInt2D,
+    in2: onp.ToJustInt64_2D,
+    mode: onp.ConvolveMode = "full",
+    boundary: _BoundaryConditions = "fill",
+    fillvalue: onp.ToFloat = 0,
+) -> onp.Array2D[np.int64]: ...
 @overload  # ~complex128, +complex128
 def correlate2d(
-    in1: onp.ToJustComplex128_ND,
-    in2: onp.ToComplex128_ND,
+    in1: onp.ToJustComplex128_2D,
+    in2: onp.ToComplex128_2D,
     mode: onp.ConvolveMode = "full",
     boundary: _BoundaryConditions = "fill",
     fillvalue: onp.ToComplex = 0,
 ) -> onp.Array2D[np.complex128]: ...
 @overload  # +complex128, ~complex128
 def correlate2d(
-    in1: onp.ToComplex128_ND,
-    in2: onp.ToJustComplex128_ND,
+    in1: onp.ToComplex128_2D,
+    in2: onp.ToJustComplex128_2D,
     mode: onp.ConvolveMode = "full",
     boundary: _BoundaryConditions = "fill",
     fillvalue: onp.ToComplex = 0,
