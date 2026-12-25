@@ -296,6 +296,7 @@ assert_type(ks_1samp(_f64_1d, _cdf1).statistic, np.float64)
 assert_type(ks_1samp(_f64_2d, _cdf1).statistic_sign, onp.Array1D[np.int8])
 assert_type(ks_1samp(_f64_nd, _cdf1).statistic, np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(ks_1samp(_py_f_1d, _cdf2, (1.0,)).statistic, np.float64)
+assert_type(ks_1samp(_py_f_1d, lambda x, *_: x, (1.0,)).statistic, np.float64)  # pyrefly: ignore[implicit-any-lambda]
 assert_type(ks_1samp(_py_f_2d, _cdf2, (1.0,)).statistic, onp.Array1D[np.float64])
 assert_type(ks_1samp(_m_f64_nd, _cdf2, (1.0,)).statistic, np.float64 | Any)  # pyrefly:ignore[assert-type]
 
@@ -314,6 +315,7 @@ assert_type(kstest(_f16_2d, "norm").statistic_sign, onp.Array1D[np.int8])
 assert_type(kstest(_f64_2d, _f64_1d).statistic, onp.Array1D[np.float64])
 assert_type(kstest(_f64_nd, _f64_nd).statistic, np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(kstest(_f64_1d, _cdf2, (1.0,)).statistic, np.float64)
+assert_type(kstest(_f64_1d, lambda x, *_: x, (1.0,)).statistic, np.float64)  # pyrefly: ignore[implicit-any-lambda]
 assert_type(kstest(_f64_2d, _cdf2, (1.0,)).statistic, onp.Array1D[np.float64])
 
 # trima

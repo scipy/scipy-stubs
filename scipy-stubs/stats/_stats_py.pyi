@@ -146,7 +146,11 @@ type _ComplexLimit = complex | npc.number
 type _ComplexLimits = tuple[_ComplexLimit | None, _ComplexLimit | None]
 
 type _Weigher = Callable[[int], float | _Real0D]
-type _ToCDF = Callable[Concatenate[onp.ArrayND[np.float64], ...], onp.ToFloat | onp.ToFloatND]
+# workaround for https://github.com/python/mypy/issues/22723
+type _ToCDF = (
+    Callable[Concatenate[onp.ArrayND[np.float64], ...], onp.ToFloat | onp.ToFloatND]
+    | Callable[[onp.ArrayND[np.float64]], onp.ToFloat | onp.ToFloatND]
+)
 
 type _JustAnyShape = tuple[Never, Never, Never, Never]  # workaround for https://github.com/microsoft/pyright/issues/10232
 type _AsFloat64_1D = onp.ToArrayStrict1D[float, npc.floating64 | npc.integer]

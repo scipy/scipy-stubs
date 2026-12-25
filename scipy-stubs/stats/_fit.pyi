@@ -19,7 +19,10 @@ type _FitMethod = Literal["mle", "mse"]
 type _PlotType = Literal["hist", "qq", "pp", "cdf"]
 
 # TODO(jorenham): make more specific
-type _Optimizer = Callable[Concatenate[Callable[..., Any], ...], OptimizeResult]
+type _Optimizer = (
+    Callable[Concatenate[Callable[..., Any], ...], OptimizeResult]
+    | Callable[[Callable[..., Any]], OptimizeResult]  # workaround for https://github.com/python/mypy/issues/22723
+)
 
 @type_check_only
 class _PXF1n(Protocol):
