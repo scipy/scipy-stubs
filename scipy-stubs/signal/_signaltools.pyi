@@ -75,7 +75,7 @@ type _PadType = L[
 type _FiltFiltPadType = L["odd", "even", "constant"] | None
 type _FiltFiltMethod = L["pad", "gust"]
 type _ResidualKind = L["lowpass", "all"]
-type _FilterType = L["iir", "fir"] | dlti
+type _FilterType = L["iir", "fir"]
 
 type _C64_128 = np.complex128 | np.complex64
 
@@ -1461,7 +1461,12 @@ def decimate(
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # c128
 def decimate(
-    x: onp.ToJustComplex128_ND, q: int, n: int | None = None, ftype: _FilterType = "iir", axis: int = -1, zero_phase: bool = True
+    x: onp.ToJustComplex128_ND,
+    q: int,
+    n: int | None = None,
+    ftype: _FilterType | dlti = "iir",
+    axis: int = -1,
+    zero_phase: bool = True,
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # T: inexact
 def decimate[InexactT: npc.inexact](
@@ -1469,7 +1474,7 @@ def decimate[InexactT: npc.inexact](
 ) -> onp.ArrayND[InexactT]: ...
 @overload  # fallback
 def decimate(
-    x: onp.ToComplexND, q: int, n: int | None = None, ftype: _FilterType = "iir", axis: int = -1, zero_phase: bool = True
+    x: onp.ToComplexND, q: int, n: int | None = None, ftype: _FilterType | dlti = "iir", axis: int = -1, zero_phase: bool = True
 ) -> onp.ArrayND[Any]: ...
 
 # complex periods are always cast to float64, and therefore not supported here

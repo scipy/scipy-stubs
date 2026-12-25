@@ -17,6 +17,7 @@ from scipy.signal import (
     decimate,
     deconvolve,
     detrend,
+    dlti,
     envelope,
     fftconvolve,
     filtfilt,
@@ -92,6 +93,8 @@ _f80_nd: onp.ArrayND[npc.floating80]
 _c64_nd: onp.ArrayND[np.complex64]
 _c128_nd: onp.ArrayND[np.complex128]
 _any_nd: onp.ArrayND[Any]
+
+_dlti: dlti
 
 ###
 
@@ -598,6 +601,8 @@ assert_type(decimate(_c128_1d, 2), onp.ArrayND[np.complex128])
 assert_type(decimate(_c64_1d, 2), onp.ArrayND[np.complex64])
 assert_type(decimate(_f80_1d, 2), onp.ArrayND[npc.floating80])
 assert_type(decimate(_num_1d, 2), onp.ArrayND[Any])
+assert_type(decimate(_f64_1d, 2, ftype=_dlti), onp.ArrayND[Any])
+assert_type(decimate(_c128_1d, 2, ftype=_dlti), onp.ArrayND[np.complex128])
 
 # vectorstrength
 
