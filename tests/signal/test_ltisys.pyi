@@ -141,7 +141,9 @@ assert_type(TransferFunction(_f32_1d, _f64_1d, dt=0.1), TransferFunctionDiscrete
 assert_type(TransferFunction(_f64_1d, _f32_1d, dt=0.1), TransferFunctionDiscrete[np.float64, float])  # type: ignore[assert-type]
 assert_type(TransferFunction(_f64_1d, _f64_1d, dt=0.1), TransferFunctionDiscrete[np.float64, float])  # type: ignore[assert-type]
 assert_type(TransferFunction(_f64, _f64), TransferFunctionContinuous[np.float64 | Any])  # type: ignore[assert-type]
-assert_type(TransferFunction(_f64, _f64_1d, dt=0.1), TransferFunctionDiscrete[_F32_64, float])  # type: ignore[assert-type]
+assert_type(TransferFunction(_f64, _f64_1d, dt=0.1), TransferFunctionDiscrete[np.float64 | Any, float])  # type: ignore[assert-type]
+assert_type(TransferFunction(_c128_1d, _f64_1d), TransferFunctionContinuous[Any])  # type: ignore[assert-type]
+assert_type(TransferFunction(_c128_1d, _f64_1d, dt=0.1), TransferFunctionDiscrete[Any, float])  # type: ignore[assert-type]
 assert_type(_tf_cont_f64.to_zpk(), ZerosPolesGainContinuous[np.float64, np.float64])
 assert_type(_tf_cont_f64.to_ss(), StateSpaceContinuous[np.float64, np.float64])
 assert_type(_tf_disc_f64.to_zpk(), ZerosPolesGainDiscrete[np.float64, np.float64, float])
@@ -199,6 +201,7 @@ assert_type(_ss_cont_f64 + _ss_cont_c128, StateSpaceContinuous[np.float64, np.fl
 
 # lti
 assert_type(lti(_f64, _f64_1d), TransferFunctionContinuous[np.float64 | Any])  # type: ignore[assert-type]
+assert_type(lti(_c128_1d, _f64_1d), TransferFunctionContinuous[Any])  # type: ignore[assert-type]
 assert_type(lti(_i64_1d, _i64_1d, 5), ZerosPolesGainContinuous[np.int64, np.int64])  # type: ignore[assert-type]
 assert_type(lti(_f64_1d, _f64_1d, 5), ZerosPolesGainContinuous[np.float64 | Any, np.float64 | Any])  # type: ignore[assert-type]
 assert_type(lti(_c128_1d, _f64_1d, 5), ZerosPolesGainContinuous[Any, np.float64 | Any])  # type: ignore[assert-type]
@@ -209,8 +212,9 @@ assert_type(lti(1, 2, 3), ZerosPolesGainContinuous[Any, np.float64 | Any])  # ty
 assert_type(_lti_f64.to_ss(), StateSpaceContinuous[np.float64, np.float64])
 
 # dlti
-assert_type(dlti(_f64, _f64_1d), TransferFunctionDiscrete[_F32_64, Any])  # type: ignore[assert-type]
-assert_type(dlti(_f64_1d, _f64_1d, dt=0.1), TransferFunctionDiscrete[_F32_64, float])  # type: ignore[assert-type]
+assert_type(dlti(_f64, _f64_1d), TransferFunctionDiscrete[np.float64 | Any, Any])  # type: ignore[assert-type]
+assert_type(dlti(_f64_1d, _f64_1d, dt=0.1), TransferFunctionDiscrete[np.float64 | Any, float])  # type: ignore[assert-type]
+assert_type(dlti(_c128_1d, _f64_1d, dt=0.1), TransferFunctionDiscrete[Any, float])  # type: ignore[assert-type]
 assert_type(dlti(_i64_1d, _i64_1d, 5, dt=0.1), ZerosPolesGainDiscrete[np.int64, np.int64, float])  # type: ignore[assert-type]
 assert_type(dlti(_f64_1d, _f64_1d, 5, dt=0.1), ZerosPolesGainDiscrete[_F32_64, _F32_64, float])  # type: ignore[assert-type]
 assert_subtype[dlti[Any, np.float64 | Any, float]](dlti(_c128_1d, _f64_1d, 5, dt=0.1))
