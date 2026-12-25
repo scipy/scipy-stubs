@@ -1192,7 +1192,7 @@ def unique_roots[InexactT: npc.inexact](
 ) -> tuple[onp.Array1D[InexactT], onp.Array1D[np.int_]]: ...
 @overload  # fallback
 def unique_roots(
-    p: onp.ToFloat1D, tol: float = 0.001, rtype: _ResidueType = "min"
+    p: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "min"
 ) -> tuple[onp.Array1D[Any], onp.Array1D[np.int_]]: ...
 
 #
