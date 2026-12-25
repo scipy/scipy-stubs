@@ -5,7 +5,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._distn_infrastructure import _FitMethod, _FitOptimizer, _rv_continuous_0, rv_continuous
+from ._distn_infrastructure import _FitMethod, _FitOptimizer, _ToRNG, _rv_continuous_0, rv_continuous
 from scipy.stats._censored_data import CensoredData
 
 __all__ = [
@@ -460,7 +460,7 @@ class rv_histogram(rv_continuous):
         histogram: tuple[onp.ToFloatND, onp.ToFloatND | onp.ArrayND[npc.number]],
         *args: float | str | onp.random.ToRNG | None,
         density: bool | None = None,
-        **kwargs: float | str | onp.random.ToRNG | None,
+        **kwargs: float | str | _ToRNG | None,
     ) -> None: ...
 
 class studentized_range_gen(rv_continuous): ...
