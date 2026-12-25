@@ -51,3 +51,7 @@ def orthogonal_procrustes(
 def orthogonal_procrustes(
     A: _ToF32ND, B: onp.ToJustComplex64_ND, check_finite: bool = True
 ) -> tuple[onp.ArrayND[np.complex64], np.float32 | Any]: ...
+@overload  # +complex, +complex  (fallback)
+def orthogonal_procrustes(
+    A: onp.ToComplexND, B: onp.ToComplexND, check_finite: bool = True
+) -> tuple[onp.ArrayND[np.complex128 | Any], np.float64 | Any]: ...

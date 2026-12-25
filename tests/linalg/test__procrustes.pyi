@@ -4,12 +4,14 @@ from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
+from optype.test import assert_subtype
 
 from scipy.linalg import orthogonal_procrustes
 
 ###
 
 _py_i_2d: list[list[int]]
+_py_ic_2d: list[tuple[int, complex]]
 _f32_nd: onp.ArrayND[np.float32]
 _f64_nd: onp.ArrayND[np.float64]
 _c64_nd: onp.ArrayND[np.complex64]
@@ -30,3 +32,4 @@ assert_type(orthogonal_procrustes(_c64_nd, _c64_nd), tuple[onp.ArrayND[np.comple
 assert_type(orthogonal_procrustes(_c64_nd, _c128_nd), tuple[onp.ArrayND[np.complex128], np.float64 | Any])
 assert_type(orthogonal_procrustes(_c128_nd, _f64_nd), tuple[onp.ArrayND[np.complex128], np.float64 | Any])
 assert_type(orthogonal_procrustes(_c128_nd, _c128_nd), tuple[onp.ArrayND[np.complex128], np.float64 | Any])
+assert_subtype[tuple[onp.ArrayND[np.complex128], np.float64 | Any]](orthogonal_procrustes(_py_ic_2d, _f64_nd))
