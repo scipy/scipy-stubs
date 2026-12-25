@@ -464,7 +464,7 @@ def ppcc_plot(
     b: onp.ToFloat,
     dist: _RVC1 | _CanPPF = "tukeylambda",
     plot: _CanPlotText | ModuleType | None = None,
-    N: int = 80,
+    N: onp.ToInt = 80,
 ) -> _Tuple2[onp.ArrayND[np.float64]]: ...
 
 # technically this also supports conplex data, but since boxcox is only for real data, we limit to real here as well
@@ -850,12 +850,12 @@ def yeojohnson_normmax(
 
 #
 def boxcox_normplot(
-    x: onp.ToFloat1D, la: float, lb: float, plot: _CanPlotText | ModuleType | None = None, N: int = 80
+    x: onp.ToFloat1D, la: float, lb: float, plot: _CanPlotText | ModuleType | None = None, N: onp.ToInt = 80
 ) -> _Tuple2[onp.Array1D[np.float64]]: ...
 
 #
 def yeojohnson_normplot(
-    x: onp.ToFloat1D, la: float, lb: float, plot: _CanPlotText | ModuleType | None = None, N: int = 80
+    x: onp.ToFloat1D, la: float, lb: float, plot: _CanPlotText | ModuleType | None = None, N: onp.ToInt = 80
 ) -> _Tuple2[onp.Array1D[np.float64]]: ...
 
 #

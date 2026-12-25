@@ -3512,12 +3512,12 @@ def percentileofscore(
 
 #
 def cumfreq(
-    a: onp.ToFloatND, numbins: int = 10, defaultreallimits: _RealRange | None = None, weights: onp.ToFloatND | None = None
+    a: onp.ToFloatND, numbins: onp.ToInt = 10, defaultreallimits: _RealRange | None = None, weights: onp.ToFloatND | None = None
 ) -> CumfreqResult: ...
 
 #
 def relfreq(
-    a: onp.ToFloatND, numbins: int = 10, defaultreallimits: _RealRange | None = None, weights: onp.ToFloatND | None = None
+    a: onp.ToFloatND, numbins: onp.ToInt = 10, defaultreallimits: _RealRange | None = None, weights: onp.ToFloatND | None = None
 ) -> RelfreqResult: ...
 
 #
