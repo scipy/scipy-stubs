@@ -29,7 +29,11 @@ class _SHGOOptionsBase(TypedDict, total=False):
     minhgrd: int
     symmetry: Sequence[int] | bool
     hess: _Fun1D[onp.ToFloat2D]
-    hessp: Callable[Concatenate[onp.Array1D[np.float64], onp.Array1D[np.float64], ...], onp.ToFloat1D]
+    hessp: (
+        Callable[Concatenate[onp.Array1D[np.float64], onp.Array1D[np.float64], ...], onp.ToFloat1D]
+        # workaround for https://github.com/python/mypy/issues/22723
+        | Callable[[onp.Array1D[np.float64], onp.Array1D[np.float64]], onp.ToFloat1D]
+    )
     minimize_every_iter: bool
     local_iter: int
     infty_constraints: bool

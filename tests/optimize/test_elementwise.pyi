@@ -32,6 +32,7 @@ assert_type(find_root(_g_1d, (-1.0, 1.0), args=0.5).x, _F64Or1D)
 assert_type(find_root(_f_1d, bracket_root(_f_1d, -1.0).bracket).x, _F64Or1D)
 assert_type(find_root(_f_1d, (-1.0, _f64_1d)).x, _F64Or1D)
 assert_type(find_root(_f_2d, (-1.0, _f64_1d), preserve_shape=True).x, _F64OrND)
+assert_type(find_root(lambda x: x, (-1.0, 1.0), preserve_shape=True).x, _F64OrND)
 
 # find_minimum
 assert_type(find_minimum(_f_1d, (-1.0, 0.0, 1.0)).success, _BOr1D)
@@ -47,6 +48,7 @@ assert_type(find_minimum(_g_1d, (-1.0, 0.0, 1.0), args=(0.5,)).x, _F64Or1D)
 assert_type(find_minimum(_g_1d, (-1.0, 0.0, 1.0), args=0.5).x, _F64Or1D)
 assert_type(find_minimum(_f_1d, bracket_minimum(_f_1d, 0.0).bracket).x, _F64Or1D)
 assert_type(find_minimum(_f_2d, (-1.0, 0.0, _f64_1d), preserve_shape=True).x, _F64OrND)
+assert_type(find_minimum(lambda x: x**2, (-1.0, 0.0, 1.0), preserve_shape=True).x, _F64OrND)
 
 # bracket_root
 assert_type(bracket_root(_f_1d, -1.0).success, _BOr1D)
@@ -59,6 +61,7 @@ assert_type(bracket_root(_f_2d, -1.0).bracket, tuple[_F64Or2D, _F64Or2D])
 assert_type(bracket_root(_g_1d, -1.0, args=(0.5,)).bracket, tuple[_F64Or1D, _F64Or1D])
 assert_type(bracket_root(_g_1d, -1.0, args=0.5).bracket, tuple[_F64Or1D, _F64Or1D])
 assert_type(bracket_root(_f_2d, _f64_1d, preserve_shape=True).bracket, tuple[_F64OrND, _F64OrND])
+assert_type(bracket_root(lambda x: x, -1.0, preserve_shape=True).bracket, tuple[_F64OrND, _F64OrND])
 
 # bracket_minimum
 assert_type(bracket_minimum(_f_1d, 0.0).success, _BOr1D)
@@ -71,3 +74,4 @@ assert_type(bracket_minimum(_f_2d, 0.0).bracket, tuple[_F64Or2D, _F64Or2D, _F64O
 assert_type(bracket_minimum(_g_1d, 0.0, args=(0.5,)).bracket, tuple[_F64Or1D, _F64Or1D, _F64Or1D])
 assert_type(bracket_minimum(_g_1d, 0.0, args=0.5).bracket, tuple[_F64Or1D, _F64Or1D, _F64Or1D])
 assert_type(bracket_minimum(_f_2d, _f64_1d, preserve_shape=True).bracket, tuple[_F64OrND, _F64OrND, _F64OrND])
+assert_type(bracket_minimum(lambda x: x**2, 0.0, preserve_shape=True).bracket, tuple[_F64OrND, _F64OrND, _F64OrND])

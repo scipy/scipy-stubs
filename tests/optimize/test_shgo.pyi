@@ -29,3 +29,4 @@ assert_type(shgo(_obj, bounds=_f64_2d, minimizer_kwargs=_kwargs), OptimizeResult
 assert_type(shgo(_obj_jac, bounds=_f64_2d, options={"jac": True}), OptimizeResult)
 
 assert_type(shgo(lambda x: x[0], bounds=_f64_2d), OptimizeResult)
+assert_type(shgo(_obj, bounds=_f64_2d, options={"hessp": lambda x, p: p}), OptimizeResult)
