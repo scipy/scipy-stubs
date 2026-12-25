@@ -39,6 +39,7 @@ assert_type(differential_evolution(_obj, _b, polish=_polish, constraints=_nlc), 
 assert_type(differential_evolution(_obj, _b, callback=_cb), _ResultUnconstrained)
 assert_type(differential_evolution(_obj, _b, callback=_cb_xc), _ResultUnconstrained)
 assert_type(differential_evolution(_obj, _b, callback=_cb, constraints=_nlc), _ResultConstrained)
+assert_type(differential_evolution(_obj, _b, x0=[0.2, 0.4]), _ResultUnconstrained)
 assert_type(differential_evolution(_obj, _b, seed=0), OptimizeResult[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 _res: OptimizeResult
