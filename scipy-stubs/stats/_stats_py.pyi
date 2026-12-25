@@ -4992,6 +4992,16 @@ def unpack_TtestResult[FloatOrArrayT: _ScalarOrND[npc.floating]](
 ]: ...  # undocumented
 
 # keep in sync with `ttest_rel`
+@overload  # ?d ~f64
+def ttest_1samp(
+    a: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
+    popmean: _ToFloatOrND,
+    axis: int = 0,
+    nan_policy: NanPolicy = "propagate",
+    alternative: Alternative = "two-sided",
+    *,
+    keepdims: L[False] = False,
+) -> TtestResult[np.float64 | Any, np.int_ | Any]: ...
 @overload  # ?d ~T
 def ttest_1samp[FloatT: np.float32 | np.float16](
     a: onp.ArrayND[FloatT, _JustAnyShape],
@@ -5002,16 +5012,6 @@ def ttest_1samp[FloatT: np.float32 | np.float16](
     *,
     keepdims: L[False] = False,
 ) -> TtestResult[FloatT | Any, np.int_ | Any]: ...
-@overload  # ?d +floating
-def ttest_1samp(
-    a: _ToFloatStrictND,
-    popmean: _ToFloatOrND,
-    axis: int = 0,
-    nan_policy: NanPolicy = "propagate",
-    alternative: Alternative = "two-sided",
-    *,
-    keepdims: L[False] = False,
-) -> TtestResult[np.float64 | Any, np.int_ | Any]: ...
 @overload  # 1d ~T
 def ttest_1samp[FloatT: np.float32 | np.float16](
     a: onp.Array1D[FloatT],
@@ -5032,7 +5032,7 @@ def ttest_1samp(
     *,
     keepdims: L[False] = False,
 ) -> TtestResult[np.float64, np.int_]: ...
-@overload  # 1d +floating
+@overload  # 1d | ?d +floating
 def ttest_1samp(
     a: onp.ToFloatStrict1D,
     popmean: _ToFloatOrND,
@@ -5041,7 +5041,7 @@ def ttest_1samp(
     alternative: Alternative = "two-sided",
     *,
     keepdims: L[False] = False,
-) -> TtestResult[np.float64 | Any, np.int_]: ...
+) -> TtestResult[np.float64 | Any, np.int_ | Any]: ...
 @overload  # 2d ~T
 def ttest_1samp[FloatT: np.float32 | np.float16](
     a: onp.Array2D[FloatT],
