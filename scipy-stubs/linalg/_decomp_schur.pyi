@@ -468,9 +468,9 @@ def schur(
 ) -> _Tuple2iAny[onp.ArrayND[np.float64 | Any]]: ...
 
 # will raise for dtypes that don't have character code in `ilfdFD`
-@overload  # ?d c128|f64|i64|i32, ?d c128|f64|i64|i32
+@overload  # ?d c128|f64|c64|f32|i64|i32, ?d c128|f64|i64|i32
 def rsf2csf(
-    T: onp.ToArrayND[complex, npc.inexact64 | npc.integer64 | npc.integer32],
+    T: onp.ToArrayND[complex, npc.inexact64 | npc.inexact32 | npc.integer64 | npc.integer32],
     Z: onp.ToArrayND[complex, npc.inexact64 | npc.integer64 | npc.integer32],
     check_finite: bool = True,
 ) -> _Tuple2[onp.ArrayND[np.complex128]]: ...
