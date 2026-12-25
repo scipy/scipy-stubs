@@ -103,6 +103,12 @@ class LinearTimeInvariant(Generic[_ZerosT_co, _PolesT_co, _DTT_co]):
     #
     def __new__(cls, /, *system: *tuple[()], dt: None = None) -> Self: ...
 
+    # NOTE: only defined here, because mypy ignores `__new__` in classes that also define `__init__`:
+    # https://github.com/python/mypy/issues/17251
+    def __init__(  # pyright: ignore[reportInconsistentConstructor]
+        self, /, *system: object, dt: object = ...
+    ) -> None: ...
+
     #
     @type_check_only
     def to_tf(self, /) -> TransferFunction[_PolesT_co, _DTT_co]: ...
@@ -140,14 +146,6 @@ class lti(LinearTimeInvariant[_ZerosT_co, _PolesT_co, None], Generic[_ZerosT_co,
     ) -> StateSpaceContinuous[np.float64 | Any]: ...
     @overload  # +complex, +complex, +complex, +complex
     def __new__(cls, A: _ToComplex012D, B: _ToComplex012D, C: _ToComplex012D, D: _ToComplex012D, /) -> StateSpaceContinuous: ...
-
-    #
-    @overload
-    def __init__(self, num: _ToComplex012D, den: onp.ToComplex | onp.ToComplex1D, /) -> None: ...
-    @overload
-    def __init__(self, zeros: _ToComplex012D, poles: _ToComplex01D, gain: onp.ToFloat, /) -> None: ...
-    @overload
-    def __init__(self, A: _ToComplex012D, B: _ToComplex012D, C: _ToComplex012D, D: _ToComplex012D, /) -> None: ...
 
     #
     @overload
@@ -269,16 +267,6 @@ class dlti(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Generic[_ZerosT
     ) -> StateSpaceDiscrete[Any, _Float, _DTT_co]: ...
 
     #
-    @overload
-    def __init__(self, num: _ToComplex012D, den: onp.ToComplex | onp.ToComplex1D, /, *, dt: _DTT_co = ...) -> None: ...
-    @overload
-    def __init__(self, zeros: _ToComplex012D, poles: _ToComplex01D, gain: onp.ToFloat, /, *, dt: _DTT_co = ...) -> None: ...
-    @overload
-    def __init__(
-        self, A: _ToComplex012D, B: _ToComplex012D, C: _ToComplex012D, D: _ToComplex012D, /, *, dt: _DTT_co = ...
-    ) -> None: ...
-
-    #
     def output(
         self, /, u: _ToFloat012D | None, t: onp.ToFloat1D, x0: _ToFloat01D | None = None
     ) -> tuple[_Float64_1D, _Float64_2D] | tuple[_Float64_1D, _Float64_2D, _Float64_2D]: ...
@@ -385,16 +373,6 @@ class TransferFunction(LinearTimeInvariant[_PolesT_co, _PolesT_co, _DTT_co], Gen
     def __new__[DTT: onp.ToComplex](
         cls, num: _ToComplex012D, den: _ToComplex01D, /, *, dt: DTT
     ) -> TransferFunctionDiscrete[np.complex128 | Any, DTT]: ...
-
-    #
-    @overload  # system: ~integer
-    def __init__[DTT: onp.ToComplex | None](
-        self: TransferFunction[np.float64, DTT], system: LinearTimeInvariant[npc.integer, npc.integer, DTT], /, *, dt: None = None
-    ) -> None: ...
-    @overload  # system
-    def __init__(self, system: LinearTimeInvariant[_PolesT_co, _PolesT_co, _DTT_co], /, *, dt: None = None) -> None: ...
-    @overload  # +complex, +complex
-    def __init__(self, num: _ToComplex012D, den: _ToComplex01D, /, *, dt: _DTT_co = ...) -> None: ...
 
     #
     @property
@@ -528,12 +506,6 @@ class ZerosPolesGain(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Gener
     def __new__[DTT: onp.ToComplex](
         cls, zeros: _ToComplex012D, poles: _ToComplex01D, gain: onp.ToFloat, /, *, dt: DTT
     ) -> ZerosPolesGainDiscrete[Any, np.float64 | Any, DTT]: ...
-
-    #
-    @overload
-    def __init__(self, system: LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], /, *, dt: None = None) -> None: ...
-    @overload
-    def __init__(self, zeros: _ToComplex012D, poles: _ToComplex01D, gain: onp.ToFloat, /, *, dt: _DTT_co = ...) -> None: ...
 
     #
     @property
@@ -743,54 +715,6 @@ class StateSpace(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Generic[_
     def __new__[DTT: onp.ToComplex](
         cls, A: _ToComplex012D, B: _ToComplex012D, C: _ToComplex012D, D: _ToComplex012D, /, *, dt: DTT
     ) -> StateSpaceDiscrete[Any, _Float, DTT]: ...
-
-    #
-    @overload
-    def __init__(self, system: LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], /) -> None: ...
-    @overload
-    def __init__(
-        self: StateSpace[np.float64, np.float64],
-        A: onp.ToArrayND[float, npc.integer | npc.floating64],
-        B: _ToFloat012D,
-        C: _ToFloat012D,
-        D: _ToFloat012D,
-        /,
-        *,
-        dt: _DTT_co = ...,
-    ) -> None: ...
-    @overload
-    def __init__(
-        self: StateSpace[_Float, _Float],
-        A: _ToFloat012D,
-        B: _ToFloat012D,
-        C: _ToFloat012D,
-        D: _ToFloat012D,
-        /,
-        *,
-        dt: _DTT_co = ...,
-    ) -> None: ...
-    @overload
-    def __init__(
-        self: StateSpace[np.complex128, np.float64],
-        A: onp.ToJustComplex128_ND,
-        B: _ToComplex012D,
-        C: _ToComplex012D,
-        D: _ToComplex012D,
-        /,
-        *,
-        dt: _DTT_co = ...,
-    ) -> None: ...
-    @overload
-    def __init__(
-        self: StateSpace[Any, _Float],
-        A: _ToComplex012D,
-        B: _ToComplex012D,
-        C: _ToComplex012D,
-        D: _ToComplex012D,
-        /,
-        *,
-        dt: _DTT_co = ...,
-    ) -> None: ...
 
     #
     def __neg__(self, /) -> Self: ...
