@@ -26,6 +26,7 @@ assert_type(res.nfev, int)
 
 # https://github.com/scipy/scipy-stubs/issues/949
 res = minimize_scalar(f, bounds=bounds)
+assert_type(res.status, int)
 res = minimize_scalar(f, bracket, bounds)
 
 res = minimize_scalar(f_args, args=1.5)
