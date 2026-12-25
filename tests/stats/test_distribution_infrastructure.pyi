@@ -123,12 +123,17 @@ assert_type(_uniform_0d_f64.plot(t=("x", -1, 5), ax=_ax), Axes)
 assert_type(_binomial_0d.plot("x", "pmf", ax=_ax), Axes)
 assert_type(_binomial_0d.plot("x", "logpmf", ax=_ax), Axes)
 
+# support
+assert_type(_uniform_0d_f64.support(), tuple[np.float64, np.float64])
+assert_type(_uniform_nd_f64.support(), tuple[Any, Any])
+
 # sample
 assert_type(_uniform_0d_f64.sample([3, 2]), onp.ArrayND[np.float64] | Any)
 assert_type(_uniform_1d_f64.sample(3), onp.ArrayND[np.float64])
 assert_type(_uniform_1d_f64.sample([3, 2]), onp.ArrayND[np.float64])
 assert_subtype[onp.ArrayND[np.float64]](_uniform_0d_f64.sample(_shape_nd))
 assert_type(_uniform_1d_f64.sample(_shape_nd), onp.ArrayND[np.float64])
+assert_type(_uniform_nd_f64.sample(), Any)
 
 # mean
 assert_type(_uniform_0d_f64.mean(), np.float64)
@@ -144,12 +149,14 @@ assert_type(_uniform_0d_f64.moment(0, method="general"), np.float64)
 assert_type(_uniform_1d_f64.moment(0, method="general"), onp.Array1D[np.float64])
 assert_type(_uniform_0d_f64.moment(1, "central", method="general"), np.float64)
 assert_type(_uniform_1d_f64.moment(1, "central", method="general"), onp.Array1D[np.float64])
+assert_type(_uniform_nd_f64.moment(2, "central"), Any)
 
 # lmoment
 assert_type(_uniform_0d_f64.lmoment(2), np.float64)
 assert_type(_uniform_1d_f64.lmoment(2), onp.Array1D[np.float64])
 assert_type(_uniform_0d_f64.lmoment(_i64), np.float64)
 assert_type(_uniform_1d_f64.lmoment(_i64), onp.Array1D[np.float64])
+assert_type(_uniform_nd_f64.lmoment(2), Any)
 
 # entropy
 assert_type(_uniform_0d_f64.entropy(), np.float64 | Any)
