@@ -539,9 +539,9 @@ def softplus(
 def softplus[FloatingT: npc.floating, ShapeT: tuple[int, ...]](
     x: onp.ArrayND[FloatingT, ShapeT], *, out: None = None, dtype: None = None, **kwds: Unpack[_KwBase]
 ) -> onp.ArrayND[FloatingT, ShapeT]: ...
-@overload  # Nd T:floating, dtype=T
+@overload  # Nd +floating, dtype=T:floating
 def softplus[FloatingT: npc.floating, ShapeT: tuple[int, ...]](
-    x: op.Just[onp.ArrayND[FloatingT, ShapeT]], *, out: None = None, dtype: onp.ToDType[FloatingT], **kwds: Unpack[_KwBase]
+    x: onp.ArrayND[npc.floating, ShapeT], *, out: None = None, dtype: onp.ToDType[FloatingT], **kwds: Unpack[_KwBase]
 ) -> onp.ArrayND[FloatingT, ShapeT]: ...
 @overload  # Nd +float, dtype=T:floating
 def softplus[FloatingT: npc.floating](
