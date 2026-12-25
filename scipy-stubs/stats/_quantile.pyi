@@ -200,8 +200,8 @@ def estimated_cdf[FloatT: npc.floating](
 ) -> FloatT | onp.ArrayND[FloatT]: ...
 @overload  # ?d +f64, 0d float (workaround)
 def estimated_cdf(
-    x: onp.ArrayND[npc.integer, _JustND],
-    y: float,
+    x: onp.ArrayND[npc.integer | npc.floating64, _JustND],
+    y: float | npc.integer,
     *,
     method: _QuantileMethod = "linear",
     axis: int | None = 0,
@@ -220,8 +220,8 @@ def estimated_cdf[FloatT: npc.floating](
 ) -> FloatT: ...
 @overload  # 1d +f64, 0d float
 def estimated_cdf(
-    x: onp.ToArrayStrict1D[float, npc.integer],
-    y: float,
+    x: onp.ToArrayStrict1D[float, npc.integer | npc.floating64],
+    y: float | npc.integer,
     *,
     method: _QuantileMethod = "linear",
     axis: int | None = 0,
@@ -250,8 +250,8 @@ def estimated_cdf[FloatT: npc.floating](
 ) -> onp.Array1D[FloatT]: ...
 @overload  # 2d +f64, 0d float
 def estimated_cdf(
-    x: onp.ToArrayStrict2D[float, npc.integer],
-    y: float,
+    x: onp.ToArrayStrict2D[float, npc.integer | npc.floating64],
+    y: float | npc.integer,
     *,
     method: _QuantileMethod = "linear",
     axis: int = 0,
@@ -280,8 +280,8 @@ def estimated_cdf[FloatT: npc.floating](
 ) -> onp.Array2D[FloatT]: ...
 @overload  # 3d +f64, 0d float
 def estimated_cdf(
-    x: onp.ToArrayStrict3D[float, npc.integer],
-    y: float,
+    x: onp.ToArrayStrict3D[float, npc.integer | npc.floating64],
+    y: float | npc.integer,
     *,
     method: _QuantileMethod = "linear",
     axis: int = 0,
@@ -320,8 +320,8 @@ def estimated_cdf[FloatT: npc.floating](
 ) -> onp.ArrayND[FloatT] | Any: ...
 @overload  # Nd +f64, 0d float
 def estimated_cdf(
-    x: onp.ToArrayND[float, npc.integer],
-    y: float,
+    x: onp.ToArrayND[float, npc.integer | npc.floating64],
+    y: float | npc.integer,
     *,
     method: _QuantileMethod = "linear",
     axis: int | None = 0,
@@ -398,3 +398,13 @@ def estimated_cdf(
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[True],
 ) -> onp.ArrayND[np.float64 | Any]: ...
+@overload  # Nd +floating, 0d +floating  (fallback)
+def estimated_cdf(
+    x: onp.ToFloatND,
+    y: onp.ToFloat,
+    *,
+    method: _QuantileMethod = "linear",
+    axis: int | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool | None = None,
+) -> np.float64 | Any: ...
