@@ -62,7 +62,7 @@ assert_type(_fgi, FastGeneratorInversion)
 assert_type(FastGeneratorInversion(norm(), domain=(-5.0, 5.0), ignore_shape_range=True), FastGeneratorInversion)
 assert_type(FastGeneratorInversion(norm(), random_state=0), FastGeneratorInversion)
 
-assert_type(_fgi.random_state, np.random.Generator)
+assert_type(_fgi.random_state, np.random.Generator | Any)
 assert_type(_fgi.loc, float | np.float64)
 assert_type(_fgi.scale, float | np.float64)
 assert_type(_fgi.rvs(), np.float64)
