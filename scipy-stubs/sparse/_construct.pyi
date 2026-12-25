@@ -114,6 +114,10 @@ def expand_dims[ScalarT: _Numeric](A: _SpArray2D[ScalarT], /, *, axis: int = 0) 
 def expand_dims[ScalarT: _Numeric](
     A: sparray[ScalarT, tuple[int, int, int]], /, *, axis: int = 0
 ) -> coo_array[ScalarT, tuple[int, int, int, int]]: ...
+@overload
+def expand_dims[ScalarT: _Numeric](
+    A: sparray[ScalarT, tuple[int, int, int, int, *tuple[int, ...]]], /, *, axis: int = 0
+) -> coo_array[ScalarT, tuple[int, int, int, int, int, *tuple[Any, ...]]]: ...
 @overload  # TODO(@jorenham): shape-typing for coo_matrix
 def expand_dims[ScalarT: _Numeric](A: spmatrix[ScalarT], /, *, axis: int = 0) -> coo_matrix[ScalarT]: ...
 
