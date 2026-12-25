@@ -33,6 +33,9 @@ _c128_nd: onp.ArrayND[np.complex128]
 _c256_nd: onp.ArrayND[np.complex256]
 _any_nd: onp.ArrayND[Any]
 
+_i64_1d: onp.Array1D[np.int64]
+_f64_1d: onp.Array1D[np.float64]
+
 _py_i_1d: list[int]
 _py_f_1d: list[float]
 _py_f_2d: list[list[float]]
@@ -137,8 +140,10 @@ assert_type(eigvals_banded(_py_f_2d), onp.ArrayND[np.float64])
 assert_type(eigvals_banded(_py_c_2d), onp.ArrayND[np.float64])
 
 assert_type(eigvals_banded(_f32_nd, select="v", select_range=[0.5, 1.5]), onp.ArrayND[np.float32])
+assert_type(eigvals_banded(_f32_nd, select="v", select_range=_f64_1d), onp.ArrayND[np.float32])
 assert_type(eigvals_banded(_py_f_2d, select="v", select_range=[0.5, 1.5]), onp.ArrayND[np.float64])
 assert_type(eigvals_banded(_f32_nd, select="i", select_range=[0, 2]), onp.ArrayND[np.float32])
+assert_type(eigvals_banded(_f32_nd, select="i", select_range=_i64_1d), onp.ArrayND[np.float32])
 assert_type(eigvals_banded(_py_f_2d, select="i", select_range=[0, 2]), onp.ArrayND[np.float64])
 assert_type(eigvals_banded(_c64_nd, select="i", select_range=[0, 2]), onp.ArrayND[np.float32])
 assert_type(eigvals_banded(_c128_nd, select="v", select_range=[0.5, 1.5]), onp.ArrayND[np.float64])

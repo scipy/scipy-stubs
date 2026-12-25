@@ -1,4 +1,4 @@
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable
 from typing import Any, Literal, Never, overload
 from typing_extensions import deprecated
 
@@ -38,8 +38,8 @@ type _Select = _SelectA | _SelectV | _SelectI
 # NOTE: `_check_select()` requires the `select_range` array-like to be of `int{16,32,64}` when `select: _SelectIndex`
 # https://github.com/scipy/scipy-stubs/issues/154
 # NOTE: This `select_range` parameter type must be of shape `(2,)` and in nondescending order
-type _SelectRange = Sequence[float | npc.integer | npc.floating]
-type _SelectRangeI = Sequence[int | np.int16 | np.int32 | np.int64]  # no bool, int8 or unsigned ints
+type _SelectRange = onp.ToFloat1D
+type _SelectRangeI = onp.ToArray1D[int, np.int64 | np.int32 | np.int16]  # no bool, int8 or unsigned ints
 
 type _EigHType = Literal[1, 2, 3]
 type _EigHSubsetByIndex = Iterable[opt.AnyInt]
