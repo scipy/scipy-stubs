@@ -23,6 +23,7 @@ _py_f_1d: list[float]
 _py_f_2d: list[list[float]]
 _py_f_3d: list[list[list[float]]]
 
+_i64_0d: np.int64
 _i64_1d: onp.Array1D[np.int64]
 _f16_1d: onp.Array1D[np.float16]
 _f32_1d: onp.Array1D[np.float32]
@@ -61,6 +62,9 @@ assert_type(bootstrap((_f64_1d,), np.mean), BootstrapResult[np.float64, onp.Arra
 assert_type(bootstrap((_f64_1d, _f32_1d), np.mean), BootstrapResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64 | Any]])
 assert_type(bootstrap((_py_f_1d,), np.mean), BootstrapResult[np.float64, onp.Array1D[np.float64]])
 assert_type(bootstrap((_f64_1d, _f64_1d), _statistic_union, paired=True), BootstrapResult[np.float64, onp.Array1D[np.float64]])
+assert_type(
+    bootstrap((_f64_1d,), np.mean, n_resamples=_i64_0d, batch=_i64_0d), BootstrapResult[np.float64, onp.Array1D[np.float64]]
+)
 assert_type(bootstrap(_f64_2d, np.mean), BootstrapResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64 | Any]])
 assert_type(
     bootstrap((_f64_1d,), np.mean, random_state=0),  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
@@ -71,6 +75,10 @@ assert_type(
 assert_type(permutation_test((_py_f_1d, _py_f_1d), _statistic_1d), PermutationTestResult[np.float64, onp.Array1D[np.float64]])
 assert_type(
     permutation_test((_f64_1d, _f64_1d), _statistic_1d, n_resamples=np.inf),
+    PermutationTestResult[np.float64, onp.Array1D[np.float64]],
+)
+assert_type(
+    permutation_test((_f64_1d, _f64_1d), _statistic_1d, n_resamples=_i64_0d, batch=_i64_0d),
     PermutationTestResult[np.float64, onp.Array1D[np.float64]],
 )
 assert_type(
@@ -100,6 +108,10 @@ assert_type(
 )
 assert_type(
     monte_carlo_test(_f64_1d, np.random.standard_normal, np.mean), MonteCarloTestResult[np.float64, onp.Array1D[np.float64]]
+)
+assert_type(
+    monte_carlo_test(_f64_1d, np.random.standard_normal, np.mean, n_resamples=_i64_0d, batch=_i64_0d),
+    MonteCarloTestResult[np.float64, onp.Array1D[np.float64]],
 )
 assert_type(
     monte_carlo_test(_f64_2d, np.random.standard_normal, np.mean),
