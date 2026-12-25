@@ -47,7 +47,7 @@ from scipy.signal import (
 ###
 
 # workaround for a strange bug in pyright's overlapping overload detection with `numpy<2.1`
-type _WA = tuple[int] | tuple[Any, ...]
+type _WA = tuple[Any, *tuple[Any, ...]] | tuple[Any, ...]
 
 ###
 
@@ -610,6 +610,7 @@ assert_type(resample(_f32_1d, 1, window="hann"), onp.ArrayND[Any, _WA])
 assert_type(resample(_f64_1d, 1, window="hann"), onp.Array1D[np.float64])
 assert_type(resample(_f32_1d, 1, _f64_1d, window="hann"), tuple[onp.ArrayND[Any, _WA], onp.Array1D[np.float64]])
 assert_type(resample(_f32_1d, _i64), onp.ArrayND[Any, _WA])
+assert_subtype[onp.Array2D[Any]](resample(_f32_list_2d, 3))
 
 # resample_poly
 
