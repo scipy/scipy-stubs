@@ -71,6 +71,9 @@ assert_type(label(_f64_2d, output=np.dtype(np.int64)), tuple[onp.ArrayND[np.int6
 assert_type(label(_f64_2d, output=int), tuple[onp.ArrayND[Any], int])
 assert_type(label(_f64_2d, output="int32"), tuple[onp.ArrayND[Any], int])
 
+# complex input raises a TypeError at runtime
+label(_c128_2d, output="int32")  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
+
 ###
 # find_objects
 
