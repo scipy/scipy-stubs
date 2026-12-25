@@ -392,3 +392,5 @@ assert_type(vectorized_filter(f64_2d, _vf_func_nd, size=3, mode="valid", batch_m
 assert_type(vectorized_filter(float_2d, _vf_func, size=3), onp.ArrayND[np.float64])  # type: ignore[assert-type]  # mypy bug
 assert_type(vectorized_filter(f64_2d, _vf_func_nd, size=3, output=f32_2d), onp.ArrayND[np.float32])
 assert_type(vectorized_filter(f64_nd, _vf_func_nd, size=3, axes=1), onp.ArrayND[np.float64])
+assert_type(vectorized_filter(f64_2d, _vf_func_nd, size=[3, 3]), onp.ArrayND[np.float64])
+assert_type(vectorized_filter(f64_2d, _vf_func_nd, footprint=[[True, False], [False, True]]), onp.ArrayND[np.float64])
