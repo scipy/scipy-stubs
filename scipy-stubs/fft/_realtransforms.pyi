@@ -37,7 +37,7 @@ def dctn[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc
 ) -> np.ndarray[ShapeT, DTypeT]: ...
 @overload
 def dctn[ShapeT: tuple[int, ...]](
-    x: onp.CanArrayND[npc.integer, ShapeT],
+    x: onp.CanArrayND[npc.integer | np.bool, ShapeT],
     type: DCTType = 2,
     s: _ToIntOrND | None = None,
     axes: AnyShape | None = None,
@@ -111,7 +111,7 @@ def idctn[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | np
 ) -> np.ndarray[ShapeT, DTypeT]: ...
 @overload
 def idctn[ShapeT: tuple[int, ...]](
-    x: onp.CanArrayND[npc.integer, ShapeT],
+    x: onp.CanArrayND[npc.integer | np.bool, ShapeT],
     type: DCTType = 2,
     s: _ToIntOrND | None = None,
     axes: AnyShape | None = None,
@@ -184,7 +184,7 @@ def dstn[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc
 ) -> np.ndarray[ShapeT, DTypeT]: ...
 @overload
 def dstn[ShapeT: tuple[int, ...]](
-    x: onp.CanArrayND[npc.integer, ShapeT],
+    x: onp.CanArrayND[npc.integer | np.bool, ShapeT],
     type: DCTType = 2,
     s: _ToIntOrND | None = None,
     axes: AnyShape | None = None,
@@ -253,7 +253,7 @@ def idstn[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | np
 ) -> np.ndarray[ShapeT, DTypeT]: ...
 @overload
 def idstn[ShapeT: tuple[int, ...]](
-    x: onp.CanArrayND[npc.integer, ShapeT],
+    x: onp.CanArrayND[npc.integer | np.bool, ShapeT],
     type: DCTType = 2,
     s: _ToIntOrND | None = None,
     axes: AnyShape | None = None,
@@ -326,7 +326,7 @@ def dct[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc.
 ) -> np.ndarray[ShapeT, DTypeT]: ...
 @overload
 def dct[ShapeT: tuple[int, ...]](
-    x: onp.CanArrayND[npc.integer, ShapeT],
+    x: onp.CanArrayND[npc.integer | np.bool, ShapeT],
     type: DCTType = 2,
     n: int | None = None,
     axis: SupportsIndex = -1,
@@ -394,7 +394,7 @@ def idct[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc
 ) -> np.ndarray[ShapeT, DTypeT]: ...
 @overload
 def idct[ShapeT: tuple[int, ...]](
-    x: onp.CanArrayND[npc.integer, ShapeT],
+    x: onp.CanArrayND[npc.integer | np.bool, ShapeT],
     type: DCTType = 2,
     n: int | None = None,
     axis: SupportsIndex = -1,
@@ -462,7 +462,7 @@ def dst[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc.
 ) -> np.ndarray[ShapeT, DTypeT]: ...
 @overload
 def dst[ShapeT: tuple[int, ...]](
-    x: onp.CanArrayND[npc.integer, ShapeT],
+    x: onp.CanArrayND[npc.integer | np.bool, ShapeT],
     type: DCTType = 2,
     n: int | None = None,
     axis: SupportsIndex = -1,
@@ -530,7 +530,7 @@ def idst[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc
 ) -> np.ndarray[ShapeT, DTypeT]: ...
 @overload
 def idst[ShapeT: tuple[int, ...]](
-    x: onp.CanArrayND[npc.integer, ShapeT],
+    x: onp.CanArrayND[npc.integer | np.bool, ShapeT],
     type: DCTType = 2,
     n: int | None = None,
     axis: SupportsIndex = -1,
