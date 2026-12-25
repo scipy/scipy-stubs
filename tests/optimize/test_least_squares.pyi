@@ -14,6 +14,7 @@ def _f_f64_nd(x: npt.NDArray[np.float64]) -> npt.NDArray[np.float64]: ...
 _f64_nd: npt.NDArray[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 _lb_ub: list[list[float]]
+_max_nfev: np.int64
 
 ###
 # Regression tests for a mypy bug, see:
@@ -61,6 +62,11 @@ assert_type(least_squares(_f_f64_0d, 0.0, "2-point", (0, 1), "dogbox", diff_step
 # `jac`
 
 assert_type(least_squares(_f_f64_nd, _f64_nd).jac, onp.Array2D[np.float64] | Any)
+
+###
+# NumPy integer `max_nfev`
+
+assert_type(least_squares(_f_f64_0d, 0.0, max_nfev=_max_nfev).x, onp.Array1D[np.float64])
 
 ###
 # `cost` and `optimality`

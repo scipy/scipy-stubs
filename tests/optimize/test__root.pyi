@@ -30,6 +30,7 @@ _x0_f: list[float]
 _x0_c: list[complex]
 _x0_2d: onp.Array2D[np.float64]
 _options: dict[str, float]
+_tol: np.float32
 _M_or_none: LinearOperator[np.float64] | None
 _M_sparse: csr_array[np.float64, tuple[int, int]]
 
@@ -49,6 +50,7 @@ assert_type(root(_fn_f_n_1, _x0_f).cov_x, onp.Array2D[np.float64] | None)
 assert_type(root(_fn_f_n_1, _x0_f).ipvt, onp.Array1D[np.int32])
 assert_type(root(_fn_f_n_1, _x0_f, options=_options).x, onp.Array1D[np.float64])
 assert_type(root(_fn_f_n_1_args, _x0_f, args=1.5).x, onp.Array1D[np.float64])
+assert_type(root(_fn_f_n_1, _x0_f, tol=_tol).x, onp.Array1D[np.float64])
 assert_type(root(_fn_f_1_12, _x0_f, jac=True).x, onp.Array1D[np.float64])
 assert_type(root(_fn_f_1_12, _x0_f, jac=True, options=_options).x, onp.Array1D[np.float64])
 

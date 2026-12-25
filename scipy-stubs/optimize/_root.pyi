@@ -141,7 +141,7 @@ def root(
     args: object = (),
     method: Literal["hybr", "lm"] = "hybr",
     jac: _Fun[onp.Array1D[np.float64], onp.ToFloat2D] | Literal[False] | None = None,
-    tol: float | None = None,
+    tol: onp.ToFloat | None = None,
     callback: _CallbackFn[np.float64] | None = None,
     options: _RootOptionsHybr | _RootOptionsLM | dict[str, Any] | None = None,
 ) -> OptimizeResult[np.float64, tuple[int]]: ...
@@ -153,7 +153,7 @@ def root(
     method: Literal["hybr", "lm"] = "hybr",
     *,
     jac: Literal[True],
-    tol: float | None = None,
+    tol: onp.ToFloat | None = None,
     callback: _CallbackFn[np.float64] | None = None,
     options: _RootOptionsHybr | _RootOptionsLM | dict[str, Any] | None = None,
 ) -> OptimizeResult[np.float64, tuple[int]]: ...
@@ -165,7 +165,7 @@ def root[ScalarT: npc.inexact, ShapeT: tuple[int, ...]](
     *,
     method: Literal["df-sane", "DF-SANE"],
     jac: None = None,
-    tol: float | None = None,
+    tol: onp.ToFloat | None = None,
     callback: _CallbackFn[Any] | None = None,
     options: _RootOptionsDFSane | dict[str, Any] | None = None,
 ) -> OptimizeResult[ScalarT, ShapeT]: ...
@@ -177,7 +177,7 @@ def root[ScalarT: npc.inexact, ShapeT: tuple[int, ...]](
     *,
     method: _MethodNonlin,
     jac: _Fun[onp.ArrayND[ScalarT, ShapeT], _ToComplexOrND] | Literal[False] | None = None,
-    tol: float | None = None,
+    tol: onp.ToFloat | None = None,
     callback: _CallbackFn[ScalarT] | None = None,
     options: _RootOptionsNonlin[_JacOptionsNonlin] | dict[str, Any] | None = None,
 ) -> OptimizeResult[ScalarT, ShapeT]: ...
@@ -189,7 +189,7 @@ def root[ScalarT: npc.inexact, ShapeT: tuple[int, ...]](
     *,
     method: _MethodNonlin,
     jac: Literal[True],
-    tol: float | None = None,
+    tol: onp.ToFloat | None = None,
     callback: _CallbackFn[ScalarT] | None = None,
     options: _RootOptionsNonlin[_JacOptionsNonlin] | dict[str, Any] | None = None,
 ) -> OptimizeResult[ScalarT, ShapeT]: ...

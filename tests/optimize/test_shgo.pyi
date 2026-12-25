@@ -14,6 +14,7 @@ def _callback(x: onp.Array1D[np.float64]) -> bool: ...
 def _obj_jac(x: onp.Array1D[np.float64]) -> tuple[float, onp.Array1D[np.float64]]: ...
 def _obj_1d_jac(x: onp.Array1D[np.float64]) -> tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]]: ...
 
+_i64: np.int64
 _f64_2d: onp.Array2D[np.float64]
 _kwargs: dict[str, str]
 _options: dict[str, bool]
@@ -41,4 +42,5 @@ assert_type(shgo(lambda x: x[0], bounds=_f64_2d), OptimizeResult)
 assert_type(shgo(_obj, bounds=_f64_2d, callback=_callback), OptimizeResult)
 assert_type(shgo(_obj_1d_jac, bounds=_f64_2d, options={"jac": True}), OptimizeResult)
 assert_type(shgo(_obj_1d_jac, bounds=_f64_2d, minimizer_kwargs={"jac": True}), OptimizeResult)
+assert_type(shgo(_obj, bounds=_f64_2d, n=_i64, iters=_i64), OptimizeResult)
 assert_type(shgo(_obj, bounds=_f64_2d, options={"hessp": lambda x, p: p}), OptimizeResult)
