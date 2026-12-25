@@ -8,6 +8,8 @@ import optype.numpy as onp
 from scipy.stats import moment
 
 _i64: np.int64
+_f32: np.float32
+_f64: np.float64
 
 _py_i_1d: list[int]
 _py_i_2d: list[list[int]]
@@ -46,6 +48,10 @@ assert_type(moment(_i16_1d), np.float64)
 assert_type(moment(_f32_1d), np.float32)
 assert_type(moment(_f64_1d), np.float64)
 assert_type(moment(_f64_1d, _i64), np.float64)
+assert_type(moment(_f32_1d, 2, center=0.5), np.float32)
+assert_type(moment(_f32_1d, 2, center=_f32), np.float32)
+assert_type(moment(_f32_1d, 2, center=_f64), np.float64 | Any)
+assert_type(moment(_f64_1d, 2, center=_i64), np.float64)
 assert_type(moment(_py_i_1d, [1, 2]), onp.ArrayND[np.float64])
 assert_type(moment(_py_f_1d, [1, 2]), onp.ArrayND[np.float64])
 assert_type(moment(_i16_1d, [1, 2]), onp.ArrayND[np.float64])
@@ -83,6 +89,8 @@ assert_type(moment(_py_f_2d), onp.Array1D[np.float64])
 assert_type(moment(_i16_2d), onp.Array1D[np.float64])
 assert_type(moment(_f32_2d), onp.Array1D[np.float32])
 assert_type(moment(_f64_2d), onp.Array1D[np.float64])
+assert_type(moment(_f32_2d, 2, center=_f64), onp.ArrayND[np.float64 | Any] | Any)
+assert_type(moment(_f32_2d, 2, axis=None, center=_f64), np.float64 | Any)
 assert_type(moment(_py_i_2d, [1, 2]), onp.ArrayND[np.float64])
 assert_type(moment(_py_f_2d, [1, 2]), onp.ArrayND[np.float64])
 assert_type(moment(_i16_2d, [1, 2]), onp.ArrayND[np.float64])
@@ -152,6 +160,7 @@ assert_type(moment(_f64_3d, [1, 2], keepdims=True), onp.ArrayND[np.float64])
 assert_type(moment(_i16_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(moment(_f32_nd), np.float32 | Any)  # pyrefly:ignore[assert-type]
 assert_type(moment(_f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(moment(_f32_nd, 2, center=_f64), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(moment(_i16_nd, [1, 2]), onp.ArrayND[np.float64])
 assert_type(moment(_f16_nd, [1, 2]), onp.ArrayND[np.float64])
 assert_type(moment(_f32_nd, [1, 2]), onp.ArrayND[np.float64])
