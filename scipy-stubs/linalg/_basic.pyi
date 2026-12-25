@@ -59,6 +59,7 @@ type _AssumeA = Literal[
     "positive definite", "pos",
     "general", "gen",
 ]  # fmt: skip
+type _AssumeAInv = Literal["diagonal", "upper triangular", "lower triangular", "sym", "her", "pos", "general", "gen"]
 type _TransSystem = Literal[0, "N", 1, "T", 2, "C"]
 type _Singular = Literal["lstsq", "raise"]
 type _LapackDriver = Literal["gelsd", "gelsy", "gelss"]
@@ -1335,7 +1336,7 @@ def inv(
     overwrite_a: bool = False,
     check_finite: bool = True,
     *,
-    assume_a: _AssumeA | None = None,
+    assume_a: _AssumeAInv | None = None,
     lower: bool = False,
 ) -> onp.Array2D[np.float32]: ...
 @overload  # Nd bool sequence
@@ -1344,7 +1345,7 @@ def inv(
     overwrite_a: bool = False,
     check_finite: bool = True,
     *,
-    assume_a: _AssumeA | None = None,
+    assume_a: _AssumeAInv | None = None,
     lower: bool = False,
 ) -> onp.ArrayND[np.float32]: ...
 @overload  # 2d float or int sequence
@@ -1353,7 +1354,7 @@ def inv(
     overwrite_a: bool = False,
     check_finite: bool = True,
     *,
-    assume_a: _AssumeA | None = None,
+    assume_a: _AssumeAInv | None = None,
     lower: bool = False,
 ) -> onp.Array2D[np.float64]: ...
 @overload  # Nd float or int sequence
@@ -1362,7 +1363,7 @@ def inv(
     overwrite_a: bool = False,
     check_finite: bool = True,
     *,
-    assume_a: _AssumeA | None = None,
+    assume_a: _AssumeAInv | None = None,
     lower: bool = False,
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # 2d complex sequence
@@ -1371,7 +1372,7 @@ def inv(
     overwrite_a: bool = False,
     check_finite: bool = True,
     *,
-    assume_a: _AssumeA | None = None,
+    assume_a: _AssumeAInv | None = None,
     lower: bool = False,
 ) -> onp.Array2D[np.complex128]: ...
 @overload  # Nd complex sequence
@@ -1380,7 +1381,7 @@ def inv(
     overwrite_a: bool = False,
     check_finite: bool = True,
     *,
-    assume_a: _AssumeA | None = None,
+    assume_a: _AssumeAInv | None = None,
     lower: bool = False,
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # generic shape, as float64
@@ -1389,7 +1390,7 @@ def inv[ShapeT: tuple[int, ...]](
     overwrite_a: bool = False,
     check_finite: bool = True,
     *,
-    assume_a: _AssumeA | None = None,
+    assume_a: _AssumeAInv | None = None,
     lower: bool = False,
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # generic shape, as float32
@@ -1398,7 +1399,7 @@ def inv[ShapeT: tuple[int, ...]](
     overwrite_a: bool = False,
     check_finite: bool = True,
     *,
-    assume_a: _AssumeA | None = None,
+    assume_a: _AssumeAInv | None = None,
     lower: bool = False,
 ) -> onp.ArrayND[np.float32, ShapeT]: ...
 @overload  # generic shape, as complex64
@@ -1407,7 +1408,7 @@ def inv[ShapeT: tuple[int, ...]](
     overwrite_a: bool = False,
     check_finite: bool = True,
     *,
-    assume_a: _AssumeA | None = None,
+    assume_a: _AssumeAInv | None = None,
     lower: bool = False,
 ) -> onp.ArrayND[np.complex64, ShapeT]: ...
 @overload  # generic shape, as complex128
@@ -1416,7 +1417,7 @@ def inv[ShapeT: tuple[int, ...]](
     overwrite_a: bool = False,
     check_finite: bool = True,
     *,
-    assume_a: _AssumeA | None = None,
+    assume_a: _AssumeAInv | None = None,
     lower: bool = False,
 ) -> onp.ArrayND[np.complex128, ShapeT]: ...
 @overload  # generic shape, fallback
@@ -1425,7 +1426,7 @@ def inv[ShapeT: tuple[int, ...]](
     overwrite_a: bool = False,
     check_finite: bool = True,
     *,
-    assume_a: _AssumeA | None = None,
+    assume_a: _AssumeAInv | None = None,
     lower: bool = False,
 ) -> onp.ArrayND[np.float64 | Any, ShapeT]: ...
 @overload  # Nd sequence, fallback
@@ -1434,7 +1435,7 @@ def inv(
     overwrite_a: bool = False,
     check_finite: bool = True,
     *,
-    assume_a: _AssumeA | None = None,
+    assume_a: _AssumeAInv | None = None,
     lower: bool = False,
 ) -> onp.ArrayND[np.float64 | Any]: ...
 

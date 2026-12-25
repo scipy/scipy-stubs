@@ -398,6 +398,7 @@ assert_subtype[onp.Array2D[np.float32]](inv(f32_2d))
 assert_subtype[onp.Array2D[np.float64]](inv(f64_2d))
 assert_subtype[onp.Array2D[np.complex64]](inv(c64_2d))
 assert_subtype[onp.Array2D[np.complex128]](inv(c128_2d))
+assert_subtype[onp.Array2D[np.float64]](inv(f64_2d, assume_a="pos"))
 
 assert_type(inv(py_b_2d), onp.Array2D[np.float32])
 assert_type(inv(py_i_2d), onp.Array2D[np.float64])
