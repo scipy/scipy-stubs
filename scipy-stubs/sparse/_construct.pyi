@@ -16,7 +16,7 @@ from ._dia import dia_array, dia_matrix
 from ._dok import dok_array, dok_matrix
 from ._lil import lil_array, lil_matrix
 from ._matrix import spmatrix
-from ._typing import _CanStack, _CanStackAs, _Format, _ToShapeND
+from ._typing import _CanStack, _CanStackAs, _Format, _ToShape2D, _ToShapeND
 
 __all__ = [
     "block_array",
@@ -81,6 +81,7 @@ type _ToComplex1D2D = onp.CanArrayND[_Numeric] | Seq[complex | onp.ToComplex1D]
 type _ToDenseItem = onp.ToComplex | onp.ToComplex1D | onp.ToComplex2D
 type _ToDense = onp.CanArrayND[_Numeric] | Seq[_ToDenseItem]
 type _Offsets = int | Seq[int] | onp.CanArrayND[npc.integer]
+type _ToDiagsShape = _ToShape2D | list[int] | onp.Array1D[npc.integer]
 
 type _DataRVS = Callable[[int], onp.ArrayND[_Numeric]]
 
@@ -152,7 +153,7 @@ def diags_array[ScalarT: _Numeric](
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtDIA | None = None,
     dtype: None = None,
 ) -> dia_array[ScalarT]: ...
@@ -162,7 +163,7 @@ def diags_array[ScalarT: _Numeric](
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtBSR,
     dtype: None = None,
 ) -> bsr_array[ScalarT]: ...
@@ -172,7 +173,7 @@ def diags_array[ScalarT: _Numeric](
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtCOO,
     dtype: None = None,
 ) -> _COOArray2D[ScalarT]: ...
@@ -182,7 +183,7 @@ def diags_array[ScalarT: _Numeric](
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtCSC,
     dtype: None = None,
 ) -> csc_array[ScalarT]: ...
@@ -192,7 +193,7 @@ def diags_array[ScalarT: _Numeric](
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtCSR,
     dtype: None = None,
 ) -> _CSRArray2D[ScalarT]: ...
@@ -202,7 +203,7 @@ def diags_array[ScalarT: _Numeric](
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtDOK,
     dtype: None = None,
 ) -> _DOKArray2D[ScalarT]: ...
@@ -212,7 +213,7 @@ def diags_array[ScalarT: _Numeric](
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtLIL,
     dtype: None = None,
 ) -> lil_array[ScalarT]: ...
@@ -222,7 +223,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtDIA | None = None,
     dtype: onp.AnyBoolDType,
 ) -> dia_array[np.bool]: ...
@@ -232,7 +233,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtBSR,
     dtype: onp.AnyBoolDType,
 ) -> bsr_array[np.bool]: ...
@@ -242,7 +243,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtCOO,
     dtype: onp.AnyBoolDType,
 ) -> _COOArray2D[np.bool]: ...
@@ -252,7 +253,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtCSC,
     dtype: onp.AnyBoolDType,
 ) -> csc_array[np.bool]: ...
@@ -262,7 +263,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtCSR,
     dtype: onp.AnyBoolDType,
 ) -> _CSRArray2D[np.bool]: ...
@@ -272,7 +273,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtDOK,
     dtype: onp.AnyBoolDType,
 ) -> _DOKArray2D[np.bool]: ...
@@ -282,7 +283,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtLIL,
     dtype: onp.AnyBoolDType,
 ) -> lil_array[np.bool]: ...
@@ -292,7 +293,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtDIA | None = None,
     dtype: onp.AnyIntDType,
 ) -> dia_array[np.int_]: ...
@@ -302,7 +303,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtBSR,
     dtype: onp.AnyIntDType,
 ) -> bsr_array[np.int_]: ...
@@ -312,7 +313,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtCOO,
     dtype: onp.AnyIntDType,
 ) -> _COOArray2D[np.int_]: ...
@@ -322,7 +323,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtCSC,
     dtype: onp.AnyIntDType,
 ) -> csc_array[np.int_]: ...
@@ -332,7 +333,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtCSR,
     dtype: onp.AnyIntDType,
 ) -> _CSRArray2D[np.int_]: ...
@@ -342,7 +343,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtDOK,
     dtype: onp.AnyIntDType,
 ) -> _DOKArray2D[np.int_]: ...
@@ -352,7 +353,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtLIL,
     dtype: onp.AnyIntDType,
 ) -> lil_array[np.int_]: ...
@@ -362,7 +363,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtDIA | None = None,
     dtype: onp.AnyFloat64DType,
 ) -> dia_array[np.float64]: ...
@@ -372,7 +373,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtBSR,
     dtype: onp.AnyFloat64DType,
 ) -> bsr_array[np.float64]: ...
@@ -382,7 +383,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtCOO,
     dtype: onp.AnyFloat64DType,
 ) -> _COOArray2D[np.float64]: ...
@@ -392,7 +393,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtCSC,
     dtype: onp.AnyFloat64DType,
 ) -> csc_array[np.float64]: ...
@@ -402,7 +403,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtCSR,
     dtype: onp.AnyFloat64DType,
 ) -> _CSRArray2D[np.float64]: ...
@@ -412,7 +413,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtDOK,
     dtype: onp.AnyFloat64DType,
 ) -> _DOKArray2D[np.float64]: ...
@@ -422,7 +423,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtLIL,
     dtype: onp.AnyFloat64DType,
 ) -> lil_array[np.float64]: ...
@@ -432,7 +433,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtDIA | None = None,
     dtype: onp.AnyComplex128DType,
 ) -> dia_array[np.complex128]: ...
@@ -442,7 +443,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtBSR,
     dtype: onp.AnyComplex128DType,
 ) -> bsr_array[np.complex128]: ...
@@ -452,7 +453,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtCOO,
     dtype: onp.AnyComplex128DType,
 ) -> _COOArray2D[np.complex128]: ...
@@ -462,7 +463,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtCSC,
     dtype: onp.AnyComplex128DType,
 ) -> csc_array[np.complex128]: ...
@@ -472,7 +473,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtCSR,
     dtype: onp.AnyComplex128DType,
 ) -> _CSRArray2D[np.complex128]: ...
@@ -482,7 +483,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtDOK,
     dtype: onp.AnyComplex128DType,
 ) -> _DOKArray2D[np.complex128]: ...
@@ -492,7 +493,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtLIL,
     dtype: onp.AnyComplex128DType,
 ) -> lil_array[np.complex128]: ...
@@ -502,7 +503,7 @@ def diags_array[ScalarT: _Numeric](
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtDIA | None = None,
     dtype: onp.ToDType[ScalarT],
 ) -> dia_array[ScalarT]: ...
@@ -512,7 +513,7 @@ def diags_array[ScalarT: _Numeric](
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtBSR,
     dtype: onp.ToDType[ScalarT],
 ) -> bsr_array[ScalarT]: ...
@@ -522,7 +523,7 @@ def diags_array[ScalarT: _Numeric](
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtCOO,
     dtype: onp.ToDType[ScalarT],
 ) -> _COOArray2D[ScalarT]: ...
@@ -532,7 +533,7 @@ def diags_array[ScalarT: _Numeric](
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtCSC,
     dtype: onp.ToDType[ScalarT],
 ) -> csc_array[ScalarT]: ...
@@ -542,7 +543,7 @@ def diags_array[ScalarT: _Numeric](
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtCSR,
     dtype: onp.ToDType[ScalarT],
 ) -> _CSRArray2D[ScalarT]: ...
@@ -552,7 +553,7 @@ def diags_array[ScalarT: _Numeric](
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtDOK,
     dtype: onp.ToDType[ScalarT],
 ) -> _DOKArray2D[ScalarT]: ...
@@ -562,7 +563,7 @@ def diags_array[ScalarT: _Numeric](
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtLIL,
     dtype: onp.ToDType[ScalarT],
 ) -> lil_array[ScalarT]: ...
@@ -572,7 +573,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtDIA | None = None,
     dtype: _ToDType | None = None,
 ) -> dia_array: ...
@@ -582,7 +583,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtBSR,
     dtype: _ToDType | None = None,
 ) -> bsr_array: ...
@@ -592,7 +593,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtCOO,
     dtype: _ToDType | None = None,
 ) -> _COOArray2D[Any]: ...
@@ -602,7 +603,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtCSC,
     dtype: _ToDType | None = None,
 ) -> csc_array: ...
@@ -612,7 +613,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtCSR,
     dtype: _ToDType | None = None,
 ) -> _CSRArray2D[Any]: ...
@@ -622,7 +623,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtDOK,
     dtype: _ToDType | None = None,
 ) -> _DOKArray2D[Any]: ...
@@ -632,7 +633,7 @@ def diags_array(
     /,
     *,
     offsets: _Offsets = 0,
-    shape: tuple[int, int] | None = None,
+    shape: _ToDiagsShape | None = None,
     format: _FmtLIL,
     dtype: _ToDType | None = None,
 ) -> lil_array: ...
