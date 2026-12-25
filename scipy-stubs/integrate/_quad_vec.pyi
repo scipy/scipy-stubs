@@ -16,7 +16,7 @@ type _FloatingND = onp.ArrayND[npc.floating] | _Floating
 # workaround for https://github.com/python/mypy/issues/22723
 type _Fun[T] = Callable[Concatenate[float, ...], T] | Callable[[float], T]
 
-type _Norm = Literal["max", "2"]
+type _Norm = Literal["max", "2"] | Callable[[Any], onp.ToFloat]
 type _Quadrature = Literal["gk21", "gk15", "trapezoid"]
 type _DoesMap = Callable[[Callable[[Any], Any], Iterable[Any]], Iterable[object]]
 
