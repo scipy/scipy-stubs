@@ -1738,6 +1738,8 @@ assert_type(zmap(_f32_nd, _c128_nd), onp.ArrayND[Any])
 assert_type(zmap(_c64_nd, _c128_nd), onp.ArrayND[Any])
 assert_type(zmap(_f32_1d, _c64_1d), onp.ArrayND[np.complex128 | Any])
 assert_type(zmap(_c64_1d, _f64_1d), onp.ArrayND[np.complex128 | Any])
+assert_type(zmap(_f32_0d, _f32_1d), onp.ArrayND[np.float64 | Any, tuple[int] | tuple[Any, ...]])
+assert_type(zmap(1j, _c128_1d), onp.ArrayND[np.complex128 | Any])
 
 # siegelslopes
 

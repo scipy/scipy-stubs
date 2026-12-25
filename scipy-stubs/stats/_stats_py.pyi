@@ -3799,11 +3799,19 @@ def zmap(
 ) -> onp.Array2D[np.complex128]: ...
 @overload  # floating fallback
 def zmap(  # the weird shape-type is a workaround for a bug in pyright's overlapping overload detection on numpy<2.1
-    scores: onp.ToFloatND, compare: onp.ToFloatND, axis: int | None = 0, ddof: int = 0, nan_policy: NanPolicy = "propagate"
+    scores: onp.ToFloat | onp.ToFloatND,
+    compare: onp.ToFloatND,
+    axis: int | None = 0,
+    ddof: int = 0,
+    nan_policy: NanPolicy = "propagate",
 ) -> onp.ArrayND[np.float64 | Any, tuple[int] | tuple[Any, ...]]: ...
 @overload  # complex fallback
 def zmap(
-    scores: onp.ToComplexND, compare: onp.ToComplexND, axis: int | None = 0, ddof: int = 0, nan_policy: NanPolicy = "propagate"
+    scores: onp.ToComplex | onp.ToComplexND,
+    compare: onp.ToComplexND,
+    axis: int | None = 0,
+    ddof: int = 0,
+    nan_policy: NanPolicy = "propagate",
 ) -> onp.ArrayND[np.complex128 | Any]: ...
 
 # NOTE: we assume that explicitly passing `axis` implies that the input is >1d; for 1d input this returns a scalar
