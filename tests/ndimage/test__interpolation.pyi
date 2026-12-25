@@ -23,7 +23,9 @@ from scipy.ndimage import (
 
 _i: int
 _shape: list[int] | None
+_shape_np: tuple[np.int64, np.int64]
 
+_i64_1d: onp.Array1D[np.int64]
 _bool_2d: onp.Array2D[np.bool]
 _i16_2d: onp.Array2D[np.int16]
 _f32_2d: onp.Array2D[np.float32]
@@ -93,6 +95,7 @@ assert_type(geometric_transform(_f64_2d, _mapping_llc), onp.Array2D[np.float64])
 assert_type(geometric_transform(_f64_2d, _mapping, order=_i), onp.Array2D[np.float64])
 assert_type(geometric_transform(_f64_2d, _mapping, output_shape=_py_i_1d), onp.ArrayND[np.float64])
 assert_type(geometric_transform(_f64_2d, _mapping, output_shape=_shape), onp.ArrayND[np.float64])
+assert_type(geometric_transform(_f64_2d, _mapping, output_shape=_shape_np), onp.ArrayND[np.float64])
 
 # map_coordinates
 
@@ -135,6 +138,7 @@ assert_type(affine_transform(_f64_2d, _f64_2d, 0.0, None, _dtype), onp.ArrayND[A
 assert_type(affine_transform(_f64_2d, _f64_2d, output=np.dtype(np.float32)), onp.ArrayND[np.float32])
 assert_type(affine_transform(_f64_2d, _f64_2d, order=_i), onp.ArrayND[np.float64])
 assert_type(affine_transform(_f64_2d, _f64_2d, output_shape=_py_i_1d), onp.ArrayND[np.float64])
+assert_type(affine_transform(_f64_2d, _f64_2d, output_shape=_i64_1d), onp.ArrayND[np.float64])
 
 # shift
 
