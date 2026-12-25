@@ -170,6 +170,7 @@ assert_type(grey_erosion(_py_f_2d, output=_f64_2d), onp.Array2D[np.float64])
 assert_type(grey_erosion(_f64_2d, footprint=_f64_2d, structure=_f64_2d), onp.Array2D[np.float64])
 assert_type(grey_erosion(_f64_2d, size=3), onp.Array2D[np.float64])
 assert_type(grey_erosion(_f64_2d, size=3, axes=1), onp.Array2D[np.float64])
+assert_type(grey_erosion(_f64_2d, size=3, mode="constant", cval=_i32), onp.Array2D[np.float64])
 
 # grey_dilation (same as above)
 assert_type(grey_dilation(_b_1d), onp.Array1D[np.bool])
