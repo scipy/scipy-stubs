@@ -281,6 +281,8 @@ assert_type(
 
 # bilinear
 assert_type(bilinear(_f64, _f64_1d), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
+assert_type(bilinear(_f64_1d, _f64), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
+assert_type(bilinear(_c128_1d, _f64_1d), tuple[onp.Array1D[np.complex128 | Any], onp.Array1D[np.float64 | Any]])
 
 # bilinear_zpk
 assert_type(bilinear_zpk(_f64_1d, _f64_1d, 1.0, 1.0), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64], np.float64])

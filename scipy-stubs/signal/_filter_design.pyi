@@ -592,7 +592,14 @@ def lp2bs_zpk(
 ) -> _ZPK[np.complex128 | Any, np.complex128 | Any, np.float64 | Any]: ...
 
 #
-def bilinear(b: onp.ToFloat64 | onp.ToFloat1D, a: onp.ToFloat1D, fs: float = 1.0) -> _Ba1D[np.float64]: ...
+@overload  # +float, +float
+def bilinear(b: onp.ToFloat64 | onp.ToFloat1D, a: onp.ToFloat64 | onp.ToFloat1D, fs: float = 1.0) -> _Ba1D[np.float64]: ...
+@overload  # +complex, +complex
+def bilinear(
+    b: onp.ToComplex | onp.ToComplex1D, a: onp.ToComplex | onp.ToComplex1D, fs: float = 1.0
+) -> tuple[onp.Array1D[np.complex128 | Any], onp.Array1D[np.float64 | Any]]: ...
+
+#
 @overload
 def bilinear_zpk(
     z: onp.ToInt1D | onp.ToJustFloat64_1D, p: onp.ToInt1D | onp.ToJustFloat64_1D, k: onp.ToFloat64, fs: float
