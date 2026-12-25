@@ -56,6 +56,11 @@ class OptimizeResult(_OptimizeResult, Generic[_JacT_co]):
     nit: int
     nfev: int
 
+    # requires `constraints`
+    constr: list[onp.Array1D[np.float64]]
+    constr_violation: np.float64
+    maxcv: np.float64
+
 @overload  # constraints=() (default)
 def differential_evolution(
     func: _Fun,
