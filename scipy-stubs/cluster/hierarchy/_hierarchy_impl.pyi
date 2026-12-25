@@ -1,5 +1,6 @@
 from collections.abc import Callable
-from typing import Final, Literal, TypedDict, overload, override, type_check_only
+from typing import Final, Literal, overload, override, type_check_only
+from typing_extensions import TypedDict
 
 import numpy as np
 import optype.numpy as onp
@@ -51,7 +52,7 @@ type _TruncateMode = Literal["lastp", "level"]
 type _Orientation = Literal["top", "bottom", "left", "right"]
 
 @type_check_only
-class _DendrogramResult(TypedDict):
+class _DendrogramResult(TypedDict, closed=True):
     icoord: list[list[float]]
     dcoord: list[list[float]]
     ivl: list[str]

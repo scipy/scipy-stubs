@@ -1,5 +1,6 @@
 from collections.abc import Callable, Mapping, Sequence
-from typing import Any, Concatenate, Literal, NotRequired, TypedDict, Unpack, final, overload, type_check_only
+from typing import Any, Concatenate, Literal, NotRequired, Unpack, final, overload, type_check_only
+from typing_extensions import TypedDict
 
 import numpy as np
 import optype.numpy as onp
@@ -62,14 +63,14 @@ class _InfoDictBase(TypedDict):
     fvec: _Float1D | Any
 
 @type_check_only
-class _InfoDictSolve(_InfoDictBase, TypedDict):
+class _InfoDictSolve(_InfoDictBase, TypedDict, closed=True):
     njev: NotRequired[int]  # only if `fprime` is given
     fjac: _Float2D
     r: _Float1D
     qtf: _Float1D
 
 @type_check_only
-class _InfoDictLSQ(_InfoDictBase, TypedDict):
+class _InfoDictLSQ(_InfoDictBase, TypedDict, closed=True):
     njev: NotRequired[int]  # only if `Dfun` is given
     fjac: _Float2D
     ipvt: onp.Array1D[np.int32]

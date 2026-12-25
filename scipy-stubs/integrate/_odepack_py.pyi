@@ -1,5 +1,6 @@
 from collections.abc import Callable
-from typing import Literal, TypedDict, overload, type_check_only
+from typing import Literal, overload, type_check_only
+from typing_extensions import TypedDict
 
 import numpy as np
 import optype.numpy as onp
@@ -14,7 +15,7 @@ type _FuncTY[*Ts, R] = Callable[[float, onp.Array1D[np.float64], *Ts], R]
 type _ToJac = onp.ToFloat2D | onp.ToFloat1D | float
 
 @type_check_only
-class _InfoDict(TypedDict):
+class _InfoDict(TypedDict, closed=True):
     hu: onp.Array1D[np.float64]
     tcur: onp.Array1D[np.float64]
     tolsf: onp.Array1D[np.float64]

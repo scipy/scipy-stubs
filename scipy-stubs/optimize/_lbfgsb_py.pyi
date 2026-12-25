@@ -1,7 +1,7 @@
 from _typeshed import Unused
 from collections.abc import Callable
-from typing import Final, Literal, Self, TypedDict, Unpack, overload, type_check_only
-from typing_extensions import TypeVarTuple
+from typing import Final, Literal, Self, Unpack, overload, type_check_only
+from typing_extensions import TypeVarTuple, TypedDict
 
 import numpy as np
 import optype.numpy as onp
@@ -21,7 +21,7 @@ type _ToFloatOr1D = onp.ToFloat | onp.ToFloat1D
 type _ToFloatAnd1D = tuple[onp.ToFloat, onp.ToFloat1D]
 
 @type_check_only
-class _InfoDict(TypedDict):
+class _InfoDict(TypedDict, closed=True):
     grad: onp.Array1D[np.float64]
     task: str  # undocumented
     funcalls: int

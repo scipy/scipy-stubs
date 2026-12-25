@@ -1,6 +1,6 @@
 from collections.abc import Callable, Iterable, Iterator
-from typing import Any, Concatenate, Final, Generic, Literal, Protocol, TypedDict, overload, type_check_only
-from typing_extensions import TypeVar
+from typing import Any, Concatenate, Final, Generic, Literal, Protocol, overload, type_check_only
+from typing_extensions import TypeVar, TypedDict
 
 import numpy as np
 import optype as op
@@ -56,22 +56,22 @@ type _QRFunc = _FloatLike | Callable[[float, float], _FloatLike] | Callable[[np.
 type _ToOpts = QuadOpts | dict[str, Any] | Callable[..., QuadOpts | dict[str, Any]]
 
 @type_check_only
-class _QuadOutput1C_1(TypedDict):
+class _QuadOutput1C_1(TypedDict, closed=True):
     real: tuple[QuadInfoDict]
     imag: tuple[QuadInfoDict]
 
 @type_check_only
-class _QuadOutput1C_2(TypedDict):
+class _QuadOutput1C_2(TypedDict, closed=True):
     real: tuple[QuadInfoDict, str]
     imag: tuple[QuadInfoDict, str]
 
 @type_check_only
-class _QuadOutput1C_3(TypedDict):
+class _QuadOutput1C_3(TypedDict, closed=True):
     real: tuple[QuadInfoDict, str, _QuadExplain]
     imag: tuple[QuadInfoDict, str, _QuadExplain]
 
 @type_check_only
-class _QuadOutputNC(TypedDict):
+class _QuadOutputNC(TypedDict, closed=True):
     neval: int
 
 type _QuadComplexFullOutput = _QuadOutput1C_1 | _QuadOutput1C_2 | _QuadOutput1C_3
