@@ -120,11 +120,11 @@ assert_type(freqz(_f64_1d, worN=8.0), tuple[onp.ArrayND[np.float64], onp.ArrayND
 assert_type(freqz(_f64_1d, worN=8j), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.complex128]])
 
 # freqz_zpk
-assert_type(freqz_zpk(_f64_1d, _f64_1d, _f64), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.complex128]])
-assert_type(freqz_zpk(_f64_1d, _f64_1d, _f64, _f64_1d), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.complex128]])
-assert_type(freqz_zpk(_f64_1d, _f64_1d, _f64, _c128_1d), tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]])
-assert_type(freqz_zpk(_f64_1d, _f64_1d, _f64, 8.0), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.complex128]])
-assert_type(freqz_zpk(_f64, _f64, _f64), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.complex128]])
+assert_type(freqz_zpk(_f64_1d, _f64_1d, _f64), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]])
+assert_type(freqz_zpk(_f64_1d, _f64_1d, _f64, _f64_1d), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]])
+assert_type(freqz_zpk(_f64_1d, _f64_1d, _f64, _c128_1d), tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128]])
+assert_type(freqz_zpk(_f64_1d, _f64_1d, _f64, 8.0), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]])
+assert_type(freqz_zpk(_f64, _f64, _f64), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]])
 
 # invfreqz
 assert_type(invfreqz(_c128_1d, 3, 3), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])

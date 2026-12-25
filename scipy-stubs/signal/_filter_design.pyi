@@ -199,7 +199,7 @@ def freqz_zpk(
     worN: _WorNReal = 512,
     whole: onp.ToBool = False,
     fs: float = 6.283185307179586,
-) -> tuple[_FloatND, _ComplexND]: ...
+) -> tuple[_Float1D, _Complex1D]: ...
 @overload  # worN: complex
 def freqz_zpk(
     z: _ToComplexMax1D,
@@ -208,7 +208,7 @@ def freqz_zpk(
     worN: _WorNComplex,
     whole: onp.ToBool = False,
     fs: float = 6.283185307179586,
-) -> tuple[_ComplexND, _ComplexND]: ...
+) -> tuple[_Complex1D, _Complex1D]: ...
 
 #
 @overload  # H: +c128; U: +int | ~f64 | ~c128
