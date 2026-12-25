@@ -3,13 +3,14 @@ from typing import Any, Literal, assert_type
 import numpy as np
 import optype.numpy as onp
 
-from scipy.optimize import lsq_linear
+from scipy.optimize import Bounds, lsq_linear
 
 ###
 # lsq_linear
 
 _A: list[list[float]]
 _b: list[float]
+_bounds_2d: onp.Array2D[np.float64]
 
 _res = lsq_linear(_A, _b)
 assert_type(_res.x, onp.Array1D[np.float64])
@@ -24,3 +25,5 @@ assert_type(_res.message, str)
 assert_type(_res.success, bool)
 
 assert_type(lsq_linear(_A, _b, method="bvls").x, onp.Array1D[np.float64])
+assert_type(lsq_linear(_A, _b, bounds=Bounds([0.0, 0.0], [1.0, 1.0])).x, onp.Array1D[np.float64])
+assert_type(lsq_linear(_A, _b, bounds=_bounds_2d).x, onp.Array1D[np.float64])
