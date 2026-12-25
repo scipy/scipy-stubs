@@ -1,7 +1,7 @@
 from _typeshed import Incomplete
 from collections.abc import Sequence
 from types import ModuleType
-from typing import Literal, LiteralString, overload
+from typing import Any, Literal, LiteralString, overload
 
 import numpy as np
 import optype.numpy as onp
@@ -21,9 +21,9 @@ type _ToTCK = Sequence[onp.ToFloat1D | onp.ToFloat2D | int]
 # `(t, c, k)`
 type _OutTCK1 = tuple[_Float1D, _Float1D, int]
 # `[tx, ty, c, kx, ky]`
-type _OutTCK2 = list[_Float1D | _Float2D | int]
+type _OutTCK2 = list[Any]
 # `([t, c, k], u)`
-type _OutTCKU1 = tuple[list[_Float1D | list[_Float1D] | int], _Float1D]
+type _OutTCKU1 = tuple[list[Any], _Float1D]
 
 ###
 

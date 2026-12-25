@@ -1,6 +1,6 @@
 # type-tests for `interpolate/_fitpack_py.pyi`
 
-from typing import LiteralString, assert_type
+from typing import Any, LiteralString, assert_type
 
 import numpy as np
 import optype.numpy as onp
@@ -30,8 +30,8 @@ type _Float2D = onp.Array2D[np.float64]
 type _FloatND = onp.ArrayND[np.float64]
 type _TCK1D = tuple[_Float1D, _Float1D, int]
 type _TCK2D = tuple[_Float1D, list[_Float1D], int]
-type _OutTCK2 = list[_Float1D | _Float2D | int]
-type _OutTCKU1 = tuple[list[_Float1D | list[_Float1D] | int], _Float1D]
+type _OutTCK2 = list[Any]
+type _OutTCKU1 = tuple[list[Any], _Float1D]
 
 tck_1d: _TCK1D
 tck_2d: _TCK2D
