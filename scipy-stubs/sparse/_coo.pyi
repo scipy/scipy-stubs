@@ -1,7 +1,6 @@
 # mypy: disable-error-code="explicit-override"
 
 from collections.abc import Sequence
-from types import EllipsisType
 from typing import Any, ClassVar, Generic, Literal, Never, Self, SupportsIndex, overload, override, type_check_only
 from typing_extensions import TypeIs, TypeVar, deprecated
 
@@ -15,6 +14,7 @@ import optype.numpy.compat as npc
 from ._base import _spbase, sparray
 from ._csr import csr_array, csr_matrix
 from ._data import _data_matrix, _minmax_mixin
+from ._index import _ToSlice
 from ._matrix import spmatrix
 from ._typing import _ToShape1D, _ToShape2D, _ToShapeND
 from scipy._typing import ShapeND
@@ -41,7 +41,6 @@ type _JustND[T] = onp.SequenceND[op.Just[T]]
 type _Axes = int | tuple[Sequence[int], Sequence[int]]
 type _ToShapeMin3D = tuple[SupportsIndex, SupportsIndex, SupportsIndex, *tuple[SupportsIndex, ...]]  # ndim > 2
 
-type _ToSlice = slice[_AsInt | None, _AsInt | None, _AsInt | None] | EllipsisType
 type _IndexMask = _spbase[np.bool] | onp.ArrayND[np.bool]
 type _IndexSlice = _ToSlice | onp.ToJustInt1D | onp.ToJustBool1D | onp.ArrayND[npc.integer] | _IndexMask
 type _IndexAny = _AsInt | _IndexSlice | None
