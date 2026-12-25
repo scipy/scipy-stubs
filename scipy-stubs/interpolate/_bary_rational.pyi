@@ -3,6 +3,7 @@ from typing import Any, Generic, overload
 from typing_extensions import TypeVar
 
 import numpy as np
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -125,19 +126,6 @@ class AAA(_BarycentricRational[_ScalarT_co, tuple[int]], Generic[_ScalarT_co]):
     def __init__(
         self: AAA[np.float64],
         /,
-        x: onp.ToArray1D[float, npc.floating64 | npc.floating16 | npc.integer | np.bool],
-        y: onp.ToArray1D[float, npc.floating64 | npc.floating16 | npc.integer | np.bool],
-        *,
-        rtol: float | None = None,
-        max_terms: int = 100,
-        clean_up: bool = True,
-        clean_up_tol: float = 1e-13,
-        return_best: bool = False,
-    ) -> None: ...
-    @overload
-    def __init__(
-        self: AAA[np.float64],
-        /,
         x: onp.ToArray1D[float, npc.floating64 | npc.floating16 | npc.integer64 | npc.integer32],
         y: onp.ToFloat64_1D,
         *,
@@ -187,11 +175,24 @@ class AAA(_BarycentricRational[_ScalarT_co, tuple[int]], Generic[_ScalarT_co]):
         return_best: bool = False,
     ) -> None: ...
     @overload
-    def __init__(
-        self,
+    def __init__[ST: npc.inexact](
+        self: AAA[ST],
         /,
-        x: onp.ToArray1D[_ScalarT_co, _ScalarT_co],
-        y: onp.ToArray1D[_ScalarT_co, _ScalarT_co],
+        x: op.Just[onp.ArrayND[ST]],
+        y: op.Just[onp.ArrayND[ST]],
+        *,
+        rtol: float | None = None,
+        max_terms: int = 100,
+        clean_up: bool = True,
+        clean_up_tol: float = 1e-13,
+        return_best: bool = False,
+    ) -> None: ...
+    @overload
+    def __init__(
+        self: AAA[Any],
+        /,
+        x: onp.ToComplex1D,
+        y: onp.ToComplex1D,
         *,
         rtol: float | None = None,
         max_terms: int = 100,
