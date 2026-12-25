@@ -423,6 +423,8 @@ assert_type(_dia_arr_f64 + _csr_arr_f64, sparse.csr_array[np.float64, tuple[int,
 assert_type(_dia_arr_f64 + _sparr_f64, Any)
 assert_type(dok_arr + csr_arr, sparse.dok_array[ScalarType, tuple[int, int]])
 assert_type(dok_arr + _csr_arr_f64, sparse.dok_array[Any, tuple[int, int]])
+assert_type(_dok_inplace + 0, sparse.dok_array[np.float64, tuple[int, int]])
+assert_type(_dok_inplace + 1, sparse.dok_array[Any, tuple[int, int]])
 assert_type(_coo_arr_1d2d_f32 + _coo_arr_1d2d_f32, sparse.csr_array[np.float32, tuple[int] | tuple[int, int]])
 assert_type(_csr_arr_i64 + _csr_arr_i8, sparse.csr_array[np.int64, tuple[int, int]])
 assert_type(_coo_arr_1d_u8 + _csr_arr_1d_i8, sparse.csr_array[Any, tuple[int]])
