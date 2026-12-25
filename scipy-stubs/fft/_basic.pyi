@@ -45,7 +45,7 @@ def fft[ShapeT: tuple[int, ...]](
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128, ShapeT]: ...
@@ -56,7 +56,7 @@ def fft[ShapeT: tuple[int, ...]](
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex64, ShapeT]: ...
@@ -67,7 +67,7 @@ def fft[ShapeT: tuple[int, ...]](
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.clongdouble, ShapeT]: ...
@@ -78,7 +78,7 @@ def fft(
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.Array1D[np.complex128]: ...
@@ -89,7 +89,7 @@ def fft(
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128]: ...
@@ -100,7 +100,7 @@ def fft(
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128 | Any]: ...
@@ -113,7 +113,7 @@ def ifft[ShapeT: tuple[int, ...]](
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128, ShapeT]: ...
@@ -124,7 +124,7 @@ def ifft[ShapeT: tuple[int, ...]](
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex64, ShapeT]: ...
@@ -135,7 +135,7 @@ def ifft[ShapeT: tuple[int, ...]](
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.clongdouble, ShapeT]: ...
@@ -146,7 +146,7 @@ def ifft(
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.Array1D[np.complex128]: ...
@@ -157,7 +157,7 @@ def ifft(
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128]: ...
@@ -168,7 +168,7 @@ def ifft(
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128 | Any]: ...
@@ -181,7 +181,7 @@ def rfft[ShapeT: tuple[int, ...]](
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128, ShapeT]: ...
@@ -192,7 +192,7 @@ def rfft[ShapeT: tuple[int, ...]](
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex64, ShapeT]: ...
@@ -203,7 +203,7 @@ def rfft[ShapeT: tuple[int, ...]](
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.clongdouble, ShapeT]: ...
@@ -214,7 +214,7 @@ def rfft(
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.Array1D[np.complex128]: ...
@@ -225,7 +225,7 @@ def rfft(
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128]: ...
@@ -236,7 +236,7 @@ def rfft(
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128 | Any]: ...
@@ -249,7 +249,7 @@ def irfft[ShapeT: tuple[int, ...]](
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
@@ -260,7 +260,7 @@ def irfft[ShapeT: tuple[int, ...]](
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.float32, ShapeT]: ...
@@ -271,7 +271,7 @@ def irfft[ShapeT: tuple[int, ...]](
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.longdouble, ShapeT]: ...
@@ -282,7 +282,7 @@ def irfft(
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.Array1D[np.float64]: ...
@@ -293,7 +293,7 @@ def irfft(
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.float64]: ...
@@ -304,7 +304,7 @@ def irfft(
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.float64 | Any]: ...
@@ -317,7 +317,7 @@ def hfft[ShapeT: tuple[int, ...]](
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
@@ -328,7 +328,7 @@ def hfft[ShapeT: tuple[int, ...]](
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.float32, ShapeT]: ...
@@ -339,7 +339,7 @@ def hfft[ShapeT: tuple[int, ...]](
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.longdouble, ShapeT]: ...
@@ -350,7 +350,7 @@ def hfft(
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.Array1D[np.float64]: ...
@@ -361,7 +361,7 @@ def hfft(
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.float64]: ...
@@ -372,7 +372,7 @@ def hfft(
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.float64 | Any]: ...
@@ -386,7 +386,7 @@ def ihfft[ShapeT: tuple[int, ...]](
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128, ShapeT]: ...
@@ -397,7 +397,7 @@ def ihfft[ShapeT: tuple[int, ...]](
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex64, ShapeT]: ...
@@ -408,7 +408,7 @@ def ihfft[ShapeT: tuple[int, ...]](
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.clongdouble, ShapeT]: ...
@@ -419,7 +419,7 @@ def ihfft(
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.Array1D[np.complex128]: ...
@@ -430,7 +430,7 @@ def ihfft(
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128]: ...
@@ -441,7 +441,7 @@ def ihfft(
     axis: SupportsIndex = -1,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128 | Any]: ...
@@ -457,7 +457,7 @@ def fft2[ShapeT: tuple[int, ...]](
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128, ShapeT]: ...
@@ -468,7 +468,7 @@ def fft2[ShapeT: tuple[int, ...]](
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex64, ShapeT]: ...
@@ -479,7 +479,7 @@ def fft2[ShapeT: tuple[int, ...]](
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.clongdouble, ShapeT]: ...
@@ -490,7 +490,7 @@ def fft2(
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.Array2D[np.complex128]: ...
@@ -501,7 +501,7 @@ def fft2(
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128]: ...
@@ -512,7 +512,7 @@ def fft2(
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128 | Any]: ...
@@ -525,7 +525,7 @@ def ifft2[ShapeT: tuple[int, ...]](
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128, ShapeT]: ...
@@ -536,7 +536,7 @@ def ifft2[ShapeT: tuple[int, ...]](
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex64, ShapeT]: ...
@@ -547,7 +547,7 @@ def ifft2[ShapeT: tuple[int, ...]](
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.clongdouble, ShapeT]: ...
@@ -558,7 +558,7 @@ def ifft2(
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.Array2D[np.complex128]: ...
@@ -569,7 +569,7 @@ def ifft2(
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128]: ...
@@ -580,7 +580,7 @@ def ifft2(
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128 | Any]: ...
@@ -593,7 +593,7 @@ def rfft2[ShapeT: tuple[int, ...]](
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128, ShapeT]: ...
@@ -604,7 +604,7 @@ def rfft2[ShapeT: tuple[int, ...]](
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex64, ShapeT]: ...
@@ -615,7 +615,7 @@ def rfft2[ShapeT: tuple[int, ...]](
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.clongdouble, ShapeT]: ...
@@ -626,7 +626,7 @@ def rfft2(
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.Array2D[np.complex128]: ...
@@ -637,7 +637,7 @@ def rfft2(
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128]: ...
@@ -648,7 +648,7 @@ def rfft2(
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128 | Any]: ...
@@ -661,7 +661,7 @@ def irfft2[ShapeT: tuple[int, ...]](
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
@@ -672,7 +672,7 @@ def irfft2[ShapeT: tuple[int, ...]](
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.float32, ShapeT]: ...
@@ -683,7 +683,7 @@ def irfft2[ShapeT: tuple[int, ...]](
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.longdouble, ShapeT]: ...
@@ -694,7 +694,7 @@ def irfft2(
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.Array2D[np.float64]: ...
@@ -705,7 +705,7 @@ def irfft2(
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.float64]: ...
@@ -716,7 +716,7 @@ def irfft2(
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.float64 | Any]: ...
@@ -729,7 +729,7 @@ def hfft2[ShapeT: tuple[int, ...]](
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
@@ -740,7 +740,7 @@ def hfft2[ShapeT: tuple[int, ...]](
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.float32, ShapeT]: ...
@@ -751,7 +751,7 @@ def hfft2[ShapeT: tuple[int, ...]](
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.longdouble, ShapeT]: ...
@@ -762,7 +762,7 @@ def hfft2(
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.Array2D[np.float64]: ...
@@ -773,7 +773,7 @@ def hfft2(
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.float64]: ...
@@ -784,7 +784,7 @@ def hfft2(
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.float64 | Any]: ...
@@ -797,7 +797,7 @@ def ihfft2[ShapeT: tuple[int, ...]](
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128, ShapeT]: ...
@@ -808,7 +808,7 @@ def ihfft2[ShapeT: tuple[int, ...]](
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex64, ShapeT]: ...
@@ -819,7 +819,7 @@ def ihfft2[ShapeT: tuple[int, ...]](
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.clongdouble, ShapeT]: ...
@@ -830,7 +830,7 @@ def ihfft2(
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.Array2D[np.complex128]: ...
@@ -841,7 +841,7 @@ def ihfft2(
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128]: ...
@@ -852,7 +852,7 @@ def ihfft2(
     axes: AnyShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128 | Any]: ...
@@ -868,7 +868,7 @@ def fftn[ShapeT: tuple[int, ...]](
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128, ShapeT]: ...
@@ -879,7 +879,7 @@ def fftn[ShapeT: tuple[int, ...]](
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex64, ShapeT]: ...
@@ -890,7 +890,7 @@ def fftn[ShapeT: tuple[int, ...]](
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.clongdouble, ShapeT]: ...
@@ -901,7 +901,7 @@ def fftn(
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128]: ...
@@ -912,7 +912,7 @@ def fftn(
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128 | Any]: ...
@@ -925,7 +925,7 @@ def ifftn[ShapeT: tuple[int, ...]](
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128, ShapeT]: ...
@@ -936,7 +936,7 @@ def ifftn[ShapeT: tuple[int, ...]](
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex64, ShapeT]: ...
@@ -947,7 +947,7 @@ def ifftn[ShapeT: tuple[int, ...]](
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.clongdouble, ShapeT]: ...
@@ -958,7 +958,7 @@ def ifftn(
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128]: ...
@@ -969,7 +969,7 @@ def ifftn(
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128 | Any]: ...
@@ -982,7 +982,7 @@ def rfftn[ShapeT: tuple[int, ...]](
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128, ShapeT]: ...
@@ -993,7 +993,7 @@ def rfftn[ShapeT: tuple[int, ...]](
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex64, ShapeT]: ...
@@ -1004,7 +1004,7 @@ def rfftn[ShapeT: tuple[int, ...]](
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.clongdouble, ShapeT]: ...
@@ -1015,7 +1015,7 @@ def rfftn(
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128]: ...
@@ -1026,7 +1026,7 @@ def rfftn(
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128 | Any]: ...
@@ -1039,7 +1039,7 @@ def irfftn[ShapeT: tuple[int, ...]](
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
@@ -1050,7 +1050,7 @@ def irfftn[ShapeT: tuple[int, ...]](
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.float32, ShapeT]: ...
@@ -1061,7 +1061,7 @@ def irfftn[ShapeT: tuple[int, ...]](
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.longdouble, ShapeT]: ...
@@ -1072,7 +1072,7 @@ def irfftn(
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.float64]: ...
@@ -1083,7 +1083,7 @@ def irfftn(
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.float64 | Any]: ...
@@ -1096,7 +1096,7 @@ def hfftn[ShapeT: tuple[int, ...]](
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
@@ -1107,7 +1107,7 @@ def hfftn[ShapeT: tuple[int, ...]](
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.float32, ShapeT]: ...
@@ -1118,7 +1118,7 @@ def hfftn[ShapeT: tuple[int, ...]](
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.longdouble, ShapeT]: ...
@@ -1129,7 +1129,7 @@ def hfftn(
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.float64]: ...
@@ -1140,7 +1140,7 @@ def hfftn(
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.float64 | Any]: ...
@@ -1153,7 +1153,7 @@ def ihfftn[ShapeT: tuple[int, ...]](
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128, ShapeT]: ...
@@ -1164,7 +1164,7 @@ def ihfftn[ShapeT: tuple[int, ...]](
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex64, ShapeT]: ...
@@ -1175,7 +1175,7 @@ def ihfftn[ShapeT: tuple[int, ...]](
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.clongdouble, ShapeT]: ...
@@ -1186,7 +1186,7 @@ def ihfftn(
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128]: ...
@@ -1197,7 +1197,7 @@ def ihfftn(
     axes: AnyShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
-    workers: int | None = None,
+    workers: SupportsIndex | None = None,
     *,
     plan: Unused | None = None,
 ) -> onp.ArrayND[np.complex128 | Any]: ...
