@@ -274,14 +274,14 @@ assert_type(fixed_quad(_f_f80_2, 0.0, 1.0), tuple[onp.Array1D[npc.floating80], N
 assert_type(fixed_quad(_f_c128_2, 0.0, 1.0), tuple[onp.Array1D[np.complex128], None])  # pyrefly:ignore[assert-type]
 assert_type(fixed_quad(_f_c160_2, 0.0, 1.0), tuple[onp.Array1D[npc.complexfloating160], None])  # pyrefly:ignore[assert-type]
 assert_subtype[tuple[onp.Array1D[np.timedelta64], None]](fixed_quad(_f_m64_2, 0.0, 1.0))
-assert_subtype[tuple[onp.ArrayND[np.float64] | np.float64, None]](fixed_quad(_f_f16_n, 0.0, 1.0))
-assert_subtype[tuple[onp.ArrayND[np.float64] | np.float64, None]](fixed_quad(_f_f32_n, 0.0, 1.0))
-assert_subtype[tuple[onp.ArrayND[np.float64] | np.float64, None]](fixed_quad(_f_f64_n, 0.0, 1.0))
-assert_subtype[tuple[onp.ArrayND[np.complex128] | np.complex128, None]](fixed_quad(_f_c64_n, 0.0, 1.0))
-assert_subtype[tuple[onp.ArrayND[npc.floating80] | npc.floating80, None]](fixed_quad(_f_f80_n, 0.0, 1.0))
-assert_subtype[tuple[onp.ArrayND[np.complex128] | np.complex128, None]](fixed_quad(_f_c128_n, 0.0, 1.0))
-assert_subtype[tuple[onp.ArrayND[npc.complexfloating160] | npc.complexfloating160, None]](fixed_quad(_f_c160_n, 0.0, 1.0))
-assert_subtype[tuple[onp.ArrayND[np.timedelta64] | np.timedelta64, None]](fixed_quad(_f_m64_n, 0.0, 1.0))
+assert_type(fixed_quad(_f_f16_n, 0.0, 1.0), tuple[np.float64 | Any, None])  # pyrefly:ignore[assert-type]
+assert_type(fixed_quad(_f_f32_n, 0.0, 1.0), tuple[np.float64 | Any, None])  # pyrefly:ignore[assert-type]
+assert_type(fixed_quad(_f_f64_n, 0.0, 1.0), tuple[np.float64 | Any, None])  # pyrefly:ignore[assert-type]
+assert_type(fixed_quad(_f_c64_n, 0.0, 1.0), tuple[np.complex128 | Any, None])  # pyrefly:ignore[assert-type]
+assert_type(fixed_quad(_f_f80_n, 0.0, 1.0), tuple[npc.floating80 | Any, None])  # pyrefly:ignore[assert-type]
+assert_type(fixed_quad(_f_c128_n, 0.0, 1.0), tuple[np.complex128 | Any, None])  # pyrefly:ignore[assert-type]
+assert_type(fixed_quad(_f_c160_n, 0.0, 1.0), tuple[npc.complexfloating160 | Any, None])  # pyrefly:ignore[assert-type]
+assert_subtype[tuple[np.timedelta64, None]](fixed_quad(_f_m64_n, 0.0, 1.0))
 assert_type(fixed_quad(_f_obj_n, 0.0, 1.0), tuple[Any, None])
 assert_subtype[tuple[np.float64, None]](fixed_quad(lambda x: x, 0.0, 1.0))
 assert_type(fixed_quad(_f_f64_1, 0, _i64_0d), tuple[np.float64, None])  # pyrefly:ignore[assert-type]
