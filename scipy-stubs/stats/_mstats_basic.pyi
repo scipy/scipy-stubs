@@ -320,10 +320,10 @@ def msign(x: onp.SequenceND[list[complex]]) -> onp.ArrayND[np.complex128]: ...
 def msign[ShapeT: tuple[int, ...], ScalarT: npc.number | np.object_](
     x: onp.ArrayND[ScalarT, ShapeT],
 ) -> onp.ArrayND[ScalarT, ShapeT]: ...
-@overload  # Nd T@+number
+@overload  # 0d | Nd T@+number
 @deprecated("Will be removed in SciPy 2.4.0.")
 def msign[ScalarT: npc.number | np.object_](
-    x: onp.ToArrayND[ScalarT, ScalarT],
+    x: ScalarT | onp.ToArrayND[ScalarT, ScalarT],
 ) -> onp.ArrayND[ScalarT, _WorkaroundForPyright]: ...
 
 # NOTE: flattens input
