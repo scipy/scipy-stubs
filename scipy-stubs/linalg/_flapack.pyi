@@ -1,3 +1,4 @@
+from _typeshed import Unused
 from collections.abc import Callable
 from typing import Protocol, type_check_only
 
@@ -132,7 +133,7 @@ class _function_gees_s(Protocol):
     def __call__(
         self,
         /,
-        sselect: Callable[..., int],
+        sselect: Callable[..., Unused],
         a: onp.Array2D[np.float32],
         *,
         compute_v: int = 1,
@@ -157,7 +158,7 @@ class _function_gees_d(Protocol):
     def __call__(
         self,
         /,
-        dselect: Callable[..., int],
+        dselect: Callable[..., Unused],
         a: onp.Array2D[np.float64],
         *,
         compute_v: int = 1,
@@ -183,7 +184,7 @@ class _function_gees_c(Protocol):
     def __call__(
         self,
         /,
-        cselect: Callable[..., int],
+        cselect: Callable[..., Unused],
         a: onp.Array2D[np.complex64],
         *,
         compute_v: int = 1,
@@ -202,7 +203,7 @@ class _function_gees_z(Protocol):
     def __call__(
         self,
         /,
-        zselect: Callable[..., int],
+        zselect: Callable[..., Unused],
         a: onp.Array2D[np.complex128],
         *,
         compute_v: int = 1,
@@ -859,7 +860,7 @@ class _function_gges_s(Protocol):
     def __call__(
         self,
         /,
-        sselect: Callable[..., int],
+        sselect: Callable[..., Unused],
         a: onp.Array2D[np.float32],
         b: onp.Array2D[np.float32],
         *,
@@ -892,7 +893,7 @@ class _function_gges_d(Protocol):
     def __call__(
         self,
         /,
-        dselect: Callable[..., int],
+        dselect: Callable[..., Unused],
         a: onp.Array2D[np.float64],
         b: onp.Array2D[np.float64],
         *,
@@ -926,7 +927,7 @@ class _function_gges_c(Protocol):
     def __call__(
         self,
         /,
-        cselect: Callable[..., int],
+        cselect: Callable[..., Unused],
         a: onp.Array2D[np.complex64],
         b: onp.Array2D[np.complex64],
         *,
@@ -958,7 +959,7 @@ class _function_gges_z(Protocol):
     def __call__(
         self,
         /,
-        zselect: Callable[..., int],
+        zselect: Callable[..., Unused],
         a: onp.Array2D[np.complex128],
         b: onp.Array2D[np.complex128],
         *,
