@@ -21,9 +21,11 @@ i16_2d: onp.Array2D[np.int16]
 
 f32_1d: onp.Array1D[np.float32]
 f32_2d: onp.Array2D[np.float32]
+f32_nd: onp.ArrayND[np.float32]
 
 f64_1d: onp.Array1D[np.float64]
 f64_2d: onp.Array2D[np.float64]
+f64_nd: onp.ArrayND[np.float64]
 
 c64_1d: onp.Array1D[np.complex64]
 c64_2d: onp.Array2D[np.complex64]
@@ -51,6 +53,11 @@ assert_type(sem(f64_2d), onp.ArrayND[np.float64])
 assert_type(sem(c64_2d), onp.ArrayND[np.float32])
 assert_type(sem(c128_2d), onp.ArrayND[np.float64])
 assert_type(sem(f64_2d, axis=(0, 1)), onp.ArrayND[np.float64 | Any] | Any)
+
+assert_type(sem(f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(sem(f64_nd, axis=1), onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
+assert_type(sem(f64_nd, axis=None), np.float64)
+assert_type(sem(f32_nd), np.float32 | Any)  # pyrefly:ignore[assert-type]
 
 assert_type(sem(py_i_1d, axis=None), np.float64)
 assert_type(sem(py_f_1d, axis=None), np.float64)

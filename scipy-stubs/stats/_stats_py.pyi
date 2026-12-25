@@ -3519,6 +3519,24 @@ def obrientransform(
 def obrientransform(*samples: onp.ToFloatND, nan_policy: NanPolicy = "propagate") -> tuple[onp.ArrayND[np.float64], ...]: ...
 
 #
+@overload  # ?d ~inexact64 | ~inexact80 | +integer  (workaround)
+def sem(
+    a: onp.ArrayND[npc.inexact64 | npc.inexact80 | npc.integer | np.bool, _JustAnyShape],
+    axis: L[0, -1] = 0,
+    ddof: int = 1,
+    nan_policy: NanPolicy = "propagate",
+    *,
+    keepdims: L[False] = False,
+) -> np.float64 | Any: ...
+@overload  # ?d ~inexact32  (workaround)
+def sem(  # type: ignore[overload-overlap,unused-ignore]
+    a: onp.ArrayND[npc.inexact32, _JustAnyShape],
+    axis: L[0, -1] = 0,
+    ddof: int = 1,
+    nan_policy: NanPolicy = "propagate",
+    *,
+    keepdims: L[False] = False,
+) -> np.float32 | Any: ...
 @overload  # 1d ~inexact64 | +integer, keepdims=False (default)
 def sem(
     a: onp.ToArrayStrict1D[complex, npc.inexact64 | npc.integer | np.bool],
