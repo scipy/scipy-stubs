@@ -7,7 +7,7 @@ import optype.numpy as onp
 
 from .base import DenseOutput, OdeSolver
 
-_SCT_fc = TypeVar("_SCT_fc", bound=np.float64 | np.complex128, default=np.float64 | Any)
+_ScalarT_co = TypeVar("_ScalarT_co", bound=np.float64 | np.complex128, default=np.float64 | Any, covariant=True)
 
 ###
 
@@ -15,7 +15,7 @@ SAFETY: Final = 0.9
 MIN_FACTOR: Final = 0.2
 MAX_FACTOR: Final = 10
 
-class RungeKutta(OdeSolver[_SCT_fc], Generic[_SCT_fc]):
+class RungeKutta(OdeSolver[_ScalarT_co], Generic[_ScalarT_co]):
     C: ClassVar[onp.ArrayND[np.float64]]
     A: ClassVar[onp.ArrayND[np.float64]]
     B: ClassVar[onp.ArrayND[np.float64]]
@@ -25,9 +25,9 @@ class RungeKutta(OdeSolver[_SCT_fc], Generic[_SCT_fc]):
     error_estimator_order: ClassVar[int]
     n_stages: ClassVar[int]
 
-    y_old: onp.ArrayND[_SCT_fc] | None
-    f: onp.ArrayND[_SCT_fc]
-    K: onp.ArrayND[_SCT_fc]
+    y_old: onp.ArrayND[_ScalarT_co] | None
+    f: onp.ArrayND[_ScalarT_co]
+    K: onp.ArrayND[_ScalarT_co]
     max_step: float
     rtol: float
     atol: float
@@ -66,7 +66,7 @@ class RungeKutta(OdeSolver[_SCT_fc], Generic[_SCT_fc]):
         **extraneous: Never,
     ) -> None: ...
 
-class RK23(RungeKutta[_SCT_fc], Generic[_SCT_fc]):
+class RK23(RungeKutta[_ScalarT_co], Generic[_ScalarT_co]):
     @overload  # unknown dtype  (workaround)
     def __init__(
         self: RK23[np.float64 | Any],
@@ -113,7 +113,7 @@ class RK23(RungeKutta[_SCT_fc], Generic[_SCT_fc]):
         **extraneous: Never,
     ) -> None: ...
 
-class RK45(RungeKutta[_SCT_fc], Generic[_SCT_fc]):
+class RK45(RungeKutta[_ScalarT_co], Generic[_ScalarT_co]):
     @overload  # unknown dtype  (workaround)
     def __init__(
         self: RK45[np.float64 | Any],
@@ -160,14 +160,14 @@ class RK45(RungeKutta[_SCT_fc], Generic[_SCT_fc]):
         **extraneous: Never,
     ) -> None: ...
 
-class DOP853(RungeKutta[_SCT_fc], Generic[_SCT_fc]):
+class DOP853(RungeKutta[_ScalarT_co], Generic[_ScalarT_co]):
     E3: ClassVar[onp.ArrayND[np.float64]]
     E5: ClassVar[onp.ArrayND[np.float64]]
     D: ClassVar[onp.ArrayND[np.float64]]
     A_EXTRA: ClassVar[onp.ArrayND[np.float64]]
     C_EXTRA: ClassVar[onp.ArrayND[np.float64]]
 
-    K_extended: onp.ArrayND[_SCT_fc]
+    K_extended: onp.ArrayND[_ScalarT_co]
 
     @overload  # unknown dtype  (workaround)
     def __init__(
@@ -215,20 +215,20 @@ class DOP853(RungeKutta[_SCT_fc], Generic[_SCT_fc]):
         **extraneous: Never,
     ) -> None: ...
 
-class RkDenseOutput(DenseOutput[_SCT_fc], Generic[_SCT_fc]):
+class RkDenseOutput(DenseOutput[_ScalarT_co], Generic[_ScalarT_co]):
     h: float
     order: int
-    Q: onp.ArrayND[_SCT_fc]
-    y_old: onp.ArrayND[_SCT_fc]
+    Q: onp.ArrayND[_ScalarT_co]
+    y_old: onp.ArrayND[_ScalarT_co]
 
-    def __init__(self, /, t_old: float, t: float, y_old: onp.ArrayND[_SCT_fc], Q: onp.ArrayND[_SCT_fc]) -> None: ...
+    def __init__(self, /, t_old: float, t: float, y_old: onp.ArrayND[_ScalarT_co], Q: onp.ArrayND[_ScalarT_co]) -> None: ...
 
-class Dop853DenseOutput(DenseOutput[_SCT_fc], Generic[_SCT_fc]):
+class Dop853DenseOutput(DenseOutput[_ScalarT_co], Generic[_ScalarT_co]):
     h: float
-    F: onp.ArrayND[_SCT_fc]
-    y_old: onp.ArrayND[_SCT_fc]
+    F: onp.ArrayND[_ScalarT_co]
+    y_old: onp.ArrayND[_ScalarT_co]
 
-    def __init__(self, /, t_old: float, t: float, y_old: onp.ArrayND[_SCT_fc], F: onp.ArrayND[_SCT_fc]) -> None: ...
+    def __init__(self, /, t_old: float, t: float, y_old: onp.ArrayND[_ScalarT_co], F: onp.ArrayND[_ScalarT_co]) -> None: ...
 
 @overload
 def rk_step(

@@ -11,7 +11,7 @@ from scipy.sparse import csc_matrix, sparray, spmatrix
 
 ###
 
-_InexactT = TypeVar("_InexactT", bound=np.float64 | np.complex128, default=np.float64 | Any)
+_ScalarT_co = TypeVar("_ScalarT_co", bound=np.float64 | np.complex128, default=np.float64 | Any, covariant=True)
 
 type _LU = tuple[onp.ArrayND[npc.inexact], onp.ArrayND[npc.integer]]
 type _FuncLU = Callable[[onp.ArrayND[np.float64]], _LU] | Callable[[onp.ArrayND[np.complex128]], _LU]
@@ -30,7 +30,7 @@ NEWTON_MAXITER: Final = 4
 MIN_FACTOR: Final = 0.2
 MAX_FACTOR: Final = 10
 
-class BDF(OdeSolver[_InexactT], Generic[_InexactT]):
+class BDF(OdeSolver[_ScalarT_co], Generic[_ScalarT_co]):
     max_step: float
     rtol: float
     atol: float
@@ -40,11 +40,11 @@ class BDF(OdeSolver[_InexactT], Generic[_InexactT]):
     newton_tol: float
 
     jac_factor: onp.Array1D[np.float64] | None
-    jac: Callable[[float, onp.ArrayND[_InexactT]], _ArrayOrCSC[_InexactT]] | None
+    jac: Callable[[float, onp.ArrayND[_ScalarT_co]], _ArrayOrCSC[_ScalarT_co]] | None
 
-    J: _ArrayOrCSC[_InexactT]
-    I: _ArrayOrCSC[_InexactT]
-    D: onp.Array2D[_InexactT]
+    J: _ArrayOrCSC[_ScalarT_co]
+    I: _ArrayOrCSC[_ScalarT_co]
+    D: onp.Array2D[_ScalarT_co]
 
     LU: _LU | None
     lu: _FuncLU
@@ -101,14 +101,14 @@ class BdfDenseOutput(DenseOutput[np.float64]):
 
 def compute_R(order: int, factor: float) -> onp.ArrayND[np.float64]: ...
 def change_D(D: onp.ArrayND[np.float64], order: int, factor: float) -> None: ...
-def solve_bdf_system(
-    fun: Callable[[float, onp.ArrayND[_InexactT]], onp.ToComplex1D],
+def solve_bdf_system[ScalarT: np.float64 | np.complex128](
+    fun: Callable[[float, onp.ArrayND[ScalarT]], onp.ToComplex1D],
     t_new: onp.ToFloat,
-    y_predict: onp.ArrayND[_InexactT],
+    y_predict: onp.ArrayND[ScalarT],
     c: float,
     psi: onp.ArrayND[np.float64],
     LU: _FuncLU,
     solve_lu: _FuncSolveLU,
     scale: onp.ArrayND[np.float64],
     tol: float,
-) -> tuple[bool, int, onp.ArrayND[_InexactT], onp.ArrayND[_InexactT]]: ...
+) -> tuple[bool, int, onp.ArrayND[ScalarT], onp.ArrayND[ScalarT]]: ...

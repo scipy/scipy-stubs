@@ -7,8 +7,8 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-_ScalarT = TypeVar("_ScalarT", bound=np.float64 | np.complex128, default=np.float64 | Any)
-_ScalarT_co = TypeVar("_ScalarT_co", bound=npc.inexact, default=np.float64 | Any, covariant=True)
+_ScalarT_co = TypeVar("_ScalarT_co", bound=np.float64 | np.complex128, default=np.float64 | Any, covariant=True)
+_InexactT_co = TypeVar("_InexactT_co", bound=npc.inexact, default=np.float64 | Any, covariant=True)
 
 type _ToFunReal = Callable[[float, onp.ArrayND[np.float64]], onp.ToFloatND]
 type _ToFunComplex = Callable[[float, onp.ArrayND[np.complex128]], onp.ToComplexND]
@@ -22,17 +22,17 @@ def check_arguments(
     fun: _ToFunComplex, y0: onp.ToJustComplexND, support_complex: Literal[True]
 ) -> Callable[[float, onp.ArrayND[np.complex128]], onp.ArrayND[np.complex128]]: ...
 
-class OdeSolver(Generic[_ScalarT]):
+class OdeSolver(Generic[_ScalarT_co]):
     TOO_SMALL_STEP: ClassVar[str] = ...
 
     t: float
     t_old: float
     t_bound: float
-    y: onp.ArrayND[_ScalarT]
+    y: onp.ArrayND[_ScalarT_co]
     vectorized: bool
-    fun: Callable[[float, onp.ArrayND[_ScalarT]], onp.ArrayND[_ScalarT]]
-    fun_single: Callable[[float, onp.Array1D[_ScalarT]], onp.Array1D[_ScalarT]]
-    fun_vectorized: Callable[[float, onp.Array2D[_ScalarT]], onp.Array2D[_ScalarT]]
+    fun: Callable[[float, onp.ArrayND[_ScalarT_co]], onp.ArrayND[_ScalarT_co]]
+    fun_single: Callable[[float, onp.Array1D[_ScalarT_co]], onp.Array1D[_ScalarT_co]]
+    fun_vectorized: Callable[[float, onp.Array2D[_ScalarT_co]], onp.Array2D[_ScalarT_co]]
     direction: np.float64
     status: Literal["running", "finished", "failed"]
     n: int
@@ -69,9 +69,9 @@ class OdeSolver(Generic[_ScalarT]):
     @property
     def step_size(self, /) -> np.float64 | None: ...
     def step(self, /) -> str | None: ...
-    def dense_output(self, /) -> DenseOutput[_ScalarT]: ...
+    def dense_output(self, /) -> DenseOutput[_ScalarT_co]: ...
 
-class DenseOutput(Generic[_ScalarT_co]):
+class DenseOutput(Generic[_InexactT_co]):
     t_old: Final[float]
     t: Final[float]
     t_min: Final[float]
@@ -85,11 +85,11 @@ class DenseOutput(Generic[_ScalarT_co]):
 
     #
     @overload
-    def __call__(self, /, t: onp.ToFloat) -> onp.Array1D[_ScalarT_co]: ...
+    def __call__(self, /, t: onp.ToFloat) -> onp.Array1D[_InexactT_co]: ...
     @overload
-    def __call__(self, /, t: onp.ToFloatND) -> onp.ArrayND[_ScalarT_co]: ...
+    def __call__(self, /, t: onp.ToFloatND) -> onp.ArrayND[_InexactT_co]: ...
 
-class ConstantDenseOutput(DenseOutput[_ScalarT_co], Generic[_ScalarT_co]):
-    value: onp.ArrayND[_ScalarT_co]
+class ConstantDenseOutput(DenseOutput[_InexactT_co], Generic[_InexactT_co]):
+    value: onp.ArrayND[_InexactT_co]
 
-    def __init__(self, /, t_old: float, t: float, value: onp.ArrayND[_ScalarT_co]) -> None: ...
+    def __init__(self, /, t_old: float, t: float, value: onp.ArrayND[_InexactT_co]) -> None: ...

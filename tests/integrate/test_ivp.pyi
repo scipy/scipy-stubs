@@ -2,6 +2,7 @@ from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
+from optype.test import assert_subtype
 
 from scipy.integrate import BDF, DOP853, LSODA, RK23, RK45, DenseOutput, OdeSolution, OdeSolver, Radau
 
@@ -46,6 +47,7 @@ assert_type(_rk45.dense_output(), DenseOutput[np.float64 | Any])
 assert_type(RK45(_f_f64, 0.0, _any_nd, 10.0).dense_output(), DenseOutput[np.float64 | Any])
 assert_type(RK45(_f_f64_list, 0.0, _f_list, 10.0), RK45[np.float64])
 assert_type(RK45(_f_c128_list, 0.0, _c_list, 10.0), RK45[np.complex128])
+assert_subtype[OdeSolver](RK45(_f_c128, 0.0, _c128_nd, 10.0))
 
 ###
 # OdeSolver
