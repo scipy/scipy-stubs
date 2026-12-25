@@ -1,3 +1,4 @@
+from collections.abc import Sequence
 from typing import Any, Never, overload
 
 import numpy as np
@@ -10,7 +11,7 @@ from scipy._typing import AnyShape
 __all__ = ["log_softmax", "logsumexp", "softmax"]
 
 # `Just` keeps `ArrayND[Any]` gradual
-type _ToBool_D = onp.ToBool | op.Just[onp.ArrayND[np.bool]] | onp.SequenceND[bool]
+type _ToBool_D = onp.ToBool | op.Just[onp.ArrayND[np.bool]] | Sequence[bool] | Sequence[Sequence[bool]]
 
 # Mypy reports four false positive `overload-overlap` only with `numpy<2.1`
 # mypy: disable-error-code="overload-overlap"

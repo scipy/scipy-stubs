@@ -83,6 +83,10 @@ assert_type(
     logsumexp(f16_1d, b=py_f_1d, return_sign=True),
     tuple[onp.ArrayND[np.float64 | Any] | Any, onp.ArrayND[np.float64 | Any] | Any],
 )
+assert_type(
+    logsumexp(f16_1d, b=[1.0, -1.0], return_sign=True),
+    tuple[onp.ArrayND[np.float64 | Any] | Any, onp.ArrayND[np.float64 | Any] | Any],
+)
 
 # softmax
 
