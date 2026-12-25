@@ -26,7 +26,7 @@ type _JustAnyShape = tuple[Never, Never, Never, Never]
 
 @overload  # nd float64
 def svd(
-    a: onp.ToArrayND[float, npc.floating80 | npc.floating64 | npc.integer | np.bool],
+    a: onp.ToArrayND[float, npc.floating80 | npc.floating64 | npc.integer64 | npc.integer32],
     full_matrices: bool = True,
     compute_uv: Literal[True] = True,
     overwrite_a: bool = False,
@@ -35,7 +35,7 @@ def svd(
 ) -> _SVD_ND[np.float64, np.float64]: ...
 @overload  # nd float32
 def svd(
-    a: onp.CanArrayND[np.float32 | np.float16],
+    a: onp.CanArrayND[np.float32 | np.float16 | npc.integer16 | npc.integer8 | np.bool],
     full_matrices: bool = True,
     compute_uv: Literal[True] = True,
     overwrite_a: bool = False,
@@ -62,7 +62,7 @@ def svd(
 ) -> _SVD_ND[np.complex64, np.float32]: ...
 @overload  # nd float64 | complex128, compute_uv=False (keyword)
 def svd(
-    a: onp.ToArrayND[complex, npc.inexact80 | npc.inexact64 | npc.integer | np.bool],
+    a: onp.ToArrayND[complex, npc.inexact80 | npc.inexact64 | npc.integer64 | npc.integer32],
     full_matrices: bool = True,
     *,
     compute_uv: Literal[False],
@@ -72,7 +72,7 @@ def svd(
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # nd float32 | complex64, compute_uv=False (keyword)
 def svd(
-    a: onp.CanArrayND[npc.inexact32 | np.float16],
+    a: onp.CanArrayND[npc.inexact32 | npc.number16 | npc.integer8 | np.bool],
     full_matrices: bool = True,
     *,
     compute_uv: Literal[False],
