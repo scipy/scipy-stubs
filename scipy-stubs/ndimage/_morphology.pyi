@@ -1079,6 +1079,15 @@ def distance_transform_cdt(
     distances: onp.ArrayND[np.int32],
     indices: None = None,
 ) -> onp.ArrayND[np.int32]: ...
+@overload  # known shape, return_distances=True (default), return_indices=False (default)
+def distance_transform_cdt[ShapeT: onp.AtLeast1D](
+    input: onp.ArrayND[npc.floating | npc.integer | np.bool, ShapeT],
+    metric: _Metric2 | _Metric3 | onp.ToFloatND = "chessboard",
+    return_distances: Literal[True] = True,
+    return_indices: Literal[False] = False,
+    distances: None = None,
+    indices: None = None,
+) -> onp.ArrayND[np.int32, ShapeT]: ...
 @overload  # return_distances=True (default), return_indices=False (default)
 def distance_transform_cdt(
     input: onp.ToFloatND,
@@ -1087,7 +1096,7 @@ def distance_transform_cdt(
     return_indices: Literal[False] = False,
     distances: None = None,
     indices: None = None,
-) -> onp.ArrayND[np.int32, _ShapeT]: ...
+) -> onp.ArrayND[np.int32]: ...
 @overload  # return_distances=True (default), return_indices=True
 def distance_transform_cdt(
     input: onp.ToFloatND,
@@ -1160,6 +1169,15 @@ def distance_transform_edt(
     distances: onp.ArrayND[np.float64],
     indices: None = None,
 ) -> onp.ArrayND[np.int32]: ...
+@overload  # known shape, return_distances=True (default), return_indices=False (default)
+def distance_transform_edt[ShapeT: onp.AtLeast1D](
+    input: onp.ArrayND[npc.floating | npc.integer | np.bool, ShapeT],
+    sampling: onp.ToFloat | onp.ToFloat1D | None = None,
+    return_distances: Literal[True] = True,
+    return_indices: Literal[False] = False,
+    distances: None = None,
+    indices: None = None,
+) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # return_distances=True (default), return_indices=False (default)
 def distance_transform_edt(
     input: onp.ToFloatND,
@@ -1168,7 +1186,7 @@ def distance_transform_edt(
     return_indices: Literal[False] = False,
     distances: None = None,
     indices: None = None,
-) -> onp.ArrayND[np.float64, _ShapeT]: ...
+) -> onp.ArrayND[np.float64]: ...
 @overload  # return_distances=True (default), return_indices=True
 def distance_transform_edt(
     input: onp.ToFloatND,
