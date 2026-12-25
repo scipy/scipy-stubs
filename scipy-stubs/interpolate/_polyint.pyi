@@ -135,7 +135,7 @@ class KroghInterpolator(_Interpolator1DWithDerivatives[_YT_co], Generic[_YT_co, 
     def __init__(
         self: KroghInterpolator[np.float64, np.float64],
         /,
-        xi: onp.ToJustFloat64_1D | onp.ToJustInt64_1D,
+        xi: onp.ToJustFloat64_1D | onp.ToJustInt64_1D | Sequence[float],
         yi: onp.ToFloatND,
         axis: int = 0,
     ) -> None: ...
@@ -143,7 +143,7 @@ class KroghInterpolator(_Interpolator1DWithDerivatives[_YT_co], Generic[_YT_co, 
     def __init__(
         self: KroghInterpolator[np.complex128, np.float64],
         /,
-        xi: onp.ToJustFloat64_1D | onp.ToJustInt64_1D,
+        xi: onp.ToJustFloat64_1D | onp.ToJustInt64_1D | Sequence[float],
         yi: onp.ToJustComplexND,
         axis: int = 0,
     ) -> None: ...
