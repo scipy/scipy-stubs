@@ -22,6 +22,7 @@ _f32_list: list[np.float32]
 _f32_1d: onp.Array1D[np.float32]
 _f32_nd: onp.ArrayND[np.float32]
 _i32_1d: onp.Array1D[np.int32]
+_i32_nd: onp.ArrayND[np.int32]
 _b_2d: onp.Array2D[np.bool]
 _i_2d: onp.Array2D[np.intp]
 
@@ -267,6 +268,7 @@ assert_type(csr_mat[csr_mat > 0], onp.Matrix[ScalarType])
 
 assert_type(csr_arr[_ixs], Any)
 assert_type(csr_arr[_idx], Any)
+assert_type(csr_arr[_i32_nd[:, None], _i32_1d], Any)
 assert_type(csr_vec[:, None], Any)
 assert_type(csr_arr[0, :, None], Any)
 assert_type(csr_vec[_intp], ScalarType)

@@ -55,16 +55,9 @@ type _ToSlice1 = (
     | tuple[None, int]
     | tuple[_ToSlice, onp.ToInt1D]
     | tuple[onp.ToInt1D, _ToSlice]
-)
-# axis-wise slice for 2d arrays (maintains only 2d shape)
-type _ToSlice2 = (
-    _ToSlice
     | tuple[_ToSlice, _ToSlice]
     | tuple[onp.Array2D[npc.integer], onp.ToInt1D]
     | tuple[onp.ToInt1D, onp.Array2D[npc.integer]]
-    | list[np.bool]
-    | list[bool]
-    | list[int]
 )
 
 _ScalarT_co = TypeVar("_ScalarT_co", bound=_Scalar, default=Any, covariant=True)
@@ -97,14 +90,20 @@ class IndexMixin(Generic[_ScalarT_co, _ShapeT_co]):
     def __getitem__[ST: _Scalar](self: sparray[ST], ixs: _ToIndex1Of2, /) -> coo_array[ST, tuple[int]]: ...  # type: ignore[misc]
     @overload
     def __getitem__(self, ixs: tuple[()], /) -> Self: ...
-    @overload
-    def __getitem__(self, ixs: tuple[_AsInt, ...], /) -> Any: ...
+    @overload  # tuple[int, ...] | (?d, 1d)  (workaround)
+    def __getitem__(
+        self,
+        ixs: (
+            tuple[_AsInt, ...]
+            | tuple[onp.ArrayND[npc.integer, _JustAnyShape], onp.ToIntStrict1D]
+            | tuple[onp.ToIntStrict1D, onp.ArrayND[npc.integer, _JustAnyShape]]
+        ),
+        /,
+    ) -> Any: ...
     @overload
     def __getitem__(self, ixs: _ToSlice1, /) -> Self: ...
     @overload
     def __getitem__[OutT](self: _CanInnerIndex[OutT, _2D], ixs: _ToIndex2Of2, /) -> OutT: ...
-    @overload
-    def __getitem__[Self2T: IndexMixin[Any, _2D]](self: Self2T, ixs: _ToSlice2, /) -> Self2T: ...
     @overload
     def __getitem__(self, ixs: tuple[_AsInt | _ToSlice | onp.ToInt1D | None, ...], /) -> Any: ...
 
@@ -118,8 +117,5 @@ class IndexMixin(Generic[_ScalarT_co, _ShapeT_co]):
     ) -> None: ...
     @overload
     def __setitem__(
-        self: IndexMixin[Any, _2D],
-        ix: _ToIndex1Of2 | _ToIndex2Of2 | _ToSlice1 | _ToSlice2,
-        x: onp.ToComplex | onp.ToComplexND | _spbase,
-        /,
+        self: IndexMixin[Any, _2D], ix: _ToIndex1Of2 | _ToIndex2Of2 | _ToSlice1, x: onp.ToComplex | onp.ToComplexND | _spbase, /
     ) -> None: ...
