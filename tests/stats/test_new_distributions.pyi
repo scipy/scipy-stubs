@@ -10,7 +10,9 @@ from scipy.stats._univariate_distribution._distributions import StandardNormal
 
 ###
 
+_any: Any
 _i64: np.int64
+_py_f: float
 _f32: np.float32
 _f64: np.float64
 _f64_1d: onp.Array1D[np.float64]
@@ -31,6 +33,12 @@ assert_type(_norm_1d_f32.mu, onp.Array1D[np.float32])
 assert_type(_norm_1d_f32.sigma, onp.Array1D[np.float32])
 
 assert_type(Normal(), StandardNormal)  # type:ignore[assert-type]
+assert_type(Normal(mu=2.0), Normal[tuple[()], np.float64])
+assert_type(Normal(sigma=2.0), Normal[tuple[()], np.float64])
+assert_type(Normal(mu=_f32), Normal[tuple[()], np.float32])
+assert_type(Normal(sigma=_f32), Normal[tuple[()], np.float32])
+assert_type(Normal(mu=_py_f), Normal[tuple[()], np.float64])
+assert_type(Normal(mu=_any).mean(), Any)  # pyright: ignore[reportUnknownMemberType]
 assert_type(Normal(mu=0.0, sigma=1.0), Normal[tuple[()], np.float64])
 assert_type(Normal(mu=_i64, sigma=_i64), Normal[tuple[()], np.float64])
 assert_type(Normal(mu=_f32, sigma=_f32), Normal[tuple[()], np.float32])
