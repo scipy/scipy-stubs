@@ -720,6 +720,11 @@ class _GetH[ST: npc.number]:
     assert_type(csr_mat.getH(), sparse.csc_matrix[ST])
 
 ###
+# nonzero
+
+assert_type(_coo_arr_3d_f64.nonzero(), tuple[onp.Array1D[np.int64 | Any], ...])
+
+###
 # reshape
 
 _shape_1d: tuple[int]
