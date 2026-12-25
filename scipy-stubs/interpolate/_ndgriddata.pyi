@@ -15,7 +15,7 @@ __all__ = ["CloughTocher2DInterpolator", "LinearNDInterpolator", "NearestNDInter
 _CT_co = TypeVar("_CT_co", bound=np.float64 | np.complex128, default=np.float64, covariant=True)
 
 type _Method = Literal["nearest", "linear", "cubic"]
-type _ToXi = onp.ToFloat2D | tuple[onp.ToFloat | onp.ToFloatND, ...]
+type _ToXi = onp.ToFloat1D | onp.ToFloat2D | tuple[onp.ToFloat | onp.ToFloatND, ...]
 
 @type_check_only
 class _TreeOptions(TypedDict, total=False):
