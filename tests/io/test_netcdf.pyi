@@ -6,6 +6,8 @@ from scipy.io import netcdf_file, netcdf_variable
 
 ###
 
+_py_f_1d: list[float]
+
 _file: netcdf_file
 
 _var_0d_i64: netcdf_variable[tuple[()], np.int64]
@@ -24,3 +26,6 @@ assert_type(_var_1d_i64.getValue(), int)
 assert_type(_var_0d_f32.getValue(), float)
 assert_type(_var_1d_f32.getValue(), float)
 assert_type(_var_1d_f32.units, Any)
+
+_var_1d_f32[0] = -9999
+_var_1d_f32[:] = _py_f_1d

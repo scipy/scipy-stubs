@@ -146,9 +146,7 @@ class netcdf_variable(Generic[_ShapeT_co, _ScalarT_co]):
     ) -> _ScalarT_co | onp.ArrayND[_ScalarT_co]: ...
 
     #
-    def __setitem__[ScalarT: np.generic](
-        self: netcdf_variable[tuple[int, ...], ScalarT], index: object, data: ScalarT | onp.ArrayND[ScalarT], /
-    ) -> None: ...
+    def __setitem__(self, index: object, data: object, /) -> None: ...
 
     #
     @type_check_only
