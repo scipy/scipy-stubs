@@ -62,6 +62,7 @@ _py_b_1d: list[bool]
 _py_i_1d: list[int]
 _py_f_1d: list[float]
 _py_c_1d: list[complex]
+_py_fc_1d: list[float | complex]
 _b_1d: onp.Array1D[np.bool]
 _i8_1d: onp.Array1D[np.int8]
 _u8_1d: onp.Array1D[np.uint8]
@@ -497,6 +498,7 @@ assert_type(unique_roots(_f64_1d), tuple[onp.Array1D[np.float64], onp.Array1D[np
 assert_type(unique_roots(_py_i_1d), tuple[onp.Array1D[np.int_], onp.Array1D[np.int_]])
 assert_type(unique_roots(_c128_1d), tuple[onp.Array1D[np.complex128], onp.Array1D[np.int_]])
 assert_type(unique_roots(_py_i_1d, rtype="avg"), tuple[onp.Array1D[Any], onp.Array1D[np.int_]])
+assert_subtype[tuple[onp.Array1D[Any], onp.Array1D[np.int_]]](unique_roots(_py_fc_1d))
 
 # residue
 
