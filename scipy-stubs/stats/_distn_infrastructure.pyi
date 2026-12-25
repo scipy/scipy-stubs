@@ -98,7 +98,7 @@ type _Moment4 = L[
 type _MomentType = L[0, 1]
 type _FitMethod = L["MLE", "mle", "MM", "mm"]
 # workaround for https://github.com/python/mypy/issues/22723
-type _FitOptimizer[FuncT: Callable[..., onp.ToFloat], X0T: onp.ToFloat | onp.ToFloat1D] = (
+type _FitOptimizer[FuncT: Callable[..., onp.ToFloat | onp.ToFloat1D], X0T: onp.ToFloat | onp.ToFloat1D] = (
     Callable[Concatenate[FuncT, X0T, ...], onp.ToFloat1D]
     | Callable[[FuncT, X0T], onp.ToFloat1D]
     | L["bfgs", "cg", "powell", "slsqp", "fmin_bfgs", "fmin_cg", "fmin_powell", "fmin_slsqp"]
@@ -784,7 +784,7 @@ class rv_continuous(_rv_mixin, rv_generic):
     def fit_loc_scale(self, /, data: _ToFloatOrND, *args: onp.ToFloat) -> _Tuple2[np.float64]: ...
 
     #
-    def fit[FuncT: Callable[..., onp.ToFloat], X0T: onp.ToFloat | onp.ToFloat1D](
+    def fit[FuncT: Callable[..., onp.ToFloat | onp.ToFloat1D], X0T: onp.ToFloat | onp.ToFloat1D](
         self,
         /,
         data: _ToFloatOrND | CensoredData[np.float64],
