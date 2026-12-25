@@ -468,51 +468,6 @@ def ppcc_plot(
 # technically this also supports conplex data, but since boxcox is only for real data, we limit to real here as well
 # NOTE: `?d` input is assumed to be 1d (0d result), and `Nd` to be >2d input or a tuple `axis` (>0d result)
 @overload
-def boxcox_llf(
-    lmb: _AsF64,
-    data: onp.ArrayND[npc.floating64 | npc.integer, _JustAnyShape],
-    *,
-    axis: int = 0,
-    keepdims: Literal[False] = False,
-    nan_policy: NanPolicy = "propagate",
-) -> np.float64 | Any: ...
-@overload
-def boxcox_llf(
-    lmb: _AsF64,
-    data: onp.ToArrayStrict1D[float, npc.floating64 | npc.integer],
-    *,
-    axis: int | None = 0,
-    keepdims: Literal[False] = False,
-    nan_policy: NanPolicy = "propagate",
-) -> np.float64: ...
-@overload
-def boxcox_llf(
-    lmb: _AsF64,
-    data: onp.ToArrayStrict2D[float, npc.floating64 | npc.integer],
-    *,
-    axis: int = 0,
-    keepdims: Literal[False] = False,
-    nan_policy: NanPolicy = "propagate",
-) -> onp.Array1D[np.float64]: ...
-@overload
-def boxcox_llf(
-    lmb: _AsF64,
-    data: onp.ToArrayND[float, npc.floating64 | npc.integer],
-    *,
-    axis: None,
-    keepdims: Literal[False] = False,
-    nan_policy: NanPolicy = "propagate",
-) -> np.float64: ...
-@overload
-def boxcox_llf(
-    lmb: _AsF64,
-    data: onp.ToArrayND[float, npc.floating64 | npc.integer],
-    *,
-    axis: int | tuple[int, ...] | None = 0,
-    keepdims: Literal[True],
-    nan_policy: NanPolicy = "propagate",
-) -> onp.ArrayND[np.float64]: ...
-@overload
 def boxcox_llf[FloatingT: npc.floating](
     lmb: op.JustFloat | op.JustInt,
     data: onp.ArrayND[FloatingT, _JustAnyShape],
@@ -557,6 +512,51 @@ def boxcox_llf[FloatingT: npc.floating](
     keepdims: Literal[True],
     nan_policy: NanPolicy = "propagate",
 ) -> onp.ArrayND[FloatingT]: ...
+@overload
+def boxcox_llf(
+    lmb: _AsF64,
+    data: onp.ArrayND[npc.floating64 | npc.integer, _JustAnyShape],
+    *,
+    axis: int = 0,
+    keepdims: Literal[False] = False,
+    nan_policy: NanPolicy = "propagate",
+) -> np.float64 | Any: ...
+@overload
+def boxcox_llf(
+    lmb: _AsF64,
+    data: onp.ToArrayStrict1D[float, npc.floating64 | npc.integer],
+    *,
+    axis: int | None = 0,
+    keepdims: Literal[False] = False,
+    nan_policy: NanPolicy = "propagate",
+) -> np.float64: ...
+@overload
+def boxcox_llf(
+    lmb: _AsF64,
+    data: onp.ToArrayStrict2D[float, npc.floating64 | npc.integer],
+    *,
+    axis: int = 0,
+    keepdims: Literal[False] = False,
+    nan_policy: NanPolicy = "propagate",
+) -> onp.Array1D[np.float64]: ...
+@overload
+def boxcox_llf(
+    lmb: _AsF64,
+    data: onp.ToArrayND[float, npc.floating64 | npc.integer],
+    *,
+    axis: None,
+    keepdims: Literal[False] = False,
+    nan_policy: NanPolicy = "propagate",
+) -> np.float64: ...
+@overload
+def boxcox_llf(
+    lmb: _AsF64,
+    data: onp.ToArrayND[float, npc.floating64 | npc.integer],
+    *,
+    axis: int | tuple[int, ...] | None = 0,
+    keepdims: Literal[True],
+    nan_policy: NanPolicy = "propagate",
+) -> onp.ArrayND[np.float64]: ...
 @overload
 def boxcox_llf(
     lmb: onp.ToFloat,
@@ -592,51 +592,6 @@ def boxcox_llf(
 # keep in sync with `boxcox_llf`
 # NOTE: `?d` input is assumed to be 1d (0d result), and `Nd` to be >2d input or a tuple `axis` (>0d result)
 @overload
-def yeojohnson_llf(
-    lmb: _AsF64,
-    data: onp.ArrayND[npc.floating64 | npc.integer, _JustAnyShape],
-    *,
-    axis: int = 0,
-    keepdims: Literal[False] = False,
-    nan_policy: NanPolicy = "propagate",
-) -> np.float64 | Any: ...
-@overload
-def yeojohnson_llf(
-    lmb: _AsF64,
-    data: onp.ToArrayStrict1D[float, npc.floating64 | npc.integer],
-    *,
-    axis: int | None = 0,
-    keepdims: Literal[False] = False,
-    nan_policy: NanPolicy = "propagate",
-) -> np.float64: ...
-@overload
-def yeojohnson_llf(
-    lmb: _AsF64,
-    data: onp.ToArrayStrict2D[float, npc.floating64 | npc.integer],
-    *,
-    axis: int = 0,
-    keepdims: Literal[False] = False,
-    nan_policy: NanPolicy = "propagate",
-) -> onp.Array1D[np.float64]: ...
-@overload
-def yeojohnson_llf(
-    lmb: _AsF64,
-    data: onp.ToArrayND[float, npc.floating64 | npc.integer],
-    *,
-    axis: None,
-    keepdims: Literal[False] = False,
-    nan_policy: NanPolicy = "propagate",
-) -> np.float64: ...
-@overload
-def yeojohnson_llf(
-    lmb: _AsF64,
-    data: onp.ToArrayND[float, npc.floating64 | npc.integer],
-    *,
-    axis: int | tuple[int, ...] | None = 0,
-    keepdims: Literal[True],
-    nan_policy: NanPolicy = "propagate",
-) -> onp.ArrayND[np.float64]: ...
-@overload
 def yeojohnson_llf[FloatingT: npc.floating](
     lmb: op.JustFloat | op.JustInt,
     data: onp.ArrayND[FloatingT, _JustAnyShape],
@@ -681,6 +636,51 @@ def yeojohnson_llf[FloatingT: npc.floating](
     keepdims: Literal[True],
     nan_policy: NanPolicy = "propagate",
 ) -> onp.ArrayND[FloatingT]: ...
+@overload
+def yeojohnson_llf(
+    lmb: _AsF64,
+    data: onp.ArrayND[npc.floating64 | npc.integer, _JustAnyShape],
+    *,
+    axis: int = 0,
+    keepdims: Literal[False] = False,
+    nan_policy: NanPolicy = "propagate",
+) -> np.float64 | Any: ...
+@overload
+def yeojohnson_llf(
+    lmb: _AsF64,
+    data: onp.ToArrayStrict1D[float, npc.floating64 | npc.integer],
+    *,
+    axis: int | None = 0,
+    keepdims: Literal[False] = False,
+    nan_policy: NanPolicy = "propagate",
+) -> np.float64: ...
+@overload
+def yeojohnson_llf(
+    lmb: _AsF64,
+    data: onp.ToArrayStrict2D[float, npc.floating64 | npc.integer],
+    *,
+    axis: int = 0,
+    keepdims: Literal[False] = False,
+    nan_policy: NanPolicy = "propagate",
+) -> onp.Array1D[np.float64]: ...
+@overload
+def yeojohnson_llf(
+    lmb: _AsF64,
+    data: onp.ToArrayND[float, npc.floating64 | npc.integer],
+    *,
+    axis: None,
+    keepdims: Literal[False] = False,
+    nan_policy: NanPolicy = "propagate",
+) -> np.float64: ...
+@overload
+def yeojohnson_llf(
+    lmb: _AsF64,
+    data: onp.ToArrayND[float, npc.floating64 | npc.integer],
+    *,
+    axis: int | tuple[int, ...] | None = 0,
+    keepdims: Literal[True],
+    nan_policy: NanPolicy = "propagate",
+) -> onp.ArrayND[np.float64]: ...
 @overload
 def yeojohnson_llf(
     lmb: onp.ToFloat,

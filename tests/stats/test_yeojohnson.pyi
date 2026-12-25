@@ -4,6 +4,7 @@ from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
+import optype.numpy.compat as npc
 from matplotlib.axes import Axes
 
 from scipy.stats import yeojohnson, yeojohnson_llf, yeojohnson_normmax, yeojohnson_normplot
@@ -19,6 +20,7 @@ _i8_1d: onp.Array1D[np.int8]
 _f16_1d: onp.Array1D[np.float16]
 _f32_1d: onp.Array1D[np.float32]
 _f64_1d: onp.Array1D[np.float64]
+_floating_1d: onp.Array1D[npc.floating]
 _f80_1d: onp.Array1D[np.float128]
 
 _py_float_2d: list[list[float]]
@@ -45,6 +47,7 @@ assert_type(yeojohnson_llf(0.5, _i8_1d), np.float64)
 assert_type(yeojohnson_llf(0.5, _f16_1d), np.float16)
 assert_type(yeojohnson_llf(0.5, _f32_1d), np.float32)
 assert_type(yeojohnson_llf(0.5, _f64_1d), np.float64)
+assert_type(yeojohnson_llf(0.5, _floating_1d), npc.floating)
 assert_type(yeojohnson_llf(0.5, _f80_1d), np.float128)
 
 assert_type(yeojohnson_llf(0.5, _py_float_1d, axis=None), np.float64)
