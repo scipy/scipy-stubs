@@ -303,7 +303,9 @@ class TransferFunction(LinearTimeInvariant[_PolesT_co, _PolesT_co, _DTT_co], Gen
         cls, num: onp.ToFloat32_1D | onp.ToFloat32_2D, den: onp.ToJustFloat32_1D, /, *, dt: None = None
     ) -> TransferFunctionContinuous[np.float32]: ...
     @overload
-    def __new__(cls, num: _ToFloat012D, den: _ToFloat01D, /, *, dt: None = None) -> TransferFunctionContinuous[_Float]: ...
+    def __new__(
+        cls, num: _ToFloat012D, den: _ToFloat01D, /, *, dt: None = None
+    ) -> TransferFunctionContinuous[np.float64 | Any]: ...
     @overload  # dlti
     def __new__[PolesT: _Float, DTT: onp.ToComplex | None](
         cls, system: dlti[PolesT, PolesT, DTT], /, *, dt: None = None
@@ -439,7 +441,7 @@ class ZerosPolesGain(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Gener
     @overload  # ~float, ~float, +float
     def __new__(
         cls, zeros: onp.ToJustFloat1D | onp.ToJustFloat2D, poles: onp.ToJustFloat1D, gain: onp.ToFloat, /, *, dt: None = None
-    ) -> ZerosPolesGainContinuous[_Float, _Float]: ...
+    ) -> ZerosPolesGainContinuous[np.float64 | Any, np.float64 | Any]: ...
     @overload  # ~float, ~float, +float
     def __new__[DTT: onp.ToComplex](
         cls, zeros: onp.ToJustFloat1D | onp.ToJustFloat2D, poles: onp.ToJustFloat1D, gain: onp.ToFloat, /, *, dt: DTT
@@ -638,7 +640,7 @@ class StateSpace(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Generic[_
     @overload
     def __new__(
         cls, A: _ToFloat012D, B: _ToFloat012D, C: _ToFloat012D, D: _ToFloat012D, /, *, dt: None = None
-    ) -> StateSpaceContinuous[_Float, _Float]: ...
+    ) -> StateSpaceContinuous[np.float64 | Any, np.float64 | Any]: ...
     @overload
     def __new__[DTT: onp.ToComplex](
         cls, A: _ToFloat012D, B: _ToFloat012D, C: _ToFloat012D, D: _ToFloat012D, /, *, dt: DTT
