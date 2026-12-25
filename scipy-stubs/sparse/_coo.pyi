@@ -43,7 +43,7 @@ type _ToShapeMin3D = tuple[SupportsIndex, SupportsIndex, SupportsIndex, *tuple[S
 
 type _IndexMask = _spbase[np.bool] | onp.ArrayND[np.bool]
 type _IndexSlice = _ToSlice | onp.ToJustInt1D | onp.ToJustBool1D | onp.ArrayND[npc.integer] | _IndexMask
-type _IndexAny = _AsInt | _IndexSlice | None
+type _IndexAny = _AsInt | _IndexSlice | onp.ToJustInt2D | None
 type _IndexSlice1D = _ToSlice | onp.ToJustIntStrict1D | onp.ToJustBoolStrict1D | _spbase[np.bool, tuple[int]]
 
 _ScalarT_co = TypeVar("_ScalarT_co", bound=_Scalar, default=Any, covariant=True)

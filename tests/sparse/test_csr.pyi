@@ -273,6 +273,7 @@ assert_type(csr_arr[_idx], Any)
 assert_type(csr_arr[_i32_nd[:, None], _i32_1d], Any)
 assert_type(csr_vec[:, None], Any)
 assert_type(csr_arr[0, :, None], Any)
+assert_type(csr_arr[_py_i_2d, _py_i_1d], Any)
 assert_type(csr_vec[_intp], ScalarType)
 assert_type(csr_arr[_intp, _intp], ScalarType)
 assert_type(csr_arr[_intp], coo_array[ScalarType, tuple[int]])
@@ -289,6 +290,7 @@ csr_vec[1:3] = 0
 csr_vec[_py_i_1d] = _py_f_1d
 csr_arr[_intp] = 0
 csr_arr[:, csr_vec > 0] = 1
+csr_arr[_py_i_2d, _py_i_1d] = 1
 
 # T
 assert_type(csr_vec.T, csr_array[ScalarType, tuple[int]])
