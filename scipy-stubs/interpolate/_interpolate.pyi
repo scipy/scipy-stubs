@@ -100,6 +100,19 @@ class interp1d(_Interpolator1D[Any], Generic[_YT_co]):  # legacy
         fill_value: _Interp1dFillValue | Literal["extrapolate"] = ...,  # np.nan
         assume_sorted: bool = False,
     ) -> None: ...
+    @overload  # x: ~f16|f32, y: ~f16|f32|c64, kind: linear
+    def __init__(
+        self: interp1d[Any],
+        /,
+        x: onp.ToJustFloat32_1D | onp.ToJustFloat16_1D,
+        y: onp.ToJustComplex64_ND | onp.ToJustFloat32_ND | onp.ToJustFloat16_ND,
+        kind: Literal["linear"] = "linear",
+        axis: _ToAxis = -1,
+        copy: bool = True,
+        bounds_error: bool | None = None,
+        fill_value: _Interp1dFillValue | Literal["extrapolate"] = ...,  # np.nan
+        assume_sorted: bool = False,
+    ) -> None: ...
     @overload  # ~f16|f32, kind: linear|slinear|quadratic|cubic|zero
     def __init__(
         self: interp1d[np.float64],
