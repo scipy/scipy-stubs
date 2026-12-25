@@ -151,6 +151,20 @@ def solve_ivp[FloatT: _Float, *Ts](
     args: tuple[*Ts],
     **options: Unpack[_SolverOptions],
 ) -> OdeResult[np.float64]: ...
+@overload  # float, args=<unknown length>
+def solve_ivp(  # type: ignore[overload-overlap]  # mypy false positive
+    fun: Callable[..., _ToFloatMax1D | onp.ToFloat2D],
+    t_span: onp.ToFloat1D,
+    y0: onp.ToFloat1D,
+    method: _IVPMethod = "RK45",
+    t_eval: onp.ToFloat1D | None = None,
+    dense_output: bool = False,
+    events: Callable[..., _Float] | Sequence[Callable[..., _Float]] | None = None,
+    vectorized: bool = False,
+    *,
+    args: Sequence[object],
+    **options: Unpack[_SolverOptions],
+) -> OdeResult[np.float64]: ...
 @overload  # complex, vectorized=False (default), args=None (default)
 def solve_ivp[FloatT: _Float](
     fun: Callable[[FloatT, _Complex1D], _ToComplexMax1D],
@@ -219,17 +233,3 @@ def solve_ivp[Inexact64T: np.float64 | np.complex128, *Ts](
     args: tuple[*Ts] | None = None,
     **options: Any,
 ) -> OdeResult[Inexact64T]: ...
-@overload  # float, args=<unknown length>
-def solve_ivp(
-    fun: Callable[..., _ToFloatMax1D | onp.ToFloat2D],
-    t_span: onp.ToFloat1D,
-    y0: onp.ToFloat1D,
-    method: _IVPMethod = "RK45",
-    t_eval: onp.ToFloat1D | None = None,
-    dense_output: bool = False,
-    events: Callable[..., _Float] | Sequence[Callable[..., _Float]] | None = None,
-    vectorized: bool = False,
-    *,
-    args: Sequence[object],
-    **options: Unpack[_SolverOptions],
-) -> OdeResult[np.float64 | Any]: ...

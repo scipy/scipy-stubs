@@ -54,6 +54,8 @@ class _Euler(OdeSolver[np.float64]):
 def exponential_decay(t: float, y: _ArrF64) -> _ArrF64: ...
 @type_check_only
 def _decay_vec(t: np.float64, y: _MatF64) -> _MatF64: ...
+@type_check_only
+def _decay_rate(t: float, y: _VecF64, a: float) -> _VecF64: ...
 
 assert_type(solve_ivp(exponential_decay, list_float, list_float).t, _VecF64)
 assert_type(solve_ivp(exponential_decay, list_float, list_float).y, _MatF64)
@@ -61,6 +63,7 @@ assert_type(solve_ivp(exponential_decay, list_float, list_float, args=()).y, _Ma
 assert_type(solve_ivp(exponential_decay, vec_f64, list_float).y, _MatF64)
 assert_type(solve_ivp(_decay_vec, list_float, list_float, vectorized=True).y, _MatF64)
 assert_type(solve_ivp(exponential_decay, list_float, list_float, method=_Euler, num_t_steps=16).y, _MatF64)
+assert_type(solve_ivp(_decay_rate, list_float, list_float, events=lambda _t, y, a: y[0] - a, args=(1.0,)).y, _MatF64)
 
 ###
 
@@ -82,11 +85,11 @@ def lotkavolterra(t: float, z: npt.NDArray[np.float64], a: float, b: float, c: f
 assert_type(solve_ivp(lotkavolterra, list_float, list_float, args=(1.5, 1, 3, 1)).y, _MatF64)
 assert_type(solve_ivp(lotkavolterra, list_float, list_float, args=(1.5, 1, 3, 1), dense_output=True).y, _MatF64)
 
-assert_type(solve_ivp(lotkavolterra, list_float, list_float, args=_params).y, onp.Array2D[np.float64 | Any])
-assert_type(solve_ivp(lotkavolterra, list_float, list_float, args=list_float).y, onp.Array2D[np.float64 | Any])
+assert_type(solve_ivp(lotkavolterra, list_float, list_float, args=_params).y, _MatF64)
+assert_type(solve_ivp(lotkavolterra, list_float, list_float, args=list_float).y, _MatF64)
 
 assert_type(solve_ivp(lotkavolterra, list_float, list_float, events=_lv_event, args=(1.5, 1, 3, 1)).y, _MatF64)
-assert_type(solve_ivp(lotkavolterra, list_float, list_float, events=_lv_event, args=_params).y, onp.Array2D[np.float64 | Any])
+assert_type(solve_ivp(lotkavolterra, list_float, list_float, events=_lv_event, args=_params).y, _MatF64)
 assert_type(solve_ivp(_lv_vec, list_float, list_float, events=_lv_event, vectorized=True, args=(1.5, 1, 3, 1)).y, _MatF64)
 assert_type(solve_ivp(lotkavolterra, list_float, list_float, method="Radau", jac=_lv_jac, args=(1.5, 1, 3, 1)).y, _MatF64)
 assert_type(solve_ivp(exponential_decay, list_float, list_float, method="BDF", jac=_i64_2d).y, _MatF64)
