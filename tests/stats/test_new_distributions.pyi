@@ -5,7 +5,7 @@ from typing import Any, assert_type
 import numpy as np
 import optype.numpy as onp
 
-from scipy.stats import Binomial, Logistic, Normal, Uniform, VonMises
+from scipy.stats import Binomial, Logistic, Normal, Uniform, VonMises, order_statistic
 from scipy.stats._univariate_distribution._distributions import StandardNormal
 
 ###
@@ -172,3 +172,9 @@ assert_type(_vonmises_0d_f64.moment(0, method="general"), np.complex128 | Any)
 assert_type(_vonmises_1d_f64.moment(0, method="general"), onp.Array1D[np.complex128 | Any])
 assert_type(_vonmises_0d_f64.skewness(method="quadrature"), np.float64)
 assert_type(_vonmises_0d_f64.kurtosis(method="quadrature"), np.float64)
+
+###
+# order_statistic
+
+assert_type(order_statistic(Normal(mu=0.0, sigma=1.0), r=3, n=5).r, np.float64)
+assert_type(order_statistic(_norm_1d_f32, r=3, n=5).n, onp.Array1D[np.float64])
