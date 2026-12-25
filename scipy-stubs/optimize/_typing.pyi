@@ -105,7 +105,10 @@ type _FDMethod = Literal["2-point", "3-point", "cs"]
 class _MinimizerKwargsBase(TypedDict, total=False):
     args: _Args
     hess: (
-        Callable[Concatenate[_Float1D, ...], onp.ToFloat2D | _spbase[Any, tuple[int, int]] | LinearOperator[Any, tuple[int, int]]]
+        Callable[
+            Concatenate[_Float1D, ...],
+            onp.ToFloat | onp.ToFloat2D | _spbase[Any, tuple[int, int]] | LinearOperator[Any, tuple[int, int]],
+        ]
         | _FDMethod
         | HessianUpdateStrategy
         | None

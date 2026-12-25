@@ -28,7 +28,7 @@ class _SHGOOptionsBase(TypedDict, total=False):
     maxtime: float
     minhgrd: int
     symmetry: Sequence[int] | bool
-    hess: _Fun1D[onp.ToFloat2D]
+    hess: _Fun1D[onp.ToFloat | onp.ToFloat2D]
     hessp: (
         Callable[Concatenate[onp.Array1D[np.float64], onp.Array1D[np.float64], ...], onp.ToFloat1D]
         # workaround for https://github.com/python/mypy/issues/22723
