@@ -1105,12 +1105,14 @@ assert_type(trimboth(_i16_1d, 0.1), onp.ArrayND[np.int16])
 assert_type(trimboth(_f64_1d, 0.1), onp.ArrayND[np.float64])
 assert_type(trimboth(_py_i_1d, 0.1), onp.ArrayND[np.int_])
 assert_type(trimboth(_py_f_1d, 0.1), onp.ArrayND[np.float64])
+assert_type(trimboth(_f64_1d, _f32_0d), onp.ArrayND[np.float64])
 
 # trim1
 
 assert_type(trim1(_f32_2d, 0.1, axis=None), onp.ArrayND[np.float32])
 assert_type(trim1(_py_i_2d, 0.1), onp.ArrayND[np.int_])
 assert_type(trim1(_py_f_2d, 0.1, "left"), onp.ArrayND[np.float64])
+assert_type(trim1(_f64_1d, _f32_0d), onp.ArrayND[np.float64])
 
 # trim_mean
 
@@ -1125,6 +1127,7 @@ assert_type(trim_mean(_f64_3d, 0.1, axis=(1, 2)), onp.ArrayND[np.float64] | Any)
 assert_type(trim_mean(_py_f_1d, 0.1), np.float64)
 assert_type(trim_mean(_f32_2d, 0.1), onp.Array1D[np.float32])
 assert_type(trim_mean(_py_f_2d, 0.1), onp.Array1D[np.float64])
+assert_type(trim_mean(_f64_1d, _f32_0d), np.float64)
 
 # f_oneway
 
