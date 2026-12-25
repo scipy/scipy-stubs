@@ -1,4 +1,4 @@
-from typing import assert_type
+from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
@@ -65,6 +65,8 @@ _f32_1d: onp.Array1D[np.float32]
 _f32_2d: onp.Array2D[np.float32]
 _f32_nd: onp.ArrayND[np.float32]
 
+_f64_1d: onp.Array1D[np.float64]
+
 _c64: np.complex64
 _c64_1d: onp.Array1D[np.complex64]
 _c64_2d: onp.Array2D[np.complex64]
@@ -95,6 +97,7 @@ assert_type(orthopoly1d(_py_f_1d, _py_f_1d, wfunc=lambda _: 1.0, eval_func=np.on
 assert_type(_orthopoly.limits, tuple[float, float])
 assert_type(_orthopoly.weights, onp.Array2D[np.float64])
 assert_type(_orthopoly.weight_func(1), float)
+assert_type(_orthopoly.weight_func(_f64_1d), onp.ArrayND[np.float64] | Any)
 assert_type(_orthopoly.normcoef, float)
 
 assert_type(_orthopoly(_orthopoly), np.poly1d)
