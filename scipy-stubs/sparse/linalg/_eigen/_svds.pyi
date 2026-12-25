@@ -51,9 +51,9 @@ def svds[ScalarT: npc.inexact32](
     rng: onp.random.ToRNG | None = None,
     options: Mapping[str, object] | None = None,
 ) -> tuple[onp.Array2D[ScalarT], onp.Array1D[np.float32], onp.Array2D[ScalarT]]: ...
-@overload  # return_singular_vectors=True  (default), int
-def svds[IntT: npc.integer](  # `IntT` keeps mypy from matching `Any`-dtype input here
-    A: _ToMatrix[IntT],
+@overload  # return_singular_vectors=True  (default), int|f16
+def svds[ScalarT: np.float16 | npc.integer](  # `ScalarT` keeps mypy from matching `Any`-dtype input here
+    A: _ToMatrix[ScalarT],
     k: int = 6,
     ncv: int | None = None,
     tol: float = 0,
@@ -65,9 +65,9 @@ def svds[IntT: npc.integer](  # `IntT` keeps mypy from matching `Any`-dtype inpu
     rng: onp.random.ToRNG | None = None,
     options: Mapping[str, object] | None = None,
 ) -> tuple[onp.Array2D[np.float64], onp.Array1D[np.float64], onp.Array2D[np.float64]]: ...
-@overload  # return_singular_vectors=False, f64|c128|int
+@overload  # return_singular_vectors=False, f64|c128|int|f16
 def svds(
-    A: _ToMatrix[npc.inexact64 | npc.integer],
+    A: _ToMatrix[npc.inexact64 | np.float16 | npc.integer],
     k: int = 6,
     ncv: int | None = None,
     tol: float = 0,
@@ -125,9 +125,9 @@ def svds[ScalarT: npc.inexact32](
     rng: onp.random.ToRNG | None = None,
     options: Mapping[str, object] | None = None,
 ) -> tuple[onp.Array2D[ScalarT], onp.Array1D[np.float32], None]: ...
-@overload  # return_singular_vectors="u", int
-def svds[IntT: npc.integer](  # `IntT` keeps mypy from matching `Any`-dtype input here
-    A: _ToMatrix[IntT],
+@overload  # return_singular_vectors="u", int|f16
+def svds[ScalarT: np.float16 | npc.integer](  # `ScalarT` keeps mypy from matching `Any`-dtype input here
+    A: _ToMatrix[ScalarT],
     k: int = 6,
     ncv: int | None = None,
     tol: float = 0,
@@ -170,9 +170,9 @@ def svds[ScalarT: npc.inexact32](
     rng: onp.random.ToRNG | None = None,
     options: Mapping[str, object] | None = None,
 ) -> tuple[None, onp.Array1D[np.float32], onp.Array2D[ScalarT]]: ...
-@overload  # return_singular_vectors="vh", int
-def svds[IntT: npc.integer](  # `IntT` keeps mypy from matching `Any`-dtype input here
-    A: _ToMatrix[IntT],
+@overload  # return_singular_vectors="vh", int|f16
+def svds[ScalarT: np.float16 | npc.integer](  # `ScalarT` keeps mypy from matching `Any`-dtype input here
+    A: _ToMatrix[ScalarT],
     k: int = 6,
     ncv: int | None = None,
     tol: float = 0,
