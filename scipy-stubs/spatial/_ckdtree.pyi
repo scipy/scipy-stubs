@@ -235,7 +235,7 @@ class cKDTree(_CythonMixin, Generic[_BoxSizeT_co, _BoxSizeDataT_co]):
         self,
         /,
         x: onp.ToFloatStrict2D,
-        r: onp.ToFloat,
+        r: onp.ToFloat | onp.ToFloatND,
         p: onp.ToFloat = 2.0,
         eps: onp.ToFloat = 0.0,
         workers: int | None = None,
@@ -247,7 +247,7 @@ class cKDTree(_CythonMixin, Generic[_BoxSizeT_co, _BoxSizeDataT_co]):
         self,
         /,
         x: onp.ToFloatStrict2D,
-        r: onp.ToFloat,
+        r: onp.ToFloat | onp.ToFloatND,
         p: onp.ToFloat = 2.0,
         eps: onp.ToFloat = 0.0,
         workers: int | None = None,
@@ -260,38 +260,13 @@ class cKDTree(_CythonMixin, Generic[_BoxSizeT_co, _BoxSizeDataT_co]):
         self,
         /,
         x: onp.ToFloatND,
-        r: onp.ToFloatND,
-        p: onp.ToFloat = 2.0,
-        eps: onp.ToFloat = 0.0,
-        workers: int | None = None,
-        return_sorted: bool | None = None,
-        return_length: L[False] = False,
-    ) -> onp.ArrayND[np.object_]: ...
-    @overload
-    def query_ball_point(
-        self,
-        /,
-        x: onp.ToFloatND,
-        r: onp.ToFloatND,
-        p: onp.ToFloat = 2.0,
-        eps: onp.ToFloat = 0.0,
-        workers: int | None = None,
-        return_sorted: bool | None = None,
-        *,
-        return_length: L[True],
-    ) -> onp.ArrayND[np.intp]: ...
-    @overload
-    def query_ball_point(
-        self,
-        /,
-        x: onp.ToFloatND,
         r: onp.ToFloat | onp.ToFloatND,
         p: onp.ToFloat = 2.0,
         eps: onp.ToFloat = 0.0,
         workers: int | None = None,
         return_sorted: bool | None = None,
         return_length: L[False] = False,
-    ) -> list[int] | onp.ArrayND[np.object_]: ...
+    ) -> onp.ArrayND[np.object_] | Any: ...
     @overload
     def query_ball_point(
         self,
@@ -304,7 +279,7 @@ class cKDTree(_CythonMixin, Generic[_BoxSizeT_co, _BoxSizeDataT_co]):
         return_sorted: bool | None = None,
         *,
         return_length: L[True],
-    ) -> np.intp | onp.ArrayND[np.intp]: ...
+    ) -> onp.ArrayND[np.intp] | Any: ...
 
     #
     def query_ball_tree(
