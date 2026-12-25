@@ -4645,9 +4645,17 @@ def pearsonr(
 ) -> PearsonRResult[np.float64 | Any, np.float64 | Any]: ...
 
 # NOTE: in practice, `spearmanr(a, b)` is mostly used with 1d input (0d result), and `spearmanr(a)` with >2 variables (2d result)
-@overload  # ?d, ?d
+@overload  # ?d, ?d|1d  (workaround)
 def spearmanr(
     a: _ToFloatStrictND,
+    b: _ToFloatStrictND | onp.ToFloatStrict1D,
+    axis: int = 0,
+    nan_policy: NanPolicy = "propagate",
+    alternative: Alternative = "two-sided",
+) -> _CorrelationResult[np.float64 | Any]: ...
+@overload  # ?d|1d, ?d  (workaround)
+def spearmanr(
+    a: _ToFloatStrictND | onp.ToFloatStrict1D,
     b: _ToFloatStrictND,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",

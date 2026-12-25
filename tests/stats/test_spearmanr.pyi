@@ -54,6 +54,8 @@ assert_type(spearmanr(_f64_2d).statistic, onp.Array2D[np.float64] | Any)
 assert_type(spearmanr(_i8_nd, _i8_nd).statistic, np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(spearmanr(_f16_nd, _f16_nd).statistic, np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(spearmanr(_f64_nd, _f64_nd).statistic, np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(spearmanr(_f64_nd, _f64_1d).statistic, np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(spearmanr(_f64_1d, _f64_nd).statistic, np.float64 | Any)  # pyrefly:ignore[assert-type]
 
 assert_type(spearmanr(_i8_nd).statistic, onp.Array2D[np.float64] | Any)
 assert_type(spearmanr(_f16_nd).statistic, onp.Array2D[np.float64] | Any)
