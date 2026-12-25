@@ -207,12 +207,12 @@ class LinearConstraint(_Constraint[tuple[int], np.float64]):
     def residual(self, /, x: onp.ToFloat1D) -> _Tuple2[onp.Array1D[np.float64]]: ...
 
 class NonlinearConstraint(Generic[_BoundT_co, _KeepFeasibleT_co]):
-    fun: Final[Callable[[onp.Array1D[np.float64]], onp.ToFloat | onp.ToFloat1D]]
+    fun: Callable[[onp.Array1D[np.float64]], onp.ToFloat | onp.ToFloat1D]
     lb: _BoundT_co
     ub: _BoundT_co
     keep_feasible: _KeepFeasibleT_co
-    finite_diff_rel_step: Final[onp.ToFloat | onp.ToFloat1D | None]
-    finite_diff_jac_sparsity: Final[_ToFloat2D | None]
+    finite_diff_rel_step: onp.ToFloat | onp.ToFloat1D | None
+    finite_diff_jac_sparsity: _ToFloat2D | None
     jac: _ToJac
     hess: _ToHess
 
