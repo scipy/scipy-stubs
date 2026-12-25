@@ -247,6 +247,8 @@ assert_type(sparse.kron(_coo_1d, _coo_1d), sparse.coo_array[ScalarType, tuple[in
 assert_type(sparse.kron(_coo_1d, _coo_1d, format="coo"), sparse.coo_array[ScalarType, tuple[int]])
 assert_type(sparse.kron(_coo_1d, _coo_1d, format="csr"), sparse.csr_array[ScalarType, tuple[int]])
 assert_type(sparse.kron(_coo_1d, _coo_1d, format="dok"), sparse.dok_array[ScalarType, tuple[int]])
+assert_type(sparse.kron(_coo_1d, csr_arr), sparse.bsr_array[ScalarType] | sparse.coo_array[ScalarType, tuple[int, int]])
+assert_type(sparse.kron(csr_arr, _coo_1d, format="csr"), sparse.csr_array[ScalarType, tuple[int, int]])
 assert_type(sparse.kron(_coo_3d, _coo_3d), sparse.coo_array[ScalarType, tuple[int, int, int]])
 assert_type(sparse.kron(_coo_3d, _coo_3d, format="coo"), sparse.coo_array[ScalarType, tuple[int, int, int]])
 assert_type(sparse.kron(_sparray_nd, _sparray_nd, format="coo"), sparse.coo_array[ScalarType, tuple[Any, ...]])
