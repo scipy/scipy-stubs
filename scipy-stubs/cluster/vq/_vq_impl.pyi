@@ -14,7 +14,9 @@ __all__ = ["ClusterError", "kmeans", "kmeans2", "py_vq", "vq", "whiten"]
 type _InitMethod = Literal["random", "points", "++", "matrix"]
 type _MissingMethod = Literal["warn", "raise"]
 
+type _ToFloat32_1D = onp.ToArray1D[int, np.float32 | np.float16 | npc.integer16 | npc.integer8]
 type _ToFloat32_2D = onp.ToArray2D[int, np.float32 | np.float16 | npc.integer16 | npc.integer8]
+type _AsFloat64_1D = onp.ToArray1D[float, npc.floating64 | npc.integer]
 type _AsFloat64_2D = onp.ToArray2D[float, npc.floating64 | npc.integer]
 
 # workaround for https://github.com/microsoft/pyright/issues/10232
@@ -102,7 +104,7 @@ def kmeans(
 @overload  # 1d float32
 def kmeans(
     obs: onp.ToJustFloat32Strict1D,
-    k_or_guess: int | _ToFloat32_2D,
+    k_or_guess: int | _ToFloat32_1D,
     iter: int = 20,
     thresh: float = 1e-5,
     check_finite: bool = True,
@@ -112,7 +114,7 @@ def kmeans(
 @overload  # 1d float64
 def kmeans(
     obs: onp.ToJustFloat64Strict1D,
-    k_or_guess: int | _AsFloat64_2D,
+    k_or_guess: int | _AsFloat64_1D,
     iter: int = 20,
     thresh: float = 1e-5,
     check_finite: bool = True,
@@ -122,7 +124,7 @@ def kmeans(
 @overload  # 1d floating
 def kmeans(
     obs: onp.ToJustFloatStrict1D,
-    k_or_guess: int | onp.ToFloat2D,
+    k_or_guess: int | onp.ToFloat1D,
     iter: int = 20,
     thresh: float = 1e-5,
     check_finite: bool = True,
@@ -163,7 +165,7 @@ def kmeans(
 @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
 def kmeans(
     obs: onp.ToJustFloatND,
-    k_or_guess: int | onp.ToFloat2D,
+    k_or_guess: int | onp.ToFloat1D | onp.ToFloat2D,
     iter: int = 20,
     thresh: float = 1e-5,
     check_finite: bool = True,
@@ -234,7 +236,7 @@ def kmeans2(
 @overload  # 1d float32
 def kmeans2(
     data: onp.ToJustFloat32Strict1D,
-    k: int | _ToFloat32_2D,
+    k: int | _ToFloat32_1D,
     iter: int = 10,
     thresh: float = 1e-5,
     minit: _InitMethod = "random",
@@ -246,7 +248,7 @@ def kmeans2(
 @overload  # 1d float64
 def kmeans2(
     data: onp.ToJustFloat64Strict1D,
-    k: int | _AsFloat64_2D,
+    k: int | _AsFloat64_1D,
     iter: int = 10,
     thresh: float = 1e-5,
     minit: _InitMethod = "random",
@@ -258,7 +260,7 @@ def kmeans2(
 @overload  # 1d floating
 def kmeans2(
     data: onp.ToJustFloatStrict1D,
-    k: int | onp.ToFloat2D,
+    k: int | onp.ToFloat1D,
     iter: int = 10,
     thresh: float = 1e-5,
     minit: _InitMethod = "random",
@@ -307,7 +309,7 @@ def kmeans2(
 @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
 def kmeans2(
     data: onp.ToJustFloatND,
-    k: int | onp.ToFloat2D,
+    k: int | onp.ToFloat1D | onp.ToFloat2D,
     iter: int = 10,
     thresh: float = 1e-5,
     minit: _InitMethod = "random",
