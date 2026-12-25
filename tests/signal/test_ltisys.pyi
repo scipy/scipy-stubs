@@ -171,12 +171,14 @@ assert_type(ZerosPolesGain(_u8_1d, _u8_1d, 5), ZerosPolesGainContinuous[Any, np.
 assert_type(ZerosPolesGain(_f64_1d, _f64_1d, 5), ZerosPolesGainContinuous[np.float64, np.float64])  # type: ignore[assert-type]
 assert_type(ZerosPolesGain(_f32_1d, _f32_1d, 5), ZerosPolesGainContinuous[np.float64 | Any, np.float64 | Any])  # type: ignore[assert-type]
 assert_type(ZerosPolesGain(_c128_1d, _f64_1d, 5), ZerosPolesGainContinuous[np.complex128, np.float64])  # type: ignore[assert-type]
+assert_type(ZerosPolesGain(_c128_1d, _i64_1d, 5), ZerosPolesGainContinuous[Any, np.float64 | Any])  # type: ignore[assert-type]
 assert_type(ZerosPolesGain(_i64_1d, _i64_1d, 5, dt=0.1), ZerosPolesGainDiscrete[np.int64, np.int64, float])  # type: ignore[assert-type]
 assert_type(ZerosPolesGain([], _i64_1d, [5], dt=0.1), ZerosPolesGainDiscrete[np.int64, np.int64, float])  # type: ignore[assert-type]
 assert_type(ZerosPolesGain(_u8_1d, _u8_1d, 5, dt=0.1), ZerosPolesGainDiscrete[Any, np.float64 | Any, float])  # type: ignore[assert-type]
 assert_type(ZerosPolesGain(_f64_1d, _f64_1d, 5, dt=0.1), ZerosPolesGainDiscrete[np.float64, np.float64, float])  # type: ignore[assert-type]
 assert_type(ZerosPolesGain(_f32_1d, _f32_1d, 5, dt=0.1), ZerosPolesGainDiscrete[np.float64 | Any, np.float64 | Any, float])  # type: ignore[assert-type]
 assert_type(ZerosPolesGain(_c128_1d, _f64_1d, 5, dt=0.1), ZerosPolesGainDiscrete[np.complex128, np.float64, float])  # type: ignore[assert-type]
+assert_type(ZerosPolesGain(_c128_1d, _i64_1d, 5, dt=0.1), ZerosPolesGainDiscrete[Any, np.float64 | Any, float])  # type: ignore[assert-type]
 assert_type(_zpk_cont_i64.to_tf(), TransferFunctionContinuous[np.float64])
 assert_type(_zpk_cont_i64.to_ss(), StateSpaceContinuous[np.float64, np.float64])
 assert_type(_zpk_disc_i64.to_tf(), TransferFunctionDiscrete[np.float64, float])
