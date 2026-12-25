@@ -570,6 +570,7 @@ assert_type(multivariate_t.cdf(_f_3d), onp.Array2D[np.float64])
 assert_type(multivariate_t(_f_1d).cdf(_f_3d), onp.Array2D[np.float64])
 
 assert_type(multivariate_t.entropy(df=_f), onp.Array0D[np.float64])
+assert_type(multivariate_t.entropy(_f, 1), onp.Array0D[np.float64])
 assert_type(multivariate_t(df=_f).entropy(), onp.Array0D[np.float64])
 
 assert_type(multivariate_t.rvs(), np.float64)

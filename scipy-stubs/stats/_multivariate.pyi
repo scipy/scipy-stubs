@@ -2121,7 +2121,11 @@ class multivariate_t_gen(multi_rv_generic):
 
     # NOTE: `loc` is ignored at runtime, so a 1d `shape` with more than one element raises.
     def entropy(
-        self, /, loc: onp.ToFloat1D | None = None, shape: onp.ToFloat | onp.ToFloat2D | None = 1, df: onp.ToFloat | None = 1
+        self,
+        /,
+        loc: onp.ToFloat | onp.ToFloat1D | None = None,
+        shape: onp.ToFloat | onp.ToFloat2D | None = 1,
+        df: onp.ToFloat | None = 1,
     ) -> onp.Array0D[np.float64]: ...
 
     #
