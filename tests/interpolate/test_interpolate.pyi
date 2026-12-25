@@ -75,6 +75,7 @@ assert_type(_ndppoly.derivative((1,)), NdPPoly[np.float64])
 assert_type(_ndppoly.derivative([1]), NdPPoly[np.float64])
 assert_type(_ndppoly.antiderivative((1,)), NdPPoly[np.float64])
 assert_type(_ndppoly.antiderivative([1]), NdPPoly[np.float64])
+assert_type(_ndppoly.integrate_1d(0.0, 1.0, 0), NdPPoly[np.float64] | Any)
 assert_type(_ndppoly.integrate(((0.0, 1.0),)), onp.ArrayND[np.float64])
 assert_type(_ndppoly.integrate([(0.0, 1.0)]), onp.ArrayND[np.float64])
 

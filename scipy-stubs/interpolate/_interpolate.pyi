@@ -506,7 +506,7 @@ class NdPPoly(Generic[_CT_co]):
     #
     def integrate_1d(
         self, /, a: onp.ToFloat, b: onp.ToFloat, axis: SupportsIndex, extrapolate: bool | None = None
-    ) -> Self | onp.ArrayND[_CT_co]: ...
+    ) -> Self | Any: ...
 
     #
     def integrate(
