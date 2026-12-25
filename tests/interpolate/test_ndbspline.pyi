@@ -11,6 +11,7 @@ from scipy.sparse.linalg import gcrotmk, spsolve
 
 ###
 
+_py_i_1d: list[int]
 _i64_1d: onp.Array1D[np.int64]
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
@@ -24,6 +25,7 @@ _ndbspl_f64: NdBSpline[np.float64]
 _ndbspl_c128: NdBSpline[np.complex128]
 
 assert_type(NdBSpline(_knots, _f64_nd, 3), NdBSpline[np.float64])
+assert_type(NdBSpline(_knots, _f64_nd, _py_i_1d), NdBSpline[np.float64])
 assert_type(_ndbspl_f64(_f64_nd), onp.ArrayND[np.float64])
 assert_type(_ndbspl_f64.derivative(_i64_1d), NdBSpline[np.float64])
 assert_type(_ndbspl_f64.k, tuple[np.int64, ...])

@@ -1,5 +1,5 @@
 import types
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from typing import Any, Concatenate, Generic, Self, SupportsIndex, overload, override
 from typing_extensions import TypeVar
 
@@ -16,7 +16,7 @@ __all__ = ["NdBSpline", "make_lsq_ndbspline"]
 _CT_co = TypeVar("_CT_co", bound=np.float64 | np.complex128, default=np.float64, covariant=True)
 
 type _ToKnots = tuple[onp.ToFloat1D, ...]
-type _ToDegrees = SupportsIndex | tuple[SupportsIndex, ...]
+type _ToDegrees = SupportsIndex | Sequence[SupportsIndex]
 
 type _DesignMatrix = csr_array[np.float64, tuple[int, int]]
 type _SolverFunc[ScalarT: np.generic] = Callable[
