@@ -84,7 +84,7 @@ class _MinimizeOptions(TypedDict, total=False):
     maxfev: int | None
     # TNC
     maxCGit: int
-    offset: _Floating
+    offset: _Floating | _Float1D | None
     stepmx: _Floating
     accuracy: _Floating
     minfev: _Floating
@@ -147,8 +147,8 @@ class _MinimizeOptions(TypedDict, total=False):
     eta: _Floating
     # trust-krylov
     inexact: bool
-    # TNC (list of floats), COBYQA (bool)
-    scale: Sequence[_Floating] | bool
+    # TNC (1d array), COBYQA (bool)
+    scale: Sequence[_Floating] | _Float1D | bool | None
     # trust-exact
     subproblem_maxiter: float
 
