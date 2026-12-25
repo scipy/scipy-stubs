@@ -1367,7 +1367,7 @@ def inv[ShapeT: tuple[int, ...]](
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # generic shape, as float32
 def inv[ShapeT: tuple[int, ...]](
-    a: onp.CanArrayND[np.float32 | npc.number16 | npc.integer8 | np.bool, ShapeT],
+    a: onp.CanArrayND[np.float32 | np.float16 | npc.integer16 | npc.integer8 | np.bool, ShapeT],
     overwrite_a: bool = False,
     check_finite: bool = True,
     *,
