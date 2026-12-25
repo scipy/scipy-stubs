@@ -96,6 +96,7 @@ assert_type(spsolve(f64_mat, b_f), onp.Array1D[np.float64])
 assert_type(spsolve(f64_mat, b_f2d), onp.Array2D[np.float64])
 assert_type(spsolve(c128_mat, b_c), onp.Array1D[np.complex128])
 assert_type(spsolve(c128_mat, b_c2d), onp.Array2D[np.complex128])
+assert_type(spsolve(f64_mat, b_c), onp.ArrayND[np.complex128 | Any])
 assert_type(spsolve(b_sparse, b_sparse, trans="T", rhs_block_size=2), csc_array[np.float64])
 
 # spsolve_triangular
@@ -103,6 +104,7 @@ assert_type(spsolve_triangular(f64_mat, b_f), onp.Array1D[np.float64])
 assert_type(spsolve_triangular(f64_mat, b_f2d), onp.Array2D[np.float64])
 assert_type(spsolve_triangular(c128_mat, b_c), onp.Array1D[np.complex128])
 assert_type(spsolve_triangular(c128_mat, b_c2d), onp.Array2D[np.complex128])
+assert_type(spsolve_triangular(f64_mat, b_c), onp.ArrayND[np.complex128 | Any])
 
 # splu
 assert_type(splu(i16_mat), SuperLU[np.float64])

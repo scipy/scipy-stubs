@@ -266,7 +266,7 @@ def spsolve(
     *,
     trans: _Trans = "N",
     rhs_block_size: int = 10,
-) -> onp.ArrayND[np.float64 | np.complex128]: ...
+) -> onp.ArrayND[np.complex128 | Any]: ...
 
 #
 @overload  # 2d float, 1d float
@@ -331,7 +331,7 @@ def spsolve_triangular(
     overwrite_A: bool = False,
     overwrite_b: bool = False,
     unit_diagonal: bool = False,
-) -> onp.ArrayND[np.float64 | np.complex128]: ...
+) -> onp.ArrayND[np.complex128 | Any]: ...
 
 # NOTE: keep in sync with `spilu`
 # NOTE: the mypy ignores work around a mypy bug in overload overlap checking
