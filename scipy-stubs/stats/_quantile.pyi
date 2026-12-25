@@ -219,7 +219,7 @@ def estimated_cdf[FloatT: npc.floating](
     axis: int | None = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] | None = None,
-) -> FloatT | onp.ArrayND[FloatT]: ...
+) -> FloatT | Any: ...
 @overload  # ?d +f64, 0d float (workaround)
 def estimated_cdf(
     x: onp.ArrayND[npc.integer, _JustND],
@@ -229,7 +229,7 @@ def estimated_cdf(
     axis: int | None = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] | None = None,
-) -> np.float64 | onp.ArrayND[np.float64]: ...
+) -> np.float64 | Any: ...
 @overload  # 1d T, 0d float
 def estimated_cdf[FloatT: npc.floating](
     x: onp.ToArrayStrict1D[FloatT, FloatT],

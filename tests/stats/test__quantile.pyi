@@ -104,8 +104,9 @@ assert_type(estimated_cdf(_f64_3d, 0.5), onp.Array2D[np.float64])
 assert_type(estimated_cdf(_f32_3d, 0.5), onp.Array2D[np.float32])
 assert_type(estimated_cdf(_py_f_2d, 0.5, axis=None), np.float64 | Any)
 assert_type(estimated_cdf(_f32_3d, 0.5, axis=None), np.float64 | Any)
-assert_subtype[onp.ArrayND[np.float64] | Any](estimated_cdf(_f64_nd, 0.5))
-assert_subtype[onp.ArrayND[np.float32] | Any](estimated_cdf(_f32_nd, 0.5))
+assert_type(estimated_cdf(_f64_nd, 0.5), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(estimated_cdf(_f32_nd, 0.5), np.float32 | Any)  # pyrefly:ignore[assert-type]
+assert_type(estimated_cdf(_i64_nd, 0.5), np.float64 | Any)  # pyrefly:ignore[assert-type]
 
 assert_type(estimated_cdf(_py_f_1d, 0.5, keepdims=True), onp.Array1D[np.float64])
 assert_type(estimated_cdf(_f64_1d, 0.5, keepdims=True), onp.Array1D[np.float64])
