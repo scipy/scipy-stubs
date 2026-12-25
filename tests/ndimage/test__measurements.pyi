@@ -46,6 +46,8 @@ _py_c_1d: list[complex]
 
 _i32_i64_nd: onp.ArrayND[np.int32 | np.int64]
 
+_dtype: str
+
 # helper function for labeled_comprehension
 def _stat_func(x: onp.ArrayND[np.float64]) -> np.float64: ...
 def _stat_func_with_positions(x: onp.ArrayND[np.float64], positions: onp.ArrayND[np.intp]) -> np.float64: ...
@@ -118,6 +120,9 @@ assert_type(labeled_comprehension(_f64_2d, _i32_1d, _intp_1d, np.mean, np.float6
 assert_type(labeled_comprehension(_f64_2d, _i32_1d, _intp_1d, _stat_func, float, None), onp.ArrayND[np.float64])
 # out_dtype: AnyComplex128DType -> ArrayND[np.complex128]
 assert_type(labeled_comprehension(_f64_2d, _i32_1d, _intp_1d, _stat_func, np.complex128, 0.0), onp.ArrayND[np.complex128])
+# out_dtype: other dtype-likes -> unknown dtype
+assert_type(labeled_comprehension(_f64_2d, _i32_1d, _intp_1d, _stat_func, _dtype, 0.0), onp.ArrayND[Any] | Any)
+assert_type(labeled_comprehension(_f64_2d, _i32_1d, _intp_1d, _stat_func, object, None), onp.ArrayND[Any] | Any)
 
 # labels=None with a non-None index raises ValueError at runtime
 labeled_comprehension(_f64_2d, None, 1, _stat_func, np.float64, 0.0)  # type: ignore[call-overload]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
