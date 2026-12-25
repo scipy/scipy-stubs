@@ -323,9 +323,9 @@ def johnson(
 @overload
 def yen(
     csgraph: _ToGraphArray,
-    source: int,
-    sink: int,
-    K: int,
+    source: onp.ToInt,
+    sink: onp.ToInt,
+    K: onp.ToInt,
     *,
     directed: bool = True,
     return_predecessors: onp.ToFalse = False,
@@ -334,9 +334,9 @@ def yen(
 @overload
 def yen(
     csgraph: _ToGraphArray,
-    source: int,
-    sink: int,
-    K: int,
+    source: onp.ToInt,
+    sink: onp.ToInt,
+    K: onp.ToInt,
     *,
     directed: bool = True,
     return_predecessors: onp.ToTrue,
