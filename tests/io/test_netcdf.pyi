@@ -1,3 +1,4 @@
+import gzip
 from typing import Any, assert_type
 
 import numpy as np
@@ -9,6 +10,7 @@ from scipy.io import netcdf_file, netcdf_variable
 
 _py_f_1d: list[float]
 
+_gzip_file: gzip.GzipFile
 _file: netcdf_file
 
 _var_0d_i64: netcdf_variable[tuple[()], np.int64]
@@ -20,6 +22,7 @@ _i64_1d: onp.Array1D[np.int64]
 
 ###
 
+assert_type(netcdf_file(_gzip_file), netcdf_file)
 assert_type(_file.createDimension("time", 10), None)
 assert_type(_file.createVariable("temperature", np.float32, ("time",)), netcdf_variable[tuple[Any, ...], np.float32])
 assert_type(_file.history, Any)

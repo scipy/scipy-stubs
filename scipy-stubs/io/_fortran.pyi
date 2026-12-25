@@ -1,11 +1,11 @@
-from typing import Any, Literal, Self, overload
+from typing import IO, Any, Literal, Self, overload
 
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from scipy._typing import ExitMixin
-from scipy.io._typing import FileLike
+from scipy.io._typing import FileName
 
 __all__ = ["FortranEOFError", "FortranFile", "FortranFormattingError"]
 
@@ -18,7 +18,7 @@ class FortranFile(ExitMixin):
     def __init__(
         self,
         /,
-        filename: FileLike[bytes],
+        filename: FileName | IO[bytes],
         mode: Literal["r", "w"] = "r",
         header_dtype: onp.AnyDType = np.uint32,  # ruff: ignore[complex-default-for-annotated-parameter-in-stub]
     ) -> None: ...
