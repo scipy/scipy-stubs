@@ -43,6 +43,7 @@ f16_2d: onp.Array2D[np.float16]
 f16_3d: onp.Array3D[np.float16]
 f16_nd: onp.ArrayND[np.float16]
 
+f32: np.float32
 f32_1d: onp.Array1D[np.float32]
 f32_2d: onp.Array2D[np.float32]
 f32_3d: onp.Array3D[np.float32]
@@ -370,6 +371,7 @@ assert_type(solve_circulant(f16_2d, f16_1d), onp.ArrayND[np.float64 | Any])
 
 assert_type(solve_circulant(f32_1d, f32_1d), onp.Array1D[np.float32])
 assert_type(solve_circulant(f32_1d, f32_1d_lit), onp.Array1D[np.float32])
+assert_type(solve_circulant(f32_1d, f32_1d, "lstsq", tol=f32), onp.Array1D[np.float32])
 assert_type(solve_circulant(f32_1d, f32_2d), onp.Array2D[np.float32])
 assert_type(solve_circulant(f32_1d, f32_3d), onp.ArrayND[np.float32])
 assert_type(solve_circulant(f32_2d, f32_1d), onp.ArrayND[np.float32])
@@ -492,6 +494,9 @@ assert_type(
 )
 assert_type(lstsq(f16_2d, f16_1d), tuple[onp.Array1D[np.float32], onp.ArrayND[np.float32], np.int64, onp.Array1D[np.float32]])
 assert_type(lstsq(f32_2d, f32_1d), tuple[onp.Array1D[np.float32], onp.ArrayND[np.float32], np.int64, onp.Array1D[np.float32]])
+assert_type(
+    lstsq(f32_2d, f32_1d, cond=f32), tuple[onp.Array1D[np.float32], onp.ArrayND[np.float32], np.int64, onp.Array1D[np.float32]]
+)
 assert_type(lstsq(f64_2d, f64_1d), tuple[onp.Array1D[np.float64], onp.ArrayND[np.float64], np.int64, onp.Array1D[np.float64]])
 assert_type(lstsq(f80_2d, f80_1d), tuple[onp.Array1D[np.float64], onp.ArrayND[np.float64], np.int64, onp.Array1D[np.float64]])
 assert_type(lstsq(c64_2d, c64_1d), tuple[onp.Array1D[np.complex64], onp.ArrayND[np.complex64], np.int64, onp.Array1D[np.float32]])
