@@ -17,6 +17,7 @@ _tf_nd: RigidTransform
 
 _rot_0d: Rotation[tuple[()]]
 _rot_1d: Rotation[tuple[int]]
+_rot_2d: Rotation[tuple[int, int]]
 _rot_nd: Rotation[tuple[Any, ...]]
 
 _f64_1d: onp.Array1D[np.float64]
@@ -104,7 +105,8 @@ assert_type(RigidTransform.from_components(_f64_1d, _rot_1d), RigidTransform[tup
 assert_type(RigidTransform.from_components(_f64_1d, _rot_nd), RigidTransform)
 assert_type(RigidTransform.from_components(_f64_2d, _rot_0d), RigidTransform[tuple[int]])
 assert_type(RigidTransform.from_components(_f64_2d, _rot_1d), RigidTransform[tuple[int]])
-assert_type(RigidTransform.from_components(_f64_2d, _rot_nd), RigidTransform[tuple[int]])
+assert_type(RigidTransform.from_components(_f64_2d, _rot_2d), RigidTransform)
+assert_subtype[RigidTransform](RigidTransform.from_components(_f64_2d, _rot_nd))
 assert_type(RigidTransform.from_components(_f64_nd, _rot_0d), RigidTransform)
 assert_type(RigidTransform.from_components(_f64_nd, _rot_1d), RigidTransform)
 assert_type(RigidTransform.from_components(_f64_nd, _rot_nd), RigidTransform)
