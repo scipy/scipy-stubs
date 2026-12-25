@@ -137,6 +137,8 @@ _py_i_2d: list[list[int]]
 _py_f_2d: list[list[float]]
 _py_c_2d: list[list[complex]]
 
+_py_f_3d: list[list[list[float]]]
+
 ###
 
 # NOTE: the pyrefly ignores are needed because of https://github.com/facebook/pyrefly/issues/4910
@@ -499,6 +501,8 @@ assert_type(tmean(_c128_nd, keepdims=True), onp.ArrayND[np.complex128])
 
 assert_type(tmean(_f32_3d, axis=0), onp.ArrayND[np.float32] | Any)
 assert_type(tmean(_i16_3d, axis=0), onp.ArrayND[np.float64] | Any)
+assert_type(tmean(_py_f_3d, axis=0), onp.ArrayND[np.float64] | Any)
+assert_type(tmean(_py_f_2d, axis=(0, 1)), onp.ArrayND[np.float64] | Any)
 
 assert_type(tmean(_i64_1d, (3, None)), np.float64)
 assert_type(tmean(_c128_1d, (None, 17)), np.complex128)
@@ -578,6 +582,7 @@ assert_type(tvar(_c128_nd, axis=None), np.complex128)
 
 assert_type(tvar(_f32_3d), onp.ArrayND[np.float32] | Any)
 assert_type(tvar(_i16_3d), onp.ArrayND[np.float64] | Any)
+assert_type(tvar(_py_f_3d), onp.ArrayND[np.float64] | Any)
 
 assert_type(tvar(_i64_1d, (3, None)), np.float64)
 assert_type(tvar(_c128_1d, (None, 17)), np.complex128)
@@ -795,6 +800,7 @@ assert_type(tmin(_c64_nd, axis=None), np.complex64)
 assert_type(tmin(_c128_nd, axis=None), np.complex128)
 
 assert_type(tmin(_f64_3d), onp.ArrayND[np.float64] | Any)
+assert_type(tmin(_py_f_3d), onp.ArrayND[np.float64 | Any] | Any)
 
 assert_type(tmin(_py_i_tuple), np.int_)
 assert_type(tmin([_py_i_tuple, _py_i_tuple]), onp.Array1D[np.int_])
@@ -878,6 +884,7 @@ assert_type(tmax(_c64_nd, axis=None), np.complex64)
 assert_type(tmax(_c128_nd, axis=None), np.complex128)
 
 assert_type(tmax(_f64_3d), onp.ArrayND[np.float64] | Any)
+assert_type(tmax(_py_f_3d), onp.ArrayND[np.float64 | Any] | Any)
 
 assert_type(tmax(_py_i_tuple), np.int_)
 assert_type(tmax([_py_i_tuple, _py_i_tuple]), onp.Array1D[np.int_])

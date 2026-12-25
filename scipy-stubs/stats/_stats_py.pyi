@@ -1507,9 +1507,9 @@ def tmean[InexactT: npc.inexact](
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
 ) -> onp.ArrayND[InexactT] | Any: ...
-@overload  # Nd +integer, axis=<given>
+@overload  # Nd +f64, axis=<given>
 def tmean(
-    a: onp.ArrayND[npc.integer | np.bool],
+    a: onp.ToArrayND[float, npc.integer | np.bool],
     limits: _RealLimits | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     *,
@@ -1659,9 +1659,9 @@ def tvar[InexactT: npc.inexact](
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
 ) -> onp.ArrayND[InexactT] | Any: ...
-@overload  # Nd +integer
+@overload  # Nd +f64
 def tvar(
-    a: onp.ArrayND[npc.integer | np.bool],
+    a: onp.ToArrayND[float, npc.integer | np.bool],
     limits: _RealLimits | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     axis: int | tuple[int, ...] = 0,
@@ -1884,6 +1884,16 @@ def tmin[ScalarT: npc.number | np.bool](
     *,
     keepdims: L[False] = False,
 ) -> onp.ArrayND[ScalarT] | Any: ...
+@overload  # Nd +complex
+def tmin(
+    a: onp.SequenceND[complex],
+    lowerlimit: _ComplexLimit | None = None,
+    axis: int | tuple[int, ...] = 0,
+    inclusive: bool = True,
+    nan_policy: NanPolicy = "propagate",
+    *,
+    keepdims: L[False] = False,
+) -> onp.ArrayND[np.float64 | Any] | Any: ...
 @overload  # ?d T@+number, axis=None
 def tmin[ScalarT: npc.number | np.bool](
     a: _ToGenericND[ScalarT],
@@ -2107,6 +2117,16 @@ def tmax[ScalarT: npc.number | np.bool](
     *,
     keepdims: L[False] = False,
 ) -> onp.ArrayND[ScalarT] | Any: ...
+@overload  # Nd +complex
+def tmax(
+    a: onp.SequenceND[complex],
+    upperlimit: _ComplexLimit | None = None,
+    axis: int | tuple[int, ...] = 0,
+    inclusive: bool = True,
+    nan_policy: NanPolicy = "propagate",
+    *,
+    keepdims: L[False] = False,
+) -> onp.ArrayND[np.float64 | Any] | Any: ...
 @overload  # ?d T@+number, axis=None
 def tmax[ScalarT: npc.number | np.bool](
     a: _ToGenericND[ScalarT],
