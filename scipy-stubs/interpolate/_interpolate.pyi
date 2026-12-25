@@ -15,7 +15,7 @@ __all__ = ["BPoly", "NdPPoly", "PPoly", "interp1d", "lagrange"]
 
 ###
 
-_CT_co = TypeVar("_CT_co", bound=np.float64 | np.complex128, default=np.float64, covariant=True)
+_CT_co = TypeVar("_CT_co", bound=npc.inexact, default=np.float64, covariant=True)
 _YT_co = TypeVar("_YT_co", bound=npc.inexact, default=Any, covariant=True)
 _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, ...], default=ShapeND, covariant=True)
 

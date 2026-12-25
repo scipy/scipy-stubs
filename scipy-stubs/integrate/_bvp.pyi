@@ -11,7 +11,7 @@ from scipy.sparse import csc_matrix
 
 ###
 
-_InexactT = TypeVar("_InexactT", bound=npc.inexact, default=np.float64 | np.complex128)
+_InexactT = TypeVar("_InexactT", bound=npc.inexact, default=np.float64 | Any)
 
 type _FunRHS[_InexactT: npc.inexact] = Callable[[onp.Array1D, onp.Array2D[_InexactT]], onp.ToArrayND[_InexactT, _InexactT]]
 type _FunRHS_p[_InexactT: npc.inexact] = Callable[
@@ -85,7 +85,6 @@ TERMINATION_MESSAGES: Final[dict[Literal[0, 1, 2, 3], str]] = ...
 # But because `BVPResult` doesn't share all members (and optional attributes
 # still aren't a thing), it was omitted as a base class here.
 class BVPResult(Generic[_InexactT]):
-    sol: Final[PPoly]
     x: Final[onp.Array1D[np.float64]]
     rms_residuals: Final[onp.Array1D[np.float64]]
     niter: Final[int]
@@ -93,6 +92,7 @@ class BVPResult(Generic[_InexactT]):
     message: Final[str]
     success: Final[bool]
 
+    sol: PPoly[_InexactT, tuple[int]]
     p: onp.Array1D[_InexactT] | Any
     y: onp.Array2D[_InexactT]
     yp: onp.Array2D[_InexactT]
