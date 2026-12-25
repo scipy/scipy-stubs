@@ -84,7 +84,7 @@ type _ToBlocks[T] = Seq[Seq[T | None]]
 type _ToBlocksSpArray[ScalarT: _Numeric] = _ToBlocks[_SpArray2D[ScalarT]]
 type _ToBlocksCanStackAs[ScalarT: _Numeric, T] = Seq[Seq[_CanStackAs[ScalarT, T]]]
 type _ToBlocksSparse[ScalarT: _Numeric] = _ToBlocks[_spbase[ScalarT]]
-type _ToBlocksUnkown = _ToBlocksSparse[_Numeric] | onp.ArrayND[np.object_]
+type _ToBlocksUnkown = _ToBlocks[_spbase | onp.ToComplex1D | onp.ToComplex2D] | onp.ArrayND[np.object_]
 
 type _ToMatsDiag[ScalarT: _Numeric] = Iterable[_spbase[ScalarT] | onp.ToArrayND[Never, ScalarT]]
 type _ToMatsDiagUnknown = Iterable[_spbase | onp.ArrayND[_Numeric] | complex | Seq[onp.ToComplex] | Seq[onp.ToComplex1D]]
@@ -2051,6 +2051,8 @@ def bmat(blocks: _ToBlocksSparse[Any], format: None = None, *, dtype: _ToDType) 
 def bmat(blocks: _ToBlocks[spmatrix[_Numeric]], format: _Format, *, dtype: _ToDType) -> _SpMatrix[Any]: ...
 @overload  # blocks: <unknown, unknown>, format: <otherwise>, dtype: <unknown>
 def bmat(blocks: _ToBlocksUnkown, format: _Format, *, dtype: _ToDType) -> _SpMatrix[Any] | _SpArray2D[Any]: ...
+@overload  # blocks: <unknown, unknown>, format: <default>, dtype: <unknown>
+def bmat(blocks: _ToBlocksUnkown, format: None = None, *, dtype: _ToDType) -> Any: ...
 
 #
 @overload  # type: ignore[performance-limit]  # mats: <array, known>, format: <default>, dtype: None
