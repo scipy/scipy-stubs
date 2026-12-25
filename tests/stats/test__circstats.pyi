@@ -15,6 +15,7 @@ _i16_2d: onp.Array2D[np.int16]
 _i16_3d: onp.Array3D[np.int16]
 _i16_nd: onp.ArrayND[np.int16]
 
+_f32: np.float32
 _f32_1d: onp.Array1D[np.float32]
 _f32_2d: onp.Array2D[np.float32]
 _f32_3d: onp.Array3D[np.float32]
@@ -52,6 +53,7 @@ assert_type(circmedian(_f32_1d), np.float32)
 assert_type(circmedian(_f64_2d, axis=None), np.float64)
 assert_type(circmedian(_f32_2d, axis=None), np.float32)
 assert_type(circmedian(_f64_2d), Any)
+assert_type(circmedian(_f32), np.float32)
 assert_type(circmedian(_f64), np.float64)
 
 ###
@@ -62,6 +64,7 @@ assert_type(circmean(_f64_nd, axis=None), np.float64)
 assert_type(circmean(_f64_nd, axis=(1, 2)), onp.ArrayND[np.float64] | Any)
 assert_type(circmean(_f64_nd, axis=(1, 2), keepdims=True), onp.ArrayND[np.float64])
 assert_type(circmean(_f32_1d), np.float32)
+assert_type(circmean(_f32), np.float32)
 assert_type(circmean(_f64), np.float64)
 
 ###
@@ -72,6 +75,7 @@ assert_type(circvar(_f64_nd, axis=None), np.float64)
 assert_type(circvar(_f64_nd, axis=(1, 2)), onp.ArrayND[np.float64] | Any)
 assert_type(circvar(_f64_nd, axis=(1, 2), keepdims=True), onp.ArrayND[np.float64])
 assert_type(circvar(_f32_1d), np.float32)
+assert_type(circvar(_f32), np.float32)
 assert_type(circvar(_f64), np.float64)
 
 ###
@@ -82,6 +86,7 @@ assert_type(circstd(_f64_nd, axis=None), np.float64)
 assert_type(circstd(_f64_nd, axis=(1, 2)), onp.ArrayND[np.float64] | Any)
 assert_type(circstd(_f64_nd, axis=(1, 2), keepdims=True), onp.ArrayND[np.float64])
 assert_type(circstd(_f32_1d), np.float32)
+assert_type(circstd(_f32), np.float32)
 assert_type(circstd(_f64), np.float64)
 
 ###
