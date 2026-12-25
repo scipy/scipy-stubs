@@ -70,11 +70,11 @@ type _ToTFContInexact64 = tuple[_ToC128Max2D, _ToC128Max1D]
 type _ToTFDisc = tuple[_ToFloat012D, _ToComplex01D, onp.ToFloat]
 
 # zeros, poles, gain
-type _ToZPKContFloat = tuple[_ToFloat01D, _ToFloat01D, onp.ToFloat]
-type _ToZPKContInexact = tuple[_ToComplex01D, _ToComplex01D, onp.ToFloat]
-type _ToZPKContInexact64 = tuple[_ToC128Max1D, _ToC128Max1D, onp.ToFloat]
+type _ToZPKContFloat = tuple[_ToFloat01D, _ToFloat01D, _ToFloat01D]
+type _ToZPKContInexact = tuple[_ToComplex01D, _ToComplex01D, _ToFloat01D]
+type _ToZPKContInexact64 = tuple[_ToC128Max1D, _ToC128Max1D, _ToFloat01D]
 # zeros, poles, gain, dt
-type _ToZPKDisc = tuple[_ToComplex01D, _ToComplex01D, onp.ToFloat, onp.ToFloat]
+type _ToZPKDisc = tuple[_ToComplex01D, _ToComplex01D, _ToFloat01D, onp.ToFloat]
 
 # A, B, C, D
 type _ToSSContInexact32[InexactT: npc.inexact32] = tuple[
@@ -126,14 +126,14 @@ class lti(LinearTimeInvariant[_ZerosT_co, _PolesT_co, None], Generic[_ZerosT_co,
     def __new__(cls, num: _ToComplex012D, den: _ToComplex01D, /) -> TransferFunctionContinuous[np.complex128 | Any]: ...
     @overload  # ~float, ~float, +float
     def __new__(
-        cls, zeros: onp.ToJustFloat1D, poles: onp.ToJustFloat1D, gain: onp.ToFloat, /
+        cls, zeros: onp.ToJustFloat1D, poles: onp.ToJustFloat1D, gain: _ToFloat01D, /
     ) -> ZerosPolesGainContinuous[np.float64 | Any]: ...
     @overload  # ~i64, ~i64, +float
     def __new__(
-        cls, zeros: onp.ToJustInt64_1D, poles: onp.ToJustInt64_1D, gain: onp.ToFloat, /
+        cls, zeros: onp.ToJustInt64_1D, poles: onp.ToJustInt64_1D, gain: _ToFloat01D, /
     ) -> ZerosPolesGainContinuous[np.int64, np.int64]: ...
     @overload  # +complex, +complex, +float
-    def __new__(cls, zeros: _ToComplex012D, poles: _ToComplex01D, gain: onp.ToFloat, /) -> ZerosPolesGainContinuous: ...
+    def __new__(cls, zeros: _ToComplex012D, poles: _ToComplex01D, gain: _ToFloat01D, /) -> ZerosPolesGainContinuous: ...
     @overload  # +float, +float, +float, +float
     def __new__(
         cls, A: _ToFloat012D, B: _ToFloat012D, C: _ToFloat012D, D: _ToFloat012D, /
@@ -145,7 +145,7 @@ class lti(LinearTimeInvariant[_ZerosT_co, _PolesT_co, None], Generic[_ZerosT_co,
     @overload
     def __init__(self, num: _ToComplex012D, den: onp.ToComplex | onp.ToComplex1D, /) -> None: ...
     @overload
-    def __init__(self, zeros: _ToComplex012D, poles: _ToComplex01D, gain: onp.ToFloat, /) -> None: ...
+    def __init__(self, zeros: _ToComplex012D, poles: _ToComplex01D, gain: _ToFloat01D, /) -> None: ...
     @overload
     def __init__(self, A: _ToComplex012D, B: _ToComplex012D, C: _ToComplex012D, D: _ToComplex012D, /) -> None: ...
 
@@ -249,15 +249,15 @@ class dlti(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Generic[_ZerosT
     ) -> TransferFunctionDiscrete[np.complex128 | Any, _DTT_co]: ...
     @overload  # ~float, ~float, +float
     def __new__(
-        cls, zeros: onp.ToJustFloat1D, poles: onp.ToJustFloat1D, gain: onp.ToFloat, /, *, dt: _DTT_co = ...
+        cls, zeros: onp.ToJustFloat1D, poles: onp.ToJustFloat1D, gain: _ToFloat01D, /, *, dt: _DTT_co = ...
     ) -> ZerosPolesGainDiscrete[_Float, _Float, _DTT_co]: ...
     @overload  # ~i64, ~i64, +float
     def __new__(
-        cls, zeros: onp.ToJustInt64_1D, poles: onp.ToJustInt64_1D, gain: onp.ToFloat, /, *, dt: _DTT_co = ...
+        cls, zeros: onp.ToJustInt64_1D, poles: onp.ToJustInt64_1D, gain: _ToFloat01D, /, *, dt: _DTT_co = ...
     ) -> ZerosPolesGainDiscrete[np.int64, np.int64, _DTT_co]: ...
     @overload  # +complex, +complex, +float
     def __new__(
-        cls, zeros: _ToComplex012D, poles: _ToComplex01D, gain: onp.ToFloat, /, *, dt: _DTT_co = ...
+        cls, zeros: _ToComplex012D, poles: _ToComplex01D, gain: _ToFloat01D, /, *, dt: _DTT_co = ...
     ) -> ZerosPolesGainDiscrete[Any, np.float64 | Any, _DTT_co]: ...
     @overload  # +float, +float, +float, +float
     def __new__(
@@ -272,7 +272,7 @@ class dlti(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Generic[_ZerosT
     @overload
     def __init__(self, num: _ToComplex012D, den: onp.ToComplex | onp.ToComplex1D, /, *, dt: _DTT_co = ...) -> None: ...
     @overload
-    def __init__(self, zeros: _ToComplex012D, poles: _ToComplex01D, gain: onp.ToFloat, /, *, dt: _DTT_co = ...) -> None: ...
+    def __init__(self, zeros: _ToComplex012D, poles: _ToComplex01D, gain: _ToFloat01D, /, *, dt: _DTT_co = ...) -> None: ...
     @overload
     def __init__(
         self, A: _ToComplex012D, B: _ToComplex012D, C: _ToComplex012D, D: _ToComplex012D, /, *, dt: _DTT_co = ...
@@ -475,37 +475,37 @@ class ZerosPolesGain(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Gener
         cls,
         zeros: onp.ToJustFloat64_1D | onp.ToJustFloat64_2D,
         poles: onp.ToJustFloat64_1D,
-        gain: onp.ToFloat,
+        gain: _ToFloat01D,
         /,
         *,
         dt: None = None,
     ) -> ZerosPolesGainContinuous[np.float64, np.float64]: ...
     @overload  # ~f64, ~f64, +float
     def __new__[DTT: onp.ToComplex](
-        cls, zeros: onp.ToJustFloat64_1D | onp.ToJustFloat64_2D, poles: onp.ToJustFloat64_1D, gain: onp.ToFloat, /, *, dt: DTT
+        cls, zeros: onp.ToJustFloat64_1D | onp.ToJustFloat64_2D, poles: onp.ToJustFloat64_1D, gain: _ToFloat01D, /, *, dt: DTT
     ) -> ZerosPolesGainDiscrete[np.float64, np.float64, DTT]: ...
     @overload  # ~i64, ~i64, +float
     def __new__(
-        cls, zeros: onp.ToJustInt64_1D | onp.ToJustInt64_2D, poles: onp.ToJustInt64_1D, gain: onp.ToFloat, /, *, dt: None = None
+        cls, zeros: onp.ToJustInt64_1D | onp.ToJustInt64_2D, poles: onp.ToJustInt64_1D, gain: _ToFloat01D, /, *, dt: None = None
     ) -> ZerosPolesGainContinuous[np.int64, np.int64]: ...
     @overload  # ~i64, ~i64, +float
     def __new__[DTT: onp.ToComplex](
-        cls, zeros: onp.ToJustInt64_1D | onp.ToJustInt64_2D, poles: onp.ToJustInt64_1D, gain: onp.ToFloat, /, *, dt: DTT
+        cls, zeros: onp.ToJustInt64_1D | onp.ToJustInt64_2D, poles: onp.ToJustInt64_1D, gain: _ToFloat01D, /, *, dt: DTT
     ) -> ZerosPolesGainDiscrete[np.int64, np.int64, DTT]: ...
     @overload  # ~float, ~float, +float
     def __new__(
-        cls, zeros: onp.ToJustFloat1D | onp.ToJustFloat2D, poles: onp.ToJustFloat1D, gain: onp.ToFloat, /, *, dt: None = None
+        cls, zeros: onp.ToJustFloat1D | onp.ToJustFloat2D, poles: onp.ToJustFloat1D, gain: _ToFloat01D, /, *, dt: None = None
     ) -> ZerosPolesGainContinuous[np.float64 | Any, np.float64 | Any]: ...
     @overload  # ~float, ~float, +float
     def __new__[DTT: onp.ToComplex](
-        cls, zeros: onp.ToJustFloat1D | onp.ToJustFloat2D, poles: onp.ToJustFloat1D, gain: onp.ToFloat, /, *, dt: DTT
+        cls, zeros: onp.ToJustFloat1D | onp.ToJustFloat2D, poles: onp.ToJustFloat1D, gain: _ToFloat01D, /, *, dt: DTT
     ) -> ZerosPolesGainDiscrete[_Float, _Float, DTT]: ...
     @overload  # ~c128, +f64, +float
     def __new__(
         cls,
         zeros: onp.ToJustComplex128_1D | onp.ToJustComplex128_2D,
         poles: onp.ToArray1D[float, npc.integer | npc.floating64],
-        gain: onp.ToFloat,
+        gain: _ToFloat01D,
         /,
         *,
         dt: None = None,
@@ -515,25 +515,25 @@ class ZerosPolesGain(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Gener
         cls,
         zeros: onp.ToJustComplex128_1D | onp.ToJustComplex128_2D,
         poles: onp.ToArray1D[float, npc.integer | npc.floating64],
-        gain: onp.ToFloat,
+        gain: _ToFloat01D,
         /,
         *,
         dt: DTT,
     ) -> ZerosPolesGainDiscrete[np.complex128, np.float64, DTT]: ...
     @overload  # +complex, +complex, +float
     def __new__(
-        cls, zeros: _ToComplex012D, poles: _ToComplex01D, gain: onp.ToFloat, /, *, dt: None = None
+        cls, zeros: _ToComplex012D, poles: _ToComplex01D, gain: _ToFloat01D, /, *, dt: None = None
     ) -> ZerosPolesGainContinuous[Any, np.float64 | Any]: ...
     @overload  # +complex, +complex, +float
     def __new__[DTT: onp.ToComplex](
-        cls, zeros: _ToComplex012D, poles: _ToComplex01D, gain: onp.ToFloat, /, *, dt: DTT
+        cls, zeros: _ToComplex012D, poles: _ToComplex01D, gain: _ToFloat01D, /, *, dt: DTT
     ) -> ZerosPolesGainDiscrete[Any, np.float64 | Any, DTT]: ...
 
     #
     @overload
     def __init__(self, system: LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], /, *, dt: None = None) -> None: ...
     @overload
-    def __init__(self, zeros: _ToComplex012D, poles: _ToComplex01D, gain: onp.ToFloat, /, *, dt: _DTT_co = ...) -> None: ...
+    def __init__(self, zeros: _ToComplex012D, poles: _ToComplex01D, gain: _ToFloat01D, /, *, dt: _DTT_co = ...) -> None: ...
 
     #
     @property
@@ -553,9 +553,9 @@ class ZerosPolesGain(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Gener
 
     #
     @property
-    def gain(self, /) -> float: ...
+    def gain(self, /) -> float | Any: ...
     @gain.setter
-    def gain(self, gain: float, /) -> None: ...
+    def gain(self, gain: _ToFloat01D, /) -> None: ...
 
     #
     @overload  # ~integer
@@ -615,7 +615,7 @@ class ZerosPolesGainDiscrete(
         self: ZerosPolesGainDiscrete[np.int64, np.int64, DTT],
         zeros: onp.ToJustInt64_1D | onp.ToJustInt64_2D,
         poles: onp.ToJustInt64_1D,
-        gain: onp.ToFloat,
+        gain: _ToFloat01D,
         /,
         *,
         dt: DTT = ...,
@@ -625,7 +625,7 @@ class ZerosPolesGainDiscrete(
         self: ZerosPolesGainDiscrete[np.float64, np.float64, DTT],
         zeros: onp.ToJustFloat64_1D | onp.ToJustFloat64_2D,
         poles: onp.ToJustFloat64_1D,
-        gain: onp.ToFloat,
+        gain: _ToFloat01D,
         /,
         *,
         dt: DTT = ...,
@@ -635,7 +635,7 @@ class ZerosPolesGainDiscrete(
         self: ZerosPolesGainDiscrete[_Float, _Float, DTT],
         zeros: onp.ToJustFloat1D | onp.ToJustFloat2D,
         poles: onp.ToJustFloat1D,
-        gain: onp.ToFloat,
+        gain: _ToFloat01D,
         /,
         *,
         dt: DTT = ...,
@@ -645,7 +645,7 @@ class ZerosPolesGainDiscrete(
         self: ZerosPolesGainDiscrete[np.complex128, np.float64, DTT],
         zeros: onp.ToJustComplex128_1D | onp.ToJustComplex128_2D,
         poles: onp.ToArray1D[float, npc.integer | npc.floating64],
-        gain: onp.ToFloat,
+        gain: _ToFloat01D,
         /,
         *,
         dt: DTT = ...,
@@ -655,7 +655,7 @@ class ZerosPolesGainDiscrete(
         self: ZerosPolesGainDiscrete[Any, np.float64 | Any, DTT],
         zeros: _ToComplex012D,
         poles: _ToComplex01D,
-        gain: onp.ToFloat,
+        gain: _ToFloat01D,
         /,
         *,
         dt: DTT = ...,
