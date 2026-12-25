@@ -82,6 +82,7 @@ assert_type(geometric_transform(_py_i_2d, _mapping), onp.ArrayND[np.int_])
 assert_type(geometric_transform(_py_f_2d, _mapping), onp.ArrayND[np.float64])
 assert_type(geometric_transform(_py_c_2d, _mapping), onp.ArrayND[np.complex128])
 assert_type(geometric_transform(_f64_2d, _mapping_2d), onp.Array2D[np.float64])
+assert_type(geometric_transform(_f64_2d, lambda c: (c[0] - 0.5, c[1])), onp.Array2D[np.float64])
 
 assert_type(geometric_transform(_f64_2d, _mapping, output=bool), onp.ArrayND[np.bool])
 assert_type(geometric_transform(_f64_2d, _mapping, output=int), onp.ArrayND[np.int_])

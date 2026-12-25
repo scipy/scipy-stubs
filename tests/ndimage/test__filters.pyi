@@ -361,6 +361,7 @@ assert_type(generic_laplace(complex_2d, _deriv), onp.ArrayND[Any])
 assert_subtype[onp.ArrayND[np.float64]](generic_laplace(i32_2d, _deriv, output=f64_2d))
 assert_subtype[onp.ArrayND[np.float64]](generic_laplace(f64_nd, _deriv_opt))
 assert_subtype[onp.ArrayND[np.float64]](generic_laplace(f64_nd, _deriv_args, extra_arguments=float_1d))
+assert_subtype[onp.Array2D[np.float64]](generic_laplace(f64_2d, lambda a, axis, output, mode, cval: a))
 
 ###
 # generic_gradient_magnitude
@@ -371,6 +372,7 @@ assert_type(generic_gradient_magnitude(complex_2d, _deriv), onp.ArrayND[Any])
 assert_subtype[onp.ArrayND[np.float64]](generic_gradient_magnitude(i32_2d, _deriv, output=f64_2d))
 assert_subtype[onp.ArrayND[np.float64]](generic_gradient_magnitude(f64_nd, _deriv_opt))
 assert_subtype[onp.ArrayND[np.float64]](generic_gradient_magnitude(f64_nd, _deriv_args, extra_arguments=float_1d))
+assert_subtype[onp.Array2D[np.float64]](generic_gradient_magnitude(f64_2d, lambda a, axis, output, mode, cval: a))
 
 ###
 # generic_filter1d
@@ -380,6 +382,7 @@ assert_type(generic_filter1d(float_2d, _filter1d, 3), onp.ArrayND[np.float64])
 assert_type(generic_filter1d(f64_nd, _filter1d, 3), onp.ArrayND[np.float64])
 assert_type(generic_filter1d(f64_2d, _llc, 3), onp.Array2D[np.float64])
 assert_type(generic_filter1d(i32_2d, _filter1d, 3, output=f64_2d), onp.ArrayND[np.float64])
+assert_type(generic_filter1d(f64_2d, lambda iline, oline: None, 3), onp.Array2D[np.float64])
 
 ###
 # generic_filter
@@ -390,6 +393,7 @@ assert_type(generic_filter(f64_nd, _filternd, size=3), onp.ArrayND[np.float64])
 assert_type(generic_filter(f64_2d, _filternd, footprint=f64_2d), onp.Array2D[np.float64])
 assert_type(generic_filter(f64_2d, _llc, size=3), onp.Array2D[np.float64])
 assert_type(generic_filter(i32_2d, _filternd, size=3, output=f64_2d), onp.ArrayND[np.float64])
+assert_type(generic_filter(f64_2d, lambda x: x.max(), size=3), onp.Array2D[np.float64])
 
 ###
 # vectorized_filter
