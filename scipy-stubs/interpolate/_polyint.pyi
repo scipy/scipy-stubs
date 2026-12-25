@@ -171,7 +171,7 @@ class BarycentricInterpolator(_Interpolator1DWithDerivatives[_YT_co], Generic[_Y
         self: BarycentricInterpolator[np.float64],
         /,
         xi: onp.ToFloat1D,
-        yi: onp.ToFloatND | None = None,
+        yi: onp.ToFloatND,
         axis: _ToAxis = 0,
         *,
         wi: onp.ArrayND[npc.floating | npc.integer] | None = None,
@@ -183,6 +183,17 @@ class BarycentricInterpolator(_Interpolator1DWithDerivatives[_YT_co], Generic[_Y
         /,
         xi: onp.ToFloat1D,
         yi: onp.ToJustComplexND,
+        axis: _ToAxis = 0,
+        *,
+        wi: onp.ArrayND[npc.floating | npc.integer] | None = None,
+        rng: onp.random.ToRNG | None = None,
+    ) -> None: ...
+    @overload  # yi: f64|c128 | None
+    def __init__(
+        self: BarycentricInterpolator[Any],
+        /,
+        xi: onp.ToFloat1D,
+        yi: onp.ToComplexND | None = None,
         axis: _ToAxis = 0,
         *,
         wi: onp.ArrayND[npc.floating | npc.integer] | None = None,
@@ -203,9 +214,11 @@ class BarycentricInterpolator(_Interpolator1DWithDerivatives[_YT_co], Generic[_Y
 
     #
     @overload
-    def set_yi(self: BarycentricInterpolator[np.float64], /, yi: onp.ToFloatND, axis: _ToAxis | None = None) -> None: ...
+    def set_yi(self: BarycentricInterpolator[np.float64], /, yi: onp.ToFloatND | None, axis: _ToAxis | None = None) -> None: ...
     @overload
-    def set_yi(self: BarycentricInterpolator[np.complex128], /, yi: onp.ToJustComplexND, axis: _ToAxis | None = None) -> None: ...
+    def set_yi(
+        self: BarycentricInterpolator[np.complex128], /, yi: onp.ToJustComplexND | None, axis: _ToAxis | None = None
+    ) -> None: ...
 
     #
     @overload
