@@ -1,5 +1,5 @@
 from collections.abc import Sequence
-from typing import assert_type
+from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
@@ -24,6 +24,8 @@ assert_type(res.fun, float | None)
 assert_type(res.x, np.ndarray[tuple[int], np.dtype[np.float64]] | None)
 assert_type(res.success, bool)
 assert_type(res.message, str)
+assert_type(res.lower.residual, onp.Array1D[np.float64] | Any)
+assert_type(res.ineqlin.marginals, onp.Array1D[np.float64] | Any)
 
 _1: OptimizeResult[np.float64] = linprog(c, bounds=bound)
 _2: OptimizeResult[np.float64] = linprog(c, bounds=bounds)
