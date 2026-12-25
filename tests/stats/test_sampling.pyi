@@ -35,6 +35,9 @@ class _DiscrRV:
 _cont: _ContRV
 _discr: _DiscrRV
 
+_i64_0d: np.int64
+
+_py_i_1d: list[int]
 _py_f_1d: list[float]
 _f64_1d: onp.Array1D[np.float64]
 
@@ -128,6 +131,7 @@ assert_type(_pinv.u_error(1_000).mean_absolute_error, float)
 assert_type(_pinv.qrvs(), np.float64)
 assert_type(_pinv.qrvs(d=2), onp.Array1D[np.float64] | Any)
 assert_type(_pinv.qrvs(4), onp.ArrayND[np.float64])
+assert_type(_pinv.qrvs(_i64_0d), onp.ArrayND[np.float64])
 assert_type(_pinv.qrvs(4, d=1, qmc_engine=Halton(1)), onp.ArrayND[np.float64])
 assert_type(_pinv.rvs(), float)
 assert_type(_pinv.rvs(3), onp.ArrayND[np.float64])
@@ -150,6 +154,7 @@ assert_type(_hinv.u_error().max_error, float)
 assert_type(_hinv.qrvs(), np.float64)
 assert_type(_hinv.qrvs(d=2), onp.Array1D[np.float64] | Any)
 assert_type(_hinv.qrvs(4, d=1, qmc_engine=Halton(1)), onp.ArrayND[np.float64])
+assert_type(_hinv.qrvs(_i64_0d), onp.ArrayND[np.float64])
 assert_type(_hinv.rvs(), float)
 assert_type(_hinv.rvs(3), onp.ArrayND[np.float64])
 
@@ -164,6 +169,7 @@ assert_type(DiscreteAliasUrn(_discr, domain=[0, 3]), DiscreteAliasUrn)
 
 assert_type(_dau.rvs(), int)
 assert_type(_dau.rvs(3), onp.ArrayND[np.int32])
+assert_type(_dau.rvs(_py_i_1d), onp.ArrayND[np.int32])
 
 ###
 # DiscreteGuideTable
