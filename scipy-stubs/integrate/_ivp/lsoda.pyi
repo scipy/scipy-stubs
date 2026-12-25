@@ -19,7 +19,7 @@ class LSODA(OdeSolver[np.float64]):
         max_step: float = ...,
         rtol: onp.ToFloat | onp.ToFloat1D = 0.001,
         atol: onp.ToFloat | onp.ToFloat1D = 1e-06,
-        jac: Callable[[float, onp.Array1D[np.float64]], onp.Array2D[np.float64]] | None = None,
+        jac: Callable[[float, onp.Array1D[np.float64]], onp.ToFloat2D | onp.ToFloat] | None = None,
         lband: int | None = None,
         uband: int | None = None,
         vectorized: bool = False,
