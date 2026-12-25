@@ -45,6 +45,8 @@ from scipy.stats._stats_py import SignificanceResult
 
 ###
 
+_i64_0d: np.int64
+
 _f32_1d: onp.Array1D[np.float32]
 _f32_nd: onp.ArrayND[np.float32]
 
@@ -121,6 +123,7 @@ assert_type(ppcc_max(_f64_2d), np.float64)
 
 assert_type(ppcc_plot(_f64_1d, 0.0, 2.0), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])
 assert_type(ppcc_plot(_f64_1d, 0.0, 2.0, plot=_ax), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])
+assert_type(ppcc_plot(_f64_1d, 0.0, 2.0, N=_i64_0d), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])
 
 ###
 # anderson

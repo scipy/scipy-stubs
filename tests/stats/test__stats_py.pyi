@@ -1076,6 +1076,8 @@ assert_type(percentileofscore(_f64_1d, _f64_nd), onp.ArrayND[np.float64])
 
 assert_type(cumfreq(_f64_1d), CumfreqResult)
 assert_type(relfreq(_f64_1d), RelfreqResult)
+assert_type(cumfreq(_f64_1d, _i64_0d), CumfreqResult)
+assert_type(relfreq(_f64_1d, _i64_0d), RelfreqResult)
 
 # obrientransform
 
