@@ -9,6 +9,7 @@ from scipy.optimize._shgo import OptimizeResult
 ###
 
 def _obj(x: onp.Array1D[np.float64]) -> float: ...
+def _obj_1d(x: onp.Array1D[np.float64]) -> onp.Array1D[np.float64]: ...
 def _obj_jac(x: onp.Array1D[np.float64]) -> tuple[float, onp.Array1D[np.float64]]: ...
 
 _f64_2d: onp.Array2D[np.float64]
@@ -29,5 +30,6 @@ assert_type(shgo(_obj, bounds=_f64_2d, minimizer_kwargs={"jac": None, "bounds": 
 assert_type(shgo(_obj, bounds=_f64_2d, minimizer_kwargs=_kwargs), OptimizeResult)
 assert_type(shgo(_obj_jac, bounds=_f64_2d, options={"jac": True}), OptimizeResult)
 
+assert_type(shgo(_obj_1d, bounds=_f64_2d), OptimizeResult)
 assert_type(shgo(lambda x: x[0], bounds=_f64_2d), OptimizeResult)
 assert_type(shgo(_obj, bounds=_f64_2d, options={"hessp": lambda x, p: p}), OptimizeResult)

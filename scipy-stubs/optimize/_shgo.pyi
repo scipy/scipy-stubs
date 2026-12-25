@@ -68,7 +68,7 @@ class OptimizeResult(_OptimizeResult):
 
 @overload
 def shgo(
-    func: _Fun1D[onp.ToFloat],
+    func: _Fun1D[onp.ToFloat | onp.ToFloat1D],
     bounds: _ToBounds,
     args: tuple[object, ...] = (),
     constraints: Constraints | None = None,
