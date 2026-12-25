@@ -1,3 +1,4 @@
+from _typeshed import Unused
 from collections.abc import Callable
 from typing import Concatenate
 
@@ -39,5 +40,5 @@ def direct(
     f_min_rtol: onp.ToFloat = 0.0001,
     vol_tol: onp.ToFloat = 1e-16,
     len_tol: onp.ToFloat = 1e-06,
-    callback: Callable[[onp.ToArray1D], None] | None = None,
+    callback: Callable[[onp.Array1D[np.float64]], Unused] | None = None,
 ) -> OptimizeResult: ...
