@@ -4,6 +4,7 @@ import numpy as np
 import optype.numpy as onp
 
 from scipy.interpolate import BSpline, CubicSpline, make_interp_spline, make_lsq_spline, make_smoothing_spline
+from scipy.sparse import csr_array
 
 # based on the example from
 # https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.BSpline.html
@@ -15,6 +16,7 @@ spl = BSpline(t, c, k)
 assert_type(spl, BSpline[np.float64])
 assert_type(spl(2.5), onp.ArrayND[np.float64])
 assert_type(BSpline.basis_element(t), BSpline[np.float64])
+assert_type(BSpline.design_matrix(2.5, t, k), csr_array[np.float64, tuple[int, int]])
 
 c_complex: list[complex]
 spl_complex = BSpline(t, c_complex, k)

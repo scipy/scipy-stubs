@@ -120,7 +120,7 @@ class BSpline(Generic[_CT_co]):
     #
     @classmethod
     def design_matrix(
-        cls, x: onp.ToFloat1D, t: onp.ToFloat1D, k: SupportsIndex, extrapolate: _Extrapolate = False
+        cls, x: onp.ToFloat | onp.ToFloat1D, t: onp.ToFloat1D, k: SupportsIndex, extrapolate: _Extrapolate = False
     ) -> csr_array[np.float64, tuple[int, int]]: ...
 
 #
