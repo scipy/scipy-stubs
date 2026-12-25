@@ -4,6 +4,7 @@ from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
+from optype.test import assert_subtype
 
 from scipy.interpolate import BPoly, BSpline, NdPPoly, PPoly, interp1d, lagrange  # pyrefly:ignore[deprecated]
 
@@ -69,6 +70,8 @@ assert_type(BPoly.from_derivatives(_f64_1d, _f64_nd), BPoly[np.float64])
 # NdPPoly
 
 _ndppoly: NdPPoly[np.float64]
+assert_type(NdPPoly.construct_fast(_f64_2d, (_f64_1d,)), NdPPoly[np.float64])
+assert_subtype[NdPPoly[np.float64 | np.complex128]](NdPPoly.construct_fast(_c128_2d, (_f64_1d,)))
 assert_type(_ndppoly(0.5), onp.ArrayND[np.float64])
 assert_type(_ndppoly(0.5, nu=[1]), onp.ArrayND[np.float64])
 assert_type(_ndppoly.derivative((1,)), NdPPoly[np.float64])
