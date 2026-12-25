@@ -113,6 +113,7 @@ assert_type(maxRstat(f64_2d, f64_2d, 0), onp.Array1D[np.float64])
 
 # dendrogram
 assert_type(dendrogram(f64_2d)["color_list"], list[str])
+assert_type(dendrogram(f64_2d, color_threshold="default")["color_list"], list[str])
 assert_type(dendrogram(f64_2d)["icoord"], list[list[float]])
 assert_type(dendrogram(f64_2d)["dcoord"], list[list[float]])
 assert_type(dendrogram(f64_2d)["ivl"], list[str])

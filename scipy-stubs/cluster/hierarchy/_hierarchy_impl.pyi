@@ -144,7 +144,7 @@ def dendrogram(
     Z: onp.ToFloat2D,
     p: int = 30,
     truncate_mode: _TruncateMode | None = None,
-    color_threshold: float | None = None,
+    color_threshold: float | Literal["default"] | None = None,
     get_leaves: bool = True,
     orientation: _Orientation = "top",
     labels: onp.ToArray1D[str, np.str_] | None = None,
