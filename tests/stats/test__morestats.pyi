@@ -105,6 +105,7 @@ assert_type(probplot(_py_i_1d, fit=False), tuple[onp.Array1D[np.float64], onp.Ar
 assert_type(probplot(_f32_1d, fit=False), tuple[onp.Array1D[np.float64], onp.ArrayND[np.float32]])
 assert_type(probplot(_f64_1d, sparams=None, fit=False), tuple[onp.Array1D[np.float64], onp.ArrayND[np.float64]])
 assert_type(probplot(_f64_1d, plot=_ax), tuple[tuple[onp.Array1D[np.float64], onp.ArrayND[np.float64]], _tuple3[np.float64]])
+assert_type(probplot(_f64_1d, dist="landau"), tuple[tuple[onp.Array1D[np.float64], onp.ArrayND[np.float64]], _tuple3[np.float64]])
 assert_type(probplot(_py_i_1d, _py_f), tuple[tuple[onp.Array1D[np.float64], onp.ArrayND[np.float64 | Any]], _tuple3[np.float64]])
 assert_type(probplot(_f32_1d, _py_f), tuple[tuple[onp.Array1D[np.float64], onp.ArrayND[np.float32]], _tuple3[np.float64]])
 assert_type(probplot(_f64_1d, _py_f), tuple[tuple[onp.Array1D[np.float64], onp.ArrayND[np.float64]], _tuple3[np.float64]])
@@ -117,6 +118,7 @@ assert_type(probplot(_f64_1d, _py_f_1d, fit=False), tuple[onp.Array1D[np.float64
 
 assert_type(ppcc_max(_f64_1d), np.float64)
 assert_type(ppcc_max(_f64_2d), np.float64)
+assert_type(ppcc_max(_f64_1d, dist="dweibull"), np.float64)
 
 ###
 # ppcc_plot
@@ -124,6 +126,7 @@ assert_type(ppcc_max(_f64_2d), np.float64)
 assert_type(ppcc_plot(_f64_1d, 0.0, 2.0), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])
 assert_type(ppcc_plot(_f64_1d, 0.0, 2.0, plot=_ax), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])
 assert_type(ppcc_plot(_f64_1d, 0.0, 2.0, N=_i64_0d), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])
+assert_type(ppcc_plot(_f64_1d, 1.0, 2.0, "dweibull"), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])
 
 ###
 # anderson
