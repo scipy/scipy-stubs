@@ -23,6 +23,7 @@ from scipy.ndimage import (
 
 _i: int
 
+_bool_2d: onp.Array2D[np.bool]
 _i16_2d: onp.Array2D[np.int16]
 _f32_2d: onp.Array2D[np.float32]
 _f64_2d: onp.Array2D[np.float64]
@@ -85,6 +86,7 @@ assert_type(geometric_transform(_f64_2d, _mapping, output_shape=_py_i_1d), onp.A
 
 # map_coordinates
 
+assert_type(map_coordinates(_bool_2d, _f64_2d), onp.ArrayND[np.bool])
 assert_type(map_coordinates(_i16_2d, _f64_2d), onp.ArrayND[np.int16])
 assert_type(map_coordinates(_f32_2d, _f64_2d), onp.ArrayND[np.float32])
 assert_type(map_coordinates(_f64_2d, _f64_2d), onp.ArrayND[np.float64])
@@ -103,6 +105,7 @@ assert_type(map_coordinates(_f64_2d, _f64_2d, order=_i), onp.ArrayND[np.float64]
 
 # affine_transform
 
+assert_type(affine_transform(_bool_2d, _f64_2d), onp.ArrayND[np.bool])
 assert_type(affine_transform(_i16_2d, _f64_2d), onp.ArrayND[np.int16])
 assert_type(affine_transform(_f32_2d, _f64_2d), onp.ArrayND[np.float32])
 assert_type(affine_transform(_f64_2d, _f64_2d), onp.ArrayND[np.float64])
