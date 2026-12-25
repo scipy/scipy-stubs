@@ -1,3 +1,4 @@
+from _typeshed import Unused
 from collections.abc import Callable, Sequence
 from typing import Final, Literal
 
@@ -55,5 +56,5 @@ def fmin_tnc(
     pgtol: float = -1,
     rescale: float = -1,
     disp: int | None = None,
-    callback: Callable[[onp.Array1D[np.float64]], None] | None = None,
+    callback: Callable[[onp.Array1D[np.float64]], Unused] | None = None,
 ) -> tuple[onp.Array1D[np.float64], int, _ReturnCode]: ...

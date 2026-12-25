@@ -1,3 +1,4 @@
+from _typeshed import Unused
 from collections.abc import Callable, Iterable, Sequence
 from typing import Any, Concatenate, Literal, NotRequired, Protocol, Required, TypedDict, overload, type_check_only
 
@@ -74,7 +75,7 @@ def shgo(
     constraints: Constraints | None = None,
     n: int | None = 100,
     iters: int | None = 1,
-    callback: Callable[[onp.Array1D[np.float64]], None] | None = None,
+    callback: Callable[[onp.Array1D[np.float64]], Unused] | None = None,
     minimizer_kwargs: MinimizerKwargsSHGO | dict[str, Any] | None = None,
     options: _SHGOOptions | None = None,
     sampling_method: _SamplingMethod = "simplicial",
@@ -89,7 +90,7 @@ def shgo(
     constraints: Constraints | None = None,
     n: int | None = 100,
     iters: int | None = 1,
-    callback: Callable[[onp.Array1D[np.float64]], None] | None = None,
+    callback: Callable[[onp.Array1D[np.float64]], Unused] | None = None,
     *,
     minimizer_kwargs: MinimizerKwargsJacSHGO | dict[str, Any],
     options: _SHGOOptions | None = None,
@@ -104,7 +105,7 @@ def shgo(
     constraints: Constraints | None = None,
     n: int | None = 100,
     iters: int | None = 1,
-    callback: Callable[[onp.Array1D[np.float64]], None] | None = None,
+    callback: Callable[[onp.Array1D[np.float64]], Unused] | None = None,
     minimizer_kwargs: MinimizerKwargsSHGO | dict[str, Any] | None = None,
     *,
     options: _SHGOOptionsJac,
