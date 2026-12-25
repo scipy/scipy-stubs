@@ -56,7 +56,8 @@ assert_type(bsr_array(_shape2, dtype=np.uint8), bsr_array[np.uint8])
 assert_type(bsr_array(_shape2, dtype=np.float32), bsr_array[np.float32])
 assert_type(bsr_array(_shape2, dtype=np.complex64), bsr_array[np.complex64])
 assert_type(bsr_array(_shape2, dtype=np.int8, blocksize=(1, 1)), bsr_array[np.int8])
-assert_type(bsr_array(_shape_nd), bsr_array[Any])
+assert_type(bsr_array(_shape_nd), bsr_array[np.float64])
+assert_type(bsr_array(_shape_nd, dtype=int), bsr_array[np.int64])
 assert_type(bsr_array(_shape_nd, dtype=np.int8), bsr_array[np.int8])
 
 assert_type(bsr_matrix(_shape2), bsr_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
