@@ -26,6 +26,10 @@ type _FunND[ShapeT: tuple[int, ...]] = (
     Callable[Concatenate[onp.Array[ShapeT, np.float64], ...], onp.ToFloatND]
     | Callable[[onp.Array[ShapeT, np.float64]], onp.ToFloatND]
 )
+type _FunComplexND[ShapeT: tuple[int, ...]] = (
+    Callable[Concatenate[onp.Array[ShapeT, np.complex128], ...], onp.ToComplexND]
+    | Callable[[onp.Array[ShapeT, np.complex128]], onp.ToComplexND]
+)
 
 type _State = tuple[_FlagKey, _Float]
 type _Bracket = tuple[_Float, _Float]
@@ -196,6 +200,35 @@ def newton[ShapeT: tuple[int, ...]](
     full_output: onp.ToTrue,
     disp: bool = True,
 ) -> tuple[onp.Array[ShapeT, np.float64], onp.Array[ShapeT, np.bool], onp.Array[ShapeT, np.bool]]: ...
+@overload
+def newton[ShapeT: tuple[int, ...]](
+    func: _FunComplexND[ShapeT],
+    x0: onp.Array[ShapeT, npc.complexfloating128 | npc.complexfloating64],
+    fprime: _FunComplexND[ShapeT] | None = None,
+    args: Sequence[object] = (),
+    tol: onp.ToFloat = 1.48e-08,
+    maxiter: onp.ToJustInt = 50,
+    fprime2: _FunComplexND[ShapeT] | None = None,
+    x1: onp.Array[ShapeT, npc.number] | None = None,
+    rtol: onp.ToFloat = 0.0,
+    full_output: onp.ToFalse = False,
+    disp: bool = True,
+) -> onp.Array[ShapeT, np.complex128]: ...
+@overload
+def newton[ShapeT: tuple[int, ...]](
+    func: _FunComplexND[ShapeT],
+    x0: onp.Array[ShapeT, npc.complexfloating128 | npc.complexfloating64],
+    fprime: _FunComplexND[ShapeT] | None = None,
+    args: Sequence[object] = (),
+    tol: onp.ToFloat = 1.48e-08,
+    maxiter: onp.ToJustInt = 50,
+    fprime2: _FunComplexND[ShapeT] | None = None,
+    x1: onp.Array[ShapeT, npc.number] | None = None,
+    rtol: onp.ToFloat = 0.0,
+    *,
+    full_output: onp.ToTrue,
+    disp: bool = True,
+) -> tuple[onp.Array[ShapeT, np.complex128], onp.Array[ShapeT, np.bool], onp.Array[ShapeT, np.bool]]: ...
 @overload
 def newton(
     func: _FunND[tuple[int]],
