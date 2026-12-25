@@ -139,6 +139,8 @@ _py_c_2d: list[list[complex]]
 
 _py_f_3d: list[list[list[float]]]
 
+def _center_f32(x: onp.ArrayND[np.float32], axis: int) -> np.float32: ...
+
 ###
 
 # NOTE: the pyrefly ignores are needed because of https://github.com/facebook/pyrefly/issues/4910
@@ -1667,6 +1669,7 @@ assert_type(median_abs_deviation(_f64_nd, axis=None), np.float64)
 assert_type(median_abs_deviation(_f64_nd, axis=(1, 2), keepdims=True), onp.ArrayND[np.float64])
 assert_type(median_abs_deviation(_f64_nd, axis=None, keepdims=True), onp.ArrayND[np.float64])
 assert_type(median_abs_deviation(_f64_1d, center=np.mean), np.float64)
+assert_type(median_abs_deviation(_f32_1d, center=_center_f32), np.float32)
 assert_type(median_abs_deviation(_i16_nd), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
 assert_type(median_abs_deviation(_f64_nd), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
 assert_type(median_abs_deviation(_f64_3d, axis=(1, 2)), onp.ArrayND[np.float64] | Any)
