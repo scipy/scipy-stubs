@@ -331,6 +331,19 @@ def grey_erosion(
     *,
     axes: _Ints | None = None,
 ) -> onp.ArrayND[np.float64]: ...
+@overload
+def grey_erosion(
+    input: onp.ToFloatND,
+    size: _Ints | None = None,
+    footprint: onp.ToFloatND | None = None,
+    structure: onp.ToFloatND | None = None,
+    output: None = None,
+    mode: _Mode = "reflect",
+    cval: float = 0.0,
+    origin: _Origin = 0,
+    *,
+    axes: _Ints | None = None,
+) -> onp.ArrayND[Any]: ...
 
 # keep in sync with `grey_erosion`
 @overload
@@ -398,6 +411,19 @@ def grey_dilation(
     *,
     axes: _Ints | None = None,
 ) -> onp.ArrayND[np.float64]: ...
+@overload
+def grey_dilation(
+    input: onp.ToFloatND,
+    size: _Ints | None = None,
+    footprint: onp.ToFloatND | None = None,
+    structure: onp.ToFloatND | None = None,
+    output: None = None,
+    mode: _Mode = "reflect",
+    cval: float = 0.0,
+    origin: _Origin = 0,
+    *,
+    axes: _Ints | None = None,
+) -> onp.ArrayND[Any]: ...
 
 # keep in sync with `grey_erosion`
 @overload
@@ -465,6 +491,19 @@ def grey_opening(
     *,
     axes: _Ints | None = None,
 ) -> onp.ArrayND[np.float64]: ...
+@overload
+def grey_opening(
+    input: onp.ToFloatND,
+    size: _Ints | None = None,
+    footprint: onp.ToFloatND | None = None,
+    structure: onp.ToFloatND | None = None,
+    output: None = None,
+    mode: _Mode = "reflect",
+    cval: float = 0.0,
+    origin: _Origin = 0,
+    *,
+    axes: _Ints | None = None,
+) -> onp.ArrayND[Any]: ...
 
 # keep in sync with `grey_erosion`
 @overload
@@ -532,6 +571,19 @@ def grey_closing(
     *,
     axes: _Ints | None = None,
 ) -> onp.ArrayND[np.float64]: ...
+@overload
+def grey_closing(
+    input: onp.ToFloatND,
+    size: _Ints | None = None,
+    footprint: onp.ToFloatND | None = None,
+    structure: onp.ToFloatND | None = None,
+    output: None = None,
+    mode: _Mode = "reflect",
+    cval: float = 0.0,
+    origin: _Origin = 0,
+    *,
+    axes: _Ints | None = None,
+) -> onp.ArrayND[Any]: ...
 
 # keep in sync with `grey_erosion`
 @overload
@@ -599,6 +651,19 @@ def morphological_gradient(
     *,
     axes: _Ints | None = None,
 ) -> onp.ArrayND[np.float64]: ...
+@overload
+def morphological_gradient(
+    input: onp.ToFloatND,
+    size: _Ints | None = None,
+    footprint: onp.ToFloatND | None = None,
+    structure: onp.ToFloatND | None = None,
+    output: None = None,
+    mode: _Mode = "reflect",
+    cval: float = 0.0,
+    origin: _Origin = 0,
+    *,
+    axes: _Ints | None = None,
+) -> onp.ArrayND[Any]: ...
 
 # keep in sync with `grey_erosion`
 @overload
@@ -666,6 +731,19 @@ def morphological_laplace(
     *,
     axes: _Ints | None = None,
 ) -> onp.ArrayND[np.float64]: ...
+@overload
+def morphological_laplace(
+    input: onp.ToFloatND,
+    size: _Ints | None = None,
+    footprint: onp.ToFloatND | None = None,
+    structure: onp.ToFloatND | None = None,
+    output: None = None,
+    mode: _Mode = "reflect",
+    cval: float = 0.0,
+    origin: _Origin = 0,
+    *,
+    axes: _Ints | None = None,
+) -> onp.ArrayND[Any]: ...
 
 # keep in sync with `grey_erosion`
 @overload
@@ -733,6 +811,19 @@ def white_tophat(
     *,
     axes: _Ints | None = None,
 ) -> onp.ArrayND[np.float64]: ...
+@overload
+def white_tophat(
+    input: onp.ToFloatND,
+    size: _Ints | None = None,
+    footprint: onp.ToFloatND | None = None,
+    structure: onp.ToFloatND | None = None,
+    output: None = None,
+    mode: _Mode = "reflect",
+    cval: float = 0.0,
+    origin: _Origin = 0,
+    *,
+    axes: _Ints | None = None,
+) -> onp.ArrayND[Any]: ...
 
 # keep in sync with `grey_erosion`
 @overload
@@ -800,6 +891,19 @@ def black_tophat(
     *,
     axes: _Ints | None = None,
 ) -> onp.ArrayND[np.float64]: ...
+@overload
+def black_tophat(
+    input: onp.ToFloatND,
+    size: _Ints | None = None,
+    footprint: onp.ToFloatND | None = None,
+    structure: onp.ToFloatND | None = None,
+    output: None = None,
+    mode: _Mode = "reflect",
+    cval: float = 0.0,
+    origin: _Origin = 0,
+    *,
+    axes: _Ints | None = None,
+) -> onp.ArrayND[Any]: ...
 
 #
 @overload  # return_distances=False, return_indices=False (default)
