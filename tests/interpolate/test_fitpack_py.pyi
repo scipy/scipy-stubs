@@ -4,6 +4,7 @@ from typing import Any, LiteralString, assert_type
 
 import numpy as np
 import optype.numpy as onp
+from optype.test import assert_subtype
 
 from scipy.interpolate import (
     BSpline,
@@ -37,6 +38,7 @@ tck_1d: _TCK1D
 tck_2d: _TCK2D
 tck_nd: list[_Float1D | list[_Float1D] | int]
 tck_any: tuple[Any, Any, Any]
+tck_prep, _ = splprep(_f64_2d)
 bspl: BSpline[np.float64]
 
 ###
@@ -48,7 +50,8 @@ assert_type(splev(2.5, tck_1d), _FloatND)
 assert_type(splev(_f64_1d, tck_1d), _FloatND)
 assert_type(splev(2.5, tck_2d), list[_FloatND])
 assert_type(splev(_f64_1d, tck_2d), list[_FloatND])
-assert_type(splev(_f64_1d, tck_nd), list[_FloatND])
+assert_type(splev(_f64_1d, tck_prep), list[_FloatND])
+assert_type(splev(_f64_1d, tck_nd), _FloatND | list[_FloatND])
 assert_type(splev(_f64_1d, tck_any), Any)
 
 ###
@@ -60,6 +63,7 @@ assert_type(splint(0.0, 1.0, tck_1d), float)
 assert_type(splint(0.0, 1.0, tck_1d, full_output=True), tuple[float, None])
 assert_type(splint(0.0, 1.0, tck_2d), list[float])
 assert_type(splint(0.0, 1.0, tck_2d, full_output=True), list[float])
+assert_type(splint(0.0, 1.0, tck_prep), list[float])
 assert_type(splint(0.0, 1.0, tck_nd), float | list[float])
 assert_type(splint(0.0, 1.0, tck_nd, full_output=True), tuple[float, None] | list[float])
 assert_type(splint(0.0, 1.0, tck_any), Any)
@@ -70,6 +74,7 @@ assert_type(splint(0.0, 1.0, tck_any), Any)
 assert_type(sproot(bspl), _Float1D)
 assert_type(sproot(tck_1d), _Float1D)
 assert_type(sproot(tck_2d), list[_Float1D])
+assert_type(sproot(tck_prep), list[_Float1D])
 assert_type(sproot(tck_nd), _Float1D | list[_Float1D])
 assert_type(sproot(tck_any), Any)
 
@@ -82,6 +87,9 @@ assert_type(spalde(_f64_1d, tck_1d), list[_Float1D])
 assert_type(spalde(_f64_1d, tck_2d), list[list[_Float1D]])
 assert_type(spalde(_f64_2d, tck_1d), list[list[_Float1D]])
 assert_type(spalde(_f64_2d, tck_2d), list[list[list[_Float1D]]])
+assert_type(spalde(0.5, tck_prep), list[_Float1D])
+assert_type(spalde(_f64_1d, tck_prep), list[list[_Float1D]])
+assert_type(spalde(_f64_2d, tck_prep), list[list[list[_Float1D]]])
 assert_type(spalde(0.5, tck_nd), _Float1D | list[_Float1D])
 assert_type(spalde(_f64_1d, tck_nd), list[_Float1D] | list[list[_Float1D]])
 assert_type(spalde(_f64_2d, tck_nd), list[list[_Float1D]] | list[list[list[_Float1D]]])
@@ -93,6 +101,7 @@ assert_type(spalde(0.5, tck_any), Any)
 assert_type(insert(0.5, bspl), BSpline[np.float64])
 assert_type(insert(0.5, tck_1d), _TCK1D)
 assert_type(insert(0.5, tck_2d), _TCK2D)
+assert_type(insert(0.5, tck_prep), _TCK2D)
 assert_type(insert(0.5, tck_nd), _TCK1D | _TCK2D)
 assert_type(insert(0.5, tck_any), Any)
 
@@ -116,8 +125,9 @@ assert_type(splrep(_f64_1d, _f64_1d, full_output=True), tuple[_TCK1D, float, int
 ###
 # splprep
 
-assert_type(splprep(_f64_2d), _OutTCKU1)
-assert_type(splprep(_f64_2d, full_output=True), tuple[_OutTCKU1, float, int, LiteralString])
+assert_subtype[_OutTCKU1](splprep(_f64_2d))
+assert_subtype[tuple[_OutTCKU1, float, int, LiteralString]](splprep(_f64_2d, full_output=True))
+BSpline(tck_prep[0], tck_prep[1], tck_prep[2])
 
 ###
 # bisplrep
