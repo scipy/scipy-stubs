@@ -98,6 +98,7 @@ _coo_arr_3d_f32: sparse.coo_array[np.float32, tuple[int, int, int]]
 _coo_arr_3d_f64: sparse.coo_array[np.float64, tuple[int, int, int]]
 _coo_arr_nd_f32: sparse.coo_array[np.float32, tuple[int, *tuple[int, ...]]]
 _coo_arr_nd_f64: sparse.coo_array[np.float64, tuple[int, *tuple[int, ...]]]
+_py_f_1d: list[float]
 _py_f_2d: list[list[float]]
 _f32_nd: onp.ArrayND[np.float32]
 _f64_nd: onp.ArrayND[np.float64]
@@ -412,6 +413,11 @@ assert_type(_csr_arr_nd_f32.multiply(_csr_arr_nd_f64), sparse.csr_array[np.float
 assert_type(_csr_sub.multiply(_csr_sub), _CSRSub)
 
 # TODO(jorenham): test other arithmetic operations for all formats
+
+# __truediv__
+
+assert_type(_csr_arr_f64 / _py_f_1d, sparse.coo_array[Any])
+assert_type(_csr_mat_f64 / _py_f_2d, sparse.coo_matrix[Any])
 
 # __add__ (same as __radd__)
 
