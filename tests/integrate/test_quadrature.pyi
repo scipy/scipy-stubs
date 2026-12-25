@@ -13,6 +13,7 @@ from scipy.integrate import cumulative_simpson, cumulative_trapezoid, fixed_quad
 ###
 
 _f_0d: float
+_i64_0d: np.int64
 
 float_1d: list[float]
 float_2d: list[list[float]]
@@ -287,4 +288,5 @@ assert_type(newton_cotes(rn=5), tuple[onp.Array1D[np.float64], float])
 assert_type(newton_cotes(5, 1), tuple[onp.Array1D[np.float64], float])
 assert_type(newton_cotes(5, equal=1), tuple[onp.Array1D[np.float64], float])
 assert_type(newton_cotes(rn=5, equal=1), tuple[onp.Array1D[np.float64], float])
+assert_type(newton_cotes(_i64_0d), tuple[onp.Array1D[np.float64], float])
 assert_type(newton_cotes(f64_1d), tuple[onp.Array1D[np.float64], float])
