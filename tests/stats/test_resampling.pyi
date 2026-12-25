@@ -47,9 +47,7 @@ assert_type(bootstrap((_f64_1d, _f64_1d), np.mean), BootstrapResult[np.float64, 
 assert_type(bootstrap((_f64_2d, _f64_2d), np.mean), BootstrapResult[onp.Array1D[np.float64], onp.Array2D[np.float64]])
 assert_type(bootstrap((_f64_3d, _f64_3d), np.mean), BootstrapResult[onp.Array2D[np.float64], onp.Array3D[np.float64]])
 # pyrefly:ignore[assert-type]
-assert_type(
-    bootstrap((_f64_nd, _f64_nd), np.mean), BootstrapResult[onp.ArrayND[np.float64] | np.float64, onp.ArrayND[np.float64]]
-)
+assert_type(bootstrap((_f64_nd, _f64_nd), np.mean), BootstrapResult[np.float64 | Any, onp.ArrayND[np.float64]])
 assert_type(bootstrap((_i64_1d,), np.mean), BootstrapResult[np.float64, onp.Array1D[np.float64]])
 assert_type(bootstrap((_f16_1d,), np.mean), BootstrapResult[np.float16, onp.Array1D[np.float16]])
 assert_type(bootstrap((_f32_1d,), np.mean), BootstrapResult[np.float32, onp.Array1D[np.float32]])
@@ -79,10 +77,7 @@ assert_type(
     permutation_test((_f64_3d, _f64_3d), _statistic_3d), PermutationTestResult[onp.Array2D[np.float64], onp.Array3D[np.float64]]
 )
 # pyrefly:ignore[assert-type]
-assert_type(
-    permutation_test((_f64_nd, _f64_nd), _statistic_nd),
-    PermutationTestResult[onp.ArrayND[np.float64] | np.float64, onp.ArrayND[np.float64]],
-)
+assert_type(permutation_test((_f64_nd, _f64_nd), _statistic_nd), PermutationTestResult[np.float64 | Any, onp.ArrayND[np.float64]])
 assert_type(permutation_test((_f16_1d, _f16_1d), _statistic_1d), PermutationTestResult[np.float16, onp.Array1D[np.float16]])
 assert_type(permutation_test((_f32_1d, _f32_1d), _statistic_1d), PermutationTestResult[np.float32, onp.Array1D[np.float32]])
 assert_type(
@@ -107,8 +102,7 @@ assert_type(
 )
 # pyrefly:ignore[assert-type]
 assert_type(
-    monte_carlo_test(_f64_nd, np.random.standard_normal, np.mean),
-    MonteCarloTestResult[onp.ArrayND[np.float64] | np.float64, onp.ArrayND[np.float64]],
+    monte_carlo_test(_f64_nd, np.random.standard_normal, np.mean), MonteCarloTestResult[np.float64 | Any, onp.ArrayND[np.float64]]
 )
 assert_type(
     monte_carlo_test(_f32_1d, np.random.standard_normal, np.mean), MonteCarloTestResult[np.float32, onp.Array1D[np.float64]]

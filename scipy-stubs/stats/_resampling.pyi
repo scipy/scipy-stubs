@@ -158,7 +158,7 @@ def power(
 
 ###
 
-#
+# NOTE: `?d` input can be 1d (0d result), but `Nd` input is mostly >3d (>0d result)
 @overload  # ?d +f64
 def bootstrap(
     data: Sequence[onp.ArrayND[npc.integer, _JustAnyShape]],
@@ -174,7 +174,7 @@ def bootstrap(
     method: _BootstrapMethod = "BCa",
     bootstrap_result: BootstrapResult[Any, Any] | None = None,
     rng: onp.random.ToRNG | None = None,
-) -> BootstrapResult[onp.ArrayND[np.float64] | np.float64, onp.ArrayND[np.float64]]: ...
+) -> BootstrapResult[np.float64 | Any, onp.ArrayND[np.float64]]: ...
 @overload  # ?d floating
 def bootstrap[FloatT: (np.float64, np.float32, np.float16)](
     data: Sequence[onp.ArrayND[FloatT, _JustAnyShape]],
@@ -190,7 +190,7 @@ def bootstrap[FloatT: (np.float64, np.float32, np.float16)](
     method: _BootstrapMethod = "BCa",
     bootstrap_result: BootstrapResult[Any, Any] | None = None,
     rng: onp.random.ToRNG | None = None,
-) -> BootstrapResult[onp.ArrayND[FloatT] | FloatT, onp.ArrayND[FloatT]]: ...
+) -> BootstrapResult[FloatT | Any, onp.ArrayND[FloatT]]: ...
 @overload  # 1d +f64
 def bootstrap(
     data: Sequence[onp.ToArrayStrict1D[float, npc.integer]],
@@ -353,7 +353,7 @@ def bootstrap(
     random_state: onp.random.ToRNG | None,
 ) -> BootstrapResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64 | Any]]: ...
 
-#
+# NOTE: `?d` input can be 1d (0d result), but `Nd` input is mostly >3d (>0d result)
 @overload  # ?d +f64
 def permutation_test(
     data: Sequence[onp.ArrayND[npc.integer, _JustAnyShape]],
@@ -366,7 +366,7 @@ def permutation_test(
     alternative: Alternative = "two-sided",
     axis: int = 0,
     rng: onp.random.ToRNG | None = None,
-) -> PermutationTestResult[onp.ArrayND[np.float64] | np.float64, onp.ArrayND[np.float64]]: ...
+) -> PermutationTestResult[np.float64 | Any, onp.ArrayND[np.float64]]: ...
 @overload  # ?d floating
 def permutation_test[FloatT: (np.float64, np.float32, np.float16)](
     data: Sequence[onp.ArrayND[FloatT, _JustAnyShape]],
@@ -379,7 +379,7 @@ def permutation_test[FloatT: (np.float64, np.float32, np.float16)](
     alternative: Alternative = "two-sided",
     axis: int = 0,
     rng: onp.random.ToRNG | None = None,
-) -> PermutationTestResult[onp.ArrayND[FloatT] | FloatT, onp.ArrayND[FloatT]]: ...
+) -> PermutationTestResult[FloatT | Any, onp.ArrayND[FloatT]]: ...
 @overload  # 1d +f64
 def permutation_test(
     data: Sequence[onp.ToArrayStrict1D[float, npc.integer]],
@@ -512,7 +512,7 @@ def permutation_test(
     random_state: onp.random.ToRNG | None,
 ) -> PermutationTestResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64 | Any]]: ...
 
-#
+# NOTE: `?d` input can be 1d (0d result), but `Nd` input is mostly >3d (>0d result)
 @overload  # ?d ~floating  (workaround)
 def monte_carlo_test[FloatT: npc.floating](
     data: onp.ArrayND[FloatT, _JustAnyShape],
@@ -524,7 +524,7 @@ def monte_carlo_test[FloatT: npc.floating](
     batch: int | None = None,
     alternative: Alternative = "two-sided",
     axis: int = 0,
-) -> MonteCarloTestResult[onp.ArrayND[FloatT] | FloatT, onp.ArrayND[np.float64]]: ...
+) -> MonteCarloTestResult[FloatT | Any, onp.ArrayND[np.float64]]: ...
 @overload  # ?d +f64  (workaround)
 def monte_carlo_test(
     data: onp.ArrayND[npc.integer, _JustAnyShape],
@@ -536,7 +536,7 @@ def monte_carlo_test(
     batch: int | None = None,
     alternative: Alternative = "two-sided",
     axis: int = 0,
-) -> MonteCarloTestResult[onp.ArrayND[np.float64] | np.float64, onp.ArrayND[np.float64]]: ...
+) -> MonteCarloTestResult[np.float64 | Any, onp.ArrayND[np.float64]]: ...
 @overload  # 1d ~floating
 def monte_carlo_test[FloatT: npc.floating](
     data: onp.ToArrayStrict1D[FloatT, FloatT],
