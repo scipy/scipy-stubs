@@ -35,6 +35,7 @@ i32_nd: onp.ArrayND[np.int32]
 c64_nd: onp.ArrayND[np.complex64]
 c128_nd: onp.ArrayND[np.complex128]
 c256_nd: onp.ArrayND[np.complex256]
+any_nd: onp.ArrayND[Any]
 
 py_f_1d: list[float]
 py_f_2d: list[list[float]]
@@ -61,6 +62,8 @@ assert_type(norm(f64_nd), float)
 assert_type(norm(c128_nd), float)
 assert_type(norm(py_f_1d), float)
 assert_type(norm(py_f_2d), float)
+assert_type(norm([3.0, 4.0]), float)
+assert_subtype[float](norm(any_nd))
 assert_type(norm(f32_nd), float | np.float32)
 assert_type(norm(c64_nd), float | np.float32)
 assert_type(norm(b1_nd), np.float64 | Any)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
