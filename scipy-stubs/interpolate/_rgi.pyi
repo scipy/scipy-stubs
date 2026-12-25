@@ -27,7 +27,7 @@ class RegularGridInterpolator(Generic[_CT_co]):
     _grid: tuple[onp.ArrayND[_CT_co], ...]
     _values: onp.ArrayND[_CT_co]
     method: _Method
-    fill_value: float | None
+    fill_value: float | Any | None
     bounds_error: bool
 
     @property

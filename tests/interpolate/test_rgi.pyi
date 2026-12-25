@@ -17,6 +17,7 @@ _f64_1d: onp.Array1D[np.float64]
 _f64_c128_1d: onp.Array1D[np.float64 | np.complex128]
 _py_c_2d: list[list[complex]]
 _solver_args: dict[str, float]
+_rgi_c: RegularGridInterpolator[np.complex128]
 
 assert_type(interpn((_f64_1d,), _f64_1d, _f64_1d), onp.ArrayND[np.float64])
 assert_type(interpn((_f64_1d, _f64_1d), _py_c_2d, _f64_1d), onp.ArrayND[np.complex128])
@@ -44,3 +45,4 @@ assert_type(RegularGridInterpolator((_f64_1d,), _f32_1d, "nearest"), RegularGrid
 assert_type(RegularGridInterpolator((_f64_1d,), _f32_1d, "nearest")(_f64_1d), onp.ArrayND[np.float32])
 assert_type(RegularGridInterpolator((_f64_1d,), _f32_1d, "nearest")(_f64_1d, "linear"), onp.ArrayND[Any])
 assert_type(RegularGridInterpolator((_f64_1d,), _f64_1d)(_f64_1d, "cubic"), onp.ArrayND[np.float64])
+assert_type(_rgi_c.fill_value, float | Any | None)
