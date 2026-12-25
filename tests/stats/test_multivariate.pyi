@@ -62,8 +62,8 @@ assert_type(multivariate_normal.logpdf(1.0), np.float64)
 assert_type(multivariate_normal().logpdf(1.0), np.float64)
 assert_type(multivariate_normal.logpdf(_f64_nd), onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
 assert_type(multivariate_normal().logpdf(_f64_nd), onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(multivariate_normal.logpdf(_f64_nd, _f_1d), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(multivariate_normal(_f_1d).logpdf(_f64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
+assert_type(multivariate_normal.logpdf(_f64_nd, _f_1d), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
+assert_type(multivariate_normal(_f_1d).logpdf(_f64_nd), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
 assert_type(multivariate_normal.logpdf(_f64_1d), onp.Array1D[np.float64])
 assert_type(multivariate_normal().logpdf(_f64_1d), onp.Array1D[np.float64])
 assert_type(multivariate_normal.logpdf(_f_1d, None, _f_2d), np.float64)
@@ -85,8 +85,8 @@ assert_type(multivariate_normal.pdf(1.0), np.float64)
 assert_type(multivariate_normal().pdf(1.0), np.float64)
 assert_type(multivariate_normal.pdf(_f64_nd), onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
 assert_type(multivariate_normal().pdf(_f64_nd), onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(multivariate_normal.pdf(_f64_nd, _f_1d), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(multivariate_normal(_f_1d).pdf(_f64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
+assert_type(multivariate_normal.pdf(_f64_nd, _f_1d), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
+assert_type(multivariate_normal(_f_1d).pdf(_f64_nd), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
 assert_type(multivariate_normal.pdf(_f64_1d), onp.Array1D[np.float64])
 assert_type(multivariate_normal().pdf(_f64_1d), onp.Array1D[np.float64])
 assert_type(multivariate_normal.pdf(_f_1d, None, _f_2d), np.float64)
@@ -110,8 +110,8 @@ assert_type(multivariate_normal.logcdf(1.0), np.float64)
 assert_type(multivariate_normal().logcdf(1.0), np.float64)
 assert_type(multivariate_normal.logcdf(_f64_nd), onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
 assert_type(multivariate_normal().logcdf(_f64_nd), onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(multivariate_normal.logcdf(_f64_nd, _f_1d), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(multivariate_normal(_f_1d).logcdf(_f64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
+assert_type(multivariate_normal.logcdf(_f64_nd, _f_1d), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
+assert_type(multivariate_normal(_f_1d).logcdf(_f64_nd), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
 assert_type(multivariate_normal.logcdf(_f64_1d), onp.Array1D[np.float64])
 assert_type(multivariate_normal().logcdf(_f64_1d), onp.Array1D[np.float64])
 assert_type(multivariate_normal.logcdf(_f_1d, None, _f_2d), np.float64)
@@ -133,8 +133,8 @@ assert_type(multivariate_normal.cdf(1.0), np.float64)
 assert_type(multivariate_normal().cdf(1.0), np.float64)
 assert_type(multivariate_normal.cdf(_f64_nd), onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
 assert_type(multivariate_normal().cdf(_f64_nd), onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(multivariate_normal.cdf(_f64_nd, _f_1d), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(multivariate_normal(_f_1d).cdf(_f64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
+assert_type(multivariate_normal.cdf(_f64_nd, _f_1d), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
+assert_type(multivariate_normal(_f_1d).cdf(_f64_nd), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
 assert_type(multivariate_normal.cdf(_f64_1d), onp.Array1D[np.float64])
 assert_type(multivariate_normal().cdf(_f64_1d), onp.Array1D[np.float64])
 assert_type(multivariate_normal.cdf(_f_1d, None, _f_2d), np.float64)
@@ -159,7 +159,7 @@ assert_type(multivariate_normal(cov=_cov_i).entropy(), np.float64)
 
 assert_type(multivariate_normal.rvs(), np.float64)
 assert_type(multivariate_normal().rvs(), np.float64)
-assert_type(multivariate_normal.rvs(_f_1d), np.float64 | onp.ArrayND[np.float64])
+assert_type(multivariate_normal.rvs(_f_1d), onp.ArrayND[np.float64] | Any)
 assert_type(multivariate_normal(_f_1d).rvs(), onp.Array1D[np.float64])
 assert_type(multivariate_normal.rvs(None, _f_2d), onp.ArrayND[np.float64])
 assert_type(multivariate_normal(None, _f_2d).rvs(), onp.Array1D[np.float64])
@@ -182,12 +182,12 @@ assert_type(multivariate_normal(_f_1d).rvs(size=_shape_nd), onp.ArrayND[np.float
 assert_type(multivariate_normal(_f_1d).rvs(size=_i64_1d), onp.ArrayND[np.float64])
 assert_type(multivariate_normal.rvs(_f_1d, 1, 3), onp.ArrayND[np.float64])
 assert_type(multivariate_normal.rvs(None, 1, (3,)), onp.ArrayND[np.float64])
-assert_type(multivariate_normal.rvs(None, _f_1d, 1), np.float64 | onp.ArrayND[np.float64])
 assert_type(multivariate_normal.rvs(size=_f_nd.shape), onp.ArrayND[np.float64])
 assert_type(multivariate_normal.rvs(0, 1, _f_nd.shape), onp.ArrayND[np.float64])
+assert_type(multivariate_normal.rvs(None, _f_1d, 1), onp.ArrayND[np.float64] | Any)
 assert_type(multivariate_normal.rvs(size=None), np.float64)
 assert_type(multivariate_normal().rvs(size=None), np.float64)
-assert_type(multivariate_normal.rvs(_f_1d, size=None), np.float64 | onp.ArrayND[np.float64])
+assert_type(multivariate_normal.rvs(_f_1d, size=None), onp.ArrayND[np.float64] | Any)
 assert_type(multivariate_normal(_f_1d).rvs(size=None), onp.Array1D[np.float64])
 assert_type(multivariate_normal.rvs(None, _f_2d, size=None), onp.ArrayND[np.float64])
 assert_type(multivariate_normal.rvs(cov=_f_2d, size=None), onp.ArrayND[np.float64])
@@ -533,8 +533,8 @@ assert_type(multivariate_t.logpdf(1.0), np.float64)
 assert_type(multivariate_t().logpdf(1.0), np.float64)
 assert_type(multivariate_t.logpdf(_f64_nd), onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
 assert_type(multivariate_t().logpdf(_f64_nd), onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(multivariate_t.logpdf(_f64_nd, _f_1d), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(multivariate_t(_f_1d).logpdf(_f64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
+assert_type(multivariate_t.logpdf(_f64_nd, _f_1d), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
+assert_type(multivariate_t(_f_1d).logpdf(_f64_nd), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
 assert_type(multivariate_t.logpdf(_f64_1d), onp.Array1D[np.float64])
 assert_type(multivariate_t().logpdf(_f64_1d), onp.Array1D[np.float64])
 assert_type(multivariate_t.logpdf(_f_1d, None, _f_2d), np.float64)
@@ -552,8 +552,8 @@ assert_type(multivariate_t.pdf(1.0), np.float64)
 assert_type(multivariate_t().pdf(1.0), np.float64)
 assert_type(multivariate_t.pdf(_f64_nd), onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
 assert_type(multivariate_t().pdf(_f64_nd), onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(multivariate_t.pdf(_f64_nd, _f_1d), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(multivariate_t(_f_1d).pdf(_f64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
+assert_type(multivariate_t.pdf(_f64_nd, _f_1d), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
+assert_type(multivariate_t(_f_1d).pdf(_f64_nd), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
 assert_type(multivariate_t.pdf(_f64_1d), onp.Array1D[np.float64])
 assert_type(multivariate_t().pdf(_f64_1d), onp.Array1D[np.float64])
 assert_type(multivariate_t.pdf(_f_1d, None, _f_2d), np.float64)
@@ -575,8 +575,8 @@ assert_type(multivariate_t.cdf(1.0), np.float64)
 assert_type(multivariate_t().cdf(1.0), np.float64)
 assert_type(multivariate_t.cdf(_f64_nd), onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
 assert_type(multivariate_t().cdf(_f64_nd), onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(multivariate_t.cdf(_f64_nd, _f_1d), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(multivariate_t(_f_1d).cdf(_f64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
+assert_type(multivariate_t.cdf(_f64_nd, _f_1d), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
+assert_type(multivariate_t(_f_1d).cdf(_f64_nd), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
 assert_type(multivariate_t.cdf(_f64_1d), onp.Array1D[np.float64])
 assert_type(multivariate_t().cdf(_f64_1d), onp.Array1D[np.float64])
 assert_type(multivariate_t.cdf(_f_1d, None, _f_2d), np.float64)
@@ -596,7 +596,7 @@ assert_type(multivariate_t(df=_f).entropy(), onp.Array0D[np.float64])
 
 assert_type(multivariate_t.rvs(), np.float64)
 assert_type(multivariate_t().rvs(), np.float64)
-assert_type(multivariate_t.rvs(_f_1d), np.float64 | onp.ArrayND[np.float64])
+assert_type(multivariate_t.rvs(_f_1d), onp.ArrayND[np.float64] | Any)
 assert_type(multivariate_t(_f_1d).rvs(), onp.Array1D[np.float64])
 assert_type(multivariate_t.rvs(None, _f_2d), onp.ArrayND[np.float64])
 assert_type(multivariate_t(None, _f_2d).rvs(), onp.Array1D[np.float64])
@@ -604,7 +604,7 @@ assert_type(multivariate_t.rvs(shape=_f_2d), onp.ArrayND[np.float64])
 assert_type(multivariate_t(shape=_f_2d).rvs(), onp.Array1D[np.float64])
 assert_type(multivariate_t.rvs(size=(2, 3)), onp.ArrayND[np.float64])
 assert_type(multivariate_t().rvs(size=(2, 3)), onp.ArrayND[np.float64])
-assert_type(multivariate_t.rvs(size=3), np.float64 | onp.ArrayND[np.float64])
+assert_type(multivariate_t.rvs(size=3), onp.ArrayND[np.float64] | Any)
 assert_type(multivariate_t().rvs(size=3), onp.Array1D[np.float64])
 assert_type(multivariate_t().rvs(size=np.int64(3)), onp.Array1D[np.float64])
 assert_type(multivariate_t.rvs(size=_shape_nd), onp.ArrayND[np.float64])
@@ -614,7 +614,7 @@ assert_type(multivariate_t(_f_1d, df=_f).rvs(size=(2,)), onp.Array2D[np.float64]
 assert_type(multivariate_t.rvs(_f_1d, size=_shape_nd), onp.ArrayND[np.float64])
 assert_type(multivariate_t(_f_1d).rvs(size=_shape_nd), onp.ArrayND[np.float64])
 assert_type(multivariate_t.rvs(_f, size=(2,)), onp.ArrayND[np.float64])
-assert_type(multivariate_t.rvs(_f, size=3), np.float64 | onp.ArrayND[np.float64])
+assert_type(multivariate_t.rvs(_f, size=3), onp.ArrayND[np.float64] | Any)
 assert_type(multivariate_t.rvs(shape=None, df=None), np.float64)
 assert_type(multivariate_t(shape=None, df=None).rvs(), np.float64)
 assert_type(multivariate_t(shape=_f_2d, df=None).rvs(), onp.Array1D[np.float64])
@@ -637,12 +637,12 @@ assert_type(multivariate_t().allow_singular, bool)
 
 # multivariate_hypergeom
 
-assert_type(multivariate_hypergeom.logpmf(_i64_nd, _i_1d, 1), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(multivariate_hypergeom(_i_1d, 1).logpmf(_i64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(multivariate_hypergeom.logpmf(_i_1d, _i64_nd, 1), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(multivariate_hypergeom(_i64_nd, 1).logpmf(_i_1d), np.float64 | onp.ArrayND[np.float64])
-assert_type(multivariate_hypergeom.logpmf(_i_1d, _i_1d, _i64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(multivariate_hypergeom(_i_1d, _i64_nd).logpmf(_i_1d), np.float64 | onp.ArrayND[np.float64])
+assert_type(multivariate_hypergeom.logpmf(_i64_nd, _i_1d, 1), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
+assert_type(multivariate_hypergeom(_i_1d, 1).logpmf(_i64_nd), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
+assert_type(multivariate_hypergeom.logpmf(_i_1d, _i64_nd, 1), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
+assert_type(multivariate_hypergeom(_i64_nd, 1).logpmf(_i_1d), onp.ArrayND[np.float64] | Any)
+assert_type(multivariate_hypergeom.logpmf(_i_1d, _i_1d, _i64_nd), onp.ArrayND[np.float64] | Any)
+assert_type(multivariate_hypergeom(_i_1d, _i64_nd).logpmf(_i_1d), onp.ArrayND[np.float64] | Any)
 assert_type(multivariate_hypergeom.logpmf(_i_1d, _i_1d, 1), np.float64)
 assert_type(multivariate_hypergeom(_i_1d, 1).logpmf(_i_1d), np.float64)
 assert_type(multivariate_hypergeom.logpmf(_i_1d, _i_2d, 1), onp.Array1D[np.float64])
@@ -662,12 +662,12 @@ assert_type(multivariate_hypergeom(_i_1d, 1).logpmf(_i_3d), onp.Array2D[np.float
 assert_type(multivariate_hypergeom.logpmf(_i_3d, _i_2d, _i_1d), onp.Array2D[np.float64])
 assert_type(multivariate_hypergeom(_i_2d, _i_1d).logpmf(_i_3d), onp.Array2D[np.float64])
 
-assert_type(multivariate_hypergeom.pmf(_i64_nd, _i_1d, 1), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(multivariate_hypergeom(_i_1d, 1).pmf(_i64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(multivariate_hypergeom.pmf(_i_1d, _i64_nd, 1), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(multivariate_hypergeom(_i64_nd, 1).pmf(_i_1d), np.float64 | onp.ArrayND[np.float64])
-assert_type(multivariate_hypergeom.pmf(_i_1d, _i_1d, _i64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(multivariate_hypergeom(_i_1d, _i64_nd).pmf(_i_1d), np.float64 | onp.ArrayND[np.float64])
+assert_type(multivariate_hypergeom.pmf(_i64_nd, _i_1d, 1), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
+assert_type(multivariate_hypergeom(_i_1d, 1).pmf(_i64_nd), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
+assert_type(multivariate_hypergeom.pmf(_i_1d, _i64_nd, 1), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
+assert_type(multivariate_hypergeom(_i64_nd, 1).pmf(_i_1d), onp.ArrayND[np.float64] | Any)
+assert_type(multivariate_hypergeom.pmf(_i_1d, _i_1d, _i64_nd), onp.ArrayND[np.float64] | Any)
+assert_type(multivariate_hypergeom(_i_1d, _i64_nd).pmf(_i_1d), onp.ArrayND[np.float64] | Any)
 assert_type(multivariate_hypergeom.pmf(_i_1d, _i_1d, 1), np.float64)
 assert_type(multivariate_hypergeom(_i_1d, 1).pmf(_i_1d), np.float64)
 assert_type(multivariate_hypergeom.pmf(_i_1d, _i_2d, 1), onp.Array1D[np.float64])
@@ -791,12 +791,12 @@ assert_type(random_table([1, 2], [2, 1]).rvs(size=_shape_nd), onp.Array[tuple[in
 
 # dirichlet_multinomial
 
-assert_type(dirichlet_multinomial.logpmf(_i64_nd, _f_1d, 1), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(dirichlet_multinomial(_f_1d, 1).logpmf(_i64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(dirichlet_multinomial.logpmf(_i_1d, _f_nd, 1), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(dirichlet_multinomial(_f_nd, 1).logpmf(_i_1d), np.float64 | onp.ArrayND[np.float64])
-assert_type(dirichlet_multinomial.logpmf(_i_1d, _f_1d, _i64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(dirichlet_multinomial(_f_1d, _i64_nd).logpmf(_i_1d), np.float64 | onp.ArrayND[np.float64])
+assert_type(dirichlet_multinomial.logpmf(_i64_nd, _f_1d, 1), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
+assert_type(dirichlet_multinomial(_f_1d, 1).logpmf(_i64_nd), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
+assert_type(dirichlet_multinomial.logpmf(_i_1d, _f_nd, 1), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
+assert_type(dirichlet_multinomial(_f_nd, 1).logpmf(_i_1d), onp.ArrayND[np.float64] | Any)
+assert_type(dirichlet_multinomial.logpmf(_i_1d, _f_1d, _i64_nd), onp.ArrayND[np.float64] | Any)
+assert_type(dirichlet_multinomial(_f_1d, _i64_nd).logpmf(_i_1d), onp.ArrayND[np.float64] | Any)
 assert_type(dirichlet_multinomial.logpmf(_i_1d, _f_1d, 1), np.float64)
 assert_type(dirichlet_multinomial(_f_1d, 1).logpmf(_i_1d), np.float64)
 assert_type(dirichlet_multinomial.logpmf(_i_1d, _f_2d, 1), onp.Array1D[np.float64])
@@ -814,11 +814,11 @@ assert_type(dirichlet_multinomial(_f_nd, 1).logpmf(_i_3d), onp.Array[tuple[int, 
 assert_type(dirichlet_multinomial(_f_1d, _i_1d).logpmf(_i64_nd), onp.Array[tuple[int, *tuple[Any, ...]], np.float64])  # pyrefly:ignore[assert-type]
 assert_type(dirichlet_multinomial(_f_2d, 1).logpmf(_i_3d), onp.Array2D[np.float64])
 assert_type(dirichlet_multinomial(_f_2d, _i_2d).logpmf(_i64_nd), onp.Array[tuple[int, int, *tuple[Any, ...]], np.float64])  # pyrefly:ignore[assert-type]
-assert_type(dirichlet_multinomial.logpmf(_i_1d, _f_4d, 1), np.float64 | onp.ArrayND[np.float64])
-assert_type(dirichlet_multinomial(_f_4d, 1).logpmf(_i_1d), np.float64 | onp.ArrayND[np.float64])
+assert_type(dirichlet_multinomial.logpmf(_i_1d, _f_4d, 1), onp.ArrayND[np.float64] | Any)
+assert_type(dirichlet_multinomial(_f_4d, 1).logpmf(_i_1d), onp.ArrayND[np.float64] | Any)
 assert_type(dirichlet_multinomial.logpmf(_i_1d, _i64_1d, 1), np.float64)
 assert_type(dirichlet_multinomial(_i64_1d, 1).logpmf(_i_1d), np.float64)
-assert_type(dirichlet_multinomial.logpmf(_i_1d, _i64_nd, 1), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
+assert_type(dirichlet_multinomial.logpmf(_i_1d, _i64_nd, 1), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
 
 assert_type(dirichlet_multinomial.pmf(_i_1d, _f_1d, _i_1d), onp.Array1D[np.float64])
 assert_type(dirichlet_multinomial(_f_1d, _i_1d).pmf(_i_1d), onp.Array1D[np.float64])
@@ -889,27 +889,27 @@ assert_type(matrix_t(_f_2d, df=1).col_spread, onp.Array2D[np.float64])
 assert_type(vonmises_fisher.rvs([0.8, 0.6]).dtype, np.dtype[np.float64])
 assert_type(vonmises_fisher([0.8, 0.6]).rvs().dtype, np.dtype[np.float64])
 
-assert_type(vonmises_fisher.logpdf(_f64_nd, [0.8, 0.6]), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(vonmises_fisher([0.8, 0.6]).logpdf(_f64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
+assert_type(vonmises_fisher.logpdf(_f64_nd, [0.8, 0.6]), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
+assert_type(vonmises_fisher([0.8, 0.6]).logpdf(_f64_nd), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
 assert_type(vonmises_fisher.logpdf(_f_1d, [0.8, 0.6]), np.float64)
 assert_type(vonmises_fisher([0.8, 0.6]).logpdf(_f_1d), np.float64)
 assert_type(vonmises_fisher.logpdf(_f_2d, [0.8, 0.6]), onp.Array1D[np.float64])
 assert_type(vonmises_fisher([0.8, 0.6]).logpdf(_f_2d), onp.Array1D[np.float64])
 assert_type(vonmises_fisher.logpdf(_f_3d, [0.8, 0.6]), onp.Array2D[np.float64])
 assert_type(vonmises_fisher([0.8, 0.6]).logpdf(_f_3d), onp.Array2D[np.float64])
-assert_type(vonmises_fisher.logpdf(_f_4d, [0.8, 0.6]), np.float64 | onp.ArrayND[np.float64])
-assert_type(vonmises_fisher([0.8, 0.6]).logpdf(_f_4d), np.float64 | onp.ArrayND[np.float64])
+assert_type(vonmises_fisher.logpdf(_f_4d, [0.8, 0.6]), onp.ArrayND[np.float64] | Any)
+assert_type(vonmises_fisher([0.8, 0.6]).logpdf(_f_4d), onp.ArrayND[np.float64] | Any)
 
-assert_type(vonmises_fisher.pdf(_f64_nd, [0.8, 0.6]), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(vonmises_fisher([0.8, 0.6]).pdf(_f64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
+assert_type(vonmises_fisher.pdf(_f64_nd, [0.8, 0.6]), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
+assert_type(vonmises_fisher([0.8, 0.6]).pdf(_f64_nd), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
 assert_type(vonmises_fisher.pdf(_f_1d, [0.8, 0.6]), np.float64)
 assert_type(vonmises_fisher([0.8, 0.6]).pdf(_f_1d), np.float64)
 assert_type(vonmises_fisher.pdf(_f_2d, [0.8, 0.6]), onp.Array1D[np.float64])
 assert_type(vonmises_fisher([0.8, 0.6]).pdf(_f_2d), onp.Array1D[np.float64])
 assert_type(vonmises_fisher.pdf(_f_3d, [0.8, 0.6]), onp.Array2D[np.float64])
 assert_type(vonmises_fisher([0.8, 0.6]).pdf(_f_3d), onp.Array2D[np.float64])
-assert_type(vonmises_fisher.pdf(_f_4d, [0.8, 0.6]), np.float64 | onp.ArrayND[np.float64])
-assert_type(vonmises_fisher([0.8, 0.6]).pdf(_f_4d), np.float64 | onp.ArrayND[np.float64])
+assert_type(vonmises_fisher.pdf(_f_4d, [0.8, 0.6]), onp.ArrayND[np.float64] | Any)
+assert_type(vonmises_fisher([0.8, 0.6]).pdf(_f_4d), onp.ArrayND[np.float64] | Any)
 
 assert_type(vonmises_fisher.rvs([0.8, 0.6], size=()), onp.Array1D[np.float64])
 assert_type(vonmises_fisher([0.8, 0.6]).rvs(size=()), onp.Array1D[np.float64])
@@ -1000,12 +1000,12 @@ assert_type(normal_inverse_gamma(_f_2d).var(), tuple[onp.Array2D[np.float64], on
 assert_type(normal_inverse_gamma(_f_3d).var(), tuple[onp.Array3D[np.float64], onp.Array3D[np.float64]])
 
 assert_type(normal_inverse_gamma.logpdf(1.0, 1.0), np.float64)
-assert_type(normal_inverse_gamma.logpdf(_f64_nd, 1.0), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(normal_inverse_gamma.logpdf(1.0, _f64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(normal_inverse_gamma.logpdf(1.0, 1.0, _f64_nd), np.float64 | onp.ArrayND[np.float64])
-assert_type(normal_inverse_gamma.logpdf(1.0, 1.0, lmbda=_f64_nd), np.float64 | onp.ArrayND[np.float64])
-assert_type(normal_inverse_gamma.logpdf(1.0, 1.0, a=_f64_nd), np.float64 | onp.ArrayND[np.float64])
-assert_type(normal_inverse_gamma.logpdf(1.0, 1.0, b=_f64_nd), np.float64 | onp.ArrayND[np.float64])
+assert_type(normal_inverse_gamma.logpdf(_f64_nd, 1.0), onp.ArrayND[np.float64] | Any)
+assert_type(normal_inverse_gamma.logpdf(1.0, _f64_nd), onp.ArrayND[np.float64] | Any)
+assert_type(normal_inverse_gamma.logpdf(1.0, 1.0, _f64_nd), onp.ArrayND[np.float64] | Any)
+assert_type(normal_inverse_gamma.logpdf(1.0, 1.0, lmbda=_f64_nd), onp.ArrayND[np.float64] | Any)
+assert_type(normal_inverse_gamma.logpdf(1.0, 1.0, a=_f64_nd), onp.ArrayND[np.float64] | Any)
+assert_type(normal_inverse_gamma.logpdf(1.0, 1.0, b=_f64_nd), onp.ArrayND[np.float64] | Any)
 assert_type(normal_inverse_gamma.logpdf(_f_1d, 1.0), onp.Array1D[np.float64])
 assert_type(normal_inverse_gamma.logpdf(1.0, _f_1d), onp.Array1D[np.float64])
 assert_type(normal_inverse_gamma.logpdf(_f_2d, 1.0), onp.Array2D[np.float64])
@@ -1014,12 +1014,12 @@ assert_type(normal_inverse_gamma.logpdf(_f_3d, 1.0), onp.Array3D[np.float64])
 assert_type(normal_inverse_gamma.logpdf(1.0, _f_3d), onp.Array3D[np.float64])
 
 assert_type(normal_inverse_gamma.pdf(1.0, 1.0), np.float64)
-assert_type(normal_inverse_gamma.pdf(_f64_nd, 1.0), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(normal_inverse_gamma.pdf(1.0, _f64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(normal_inverse_gamma.pdf(1.0, 1.0, _f64_nd), np.float64 | onp.ArrayND[np.float64])
-assert_type(normal_inverse_gamma.pdf(1.0, 1.0, lmbda=_f64_nd), np.float64 | onp.ArrayND[np.float64])
-assert_type(normal_inverse_gamma.pdf(1.0, 1.0, a=_f64_nd), np.float64 | onp.ArrayND[np.float64])
-assert_type(normal_inverse_gamma.pdf(1.0, 1.0, b=_f64_nd), np.float64 | onp.ArrayND[np.float64])
+assert_type(normal_inverse_gamma.pdf(_f64_nd, 1.0), onp.ArrayND[np.float64] | Any)
+assert_type(normal_inverse_gamma.pdf(1.0, _f64_nd), onp.ArrayND[np.float64] | Any)
+assert_type(normal_inverse_gamma.pdf(1.0, 1.0, _f64_nd), onp.ArrayND[np.float64] | Any)
+assert_type(normal_inverse_gamma.pdf(1.0, 1.0, lmbda=_f64_nd), onp.ArrayND[np.float64] | Any)
+assert_type(normal_inverse_gamma.pdf(1.0, 1.0, a=_f64_nd), onp.ArrayND[np.float64] | Any)
+assert_type(normal_inverse_gamma.pdf(1.0, 1.0, b=_f64_nd), onp.ArrayND[np.float64] | Any)
 assert_type(normal_inverse_gamma.pdf(_f_1d, 1.0), onp.Array1D[np.float64])
 assert_type(normal_inverse_gamma.pdf(1.0, _f_1d), onp.Array1D[np.float64])
 assert_type(normal_inverse_gamma.pdf(_f_2d, 1.0), onp.Array2D[np.float64])
@@ -1027,9 +1027,9 @@ assert_type(normal_inverse_gamma.pdf(1.0, _f_2d), onp.Array2D[np.float64])
 assert_type(normal_inverse_gamma.pdf(_f_3d, 1.0), onp.Array3D[np.float64])
 assert_type(normal_inverse_gamma.pdf(1.0, _f_3d), onp.Array3D[np.float64])
 
-assert_type(normal_inverse_gamma(_f64_nd).logpdf(1.0, 1.0), np.float64 | onp.ArrayND[np.float64])
-assert_type(normal_inverse_gamma().logpdf(_f64_nd, 1.0), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(normal_inverse_gamma().logpdf(1.0, _f64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
+assert_type(normal_inverse_gamma(_f64_nd).logpdf(1.0, 1.0), onp.ArrayND[np.float64] | Any)
+assert_type(normal_inverse_gamma().logpdf(_f64_nd, 1.0), onp.ArrayND[np.float64] | Any)
+assert_type(normal_inverse_gamma().logpdf(1.0, _f64_nd), onp.ArrayND[np.float64] | Any)
 assert_type(normal_inverse_gamma().logpdf(1.0, 1.0), np.float64)
 assert_type(normal_inverse_gamma(_f_1d).logpdf(1.0, 1.0), onp.Array1D[np.float64])
 assert_type(normal_inverse_gamma().logpdf(_f_1d, 1.0), onp.Array1D[np.float64])
@@ -1041,9 +1041,9 @@ assert_type(normal_inverse_gamma(_f_3d).logpdf(1.0, 1.0), onp.Array3D[np.float64
 assert_type(normal_inverse_gamma(_f_2d).logpdf(_f_3d, 1.0), onp.Array3D[np.float64])
 assert_type(normal_inverse_gamma(_f_2d).logpdf(1.0, _f_3d), onp.Array3D[np.float64])
 
-assert_type(normal_inverse_gamma(_f64_nd).pdf(1.0, 1.0), np.float64 | onp.ArrayND[np.float64])
-assert_type(normal_inverse_gamma().pdf(_f64_nd, 1.0), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(normal_inverse_gamma().pdf(1.0, _f64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
+assert_type(normal_inverse_gamma(_f64_nd).pdf(1.0, 1.0), onp.ArrayND[np.float64] | Any)
+assert_type(normal_inverse_gamma().pdf(_f64_nd, 1.0), onp.ArrayND[np.float64] | Any)
+assert_type(normal_inverse_gamma().pdf(1.0, _f64_nd), onp.ArrayND[np.float64] | Any)
 assert_type(normal_inverse_gamma().pdf(1.0, 1.0), np.float64)
 assert_type(normal_inverse_gamma(_f_1d).pdf(1.0, 1.0), onp.Array1D[np.float64])
 assert_type(normal_inverse_gamma().pdf(_f_1d, 1.0), onp.Array1D[np.float64])
