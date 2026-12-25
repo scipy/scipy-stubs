@@ -26,6 +26,7 @@ type _AsF64_1D = onp.ToArrayStrict1D[float, npc.floating64 | npc.integer]
 type _AsF64_2D = onp.ToArrayStrict2D[float, npc.floating64 | npc.integer]
 type _AsF64_3D = onp.ToArrayStrict3D[float, npc.floating64 | npc.integer]
 type _AsF64_ND = onp.ToArrayND[float, npc.floating64 | npc.integer]
+type _ToFloatStrictND = onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape]
 type _AsF64StrictND = onp.ArrayND[npc.floating64 | npc.integer, _JustAnyShape]
 type _AsF32StrictND = onp.ArrayND[np.float32, _JustAnyShape]
 
@@ -331,6 +332,16 @@ def siegelslopes(
     keepdims: L[False] = False,
     nan_policy: NanPolicy = "propagate",
 ) -> SiegelslopesResult[np.float32]: ...
+@overload  # ?d +floating  (workaround)
+def siegelslopes(
+    y: _ToFloatStrictND,
+    x: _ToFloatStrictND | onp.ToFloatStrict1D | None = None,
+    method: _SiegelSlopesMethod = "hierarchical",
+    *,
+    axis: int,
+    keepdims: L[False] = False,
+    nan_policy: NanPolicy = "propagate",
+) -> SiegelslopesResult[np.float64 | Any]: ...
 @overload  # 1d +f64
 def siegelslopes(
     y: _AsF64_1D,
@@ -341,16 +352,6 @@ def siegelslopes(
     keepdims: L[False] = False,
     nan_policy: NanPolicy = "propagate",
 ) -> SiegelslopesResult[np.float64]: ...
-@overload  # 1d ~f32
-def siegelslopes(
-    y: onp.ToJustFloat32Strict1D,
-    x: onp.ToJustFloat32Strict1D | None = None,
-    method: _SiegelSlopesMethod = "hierarchical",
-    *,
-    axis: int | None = None,
-    keepdims: L[False] = False,
-    nan_policy: NanPolicy = "propagate",
-) -> SiegelslopesResult[np.float32]: ...
 @overload  # 2d +f64
 def siegelslopes(
     y: _AsF64_2D,
@@ -445,6 +446,17 @@ def theilslopes(
     keepdims: L[False] = False,
     nan_policy: NanPolicy = "propagate",
 ) -> TheilslopesResult[np.float32]: ...
+@overload  # ?d +floating  (workaround)
+def theilslopes(
+    y: _ToFloatStrictND,
+    x: _ToFloatStrictND | onp.ToFloatStrict1D | None = None,
+    alpha: float | npc.floating = 0.95,
+    method: _TheilSlopesMethod = "separate",
+    *,
+    axis: int,
+    keepdims: L[False] = False,
+    nan_policy: NanPolicy = "propagate",
+) -> TheilslopesResult[np.float64 | Any]: ...
 @overload  # 1d +f64
 def theilslopes(
     y: _AsF64_1D,
@@ -456,17 +468,6 @@ def theilslopes(
     keepdims: L[False] = False,
     nan_policy: NanPolicy = "propagate",
 ) -> TheilslopesResult[np.float64]: ...
-@overload  # 1d ~f32
-def theilslopes(
-    y: onp.ToJustFloat32Strict1D,
-    x: onp.ToJustFloat32Strict1D | None = None,
-    alpha: float | npc.floating = 0.95,
-    method: _TheilSlopesMethod = "separate",
-    *,
-    axis: int | None = None,
-    keepdims: L[False] = False,
-    nan_policy: NanPolicy = "propagate",
-) -> TheilslopesResult[np.float32]: ...
 @overload  # 2d +f64
 def theilslopes(
     y: _AsF64_2D,
