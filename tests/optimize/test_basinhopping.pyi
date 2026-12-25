@@ -20,6 +20,7 @@ _kwargs_jac: dict[str, str | bool]
 
 ###
 
+assert_type(basinhopping(_fn_f64_1d, 1.0).x, onp.Array1D[np.float64])
 assert_type(basinhopping(_fn_f64_1d, _f64_1d).success, bool)
 assert_type(basinhopping(_fn_f64_1d, _f64_1d).nit, int)
 assert_type(basinhopping(_fn_f64_1d, _f64_1d).message, list[str])
