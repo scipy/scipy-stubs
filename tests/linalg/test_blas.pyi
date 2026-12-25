@@ -6,8 +6,11 @@ import numpy as np
 import optype.numpy as onp
 
 from scipy.linalg import find_best_blas_type, get_blas_funcs
-from scipy.linalg.blas import _FortranFunction, csymv, dgemm, dtrsm, zsymv
+from scipy.linalg.blas import _FortranFunction, csymv, daxpy, dgemm, dtrsm, sgemm, zgemv, zsymv
 
+_py_f_1d: list[float]
+_py_c_1d: list[complex]
+_py_c_2d: list[list[complex]]
 _c64_1d: onp.Array1D[np.complex64]
 _c64_2d: onp.Array2D[np.complex64]
 _c128_1d: onp.Array1D[np.complex128]
@@ -41,6 +44,10 @@ assert_type(get_blas_funcs(iter(["gemm"])), list[_FortranFunction] | _FortranFun
 assert_type(csymv(1j, _c64_2d, _c64_1d), onp.Array1D[np.complex64])
 
 ###
+# daxpy
+assert_type(daxpy(_py_f_1d, _py_f_1d, a=5.0), onp.Array1D[np.float64])
+
+###
 # dgemm
 assert_type(dgemm(1.0, _f64_2d, _f64_1d), onp.Array2D[np.float64])
 
@@ -48,6 +55,15 @@ assert_type(dgemm(1.0, _f64_2d, _f64_1d), onp.Array2D[np.float64])
 # dtrsm
 assert_type(dtrsm(1, _f64_2d, _f64_1d), onp.Array1D[np.float64])
 assert_type(dtrsm(1, _f64_2d, _f64_2d), onp.Array2D[np.float64])
+
+###
+# sgemm
+assert_type(sgemm(1.0, _f64_2d, _f64_2d), onp.Array2D[np.float32])
+
+###
+# zgemv
+assert_type(zgemv(1j, _py_c_2d, _py_c_1d), onp.Array1D[np.complex128])
+assert_type(zgemv(1.0, _f64_2d, _f64_1d), onp.Array1D[np.complex128])
 
 ###
 # zsymv
