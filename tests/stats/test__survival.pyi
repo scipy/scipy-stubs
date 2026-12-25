@@ -43,6 +43,7 @@ assert_type(_edf.plot(_ax, color="r"), list[Line2D])
 assert_type(ecdf(_f64_1d), ECDFResult)
 assert_type(ecdf(_f32_1d), ECDFResult)
 assert_type(ecdf(_i64_1d), ECDFResult)
+assert_type(ecdf(_f64_nd), ECDFResult)
 
 _ecdf_f80 = ecdf(_f80_1d)
 assert_type(_ecdf_f80, ECDFResult[np.longdouble])
@@ -62,3 +63,4 @@ assert_type(_lr.statistic, np.float64)
 assert_type(_lr.pvalue, np.float64)
 
 assert_type(logrank(_f64_1d, _f64_1d, alternative="less"), LogRankResult)
+assert_type(logrank(_f64_nd, _f64_nd), LogRankResult)

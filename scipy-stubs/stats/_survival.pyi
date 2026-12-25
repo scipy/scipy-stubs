@@ -23,7 +23,7 @@ type _Float1D = onp.Array1D[np.float64]
 _QuantileT_co = TypeVar("_QuantileT_co", bound=np.float64 | npc.floating80, default=np.float64, covariant=True)
 _LineT = TypeVar("_LineT")
 
-type _SampleData = onp.ToFloatND | CensoredData[np.float64]
+type _SampleData = onp.ToFloat1D | CensoredData[np.float64]
 
 @type_check_only
 class _CanStep(Protocol[_LineT]):
@@ -64,9 +64,9 @@ class LogRankResult:
     pvalue: np.float64
 
 @overload
-def ecdf(sample: onp.ToFloat64_ND | CensoredData[np.float64]) -> ECDFResult[np.float64]: ...
+def ecdf(sample: onp.ToFloat64_1D | CensoredData[np.float64]) -> ECDFResult[np.float64]: ...
 @overload
-def ecdf(sample: onp.ToJustLongDoubleND) -> ECDFResult[np.longdouble]: ...
+def ecdf(sample: onp.ToJustLongDouble1D) -> ECDFResult[np.longdouble]: ...
 
 #
 def logrank(x: _SampleData, y: _SampleData, alternative: Alternative = "two-sided") -> LogRankResult: ...
