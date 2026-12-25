@@ -10,7 +10,7 @@ __all__ = ["ellip_harm", "ellip_harm_2", "ellip_normal"]
 def ellip_harm(
     h2: onp.ToFloat,
     k2: onp.ToFloat,
-    n: onp.ToInt,
+    n: onp.ToInt | onp.ToJustFloat64,
     p: onp.ToFloat,
     s: onp.ToFloat,
     signm: Literal[-1, 1] = 1,
@@ -20,7 +20,7 @@ def ellip_harm(
 def ellip_harm(
     h2: onp.ToFloatND,
     k2: onp.ToFloat | onp.ToFloatND,
-    n: onp.ToInt | onp.ToIntND,
+    n: onp.ToInt | onp.ToIntND | onp.ToJustFloat64 | onp.ToJustFloat64_ND,
     p: onp.ToFloat | onp.ToFloatND,
     s: onp.ToFloat | onp.ToFloatND,
     signm: Literal[-1, 1] = 1,
@@ -30,7 +30,7 @@ def ellip_harm(
 def ellip_harm(
     h2: onp.ToFloat | onp.ToFloatND,
     k2: onp.ToFloatND,
-    n: onp.ToInt | onp.ToIntND,
+    n: onp.ToInt | onp.ToIntND | onp.ToJustFloat64 | onp.ToJustFloat64_ND,
     p: onp.ToFloat | onp.ToFloatND,
     s: onp.ToFloat | onp.ToFloatND,
     signm: Literal[-1, 1] = 1,
@@ -40,7 +40,7 @@ def ellip_harm(
 def ellip_harm(
     h2: onp.ToFloat | onp.ToFloatND,
     k2: onp.ToFloat | onp.ToFloatND,
-    n: onp.ToIntND,
+    n: onp.ToIntND | onp.ToJustFloat64_ND,
     p: onp.ToFloat | onp.ToFloatND,
     s: onp.ToFloat | onp.ToFloatND,
     signm: Literal[-1, 1] = 1,
@@ -50,7 +50,7 @@ def ellip_harm(
 def ellip_harm(
     h2: onp.ToFloat | onp.ToFloatND,
     k2: onp.ToFloat | onp.ToFloatND,
-    n: onp.ToInt | onp.ToIntND,
+    n: onp.ToInt | onp.ToIntND | onp.ToJustFloat64 | onp.ToJustFloat64_ND,
     p: onp.ToFloatND,
     s: onp.ToFloat | onp.ToFloatND,
     signm: Literal[-1, 1] = 1,
@@ -60,7 +60,7 @@ def ellip_harm(
 def ellip_harm(
     h2: onp.ToFloat | onp.ToFloatND,
     k2: onp.ToFloat | onp.ToFloatND,
-    n: onp.ToInt | onp.ToIntND,
+    n: onp.ToInt | onp.ToIntND | onp.ToJustFloat64 | onp.ToJustFloat64_ND,
     p: onp.ToFloat | onp.ToFloatND,
     s: onp.ToFloatND,
     signm: Literal[-1, 1] = 1,
@@ -69,13 +69,13 @@ def ellip_harm(
 
 #
 @overload  # 0d
-def ellip_harm_2(h2: onp.ToFloat, k2: onp.ToFloat, n: onp.ToInt, p: onp.ToInt, s: onp.ToFloat) -> onp.Array0D[np.float64]: ...
+def ellip_harm_2(h2: onp.ToFloat, k2: onp.ToFloat, n: onp.ToFloat, p: onp.ToFloat, s: onp.ToFloat) -> onp.Array0D[np.float64]: ...
 @overload  # Nd
 def ellip_harm_2(
     h2: onp.ToFloat | onp.ToFloatND,
     k2: onp.ToFloat | onp.ToFloatND,
-    n: onp.ToInt | onp.ToIntND,
-    p: onp.ToInt | onp.ToIntND,
+    n: onp.ToFloat | onp.ToFloatND,
+    p: onp.ToFloat | onp.ToFloatND,
     s: onp.ToFloat | onp.ToFloatND,
 ) -> onp.ArrayND[np.float64]: ...
 
