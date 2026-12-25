@@ -25,6 +25,7 @@ assert_type(Covariance.from_diagonal(_any_1d), CovViaDiagonal[Any])
 assert_type(Covariance.from_precision(_f64_2d), CovViaPrecision)
 assert_type(Covariance.from_cholesky(_f64_2d), CovViaCholesky)
 assert_type(Covariance.from_eigendecomposition((_f64_1d, _f64_2d)), CovViaEigendecomposition)
+assert_type(Covariance.from_eigendecomposition([_f64_1d, _f64_2d]), CovViaEigendecomposition)
 
 _cov: Covariance[np.float64]
 assert_type(_cov.log_pdet, np.float64)

@@ -1,4 +1,5 @@
 import types
+from collections.abc import Sequence
 from typing import Any, ClassVar, Final, Generic, Protocol, overload, type_check_only
 from typing_extensions import TypeVar
 
@@ -34,7 +35,7 @@ class Covariance(Generic[_ScalarT_co]):
     @staticmethod
     def from_cholesky(cholesky: onp.ToFloat2D) -> CovViaCholesky: ...
     @staticmethod
-    def from_eigendecomposition(eigendecomposition: tuple[onp.ToFloat1D, onp.ToFloat2D]) -> CovViaEigendecomposition: ...
+    def from_eigendecomposition(eigendecomposition: Sequence[onp.ToFloatND]) -> CovViaEigendecomposition: ...
 
     #
     @property
@@ -87,7 +88,7 @@ class CovViaEigendecomposition(Covariance[np.float64]):
     # pyrefly: ignore [bad-override]
     __class_getitem__: ClassVar[None] = None  # type:ignore[assignment]  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-attribute-override]
 
-    def __init__(self, /, eigendecomposition: tuple[onp.ToFloat1D, onp.ToFloat2D]) -> None: ...
+    def __init__(self, /, eigendecomposition: Sequence[onp.ToFloatND]) -> None: ...
 
 @type_check_only
 class _PSD(Protocol):
