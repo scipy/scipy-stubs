@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from typing import Final, Literal, overload, override, type_check_only
+from typing import Any, Final, Literal, overload, override, type_check_only
 from typing_extensions import TypedDict
 
 import numpy as np
@@ -55,7 +55,7 @@ type _Orientation = Literal["top", "bottom", "left", "right"]
 class _DendrogramResult(TypedDict, closed=True):
     icoord: list[list[float]]
     dcoord: list[list[float]]
-    ivl: list[str]
+    ivl: list[str | Any]
     leaves: list[int]
     color_list: list[str]
     leaves_color_list: list[str]
@@ -147,7 +147,7 @@ def dendrogram(
     color_threshold: float | Literal["default"] | None = None,
     get_leaves: bool = True,
     orientation: _Orientation = "top",
-    labels: onp.ToArray1D[str, np.str_] | None = None,
+    labels: onp.ToArray1D | None = None,
     count_sort: _SortOrder | bool = False,
     distance_sort: _SortOrder | bool = False,
     show_leaf_counts: bool = True,
