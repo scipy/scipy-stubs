@@ -32,7 +32,7 @@ __all__ = [
 ###
 
 _NumberT_contra = TypeVar("_NumberT_contra", bound=npc.number, contravariant=True)
-_InexactT_co = TypeVar("_InexactT_co", bound=np.float32 | np.float64 | np.complex64 | np.complex128, covariant=True)
+_InexactT_co = TypeVar("_InexactT_co", bound=npc.inexact64 | npc.inexact32, covariant=True)
 
 # workaround for a pyright false positive `reportOverlappingOverload` with `numpy<2.1`
 type _WorkaroundForPyright = tuple[int, *tuple[Any, ...]] | tuple[Any, ...]

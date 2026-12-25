@@ -11,7 +11,7 @@ from scipy.spatial._qhull import Delaunay, DelaunayInfo_t
 
 ###
 
-_CT_co = TypeVar("_CT_co", bound=np.float64 | np.complex128, default=np.float64, covariant=True)
+_CT_co = TypeVar("_CT_co", bound=npc.inexact64, default=np.float64, covariant=True)
 
 ###
 

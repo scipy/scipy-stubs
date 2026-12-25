@@ -5,6 +5,7 @@ from typing_extensions import TypeVar
 
 import numpy as np
 import optype.numpy as onp
+import optype.numpy.compat as npc
 
 from scipy.spatial import Delaunay, KDTree
 
@@ -12,7 +13,7 @@ __all__ = ["CloughTocher2DInterpolator", "LinearNDInterpolator", "NearestNDInter
 
 ###
 
-_CT_co = TypeVar("_CT_co", bound=np.float64 | np.complex128, default=np.float64, covariant=True)
+_CT_co = TypeVar("_CT_co", bound=npc.inexact64, default=np.float64, covariant=True)
 
 type _Method = Literal["nearest", "linear", "cubic"]
 type _ToXi = onp.ToFloat1D | onp.ToFloat2D | tuple[onp.ToFloat | onp.ToFloatND, ...]

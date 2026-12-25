@@ -4,21 +4,22 @@ from typing_extensions import TypeVar
 
 import numpy as np
 import optype.numpy as onp
+import optype.numpy.compat as npc
 
 ###
 
-type _LeftCensored[ScalarT: np.float64 | np.complex128] = CensoredData[ScalarT, ScalarT, np.float64, np.float64]
-type _RightCensored[ScalarT: np.float64 | np.complex128] = CensoredData[ScalarT, np.float64, ScalarT, np.float64]
-type _IntervalCensored[ScalarT: np.float64 | np.complex128] = CensoredData[ScalarT, np.float64, np.float64, ScalarT]
+type _LeftCensored[ScalarT: npc.inexact64] = CensoredData[ScalarT, ScalarT, np.float64, np.float64]
+type _RightCensored[ScalarT: npc.inexact64] = CensoredData[ScalarT, np.float64, ScalarT, np.float64]
+type _IntervalCensored[ScalarT: npc.inexact64] = CensoredData[ScalarT, np.float64, np.float64, ScalarT]
 
-_ScalarT = TypeVar("_ScalarT", bound=np.float64 | np.complex128)
-_UncensoredT_co = TypeVar("_UncensoredT_co", bound=np.float64 | np.complex128, default=np.float64 | Any, covariant=True)
-_LeftT = TypeVar("_LeftT", bound=np.float64 | np.complex128, default=np.float64)
-_LeftT_co = TypeVar("_LeftT_co", bound=np.float64 | np.complex128, default=np.float64 | Any, covariant=True)
-_RightT = TypeVar("_RightT", bound=np.float64 | np.complex128, default=np.float64)
-_RightT_co = TypeVar("_RightT_co", bound=np.float64 | np.complex128, default=np.float64 | Any, covariant=True)
-_IntervalT = TypeVar("_IntervalT", bound=np.float64 | np.complex128, default=np.float64)
-_IntervalT_co = TypeVar("_IntervalT_co", bound=np.float64 | np.complex128, default=np.float64 | Any, covariant=True)
+_ScalarT = TypeVar("_ScalarT", bound=npc.inexact64)
+_UncensoredT_co = TypeVar("_UncensoredT_co", bound=npc.inexact64, default=np.float64 | Any, covariant=True)
+_LeftT = TypeVar("_LeftT", bound=npc.inexact64, default=np.float64)
+_LeftT_co = TypeVar("_LeftT_co", bound=npc.inexact64, default=np.float64 | Any, covariant=True)
+_RightT = TypeVar("_RightT", bound=npc.inexact64, default=np.float64)
+_RightT_co = TypeVar("_RightT_co", bound=npc.inexact64, default=np.float64 | Any, covariant=True)
+_IntervalT = TypeVar("_IntervalT", bound=npc.inexact64, default=np.float64)
+_IntervalT_co = TypeVar("_IntervalT_co", bound=npc.inexact64, default=np.float64 | Any, covariant=True)
 
 ###
 

@@ -11,7 +11,7 @@ __all__ = ["fft", "fft2", "fftn", "ifft", "ifft2", "ifftn", "irfft", "rfft"]
 ###
 
 type _AsF64ND = onp.ToArrayND[float, np.float64 | npc.integer | np.bool]
-type _AsC128ND = onp.ToArrayND[complex, np.complex128 | np.float64 | npc.integer | np.bool]
+type _AsC128ND = onp.ToArrayND[complex, npc.inexact64 | npc.integer | np.bool]
 
 type _Axis = SupportsIndex
 type _Axes = tuple[SupportsIndex, SupportsIndex]

@@ -15,9 +15,7 @@ __all__ = ["gcrotmk"]
 
 ###
 
-type _Float = np.float32 | np.float64
-type _Complex = np.complex64 | np.complex128
-type _Inexact = _Float | _Complex
+type _Inexact = npc.inexact64 | npc.inexact32
 
 type _ToInt = npc.integer | np.bool
 type _ToLinearOperator[_NumericT: npc.number | np.bool] = (
@@ -28,7 +26,7 @@ type _Callback[_NumericT: npc.number | np.bool] = Callable[[onp.Array1D[_Numeric
 
 type _Truncate = Literal["oldest", "smallest"]
 
-_Inexact64T = TypeVar("_Inexact64T", bound=np.float64 | np.complex128, default=np.float64)
+_Inexact64T = TypeVar("_Inexact64T", bound=npc.inexact64, default=np.float64)
 
 ###
 
@@ -51,7 +49,7 @@ def gcrotmk(
 ) -> tuple[onp.Array1D[_Inexact64T], int]: ...
 @overload  # f64 | c128 | int, complex
 def gcrotmk(
-    A: _ToLinearOperator[np.float64 | np.complex128 | _ToInt],
+    A: _ToLinearOperator[npc.inexact64 | _ToInt],
     b: onp.ToJustComplex1D,
     x0: onp.ToComplex1D | None = None,
     *,
@@ -67,7 +65,7 @@ def gcrotmk(
     truncate: _Truncate = "oldest",
 ) -> tuple[onp.Array1D[np.complex128], int]: ...
 @overload  # f32 | c64, same or f32
-def gcrotmk[Inexact32T: np.float32 | np.complex64](
+def gcrotmk[Inexact32T: npc.inexact32](
     A: _ToLinearOperator[Inexact32T],
     b: op.Just[onp.ArrayND[Inexact32T]] | onp.ToJustFloat32_1D,
     x0: onp.ToComplex1D | None = None,

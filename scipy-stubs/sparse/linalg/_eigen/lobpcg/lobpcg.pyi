@@ -122,7 +122,7 @@ def lobpcg(
 @overload  # A: ~c128, X: ~f64 | ~c128
 def lobpcg(
     A: _AsMatC128,
-    X: onp.ArrayND[np.float64 | np.complex128],
+    X: onp.ArrayND[npc.inexact64],
     B: _ToMatC128 | None = None,
     M: _ToMatC128 | None = None,
     Y: onp.ArrayND[_ToComplex] | None = None,

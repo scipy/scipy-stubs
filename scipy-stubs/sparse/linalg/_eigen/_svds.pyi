@@ -24,7 +24,7 @@ type _Solver = Literal["arpack", "propack", "lobpcg"]
 # mypy: disable-error-code=overload-overlap
 
 @overload  # return_singular_vectors=True  (default), f64|c128
-def svds[ScalarT: np.float64 | np.complex128](
+def svds[ScalarT: npc.inexact64](
     A: _ToMatrix[ScalarT],
     k: int = 6,
     ncv: int | None = None,
@@ -38,7 +38,7 @@ def svds[ScalarT: np.float64 | np.complex128](
     options: Mapping[str, object] | None = None,
 ) -> tuple[onp.Array2D[ScalarT], onp.Array1D[np.float64], onp.Array2D[ScalarT]]: ...
 @overload  # return_singular_vectors=True  (default), f32|c64
-def svds[ScalarT: np.float32 | np.complex64](
+def svds[ScalarT: npc.inexact32](
     A: _ToMatrix[ScalarT],
     k: int = 6,
     ncv: int | None = None,
@@ -67,7 +67,7 @@ def svds[IntT: npc.integer](  # `IntT` keeps mypy from matching `Any`-dtype inpu
 ) -> tuple[onp.Array2D[np.float64], onp.Array1D[np.float64], onp.Array2D[np.float64]]: ...
 @overload  # return_singular_vectors=False, f64|c128|int
 def svds(
-    A: _ToMatrix[np.float64 | np.complex128 | npc.integer],
+    A: _ToMatrix[npc.inexact64 | npc.integer],
     k: int = 6,
     ncv: int | None = None,
     tol: float = 0,
@@ -82,7 +82,7 @@ def svds(
 ) -> onp.Array1D[np.float64]: ...
 @overload  # return_singular_vectors=False, f32|c64
 def svds(
-    A: _ToMatrix[np.float32 | np.complex64],
+    A: _ToMatrix[npc.inexact32],
     k: int = 6,
     ncv: int | None = None,
     tol: float = 0,
@@ -96,7 +96,7 @@ def svds(
     options: Mapping[str, object] | None = None,
 ) -> onp.Array1D[np.float32]: ...
 @overload  # return_singular_vectors="u", f64|c128
-def svds[ScalarT: np.float64 | np.complex128](
+def svds[ScalarT: npc.inexact64](
     A: _ToMatrix[ScalarT],
     k: int = 6,
     ncv: int | None = None,
@@ -111,7 +111,7 @@ def svds[ScalarT: np.float64 | np.complex128](
     options: Mapping[str, object] | None = None,
 ) -> tuple[onp.Array2D[ScalarT], onp.Array1D[np.float64], None]: ...
 @overload  # return_singular_vectors="u", f32|c64
-def svds[ScalarT: np.float32 | np.complex64](
+def svds[ScalarT: npc.inexact32](
     A: _ToMatrix[ScalarT],
     k: int = 6,
     ncv: int | None = None,
@@ -141,7 +141,7 @@ def svds[IntT: npc.integer](  # `IntT` keeps mypy from matching `Any`-dtype inpu
     options: Mapping[str, object] | None = None,
 ) -> tuple[onp.Array2D[np.float64], onp.Array1D[np.float64], None]: ...
 @overload  # return_singular_vectors="vh", f64|c128
-def svds[ScalarT: np.float64 | np.complex128](
+def svds[ScalarT: npc.inexact64](
     A: _ToMatrix[ScalarT],
     k: int = 6,
     ncv: int | None = None,
@@ -156,7 +156,7 @@ def svds[ScalarT: np.float64 | np.complex128](
     options: Mapping[str, object] | None = None,
 ) -> tuple[None, onp.Array1D[np.float64], onp.Array2D[ScalarT]]: ...
 @overload  # return_singular_vectors="vh", f32|c64
-def svds[ScalarT: np.float32 | np.complex64](
+def svds[ScalarT: npc.inexact32](
     A: _ToMatrix[ScalarT],
     k: int = 6,
     ncv: int | None = None,
