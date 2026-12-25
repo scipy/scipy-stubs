@@ -44,6 +44,7 @@ assert_type(coo_array([1j]), coo_array[np.complex128, tuple[int]])
 assert_type(coo_array([[True]]), coo_array[np.bool, tuple[int, int]])
 assert_type(coo_array([[1]]), coo_array[np.int_, tuple[int, int]])
 assert_type(coo_array([[1.0]]), coo_array[np.float64, tuple[int, int]])
+assert_type(coo_array([[1.0, 0], [0, 2]]), coo_array[np.float64, tuple[int, int]])
 assert_type(coo_array([[1j]]), coo_array[np.complex128, tuple[int, int]])
 
 assert_type(coo_array((2,)), coo_array[np.float64, tuple[int]])
