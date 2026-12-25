@@ -83,7 +83,7 @@ class _JacOptionsKrylov(TypedDict, total=False):
     inner_callback_type: Literal["x", "pr_norm", "legacy"]  # gmres
     inner_restart: int | None  # gmres
     inner_inner_m: int  # lgmres
-    inner_outer_v: list[tuple[onp.ArrayND[Any], onp.ArrayND[Any] | None]] | None  # lgmres
+    inner_outer_v: list[tuple[onp.ArrayND[Any], Any]] | None  # lgmres
     inner_store_outer_Av: bool  # lgmres
     inner_prepend_outer_v: bool  # lgmres
     inner_shift: float  # minres
