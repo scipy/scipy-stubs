@@ -2,14 +2,14 @@
 # mypy: disable-error-code="overload-overlap"
 
 from types import GenericAlias
-from typing import Any, Generic, Self, SupportsIndex, overload, override, type_check_only
+from typing import Any, Generic, Protocol, Self, SupportsIndex, final, overload, override, type_check_only
 from typing_extensions import TypeVar
 
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._base import _CanCS, _spbase
+from ._base import _CanCS, _CanTranspose, _spbase
 from ._bsr import bsr_matrix
 from ._coo import coo_matrix
 from ._csc import csc_matrix
@@ -28,6 +28,11 @@ type _StackedSparseMatrix[ST: _Scalar] = coo_matrix[ST] | csc_matrix[ST] | csr_m
 _ScalarT_co = TypeVar("_ScalarT_co", bound=_Scalar, default=Any, covariant=True)
 
 ###
+
+@final
+@type_check_only
+class _CanConjugate[T](Protocol):
+    def conjugate(self, /) -> T: ...
 
 class spmatrix(_spbase[_ScalarT_co, tuple[int, int]], Generic[_ScalarT_co]):
     # NOTE: These four methods do not exist at runtime.
@@ -76,7 +81,7 @@ class spmatrix(_spbase[_ScalarT_co, tuple[int, int]], Generic[_ScalarT_co]):
     def getformat(self, /) -> _Format: ...
     # NOTE: `axis` is only supported by `{coo,csc,csr,lil}_matrix`
     def getnnz(self, /, axis: None = None) -> int: ...
-    def getH(self, /) -> Self: ...
+    def getH[OutT](self: _CanConjugate[_CanTranspose[OutT]], /) -> OutT: ...
 
     #
     def getcol[OutT](self: _CanCS[Any, OutT], /, j: onp.ToJustInt) -> OutT: ...
