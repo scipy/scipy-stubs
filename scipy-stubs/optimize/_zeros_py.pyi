@@ -126,7 +126,7 @@ def newton(
     rtol: onp.ToFloat = 0.0,
     full_output: onp.ToFalse = False,
     disp: bool = True,
-) -> _Float: ...
+) -> np.float64 | Any: ...
 @overload
 def newton(
     func: _Fun0D,
@@ -141,7 +141,7 @@ def newton(
     *,
     full_output: onp.ToTrue,
     disp: bool = True,
-) -> tuple[_Float, RootResults[_Float]]: ...
+) -> tuple[np.float64 | Any, RootResults[np.float64 | Any]]: ...
 @overload
 def newton(
     func: _FunComplex0D,
