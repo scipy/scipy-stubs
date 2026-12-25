@@ -47,6 +47,8 @@ _u8_2d: onp.Array2D[np.uint8]
 _u8_3d: onp.Array3D[np.uint8]
 _u8_nd: onp.ArrayND[np.uint8]
 
+_u64_1d: onp.Array1D[np.uint64]
+
 _f32_1d: onp.Array1D[np.float32]
 _f32_1d_lit: onp.ArrayND[np.float32, tuple[Literal[3]]]
 _f32_1d_list: list[np.float32]
@@ -106,6 +108,10 @@ assert_type(toeplitz(_f32_2d, _f32_2d_list), onp.Array3D[np.float32])
 assert_type(toeplitz(_f32_nd, _f32_1d_list), onp.ArrayND[np.float32])
 
 assert_type(toeplitz(_py_b_1d, _u8_1d), onp.ArrayND[Any])
+assert_type(toeplitz(_py_i_1d, _u8_1d), onp.Array2D[np.int_])
+assert_type(toeplitz(_py_i_1d, _u64_1d), onp.ArrayND[Any])
+assert_type(toeplitz(_py_i_2d, _u64_1d), onp.ArrayND[Any])
+assert_type(toeplitz(range(2), _u8_1d), onp.ArrayND[np.int_])
 assert_type(toeplitz(_f32_1d, _f64_1d), onp.ArrayND[Any])
 assert_type(toeplitz(_f64_1d, _f32_1d), onp.ArrayND[np.float64])
 assert_type(toeplitz(_f64_2d, _f32_2d), onp.ArrayND[np.float64])

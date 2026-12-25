@@ -47,6 +47,8 @@ type _Complex2D = onp.Array2D[np.complex128]
 type _Complex3D = onp.Array3D[np.complex128]
 type _ComplexND = onp.ArrayND[np.complex128]
 
+type _AsInt64 = npc.signedinteger | np.uint32 | np.uint16 | np.uint8 | np.bool
+
 type _JustAnyShape = tuple[Never, Never, Never, Never]  # workaround for https://github.com/microsoft/pyright/issues/10232
 
 ###
@@ -59,7 +61,7 @@ def toeplitz[ScalarT: np.generic](
 @overload
 def toeplitz(c: list[bool], r: onp.ToBoolStrict1D | None = None) -> _Bool2D: ...  # type: ignore[overload-overlap]
 @overload
-def toeplitz(c: list[int], r: onp.ToArrayStrict1D[int, npc.integer] | None = None) -> _Int2D: ...
+def toeplitz(c: list[int], r: onp.ToArrayStrict1D[int, _AsInt64] | None = None) -> _Int2D: ...
 @overload
 def toeplitz(c: list[float], r: onp.ToArrayStrict1D[float, npc.floating64] | None = None) -> _Float2D: ...
 @overload
@@ -71,7 +73,7 @@ def toeplitz[ScalarT: np.generic, ShapeT: tuple[int]](
 @overload
 def toeplitz(c: Sequence[list[bool]], r: onp.ToBoolStrict1D | None = None) -> _Bool3D: ...  # type: ignore[overload-overlap]
 @overload
-def toeplitz(c: Sequence[list[int]], r: onp.ToArrayStrict1D[int, npc.integer] | None = None) -> _Int3D: ...
+def toeplitz(c: Sequence[list[int]], r: onp.ToArrayStrict1D[int, _AsInt64] | None = None) -> _Int3D: ...
 @overload
 def toeplitz(c: Sequence[list[float]], r: onp.ToArrayStrict1D[float, npc.floating64] | None = None) -> _Float3D: ...
 @overload
@@ -84,7 +86,7 @@ def toeplitz[ScalarT: np.generic, ShapeT: tuple[int, int]](
 @overload
 def toeplitz(c: onp.ToJustBoolND, r: onp.ToJustBoolND | None = None) -> _BoolND: ...
 @overload
-def toeplitz(c: onp.ToJustInt64_ND, r: onp.ToArrayND[int, npc.signedinteger | np.bool] | None = None) -> _IntND: ...
+def toeplitz(c: onp.ToJustInt64_ND, r: onp.ToArrayND[int, _AsInt64] | None = None) -> _IntND: ...
 @overload
 def toeplitz(c: onp.ToJustFloat64_ND, r: onp.ToFloat64_ND | None = None) -> _FloatND: ...
 @overload
