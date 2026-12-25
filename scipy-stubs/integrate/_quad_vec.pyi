@@ -81,176 +81,6 @@ class _Bunch(Generic[_InexactT_co, _ShapeT_co]):  # undocumented
 # The `integrals` array of the "info dict" has one additional leading axis.
 
 #
-@overload  # 0d +integer
-def quad_vec(
-    f: _Fun[npc.integer | np.bool],
-    a: float,
-    b: float,
-    epsabs: float = 1e-200,
-    epsrel: float = 1e-08,
-    norm: _Norm = "2",
-    cache_size: float = 100_000_000,
-    limit: float = 10_000,
-    workers: int | _DoesMap = 1,
-    points: onp.ToFloat1D | None = None,
-    quadrature: _Quadrature | None = None,
-    full_output: Literal[False] = False,
-    *,
-    args: tuple[object, ...] = (),
-) -> tuple[np.float64, float]: ...
-@overload  # 0d +integer, full_output=True
-def quad_vec(
-    f: _Fun[npc.integer | np.bool],
-    a: float,
-    b: float,
-    epsabs: float = 1e-200,
-    epsrel: float = 1e-08,
-    norm: _Norm = "2",
-    cache_size: float = 100_000_000,
-    limit: float = 10_000,
-    workers: int | _DoesMap = 1,
-    points: onp.ToFloat1D | None = None,
-    quadrature: _Quadrature | None = None,
-    *,
-    full_output: Literal[True],
-    args: tuple[object, ...] = (),
-) -> tuple[np.float64, float, _Bunch[np.float64, tuple[int]]]: ...
-@overload  # ?d +integer  (mypy & pyright workaround)
-def quad_vec(
-    f: _Fun[onp.ArrayND[npc.integer | np.bool, _JustAnyShape]],
-    a: float,
-    b: float,
-    epsabs: float = 1e-200,
-    epsrel: float = 1e-08,
-    norm: _Norm = "2",
-    cache_size: float = 100_000_000,
-    limit: float = 10_000,
-    workers: int | _DoesMap = 1,
-    points: onp.ToFloat1D | None = None,
-    quadrature: _Quadrature | None = None,
-    full_output: Literal[False] = False,
-    *,
-    args: tuple[object, ...] = (),
-) -> tuple[onp.ArrayND[np.float64], float]: ...
-@overload  # ?d +integer, full_output=True  (mypy & pyright workaround)
-def quad_vec(
-    f: _Fun[onp.ArrayND[npc.integer | np.bool, _JustAnyShape]],
-    a: float,
-    b: float,
-    epsabs: float = 1e-200,
-    epsrel: float = 1e-08,
-    norm: _Norm = "2",
-    cache_size: float = 100_000_000,
-    limit: float = 10_000,
-    workers: int | _DoesMap = 1,
-    points: onp.ToFloat1D | None = None,
-    quadrature: _Quadrature | None = None,
-    *,
-    full_output: Literal[True],
-    args: tuple[object, ...] = (),
-) -> tuple[onp.ArrayND[np.float64], float, _Bunch[np.float64]]: ...
-@overload  # 1d +integer
-def quad_vec(
-    f: _Fun[onp.Array1D[npc.integer | np.bool]],
-    a: float,
-    b: float,
-    epsabs: float = 1e-200,
-    epsrel: float = 1e-08,
-    norm: _Norm = "2",
-    cache_size: float = 100_000_000,
-    limit: float = 10_000,
-    workers: int | _DoesMap = 1,
-    points: onp.ToFloat1D | None = None,
-    quadrature: _Quadrature | None = None,
-    full_output: Literal[False] = False,
-    *,
-    args: tuple[object, ...] = (),
-) -> tuple[onp.Array1D[np.float64], float]: ...
-@overload  # 1d +integer, full_output=True
-def quad_vec(
-    f: _Fun[onp.Array1D[npc.integer | np.bool]],
-    a: float,
-    b: float,
-    epsabs: float = 1e-200,
-    epsrel: float = 1e-08,
-    norm: _Norm = "2",
-    cache_size: float = 100_000_000,
-    limit: float = 10_000,
-    workers: int | _DoesMap = 1,
-    points: onp.ToFloat1D | None = None,
-    quadrature: _Quadrature | None = None,
-    *,
-    full_output: Literal[True],
-    args: tuple[object, ...] = (),
-) -> tuple[onp.Array1D[np.float64], float, _Bunch[np.float64, tuple[int, int]]]: ...
-@overload  # 2d +integer
-def quad_vec(
-    f: _Fun[onp.Array2D[npc.integer | np.bool]],
-    a: float,
-    b: float,
-    epsabs: float = 1e-200,
-    epsrel: float = 1e-08,
-    norm: _Norm = "2",
-    cache_size: float = 100_000_000,
-    limit: float = 10_000,
-    workers: int | _DoesMap = 1,
-    points: onp.ToFloat1D | None = None,
-    quadrature: _Quadrature | None = None,
-    full_output: Literal[False] = False,
-    *,
-    args: tuple[object, ...] = (),
-) -> tuple[onp.Array2D[np.float64], float]: ...
-@overload  # 2d +integer, full_output=True
-def quad_vec(
-    f: _Fun[onp.Array2D[npc.integer | np.bool]],
-    a: float,
-    b: float,
-    epsabs: float = 1e-200,
-    epsrel: float = 1e-08,
-    norm: _Norm = "2",
-    cache_size: float = 100_000_000,
-    limit: float = 10_000,
-    workers: int | _DoesMap = 1,
-    points: onp.ToFloat1D | None = None,
-    quadrature: _Quadrature | None = None,
-    *,
-    full_output: Literal[True],
-    args: tuple[object, ...] = (),
-) -> tuple[onp.Array2D[np.float64], float, _Bunch[np.float64, tuple[int, int, int]]]: ...
-@overload  # Nd +integer
-def quad_vec(
-    f: _Fun[onp.ArrayND[npc.integer | np.bool]],
-    a: float,
-    b: float,
-    epsabs: float = 1e-200,
-    epsrel: float = 1e-08,
-    norm: _Norm = "2",
-    cache_size: float = 100_000_000,
-    limit: float = 10_000,
-    workers: int | _DoesMap = 1,
-    points: onp.ToFloat1D | None = None,
-    quadrature: _Quadrature | None = None,
-    full_output: Literal[False] = False,
-    *,
-    args: tuple[object, ...] = (),
-) -> tuple[onp.ArrayND[np.float64], float]: ...
-@overload  # Nd +integer, full_output=True
-def quad_vec(
-    f: _Fun[onp.ArrayND[npc.integer | np.bool]],
-    a: float,
-    b: float,
-    epsabs: float = 1e-200,
-    epsrel: float = 1e-08,
-    norm: _Norm = "2",
-    cache_size: float = 100_000_000,
-    limit: float = 10_000,
-    workers: int | _DoesMap = 1,
-    points: onp.ToFloat1D | None = None,
-    quadrature: _Quadrature | None = None,
-    *,
-    full_output: Literal[True],
-    args: tuple[object, ...] = (),
-) -> tuple[onp.ArrayND[np.float64], float, _Bunch[np.float64]]: ...
 @overload  # 0d T:inexact
 def quad_vec[InexactT: npc.inexact](
     f: _Fun[InexactT],
@@ -421,6 +251,176 @@ def quad_vec[InexactT: npc.inexact](
     full_output: Literal[True],
     args: tuple[object, ...] = (),
 ) -> tuple[onp.ArrayND[InexactT], float, _Bunch[InexactT]]: ...
+@overload  # 0d +integer
+def quad_vec(
+    f: _Fun[npc.integer | np.bool],
+    a: float,
+    b: float,
+    epsabs: float = 1e-200,
+    epsrel: float = 1e-08,
+    norm: _Norm = "2",
+    cache_size: float = 100_000_000,
+    limit: float = 10_000,
+    workers: int | _DoesMap = 1,
+    points: onp.ToFloat1D | None = None,
+    quadrature: _Quadrature | None = None,
+    full_output: Literal[False] = False,
+    *,
+    args: tuple[object, ...] = (),
+) -> tuple[np.float64, float]: ...
+@overload  # 0d +integer, full_output=True
+def quad_vec(
+    f: _Fun[npc.integer | np.bool],
+    a: float,
+    b: float,
+    epsabs: float = 1e-200,
+    epsrel: float = 1e-08,
+    norm: _Norm = "2",
+    cache_size: float = 100_000_000,
+    limit: float = 10_000,
+    workers: int | _DoesMap = 1,
+    points: onp.ToFloat1D | None = None,
+    quadrature: _Quadrature | None = None,
+    *,
+    full_output: Literal[True],
+    args: tuple[object, ...] = (),
+) -> tuple[np.float64, float, _Bunch[np.float64, tuple[int]]]: ...
+@overload  # ?d +integer  (mypy & pyright workaround)
+def quad_vec(
+    f: _Fun[onp.ArrayND[npc.integer | np.bool, _JustAnyShape]],
+    a: float,
+    b: float,
+    epsabs: float = 1e-200,
+    epsrel: float = 1e-08,
+    norm: _Norm = "2",
+    cache_size: float = 100_000_000,
+    limit: float = 10_000,
+    workers: int | _DoesMap = 1,
+    points: onp.ToFloat1D | None = None,
+    quadrature: _Quadrature | None = None,
+    full_output: Literal[False] = False,
+    *,
+    args: tuple[object, ...] = (),
+) -> tuple[onp.ArrayND[np.float64], float]: ...
+@overload  # ?d +integer, full_output=True  (mypy & pyright workaround)
+def quad_vec(
+    f: _Fun[onp.ArrayND[npc.integer | np.bool, _JustAnyShape]],
+    a: float,
+    b: float,
+    epsabs: float = 1e-200,
+    epsrel: float = 1e-08,
+    norm: _Norm = "2",
+    cache_size: float = 100_000_000,
+    limit: float = 10_000,
+    workers: int | _DoesMap = 1,
+    points: onp.ToFloat1D | None = None,
+    quadrature: _Quadrature | None = None,
+    *,
+    full_output: Literal[True],
+    args: tuple[object, ...] = (),
+) -> tuple[onp.ArrayND[np.float64], float, _Bunch[np.float64]]: ...
+@overload  # 1d +integer
+def quad_vec(
+    f: _Fun[onp.Array1D[npc.integer | np.bool]],
+    a: float,
+    b: float,
+    epsabs: float = 1e-200,
+    epsrel: float = 1e-08,
+    norm: _Norm = "2",
+    cache_size: float = 100_000_000,
+    limit: float = 10_000,
+    workers: int | _DoesMap = 1,
+    points: onp.ToFloat1D | None = None,
+    quadrature: _Quadrature | None = None,
+    full_output: Literal[False] = False,
+    *,
+    args: tuple[object, ...] = (),
+) -> tuple[onp.Array1D[np.float64], float]: ...
+@overload  # 1d +integer, full_output=True
+def quad_vec(
+    f: _Fun[onp.Array1D[npc.integer | np.bool]],
+    a: float,
+    b: float,
+    epsabs: float = 1e-200,
+    epsrel: float = 1e-08,
+    norm: _Norm = "2",
+    cache_size: float = 100_000_000,
+    limit: float = 10_000,
+    workers: int | _DoesMap = 1,
+    points: onp.ToFloat1D | None = None,
+    quadrature: _Quadrature | None = None,
+    *,
+    full_output: Literal[True],
+    args: tuple[object, ...] = (),
+) -> tuple[onp.Array1D[np.float64], float, _Bunch[np.float64, tuple[int, int]]]: ...
+@overload  # 2d +integer
+def quad_vec(
+    f: _Fun[onp.Array2D[npc.integer | np.bool]],
+    a: float,
+    b: float,
+    epsabs: float = 1e-200,
+    epsrel: float = 1e-08,
+    norm: _Norm = "2",
+    cache_size: float = 100_000_000,
+    limit: float = 10_000,
+    workers: int | _DoesMap = 1,
+    points: onp.ToFloat1D | None = None,
+    quadrature: _Quadrature | None = None,
+    full_output: Literal[False] = False,
+    *,
+    args: tuple[object, ...] = (),
+) -> tuple[onp.Array2D[np.float64], float]: ...
+@overload  # 2d +integer, full_output=True
+def quad_vec(
+    f: _Fun[onp.Array2D[npc.integer | np.bool]],
+    a: float,
+    b: float,
+    epsabs: float = 1e-200,
+    epsrel: float = 1e-08,
+    norm: _Norm = "2",
+    cache_size: float = 100_000_000,
+    limit: float = 10_000,
+    workers: int | _DoesMap = 1,
+    points: onp.ToFloat1D | None = None,
+    quadrature: _Quadrature | None = None,
+    *,
+    full_output: Literal[True],
+    args: tuple[object, ...] = (),
+) -> tuple[onp.Array2D[np.float64], float, _Bunch[np.float64, tuple[int, int, int]]]: ...
+@overload  # Nd +integer
+def quad_vec(
+    f: _Fun[onp.ArrayND[npc.integer | np.bool]],
+    a: float,
+    b: float,
+    epsabs: float = 1e-200,
+    epsrel: float = 1e-08,
+    norm: _Norm = "2",
+    cache_size: float = 100_000_000,
+    limit: float = 10_000,
+    workers: int | _DoesMap = 1,
+    points: onp.ToFloat1D | None = None,
+    quadrature: _Quadrature | None = None,
+    full_output: Literal[False] = False,
+    *,
+    args: tuple[object, ...] = (),
+) -> tuple[onp.ArrayND[np.float64], float]: ...
+@overload  # Nd +integer, full_output=True
+def quad_vec(
+    f: _Fun[onp.ArrayND[npc.integer | np.bool]],
+    a: float,
+    b: float,
+    epsabs: float = 1e-200,
+    epsrel: float = 1e-08,
+    norm: _Norm = "2",
+    cache_size: float = 100_000_000,
+    limit: float = 10_000,
+    workers: int | _DoesMap = 1,
+    points: onp.ToFloat1D | None = None,
+    quadrature: _Quadrature | None = None,
+    *,
+    full_output: Literal[True],
+    args: tuple[object, ...] = (),
+) -> tuple[onp.ArrayND[np.float64], float, _Bunch[np.float64]]: ...
 @overload  # 0d float
 def quad_vec(
     f: _Fun[float],

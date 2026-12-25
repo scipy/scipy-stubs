@@ -1,5 +1,5 @@
 from concurrent.futures import ThreadPoolExecutor
-from typing import assert_type
+from typing import Any, assert_type
 
 import numpy as np
 import numpy.typing as npt
@@ -166,6 +166,15 @@ assert_type(quad_vec(_f_c128_n, 0.0, 1.0), tuple[onp.ArrayND[np.complex128], flo
 assert_type(quad_vec(_f_c128_n, 0.0, 1.0, full_output=True)[0], onp.ArrayND[np.complex128])
 assert_type(quad_vec(_f_c128_n, 0.0, 1.0, full_output=True)[1], float)
 assert_type(quad_vec(_f_c128_n, 0.0, 1.0, full_output=True)[2].integrals, onp.ArrayND[np.complex128])
+
+def _f_any(x: float) -> Any: ...
+
+assert_type(quad_vec(_f_any, 0.0, 1.0)[0], Any)
+assert_type(quad_vec(_f_any, 0.0, 1.0, full_output=True)[0], Any)
+
+def _f_any_n(x: float) -> npt.NDArray[Any]: ...
+
+assert_type(quad_vec(_f_any_n, 0.0, 1.0)[0], onp.ArrayND[Any])
 
 assert_type(quad_vec(_f_f64_1, 0.0, 1.0, workers=_ex.map), tuple[onp.Array1D[np.float64], float])
 assert_subtype[tuple[onp.ArrayND[np.float64], float]](quad_vec(lambda x: x * _f64_nd, 0.0, 1.0))
