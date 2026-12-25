@@ -4,19 +4,20 @@ from typing import Any, ClassVar, Generic, Never, Protocol, Unpack, overload, ov
 from typing_extensions import TypeVar
 
 import numpy as np
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._core import (
     ContinuousDistribution,
     DiscreteDistribution,
+    FoldedDistribution,
     MonotonicTransformedDistribution,
     TransformedDistribution,
     UnivariateDistribution,
     _BaseDistribution,
     _CachePolicy,
     _DistOpts,
-    _FoldDist,
     _Null,
     _PXFMethod,
     _ParamField,
@@ -250,16 +251,7 @@ def order_statistic[DistT: _Dist[tuple[int, ...]]](
 ) -> OrderStatisticDistribution[DistT, tuple[int, *tuple[Any, ...]]] | Any: ...
 
 #
-@overload
-def abs[DistT0: _Dist[_0D]](X: DistT0, /) -> _FoldDist[DistT0, np.float64, _0D]: ...
-@overload
-def abs[DistT1: _Dist[_1D]](X: DistT1, /) -> _FoldDist[DistT1, np.float64, _1D]: ...
-@overload
-def abs[DistT2: _Dist[_2D]](X: DistT2, /) -> _FoldDist[DistT2, np.float64, _2D]: ...
-@overload
-def abs[DistT3: _Dist[_3D]](X: DistT3, /) -> _FoldDist[DistT3, np.float64, _3D]: ...
-@overload
-def abs[DistT: _Dist[tuple[int, ...]]](X: DistT, /) -> _FoldDist[DistT, np.float64, tuple[Any, ...]]: ...
+def abs[T: FoldedDistribution[Any, Any, Any]](X: op.CanAbs[T], /) -> T: ...
 
 #
 @overload
