@@ -31,7 +31,7 @@ type _JustAnyShape = tuple[Never, Never, Never]
 type _ToData1D[ST: _Scalar] = tuple[onp.ArrayND[ST], tuple[onp.ToJustInt1D]]
 type _ToData2D[ST: _Scalar, IndexT] = tuple[onp.ArrayND[ST], tuple[onp.ToJustInt1D, onp.ToJustInt1D] | list[IndexT]]
 type _ToData[ST: _Scalar, IndexT] = _ToData2D[ST, IndexT] | _ToData1D[ST] | tuple[onp.ArrayND[ST], onp.ArrayND[npc.integer]]
-type _ToPyData[T] = Sequence[Sequence[T]] | tuple[list[T], tuple[onp.ToJustInt1D, onp.ToJustInt1D]]
+type _ToPyData[T] = Sequence[Sequence[T] | tuple[onp.ToJustInt1D, onp.ToJustInt1D]]  # no top-level union, for pyright
 
 # excludes `np.dtype[np.bool]`, so that `np.dtype[Any]` is not seen as bool-like
 type _ToBoolDType = type[bool | np.bool] | Literal["bool", "bool_", "b1", "|b1", "?"]
