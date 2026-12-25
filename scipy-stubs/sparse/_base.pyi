@@ -129,6 +129,11 @@ class _CanReal(Protocol[_T_co]):
     @type_check_only
     def __assoc_real__(self, /) -> _T_co: ...
 
+@final
+@type_check_only
+class _CanToCSR(Protocol[_T_co]):  # ruff: ignore[unused-private-protocol]  # used in `_dok` and `_lil`
+    def tocsr(self, /) -> _T_co: ...
+
 # `np.ndarray` is not hashable
 @final
 @type_check_only

@@ -6,7 +6,7 @@ import numpy as np
 import optype.numpy as onp
 
 from ._types import ScalarType, lil_arr, lil_mat
-from scipy.sparse import coo_array, lil_array, lil_matrix
+from scipy.sparse import coo_array, csr_array, csr_matrix, lil_array, lil_matrix
 
 dtype: np.dtype[ScalarType]
 
@@ -17,6 +17,8 @@ data2: np.ndarray[tuple[int, int], np.dtype[ScalarType]]
 _f64_2d: onp.Array2D[np.float64]
 _py_i_1d: list[int]
 _py_f_2d: list[list[float]]
+_lil_c64: lil_array[np.complex64]
+_lil_c128: lil_array[np.complex128]
 
 ###
 # LIL matrix constructor
@@ -74,6 +76,16 @@ assert_type(lil_array(shape2, dtype=int), lil_array[np.int_])
 assert_type(lil_array(shape2, dtype=float), lil_array[np.float64])
 assert_type(lil_array(shape2, dtype=complex), lil_array[np.complex128])
 assert_type(lil_array(_shape_nd), lil_array[Any])
+
+# __neg__, __round__
+assert_type(-lil_arr, csr_array[ScalarType])
+assert_type(-lil_mat, csr_matrix[ScalarType])
+assert_type(round(lil_arr), csr_array[ScalarType])
+
+# .real (same as .imag and __abs__)
+assert_type(lil_arr.real, csr_array[ScalarType])
+assert_type(_lil_c64.real, csr_array[Any])
+assert_type(_lil_c128.real, csr_array[np.float64])
 
 # .getnnz() (only matrix)
 assert_type(lil_mat.getnnz(), int)

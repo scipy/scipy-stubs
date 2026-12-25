@@ -7,7 +7,7 @@ import numpy.typing as npt
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._base import _spbase, sparray
+from ._base import _CanAsFloat64, _CanDTypeAsAny, _CanToCSR, _spbase, sparray
 from ._coo import coo_array, coo_matrix
 from ._csr import csr_array, csr_matrix
 from ._index import IndexMixin
@@ -33,6 +33,17 @@ class _lil_base(_spbase[_ScalarT_co, tuple[int, int]], IndexMixin[_ScalarT_co, t
     data: onp.Array1D[np.object_]
     rows: onp.Array1D[np.object_]
 
+    # keep in sync with `_spbase.__assoc_real__`
+    @override
+    @type_check_only
+    @overload  # ~c64 | ~c160
+    def __assoc_real__[OutT](self: _CanToCSR[_CanDTypeAsAny[npc.complexfloating160 | np.complex64, OutT]], /) -> OutT: ...
+    @overload  # ~c128
+    def __assoc_real__[OutT](self: _CanToCSR[_CanAsFloat64[np.complex128, OutT]], /) -> OutT: ...
+    @overload  # fallback
+    def __assoc_real__[OutT](self: _CanToCSR[OutT], /) -> OutT: ...  # ty: ignore[incompatible-method-override]
+
+    #
     @property
     @override
     def format(self, /) -> Literal["lil"]: ...
@@ -54,6 +65,12 @@ class _lil_base(_spbase[_ScalarT_co, tuple[int, int]], IndexMixin[_ScalarT_co, t
         *,
         maxprint: int | None = None,
     ) -> None: ...
+
+    #
+    @override
+    def __neg__[OutT](self: _CanToCSR[OutT], /) -> OutT: ...  # pyright: ignore[reportIncompatibleMethodOverride] # pyrefly: ignore[bad-override] # ty: ignore[incompatible-method-override]
+    @override
+    def __round__[OutT](self: _CanToCSR[OutT], /, ndigits: int = 0) -> OutT: ...  # pyright: ignore[reportIncompatibleMethodOverride] # pyrefly: ignore[bad-override] # ty: ignore[incompatible-method-override]
 
     #
     @override

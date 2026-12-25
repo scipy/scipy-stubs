@@ -25,7 +25,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._base import _spbase, sparray
+from ._base import _CanAsFloat64, _CanDTypeAsAny, _CanToCSR, _spbase, sparray
 from ._coo import coo_array, coo_matrix
 from ._csr import csr_array, csr_matrix
 from ._index import IndexMixin
@@ -80,6 +80,17 @@ class _dok_base(  # pyright: ignore[reportIncompatibleMethodOverride]  # ty:igno
 
     dtype: np.dtype[_ScalarT_co]
 
+    # keep in sync with `_spbase.__assoc_real__`
+    @override
+    @type_check_only
+    @overload  # ~c64 | ~c160
+    def __assoc_real__[OutT](self: _CanToCSR[_CanDTypeAsAny[npc.complexfloating160 | np.complex64, OutT]], /) -> OutT: ...
+    @overload  # ~c128
+    def __assoc_real__[OutT](self: _CanToCSR[_CanAsFloat64[np.complex128, OutT]], /) -> OutT: ...
+    @overload  # fallback
+    def __assoc_real__[OutT](self: _CanToCSR[OutT], /) -> OutT: ...  # ty: ignore[incompatible-method-override]
+
+    #
     @property
     @override
     def format(self, /) -> Literal["dok"]: ...
@@ -113,6 +124,10 @@ class _dok_base(  # pyright: ignore[reportIncompatibleMethodOverride]  # ty:igno
         *,
         maxprint: int | None = None,
     ) -> None: ...
+
+    #
+    @override
+    def __round__[OutT](self: _CanToCSR[OutT], /, ndigits: int = 0) -> OutT: ...  # pyright: ignore[reportIncompatibleMethodOverride] # pyrefly: ignore[bad-override] # ty: ignore[incompatible-method-override]
 
     #
     @override
