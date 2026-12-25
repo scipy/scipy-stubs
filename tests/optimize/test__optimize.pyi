@@ -39,6 +39,7 @@ type _WarnFlag = Literal[0, 1, 2, 3, 4]
 type _BracketInfo = tuple[_Float, _Float, _Float, _Float, _Float, _Float, int]
 
 _x0: list[float]
+_i64: np.int64
 _i8_1d: onp.Array1D[np.int8]
 _f64_0d: onp.Array0D[np.float64]
 _f64_1d: _Float1D
@@ -142,6 +143,7 @@ assert_type(brent(_f0d, brack=[0, 2]), _Float)
 assert_type(brent(_f0d, brack=[0, 1, 2]), _Float)
 assert_type(brent(_f0d, brack=_f64_1d), _Float)
 assert_type(brent(_f0d_arr), _Float)
+assert_type(brent(_f0d, maxiter=_i64), _Float)
 
 ###
 # golden
@@ -183,6 +185,7 @@ assert_type(brute(_f, _py_f2_3, full_output=True), tuple[_Float1D, np.float64, _
 assert_type(brute(_f, _py_f2_n), _Float1D)
 assert_type(brute(_f, _py_f2_n, finish=None), _Float1D | Any)
 assert_type(brute(_f, _f64_2d), _Float1D)
+assert_type(brute(_f, _f64_2d, Ns=_i64), _Float1D)
 assert_type(brute(_f, _f64_2d, finish=None), _Float1D | Any)
 assert_type(brute(_f, _py_f2_n, finish=minimize), _Float1D)
 assert_type(brute(_f, _py_f2_n, finish=_finish), _Float1D)
@@ -196,6 +199,7 @@ assert_type(fmin(_f, _x0), _Float1D)
 assert_type(fmin(lambda x: x[0], _x0), _Float1D)
 assert_type(fmin(_f_size1, _x0), _Float1D)
 assert_type(fmin(_f, _x0, callback=_callback), _Float1D)
+assert_type(fmin(_f, _x0, maxiter=_i64, maxfun=_i64), _Float1D)
 assert_type(fmin(_f, _x0, retall=True), tuple[_Float1D, _AllVecs])
 assert_type(fmin(_f, _x0, full_output=True), tuple[_Float1D, np.float64, int, int, _WarnFlag])
 assert_type(fmin(_f, _x0, full_output=True, retall=True), tuple[_Float1D, np.float64, int, int, _WarnFlag, _AllVecs])

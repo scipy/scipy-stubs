@@ -385,7 +385,7 @@ def linearmixing(
     iter: onp.ToInt | None = None,
     alpha: onp.ToFloat | None = None,
     verbose: onp.ToBool = False,
-    maxiter: int | None = None,
+    maxiter: onp.ToJustInt | None = None,
     f_tol: onp.ToFloat | None = None,
     f_rtol: onp.ToFloat | None = None,
     x_tol: onp.ToFloat | None = None,

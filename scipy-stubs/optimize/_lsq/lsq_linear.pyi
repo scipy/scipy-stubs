@@ -39,13 +39,13 @@ def lsq_linear(
     b: onp.ToFloat1D,
     bounds: _ToBounds | Bounds = ...,  # (inf, inf)
     method: Literal["trf", "bvls"] = "trf",
-    tol: float = 1e-10,
+    tol: onp.ToFloat = 1e-10,
     lsq_solver: Literal["exact", "lsmr"] | None = None,
     lsmr_tol: float | Literal["auto"] | None = None,
-    max_iter: int | None = None,
+    max_iter: onp.ToJustInt | None = None,
     verbose: Literal[0, 1, 2] = 0,
     *,
-    lsmr_maxiter: int | None = None,
+    lsmr_maxiter: onp.ToJustInt | None = None,
 ) -> _OptimizeResult: ...
 
 # undocumented

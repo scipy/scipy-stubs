@@ -17,6 +17,7 @@ def _g_1d(x: onp.Array1D[np.float64], a: float) -> onp.Array1D[np.float64]: ...
 
 _f64_1d: onp.Array1D[np.float64]
 _tolerances: dict[str, float]
+_maxiter: np.int64
 
 # find_root
 assert_type(find_root(_f_1d, (-1.0, 1.0)).success, _BOr1D)
@@ -33,6 +34,7 @@ assert_type(find_root(_g_1d, (-1.0, 1.0), args=(0.5,)).x, _F64Or1D)
 assert_type(find_root(_g_1d, (-1.0, 1.0), args=0.5).x, _F64Or1D)
 assert_type(find_root(_f_1d, bracket_root(_f_1d, -1.0).bracket).x, _F64Or1D)
 assert_type(find_root(_f_1d, (-1.0, _f64_1d)).x, _F64Or1D)
+assert_type(find_root(_f_1d, (-1.0, 1.0), maxiter=_maxiter).x, _F64Or1D)
 assert_type(find_root(_f_2d, (-1.0, _f64_1d), preserve_shape=True).x, _F64OrND)
 assert_type(find_root(lambda x: x, (-1.0, 1.0), preserve_shape=True).x, _F64OrND)
 

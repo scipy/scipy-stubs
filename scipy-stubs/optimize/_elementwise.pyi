@@ -73,7 +73,7 @@ def find_root[ShapeT: tuple[int, ...]](
     args: tuple[()] = (),
     kwargs: None = None,
     tolerances: _Tolerances | None = None,
-    maxiter: int | None = None,
+    maxiter: onp.ToJustInt | None = None,
     callback: Callable[[_FindRootResult[ShapeT]], None] | None = None,
     preserve_shape: Literal[False] = False,
 ) -> _FindRootResult[ShapeT]: ...
@@ -86,7 +86,7 @@ def find_root[ShapeT: tuple[int, ...]](
     args: object,
     kwargs: Mapping[str, object] | None = None,
     tolerances: _Tolerances | None = None,
-    maxiter: int | None = None,
+    maxiter: onp.ToJustInt | None = None,
     callback: Callable[[_FindRootResult[ShapeT]], None] | None = None,
     preserve_shape: Literal[False] = False,
 ) -> _FindRootResult[ShapeT]: ...
@@ -99,7 +99,7 @@ def find_root[ShapeT: tuple[int, ...]](
     args: object = (),
     kwargs: Mapping[str, object],
     tolerances: _Tolerances | None = None,
-    maxiter: int | None = None,
+    maxiter: onp.ToJustInt | None = None,
     callback: Callable[[_FindRootResult[ShapeT]], None] | None = None,
     preserve_shape: Literal[False] = False,
 ) -> _FindRootResult[ShapeT]: ...
@@ -112,7 +112,7 @@ def find_root(
     args: object = (),
     kwargs: Mapping[str, object] | None = None,
     tolerances: _Tolerances | None = None,
-    maxiter: int | None = None,
+    maxiter: onp.ToJustInt | None = None,
     callback: Callable[[_FindRootResult[tuple[Any, ...]]], None] | None = None,
     preserve_shape: bool,
 ) -> _FindRootResult[tuple[Any, ...]]: ...
@@ -127,7 +127,7 @@ def find_minimum[ShapeT: tuple[int, ...]](
     args: tuple[()] = (),
     kwargs: None = None,
     tolerances: _Tolerances | None = None,
-    maxiter: int = 100,
+    maxiter: onp.ToJustInt = 100,
     callback: Callable[[_FindMinResult[ShapeT]], None] | None = None,
     preserve_shape: Literal[False] = False,
 ) -> _FindMinResult[ShapeT]: ...
@@ -140,7 +140,7 @@ def find_minimum[ShapeT: tuple[int, ...]](
     args: object,
     kwargs: Mapping[str, object] | None = None,
     tolerances: _Tolerances | None = None,
-    maxiter: int = 100,
+    maxiter: onp.ToJustInt = 100,
     callback: Callable[[_FindMinResult[ShapeT]], None] | None = None,
     preserve_shape: Literal[False] = False,
 ) -> _FindMinResult[ShapeT]: ...
@@ -153,7 +153,7 @@ def find_minimum[ShapeT: tuple[int, ...]](
     args: object = (),
     kwargs: Mapping[str, object],
     tolerances: _Tolerances | None = None,
-    maxiter: int = 100,
+    maxiter: onp.ToJustInt = 100,
     callback: Callable[[_FindMinResult[ShapeT]], None] | None = None,
     preserve_shape: Literal[False] = False,
 ) -> _FindMinResult[ShapeT]: ...
@@ -166,7 +166,7 @@ def find_minimum(
     args: object = (),
     kwargs: Mapping[str, object] | None = None,
     tolerances: _Tolerances | None = None,
-    maxiter: int = 100,
+    maxiter: onp.ToJustInt = 100,
     callback: Callable[[_FindMinResult[tuple[Any, ...]]], None] | None = None,
     preserve_shape: bool,
 ) -> _FindMinResult[tuple[Any, ...]]: ...
@@ -183,7 +183,7 @@ def bracket_root[ShapeT: tuple[int, ...]](
     factor: onp.ToFloat | onp.ToFloatND | None = None,
     args: tuple[()] = (),
     kwargs: None = None,
-    maxiter: int = 1_000,
+    maxiter: onp.ToJustInt = 1_000,
     preserve_shape: Literal[False] = False,
 ) -> _BracketRootResult[ShapeT]: ...
 @overload
@@ -197,7 +197,7 @@ def bracket_root[ShapeT: tuple[int, ...]](
     factor: onp.ToFloat | onp.ToFloatND | None = None,
     args: object,
     kwargs: Mapping[str, object] | None = None,
-    maxiter: int = 1_000,
+    maxiter: onp.ToJustInt = 1_000,
     preserve_shape: Literal[False] = False,
 ) -> _BracketRootResult[ShapeT]: ...
 @overload
@@ -211,7 +211,7 @@ def bracket_root[ShapeT: tuple[int, ...]](
     factor: onp.ToFloat | onp.ToFloatND | None = None,
     args: object = (),
     kwargs: Mapping[str, object],
-    maxiter: int = 1_000,
+    maxiter: onp.ToJustInt = 1_000,
     preserve_shape: Literal[False] = False,
 ) -> _BracketRootResult[ShapeT]: ...
 @overload
@@ -225,7 +225,7 @@ def bracket_root(
     factor: onp.ToFloat | onp.ToFloatND | None = None,
     args: object = (),
     kwargs: Mapping[str, object] | None = None,
-    maxiter: int = 1_000,
+    maxiter: onp.ToJustInt = 1_000,
     preserve_shape: bool,
 ) -> _BracketRootResult[tuple[Any, ...]]: ...
 
@@ -242,7 +242,7 @@ def bracket_minimum[ShapeT: tuple[int, ...]](
     factor: onp.ToFloat | onp.ToFloatND | None = None,
     args: tuple[()] = (),
     kwargs: None = None,
-    maxiter: int = 1_000,
+    maxiter: onp.ToJustInt = 1_000,
     preserve_shape: Literal[False] = False,
 ) -> _BracketMinResult[ShapeT]: ...
 @overload
@@ -257,7 +257,7 @@ def bracket_minimum[ShapeT: tuple[int, ...]](
     factor: onp.ToFloat | onp.ToFloatND | None = None,
     args: object,
     kwargs: Mapping[str, object] | None = None,
-    maxiter: int = 1_000,
+    maxiter: onp.ToJustInt = 1_000,
     preserve_shape: Literal[False] = False,
 ) -> _BracketMinResult[ShapeT]: ...
 @overload
@@ -272,7 +272,7 @@ def bracket_minimum[ShapeT: tuple[int, ...]](
     factor: onp.ToFloat | onp.ToFloatND | None = None,
     args: object = (),
     kwargs: Mapping[str, object],
-    maxiter: int = 1_000,
+    maxiter: onp.ToJustInt = 1_000,
     preserve_shape: Literal[False] = False,
 ) -> _BracketMinResult[ShapeT]: ...
 @overload
@@ -287,6 +287,6 @@ def bracket_minimum(
     factor: onp.ToFloat | onp.ToFloatND | None = None,
     args: object = (),
     kwargs: Mapping[str, object] | None = None,
-    maxiter: int = 1_000,
+    maxiter: onp.ToJustInt = 1_000,
     preserve_shape: bool,
 ) -> _BracketMinResult[tuple[Any, ...]]: ...

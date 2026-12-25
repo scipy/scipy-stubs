@@ -13,6 +13,7 @@ def _obj_f64_jac(x: onp.Array1D[np.float64]) -> tuple[np.float64, onp.Array1D[np
 def _callback(x: onp.Array1D[np.float64], f: float, context: int) -> np.bool: ...
 def _callback_f64(x: onp.Array1D[np.float64], f: np.float64, context: int) -> None: ...
 
+_i64: np.int64
 _f64_2d: onp.Array2D[np.float64]
 _kwargs: dict[str, str]
 
@@ -38,3 +39,4 @@ assert_type(dual_annealing(_obj, _f64_2d, seed=0).x, onp.Array1D[np.float64])  #
 assert_type(dual_annealing(lambda x: x[0], _f64_2d).x, onp.Array1D[np.float64])
 assert_type(dual_annealing(_obj, _f64_2d, callback=_callback).x, onp.Array1D[np.float64])
 assert_type(dual_annealing(_obj_f64, _f64_2d, callback=_callback_f64).x, onp.Array1D[np.float64])
+assert_type(dual_annealing(_obj, _f64_2d, maxiter=_i64).x, onp.Array1D[np.float64])

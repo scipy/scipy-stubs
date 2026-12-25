@@ -17,6 +17,8 @@ type _IERFlagSolve = Literal[0, 1, 2, 3, 4, 5]
 _xdata_dict: dict[str, _Float1D]
 _lb_ub: list[list[float]]
 _p0: float
+_maxfev: np.int64
+_tol: np.float32
 _ex: ThreadPoolExecutor
 
 ###
@@ -33,6 +35,7 @@ def _model_a(x: _Float1D, a: float) -> list[float]: ...
 assert_type(fsolve(_func_0d, 1.0), _Float1D)
 assert_type(fsolve(lambda x: x**2, 1.0), _Float1D)
 assert_type(fsolve(_model_a, [1.0, 2.0], args=1.5), _Float1D)
+assert_type(fsolve(_func, [1.0, 2.0], xtol=_tol, maxfev=_maxfev), _Float1D)
 assert_type(fsolve(_func, [1.0, 2.0], (), None, True), tuple[_Float1D, _InfoDictSolve, _IERFlagSolve, str])
 assert_type(fsolve(_func, [1.0, 2.0], full_output=True), tuple[_Float1D, _InfoDictSolve, _IERFlagSolve, str])
 
@@ -51,6 +54,7 @@ assert_type(
     leastsq(_func, [1.0, 2.0], full_output=True), tuple[_Float1D, _Float2D | None, _InfoDictLSQ, str, Literal[0, _IERFlag]]
 )
 assert_type(leastsq(_model_a, [1.0, 2.0], args=1.5), tuple[_Float1D, _IERFlag])
+assert_type(leastsq(_func, [1.0, 2.0], ftol=_tol, maxfev=_maxfev), tuple[_Float1D, _IERFlag])
 assert_type(leastsq(_func, [1.0, 2.0], full_output=True)[2].get("njev"), int | None)
 
 ###
@@ -83,6 +87,7 @@ def _rho(z: _Float1D, /) -> _Float2D: ...
 
 assert_type(curve_fit(_model, [1.0, 2.0], [3.0, 4.0], method="trf", loss=_rho), tuple[_Float1D, _Float2D])
 assert_type(curve_fit(_model, [1.0, 2.0], [3.0, 4.0], diff_step=1e-6), tuple[_Float1D, _Float2D])
+assert_type(curve_fit(_model, [1.0, 2.0], [3.0, 4.0], ftol=_tol, maxfev=_maxfev), tuple[_Float1D, _Float2D])
 assert_type(curve_fit(_model, [1.0, 2.0], [3.0, 4.0], method="trf", workers=_ex.map), tuple[_Float1D, _Float2D])
 assert_type(curve_fit(_model, [1.0, 2.0], [3.0, 4.0], method="trf", callback=_callback), tuple[_Float1D, _Float2D])
 assert_type(curve_fit(_model, [1.0, 2.0], [3.0, 4.0], bounds=_lb_ub), tuple[_Float1D, _Float2D])
@@ -106,6 +111,7 @@ _x0_3d: onp.Array3D[np.float64]
 # https://github.com/scipy/scipy-stubs/issues/1797
 assert_type(fixed_point(_fp, 0.5), onp.Array0D[np.float64])
 assert_type(fixed_point(_fp, 0.5, method="del2"), onp.Array0D[np.float64])
+assert_type(fixed_point(_fp, 0.5, xtol=_tol, maxiter=_maxfev), onp.Array0D[np.float64])
 assert_type(fixed_point(_fp, 0.5, method="iteration"), float)
 assert_type(fixed_point(_fp_f64, 0.5, method="iteration"), np.float64)
 assert_type(fixed_point(_fp_c, 0.5 + 0j), onp.Array0D[np.complex128])
