@@ -23,6 +23,7 @@ type _Float64ND = onp.ArrayND[np.float64 | Any]
 def _F(x: onp.ArrayND[np.float64]) -> float: ...
 def _F_nd(x: onp.ArrayND[np.float64]) -> onp.ArrayND[np.float64]: ...
 def _norm(x: onp.Array1D[np.float64]) -> float: ...
+def _callback(x: onp.Array1D[np.float64], f: onp.Array1D[np.float64]) -> None: ...
 
 ###
 # NoConvergence
@@ -58,6 +59,7 @@ assert_type(KrylovJacobian(), KrylovJacobian[_Inexact])
 assert_type(broyden1(_F, 1.0), _Float64ND)
 assert_type(broyden1(_F, [1.0, 2.0], tol_norm=_norm), _Float64ND)
 assert_type(broyden1(_F, [1.0, 2.0], reduction_method=("svd", 2), max_rank=5), _Float64ND)
+assert_type(broyden1(_F_nd, [1.0, 2.0], callback=_callback), _Float64ND)
 assert_type(broyden2(_F, [1.0, 2.0], tol_norm=_norm), _Float64ND)
 assert_type(anderson(_F, [1.0, 2.0], tol_norm=_norm), _Float64ND)
 assert_type(linearmixing(_F, [1.0, 2.0], f_tol=1e-10, tol_norm=_norm), _Float64ND)

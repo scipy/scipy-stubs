@@ -38,8 +38,8 @@ type _LineSearch = Literal["armijo", "wolfe"]
 type _TolNorm = Callable[[onp.Array1D[np.float64]], onp.ToFloat] | Callable[[onp.Array1D[np.complex128]], onp.ToFloat]
 
 type _Callback = (
-    Callable[[onp.ArrayND[np.float64, Any], np.float64], Unused]
-    | Callable[[onp.ArrayND[np.complex128, Any], np.float64], Unused]
+    Callable[[onp.Array1D[np.float64], onp.Array1D[np.float64]], Unused]
+    | Callable[[onp.Array1D[np.complex128], onp.Array1D[np.complex128]], Unused]
 )  # fmt: skip
 type _ResidFunc = (
     Callable[[onp.ArrayND[np.float64, Any]], onp.ToComplex | onp.ToComplexND]
