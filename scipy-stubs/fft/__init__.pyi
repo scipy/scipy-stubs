@@ -1,4 +1,5 @@
 from contextlib import _GeneratorContextManager
+from typing import SupportsIndex
 
 from ._backend import register_backend, set_backend, set_global_backend, skip_backend
 from ._basic import (
@@ -70,5 +71,5 @@ __all__ = [
 ]
 
 # originally defined in `scipy.fft._pocketfft.helper`
-def set_workers(workers: int) -> _GeneratorContextManager[None]: ...
+def set_workers(workers: SupportsIndex) -> _GeneratorContextManager[None]: ...
 def get_workers() -> int: ...

@@ -101,6 +101,7 @@ assert_subtype[onp.Array2D[np.complex64]](fft(c64_2d))
 assert_subtype[onp.Array2D[np.complex128]](fft(c128_2d))
 assert_subtype[onp.Array2D[np.clongdouble]](fft(c160_2d))
 assert_subtype[onp.Array1D[np.complex128]](fft(f64_1d, n=_i64, axis=_i64))
+assert_subtype[onp.Array1D[np.complex128]](fft(f64_1d, workers=_i64))
 
 # ifft (same as fft)
 assert_subtype[onp.Array1D[np.complex128]](ifft(int_1d))
