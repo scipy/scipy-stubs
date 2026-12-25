@@ -232,13 +232,17 @@ def cumulative_trapezoid(
 def cumulative_trapezoid(
     y: onp.SequenceND[float], x: onp.ToFloatND | None = None, dx: float = 1.0, axis: int = -1, initial: float | None = None
 ) -> onp.ArrayND[np.float64]: ...
-@overload  # T:inexact, shape known
-def cumulative_trapezoid[InexactT: npc.inexact, ShapeT: tuple[int, ...]](
+@overload  # T:inexact64/80, shape known
+def cumulative_trapezoid[InexactT: npc.inexact64 | npc.inexact80, ShapeT: tuple[int, ...]](
     y: onp.ArrayND[InexactT, ShapeT],
     x: onp.ToFloatND | None = None,
     dx: float = 1.0,
     axis: int = -1,
     initial: float | None = None,
+) -> onp.ArrayND[InexactT, ShapeT]: ...
+@overload  # T:float16/inexact32, shape known, narrow x
+def cumulative_trapezoid[InexactT: npc.floating16 | npc.inexact32, ShapeT: tuple[int, ...]](
+    y: onp.ArrayND[InexactT, ShapeT], x: _ToF32ND | None = None, dx: float = 1.0, axis: int = -1, initial: float | None = None
 ) -> onp.ArrayND[InexactT, ShapeT]: ...
 @overload  # ~complex, shape 1d
 def cumulative_trapezoid(
