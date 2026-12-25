@@ -391,10 +391,10 @@ def mannwhitneyu(
     nan_policy: NanPolicy = "propagate",
     keepdims: L[True],
 ) -> _MannwhitneyuResultND[np.float32, _AnyShape]: ...
-@overload  # Nd +floating
+@overload  # 0d | Nd +floating
 def mannwhitneyu(
-    x: onp.ToFloatND,
-    y: onp.ToFloatND,
+    x: onp.ToFloat | onp.ToFloatND,
+    y: onp.ToFloat | onp.ToFloatND,
     use_continuity: bool = True,
     alternative: Alternative = "two-sided",
     axis: int | tuple[int, ...] = 0,
