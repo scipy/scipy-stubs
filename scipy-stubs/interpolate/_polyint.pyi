@@ -70,7 +70,7 @@ class _Interpolator1D(Generic[_YT_co]):  # undocumented
         self, /, x: onp.ToFloat | onp.ToFloatND
     ) -> tuple[onp.Array1D[Incomplete], tuple[int, ...]]: ...  # undocumented
     @final
-    def _finish_y[YT: np.float64 | np.complex128](
+    def _finish_y[YT: npc.inexact64](
         self: _Interpolator1D[YT], /, y: onp.Array2D[YT], x_shape: tuple[int, ...]
     ) -> onp.ArrayND[YT]: ...  # undocumented
 
@@ -96,7 +96,7 @@ class _Interpolator1D(Generic[_YT_co]):  # undocumented
 
     #
     @final
-    def _set_dtype[YT: np.float64 | np.complex128](
+    def _set_dtype[YT: npc.inexact64](
         self: _Interpolator1D[YT], /, dtype: np.dtype[YT] | type[YT], union: bool = False
     ) -> None: ...  # undocumented
 

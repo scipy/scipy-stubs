@@ -16,15 +16,15 @@ from scipy.sparse._typing import _Sparse2D
 # numpy <2.2 workarounds
 type _Float = np.float64 | float
 
-type _FuncSol[Inexact64T: np.float64 | np.complex128] = (
+type _FuncSol[Inexact64T: npc.inexact64] = (
     Callable[[np.float64], onp.ArrayND[Inexact64T]]
     | Callable[[float], onp.ArrayND[Inexact64T]]
 )  # fmt: skip
-type _FuncEvent[Inexact64T: np.float64 | np.complex128, *Ts] = (
+type _FuncEvent[Inexact64T: npc.inexact64, *Ts] = (
     Callable[[np.float64, onp.ArrayND[Inexact64T], *Ts], _Float]
     | Callable[[float, onp.ArrayND[Inexact64T], *Ts], _Float]
 )  # fmt: skip
-type _Events[Inexact64T: np.float64 | np.complex128, *Ts] = (
+type _Events[Inexact64T: npc.inexact64, *Ts] = (
     Sequence[_FuncEvent[Inexact64T, *Ts]]
     | _FuncEvent[Inexact64T, *Ts]
 )  # fmt: skip
@@ -56,7 +56,7 @@ type _ToJac = onp.ToComplex2D | _Sparse2D[npc.number]
 
 type _IVPMethod = Literal["RK23", "RK45", "DOP853", "Radau", "BDF", "LSODA"] | type[OdeSolver]
 
-_Inexact64T_co = TypeVar("_Inexact64T_co", bound=np.float64 | np.complex128, default=np.float64 | np.complex128, covariant=True)
+_Inexact64T_co = TypeVar("_Inexact64T_co", bound=npc.inexact64, default=np.float64 | np.complex128, covariant=True)
 
 @type_check_only
 class _Jac[FloatT: _Float](Protocol):
@@ -92,13 +92,11 @@ class OdeResult(_RichResult[Any], Generic[_Inexact64T_co]):
     message: str
     success: bool
 
-def prepare_events[Inexact64T: np.float64 | np.complex128](
-    events: _Events[Inexact64T],
-) -> tuple[_Events[Inexact64T], _Float1D, _Float1D]: ...
-def solve_event_equation[Inexact64T: np.float64 | np.complex128](
+def prepare_events[Inexact64T: npc.inexact64](events: _Events[Inexact64T]) -> tuple[_Events[Inexact64T], _Float1D, _Float1D]: ...
+def solve_event_equation[Inexact64T: npc.inexact64](
     event: _FuncEvent[Inexact64T], sol: _FuncSol[Inexact64T], t_old: float, t: float
 ) -> float: ...
-def handle_events[Inexact64T: np.float64 | np.complex128](
+def handle_events[Inexact64T: npc.inexact64](
     sol: DenseOutput[Any],
     events: Sequence[_FuncEvent[Inexact64T]],
     active_events: onp.ArrayND[np.intp],
@@ -249,7 +247,7 @@ def solve_ivp[FloatT: _Float](
     **options: Unpack[_SolverOptions],
 ) -> OdeResult[np.complex128]: ...
 @overload  # method=<OdeSolver subclass>, **options=<any>
-def solve_ivp[Inexact64T: np.float64 | np.complex128, *Ts](
+def solve_ivp[Inexact64T: npc.inexact64, *Ts](
     fun: Callable[..., Any],
     t_span: onp.ToFloat1D,
     y0: onp.ToComplex1D,
