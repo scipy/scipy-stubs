@@ -6,6 +6,8 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from ._typing import Bound
+
 __all__ = ["approx_jacobian", "fmin_slsqp"]
 
 ###
@@ -58,7 +60,7 @@ def fmin_slsqp(
     f_eqcons: _Fun1D | None = None,
     ieqcons: Sequence[_Fun0D] = (),
     f_ieqcons: _Fun1D | None = None,
-    bounds: Sequence[tuple[onp.ToFloat, onp.ToFloat]] = (),
+    bounds: Sequence[Bound] | onp.ToFloat2D = (),
     fprime: _Fun1D | None = None,
     fprime_eqcons: _Fun2D | None = None,
     fprime_ieqcons: _Fun2D | None = None,
@@ -79,7 +81,7 @@ def fmin_slsqp(
     f_eqcons: _Fun1D | None = None,
     ieqcons: Sequence[_Fun0D] = (),
     f_ieqcons: _Fun1D | None = None,
-    bounds: Sequence[tuple[onp.ToFloat, onp.ToFloat]] = (),
+    bounds: Sequence[Bound] | onp.ToFloat2D = (),
     fprime: _Fun1D | None = None,
     fprime_eqcons: _Fun2D | None = None,
     fprime_ieqcons: _Fun2D | None = None,

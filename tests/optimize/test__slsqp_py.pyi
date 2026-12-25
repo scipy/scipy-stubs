@@ -6,6 +6,9 @@ from optype.test import assert_subtype
 
 from scipy.optimize import fmin_slsqp
 
+_bounds: list[list[float | None]]
+_f64_2d: onp.Array2D[np.float64]
+
 def _func(x: onp.Array1D[np.float64]) -> float: ...
 
 ###
@@ -13,6 +16,8 @@ def _func(x: onp.Array1D[np.float64]) -> float: ...
 
 assert_type(fmin_slsqp(_func, [0.5, 0.5]), onp.Array1D[np.float64])
 assert_type(fmin_slsqp(_func, [0.5, 0.5], iprint=False), onp.Array1D[np.float64])
+assert_type(fmin_slsqp(_func, [0.5, 0.5], bounds=_bounds), onp.Array1D[np.float64])
+assert_type(fmin_slsqp(_func, [0.5, 0.5], bounds=_f64_2d), onp.Array1D[np.float64])
 
 assert_type(fmin_slsqp(_func, [0.5, 0.5], full_output=True)[0], onp.Array1D[np.float64])
 assert_type(fmin_slsqp(_func, [0.5, 0.5], full_output=True)[1], float | np.float64)
