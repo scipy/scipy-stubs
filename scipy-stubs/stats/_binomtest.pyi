@@ -14,6 +14,8 @@ from ._typing import Alternative
 _NumT_co = TypeVar("_NumT_co", bound=int | onp.ArrayND[np.float64], default=int, covariant=True)
 _StatT_co = TypeVar("_StatT_co", bound=np.float64 | onp.ArrayND[np.float64], default=np.float64, covariant=True)
 
+type _ToCountND = onp.ToArrayND[float, npc.floating64 | npc.integer]
+
 ###
 
 class BinomTestResult(Generic[_NumT_co, _StatT_co]):
@@ -37,22 +39,22 @@ def binomtest(
 ) -> BinomTestResult[int, np.float64]: ...
 @overload
 def binomtest(
-    k: onp.ToArrayND[int, npc.integer] | int | npc.integer,
-    n: onp.ToArrayND[int, npc.integer],
+    k: _ToCountND | int | npc.integer,
+    n: _ToCountND,
     p: onp.ToArrayND[float, npc.floating] | float = 0.5,
     alternative: Alternative = "two-sided",
 ) -> BinomTestResult[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]: ...
 @overload
 def binomtest(
-    k: onp.ToArrayND[int, npc.integer],
-    n: onp.ToArrayND[int, npc.integer] | int | npc.integer,
+    k: _ToCountND,
+    n: _ToCountND | int | npc.integer,
     p: onp.ToArrayND[float, npc.floating] | float = 0.5,
     alternative: Alternative = "two-sided",
 ) -> BinomTestResult[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]: ...
 @overload
 def binomtest(
-    k: onp.ToArrayND[int, npc.integer] | int | npc.integer,
-    n: onp.ToArrayND[int, npc.integer] | int | npc.integer,
+    k: _ToCountND | int | npc.integer,
+    n: _ToCountND | int | npc.integer,
     p: onp.ToArrayND[float, npc.floating],
     alternative: Alternative = "two-sided",
 ) -> BinomTestResult[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]: ...

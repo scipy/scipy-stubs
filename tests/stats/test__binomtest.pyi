@@ -11,6 +11,7 @@ from scipy.stats import binomtest
 
 _i64: np.int64
 _i64_1d: onp.Array1D[np.int64]
+_f64_1d: onp.Array1D[np.float64]
 
 ###
 # binomtest
@@ -33,3 +34,4 @@ assert_type(_r_1d.proportion_ci().high, onp.ArrayND[np.float64])
 
 assert_type(binomtest(_i64_1d, _i64).statistic, onp.ArrayND[np.float64])
 assert_type(binomtest(_i64, _i64, [0.5]).statistic, onp.ArrayND[np.float64])
+assert_type(binomtest(_f64_1d, _f64_1d).statistic, onp.ArrayND[np.float64])
