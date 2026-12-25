@@ -119,6 +119,7 @@ type _KTestMethod = Literal[_KSMethod, "approx"]
 
 type _CDF[**Tss] = Callable[Concatenate[onp.ArrayND[np.float64], Tss], onp.ToFloatND]
 type _ToCDF = str | _CDF[[]]
+type _CDFArgs = _CDF[...] | _CDF[[]]  # workaround for https://github.com/python/mypy/issues/22723
 
 # we can't use a generic shape-type here due to a variance bug in pyright
 type _KstestResult0 = KstestResult[np.float64, np.int8]
@@ -706,7 +707,7 @@ def ks_1samp(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.ks_1samp` instead.")
 def ks_1samp(
     x: _ToFloatStrictND,
-    cdf: _CDF[...],
+    cdf: _CDFArgs,
     args: tuple[object, ...],
     alternative: Alternative = "two-sided",
     method: _KSMethod = "auto",
@@ -715,7 +716,7 @@ def ks_1samp(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.ks_1samp` instead.")
 def ks_1samp(
     x: onp.ToFloatStrict1D,
-    cdf: _CDF[...],
+    cdf: _CDFArgs,
     args: tuple[object, ...],
     alternative: Alternative = "two-sided",
     method: _KSMethod = "auto",
@@ -724,7 +725,7 @@ def ks_1samp(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.ks_1samp` instead.")
 def ks_1samp(
     x: onp.ToFloatStrict2D,
-    cdf: _CDF[...],
+    cdf: _CDFArgs,
     args: tuple[object, ...],
     alternative: Alternative = "two-sided",
     method: _KSMethod = "auto",
@@ -732,7 +733,7 @@ def ks_1samp(
 @overload  # Nd, args=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.ks_1samp` instead.")
 def ks_1samp(
-    x: onp.ToFloatND, cdf: _CDF[...], args: tuple[object, ...], alternative: Alternative = "two-sided", method: _KSMethod = "auto"
+    x: onp.ToFloatND, cdf: _CDFArgs, args: tuple[object, ...], alternative: Alternative = "two-sided", method: _KSMethod = "auto"
 ) -> _KstestResultAny: ...
 
 #
@@ -838,7 +839,7 @@ def kstest(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.kstest` instead.")
 def kstest(
     data1: onp.ToFloatStrict1D,
-    data2: _CDF[...],
+    data2: _CDFArgs,
     args: tuple[object, ...],
     alternative: Alternative = "two-sided",
     method: _KTestMethod = "auto",
@@ -847,7 +848,7 @@ def kstest(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.kstest` instead.")
 def kstest(
     data1: onp.ToFloatStrict2D,
-    data2: _CDF[...],
+    data2: _CDFArgs,
     args: tuple[object, ...],
     alternative: Alternative = "two-sided",
     method: _KTestMethod = "auto",
@@ -856,7 +857,7 @@ def kstest(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.kstest` instead.")
 def kstest(
     data1: onp.ToFloatND,
-    data2: _CDF[...],
+    data2: _CDFArgs,
     args: tuple[object, ...],
     alternative: Alternative = "two-sided",
     method: _KTestMethod = "auto",

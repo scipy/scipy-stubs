@@ -32,7 +32,12 @@ type _AsF64Strict1D = onp.ToArrayStrict1D[float, npc.floating64 | npc.integer | 
 type _AsF64StrictND = onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape]
 type _AsF32StrictND = onp.ArrayND[np.float32, _JustAnyShape]
 
-type _ToCDF = str | Callable[Concatenate[onp.ArrayND[np.float64], ...], onp.ToFloat | onp.ToFloatND]
+# workaround for https://github.com/python/mypy/issues/22723
+type _ToCDF = (
+    str
+    | Callable[Concatenate[onp.ArrayND[np.float64], ...], onp.ToFloat | onp.ToFloatND]
+    | Callable[[onp.ArrayND[np.float64]], onp.ToFloat | onp.ToFloatND]
+)
 type _ToCDFArgs = tuple[onp.ToFloat, ...]
 
 type _CV2Method = Literal["auto", "asymptotic", "exact"]

@@ -5,6 +5,7 @@ from typing import Any, assert_type
 import numpy as np
 import optype.numpy as onp
 
+from scipy.optimize import differential_evolution
 from scipy.stats import fit, goodness_of_fit
 from scipy.stats._distn_infrastructure import rv_continuous, rv_continuous_frozen, rv_discrete
 from scipy.stats._fit import FitResult, GoodnessOfFitResult, _FitParams, _PXF1n, _PXF2n
@@ -42,6 +43,7 @@ assert_type(_fit_d, FitResult[_PXF1n])
 assert_type(fit(_rv_c, _f64_1d, method="mse"), FitResult[_PXF2n])
 assert_type(fit(_rv_c, _f64_1d, optimizer=None), FitResult[_PXF2n])
 assert_type(fit(_rv_d, _f64_1d, optimizer=None), FitResult[_PXF1n])
+assert_type(fit(_rv_c, _f64_1d, optimizer=lambda f, **_: differential_evolution(f, _f64_2d)), FitResult[_PXF2n])  # pyright: ignore[reportUnknownArgumentType, reportUnknownLambdaType]  # pyrefly: ignore[implicit-any-lambda]
 assert_type(fit(_rv_c, _f64_1d, _f64_2d), FitResult[_PXF2n])
 assert_type(fit(_rv_c, _f64_1d, _py_f_2d), FitResult[_PXF2n])
 assert_type(fit(_rv_c, _f64_1d, _bounds_map), FitResult[_PXF2n])

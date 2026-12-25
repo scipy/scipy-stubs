@@ -75,6 +75,7 @@ assert_type(epps_singleton_2samp(_f32_1d, _f32_nd), Epps_Singleton_2sampResult[n
 
 assert_type(cramervonmises(_py_f_1d, "norm"), CramerVonMisesResult[np.float64])
 assert_type(cramervonmises(_f64_1d, _cdf), CramerVonMisesResult[np.float64])
+assert_type(cramervonmises(_f64_1d, lambda x: x), CramerVonMisesResult[np.float64])
 assert_type(cramervonmises(_f64_nd, _cdf, axis=None), CramerVonMisesResult[np.float64])
 assert_type(cramervonmises(_f64_nd, _cdf, axis=(1, 2), keepdims=True), CramerVonMisesResult[onp.ArrayND[np.float64]])
 assert_type(cramervonmises(_f64_2d, _cdf, axis=(0, 1)), CramerVonMisesResult[Any])
