@@ -8,6 +8,8 @@ from optype.test import assert_subtype
 
 from scipy.spatial.transform import Rotation, Slerp
 
+_f32: np.float32
+
 _i64_1d: onp.Array1D[np.int64]
 _f64_0d: onp.Array0D[np.float64]
 _f64_1d: onp.Array1D[np.float64]
@@ -188,6 +190,7 @@ assert_type(_rot_nd.approx_equal(_rot_nd), onp.ArrayND[np.bool] | Any)
 assert_type(_rot_nd.approx_equal(_rot_0d), onp.ArrayND[np.bool] | Any)
 # pyrefly:ignore[assert-type]  # https://github.com/facebook/pyrefly/issues/4910
 assert_type(_rot_0d.approx_equal(_rot_nd), onp.ArrayND[np.bool] | Any)
+assert_type(_rot_0d.approx_equal(_rot_0d, atol=_f32), np.bool)
 
 # as_* with known shapes
 

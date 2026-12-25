@@ -13,7 +13,12 @@ class SphericalVoronoi:
     regions: list[list[np.intp]]
 
     def __init__(
-        self, /, points: onp.ToFloat2D, radius: float = 1, center: onp.ToFloat1D | None = None, threshold: float = 1e-06
+        self,
+        /,
+        points: onp.ToFloat2D,
+        radius: onp.ToFloat = 1,
+        center: onp.ToFloat1D | None = None,
+        threshold: onp.ToFloat = 1e-06,
     ) -> None: ...
     def sort_vertices_of_regions(self, /) -> None: ...
     def calculate_areas(self, /) -> onp.Array1D[np.float64]: ...

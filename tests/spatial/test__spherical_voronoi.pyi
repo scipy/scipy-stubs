@@ -7,10 +7,12 @@ import optype.numpy as onp
 
 from scipy.spatial import SphericalVoronoi
 
+_f32: np.float32
 _f64_2d: onp.Array2D[np.float64]
 _sv: SphericalVoronoi
 
 assert_type(SphericalVoronoi(_f64_2d), SphericalVoronoi)
+assert_type(SphericalVoronoi(_f64_2d, _f32, threshold=_f32), SphericalVoronoi)
 assert_type(_sv.points, onp.Array2D[np.float64])
 assert_type(_sv.center, onp.Array1D[np.float64])
 assert_type(_sv.radius, float)

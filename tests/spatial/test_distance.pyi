@@ -38,6 +38,9 @@ from scipy.spatial.distance import (
 
 ###
 
+_i64: np.int64
+_f32: np.float32
+
 _bool_1d: onp.Array1D[np.bool]
 _f32_1d: onp.Array1D[np.float32]
 _f64_1d: onp.Array1D[np.float64]
@@ -77,6 +80,7 @@ assert_type(cdist(_f64_2d, _f64_2d, "cosine"), onp.Array2D[np.float64])
 assert_type(cdist(_f64_2d, _f64_2d, "matching"), onp.Array2D[np.float64])
 assert_type(cdist(_f64_2d, _f64_2d, "correlation", w=_f64_1d, centered=False), onp.Array2D[np.float64])
 assert_type(cdist(_f64_2d, _f64_2d, "minkowski", p=3, w=_f64_1d), onp.Array2D[np.float64])
+assert_type(cdist(_f64_2d, _f64_2d, "minkowski", p=_i64), onp.Array2D[np.float64])
 assert_type(cdist(_py_f_2d, _py_f_2d, "seuclidean", V=_py_f_1d), onp.Array2D[np.float64])
 assert_type(cdist(_f64_2d, _f64_2d, "mahalanobis", VI=_f64_2d), onp.Array2D[np.float64])
 assert_type(cdist(_f64_2d, _f64_2d, "jensenshannon"), onp.Array2D[np.float64])
@@ -104,6 +108,7 @@ assert_type(pdist(_f64_2d, "cosine"), onp.Array1D[np.float64])
 assert_type(pdist(_f64_2d, "matching"), onp.Array1D[np.float64])
 assert_type(pdist(_f64_2d, "correlation", w=_f64_1d, centered=False), onp.Array1D[np.float64])
 assert_type(pdist(_f64_2d, "minkowski", p=3, w=_f64_1d), onp.Array1D[np.float64])
+assert_type(pdist(_f64_2d, "minkowski", p=_i64), onp.Array1D[np.float64])
 assert_type(pdist(_py_f_2d, "seuclidean", V=_py_f_1d), onp.Array1D[np.float64])
 assert_type(pdist(_f64_2d, "mahalanobis", VI=_f64_2d), onp.Array1D[np.float64])
 assert_type(pdist(_f64_2d, "jensenshannon"), onp.Array1D[np.float64])
@@ -263,6 +268,7 @@ assert_type(jensenshannon(_f64_nd, _f64_nd, keepdims=True), onp.ArrayND[np.float
 assert_type(jensenshannon(_f32_1d, _f32_1d), np.float32)
 assert_type(jensenshannon(_f32_2d, _f32_2d, axis=0), onp.Array1D[np.float32])
 assert_type(jensenshannon(_f32_2d, _f32_2d, axis=0, keepdims=True), onp.Array2D[np.float32])
+assert_type(jensenshannon(_f64_1d, _f64_1d, _f32), np.float64)
 
 # num_obs_dm
 assert_type(num_obs_dm(_f64_2d), int)
@@ -272,6 +278,7 @@ assert_type(num_obs_y(_f64_1d), int)
 
 # is_valid_dm
 assert_type(is_valid_dm(_f64_2d), bool)
+assert_type(is_valid_dm(_f64_2d, tol=_f32), bool)
 
 # is_valid_y
 assert_type(is_valid_y(_f64_1d), bool)
@@ -290,6 +297,7 @@ assert_type(minkowski(_f64_3d, _f64_1d), onp.Array2D[np.float64])
 assert_type(minkowski(_f64_3d, _f64_2d), onp.Array2D[np.float64])
 assert_type(minkowski(_f64_3d, _f64_3d), onp.Array2D[np.float64])
 assert_type(minkowski(_f64_1d, _f64_1d, w=_f64_2d), onp.ArrayND[np.float64] | Any)
+assert_type(minkowski(_f64_1d, _f64_1d, _i64), np.float64)
 
 # euclidean
 assert_type(euclidean(_f64_nd, _f64_1d), np.float64 | Any)  # pyrefly:ignore[assert-type]

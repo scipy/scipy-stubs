@@ -10,6 +10,9 @@ from scipy.spatial import KDTree, Rectangle, cKDTree, distance_matrix, minkowski
 
 ###
 
+_i64: np.int64
+_f32: np.float32
+
 _f32_1d: onp.Array1D[np.float32]
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
@@ -27,6 +30,7 @@ class _KDTreeSub(KDTree): ...
 _ctree: cKDTree[None, None]
 
 assert_type(cKDTree(_f64_2d), cKDTree[None, None])
+assert_type(cKDTree(_f64_2d, leafsize=_i64), cKDTree[None, None])
 assert_type(cKDTree(_f64_2d, boxsize=_f64_1d), cKDTree[onp.Array1D[np.float64], onp.Array1D[np.float64]])
 assert_type(cKDTree(_f64_2d, 16, True, False, True, 1.0), cKDTree[onp.Array1D[np.float64], onp.Array1D[np.float64]])
 assert_type(_CKDTreeSub(_f64_2d), _CKDTreeSub)
@@ -46,6 +50,7 @@ assert_type(_ctree.query(_f64_1d, k=3), tuple[onp.Array1D[np.float64] | Any, onp
 assert_type(_ctree.query(_f64_2d, k=3), tuple[onp.Array2D[np.float64] | Any, onp.Array2D[np.intp] | Any])
 assert_type(_ctree.query(_f64_3d), tuple[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.intp] | Any])
 assert_type(_ctree.query(_f64_nd), tuple[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.intp] | Any])  # pyrefly:ignore[assert-type]
+assert_type(_ctree.query(_f64_1d, distance_upper_bound=_f32), tuple[float, int])
 
 # cKDTree.query_ball_point
 
@@ -142,6 +147,7 @@ assert_type(_tree.query(_f64_2d), tuple[onp.Array1D[np.float64], onp.Array1D[np.
 assert_type(_tree.query(_f64_2d, k=3), tuple[onp.Array2D[np.float64] | Any, onp.Array2D[np.intp] | Any])
 assert_type(_tree.query(_f64_3d), tuple[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.intp] | Any])
 assert_type(_tree.query(_f64_nd), tuple[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.intp] | Any])  # pyrefly:ignore[assert-type]
+assert_type(_tree.query(_f64_1d, distance_upper_bound=_f32), tuple[float, np.intp])
 
 # KDTree.query_ball_point
 
