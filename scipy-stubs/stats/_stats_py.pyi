@@ -5726,6 +5726,17 @@ def ttest_rel(
 ) -> TtestResult[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.int_]] | TtestResult[np.float64 | Any, np.int_]: ...
 
 #
+@overload  # ?d +floating  (workaround)
+def power_divergence(
+    f_obs: _ToFloatStrictND,
+    f_exp: _ToFloatOrND | None = None,
+    ddof: int = 0,
+    axis: int = 0,
+    lambda_: PowerDivergenceStatistic | float | None = None,
+    *,
+    keepdims: L[False] = False,
+    nan_policy: NanPolicy = "propagate",
+) -> Power_divergenceResult[np.float64 | Any]: ...
 @overload  # 1d +f64
 def power_divergence(
     f_obs: _AsFloat64_1D,
