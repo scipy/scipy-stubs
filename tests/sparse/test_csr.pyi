@@ -18,6 +18,7 @@ _py_i_2d: list[list[int]]
 _py_f_2d: list[list[float]]
 _py_c_2d: list[list[complex]]
 
+_f32_list: list[np.float32]
 _f32_1d: onp.Array1D[np.float32]
 _f32_nd: onp.ArrayND[np.float32]
 _b_2d: onp.Array2D[np.bool]
@@ -114,6 +115,8 @@ assert_type(csr_array(csr_arr, dtype=float), csr_array[np.float64, tuple[int, in
 assert_type(csr_array(_f32_nd, dtype=np.float64), csr_array[np.float64, tuple[Any, ...]])
 assert_type(csr_array(_f32_nd, dtype=float), csr_array[np.float64, tuple[Any, ...]])
 assert_type(csr_array(_i_2d, dtype=_float_opt), csr_array[Any])
+assert_type(csr_matrix(_f32_list, dtype=np.float32), csr_matrix[np.float32])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(csr_matrix(_py_f_1d, None, np.float32), csr_matrix[np.float32])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(csr_matrix(_f32_nd, dtype=np.float64), csr_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(csr_matrix(csr_mat, dtype=np.float64), csr_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 

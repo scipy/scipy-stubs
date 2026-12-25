@@ -471,7 +471,7 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     def __init__[IndexT: onp.ToJustInt1D](
         self,
         /,
-        arg1: onp.ToComplex2D | _spbase | _ToShape2D | _ToData[onp.ToArray1D[_Scalar, _Scalar], IndexT],
+        arg1: onp.ToComplex1D | onp.ToComplex2D | _spbase | _ToShape2D | _ToData[onp.ToArray1D[_Scalar, _Scalar], IndexT],
         shape: _ToShapeND | None = None,
         *,
         dtype: onp.ToDType[_ScalarT_co],
@@ -483,7 +483,7 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     def __init__[IndexT: onp.ToJustInt1D](
         self,
         /,
-        arg1: onp.ToComplex2D | _spbase | _ToData[onp.ToArray1D[_Scalar, _Scalar], IndexT],
+        arg1: onp.ToComplex1D | onp.ToComplex2D | _spbase | _ToData[onp.ToArray1D[_Scalar, _Scalar], IndexT],
         shape: _ToShapeND | None,
         dtype: onp.ToDType[_ScalarT_co],
         copy: bool = False,

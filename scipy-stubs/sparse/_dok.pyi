@@ -589,6 +589,18 @@ class dok_matrix(_dok_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
         *,
         maxprint: int | None = None,
     ) -> None: ...
+    @overload  # 2-d shape-like | matrix-like, dtype: ?  (workaround)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `dok_array` instead.")
+    def __init__(
+        self: dok_matrix[Any],
+        /,
+        arg1: onp.ToComplex2D | _spbase | _ToShape2D,
+        shape: _ToShapeND | None = None,
+        *,
+        dtype: np.dtype[Never],
+        copy: bool = False,
+        maxprint: int | None = None,
+    ) -> None: ...
     @overload  # 2-d shape-like | matrix-like builtins.float, dtype: float64-like | None
     @deprecated("Will be removed in SciPy 2.2.0 or later. Use `dok_array` instead.")
     def __init__(
