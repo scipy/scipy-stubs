@@ -100,6 +100,14 @@ class Normal(
         dtype: None = None,
         **kw: Unpack[_DistOptsNoDType],
     ) -> Normal[ShapeT, FloatT]: ...
+    @overload  # mu: 0-d <known dtype>, sigma: 0-d
+    def __new__[FloatT: npc.floating](
+        cls, /, *, mu: op.Just[FloatT], sigma: FloatT | onp.ToInt = 1, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
+    ) -> Normal[_0D, FloatT]: ...
+    @overload  # a, sigma: 0-d <known dtype>
+    def __new__[FloatT: npc.floating](
+        cls, /, *, mu: FloatT | onp.ToInt = 0, sigma: op.Just[FloatT], dtype: None = None, **kw: Unpack[_DistOptsNoDType]
+    ) -> Normal[_0D, FloatT]: ...
     @overload  # mu, sigma: 0-d float
     def __new__(
         cls,
@@ -110,14 +118,6 @@ class Normal(
         dtype: onp.ToDType[np.float64] | None = None,
         **kw: Unpack[_DistOptsNoDType],
     ) -> Normal[_0D, np.float64]: ...
-    @overload  # mu: 0-d <known dtype>, sigma: 0-d
-    def __new__[FloatT: npc.floating](
-        cls, /, *, mu: FloatT, sigma: op.Just[FloatT] | onp.ToInt, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
-    ) -> Normal[_0D, FloatT]: ...
-    @overload  # a, sigma: 0-d <known dtype>
-    def __new__[FloatT: npc.floating](
-        cls, /, *, mu: onp.ToInt, sigma: FloatT, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
-    ) -> Normal[_0D, FloatT]: ...
     @overload  # a, sigma: 0-d
     def __new__(
         cls, /, *, mu: onp.ToFloat = 0.0, sigma: onp.ToFloat = 1.0, **kw: Unpack[_DistOpts]
@@ -176,6 +176,26 @@ class Normal(
         dtype: None = None,
         **kw: Unpack[_DistOptsNoDType],
     ) -> None: ...
+    @overload  # mu: 0-d <known dtype>, sigma: 0-d
+    def __init__[FloatT: npc.floating](
+        self: Normal[_0D, FloatT],
+        /,
+        *,
+        mu: op.Just[FloatT],
+        sigma: FloatT | onp.ToInt = 1,
+        dtype: None = None,
+        **kw: Unpack[_DistOptsNoDType],
+    ) -> None: ...
+    @overload  # a, sigma: 0-d <known dtype>
+    def __init__[FloatT: npc.floating](
+        self: Normal[_0D, FloatT],
+        /,
+        *,
+        mu: FloatT | onp.ToInt = 0,
+        sigma: op.Just[FloatT],
+        dtype: None = None,
+        **kw: Unpack[_DistOptsNoDType],
+    ) -> None: ...
     @overload  # mu, sigma: 0-d float
     def __init__(
         self: Normal[_0D, np.float64],
@@ -185,20 +205,6 @@ class Normal(
         sigma: float | onp.ToInt = 1.0,
         dtype: onp.ToDType[np.float64] | None = None,
         **kw: Unpack[_DistOptsNoDType],
-    ) -> None: ...
-    @overload  # mu: 0-d <known dtype>, sigma: 0-d
-    def __init__[FloatT: npc.floating](
-        self: Normal[_0D, FloatT],
-        /,
-        *,
-        mu: FloatT,
-        sigma: op.Just[FloatT] | onp.ToInt,
-        dtype: None = None,
-        **kw: Unpack[_DistOptsNoDType],
-    ) -> None: ...
-    @overload  # a, sigma: 0-d <known dtype>
-    def __init__[FloatT: npc.floating](
-        self: Normal[_0D, FloatT], /, *, mu: onp.ToInt, sigma: FloatT, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
     ) -> None: ...
     @overload  # a, sigma: 0-d
     def __init__(
