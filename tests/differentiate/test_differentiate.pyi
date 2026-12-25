@@ -41,6 +41,8 @@ assert_type(derivative(_f_f64_nd, 1.0, initial_step=_f64_2d), _DerivativeResultN
 assert_type(
     derivative(_f_f64_1d, _f64_1d, initial_step=_f64_1d, step_direction=_i64_1d), _DerivativeResultND[np.float64, tuple[int]]
 )
+assert_type(derivative(_f_f64_0d, 1.0, step_direction=-1.0), _DerivativeResult0D[np.float64])
+assert_type(derivative(_f_f64_1d, _f64_1d, step_direction=_f64_1d), _DerivativeResultND[np.float64, tuple[int]])
 
 # the dtype follows `x`, not `f`
 assert_type(derivative(np.exp, _f64_1d), _DerivativeResultND[np.float64, tuple[int]])
@@ -102,6 +104,7 @@ assert_type(
     jacobian(_f_f64_nd_nd, _f64_2d, initial_step=_f64_1d, step_direction=_i64_1d),
     _JacobianResult[np.float64, tuple[int, *tuple[Any, ...]]],
 )
+assert_type(jacobian(_f_f64_nd_nd, _f64_1d, step_direction=_f64_1d), _JacobianResult[np.float64, tuple[int, *tuple[Any, ...]]])
 assert_type(jacobian(_f_f64_nd_0d, _f64_1d, tolerances=_tolerances), _JacobianResult[np.float64, tuple[int, *tuple[Any, ...]]])
 
 _res_jac = jacobian(_f_f64_nd_0d, _f64_1d)
