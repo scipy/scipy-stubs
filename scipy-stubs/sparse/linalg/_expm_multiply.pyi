@@ -5,7 +5,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._interface import LinearOperator
-from scipy.sparse._base import _spbase, sparray
+from scipy.sparse._base import _spbase
 
 __all__ = ["expm_multiply"]
 
@@ -15,7 +15,7 @@ type _ToLinearOperator[ScalarT: npc.number | np.bool] = (
     LinearOperator[ScalarT] | _spbase[ScalarT, tuple[int, int]] | onp.ArrayND[ScalarT]
 )
 type _SparseOrDense[ScalarT: npc.number | np.bool, ShapeT: tuple[Any, ...]] = (
-    sparray[ScalarT, ShapeT] | onp.ArrayND[ScalarT, ShapeT]
+    _spbase[ScalarT, ShapeT] | onp.ArrayND[ScalarT, ShapeT]
 )
 
 type _AsFloat64 = np.float64 | npc.integer | np.bool
