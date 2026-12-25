@@ -45,7 +45,7 @@ def gcrotmk(
     callback: _Callback[_FloatT] | None = None,
     m: int = 20,
     k: int | None = None,
-    CU: Sequence[tuple[Sequence[onp.ArrayND[_Float]], Sequence[onp.ArrayND[_Float]] | None]] | None = None,
+    CU: Sequence[tuple[onp.ArrayND[_Float] | None, onp.ArrayND[_Float]]] | None = None,
     discard_C: bool = False,
     truncate: _Truncate = "oldest",
 ) -> tuple[onp.Array1D[_FloatT], int]: ...
@@ -62,7 +62,7 @@ def gcrotmk(
     callback: _Callback[_ComplexT] | None = None,
     m: int = 20,
     k: int | None = None,
-    CU: Sequence[tuple[Sequence[onp.ArrayND[_Inexact]], Sequence[onp.ArrayND[_Inexact]] | None]] | None = None,
+    CU: Sequence[tuple[onp.ArrayND[_Inexact] | None, onp.ArrayND[_Inexact]]] | None = None,
     discard_C: bool = False,
     truncate: _Truncate = "oldest",
 ) -> tuple[onp.Array1D[_ComplexT], int]: ...
@@ -79,7 +79,7 @@ def gcrotmk(
     callback: _Callback[np.complex128] | None = None,
     m: int = 20,
     k: int | None = None,
-    CU: Sequence[tuple[Sequence[onp.ArrayND[_Inexact]], Sequence[onp.ArrayND[_Inexact]] | None]] | None = None,
+    CU: Sequence[tuple[onp.ArrayND[_Inexact] | None, onp.ArrayND[_Inexact]]] | None = None,
     discard_C: bool = False,
     truncate: _Truncate = "oldest",
 ) -> tuple[onp.Array1D[np.complex128], int]: ...
