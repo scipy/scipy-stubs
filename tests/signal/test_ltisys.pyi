@@ -105,6 +105,7 @@ _to_zpk_cont_c64: tuple[_VecC64, _VecC64, float]
 _to_zpk_cont_c128: tuple[_VecC128, _VecC128, float]
 _to_zpk_disc_f32: tuple[_VecF32, _VecF32, float, float]
 _to_zpk_disc_f64: tuple[_VecF64, _VecF64, float, float]
+_to_zpk_disc_c128: tuple[_VecC128, _VecC128, float, float]
 
 _to_ss_cont_f32: tuple[onp.Array2D[np.float32], onp.Array2D[np.float32], onp.Array2D[np.float32], onp.Array2D[np.float32]]
 _to_ss_cont_f64: tuple[onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array2D[np.float64]]
@@ -422,6 +423,8 @@ assert_type(dlsim(_ss_disc_f64, None, _f64_1d), tuple[_VecF64, _MatF64, _MatF64]
 assert_type(dlsim(_to_tf_disc_f64, None, _f64_1d), tuple[_VecF64, _MatF64])
 assert_type(dlsim(_to_zpk_disc_f64, None, _f64_1d), tuple[_VecF64, _MatF64])
 assert_type(dlsim(_to_ss_disc_f64, None, _f64_1d), tuple[_VecF64, _MatF64, _MatF64])
+# c128
+assert_type(dlsim(_to_zpk_disc_c128, None, _f64_1d), tuple[_VecF64, _MatF64])
 
 # dlti.output method
 assert_type(_tf_disc_f32.output(None, _f64_1d), tuple[_VecF64, _MatF64])
@@ -462,6 +465,8 @@ assert_type(dstep(_dlti_f64), tuple[_VecF64, tuple[_MatF64, ...]])
 assert_type(dstep(_to_tf_disc_f64), tuple[_VecF64, tuple[_MatF64, ...]])
 assert_type(dstep(_to_zpk_disc_f64), tuple[_VecF64, tuple[_MatF64, ...]])
 assert_type(dstep(_to_ss_disc_f64), tuple[_VecF64, tuple[_MatF64, ...]])
+# c128
+assert_type(dstep(_to_zpk_disc_c128), tuple[_VecF64, tuple[_MatF64, ...]])
 
 # dlti.step method
 assert_type(_dlti_f32.step(), tuple[_VecF64, tuple[_MatF64, ...]])
