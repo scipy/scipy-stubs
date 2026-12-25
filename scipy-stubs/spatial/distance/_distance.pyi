@@ -83,7 +83,11 @@ type _MetricNameJS = Literal["jensenshannon", "js"]
 
 ###
 
-type _MetricFunc = Callable[Concatenate[onp.Array1D, onp.Array1D, ...], onp.ToFloat | None]
+# workaround for https://github.com/python/mypy/issues/22723
+type _MetricFunc = (
+    Callable[Concatenate[onp.Array1D, onp.Array1D, ...], onp.ToFloat | None]
+    | Callable[[onp.Array1D, onp.Array1D], onp.ToFloat | None]
+)
 type _Metric = _MetricName | _MetricNameMinkowski | _MetricNameSEuclidean | _MetricNameMahalanobis | _MetricNameJS | _MetricFunc  # ruff: ignore[unused-private-type-alias]
 
 type _Force = Literal["NO", "No", "no", "TOMATRIX", "ToMatrix", "tomatrix", "TOVECTOR", "ToVector", "tovector"]
