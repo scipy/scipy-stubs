@@ -301,7 +301,7 @@ class rv_discrete_frozen(rv_frozen[_DRVT_co, _FloatNDT_co], Generic[_DRVT_co, _F
     def expect(
         self: rv_discrete_frozen[_DRVT_co, float | np.float64],
         /,
-        func: Callable[[onp.Array1D[np.int_]], _ToFloatOrND] | None = None,
+        func: Callable[[onp.Array1D[Any]], _ToFloatOrND] | None = None,
         lb: onp.ToInt | None = None,
         ub: onp.ToInt | None = None,
         conditional: _Bool = False,
@@ -1182,7 +1182,7 @@ class rv_discrete(_rv_mixin, rv_generic):
     def expect(
         self,
         /,
-        func: Callable[[onp.Array1D[np.int_]], _ToFloatOrND] | None = None,
+        func: Callable[[onp.Array1D[Any]], _ToFloatOrND] | None = None,
         args: tuple[onp.ToFloat, ...] = (),
         loc: onp.ToFloat = 0,
         lb: onp.ToInt | None = None,
