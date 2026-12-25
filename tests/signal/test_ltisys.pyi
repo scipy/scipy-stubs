@@ -162,11 +162,13 @@ assert_type(ZerosPolesGain(_zpk_cont_f32), ZerosPolesGainContinuous[np.float32, 
 assert_type(ZerosPolesGain(_zpk_disc_f32), ZerosPolesGainDiscrete[np.float32, np.float32, float])  # type: ignore[assert-type]
 assert_type(ZerosPolesGain(_i64_1d, _i64_1d, 5), ZerosPolesGainContinuous[np.int64, np.int64])  # type: ignore[assert-type]
 assert_type(ZerosPolesGain([], _f64_1d, 5), ZerosPolesGainContinuous[np.float64, np.float64])  # type: ignore[assert-type]
+assert_type(ZerosPolesGain([], _i64_1d, [5]), ZerosPolesGainContinuous[np.int64, np.int64])  # type: ignore[assert-type]
 assert_type(ZerosPolesGain(_u8_1d, _u8_1d, 5), ZerosPolesGainContinuous[Any, np.float64 | Any])  # type: ignore[assert-type]
 assert_type(ZerosPolesGain(_f64_1d, _f64_1d, 5), ZerosPolesGainContinuous[np.float64, np.float64])  # type: ignore[assert-type]
 assert_type(ZerosPolesGain(_f32_1d, _f32_1d, 5), ZerosPolesGainContinuous[np.float64 | Any, np.float64 | Any])  # type: ignore[assert-type]
 assert_type(ZerosPolesGain(_c128_1d, _f64_1d, 5), ZerosPolesGainContinuous[np.complex128, np.float64])  # type: ignore[assert-type]
 assert_type(ZerosPolesGain(_i64_1d, _i64_1d, 5, dt=0.1), ZerosPolesGainDiscrete[np.int64, np.int64, float])  # type: ignore[assert-type]
+assert_type(ZerosPolesGain([], _i64_1d, [5], dt=0.1), ZerosPolesGainDiscrete[np.int64, np.int64, float])  # type: ignore[assert-type]
 assert_type(ZerosPolesGain(_u8_1d, _u8_1d, 5, dt=0.1), ZerosPolesGainDiscrete[Any, np.float64 | Any, float])  # type: ignore[assert-type]
 assert_type(ZerosPolesGain(_f64_1d, _f64_1d, 5, dt=0.1), ZerosPolesGainDiscrete[np.float64, np.float64, float])  # type: ignore[assert-type]
 assert_type(ZerosPolesGain(_c128_1d, _f64_1d, 5, dt=0.1), ZerosPolesGainDiscrete[np.complex128, np.float64, float])  # type: ignore[assert-type]
@@ -405,6 +407,7 @@ assert_type(freqresp(_to_ss_cont_c64), tuple[_VecF64ish, _VecC128])
 assert_type(freqresp(_lti_f64), tuple[_VecF64ish, _VecC128])
 assert_type(freqresp(_to_tf_cont_f64), tuple[_VecF64ish, _VecC128])
 assert_type(freqresp(_to_zpk_cont_f64), tuple[_VecF64ish, _VecC128])
+assert_type(freqresp(([], _f64_1d, [5])), tuple[_VecF64ish, _VecC128])
 assert_type(freqresp(_to_ss_cont_f64), tuple[_VecF64ish, _VecC128])
 assert_type(freqresp(_tf_cont_f64), tuple[_VecF64ish, _VecC128])
 # c128
@@ -546,6 +549,7 @@ assert_type(dfreqresp(_to_ss_disc_f32), tuple[_VecF64ish, _VecC128ish])
 assert_type(dfreqresp(_dlti_f64), tuple[_VecF64ish, _VecC128ish])
 assert_type(dfreqresp(_to_tf_disc_f64), tuple[_VecF64ish, _VecC128ish])
 assert_type(dfreqresp(_to_zpk_disc_f64), tuple[_VecF64ish, _VecC128ish])
+assert_type(dfreqresp((_f64_1d, _f64_1d, [5], 0.1)), tuple[_VecF64ish, _VecC128ish])
 assert_type(dfreqresp(_to_ss_disc_f64), tuple[_VecF64ish, _VecC128ish])
 # c128
 assert_type(dfreqresp(_to_tf_disc_c128), tuple[_VecF64ish, _VecC128ish])
