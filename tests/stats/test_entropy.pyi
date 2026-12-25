@@ -171,6 +171,8 @@ assert_type(entropy(py_f_nd, py_f_0d, keepdims=True), onp.ArrayND[np.float64])
 assert_type(entropy(py_f_nd, py_f_0d, axis=None), np.float64)
 assert_type(entropy(_f64_any), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(entropy(_f32_any), np.float32 | Any)  # pyrefly:ignore[assert-type]
+assert_type(entropy(f64_1d, base=f32_0d), np.float64)
+assert_type(entropy(f32_1d, base=f64_0d), np.float32)
 
 ###
 # differential_entropy
@@ -233,3 +235,5 @@ assert_type(differential_entropy(py_c_nd, axis=(1, 2), keepdims=True), onp.Array
 assert_type(differential_entropy(py_c_nd, axis=None), np.complex128)
 assert_type(differential_entropy(_f64_any), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(differential_entropy(_i8_any), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(differential_entropy(f64_1d, base=f32_0d), np.float64)
+assert_type(differential_entropy(f32_1d, base=f64_0d), np.float32)
