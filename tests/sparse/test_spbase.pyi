@@ -785,6 +785,14 @@ assert_type(_csr_arr_f64.asformat("array"), onp.Array2D[np.float64])
 assert_type(_csr_mat_f64.asformat("dense"), onp.Matrix[np.float64])
 
 ###
+# asfptype
+assert_type(_csr_mat_bool.asfptype(), sparse.csr_matrix[np.float32])
+assert_type(_csr_mat_i16.asfptype(), sparse.csr_matrix[np.float32])
+assert_type(_csr_mat_i64.asfptype(), sparse.csr_matrix[np.float64])
+assert_type(_csr_mat_c64.asfptype(), sparse.csr_matrix[np.complex64])
+assert_type(_csr_mat_any.asfptype(), sparse.csr_matrix[Any])
+
+###
 # __assoc_promote__
 
 _any: Any
