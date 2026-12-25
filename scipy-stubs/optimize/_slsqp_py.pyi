@@ -16,7 +16,8 @@ __all__ = ["approx_jacobian", "fmin_slsqp"]
 type _Fun[RT] = Callable[Concatenate[onp.Array1D[np.float64], ...], RT] | Callable[[onp.Array1D[np.float64]], RT]
 type _Fun0D = _Fun[onp.ToFloat]
 type _Fun1D = _Fun[onp.ToFloat1D]
-type _Fun2D = _Fun[onp.ToFloat2D]
+type _FunCon = _Fun[onp.ToFloat | onp.ToFloat1D]
+type _FunConJac = _Fun[onp.ToFloat1D | onp.ToFloat2D]
 
 type _ExitMode = Literal[-1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 type _ExitDesc = Literal[
@@ -56,14 +57,14 @@ def approx_jacobian(x: onp.ToFloat1D, func: _Fun0D, epsilon: onp.ToFloat, *args:
 def fmin_slsqp(
     func: _Fun0D,
     x0: onp.ToFloat1D,
-    eqcons: Sequence[_Fun0D] = (),
-    f_eqcons: _Fun1D | None = None,
-    ieqcons: Sequence[_Fun0D] = (),
-    f_ieqcons: _Fun1D | None = None,
+    eqcons: Sequence[_FunCon] = (),
+    f_eqcons: _FunCon | None = None,
+    ieqcons: Sequence[_FunCon] = (),
+    f_ieqcons: _FunCon | None = None,
     bounds: Sequence[Bound] | onp.ToFloat2D = (),
     fprime: _Fun1D | None = None,
-    fprime_eqcons: _Fun2D | None = None,
-    fprime_ieqcons: _Fun2D | None = None,
+    fprime_eqcons: _FunConJac | None = None,
+    fprime_ieqcons: _FunConJac | None = None,
     args: Sequence[object] = (),
     iter: onp.ToJustInt = 100,
     acc: onp.ToFloat = 1e-06,
@@ -77,14 +78,14 @@ def fmin_slsqp(
 def fmin_slsqp(
     func: _Fun0D,
     x0: onp.ToFloat1D,
-    eqcons: Sequence[_Fun0D] = (),
-    f_eqcons: _Fun1D | None = None,
-    ieqcons: Sequence[_Fun0D] = (),
-    f_ieqcons: _Fun1D | None = None,
+    eqcons: Sequence[_FunCon] = (),
+    f_eqcons: _FunCon | None = None,
+    ieqcons: Sequence[_FunCon] = (),
+    f_ieqcons: _FunCon | None = None,
     bounds: Sequence[Bound] | onp.ToFloat2D = (),
     fprime: _Fun1D | None = None,
-    fprime_eqcons: _Fun2D | None = None,
-    fprime_ieqcons: _Fun2D | None = None,
+    fprime_eqcons: _FunConJac | None = None,
+    fprime_ieqcons: _FunConJac | None = None,
     args: Sequence[object] = (),
     iter: onp.ToJustInt = 100,
     acc: onp.ToFloat = 1e-06,
