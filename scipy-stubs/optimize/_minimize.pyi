@@ -1,3 +1,4 @@
+import builtins
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from typing import Any, Concatenate, Final, Generic, Literal, LiteralString, Protocol, TypedDict, overload, type_check_only
 from typing_extensions import TypeVar
@@ -30,7 +31,7 @@ type _Fun1D[RT] = Callable[Concatenate[_Float1D, ...], RT] | Callable[[_Float1D]
 type _Fun1Dp[RT] = Callable[Concatenate[_Float1D, _Float1D, ...], RT] | Callable[[_Float1D, _Float1D], RT]
 
 type _ToFloatOrArray = onp.ToFloat | onp.ArrayND[npc.floating | npc.integer]
-type _ToJac[T] = tuple[T, *tuple[onp.ToFloat | onp.ToFloat1D, ...]]
+type _ToJac[T] = tuple[T | _ArrayOf[T], *tuple[onp.ToFloat | onp.ToFloat1D, ...]]
 type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
 
 type _RealND = onp.CanArrayND[npc.floating | npc.integer | np.bool]
@@ -49,6 +50,17 @@ type _Ignored = object
 
 _MinimizeScalarResultT_co = TypeVar("_MinimizeScalarResultT_co", bound=_OptimizeResult[Any], covariant=True)
 _FunT_co = TypeVar("_FunT_co", bound=onp.ToFloat, default=float, covariant=True)
+
+@type_check_only
+class _HasType[T](Protocol):
+    @property
+    def type(self, /) -> builtins.type[T]: ...
+
+@type_check_only
+class _ArrayOf[T](Protocol):
+    def __len__(self, /) -> int: ...
+    @property
+    def dtype(self, /) -> _HasType[T]: ...
 
 @type_check_only
 class _CallbackResult(Protocol):

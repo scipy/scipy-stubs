@@ -18,7 +18,7 @@ type _Fn[T, *Ts] = Callable[[onp.Array1D[np.float64], *Ts], T]
 type _FMinResult = tuple[onp.Array1D[np.float64], float, _InfoDict]
 
 type _ToFloatOr1D = onp.ToFloat | onp.ToFloat1D
-type _ToFloatAnd1D = tuple[onp.ToFloat, onp.ToFloat1D]
+type _ToFloatAnd1D = tuple[_ToFloatOr1D, onp.ToFloat1D]
 
 @type_check_only
 class _InfoDict(TypedDict, closed=True):
