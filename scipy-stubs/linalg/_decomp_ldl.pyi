@@ -1,8 +1,9 @@
 # turned off for this file: mypy wrongly flags these types as overlapping
 # mypy: disable-error-code="overload-overlap"
-from typing import overload
+from typing import Any, overload
 
 import numpy as np
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -11,57 +12,27 @@ __all__ = ["ldl"]
 type _Int1D = onp.Array1D[np.int32]
 type _IntND = onp.ArrayND[np.int32]
 
-type _Float2D = onp.Array2D[np.float32 | np.float64]
-type _FloatND = onp.ArrayND[np.float32 | np.float64]
-type _ComplexND = onp.ArrayND[np.complex64 | np.complex128]
-type _InexactND = onp.ArrayND[np.float32 | np.float64 | np.complex64 | np.complex128]
+type _as_f32 = np.float32 | np.float16 | npc.integer16 | npc.integer8 | np.bool  # ruff: ignore[snake-case-type-alias]
+type _as_f64 = npc.floating64 | npc.floating80 | npc.integer64 | npc.integer32  # ruff: ignore[snake-case-type-alias]
 
 ###
 
 @overload  # 2d: -> float64
 def ldl(
-    A: onp.ToArrayStrict2D[float, npc.floating64 | npc.integer64 | npc.integer32],
+    A: onp.ToArrayStrict2D[float, _as_f64],
     lower: onp.ToBool = True,
     hermitian: bool = True,
     overwrite_a: bool = False,
     check_finite: bool = True,
 ) -> tuple[onp.Array2D[np.float64], onp.Array2D[np.float64], _Int1D]: ...
-@overload  # 2d: float32 -> float32
+@overload  # 2d: -> float32
 def ldl(
-    A: onp.ToArrayStrict2D[np.float32, np.float32],
+    A: onp.ToArrayStrict2D[np.float32, _as_f32],
     lower: onp.ToBool = True,
     hermitian: bool = True,
     overwrite_a: bool = False,
     check_finite: bool = True,
 ) -> tuple[onp.Array2D[np.float32], onp.Array2D[np.float32], _Int1D]: ...
-@overload  # 2d: real -> float32 | float64
-def ldl(
-    A: onp.ToFloatStrict2D, lower: onp.ToBool = True, hermitian: bool = True, overwrite_a: bool = False, check_finite: bool = True
-) -> tuple[_Float2D, _Float2D, _Int1D]: ...
-@overload  # nd: -> float64
-def ldl(
-    A: onp.ToArrayND[float, npc.floating64 | npc.integer64 | npc.integer32],
-    lower: onp.ToBool = True,
-    hermitian: bool = True,
-    overwrite_a: bool = False,
-    check_finite: bool = True,
-) -> tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64], _IntND]: ...
-@overload  # nd: float32 -> float32
-def ldl(
-    A: onp.ToArrayND[np.float32, np.float32],
-    lower: onp.ToBool = True,
-    hermitian: bool = True,
-    overwrite_a: bool = False,
-    check_finite: bool = True,
-) -> tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32], _IntND]: ...
-@overload  # nd: real -> float32 | float64
-def ldl(
-    A: onp.ToFloat | onp.ToFloatND,
-    lower: onp.ToBool = True,
-    hermitian: bool = True,
-    overwrite_a: bool = False,
-    check_finite: bool = True,
-) -> tuple[_FloatND, _FloatND, _IntND]: ...
 @overload  # 2d: -> complex128
 def ldl(
     A: onp.ToJustComplex128Strict2D,
@@ -78,9 +49,25 @@ def ldl(
     overwrite_a: bool = False,
     check_finite: bool = True,
 ) -> tuple[onp.Array2D[np.complex64], onp.Array2D[np.complex64], _Int1D]: ...
+@overload  # nd: -> float64
+def ldl(
+    A: onp.ToArrayND[float, _as_f64],
+    lower: onp.ToBool = True,
+    hermitian: bool = True,
+    overwrite_a: bool = False,
+    check_finite: bool = True,
+) -> tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64], _IntND]: ...
+@overload  # nd: -> float32
+def ldl(
+    A: onp.ToArrayND[np.float32, _as_f32],
+    lower: onp.ToBool = True,
+    hermitian: bool = True,
+    overwrite_a: bool = False,
+    check_finite: bool = True,
+) -> tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32], _IntND]: ...
 @overload  # nd: -> complex128
 def ldl(
-    A: onp.ToJustComplex128_ND,
+    A: onp.ToArrayND[op.JustComplex, npc.complexfloating160 | npc.complexfloating128],
     lower: onp.ToBool = True,
     hermitian: bool = True,
     overwrite_a: bool = False,
@@ -94,15 +81,11 @@ def ldl(
     overwrite_a: bool = False,
     check_finite: bool = True,
 ) -> tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.complex64], _IntND]: ...
-@overload  # nd: complex -> complex64 | complex128
+@overload  # 2d: real, fallback
 def ldl(
-    A: onp.ToJustComplexND, lower: onp.ToBool = True, hermitian: bool = True, overwrite_a: bool = False, check_finite: bool = True
-) -> tuple[_ComplexND, _ComplexND, _IntND]: ...
-@overload  # nd: -> f32 | f64 | c64 | c128
+    A: onp.ToFloatStrict2D, lower: onp.ToBool = True, hermitian: bool = True, overwrite_a: bool = False, check_finite: bool = True
+) -> tuple[onp.Array2D[np.float64 | Any], onp.Array2D[np.float64 | Any], _Int1D]: ...
+@overload  # nd: fallback
 def ldl(
-    A: onp.ToComplex | onp.ToComplexND,
-    lower: onp.ToBool = True,
-    hermitian: bool = True,
-    overwrite_a: bool = False,
-    check_finite: bool = True,
-) -> tuple[_InexactND, _InexactND, _IntND]: ...
+    A: onp.ToComplexND, lower: onp.ToBool = True, hermitian: bool = True, overwrite_a: bool = False, check_finite: bool = True
+) -> tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any], _IntND]: ...
