@@ -114,6 +114,7 @@ _csr_inplace: sparse.csr_array[np.float64, tuple[int, int]]
 _dok_inplace: sparse.dok_array[np.float64, tuple[int, int]]
 
 _dtype_str: str
+_i64: np.int64
 
 type _SpMatrix[ScalarT: npc.number | np.bool] = (
     sparse.bsr_matrix[ScalarT]
@@ -176,6 +177,7 @@ assert_type(coo_mat.todok(), sparse.dok_matrix[ScalarType])
 assert_type(coo_mat.toarray(), np.ndarray[tuple[int, int], np.dtype[ScalarType]])
 
 assert_type(any_arr.tobsr(), sparse.bsr_array[ScalarType])
+assert_type(csr_arr.tobsr((_i64, 1)), sparse.bsr_array[ScalarType])
 assert_type(any_arr.tocoo(), sparse.coo_array[ScalarType, tuple[int, int]])
 assert_type(any_arr.tocsc(), sparse.csc_array[ScalarType])
 assert_type(any_arr.tocsr(), sparse.csr_array[ScalarType, tuple[int, int]])
@@ -637,6 +639,7 @@ assert_type(_csr_arr_u8.trace(), np.uint64)
 assert_type(_csr_mat_f64.trace(), np.float64)
 assert_type(_csr_arr_c64.trace(), np.complex64)
 assert_type(_csr_arr_any.trace(), Any)
+assert_type(_csr_mat_f64.trace(_i64), np.float64)
 
 assert_type(_csr_mat_f64.sum(), np.float64)
 assert_type(_csr_mat_i8.sum(0), onp.Matrix[np.int_])
@@ -723,6 +726,12 @@ class _GetH[ST: npc.number]:
 # nonzero
 
 assert_type(_coo_arr_3d_f64.nonzero(), tuple[onp.Array1D[np.int64 | Any], ...])
+
+###
+# diagonal, setdiag
+
+assert_type(csr_arr.diagonal(_i64), onp.Array1D[ScalarType])
+assert_type(csr_arr.setdiag(1, _i64), None)
 
 ###
 # reshape

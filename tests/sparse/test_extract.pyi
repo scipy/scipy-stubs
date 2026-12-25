@@ -6,6 +6,7 @@ import scipy.sparse as sparse
 from ._types import ScalarType, any_arr, any_mat
 
 _dense_2d: np.ndarray[tuple[int, int], np.dtype[ScalarType]]
+_i64: np.int64
 
 # find
 assert_type(
@@ -40,6 +41,7 @@ assert_type(sparse.tril(_dense_2d), sparse.coo_matrix[ScalarType])  # pyright:ig
 assert_type(sparse.tril(any_arr), sparse.coo_array[ScalarType, tuple[int, int]])
 assert_type(sparse.tril(any_arr, 1), sparse.coo_array[ScalarType, tuple[int, int]])
 assert_type(sparse.tril(any_arr, k=1), sparse.coo_array[ScalarType, tuple[int, int]])
+assert_type(sparse.tril(any_arr, _i64), sparse.coo_array[ScalarType, tuple[int, int]])
 assert_type(sparse.tril(any_arr, format="bsr"), sparse.bsr_array[ScalarType])
 assert_type(sparse.tril(any_arr, format="coo"), sparse.coo_array[ScalarType, tuple[int, int]])
 assert_type(sparse.tril(any_arr, format="csc"), sparse.csc_array[ScalarType])
@@ -63,6 +65,7 @@ assert_type(sparse.triu(_dense_2d), sparse.coo_matrix[ScalarType])  # pyright:ig
 assert_type(sparse.triu(any_arr), sparse.coo_array[ScalarType, tuple[int, int]])
 assert_type(sparse.triu(any_arr, 1), sparse.coo_array[ScalarType, tuple[int, int]])
 assert_type(sparse.triu(any_arr, k=1), sparse.coo_array[ScalarType, tuple[int, int]])
+assert_type(sparse.triu(any_arr, _i64), sparse.coo_array[ScalarType, tuple[int, int]])
 assert_type(sparse.triu(any_arr, format="bsr"), sparse.bsr_array[ScalarType])
 assert_type(sparse.triu(any_arr, format="coo"), sparse.coo_array[ScalarType, tuple[int, int]])
 assert_type(sparse.triu(any_arr, format="csc"), sparse.csc_array[ScalarType])

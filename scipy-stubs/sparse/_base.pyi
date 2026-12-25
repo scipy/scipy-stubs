@@ -1172,13 +1172,13 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     def mT[OutT](self: _CanMatrixTranspose[OutT], /) -> OutT: ...
 
     #
-    def diagonal(self, /, k: int = 0) -> onp.Array1D[_ScalarT_co]: ...  # only if 2-d
+    def diagonal(self, /, k: SupportsIndex = 0) -> onp.Array1D[_ScalarT_co]: ...  # only if 2-d
 
     #
     @overload
-    def trace[OutT](self: _CanSum[OutT, Any], /, offset: int = 0) -> OutT: ...
+    def trace[OutT](self: _CanSum[OutT, Any], /, offset: SupportsIndex = 0) -> OutT: ...
     @overload  # fallback
-    def trace(self, /, offset: int = 0) -> Any: ...
+    def trace(self, /, offset: SupportsIndex = 0) -> Any: ...
 
     #
     @overload  # out: array (keyword)
@@ -1416,9 +1416,13 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
 
     #
     @overload
-    def tobsr[ST: _Scalar](self: sparray[ST, _2D], /, blocksize: _2D | None = None, copy: bool = False) -> bsr_array[ST]: ...
+    def tobsr[ST: _Scalar](
+        self: sparray[ST, _2D], /, blocksize: tuple[SupportsIndex, SupportsIndex] | None = None, copy: bool = False
+    ) -> bsr_array[ST]: ...
     @overload
-    def tobsr[ST: _Scalar](self: spmatrix[ST], /, blocksize: _2D | None = None, copy: bool = False) -> bsr_matrix[ST]: ...
+    def tobsr[ST: _Scalar](
+        self: spmatrix[ST], /, blocksize: tuple[SupportsIndex, SupportsIndex] | None = None, copy: bool = False
+    ) -> bsr_matrix[ST]: ...
 
     #
     @overload
@@ -1466,7 +1470,7 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     def resize(self, /, shape: Never) -> None: ...
 
     #
-    def setdiag(self, /, values: onp.ToComplex | onp.ToComplex1D, k: int = 0) -> None: ...
+    def setdiag(self, /, values: onp.ToComplex | onp.ToComplex1D, k: SupportsIndex = 0) -> None: ...
 
 class sparray(_spbase[_ScalarT_co, _ShapeT_co], Generic[_ScalarT_co, _ShapeT_co]):
     # NOTE: These four methods do not exist at runtime.

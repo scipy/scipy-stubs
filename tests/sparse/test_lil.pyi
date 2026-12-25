@@ -15,6 +15,7 @@ _shape_nd: tuple[int, ...]
 
 data2: np.ndarray[tuple[int, int], np.dtype[ScalarType]]
 _f64_2d: onp.Array2D[np.float64]
+_i64: np.int64
 _py_i_1d: list[int]
 _py_f_2d: list[list[float]]
 _lil_c64: lil_array[np.complex64]
@@ -94,6 +95,9 @@ assert_type(_lil_c128.conj(), csr_array[np.complex128])
 # .getnnz() (only matrix)
 assert_type(lil_mat.getnnz(), int)
 assert_type(lil_mat.getnnz(0), onp.Array1D[np.intp])
+
+# .getrowview()
+assert_type(lil_arr.getrowview(_i64), lil_array[ScalarType])
 
 # __getitem__
 assert_type(lil_arr[_py_i_1d, _py_i_1d], coo_array[ScalarType, tuple[int]])
