@@ -125,3 +125,4 @@ assert_type(boxcox_normplot(_f32_1d, 0.0, 1.0), tuple[onp.Array1D[np.float64], o
 assert_type(boxcox_normplot(_f64_1d, 0.0, 1.0), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
 assert_type(boxcox_normplot(_f64_1d, 0.0, 1.0, plot=_ax), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
 assert_type(boxcox_normplot(_f64_1d, 0.0, 1.0, N=_i64_0d), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
+assert_type(boxcox_normplot(_f64_1d, _i64_0d, 2.0), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])

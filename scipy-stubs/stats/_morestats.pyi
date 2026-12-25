@@ -860,12 +860,12 @@ def yeojohnson_normmax(
 
 #
 def boxcox_normplot(
-    x: onp.ToFloat1D, la: float, lb: float, plot: _CanPlotText | ModuleType | None = None, N: onp.ToInt = 80
+    x: onp.ToFloat1D, la: _AsF64, lb: _AsF64, plot: _CanPlotText | ModuleType | None = None, N: onp.ToInt = 80
 ) -> _Tuple2[onp.Array1D[np.float64]]: ...
 
 #
 def yeojohnson_normplot(
-    x: onp.ToFloat1D, la: float, lb: float, plot: _CanPlotText | ModuleType | None = None, N: onp.ToInt = 80
+    x: onp.ToFloat1D, la: _AsF64, lb: _AsF64, plot: _CanPlotText | ModuleType | None = None, N: onp.ToInt = 80
 ) -> _Tuple2[onp.Array1D[np.float64]]: ...
 
 #
