@@ -619,7 +619,7 @@ def histogram(
     bins: onp.ToInt,
     labels: onp.ToInt | onp.ToIntND | None = None,
     index: onp.ToInt | None = None,
-) -> onp.ArrayND[np.intp]: ...
+) -> onp.Array1D[np.intp]: ...
 @overload
 def histogram(
     input: onp.ToComplex | onp.ToComplexND,
