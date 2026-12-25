@@ -272,7 +272,7 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
     def __init__(
         self: csr_array[np.int64, tuple[int, int]],
         /,
-        arg1: Sequence[Sequence[int] | onp.CanArrayND[np.int64]],
+        arg1: Sequence[Sequence[int | np.int64] | onp.CanArrayND[np.int64]],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyIntDType | None = None,
         copy: bool = False,

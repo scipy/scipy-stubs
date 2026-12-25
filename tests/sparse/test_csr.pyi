@@ -23,6 +23,7 @@ _f32_nd: onp.ArrayND[np.float32]
 _b_2d: onp.Array2D[np.bool]
 _i_2d: onp.Array2D[np.intp]
 
+_i64: np.int64
 _intp: np.intp
 _float_opt: type[float] | None
 _shape_nd: tuple[int, ...]
@@ -92,6 +93,7 @@ assert_type(csr_array(_py_b_2d), csr_array[np.bool, tuple[int, int]])
 assert_type(csr_array(_py_i_2d), csr_array[np.int64, tuple[int, int]])
 assert_type(csr_array(_py_f_2d), csr_array[np.float64, tuple[int, int]])
 assert_type(csr_array(_py_c_2d), csr_array[np.complex128, tuple[int, int]])
+assert_type(csr_array([[_i64, 0], [0, 1]]), csr_array[np.int64, tuple[int, int]])
 assert_type(csr_array([[1.0, 0], [0, 2]]), csr_array[np.float64, tuple[int, int]])
 assert_type(csr_array([[0, 1j], [1, 0]]), csr_array[np.complex128, tuple[int, int]])
 
