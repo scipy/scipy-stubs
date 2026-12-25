@@ -53,6 +53,7 @@ assert_type(Normal(mu=0.0, sigma=1.0, dtype=np.float64), Normal[tuple[()], np.fl
 assert_type(Normal(mu=0.0, sigma=1.0, dtype=np.float32), Normal[tuple[()], np.float64 | Any])
 
 assert_type(_norm.pdf(0.5), Any)
+assert_type(Normal(mu=[[0.0]]).pdf(0.5), onp.Array2D[np.float64])
 assert_type(_norm.cdf(0.5), Any)
 
 ###
