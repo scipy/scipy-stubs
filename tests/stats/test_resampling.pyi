@@ -12,6 +12,7 @@ from scipy.stats import (
     bootstrap,
     jarque_bera,
     monte_carlo_test,
+    norm,
     permutation_test,
     power,
 )
@@ -37,6 +38,7 @@ def _statistic_2d(x: onp.Array2D[np.float64], y: onp.Array2D[np.float64]) -> onp
 def _statistic_3d(x: onp.Array3D[np.float64], y: onp.Array3D[np.float64]) -> onp.Array2D[np.float64]: ...
 def _statistic_nd(x: onp.ArrayND[np.float64], y: onp.ArrayND[np.float64]) -> onp.ArrayND[np.float64]: ...
 def _statistic_union(x: onp.ArrayND[np.float64], y: onp.ArrayND[np.float64]) -> np.float64 | onp.ArrayND[np.float64]: ...
+def _rvs_union(size: tuple[int, ...]) -> np.float64 | onp.ArrayND[np.float64]: ...
 def _rvs_loc(size: tuple[int, ...], loc: float) -> onp.ArrayND[np.float64]: ...
 
 ###
@@ -121,6 +123,11 @@ assert_type(
     MonteCarloTestResult[onp.Array1D[np.float32], onp.Array2D[np.float64]],
 )
 assert_type(monte_carlo_test(_i64_1d, np.random.poisson, np.mean), MonteCarloTestResult[np.float64, onp.Array1D[np.float64]])
+assert_type(monte_carlo_test(_f64_1d, _rvs_union, np.mean), MonteCarloTestResult[np.float64, onp.Array1D[np.float64]])
+assert_type(
+    monte_carlo_test(_f64_1d, lambda size: norm.rvs(size=size), np.mean),
+    MonteCarloTestResult[np.float64, onp.Array1D[np.float64]],
+)
 assert_type(
     monte_carlo_test((_f64_1d, _f64_1d), (np.random.standard_normal, np.random.standard_normal), _statistic_1d),
     MonteCarloTestResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64]],
@@ -135,6 +142,7 @@ assert_type(BootstrapMethod().random_state, onp.random.ToRNG | None)  # pyright:
 # MonteCarloMethod
 assert_type(MonteCarloMethod(), MonteCarloMethod)
 assert_type(MonteCarloMethod(n_resamples=999), MonteCarloMethod)
+assert_type(MonteCarloMethod(rvs=_rvs_union), MonteCarloMethod)
 
 # PermutationMethod
 assert_type(PermutationMethod(), PermutationMethod)
@@ -149,4 +157,5 @@ assert_type(
 )
 assert_type(power(_statistic_1d, np.random.standard_normal, 10), PowerResult[onp.ArrayND[np.float64] | Any])
 assert_type(power(jarque_bera, np.random.standard_normal, 10), PowerResult[onp.ArrayND[np.float64] | Any])
+assert_type(power(jarque_bera, _rvs_union, 10), PowerResult[onp.ArrayND[np.float64] | Any])
 assert_type(power(jarque_bera, _rvs_loc, 10, kwargs={"loc": 0.5}), PowerResult[onp.ArrayND[np.float64] | Any])

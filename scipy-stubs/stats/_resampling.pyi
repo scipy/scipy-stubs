@@ -19,7 +19,7 @@ type _BootstrapMethod = Literal["percentile", "basic", "bca", "BCa"]
 type _PermutationType = Literal["independent", "samples", "pairings"]
 
 type _Statistic = Callable[..., onp.ToFloat | onp.ToFloatND]
-type _PowerRVS = Callable[..., onp.ArrayND[npc.floating | npc.integer]]
+type _PowerRVS = Callable[..., onp.ToFloat | onp.ToFloatND]
 
 type _JustAnyShape = tuple[Never, Never, Never, Never]
 
@@ -28,7 +28,7 @@ _DistT = TypeVar("_DistT", bound=onp.ArrayND[npc.floating], default=onp.ArrayND[
 
 @type_check_only
 class _RVSCallable(Protocol):
-    def __call__(self, /, *, size: tuple[int, ...]) -> onp.ArrayND[npc.floating | npc.integer]: ...
+    def __call__(self, /, *, size: tuple[int, ...]) -> onp.ToFloat | onp.ToFloatND: ...
 
 @type_check_only
 class _HasPValue(Protocol):
