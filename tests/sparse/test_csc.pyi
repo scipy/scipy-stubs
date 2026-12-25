@@ -75,6 +75,7 @@ assert_type(csc_matrix(_py_b_1d), csc_matrix[np.bool])  # pyright:ignore[reportD
 assert_type(csc_matrix(_py_i_1d), csc_matrix[np.int_])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(csc_matrix(_py_f_1d), csc_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_subtype[csc_matrix[np.float64]](csc_matrix([[1.0, 0], [0, 2]]))  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_subtype[csc_matrix[np.complex128]](csc_matrix([[1, 0], [0, 1j]]))  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(csc_matrix(_py_c_1d), csc_matrix[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 # csc_matrix(S)
@@ -127,6 +128,7 @@ assert_type(csc_array(_sc_2d, dtype=int), csc_array[np.int_])
 assert_type(csc_array(_sc_2d, dtype=float), csc_array[np.float64])
 assert_type(csc_array(_sc_2d, dtype=complex), csc_array[np.complex128])
 assert_type(csc_array([[1.0, 0], [0, 2]]), csc_array[np.float64])
+assert_type(csc_array([[1, 0], [0, 1j]]), csc_array[np.complex128])
 
 # csc_array(S)
 assert_type(csc_array(csr_arr), csc_array[ScalarType])
