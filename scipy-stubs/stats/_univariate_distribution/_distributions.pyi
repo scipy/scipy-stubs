@@ -14,6 +14,7 @@ from ._core import (
     _CachePolicy,
     _DistOpts,
     _DistOptsNoDType,
+    _JustAnyShape,
     _ValidationPolicy,
 )
 from ._util import _IntegerInterval, _RealInterval, _RealParameter
@@ -49,6 +50,8 @@ class __PhantomParamMixin(Generic[_ShapeT_co, _FloatT_co]):
     # Overloads cannot overlap, because currently none of the mature type-checkers have a powerful enough constraint set solver
     # that's able to unify the constraint sets that overlapping overloads will inevitably lead to.
     @type_check_only
+    @overload  # ?-d  (workaround)
+    def __phantom_param__(self: __PhantomParamMixin[_JustAnyShape, Any], /) -> Any: ...
     @overload
     def __phantom_param__[ScalarT: npc.floating](self: __PhantomParamMixin[tuple[()], ScalarT], /) -> ScalarT: ...
     @overload

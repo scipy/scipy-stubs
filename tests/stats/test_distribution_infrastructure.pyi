@@ -202,6 +202,10 @@ assert_type(-_uniform_2d_f64, ShiftedScaledDistribution[Uniform[_2d, np.float64]
 assert_type(_uniform_1d_f64 + 1.0, ShiftedScaledDistribution[Uniform[_1d, np.float64], np.float64, _1d])
 assert_type(_uniform_0d_f64 + _f64_1d, ShiftedScaledDistribution[Uniform[_0d, np.float64], np.float64, _1d])
 
+# loc
+assert_type((_uniform_0d_f64 + _f64_1d).loc, onp.Array1D[np.float64])
+assert_type((_uniform_0d_f64 + _f64_nd).loc, Any)
+
 # __sub__
 assert_type(_uniform_2d_f64 - 1.0, ShiftedScaledDistribution[Uniform[_2d, np.float64], np.float64, _2d])
 
