@@ -377,6 +377,11 @@ assert_type(gamma.support(_f64_nd), tuple[onp.ArrayND[np.float64] | Any, onp.Arr
 assert_type(norm.support(), tuple[np.float64, np.float64])
 assert_type(norm.support(_f64_nd), tuple[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any])
 
+# .shapes
+
+assert_type(norm.shapes, str | Any)
+assert_type(gamma.shapes, str | Any)
+
 # .nnlf
 
 assert_type(gamma.nnlf(_py_f_1d, _py_f_1d), np.float64 | Any)
