@@ -140,10 +140,10 @@ type _CombinePValuesMethod = L["fisher", "pearson", "tippett", "stouffer", "mudh
 type _RankMethod = L["average", "min", "max", "dense", "ordinal"]
 
 type _RealLimit = float | _Real0D
-type _RealLimits = tuple[_RealLimit | None, _RealLimit | None]
+type _RealLimits = Sequence[_RealLimit | None]
 type _RealRange = tuple[_RealLimit, _RealLimit]
 type _ComplexLimit = complex | npc.number
-type _ComplexLimits = tuple[_ComplexLimit | None, _ComplexLimit | None]
+type _ComplexLimits = Sequence[_ComplexLimit | None]
 
 type _Weigher = Callable[[int], float | _Real0D]
 type _ToCDF = Callable[Concatenate[onp.ArrayND[np.float64], ...], onp.ToFloat | onp.ToFloatND]
