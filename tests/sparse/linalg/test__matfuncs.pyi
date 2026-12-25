@@ -18,6 +18,8 @@ from scipy.sparse import (
     dok_matrix,
     lil_array,
     lil_matrix,
+    sparray,
+    spmatrix,
 )
 from scipy.sparse.linalg import expm, inv, matrix_power
 
@@ -58,6 +60,10 @@ _m_coo_f32: coo_matrix[np.float32]
 _m_dia_f32: dia_matrix[np.float32]
 _m_dok_f32: dok_matrix[np.float32]
 _m_lil_f32: lil_matrix[np.float32]
+
+_a_f32: sparray[np.float32]
+_m_f32: spmatrix[np.float32]
+_a_coo_csc_f32: coo_array[np.float32, tuple[int, int]] | csc_array[np.float32]
 
 _any_2d: onp.Array2D[Any]
 _f32_2d: onp.Array2D[np.float32]
@@ -159,6 +165,7 @@ assert_type(matrix_power(_a_dia_i16, 1), dia_array[np.int16])
 assert_type(matrix_power(_a_dok_i16, 1), dok_array[np.int16])
 assert_type(matrix_power(_a_lil_i16, 1), lil_array[np.int16])
 assert_type(matrix_power(_m_csr_i16, 1), csr_matrix[np.int16])
+assert_type(matrix_power(_m_f32, 1), spmatrix[np.float32])
 
 assert_type(matrix_power(_a_bsr_i16, 3), bsr_array[np.int16])
 assert_type(matrix_power(_a_csc_i16, 3), csc_array[np.int16])
@@ -191,3 +198,7 @@ assert_type(matrix_power(_m_coo_f32, 3), csr_matrix[np.float32])
 assert_type(matrix_power(_m_dia_f32, 3), dia_matrix[np.float32])
 assert_type(matrix_power(_m_dok_f32, 3), csr_matrix[np.float32])
 assert_type(matrix_power(_m_lil_f32, 3), csr_matrix[np.float32])
+
+assert_type(matrix_power(_a_f32, 3), sparray[np.float32])
+assert_type(matrix_power(_m_f32, 3), spmatrix[np.float32])
+assert_type(matrix_power(_a_coo_csc_f32, 3), csr_array[np.float32] | csc_array[np.float32])
