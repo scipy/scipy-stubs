@@ -237,3 +237,4 @@ assert_type(differential_entropy(_f64_any), np.float64 | Any)  # pyrefly:ignore[
 assert_type(differential_entropy(_i8_any), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(differential_entropy(f64_1d, base=f32_0d), np.float64)
 assert_type(differential_entropy(f32_1d, base=f64_0d), np.float32)
+assert_type(differential_entropy(f64_1d, window_length=i8_0d), np.float64)
