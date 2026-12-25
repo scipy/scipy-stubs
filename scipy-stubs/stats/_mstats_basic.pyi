@@ -422,7 +422,7 @@ def kendalltau_seasonal(x: onp.ToFloatND) -> _KendallTauSeasonalResult: ...
 def pointbiserialr(x: onp.ToFloatND, y: onp.ToFloatND) -> PointbiserialrResult: ...
 
 # NOTE: flattens input
-@overload  # ~f64 | ~i64 | ~i32
+@overload  # ~i32 | ~i64 | ~f64
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.linregress` instead.")
 def linregress(
     x: onp.ToArrayND[float, npc.floating64 | npc.integer64 | npc.integer32], y: onp.ToFloatND | None = None
