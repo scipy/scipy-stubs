@@ -13,7 +13,7 @@ __all__ = ["RegularGridInterpolator", "interpn"]
 
 ###
 
-_CT_co = TypeVar("_CT_co", bound=np.float64 | np.complex128, default=np.float64, covariant=True)
+_CT_co = TypeVar("_CT_co", bound=npc.inexact, default=np.float64, covariant=True)
 
 type _MethodReal = Literal["linear", "nearest", "slinear", "cubic", "quintic", "slinear_legacy", "cubic_legacy", "quintic_legacy"]
 type _Method = Literal[_MethodReal, "pchip"]
@@ -40,6 +40,19 @@ class RegularGridInterpolator(Generic[_CT_co]):
     def __class_getitem__(cls, arg: type | object, /) -> types.GenericAlias: ...
 
     #
+    @overload
+    def __init__[InexactT: npc.inexact](
+        self: RegularGridInterpolator[InexactT],
+        /,
+        points: _ToPoints,
+        values: onp.ToArrayND[InexactT, InexactT],
+        method: Literal["nearest"],
+        bounds_error: bool = True,
+        fill_value: onp.ToComplex | None = ...,  # np.nan
+        *,
+        solver: _SolverFunc[npc.number] | None = None,
+        solver_args: Mapping[str, object] | None = None,
+    ) -> None: ...
     @overload
     def __init__(
         self: RegularGridInterpolator[np.float64],
@@ -86,6 +99,16 @@ class RegularGridInterpolator(Generic[_CT_co]):
     def __setstate__(self, state: dict[str, Any], /) -> None: ...
 
     #
+    @overload
+    def __call__(
+        self: RegularGridInterpolator[npc.inexact80 | npc.inexact32 | np.float16],
+        /,
+        xi: onp.ToFloatND,
+        method: _Method | None,
+        *,
+        nu: onp.ToJustInt1D | None = None,
+    ) -> onp.ArrayND[Any]: ...
+    @overload
     def __call__(
         self, /, xi: onp.ToFloatND, method: _Method | None = None, *, nu: onp.ToJustInt1D | None = None
     ) -> onp.ArrayND[_CT_co]: ...

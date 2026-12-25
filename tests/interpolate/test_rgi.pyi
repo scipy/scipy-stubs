@@ -40,3 +40,7 @@ assert_type(
     RegularGridInterpolator[Any],
 )
 assert_type(RegularGridInterpolator((_f64_1d,), _f64_1d, "cubic_legacy"), RegularGridInterpolator[np.float64])
+assert_type(RegularGridInterpolator((_f64_1d,), _f32_1d, "nearest"), RegularGridInterpolator[np.float32])
+assert_type(RegularGridInterpolator((_f64_1d,), _f32_1d, "nearest")(_f64_1d), onp.ArrayND[np.float32])
+assert_type(RegularGridInterpolator((_f64_1d,), _f32_1d, "nearest")(_f64_1d, "linear"), onp.ArrayND[Any])
+assert_type(RegularGridInterpolator((_f64_1d,), _f64_1d)(_f64_1d, "cubic"), onp.ArrayND[np.float64])
