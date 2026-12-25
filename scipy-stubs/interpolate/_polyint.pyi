@@ -173,7 +173,7 @@ class BarycentricInterpolator(_Interpolator1DWithDerivatives[_YT_co], Generic[_Y
         yi: onp.ToFloatND | None = None,
         axis: int = 0,
         *,
-        wi: onp.ArrayND[npc.floating] | None = None,
+        wi: onp.ArrayND[npc.floating | npc.integer] | None = None,
         rng: onp.random.ToRNG | None = None,
     ) -> None: ...
     @overload  # yi: c128
@@ -184,7 +184,7 @@ class BarycentricInterpolator(_Interpolator1DWithDerivatives[_YT_co], Generic[_Y
         yi: onp.ToJustComplexND,
         axis: int = 0,
         *,
-        wi: onp.ArrayND[npc.floating] | None = None,
+        wi: onp.ArrayND[npc.floating | npc.integer] | None = None,
         rng: onp.random.ToRNG | None = None,
     ) -> None: ...
     @overload  # random_state=<given>
@@ -196,7 +196,7 @@ class BarycentricInterpolator(_Interpolator1DWithDerivatives[_YT_co], Generic[_Y
         yi: onp.ToComplexND | None = None,
         axis: int = 0,
         *,
-        wi: onp.ArrayND[npc.floating] | None = None,
+        wi: onp.ArrayND[npc.floating | npc.integer] | None = None,
         random_state: onp.random.ToRNG | None,
     ) -> None: ...
 
