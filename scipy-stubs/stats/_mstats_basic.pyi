@@ -1,6 +1,6 @@
 # mypy's false positive `overload-overlap` errors here differ per numpy version
 # mypy: disable-error-code=overload-overlap
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from typing import (
     Any,
     Concatenate,
@@ -220,7 +220,7 @@ class SenSeasonalSlopesResult(  # zuban: ignore[type-var]
 
 #
 @deprecated("Will be removed in SciPy 2.4.0.")
-def argstoarray(arg0: onp.ToFloat1D, /, *args: onp.ToFloat1D) -> onp.MArray2D[np.float64]: ...
+def argstoarray(arg0: onp.ToFloat1D | Sequence[onp.ToJustFloat64_1D], /, *args: onp.ToFloat1D) -> onp.MArray2D[np.float64]: ...
 
 #
 @deprecated("Will be removed in SciPy 2.4.0.")
@@ -2915,7 +2915,9 @@ def plotting_positions(data: onp.ToComplexND, alpha: onp.ToFloat = 0.4, beta: on
 
 #
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.obrientransform` instead.")
-def obrientransform(arg0: onp.ToFloat1D, /, *args: onp.ToFloat1D) -> onp.MArray2D[np.float64]: ...
+def obrientransform(
+    arg0: onp.ToFloat1D | Sequence[onp.ToJustFloat64_1D], /, *args: onp.ToFloat1D
+) -> onp.MArray2D[np.float64]: ...
 
 #
 @overload  # ?d ~f64, axis=None
