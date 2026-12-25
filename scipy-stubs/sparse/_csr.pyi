@@ -26,7 +26,7 @@ type _ToMatrixPy[T] = list[T] | list[list[T]]
 type _ToMatrix[ST: _Scalar] = _spbase[ST] | onp.CanArrayND[ST] | list[onp.ArrayND[ST]] | _ToMatrixPy[ST]
 
 type _ToData[T, IndexT] = (
-    tuple[T, tuple[onp.ToJustInt1D, onp.ToJustInt1D] | list[IndexT]]  # (data, (row_ind, col_ind))
+    tuple[T, tuple[onp.ToJustInt1D, onp.ToJustInt1D] | list[IndexT] | onp.ArrayND[npc.integer]]  # (data, (row_ind, col_ind))
     | tuple[T, onp.ToJustInt1D, onp.ToJustInt1D]  # (data, indices, indptr)
 )
 

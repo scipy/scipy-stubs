@@ -22,7 +22,9 @@ type _Scalar = npc.number | np.bool
 type _ToIndices = onp.CanArrayND[npc.integer] | Sequence[int]
 
 # `(data, (row_ind, col_ind))` or `(data, indices, indptr)`
-type _RawCSC[T, IndexT] = tuple[T, tuple[_ToIndices, _ToIndices] | list[IndexT]] | tuple[T, _ToIndices, _ToIndices]
+type _RawCSC[T, IndexT] = (
+    tuple[T, tuple[_ToIndices, _ToIndices] | list[IndexT] | onp.ArrayND[npc.integer]] | tuple[T, _ToIndices, _ToIndices]
+)
 type _ToCSC[ST: _Scalar, IndexT] = (
     _Sparse2D[ST]
     | onp.CanArrayND[ST]

@@ -20,6 +20,7 @@ _intp: np.intp
 _coo_3d: coo_array[ScalarType, tuple[int, int, int]]
 _i32_1d: onp.Array1D[np.int32]
 _b_2d: onp.Array2D[np.bool]
+_i_2d: onp.Array2D[np.intp]
 
 ###
 # coo_array
@@ -69,6 +70,7 @@ assert_type(coo_array((_py_f_1d, (_py_i_1d, _py_i_1d)), shape=_py_i_1d), coo_arr
 assert_type(coo_array(coo_arr, shape=_py_i_1d), coo_array[ScalarType, tuple[int, int]])
 assert_type(coo_array((_f64_1d, [_py_i_1d, _py_i_1d])), coo_array[np.float64])
 assert_type(coo_array((_f32_1d, (_py_i_1d, _py_i_1d)), shape=_py_i_1d), coo_array[np.float32, tuple[int, int]])
+assert_type(coo_array((_i32_1d, _i_2d)), coo_array[np.int32])
 
 assert_type(coo_array((_f64_1d, (_py_i_1d,)), dtype=bool), coo_array[np.bool, tuple[int]])
 assert_type(coo_array((_f64_1d, (_py_i_1d, _py_i_1d)), dtype=bool), coo_array[np.bool, tuple[int, int]])
@@ -141,6 +143,7 @@ assert_type(coo_matrix((_py_f_1d, (_py_i_1d, _py_i_1d))), coo_matrix[np.float64]
 assert_type(coo_matrix((_py_c_1d, (_py_i_1d, _py_i_1d))), coo_matrix[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(coo_matrix((_f64_1d, (_py_i_1d, _py_i_1d)), shape=_shape_nd), coo_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(coo_matrix((_f64_1d, [_py_i_1d, _py_i_1d])), coo_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(coo_matrix((_i32_1d, _i_2d)), coo_matrix[np.int32])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_type(coo_matrix((_f64_1d, (_py_i_1d, _py_i_1d)), dtype=float), coo_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(coo_matrix((_f64_1d, (_py_i_1d, _py_i_1d)), dtype=bool), coo_matrix[np.bool])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
