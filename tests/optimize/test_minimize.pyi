@@ -88,6 +88,8 @@ assert_type(minimize(_f_float, _f64_1d, bounds=[[0, 1], [0, 1]]).fun, float)
 assert_type(minimize(_f_float, _f64_1d, bounds=_f64_2d).fun, float)
 assert_type(minimize(_f_float, _f64_1d, bounds=[(0, None), (None, 1)]).fun, float)
 assert_type(minimize(_f_float, _f64_1d, bounds=Bounds(0, 1)).fun, float)
+assert_type(minimize(_f_float, _f64_1d, bounds=zip(_f64_1d, _f64_1d, strict=True)).fun, float)
+assert_type(minimize(_f_float, _f64_1d, bounds=[[0, None], [0, 1]]).fun, float)
 
 assert_type(minimize(_f_float, _f64_1d, method="SLSQP", constraints=_constraint).fun, float)
 assert_type(minimize(_f_float, _f64_1d, method="SLSQP", constraints=(_constraint, _constraint)).fun, float)

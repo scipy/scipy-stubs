@@ -6,7 +6,7 @@ from typing_extensions import TypeVarTuple, TypedDict
 import numpy as np
 import optype.numpy as onp
 
-from ._typing import Bounds
+from ._minimize import _ToBounds
 from scipy.sparse.linalg import LinearOperator
 
 __all__ = ["LbfgsInvHessProduct", "fmin_l_bfgs_b"]
@@ -52,7 +52,7 @@ def fmin_l_bfgs_b(
     fprime: None = None,
     args: tuple[()] = (),
     approx_grad: onp.ToFalse = 0,
-    bounds: Bounds | None = None,
+    bounds: _ToBounds | None = None,
     m: int = 10,
     factr: float = 1e7,
     pgtol: float = 1e-5,
@@ -70,7 +70,7 @@ def fmin_l_bfgs_b(
     fprime: None = None,
     args: tuple[*_Ts] | list[Any] = ...,  # stubdefaulter: ignore[missing-default]
     approx_grad: onp.ToFalse = 0,
-    bounds: Bounds | None = None,
+    bounds: _ToBounds | None = None,
     m: int = 10,
     factr: float = 1e7,
     pgtol: float = 1e-5,
@@ -88,7 +88,7 @@ def fmin_l_bfgs_b(
     fprime: _Fn[onp.ToFloat1D, *_Ts],
     args: tuple[*_Ts] | list[Any] = ...,  # stubdefaulter: ignore[missing-default]
     approx_grad: onp.ToFalse = 0,
-    bounds: Bounds | None = None,
+    bounds: _ToBounds | None = None,
     m: int = 10,
     factr: float = 1e7,
     pgtol: float = 1e-5,
@@ -107,7 +107,7 @@ def fmin_l_bfgs_b(
     args: tuple[*_Ts] | list[Any] = ...,  # stubdefaulter: ignore[missing-default]
     *,
     approx_grad: onp.ToBool,
-    bounds: Bounds | None = None,
+    bounds: _ToBounds | None = None,
     m: int = 10,
     factr: float = 1e7,
     pgtol: float = 1e-5,
