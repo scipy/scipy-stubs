@@ -49,6 +49,7 @@ assert_type(_kde_f64.resample(3), onp.Array2D[np.float64])
 _kde_f32 = gaussian_kde(_f32_2d)
 assert_type(_kde_f32(_f64_2d), onp.Array1D[np.float64])
 assert_type(_kde_f32.resample(3), onp.Array2D[np.float64])
+assert_type(_kde_f32.integrate_kde(_kde_f64), np.float64)
 
 _kde_i64 = gaussian_kde(_i64_2d)
 assert_type(_kde_i64(_f64_2d), onp.Array1D[np.float64])
