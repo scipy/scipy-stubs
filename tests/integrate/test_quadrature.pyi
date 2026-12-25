@@ -71,6 +71,9 @@ assert_type(trapezoid(c128_1d), np.complex128)
 assert_type(trapezoid(c128_2d), onp.Array1D[np.complex128])
 assert_type(trapezoid(c128_nd), Any)
 
+assert_type(trapezoid(f32_1d, dx=_f32_0d), np.float32)
+assert_type(trapezoid(f64_2d, dx=_i64_0d), onp.Array1D[np.float64])
+
 ###
 # simpson
 
@@ -137,6 +140,8 @@ assert_type(romb(c64_nd), Any)
 assert_type(romb(c128_1d), np.complex128)
 assert_type(romb(c128_2d), onp.Array1D[np.complex128])
 assert_type(romb(c128_nd), Any)
+
+assert_type(romb(f64_1d, dx=_f32_0d), np.float64)
 
 ###
 # cumulative_trapezoid

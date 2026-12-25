@@ -31,51 +31,51 @@ class QMCQuadResult(NamedTuple):
 #
 @overload  # ?d +complex  (mypy & pyright workaround)
 def trapezoid(
-    y: onp.ArrayND[npc.number | np.bool, _JustAnyShape], x: onp.ToFloatND | None = None, dx: float = 1.0, axis: int = -1
+    y: onp.ArrayND[npc.number | np.bool, _JustAnyShape], x: onp.ToFloatND | None = None, dx: onp.ToFloat = 1.0, axis: int = -1
 ) -> Any: ...
 @overload  # 1d T:inexact
 def trapezoid[InexactT: npc.inexact](
-    y: onp.Array1D[InexactT], x: onp.ToFloat1D | None = None, dx: float = 1.0, axis: int = -1
+    y: onp.Array1D[InexactT], x: onp.ToFloat1D | None = None, dx: onp.ToFloat = 1.0, axis: int = -1
 ) -> InexactT: ...
 @overload  # 1d +int
 def trapezoid(
-    y: onp.ToArrayStrict1D[float, npc.integer | np.bool], x: onp.ToFloat1D | None = None, dx: float = 1.0, axis: int = -1
+    y: onp.ToArrayStrict1D[float, npc.integer | np.bool], x: onp.ToFloat1D | None = None, dx: onp.ToFloat = 1.0, axis: int = -1
 ) -> np.float64: ...
 @overload  # 1d ~complex
 def trapezoid(
-    y: onp.ToJustComplex128Strict1D, x: onp.ToFloat1D | None = None, dx: float = 1.0, axis: int = -1
+    y: onp.ToJustComplex128Strict1D, x: onp.ToFloat1D | None = None, dx: onp.ToFloat = 1.0, axis: int = -1
 ) -> np.complex128: ...
 @overload  # 2d T:inexact
 def trapezoid[InexactT: npc.inexact](
-    y: onp.Array2D[InexactT], x: onp.ToFloatND | None = None, dx: float = 1.0, axis: int = -1
+    y: onp.Array2D[InexactT], x: onp.ToFloatND | None = None, dx: onp.ToFloat = 1.0, axis: int = -1
 ) -> onp.Array1D[InexactT]: ...
 @overload  # 2d +int
 def trapezoid(
-    y: onp.ToArrayStrict2D[float, npc.integer | np.bool], x: onp.ToFloatND | None = None, dx: float = 1.0, axis: int = -1
+    y: onp.ToArrayStrict2D[float, npc.integer | np.bool], x: onp.ToFloatND | None = None, dx: onp.ToFloat = 1.0, axis: int = -1
 ) -> onp.Array1D[np.float64]: ...
 @overload  # 2d ~complex
 def trapezoid(
-    y: onp.ToJustComplex128Strict2D, x: onp.ToFloatND | None = None, dx: float = 1.0, axis: int = -1
+    y: onp.ToJustComplex128Strict2D, x: onp.ToFloatND | None = None, dx: onp.ToFloat = 1.0, axis: int = -1
 ) -> onp.Array1D[np.complex128]: ...
 @overload  # Nd T:inexact
 def trapezoid[InexactT: npc.inexact](
-    y: onp.ArrayND[InexactT], x: onp.ToFloatND | None = None, dx: float = 1.0, axis: int = -1
+    y: onp.ArrayND[InexactT], x: onp.ToFloatND | None = None, dx: onp.ToFloat = 1.0, axis: int = -1
 ) -> onp.ArrayND[InexactT] | Any: ...
 @overload  # Nd +int
 def trapezoid(
-    y: onp.ToArrayND[float, npc.integer | np.bool], x: onp.ToFloatND | None = None, dx: float = 1.0, axis: int = -1
+    y: onp.ToArrayND[float, npc.integer | np.bool], x: onp.ToFloatND | None = None, dx: onp.ToFloat = 1.0, axis: int = -1
 ) -> onp.ArrayND[np.float64] | Any: ...
 @overload  # Nd ~complex
 def trapezoid(
-    y: onp.ToJustComplex128_ND, x: onp.ToFloatND | None = None, dx: float = 1.0, axis: int = -1
+    y: onp.ToJustComplex128_ND, x: onp.ToFloatND | None = None, dx: onp.ToFloat = 1.0, axis: int = -1
 ) -> onp.ArrayND[np.complex128] | Any: ...
 @overload  # +float (fallback)
 def trapezoid(
-    y: onp.ToFloatND, x: onp.ToFloatND | None = None, dx: float = 1.0, axis: int = -1
+    y: onp.ToFloatND, x: onp.ToFloatND | None = None, dx: onp.ToFloat = 1.0, axis: int = -1
 ) -> onp.ArrayND[np.float64 | Any] | Any: ...
 @overload  # +complex (fallback)
 def trapezoid(
-    y: onp.ToComplexND, x: onp.ToFloatND | None = None, dx: float = 1.0, axis: int = -1
+    y: onp.ToComplexND, x: onp.ToFloatND | None = None, dx: onp.ToFloat = 1.0, axis: int = -1
 ) -> onp.ArrayND[np.complex128 | Any] | Any: ...
 
 type _ToF32ND = onp.ToArrayND[bool, npc.floating32 | npc.floating16 | npc.integer16 | npc.integer8 | np.bool]
@@ -165,41 +165,45 @@ def simpson(
 
 # NOTE: unlike `simpson`, this upcasts sub-64-bits sctypes
 @overload  # ?d +complex  (mypy & pyright workaround)
-def romb(y: onp.ArrayND[npc.number | np.bool, _JustAnyShape], dx: float = 1.0, axis: int = -1, show: bool = False) -> Any: ...
+def romb(
+    y: onp.ArrayND[npc.number | np.bool, _JustAnyShape], dx: onp.ToFloat = 1.0, axis: int = -1, show: bool = False
+) -> Any: ...
 @overload  # 1d +f64
-def romb(y: onp.ToFloat64Strict1D, dx: float = 1.0, axis: int = -1, show: bool = False) -> np.float64: ...
+def romb(y: onp.ToFloat64Strict1D, dx: onp.ToFloat = 1.0, axis: int = -1, show: bool = False) -> np.float64: ...
 @overload  # 1d ~complex
 def romb(
-    y: onp.ToJustComplex128Strict1D | onp.ToJustComplex64Strict1D, dx: float = 1.0, axis: int = -1, show: bool = False
+    y: onp.ToJustComplex128Strict1D | onp.ToJustComplex64Strict1D, dx: onp.ToFloat = 1.0, axis: int = -1, show: bool = False
 ) -> np.complex128: ...
 @overload  # 1d T:inexact
 def romb[Inexact80T: npc.inexact80](
-    y: onp.Array1D[Inexact80T], dx: float = 1.0, axis: int = -1, show: bool = False
+    y: onp.Array1D[Inexact80T], dx: onp.ToFloat = 1.0, axis: int = -1, show: bool = False
 ) -> Inexact80T: ...
 @overload  # 2d +int
-def romb(y: onp.ToFloat64Strict2D, dx: float = 1.0, axis: int = -1, show: bool = False) -> onp.Array1D[np.float64]: ...
+def romb(y: onp.ToFloat64Strict2D, dx: onp.ToFloat = 1.0, axis: int = -1, show: bool = False) -> onp.Array1D[np.float64]: ...
 @overload  # 2d ~complex
 def romb(
-    y: onp.ToJustComplex128Strict2D | onp.ToJustComplex64Strict2D, dx: float = 1.0, axis: int = -1, show: bool = False
+    y: onp.ToJustComplex128Strict2D | onp.ToJustComplex64Strict2D, dx: onp.ToFloat = 1.0, axis: int = -1, show: bool = False
 ) -> onp.Array1D[np.complex128]: ...
 @overload  # 2d T:inexact
 def romb[Inexact80T: npc.inexact80](
-    y: onp.Array2D[Inexact80T], dx: float = 1.0, axis: int = -1, show: bool = False
+    y: onp.Array2D[Inexact80T], dx: onp.ToFloat = 1.0, axis: int = -1, show: bool = False
 ) -> onp.Array1D[Inexact80T]: ...
 @overload  # Nd +int
-def romb(y: onp.ToFloat64_ND, dx: float = 1.0, axis: int = -1, show: bool = False) -> onp.ArrayND[np.float64] | Any: ...
+def romb(y: onp.ToFloat64_ND, dx: onp.ToFloat = 1.0, axis: int = -1, show: bool = False) -> onp.ArrayND[np.float64] | Any: ...
 @overload  # Nd ~complex
 def romb(
-    y: onp.ToJustComplex128_ND | onp.ToJustComplex64_ND, dx: float = 1.0, axis: int = -1, show: bool = False
+    y: onp.ToJustComplex128_ND | onp.ToJustComplex64_ND, dx: onp.ToFloat = 1.0, axis: int = -1, show: bool = False
 ) -> onp.ArrayND[np.complex128] | Any: ...
 @overload  # Nd T:inexact
 def romb[Inexact80T: npc.inexact80](
-    y: onp.ArrayND[Inexact80T], dx: float = 1.0, axis: int = -1, show: bool = False
+    y: onp.ArrayND[Inexact80T], dx: onp.ToFloat = 1.0, axis: int = -1, show: bool = False
 ) -> onp.ArrayND[Inexact80T] | Any: ...
 @overload  # +float (fallback)
-def romb(y: onp.ToFloatND, dx: float = 1.0, axis: int = -1, show: bool = False) -> onp.ArrayND[np.float64 | Any] | Any: ...
+def romb(y: onp.ToFloatND, dx: onp.ToFloat = 1.0, axis: int = -1, show: bool = False) -> onp.ArrayND[np.float64 | Any] | Any: ...
 @overload  # +complex (fallback)
-def romb(y: onp.ToComplexND, dx: float = 1.0, axis: int = -1, show: bool = False) -> onp.ArrayND[np.complex128 | Any] | Any: ...
+def romb(
+    y: onp.ToComplexND, dx: onp.ToFloat = 1.0, axis: int = -1, show: bool = False
+) -> onp.ArrayND[np.complex128 | Any] | Any: ...
 
 # sample-based cumulative integration
 
