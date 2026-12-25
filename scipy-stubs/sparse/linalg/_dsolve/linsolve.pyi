@@ -283,6 +283,15 @@ def spsolve(
 ) -> onp.ArrayND[np.complex128 | Any]: ...
 
 #
+@overload  # 2d +c64, 1d or 2d +c64
+def spsolve_triangular[ShapeT: tuple[int, ...]](  # type: ignore[overload-overlap,unused-ignore]  # mypy false positive with numpy<2.1
+    A: _Sparse2D[_ToC64] | nptc.CanArray[tuple[Any, ...], np.dtype[_ToC64]],
+    b: onp.ArrayND[_ToC64, ShapeT],
+    lower: bool = True,
+    overwrite_A: bool = False,
+    overwrite_b: bool = False,
+    unit_diagonal: bool = False,
+) -> onp.ArrayND[Any, ShapeT]: ...
 @overload  # 2d float, 1d float
 def spsolve_triangular(
     A: _ToFloatMat,
