@@ -345,6 +345,7 @@ assert_type(sparse.hstack([csc_arr, csc_arr], format="dia", dtype=np.complex64),
 assert_type(sparse.hstack([csc_arr, csc_arr], format="dok", dtype=np.complex64), sparse.dok_array[np.complex64, tuple[int, int]])
 assert_type(sparse.hstack([csc_arr, csc_arr], format="lil", dtype=np.complex64), sparse.lil_array[np.complex64])
 assert_type(sparse.hstack([csr_mat, dense_2d]), Any)
+assert_type(sparse.hstack([csr_arr, None]), Any)
 
 ###
 # vstack
@@ -392,6 +393,7 @@ assert_type(sparse.vstack([csc_arr, csc_arr], format="dia", dtype=np.complex64),
 assert_type(sparse.vstack([csc_arr, csc_arr], format="dok", dtype=np.complex64), sparse.dok_array[np.complex64, tuple[int, int]])
 assert_type(sparse.vstack([csc_arr, csc_arr], format="lil", dtype=np.complex64), sparse.lil_array[np.complex64])
 assert_type(sparse.vstack([csr_arr, dense_1d], format="csr"), Any)
+assert_type(sparse.vstack([csr_arr, None], format="csr"), Any)
 
 ###
 # block_array
