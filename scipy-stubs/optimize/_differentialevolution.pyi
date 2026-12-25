@@ -76,7 +76,7 @@ def differential_evolution(
     updating: Literal["immediate", "deferred"] = "immediate",
     workers: int | _DoesMap = 1,
     constraints: tuple[()] = (),
-    x0: onp.ToArray1D | None = None,
+    x0: onp.ToFloat1D | None = None,
     *,
     integrality: onp.ToBool1D | None = None,
     vectorized: bool = False,
@@ -102,7 +102,7 @@ def differential_evolution(
     workers: int | _DoesMap = 1,
     *,
     constraints: NonlinearConstraint | LinearConstraint | Bounds,
-    x0: onp.ToArray1D | None = None,
+    x0: onp.ToFloat1D | None = None,
     integrality: onp.ToBool1D | None = None,
     vectorized: bool = False,
 ) -> OptimizeResult[list[onp.Array2D[np.float64]] | None]: ...
@@ -127,7 +127,7 @@ def differential_evolution(
     workers: int | _DoesMap = 1,
     *,
     constraints: Sequence[NonlinearConstraint | LinearConstraint | Bounds],
-    x0: onp.ToArray1D | None = None,
+    x0: onp.ToFloat1D | None = None,
     integrality: onp.ToBool1D | None = None,
     vectorized: bool = False,
 ) -> OptimizeResult: ...
@@ -153,7 +153,7 @@ def differential_evolution(
     updating: Literal["immediate", "deferred"] = "immediate",
     workers: int | _DoesMap = 1,
     constraints: NonlinearConstraint | LinearConstraint | Bounds | Sequence[NonlinearConstraint | LinearConstraint | Bounds] = (),
-    x0: onp.ToArray1D | None = None,
+    x0: onp.ToFloat1D | None = None,
     integrality: onp.ToBool1D | None = None,
     vectorized: bool = False,
 ) -> OptimizeResult[Any]: ...
