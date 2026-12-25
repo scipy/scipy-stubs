@@ -183,7 +183,7 @@ class ModeResult(NamedTuple, Generic[_ModeT_co]):
     count: _ModeT_co  # type: ignore[assignment]  # pyright: ignore[reportIncompatibleMethodOverride]
 
 class DescribeResult(NamedTuple, Generic[_ShapeT_co, _MinMaxT_co, _MeanT_co, _VarT_co, _SkewT_co, _KurtT_co]):
-    nobs: onp.Array[_ShapeT_co, np.int_]
+    nobs: onp.Array[_ShapeT_co, np.int_] | Any  # scalar for masked 1d input
     minmax: tuple[onp.MArray[_MinMaxT_co, _ShapeT_co], onp.MArray[_MinMaxT_co, _ShapeT_co]]
     mean: _MeanT_co
     variance: _VarT_co
@@ -1667,7 +1667,7 @@ def trimmed_stde(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_stde(
     a: onp.ToComplex128Strict1D, limits: _ToLimits = (0.1, 0.1), inclusive: _ToInclusive = (1, 1), *, axis: SupportsIndex
-) -> onp.MArray0D[np.float64]: ...
+) -> onp.MArray0D[np.float64] | Any: ...
 @overload  # 1d ~f80, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_stde(
@@ -1676,7 +1676,7 @@ def trimmed_stde(
     inclusive: _ToInclusive = (1, 1),
     *,
     axis: SupportsIndex,
-) -> onp.MArray0D[np.longdouble]: ...
+) -> onp.MArray0D[np.longdouble] | Any: ...
 @overload  # 2d ~f64, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_stde(

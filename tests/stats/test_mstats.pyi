@@ -435,8 +435,8 @@ assert_type(trimmed_stde(_py_c_2d), np.float64)
 assert_type(trimmed_stde(_f80_2d), np.longdouble)
 assert_type(trimmed_stde(_i8_nd, axis=0), onp.MArray[np.float64] | Any)
 assert_type(trimmed_stde(_f80_nd, axis=0), onp.MArray[np.longdouble] | Any)
-assert_type(trimmed_stde(_c64_1d, axis=0), onp.MArray0D[np.float64])
-assert_type(trimmed_stde(_c160_1d, axis=0), onp.MArray0D[np.longdouble])
+assert_type(trimmed_stde(_c64_1d, axis=0), onp.MArray0D[np.float64] | Any)
+assert_type(trimmed_stde(_c160_1d, axis=0), onp.MArray0D[np.longdouble] | Any)
 assert_type(trimmed_stde(_f16_2d, axis=1), onp.MArray1D[np.float64])
 assert_type(trimmed_stde(_c160_2d, axis=1), onp.MArray1D[np.longdouble])
 
@@ -666,9 +666,9 @@ assert_type(describe(_f80_3d).kurtosis, onp.MArray[np.float128] | Any)
 assert_type(describe(_c64_3d).kurtosis, onp.MArray[np.complex128] | Any)
 assert_type(describe(_c128_3d).kurtosis, onp.MArray[np.complex128] | Any)
 
-assert_type(describe(_f64_1d).nobs, onp.Array0D[np.int_])
-assert_type(describe(_f64_2d).nobs, onp.Array1D[np.int_])
-assert_type(describe(_f64_nd).nobs, onp.ArrayND[np.int_])  # pyrefly:ignore[assert-type]
+assert_type(describe(_f64_1d).nobs, onp.Array0D[np.int_] | Any)
+assert_type(describe(_f64_2d).nobs, onp.Array1D[np.int_] | Any)
+assert_type(describe(_f64_nd).nobs, onp.ArrayND[np.int_] | Any)  # pyrefly:ignore[assert-type]
 assert_type(describe(_m_f32_nd).mean, onp.MArray[np.float32] | Any)  # pyrefly:ignore[assert-type]
 assert_type(describe(_i8_2d).minmax[0], onp.MArray1D[np.int8])
 assert_type(describe(_b_nd).kurtosis, onp.MArray[np.float64] | Any)  # pyrefly:ignore[assert-type]
