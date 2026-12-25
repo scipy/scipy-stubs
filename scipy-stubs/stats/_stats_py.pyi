@@ -3990,12 +3990,16 @@ def sigmaclip[FloatT: npc.floating](
     nan_policy: NanPolicy = "propagate",
 ) -> SigmaclipResult[FloatT, FloatT]: ...
 @overload
+def sigmaclip[RealT: npc.integer | npc.floating](
+    a: onp.ArrayND[RealT], low: onp.ToFloat = 4.0, high: onp.ToFloat = 4.0, *, nan_policy: NanPolicy = "propagate"
+) -> SigmaclipResult[RealT, np.float64 | Any]: ...
+@overload
 def sigmaclip(
     a: onp.SequenceND[int], low: onp.ToFloat64 = 4.0, high: onp.ToFloat64 = 4.0, *, nan_policy: NanPolicy = "propagate"
 ) -> SigmaclipResult[np.int_, np.float64]: ...
 @overload
 def sigmaclip(
-    a: onp.ArrayND[npc.floating64] | onp.SequenceND[list[float]] | list[float],
+    a: onp.SequenceND[list[float]] | list[float],
     low: onp.ToFloat64 = 4.0,
     high: onp.ToFloat64 = 4.0,
     *,
