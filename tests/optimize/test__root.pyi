@@ -4,6 +4,7 @@ import numpy as np
 import optype.numpy as onp
 
 from scipy.optimize import root
+from scipy.sparse import csr_array
 from scipy.sparse.linalg import LinearOperator, minres
 
 ###
@@ -25,6 +26,7 @@ def _callback(xk: onp.Array1D[np.float64]) -> None: ...
 _x0_f: list[float]
 _x0_c: list[complex]
 _M_or_none: LinearOperator[np.float64] | None
+_M_sparse: csr_array[np.float64, tuple[int, int]]
 
 # hybr
 
@@ -70,6 +72,7 @@ assert_type(root(_fn_f_n_1, _x0_f, method="linearmixing").x, onp.ArrayND[np.floa
 assert_type(root(_fn_f_n_1, _x0_f, method="diagbroyden").x, onp.ArrayND[np.float64])
 assert_type(root(_fn_f_n_1, _x0_f, method="excitingmixing").x, onp.ArrayND[np.float64])
 assert_type(root(_fn_f_n_1, _x0_f, method="krylov").x, onp.ArrayND[np.float64])
+assert_type(root(_fn_f_n_1, _x0_f, method="krylov", options={"jac_options": {"inner_M": _M_sparse}}).x, onp.ArrayND[np.float64])
 assert_type(
     root(_fn_f_n_1, _x0_f, method="krylov", options={"jac_options": {"inner_callback": _callback}}).x, onp.ArrayND[np.float64]
 )

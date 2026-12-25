@@ -16,6 +16,7 @@ from scipy.optimize import (
     linearmixing,
     newton_krylov,
 )
+from scipy.sparse import csr_array
 from scipy.sparse.linalg import minres
 
 type _Inexact = np.float32 | np.float64 | np.complex64 | np.complex128
@@ -24,6 +25,9 @@ type _Float64ND = onp.ArrayND[np.float64 | Any]
 def _F(x: onp.ArrayND[np.float64]) -> float: ...
 def _F_nd(x: onp.ArrayND[np.float64]) -> onp.ArrayND[np.float64]: ...
 def _norm(x: onp.Array1D[np.float64]) -> float: ...
+
+_M_dense: onp.Array2D[np.float64]
+_M_sparse: csr_array[np.float64, tuple[int, int]]
 
 ###
 # NoConvergence
@@ -66,5 +70,7 @@ assert_type(diagbroyden(_F, [1.0, 2.0], tol_norm=_norm), _Float64ND)
 assert_type(excitingmixing(_F, [1.0, 2.0], tol_norm=_norm), _Float64ND)
 assert_type(newton_krylov(_F, [1.0, 2.0], tol_norm=_norm), _Float64ND)
 assert_type(newton_krylov(_F_nd, [1.0, 2.0]), _Float64ND)
+assert_type(newton_krylov(_F_nd, [1.0, 2.0], inner_M=_M_dense), _Float64ND)
+assert_type(newton_krylov(_F_nd, [1.0, 2.0], inner_M=_M_sparse), _Float64ND)
 assert_type(newton_krylov(_F_nd, [1.0, 2.0], method=minres), _Float64ND)
 assert_type(newton_krylov(_F_nd, [1.0, 2.0], method="gmres", inner_atol=1e-8), _Float64ND)

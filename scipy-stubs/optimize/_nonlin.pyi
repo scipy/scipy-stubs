@@ -6,6 +6,7 @@ from typing_extensions import TypeVar
 
 import numpy as np
 import optype.numpy as onp
+import optype.numpy.compat as npc
 
 from scipy.sparse._base import _spbase
 from scipy.sparse.linalg import LinearOperator
@@ -49,6 +50,7 @@ type _ResidFunc = (
 
 _InexactT_co = TypeVar("_InexactT_co", bound=_Inexact, default=_Inexact, covariant=True)
 
+type _Preconditioner = LinearOperator | InverseJacobian | onp.Array2D[npc.number] | _spbase
 type _ArrayOrSparse[ST: _Inexact] = onp.ArrayND[ST] | _spbase[ST]
 type _JacobianLike[ST: _Inexact] = (
     Jacobian[ST]
@@ -250,7 +252,7 @@ class KrylovJacobian(Jacobian[_InexactT_co], Generic[_InexactT_co]):
     rdiff: Final[float]
     method: Final[_KrylovSolver]
     method_kw: Final[dict[str, object]]
-    preconditioner: LinearOperator | InverseJacobian | None
+    preconditioner: LinearOperator | InverseJacobian | Any | None
     x0: _Inexact1D
     f0: _Inexact1D
     op: LinearOperator
@@ -261,7 +263,7 @@ class KrylovJacobian(Jacobian[_InexactT_co], Generic[_InexactT_co]):
         rdiff: float | None = None,
         method: _KrylovMethod = "lgmres",
         inner_maxiter: int = 20,
-        inner_M: LinearOperator | InverseJacobian | None = None,
+        inner_M: _Preconditioner | None = None,
         outer_k: int = 10,
         **kw: object,
     ) -> None: ...
@@ -426,7 +428,7 @@ def newton_krylov(
     rdiff: onp.ToFloat | None = None,
     method: _KrylovMethod = "lgmres",
     inner_maxiter: onp.ToInt = 20,
-    inner_M: LinearOperator | InverseJacobian | None = None,
+    inner_M: _Preconditioner | None = None,
     outer_k: onp.ToInt = 10,
     verbose: bool = False,
     maxiter: onp.ToInt | None = None,
