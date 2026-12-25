@@ -234,10 +234,6 @@ def sum_labels(
 def sum_labels(
     input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None
 ) -> Any: ...
-@overload
-def sum_labels(
-    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND
-) -> onp.ArrayND[Any]: ...
 
 sum = sum_labels
 
@@ -320,8 +316,6 @@ def mean(input: _AsComplex128OrND, labels: onp.ToInt | onp.ToIntND, index: onp.T
 def mean(input: onp.ToComplex | onp.ToComplexND, labels: None = None, index: onp.ToInt | onp.ToIntND | None = None) -> Any: ...
 @overload
 def mean(input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None) -> Any: ...
-@overload
-def mean(input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND) -> onp.ArrayND[Any]: ...
 
 # keep in sync with `mean` and `standard_deviation`
 @overload
@@ -354,8 +348,6 @@ def variance(
 ) -> Any: ...
 @overload
 def variance(input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None) -> Any: ...
-@overload
-def variance(input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND) -> onp.ArrayND[Any]: ...
 
 # keep in sync with `mean` and `variance`
 @overload
@@ -394,10 +386,6 @@ def standard_deviation(
 def standard_deviation(
     input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None
 ) -> Any: ...
-@overload
-def standard_deviation(
-    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND
-) -> onp.ArrayND[Any]: ...
 
 # keep in sync with `maximum`
 @overload
