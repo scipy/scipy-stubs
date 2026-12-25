@@ -5,6 +5,7 @@ from typing import Any, ClassVar, Final, Generic, Protocol, Self, SupportsIndex,
 from typing_extensions import TypeVar
 
 import numpy as np
+import numpy.typing as npt
 import numpy_typing_compat as nptc
 import optype.numpy as onp
 import optype.numpy.compat as npc
@@ -258,7 +259,7 @@ class LinearOperator(Generic[_SCT_co, _ShapeT_co]):
         matvec: _FunMatVec,
         rmatvec: _FunMatVec | None = None,
         matmat: _FunMatMat | None = None,
-        dtype: Incomplete | None = None,
+        dtype: npt.DTypeLike | None = None,
         rmatmat: _FunMatMat | None = None,
         xp: ModuleType | None = None,
     ) -> None: ...
@@ -553,7 +554,7 @@ class _CustomLinearOperator(LinearOperator[_SCT_co, _ShapeT_co], Generic[_SCT_co
         matvec: _FunMatVec,
         rmatvec: _FunMatVec | None = None,
         matmat: _FunMatMat | None = None,
-        dtype: Incomplete | None = None,
+        dtype: npt.DTypeLike | None = None,
         rmatmat: _FunMatMat | None = None,
         xp: ModuleType | None = None,
     ) -> None: ...
