@@ -269,19 +269,11 @@ class Rotation(Generic[_ShapeT_co]):
     ) -> np.bool: ...
     @overload
     def approx_equal(
-        self: Rotation[tuple[int] | tuple[int, int] | tuple[int, int, int]],
-        /,
-        other: Rotation,
-        atol: onp.ToFloat | None = None,
-        degrees: bool = False,
+        self: Rotation[tuple[int, *tuple[int, ...]]], /, other: Rotation, atol: onp.ToFloat | None = None, degrees: bool = False
     ) -> onp.ArrayND[np.bool]: ...
     @overload
     def approx_equal(
-        self: Rotation,
-        /,
-        other: Rotation[tuple[int] | tuple[int, int] | tuple[int, int, int]],
-        atol: onp.ToFloat | None = None,
-        degrees: bool = False,
+        self, /, other: Rotation[tuple[int, *tuple[int, ...]]], atol: onp.ToFloat | None = None, degrees: bool = False
     ) -> onp.ArrayND[np.bool]: ...
 
     #

@@ -28,6 +28,7 @@ _rot_nd: Rotation
 _rot_0d: Rotation[tuple[()]]
 _rot_1d: Rotation[tuple[int]]
 _rot_2d: Rotation[tuple[int, int]]
+_rot_4d: Rotation[tuple[int, int, int, int]]
 
 # __init__
 
@@ -185,6 +186,7 @@ assert_type(_rot_0d.apply(_f64_nd), onp.ArrayND[np.float64])
 
 assert_type(_rot_0d.approx_equal(_rot_0d), np.bool)
 assert_type(_rot_1d.approx_equal(_rot_1d), onp.ArrayND[np.bool])
+assert_type(_rot_4d.approx_equal(_rot_4d), onp.ArrayND[np.bool])
 # pyrefly:ignore[assert-type]  # https://github.com/facebook/pyrefly/issues/4910
 assert_type(_rot_nd.approx_equal(_rot_nd), onp.ArrayND[np.bool] | Any)
 assert_type(_rot_nd.approx_equal(_rot_0d), onp.ArrayND[np.bool] | Any)
