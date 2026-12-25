@@ -242,6 +242,8 @@ assert_type(csr_arr[:], csr_array[ScalarType, tuple[int, int]])
 assert_type(csr_arr[...], csr_array[ScalarType, tuple[int, int]])
 assert_type(csr_arr[_py_b_1d], csr_array[ScalarType, tuple[int, int]])
 assert_type(csr_arr[_py_i_1d], csr_array[ScalarType, tuple[int, int]])
+assert_type(csr_arr[:, csr_vec > 0], csr_array[ScalarType, tuple[int, int]])
+assert_type(csr_arr[csr_vec > 0, :], csr_array[ScalarType, tuple[int, int]])
 assert_type(csr_arr[0, None], csr_array[ScalarType, tuple[int, int]])
 assert_type(csr_arr[None, 0], csr_array[ScalarType, tuple[int, int]])
 assert_type(csr_arr[_py_i_1d, _py_i_1d], np.ndarray[tuple[int], np.dtype[ScalarType]])
@@ -286,6 +288,7 @@ csr_vec[_intp] = 0
 csr_vec[1:3] = 0
 csr_vec[_py_i_1d] = _py_f_1d
 csr_arr[_intp] = 0
+csr_arr[:, csr_vec > 0] = 1
 
 # T
 assert_type(csr_vec.T, csr_array[ScalarType, tuple[int]])
