@@ -67,6 +67,8 @@ assert_type(root(_fn_f_n_1, _x0_f, method="diagbroyden").x, onp.ArrayND[np.float
 assert_type(root(_fn_f_n_1, _x0_f, method="excitingmixing").x, onp.ArrayND[np.float64])
 assert_type(root(_fn_f_n_1, _x0_f, method="krylov").x, onp.ArrayND[np.float64])
 
+assert_type(root(_fn_f_n_1, _x0_f, method="krylov").fun, onp.Array1D[np.float64])
+
 assert_type(root(_fn_c_n_1, _x0_c, method="broyden1").x, onp.ArrayND[np.complex128])
 assert_type(root(_fn_c_n_1, _x0_c, method="broyden2").x, onp.ArrayND[np.complex128])
 assert_type(root(_fn_c_n_1, _x0_c, method="anderson").x, onp.ArrayND[np.complex128])

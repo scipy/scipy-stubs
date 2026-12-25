@@ -112,7 +112,7 @@ type _ToComplexOrND = onp.ToComplex | onp.ToComplexND
 class OptimizeResult(_OptimizeResult, Generic[_ScalarT_co, _ShapeT_co]):
     message: str
     success: bool
-    fun: onp.ArrayND[_ScalarT_co, _ShapeT_co]
+    fun: onp.Array1D[_ScalarT_co]
     x: onp.ArrayND[_ScalarT_co, _ShapeT_co]
     nfev: int
     method: _Method
