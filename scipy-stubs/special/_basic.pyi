@@ -1,6 +1,9 @@
 # mypy reports false positive `overload-overlap` errors for `zeta`, which vary per numpy version
 # mypy: disable-error-code=overload-overlap
 
+# pyright reports a false positive `reportOverlappingOverload` error on numpy<2.1
+# pyright: reportOverlappingOverload=false
+
 from typing import Any, Literal as L, Unpack, overload, type_check_only
 from typing_extensions import TypedDict
 
