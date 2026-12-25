@@ -1,6 +1,6 @@
 from _typeshed import Unused
 from collections.abc import Callable
-from typing import overload
+from typing import Any, overload
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -41,7 +41,7 @@ def lgmres(
     callback: _Callback[_FloatT] | None = None,
     inner_m: int = 30,
     outer_k: int = 3,
-    outer_v: list[tuple[onp.ArrayND[_Float], onp.ArrayND[_Float] | None]] | None = None,
+    outer_v: list[tuple[onp.ArrayND[Any], Any]] | None = None,
     store_outer_Av: bool = True,
     prepend_outer_v: bool = False,
 ) -> tuple[onp.Array1D[_FloatT], int]: ...
@@ -58,7 +58,7 @@ def lgmres(
     callback: _Callback[_ComplexT] | None = None,
     inner_m: int = 30,
     outer_k: int = 3,
-    outer_v: list[tuple[onp.ArrayND[_Inexact], onp.ArrayND[_Complex] | None]] | None = None,
+    outer_v: list[tuple[onp.ArrayND[Any], Any]] | None = None,
     store_outer_Av: bool = True,
     prepend_outer_v: bool = False,
 ) -> tuple[onp.Array1D[_ComplexT], int]: ...
@@ -75,7 +75,7 @@ def lgmres(
     callback: _Callback[np.complex128] | None = None,
     inner_m: int = 30,
     outer_k: int = 3,
-    outer_v: list[tuple[onp.ArrayND[_Inexact], onp.ArrayND[_Inexact] | None]] | None = None,
+    outer_v: list[tuple[onp.ArrayND[Any], Any]] | None = None,
     store_outer_Av: bool = True,
     prepend_outer_v: bool = False,
 ) -> tuple[onp.Array1D[np.complex128], int]: ...
