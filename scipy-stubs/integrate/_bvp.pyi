@@ -13,8 +13,10 @@ from scipy.sparse import csc_matrix
 
 _InexactT = TypeVar("_InexactT", bound=npc.inexact, default=np.float64 | np.complex128)
 
-type _FunRHS[_InexactT: npc.inexact] = Callable[[onp.Array1D, onp.Array2D[_InexactT]], onp.ArrayND[_InexactT]]
-type _FunRHS_p[_InexactT: npc.inexact] = Callable[[onp.Array1D, onp.Array2D[_InexactT], onp.Array1D], onp.ArrayND[_InexactT]]
+type _FunRHS[_InexactT: npc.inexact] = Callable[[onp.Array1D, onp.Array2D[_InexactT]], onp.ToArrayND[_InexactT, _InexactT]]
+type _FunRHS_p[_InexactT: npc.inexact] = Callable[
+    [onp.Array1D, onp.Array2D[_InexactT], onp.Array1D], onp.ToArrayND[_InexactT, _InexactT]
+]
 type _FunRHS_x[_InexactT: npc.inexact] = Callable[[onp.Array1D, onp.Array2D[_InexactT], onp.Array1D], onp.Array2D[_InexactT]]
 type _FunBCR[_InexactT: npc.inexact] = Callable[[onp.Array1D[_InexactT], onp.Array1D[_InexactT]], onp.ToComplexND]
 type _FunBCR_p[_InexactT: npc.inexact] = Callable[
