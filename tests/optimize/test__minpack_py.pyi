@@ -14,6 +14,7 @@ type _Float2D = onp.Array2D[np.float64]
 type _IERFlag = Literal[1, 2, 3, 4, 5, 6, 7, 8]
 type _IERFlagSolve = Literal[0, 1, 2, 3, 4, 5]
 
+_xdata_dict: dict[str, _Float1D]
 _lb_ub: list[list[float]]
 _p0: float
 _ex: ThreadPoolExecutor
@@ -66,6 +67,13 @@ assert_type(curve_fit(_model_2d, [[1.0, 2.0], [3.0, 4.0]], [3.0, 4.0]), tuple[_F
 assert_type(
     curve_fit(_model_2d, [[1.0, 2.0], [3.0, 4.0]], [3.0, 4.0], full_output=True),
     tuple[_Float1D, _Float2D, _InfoDictCurveFit, str, _IERFlag],
+)
+
+def _model_dict(x: dict[str, _Float1D], a: float, b: float) -> _Float1D: ...
+
+assert_type(curve_fit(_model_dict, _xdata_dict, [3.0, 4.0]), tuple[_Float1D, _Float2D])
+assert_type(
+    curve_fit(_model_dict, _xdata_dict, [3.0, 4.0], full_output=True), tuple[_Float1D, _Float2D, _InfoDictCurveFit, str, _IERFlag]
 )
 
 def _callback(x: _Float1D, /) -> None: ...

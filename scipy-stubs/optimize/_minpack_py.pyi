@@ -253,10 +253,10 @@ def curve_fit(
     nan_policy: _NanPolicy | None = None,
     **kwargs: Unpack[_KwargsCurveFit],
 ) -> tuple[_Float1D, _Float2D, _InfoDictCurveFit, str, _IERFlag]: ...
-@overload  # ?-d `x`, full-output=False
-def curve_fit(
-    f: _Fun1D | _Fun2D,
-    xdata: onp.ToFloat1D | onp.ToFloat2D,
+@overload  # any other `x`, full-output=False
+def curve_fit[XT](
+    f: _Fun1D | _Fun2D | _Fun[XT, onp.ToFloat | onp.ToFloat1D],
+    xdata: onp.ToFloat1D | onp.ToFloat2D | XT,
     ydata: onp.ToFloat | onp.ToFloat1D,
     p0: onp.ToFloat | onp.ToFloat1D | None = None,
     sigma: float | onp.ToFloat1D | onp.ToFloat2D | None = None,
@@ -264,16 +264,16 @@ def curve_fit(
     check_finite: bool | None = None,
     bounds: _FloatBounds | Bounds = ...,  # = (-np.inf, np.inf)
     method: _CurveFitMethod | None = None,
-    jac: _Jac1D | _Jac2D | _JacMethod | None = None,
+    jac: _Jac1D | _Jac2D | _Fun[XT, onp.ToFloat2D] | _JacMethod | None = None,
     *,
     full_output: onp.ToFalse = False,
     nan_policy: _NanPolicy | None = None,
     **kwargs: Unpack[_KwargsCurveFit],
 ) -> tuple[_Float1D, _Float2D]: ...
-@overload  # ?-d `x`, full-output=True
-def curve_fit(
-    f: _Fun1D | _Fun2D,
-    xdata: onp.ToFloat1D | onp.ToFloat2D,
+@overload  # any other `x`, full-output=True
+def curve_fit[XT](
+    f: _Fun1D | _Fun2D | _Fun[XT, onp.ToFloat | onp.ToFloat1D],
+    xdata: onp.ToFloat1D | onp.ToFloat2D | XT,
     ydata: onp.ToFloat | onp.ToFloat1D,
     p0: onp.ToFloat | onp.ToFloat1D | None = None,
     sigma: float | onp.ToFloat1D | onp.ToFloat2D | None = None,
@@ -281,7 +281,7 @@ def curve_fit(
     check_finite: bool | None = None,
     bounds: _FloatBounds | Bounds = ...,  # = (-np.inf, np.inf)
     method: _CurveFitMethod | None = None,
-    jac: _Jac1D | _Jac2D | _JacMethod | None = None,
+    jac: _Jac1D | _Jac2D | _Fun[XT, onp.ToFloat2D] | _JacMethod | None = None,
     *,
     full_output: onp.ToTrue,
     nan_policy: _NanPolicy | None = None,
