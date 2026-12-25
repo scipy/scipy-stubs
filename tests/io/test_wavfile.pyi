@@ -9,9 +9,14 @@ from scipy.io.wavfile import read, write
 
 ###
 
+class _NonSeekable:
+    def read(self, size: int = -1, /) -> bytes: ...
+    def seekable(self, /) -> bool: ...
+
 file_str: str
 file_path: Path
 file_io: io.BytesIO
+file_nonseekable: _NonSeekable
 
 _u8_1d: onp.Array1D[np.uint8]
 _i16_1d: onp.Array1D[np.int16]
@@ -26,6 +31,7 @@ _f64_1d: onp.Array1D[np.float64]
 assert_type(read(file_str), tuple[int, onp.Array])
 assert_type(read(file_path), tuple[int, onp.Array])
 assert_type(read(file_io), tuple[int, onp.Array])
+assert_type(read(file_nonseekable), tuple[int, onp.Array])
 
 # write
 assert_type(write(file_str, 44100, _u8_1d), None)

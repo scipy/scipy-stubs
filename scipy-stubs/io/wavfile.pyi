@@ -1,5 +1,5 @@
 from enum import IntEnum
-from typing import IO
+from typing import IO, Protocol, type_check_only
 
 import numpy as np
 import optype.numpy as onp
@@ -8,6 +8,15 @@ import optype.numpy.compat as npc
 from ._typing import FileName
 
 __all__ = ["WavFileWarning", "read", "write"]
+
+###
+
+@type_check_only
+class _ReadableFile(Protocol):
+    def read(self, size: int, /) -> bytes: ...
+    def seekable(self, /) -> bool: ...
+
+###
 
 KNOWN_WAVE_FORMATS: set[WAVE_FORMAT]
 
@@ -283,7 +292,7 @@ class WAVE_FORMAT(IntEnum):  # undocumented
     EXTENSIBLE = 0xFFFE
     DEVELOPMENT = 0xFFFF
 
-def read(filename: FileName | IO[bytes], mmap: bool = False) -> tuple[int, onp.Array]: ...
+def read(filename: FileName | _ReadableFile, mmap: bool = False) -> tuple[int, onp.Array]: ...
 def write(
     filename: FileName | IO[bytes], rate: int, data: onp.ArrayND[npc.signedinteger | np.uint8 | np.float32 | np.float64]
 ) -> None: ...
