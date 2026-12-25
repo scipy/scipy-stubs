@@ -6,6 +6,8 @@ import optype.numpy as onp
 from scipy.sparse import csr_array
 from scipy.sparse.linalg import lsmr
 
+_i64: np.int64
+_f32: np.float32
 a: csr_array[np.float64]
 a_c: csr_array[np.complex128]
 b: onp.Array1D[np.float64]
@@ -21,3 +23,4 @@ assert_type(
 )
 assert_type(lsmr(a[:1], 3.0)[0], onp.Array1D[np.float64])
 assert_type(lsmr(a[:1], 3j)[0], onp.Array1D[np.complex128])
+assert_type(lsmr(a, b, atol=_f32, btol=_f32, maxiter=_i64)[0], onp.Array1D[np.float64])

@@ -32,11 +32,11 @@ type _Result[ScalarT: npc.inexact64] = tuple[
 def lsmr(
     A: _ToMatrix[_Real],
     b: onp.ToFloat | onp.ToFloat1D,
-    damp: float | npc.floating = 0.0,
-    atol: float | npc.floating = 1e-6,
-    btol: float | npc.floating = 1e-6,
+    damp: onp.ToFloat = 0.0,
+    atol: onp.ToFloat = 1e-6,
+    btol: onp.ToFloat = 1e-6,
     conlim: onp.ToFloat = 1e8,
-    maxiter: int | None = None,
+    maxiter: onp.ToInt | None = None,
     show: bool = False,
     x0: onp.ToFloat1D | None = None,
 ) -> _Result[np.float64]: ...
@@ -44,11 +44,11 @@ def lsmr(
 def lsmr(
     A: _ToMatrix[npc.number | np.bool],
     b: onp.ToJustComplex | onp.ToJustComplex1D,
-    damp: float | npc.floating = 0.0,
-    atol: float | npc.floating = 1e-6,
-    btol: float | npc.floating = 1e-6,
+    damp: onp.ToFloat = 0.0,
+    atol: onp.ToFloat = 1e-6,
+    btol: onp.ToFloat = 1e-6,
     conlim: onp.ToFloat = 1e8,
-    maxiter: int | None = None,
+    maxiter: onp.ToInt | None = None,
     show: bool = False,
     x0: onp.ToComplex1D | None = None,
 ) -> _Result[np.complex128]: ...

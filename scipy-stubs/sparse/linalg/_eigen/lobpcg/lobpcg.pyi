@@ -63,13 +63,13 @@ def lobpcg(
     B: _ToMatF64 | None = None,
     M: _ToMatF64 | None = None,
     Y: onp.ArrayND[_ToFloat] | None = None,
-    tol: float | None = None,
-    maxiter: int | None = None,
+    tol: onp.ToFloat | None = None,
+    maxiter: onp.ToInt | None = None,
     largest: bool = True,
-    verbosityLevel: int = 0,
+    verbosityLevel: onp.ToInt = 0,
     retLambdaHistory: onp.ToFalse = False,
     retResidualNormsHistory: onp.ToFalse = False,
-    restartControl: int = 20,
+    restartControl: onp.ToInt = 20,
 ) -> _Result[np.float64, np.float64]: ...
 @overload  # A: +f64, X: ~f64, retLambdaHistory
 def lobpcg(
@@ -78,14 +78,14 @@ def lobpcg(
     B: _ToMatF64 | None = None,
     M: _ToMatF64 | None = None,
     Y: onp.ArrayND[_ToFloat] | None = None,
-    tol: float | None = None,
-    maxiter: int | None = None,
+    tol: onp.ToFloat | None = None,
+    maxiter: onp.ToInt | None = None,
     largest: bool = True,
-    verbosityLevel: int = 0,
+    verbosityLevel: onp.ToInt = 0,
     *,
     retLambdaHistory: onp.ToTrue,
     retResidualNormsHistory: onp.ToFalse = False,
-    restartControl: int = 20,
+    restartControl: onp.ToInt = 20,
 ) -> _Result1[np.float64, np.float64, np.float64]: ...
 @overload  # A: +f64, X: ~f64, retResidualNormsHistory
 def lobpcg(
@@ -94,14 +94,14 @@ def lobpcg(
     B: _ToMatF64 | None = None,
     M: _ToMatF64 | None = None,
     Y: onp.ArrayND[_ToFloat] | None = None,
-    tol: float | None = None,
-    maxiter: int | None = None,
+    tol: onp.ToFloat | None = None,
+    maxiter: onp.ToInt | None = None,
     largest: bool = True,
-    verbosityLevel: int = 0,
+    verbosityLevel: onp.ToInt = 0,
     retLambdaHistory: onp.ToFalse = False,
     *,
     retResidualNormsHistory: onp.ToTrue,
-    restartControl: int = 20,
+    restartControl: onp.ToInt = 20,
 ) -> _Result1[np.float64, np.float64, np.float64]: ...
 @overload  # A: +f64, X: ~f64, retLambdaHistory, retResidualNormsHistory
 def lobpcg(
@@ -110,14 +110,14 @@ def lobpcg(
     B: _ToMatF64 | None = None,
     M: _ToMatF64 | None = None,
     Y: onp.ArrayND[_ToFloat] | None = None,
-    tol: float | None = None,
-    maxiter: int | None = None,
+    tol: onp.ToFloat | None = None,
+    maxiter: onp.ToInt | None = None,
     largest: bool = True,
-    verbosityLevel: int = 0,
+    verbosityLevel: onp.ToInt = 0,
     *,
     retLambdaHistory: onp.ToTrue,
     retResidualNormsHistory: onp.ToTrue,
-    restartControl: int = 20,
+    restartControl: onp.ToInt = 20,
 ) -> _Result2[np.float64, np.float64, np.float64]: ...
 @overload  # A: ~c128, X: ~f64 | ~c128
 def lobpcg(
@@ -126,13 +126,13 @@ def lobpcg(
     B: _ToMatC128 | None = None,
     M: _ToMatC128 | None = None,
     Y: onp.ArrayND[_ToComplex] | None = None,
-    tol: float | None = None,
-    maxiter: int | None = None,
+    tol: onp.ToFloat | None = None,
+    maxiter: onp.ToInt | None = None,
     largest: bool = True,
-    verbosityLevel: int = 0,
+    verbosityLevel: onp.ToInt = 0,
     retLambdaHistory: onp.ToFalse = False,
     retResidualNormsHistory: onp.ToFalse = False,
-    restartControl: int = 20,
+    restartControl: onp.ToInt = 20,
 ) -> _Result[np.float64, np.complex128]: ...
 @overload  # A: ~c128, X: T:inexact64, retLambdaHistory
 def lobpcg[InexactT: npc.inexact64](
@@ -141,14 +141,14 @@ def lobpcg[InexactT: npc.inexact64](
     B: _ToMatC128 | None = None,
     M: _ToMatC128 | None = None,
     Y: onp.ArrayND[_ToComplex] | None = None,
-    tol: float | None = None,
-    maxiter: int | None = None,
+    tol: onp.ToFloat | None = None,
+    maxiter: onp.ToInt | None = None,
     largest: bool = True,
-    verbosityLevel: int = 0,
+    verbosityLevel: onp.ToInt = 0,
     *,
     retLambdaHistory: onp.ToTrue,
     retResidualNormsHistory: onp.ToFalse = False,
-    restartControl: int = 20,
+    restartControl: onp.ToInt = 20,
 ) -> _Result1[np.float64, np.complex128, InexactT]: ...
 @overload  # A: ~c128, X: T:inexact64, retResidualNormsHistory
 def lobpcg[ScalarT: npc.inexact64](
@@ -157,14 +157,14 @@ def lobpcg[ScalarT: npc.inexact64](
     B: _ToMatC128 | None = None,
     M: _ToMatC128 | None = None,
     Y: onp.ArrayND[_ToComplex] | None = None,
-    tol: float | None = None,
-    maxiter: int | None = None,
+    tol: onp.ToFloat | None = None,
+    maxiter: onp.ToInt | None = None,
     largest: bool = True,
-    verbosityLevel: int = 0,
+    verbosityLevel: onp.ToInt = 0,
     retLambdaHistory: onp.ToFalse = False,
     *,
     retResidualNormsHistory: onp.ToTrue,
-    restartControl: int = 20,
+    restartControl: onp.ToInt = 20,
 ) -> _Result1[np.float64, np.complex128, ScalarT]: ...
 @overload  # A: ~c128, X: T:inexact64, retLambdaHistory, retResidualNormsHistory
 def lobpcg[InexactT: npc.inexact64](
@@ -173,14 +173,14 @@ def lobpcg[InexactT: npc.inexact64](
     B: _ToMatC128 | None = None,
     M: _ToMatC128 | None = None,
     Y: onp.ArrayND[_ToComplex] | None = None,
-    tol: float | None = None,
-    maxiter: int | None = None,
+    tol: onp.ToFloat | None = None,
+    maxiter: onp.ToInt | None = None,
     largest: bool = True,
-    verbosityLevel: int = 0,
+    verbosityLevel: onp.ToInt = 0,
     *,
     retLambdaHistory: onp.ToTrue,
     retResidualNormsHistory: onp.ToTrue,
-    restartControl: int = 20,
+    restartControl: onp.ToInt = 20,
 ) -> _Result2[np.float64, np.complex128, InexactT]: ...
 @overload  # A: ~f32, X: T:inexact32
 def lobpcg[InexactT: npc.inexact32](
@@ -189,13 +189,13 @@ def lobpcg[InexactT: npc.inexact32](
     B: _AsMatF32 | None = None,
     M: _AsMatF32 | None = None,
     Y: onp.ArrayND[_ToFloat] | None = None,
-    tol: float | None = None,
-    maxiter: int | None = None,
+    tol: onp.ToFloat | None = None,
+    maxiter: onp.ToInt | None = None,
     largest: bool = True,
-    verbosityLevel: int = 0,
+    verbosityLevel: onp.ToInt = 0,
     retLambdaHistory: onp.ToFalse = False,
     retResidualNormsHistory: onp.ToFalse = False,
-    restartControl: int = 20,
+    restartControl: onp.ToInt = 20,
 ) -> _Result[np.float32, InexactT]: ...
 @overload  # A: ~f32, X: T:inexact32, retLambdaHistory
 def lobpcg[InexactT: npc.inexact32](
@@ -204,14 +204,14 @@ def lobpcg[InexactT: npc.inexact32](
     B: _AsMatF32 | None = None,
     M: _AsMatF32 | None = None,
     Y: onp.ArrayND[_ToFloat] | None = None,
-    tol: float | None = None,
-    maxiter: int | None = None,
+    tol: onp.ToFloat | None = None,
+    maxiter: onp.ToInt | None = None,
     largest: bool = True,
-    verbosityLevel: int = 0,
+    verbosityLevel: onp.ToInt = 0,
     *,
     retLambdaHistory: onp.ToTrue,
     retResidualNormsHistory: onp.ToFalse = False,
-    restartControl: int = 20,
+    restartControl: onp.ToInt = 20,
 ) -> _Result1[np.float32, InexactT, InexactT]: ...
 @overload  # A: ~f32, X: T:inexact32, retResidualNormsHistory
 def lobpcg[InexactT: npc.inexact32](
@@ -220,14 +220,14 @@ def lobpcg[InexactT: npc.inexact32](
     B: _AsMatF32 | None = None,
     M: _AsMatF32 | None = None,
     Y: onp.ArrayND[_ToFloat] | None = None,
-    tol: float | None = None,
-    maxiter: int | None = None,
+    tol: onp.ToFloat | None = None,
+    maxiter: onp.ToInt | None = None,
     largest: bool = True,
-    verbosityLevel: int = 0,
+    verbosityLevel: onp.ToInt = 0,
     retLambdaHistory: onp.ToFalse = False,
     *,
     retResidualNormsHistory: onp.ToTrue,
-    restartControl: int = 20,
+    restartControl: onp.ToInt = 20,
 ) -> _Result1[np.float32, InexactT, InexactT]: ...
 @overload  # A: ~f32, X: T:inexact32, retLambdaHistory, retResidualNormsHistory
 def lobpcg[InexactT: npc.inexact32](
@@ -236,14 +236,14 @@ def lobpcg[InexactT: npc.inexact32](
     B: _AsMatF32 | None = None,
     M: _AsMatF32 | None = None,
     Y: onp.ArrayND[_ToFloat] | None = None,
-    tol: float | None = None,
-    maxiter: int | None = None,
+    tol: onp.ToFloat | None = None,
+    maxiter: onp.ToInt | None = None,
     largest: bool = True,
-    verbosityLevel: int = 0,
+    verbosityLevel: onp.ToInt = 0,
     *,
     retLambdaHistory: onp.ToTrue,
     retResidualNormsHistory: onp.ToTrue,
-    restartControl: int = 20,
+    restartControl: onp.ToInt = 20,
 ) -> _Result2[np.float32, InexactT, InexactT]: ...
 @overload  # fallback
 def lobpcg(
@@ -252,13 +252,13 @@ def lobpcg(
     B: _ToMat | None = None,
     M: _ToMat | None = None,
     Y: onp.ArrayND[_ToComplex] | None = None,
-    tol: float | None = None,
-    maxiter: int | None = None,
+    tol: onp.ToFloat | None = None,
+    maxiter: onp.ToInt | None = None,
     largest: bool = True,
-    verbosityLevel: int = 0,
+    verbosityLevel: onp.ToInt = 0,
     retLambdaHistory: onp.ToFalse = False,
     retResidualNormsHistory: onp.ToFalse = False,
-    restartControl: int = 20,
+    restartControl: onp.ToInt = 20,
 ) -> _Result[np.float64 | Any, np.float64 | Any]: ...
 @overload  # fallback, retLambdaHistory
 def lobpcg[InexactT: npc.inexact](
@@ -267,14 +267,14 @@ def lobpcg[InexactT: npc.inexact](
     B: _ToMat[InexactT] | None = None,
     M: _ToMat[InexactT] | None = None,
     Y: onp.ArrayND[_ToComplex] | None = None,
-    tol: float | None = None,
-    maxiter: int | None = None,
+    tol: onp.ToFloat | None = None,
+    maxiter: onp.ToInt | None = None,
     largest: bool = True,
-    verbosityLevel: int = 0,
+    verbosityLevel: onp.ToInt = 0,
     *,
     retLambdaHistory: onp.ToTrue,
     retResidualNormsHistory: onp.ToFalse = False,
-    restartControl: int = 20,
+    restartControl: onp.ToInt = 20,
 ) -> _Result1[np.float64 | Any, np.float64 | Any, InexactT]: ...
 @overload  # fallback, retResidualNormsHistory
 def lobpcg[InexactT: npc.inexact](
@@ -283,14 +283,14 @@ def lobpcg[InexactT: npc.inexact](
     B: _ToMat[InexactT] | None = None,
     M: _ToMat[InexactT] | None = None,
     Y: onp.ArrayND[_ToComplex] | None = None,
-    tol: float | None = None,
-    maxiter: int | None = None,
+    tol: onp.ToFloat | None = None,
+    maxiter: onp.ToInt | None = None,
     largest: bool = True,
-    verbosityLevel: int = 0,
+    verbosityLevel: onp.ToInt = 0,
     retLambdaHistory: onp.ToFalse = False,
     *,
     retResidualNormsHistory: onp.ToTrue,
-    restartControl: int = 20,
+    restartControl: onp.ToInt = 20,
 ) -> _Result1[np.float64 | Any, np.float64 | Any, InexactT]: ...
 @overload  # fallback, retLambdaHistory, retResidualNormsHistory
 def lobpcg[InexactT: npc.inexact](
@@ -299,12 +299,12 @@ def lobpcg[InexactT: npc.inexact](
     B: _ToMat[InexactT] | None = None,
     M: _ToMat[InexactT] | None = None,
     Y: onp.ArrayND[_ToComplex] | None = None,
-    tol: float | None = None,
-    maxiter: int | None = None,
+    tol: onp.ToFloat | None = None,
+    maxiter: onp.ToInt | None = None,
     largest: bool = True,
-    verbosityLevel: int = 0,
+    verbosityLevel: onp.ToInt = 0,
     *,
     retLambdaHistory: onp.ToTrue,
     retResidualNormsHistory: onp.ToTrue,
-    restartControl: int = 20,
+    restartControl: onp.ToInt = 20,
 ) -> _Result2[np.float64 | Any, np.float64 | Any, InexactT]: ...

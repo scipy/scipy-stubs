@@ -20,11 +20,11 @@ def funm_multiply_krylov[ScalarT: npc.inexact](
     b: op.Just[onp.Array1D[ScalarT]],
     *,
     assume_a: Literal["general", "gen", "hermitian", "her"] = "general",
-    t: float = 1.0,
-    atol: float = 0.0,
-    rtol: float = 1e-6,
-    restart_every_m: int | None = None,
-    max_restarts: int = 20,
+    t: float | onp.ToFloat32 = 1.0,
+    atol: onp.ToFloat = 0.0,
+    rtol: onp.ToFloat = 1e-6,
+    restart_every_m: onp.ToInt | None = None,
+    max_restarts: onp.ToInt = 20,
 ) -> onp.Array1D[ScalarT]: ...
 @overload  # (fallback)
 def funm_multiply_krylov[ScalarT: npc.inexact](

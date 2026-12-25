@@ -6,6 +6,7 @@ import optype.numpy as onp
 from scipy.sparse import csr_array
 from scipy.sparse.linalg import gcrotmk
 
+_i64: np.int64
 a_f: csr_array[np.float64]
 a_c: csr_array[np.complex128]
 _a_c64: csr_array[np.complex64]
@@ -24,3 +25,4 @@ assert_type(gcrotmk(_a_c64, _b_c64), tuple[onp.Array1D[np.complex64], int])
 assert_type(gcrotmk(_a_c64, b_f), tuple[onp.Array1D[np.float64 | Any], int])
 assert_type(gcrotmk(a_f, b_f, CU=cu_f), tuple[onp.Array1D[np.float64], int])
 assert_type(gcrotmk(a_c, b_c, CU=cu_f), tuple[onp.Array1D[np.complex128], int])
+assert_type(gcrotmk(a_f, b_f, maxiter=_i64, m=_i64, k=_i64), tuple[onp.Array1D[np.float64], int])
