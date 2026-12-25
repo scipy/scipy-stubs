@@ -181,6 +181,16 @@ def labeled_comprehension(
     default: onp.ToComplex,
     pass_positions: bool = False,
 ) -> onp.ArrayND[np.complex128]: ...
+@overload
+def labeled_comprehension(
+    input: onp.ToComplex | onp.ToComplexND,
+    labels: onp.ToComplex | onp.ToComplexND,
+    index: onp.ToInt | onp.ToIntND,
+    func: _ComprehensionFunc[object],
+    out_dtype: onp.AnyObjectDType | type[bool] | str,
+    default: object,
+    pass_positions: bool = False,
+) -> onp.ArrayND[Any] | Any: ...
 
 #
 @overload
