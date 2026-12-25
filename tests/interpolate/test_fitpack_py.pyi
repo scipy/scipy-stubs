@@ -53,9 +53,11 @@ assert_type(splev(_f64_1d, tck_nd), list[_FloatND])
 # splint
 
 assert_type(splint(0.0, 1.0, bspl), onp.Array0D[np.float64])
+assert_type(splint(0.0, 1.0, bspl, full_output=False), onp.Array0D[np.float64])
 assert_type(splint(0.0, 1.0, tck_1d), float)
 assert_type(splint(0.0, 1.0, tck_1d, full_output=True), tuple[float, None])
 assert_type(splint(0.0, 1.0, tck_2d), list[float])
+assert_type(splint(0.0, 1.0, tck_2d, full_output=True), list[float])
 assert_type(splint(0.0, 1.0, tck_nd), float | list[float])
 assert_type(splint(0.0, 1.0, tck_nd, full_output=True), tuple[float, None] | list[float])
 
