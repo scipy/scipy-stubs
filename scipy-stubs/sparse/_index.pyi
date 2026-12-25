@@ -44,7 +44,7 @@ type _ToIndex1Of2 = _ToIndex1 | tuple[_AsInt, _ToSlice | onp.ToInt1D] | tuple[_T
 type _ToIndex2Of2 = tuple[onp.ToIntStrict1D, onp.ToIntStrict1D] | _spbase[np.bool, _2D] | onp.Array2D[np.bool]
 
 # single slice-like index (maintains axis)
-type _ToSlice = slice[_AsInt | None, _AsInt | None, _AsInt | None] | EllipsisType
+type _ToSlice = slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None] | EllipsisType
 # axis-wise slice (maintains 1d or 2d shape)
 type _ToSlice1 = (
     _ToSlice

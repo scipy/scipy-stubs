@@ -1,4 +1,4 @@
-from typing import Any, Literal, assert_type
+from typing import Any, Literal, SupportsIndex, assert_type
 
 import numpy as np
 import optype.numpy as onp
@@ -27,6 +27,7 @@ _i_2d: onp.Array2D[np.intp]
 
 _i64: np.int64
 _intp: np.intp
+_index: SupportsIndex
 _float_opt: type[float] | None
 _shape_nd: tuple[int, ...]
 _ixs: tuple[slice | int, ...]
@@ -264,6 +265,7 @@ assert_type(csr_arr[_intp, _intp], ScalarType)
 assert_type(csr_arr[_intp], coo_array[ScalarType, tuple[int]])
 assert_type(csr_mat[_intp], csr_matrix[ScalarType])
 assert_type(csr_arr[_intp:_intp], csr_array[ScalarType, tuple[int, int]])
+assert_type(csr_arr[_index:], csr_array[ScalarType, tuple[int, int]])
 assert_type(csr_arr[_intp:_intp, _intp:_intp], csr_array[ScalarType, tuple[int, int]])
 assert_type(csr_arr[0, _intp:_intp], coo_array[ScalarType, tuple[int]])
 assert_type(csr_mat[0, _intp:_intp], csr_matrix[ScalarType])
