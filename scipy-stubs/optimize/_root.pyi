@@ -9,6 +9,7 @@ import optype.numpy.compat as npc
 
 from ._nonlin import InverseJacobian
 from ._optimize import OptimizeResult as _OptimizeResult
+from scipy.sparse._base import _spbase
 from scipy.sparse.linalg import LinearOperator
 
 __all__ = ["root"]
@@ -74,7 +75,7 @@ class _JacOptionsExcitingMixing(_JacOptionsBase, total=False):
 class _JacOptionsKrylov(TypedDict, total=False):
     rdiff: float | None
     method: Literal["lgmres", "gmres", "bicgstab", "cgs", "minres", "tfqmr"] | Callable[..., tuple[onp.ArrayND[npc.inexact], int]]
-    inner_M: LinearOperator | InverseJacobian | None
+    inner_M: LinearOperator | InverseJacobian | onp.Array2D[npc.number] | _spbase | None
     inner_rtol: float
     inner_atol: float
     inner_maxiter: int
