@@ -1,6 +1,6 @@
 # type-tests for `interpolate/_cubic.pyi`
 
-from typing import assert_type
+from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
@@ -80,6 +80,12 @@ assert_type(cs_nd.solve(), onp.Array1D[np.float64])
 
 cs_bc = CubicSpline(x_1d, y_1d, bc_type=((1, 0.0), (2, 0.0)))
 assert_type(cs_bc, CubicSpline[np.float64, tuple[()]])
+
+cs_bc_c = CubicSpline(x_1d, y_1d, bc_type=("natural", (1, 1j)))
+assert_type(cs_bc_c, CubicSpline[Any])
+
+cs_bc_c_2d = CubicSpline(x_1d, y_2d, bc_type=("natural", (1, [0, 1j])))
+assert_type(cs_bc_c_2d, CubicSpline[Any])
 
 ###
 # pchip_interpolate
