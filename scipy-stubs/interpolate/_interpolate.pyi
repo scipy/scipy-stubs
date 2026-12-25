@@ -490,7 +490,7 @@ class NdPPoly(Generic[_CT_co]):
     ) -> Self: ...
     @overload
     @classmethod
-    def construct_fast[CT: np.float64 | np.complex128](
+    def construct_fast[CT: npc.inexact64](
         cls,
         c: onp.ArrayND[CT],  # at least 2d
         x: tuple[onp.ArrayND[np.float64], ...],
