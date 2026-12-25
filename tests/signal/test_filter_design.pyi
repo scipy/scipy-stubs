@@ -141,11 +141,13 @@ assert_type(freqz_sos(_f64_2d), tuple[onp.Array1D[np.float64], onp.Array1D[np.co
 assert_type(freqz_sos(_f64_2d, _f64_1d), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]])
 assert_type(freqz_sos(_f64_2d, _c128_1d), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]])
 assert_type(freqz_sos(_f64_2d, 8.0), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]])
+assert_type(freqz_sos(_c128_2d), tuple[onp.Array1D[np.float64 | Any], onp.Array1D[np.complex128 | Any]])
 
 # sosfreqz
 assert_type(sosfreqz(_f64_2d), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]])
 assert_type(sosfreqz(_f64_2d, _f64_1d), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]])
 assert_type(sosfreqz(_f64_2d, _c128_1d), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]])
+assert_type(sosfreqz(_c128_2d), tuple[onp.Array1D[np.float64 | Any], onp.Array1D[np.complex128 | Any]])
 
 # tf2zpk
 assert_type(

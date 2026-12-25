@@ -248,12 +248,20 @@ def group_delay(
 ) -> tuple[_Complex1D, _Float1D]: ...
 
 #
+@overload  # ~f64 | +integer
 def freqz_sos(
-    sos: onp.ToFloat2D,
+    sos: onp.ToArray2D[float, npc.floating64 | npc.integer | np.bool],
     worN: onp.ToComplex | onp.ToComplex1D | None = 512,
     whole: onp.ToBool = False,
     fs: float = 6.283185307179586,
 ) -> tuple[_Float1D, _Complex1D]: ...
+@overload  # fallback
+def freqz_sos(
+    sos: onp.ToComplex2D,
+    worN: onp.ToComplex | onp.ToComplex1D | None = 512,
+    whole: onp.ToBool = False,
+    fs: float = 6.283185307179586,
+) -> tuple[onp.Array1D[np.float64 | Any], onp.Array1D[np.complex128 | Any]]: ...
 
 sosfreqz = freqz_sos
 
