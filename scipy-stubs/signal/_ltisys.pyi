@@ -252,7 +252,7 @@ class dlti(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Generic[_ZerosT
     @overload  # ~float, ~float, +float
     def __new__(
         cls, zeros: onp.ToJustFloat1D, poles: onp.ToJustFloat1D, gain: _ToFloat01D, /, *, dt: _DTT_co = ...
-    ) -> ZerosPolesGainDiscrete[_Float, _Float, _DTT_co]: ...
+    ) -> ZerosPolesGainDiscrete[np.float64 | Any, np.float64 | Any, _DTT_co]: ...
     @overload  # ~i64, ~i64, +float
     def __new__(
         cls, zeros: onp.ToJustInt64_1D, poles: onp.ToJustInt64_1D, gain: _ToFloat01D, /, *, dt: _DTT_co = ...
@@ -264,11 +264,11 @@ class dlti(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Generic[_ZerosT
     @overload  # +float, +float, +float, +float
     def __new__(
         cls, A: _ToFloat012D, B: _ToFloat012D, C: _ToFloat012D, D: _ToFloat012D, /, *, dt: _DTT_co = ...
-    ) -> StateSpaceDiscrete[_Float, _Float, _DTT_co]: ...
+    ) -> StateSpaceDiscrete[np.float64 | Any, np.float64 | Any, _DTT_co]: ...
     @overload  # +complex, +complex, +complex, +complex
     def __new__(
         cls, A: _ToComplex012D, B: _ToComplex012D, C: _ToComplex012D, D: _ToComplex012D, /, *, dt: _DTT_co = ...
-    ) -> StateSpaceDiscrete[Any, _Float, _DTT_co]: ...
+    ) -> StateSpaceDiscrete[Any, np.float64 | Any, _DTT_co]: ...
 
     #
     @overload
@@ -501,7 +501,7 @@ class ZerosPolesGain(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Gener
     @overload  # ~float, ~float, +float
     def __new__[DTT: onp.ToComplex](
         cls, zeros: onp.ToJustFloat1D | onp.ToJustFloat2D, poles: onp.ToJustFloat1D, gain: _ToFloat01D, /, *, dt: DTT
-    ) -> ZerosPolesGainDiscrete[_Float, _Float, DTT]: ...
+    ) -> ZerosPolesGainDiscrete[np.float64 | Any, np.float64 | Any, DTT]: ...
     @overload  # ~c128, +f64, +float
     def __new__(
         cls,
@@ -638,7 +638,7 @@ class ZerosPolesGainDiscrete(
     ) -> None: ...
     @overload  # ~float, ~float, +float
     def __init__[DTT: onp.ToComplex | None](
-        self: ZerosPolesGainDiscrete[_Float, _Float, DTT],
+        self: ZerosPolesGainDiscrete[np.float64 | Any, np.float64 | Any, DTT],
         zeros: onp.ToJustFloat1D | onp.ToJustFloat2D,
         poles: onp.ToJustFloat1D,
         gain: _ToFloat01D,
@@ -732,7 +732,7 @@ class StateSpace(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Generic[_
     @overload
     def __new__[DTT: onp.ToComplex](
         cls, A: _ToFloat012D, B: _ToFloat012D, C: _ToFloat012D, D: _ToFloat012D, /, *, dt: DTT
-    ) -> StateSpaceDiscrete[_Float, _Float, DTT]: ...
+    ) -> StateSpaceDiscrete[np.float64 | Any, np.float64 | Any, DTT]: ...
     @overload
     def __new__(
         cls, A: onp.ToJustComplex128_ND, B: _ToComplex012D, C: _ToComplex012D, D: _ToComplex012D, /, *, dt: None = None
@@ -744,11 +744,11 @@ class StateSpace(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Generic[_
     @overload
     def __new__(
         cls, A: _ToComplex012D, B: _ToComplex012D, C: _ToComplex012D, D: _ToComplex012D, /, *, dt: None = None
-    ) -> StateSpaceContinuous[Any, _Float]: ...
+    ) -> StateSpaceContinuous[Any, np.float64 | Any]: ...
     @overload
     def __new__[DTT: onp.ToComplex](
         cls, A: _ToComplex012D, B: _ToComplex012D, C: _ToComplex012D, D: _ToComplex012D, /, *, dt: DTT
-    ) -> StateSpaceDiscrete[Any, _Float, DTT]: ...
+    ) -> StateSpaceDiscrete[Any, np.float64 | Any, DTT]: ...
 
     #
     @overload
@@ -915,7 +915,7 @@ class StateSpaceDiscrete(
     ) -> None: ...
     @overload
     def __init__[DTT: onp.ToComplex | None](
-        self: StateSpaceDiscrete[_Float, _Float, DTT],
+        self: StateSpaceDiscrete[np.float64 | Any, np.float64 | Any, DTT],
         A: _ToFloat012D,
         B: _ToFloat012D,
         C: _ToFloat012D,
@@ -937,7 +937,7 @@ class StateSpaceDiscrete(
     ) -> None: ...
     @overload
     def __init__[DTT: onp.ToComplex | None](
-        self: StateSpaceDiscrete[Any, _Float, DTT],
+        self: StateSpaceDiscrete[Any, np.float64 | Any, DTT],
         A: _ToComplex012D,
         B: _ToComplex012D,
         C: _ToComplex012D,
