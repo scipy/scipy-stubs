@@ -18,10 +18,13 @@ from scipy.signal._ltisys import (
 ###
 
 _f16_2d: onp.Array2D[np.float16]
+_f32: np.float32
 _f32_1d: onp.Array1D[np.float32]
 _f32_2d: onp.Array2D[np.float32]
+_f64: np.float64
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
+_c64: np.complex64
 _c64_1d: onp.Array1D[np.complex64]
 _c64_2d: onp.Array2D[np.complex64]
 _c128_1d: onp.Array1D[np.complex128]
@@ -48,6 +51,22 @@ assert_type(
 assert_type(
     abcd_normalize(_c128_2d, _c128_2d, _c128_2d, _c128_2d),
     tuple[onp.Array2D[np.complex128], onp.Array2D[np.complex128], onp.Array2D[np.complex128], onp.Array2D[np.complex128]],
+)
+assert_type(
+    abcd_normalize(_f32_2d, _f32_2d, _f32_2d),
+    tuple[onp.Array2D[np.float32], onp.Array2D[np.float32], onp.Array2D[np.float32], onp.Array2D[np.float32]],
+)
+assert_type(
+    abcd_normalize(_f64_2d, _c128_2d, _f64_2d, _f64_2d),
+    tuple[onp.Array2D[Any], onp.Array2D[Any], onp.Array2D[Any], onp.Array2D[Any]],
+)
+assert_type(
+    abcd_normalize(_f32, _f32, _f32, _f32),
+    tuple[onp.Array2D[np.float32], onp.Array2D[np.float32], onp.Array2D[np.float32], onp.Array2D[np.float32]],
+)
+assert_type(abcd_normalize(_f32, _c64, _f32, _f32), tuple[onp.Array2D[Any], onp.Array2D[Any], onp.Array2D[Any], onp.Array2D[Any]])
+assert_type(
+    abcd_normalize(_f32_2d, _f64, _f32_2d, _f32_2d), tuple[onp.Array2D[Any], onp.Array2D[Any], onp.Array2D[Any], onp.Array2D[Any]]
 )
 
 # tf2ss
