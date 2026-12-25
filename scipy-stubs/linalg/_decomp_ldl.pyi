@@ -14,6 +14,7 @@ type _IntND = onp.ArrayND[np.int32]
 
 type _as_f32 = np.float32 | np.float16 | npc.integer16 | npc.integer8 | np.bool  # ruff: ignore[snake-case-type-alias]
 type _as_f64 = npc.floating64 | npc.floating80 | npc.integer64 | npc.integer32  # ruff: ignore[snake-case-type-alias]
+type _as_c128 = npc.complexfloating160 | npc.complexfloating128  # ruff: ignore[snake-case-type-alias]
 
 ###
 
@@ -35,7 +36,7 @@ def ldl(
 ) -> tuple[onp.Array2D[np.float32], onp.Array2D[np.float32], _Int1D]: ...
 @overload  # 2d: -> complex128
 def ldl(
-    A: onp.ToJustComplex128Strict2D,
+    A: onp.ToArrayStrict2D[op.JustComplex, _as_c128],
     lower: onp.ToBool = True,
     hermitian: bool = True,
     overwrite_a: bool = False,
@@ -67,7 +68,7 @@ def ldl(
 ) -> tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32], _IntND]: ...
 @overload  # nd: -> complex128
 def ldl(
-    A: onp.ToArrayND[op.JustComplex, npc.complexfloating160 | npc.complexfloating128],
+    A: onp.ToArrayND[op.JustComplex, _as_c128],
     lower: onp.ToBool = True,
     hermitian: bool = True,
     overwrite_a: bool = False,
