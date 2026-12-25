@@ -1,9 +1,10 @@
 from collections.abc import Callable
 from types import ModuleType
-from typing import Any, Final, Literal, Never, overload
+from typing import Any, Final, Literal, overload
 from typing_extensions import deprecated
 
 import numpy as np
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -13,14 +14,6 @@ __all__ = ["ClusterError", "kmeans", "kmeans2", "py_vq", "vq", "whiten"]
 
 type _InitMethod = Literal["random", "points", "++", "matrix"]
 type _MissingMethod = Literal["warn", "raise"]
-
-type _ToFloat32_1D = onp.ToArray1D[int, np.float32 | np.float16 | npc.integer16 | npc.integer8]
-type _ToFloat32_2D = onp.ToArray2D[int, np.float32 | np.float16 | npc.integer16 | npc.integer8]
-type _AsFloat64_1D = onp.ToArray1D[float, npc.floating64 | npc.integer]
-type _AsFloat64_2D = onp.ToArray2D[float, npc.floating64 | npc.integer]
-
-# workaround for https://github.com/microsoft/pyright/issues/10232
-type _JustAnyShape = tuple[Never, Never, Never]
 
 ###
 
@@ -43,7 +36,9 @@ def vq(
 ) -> tuple[onp.Array1D[np.int32], onp.Array1D[np.float64]]: ...
 @overload  # float32
 def vq(
-    obs: onp.CanArrayND[np.float32], code_book: _ToFloat32_2D, check_finite: bool = True
+    obs: onp.CanArrayND[np.float32],
+    code_book: onp.ToArray2D[int, np.float32 | np.float16 | npc.integer16 | npc.integer8],
+    check_finite: bool = True,
 ) -> tuple[onp.Array1D[np.int32], onp.Array1D[np.float32]]: ...
 @overload  # +integer
 def vq(
@@ -71,40 +66,20 @@ def py_vq(
 ) -> tuple[onp.Array1D[np.intp], onp.Array1D[np.float64 | Any]]: ...
 
 #
-@overload  # ?d float64
-def kmeans(
-    obs: onp.ArrayND[npc.floating64, _JustAnyShape],
-    k_or_guess: int | _AsFloat64_2D,
+@overload  # array
+def kmeans[ScalarT: npc.floating64 | np.float32, ShapeT: tuple[int, ...]](
+    obs: onp.ArrayND[ScalarT, ShapeT],
+    k_or_guess: int | onp.ToFloat1D | onp.ToFloat2D,
     iter: int = 20,
     thresh: float = 1e-5,
     check_finite: bool = True,
     *,
     rng: onp.random.ToRNG | None = None,
-) -> tuple[onp.ArrayND[np.float64], np.float64]: ...
-@overload  # ?d float32
-def kmeans(
-    obs: onp.ArrayND[np.float32, _JustAnyShape],
-    k_or_guess: int | _ToFloat32_2D,
-    iter: int = 20,
-    thresh: float = 1e-5,
-    check_finite: bool = True,
-    *,
-    rng: onp.random.ToRNG | None = None,
-) -> tuple[onp.ArrayND[np.float32], np.float32]: ...
-@overload  # ?d floating
-def kmeans(
-    obs: onp.ArrayND[npc.floating, _JustAnyShape],
-    k_or_guess: int | onp.ToFloat2D,
-    iter: int = 20,
-    thresh: float = 1e-5,
-    check_finite: bool = True,
-    *,
-    rng: onp.random.ToRNG | None = None,
-) -> tuple[onp.ArrayND[np.float64 | Any], np.float64 | Any]: ...
+) -> tuple[onp.ArrayND[ScalarT, ShapeT], ScalarT]: ...
 @overload  # 1d float64
 def kmeans(
     obs: onp.ToJustFloat64Strict1D,
-    k_or_guess: int | _AsFloat64_1D,
+    k_or_guess: int | onp.ToFloat1D,
     iter: int = 20,
     thresh: float = 1e-5,
     check_finite: bool = True,
@@ -114,7 +89,7 @@ def kmeans(
 @overload  # 1d float32
 def kmeans(
     obs: onp.ToJustFloat32Strict1D,
-    k_or_guess: int | _ToFloat32_1D,
+    k_or_guess: int | onp.ToFloat1D,
     iter: int = 20,
     thresh: float = 1e-5,
     check_finite: bool = True,
@@ -123,7 +98,7 @@ def kmeans(
 ) -> tuple[onp.Array1D[np.float32], np.float32]: ...
 @overload  # 1d floating
 def kmeans(
-    obs: onp.ToJustFloatStrict1D,
+    obs: onp.ToArrayStrict1D[op.JustFloat, npc.floating64 | np.float32],
     k_or_guess: int | onp.ToFloat1D,
     iter: int = 20,
     thresh: float = 1e-5,
@@ -134,7 +109,7 @@ def kmeans(
 @overload  # 2d float64
 def kmeans(
     obs: onp.ToJustFloat64Strict2D,
-    k_or_guess: int | _AsFloat64_2D,
+    k_or_guess: int | onp.ToFloat2D,
     iter: int = 20,
     thresh: float = 1e-5,
     check_finite: bool = True,
@@ -144,7 +119,7 @@ def kmeans(
 @overload  # 2d float32
 def kmeans(
     obs: onp.ToJustFloat32Strict2D,
-    k_or_guess: int | _ToFloat32_2D,
+    k_or_guess: int | onp.ToFloat2D,
     iter: int = 20,
     thresh: float = 1e-5,
     check_finite: bool = True,
@@ -153,7 +128,7 @@ def kmeans(
 ) -> tuple[onp.Array2D[np.float32], np.float32]: ...
 @overload  # 2d floating
 def kmeans(
-    obs: onp.ToJustFloatStrict2D,
+    obs: onp.ToArrayStrict2D[op.JustFloat, npc.floating64 | np.float32],
     k_or_guess: int | onp.ToFloat2D,
     iter: int = 20,
     thresh: float = 1e-5,
@@ -197,10 +172,10 @@ _valid_miss_meth: Final[dict[str, Callable[[], None]]] = ...  # undocumented
 # mypy: disable-error-code=overload-overlap
 
 #
-@overload  # ?d float64
-def kmeans2(
-    data: onp.ArrayND[npc.floating64, _JustAnyShape],
-    k: int | _AsFloat64_2D,
+@overload  # array
+def kmeans2[ScalarT: npc.floating64 | np.float32, ShapeT: tuple[int, ...]](
+    data: onp.ArrayND[ScalarT, ShapeT],
+    k: int | onp.ToFloat1D | onp.ToFloat2D,
     iter: int = 10,
     thresh: float = 1e-5,
     minit: _InitMethod = "random",
@@ -208,35 +183,11 @@ def kmeans2(
     check_finite: bool = True,
     *,
     rng: onp.random.ToRNG | None = None,
-) -> tuple[onp.ArrayND[np.float64], onp.Array1D[np.int32]]: ...
-@overload  # ?d float32
-def kmeans2(
-    data: onp.ArrayND[np.float32, _JustAnyShape],
-    k: int | _ToFloat32_2D,
-    iter: int = 10,
-    thresh: float = 1e-5,
-    minit: _InitMethod = "random",
-    missing: _MissingMethod = "warn",
-    check_finite: bool = True,
-    *,
-    rng: onp.random.ToRNG | None = None,
-) -> tuple[onp.ArrayND[np.float32], onp.Array1D[np.int32]]: ...
-@overload  # ?d floating
-def kmeans2(
-    data: onp.ArrayND[npc.floating, _JustAnyShape],
-    k: int | onp.ToFloat2D,
-    iter: int = 10,
-    thresh: float = 1e-5,
-    minit: _InitMethod = "random",
-    missing: _MissingMethod = "warn",
-    check_finite: bool = True,
-    *,
-    rng: onp.random.ToRNG | None = None,
-) -> tuple[onp.ArrayND[np.float64 | Any], onp.Array1D[np.int32]]: ...
+) -> tuple[onp.ArrayND[ScalarT, ShapeT], onp.Array1D[np.int32]]: ...
 @overload  # 1d float64
 def kmeans2(
     data: onp.ToJustFloat64Strict1D,
-    k: int | _AsFloat64_1D,
+    k: int | onp.ToFloat1D,
     iter: int = 10,
     thresh: float = 1e-5,
     minit: _InitMethod = "random",
@@ -248,7 +199,7 @@ def kmeans2(
 @overload  # 1d float32
 def kmeans2(
     data: onp.ToJustFloat32Strict1D,
-    k: int | _ToFloat32_1D,
+    k: int | onp.ToFloat1D,
     iter: int = 10,
     thresh: float = 1e-5,
     minit: _InitMethod = "random",
@@ -259,7 +210,7 @@ def kmeans2(
 ) -> tuple[onp.Array1D[np.float32], onp.Array1D[np.int32]]: ...
 @overload  # 1d floating
 def kmeans2(
-    data: onp.ToJustFloatStrict1D,
+    data: onp.ToArrayStrict1D[op.JustFloat, npc.floating64 | np.float32],
     k: int | onp.ToFloat1D,
     iter: int = 10,
     thresh: float = 1e-5,
@@ -272,7 +223,7 @@ def kmeans2(
 @overload  # 2d float64
 def kmeans2(
     data: onp.ToJustFloat64Strict2D,
-    k: int | _AsFloat64_2D,
+    k: int | onp.ToFloat2D,
     iter: int = 10,
     thresh: float = 1e-5,
     minit: _InitMethod = "random",
@@ -284,7 +235,7 @@ def kmeans2(
 @overload  # 2d float32
 def kmeans2(
     data: onp.ToJustFloat32Strict2D,
-    k: int | _ToFloat32_2D,
+    k: int | onp.ToFloat2D,
     iter: int = 10,
     thresh: float = 1e-5,
     minit: _InitMethod = "random",
@@ -295,7 +246,7 @@ def kmeans2(
 ) -> tuple[onp.Array2D[np.float32], onp.Array1D[np.int32]]: ...
 @overload  # 2d floating
 def kmeans2(
-    data: onp.ToJustFloatStrict2D,
+    data: onp.ToArrayStrict2D[op.JustFloat, npc.floating64 | np.float32],
     k: int | onp.ToFloat2D,
     iter: int = 10,
     thresh: float = 1e-5,
