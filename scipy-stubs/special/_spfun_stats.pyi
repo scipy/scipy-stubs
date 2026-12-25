@@ -67,21 +67,14 @@ class _PoissonBinomCDF:
         k: onp.ToInt,
         p: onp.ArrayND[_AsF64 | _ToF32, _JustAnyShape],
         /,
-        out: onp.ArrayND[npc.floating] | None = None,
+        out: None = None,
         *,
         axis: int = -1,
         **kw: Unpack[_KwBase],
     ) -> Any: ...
     @overload  # k 0d, p 1d +f64
     def __call__(  # type: ignore[overload-overlap]  # mypy false positive (NBit subtyping)
-        self,
-        k: onp.ToInt,
-        p: onp.ToArrayStrict1D[float, _AsF64],
-        /,
-        out: onp.ArrayND[npc.floating] | None = None,
-        *,
-        axis: int = -1,
-        **kw: Unpack[_KwBase],
+        self, k: onp.ToInt, p: onp.ToArrayStrict1D[float, _AsF64], /, out: None = None, *, axis: int = -1, **kw: Unpack[_KwBase]
     ) -> np.float64: ...
     @overload  # k 0d, p 1d ~f32
     def __call__(
@@ -89,32 +82,18 @@ class _PoissonBinomCDF:
         k: onp.ToInt,
         p: onp.ToArrayStrict1D[np.float32, _ToF32],
         /,
-        out: onp.ArrayND[npc.floating] | None = None,
+        out: None = None,
         *,
         axis: int = -1,
         **kw: Unpack[_KwBase],
     ) -> np.float32: ...
     @overload  # k Nd, p Nd +f64
     def __call__(  # type: ignore[overload-overlap]  # mypy false positive (NBit subtyping)
-        self,
-        k: onp.ToIntND,
-        p: onp.ToArrayND[float, _AsF64],
-        /,
-        out: onp.ArrayND[npc.floating] | None = None,
-        *,
-        axis: int = -1,
-        **kw: Unpack[_KwBase],
+        self, k: onp.ToIntND, p: onp.ToArrayND[float, _AsF64], /, out: None = None, *, axis: int = -1, **kw: Unpack[_KwBase]
     ) -> onp.ArrayND[np.float64]: ...
     @overload  # k Nd, p Nd ~f32
     def __call__(
-        self,
-        k: onp.ToIntND,
-        p: onp.ToArrayND[np.float32, _ToF32],
-        /,
-        out: onp.ArrayND[npc.floating] | None = None,
-        *,
-        axis: int = -1,
-        **kw: Unpack[_KwBase],
+        self, k: onp.ToIntND, p: onp.ToArrayND[np.float32, _ToF32], /, out: None = None, *, axis: int = -1, **kw: Unpack[_KwBase]
     ) -> onp.ArrayND[np.float32]: ...
     @overload  # k 0d, p 2d|3d
     def __call__(
@@ -122,7 +101,7 @@ class _PoissonBinomCDF:
         k: onp.ToInt,
         p: onp.ToFloat64Strict2D | onp.ToFloat64Strict3D,
         /,
-        out: onp.ArrayND[npc.floating] | None = None,
+        out: None = None,
         *,
         axis: int = -1,
         **kw: Unpack[_KwBase],
@@ -133,10 +112,21 @@ class _PoissonBinomCDF:
         k: onp.ToInt | onp.ToIntND,
         p: onp.ToFloat64_ND,
         /,
-        out: onp.ArrayND[npc.floating] | None = None,
+        out: None = None,
         *,
         axis: int = -1,
         **kw: Unpack[_KwPoissonBinomCDF],
     ) -> onp.ArrayND[np.float64 | Any] | Any: ...
+    @overload  # out=
+    def __call__[OutT: onp.ArrayND[npc.floating]](
+        self,
+        k: onp.ToInt | onp.ToIntND,
+        p: onp.ToFloat64_ND,
+        /,
+        out: tuple[OutT] | OutT,
+        *,
+        axis: int = -1,
+        **kw: Unpack[_KwPoissonBinomCDF],
+    ) -> OutT: ...
 
 poisson_binom_cdf: Final[_PoissonBinomCDF] = ...
