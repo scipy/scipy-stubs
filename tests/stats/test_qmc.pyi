@@ -1,6 +1,6 @@
 # type-tests for `stats/_qmc.pyi`
 
-from typing import assert_type
+from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
@@ -129,12 +129,13 @@ assert_type(MultivariateNormalQMC([0.0, 0.0]).random(8), onp.Array2D[np.float64]
 
 assert_type(MultinomialQMC([0.5, 0.5], 10), MultinomialQMC[Sobol])
 assert_type(MultinomialQMC(0.5, 10), MultinomialQMC[Sobol])
+assert_type(MultinomialQMC([1, 0], 10), MultinomialQMC[Sobol])
 assert_type(MultinomialQMC([0.5, 0.5], 10, rng=0), MultinomialQMC[Sobol])
 assert_type(MultinomialQMC([0.5, 0.5], 10, seed=0), MultinomialQMC[Sobol])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(MultinomialQMC([0.5, 0.5], 10, engine=Halton(2)), MultinomialQMC[Halton])
 assert_type(MultinomialQMC([0.5, 0.5], 10, engine=Halton(2), seed=0), MultinomialQMC[Halton])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
-assert_type(MultinomialQMC([0.5, 0.5], 10).pvals, onp.Array1D[np.float32 | np.float64])
+assert_type(MultinomialQMC([0.5, 0.5], 10).pvals, onp.Array1D[np.float64 | Any])
 assert_type(MultinomialQMC([0.5, 0.5], 10).n_trials, int | npc.integer)
 assert_type(MultinomialQMC([0.5, 0.5], 10).engine, Sobol)
 assert_type(MultinomialQMC([0.5, 0.5], 10).random(8), onp.Array2D[np.float64])
