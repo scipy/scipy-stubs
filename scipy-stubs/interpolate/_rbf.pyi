@@ -32,7 +32,7 @@ class Rbf:
     function: _Function
     epsilon: float
     smooth: float
-    norm: str | Callable[..., onp.ToFloat2D]
+    norm: str | Callable[..., onp.ToFloat | onp.ToFloatND]
     mode: _Mode
     nodes: onp.Array1D[np.float64]
 
@@ -47,7 +47,7 @@ class Rbf:
         function: _Function = ...,
         epsilon: onp.ToFloat | None = None,
         smooth: onp.ToFloat = ...,
-        norm: str | Callable[..., onp.ToFloat2D] = ...,
+        norm: str | Callable[..., onp.ToFloat | onp.ToFloatND] = ...,
         mode: _Mode = ...,
     ) -> None: ...
     def __call__(self, /, *args: onp.ToFloat | onp.ToFloatND) -> onp.ArrayND[np.float64]: ...
