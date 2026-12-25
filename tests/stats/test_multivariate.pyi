@@ -244,7 +244,7 @@ assert_type(wishart(1, 1).pdf(_f), np.float64 | Any)
 assert_type(wishart.rvs(1, 1).dtype, np.dtype[np.float64])
 assert_type(wishart.rvs(1, 1, size=5), onp.ArrayND[np.float64] | Any)
 assert_type(wishart().rvs(), onp.ArrayND[np.float64] | Any)
-assert_type(wishart(1, _f_2d).df, float)
+assert_type(wishart(1, _f_2d).df, float | Any)
 
 # invwishart
 
@@ -257,7 +257,7 @@ assert_type(invwishart(1, 1).pdf(_f), np.float64 | Any)
 assert_type(invwishart.rvs(1, 1).dtype, np.dtype[np.float64])
 assert_type(invwishart().rvs(), onp.ArrayND[np.float64] | Any)
 assert_type(invwishart(1, _f_2d).dim, int)
-assert_type(invwishart(1, _f_2d).df, float)
+assert_type(invwishart(1, _f_2d).df, float | Any)
 assert_type(invwishart(1, _f_2d).scale, onp.Array2D[np.float64])
 assert_type(invwishart(1, _f_2d).C, onp.Array2D[np.float64])
 assert_type(invwishart(1, _f_2d).log_det_scale, np.float64)
@@ -487,6 +487,7 @@ assert_type(unitary_group.rvs(3).dtype, np.dtype[np.complex128])
 assert_type(unitary_group().rvs(3).dtype, np.dtype[np.complex128])
 assert_type(unitary_group.rvs(_i64), onp.Array2D[np.complex128])
 assert_type(unitary_group(_i64).rvs(_i64), onp.Array[tuple[int, int, *tuple[Any, ...]], np.complex128])
+assert_type(unitary_group(_i64).dim, int | Any)
 
 # uniform_direction
 
@@ -844,6 +845,8 @@ assert_type(dirichlet_multinomial.cov(_f_2d, _i_2d), onp.Array4D[np.float64])
 assert_type(dirichlet_multinomial(_f_2d, _i_2d).cov(), onp.Array4D[np.float64])
 assert_type(dirichlet_multinomial.cov(_f_1d, _i_3d), onp.ArrayND[np.float64])
 assert_type(dirichlet_multinomial(_f_1d, _i_3d).cov(), onp.Array[tuple[int, int, *tuple[Any, ...]], np.float64])
+assert_type(dirichlet_multinomial(_i_1d, 1).alpha, onp.Array[tuple[int, *tuple[Any, ...]], np.float64 | Any])
+assert_type(dirichlet_multinomial(_i_1d, 1).n, onp.ArrayND[np.int_ | Any])
 
 # matrix_t
 
@@ -858,6 +861,7 @@ assert_type(matrix_t(df=1).rvs().dtype, np.dtype[np.float64])
 assert_type(matrix_t.rvs(df=_i64), onp.Array2D[np.float64])
 assert_type(matrix_t(df=_i64).rvs(), onp.Array2D[np.float64])
 assert_type(matrix_t(_f_2d, df=1).dims, tuple[int, int])
+assert_type(matrix_t(_f_2d, df=_i64).df, float | Any)
 assert_type(matrix_t(_f_2d, df=1).row_spread, onp.Array2D[np.float64])
 assert_type(matrix_t(_f_2d, df=1).col_spread, onp.Array2D[np.float64])
 
@@ -910,7 +914,7 @@ assert_type(vonmises_fisher.rvs([0.8, 0.6], kappa=0.5).dtype, np.dtype[np.float6
 assert_type(vonmises_fisher([0.8, 0.6], kappa=0.5).rvs().dtype, np.dtype[np.float64])
 assert_type(vonmises_fisher(_f_1d).dim, int)
 assert_type(vonmises_fisher(_f_1d).mu, onp.Array1D[np.float64 | Any])
-assert_type(vonmises_fisher(_f_1d).kappa, float)
+assert_type(vonmises_fisher(_f_1d).kappa, float | Any)
 
 # normal_inverse_gamma
 
