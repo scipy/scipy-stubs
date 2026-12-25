@@ -69,7 +69,7 @@ class NearestNDInterpolator(_NDInterpolatorWrapper[_CT_co], Generic[_CT_co]):
     def __init__(
         self: NearestNDInterpolator[np.float64],
         /,
-        x: onp.ToFloat2D,
+        x: onp.ToFloat2D | Delaunay,
         y: onp.ToFloatND,
         rescale: bool = False,
         tree_options: _TreeOptions | None = None,
@@ -78,7 +78,7 @@ class NearestNDInterpolator(_NDInterpolatorWrapper[_CT_co], Generic[_CT_co]):
     def __init__(
         self: NearestNDInterpolator[np.complex128],
         /,
-        x: onp.ToFloat2D,
+        x: onp.ToFloat2D | Delaunay,
         y: onp.ToJustComplexND,
         rescale: bool = False,
         tree_options: _TreeOptions | None = None,
@@ -87,7 +87,7 @@ class NearestNDInterpolator(_NDInterpolatorWrapper[_CT_co], Generic[_CT_co]):
     def __init__(
         self: NearestNDInterpolator[Any],
         /,
-        x: onp.ToFloat2D,
+        x: onp.ToFloat2D | Delaunay,
         y: onp.ToComplexND,
         rescale: bool = False,
         tree_options: _TreeOptions | None = None,

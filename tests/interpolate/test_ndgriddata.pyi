@@ -14,6 +14,7 @@ pts_2d: onp.Array2D[np.float64]
 vals_f: onp.Array1D[np.float64]
 vals_c: onp.Array1D[np.complex128]
 xi: onp.Array2D[np.float64]
+_tri: Delaunay
 _f: float
 _py_f_2d: list[list[float]]
 _py_c_2d: list[list[complex]]
@@ -26,6 +27,10 @@ assert_type(nn_f, NearestNDInterpolator[np.float64])
 
 nn_c = NearestNDInterpolator(pts_2d, _py_c_2d)
 assert_type(nn_c, NearestNDInterpolator[np.complex128])
+
+assert_type(NearestNDInterpolator(_tri, _py_f_2d), NearestNDInterpolator[np.float64])
+assert_type(NearestNDInterpolator(_tri, _py_c_2d), NearestNDInterpolator[np.complex128])
+
 assert_type(nn_f(_f, _f), onp.ArrayND[np.float64])
 assert_type(nn_f.tree, KDTree)
 assert_type(nn_f.points, onp.Array2D[np.float64])
