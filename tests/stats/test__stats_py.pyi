@@ -469,11 +469,11 @@ assert_type(tmean(_f32_2d, axis=0), onp.Array1D[np.float32])
 assert_type(tmean(_f64_2d, axis=0), onp.Array1D[np.float64])
 assert_type(tmean(_c64_2d, axis=0), onp.Array1D[np.complex64])
 assert_type(tmean(_c128_2d, axis=0), onp.Array1D[np.complex128])
-assert_type(tmean(_i64_nd, axis=0), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(tmean(_f32_nd, axis=0), np.float32 | onp.ArrayND[np.float32])  # pyrefly:ignore[assert-type]
-assert_type(tmean(_f64_nd, axis=0), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(tmean(_c64_nd, axis=0), np.complex64 | onp.ArrayND[np.complex64])  # pyrefly:ignore[assert-type]
-assert_type(tmean(_c128_nd, axis=0), np.complex128 | onp.ArrayND[np.complex128])  # pyrefly:ignore[assert-type]
+assert_type(tmean(_i64_nd, axis=0), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
+assert_type(tmean(_f32_nd, axis=0), onp.ArrayND[np.float32] | Any)  # pyrefly:ignore[assert-type]
+assert_type(tmean(_f64_nd, axis=0), onp.ArrayND[np.float64] | Any)  # pyrefly:ignore[assert-type]
+assert_type(tmean(_c64_nd, axis=0), onp.ArrayND[np.complex64] | Any)  # pyrefly:ignore[assert-type]
+assert_type(tmean(_c128_nd, axis=0), onp.ArrayND[np.complex128] | Any)  # pyrefly:ignore[assert-type]
 
 assert_type(tmean(_py_i_1d, keepdims=True), onp.ArrayND[np.float64])
 assert_type(tmean(_py_f_1d, keepdims=True), onp.ArrayND[np.float64])
@@ -497,14 +497,14 @@ assert_type(tmean(_f64_nd, axis=(1, 2), keepdims=True), onp.ArrayND[np.float64])
 assert_type(tmean(_c64_nd, keepdims=True), onp.ArrayND[np.complex64])
 assert_type(tmean(_c128_nd, keepdims=True), onp.ArrayND[np.complex128])
 
-assert_type(tmean(_f32_3d, axis=0), np.float32 | onp.ArrayND[np.float32])
-assert_type(tmean(_i16_3d, axis=0), np.float64 | onp.ArrayND[np.float64])
+assert_type(tmean(_f32_3d, axis=0), onp.ArrayND[np.float32] | Any)
+assert_type(tmean(_i16_3d, axis=0), onp.ArrayND[np.float64] | Any)
 
 assert_type(tmean(_i64_1d, (3, None)), np.float64)
 assert_type(tmean(_c128_1d, (None, 17)), np.complex128)
 
 assert_type(tmean([_f32_1d, _f32_1d], axis=None), np.float32)
-assert_type(tmean([_f64_2d, _f64_2d], axis=0), np.float64 | onp.ArrayND[np.float64])
+assert_type(tmean([_f64_2d, _f64_2d], axis=0), onp.ArrayND[np.float64] | Any)
 assert_type(tmean(_f64_1d, [0, 10]), np.float64)
 
 # tvar
@@ -525,11 +525,11 @@ assert_type(tvar(_f32_2d), onp.Array1D[np.float32])
 assert_type(tvar(_f64_2d), onp.Array1D[np.float64])
 assert_type(tvar(_c64_2d), onp.Array1D[np.complex64])
 assert_type(tvar(_c128_2d), onp.Array1D[np.complex128])
-assert_type(tvar(_i64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(tvar(_f32_nd), np.float32 | onp.ArrayND[np.float32])  # pyrefly:ignore[assert-type]
-assert_type(tvar(_f64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(tvar(_c64_nd), np.complex64 | onp.ArrayND[np.complex64])  # pyrefly:ignore[assert-type]
-assert_type(tvar(_c128_nd), np.complex128 | onp.ArrayND[np.complex128])  # pyrefly:ignore[assert-type]
+assert_type(tvar(_i64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(tvar(_f32_nd), np.float32 | Any)  # pyrefly:ignore[assert-type]
+assert_type(tvar(_f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(tvar(_c64_nd), np.complex64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(tvar(_c128_nd), np.complex128 | Any)  # pyrefly:ignore[assert-type]
 
 assert_type(tvar(_py_i_1d, keepdims=True), onp.ArrayND[np.float64])
 assert_type(tvar(_py_f_1d, keepdims=True), onp.ArrayND[np.float64])
@@ -576,14 +576,14 @@ assert_type(tvar(_f64_nd, axis=None), np.float64)
 assert_type(tvar(_c64_nd, axis=None), np.complex64)
 assert_type(tvar(_c128_nd, axis=None), np.complex128)
 
-assert_type(tvar(_f32_3d), np.float32 | onp.ArrayND[np.float32])
-assert_type(tvar(_i16_3d), np.float64 | onp.ArrayND[np.float64])
+assert_type(tvar(_f32_3d), onp.ArrayND[np.float32] | Any)
+assert_type(tvar(_i16_3d), onp.ArrayND[np.float64] | Any)
 
 assert_type(tvar(_i64_1d, (3, None)), np.float64)
 assert_type(tvar(_c128_1d, (None, 17)), np.complex128)
 
 assert_type(tvar([_f32_1d, _f32_1d], axis=None), np.float32)
-assert_type(tvar([_f64_2d, _f64_2d]), np.float64 | onp.ArrayND[np.float64])
+assert_type(tvar([_f64_2d, _f64_2d]), onp.ArrayND[np.float64] | Any)
 
 # tstd (same as above)
 
@@ -603,11 +603,11 @@ assert_type(tstd(_f32_2d), onp.Array1D[np.float32])
 assert_type(tstd(_f64_2d), onp.Array1D[np.float64])
 assert_type(tstd(_c64_2d), onp.Array1D[np.complex64])
 assert_type(tstd(_c128_2d), onp.Array1D[np.complex128])
-assert_type(tstd(_i64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(tstd(_f32_nd), np.float32 | onp.ArrayND[np.float32])  # pyrefly:ignore[assert-type]
-assert_type(tstd(_f64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(tstd(_c64_nd), np.complex64 | onp.ArrayND[np.complex64])  # pyrefly:ignore[assert-type]
-assert_type(tstd(_c128_nd), np.complex128 | onp.ArrayND[np.complex128])  # pyrefly:ignore[assert-type]
+assert_type(tstd(_i64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(tstd(_f32_nd), np.float32 | Any)  # pyrefly:ignore[assert-type]
+assert_type(tstd(_f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(tstd(_c64_nd), np.complex64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(tstd(_c128_nd), np.complex128 | Any)  # pyrefly:ignore[assert-type]
 
 assert_type(tstd(_py_i_1d, keepdims=True), onp.ArrayND[np.float64])
 assert_type(tstd(_py_f_1d, keepdims=True), onp.ArrayND[np.float64])
@@ -672,11 +672,11 @@ assert_type(tsem(_f32_2d), onp.Array1D[np.float32])
 assert_type(tsem(_f64_2d), onp.Array1D[np.float64])
 assert_type(tsem(_c64_2d), onp.Array1D[np.complex64])
 assert_type(tsem(_c128_2d), onp.Array1D[np.complex128])
-assert_type(tsem(_i64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(tsem(_f32_nd), np.float32 | onp.ArrayND[np.float32])  # pyrefly:ignore[assert-type]
-assert_type(tsem(_f64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(tsem(_c64_nd), np.complex64 | onp.ArrayND[np.complex64])  # pyrefly:ignore[assert-type]
-assert_type(tsem(_c128_nd), np.complex128 | onp.ArrayND[np.complex128])  # pyrefly:ignore[assert-type]
+assert_type(tsem(_i64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(tsem(_f32_nd), np.float32 | Any)  # pyrefly:ignore[assert-type]
+assert_type(tsem(_f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(tsem(_c64_nd), np.complex64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(tsem(_c128_nd), np.complex128 | Any)  # pyrefly:ignore[assert-type]
 
 assert_type(tsem(_py_i_1d, keepdims=True), onp.ArrayND[np.float64])
 assert_type(tsem(_py_f_1d, keepdims=True), onp.ArrayND[np.float64])
@@ -743,11 +743,11 @@ assert_type(tmin(_f32_2d), onp.Array1D[np.float32])
 assert_type(tmin(_f64_2d), onp.Array1D[np.float64])
 assert_type(tmin(_c64_2d), onp.Array1D[np.complex64])
 assert_type(tmin(_c128_2d), onp.Array1D[np.complex128])
-assert_type(tmin(_i64_nd), np.int64 | onp.ArrayND[np.int64])  # pyrefly:ignore[assert-type]
-assert_type(tmin(_f32_nd), np.float32 | onp.ArrayND[np.float32])  # pyrefly:ignore[assert-type]
-assert_type(tmin(_f64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(tmin(_c64_nd), np.complex64 | onp.ArrayND[np.complex64])  # pyrefly:ignore[assert-type]
-assert_type(tmin(_c128_nd), np.complex128 | onp.ArrayND[np.complex128])  # pyrefly:ignore[assert-type]
+assert_type(tmin(_i64_nd), np.int64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(tmin(_f32_nd), np.float32 | Any)  # pyrefly:ignore[assert-type]
+assert_type(tmin(_f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(tmin(_c64_nd), np.complex64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(tmin(_c128_nd), np.complex128 | Any)  # pyrefly:ignore[assert-type]
 
 assert_type(tmin(_py_i_1d, keepdims=True), onp.ArrayND[np.int_])
 assert_type(tmin(_py_f_1d, keepdims=True), onp.ArrayND[np.float64])
@@ -794,7 +794,7 @@ assert_type(tmin(_f64_nd, axis=None), np.float64)
 assert_type(tmin(_c64_nd, axis=None), np.complex64)
 assert_type(tmin(_c128_nd, axis=None), np.complex128)
 
-assert_type(tmin(_f64_3d), np.float64 | onp.ArrayND[np.float64])
+assert_type(tmin(_f64_3d), onp.ArrayND[np.float64] | Any)
 
 assert_type(tmin(_py_i_tuple), np.int_)
 assert_type(tmin([_py_i_tuple, _py_i_tuple]), onp.Array1D[np.int_])
@@ -806,7 +806,7 @@ assert_type(tmin([1, 2.5], axis=None), np.float64)
 assert_type(tmin([[1, 2.5], [3, 4.5]]), onp.Array1D[np.float64])
 
 assert_type(tmin([_f32_1d, _f32_1d], axis=None), np.float32)
-assert_type(tmin([_f64_2d, _f64_2d]), np.float64 | onp.ArrayND[np.float64])
+assert_type(tmin([_f64_2d, _f64_2d]), onp.ArrayND[np.float64] | Any)
 
 # tmax (same as above)
 
@@ -826,11 +826,11 @@ assert_type(tmax(_f32_2d), onp.Array1D[np.float32])
 assert_type(tmax(_f64_2d), onp.Array1D[np.float64])
 assert_type(tmax(_c64_2d), onp.Array1D[np.complex64])
 assert_type(tmax(_c128_2d), onp.Array1D[np.complex128])
-assert_type(tmax(_i64_nd), np.int64 | onp.ArrayND[np.int64])  # pyrefly:ignore[assert-type]
-assert_type(tmax(_f32_nd), np.float32 | onp.ArrayND[np.float32])  # pyrefly:ignore[assert-type]
-assert_type(tmax(_f64_nd), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
-assert_type(tmax(_c64_nd), np.complex64 | onp.ArrayND[np.complex64])  # pyrefly:ignore[assert-type]
-assert_type(tmax(_c128_nd), np.complex128 | onp.ArrayND[np.complex128])  # pyrefly:ignore[assert-type]
+assert_type(tmax(_i64_nd), np.int64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(tmax(_f32_nd), np.float32 | Any)  # pyrefly:ignore[assert-type]
+assert_type(tmax(_f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(tmax(_c64_nd), np.complex64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(tmax(_c128_nd), np.complex128 | Any)  # pyrefly:ignore[assert-type]
 
 assert_type(tmax(_py_i_1d, keepdims=True), onp.ArrayND[np.int_])
 assert_type(tmax(_py_f_1d, keepdims=True), onp.ArrayND[np.float64])
@@ -877,7 +877,7 @@ assert_type(tmax(_f64_nd, axis=None), np.float64)
 assert_type(tmax(_c64_nd, axis=None), np.complex64)
 assert_type(tmax(_c128_nd, axis=None), np.complex128)
 
-assert_type(tmax(_f64_3d), np.float64 | onp.ArrayND[np.float64])
+assert_type(tmax(_f64_3d), onp.ArrayND[np.float64] | Any)
 
 assert_type(tmax(_py_i_tuple), np.int_)
 assert_type(tmax([_py_i_tuple, _py_i_tuple]), onp.Array1D[np.int_])
@@ -889,7 +889,7 @@ assert_type(tmax([1, 2.5], axis=None), np.float64)
 assert_type(tmax([[1, 2.5], [3, 4.5]]), onp.Array1D[np.float64])
 
 assert_type(tmax([_f32_1d, _f32_1d], axis=None), np.float32)
-assert_type(tmax([_f64_2d, _f64_2d]), np.float64 | onp.ArrayND[np.float64])
+assert_type(tmax([_f64_2d, _f64_2d]), onp.ArrayND[np.float64] | Any)
 
 # gstd
 
