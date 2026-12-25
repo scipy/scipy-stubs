@@ -41,13 +41,10 @@ type _JustND[T] = onp.SequenceND[op.Just[T]]
 type _Axes = int | tuple[Sequence[int], Sequence[int]]
 type _ToShapeMin3D = tuple[SupportsIndex, SupportsIndex, SupportsIndex, *tuple[SupportsIndex, ...]]  # ndim > 2
 
-type _IndexInts = slice | EllipsisType | list[int] | list[bool] | onp.ArrayND[npc.integer]
 type _IndexMask = _spbase[np.bool] | onp.ArrayND[np.bool]
-type _IndexSlice = _IndexInts | _IndexMask
+type _IndexSlice = slice | EllipsisType | onp.ToJustInt1D | onp.ToJustBool1D | onp.ArrayND[npc.integer] | _IndexMask
 type _IndexAny = _AsInt | _IndexSlice | None
-type _IndexSlice1D = (
-    slice | EllipsisType | list[int] | list[bool] | onp.Array1D[npc.integer | np.bool] | _spbase[np.bool, tuple[int]]
-)
+type _IndexSlice1D = slice | EllipsisType | onp.ToJustIntStrict1D | onp.ToJustBoolStrict1D | _spbase[np.bool, tuple[int]]
 
 _ScalarT_co = TypeVar("_ScalarT_co", bound=_Scalar, default=Any, covariant=True)
 _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, *tuple[int, ...]], default=ShapeND, covariant=True)
@@ -145,7 +142,9 @@ class _coo_base(_data_matrix[_ScalarT_co, _ShapeT_co], _minmax_mixin[_ScalarT_co
     @overload  # ?d  (workaround)
     def __getitem__[ST: _Scalar](self: _coo_base[ST, _JustAnyShape], key: _AsInt, /) -> coo_array[ST] | Any: ...
     @overload
-    def __getitem__(self, key: _IndexInts | tuple[()], /) -> Self: ...
+    def __getitem__[IndexT: npc.integer | np.bool](
+        self, key: slice | EllipsisType | range | list[int] | list[bool] | list[IndexT] | onp.ArrayND[npc.integer] | tuple[()], /
+    ) -> Self: ...
     @overload
     def __getitem__[ST: _Scalar](self: _coo_base[ST, tuple[int]], key: _AsInt, /) -> ST: ...
     @overload
