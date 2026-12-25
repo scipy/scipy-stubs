@@ -67,6 +67,7 @@ _num_1d: onp.Array1D[npc.number]
 _c64_1d: onp.Array1D[np.complex64]
 _c128_1d: onp.Array1D[np.complex128]
 _c160_1d: onp.Array1D[npc.complexfloating160]
+_f64_c128_1d: onp.Array1D[np.float64 | np.complex128]
 
 _py_i_2d: list[list[int]]
 _py_f_2d: list[list[float]]
@@ -501,6 +502,7 @@ assert_type(invres(_f64_1d, _f64_1d, _f64_1d), tuple[onp.Array1D[np.float64], on
 assert_type(invres(_c128_1d, _f64_1d, _f64_1d), tuple[onp.Array1D[np.complex128], onp.Array1D[np.float64]])
 assert_type(invres(_f64_1d, _f64_1d, _c128_1d), tuple[onp.Array1D[np.complex128], onp.Array1D[np.float64]])
 assert_type(invres(_f64_1d, _c128_1d, _f64_1d), tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128]])
+assert_type(invres(_f64_c128_1d, _f64_c128_1d, _f64_1d), tuple[onp.Array1D[Any], onp.Array1D[Any]])
 
 # invresz
 
@@ -508,6 +510,7 @@ assert_type(invresz(_f64_1d, _f64_1d, _f64_1d), tuple[onp.Array1D[np.float64], o
 assert_type(invresz(_c128_1d, _f64_1d, _f64_1d), tuple[onp.Array1D[np.complex128], onp.Array1D[np.float64]])
 assert_type(invresz(_f64_1d, _f64_1d, _c128_1d), tuple[onp.Array1D[np.complex128], onp.Array1D[np.float64]])
 assert_type(invresz(_f64_1d, _c128_1d, _f64_1d), tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128]])
+assert_type(invresz(_f64_c128_1d, _f64_c128_1d, _f64_1d), tuple[onp.Array1D[Any], onp.Array1D[Any]])
 
 # resample
 
