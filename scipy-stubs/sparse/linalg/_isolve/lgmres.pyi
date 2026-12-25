@@ -22,7 +22,7 @@ type _ToLinearOperator[_ScalarT: npc.number | np.bool] = onp.CanArrayND[_ScalarT
 
 type _Callback[_ScalarT: npc.number | np.bool] = Callable[[onp.Array1D[_ScalarT]], Unused]
 
-_Inexact64T = TypeVar("_Inexact64T", bound=np.float64 | np.complex128, default=np.float64)
+_Inexact64T = TypeVar("_Inexact64T", bound=npc.inexact64, default=np.float64)
 
 ###
 
@@ -45,7 +45,7 @@ def lgmres(
 ) -> tuple[onp.Array1D[_Inexact64T], int]: ...
 @overload  # f64 | c128 | int, complex
 def lgmres(
-    A: _ToLinearOperator[np.float64 | np.complex128 | _ToInt],
+    A: _ToLinearOperator[npc.inexact64 | _ToInt],
     b: onp.ToJustComplex1D,
     x0: onp.ToComplex1D | None = None,
     *,
@@ -61,7 +61,7 @@ def lgmres(
     prepend_outer_v: bool = False,
 ) -> tuple[onp.Array1D[np.complex128], int]: ...
 @overload  # f32 | c64, same or f32
-def lgmres[Inexact32T: np.float32 | np.complex64](
+def lgmres[Inexact32T: npc.inexact32](
     A: _ToLinearOperator[Inexact32T],
     b: op.Just[onp.ArrayND[Inexact32T]] | onp.ToJustFloat32_1D,
     x0: onp.ToComplex1D | None = None,
