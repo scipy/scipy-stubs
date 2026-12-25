@@ -23,8 +23,8 @@ type _Fun0D = Callable[Concatenate[float, ...], _ToFloat0D] | Callable[Concatena
 type _FunComplex0D = Callable[Concatenate[complex, ...], onp.ToComplex] | Callable[Concatenate[np.complex128, ...], onp.ToComplex]
 # workaround for https://github.com/python/mypy/issues/22723
 type _FunND[ShapeT: tuple[int, ...]] = (
-    Callable[Concatenate[onp.Array[ShapeT, np.float64], ...], onp.Array[ShapeT, np.float64]]
-    | Callable[[onp.Array[ShapeT, np.float64]], onp.Array[ShapeT, np.float64]]
+    Callable[Concatenate[onp.Array[ShapeT, np.float64], ...], onp.ToFloatND]
+    | Callable[[onp.Array[ShapeT, np.float64]], onp.ToFloatND]
 )
 
 type _State = tuple[_FlagKey, _Float]
