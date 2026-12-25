@@ -72,6 +72,15 @@ jobs:
           # Remove ANSI color codes before uploading
           sed -ie 's/\x1b\[[0-9;]*m//g' mypy_primer.diff
 
+          # Remove the notes, and the projects without other changes
+          awk '
+            /^$/ || /^[+-] [^:]+:([0-9]+:)* note: / { next }
+            /^[^ ]+ \(https?:.*\)$/ { project = $0; next }
+            project { print project; project = "" }
+            { print }
+          ' mypy_primer.diff > filtered.diff
+          mv filtered.diff mypy_primer.diff
+
           echo "$PR_NUMBER" > pr-number
 
       - name: upload mypy_primer.diff
