@@ -27,6 +27,9 @@ type _Ext = _ExtInt | _ExtStr
 
 type _ToBBox = Sequence[onp.ToFloat | None] | onp.ToFloat1D
 
+# workaround for https://github.com/microsoft/pyright/issues/10232
+type _JustAnyShape = tuple[Never, Never, Never]
+
 ###
 
 # pyright reports a false positive `reportOverlappingOverload` error on numpy<2.1
@@ -52,16 +55,16 @@ class UnivariateSpline:
     #
     @overload  # 0d
     def __call__(self, /, x: onp.ToFloat, nu: onp.ToInt = 0, ext: _Ext | None = None) -> onp.Array0D[np.float64]: ...
+    @overload  # known shape
+    def __call__[ShapeT: tuple[int, ...]](  # type: ignore[overload-overlap,unused-ignore]  # mypy false positive on numpy<2.1
+        self, /, x: onp.ArrayND[npc.floating | npc.integer | np.bool, ShapeT], nu: onp.ToInt = 0, ext: _Ext | None = None
+    ) -> onp.ArrayND[np.float64, ShapeT]: ...
     @overload  # 1d
     def __call__(self, /, x: onp.ToFloatStrict1D, nu: onp.ToInt = 0, ext: _Ext | None = None) -> onp.Array1D[np.float64]: ...
     @overload  # 2d
     def __call__(self, /, x: onp.ToFloatStrict2D, nu: onp.ToInt = 0, ext: _Ext | None = None) -> onp.Array2D[np.float64]: ...
     @overload  # 3d
     def __call__(self, /, x: onp.ToFloatStrict3D, nu: onp.ToInt = 0, ext: _Ext | None = None) -> onp.Array3D[np.float64]: ...
-    @overload  # known shape
-    def __call__[ShapeT: tuple[int, ...]](
-        self, /, x: onp.ArrayND[npc.floating | npc.integer, ShapeT], nu: onp.ToInt = 0, ext: _Ext | None = None
-    ) -> onp.ArrayND[np.float64, ShapeT]: ...
     @overload  # ?d
     def __call__(self, /, x: onp.ToFloatND, nu: onp.ToInt = 0, ext: _Ext | None = None) -> onp.ArrayND[np.float64]: ...
 
@@ -133,6 +136,17 @@ class _BivariateSplineBase:  # undocumented
     def __call__(
         self, /, x: onp.ToFloat, y: onp.ToFloat, dx: onp.ToInt = 0, dy: onp.ToInt = 0, *, grid: Literal[False]
     ) -> onp.Array0D[np.float64]: ...
+    @overload  # ?d, grid=False  (workaround)
+    def __call__(
+        self,
+        /,
+        x: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+        y: onp.ToFloat | onp.ToFloatND,
+        dx: onp.ToInt = 0,
+        dy: onp.ToInt = 0,
+        *,
+        grid: Literal[False],
+    ) -> onp.ArrayND[np.float64]: ...
     @overload  # 1d, {0,1}d, grid=False
     def __call__(
         self,

@@ -19,6 +19,7 @@ from scipy.interpolate import (
 x: onp.Array1D[np.float64]
 y: onp.Array1D[np.float64]
 x2d: onp.Array2D[np.float64]
+_nd: onp.ArrayND[np.float64]
 _k: int
 _f32: np.float32
 _i64: np.int64
@@ -29,6 +30,7 @@ us = UnivariateSpline(x, y)
 assert_type(us, UnivariateSpline)
 assert_type(us(1.0), onp.Array0D[np.float64])
 assert_type(us(x), onp.Array1D[np.float64])
+assert_type(us(_nd), onp.ArrayND[np.float64])
 assert_type(us(x, _i64), onp.Array1D[np.float64])
 assert_type(us.get_knots(), onp.Array1D[np.float64])
 assert_type(us.get_coeffs(), onp.Array1D[np.float64])
@@ -94,6 +96,7 @@ assert_type(RectBivariateSpline(x, y, x2d, kx=_i64, ky=_i64, maxit=_i64), RectBi
 assert_type(rbs(x, y), onp.Array2D[np.float64])
 assert_type(rbs(x, y, grid=True), onp.Array2D[np.float64])
 assert_type(rbs(x, y, grid=False), onp.Array1D[np.float64])
+assert_type(rbs(_nd, _nd, grid=False), onp.ArrayND[np.float64])
 assert_type(rbs(x, y, dx=_i64), onp.Array2D[np.float64])
 assert_type(rbs.ev(x, y), onp.ArrayND[np.float64])
 assert_type(rbs.ev(x, y, dy=_i64), onp.ArrayND[np.float64])
