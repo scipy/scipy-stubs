@@ -17,7 +17,8 @@ def fun0(x: npt.NDArray[np.float64], y: npt.NDArray[np.float64]) -> npt.NDArray[
 def bc0(ya: npt.NDArray[np.float64], yb: npt.NDArray[np.float64]) -> npt.NDArray[np.float64]: ...
 
 res0 = solve_bvp(fun0, bc0, x, y)
-assert_type(res0.sol, PPoly)
+assert_type(res0.sol, PPoly[np.float64 | Any, tuple[int]])
+assert_type(res0.sol(0.5), onp.Array1D[np.float64 | Any])
 assert_type(res0.x, onp.Array1D[np.float64])
 assert_type(res0.y, onp.Array2D[np.float64])
 assert_type(res0.yp, onp.Array2D[np.float64])
@@ -28,7 +29,7 @@ def fun1(x: npt.NDArray[np.float64], y: npt.NDArray[np.float64], p: npt.NDArray[
 def bc1(ya: npt.NDArray[np.float64], yb: npt.NDArray[np.float64], p: npt.NDArray[np.float64]) -> npt.NDArray[np.float64]: ...
 
 res1 = solve_bvp(fun1, bc1, x, y, p=[6])
-assert_type(res1.sol, PPoly)
+assert_type(res1.sol, PPoly[np.float64 | Any, tuple[int]])
 assert_type(res1.p, onp.Array1D[np.float64] | Any)
 assert_type(res1.x, onp.Array1D[np.float64])
 assert_type(res1.y, onp.Array2D[np.float64])
