@@ -22,19 +22,6 @@ _Inexact64T = TypeVar("_Inexact64T", bound=np.float64 | np.complex128, default=n
 
 ###
 
-@overload  # f64 | c128 | int, real
-def tfqmr(
-    A: _ToLinearOperator[_Inexact64T | npc.integer | np.bool],
-    b: onp.ToFloat1D,
-    x0: onp.ToComplex1D | None = None,
-    *,
-    rtol: float = 1e-5,
-    atol: float = 0.0,
-    maxiter: int | None = None,
-    M: _ToLinearOperator[npc.inexact64 | npc.inexact32 | npc.integer | np.bool] | None = None,
-    callback: _Callback[_Inexact64T] | None = None,
-    show: bool = False,
-) -> tuple[onp.Array1D[_Inexact64T], int]: ...
 @overload  # f32 | c64, same or f32 | i64
 def tfqmr[Inexact32T: np.float32 | np.complex64](
     A: _ToLinearOperator[Inexact32T],
@@ -48,6 +35,19 @@ def tfqmr[Inexact32T: np.float32 | np.complex64](
     callback: _Callback[Inexact32T] | None = None,
     show: bool = False,
 ) -> tuple[onp.Array1D[Inexact32T], int]: ...
+@overload  # f64 | c128 | int, real
+def tfqmr(
+    A: _ToLinearOperator[_Inexact64T | npc.integer | np.bool],
+    b: onp.ToFloat1D,
+    x0: onp.ToComplex1D | None = None,
+    *,
+    rtol: float = 1e-5,
+    atol: float = 0.0,
+    maxiter: int | None = None,
+    M: _ToLinearOperator[npc.inexact64 | npc.inexact32 | npc.integer | np.bool] | None = None,
+    callback: _Callback[_Inexact64T] | None = None,
+    show: bool = False,
+) -> tuple[onp.Array1D[_Inexact64T], int]: ...
 @overload  # any, c128
 def tfqmr(
     A: _ToLinearOperator[npc.inexact64 | npc.inexact32 | npc.integer | np.bool],
