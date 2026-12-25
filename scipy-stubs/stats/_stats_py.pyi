@@ -5728,7 +5728,7 @@ def power_divergence(
 @overload  # 1d ~f32
 def power_divergence(
     f_obs: onp.ToJustFloat32Strict1D,
-    f_exp: onp.ToJustFloat32Strict1D | None = None,
+    f_exp: op.JustFloat | op.JustInt | onp.ToJustFloat32Strict1D | None = None,
     ddof: int = 0,
     axis: int | None = 0,
     lambda_: PowerDivergenceStatistic | float | None = None,
@@ -5783,7 +5783,7 @@ def power_divergence(
 @overload  # ?d ~f32, axis=None (keyword)
 def power_divergence(
     f_obs: onp.ToJustFloat32_ND,
-    f_exp: onp.ToJustFloat32_ND | None = None,
+    f_exp: op.JustFloat | op.JustInt | onp.ToJustFloat32_ND | None = None,
     ddof: int = 0,
     *,
     axis: None,
@@ -5794,7 +5794,7 @@ def power_divergence(
 @overload  # ?d ~f32, keepdims=True
 def power_divergence(
     f_obs: onp.ToJustFloat32_ND,
-    f_exp: onp.ToJustFloat32_ND | None = None,
+    f_exp: op.JustFloat | op.JustInt | onp.ToJustFloat32_ND | None = None,
     ddof: int = 0,
     axis: int | tuple[int, ...] | None = 0,
     lambda_: PowerDivergenceStatistic | float | None = None,
@@ -5851,7 +5851,7 @@ def chisquare(
 @overload  # ?d ~f32  (workaround)
 def chisquare(
     f_obs: _AsFloat32StrictND,
-    f_exp: onp.ToJustFloat32_ND | None = None,
+    f_exp: op.JustFloat | op.JustInt | onp.ToJustFloat32_ND | None = None,
     ddof: int = 0,
     axis: int = 0,
     *,
@@ -5873,7 +5873,7 @@ def chisquare(
 @overload  # 1d ~f32
 def chisquare(
     f_obs: onp.ToJustFloat32Strict1D,
-    f_exp: onp.ToJustFloat32Strict1D | None = None,
+    f_exp: op.JustFloat | op.JustInt | onp.ToJustFloat32Strict1D | None = None,
     ddof: int = 0,
     axis: int | None = 0,
     *,
@@ -5928,7 +5928,7 @@ def chisquare(
 @overload  # ?d ~f32, axis=None (keyword)
 def chisquare(
     f_obs: onp.ToJustFloat32_ND,
-    f_exp: onp.ToJustFloat32_ND | None = None,
+    f_exp: op.JustFloat | op.JustInt | onp.ToJustFloat32_ND | None = None,
     ddof: int = 0,
     *,
     axis: None,
@@ -5939,7 +5939,7 @@ def chisquare(
 @overload  # ?d ~f32, keepdims=True
 def chisquare(
     f_obs: onp.ToJustFloat32_ND,
-    f_exp: onp.ToJustFloat32_ND | None = None,
+    f_exp: op.JustFloat | op.JustInt | onp.ToJustFloat32_ND | None = None,
     ddof: int = 0,
     axis: int | tuple[int, ...] | None = 0,
     *,
