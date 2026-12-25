@@ -443,8 +443,11 @@ assert_type(_tf_disc_f32.output(None, _f64_1d), tuple[_VecF64, _MatF64])
 assert_type(_zpk_disc_f32.output(None, _f64_1d), tuple[_VecF64, _MatF64])
 assert_type(_ss_disc_f32.output(None, _f64_1d), tuple[_VecF64, _MatF64, _MatF64])
 assert_type(_tf_disc_f64.output(None, _f64_1d), tuple[_VecF64, _MatF64])
+assert_type(_tf_disc_f64.output(_f64_1d, None), tuple[_VecF64, _MatF64])
 assert_type(_zpk_disc_f64.output(None, _f64_1d), tuple[_VecF64, _MatF64])
+assert_type(_zpk_disc_f64.output(_f64_1d, None), tuple[_VecF64, _MatF64])
 assert_type(_ss_disc_f64.output(None, _f64_1d), tuple[_VecF64, _MatF64, _MatF64])
+assert_type(_ss_disc_f64.output(_f64_1d, None), tuple[_VecF64, _MatF64, _MatF64])
 
 ###
 # dimpulse
