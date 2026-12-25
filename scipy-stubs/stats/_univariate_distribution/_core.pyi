@@ -184,6 +184,10 @@ class _BaseDistribution(_ProbabilityDistribution[_XT_co], Generic[_XT_co, _Shape
 
     #
     @override
+    @overload  # shape: >=1-d  (first for mypy and pyright)
+    def sample(
+        self: _BaseDist0[_XT], /, shape: _ShapeT1, *, method: _SampleMethod | None = None, rng: _ToQRNG = None
+    ) -> onp.ArrayND[_XT, _ShapeT1]: ...
     @overload
     def sample(
         self: _BaseDist0[_XT], /, shape: tuple[()] = (), *, method: _SampleMethod | None = None, rng: _ToQRNG = None
@@ -194,16 +198,7 @@ class _BaseDistribution(_ProbabilityDistribution[_XT_co], Generic[_XT_co, _Shape
     ) -> onp.Array1D[_XT]: ...
     @overload
     def sample(
-        self: _BaseDist0[_XT], /, shape: _ShapeT1, *, method: _SampleMethod | None = None, rng: _ToQRNG = None
-    ) -> onp.ArrayND[_XT, _ShapeT1]: ...
-    @overload
-    def sample(
-        self: _BaseDistribution[_XT, _ShapeT1],
-        /,
-        shape: tuple[()] = (),
-        *,
-        method: _SampleMethod | None = None,
-        rng: _ToQRNG = None,
+        self: _BaseDistribution[_XT, _ShapeT1], /, *, method: _SampleMethod | None = None, rng: _ToQRNG = None
     ) -> onp.ArrayND[_XT, _ShapeT1]: ...
     @overload
     def sample(
