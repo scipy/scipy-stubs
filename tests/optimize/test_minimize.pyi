@@ -39,6 +39,7 @@ _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 _f64_nd: onp.ArrayND[np.float64]
 _f64_1d_list: list[onp.Array1D[np.float64]]
+_constraint = {"type": "ineq", "fun": _g_1d}
 
 ###
 
@@ -77,6 +78,8 @@ assert_type(minimize(_f_float, _f64_1d, bounds=_f64_2d).fun, float)
 assert_type(minimize(_f_float, _f64_1d, bounds=[(0, None), (None, 1)]).fun, float)
 assert_type(minimize(_f_float, _f64_1d, bounds=Bounds(0, 1)).fun, float)
 
+assert_type(minimize(_f_float, _f64_1d, method="SLSQP", constraints=_constraint).fun, float)
+assert_type(minimize(_f_float, _f64_1d, method="SLSQP", constraints=(_constraint, _constraint)).fun, float)
 assert_type(minimize(_f_float, _f64_1d, method="SLSQP", constraints={"type": "ineq", "fun": _g_1d, "jac": _dg_2d}).fun, float)
 assert_type(minimize(_f_float, _f64_1d, constraints=NonlinearConstraint(_g_1d, 0, 1, keep_feasible=_bool_1d)).fun, float)
 assert_type(minimize(_f_float, _f64_1d, constraints=[{"type": "eq", "fun": lambda x: x[0]}]).fun, float)

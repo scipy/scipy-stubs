@@ -50,7 +50,7 @@ class _ConstraintDict(TypedDict):
     jac: NotRequired[Callable[Concatenate[_Float1D, ...], onp.ToFloat1D | onp.ToFloat2D]]
     args: NotRequired[_Args]
 
-type Constraint = LinearConstraint | NonlinearConstraint | _ConstraintDict
+type Constraint = LinearConstraint | NonlinearConstraint | _ConstraintDict | dict[str, Any]
 type Constraints = Constraint | Sequence[Constraint]
 
 type Solver = Literal["minimize", "minimize_scalar", "root", "root_scalar", "linprog", "quadratic_assignment"]
