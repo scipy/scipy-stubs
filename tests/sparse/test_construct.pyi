@@ -2,6 +2,7 @@ from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy.compat as npc
+from optype.test import assert_subtype
 
 import scipy.sparse as sparse
 from ._types import (
@@ -51,6 +52,7 @@ dense_nd: np.ndarray[tuple[int, ...], np.dtype[ScalarType]]
 sctype: type[ScalarType]
 _dtype_str: str
 _dtype_str_opt: str | None
+_dtype_any: np.dtype[Any]
 
 int_list: list[int]
 _int_2d: list[list[int]]
@@ -103,6 +105,7 @@ assert_type(sparse.diags_array(dense_nd), sparse.dia_array[ScalarType])
 assert_type(sparse.diags_array(dense_nd, dtype=int), sparse.dia_array[np.int_])
 assert_type(sparse.diags_array(dense_1d_list, offsets=_i64_nd), sparse.dia_array[ScalarType])
 assert_type(sparse.diags_array(dense_1d, shape=[5, 5]), sparse.dia_array[ScalarType])
+assert_subtype[sparse.dia_array[np.float64]](sparse.diags_array(dense_1d, dtype=_dtype_any))
 # diags (legacy, `diags_array` is preferred)
 assert_type(sparse.diags(dense_1d), sparse.dia_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(sparse.diags(dense_1d, format="bsr"), sparse.bsr_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
@@ -372,6 +375,7 @@ assert_type(sparse.hstack([csc_arr, csc_arr], format="lil", dtype=np.complex64),
 assert_type(sparse.hstack([csr_mat, dense_2d]), Any)
 sparse.hstack([dia_arr, csr_arr]).tocsr()
 assert_type(sparse.hstack([csr_arr, None]), Any)
+assert_subtype[sparse.csr_array[np.float64]](sparse.hstack([csr_arr, csr_arr], format="csr", dtype=_dtype_any))
 
 ###
 # vstack
@@ -420,6 +424,7 @@ assert_type(sparse.vstack([csc_arr, csc_arr], format="dok", dtype=np.complex64),
 assert_type(sparse.vstack([csc_arr, csc_arr], format="lil", dtype=np.complex64), sparse.lil_array[np.complex64])
 assert_type(sparse.vstack([csr_arr, dense_1d], format="csr"), Any)
 assert_type(sparse.vstack([csr_arr, None], format="csr"), Any)
+assert_subtype[sparse.csr_array[np.float64]](sparse.vstack([csr_arr, csr_arr], format="csr", dtype=_dtype_any))
 sparse.vstack([dia_arr, csr_arr]).tocsr()
 
 ###
@@ -442,6 +447,7 @@ assert_type(sparse.block_array([[coo_arr, None]], format="bsr", dtype="float"), 
 assert_type(sparse.block_array([[dia_arr], [None]], format="dok", dtype=complex), sparse.dok_array[np.complex128])
 # NOTE: mypy reports false positive errors here, because of join vs. union approach
 assert_type(sparse.block_array([[csr_arr, None], [None, dok_arr]], format="dia"), sparse.dia_array[ScalarType])  # type: ignore[assert-type]
+assert_subtype[sparse.csr_array[np.float64]](sparse.block_array([[csr_arr, csr_arr]], format="csr", dtype=_dtype_any))
 
 # bmat (legacy, `block_array` is preferred)
 assert_type(sparse.bmat([[bsr_mat]]), sparse.coo_matrix[ScalarType])
@@ -493,6 +499,7 @@ assert_type(sparse.block_diag([any_arr, any_arr], format="csr", dtype=complex), 
 assert_type(sparse.block_diag([any_arr, any_arr], format="dia", dtype="int"), sparse.dia_array[np.int_])
 assert_type(sparse.block_diag([any_arr, any_arr], format="dok", dtype="bool"), sparse.dok_array[np.bool, tuple[int, int]])
 assert_type(sparse.block_diag([any_arr, any_arr], format="lil", dtype=np.complex64), sparse.lil_array[np.complex64])
+assert_subtype[sparse.csr_array[np.float64]](sparse.block_diag([csr_arr, csr_arr], format="csr", dtype=_dtype_any))
 
 ###
 # random_array

@@ -217,6 +217,76 @@ def diags_array[ScalarT: _Numeric](
     format: _FmtLIL,
     dtype: None = None,
 ) -> lil_array[ScalarT]: ...
+@overload  # diagonals: <unknown>, format: "dia" | None, dtype: float64-like
+def diags_array(
+    diagonals: _ToComplex1D2D,
+    /,
+    *,
+    offsets: _Offsets = 0,
+    shape: _ToDiagsShape | None = None,
+    format: _FmtDIA | None = None,
+    dtype: onp.AnyFloat64DType,
+) -> dia_array[np.float64]: ...
+@overload  # diagonals: <unknown>, format: "bsr", dtype: float64-like
+def diags_array(
+    diagonals: _ToComplex1D2D,
+    /,
+    *,
+    offsets: _Offsets = 0,
+    shape: _ToDiagsShape | None = None,
+    format: _FmtBSR,
+    dtype: onp.AnyFloat64DType,
+) -> bsr_array[np.float64]: ...
+@overload  # diagonals: <unknown>, format: "coo", dtype: float64-like
+def diags_array(
+    diagonals: _ToComplex1D2D,
+    /,
+    *,
+    offsets: _Offsets = 0,
+    shape: _ToDiagsShape | None = None,
+    format: _FmtCOO,
+    dtype: onp.AnyFloat64DType,
+) -> _COOArray2D[np.float64]: ...
+@overload  # diagonals: <unknown>, format: "csc", dtype: float64-like
+def diags_array(
+    diagonals: _ToComplex1D2D,
+    /,
+    *,
+    offsets: _Offsets = 0,
+    shape: _ToDiagsShape | None = None,
+    format: _FmtCSC,
+    dtype: onp.AnyFloat64DType,
+) -> csc_array[np.float64]: ...
+@overload  # diagonals: <unknown>, format: "csr", dtype: float64-like
+def diags_array(
+    diagonals: _ToComplex1D2D,
+    /,
+    *,
+    offsets: _Offsets = 0,
+    shape: _ToDiagsShape | None = None,
+    format: _FmtCSR,
+    dtype: onp.AnyFloat64DType,
+) -> _CSRArray2D[np.float64]: ...
+@overload  # diagonals: <unknown>, format: "dok", dtype: float64-like
+def diags_array(
+    diagonals: _ToComplex1D2D,
+    /,
+    *,
+    offsets: _Offsets = 0,
+    shape: _ToDiagsShape | None = None,
+    format: _FmtDOK,
+    dtype: onp.AnyFloat64DType,
+) -> _DOKArray2D[np.float64]: ...
+@overload  # diagonals: <unknown>, format: "lil", dtype: float64-like
+def diags_array(
+    diagonals: _ToComplex1D2D,
+    /,
+    *,
+    offsets: _Offsets = 0,
+    shape: _ToDiagsShape | None = None,
+    format: _FmtLIL,
+    dtype: onp.AnyFloat64DType,
+) -> lil_array[np.float64]: ...
 @overload  # diagonals: <unknown>, format: "dia" | None, dtype: bool-like
 def diags_array(
     diagonals: _ToComplex1D2D,
@@ -357,76 +427,6 @@ def diags_array(
     format: _FmtLIL,
     dtype: onp.AnyIntDType,
 ) -> lil_array[np.int_]: ...
-@overload  # diagonals: <unknown>, format: "dia" | None, dtype: float64-like
-def diags_array(
-    diagonals: _ToComplex1D2D,
-    /,
-    *,
-    offsets: _Offsets = 0,
-    shape: _ToDiagsShape | None = None,
-    format: _FmtDIA | None = None,
-    dtype: onp.AnyFloat64DType,
-) -> dia_array[np.float64]: ...
-@overload  # diagonals: <unknown>, format: "bsr", dtype: float64-like
-def diags_array(
-    diagonals: _ToComplex1D2D,
-    /,
-    *,
-    offsets: _Offsets = 0,
-    shape: _ToDiagsShape | None = None,
-    format: _FmtBSR,
-    dtype: onp.AnyFloat64DType,
-) -> bsr_array[np.float64]: ...
-@overload  # diagonals: <unknown>, format: "coo", dtype: float64-like
-def diags_array(
-    diagonals: _ToComplex1D2D,
-    /,
-    *,
-    offsets: _Offsets = 0,
-    shape: _ToDiagsShape | None = None,
-    format: _FmtCOO,
-    dtype: onp.AnyFloat64DType,
-) -> _COOArray2D[np.float64]: ...
-@overload  # diagonals: <unknown>, format: "csc", dtype: float64-like
-def diags_array(
-    diagonals: _ToComplex1D2D,
-    /,
-    *,
-    offsets: _Offsets = 0,
-    shape: _ToDiagsShape | None = None,
-    format: _FmtCSC,
-    dtype: onp.AnyFloat64DType,
-) -> csc_array[np.float64]: ...
-@overload  # diagonals: <unknown>, format: "csr", dtype: float64-like
-def diags_array(
-    diagonals: _ToComplex1D2D,
-    /,
-    *,
-    offsets: _Offsets = 0,
-    shape: _ToDiagsShape | None = None,
-    format: _FmtCSR,
-    dtype: onp.AnyFloat64DType,
-) -> _CSRArray2D[np.float64]: ...
-@overload  # diagonals: <unknown>, format: "dok", dtype: float64-like
-def diags_array(
-    diagonals: _ToComplex1D2D,
-    /,
-    *,
-    offsets: _Offsets = 0,
-    shape: _ToDiagsShape | None = None,
-    format: _FmtDOK,
-    dtype: onp.AnyFloat64DType,
-) -> _DOKArray2D[np.float64]: ...
-@overload  # diagonals: <unknown>, format: "lil", dtype: float64-like
-def diags_array(
-    diagonals: _ToComplex1D2D,
-    /,
-    *,
-    offsets: _Offsets = 0,
-    shape: _ToDiagsShape | None = None,
-    format: _FmtLIL,
-    dtype: onp.AnyFloat64DType,
-) -> lil_array[np.float64]: ...
 @overload  # diagonals: <unknown>, format: "dia" | None, dtype: complex128-like
 def diags_array(
     diagonals: _ToComplex1D2D,
@@ -1642,6 +1642,24 @@ def hstack[ScalarT: _Numeric](blocks: Seq[_SpArray2D[ScalarT]], format: _FmtDIA,
 def hstack[ScalarT: _Numeric](blocks: Seq[_SpArray2D[ScalarT]], format: _FmtDOK, dtype: None = None) -> _DOKArray2D[ScalarT]: ...
 @overload  # sparray, format: "lil", dtype: <default>
 def hstack[ScalarT: _Numeric](blocks: Seq[_SpArray2D[ScalarT]], format: _FmtLIL, dtype: None = None) -> lil_array[ScalarT]: ...
+@overload  # sparray, format: <default>, dtype: float64-like
+def hstack[T: sparray | spmatrix](
+    blocks: Seq[_CanStackAs[np.float64, T]], format: None = None, *, dtype: onp.AnyFloat64DType
+) -> T: ...
+@overload  # sparray, format: "bsr", dtype: float64-like
+def hstack(blocks: Seq[sparray], format: _FmtBSR, dtype: onp.AnyFloat64DType) -> bsr_array[np.float64]: ...
+@overload  # sparray, format: "coo", dtype: float64-like
+def hstack(blocks: Seq[sparray], format: _FmtCOO, dtype: onp.AnyFloat64DType) -> _COOArray2D[np.float64]: ...
+@overload  # sparray, format: "csc", dtype: float64-like
+def hstack(blocks: Seq[sparray], format: _FmtCSC, dtype: onp.AnyFloat64DType) -> csc_array[np.float64]: ...
+@overload  # sparray, format: "csr", dtype: float64-like
+def hstack(blocks: Seq[sparray], format: _FmtCSR, dtype: onp.AnyFloat64DType) -> _CSRArray2D[np.float64]: ...
+@overload  # sparray, format: "dia", dtype: float64-like
+def hstack(blocks: Seq[sparray], format: _FmtDIA, dtype: onp.AnyFloat64DType) -> dia_array[np.float64]: ...
+@overload  # sparray, format: "dok", dtype: float64-like
+def hstack(blocks: Seq[sparray], format: _FmtDOK, dtype: onp.AnyFloat64DType) -> _DOKArray2D[np.float64]: ...
+@overload  # sparray, format: "lil", dtype: float64-like
+def hstack(blocks: Seq[sparray], format: _FmtLIL, dtype: onp.AnyFloat64DType) -> lil_array[np.float64]: ...
 @overload  # sparray, format: <default>, dtype: bool-like
 def hstack[T: sparray | spmatrix](blocks: Seq[_CanStackAs[np.bool, T]], format: None = None, *, dtype: onp.AnyBoolDType) -> T: ...
 @overload  # sparray, format: "bsr", dtype: bool-like
@@ -1674,24 +1692,6 @@ def hstack(blocks: Seq[sparray], format: _FmtDIA, dtype: onp.AnyIntDType) -> dia
 def hstack(blocks: Seq[sparray], format: _FmtDOK, dtype: onp.AnyIntDType) -> _DOKArray2D[np.int_]: ...
 @overload  # sparray, format: "lil", dtype: int-like
 def hstack(blocks: Seq[sparray], format: _FmtLIL, dtype: onp.AnyIntDType) -> lil_array[np.int_]: ...
-@overload  # sparray, format: <default>, dtype: float64-like
-def hstack[T: sparray | spmatrix](
-    blocks: Seq[_CanStackAs[np.float64, T]], format: None = None, *, dtype: onp.AnyFloat64DType
-) -> T: ...
-@overload  # sparray, format: "bsr", dtype: float64-like
-def hstack(blocks: Seq[sparray], format: _FmtBSR, dtype: onp.AnyFloat64DType) -> bsr_array[np.float64]: ...
-@overload  # sparray, format: "coo", dtype: float64-like
-def hstack(blocks: Seq[sparray], format: _FmtCOO, dtype: onp.AnyFloat64DType) -> _COOArray2D[np.float64]: ...
-@overload  # sparray, format: "csc", dtype: float64-like
-def hstack(blocks: Seq[sparray], format: _FmtCSC, dtype: onp.AnyFloat64DType) -> csc_array[np.float64]: ...
-@overload  # sparray, format: "csr", dtype: float64-like
-def hstack(blocks: Seq[sparray], format: _FmtCSR, dtype: onp.AnyFloat64DType) -> _CSRArray2D[np.float64]: ...
-@overload  # sparray, format: "dia", dtype: float64-like
-def hstack(blocks: Seq[sparray], format: _FmtDIA, dtype: onp.AnyFloat64DType) -> dia_array[np.float64]: ...
-@overload  # sparray, format: "dok", dtype: float64-like
-def hstack(blocks: Seq[sparray], format: _FmtDOK, dtype: onp.AnyFloat64DType) -> _DOKArray2D[np.float64]: ...
-@overload  # sparray, format: "lil", dtype: float64-like
-def hstack(blocks: Seq[sparray], format: _FmtLIL, dtype: onp.AnyFloat64DType) -> lil_array[np.float64]: ...
 @overload  # sparray, format: <default>, dtype: complex128-like
 def hstack[T: sparray | spmatrix](
     blocks: Seq[_CanStackAs[np.complex128, T]], format: None = None, *, dtype: onp.AnyComplex128DType
@@ -1769,6 +1769,24 @@ def vstack[ScalarT: _Numeric](blocks: Seq[_SpArray2D[ScalarT]], format: _FmtDIA,
 def vstack[ScalarT: _Numeric](blocks: Seq[_SpArray2D[ScalarT]], format: _FmtDOK, dtype: None = None) -> _DOKArray2D[ScalarT]: ...
 @overload  # sparray, format: "lil", dtype: <default>
 def vstack[ScalarT: _Numeric](blocks: Seq[_SpArray2D[ScalarT]], format: _FmtLIL, dtype: None = None) -> lil_array[ScalarT]: ...
+@overload  # sparray, format: <default>, dtype: float64-like
+def vstack[T: sparray | spmatrix](
+    blocks: Seq[_CanStackAs[np.float64, T]], format: None = None, *, dtype: onp.AnyFloat64DType
+) -> T: ...
+@overload  # sparray, format: "bsr", dtype: float64-like
+def vstack(blocks: Seq[sparray], format: _FmtBSR, dtype: onp.AnyFloat64DType) -> bsr_array[np.float64]: ...
+@overload  # sparray, format: "coo", dtype: float64-like
+def vstack(blocks: Seq[sparray], format: _FmtCOO, dtype: onp.AnyFloat64DType) -> _COOArray2D[np.float64]: ...
+@overload  # sparray, format: "csc", dtype: float64-like
+def vstack(blocks: Seq[sparray], format: _FmtCSC, dtype: onp.AnyFloat64DType) -> csc_array[np.float64]: ...
+@overload  # sparray, format: "csr", dtype: float64-like
+def vstack(blocks: Seq[sparray], format: _FmtCSR, dtype: onp.AnyFloat64DType) -> _CSRArray2D[np.float64]: ...
+@overload  # sparray, format: "dia", dtype: float64-like
+def vstack(blocks: Seq[sparray], format: _FmtDIA, dtype: onp.AnyFloat64DType) -> dia_array[np.float64]: ...
+@overload  # sparray, format: "dok", dtype: float64-like
+def vstack(blocks: Seq[sparray], format: _FmtDOK, dtype: onp.AnyFloat64DType) -> _DOKArray2D[np.float64]: ...
+@overload  # sparray, format: "lil", dtype: float64-like
+def vstack(blocks: Seq[sparray], format: _FmtLIL, dtype: onp.AnyFloat64DType) -> lil_array[np.float64]: ...
 @overload  # sparray, format: <default>, dtype: bool-like
 def vstack[T: sparray | spmatrix](blocks: Seq[_CanStackAs[np.bool, T]], format: None = None, *, dtype: onp.AnyBoolDType) -> T: ...
 @overload  # sparray, format: "bsr", dtype: bool-like
@@ -1801,24 +1819,6 @@ def vstack(blocks: Seq[sparray], format: _FmtDIA, dtype: onp.AnyIntDType) -> dia
 def vstack(blocks: Seq[sparray], format: _FmtDOK, dtype: onp.AnyIntDType) -> _DOKArray2D[np.int_]: ...
 @overload  # sparray, format: "lil", dtype: int-like
 def vstack(blocks: Seq[sparray], format: _FmtLIL, dtype: onp.AnyIntDType) -> lil_array[np.int_]: ...
-@overload  # sparray, format: <default>, dtype: float64-like
-def vstack[T: sparray | spmatrix](
-    blocks: Seq[_CanStackAs[np.float64, T]], format: None = None, *, dtype: onp.AnyFloat64DType
-) -> T: ...
-@overload  # sparray, format: "bsr", dtype: float64-like
-def vstack(blocks: Seq[sparray], format: _FmtBSR, dtype: onp.AnyFloat64DType) -> bsr_array[np.float64]: ...
-@overload  # sparray, format: "coo", dtype: float64-like
-def vstack(blocks: Seq[sparray], format: _FmtCOO, dtype: onp.AnyFloat64DType) -> _COOArray2D[np.float64]: ...
-@overload  # sparray, format: "csc", dtype: float64-like
-def vstack(blocks: Seq[sparray], format: _FmtCSC, dtype: onp.AnyFloat64DType) -> csc_array[np.float64]: ...
-@overload  # sparray, format: "csr", dtype: float64-like
-def vstack(blocks: Seq[sparray], format: _FmtCSR, dtype: onp.AnyFloat64DType) -> _CSRArray2D[np.float64]: ...
-@overload  # sparray, format: "dia", dtype: float64-like
-def vstack(blocks: Seq[sparray], format: _FmtDIA, dtype: onp.AnyFloat64DType) -> dia_array[np.float64]: ...
-@overload  # sparray, format: "dok", dtype: float64-like
-def vstack(blocks: Seq[sparray], format: _FmtDOK, dtype: onp.AnyFloat64DType) -> _DOKArray2D[np.float64]: ...
-@overload  # sparray, format: "lil", dtype: float64-like
-def vstack(blocks: Seq[sparray], format: _FmtLIL, dtype: onp.AnyFloat64DType) -> lil_array[np.float64]: ...
 @overload  # sparray, format: <default>, dtype: complex128-like
 def vstack[T: sparray | spmatrix](
     blocks: Seq[_CanStackAs[np.complex128, T]], format: None = None, *, dtype: onp.AnyComplex128DType
@@ -1917,6 +1917,22 @@ def block_array[ScalarT: _Numeric](
 def block_array[ScalarT: _Numeric](
     blocks: _ToBlocksSpArray[ScalarT], *, format: _FmtLIL, dtype: None = None
 ) -> lil_array[ScalarT]: ...
+@overload  # blocks: <known, float64>, format: <default>, dtype: float64-like
+def block_array[T](blocks: _ToBlocksCanStackAs[np.float64, T], *, format: None = None, dtype: onp.AnyFloat64DType) -> T: ...
+@overload  # blocks: <unknown, unknown>, format: "bsr", dtype: float64-like
+def block_array(blocks: _ToBlocksUnkown, *, format: _FmtBSR, dtype: onp.AnyFloat64DType) -> bsr_array[np.float64]: ...
+@overload  # blocks: <unknown, unknown>, format: "coo", dtype: float64-like
+def block_array(blocks: _ToBlocksUnkown, *, format: _FmtCOO, dtype: onp.AnyFloat64DType) -> _COOArray2D[np.float64]: ...
+@overload  # blocks: <unknown, unknown>, format: "csc", dtype: float64-like
+def block_array(blocks: _ToBlocksUnkown, *, format: _FmtCSC, dtype: onp.AnyFloat64DType) -> csc_array[np.float64]: ...
+@overload  # blocks: <unknown, unknown>, format: "csr", dtype: float64-like
+def block_array(blocks: _ToBlocksUnkown, *, format: _FmtCSR, dtype: onp.AnyFloat64DType) -> _CSRArray2D[np.float64]: ...
+@overload  # blocks: <unknown, unknown>, format: "dia", dtype: float64-like
+def block_array(blocks: _ToBlocksUnkown, *, format: _FmtDIA, dtype: onp.AnyFloat64DType) -> dia_array[np.float64]: ...
+@overload  # blocks: <unknown, unknown>, format: "dok", dtype: float64-like
+def block_array(blocks: _ToBlocksUnkown, *, format: _FmtDOK, dtype: onp.AnyFloat64DType) -> _DOKArray2D[np.float64]: ...
+@overload  # blocks: <unknown, unknown>, format: "lil", dtype: float64-like
+def block_array(blocks: _ToBlocksUnkown, *, format: _FmtLIL, dtype: onp.AnyFloat64DType) -> lil_array[np.float64]: ...
 @overload  # blocks: <known, bool_>, format: <default>, dtype: bool-like
 def block_array[T](blocks: _ToBlocksCanStackAs[np.bool, T], *, format: None = None, dtype: onp.AnyBoolDType) -> T: ...
 @overload  # blocks: <unknown, unknown>, format: "bsr", dtype: bool-like
@@ -1949,22 +1965,6 @@ def block_array(blocks: _ToBlocksUnkown, *, format: _FmtDIA, dtype: onp.AnyIntDT
 def block_array(blocks: _ToBlocksUnkown, *, format: _FmtDOK, dtype: onp.AnyIntDType) -> _DOKArray2D[np.int_]: ...
 @overload  # blocks: <unknown, unknown>, format: "lil", dtype: int-like
 def block_array(blocks: _ToBlocksUnkown, *, format: _FmtLIL, dtype: onp.AnyIntDType) -> lil_array[np.int_]: ...
-@overload  # blocks: <known, float64>, format: <default>, dtype: float64-like
-def block_array[T](blocks: _ToBlocksCanStackAs[np.float64, T], *, format: None = None, dtype: onp.AnyFloat64DType) -> T: ...
-@overload  # blocks: <unknown, unknown>, format: "bsr", dtype: float64-like
-def block_array(blocks: _ToBlocksUnkown, *, format: _FmtBSR, dtype: onp.AnyFloat64DType) -> bsr_array[np.float64]: ...
-@overload  # blocks: <unknown, unknown>, format: "coo", dtype: float64-like
-def block_array(blocks: _ToBlocksUnkown, *, format: _FmtCOO, dtype: onp.AnyFloat64DType) -> _COOArray2D[np.float64]: ...
-@overload  # blocks: <unknown, unknown>, format: "csc", dtype: float64-like
-def block_array(blocks: _ToBlocksUnkown, *, format: _FmtCSC, dtype: onp.AnyFloat64DType) -> csc_array[np.float64]: ...
-@overload  # blocks: <unknown, unknown>, format: "csr", dtype: float64-like
-def block_array(blocks: _ToBlocksUnkown, *, format: _FmtCSR, dtype: onp.AnyFloat64DType) -> _CSRArray2D[np.float64]: ...
-@overload  # blocks: <unknown, unknown>, format: "dia", dtype: float64-like
-def block_array(blocks: _ToBlocksUnkown, *, format: _FmtDIA, dtype: onp.AnyFloat64DType) -> dia_array[np.float64]: ...
-@overload  # blocks: <unknown, unknown>, format: "dok", dtype: float64-like
-def block_array(blocks: _ToBlocksUnkown, *, format: _FmtDOK, dtype: onp.AnyFloat64DType) -> _DOKArray2D[np.float64]: ...
-@overload  # blocks: <unknown, unknown>, format: "lil", dtype: float64-like
-def block_array(blocks: _ToBlocksUnkown, *, format: _FmtLIL, dtype: onp.AnyFloat64DType) -> lil_array[np.float64]: ...
 @overload  # blocks: <known, complex128>, format: <default>, dtype: complex128-like
 def block_array[T](blocks: _ToBlocksCanStackAs[np.complex128, T], *, format: None = None, dtype: onp.AnyComplex128DType) -> T: ...
 @overload  # blocks: <unknown, unknown>, format: "bsr", dtype: complex128-like
@@ -2109,6 +2109,22 @@ def block_diag[ScalarT: _Numeric](
 def block_diag[ScalarT: _Numeric](
     mats: Iterable[sparray[ScalarT]], format: _FmtLIL, dtype: None = None
 ) -> lil_array[ScalarT]: ...
+@overload  # mats: <array, unknown>, format: <default>, dtype: float64-like
+def block_diag(
+    mats: Iterable[sparray], format: _FmtCOO | None = None, *, dtype: onp.AnyFloat64DType
+) -> _COOArray2D[np.float64]: ...
+@overload  # mats: <array, unknown>, format: "bsr", dtype: float64-like
+def block_diag(mats: Iterable[sparray], format: _FmtBSR, dtype: onp.AnyFloat64DType) -> bsr_array[np.float64]: ...
+@overload  # mats: <array, unknown>, format: "csc", dtype: float64-like
+def block_diag(mats: Iterable[sparray], format: _FmtCSC, dtype: onp.AnyFloat64DType) -> csc_array[np.float64]: ...
+@overload  # mats: <array, unknown>, format: "csr", dtype: float64-like
+def block_diag(mats: Iterable[sparray], format: _FmtCSR, dtype: onp.AnyFloat64DType) -> _CSRArray2D[np.float64]: ...
+@overload  # mats: <array, unknown>, format: "dia", dtype: float64-like
+def block_diag(mats: Iterable[sparray], format: _FmtDIA, dtype: onp.AnyFloat64DType) -> dia_array[np.float64]: ...
+@overload  # mats: <array, unknown>, format: "dok", dtype: float64-like
+def block_diag(mats: Iterable[sparray], format: _FmtDOK, dtype: onp.AnyFloat64DType) -> _DOKArray2D[np.float64]: ...
+@overload  # mats: <array, unknown>, format: "lil", dtype: float64-like
+def block_diag(mats: Iterable[sparray], format: _FmtLIL, dtype: onp.AnyFloat64DType) -> lil_array[np.float64]: ...
 @overload  # mats: <array, unknown>, format: <default>, dtype: bool-like
 def block_diag(mats: Iterable[sparray], format: _FmtCOO | None = None, *, dtype: onp.AnyBoolDType) -> _COOArray2D[np.bool]: ...
 @overload  # mats: <array, unknown>, format: "bsr", dtype: bool-like
@@ -2137,22 +2153,6 @@ def block_diag(mats: Iterable[sparray], format: _FmtDIA, dtype: onp.AnyIntDType)
 def block_diag(mats: Iterable[sparray], format: _FmtDOK, dtype: onp.AnyIntDType) -> _DOKArray2D[np.int_]: ...
 @overload  # mats: <array, unknown>, format: "lil", dtype: int-like
 def block_diag(mats: Iterable[sparray], format: _FmtLIL, dtype: onp.AnyIntDType) -> lil_array[np.int_]: ...
-@overload  # mats: <array, unknown>, format: <default>, dtype: float64-like
-def block_diag(
-    mats: Iterable[sparray], format: _FmtCOO | None = None, *, dtype: onp.AnyFloat64DType
-) -> _COOArray2D[np.float64]: ...
-@overload  # mats: <array, unknown>, format: "bsr", dtype: float64-like
-def block_diag(mats: Iterable[sparray], format: _FmtBSR, dtype: onp.AnyFloat64DType) -> bsr_array[np.float64]: ...
-@overload  # mats: <array, unknown>, format: "csc", dtype: float64-like
-def block_diag(mats: Iterable[sparray], format: _FmtCSC, dtype: onp.AnyFloat64DType) -> csc_array[np.float64]: ...
-@overload  # mats: <array, unknown>, format: "csr", dtype: float64-like
-def block_diag(mats: Iterable[sparray], format: _FmtCSR, dtype: onp.AnyFloat64DType) -> _CSRArray2D[np.float64]: ...
-@overload  # mats: <array, unknown>, format: "dia", dtype: float64-like
-def block_diag(mats: Iterable[sparray], format: _FmtDIA, dtype: onp.AnyFloat64DType) -> dia_array[np.float64]: ...
-@overload  # mats: <array, unknown>, format: "dok", dtype: float64-like
-def block_diag(mats: Iterable[sparray], format: _FmtDOK, dtype: onp.AnyFloat64DType) -> _DOKArray2D[np.float64]: ...
-@overload  # mats: <array, unknown>, format: "lil", dtype: float64-like
-def block_diag(mats: Iterable[sparray], format: _FmtLIL, dtype: onp.AnyFloat64DType) -> lil_array[np.float64]: ...
 @overload  # mats: <array, unknown>, format: <default>, dtype: complex128-like
 def block_diag(
     mats: Iterable[sparray], format: _FmtCOO | None = None, *, dtype: onp.AnyComplex128DType
