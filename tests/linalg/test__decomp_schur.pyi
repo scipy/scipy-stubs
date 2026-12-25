@@ -140,6 +140,7 @@ assert_type(schur(_py_c_2d), _Res2_ND[np.complex128])
 
 assert_type(rsf2csf(_i32_2d, _i32_2d), _Res2_ND[np.complex128])
 assert_type(rsf2csf(_f32_2d, _f32_2d), _Res2_ND[np.complex64])
+assert_type(rsf2csf(_f32_2d, _f64_2d), _Res2_ND[np.complex128])
 assert_type(rsf2csf(_f64_2d, _f64_2d), _Res2_ND[np.complex128])
 assert_type(rsf2csf(_c64_2d, _c64_2d), _Res2_ND[np.complex64])
 assert_type(rsf2csf(_c128_2d, _c128_2d), _Res2_ND[np.complex128])
