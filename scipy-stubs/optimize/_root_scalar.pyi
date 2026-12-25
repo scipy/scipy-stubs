@@ -4,22 +4,24 @@ from typing_extensions import TypeVar
 
 import numpy as np
 import optype.numpy as onp
+import optype.numpy.compat as npc
 
 from ._typing import MethodRootScalar
 from ._zeros_py import RootResults
 
 __all__ = ["root_scalar"]
 
+type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
 type _ToFloat2 = tuple[onp.ToFloat, onp.ToFloat]
 type _ToFloat3 = tuple[onp.ToFloat, onp.ToFloat, onp.ToFloat]
 
 _RT2_co = TypeVar("_RT2_co", bound=_ToFloat2 | _ToFloat3, default=_ToFloat2 | _ToFloat3, covariant=True)
 
-type _Fun[_RT: onp.ToFloat | _ToFloat2 | _ToFloat3] = (
+type _Fun[_RT: _ToFloat0D | _ToFloat2 | _ToFloat3] = (
     Callable[Concatenate[float, ...], _RT] |
     Callable[Concatenate[np.float64, ...], _RT]
 )  # fmt: skip
-type _Fun1 = _Fun[onp.ToFloat]
+type _Fun1 = _Fun[_ToFloat0D]
 type _Fun2 = _Fun[_ToFloat2]
 type _Fun3 = _Fun[_ToFloat3]
 
