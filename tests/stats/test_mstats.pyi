@@ -348,6 +348,7 @@ assert_type(trim(_f80_2d), onp.MArray2D[np.float128])
 assert_type(trim(_c64_nd), onp.MArray[np.complex64])
 assert_type(trim(_m_f32_nd), onp.MArray[np.float32])
 assert_type(trim(_f64_2d, (0.1, 0.1), (True, True), True, 0), onp.MArray2D[np.float64])
+assert_type(trim(_i64_1d, (None, 8)), onp.MArray1D[np.int64])
 
 # trimboth
 assert_type(trimboth(_py_b_1d), onp.MArray1D[np.bool])
@@ -405,6 +406,9 @@ assert_type(trimmed_mean(_f80_3d, axis=0), onp.MArray2D[np.float128])
 assert_type(trimmed_mean(_f64_nd, axis=0), onp.MArray[np.float64] | Any)  # pyrefly:ignore[assert-type]
 assert_type(trimmed_mean(_m_f32_nd, axis=0), onp.MArray[np.float64] | Any)  # pyrefly:ignore[assert-type]
 assert_type(trimmed_mean(_f64_2d, (0.2, 0.2), (1, 1), False, 0), onp.MArray[np.float64] | Any)
+assert_type(trimmed_mean(_f64_1d, 0.1), np.float64)
+assert_type(trimmed_mean(_f32_1d, (None, 0.1)), np.float64)
+assert_type(trimmed_mean(_f32_2d, (0.1, None), axis=0), onp.MArray1D[np.float64])
 
 # trimmed_var
 assert_type(trimmed_var(_py_c_2d), np.float64)
