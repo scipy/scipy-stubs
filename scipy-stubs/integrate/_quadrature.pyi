@@ -82,7 +82,7 @@ def trapezoid(
 ) -> onp.ArrayND[np.complex128 | Any] | Any: ...
 
 type _FloatOrInt = float | npc.integer
-type _ToF16 = op.JustFloat | op.JustInt | npc.floating16 | npc.integer8 | np.bool
+type _ToF16 = op.JustFloat | int | npc.floating16 | npc.integer8 | np.bool
 type _ToF32ND = onp.ToArrayND[bool, npc.floating32 | npc.floating16 | npc.integer16 | npc.integer8 | np.bool]
 type _ToF64ND = onp.ToArrayND[op.JustFloat | op.JustInt, npc.floating64 | npc.integer32 | npc.integer64]
 
