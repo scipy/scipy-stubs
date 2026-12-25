@@ -151,22 +151,24 @@ class Delaunay(_QhullUser):
     #
     @overload
     def find_simplex(
-        self, /, xi: _ToArrayStrictND, bruteforce: bool = False, tol: float | None = None
+        self, /, xi: _ToArrayStrictND, bruteforce: bool = False, tol: onp.ToFloat | None = None
     ) -> onp.ArrayND[np.int32]: ...
     @overload
     def find_simplex(
-        self, /, xi: onp.ToFloatStrict1D, bruteforce: bool = False, tol: float | None = None
+        self, /, xi: onp.ToFloatStrict1D, bruteforce: bool = False, tol: onp.ToFloat | None = None
     ) -> onp.Array0D[np.int32]: ...
     @overload
     def find_simplex(
-        self, /, xi: onp.ToFloatStrict2D, bruteforce: bool = False, tol: float | None = None
+        self, /, xi: onp.ToFloatStrict2D, bruteforce: bool = False, tol: onp.ToFloat | None = None
     ) -> onp.Array1D[np.int32]: ...
     @overload
     def find_simplex(
-        self, /, xi: onp.ToFloatStrict3D, bruteforce: bool = False, tol: float | None = None
+        self, /, xi: onp.ToFloatStrict3D, bruteforce: bool = False, tol: onp.ToFloat | None = None
     ) -> onp.Array2D[np.int32]: ...
     @overload
-    def find_simplex(self, /, xi: onp.ToFloatND, bruteforce: bool = False, tol: float | None = None) -> onp.ArrayND[np.int32]: ...
+    def find_simplex(
+        self, /, xi: onp.ToFloatND, bruteforce: bool = False, tol: onp.ToFloat | None = None
+    ) -> onp.ArrayND[np.int32]: ...
 
     #
     def plane_distance[ShapeT: tuple[int, ...]](

@@ -133,7 +133,7 @@ def cdist(
     metric: _MetricNameMinkowski,
     *,
     out: onp.Array2D[np.float64] | None = None,
-    p: float = 2,
+    p: onp.ToFloat = 2,
     w: onp.ToFloat1D | None = None,
 ) -> onp.Array2D[np.float64]: ...
 @overload  # seuclidean
@@ -189,7 +189,7 @@ def pdist(
     metric: _MetricNameMinkowski,
     *,
     out: onp.Array1D[np.float64] | None = None,
-    p: float = 2,
+    p: onp.ToFloat = 2,
     w: onp.ToFloat1D | None = None,
 ) -> onp.Array1D[np.float64]: ...
 @overload  # seuclidean
@@ -312,20 +312,25 @@ def sokalsneath(u: onp.ToFloatND, v: onp.ToFloatND, w: onp.ToFloatND | None = No
 def jensenshannon(
     p: _ToFloatStrictND,
     q: _ToFloatStrictND | onp.ToFloatStrict1D,
-    base: float | None = None,
+    base: onp.ToFloat | None = None,
     *,
     axis: int = 0,
     keepdims: Literal[False] = False,
 ) -> np.float64 | Any: ...
 @overload  # 1d, ?d, keepdims=False  (workaround)
 def jensenshannon(
-    p: onp.ToFloatStrict1D, q: _ToFloatStrictND, base: float | None = None, *, axis: int = 0, keepdims: Literal[False] = False
+    p: onp.ToFloatStrict1D,
+    q: _ToFloatStrictND,
+    base: onp.ToFloat | None = None,
+    *,
+    axis: int = 0,
+    keepdims: Literal[False] = False,
 ) -> np.float64 | Any: ...
 @overload  # ?d ~f32, keepdims=True
 def jensenshannon[ShapeT: tuple[int, ...]](
     p: onp.ArrayND[np.float32, ShapeT],
     q: onp.ArrayND[np.float32, ShapeT],
-    base: float | None = None,
+    base: onp.ToFloat | None = None,
     *,
     axis: int = 0,
     keepdims: Literal[True],
@@ -334,7 +339,7 @@ def jensenshannon[ShapeT: tuple[int, ...]](
 def jensenshannon[ShapeT: tuple[int, ...]](
     p: onp.ArrayND[npc.floating | npc.integer, ShapeT],
     q: onp.ArrayND[npc.floating | npc.integer, ShapeT],
-    base: float | None = None,
+    base: onp.ToFloat | None = None,
     *,
     axis: int = 0,
     keepdims: Literal[True],
@@ -343,53 +348,63 @@ def jensenshannon[ShapeT: tuple[int, ...]](
 def jensenshannon(
     p: onp.ToJustFloat32Strict1D,
     q: onp.ToJustFloat32Strict1D,
-    base: float | None = None,
+    base: onp.ToFloat | None = None,
     *,
     axis: int = 0,
     keepdims: Literal[False] = False,
 ) -> np.float32: ...
 @overload  # 1d, keepdims=False
 def jensenshannon(
-    p: onp.ToFloatStrict1D, q: onp.ToFloatStrict1D, base: float | None = None, *, axis: int = 0, keepdims: Literal[False] = False
+    p: onp.ToFloatStrict1D,
+    q: onp.ToFloatStrict1D,
+    base: onp.ToFloat | None = None,
+    *,
+    axis: int = 0,
+    keepdims: Literal[False] = False,
 ) -> np.float64: ...
 @overload  # 1d, keepdims=True
 def jensenshannon(
-    p: onp.ToFloatStrict1D, q: onp.ToFloatStrict1D, base: float | None = None, *, axis: int = 0, keepdims: Literal[True]
+    p: onp.ToFloatStrict1D, q: onp.ToFloatStrict1D, base: onp.ToFloat | None = None, *, axis: int = 0, keepdims: Literal[True]
 ) -> onp.Array1D[np.float64]: ...
 @overload  # 2d ~f32, keepdims=False
 def jensenshannon(
     p: onp.ToJustFloat32Strict2D,
     q: onp.ToJustFloat32Strict2D,
-    base: float | None = None,
+    base: onp.ToFloat | None = None,
     *,
     axis: int,
     keepdims: Literal[False] = False,
 ) -> onp.Array1D[np.float32]: ...
 @overload  # 2d, keepdims=False
 def jensenshannon(
-    p: onp.ToFloatStrict2D, q: onp.ToFloatStrict2D, base: float | None = None, *, axis: int, keepdims: Literal[False] = False
+    p: onp.ToFloatStrict2D,
+    q: onp.ToFloatStrict2D,
+    base: onp.ToFloat | None = None,
+    *,
+    axis: int,
+    keepdims: Literal[False] = False,
 ) -> onp.Array1D[np.float64]: ...
 @overload  # 2d, keepdims=True
 def jensenshannon(
-    p: onp.ToFloatStrict2D, q: onp.ToFloatStrict2D, base: float | None = None, *, axis: int, keepdims: Literal[True]
+    p: onp.ToFloatStrict2D, q: onp.ToFloatStrict2D, base: onp.ToFloat | None = None, *, axis: int, keepdims: Literal[True]
 ) -> onp.Array2D[np.float64]: ...
 @overload  # 2d, axis=<default>
 @deprecated("The default value for `axis` is changing to -1 in v2.2. Pass `axis` explicitly to silence this warning.")
 def jensenshannon(
     p: onp.ToFloatStrict2D,
     q: onp.ToFloatStrict2D,
-    base: float | None = None,
+    base: onp.ToFloat | None = None,
     *,
     axis: op.JustObject = ...,
     keepdims: bool = False,
 ) -> onp.ArrayND[np.float64] | Any: ...
 @overload  # nd, keepdims=False
 def jensenshannon(
-    p: onp.ToFloatND, q: onp.ToFloatND, base: float | None = None, *, axis: int = 0, keepdims: Literal[False] = False
+    p: onp.ToFloatND, q: onp.ToFloatND, base: onp.ToFloat | None = None, *, axis: int = 0, keepdims: Literal[False] = False
 ) -> onp.ArrayND[np.float64] | Any: ...
 @overload  # nd, keepdims=True
 def jensenshannon(
-    p: onp.ToFloatND, q: onp.ToFloatND, base: float | None = None, *, axis: int = 0, keepdims: Literal[True]
+    p: onp.ToFloatND, q: onp.ToFloatND, base: onp.ToFloat | None = None, *, axis: int = 0, keepdims: Literal[True]
 ) -> onp.ArrayND[np.float64]: ...
 
 #
@@ -542,32 +557,36 @@ type _ToComplexMax3D = onp.ToComplexStrict3D | _ToComplexMax2D
 
 #
 @overload  # ?d, nd  (workaround)
-def minkowski(u: _ToComplexStrictND, v: onp.ToComplexND, p: float = 2, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
+def minkowski(
+    u: _ToComplexStrictND, v: onp.ToComplexND, p: onp.ToFloat = 2, w: onp.ToFloatND | None = None
+) -> np.float64 | Any: ...
 @overload  # nd, ?d  (workaround)
-def minkowski(u: onp.ToComplexND, v: _ToComplexStrictND, p: float = 2, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
+def minkowski(
+    u: onp.ToComplexND, v: _ToComplexStrictND, p: onp.ToFloat = 2, w: onp.ToFloatND | None = None
+) -> np.float64 | Any: ...
 @overload  # 1d, 1d
 def minkowski(
-    u: onp.ToComplexStrict1D, v: onp.ToComplexStrict1D, p: float = 2, w: onp.ToFloatStrict1D | None = None
+    u: onp.ToComplexStrict1D, v: onp.ToComplexStrict1D, p: onp.ToFloat = 2, w: onp.ToFloatStrict1D | None = None
 ) -> np.float64: ...
 @overload  # 1d, 2d
 def minkowski(
-    u: onp.ToComplexStrict1D, v: onp.ToComplexStrict2D, p: float = 2, w: onp.ToFloatStrict1D | None = None
+    u: onp.ToComplexStrict1D, v: onp.ToComplexStrict2D, p: onp.ToFloat = 2, w: onp.ToFloatStrict1D | None = None
 ) -> onp.Array1D[np.float64]: ...
 @overload  # 2d, {1,2}d
 def minkowski(
-    u: onp.ToComplexStrict2D, v: _ToComplexMax2D, p: float = 2, w: onp.ToFloatStrict1D | None = None
+    u: onp.ToComplexStrict2D, v: _ToComplexMax2D, p: onp.ToFloat = 2, w: onp.ToFloatStrict1D | None = None
 ) -> onp.Array1D[np.float64]: ...
 @overload  # {1,2}d, 3d
 def minkowski(
-    u: _ToComplexMax2D, v: onp.ToComplexStrict3D, p: float = 2, w: onp.ToFloatStrict1D | None = None
+    u: _ToComplexMax2D, v: onp.ToComplexStrict3D, p: onp.ToFloat = 2, w: onp.ToFloatStrict1D | None = None
 ) -> onp.Array2D[np.float64]: ...
 @overload  # 3d, {1,2,3}d
 def minkowski(
-    u: onp.ToComplexStrict3D, v: _ToComplexMax3D, p: float = 2, w: onp.ToFloatStrict1D | None = None
+    u: onp.ToComplexStrict3D, v: _ToComplexMax3D, p: onp.ToFloat = 2, w: onp.ToFloatStrict1D | None = None
 ) -> onp.Array2D[np.float64]: ...
 @overload  # fallback
 def minkowski(
-    u: onp.ToComplexND, v: onp.ToComplexND, p: float = 2, w: onp.ToFloatND | None = None
+    u: onp.ToComplexND, v: onp.ToComplexND, p: onp.ToFloat = 2, w: onp.ToFloatND | None = None
 ) -> onp.ArrayND[np.float64] | Any: ...
 
 #
@@ -611,5 +630,7 @@ def sqeuclidean(u: onp.ToComplexND, v: onp.ToComplexND, w: onp.ToFloatND | None 
 #
 def num_obs_dm(d: onp.ToArray2D) -> int: ...
 def num_obs_y(Y: onp.ToArray1D) -> int: ...
-def is_valid_dm(D: onp.ToArray2D, tol: float = 0.0, throw: bool = False, name: str = "D", warning: bool = False) -> bool: ...
+def is_valid_dm(
+    D: onp.ToArray2D, tol: onp.ToFloat = 0.0, throw: bool = False, name: str = "D", warning: bool = False
+) -> bool: ...
 def is_valid_y(y: onp.ToArray1D, warning: bool = False, throw: bool = False, name: str | None = None) -> bool: ...
