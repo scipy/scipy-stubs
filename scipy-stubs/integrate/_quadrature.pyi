@@ -208,7 +208,7 @@ def romb(
 
 # sample-based cumulative integration
 
-# NOTE: unlike `cumulative_simpson`, this is dtype-preserving for dtypes below 64-bits precision
+# NOTE: unlike `cumulative_simpson`, this preserves dtypes below 64-bits precision when `x` is None or does not promote
 @overload  # +int, shape known
 def cumulative_trapezoid[ShapeT: tuple[int, ...]](
     y: onp.ArrayND[npc.integer | np.bool, ShapeT],
@@ -245,10 +245,22 @@ def cumulative_trapezoid[InexactT: npc.inexact64 | npc.inexact80, ShapeT: tuple[
     axis: int = -1,
     initial: float | None = None,
 ) -> onp.ArrayND[InexactT, ShapeT]: ...
-@overload  # T:float16/inexact32, shape known, narrow x
+@overload  # T:float16/inexact32, x:+f32 | None, shape known
 def cumulative_trapezoid[InexactT: npc.floating16 | npc.inexact32, ShapeT: tuple[int, ...]](
     y: onp.ArrayND[InexactT, ShapeT], x: _ToF32ND | None = None, dx: float = 1.0, axis: int = -1, initial: float | None = None
 ) -> onp.ArrayND[InexactT, ShapeT]: ...
+@overload  # ~f16 | ~f32, x:+f64, shape known
+def cumulative_trapezoid[ShapeT: tuple[int, ...]](
+    y: onp.ArrayND[npc.floating16 | npc.floating32, ShapeT],
+    x: _ToF64ND,
+    dx: float = 1.0,
+    axis: int = -1,
+    initial: float | None = None,
+) -> onp.ArrayND[np.float64, ShapeT]: ...
+@overload  # ~c64, x:+f64, shape known
+def cumulative_trapezoid[ShapeT: tuple[int, ...]](
+    y: onp.ArrayND[npc.complexfloating64, ShapeT], x: _ToF64ND, dx: float = 1.0, axis: int = -1, initial: float | None = None
+) -> onp.ArrayND[np.complex128, ShapeT]: ...
 @overload  # ~complex, shape 1d
 def cumulative_trapezoid(
     y: onp.ToJustComplex128Strict1D, x: onp.ToFloatND | None = None, dx: float = 1.0, axis: int = -1, initial: float | None = None
@@ -268,7 +280,7 @@ def cumulative_trapezoid(
     dx: float = 1.0,
     axis: int = -1,
     initial: float | None = None,
-) -> onp.Array: ...
+) -> onp.ArrayND[Any, tuple[int] | tuple[Any, ...]]: ...  # union is needed for pyright on `numpy<2.1`
 
 # NOTE: unlike `cumulative_trapezoid`, propagates 64bit sctypes if it matches `x`
 @overload  # +int, shape known

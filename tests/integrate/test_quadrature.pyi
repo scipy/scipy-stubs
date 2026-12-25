@@ -34,6 +34,8 @@ f64_1d: onp.Array1D[np.float64]
 f64_2d: onp.Array2D[np.float64]
 f64_nd: onp.ArrayND[np.float64]
 
+f80_1d: onp.Array1D[npc.floating80]
+
 c64_1d: onp.Array1D[np.complex64]
 c64_2d: onp.Array2D[np.complex64]
 c64_nd: onp.ArrayND[np.complex64]
@@ -157,6 +159,9 @@ assert_type(cumulative_trapezoid(i64_2d), onp.Array2D[np.float64])
 assert_type(cumulative_trapezoid(i64_nd), onp.ArrayND[np.float64])
 
 assert_type(cumulative_trapezoid(f32_1d), onp.Array1D[np.float32])
+assert_type(cumulative_trapezoid(f32_1d, f32_1d), onp.Array1D[np.float32])
+assert_type(cumulative_trapezoid(f32_1d, f64_1d), onp.Array1D[np.float64])
+assert_type(cumulative_trapezoid(f32_1d, f80_1d), onp.ArrayND[Any, tuple[int] | tuple[Any, ...]])
 assert_type(cumulative_trapezoid(f32_2d), onp.Array2D[np.float32])
 assert_type(cumulative_trapezoid(f32_nd), onp.ArrayND[np.float32])  # pyrefly:ignore[assert-type]
 
@@ -165,15 +170,13 @@ assert_type(cumulative_trapezoid(f64_2d), onp.Array2D[np.float64])
 assert_type(cumulative_trapezoid(f64_nd), onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
 
 assert_type(cumulative_trapezoid(c64_1d), onp.Array1D[np.complex64])
+assert_type(cumulative_trapezoid(c64_1d, f64_1d), onp.Array1D[np.complex128])
 assert_type(cumulative_trapezoid(c64_2d), onp.Array2D[np.complex64])
 assert_type(cumulative_trapezoid(c64_nd), onp.ArrayND[np.complex64])  # pyrefly:ignore[assert-type]
 
 assert_type(cumulative_trapezoid(c128_1d), onp.Array1D[np.complex128])
 assert_type(cumulative_trapezoid(c128_2d), onp.Array2D[np.complex128])
 assert_type(cumulative_trapezoid(c128_nd), onp.ArrayND[np.complex128])
-
-assert_type(cumulative_trapezoid(f32_1d, f32_1d), onp.Array1D[np.float32])
-assert_type(cumulative_trapezoid(f32_1d, f64_1d), onp.ArrayND[Any])
 
 assert_type(cumulative_trapezoid(f64_2d, initial=_f_0d), onp.Array2D[np.float64])
 
