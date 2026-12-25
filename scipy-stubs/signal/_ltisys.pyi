@@ -1116,6 +1116,10 @@ def dlsim(
     t: onp.ToFloat1D | None = None,
     x0: onp.ToFloat1D | None = None,
 ) -> tuple[_Float64_1D, _Float64_2D]: ...
+@overload
+def dlsim(
+    system: dlti, u: _ToFloat012D | None, t: onp.ToFloat1D | None = None, x0: onp.ToFloat1D | None = None
+) -> tuple[_Float64_1D, _Float64_2D, *tuple[Any, ...]]: ...
 
 #
 def dimpulse(

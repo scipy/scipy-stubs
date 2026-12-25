@@ -423,6 +423,8 @@ assert_type(dlsim(_to_zpk_disc_f64, None, _f64_1d), tuple[_VecF64, _MatF64])
 assert_type(dlsim(_to_ss_disc_f64, None, _f64_1d), tuple[_VecF64, _MatF64, _MatF64])
 # c128
 assert_type(dlsim(_to_zpk_disc_c128, None, _f64_1d), tuple[_VecF64, _MatF64])
+# dlti
+assert_type(dlsim(_dlti_f64, None, _f64_1d), tuple[_VecF64, _MatF64, *tuple[Any, ...]])
 
 # dlti.output method
 assert_type(_tf_disc_f32.output(None, _f64_1d), tuple[_VecF64, _MatF64])
