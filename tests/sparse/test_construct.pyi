@@ -31,6 +31,7 @@ from scipy.sparse._base import _spbase
 shape_1d: tuple[int]
 shape_2d: tuple[int, int]
 shape_3d: tuple[int, int, int]
+shape_nd: tuple[int, ...]
 _coo_1d: sparse.coo_array[ScalarType, tuple[int]]
 _coo_3d: sparse.coo_array[ScalarType, tuple[int, int, int]]
 _coo_4d: sparse.coo_array[ScalarType, tuple[int, int, int, int]]
@@ -486,9 +487,11 @@ assert_type(sparse.random_array(shape_2d, format="lil", dtype="int"), sparse.lil
 assert_type(sparse.random_array(shape_1d, format="csr"), sparse.csr_array[np.float64, tuple[int]])
 assert_type(sparse.random_array(shape_1d, format="dok"), sparse.dok_array[np.float64, tuple[int]])
 assert_type(sparse.random_array(shape_3d, format="coo"), sparse.coo_array[np.float64, tuple[int, int, int]])
+assert_type(sparse.random_array(shape_nd), sparse.coo_array[Any, tuple[Any, ...]] | Any)
+assert_type(sparse.random_array(shape_nd, format="csr", dtype=sctype), sparse.coo_array[Any, tuple[Any, ...]] | Any)
 assert_type(
     sparse.random_array(shape_2d, random_state=0),  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-    sparse.coo_array[Any, Any] | Any,
+    sparse.coo_array[Any, tuple[Any, ...]] | Any,
 )
 
 # random
