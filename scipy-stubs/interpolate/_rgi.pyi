@@ -15,7 +15,7 @@ __all__ = ["RegularGridInterpolator", "interpn"]
 
 _CT_co = TypeVar("_CT_co", bound=np.float64 | np.complex128, default=np.float64, covariant=True)
 
-type _MethodReal = Literal["linear", "nearest", "slinear", "cubic", "quintic"]
+type _MethodReal = Literal["linear", "nearest", "slinear", "cubic", "quintic", "slinear_legacy", "cubic_legacy", "quintic_legacy"]
 type _Method = Literal[_MethodReal, "pchip"]
 type _MethodN = Literal[_Method, "splinef2d"]
 
