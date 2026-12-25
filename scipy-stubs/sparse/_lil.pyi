@@ -151,6 +151,28 @@ class lil_array(_lil_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
         *,
         maxprint: int | None = None,
     ) -> None: ...
+    @overload  # 2-d shape-like, dtype: float64-like (positional)
+    def __init__(
+        self: lil_array[np.float64],
+        /,
+        arg1: _ToAnyLIL,
+        shape: _ToShapeND | None,
+        dtype: onp.AnyFloat64DType,
+        copy: bool = False,
+        *,
+        maxprint: int | None = None,
+    ) -> None: ...
+    @overload  # 2-d shape-like, dtype: float64-like (keyword)
+    def __init__(
+        self: lil_array[np.float64],
+        /,
+        arg1: _ToAnyLIL,
+        shape: _ToShapeND | None = None,
+        *,
+        dtype: onp.AnyFloat64DType,
+        copy: bool = False,
+        maxprint: int | None = None,
+    ) -> None: ...
     @overload  # 2-d shape-like, dtype: bool-like (positional)
     def __init__(
         self: lil_array[np.bool],
@@ -192,28 +214,6 @@ class lil_array(_lil_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
         shape: _ToShapeND | None = None,
         *,
         dtype: onp.AnyIntDType,
-        copy: bool = False,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # 2-d shape-like, dtype: float64-like (positional)
-    def __init__(
-        self: lil_array[np.float64],
-        /,
-        arg1: _ToAnyLIL,
-        shape: _ToShapeND | None,
-        dtype: onp.AnyFloat64DType,
-        copy: bool = False,
-        *,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # 2-d shape-like, dtype: float64-like (keyword)
-    def __init__(
-        self: lil_array[np.float64],
-        /,
-        arg1: _ToAnyLIL,
-        shape: _ToShapeND | None = None,
-        *,
-        dtype: onp.AnyFloat64DType,
         copy: bool = False,
         maxprint: int | None = None,
     ) -> None: ...
@@ -381,6 +381,30 @@ class lil_matrix(_lil_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         *,
         maxprint: int | None = None,
     ) -> None: ...
+    @overload  # 2-d shape-like, dtype: float64-like (positional)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `lil_array` instead.")
+    def __init__(
+        self: lil_matrix[np.float64],
+        /,
+        arg1: _ToAnyLIL,
+        shape: _ToShapeND | None,
+        dtype: onp.AnyFloat64DType,
+        copy: bool = False,
+        *,
+        maxprint: int | None = None,
+    ) -> None: ...
+    @overload  # 2-d shape-like, dtype: float64-like (keyword)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `lil_array` instead.")
+    def __init__(
+        self: lil_matrix[np.float64],
+        /,
+        arg1: _ToAnyLIL,
+        shape: _ToShapeND | None = None,
+        *,
+        dtype: onp.AnyFloat64DType,
+        copy: bool = False,
+        maxprint: int | None = None,
+    ) -> None: ...
     @overload  # 2-d shape-like, dtype: bool-like (positional)
     @deprecated("Will be removed in SciPy 2.2.0 or later. Use `lil_array` instead.")
     def __init__(
@@ -426,30 +450,6 @@ class lil_matrix(_lil_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         shape: _ToShapeND | None = None,
         *,
         dtype: onp.AnyIntDType,
-        copy: bool = False,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # 2-d shape-like, dtype: float64-like (positional)
-    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `lil_array` instead.")
-    def __init__(
-        self: lil_matrix[np.float64],
-        /,
-        arg1: _ToAnyLIL,
-        shape: _ToShapeND | None,
-        dtype: onp.AnyFloat64DType,
-        copy: bool = False,
-        *,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # 2-d shape-like, dtype: float64-like (keyword)
-    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `lil_array` instead.")
-    def __init__(
-        self: lil_matrix[np.float64],
-        /,
-        arg1: _ToAnyLIL,
-        shape: _ToShapeND | None = None,
-        *,
-        dtype: onp.AnyFloat64DType,
         copy: bool = False,
         maxprint: int | None = None,
     ) -> None: ...
