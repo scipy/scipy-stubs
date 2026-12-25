@@ -3,6 +3,7 @@ from typing import Any, Literal, Never, Protocol, overload, type_check_only
 from typing_extensions import deprecated
 
 import numpy as np
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -61,6 +62,7 @@ type _SpMatrix[ScalarT: _Numeric] = (
 )
 
 type _ToArray1D2D[ScalarT: _Numeric] = onp.CanArrayND[ScalarT] | Seq[ScalarT | Seq[ScalarT] | onp.CanArrayND[ScalarT]]
+type _ToDiagonals[ScalarT: _Numeric] = onp.CanArrayND[ScalarT] | Seq[ScalarT | Seq[ScalarT] | op.Just[onp.ArrayND[ScalarT]]]
 type _ToSpMatrix[ScalarT: _Numeric] = spmatrix[ScalarT] | onp.ToArray2D[Never, ScalarT]
 type _ToSparse1D[ScalarT: _Numeric] = _spbase[ScalarT, tuple[int]] | onp.ToArray1D[Never, ScalarT]
 type _ToSparse1D2D[ScalarT: _Numeric] = _spbase[ScalarT, tuple[int] | tuple[int, int]] | onp.ToArray2D[Never, ScalarT]
@@ -144,7 +146,7 @@ def permute_dims[ScalarT: _Numeric](
 ###
 @overload  # diagonals: <known>, format: "dia" | None, dtype: None
 def diags_array[ScalarT: _Numeric](
-    diagonals: _ToArray1D2D[ScalarT],
+    diagonals: _ToDiagonals[ScalarT],
     /,
     *,
     offsets: _Offsets = 0,
@@ -154,7 +156,7 @@ def diags_array[ScalarT: _Numeric](
 ) -> dia_array[ScalarT]: ...
 @overload  # diagonals: <known>, format: "bsr", dtype: None
 def diags_array[ScalarT: _Numeric](
-    diagonals: _ToArray1D2D[ScalarT],
+    diagonals: _ToDiagonals[ScalarT],
     /,
     *,
     offsets: _Offsets = 0,
@@ -164,7 +166,7 @@ def diags_array[ScalarT: _Numeric](
 ) -> bsr_array[ScalarT]: ...
 @overload  # diagonals: <known>, format: "coo", dtype: None
 def diags_array[ScalarT: _Numeric](
-    diagonals: _ToArray1D2D[ScalarT],
+    diagonals: _ToDiagonals[ScalarT],
     /,
     *,
     offsets: _Offsets = 0,
@@ -174,7 +176,7 @@ def diags_array[ScalarT: _Numeric](
 ) -> _COOArray2D[ScalarT]: ...
 @overload  # diagonals: <known>, format: "csc", dtype: None
 def diags_array[ScalarT: _Numeric](
-    diagonals: _ToArray1D2D[ScalarT],
+    diagonals: _ToDiagonals[ScalarT],
     /,
     *,
     offsets: _Offsets = 0,
@@ -184,7 +186,7 @@ def diags_array[ScalarT: _Numeric](
 ) -> csc_array[ScalarT]: ...
 @overload  # diagonals: <known>, format: "csr", dtype: None
 def diags_array[ScalarT: _Numeric](
-    diagonals: _ToArray1D2D[ScalarT],
+    diagonals: _ToDiagonals[ScalarT],
     /,
     *,
     offsets: _Offsets = 0,
@@ -194,7 +196,7 @@ def diags_array[ScalarT: _Numeric](
 ) -> _CSRArray2D[ScalarT]: ...
 @overload  # diagonals: <known>, format: "dok", dtype: None
 def diags_array[ScalarT: _Numeric](
-    diagonals: _ToArray1D2D[ScalarT],
+    diagonals: _ToDiagonals[ScalarT],
     /,
     *,
     offsets: _Offsets = 0,
@@ -204,7 +206,7 @@ def diags_array[ScalarT: _Numeric](
 ) -> _DOKArray2D[ScalarT]: ...
 @overload  # diagonals: <known>, format: "lil", dtype: None
 def diags_array[ScalarT: _Numeric](
-    diagonals: _ToArray1D2D[ScalarT],
+    diagonals: _ToDiagonals[ScalarT],
     /,
     *,
     offsets: _Offsets = 0,
@@ -637,7 +639,7 @@ def diags_array(
 @overload  # diagonals: <known>, format: "dia" | None, dtype: None
 @deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def diags[ScalarT: _Numeric](
-    diagonals: _ToArray1D2D[ScalarT],
+    diagonals: _ToDiagonals[ScalarT],
     offsets: _Offsets = 0,
     shape: tuple[int, int] | None = None,
     format: _FmtDIA | None = None,
@@ -646,7 +648,7 @@ def diags[ScalarT: _Numeric](
 @overload  # diagonals: <known>, format: "bsr", dtype: None
 @deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def diags[ScalarT: _Numeric](
-    diagonals: _ToArray1D2D[ScalarT],
+    diagonals: _ToDiagonals[ScalarT],
     offsets: _Offsets = 0,
     shape: tuple[int, int] | None = None,
     *,
@@ -656,7 +658,7 @@ def diags[ScalarT: _Numeric](
 @overload  # diagonals: <known>, format: "coo", dtype: None
 @deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def diags[ScalarT: _Numeric](
-    diagonals: _ToArray1D2D[ScalarT],
+    diagonals: _ToDiagonals[ScalarT],
     offsets: _Offsets = 0,
     shape: tuple[int, int] | None = None,
     *,
@@ -666,7 +668,7 @@ def diags[ScalarT: _Numeric](
 @overload  # diagonals: <known>, format: "csc", dtype: None
 @deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def diags[ScalarT: _Numeric](
-    diagonals: _ToArray1D2D[ScalarT],
+    diagonals: _ToDiagonals[ScalarT],
     offsets: _Offsets = 0,
     shape: tuple[int, int] | None = None,
     *,
@@ -676,7 +678,7 @@ def diags[ScalarT: _Numeric](
 @overload  # diagonals: <known>, format: "csr", dtype: None
 @deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def diags[ScalarT: _Numeric](
-    diagonals: _ToArray1D2D[ScalarT],
+    diagonals: _ToDiagonals[ScalarT],
     offsets: _Offsets = 0,
     shape: tuple[int, int] | None = None,
     *,
@@ -686,7 +688,7 @@ def diags[ScalarT: _Numeric](
 @overload  # diagonals: <known>, format: "dok", dtype: None
 @deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def diags[ScalarT: _Numeric](
-    diagonals: _ToArray1D2D[ScalarT],
+    diagonals: _ToDiagonals[ScalarT],
     offsets: _Offsets = 0,
     shape: tuple[int, int] | None = None,
     *,
@@ -696,7 +698,7 @@ def diags[ScalarT: _Numeric](
 @overload  # diagonals: <known>, format: "lil", dtype: None
 @deprecated("Will be removed in SciPy 2.2.0 or later. Use `diags_array` instead.")
 def diags[ScalarT: _Numeric](
-    diagonals: _ToArray1D2D[ScalarT],
+    diagonals: _ToDiagonals[ScalarT],
     offsets: _Offsets = 0,
     shape: tuple[int, int] | None = None,
     *,
