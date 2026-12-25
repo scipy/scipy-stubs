@@ -7,6 +7,8 @@ from scipy.stats import rv_continuous
 
 ###
 
+_i64: np.int64
+_f32: np.float32
 _f64_nd: onp.ArrayND[np.float64]
 _shape_nd: tuple[int, ...]
 
@@ -15,6 +17,7 @@ def _f2c(x: float, /) -> complex: ...
 ###
 
 mydist = rv_continuous(name="mydist")
+assert_type(rv_continuous(a=_i64, b=_f32, xtol=_f32), rv_continuous)
 
 ###
 # rvs
