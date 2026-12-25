@@ -3,6 +3,7 @@ import numbers
 from collections.abc import Callable, Mapping
 from types import ModuleType
 from typing import (
+    Any,
     ClassVar,
     Concatenate,
     Final,
@@ -335,14 +336,14 @@ class MultivariateNormalQMC(_QMCDistribution[_EngineT_co], Generic[_EngineT_co])
     ) -> onp.Array2D[InexactT]: ...
 
 class MultinomialQMC(_QMCDistribution[_EngineT_co], Generic[_EngineT_co]):
-    pvals: Final[onp.Array1D[np.float32 | np.float64]]
+    pvals: Final[onp.Array1D[np.float64 | Any]]
     n_trials: Final[int | npc.integer]
 
     @overload
     def __init__(
         self: MultinomialQMC[Sobol],
         /,
-        pvals: onp.ToJustFloat | onp.ToJustFloat1D,
+        pvals: onp.ToFloat | onp.ToFloat1D,
         n_trials: onp.ToJustInt,
         *,
         engine: None = None,
@@ -352,7 +353,7 @@ class MultinomialQMC(_QMCDistribution[_EngineT_co], Generic[_EngineT_co]):
     def __init__(
         self,
         /,
-        pvals: onp.ToJustFloat | onp.ToJustFloat1D,
+        pvals: onp.ToFloat | onp.ToFloat1D,
         n_trials: onp.ToJustInt,
         *,
         engine: _EngineT_co,
@@ -363,7 +364,7 @@ class MultinomialQMC(_QMCDistribution[_EngineT_co], Generic[_EngineT_co]):
     def __init__(
         self: MultinomialQMC[Sobol],
         /,
-        pvals: onp.ToJustFloat | onp.ToJustFloat1D,
+        pvals: onp.ToFloat | onp.ToFloat1D,
         n_trials: onp.ToJustInt,
         *,
         engine: None = None,
@@ -374,7 +375,7 @@ class MultinomialQMC(_QMCDistribution[_EngineT_co], Generic[_EngineT_co]):
     def __init__(
         self,
         /,
-        pvals: onp.ToJustFloat | onp.ToJustFloat1D,
+        pvals: onp.ToFloat | onp.ToFloat1D,
         n_trials: onp.ToJustInt,
         *,
         engine: _EngineT_co,
