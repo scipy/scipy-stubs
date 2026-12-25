@@ -3,7 +3,7 @@ from typing import Any, assert_type
 import numpy as np
 import optype.numpy as onp
 
-from scipy.sparse import coo_array
+from scipy.sparse import coo_array, coo_matrix
 from scipy.sparse._base import _spbase
 from scipy.sparse.linalg import LinearOperator, expm_multiply
 
@@ -31,6 +31,7 @@ _sparse_i64_2d: coo_array[np.int64, tuple[int, int]]
 _sparse_f32_1d: coo_array[np.float32, tuple[int]]
 _sparse_f32_2d: coo_array[np.float32, tuple[int, int]]
 _sparse_f32_nd: coo_array[np.float32]
+_spmatrix_f32: coo_matrix[np.float32]
 
 _sparse_f64_2d: coo_array[np.float64, tuple[int, int]]
 _sparse_c64_2d: coo_array[np.complex64, tuple[int, int]]
@@ -105,5 +106,6 @@ assert_type(expm_multiply(_dense_f32_2d, _sparse_c128_2d), _spbase[np.complex128
 assert_type(expm_multiply(_dense_i8_2d, _dense_f32_1d, 0.0, 1.0), onp.ArrayND[np.float64])
 assert_type(expm_multiply(_dense_i8_2d, _dense_f32_2d, start=0.0, stop=1.0, num=5), onp.ArrayND[np.float64])
 assert_type(expm_multiply(_dense_i8_2d, _sparse_f32_2d, start=0.0, stop=1.0), onp.ArrayND[np.float64])
+assert_type(expm_multiply(_dense_i8_2d, _spmatrix_f32, start=0.0, stop=1.0), onp.ArrayND[np.float64])
 assert_type(expm_multiply(_dense_f32_2d, _dense_f32_1d, start=0.0, stop=1.0), onp.ArrayND[np.float64])
 assert_type(expm_multiply(_dense_c64_2d, _dense_f32_2d, start=0.0, stop=1.0), onp.ArrayND[np.complex128 | Any])
