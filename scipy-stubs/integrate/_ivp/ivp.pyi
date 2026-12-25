@@ -46,7 +46,7 @@ _Inexact64T_co = TypeVar("_Inexact64T_co", bound=np.float64 | np.complex128, def
 
 @type_check_only
 class _Jac[FloatT: _Float](Protocol):
-    def __call__(self, t: FloatT, y: onp.Array1D, /, *args: Any, **kwargs: Any) -> _ToJac: ...
+    def __call__(self, t: FloatT, y: onp.Array1D, /, *args: Any, **kwargs: Any) -> _ToJac | onp.ToFloat: ...
 
 @type_check_only
 class _SolverOptions(TypedDict, total=False):

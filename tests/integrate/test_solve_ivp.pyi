@@ -52,6 +52,8 @@ class _Euler(OdeSolver[np.float64]):
 @type_check_only
 def exponential_decay(t: float, y: _ArrF64) -> _ArrF64: ...
 @type_check_only
+def _decay_jac(t: float, y: _ArrF64) -> float: ...
+@type_check_only
 def _decay_vec(t: np.float64, y: _MatF64) -> _MatF64: ...
 
 assert_type(solve_ivp(exponential_decay, list_float, list_float).t, _VecF64)
@@ -85,6 +87,7 @@ assert_type(solve_ivp(lotkavolterra, list_float, list_float, events=_lv_event, a
 assert_type(solve_ivp(_lv_vec, list_float, list_float, events=_lv_event, vectorized=True, args=(1.5, 1, 3, 1)).y, _MatF64)
 assert_type(solve_ivp(lotkavolterra, list_float, list_float, method="Radau", jac=_lv_jac, args=(1.5, 1, 3, 1)).y, _MatF64)
 assert_type(solve_ivp(exponential_decay, list_float, list_float, method="BDF", jac=_i64_2d).y, _MatF64)
+assert_type(solve_ivp(exponential_decay, list_float, list_float, method="LSODA", jac=_decay_jac).y, _MatF64)
 assert_type(solve_ivp(exponential_decay, list_float, list_float, method="BDF", jac=_i64_csc).y, _MatF64)
 assert_type(solve_ivp(exponential_decay, list_float, list_float, method="BDF", jac_sparsity=_i64_csc).y, _MatF64)
 
