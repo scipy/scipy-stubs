@@ -3,6 +3,7 @@ from types import EllipsisType
 from typing import (
     Any,
     Generic,
+    Never,
     Protocol,
     Self,
     SupportsComplex,
@@ -31,6 +32,7 @@ type _AsInt = int | npc.integer
 
 type _1D = tuple[int]  # ruff: ignore[snake-case-type-alias]
 type _2D = tuple[int, int]  # ruff: ignore[snake-case-type-alias]
+type _JustAnyShape = tuple[Never, Never, Never]
 
 # 1d simple index
 type _ToIndex1 = _AsInt | tuple[_AsInt]
@@ -81,6 +83,8 @@ class _CanInnerIndex[OutT, ShapeT](Protocol):
 INT_TYPES: tuple[type[int], type[npc.integer]] = ...
 
 class IndexMixin(Generic[_ScalarT_co, _ShapeT_co]):
+    @overload  # ?d  (workaround)
+    def __getitem__[ST: _Scalar](self: IndexMixin[ST, _JustAnyShape], ix: _AsInt, /) -> coo_array[ST, tuple[int]] | Any: ...
     @overload
     def __getitem__[ST: _Scalar](self: IndexMixin[ST, _1D], ix: _AsInt, /) -> ST: ...
     @overload

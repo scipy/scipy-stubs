@@ -16,6 +16,7 @@ _py_c_1d: list[complex]
 _py_i_2d: list[list[int]]
 _f32_1d: onp.Array1D[np.float32]
 _f64_1d: onp.Array1D[np.float64]
+_f32_nd: onp.ArrayND[np.float32]
 _shape_nd: tuple[int, ...]
 _dtype_any: np.dtype[Any]
 _intp: np.intp
@@ -122,6 +123,7 @@ assert_type(coo_arr[coo_arr > 0], coo_array[ScalarType])
 assert_type(coo_arr[:, _i32_1d], coo_array[ScalarType, tuple[int, int]])
 assert_type(coo_arr[0, :, None], coo_array[ScalarType] | Any)
 assert_type(_coo_3d[_intp, :], coo_array[ScalarType])
+assert_type(coo_array(_f32_nd)[0], coo_array[np.float32] | Any)
 
 # __setitem__
 coo_arr[_intp] = 0

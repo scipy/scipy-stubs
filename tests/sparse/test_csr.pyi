@@ -219,6 +219,7 @@ assert_type(csr_vec[csr_vec > 0], csr_array[ScalarType, tuple[int]])
 assert_type(csr_vec[0, None], csr_array[ScalarType, tuple[int]])
 assert_type(csr_vec[None, 0], csr_array[ScalarType, tuple[int]])
 assert_type(csr_vec[None], coo_array[ScalarType, tuple[int, int]])
+assert_type(csr_array(_f32_nd)[0], coo_array[np.float32, tuple[int]] | Any)
 
 # pyrefly: ignore [bad-index]
 csr_arr[None]  # type: ignore[call-overload]  # pyright: ignore[reportArgumentType, reportCallIssue]
