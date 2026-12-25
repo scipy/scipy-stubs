@@ -78,8 +78,6 @@ class _lil_base(_spbase[_ScalarT_co, tuple[int, int]], IndexMixin[_ScalarT_co, t
     @override
     def __isub__(self, other: onp.ToFalse | _spbase | onp.ArrayND[npc.number | np.bool], /) -> Self: ...  # type: ignore[override]  # pyrefly: ignore[bad-override]  # ty: ignore[incompatible-method-override]
     @override
-    def __imul__(self, other: onp.ToComplex, /) -> Self: ...  # type: ignore[override]  # pyrefly: ignore[bad-override]  # ty: ignore[incompatible-method-override]
-    @override
     def __itruediv__(self, other: onp.ToComplex, /) -> Self: ...  # type: ignore[override]  # pyrefly: ignore[bad-override]  # ty: ignore[incompatible-method-override]
 
     #
