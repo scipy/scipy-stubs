@@ -203,6 +203,8 @@ assert_type(fftconvolve(_f64_nd, _f64_nd), onp.ArrayND[np.float64])
 assert_subtype[onp.ArrayND[np.float32]](fftconvolve(_f32_nd, _f32_nd))
 assert_type(fftconvolve(_c128_nd, _c128_nd), onp.ArrayND[np.complex128])
 assert_subtype[onp.Array2D[np.float32]](fftconvolve(_f32_2d, _f32_nd))
+assert_type(fftconvolve(_f32_1d, _f64_1d), onp.ArrayND[np.float64])
+assert_type(fftconvolve(_f64_nd, _c64_nd), onp.ArrayND[Any])
 
 # oaconvolve
 
@@ -219,6 +221,8 @@ assert_type(oaconvolve(_f64_nd, _f64_nd), onp.ArrayND[np.float64])
 assert_subtype[onp.ArrayND[np.float32]](oaconvolve(_f32_nd, _f32_nd))
 assert_type(oaconvolve(_c128_nd, _c128_nd), onp.ArrayND[np.complex128])
 assert_subtype[onp.Array2D[np.float32]](oaconvolve(_f32_2d, _f32_nd))
+assert_type(oaconvolve(_f32_1d, _f64_1d), onp.ArrayND[np.float64])
+assert_type(oaconvolve(_f64_nd, _c64_nd), onp.ArrayND[Any])
 
 # deconvolve
 

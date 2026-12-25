@@ -402,7 +402,10 @@ def fftconvolve(
 ) -> onp.ArrayND[np.float32]: ...
 @overload  # ?d, Nd generic dtype  (workaround)
 def fftconvolve[ScalarT: np.float32 | np.float64 | npc.floating80 | npc.complexfloating](
-    in1: onp.ArrayND[ScalarT, _JustAnyShape], in2: onp.ArrayND[ScalarT], mode: onp.ConvolveMode = "full", axes: None = None
+    in1: onp.ArrayND[ScalarT, _JustAnyShape],
+    in2: op.Just[onp.ArrayND[ScalarT]],
+    mode: onp.ConvolveMode = "full",
+    axes: None = None,
 ) -> onp.ArrayND[ScalarT]: ...
 @overload  # float64 | integer | bool, float64 | integer | bool, generic shape
 def fftconvolve[AnyShapeT: (_1D, _2D, _3D)](
@@ -420,7 +423,7 @@ def fftconvolve[AnyShapeT: (_1D, _2D, _3D)](
 ) -> onp.ArrayND[np.float32, AnyShapeT]: ...
 @overload  # generic dtype, generic, shape
 def fftconvolve[ScalarT: np.float32 | np.float64 | npc.floating80 | npc.complexfloating, AnyShapeT: (_1D, _2D, _3D)](
-    in1: onp.ArrayND[ScalarT, AnyShapeT], in2: onp.ArrayND[ScalarT, AnyShapeT], mode: onp.ConvolveMode = "full", axes: None = None
+    in1: onp.ArrayND[ScalarT, AnyShapeT], in2: op.Just[onp.ArrayND[ScalarT]], mode: onp.ConvolveMode = "full", axes: None = None
 ) -> onp.ArrayND[ScalarT, AnyShapeT]: ...
 @overload  # ~float64, +float64
 def fftconvolve(
@@ -473,7 +476,10 @@ def oaconvolve(
 ) -> onp.ArrayND[np.float32]: ...
 @overload  # ?d, Nd generic dtype  (workaround)
 def oaconvolve[ScalarT: np.float32 | np.float64 | npc.floating80 | npc.complexfloating](
-    in1: onp.ArrayND[ScalarT, _JustAnyShape], in2: onp.ArrayND[ScalarT], mode: onp.ConvolveMode = "full", axes: None = None
+    in1: onp.ArrayND[ScalarT, _JustAnyShape],
+    in2: op.Just[onp.ArrayND[ScalarT]],
+    mode: onp.ConvolveMode = "full",
+    axes: None = None,
 ) -> onp.ArrayND[ScalarT]: ...
 @overload  # float64 | integer | bool, float64 | integer | bool, generic shape
 def oaconvolve[AnyShapeT: (_1D, _2D, _3D)](
@@ -491,7 +497,7 @@ def oaconvolve[AnyShapeT: (_1D, _2D, _3D)](
 ) -> onp.ArrayND[np.float32, AnyShapeT]: ...
 @overload  # generic dtype, generic, shape
 def oaconvolve[ScalarT: np.float32 | np.float64 | npc.floating80 | npc.complexfloating, AnyShapeT: (_1D, _2D, _3D)](
-    in1: onp.ArrayND[ScalarT, AnyShapeT], in2: onp.ArrayND[ScalarT, AnyShapeT], mode: onp.ConvolveMode = "full", axes: None = None
+    in1: onp.ArrayND[ScalarT, AnyShapeT], in2: op.Just[onp.ArrayND[ScalarT]], mode: onp.ConvolveMode = "full", axes: None = None
 ) -> onp.ArrayND[ScalarT, AnyShapeT]: ...
 @overload  # ~float64, +float64
 def oaconvolve(
