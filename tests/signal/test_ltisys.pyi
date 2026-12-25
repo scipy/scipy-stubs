@@ -61,8 +61,10 @@ _f64_1d: _VecF64
 _f64_2d: onp.Array2D[np.float64]
 _c64_1d: _VecC64
 _c64_2d: onp.Array2D[np.complex64]
+_c128: np.complex128
 _c128_1d: _VecC128
 _c128_2d: onp.Array2D[np.complex128]
+_f64_c128_2d: onp.Array2D[np.float64 | np.complex128]
 _u8_1d: onp.Array1D[np.uint8]
 _i64_1d: onp.Array1D[np.int64]
 _f80_1d: onp.Array1D[np.longdouble]
@@ -199,8 +201,16 @@ assert_type(_ss_cont_f64 * 2, StateSpaceContinuous[np.float64, np.float64])
 assert_type(2 - _ss_cont_f64, StateSpaceContinuous[np.float64, np.float64])
 assert_type(_ss_cont_f64 * 1j, StateSpaceContinuous[np.float64, np.float64] | Any)
 assert_type(1j - _ss_cont_f64, StateSpaceContinuous[np.float64, np.float64] | Any)
+assert_type(_ss_cont_f64 * _f64_2d, StateSpaceContinuous[np.float64, np.float64])
+assert_type(_ss_cont_f64 * _c128_2d, StateSpaceContinuous[np.float64, np.float64] | Any)
+assert_type(_ss_cont_f64 - _c128, StateSpaceContinuous[np.float64, np.float64] | Any)
+assert_type(_ss_cont_f64 * _f64_c128_2d, StateSpaceContinuous[np.float64, np.float64] | Any)
+assert_type(_f64_c128_2d * _ss_cont_f64, StateSpaceContinuous[np.float64, np.float64] | Any)
 assert_type(_ss_cont_f64 + _ss_cont_c128, StateSpaceContinuous[np.float64, np.float64] | Any)
 assert_type(_ss_cont_f64 / _f64_0d, StateSpaceContinuous[np.float64, np.float64])
+assert_type(_ss_cont_f64 / 2, StateSpaceContinuous[np.float64, np.float64])
+assert_type(_ss_cont_f64 / 1j, StateSpaceContinuous[np.float64, np.float64] | Any)
+assert_type(_ss_cont_f64 / _c128, StateSpaceContinuous[np.float64, np.float64] | Any)
 
 # lti
 assert_type(lti(_f64, _f64_1d), TransferFunctionContinuous[np.float64 | Any])  # type: ignore[assert-type]
