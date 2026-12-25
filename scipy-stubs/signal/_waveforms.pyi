@@ -76,9 +76,9 @@ def square(t: _ToFloat0ND, duty: _ToFloat0ND = 0.5) -> onp.ArrayND[np.float64 | 
 @overload  # +f64 0d, complex: False
 def chirp(
     t: onp.ToFloat64,
-    f0: float,
-    t1: float,
-    f1: float,
+    f0: onp.ToFloat,
+    t1: onp.ToFloat,
+    f1: onp.ToFloat,
     method: _ChirpMethod = "linear",
     phi: float = 0,
     vertex_zero: bool = True,
@@ -88,9 +88,9 @@ def chirp(
 @overload  # Nd T, complex: False
 def chirp[FloatT: npc.floating, ShapeT: tuple[int, ...]](
     t: onp.ArrayND[FloatT, ShapeT],
-    f0: float,
-    t1: float,
-    f1: float,
+    f0: onp.ToFloat,
+    t1: onp.ToFloat,
+    f1: onp.ToFloat,
     method: _ChirpMethod = "linear",
     phi: float = 0,
     vertex_zero: bool = True,
@@ -100,9 +100,9 @@ def chirp[FloatT: npc.floating, ShapeT: tuple[int, ...]](
 @overload  # +int Nd, complex: False
 def chirp[ShapeT: tuple[int, ...]](
     t: onp.ArrayND[npc.integer | np.bool, ShapeT],
-    f0: float,
-    t1: float,
-    f1: float,
+    f0: onp.ToFloat,
+    t1: onp.ToFloat,
+    f1: onp.ToFloat,
     method: _ChirpMethod = "linear",
     phi: float = 0,
     vertex_zero: bool = True,
@@ -112,9 +112,9 @@ def chirp[ShapeT: tuple[int, ...]](
 @overload  # +int | ~f64 nd, complex: False
 def chirp(
     t: onp.ToArrayND[float, np.float64 | npc.integer | np.bool],
-    f0: float,
-    t1: float,
-    f1: float,
+    f0: onp.ToFloat,
+    t1: onp.ToFloat,
+    f1: onp.ToFloat,
     method: _ChirpMethod = "linear",
     phi: float = 0,
     vertex_zero: bool = True,
@@ -124,9 +124,9 @@ def chirp(
 @overload  # +c128 0d, complex: True
 def chirp(
     t: onp.ToComplex128,
-    f0: float,
-    t1: float,
-    f1: float,
+    f0: onp.ToFloat,
+    t1: onp.ToFloat,
+    f1: onp.ToFloat,
     method: _ChirpMethod = "linear",
     phi: float = 0,
     vertex_zero: bool = True,
@@ -136,9 +136,9 @@ def chirp(
 @overload  # +int | ~f64 | ~c128 Nd, complex: True
 def chirp[ShapeT: tuple[int, ...]](
     t: onp.ArrayND[npc.inexact64 | npc.integer | np.bool, ShapeT],
-    f0: float,
-    t1: float,
-    f1: float,
+    f0: onp.ToFloat,
+    t1: onp.ToFloat,
+    f1: onp.ToFloat,
     method: _ChirpMethod = "linear",
     phi: float = 0,
     vertex_zero: bool = True,
@@ -148,9 +148,9 @@ def chirp[ShapeT: tuple[int, ...]](
 @overload  # ~f16 | ~f32 | ~c64 Nd, complex: True
 def chirp[ShapeT: tuple[int, ...]](
     t: onp.ArrayND[npc.inexact32 | np.float16, ShapeT],
-    f0: float,
-    t1: float,
-    f1: float,
+    f0: onp.ToFloat,
+    t1: onp.ToFloat,
+    f1: onp.ToFloat,
     method: _ChirpMethod = "linear",
     phi: float = 0,
     vertex_zero: bool = True,
@@ -160,9 +160,9 @@ def chirp[ShapeT: tuple[int, ...]](
 @overload  # +int | ~f64 | ~c128 nd, complex: True
 def chirp(
     t: onp.ToArrayND[complex, npc.inexact64 | npc.integer | np.bool],
-    f0: float,
-    t1: float,
-    f1: float,
+    f0: onp.ToFloat,
+    t1: onp.ToFloat,
+    f1: onp.ToFloat,
     method: _ChirpMethod = "linear",
     phi: float = 0,
     vertex_zero: bool = True,
@@ -172,9 +172,9 @@ def chirp(
 @overload  # ~c128 0d
 def chirp(
     t: onp.ToJustComplex128 | np.complex64,
-    f0: float,
-    t1: float,
-    f1: float,
+    f0: onp.ToFloat,
+    t1: onp.ToFloat,
+    f1: onp.ToFloat,
     method: _ChirpMethod = "linear",
     phi: float = 0,
     vertex_zero: bool = True,
@@ -184,9 +184,9 @@ def chirp(
 @overload  # Nd T
 def chirp[ComplexT: npc.complexfloating, ShapeT: tuple[int, ...]](
     t: onp.ArrayND[ComplexT, ShapeT],
-    f0: float,
-    t1: float,
-    f1: float,
+    f0: onp.ToFloat,
+    t1: onp.ToFloat,
+    f1: onp.ToFloat,
     method: _ChirpMethod = "linear",
     phi: float = 0,
     vertex_zero: bool = True,
@@ -196,9 +196,9 @@ def chirp[ComplexT: npc.complexfloating, ShapeT: tuple[int, ...]](
 @overload  # ~c128 nd
 def chirp(
     t: onp.ToJustComplex128_ND | onp.ToJustComplex64_ND,
-    f0: float,
-    t1: float,
-    f1: float,
+    f0: onp.ToFloat,
+    t1: onp.ToFloat,
+    f1: onp.ToFloat,
     method: _ChirpMethod = "linear",
     phi: float = 0,
     vertex_zero: bool = True,
@@ -208,9 +208,9 @@ def chirp(
 @overload  # fallback (known shape)
 def chirp[ShapeT: tuple[int, ...]](
     t: onp.ArrayND[npc.number | np.bool, ShapeT],
-    f0: float,
-    t1: float,
-    f1: float,
+    f0: onp.ToFloat,
+    t1: onp.ToFloat,
+    f1: onp.ToFloat,
     method: _ChirpMethod = "linear",
     phi: float = 0,
     vertex_zero: bool = True,
@@ -220,9 +220,9 @@ def chirp[ShapeT: tuple[int, ...]](
 @overload  # fallback (unknown shape)
 def chirp(
     t: onp.ToComplexND,
-    f0: float,
-    t1: float,
-    f1: float,
+    f0: onp.ToFloat,
+    t1: onp.ToFloat,
+    f1: onp.ToFloat,
     method: _ChirpMethod = "linear",
     phi: float = 0,
     vertex_zero: bool = True,
