@@ -17,9 +17,9 @@ type _Float = float | np.float64
 type _ToFloat2D = onp.ToFloat2D | _spbase[np.bool | npc.integer | np.float32 | np.float64 | npc.floating80]
 type _ToLinearConstraint = (
     LinearConstraint
-    | tuple[_ToFloat2D]
-    | tuple[_ToFloat2D, onp.ToFloat | onp.ToFloat1D]
-    | tuple[_ToFloat2D, onp.ToFloat | onp.ToFloat1D, onp.ToFloat | onp.ToFloat1D]
+    | tuple[onp.ToFloat1D | _ToFloat2D]
+    | tuple[onp.ToFloat1D | _ToFloat2D, onp.ToFloat | onp.ToFloat1D]
+    | tuple[onp.ToFloat1D | _ToFloat2D, onp.ToFloat | onp.ToFloat1D, onp.ToFloat | onp.ToFloat1D]
 )
 
 @type_check_only
