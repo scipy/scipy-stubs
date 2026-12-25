@@ -4,6 +4,7 @@ import numpy as np
 import optype.numpy as onp
 
 from scipy.optimize import root
+from scipy.sparse.linalg import minres
 
 ###
 
@@ -66,6 +67,7 @@ assert_type(root(_fn_f_n_1, _x0_f, method="linearmixing").x, onp.ArrayND[np.floa
 assert_type(root(_fn_f_n_1, _x0_f, method="diagbroyden").x, onp.ArrayND[np.float64])
 assert_type(root(_fn_f_n_1, _x0_f, method="excitingmixing").x, onp.ArrayND[np.float64])
 assert_type(root(_fn_f_n_1, _x0_f, method="krylov").x, onp.ArrayND[np.float64])
+assert_type(root(_fn_f_n_1, _x0_f, method="krylov", options={"jac_options": {"method": minres}}).x, onp.ArrayND[np.float64])
 
 assert_type(root(_fn_f_n_1, _x0_f, method="krylov").fun, onp.Array1D[np.float64])
 

@@ -32,7 +32,8 @@ type _Inexact1D = onp.Array1D[_Inexact]
 type _InexactND = onp.ArrayND[_Inexact]
 
 type _JacobianMethod = Literal["anderson", "krylov", "broyden1", "broyden2", "diagbroyden", "excitingmixing", "linearmixing"]
-type _KrylovMethod = Literal["lgmres", "gmres", "bicgstab", "cgs", "minres", "tfqmr"]
+type _KrylovSolver = Callable[..., tuple[_InexactND, int]]
+type _KrylovMethod = Literal["lgmres", "gmres", "bicgstab", "cgs", "minres", "tfqmr"] | _KrylovSolver
 type _ReductionMethod = Literal["restart", "simple", "svd"] | tuple[Literal["svd"], int]
 type _LineSearch = Literal["armijo", "wolfe"]
 type _TolNorm = Callable[[onp.Array1D[np.float64]], onp.ToFloat] | Callable[[onp.Array1D[np.complex128]], onp.ToFloat]
@@ -247,7 +248,7 @@ class ExcitingMixing(GenericBroyden[_InexactT_co], Generic[_InexactT_co]):
 
 class KrylovJacobian(Jacobian[_InexactT_co], Generic[_InexactT_co]):
     rdiff: Final[float]
-    method: Final[_KrylovMethod]
+    method: Final[_KrylovSolver]
     method_kw: Final[dict[str, object]]
     preconditioner: LinearOperator | InverseJacobian | None
     x0: _Inexact1D

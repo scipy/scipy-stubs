@@ -16,6 +16,7 @@ from scipy.optimize import (
     linearmixing,
     newton_krylov,
 )
+from scipy.sparse.linalg import minres
 
 type _Inexact = np.float32 | np.float64 | np.complex64 | np.complex128
 type _Float64ND = onp.ArrayND[np.float64 | Any]
@@ -51,6 +52,7 @@ assert_type(_ij.dtype, np.dtype[np.float64])
 
 _kj: KrylovJacobian[Any]
 assert_type(KrylovJacobian(), KrylovJacobian[_Inexact])
+assert_type(KrylovJacobian(method=minres), KrylovJacobian[_Inexact])
 
 ###
 # broyden1, broyden2, anderson, linearmixing, diagbroyden, excitingmixing, newton_krylov
@@ -64,4 +66,5 @@ assert_type(diagbroyden(_F, [1.0, 2.0], tol_norm=_norm), _Float64ND)
 assert_type(excitingmixing(_F, [1.0, 2.0], tol_norm=_norm), _Float64ND)
 assert_type(newton_krylov(_F, [1.0, 2.0], tol_norm=_norm), _Float64ND)
 assert_type(newton_krylov(_F_nd, [1.0, 2.0]), _Float64ND)
+assert_type(newton_krylov(_F_nd, [1.0, 2.0], method=minres), _Float64ND)
 assert_type(newton_krylov(_F_nd, [1.0, 2.0], method="gmres", inner_atol=1e-8), _Float64ND)
