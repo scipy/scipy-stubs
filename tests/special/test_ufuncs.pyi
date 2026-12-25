@@ -29,6 +29,7 @@ _c8: np.complex64
 _c16: np.complex128
 
 _any_nd: onp.ArrayND[Any]
+_f_nd: onp.ArrayND[npc.floating]
 _b1_nd: onp.ArrayND[np.bool]
 _i1_nd: onp.ArrayND[np.uint8 | np.int8]
 _i4_nd: onp.ArrayND[np.int32]
@@ -91,6 +92,7 @@ sp.cbrt(0j)  # type:ignore[call-overload]  # pyright: ignore[reportArgumentType,
 sp.cbrt([0j])  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
 assert_type(sp.cbrt.nin, L[1])
 assert_subtype[_Float64ND](sp.cbrt(_any_nd))
+assert_type(sp.cbrt(_f_nd), onp.ArrayND[npc.floating])
 
 # _UFunc11g
 assert_type(sp.expit.ntypes, L[3])
