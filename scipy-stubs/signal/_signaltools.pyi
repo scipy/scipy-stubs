@@ -1486,7 +1486,7 @@ def resample_poly(
     up: int,
     down: int,
     axis: int = 0,
-    window: _ToWindowOrArray = ("kaiser", 5.0),
+    window: _ToWindow | onp.ToComplex1D = ("kaiser", 5.0),
     padtype: _PadType = "constant",
     cval: float | None = None,
 ) -> onp.ArrayND[Any, _WorkaroundForPyright]: ...
