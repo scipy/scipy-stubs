@@ -1,5 +1,5 @@
 from collections.abc import Iterator, Sequence
-from types import GenericAlias
+from types import EllipsisType, GenericAlias
 from typing import Any, Generic, Never, Self, SupportsIndex, overload, override
 from typing_extensions import TypeVar
 
@@ -82,7 +82,10 @@ class RigidTransform(Generic[_ShapeT_co]):
 
     #
     def __setitem__(
-        self: RigidTransform[tuple[int, *tuple[int, ...]]], indexer: SupportsIndex | onp.ToInt1D | slice, value: RigidTransform, /
+        self: RigidTransform[tuple[int, *tuple[int, ...]]],
+        indexer: SupportsIndex | onp.ToIntND | slice | EllipsisType | None,
+        value: RigidTransform,
+        /,
     ) -> None: ...
 
     #
