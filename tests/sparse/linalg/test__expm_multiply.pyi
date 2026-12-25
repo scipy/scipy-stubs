@@ -106,4 +106,4 @@ assert_type(expm_multiply(_dense_i8_2d, _dense_f32_1d, 0.0, 1.0), onp.ArrayND[np
 assert_type(expm_multiply(_dense_i8_2d, _dense_f32_2d, start=0.0, stop=1.0, num=5), onp.ArrayND[np.float64])
 assert_type(expm_multiply(_dense_i8_2d, _sparse_f32_2d, start=0.0, stop=1.0), onp.ArrayND[np.float64])
 assert_type(expm_multiply(_dense_f32_2d, _dense_f32_1d, start=0.0, stop=1.0), onp.ArrayND[np.float64])
-assert_type(expm_multiply(_dense_c64_2d, _dense_f32_2d, start=0.0, stop=1.0), onp.ArrayND[Any])
+assert_type(expm_multiply(_dense_c64_2d, _dense_f32_2d, start=0.0, stop=1.0), onp.ArrayND[np.complex128 | Any])
