@@ -491,7 +491,7 @@ def zeta(x: onp.ToComplex, q: onp.ToFloatND, out: None = None) -> onp.ArrayND[np
 #
 @overload  # out=
 def softplus[ArrayT: onp.ArrayND](
-    x: _ToFloatOrND, *, out: ArrayT | tuple[ArrayT], dtype: None = None, **kwds: Unpack[_KwBase]
+    x: _ToFloatOrND, *, out: ArrayT | tuple[ArrayT], dtype: onp.AnyFloatingDType | None = None, **kwds: Unpack[_KwBase]
 ) -> ArrayT: ...
 @overload  # +f64
 def softplus(
