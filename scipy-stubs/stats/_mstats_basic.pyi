@@ -2788,6 +2788,16 @@ def mquantiles[FloatT: npc.floating80](
     axis: SupportsIndex,
     limit: tuple[onp.ToFloat, onp.ToFloat] | tuple[()] = (),
 ) -> onp.MArray2D[FloatT]: ...
+@overload  # fallback ~f64, for `tuple[int, ...]` shapes
+@deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.quantile` instead.")
+def mquantiles(
+    a: onp.ToFloat64_ND,
+    prob: onp.ToFloat | onp.ToFloatND = (0.25, 0.5, 0.75),
+    alphap: onp.ToFloat = 0.4,
+    betap: onp.ToFloat = 0.4,
+    axis: SupportsIndex | None = None,
+    limit: tuple[onp.ToFloat, onp.ToFloat] | tuple[()] = (),
+) -> onp.MArray[np.float64] | Any: ...
 
 #
 @overload  # ?d ~f64
