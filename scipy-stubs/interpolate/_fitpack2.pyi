@@ -25,7 +25,7 @@ type _ExtInt = Literal[0, 1, 2, 3]
 type _ExtStr = Literal["extrapolate", "zeros", "raise", "const"]
 type _Ext = _ExtInt | _ExtStr
 
-type _ToBBox = Sequence[onp.ToFloat | None]
+type _ToBBox = Sequence[onp.ToFloat | None] | onp.ToFloat1D
 
 ###
 

@@ -20,6 +20,7 @@ x: onp.Array1D[np.float64]
 y: onp.Array1D[np.float64]
 x2d: onp.Array2D[np.float64]
 _k: int
+_bbox: onp.Array1D[np.float64]
 
 # UnivariateSpline
 us = UnivariateSpline(x, y)
@@ -35,6 +36,7 @@ assert_type(us.derivative(), UnivariateSpline)
 assert_type(us.antiderivative(), UnivariateSpline)
 assert_type(us.integral(0.0, 1.0), float)
 assert_type(UnivariateSpline(x, y, k=_k), UnivariateSpline)
+assert_type(UnivariateSpline(x, y, bbox=_bbox), UnivariateSpline)
 
 # InterpolatedUnivariateSpline
 ius = InterpolatedUnivariateSpline(x, y)
