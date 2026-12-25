@@ -54,6 +54,7 @@ type _ArrC128ish = onp.ArrayND[np.complex128 | Any]
 ###
 
 _f64: np.float64
+_f64_0d: onp.Array0D[np.float64]
 _f32_1d: _VecF32
 _f32_2d: onp.Array2D[np.float32]
 _f64_1d: _VecF64
@@ -196,6 +197,7 @@ assert_type(2 - _ss_cont_f64, StateSpaceContinuous[np.float64, np.float64])
 assert_type(_ss_cont_f64 * 1j, StateSpaceContinuous[np.float64, np.float64] | Any)
 assert_type(1j - _ss_cont_f64, StateSpaceContinuous[np.float64, np.float64] | Any)
 assert_type(_ss_cont_f64 + _ss_cont_c128, StateSpaceContinuous[np.float64, np.float64] | Any)
+assert_type(_ss_cont_f64 / _f64_0d, StateSpaceContinuous[np.float64, np.float64])
 
 # lti
 assert_type(lti(_f64, _f64_1d), TransferFunctionContinuous[np.float64 | Any])  # type: ignore[assert-type]
