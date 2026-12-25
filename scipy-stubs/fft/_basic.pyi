@@ -3,6 +3,7 @@ from collections.abc import Sequence
 from typing import Any, Literal, SupportsIndex, overload
 
 import numpy as np
+import numpy_typing_compat as nptc
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -14,17 +15,23 @@ type _Norm = Literal["backward", "ortho", "forward"]
 
 type _CoInteger = npc.integer | np.bool
 
-type _AsFloat32[ShapeT: tuple[int, ...]] = onp.CanArray[ShapeT, np.dtype[npc.floating32]]
-type _AsFloat64[ShapeT: tuple[int, ...]] = onp.CanArray[ShapeT, np.dtype[npc.floating64 | _CoInteger]]
-type _AsFloat80[ShapeT: tuple[int, ...]] = onp.CanArray[ShapeT, np.dtype[npc.floating80]]
-type _AsComplex64[ShapeT: tuple[int, ...]] = onp.CanArray[ShapeT, np.dtype[npc.inexact32]]
-type _AsComplex128[ShapeT: tuple[int, ...]] = onp.CanArray[ShapeT, np.dtype[npc.inexact64 | _CoInteger]]
-type _AsComplex160[ShapeT: tuple[int, ...]] = onp.CanArray[ShapeT, np.dtype[npc.inexact80]]
+type _AsFloat32[ShapeT: tuple[int, ...]] = nptc.CanArray[ShapeT, np.dtype[npc.floating32]]
+type _AsFloat64[ShapeT: tuple[int, ...]] = nptc.CanArray[ShapeT, np.dtype[npc.floating64 | _CoInteger]]
+type _AsFloat80[ShapeT: tuple[int, ...]] = nptc.CanArray[ShapeT, np.dtype[npc.floating80]]
+type _AsComplex64[ShapeT: tuple[int, ...]] = nptc.CanArray[ShapeT, np.dtype[npc.inexact32]]
+type _AsComplex128[ShapeT: tuple[int, ...]] = nptc.CanArray[ShapeT, np.dtype[npc.inexact64 | _CoInteger]]
+type _AsComplex160[ShapeT: tuple[int, ...]] = nptc.CanArray[ShapeT, np.dtype[npc.inexact80]]
 
 type _ToFloat64_ND = onp.ToArrayND[float, npc.floating64 | _CoInteger]
 type _ToComplex128_ND = onp.ToArrayND[complex, npc.inexact64 | _CoInteger]
 
 # NOTE: The order of overloads has been carefully chosen to avoid triggering a pyright bug.
+
+# NOTE: On `numpy<2.1` the shape-type of `ndarray` was invariant, and pyright has a bug that incorrectly causes it to report
+# the overlapping overloads as incompatible, even though the shape-type defaults to `tuple[Any, ...]` and is therefore compatible
+# with all other shape-types. Thus, we're forced to disable pyright's overlapping overload check here.
+
+# pyright: reportOverlappingOverload=false
 
 ###
 # 1-D
