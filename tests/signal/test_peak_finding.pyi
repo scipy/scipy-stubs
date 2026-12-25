@@ -98,7 +98,7 @@ props_p["plateau_sizes"]  # type: ignore[typeddict-item]  # pyright: ignore[repo
 _, props_w = find_peaks(_f64_1d, width=_f64_1d)
 props_w["peak_heights"]  # type: ignore[typeddict-item]  # pyright: ignore[reportGeneralTypeIssues]  # pyrefly: ignore[bad-typed-dict-key]
 props_w["left_thresholds"]  # type: ignore[typeddict-item]  # pyright: ignore[reportGeneralTypeIssues]  # pyrefly: ignore[bad-typed-dict-key]
-props_w["prominences"]  # type: ignore[typeddict-item]  # pyright: ignore[reportGeneralTypeIssues]  # pyrefly: ignore[bad-typed-dict-key]
+assert_type(props_w["prominences"], _Float1D)
 assert_type(props_w["widths"], _Float1D)
 props_w["plateau_sizes"]  # type: ignore[typeddict-item]  # pyright: ignore[reportGeneralTypeIssues]  # pyrefly: ignore[bad-typed-dict-key]
 
@@ -130,7 +130,7 @@ props_hp["plateau_sizes"]  # type: ignore[typeddict-item]  # pyright: ignore[rep
 _, props_hw = find_peaks(_f64_1d, height=_f64_1d, width=_f64_1d)
 assert_type(props_hw["peak_heights"], _Float1D)
 props_hw["left_thresholds"]  # type: ignore[typeddict-item]  # pyright: ignore[reportGeneralTypeIssues]  # pyrefly: ignore[bad-typed-dict-key]
-props_hw["prominences"]  # type: ignore[typeddict-item]  # pyright: ignore[reportGeneralTypeIssues]  # pyrefly: ignore[bad-typed-dict-key]
+assert_type(props_hw["prominences"], _Float1D)
 assert_type(props_hw["widths"], _Float1D)
 props_hw["plateau_sizes"]  # type: ignore[typeddict-item]  # pyright: ignore[reportGeneralTypeIssues]  # pyrefly: ignore[bad-typed-dict-key]
 
@@ -154,7 +154,7 @@ props_tp["plateau_sizes"]  # type: ignore[typeddict-item]  # pyright: ignore[rep
 _, props_tw = find_peaks(_f64_1d, threshold=_f64_1d, width=_f64_1d)
 props_tw["peak_heights"]  # type: ignore[typeddict-item]  # pyright: ignore[reportGeneralTypeIssues]  # pyrefly: ignore[bad-typed-dict-key]
 assert_type(props_tw["left_thresholds"], _Float1D)
-props_tw["prominences"]  # type: ignore[typeddict-item]  # pyright: ignore[reportGeneralTypeIssues]  # pyrefly: ignore[bad-typed-dict-key]
+assert_type(props_tw["prominences"], _Float1D)
 assert_type(props_tw["widths"], _Float1D)
 props_tw["plateau_sizes"]  # type: ignore[typeddict-item]  # pyright: ignore[reportGeneralTypeIssues]  # pyrefly: ignore[bad-typed-dict-key]
 
@@ -186,7 +186,7 @@ assert_type(props_ps["plateau_sizes"], _Int1D)
 _, props_ws = find_peaks(_f64_1d, width=_f64_1d, plateau_size=_f64_1d)
 props_ws["peak_heights"]  # type: ignore[typeddict-item]  # pyright: ignore[reportGeneralTypeIssues]  # pyrefly: ignore[bad-typed-dict-key]
 props_ws["left_thresholds"]  # type: ignore[typeddict-item]  # pyright: ignore[reportGeneralTypeIssues]  # pyrefly: ignore[bad-typed-dict-key]
-props_ws["prominences"]  # type: ignore[typeddict-item]  # pyright: ignore[reportGeneralTypeIssues]  # pyrefly: ignore[bad-typed-dict-key]
+assert_type(props_ws["prominences"], _Float1D)
 assert_type(props_ws["widths"], _Float1D)
 assert_type(props_ws["plateau_sizes"], _Int1D)
 
@@ -202,7 +202,7 @@ props_htp["plateau_sizes"]  # type: ignore[typeddict-item]  # pyright: ignore[re
 _, props_htw = find_peaks(_f64_1d, height=_f64_1d, threshold=_f64_1d, width=_f64_1d)
 assert_type(props_htw["peak_heights"], _Float1D)
 assert_type(props_htw["left_thresholds"], _Float1D)
-props_htw["prominences"]  # type: ignore[typeddict-item]  # pyright: ignore[reportGeneralTypeIssues]  # pyrefly: ignore[bad-typed-dict-key]
+assert_type(props_htw["prominences"], _Float1D)
 assert_type(props_htw["widths"], _Float1D)
 props_htw["plateau_sizes"]  # type: ignore[typeddict-item]  # pyright: ignore[reportGeneralTypeIssues]  # pyrefly: ignore[bad-typed-dict-key]
 
@@ -234,7 +234,7 @@ assert_type(props_hps["plateau_sizes"], _Int1D)
 _, props_hws = find_peaks(_f64_1d, height=_f64_1d, width=_f64_1d, plateau_size=_f64_1d)
 assert_type(props_hws["peak_heights"], _Float1D)
 props_hws["left_thresholds"]  # type: ignore[typeddict-item]  # pyright: ignore[reportGeneralTypeIssues]  # pyrefly: ignore[bad-typed-dict-key]
-props_hws["prominences"]  # type: ignore[typeddict-item]  # pyright: ignore[reportGeneralTypeIssues]  # pyrefly: ignore[bad-typed-dict-key]
+assert_type(props_hws["prominences"], _Float1D)
 assert_type(props_hws["widths"], _Float1D)
 assert_type(props_hws["plateau_sizes"], _Int1D)
 
@@ -258,7 +258,7 @@ assert_type(props_tps["plateau_sizes"], _Int1D)
 _, props_tws = find_peaks(_f64_1d, threshold=_f64_1d, width=_f64_1d, plateau_size=_f64_1d)
 props_tws["peak_heights"]  # type: ignore[typeddict-item]  # pyright: ignore[reportGeneralTypeIssues]  # pyrefly: ignore[bad-typed-dict-key]
 assert_type(props_tws["left_thresholds"], _Float1D)
-props_tws["prominences"]  # type: ignore[typeddict-item]  # pyright: ignore[reportGeneralTypeIssues]  # pyrefly: ignore[bad-typed-dict-key]
+assert_type(props_tws["prominences"], _Float1D)
 assert_type(props_tws["widths"], _Float1D)
 assert_type(props_tws["plateau_sizes"], _Int1D)
 
@@ -290,7 +290,7 @@ assert_type(props_htps["plateau_sizes"], _Int1D)
 _, props_htws = find_peaks(_f64_1d, height=_f64_1d, threshold=_f64_1d, width=_f64_1d, plateau_size=_f64_1d)
 assert_type(props_htws["peak_heights"], _Float1D)
 assert_type(props_htws["left_thresholds"], _Float1D)
-props_htws["prominences"]  # type: ignore[typeddict-item]  # pyright: ignore[reportGeneralTypeIssues]  # pyrefly: ignore[bad-typed-dict-key]
+assert_type(props_htws["prominences"], _Float1D)
 assert_type(props_htws["widths"], _Float1D)
 assert_type(props_htws["plateau_sizes"], _Int1D)
 
