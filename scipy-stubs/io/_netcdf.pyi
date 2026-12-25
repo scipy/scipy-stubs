@@ -1,5 +1,5 @@
 from collections.abc import Mapping, Sequence
-from typing import IO, Any, Final, Generic, Literal, Protocol, Self, SupportsIndex, overload, override, type_check_only
+from typing import IO, Any, Final, Generic, Literal, Protocol, Self, overload, override, type_check_only
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -141,9 +141,7 @@ class netcdf_variable(Generic[_ShapeT_co, _ScalarT_co]):
     ) -> None: ...
 
     #
-    def __getitem__(
-        self, index: SupportsIndex | slice | tuple[SupportsIndex | slice, ...], /
-    ) -> _ScalarT_co | onp.ArrayND[_ScalarT_co]: ...
+    def __getitem__(self, index: object, /) -> _ScalarT_co | onp.ArrayND[_ScalarT_co]: ...
 
     #
     def __setitem__(self, index: object, data: object, /) -> None: ...

@@ -1,6 +1,7 @@
 from typing import Any, assert_type
 
 import numpy as np
+import optype.numpy as onp
 
 from scipy.io import netcdf_file, netcdf_variable
 
@@ -15,11 +16,16 @@ _var_1d_i64: netcdf_variable[tuple[()], np.int64]
 _var_0d_f32: netcdf_variable[tuple[()], np.float32]
 _var_1d_f32: netcdf_variable[tuple[()], np.float32]
 
+_i64_1d: onp.Array1D[np.int64]
+
 ###
 
 assert_type(_file.createDimension("time", 10), None)
 assert_type(_file.createVariable("temperature", np.float32, ("time",)), netcdf_variable[tuple[Any, ...], np.float32])
 assert_type(_file.history, Any)
+
+assert_type(_var_1d_i64[...], np.int64 | onp.ArrayND[np.int64])
+assert_type(_var_1d_i64[_i64_1d], np.int64 | onp.ArrayND[np.int64])
 
 assert_type(_var_0d_i64.getValue(), int)
 assert_type(_var_1d_i64.getValue(), int)
