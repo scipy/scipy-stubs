@@ -226,6 +226,7 @@ assert_type(csr_array(_f32_nd)[0], coo_array[np.float32, tuple[int]] | Any)
 csr_arr[None]  # type: ignore[call-overload]  # pyright: ignore[reportArgumentType, reportCallIssue]
 assert_type(csr_arr[0, 0], ScalarType)
 assert_type(csr_arr[0], coo_array[ScalarType, tuple[int]])
+assert_type(csr_arr[0,], coo_array[ScalarType, tuple[int]])
 assert_type(csr_arr[0, _py_i_1d], coo_array[ScalarType, tuple[int]])
 assert_type(csr_arr[_py_i_1d, 0], coo_array[ScalarType, tuple[int]])
 assert_type(csr_arr[()], csr_array[ScalarType, tuple[int, int]])
