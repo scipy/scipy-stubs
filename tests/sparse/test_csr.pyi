@@ -105,7 +105,9 @@ assert_type(csr_matrix(_py_f_2d, shape=_shape_nd), csr_matrix[np.float64])  # py
 
 assert_type(csr_array(csr_vec, dtype=np.float64), csr_array[np.float64, tuple[int]])
 assert_type(csr_array(csr_arr, dtype=np.float64), csr_array[np.float64, tuple[int, int]])
-assert_type(csr_array(csr_arr, dtype=float), csr_array[Any, tuple[int, int]])
+assert_type(csr_array(csr_arr, dtype=float), csr_array[np.float64, tuple[int, int]])
+assert_type(csr_array(_f32_nd, dtype=np.float64), csr_array[np.float64, tuple[Any, ...]])
+assert_type(csr_array(_f32_nd, dtype=float), csr_array[np.float64, tuple[Any, ...]])
 
 # https://github.com/scipy/scipy-stubs/issues/1060
 

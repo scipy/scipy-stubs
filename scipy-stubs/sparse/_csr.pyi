@@ -104,6 +104,28 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         *,
         maxprint: int | None = None,
     ) -> None: ...
+    @overload  # sparse or dense (known shape), dtype: <known>
+    def __init__[ST: _Scalar, ShapeT: tuple[int] | tuple[int, int]](
+        self: csr_array[ST, ShapeT],
+        /,
+        arg1: _spbase[_Scalar, ShapeT] | nptc.CanArray[ShapeT, np.dtype[_Scalar]],
+        shape: None = None,
+        *,
+        dtype: onp.ToDType[ST],
+        copy: bool = False,
+        maxprint: int | None = None,
+    ) -> None: ...
+    @overload  # sparse or dense (known shape), dtype: float64-like
+    def __init__[ShapeT: tuple[int] | tuple[int, int]](
+        self: csr_array[np.float64, ShapeT],
+        /,
+        arg1: _spbase[_Scalar, ShapeT] | nptc.CanArray[ShapeT, np.dtype[_Scalar]],
+        shape: None = None,
+        dtype: onp.AnyFloat64DType | None = None,
+        copy: bool = False,
+        *,
+        maxprint: int | None = None,
+    ) -> None: ...
     @overload  # 1-d array-like (know dtype)
     def __init__[ST: _Scalar](
         self: csr_array[ST, tuple[int]],
@@ -148,11 +170,11 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 1-d shape-like, dtype: float64-like | None
+    @overload  # 1-d shape-like | 1-d array-like ~float, dtype: float64-like | None
     def __init__(
         self: csr_array[np.float64, tuple[int]],
         /,
-        arg1: _ToShape1D,
+        arg1: _ToShape1D | onp.ToJustFloat64Strict1D,
         shape: _ToShape1D | None = None,
         dtype: onp.AnyFloat64DType | None = None,
         copy: bool = False,
@@ -214,17 +236,6 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         copy: bool = False,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 1-d shape-like, dtype: <known>
-    def __init__[ST: _Scalar](
-        self: csr_array[ST, tuple[int]],
-        /,
-        arg1: _ToShape1D,
-        shape: _ToShape1D | None = None,
-        *,
-        dtype: onp.ToDType[ST],
-        copy: bool = False,
-        maxprint: int | None = None,
-    ) -> None: ...
     @overload  # 2-d shape-like, dtype: complex128-like
     def __init__[IndexT: onp.ToJustInt1D](
         self: csr_array[np.complex128, tuple[int, int]],
@@ -280,17 +291,6 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 1-d array-like ~float, dtype: float64-like | None
-    def __init__(
-        self: csr_array[np.float64, tuple[int]],
-        /,
-        arg1: onp.ToJustFloat64Strict1D,
-        shape: _ToShape1D | None = None,
-        dtype: onp.AnyFloat64DType | None = None,
-        copy: bool = False,
-        *,
-        maxprint: int | None = None,
-    ) -> None: ...
     @overload  # 2-d array-like ~float, dtype: float64-like | None
     def __init__[IndexT: onp.ToJustInt1D](
         self: csr_array[np.float64, tuple[int, int]],
@@ -324,11 +324,11 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 1-D, dtype: <known>
+    @overload  # 1-d shape-like | 1-D, dtype: <known>
     def __init__[ST: _Scalar](
         self: csr_array[ST, tuple[int]],
         /,
-        arg1: onp.ToComplexStrict1D | _spbase[_Scalar, tuple[int]],
+        arg1: _ToShape1D | onp.ToComplexStrict1D | _spbase[_Scalar, tuple[int]],
         shape: _ToShape1D | None = None,
         *,
         dtype: onp.ToDType[ST],
