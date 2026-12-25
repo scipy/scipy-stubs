@@ -64,6 +64,7 @@ from scipy.special import (
 )
 
 _bool_nd: onp.ArrayND[np.bool]
+_ic_list: list[int | complex]
 _i64_0d: onp.Array0D[np.int64]
 _i64_nd: onp.ArrayND[np.int64]
 _f32_1d: onp.Array1D[np.float32]
@@ -317,7 +318,8 @@ assert_type(factorial(_i64_nd), onp.ArrayND[np.float64])
 assert_type(factorial(_i64_nd, exact=True), onp.ArrayND[np.int_ | np.object_])
 assert_type(factorial(_f64_nd), onp.ArrayND[np.float64])
 assert_type(factorial(1j, extend="complex"), np.complex128)
-assert_type(factorial(_c128_nd, extend="complex"), onp.ArrayND[np.complex128])
+assert_type(factorial(_c128_nd, extend="complex"), onp.ArrayND[np.complex128 | Any])
+assert_type(factorial(_ic_list, extend="complex"), onp.ArrayND[np.complex128 | Any])
 
 # factorial2
 assert_type(factorial2(5), np.float64)
@@ -326,7 +328,8 @@ assert_type(factorial2(np.uint8(5), True), int)
 assert_type(factorial2(_i64_nd, exact=True), onp.ArrayND[np.int_ | np.object_])
 assert_type(factorial2(_f64_nd), onp.ArrayND[np.float64])
 assert_type(factorial2(1j, extend="complex"), np.complex128)
-assert_type(factorial2(_c128_nd, extend="complex"), onp.ArrayND[np.complex128])
+assert_type(factorial2(_c128_nd, extend="complex"), onp.ArrayND[np.complex128 | Any])
+assert_type(factorial2(_ic_list, extend="complex"), onp.ArrayND[np.complex128 | Any])
 
 # factorialk
 assert_type(factorialk(5, 2), np.float64)
