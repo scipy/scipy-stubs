@@ -55,10 +55,12 @@ assert_type(epps_singleton_2samp(_f64_nd, _f64_nd, axis=None), Epps_Singleton_2s
 assert_type(
     epps_singleton_2samp(_f64_nd, _f64_nd, axis=(1, 2), keepdims=True), Epps_Singleton_2sampResult[onp.ArrayND[np.float64]]
 )
+assert_type(epps_singleton_2samp(_f64_nd, _f64_nd, axis=None, keepdims=True), Epps_Singleton_2sampResult[onp.ArrayND[np.float64]])
 assert_type(epps_singleton_2samp(_f64_2d, _f64_2d, axis=(0, 1)), Epps_Singleton_2sampResult[Any])
 
 assert_type(epps_singleton_2samp(_f32_1d, _f32_1d), Epps_Singleton_2sampResult[np.float32])
 assert_type(epps_singleton_2samp(_f32_2d, _f32_2d, axis=None), Epps_Singleton_2sampResult[np.float32])
+assert_type(epps_singleton_2samp(_f32_2d, _f32_2d, keepdims=True), Epps_Singleton_2sampResult[Any])
 
 assert_type(epps_singleton_2samp(_f64_1d, _f64_1d).statistic, np.float64)
 assert_type(epps_singleton_2samp(_f64_1d, _f64_1d).pvalue, np.float64)
@@ -89,10 +91,12 @@ assert_type(cramervonmises_2samp(_py_f_1d, _py_f_1d), CramerVonMisesResult[np.fl
 assert_type(cramervonmises_2samp(_f64_1d, _f64_1d), CramerVonMisesResult[np.float64])
 assert_type(cramervonmises_2samp(_f64_nd, _f64_nd, axis=None), CramerVonMisesResult[np.float64])
 assert_type(cramervonmises_2samp(_f64_nd, _f64_nd, axis=(1, 2), keepdims=True), CramerVonMisesResult[onp.ArrayND[np.float64]])
+assert_type(cramervonmises_2samp(_f64_nd, _f64_nd, axis=None, keepdims=True), CramerVonMisesResult[onp.ArrayND[np.float64]])
 assert_type(cramervonmises_2samp(_f64_2d, _f64_2d, axis=(0, 1)), CramerVonMisesResult[Any])
 
 assert_type(cramervonmises_2samp(_f32_1d, _f32_1d), CramerVonMisesResult[np.float32])
 assert_type(cramervonmises_2samp(_f32_2d, _f32_2d, axis=None), CramerVonMisesResult[np.float32])
+assert_type(cramervonmises_2samp(_f32_2d, _f32_2d, keepdims=True), CramerVonMisesResult[Any])
 
 assert_type(cramervonmises_2samp(_f64_1d, _f64_1d).statistic, np.float64)
 assert_type(cramervonmises_2samp(_f64_1d, _f64_1d).pvalue, np.float64)
