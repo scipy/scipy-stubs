@@ -87,9 +87,9 @@ class OptimizeResult(_OptimizeResult):
     nit: int
 
 @type_check_only
-class _OptimizeResultSensitivity(_OptimizeResult[onp.Array1D[np.float64]]):
-    residual: onp.Array1D[np.float64]
-    marginals: onp.Array1D[np.float64]
+class _OptimizeResultSensitivity(_OptimizeResult[onp.Array1D[np.float64] | Any]):
+    residual: onp.Array1D[np.float64] | Any  # `None` without a solution
+    marginals: onp.Array1D[np.float64] | Any  # `None` without a solution
 
 @type_check_only
 class _OptimizeResultHighs(OptimizeResult):
