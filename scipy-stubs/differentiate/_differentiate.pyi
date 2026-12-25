@@ -11,9 +11,11 @@ from scipy._lib._util import _RichResult
 
 ###
 
-type _Function00[FloatT: npc.floating] = Callable[Concatenate[FloatT, ...], onp.ToFloat]
-type _Function11[FloatT: npc.floating] = Callable[Concatenate[onp.Array1D[FloatT], ...], onp.ToFloat1D]
-type _FunctionNN[FloatT: npc.floating] = Callable[Concatenate[onp.ArrayND[FloatT], ...], onp.ToFloatND]
+# workaround for https://github.com/python/mypy/issues/22723
+type _Function[InT, OutT] = Callable[Concatenate[InT, ...], OutT] | Callable[[InT], OutT]
+type _Function00[FloatT: npc.floating] = _Function[FloatT, onp.ToFloat]
+type _Function11[FloatT: npc.floating] = _Function[onp.Array1D[FloatT], onp.ToFloat1D]
+type _FunctionNN[FloatT: npc.floating] = _Function[onp.ArrayND[FloatT], onp.ToFloatND]
 
 type _AsF64ND = onp.ToArrayND[float, np.float64 | npc.integer | np.bool]
 
