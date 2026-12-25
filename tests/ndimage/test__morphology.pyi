@@ -309,7 +309,9 @@ assert_type(distance_transform_bf(_f64_2d, return_indices=True, indices=_i32_nd,
 assert_type(distance_transform_bf(_f64_2d, return_distances=False, return_indices=True, indices=_i32_nd), None)
 
 # distance_transform_cdt
-assert_type(distance_transform_cdt(_f64_2d), onp.ArrayND[np.int32])
+assert_type(distance_transform_cdt(_f64_2d), onp.Array2D[np.int32])
+assert_type(distance_transform_cdt(_f64_nd), onp.ArrayND[np.int32])
+assert_type(distance_transform_cdt(_py_f_2d), onp.ArrayND[np.int32])
 assert_type(distance_transform_cdt(_f64_2d, distances=_i32_2d), None)
 assert_type(distance_transform_cdt(_f64_2d, return_distances=False, return_indices=True), onp.ArrayND[np.int32])
 assert_type(distance_transform_cdt(_f64_2d, distances=_i32_2d, return_indices=True), onp.ArrayND[np.int32])
@@ -319,7 +321,9 @@ assert_type(distance_transform_cdt(_f64_2d, return_indices=True, indices=_i32_nd
 assert_type(distance_transform_cdt(_f64_2d, return_distances=False, return_indices=True, indices=_i32_nd), None)
 
 # distance_transform_edt
-assert_type(distance_transform_edt(_f64_2d), onp.ArrayND[np.float64])
+assert_type(distance_transform_edt(_f64_2d), onp.Array2D[np.float64])
+assert_type(distance_transform_edt(_f64_nd), onp.ArrayND[np.float64])
+assert_type(distance_transform_edt(_py_f_2d), onp.ArrayND[np.float64])
 assert_type(distance_transform_edt(_f64_2d, distances=_f64_2d), None)
 assert_type(distance_transform_edt(_f64_2d, return_distances=False, return_indices=True), onp.ArrayND[np.int32])
 assert_type(distance_transform_edt(_f64_2d, distances=_f64_2d, return_indices=True), onp.ArrayND[np.int32])
