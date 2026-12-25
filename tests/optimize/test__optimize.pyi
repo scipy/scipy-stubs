@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from typing import Any, Literal, assert_type
 
 import numpy as np
@@ -138,6 +139,8 @@ _py_f2_2: tuple[tuple[float, float], tuple[float, float]]
 _py_f2_3: tuple[tuple[float, float], tuple[float, float], tuple[float, float]]
 _py_f2_n: list[tuple[float, float]]
 
+def _finish(func: Callable[..., float], x0: _Float1D, args: tuple[object, ...] = ()) -> tuple[_Float1D, float, int]: ...
+
 assert_type(brute(_f, _py_f2_1), _Float1D)
 assert_type(brute(_f, _py_f2_2), _Float1D)
 assert_type(brute(_f, _py_f2_1, finish=None), np.float64)
@@ -150,6 +153,7 @@ assert_type(brute(_f, _py_f2_n, finish=None), _Float1D | Any)
 assert_type(brute(_f, _f64_2d), _Float1D)
 assert_type(brute(_f, _f64_2d, finish=None), _Float1D | Any)
 assert_type(brute(_f, _py_f2_n, finish=minimize), _Float1D)
+assert_type(brute(_f, _py_f2_n, finish=_finish), _Float1D)
 assert_type(brute(_f, _py_f2_n, full_output=True), tuple[_Float1D | Any, np.float64, _FloatND, onp.ArrayND[np.float64 | Any]])
 assert_type(brute(_f, _f64_2d, full_output=True), tuple[_Float1D | Any, np.float64, _FloatND, onp.ArrayND[np.float64 | Any]])
 
