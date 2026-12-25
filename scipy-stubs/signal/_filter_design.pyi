@@ -77,6 +77,13 @@ type _BaND[InexactT: npc.inexact] = tuple[onp.ArrayND[InexactT], onp.Array1D[Ine
 type _ToFloat = float | np.float32 | np.float64 | npc.integer
 type _ToFloat1D = Sequence[_ToFloat] | onp.CanArrayND[np.float32 | np.float64 | npc.integer]
 
+type _ToFloatMax1D = onp.ToFloat | onp.ToFloat1D
+type _ToComplexMax1D = onp.ToComplex | onp.ToComplex1D
+type _AsF64Max1D = onp.ToInt | onp.ToInt1D | onp.ToJustFloat64 | onp.ToJustFloat64_1D
+type _ToJustF32Max1D = onp.ToJustFloat32 | onp.ToJustFloat32_1D
+type _ToJustC64Max1D = onp.ToJustComplex64 | onp.ToJustComplex64_1D
+type _ToJustC128Max1D = onp.ToJustComplex128 | onp.ToJustComplex128_1D
+
 type _BandStop = L["butter", "cheby", "ellip"]
 type _FTypeAllPole = L["butter", "butterworth", "cheby1", "chebyshev1", "chebyshevi"]
 type _FTypeFiniteZero = L["cheby2", "chebyshev2", "chebyshevii", "ellip", "elliptic", "cauer"]
@@ -115,9 +122,9 @@ def freqs(
 
 #
 @overload  # worN: real
-def freqs_zpk(z: onp.ToComplex1D, p: onp.ToComplex1D, k: onp.ToFloat, worN: _WorNReal = 200) -> tuple[_Float1D, _Complex1D]: ...
+def freqs_zpk(z: _ToComplexMax1D, p: _ToComplexMax1D, k: onp.ToFloat, worN: _WorNReal = 200) -> tuple[_Float1D, _Complex1D]: ...
 @overload  # worN: complex
-def freqs_zpk(z: onp.ToComplex1D, p: onp.ToComplex1D, k: onp.ToFloat, worN: _WorNComplex) -> tuple[_Complex1D, _Complex1D]: ...
+def freqs_zpk(z: _ToComplexMax1D, p: _ToComplexMax1D, k: onp.ToFloat, worN: _WorNComplex) -> tuple[_Complex1D, _Complex1D]: ...
 
 #
 @overload  # worN: real
@@ -186,8 +193,8 @@ def freqz(
 #
 @overload  # worN: real
 def freqz_zpk(
-    z: onp.ToComplex1D,
-    p: onp.ToComplex1D,
+    z: _ToComplexMax1D,
+    p: _ToComplexMax1D,
     k: onp.ToFloat,
     worN: _WorNReal = 512,
     whole: onp.ToBool = False,
@@ -195,8 +202,8 @@ def freqz_zpk(
 ) -> tuple[_FloatND, _ComplexND]: ...
 @overload  # worN: complex
 def freqz_zpk(
-    z: onp.ToComplex1D,
-    p: onp.ToComplex1D,
+    z: _ToComplexMax1D,
+    p: _ToComplexMax1D,
     k: onp.ToFloat,
     worN: _WorNComplex,
     whole: onp.ToBool = False,
@@ -299,9 +306,9 @@ def tf2sos(
 
 #
 @overload  # +f64, +f64
-def zpk2tf(z: onp.ToFloat1D, p: onp.ToFloat1D, k: float) -> _Ba1D[np.float64]: ...
+def zpk2tf(z: _ToFloatMax1D, p: _ToFloatMax1D, k: float) -> _Ba1D[np.float64]: ...
 @overload  # fallback
-def zpk2tf(z: onp.ToComplex1D, p: onp.ToComplex1D, k: complex) -> _Ba1D[np.float64 | Any]: ...
+def zpk2tf(z: _ToComplexMax1D, p: _ToComplexMax1D, k: complex) -> _Ba1D[np.float64 | Any]: ...
 
 #
 def zpk2sos(
@@ -476,113 +483,101 @@ def lp2bs(
 
 # lp2lp_zpk
 @overload
-def lp2lp_zpk(
-    z: onp.ToInt1D | onp.ToJustFloat64_1D, p: onp.ToInt1D | onp.ToJustFloat64_1D, k: onp.ToFloat64, wo: float = 1.0
-) -> _ZPK[np.float64, np.float64, float]: ...
+def lp2lp_zpk(z: _AsF64Max1D, p: _AsF64Max1D, k: onp.ToFloat64, wo: float = 1.0) -> _ZPK[np.float64, np.float64, float]: ...
 @overload
 def lp2lp_zpk(
-    z: onp.ToJustComplex128_1D, p: onp.ToInt1D | onp.ToJustFloat64_1D, k: onp.ToFloat64, wo: float = 1.0
+    z: _ToJustC128Max1D, p: _AsF64Max1D, k: onp.ToFloat64, wo: float = 1.0
 ) -> _ZPK[np.complex128, np.float64, float]: ...
 @overload
 def lp2lp_zpk(
-    z: onp.ToInt1D | onp.ToJustFloat64_1D, p: onp.ToJustComplex128_1D, k: onp.ToFloat64, wo: float = 1.0
+    z: _AsF64Max1D, p: _ToJustC128Max1D, k: onp.ToFloat64, wo: float = 1.0
 ) -> _ZPK[np.float64, np.complex128, float]: ...
 @overload
 def lp2lp_zpk(
-    z: onp.ToJustComplex128_1D, p: onp.ToJustComplex128_1D, k: onp.ToFloat64, wo: float = 1.0
+    z: _ToJustC128Max1D, p: _ToJustC128Max1D, k: onp.ToFloat64, wo: float = 1.0
 ) -> _ZPK[np.complex128, np.complex128, float]: ...
 @overload
 def lp2lp_zpk(
-    z: onp.ToJustFloat32_1D, p: onp.ToJustFloat32_1D, k: onp.ToFloat32, wo: float = 1.0
+    z: _ToJustF32Max1D, p: _ToJustF32Max1D, k: onp.ToFloat32, wo: float = 1.0
 ) -> _ZPK[np.float32, np.float32, float]: ...
 @overload
 def lp2lp_zpk(
-    z: onp.ToJustComplex64_1D, p: onp.ToJustFloat32_1D, k: onp.ToFloat32, wo: float = 1.0
+    z: _ToJustC64Max1D, p: _ToJustF32Max1D, k: onp.ToFloat32, wo: float = 1.0
 ) -> _ZPK[np.complex64, np.float32, float]: ...
 @overload
 def lp2lp_zpk(
-    z: onp.ToJustFloat32_1D, p: onp.ToJustComplex64_1D, k: onp.ToFloat32, wo: float = 1.0
+    z: _ToJustF32Max1D, p: _ToJustC64Max1D, k: onp.ToFloat32, wo: float = 1.0
 ) -> _ZPK[np.float32, np.complex64, float]: ...
 @overload
 def lp2lp_zpk(
-    z: onp.ToJustComplex64_1D, p: onp.ToJustComplex64_1D, k: onp.ToFloat32, wo: float = 1.0
+    z: _ToJustC64Max1D, p: _ToJustC64Max1D, k: onp.ToFloat32, wo: float = 1.0
 ) -> _ZPK[np.complex64, np.complex64, float]: ...
 @overload
 def lp2lp_zpk(
-    z: onp.ToFloat1D, p: onp.ToFloat1D, k: onp.ToFloat, wo: float = 1.0
+    z: _ToFloatMax1D, p: _ToFloatMax1D, k: onp.ToFloat, wo: float = 1.0
 ) -> _ZPK[np.float64 | Any, np.float64 | Any, float]: ...
 @overload
 def lp2lp_zpk(
-    z: onp.ToComplex1D, p: onp.ToComplex1D, k: onp.ToFloat, wo: float = 1.0
+    z: _ToComplexMax1D, p: _ToComplexMax1D, k: onp.ToFloat, wo: float = 1.0
 ) -> _ZPK[np.complex128 | Any, np.complex128 | Any, float]: ...
 
 #
 @overload
-def lp2hp_zpk(
-    z: onp.ToInt1D | onp.ToJustFloat64_1D, p: onp.ToInt1D | onp.ToJustFloat64_1D, k: onp.ToFloat64, wo: float = 1.0
-) -> _ZPK[np.float64, np.float64, np.float64]: ...
+def lp2hp_zpk(z: _AsF64Max1D, p: _AsF64Max1D, k: onp.ToFloat64, wo: float = 1.0) -> _ZPK[np.float64, np.float64, np.float64]: ...
 @overload
 def lp2hp_zpk(
-    z: onp.ToJustComplex128_1D, p: onp.ToInt1D | onp.ToJustFloat64_1D, k: onp.ToFloat64, wo: float = 1.0
+    z: _ToJustC128Max1D, p: _AsF64Max1D, k: onp.ToFloat64, wo: float = 1.0
 ) -> _ZPK[np.complex128, np.float64, np.float64]: ...
 @overload
 def lp2hp_zpk(
-    z: onp.ToInt1D | onp.ToJustFloat64_1D, p: onp.ToJustComplex128_1D, k: onp.ToFloat64, wo: float = 1.0
+    z: _AsF64Max1D, p: _ToJustC128Max1D, k: onp.ToFloat64, wo: float = 1.0
 ) -> _ZPK[np.float64, np.complex128, np.float64]: ...
 @overload
 def lp2hp_zpk(
-    z: onp.ToJustComplex128_1D, p: onp.ToJustComplex128_1D, k: onp.ToFloat64, wo: float = 1.0
+    z: _ToJustC128Max1D, p: _ToJustC128Max1D, k: onp.ToFloat64, wo: float = 1.0
 ) -> _ZPK[np.complex128, np.complex128, np.float64]: ...
 @overload
 def lp2hp_zpk(
-    z: onp.ToJustFloat32_1D, p: onp.ToJustFloat32_1D, k: onp.ToFloat32, wo: float = 1.0
+    z: _ToJustF32Max1D, p: _ToJustF32Max1D, k: onp.ToFloat32, wo: float = 1.0
 ) -> _ZPK[np.float64, np.float32, np.float32]: ...
 @overload
 def lp2hp_zpk(
-    z: onp.ToJustComplex64_1D, p: onp.ToJustFloat32_1D, k: onp.ToFloat32, wo: float = 1.0
+    z: _ToJustC64Max1D, p: _ToJustF32Max1D, k: onp.ToFloat32, wo: float = 1.0
 ) -> _ZPK[np.complex128, np.float32, np.float32]: ...
 @overload
 def lp2hp_zpk(
-    z: onp.ToJustFloat32_1D, p: onp.ToJustComplex64_1D, k: onp.ToFloat32, wo: float = 1.0
+    z: _ToJustF32Max1D, p: _ToJustC64Max1D, k: onp.ToFloat32, wo: float = 1.0
 ) -> _ZPK[np.float64, np.complex64, np.float32]: ...
 @overload
 def lp2hp_zpk(
-    z: onp.ToJustComplex64_1D, p: onp.ToJustComplex64_1D, k: onp.ToFloat32, wo: float = 1.0
+    z: _ToJustC64Max1D, p: _ToJustC64Max1D, k: onp.ToFloat32, wo: float = 1.0
 ) -> _ZPK[np.complex128, np.complex64, np.float32]: ...
 @overload
 def lp2hp_zpk(
-    z: onp.ToFloat1D, p: onp.ToFloat1D, k: onp.ToFloat, wo: float = 1.0
+    z: _ToFloatMax1D, p: _ToFloatMax1D, k: onp.ToFloat, wo: float = 1.0
 ) -> _ZPK[np.float64 | Any, np.float64 | Any, np.float64 | Any]: ...
 @overload
 def lp2hp_zpk(
-    z: onp.ToComplex1D, p: onp.ToComplex1D, k: onp.ToFloat, wo: float = 1.0
+    z: _ToComplexMax1D, p: _ToComplexMax1D, k: onp.ToFloat, wo: float = 1.0
 ) -> _ZPK[np.complex128 | Any, np.complex128 | Any, np.float64 | Any]: ...
 
 # lp2bp_zpk
 def lp2bp_zpk(
-    z: onp.ToComplex1D, p: onp.ToComplex1D, k: onp.ToFloat, wo: float = 1.0, bw: float = 1.0
+    z: _ToComplexMax1D, p: _ToComplexMax1D, k: onp.ToFloat, wo: float = 1.0, bw: float = 1.0
 ) -> _ZPK[np.complex128, np.complex128, float]: ...
 
 # lp2bs_zpk
 @overload
 def lp2bs_zpk(
-    z: onp.ToInt1D | onp.ToJustFloat64_1D | onp.ToJustComplex128_1D,
-    p: onp.ToInt1D | onp.ToJustFloat64_1D | onp.ToJustComplex128_1D,
-    k: onp.ToFloat64,
-    wo: float = 1.0,
-    bw: float = 1.0,
+    z: _AsF64Max1D | _ToJustC128Max1D, p: _AsF64Max1D | _ToJustC128Max1D, k: onp.ToFloat64, wo: float = 1.0, bw: float = 1.0
 ) -> _ZPK[np.complex128, np.complex128, np.float64]: ...
 @overload
 def lp2bs_zpk(
-    z: onp.ToJustFloat32_1D | onp.ToJustComplex64_1D,
-    p: onp.ToJustFloat32_1D | onp.ToJustComplex64_1D,
-    k: onp.ToFloat32,
-    wo: float = 1.0,
-    bw: float = 1.0,
+    z: _ToJustF32Max1D | _ToJustC64Max1D, p: _ToJustF32Max1D | _ToJustC64Max1D, k: onp.ToFloat32, wo: float = 1.0, bw: float = 1.0
 ) -> _ZPK[np.complex64, np.complex64, np.float32]: ...
 @overload
 def lp2bs_zpk(
-    z: onp.ToComplex1D, p: onp.ToComplex1D, k: onp.ToFloat, wo: float = 1.0, bw: float = 1.0
+    z: _ToComplexMax1D, p: _ToComplexMax1D, k: onp.ToFloat, wo: float = 1.0, bw: float = 1.0
 ) -> _ZPK[np.complex128 | Any, np.complex128 | Any, np.float64 | Any]: ...
 
 #
@@ -595,44 +590,42 @@ def bilinear(
 
 #
 @overload
-def bilinear_zpk(
-    z: onp.ToInt1D | onp.ToJustFloat64_1D, p: onp.ToInt1D | onp.ToJustFloat64_1D, k: onp.ToFloat64, fs: float
-) -> _ZPK[np.float64, np.float64, np.float64]: ...
+def bilinear_zpk(z: _AsF64Max1D, p: _AsF64Max1D, k: onp.ToFloat64, fs: float) -> _ZPK[np.float64, np.float64, np.float64]: ...
 @overload
 def bilinear_zpk(
-    z: onp.ToJustComplex128_1D, p: onp.ToInt1D | onp.ToJustFloat64_1D, k: onp.ToFloat64, fs: float
+    z: _ToJustC128Max1D, p: _AsF64Max1D, k: onp.ToFloat64, fs: float
 ) -> _ZPK[np.complex128, np.float64, np.float64]: ...
 @overload
 def bilinear_zpk(
-    z: onp.ToInt1D | onp.ToJustFloat64_1D, p: onp.ToJustComplex128_1D, k: onp.ToFloat64, fs: float
+    z: _AsF64Max1D, p: _ToJustC128Max1D, k: onp.ToFloat64, fs: float
 ) -> _ZPK[np.float64, np.complex128, np.float64]: ...
 @overload
 def bilinear_zpk(
-    z: onp.ToJustComplex128_1D, p: onp.ToJustComplex128_1D, k: onp.ToFloat64, fs: float
+    z: _ToJustC128Max1D, p: _ToJustC128Max1D, k: onp.ToFloat64, fs: float
 ) -> _ZPK[np.complex128, np.complex128, np.float64]: ...
 @overload
 def bilinear_zpk(
-    z: onp.ToJustFloat32_1D, p: onp.ToJustFloat32_1D, k: onp.ToFloat32, fs: float
+    z: _ToJustF32Max1D, p: _ToJustF32Max1D, k: onp.ToFloat32, fs: float
 ) -> _ZPK[np.float64, np.float32, np.float32]: ...
 @overload
 def bilinear_zpk(
-    z: onp.ToJustComplex64_1D, p: onp.ToJustFloat32_1D, k: onp.ToFloat32, fs: float
+    z: _ToJustC64Max1D, p: _ToJustF32Max1D, k: onp.ToFloat32, fs: float
 ) -> _ZPK[np.complex128, np.float32, np.float32]: ...
 @overload
 def bilinear_zpk(
-    z: onp.ToJustFloat32_1D, p: onp.ToJustComplex64_1D, k: onp.ToFloat32, fs: float
+    z: _ToJustF32Max1D, p: _ToJustC64Max1D, k: onp.ToFloat32, fs: float
 ) -> _ZPK[np.float64, np.complex64, np.float32]: ...
 @overload
 def bilinear_zpk(
-    z: onp.ToJustComplex64_1D, p: onp.ToJustComplex64_1D, k: onp.ToFloat32, fs: float
+    z: _ToJustC64Max1D, p: _ToJustC64Max1D, k: onp.ToFloat32, fs: float
 ) -> _ZPK[np.complex128, np.complex64, np.float32]: ...
 @overload
 def bilinear_zpk(
-    z: onp.ToFloat1D, p: onp.ToFloat1D, k: onp.ToFloat, fs: float
+    z: _ToFloatMax1D, p: _ToFloatMax1D, k: onp.ToFloat, fs: float
 ) -> _ZPK[np.float64 | Any, np.float64 | Any, np.float64 | Any]: ...
 @overload
 def bilinear_zpk(
-    z: onp.ToComplex1D, p: onp.ToComplex1D, k: onp.ToFloat, fs: float
+    z: _ToComplexMax1D, p: _ToComplexMax1D, k: onp.ToFloat, fs: float
 ) -> _ZPK[np.complex128 | Any, np.complex128 | Any, np.float64 | Any]: ...
 
 #
