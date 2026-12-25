@@ -575,7 +575,7 @@ class multivariate_normal_gen(multi_rv_generic):
         /,
         mean: onp.ToFloat | None = None,
         cov: onp.ToFloat = 1,
-        size: Literal[1] | tuple[()] | None = 1,
+        size: Literal[1] | None = 1,
         random_state: onp.random.ToRNG | None = None,
     ) -> np.float64: ...
     @overload
