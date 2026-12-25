@@ -87,6 +87,10 @@ assert_type(lil_arr.real, csr_array[ScalarType])
 assert_type(_lil_c64.real, csr_array[Any])
 assert_type(_lil_c128.real, csr_array[np.float64])
 
+# .conjugate() (same as .conj())
+assert_type(lil_arr.conjugate(), lil_array[ScalarType])
+assert_type(_lil_c128.conj(), csr_array[np.complex128])
+
 # .getnnz() (only matrix)
 assert_type(lil_mat.getnnz(), int)
 assert_type(lil_mat.getnnz(0), onp.Array1D[np.intp])

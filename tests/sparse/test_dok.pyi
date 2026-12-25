@@ -118,6 +118,10 @@ assert_type(dok_vec.real, csr_array[ScalarType, tuple[int]])
 assert_type(_dok_c64.real, csr_array[Any, tuple[int, int]])
 assert_type(_dok_c128.real, csr_array[np.float64, tuple[int, int]])
 
+# .conjugate() (same as .conj())
+assert_type(dok_vec.conjugate(), dok_array[ScalarType, tuple[int]])
+assert_type(_dok_c128.conj(), csr_array[np.complex128, tuple[int, int]])
+
 # .format
 assert_type(dok_arr.format, Literal["dok"])
 assert_type(dok_mat.format, Literal["dok"])
