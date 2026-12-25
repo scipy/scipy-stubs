@@ -161,7 +161,7 @@ def kmeans(
 @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
 def kmeans(
     obs: onp.ToJustFloatND,
-    k_or_guess: int | onp.ToFloat2D,
+    k_or_guess: int | onp.ToFloat1D | onp.ToFloat2D,
     iter: int = 20,
     thresh: float = 1e-5,
     check_finite: bool = True,
@@ -305,7 +305,7 @@ def kmeans2(
 @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
 def kmeans2(
     data: onp.ToJustFloatND,
-    k: int | onp.ToFloat2D,
+    k: int | onp.ToFloat1D | onp.ToFloat2D,
     iter: int = 10,
     thresh: float = 1e-5,
     minit: _InitMethod = "random",
