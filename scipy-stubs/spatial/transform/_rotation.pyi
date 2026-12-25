@@ -249,8 +249,16 @@ class Rotation(Generic[_ShapeT_co]):
     # returns `np.bool` if both are single since 1.18.0
     @overload
     def approx_equal(
-        self: Rotation[_JustAnyShape], /, other: Rotation[_JustAnyShape], atol: float | None = None, degrees: bool = False
-    ) -> onp.ArrayND[np.bool] | np.bool: ...
+        self: Rotation[_JustAnyShape],
+        /,
+        other: Rotation[tuple[()] | _JustAnyShape],
+        atol: float | None = None,
+        degrees: bool = False,
+    ) -> onp.ArrayND[np.bool] | Any: ...
+    @overload
+    def approx_equal(
+        self: Rotation[tuple[()]], /, other: Rotation[_JustAnyShape], atol: float | None = None, degrees: bool = False
+    ) -> onp.ArrayND[np.bool] | Any: ...
     @overload
     def approx_equal(
         self: Rotation[tuple[()]], /, other: Rotation[tuple[()]], atol: float | None = None, degrees: bool = False
