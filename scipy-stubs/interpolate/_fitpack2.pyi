@@ -44,7 +44,7 @@ class UnivariateSpline:
         w: onp.ToFloat1D | None = None,
         bbox: _ToBBox = [None, None],  # size 2
         k: onp.ToInt = 3,
-        s: float | None = None,
+        s: onp.ToFloat | None = None,
         ext: _Ext = 0,
         check_finite: bool = False,
     ) -> None: ...
@@ -69,7 +69,7 @@ class UnivariateSpline:
     def get_knots(self, /) -> _Float1D: ...
     def get_coeffs(self, /) -> _Float1D: ...
     def get_residual(self, /) -> float: ...
-    def set_smoothing_factor(self, /, s: float) -> None: ...
+    def set_smoothing_factor(self, /, s: onp.ToFloat) -> None: ...
 
     #
     def roots(self, /) -> _Float1D: ...  # requires `self.k == 3`
@@ -86,7 +86,7 @@ class UnivariateSpline:
         w: onp.ToFloat1D,
         bbox: _ToBBox,
         k: onp.ToInt,
-        s: float | None,
+        s: onp.ToFloat | None,
         ext: _Ext,
         check_finite: bool,
     ) -> tuple[_Float1D, _Float1D, _Float1D, _Float1D, _ExtInt]: ...
@@ -177,7 +177,7 @@ class SmoothBivariateSpline(BivariateSpline):
         bbox: _ToBBox = [None, None, None, None],
         kx: int = 3,
         ky: int = 3,
-        s: float | None = None,
+        s: onp.ToFloat | None = None,
         eps: float = 1e-16,
     ) -> None: ...
 
@@ -215,7 +215,7 @@ class RectBivariateSpline(BivariateSpline):
         bbox: _ToBBox = [None, None, None, None],
         kx: int = 3,
         ky: int = 3,
-        s: float = 0,
+        s: onp.ToFloat = 0,
         maxit: int = 20,
     ) -> None: ...
 
@@ -246,7 +246,7 @@ class SmoothSphereBivariateSpline(SphereBivariateSpline):
         phi: onp.ToFloat1D,
         r: onp.ToFloat1D,
         w: onp.ToFloat1D | None = None,
-        s: float = 0.0,
+        s: onp.ToFloat = 0.0,
         eps: float = 1e-16,
     ) -> None: ...
 
@@ -279,7 +279,7 @@ class RectSphereBivariateSpline(SphereBivariateSpline):
         u: onp.ToFloat1D,
         v: onp.ToFloat1D,
         r: onp.ToFloat2D,
-        s: float = 0.0,
+        s: onp.ToFloat = 0.0,
         pole_continuity: bool | tuple[bool, bool] = False,
         pole_values: onp.ToFloat | tuple[onp.ToFloat | None, onp.ToFloat | None] | None = None,
         pole_exact: bool | tuple[bool, bool] = False,

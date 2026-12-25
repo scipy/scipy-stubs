@@ -20,6 +20,7 @@ x: onp.Array1D[np.float64]
 y: onp.Array1D[np.float64]
 x2d: onp.Array2D[np.float64]
 _k: int
+_f32: np.float32
 _bbox: onp.Array1D[np.float64]
 
 # UnivariateSpline
@@ -37,6 +38,7 @@ assert_type(us.antiderivative(), UnivariateSpline)
 assert_type(us.integral(0.0, 1.0), float)
 assert_type(UnivariateSpline(x, y, k=_k), UnivariateSpline)
 assert_type(UnivariateSpline(x, y, bbox=_bbox), UnivariateSpline)
+assert_type(UnivariateSpline(x, y, s=_f32), UnivariateSpline)
 
 # InterpolatedUnivariateSpline
 ius = InterpolatedUnivariateSpline(x, y)
@@ -81,6 +83,7 @@ assert_type(lbs.tck, tuple[onp.Array1D[np.float64], onp.Array1D[np.float64], onp
 # RectBivariateSpline
 rbs = RectBivariateSpline(x, y, x2d)
 assert_type(rbs, RectBivariateSpline)
+assert_type(RectBivariateSpline(x, y, x2d, s=_f32), RectBivariateSpline)
 assert_type(rbs(x, y), onp.Array2D[np.float64])
 assert_type(rbs(x, y, grid=True), onp.Array2D[np.float64])
 assert_type(rbs(x, y, grid=False), onp.Array1D[np.float64])
