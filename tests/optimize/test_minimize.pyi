@@ -20,6 +20,7 @@ def _callback_x(x: onp.ArrayND[np.float64]) -> bool: ...
 def _callback_x_state(x: onp.ArrayND[np.float64], state: OptimizeResult) -> bool: ...
 def _callback_result(*, intermediate_result: OptimizeResult) -> bool: ...
 def _g_1d(x: onp.Array1D[np.float64]) -> onp.Array1D[np.float64]: ...
+def _f_nd_f32(x: onp.Array1D[np.float64]) -> onp.ArrayND[np.float32]: ...
 def _dg_2d(x: onp.Array1D[np.float64]) -> onp.Array2D[np.float64]: ...
 def _hess_sparse(x: onp.Array1D[np.float64]) -> csr_array[np.float64]: ...
 def _hess_linop(x: onp.Array1D[np.float64]) -> LinearOperator[np.float64]: ...
@@ -44,7 +45,8 @@ _constraint = {"type": "ineq", "fun": _g_1d}
 
 ###
 
-minimize(lambda x: x**2, 0.0)  # pyrefly: ignore[implicit-any-lambda]
+minimize(lambda x: x**2, 0.0)
+minimize(lambda x: x**2, _f64_1d)
 
 minimize(_f_f64_f64, x0=6400, args=(_f64_nd,), method="Nelder-Mead", options={"fatol": 1e-10})
 minimize(_f_f64_f64, x0=6400, args=_f64_nd, method="Nelder-Mead")
@@ -52,6 +54,8 @@ minimize(_f_f64_f64, x0=6400, args=_f64_nd, method="Nelder-Mead")
 assert_type(minimize(_f_f32, _f64_1d).fun, np.float32)
 assert_type(minimize(_f_f64, _f64_1d).fun, np.float64)
 assert_type(minimize(_f_float, _f64_1d).fun, float)
+assert_type(minimize(_g_1d, _f64_1d).fun, np.float64)
+assert_type(minimize(_f_nd_f32, _f64_1d, method="SLSQP").fun, np.float32)
 assert_type(minimize(_f_f32, _f64_1d, method="BFGS").fun, np.float32)
 assert_type(minimize(_f_float, 0.5, jac=_f_float).fun, float)
 assert_type(minimize(_f_jac_float, 0.5, jac=True).fun, float)
@@ -70,6 +74,11 @@ assert_type(minimize(_f_f32, _f64_1d, (), "COBYLA").fun, np.float64)
 assert_type(minimize(_f_f32, _f64_1d, method="COBYLA", options={"catol": 1e-6}).fun, np.float64)
 assert_type(minimize(_f_f32, _f64_1d, method="COBYLA", options={"disp": 0}).fun, np.float64)
 assert_type(minimize(_f_f32, _f64_1d, method="COBYLA").nfev, np.intp)
+assert_type(minimize(_g_1d, _f64_1d, method="COBYLA").nfev, np.intp)
+assert_type(minimize(_g_1d, _f64_1d, (), "COBYLA").nfev, np.intp)
+assert_type(minimize(_g_1d, _f64_1d, method="COBYQA").fun, np.float64)
+assert_type(minimize(_g_1d, _f64_1d, (), "COBYQA").fun, np.float64)
+minimize(_f_jac_float, 0.5, method="COBYLA")  # type: ignore[call-overload] # pyright: ignore[reportArgumentType, reportCallIssue] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
 assert_type(minimize(_f_f32, _f64_1d, method="COBYLA").maxcv, float)
 assert_type(minimize(_f_f32, _f64_1d, (), "COBYLA").nfev, np.intp)
 assert_type(minimize(_f_f32, _f64_1d, method="cobyqa").nfev, int)
