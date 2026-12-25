@@ -1,5 +1,5 @@
 import io
-from typing import Any, Final, Literal, Unpack, overload, override, type_check_only
+from typing import IO, Any, Final, Literal, Unpack, overload, override, type_check_only
 from typing_extensions import TypedDict, deprecated
 
 import optype as op
@@ -10,6 +10,7 @@ from scipy.sparse import coo_array, coo_matrix, sparray, spmatrix
 
 __all__ = ["mminfo", "mmread", "mmwrite"]
 
+type _Source = FileLike[bytes] | IO[str]
 type _NoValueType = op.JustObject
 
 type _Format = Literal["coordinate", "array"]
@@ -56,12 +57,12 @@ class _TextToBytesWrapper(io.BufferedReader):
     "matter to you. See the spmatrix to sparray migration guide for details. "
     "https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html"
 )
-def mmread(source: FileLike[Any], *, spmatrix: _NoValueType = ...) -> coo_matrix | Any: ...
+def mmread(source: _Source, *, spmatrix: _NoValueType = ...) -> coo_matrix | Any: ...
 @overload
 @deprecated("The value `spmatrix=True` will no longer be supported in v2.2.")
-def mmread(source: FileLike[Any], *, spmatrix: Literal[True]) -> coo_matrix | Any: ...
+def mmread(source: _Source, *, spmatrix: Literal[True]) -> coo_matrix | Any: ...
 @overload
-def mmread(source: FileLike[Any], *, spmatrix: Literal[False]) -> coo_array[Any, tuple[int, int]] | Any: ...
+def mmread(source: _Source, *, spmatrix: Literal[False]) -> coo_array[Any, tuple[int, int]] | Any: ...
 
 # these defaults are different in `io._mmio`, so we don't specify them to avoid duplicate definitions
 def mmwrite(
@@ -74,4 +75,4 @@ def mmwrite(
 ) -> None: ...
 
 #
-def mminfo(source: FileLike[Any]) -> _Info: ...
+def mminfo(source: _Source) -> _Info: ...
