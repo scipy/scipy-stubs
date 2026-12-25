@@ -252,6 +252,8 @@ assert_type(sparse.kron(_sparray_nd, _sparray_nd, format="csr"), sparse.csr_arra
 assert_type(sparse.kron(_sparray_nd, _sparray_nd, format="dok"), sparse.dok_array[ScalarType, tuple[Any, ...]])
 assert_type(sparse.kron(csr_arr, _int_2d), Any)
 assert_type(sparse.kron(_int_2d, csr_mat), Any)
+assert_type(sparse.kron(csr_arr, int_list), Any)
+assert_type(sparse.kron(int_list, csr_mat), Any)
 
 # kronsum
 assert_type(sparse.kronsum(any_mat, any_mat), sparse.csr_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
