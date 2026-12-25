@@ -33,6 +33,9 @@ type _Detr = (
     | Callable[[onp.ArrayND[np.complex128]], onp.ToComplexND]
 )
 
+# workaround for non-overload-spec-compliant type-checkers
+type _JustAnyShape = tuple[Never, Never, Never, Never]
+
 ###
 
 class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
@@ -258,6 +261,18 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
     def scale_to(self, /, scaling: _ScaleTo) -> None: ...
 
     #
+    @overload  # ?d  (workaround)
+    def stft(
+        self,
+        /,
+        x: onp.ArrayND[npc.number | np.bool, _JustAnyShape],
+        p0: int | None = None,
+        p1: int | None = None,
+        *,
+        k_offset: int = 0,
+        padding: _PadType = "zeros",
+        axis: int = -1,
+    ) -> onp.ArrayND[np.complex128]: ...
     @overload
     def stft(
         self,
@@ -296,6 +311,19 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
     ) -> onp.ArrayND[np.complex128]: ...
 
     #
+    @overload  # ?d  (workaround)
+    def stft_detrend(
+        self,
+        /,
+        x: onp.ArrayND[npc.number | np.bool, _JustAnyShape],
+        detr: _Detr | None,
+        p0: int | None = None,
+        p1: int | None = None,
+        *,
+        k_offset: int = 0,
+        padding: _PadType = "zeros",
+        axis: int = -1,
+    ) -> onp.ArrayND[np.complex128]: ...
     @overload
     def stft_detrend(
         self,
@@ -337,6 +365,48 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
     ) -> onp.ArrayND[np.complex128]: ...
 
     #
+    @overload  # ?d  (workaround)
+    def spectrogram(
+        self,
+        /,
+        x: onp.ArrayND[npc.number | np.bool, _JustAnyShape],
+        y: None = None,
+        detr: _Detr | None = None,
+        *,
+        p0: int | None = None,
+        p1: int | None = None,
+        k_offset: int = 0,
+        padding: _PadType = "zeros",
+        axis: int = -1,
+    ) -> onp.ArrayND[np.float64]: ...
+    @overload  # ?d  (workaround)
+    def spectrogram(
+        self,
+        /,
+        x: onp.ArrayND[npc.number | np.bool, _JustAnyShape],
+        y: onp.ArrayND[npc.number | np.bool],
+        detr: _Detr | None = None,
+        *,
+        p0: int | None = None,
+        p1: int | None = None,
+        k_offset: int = 0,
+        padding: _PadType = "zeros",
+        axis: int = -1,
+    ) -> onp.ArrayND[np.complex128]: ...
+    @overload  # ?d  (workaround)
+    def spectrogram(
+        self,
+        /,
+        x: onp.ArrayND[npc.number | np.bool],
+        y: onp.ArrayND[npc.number | np.bool, _JustAnyShape],
+        detr: _Detr | None = None,
+        *,
+        p0: int | None = None,
+        p1: int | None = None,
+        k_offset: int = 0,
+        padding: _PadType = "zeros",
+        axis: int = -1,
+    ) -> onp.ArrayND[np.complex128]: ...
     @overload
     def spectrogram(
         self,

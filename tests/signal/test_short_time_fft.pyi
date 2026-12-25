@@ -4,6 +4,7 @@ from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
+from optype.test import assert_subtype
 
 from scipy.signal import ShortTimeFFT, closest_STFT_dual_window
 
@@ -12,6 +13,7 @@ from scipy.signal import ShortTimeFFT, closest_STFT_dual_window
 _f32_1d: onp.Array1D[np.float32]
 f64_1d: onp.Array1D[np.float64]
 f64_2d: onp.Array2D[np.float64]
+f64_nd: onp.ArrayND[np.float64]
 c128_1d: onp.Array1D[np.complex128]
 _i64: np.int64
 _i64_1d: onp.Array1D[np.int64]
@@ -59,6 +61,7 @@ assert_type(stft_f64_1.lower_border_end, tuple[int, int])
 assert_type(stft_f64_1.stft(_i64_1d), onp.Array2D[np.complex128])
 assert_type(stft_f64_1.stft(f64_2d), onp.Array3D[np.complex128])
 assert_type(stft_f64_1.stft(_i64_3d), onp.ArrayND[np.complex128])
+assert_subtype[onp.ArrayND[np.complex128]](stft_f64_1.stft(f64_nd))
 
 ###
 # stft_detrend
@@ -66,6 +69,7 @@ assert_type(stft_f64_1.stft(_i64_3d), onp.ArrayND[np.complex128])
 assert_type(stft_f64_1.stft_detrend(_i64_1d, "constant"), onp.Array2D[np.complex128])
 assert_type(stft_f64_1.stft_detrend(f64_2d, None), onp.Array3D[np.complex128])
 assert_type(stft_f64_1.stft_detrend(_i64_3d, None), onp.ArrayND[np.complex128])
+assert_subtype[onp.ArrayND[np.complex128]](stft_f64_1.stft_detrend(f64_nd, None))
 
 ###
 # spectrogram
@@ -76,6 +80,9 @@ assert_type(stft_f64_1.spectrogram(f64_2d), onp.Array3D[np.float64])
 assert_type(stft_f64_1.spectrogram(f64_2d, f64_2d), onp.Array3D[np.complex128])
 assert_type(stft_f64_1.spectrogram(_i64_3d), onp.ArrayND[np.float64])
 assert_type(stft_f64_1.spectrogram(_i64_3d, _i64_3d), onp.ArrayND[np.complex128])
+assert_subtype[onp.ArrayND[np.float64]](stft_f64_1.spectrogram(f64_nd))
+assert_subtype[onp.ArrayND[np.complex128]](stft_f64_1.spectrogram(f64_nd, f64_nd))
+assert_subtype[onp.ArrayND[np.complex128]](stft_f64_1.spectrogram(f64_1d, f64_nd))
 
 ###
 # istft
