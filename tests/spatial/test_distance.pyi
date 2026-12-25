@@ -38,10 +38,12 @@ from scipy.spatial.distance import (
 
 ###
 
+_bool_1d: onp.Array1D[np.bool]
 _f32_1d: onp.Array1D[np.float32]
 _f64_1d: onp.Array1D[np.float64]
 _c128_1d: onp.Array1D[np.complex128]
 
+_bool_2d: onp.Array2D[np.bool]
 _f32_2d: onp.Array2D[np.float32]
 _f64_2d: onp.Array2D[np.float64]
 _c128_2d: onp.Array2D[np.complex128]
@@ -114,10 +116,12 @@ pdist(_f64_2d, "jensenshannon", w=_f64_1d)  # type: ignore[call-overload]  # pyr
 assert_type(squareform(_py_i_1d), onp.Array2D[np.intp])
 assert_type(squareform(_py_f_1d), onp.Array2D[np.float64])
 assert_type(squareform(_py_c_1d), onp.Array2D[np.complex128])
+assert_type(squareform(_bool_1d), onp.Array2D[np.bool])
 assert_type(squareform(_f32_1d), onp.Array2D[np.float32])
 assert_type(squareform(_py_i_2d), onp.Array1D[np.intp])
 assert_type(squareform(_py_f_2d), onp.Array1D[np.float64])
 assert_type(squareform(_py_c_2d), onp.Array1D[np.complex128])
+assert_type(squareform(_bool_2d), onp.Array1D[np.bool])
 assert_type(squareform(_f32_2d), onp.Array1D[np.float32])
 
 # correlation
