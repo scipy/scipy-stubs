@@ -7,6 +7,8 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._constraints import Bounds
+from ._differentiable_functions import _Workers
+from ._lsq.least_squares import _ToCallback
 from scipy.sparse._typing import _Sparse2D
 
 __all__ = ["curve_fit", "fixed_point", "fsolve", "leastsq"]
@@ -47,16 +49,18 @@ class _KwargsCurveFit(TypedDict, total=False):
     diag: onp.ToFloat1D | None  # = None
 
     # least_squares
-    x_scale: float | onp.ToFloatND | Literal["jac"]
+    x_scale: float | onp.ToFloatND | Literal["jac"] | None
     f_scale: float
     loss: _Fun[_Float1D, onp.ToFloat2D] | Literal["linear", "soft_l1", "huber", "cauchy", "arctan"]
     diff_step: onp.ToFloat | onp.ToFloat1D | None
-    tr_solver: Literal["exact", "lsmr"]
-    tr_options: Mapping[str, object]
-    jac_sparsity: onp.ToFloat2D | _Sparse2D[npc.floating | npc.integer]
+    tr_solver: Literal["exact", "lsmr"] | None
+    tr_options: Mapping[str, object] | None
+    jac_sparsity: onp.ToFloat2D | _Sparse2D[npc.floating | npc.integer] | None
     max_nfev: int | None  # = None
     verbose: Literal[0, 1, 2]
-    kwargs: Mapping[str, object]
+    kwargs: Mapping[str, object] | None
+    callback: _ToCallback | None
+    workers: _Workers | None
 
 @type_check_only
 class _InfoDictBase(TypedDict):
