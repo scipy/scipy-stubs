@@ -2800,11 +2800,11 @@ def describe[FloatT: npc.floating](
 @overload  # ?d T@integer
 def describe[IntT: npc.integer](
     a: onp.ArrayND[IntT, _JustAnyShape], axis: int = 0, ddof: int = 1, bias: bool = True, nan_policy: NanPolicy = "propagate"
-) -> DescribeResult[IntT | onp.ArrayND[IntT], np.float64 | onp.ArrayND[np.float64]]: ...
+) -> DescribeResult[IntT | Any, np.float64 | Any]: ...
 @overload  # ?d T@floating
 def describe[FloatT: npc.floating](
     a: onp.ArrayND[FloatT, _JustAnyShape], axis: int = 0, ddof: int = 1, bias: bool = True, nan_policy: NanPolicy = "propagate"
-) -> DescribeResult[FloatT | onp.ArrayND[FloatT], FloatT | onp.ArrayND[FloatT]]: ...
+) -> DescribeResult[FloatT | Any, FloatT | Any]: ...
 @overload  # 1d int
 def describe(
     a: Sequence[int], axis: int | None = 0, ddof: int = 1, bias: bool = True, nan_policy: NanPolicy = "propagate"
