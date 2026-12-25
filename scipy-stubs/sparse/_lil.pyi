@@ -241,7 +241,7 @@ class lil_array(_lil_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     def __init__(
         self: lil_array[np.bool],
         /,
-        arg1: _ToMatrixPy[bool],
+        arg1: Sequence[Sequence[bool]],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyBoolDType | None = None,
         copy: bool = False,
@@ -252,7 +252,7 @@ class lil_array(_lil_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     def __init__(
         self: lil_array[np.int_],
         /,
-        arg1: _ToMatrixPy[int],
+        arg1: Sequence[Sequence[int]],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyIntDType | None = None,
         copy: bool = False,
@@ -263,7 +263,7 @@ class lil_array(_lil_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     def __init__(
         self: lil_array[np.float64],
         /,
-        arg1: _ToMatrixPy[float],
+        arg1: Sequence[Sequence[float]],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyFloat64DType | None = None,
         copy: bool = False,
@@ -274,7 +274,7 @@ class lil_array(_lil_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     def __init__(
         self: lil_array[np.complex128],
         /,
-        arg1: _ToMatrixPy[complex],
+        arg1: Sequence[Sequence[complex]],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyComplex128DType | None = None,
         copy: bool = False,
