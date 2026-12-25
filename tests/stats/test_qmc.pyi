@@ -9,6 +9,8 @@ import optype.numpy.compat as npc
 from scipy.stats import qmc
 from scipy.stats.qmc import Halton, LatinHypercube, MultinomialQMC, MultivariateNormalQMC, PoissonDisk, QMCEngine, Sobol
 
+_i64_1d: onp.Array1D[np.int64]
+_i64_2d: onp.Array2D[np.int64]
 _f64_nd: onp.ArrayND[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 
@@ -23,9 +25,11 @@ assert_type(qmc.discrepancy(_f64_2d), float | np.float64)
 assert_type(qmc.discrepancy(_f64_2d, iterative=True, method="MD", workers=2), float | np.float64)
 
 assert_type(qmc.geometric_discrepancy(_f64_2d), float | np.float64)
+assert_type(qmc.geometric_discrepancy(_i64_2d), float | np.float64)
 assert_type(qmc.geometric_discrepancy(_f64_2d, method="mst", metric="cityblock"), float | np.float64)
 
 assert_type(qmc.update_discrepancy(_f64_2d[0], _f64_2d, 0.5), float)
+assert_type(qmc.update_discrepancy(_i64_1d, _i64_2d, 0.5), float)
 
 ###
 # QMCEngine
