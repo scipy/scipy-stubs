@@ -89,7 +89,7 @@ def derivative(
     order: ConvertibleToInt = 8,
     initial_step: onp.ToFloat | onp.ToFloatND = 0.5,
     step_factor: onp.ToFloat = 2.0,
-    step_direction: onp.ToJustInt | onp.ToJustIntND = 0,
+    step_direction: onp.ToFloat | onp.ToFloatND = 0,
     preserve_shape: bool = False,
     callback: Callable[[_DerivativeResultND[np.float64, tuple[Any, ...]]], Unused] | None = None,
 ) -> _DerivativeResultND[np.float64, tuple[Any, ...]]: ...
@@ -105,7 +105,7 @@ def derivative[FloatT: npc.floating](
     order: ConvertibleToInt = 8,
     initial_step: onp.ToFloat | onp.ToFloatND = 0.5,
     step_factor: onp.ToFloat = 2.0,
-    step_direction: onp.ToJustInt | onp.ToJustIntND = 0,
+    step_direction: onp.ToFloat | onp.ToFloatND = 0,
     preserve_shape: bool = False,
     callback: Callable[[_DerivativeResultND[FloatT, tuple[Any, ...]]], Unused] | None = None,
 ) -> _DerivativeResultND[FloatT, tuple[Any, ...]]: ...
@@ -121,7 +121,7 @@ def derivative(
     order: ConvertibleToInt = 8,
     initial_step: onp.ToFloat = 0.5,
     step_factor: onp.ToFloat = 2.0,
-    step_direction: onp.ToJustInt = 0,
+    step_direction: onp.ToFloat = 0,
     preserve_shape: Literal[False] = False,
     callback: Callable[[_DerivativeResult0D[np.float64]], Unused] | None = None,
 ) -> _DerivativeResult0D[np.float64]: ...
@@ -137,7 +137,7 @@ def derivative[FloatT: npc.floating](
     order: ConvertibleToInt = 8,
     initial_step: onp.ToFloat = 0.5,
     step_factor: onp.ToFloat = 2.0,
-    step_direction: onp.ToJustInt = 0,
+    step_direction: onp.ToFloat = 0,
     preserve_shape: Literal[False] = False,
     callback: Callable[[_DerivativeResult0D[FloatT]], Unused] | None = None,
 ) -> _DerivativeResult0D[FloatT]: ...
@@ -153,7 +153,7 @@ def derivative(
     order: ConvertibleToInt = 8,
     initial_step: onp.ToFloat | onp.ToFloatStrict1D = 0.5,
     step_factor: onp.ToFloat = 2.0,
-    step_direction: onp.ToJustInt | onp.ToJustIntStrict1D = 0,
+    step_direction: onp.ToFloat | onp.ToFloatStrict1D = 0,
     preserve_shape: Literal[False] = False,
     callback: Callable[[_DerivativeResultND[np.float64, tuple[int]]], Unused] | None = None,
 ) -> _DerivativeResultND[np.float64, tuple[int]]: ...
@@ -169,7 +169,7 @@ def derivative[FloatT: npc.floating](
     order: ConvertibleToInt = 8,
     initial_step: onp.ToFloat | onp.ToFloatStrict1D = 0.5,
     step_factor: onp.ToFloat = 2.0,
-    step_direction: onp.ToJustInt | onp.ToJustIntStrict1D = 0,
+    step_direction: onp.ToFloat | onp.ToFloatStrict1D = 0,
     preserve_shape: Literal[False] = False,
     callback: Callable[[_DerivativeResultND[FloatT, tuple[int]]], Unused] | None = None,
 ) -> _DerivativeResultND[FloatT, tuple[int]]: ...
@@ -185,7 +185,7 @@ def derivative(
     order: ConvertibleToInt = 8,
     initial_step: onp.ToFloat | onp.ToFloatND = 0.5,
     step_factor: onp.ToFloat = 2.0,
-    step_direction: onp.ToJustInt | onp.ToJustIntND = 0,
+    step_direction: onp.ToFloat | onp.ToFloatND = 0,
     preserve_shape: bool = False,
     callback: Callable[[_DerivativeResultND[np.float64, tuple[Any, ...]]], Unused] | None = None,
 ) -> _DerivativeResultND[np.float64, tuple[Any, ...]]: ...
@@ -201,7 +201,7 @@ def derivative[FloatT: npc.floating](
     order: ConvertibleToInt = 8,
     initial_step: onp.ToFloat | onp.ToFloatND = 0.5,
     step_factor: onp.ToFloat = 2.0,
-    step_direction: onp.ToJustInt | onp.ToJustIntND = 0,
+    step_direction: onp.ToFloat | onp.ToFloatND = 0,
     preserve_shape: bool = False,
     callback: Callable[[_DerivativeResultND[FloatT, tuple[Any, ...]]], Unused] | None = None,
 ) -> _DerivativeResultND[FloatT, tuple[Any, ...]]: ...
@@ -217,7 +217,7 @@ def jacobian(
     order: ConvertibleToInt = 8,
     initial_step: onp.ToFloat | onp.ToFloatND = 0.5,
     step_factor: onp.ToFloat = 2.0,
-    step_direction: onp.ToJustInt | onp.ToJustIntND = 0,
+    step_direction: onp.ToFloat | onp.ToFloatND = 0,
 ) -> _JacobianResult[np.float64, tuple[int, *tuple[Any, ...]]]: ...
 @overload  # <known>
 def jacobian[FloatT: npc.floating](
@@ -229,7 +229,7 @@ def jacobian[FloatT: npc.floating](
     order: ConvertibleToInt = 8,
     initial_step: onp.ToFloat | onp.ToFloatND = 0.5,
     step_factor: onp.ToFloat = 2.0,
-    step_direction: onp.ToJustInt | onp.ToJustIntND = 0,
+    step_direction: onp.ToFloat | onp.ToFloatND = 0,
 ) -> _JacobianResult[FloatT, tuple[int, *tuple[Any, ...]]]: ...
 
 #
