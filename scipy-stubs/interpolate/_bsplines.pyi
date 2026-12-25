@@ -17,7 +17,7 @@ _CT_co = TypeVar("_CT_co", bound=npc.inexact64, default=np.float64, covariant=Tr
 
 type _Extrapolate = Literal["periodic"] | bool
 type _BCType = Literal["not-a-knot", "natural", "clamped", "periodic"]
-type _ToBCSide = Literal["clamped", "natural"] | Iterable[tuple[int, onp.ToComplex | onp.ToComplexND]] | None
+type _ToBCSide = Literal["clamped", "natural"] | Iterable[tuple[SupportsIndex, onp.ToComplex | onp.ToComplexND]] | None
 type _ToBCType = tuple[_ToBCSide, _ToBCSide] | _BCType
 type _LSQMethod = Literal["qr", "norm-eq"]
 type _ToClampValue = onp.ToFloat | onp.ToFloatND | None
@@ -73,7 +73,7 @@ class BSpline(Generic[_CT_co]):
 
     # NOTE: Complex `x` will unsafely be cast to `float64`, even if the coefficients are complex
     def __call__(
-        self, /, x: onp.ToComplex | onp.ToComplexND, nu: int = 0, extrapolate: _Extrapolate | None = None
+        self, /, x: onp.ToComplex | onp.ToComplexND, nu: SupportsIndex = 0, extrapolate: _Extrapolate | None = None
     ) -> onp.ArrayND[_CT_co]: ...
 
     #
@@ -82,8 +82,8 @@ class BSpline(Generic[_CT_co]):
     def __setstate__(self, state: dict[str, Any], /) -> None: ...
 
     #
-    def derivative(self, /, nu: int = 1) -> Self: ...
-    def antiderivative(self, /, nu: int = 1) -> Self: ...
+    def derivative(self, /, nu: SupportsIndex = 1) -> Self: ...
+    def antiderivative(self, /, nu: SupportsIndex = 1) -> Self: ...
 
     #
     def insert_knot(self, /, x: onp.ToFloat, m: SupportsIndex = 1) -> Self: ...

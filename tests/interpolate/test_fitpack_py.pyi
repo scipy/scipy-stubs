@@ -23,6 +23,7 @@ from scipy.interpolate import (
 
 ###
 
+_i64: np.int64
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 
@@ -47,6 +48,7 @@ bspl: BSpline[np.float64]
 assert_type(splev(2.5, bspl), _FloatND)
 assert_type(splev(_f64_1d, bspl), _FloatND)
 assert_type(splev(2.5, tck_1d), _FloatND)
+assert_type(splev(2.5, tck_1d, _i64), _FloatND)
 assert_type(splev(_f64_1d, tck_1d), _FloatND)
 assert_type(splev(2.5, tck_2d), list[_FloatND])
 assert_type(splev(_f64_1d, tck_2d), list[_FloatND])
@@ -73,6 +75,7 @@ assert_type(splint(0.0, 1.0, tck_any), Any)
 
 assert_type(sproot(bspl), _Float1D)
 assert_type(sproot(tck_1d), _Float1D)
+assert_type(sproot(tck_1d, _i64), _Float1D)
 assert_type(sproot(tck_2d), list[_Float1D])
 assert_type(sproot(tck_prep), list[_Float1D])
 assert_type(sproot(tck_nd), _Float1D | list[_Float1D])
@@ -100,6 +103,7 @@ assert_type(spalde(0.5, tck_any), Any)
 
 assert_type(insert(0.5, bspl), BSpline[np.float64])
 assert_type(insert(0.5, tck_1d), _TCK1D)
+assert_type(insert(0.5, tck_1d, _i64), _TCK1D)
 assert_type(insert(0.5, tck_2d), _TCK2D)
 assert_type(insert(0.5, tck_prep), _TCK2D)
 assert_type(insert(0.5, tck_nd), _TCK1D | _TCK2D)
@@ -110,10 +114,12 @@ assert_type(insert(0.5, tck_any), Any)
 
 assert_type(splder(bspl), BSpline[np.float64])
 assert_type(splder(tck_1d), _TCK1D)
+assert_type(splder(tck_1d, _i64), _TCK1D)
 assert_type(splder(tck_2d), _TCK2D)
 
 assert_type(splantider(bspl), BSpline[np.float64])
 assert_type(splantider(tck_1d), _TCK1D)
+assert_type(splantider(tck_1d, _i64), _TCK1D)
 assert_type(splantider(tck_2d), _TCK2D)
 
 ###
@@ -126,6 +132,7 @@ assert_type(splrep(_f64_1d, _f64_1d, full_output=True), tuple[_TCK1D, float, int
 # splprep
 
 assert_subtype[_OutTCKU1](splprep(_f64_2d))
+assert_subtype[_OutTCKU1](splprep(_f64_2d, k=_i64, nest=_i64))
 assert_subtype[tuple[_OutTCKU1, float, int, LiteralString]](splprep(_f64_2d, full_output=True))
 BSpline(tck_prep[0], tck_prep[1], tck_prep[2])
 
@@ -133,12 +140,14 @@ BSpline(tck_prep[0], tck_prep[1], tck_prep[2])
 # bisplrep
 
 assert_type(bisplrep(_f64_1d, _f64_1d, _f64_1d), _OutTCK2)
+assert_type(bisplrep(_f64_1d, _f64_1d, _f64_1d, kx=_i64, ky=_i64), _OutTCK2)
 assert_type(bisplrep(_f64_1d, _f64_1d, _f64_1d, full_output=True), tuple[_OutTCK2, float, int, LiteralString])
 
 ###
 # bisplev
 
 assert_type(bisplev(2.5, 2.5, tck_1d), np.float64)
+assert_type(bisplev(2.5, 2.5, tck_1d, _i64, _i64), np.float64)
 assert_type(bisplev(2.5, _f64_1d, tck_1d), _Float1D)
 assert_type(bisplev(_f64_1d, 2.5, tck_1d), _Float2D)
 assert_type(bisplev(_f64_1d, _f64_1d, tck_1d), _Float2D)
