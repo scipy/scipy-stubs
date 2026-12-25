@@ -273,7 +273,7 @@ class RectSphereBivariateSpline(SphereBivariateSpline):
         r: onp.ToFloat2D,
         s: float = 0.0,
         pole_continuity: bool | tuple[bool, bool] = False,
-        pole_values: onp.ToFloat | tuple[onp.ToFloat, onp.ToFloat] | None = None,
+        pole_values: onp.ToFloat | tuple[onp.ToFloat | None, onp.ToFloat | None] | None = None,
         pole_exact: bool | tuple[bool, bool] = False,
         pole_flat: bool | tuple[bool, bool] = False,
     ) -> None: ...
