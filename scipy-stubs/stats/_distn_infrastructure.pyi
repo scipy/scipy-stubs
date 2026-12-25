@@ -832,12 +832,12 @@ class rv_continuous(_rv_mixin, rv_generic):
     def rvs(
         self,
         /,
-        *args: onp.ToFloat | onp.ToFloatND,
-        loc: onp.ToFloat | onp.ToFloatND = 0,
-        scale: onp.ToFloat | onp.ToFloatND = 1,
+        *args: _ToFloatOrND,
+        loc: _ToFloatOrND = 0,
+        scale: _ToFloatOrND = 1,
         size: tuple[SupportsIndex, SupportsIndex, SupportsIndex, *tuple[SupportsIndex, ...]],
         random_state: onp.random.ToRNG | None = None,
-        **kwds: onp.ToFloat | onp.ToFloatND,
+        **kwds: _ToFloatOrND,
     ) -> _FloatND: ...
     @overload  # size: int | (int, )
     def rvs(
