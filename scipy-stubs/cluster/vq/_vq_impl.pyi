@@ -69,7 +69,7 @@ def py_vq(
 @overload  # array
 def kmeans[ScalarT: npc.floating64 | np.float32, ShapeT: tuple[int, ...]](
     obs: onp.ArrayND[ScalarT, ShapeT],
-    k_or_guess: int | onp.ToFloat1D | onp.ToFloat2D,
+    k_or_guess: onp.ToInt | onp.ToFloat1D | onp.ToFloat2D,
     iter: int = 20,
     thresh: float = 1e-5,
     check_finite: bool = True,
@@ -79,7 +79,7 @@ def kmeans[ScalarT: npc.floating64 | np.float32, ShapeT: tuple[int, ...]](
 @overload  # 1d float64
 def kmeans(
     obs: onp.ToJustFloat64Strict1D,
-    k_or_guess: int | onp.ToFloat1D,
+    k_or_guess: onp.ToInt | onp.ToFloat1D,
     iter: int = 20,
     thresh: float = 1e-5,
     check_finite: bool = True,
@@ -89,7 +89,7 @@ def kmeans(
 @overload  # 1d float32
 def kmeans(
     obs: onp.ToJustFloat32Strict1D,
-    k_or_guess: int | onp.ToFloat1D,
+    k_or_guess: onp.ToInt | onp.ToFloat1D,
     iter: int = 20,
     thresh: float = 1e-5,
     check_finite: bool = True,
@@ -99,7 +99,7 @@ def kmeans(
 @overload  # 1d floating
 def kmeans(
     obs: onp.ToArrayStrict1D[op.JustFloat, npc.floating64 | np.float32],
-    k_or_guess: int | onp.ToFloat1D,
+    k_or_guess: onp.ToInt | onp.ToFloat1D,
     iter: int = 20,
     thresh: float = 1e-5,
     check_finite: bool = True,
@@ -109,7 +109,7 @@ def kmeans(
 @overload  # 2d float64
 def kmeans(
     obs: onp.ToJustFloat64Strict2D,
-    k_or_guess: int | onp.ToFloat2D,
+    k_or_guess: onp.ToInt | onp.ToFloat2D,
     iter: int = 20,
     thresh: float = 1e-5,
     check_finite: bool = True,
@@ -119,7 +119,7 @@ def kmeans(
 @overload  # 2d float32
 def kmeans(
     obs: onp.ToJustFloat32Strict2D,
-    k_or_guess: int | onp.ToFloat2D,
+    k_or_guess: onp.ToInt | onp.ToFloat2D,
     iter: int = 20,
     thresh: float = 1e-5,
     check_finite: bool = True,
@@ -129,7 +129,7 @@ def kmeans(
 @overload  # 2d floating
 def kmeans(
     obs: onp.ToArrayStrict2D[op.JustFloat, npc.floating64 | np.float32],
-    k_or_guess: int | onp.ToFloat2D,
+    k_or_guess: onp.ToInt | onp.ToFloat2D,
     iter: int = 20,
     thresh: float = 1e-5,
     check_finite: bool = True,
@@ -175,7 +175,7 @@ _valid_miss_meth: Final[dict[str, Callable[[], None]]] = ...  # undocumented
 @overload  # array
 def kmeans2[ScalarT: npc.floating64 | np.float32, ShapeT: tuple[int, ...]](
     data: onp.ArrayND[ScalarT, ShapeT],
-    k: int | onp.ToFloat1D | onp.ToFloat2D,
+    k: onp.ToInt | onp.ToFloat1D | onp.ToFloat2D,
     iter: int = 10,
     thresh: float = 1e-5,
     minit: _InitMethod = "random",
@@ -187,7 +187,7 @@ def kmeans2[ScalarT: npc.floating64 | np.float32, ShapeT: tuple[int, ...]](
 @overload  # 1d float64
 def kmeans2(
     data: onp.ToJustFloat64Strict1D,
-    k: int | onp.ToFloat1D,
+    k: onp.ToInt | onp.ToFloat1D,
     iter: int = 10,
     thresh: float = 1e-5,
     minit: _InitMethod = "random",
@@ -199,7 +199,7 @@ def kmeans2(
 @overload  # 1d float32
 def kmeans2(
     data: onp.ToJustFloat32Strict1D,
-    k: int | onp.ToFloat1D,
+    k: onp.ToInt | onp.ToFloat1D,
     iter: int = 10,
     thresh: float = 1e-5,
     minit: _InitMethod = "random",
@@ -211,7 +211,7 @@ def kmeans2(
 @overload  # 1d floating
 def kmeans2(
     data: onp.ToArrayStrict1D[op.JustFloat, npc.floating64 | np.float32],
-    k: int | onp.ToFloat1D,
+    k: onp.ToInt | onp.ToFloat1D,
     iter: int = 10,
     thresh: float = 1e-5,
     minit: _InitMethod = "random",
@@ -223,7 +223,7 @@ def kmeans2(
 @overload  # 2d float64
 def kmeans2(
     data: onp.ToJustFloat64Strict2D,
-    k: int | onp.ToFloat2D,
+    k: onp.ToInt | onp.ToFloat2D,
     iter: int = 10,
     thresh: float = 1e-5,
     minit: _InitMethod = "random",
@@ -235,7 +235,7 @@ def kmeans2(
 @overload  # 2d float32
 def kmeans2(
     data: onp.ToJustFloat32Strict2D,
-    k: int | onp.ToFloat2D,
+    k: onp.ToInt | onp.ToFloat2D,
     iter: int = 10,
     thresh: float = 1e-5,
     minit: _InitMethod = "random",
@@ -247,7 +247,7 @@ def kmeans2(
 @overload  # 2d floating
 def kmeans2(
     data: onp.ToArrayStrict2D[op.JustFloat, npc.floating64 | np.float32],
-    k: int | onp.ToFloat2D,
+    k: onp.ToInt | onp.ToFloat2D,
     iter: int = 10,
     thresh: float = 1e-5,
     minit: _InitMethod = "random",
