@@ -1,6 +1,6 @@
 from _typeshed import Unused
 from collections.abc import Callable
-from typing import Final, Literal, Self, Unpack, overload, type_check_only
+from typing import Any, Final, Literal, Self, Unpack, overload, type_check_only
 from typing_extensions import TypeVarTuple, TypedDict
 
 import numpy as np
@@ -68,7 +68,7 @@ def fmin_l_bfgs_b(
     func: _Fn[_ToFloatAnd1D, *_Ts],
     x0: _ToFloatOr1D,
     fprime: None = None,
-    args: tuple[*_Ts] = ...,  # stubdefaulter: ignore[missing-default]
+    args: tuple[*_Ts] | list[Any] = ...,  # stubdefaulter: ignore[missing-default]
     approx_grad: onp.ToFalse = 0,
     bounds: Bounds | None = None,
     m: int = 10,
@@ -86,7 +86,7 @@ def fmin_l_bfgs_b(
     func: _Fn[onp.ToFloat, *_Ts],
     x0: _ToFloatOr1D,
     fprime: _Fn[onp.ToFloat1D, *_Ts],
-    args: tuple[*_Ts] = ...,  # stubdefaulter: ignore[missing-default]
+    args: tuple[*_Ts] | list[Any] = ...,  # stubdefaulter: ignore[missing-default]
     approx_grad: onp.ToFalse = 0,
     bounds: Bounds | None = None,
     m: int = 10,
@@ -104,7 +104,7 @@ def fmin_l_bfgs_b(
     func: _Fn[onp.ToFloat, *_Ts] | _Fn[_ToFloatAnd1D, *_Ts],
     x0: _ToFloatOr1D,
     fprime: None = None,
-    args: tuple[*_Ts] = ...,  # stubdefaulter: ignore[missing-default]
+    args: tuple[*_Ts] | list[Any] = ...,  # stubdefaulter: ignore[missing-default]
     *,
     approx_grad: onp.ToBool,
     bounds: Bounds | None = None,
