@@ -567,11 +567,11 @@ def lp2bs_zpk(
 @overload
 def lp2bs_zpk(
     z: _ToJustF32Max1D | _ToJustC64Max1D, p: _ToJustF32Max1D | _ToJustC64Max1D, k: onp.ToFloat32, wo: float = 1.0, bw: float = 1.0
-) -> _ZPK[np.complex64, np.complex64, np.float32]: ...
+) -> _ZPK[np.complex128, np.complex128, np.float32]: ...
 @overload
 def lp2bs_zpk(
     z: _ToComplexMax1D, p: _ToComplexMax1D, k: onp.ToFloat, wo: float = 1.0, bw: float = 1.0
-) -> _ZPK[np.complex128 | Any, np.complex128 | Any, np.float64 | Any]: ...
+) -> _ZPK[np.complex128, np.complex128, np.float64 | Any]: ...
 
 #
 @overload  # +float, +float
