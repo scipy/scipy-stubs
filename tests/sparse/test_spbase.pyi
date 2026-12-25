@@ -418,6 +418,8 @@ assert_type(_csr_sub.multiply(_csr_sub), _CSRSub)
 
 assert_type(_csr_arr_f64 / _py_f_1d, sparse.coo_array[Any])
 assert_type(_csr_mat_f64 / _py_f_2d, sparse.coo_matrix[Any])
+assert_type(_dia_arr_f64 / f64_2d, sparse.dia_array[Any])
+assert_type(_dia_mat_f64 / f64_2d, sparse.dia_matrix[Any])
 
 # __add__ (same as __radd__)
 
