@@ -36,6 +36,7 @@ _f64_2d: onp.Array2D[np.float64]
 
 # legendre_p
 assert_type(legendre_p(1, 1.0), onp.Array1D[np.float64])
+assert_type(legendre_p(_i64, 1.0), onp.Array1D[np.float64])
 assert_type(legendre_p(1, np.float32(1.0)), onp.Array1D[np.float32])
 assert_type(legendre_p(1, _f64_2d), _Float2_D)
 assert_type(legendre_p(1, 1.0, diff_n=True), onp.Array1D[np.float64])
@@ -83,6 +84,7 @@ assert_type(sph_legendre_p_all(3, 2, 1.0, diff_n=2), onp.Array3D[np.float64])
 
 # sph_harm_y
 assert_type(sph_harm_y(3, 2, 1.0, 2.0), _Complex0D)
+assert_type(sph_harm_y(_i64, _i64, 1.0, 2.0), _Complex0D)
 assert_type(sph_harm_y(n=3, m=2, theta=np.float32(1.0), phi=np.float32(2.0)), onp.Array0D[np.complex64])
 assert_type(sph_harm_y(3, 2, 1.0, _f64_1d), _Complex1_D)
 assert_type(sph_harm_y(3, 2, 1.0, 2.0, diff_n=0), _Complex0D)
