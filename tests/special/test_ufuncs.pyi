@@ -92,6 +92,7 @@ assert_type(sp.cbrt(0.0), np.float64)
 assert_type(sp.cbrt([0.0]), _Float64ND)
 assert_type(sp.cbrt(_f8, dtype=np.float32), np.float64 | Any)
 assert_type(sp.cbrt(_f_f8), np.float64)
+assert_type(sp.cbrt(_f8, dtype=None), np.float64 | Any)
 # pyrefly: ignore [no-matching-overload]
 sp.cbrt(0j)  # type:ignore[call-overload]  # pyright: ignore[reportArgumentType, reportCallIssue]
 sp.cbrt([0j])  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
@@ -178,6 +179,7 @@ assert_type(sp.modfresnelm(_i4_nd), tuple[_Complex128ND, _Complex128ND])
 assert_type(sp.fresnel(1.0), tuple[np.float64, np.float64])
 assert_type(sp.fresnel(_i4_nd), tuple[_Float64ND, _Float64ND])
 assert_type(sp.fresnel(_f8, dtype=np.float32), tuple[np.float64 | Any, np.float64 | Any])
+assert_type(sp.fresnel(_f8, dtype=None), tuple[np.float64 | Any, np.float64 | Any])
 assert_type(sp.sici(_f8_nd, (_f4_nd, _f8_nd)), tuple[_Float32ND, _Float64ND])
 
 # _UFunc14 - TODO
