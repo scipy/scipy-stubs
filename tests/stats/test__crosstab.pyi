@@ -44,3 +44,6 @@ assert_type(crosstab(_list_str, _list_str, levels=(None, _list_str), sparse=True
 assert_type(crosstab(_list_str, _list_int, sparse=True).count, coo_array[np.intp])
 assert_type(crosstab(_list_int, sparse=True).count, coo_array[np.intp])
 assert_type(crosstab(_list_int, _list_str, _list_int, sparse=True).count, coo_array[np.intp])
+
+assert_type(crosstab(_list_int, _list_int)[1], onp.ArrayND[np.intp])
+assert_type(crosstab(_list_int, _list_int, sparse=True)[1], coo_array[np.intp])

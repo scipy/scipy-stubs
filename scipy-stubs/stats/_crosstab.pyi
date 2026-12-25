@@ -6,7 +6,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._typing import BaseBunch
+from ._typing import BunchMixin
 from scipy.sparse import coo_array
 
 ###
@@ -23,7 +23,7 @@ type _ToLevels = Sequence[onp.ToArray1D | None] | onp.ToArrayND
 
 ###
 
-class CrosstabResult(BaseBunch[Any, Any], Generic[_ScalarT_co, _CountT_co]):
+class CrosstabResult(BunchMixin[tuple[Any, _CountT_co]], tuple[Any, _CountT_co], Generic[_ScalarT_co, _CountT_co]):
     @property
     def elements(self, /) -> Sequence[onp.Array1D[_ScalarT_co] | Any]: ...
     @property
