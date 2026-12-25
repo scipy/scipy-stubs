@@ -19,6 +19,7 @@ _rot_0d: Rotation[tuple[()]]
 _rot_1d: Rotation[tuple[int]]
 _rot_nd: Rotation[tuple[Any, ...]]
 
+_i64_2d: onp.Array2D[np.int64]
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 _f64_3d: onp.Array3D[np.float64]
@@ -57,6 +58,11 @@ assert_type(_tf_nd[0], RigidTransform)
 assert_type(_tf_1d[:1], RigidTransform[tuple[int]])
 assert_type(_tf_2d[:1], RigidTransform[tuple[int, int]])
 assert_type(_tf_nd[:1], RigidTransform)
+
+# __setitem__
+_tf_1d[...] = _tf_0d
+_tf_1d[None] = _tf_0d
+_tf_1d[_i64_2d] = _tf_0d
 
 # __iter__
 assert_type(next(iter(_tf_1d)), RigidTransform[tuple[()]])
