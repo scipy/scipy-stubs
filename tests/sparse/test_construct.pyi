@@ -37,12 +37,12 @@ _sparray_nd: sparse.sparray[ScalarType]
 _spbase_2d: _spbase[ScalarType, tuple[int, int]]
 _blocks_mixed: list[list[sparse.spmatrix[ScalarType] | sparse.sparray[ScalarType, tuple[int, int]] | None]]
 
-# TODO(julvandenbroeck): add tests for arrays with unknown shape, like np.ndarray[tuple[int, ...], np.dtype[ScalarType]]
 dense_1d: np.ndarray[tuple[int], np.dtype[ScalarType]]
 dense_1d_f128: np.ndarray[tuple[int], np.dtype[np.float128]]
 dense_1d_c128: np.ndarray[tuple[int], np.dtype[np.complex128]]
 dense_2d: np.ndarray[tuple[int, int], np.dtype[ScalarType]]
 dense_1d_list: list[np.ndarray[tuple[int], np.dtype[ScalarType]]]
+dense_nd: np.ndarray[tuple[int, ...], np.dtype[ScalarType]]
 
 sctype: type[ScalarType]
 _dtype_str: str
@@ -50,6 +50,7 @@ _dtype_str_opt: str | None
 
 int_list: list[int]
 _i64: np.int64
+_i64_nd: np.ndarray[tuple[int, ...], np.dtype[np.int64]]
 
 type _SpMatrix[ScalarT: npc.number | np.bool] = (
     sparse.bsr_matrix[ScalarT]
@@ -92,6 +93,9 @@ assert_type(sparse.diags_array(dense_2d, format="dok"), sparse.dok_array[ScalarT
 assert_type(sparse.diags_array(dense_2d, format="lil"), sparse.lil_array[ScalarType])
 assert_type(sparse.diags_array(dense_1d_list, offsets=int_list), sparse.dia_array[ScalarType])
 assert_type(sparse.diags_array(dense_1d_list, offsets=int_list, dtype=np.float128), sparse.dia_array[np.float128])
+assert_type(sparse.diags_array(dense_nd), sparse.dia_array[ScalarType])
+assert_type(sparse.diags_array(dense_nd, dtype=int), sparse.dia_array[np.int_])
+assert_type(sparse.diags_array(dense_1d_list, offsets=_i64_nd), sparse.dia_array[ScalarType])
 # diags (legacy, `diags_array` is preferred)
 assert_type(sparse.diags(dense_1d), sparse.dia_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(sparse.diags(dense_1d, format="bsr"), sparse.bsr_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
