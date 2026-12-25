@@ -26,6 +26,7 @@ type _ToC128Max2D = onp.ToComplex128 | onp.ToComplex128_1D | onp.ToComplex128_2D
 type _ToComplexMax2D = onp.ToComplex | onp.ToComplex1D | onp.ToComplex2D
 
 type _SystemTF[InexactT: npc.inexact] = tuple[onp.Array2D[InexactT], onp.Array1D[InexactT]]
+type _SystemTFC128 = tuple[onp.Array2D[np.complex128], onp.Array1D[np.complex128 | Any]]
 type _SystemSS[InexactT: npc.inexact] = tuple[
     onp.Array2D[InexactT],
     onp.Array2D[InexactT],
@@ -49,6 +50,7 @@ class _CanToDiscrete[T](Protocol):
 
 ###
 
+# NOTE: `A` only depends on `den`, so it can be real if `num` is complex; `A` and `C` are real if `den` has length 1
 @overload  # ~f64, +f64
 def tf2ss(num: _AsF64Max2D, den: onp.ToFloat64 | onp.ToFloat64_1D) -> _SystemSS[np.float64]: ...
 @overload  # +floating, +floating
@@ -60,7 +62,9 @@ def tf2ss(
 @overload  # ~c128, +c128
 def tf2ss(
     num: _AsC128Max2D, den: onp.ToComplex128 | onp.ToComplex128_1D
-) -> tuple[onp.Array2D[np.complex128], onp.Array2D[np.float64], onp.Array2D[np.complex128], onp.Array2D[np.complex128]]: ...
+) -> tuple[
+    onp.Array2D[np.complex128 | Any], onp.Array2D[np.float64], onp.Array2D[np.complex128 | Any], onp.Array2D[np.complex128]
+]: ...
 @overload  # ~complexfloating, ~complexfloating
 def tf2ss(
     num: onp.ToJustComplex | onp.ToJustComplex1D | onp.ToJustComplex2D, den: onp.ToJustComplex | onp.ToJustComplex1D
@@ -92,7 +96,7 @@ def abcd_normalize(
     D: onp.ToComplexND | onp.ToComplex | None = None,
 ) -> _SystemSS[Any]: ...
 
-#
+# NOTE: the denominator can be real for complex input, depending on the values of `A`
 @overload  # ~f64, +f64, +f64, +f64
 def ss2tf(A: _AsF64Max2D, B: _ToF64Max2D, C: _ToF64Max2D, D: _ToF64Max2D, input: int = 0) -> _SystemTF[np.float64]: ...
 @overload  # +f64, ~f64, +f64, +f64
@@ -106,13 +110,13 @@ def ss2tf(
     A: _ToFloatMax2D, B: _ToFloatMax2D, C: _ToFloatMax2D, D: _ToFloatMax2D, input: int = 0
 ) -> _SystemTF[np.float64 | Any]: ...
 @overload  # ~c128, +c128, +c128, +c128
-def ss2tf(A: _AsC128Max2D, B: _ToC128Max2D, C: _ToC128Max2D, D: _ToC128Max2D, input: int = 0) -> _SystemTF[np.complex128]: ...
+def ss2tf(A: _AsC128Max2D, B: _ToC128Max2D, C: _ToC128Max2D, D: _ToC128Max2D, input: int = 0) -> _SystemTFC128: ...
 @overload  # +c128, ~c128, +c128, +c128
-def ss2tf(A: _ToC128Max2D, B: _AsC128Max2D, C: _ToC128Max2D, D: _ToC128Max2D, input: int = 0) -> _SystemTF[np.complex128]: ...
+def ss2tf(A: _ToC128Max2D, B: _AsC128Max2D, C: _ToC128Max2D, D: _ToC128Max2D, input: int = 0) -> _SystemTFC128: ...
 @overload  # +c128, +c128, ~c128, +c128
-def ss2tf(A: _ToC128Max2D, B: _ToC128Max2D, C: _AsC128Max2D, D: _ToC128Max2D, input: int = 0) -> _SystemTF[np.complex128]: ...
+def ss2tf(A: _ToC128Max2D, B: _ToC128Max2D, C: _AsC128Max2D, D: _ToC128Max2D, input: int = 0) -> _SystemTFC128: ...
 @overload  # +c128, +c128, +c128, ~c128
-def ss2tf(A: _ToC128Max2D, B: _ToC128Max2D, C: _ToC128Max2D, D: _AsC128Max2D, input: int = 0) -> _SystemTF[np.complex128]: ...
+def ss2tf(A: _ToC128Max2D, B: _ToC128Max2D, C: _ToC128Max2D, D: _AsC128Max2D, input: int = 0) -> _SystemTFC128: ...
 @overload  # +complexfloating, +complexfloating, +complexfloating, +complexfloating
 def ss2tf(
     A: _ToComplexMax2D, B: _ToComplexMax2D, C: _ToComplexMax2D, D: _ToComplexMax2D, input: int = 0
@@ -132,11 +136,15 @@ def zpk2ss(
 @overload  # ~c128, +c128
 def zpk2ss(
     z: onp.ToJustComplex128_1D, p: onp.ToComplex128_1D, k: float
-) -> tuple[onp.Array2D[np.complex128], onp.Array2D[np.float64], onp.Array2D[np.complex128], onp.Array2D[np.complex128]]: ...
+) -> tuple[
+    onp.Array2D[np.complex128 | Any], onp.Array2D[np.float64], onp.Array2D[np.complex128 | Any], onp.Array2D[np.complex128 | Any]
+]: ...
 @overload  # +c128, ~c128
 def zpk2ss(
     z: onp.ToComplex128_1D, p: onp.ToJustComplex128_1D, k: float
-) -> tuple[onp.Array2D[np.complex128], onp.Array2D[np.float64], onp.Array2D[np.complex128], onp.Array2D[np.complex128]]: ...
+) -> tuple[
+    onp.Array2D[np.complex128 | Any], onp.Array2D[np.float64], onp.Array2D[np.complex128 | Any], onp.Array2D[np.complex128 | Any]
+]: ...
 @overload  # +complexfloating, +complexfloating
 def zpk2ss(
     z: onp.ToComplex | onp.ToComplex1D, p: onp.ToComplex | onp.ToComplex1D, k: float
