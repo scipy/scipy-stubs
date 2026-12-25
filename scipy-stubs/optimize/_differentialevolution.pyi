@@ -37,6 +37,11 @@ type _Fun = (
     Callable[Concatenate[onp.ArrayND[np.float64], ...], onp.ToFloat | onp.ToFloat1D]
     | Callable[[onp.ArrayND[np.float64]], onp.ToFloat | onp.ToFloat1D]
 )
+type _Callback = (
+    Callable[[OptimizeResult], Unused]
+    | Callable[[onp.Array1D[np.float64], float], Unused]
+    | Callable[[onp.Array1D[np.float64], np.float64], Unused]
+)
 
 @type_check_only
 class _DoesMap(Protocol):
@@ -68,7 +73,7 @@ def differential_evolution(
     mutation: onp.ToFloat | tuple[onp.ToFloat, onp.ToFloat] = (0.5, 1),
     recombination: onp.ToFloat = 0.7,
     rng: onp.random.ToRNG | None = None,
-    callback: Callable[[OptimizeResult], Unused] | Callable[[onp.Array1D[np.float64], onp.ToFloat], Unused] | None = None,
+    callback: _Callback | None = None,
     disp: bool = False,
     polish: bool | Callable[..., _OptimizeResult] = True,
     init: onp.ToFloat2D | Literal["sobol", "halton", "random", "latinhypercube"] = "latinhypercube",
@@ -93,7 +98,7 @@ def differential_evolution(
     mutation: onp.ToFloat | tuple[onp.ToFloat, onp.ToFloat] = (0.5, 1),
     recombination: onp.ToFloat = 0.7,
     rng: onp.random.ToRNG | None = None,
-    callback: Callable[[OptimizeResult], Unused] | Callable[[onp.Array1D[np.float64], onp.ToFloat], Unused] | None = None,
+    callback: _Callback | None = None,
     disp: bool = False,
     polish: bool | Callable[..., _OptimizeResult] = True,
     init: onp.ToFloat2D | Literal["sobol", "halton", "random", "latinhypercube"] = "latinhypercube",
@@ -118,7 +123,7 @@ def differential_evolution(
     mutation: onp.ToFloat | tuple[onp.ToFloat, onp.ToFloat] = (0.5, 1),
     recombination: onp.ToFloat = 0.7,
     rng: onp.random.ToRNG | None = None,
-    callback: Callable[[OptimizeResult], Unused] | Callable[[onp.Array1D[np.float64], onp.ToFloat], Unused] | None = None,
+    callback: _Callback | None = None,
     disp: bool = False,
     polish: bool | Callable[..., _OptimizeResult] = True,
     init: onp.ToFloat2D | Literal["sobol", "halton", "random", "latinhypercube"] = "latinhypercube",
@@ -145,7 +150,7 @@ def differential_evolution(
     recombination: onp.ToFloat = 0.7,
     *,
     seed: onp.random.ToRNG | None,
-    callback: Callable[[OptimizeResult], Unused] | Callable[[onp.Array1D[np.float64], onp.ToFloat], Unused] | None = None,
+    callback: _Callback | None = None,
     disp: bool = False,
     polish: bool | Callable[..., _OptimizeResult] = True,
     init: onp.ToFloat2D | Literal["sobol", "halton", "random", "latinhypercube"] = "latinhypercube",
