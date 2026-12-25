@@ -71,6 +71,7 @@ _f64_2d: onp.Array2D[np.float64]
 _f64_nd: onp.ArrayND[np.float64]
 _c128_nd: onp.ArrayND[np.complex128]
 _any: Any
+_f_or_f64_nd: float | onp.ArrayND[np.float64]
 
 # sinc
 assert_type(sinc(np.float32(1.0)), np.float32)
@@ -196,6 +197,7 @@ assert_type(polygamma(1, 1.0), onp.Array0D[np.float64])
 assert_type(polygamma(1, _f64_nd), onp.ArrayND[np.float64])
 assert_type(polygamma(_i64_nd, 1.0), onp.ArrayND[np.float64])
 assert_subtype[onp.ArrayND[np.float64]](polygamma(1, _any))
+assert_type(polygamma(1, _f_or_f64_nd), onp.ArrayND[np.float64])
 
 # mathieu_even_coef
 assert_type(mathieu_even_coef(1, 1.0), onp.Array1D[np.float64])
