@@ -56,6 +56,7 @@ _py_b_1d: list[bool]
 _py_i_1d: list[int]
 _py_f_1d: list[float]
 _py_c_1d: list[complex]
+_b_1d: onp.Array1D[np.bool]
 _i8_1d: onp.Array1D[np.int8]
 _u8_1d: onp.Array1D[np.uint8]
 _i16_1d: onp.Array1D[np.int16]
@@ -421,6 +422,7 @@ assert_type(wiener(_c160_1d), onp.ArrayND[np.clongdouble])
 
 assert_type(hilbert(_py_i_1d), onp.Array1D[np.complex128])
 assert_type(hilbert(_py_f_1d), onp.Array1D[np.complex128])
+assert_type(hilbert(_b_1d), onp.Array1D[np.complex128])
 assert_type(hilbert(_u8_1d), onp.Array1D[np.complex128])
 assert_type(hilbert(_f16_1d), onp.Array1D[np.complex64])
 assert_type(hilbert(_f32_1d), onp.Array1D[np.complex64])

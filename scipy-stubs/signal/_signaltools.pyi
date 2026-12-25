@@ -1059,9 +1059,9 @@ def wiener(
 def wiener(im: onp.ToComplexND, mysize: int | onp.ToInt1D | None = None, noise: float | None = None) -> onp.ArrayND[Any]: ...
 
 #
-@overload  # float64 | integer, known shape
+@overload  # float64 | integer | bool, known shape
 def hilbert[ShapeT: tuple[int, ...]](
-    x: nptc.CanArray[ShapeT, np.dtype[np.float64 | npc.integer]], N: int | None = None, axis: int = -1
+    x: nptc.CanArray[ShapeT, np.dtype[np.float64 | npc.integer | np.bool]], N: int | None = None, axis: int = -1
 ) -> onp.ArrayND[np.complex128, ShapeT]: ...
 @overload  # float32 | float16, known shape
 def hilbert[ShapeT: tuple[int, ...]](
