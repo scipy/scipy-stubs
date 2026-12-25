@@ -1001,7 +1001,7 @@ def trimr[ScalarT: npc.number | np.bool](
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trim(
     a: list[bool],
-    limits: _ToMinMax = None,
+    limits: _SeqToComplex | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     relative: bool = False,
     axis: SupportsIndex | None = None,
@@ -1010,7 +1010,7 @@ def trim(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trim(
     a: onp.SequenceND[list[bool]],
-    limits: _ToMinMax = None,
+    limits: _SeqToComplex | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     relative: bool = False,
     axis: SupportsIndex | None = None,
@@ -1019,7 +1019,7 @@ def trim(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trim(
     a: list[int],
-    limits: _ToMinMax = None,
+    limits: _SeqToComplex | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     relative: bool = False,
     axis: SupportsIndex | None = None,
@@ -1028,7 +1028,7 @@ def trim(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trim(
     a: onp.SequenceND[list[int]],
-    limits: _ToMinMax = None,
+    limits: _SeqToComplex | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     relative: bool = False,
     axis: SupportsIndex | None = None,
@@ -1037,7 +1037,7 @@ def trim(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trim(
     a: list[float],
-    limits: _ToMinMax = None,
+    limits: _SeqToComplex | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     relative: bool = False,
     axis: SupportsIndex | None = None,
@@ -1046,7 +1046,7 @@ def trim(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trim(
     a: onp.SequenceND[list[float]],
-    limits: _ToMinMax = None,
+    limits: _SeqToComplex | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     relative: bool = False,
     axis: SupportsIndex | None = None,
@@ -1055,7 +1055,7 @@ def trim(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trim(
     a: list[complex],
-    limits: _ToMinMax = None,
+    limits: _SeqToComplex | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     relative: bool = False,
     axis: SupportsIndex | None = None,
@@ -1064,7 +1064,7 @@ def trim(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trim(
     a: onp.SequenceND[list[complex]],
-    limits: _ToMinMax = None,
+    limits: _SeqToComplex | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     relative: bool = False,
     axis: SupportsIndex | None = None,
@@ -1073,7 +1073,7 @@ def trim(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trim[ShapeT: tuple[int, ...], ScalarT: npc.number | np.bool](
     a: onp.ArrayND[ScalarT, ShapeT],
-    limits: _ToMinMax = None,
+    limits: _SeqToComplex | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     relative: bool = False,
     axis: SupportsIndex | None = None,
@@ -1082,7 +1082,7 @@ def trim[ShapeT: tuple[int, ...], ScalarT: npc.number | np.bool](
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trim[ScalarT: npc.number | np.bool](
     a: onp.ToArrayND[ScalarT, ScalarT],
-    limits: _ToMinMax = None,
+    limits: _SeqToComplex | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     relative: bool = False,
     axis: SupportsIndex | None = None,
