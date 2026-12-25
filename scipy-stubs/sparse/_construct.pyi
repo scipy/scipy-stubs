@@ -1,5 +1,5 @@
 from collections.abc import Callable, Iterable, Sequence as Seq
-from typing import Any, Literal, Never, Protocol, overload, type_check_only
+from typing import Any, Literal, Never, Protocol, SupportsIndex, overload, type_check_only
 from typing_extensions import deprecated
 
 import numpy as np
@@ -106,41 +106,43 @@ class _HasMT[MT](Protocol):
 
 @overload  # nasty workaround for https://github.com/microsoft/pyright/issues/10232
 def expand_dims[ScalarT: _Numeric](
-    A: sparray[ScalarT, tuple[Never] | tuple[Never, Never]], /, *, axis: int = 0
+    A: sparray[ScalarT, tuple[Never] | tuple[Never, Never]], /, *, axis: onp.ToJustInt = 0
 ) -> coo_array[ScalarT, tuple[int, int, *tuple[Any, ...]]]: ...
 @overload
 def expand_dims[ScalarT: _Numeric](
-    A: sparray[ScalarT, tuple[int]], /, *, axis: int = 0
+    A: sparray[ScalarT, tuple[int]], /, *, axis: onp.ToJustInt = 0
 ) -> coo_array[ScalarT, tuple[int, int]]: ...
 @overload
-def expand_dims[ScalarT: _Numeric](A: _SpArray2D[ScalarT], /, *, axis: int = 0) -> coo_array[ScalarT, tuple[int, int, int]]: ...
+def expand_dims[ScalarT: _Numeric](
+    A: _SpArray2D[ScalarT], /, *, axis: onp.ToJustInt = 0
+) -> coo_array[ScalarT, tuple[int, int, int]]: ...
 @overload
 def expand_dims[ScalarT: _Numeric](
-    A: sparray[ScalarT, tuple[int, int, int]], /, *, axis: int = 0
+    A: sparray[ScalarT, tuple[int, int, int]], /, *, axis: onp.ToJustInt = 0
 ) -> coo_array[ScalarT, tuple[int, int, int, int]]: ...
 @overload
 def expand_dims[ScalarT: _Numeric](
-    A: sparray[ScalarT, tuple[int, int, int, int, *tuple[int, ...]]], /, *, axis: int = 0
+    A: sparray[ScalarT, tuple[int, int, int, int, *tuple[int, ...]]], /, *, axis: onp.ToJustInt = 0
 ) -> coo_array[ScalarT, tuple[int, int, int, int, int, *tuple[Any, ...]]]: ...
 @overload  # TODO(@jorenham): shape-typing for coo_matrix
-def expand_dims[ScalarT: _Numeric](A: spmatrix[ScalarT], /, *, axis: int = 0) -> coo_matrix[ScalarT]: ...
+def expand_dims[ScalarT: _Numeric](A: spmatrix[ScalarT], /, *, axis: onp.ToJustInt = 0) -> coo_matrix[ScalarT]: ...
 
 #
 @overload
 def swapaxes[ScalarT: _Numeric, ShapeT: tuple[int, *tuple[int, ...]]](
-    A: sparray[ScalarT, ShapeT], axis1: int, axis2: int
+    A: sparray[ScalarT, ShapeT], axis1: onp.ToJustInt, axis2: onp.ToJustInt
 ) -> coo_array[ScalarT, ShapeT]: ...
 @overload  # TODO(@jorenham): shape-typing for coo_matrix
-def swapaxes[ScalarT: _Numeric](A: spmatrix[ScalarT], axis1: int, axis2: int) -> coo_matrix[ScalarT]: ...
+def swapaxes[ScalarT: _Numeric](A: spmatrix[ScalarT], axis1: onp.ToJustInt, axis2: onp.ToJustInt) -> coo_matrix[ScalarT]: ...
 
 #
 @overload
 def permute_dims[ScalarT: _Numeric, ShapeT: tuple[int, *tuple[int, ...]]](
-    A: sparray[ScalarT, ShapeT], axes: Seq[int] | None = None, copy: bool = False
+    A: sparray[ScalarT, ShapeT], axes: Seq[SupportsIndex] | None = None, copy: bool = False
 ) -> coo_array[ScalarT, ShapeT]: ...
 @overload  # TODO(@jorenham): shape-typing for coo_matrix
 def permute_dims[ScalarT: _Numeric](
-    A: spmatrix[ScalarT], axes: Seq[int] | None = None, copy: bool = False
+    A: spmatrix[ScalarT], axes: Seq[SupportsIndex] | None = None, copy: bool = False
 ) -> coo_matrix[ScalarT]: ...
 
 ###
