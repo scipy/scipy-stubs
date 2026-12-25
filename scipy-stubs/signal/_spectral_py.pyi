@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from typing import Any, Literal, overload
+from typing import Any, Literal, SupportsIndex, overload
 
 import numpy as np
 import optype.numpy as onp
@@ -59,9 +59,9 @@ def lombscargle(
 @overload  # f64
 def periodogram(
     x: _ToInexact64ND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray | None = "boxcar",
-    nfft: int | None = None,
+    nfft: SupportsIndex | None = None,
     detrend: _Detrend = "constant",
     return_onesided: bool = True,
     scaling: _Scaling = "density",
@@ -70,9 +70,9 @@ def periodogram(
 @overload  # f32
 def periodogram(
     x: _ToInexact32ND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray | None = "boxcar",
-    nfft: int | None = None,
+    nfft: SupportsIndex | None = None,
     detrend: _Detrend = "constant",
     return_onesided: bool = True,
     scaling: _Scaling = "density",
@@ -81,9 +81,9 @@ def periodogram(
 @overload  # f80
 def periodogram(
     x: _ToInexact80ND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray | None = "boxcar",
-    nfft: int | None = None,
+    nfft: SupportsIndex | None = None,
     detrend: _Detrend = "constant",
     return_onesided: bool = True,
     scaling: _Scaling = "density",
@@ -92,9 +92,9 @@ def periodogram(
 @overload  # fallback
 def periodogram(
     x: onp.ToComplexND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray | None = "boxcar",
-    nfft: int | None = None,
+    nfft: SupportsIndex | None = None,
     detrend: _Detrend = "constant",
     return_onesided: bool = True,
     scaling: _Scaling = "density",
@@ -105,11 +105,11 @@ def periodogram(
 @overload  # f64
 def welch(
     x: _ToInexact64ND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = "hann_periodic",
-    nperseg: int | None = None,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex | None = None,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     detrend: _Detrend = "constant",
     return_onesided: bool = True,
     scaling: _Scaling = "density",
@@ -119,11 +119,11 @@ def welch(
 @overload  # f64
 def welch(
     x: _ToInexact32ND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = "hann_periodic",
-    nperseg: int | None = None,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex | None = None,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     detrend: _Detrend = "constant",
     return_onesided: bool = True,
     scaling: _Scaling = "density",
@@ -133,11 +133,11 @@ def welch(
 @overload  # f64
 def welch(
     x: _ToInexact80ND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = "hann_periodic",
-    nperseg: int | None = None,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex | None = None,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     detrend: _Detrend = "constant",
     return_onesided: bool = True,
     scaling: _Scaling = "density",
@@ -147,11 +147,11 @@ def welch(
 @overload  # fallback
 def welch(
     x: onp.ToComplexND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = "hann_periodic",
-    nperseg: int | None = None,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex | None = None,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     detrend: _Detrend = "constant",
     return_onesided: bool = True,
     scaling: _Scaling = "density",
@@ -165,11 +165,11 @@ def welch(
 def csd(
     x: _ToInexact64ND,
     y: _ToInexact64ND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = "hann_periodic",
-    nperseg: int | None = None,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex | None = None,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     detrend: _Detrend = "constant",
     return_onesided: bool = True,
     scaling: _Scaling = "density",
@@ -180,11 +180,11 @@ def csd(
 def csd(
     x: _ToInexact32ND,
     y: _ToInexact32ND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = "hann_periodic",
-    nperseg: int | None = None,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex | None = None,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     detrend: _Detrend = "constant",
     return_onesided: bool = True,
     scaling: _Scaling = "density",
@@ -195,11 +195,11 @@ def csd(
 def csd(
     x: _ToInexact80ND,
     y: _ToInexact80ND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = "hann_periodic",
-    nperseg: int | None = None,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex | None = None,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     detrend: _Detrend = "constant",
     return_onesided: bool = True,
     scaling: _Scaling = "density",
@@ -210,11 +210,11 @@ def csd(
 def csd(
     x: onp.ToComplexND,
     y: onp.ToComplexND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = "hann_periodic",
-    nperseg: int | None = None,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex | None = None,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     detrend: _Detrend = "constant",
     return_onesided: bool = True,
     scaling: _Scaling = "density",
@@ -227,11 +227,11 @@ def csd(
 @overload  # f64, mode != "complex"
 def spectrogram(
     x: _ToInexact64ND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = ("tukey_periodic", 0.25),
-    nperseg: int | None = None,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex | None = None,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     detrend: _Detrend = "constant",
     return_onesided: bool = True,
     scaling: _Scaling = "density",
@@ -241,11 +241,11 @@ def spectrogram(
 @overload  # c128, mode == "complex"
 def spectrogram(
     x: _ToInexact64ND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = ("tukey_periodic", 0.25),
-    nperseg: int | None = None,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex | None = None,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     detrend: _Detrend = "constant",
     return_onesided: bool = True,
     scaling: _Scaling = "density",
@@ -256,11 +256,11 @@ def spectrogram(
 @overload  # f32, mode != "complex"
 def spectrogram(
     x: _ToInexact32ND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = ("tukey_periodic", 0.25),
-    nperseg: int | None = None,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex | None = None,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     detrend: _Detrend = "constant",
     return_onesided: bool = True,
     scaling: _Scaling = "density",
@@ -270,11 +270,11 @@ def spectrogram(
 @overload  # c64, mode == "complex"
 def spectrogram(
     x: _ToInexact32ND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = ("tukey_periodic", 0.25),
-    nperseg: int | None = None,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex | None = None,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     detrend: _Detrend = "constant",
     return_onesided: bool = True,
     scaling: _Scaling = "density",
@@ -285,11 +285,11 @@ def spectrogram(
 @overload  # f80, mode != "complex"
 def spectrogram(
     x: _ToInexact80ND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = ("tukey_periodic", 0.25),
-    nperseg: int | None = None,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex | None = None,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     detrend: _Detrend = "constant",
     return_onesided: bool = True,
     scaling: _Scaling = "density",
@@ -299,11 +299,11 @@ def spectrogram(
 @overload  # c80, mode == "complex"
 def spectrogram(
     x: _ToInexact80ND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = ("tukey_periodic", 0.25),
-    nperseg: int | None = None,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex | None = None,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     detrend: _Detrend = "constant",
     return_onesided: bool = True,
     scaling: _Scaling = "density",
@@ -314,11 +314,11 @@ def spectrogram(
 @overload  # fallback
 def spectrogram(
     x: onp.ToComplexND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = ("tukey_periodic", 0.25),
-    nperseg: int | None = None,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex | None = None,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     detrend: _Detrend = "constant",
     return_onesided: bool = True,
     scaling: _Scaling = "density",
@@ -327,18 +327,18 @@ def spectrogram(
 ) -> tuple[_float64_1d, _float64_1d, onp.Array]: ...
 
 #
-def check_COLA(window: _ToWindowOrArray, nperseg: int, noverlap: int, tol: float = 1e-10) -> np.bool: ...
-def check_NOLA(window: _ToWindowOrArray, nperseg: int, noverlap: int, tol: float = 1e-10) -> np.bool: ...
+def check_COLA(window: _ToWindowOrArray, nperseg: SupportsIndex, noverlap: SupportsIndex, tol: float = 1e-10) -> np.bool: ...
+def check_NOLA(window: _ToWindowOrArray, nperseg: SupportsIndex, noverlap: SupportsIndex, tol: float = 1e-10) -> np.bool: ...
 
 #
 @overload  # c128
 def stft(
     x: _ToInexact64ND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = "hann_periodic",
-    nperseg: int = 256,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex = 256,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     detrend: _Detrend = False,
     return_onesided: bool = True,
     boundary: _Boundary = "zeros",
@@ -349,11 +349,11 @@ def stft(
 @overload  # c64
 def stft(
     x: _ToInexact32ND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = "hann_periodic",
-    nperseg: int = 256,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex = 256,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     detrend: _Detrend = False,
     return_onesided: bool = True,
     boundary: _Boundary = "zeros",
@@ -364,11 +364,11 @@ def stft(
 @overload  # c160
 def stft(
     x: _ToInexact80ND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = "hann_periodic",
-    nperseg: int = 256,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex = 256,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     detrend: _Detrend = False,
     return_onesided: bool = True,
     boundary: _Boundary = "zeros",
@@ -379,11 +379,11 @@ def stft(
 @overload  # fallback
 def stft(
     x: onp.ToComplexND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = "hann_periodic",
-    nperseg: int = 256,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex = 256,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     detrend: _Detrend = False,
     return_onesided: bool = True,
     boundary: _Boundary = "zeros",
@@ -397,11 +397,11 @@ def stft(
 @overload  # f64, input_onesided=True (default)
 def istft(
     Zxx: onp.ToArrayND[complex, npc.inexact64 | npc.integer | np.bool],
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = "hann_periodic",
-    nperseg: int | None = None,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex | None = None,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     input_onesided: Literal[True] = True,
     boundary: bool = True,
     time_axis: int = -1,
@@ -411,11 +411,11 @@ def istft(
 @overload  # c128, input_onesided=False
 def istft(
     Zxx: onp.ToArrayND[complex, npc.inexact64 | npc.integer | np.bool],
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = "hann_periodic",
-    nperseg: int | None = None,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex | None = None,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     *,
     input_onesided: Literal[False],
     boundary: bool = True,
@@ -426,11 +426,11 @@ def istft(
 @overload  # f32, input_onesided=True (default)
 def istft(
     Zxx: onp.ToArrayND[npc.inexact32, npc.inexact32 | npc.floating16],
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = "hann_periodic",
-    nperseg: int | None = None,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex | None = None,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     input_onesided: Literal[True] = True,
     boundary: bool = True,
     time_axis: int = -1,
@@ -440,11 +440,11 @@ def istft(
 @overload  # c64, input_onesided=False
 def istft(
     Zxx: onp.ToArrayND[npc.inexact32, npc.inexact32 | npc.floating16],
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = "hann_periodic",
-    nperseg: int | None = None,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex | None = None,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     *,
     input_onesided: Literal[False],
     boundary: bool = True,
@@ -455,11 +455,11 @@ def istft(
 @overload  # f80, input_onesided=True (default)
 def istft(
     Zxx: _ToInexact80ND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = "hann_periodic",
-    nperseg: int | None = None,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex | None = None,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     input_onesided: Literal[True] = True,
     boundary: bool = True,
     time_axis: int = -1,
@@ -469,11 +469,11 @@ def istft(
 @overload  # c160, input_onesided=False
 def istft(
     Zxx: _ToInexact80ND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = "hann_periodic",
-    nperseg: int | None = None,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex | None = None,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     *,
     input_onesided: Literal[False],
     boundary: bool = True,
@@ -484,11 +484,11 @@ def istft(
 @overload  # fallback
 def istft(
     Zxx: onp.ToComplexND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = "hann_periodic",
-    nperseg: int | None = None,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex | None = None,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     *,
     input_onesided: bool = True,
     boundary: bool = True,
@@ -502,11 +502,11 @@ def istft(
 def coherence(
     x: _ToInexact64ND,
     y: _ToInexact64ND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = "hann_periodic",
-    nperseg: int | None = None,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex | None = None,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     detrend: _Detrend = "constant",
     axis: int = -1,
 ) -> tuple[_float64_1d, _float64_nd]: ...
@@ -514,11 +514,11 @@ def coherence(
 def coherence(
     x: _ToInexact32ND,
     y: _ToInexact32ND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = "hann_periodic",
-    nperseg: int | None = None,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex | None = None,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     detrend: _Detrend = "constant",
     axis: int = -1,
 ) -> tuple[_float64_1d, _float32_nd]: ...
@@ -526,11 +526,11 @@ def coherence(
 def coherence(
     x: _ToInexact80ND,
     y: _ToInexact80ND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = "hann_periodic",
-    nperseg: int | None = None,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex | None = None,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     detrend: _Detrend = "constant",
     axis: int = -1,
 ) -> tuple[_float64_1d, _float80_nd]: ...
@@ -538,11 +538,11 @@ def coherence(
 def coherence(
     x: onp.ToComplexND,
     y: onp.ToComplexND,
-    fs: float = 1.0,
+    fs: onp.ToFloat64 = 1.0,
     window: _ToWindowOrArray = "hann_periodic",
-    nperseg: int | None = None,
-    noverlap: int | None = None,
-    nfft: int | None = None,
+    nperseg: SupportsIndex | None = None,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
     detrend: _Detrend = "constant",
     axis: int = -1,
 ) -> tuple[_float64_1d, onp.Array]: ...

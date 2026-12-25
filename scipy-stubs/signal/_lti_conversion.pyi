@@ -124,30 +124,30 @@ def ss2tf(
 
 #
 @overload  # ~f64, +f64
-def zpk2ss(z: _AsF64Max1D, p: onp.ToFloat64 | onp.ToFloat64_1D, k: float) -> _SystemSS[np.float64]: ...
+def zpk2ss(z: _AsF64Max1D, p: onp.ToFloat64 | onp.ToFloat64_1D, k: onp.ToFloat64) -> _SystemSS[np.float64]: ...
 @overload  # +f64, ~f64
-def zpk2ss(z: onp.ToFloat64 | onp.ToFloat64_1D, p: _AsF64Max1D, k: float) -> _SystemSS[np.float64]: ...
+def zpk2ss(z: onp.ToFloat64 | onp.ToFloat64_1D, p: _AsF64Max1D, k: onp.ToFloat64) -> _SystemSS[np.float64]: ...
 @overload  # +floating, +floating
 def zpk2ss(
-    z: onp.ToFloat | onp.ToFloat1D, p: onp.ToFloat | onp.ToFloat1D, k: float
+    z: onp.ToFloat | onp.ToFloat1D, p: onp.ToFloat | onp.ToFloat1D, k: onp.ToFloat
 ) -> tuple[
     onp.Array2D[np.float64 | Any], onp.Array2D[np.float64], onp.Array2D[np.float64 | Any], onp.Array2D[np.float64 | Any]
 ]: ...
 @overload  # ~c128, +c128
 def zpk2ss(
-    z: onp.ToJustComplex128_1D, p: onp.ToComplex128_1D, k: float
+    z: onp.ToJustComplex128_1D, p: onp.ToComplex128_1D, k: onp.ToComplex
 ) -> tuple[
     onp.Array2D[np.complex128 | Any], onp.Array2D[np.float64], onp.Array2D[np.complex128 | Any], onp.Array2D[np.complex128 | Any]
 ]: ...
 @overload  # +c128, ~c128
 def zpk2ss(
-    z: onp.ToComplex128_1D, p: onp.ToJustComplex128_1D, k: float
+    z: onp.ToComplex128_1D, p: onp.ToJustComplex128_1D, k: onp.ToComplex
 ) -> tuple[
     onp.Array2D[np.complex128 | Any], onp.Array2D[np.float64], onp.Array2D[np.complex128 | Any], onp.Array2D[np.complex128 | Any]
 ]: ...
 @overload  # +complexfloating, +complexfloating
 def zpk2ss(
-    z: onp.ToComplex | onp.ToComplex1D, p: onp.ToComplex | onp.ToComplex1D, k: float
+    z: onp.ToComplex | onp.ToComplex1D, p: onp.ToComplex | onp.ToComplex1D, k: onp.ToComplex
 ) -> tuple[onp.Array2D[Any], onp.Array2D[np.float64], onp.Array2D[Any], onp.Array2D[Any]]: ...
 
 #
@@ -222,16 +222,16 @@ def cont2discrete(
     method: _DiscretizeMethod = "zoh",
     alpha: float | None = None,
 ) -> tuple[onp.Array2D[np.complex128 | Any], onp.Array1D[np.float64 | Any], float]: ...
-@overload  # (+f64, +f64, float)
+@overload  # (+f64, +f64, +f64)
 def cont2discrete(
-    system: tuple[float | onp.ToFloat64_1D, float | onp.ToFloat64_1D, float],
+    system: tuple[float | onp.ToFloat64_1D, float | onp.ToFloat64_1D, onp.ToFloat64],
     dt: float,
     method: _DiscretizeMethod = "zoh",
     alpha: float | None = None,
 ) -> tuple[onp.Array1D[np.float64 | Any], onp.Array1D[np.float64 | Any], np.float64, float]: ...
-@overload  # (+complex, +complex, complex)
+@overload  # (+complex, +complex, +complex)
 def cont2discrete(
-    system: tuple[complex | onp.ToComplex1D, complex | onp.ToComplex1D, complex],
+    system: tuple[complex | onp.ToComplex1D, complex | onp.ToComplex1D, onp.ToComplex],
     dt: float,
     method: _DiscretizeMethod = "zoh",
     alpha: float | None = None,

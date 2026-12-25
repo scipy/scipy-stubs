@@ -12,6 +12,7 @@ from scipy.signal import savgol_coeffs, savgol_filter
 
 _py_i_1d: list[int]
 _py_f_1d: list[float]
+_i64: np.int64
 _i16_1d: onp.Array1D[np.int16]
 _f32_1d: onp.Array1D[np.float32]
 _f64_1d: onp.Array1D[np.float64]
@@ -42,6 +43,7 @@ assert_type(savgol_coeffs(5, 3, deriv=2), onp.Array1D[np.float64])
 assert_type(savgol_coeffs(5, 3, deriv=2, delta=0.5), onp.Array1D[np.float64])
 assert_type(savgol_coeffs(5, 3, deriv=2, delta=0.5, pos=1), onp.Array1D[np.float64])
 assert_type(savgol_coeffs(5, 3, xp=np), Incomplete)
+assert_type(savgol_coeffs(5, _i64), onp.Array1D[np.float64])
 
 # savgol_filter
 
@@ -51,6 +53,7 @@ assert_type(savgol_filter(_i16_1d, 10, 3), onp.Array1D[np.float64])
 assert_type(savgol_filter(_f32_1d, 10, 3), onp.Array1D[np.float32])
 assert_type(savgol_filter(_f64_1d, 10, 3), onp.Array1D[np.float64])
 assert_type(savgol_filter(_c128_1d, 10, 3), onp.ArrayND[np.float64 | Any])
+assert_type(savgol_filter(_f64_1d, 5, _i64), onp.Array1D[np.float64])
 
 assert_type(savgol_filter(_py_i_2d, 10, 3), onp.Array2D[np.float64])
 assert_type(savgol_filter(_py_f_2d, 10, 3), onp.Array2D[np.float64])

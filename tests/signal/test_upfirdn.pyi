@@ -9,6 +9,7 @@ from scipy.signal import upfirdn
 
 ###
 
+_i64: np.int64
 _i64_1d: onp.Array1D[np.int64]
 _f16_1d: onp.Array1D[np.float16]
 _f32_1d: onp.Array1D[np.float32]
@@ -25,3 +26,4 @@ assert_type(upfirdn(_f64_1d, _f64_1d), onp.ArrayND[np.float64])
 assert_type(upfirdn(_c64_1d, _c64_1d), onp.ArrayND[np.complex64])
 assert_type(upfirdn(_c128_1d, _c128_1d), onp.ArrayND[np.complex128])
 assert_type(upfirdn(_f64_1d, _f64_1d, mode="smooth"), onp.ArrayND[np.float64])
+assert_type(upfirdn(_f64_1d, _f64_1d, _i64, _i64), onp.ArrayND[np.float64])

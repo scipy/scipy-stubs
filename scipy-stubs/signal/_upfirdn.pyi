@@ -1,5 +1,5 @@
 from _typeshed import Incomplete
-from typing import Literal, overload
+from typing import Literal, SupportsIndex, overload
 
 import numpy as np
 import optype.numpy as onp
@@ -27,8 +27,8 @@ class _UpFIRDn:  # undocumented
 def upfirdn(
     h: onp.ToJustFloat64_1D | onp.ToInt1D,
     x: onp.ToJustFloat64_ND | onp.ToIntND,
-    up: int = 1,
-    down: int = 1,
+    up: SupportsIndex = 1,
+    down: SupportsIndex = 1,
     axis: int = -1,
     mode: _FIRMode = "constant",
     cval: float = 0,
@@ -37,8 +37,8 @@ def upfirdn(
 def upfirdn(
     h: onp.ToFloat32_1D,
     x: onp.ToJustFloat32_1D | onp.ToJustFloat16_1D,
-    up: int = 1,
-    down: int = 1,
+    up: SupportsIndex = 1,
+    down: SupportsIndex = 1,
     axis: int = -1,
     mode: _FIRMode = "constant",
     cval: float = 0,
@@ -47,8 +47,8 @@ def upfirdn(
 def upfirdn(
     h: onp.ToJustFloat32_1D | onp.ToJustFloat16_1D,
     x: onp.ToFloat32_ND,
-    up: int = 1,
-    down: int = 1,
+    up: SupportsIndex = 1,
+    down: SupportsIndex = 1,
     axis: int = -1,
     mode: _FIRMode = "constant",
     cval: float = 0,
@@ -57,8 +57,8 @@ def upfirdn(
 def upfirdn(
     h: onp.ToComplex128_1D,
     x: onp.ToJustComplex128_ND,
-    up: int = 1,
-    down: int = 1,
+    up: SupportsIndex = 1,
+    down: SupportsIndex = 1,
     axis: int = -1,
     mode: _FIRMode = "constant",
     cval: float = 0,
@@ -67,8 +67,8 @@ def upfirdn(
 def upfirdn(
     h: onp.ToJustComplex128_1D,
     x: onp.ToComplex128_ND,
-    up: int = 1,
-    down: int = 1,
+    up: SupportsIndex = 1,
+    down: SupportsIndex = 1,
     axis: int = -1,
     mode: _FIRMode = "constant",
     cval: float = 0,
@@ -77,8 +77,8 @@ def upfirdn(
 def upfirdn(
     h: onp.ToComplex64_1D,
     x: onp.ToJustComplex64_ND,
-    up: int = 1,
-    down: int = 1,
+    up: SupportsIndex = 1,
+    down: SupportsIndex = 1,
     axis: int = -1,
     mode: _FIRMode = "constant",
     cval: float = 0,
@@ -87,8 +87,8 @@ def upfirdn(
 def upfirdn(
     h: onp.ToJustComplex64_1D,
     x: onp.ToComplex64_ND,
-    up: int = 1,
-    down: int = 1,
+    up: SupportsIndex = 1,
+    down: SupportsIndex = 1,
     axis: int = -1,
     mode: _FIRMode = "constant",
     cval: float = 0,
@@ -97,8 +97,8 @@ def upfirdn(
 def upfirdn(
     h: onp.ToComplex1D,
     x: onp.ToComplexND,
-    up: int = 1,
-    down: int = 1,
+    up: SupportsIndex = 1,
+    down: SupportsIndex = 1,
     axis: int = -1,
     mode: _FIRMode = "constant",
     cval: float = 0,

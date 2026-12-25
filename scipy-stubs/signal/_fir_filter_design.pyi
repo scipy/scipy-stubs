@@ -25,13 +25,13 @@ def kaiserord(ripple: float, width: float) -> tuple[int, float]: ...
 #
 def firwin(
     numtaps: int,
-    cutoff: float | onp.ToFloat1D,
+    cutoff: onp.ToFloat | onp.ToFloat1D,
     *,
     width: float | None = None,
     window: _ToWindow = "hamming",
     pass_zero: _IIRFilterType | bool = True,
     scale: bool = True,
-    fs: float | None = None,
+    fs: onp.ToFloat | None = None,
 ) -> onp.Array1D[np.float64]: ...
 
 #
@@ -40,8 +40,8 @@ def firwin_2d(
     hsize: tuple[int, int] | list[int],
     window: _ToWindow,
     *,
-    fc: float | onp.ToFloat1D,
-    fs: float = 2,
+    fc: onp.ToFloat | onp.ToFloat1D,
+    fs: onp.ToFloat = 2,
     circular: Literal[True],
     pass_zero: _IIRFilterType | bool = True,
     scale: bool = True,
@@ -51,8 +51,8 @@ def firwin_2d(
     hsize: tuple[int, int] | list[int],
     window: Sequence[_ToWindow],
     *,
-    fc: float | onp.ToFloat1D | None = None,
-    fs: float = 2,
+    fc: onp.ToFloat | onp.ToFloat1D | None = None,
+    fs: onp.ToFloat = 2,
     circular: Literal[False] = False,
     pass_zero: _IIRFilterType | bool = True,
     scale: bool = True,
@@ -67,7 +67,7 @@ def firwin2(
     nfreqs: int | None = None,
     window: _ToWindow | None = "hamming",
     antisymmetric: bool = False,
-    fs: float | None = None,
+    fs: onp.ToFloat | None = None,
 ) -> onp.Array1D[np.float64]: ...
 
 #
@@ -77,7 +77,7 @@ def firls(
     desired: onp.ToFloat1D | onp.ToFloat2D,
     *,
     weight: onp.ToFloat1D | None = None,
-    fs: float | None = None,
+    fs: onp.ToFloat | None = None,
 ) -> onp.Array1D[np.float64]: ...
 
 #
@@ -90,7 +90,7 @@ def remez(
     type: _RemezFilterType = "bandpass",
     maxiter: int = 25,
     grid_density: int = 16,
-    fs: float | None = None,
+    fs: onp.ToFloat | None = None,
 ) -> onp.Array1D[np.float64]: ...
 
 #
