@@ -10,9 +10,13 @@ a_f64: csr_array[np.float64]
 a_c128: csr_array[np.complex128]
 _a_f32: csr_array[np.float32]
 _a_c64: csr_array[np.complex64]
+_a_f32_f64: csr_array[np.float32 | np.float64]
 b_f: onp.Array1D[np.float64]
 b_c: onp.Array1D[np.complex128]
 _b_c64: onp.Array1D[np.complex64]
+_b_f32_f64: onp.Array1D[np.float32 | np.float64]
+
+def _callback_x(xk: onp.Array1D[np.float64], /) -> None: ...
 
 # bicg
 assert_type(bicg(a_f64, b_f), tuple[onp.Array1D[np.float64], int])
@@ -40,6 +44,8 @@ assert_type(cg(a_f64, b_c), tuple[onp.Array1D[np.complex128], int])
 assert_type(cg(_a_f32, b_f), tuple[onp.Array1D[np.float64], int])
 assert_type(cg(_a_c64, _b_c64), tuple[onp.Array1D[np.complex64], int])
 assert_type(cg(_a_c64, b_f), tuple[onp.Array1D[np.float64 | Any], int])
+assert_type(cg(_a_f32_f64, _b_f32_f64), tuple[onp.Array1D[np.float32 | np.float64], int])
+assert_type(cg(a_f64, b_f, callback=lambda _: None), tuple[onp.Array1D[np.float64], int])
 
 # cgs
 assert_type(cgs(a_f64, b_f), tuple[onp.Array1D[np.float64], int])
@@ -61,6 +67,9 @@ assert_type(gmres(_a_f32, b_f), tuple[onp.Array1D[np.float64], int])
 assert_type(gmres(_a_f32, b_f, callback_type="x"), tuple[onp.Array1D[np.float64], int])
 assert_type(gmres(_a_c64, _b_c64), tuple[onp.Array1D[np.complex64], int])
 assert_type(gmres(_a_c64, b_f), tuple[onp.Array1D[np.float64 | Any], int])
+assert_type(gmres(a_f64, b_f, callback=_callback_x, callback_type="x"), tuple[onp.Array1D[np.float64], int])
+# pyrefly: ignore[no-matching-overload]
+gmres(a_f64, b_f, callback=_callback_x)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType, reportCallIssue]
 
 # qmr
 assert_type(qmr(a_f64, b_f), tuple[onp.Array1D[np.float64], int])

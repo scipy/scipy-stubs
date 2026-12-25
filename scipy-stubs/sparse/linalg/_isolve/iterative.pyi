@@ -32,12 +32,9 @@ _Inexact64T = TypeVar("_Inexact64T", bound=np.float64 | np.complex128, default=n
 
 ###
 
-# mypy false positive
-# mypy: disable-error-code=overload-overlap
-
-@overload  # f32, non-f32 real
+@overload  # real, non-f32 real
 def bicg(
-    A: _ToLinearOperator[np.float32],
+    A: _ToLinearOperator[_ToFloat],
     b: _AsF64_1D,
     x0: onp.ToFloat1D | None = None,
     *,
@@ -71,21 +68,21 @@ def bicg(
     M: _ToLinearOperator[_ToComplex] | None = None,
     callback: _Callback[np.complex128] | None = None,
 ) -> tuple[onp.Array1D[np.complex128], int]: ...
-@overload  # f32 | c64, same or f32
-def bicg[Inexact32T: np.float32 | np.complex64](
-    A: _ToLinearOperator[Inexact32T],
-    b: op.Just[onp.ArrayND[Inexact32T]] | onp.ToJustFloat32_1D,
+@overload  # T, T | f32
+def bicg[InexactT: _Float | _Complex](
+    A: _ToLinearOperator[InexactT],
+    b: op.Just[onp.ArrayND[InexactT]] | onp.ToJustFloat32_1D,
     x0: onp.ToComplex1D | None = None,
     *,
     rtol: onp.ToFloat = 1e-5,
     atol: onp.ToFloat = 0.0,
     maxiter: int | None = None,
     M: _ToLinearOperator[_ToComplex] | None = None,
-    callback: _Callback[Inexact32T] | None = None,
-) -> tuple[onp.Array1D[Inexact32T], int]: ...
-@overload  # fallback
+    callback: _Callback[InexactT] | None = None,
+) -> tuple[onp.Array1D[InexactT], int]: ...
+@overload  # f32 | c64, complex  (fallback)
 def bicg(
-    A: _ToLinearOperator[_ToComplex],
+    A: _ToLinearOperator[np.float32 | np.complex64],
     b: onp.ToComplex1D,
     x0: onp.ToComplex1D | None = None,
     *,
@@ -97,9 +94,9 @@ def bicg(
 ) -> tuple[onp.Array1D[np.float64 | Any], int]: ...
 
 #
-@overload  # f32, non-f32 real
+@overload  # real, non-f32 real
 def bicgstab(
-    A: _ToLinearOperator[np.float32],
+    A: _ToLinearOperator[_ToFloat],
     b: _AsF64_1D,
     x0: onp.ToFloat1D | None = None,
     *,
@@ -133,21 +130,21 @@ def bicgstab(
     M: _ToLinearOperator[_ToComplex] | None = None,
     callback: _Callback[np.complex128] | None = None,
 ) -> tuple[onp.Array1D[np.complex128], int]: ...
-@overload  # f32 | c64, same or f32
-def bicgstab[Inexact32T: np.float32 | np.complex64](
-    A: _ToLinearOperator[Inexact32T],
-    b: op.Just[onp.ArrayND[Inexact32T]] | onp.ToJustFloat32_1D,
+@overload  # T, T | f32
+def bicgstab[InexactT: _Float | _Complex](
+    A: _ToLinearOperator[InexactT],
+    b: op.Just[onp.ArrayND[InexactT]] | onp.ToJustFloat32_1D,
     x0: onp.ToComplex1D | None = None,
     *,
     rtol: onp.ToFloat = 1e-5,
     atol: onp.ToFloat = 0.0,
     maxiter: int | None = None,
     M: _ToLinearOperator[_ToComplex] | None = None,
-    callback: _Callback[Inexact32T] | None = None,
-) -> tuple[onp.Array1D[Inexact32T], int]: ...
-@overload  # fallback
+    callback: _Callback[InexactT] | None = None,
+) -> tuple[onp.Array1D[InexactT], int]: ...
+@overload  # f32 | c64, complex  (fallback)
 def bicgstab(
-    A: _ToLinearOperator[_ToComplex],
+    A: _ToLinearOperator[np.float32 | np.complex64],
     b: onp.ToComplex1D,
     x0: onp.ToComplex1D | None = None,
     *,
@@ -159,9 +156,9 @@ def bicgstab(
 ) -> tuple[onp.Array1D[np.float64 | Any], int]: ...
 
 #
-@overload  # f32, non-f32 real
+@overload  # real, non-f32 real
 def cg(
-    A: _ToLinearOperator[np.float32],
+    A: _ToLinearOperator[_ToFloat],
     b: _AsF64_1D,
     x0: onp.ToFloat1D | None = None,
     *,
@@ -195,21 +192,21 @@ def cg(
     M: _ToLinearOperator[_ToComplex] | None = None,
     callback: _Callback[np.complex128] | None = None,
 ) -> tuple[onp.Array1D[np.complex128], int]: ...
-@overload  # f32 | c64, same or f32
-def cg[Inexact32T: np.float32 | np.complex64](
-    A: _ToLinearOperator[Inexact32T],
-    b: op.Just[onp.ArrayND[Inexact32T]] | onp.ToJustFloat32_1D,
+@overload  # T, T | f32
+def cg[InexactT: _Float | _Complex](
+    A: _ToLinearOperator[InexactT],
+    b: op.Just[onp.ArrayND[InexactT]] | onp.ToJustFloat32_1D,
     x0: onp.ToComplex1D | None = None,
     *,
     rtol: onp.ToFloat = 1e-5,
     atol: onp.ToFloat = 0.0,
     maxiter: int | None = None,
     M: _ToLinearOperator[_ToComplex] | None = None,
-    callback: _Callback[Inexact32T] | None = None,
-) -> tuple[onp.Array1D[Inexact32T], int]: ...
-@overload  # fallback
+    callback: _Callback[InexactT] | None = None,
+) -> tuple[onp.Array1D[InexactT], int]: ...
+@overload  # f32 | c64, complex  (fallback)
 def cg(
-    A: _ToLinearOperator[_ToComplex],
+    A: _ToLinearOperator[np.float32 | np.complex64],
     b: onp.ToComplex1D,
     x0: onp.ToComplex1D | None = None,
     *,
@@ -221,9 +218,9 @@ def cg(
 ) -> tuple[onp.Array1D[np.float64 | Any], int]: ...
 
 #
-@overload  # f32, non-f32 real
+@overload  # real, non-f32 real
 def cgs(
-    A: _ToLinearOperator[np.float32],
+    A: _ToLinearOperator[_ToFloat],
     b: _AsF64_1D,
     x0: onp.ToFloat1D | None = None,
     *,
@@ -257,21 +254,21 @@ def cgs(
     M: _ToLinearOperator[_ToComplex] | None = None,
     callback: _Callback[np.complex128] | None = None,
 ) -> tuple[onp.Array1D[np.complex128], int]: ...
-@overload  # f32 | c64, same or f32
-def cgs[Inexact32T: np.float32 | np.complex64](
-    A: _ToLinearOperator[Inexact32T],
-    b: op.Just[onp.ArrayND[Inexact32T]] | onp.ToJustFloat32_1D,
+@overload  # T, T | f32
+def cgs[InexactT: _Float | _Complex](
+    A: _ToLinearOperator[InexactT],
+    b: op.Just[onp.ArrayND[InexactT]] | onp.ToJustFloat32_1D,
     x0: onp.ToComplex1D | None = None,
     *,
     rtol: onp.ToFloat = 1e-5,
     atol: onp.ToFloat = 0.0,
     maxiter: int | None = None,
     M: _ToLinearOperator[_ToComplex] | None = None,
-    callback: _Callback[Inexact32T] | None = None,
-) -> tuple[onp.Array1D[Inexact32T], int]: ...
-@overload  # fallback
+    callback: _Callback[InexactT] | None = None,
+) -> tuple[onp.Array1D[InexactT], int]: ...
+@overload  # f32 | c64, complex  (fallback)
 def cgs(
-    A: _ToLinearOperator[_ToComplex],
+    A: _ToLinearOperator[np.float32 | np.complex64],
     b: onp.ToComplex1D,
     x0: onp.ToComplex1D | None = None,
     *,
@@ -283,9 +280,9 @@ def cgs(
 ) -> tuple[onp.Array1D[np.float64 | Any], int]: ...
 
 #
-@overload  # f32, non-f32 real, callback_type: {"pr_norm", "legacy"} | None = ...
+@overload  # real, non-f32 real, callback_type: {"pr_norm", "legacy"} | None = ...
 def gmres(
-    A: _ToLinearOperator[np.float32],
+    A: _ToLinearOperator[_ToFloat],
     b: _AsF64_1D,
     x0: onp.ToFloat1D | None = None,
     *,
@@ -297,9 +294,9 @@ def gmres(
     callback: Callable[[float], Unused] | Callable[[np.float64], Unused] | None = None,
     callback_type: Literal["pr_norm", "legacy"] | None = "pr_norm",
 ) -> tuple[onp.Array1D[np.float64], int]: ...
-@overload  # f32, non-f32 real, callback_type: {"x"}
+@overload  # real, non-f32 real, callback_type: {"x"}
 def gmres(
-    A: _ToLinearOperator[np.float32],
+    A: _ToLinearOperator[_ToFloat],
     b: _AsF64_1D,
     x0: onp.ToFloat1D | None = None,
     *,
@@ -367,10 +364,10 @@ def gmres(
     callback: _Callback[np.complex128] | None = None,
     callback_type: Literal["x"],
 ) -> tuple[onp.Array1D[np.complex128], int]: ...
-@overload  # f32 | c64, same or f32, callback_type: {"pr_norm", "legacy"} | None = ...
-def gmres[Inexact32T: np.float32 | np.complex64](
-    A: _ToLinearOperator[Inexact32T],
-    b: op.Just[onp.ArrayND[Inexact32T]] | onp.ToJustFloat32_1D,
+@overload  # T, T | f32, callback_type: {"pr_norm", "legacy"} | None = ...
+def gmres[InexactT: _Float | _Complex](
+    A: _ToLinearOperator[InexactT],
+    b: op.Just[onp.ArrayND[InexactT]] | onp.ToJustFloat32_1D,
     x0: onp.ToComplex1D | None = None,
     *,
     rtol: onp.ToFloat = 1e-5,
@@ -380,11 +377,11 @@ def gmres[Inexact32T: np.float32 | np.complex64](
     M: _ToLinearOperator[_ToComplex] | None = None,
     callback: Callable[[float], Unused] | Callable[[np.float64], Unused] | None = None,
     callback_type: Literal["pr_norm", "legacy"] | None = "pr_norm",
-) -> tuple[onp.Array1D[Inexact32T], int]: ...
-@overload  # f32 | c64, same or f32, callback_type: {"x"}
-def gmres[Inexact32T: np.float32 | np.complex64](
-    A: _ToLinearOperator[Inexact32T],
-    b: op.Just[onp.ArrayND[Inexact32T]] | onp.ToJustFloat32_1D,
+) -> tuple[onp.Array1D[InexactT], int]: ...
+@overload  # T, T | f32, callback_type: {"x"}
+def gmres[InexactT: _Float | _Complex](
+    A: _ToLinearOperator[InexactT],
+    b: op.Just[onp.ArrayND[InexactT]] | onp.ToJustFloat32_1D,
     x0: onp.ToComplex1D | None = None,
     *,
     rtol: onp.ToFloat = 1e-5,
@@ -392,12 +389,12 @@ def gmres[Inexact32T: np.float32 | np.complex64](
     restart: int | None = None,
     maxiter: int | None = None,
     M: _ToLinearOperator[_ToComplex] | None = None,
-    callback: _Callback[Inexact32T] | None = None,
+    callback: _Callback[InexactT] | None = None,
     callback_type: Literal["x"],
-) -> tuple[onp.Array1D[Inexact32T], int]: ...
-@overload  # fallback
+) -> tuple[onp.Array1D[InexactT], int]: ...
+@overload  # f32 | c64, complex, callback_type: {"pr_norm", "legacy"} | None = ...  (fallback)
 def gmres(
-    A: _ToLinearOperator[_ToComplex],
+    A: _ToLinearOperator[np.float32 | np.complex64],
     b: onp.ToComplex1D,
     x0: onp.ToComplex1D | None = None,
     *,
@@ -406,14 +403,28 @@ def gmres(
     restart: int | None = None,
     maxiter: int | None = None,
     M: _ToLinearOperator[_ToComplex] | None = None,
-    callback: Callable[[Any], Unused] | None = None,
-    callback_type: Literal["pr_norm", "legacy", "x"] | None = "pr_norm",
+    callback: Callable[[float], Unused] | Callable[[np.float64], Unused] | None = None,
+    callback_type: Literal["pr_norm", "legacy"] | None = "pr_norm",
+) -> tuple[onp.Array1D[np.float64 | Any], int]: ...
+@overload  # f32 | c64, complex, callback_type: {"x"}  (fallback)
+def gmres(
+    A: _ToLinearOperator[np.float32 | np.complex64],
+    b: onp.ToComplex1D,
+    x0: onp.ToComplex1D | None = None,
+    *,
+    rtol: onp.ToFloat = 1e-5,
+    atol: onp.ToFloat = 0.0,
+    restart: int | None = None,
+    maxiter: int | None = None,
+    M: _ToLinearOperator[_ToComplex] | None = None,
+    callback: _Callback[Any] | None = None,
+    callback_type: Literal["x"],
 ) -> tuple[onp.Array1D[np.float64 | Any], int]: ...
 
 #
-@overload  # f32, non-f32 real
+@overload  # real, non-f32 real
 def qmr(
-    A: _ToLinearOperator[np.float32],
+    A: _ToLinearOperator[_ToFloat],
     b: _AsF64_1D,
     x0: onp.ToFloat1D | None = None,
     *,
@@ -450,10 +461,10 @@ def qmr(
     M2: _ToLinearOperator[_ToComplex] | None = None,
     callback: _Callback[np.complex128] | None = None,
 ) -> tuple[onp.Array1D[np.complex128], int]: ...
-@overload  # f32 | c64, same or f32
-def qmr[Inexact32T: np.float32 | np.complex64](
-    A: _ToLinearOperator[Inexact32T],
-    b: op.Just[onp.ArrayND[Inexact32T]] | onp.ToJustFloat32_1D,
+@overload  # T, T | f32
+def qmr[InexactT: _Float | _Complex](
+    A: _ToLinearOperator[InexactT],
+    b: op.Just[onp.ArrayND[InexactT]] | onp.ToJustFloat32_1D,
     x0: onp.ToComplex1D | None = None,
     *,
     rtol: onp.ToFloat = 1e-5,
@@ -461,11 +472,11 @@ def qmr[Inexact32T: np.float32 | np.complex64](
     maxiter: int | None = None,
     M1: _ToLinearOperator[_ToComplex] | None = None,
     M2: _ToLinearOperator[_ToComplex] | None = None,
-    callback: _Callback[Inexact32T] | None = None,
-) -> tuple[onp.Array1D[Inexact32T], int]: ...
-@overload  # fallback
+    callback: _Callback[InexactT] | None = None,
+) -> tuple[onp.Array1D[InexactT], int]: ...
+@overload  # f32 | c64, complex  (fallback)
 def qmr(
-    A: _ToLinearOperator[_ToComplex],
+    A: _ToLinearOperator[np.float32 | np.complex64],
     b: onp.ToComplex1D,
     x0: onp.ToComplex1D | None = None,
     *,
