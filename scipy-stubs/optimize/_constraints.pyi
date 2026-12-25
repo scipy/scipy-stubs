@@ -76,12 +76,12 @@ class Bounds(_Constraint[_ShapeT_co, _NumberT_co], Generic[_ShapeT_co, _NumberT_
         ub: int | Sequence[int],
         keep_feasible: bool | onp.ToBoolStrict1D = False,
     ) -> None: ...
-    @overload
+    @overload  # mypy accepts `list[float]` literals as `onp.SequenceND[int]`  (workaround)
     def __init__(
         self: Bounds[_AnyShape, np.int_],
         /,
-        lb: onp.SequenceND[int],
-        ub: onp.SequenceND[int],
+        lb: Sequence[Sequence[int]],
+        ub: Sequence[Sequence[int]],
         keep_feasible: bool | onp.ToBoolStrict1D = False,
     ) -> None: ...
     @overload
