@@ -4871,6 +4871,18 @@ def kendalltau(
     alternative: Alternative = "two-sided",
     nan_policy: NanPolicy = "propagate",
 ) -> _CorrelationResult[onp.Array2D[np.float64 | Any]]: ...
+@overload  # ?d, keepdims=True
+def kendalltau(
+    x: onp.ToComplexND,
+    y: onp.ToComplexND,
+    *,
+    axis: int | tuple[int, ...] | None = None,
+    keepdims: L[True],
+    method: _KendallTauMethod = "auto",
+    variant: _KendallTauVariant = "b",
+    alternative: Alternative = "two-sided",
+    nan_policy: NanPolicy = "propagate",
+) -> _CorrelationResult[onp.ArrayND[np.float64 | Any]]: ...
 @overload  # nd, axis: int
 def kendalltau(
     x: onp.ToComplexND,
@@ -4883,18 +4895,6 @@ def kendalltau(
     alternative: Alternative = "two-sided",
     nan_policy: NanPolicy = "propagate",
 ) -> _CorrelationResult[onp.ArrayND[np.float64 | Any] | Any]: ...
-@overload  # ?d, keepdims=True
-def kendalltau(
-    x: onp.ToComplexND,
-    y: onp.ToComplexND,
-    *,
-    axis: int | None = None,
-    keepdims: L[True],
-    method: _KendallTauMethod = "auto",
-    variant: _KendallTauVariant = "b",
-    alternative: Alternative = "two-sided",
-    nan_policy: NanPolicy = "propagate",
-) -> _CorrelationResult[onp.ArrayND[np.float64 | Any]]: ...
 
 #
 @overload

@@ -83,4 +83,7 @@ assert_type(kendalltau(_f16_nd, _f16_nd, axis=0).statistic, onp.ArrayND[np.float
 assert_type(kendalltau(_f64_nd, _f64_nd, axis=0).statistic, onp.ArrayND[np.float64 | Any] | Any)  # pyrefly:ignore[assert-type]
 assert_type(kendalltau(_f64_3d, _f64_3d, axis=(1, 2)).statistic, onp.ArrayND[np.float64 | Any] | Any)
 
+assert_type(kendalltau(_f64_2d, _f64_2d, axis=1, keepdims=True).statistic, onp.ArrayND[np.float64 | Any])
+assert_type(kendalltau(_f64_3d, _f64_3d, axis=(1, 2), keepdims=True).statistic, onp.ArrayND[np.float64 | Any])
+
 assert_type(kendalltau(_f64_1d, _f64_1d).correlation, np.float64)
