@@ -7,6 +7,7 @@ import optype.numpy as onp
 
 from scipy.optimize import OptimizeResult, minimize_scalar
 
+def f_nd(x: float, /) -> onp.ArrayND[np.float64]: ...
 def f(x: float, /) -> float: ...
 def f_args(x: float, a: float, /) -> float: ...
 def _custmin(
@@ -42,6 +43,9 @@ res = minimize_scalar(f, options={"disp": True})
 p = npp.Polynomial([3, -2, 1, 1, 0.2])
 res_poly = minimize_scalar(p)
 assert_type(res.success, bool)
+
+res = minimize_scalar(f_nd)
+res = minimize_scalar(f_nd, bounds=bounds)
 
 assert_type(minimize_scalar(f, bracket, bounds, (), _custmin), OptimizeResult)
 assert_type(minimize_scalar(f, bracket=arr_1d, method=_custmin), OptimizeResult)
