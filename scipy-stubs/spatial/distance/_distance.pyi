@@ -154,7 +154,7 @@ def cdist(
 ) -> onp.Array2D[np.float64]: ...
 @overload  # custom metric
 def cdist(
-    XA: onp.ToFloat2D, XB: onp.ToFloat2D, metric: _MetricFunc, *, out: onp.Array2D[np.float64] | None = None, **kwds: object
+    XA: onp.ToArray2D, XB: onp.ToArray2D, metric: _MetricFunc, *, out: onp.Array2D[np.float64] | None = None, **kwds: object
 ) -> onp.Array2D[np.float64]: ...
 
 #

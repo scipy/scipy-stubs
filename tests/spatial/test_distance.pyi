@@ -50,6 +50,8 @@ _f64_3d: onp.Array3D[np.float64]
 
 _f64_nd: onp.ArrayND[np.float64]
 
+_obj_2d: onp.Array2D[np.object_]
+
 _py_i_1d: list[int]
 _py_f_1d: list[float]
 _py_c_1d: list[complex]
@@ -76,6 +78,7 @@ assert_type(cdist(_f64_2d, _f64_2d, "mahalanobis", VI=_f64_2d), onp.Array2D[np.f
 assert_type(cdist(_f64_2d, _f64_2d, "jensenshannon"), onp.Array2D[np.float64])
 assert_type(cdist(_f64_2d, _f64_2d, metric=_f), onp.Array2D[np.float64])
 assert_type(cdist(_f32_2d, _f32_2d, _f_f32, gamma=0.5), onp.Array2D[np.float64])
+assert_type(cdist(_obj_2d, _obj_2d, _f), onp.Array2D[np.float64])
 assert_type(cdist(_f64_2d, _f64_2d, "seuclidean", w=None), onp.Array2D[np.float64])
 assert_type(cdist(_f64_2d, _f64_2d, "mahalanobis", w=None), onp.Array2D[np.float64])
 assert_type(cdist(_f64_2d, _f64_2d, "jensenshannon", w=None), onp.Array2D[np.float64])
