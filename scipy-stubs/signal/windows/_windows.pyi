@@ -150,59 +150,61 @@ def triang(M: onp.ToJustInt, sym: bool = True, *, xp: ModuleType, device: Incomp
 #
 @overload
 def chebwin(
-    M: onp.ToJustInt, at: float, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None
+    M: onp.ToJustInt, at: onp.ToFloat64, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None
 ) -> _Float64_1D: ...
 @overload
-def chebwin(M: onp.ToJustInt, at: float, sym: bool = True, *, xp: ModuleType, device: Incomplete | None = None) -> Incomplete: ...
+def chebwin(
+    M: onp.ToJustInt, at: onp.ToFloat64, sym: bool = True, *, xp: ModuleType, device: Incomplete | None = None
+) -> Incomplete: ...
 
 #
 @overload
 def gaussian(
-    M: onp.ToJustInt, std: float, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None
+    M: onp.ToJustInt, std: onp.ToFloat64, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None
 ) -> _Float64_1D: ...
 @overload
 def gaussian(
-    M: onp.ToJustInt, std: float, sym: bool = True, *, xp: ModuleType, device: Incomplete | None = None
+    M: onp.ToJustInt, std: onp.ToFloat64, sym: bool = True, *, xp: ModuleType, device: Incomplete | None = None
 ) -> Incomplete: ...
 
 #
 @overload
 def general_hamming(
-    M: onp.ToJustInt, alpha: float, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None
+    M: onp.ToJustInt, alpha: onp.ToFloat64, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None
 ) -> _Float64_1D: ...
 @overload
 def general_hamming(
-    M: onp.ToJustInt, alpha: float, sym: bool = True, *, xp: ModuleType, device: Incomplete | None = None
+    M: onp.ToJustInt, alpha: onp.ToFloat64, sym: bool = True, *, xp: ModuleType, device: Incomplete | None = None
 ) -> Incomplete: ...
 
 #
 @overload
 def kaiser(
-    M: onp.ToJustInt, beta: float, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None
+    M: onp.ToJustInt, beta: onp.ToFloat64, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None
 ) -> _Float64_1D: ...
 @overload
 def kaiser(
-    M: onp.ToJustInt, beta: float, sym: bool = True, *, xp: ModuleType, device: Incomplete | None = None
+    M: onp.ToJustInt, beta: onp.ToFloat64, sym: bool = True, *, xp: ModuleType, device: Incomplete | None = None
 ) -> Incomplete: ...
 
 #
 @overload
 def kaiser_bessel_derived(
-    M: onp.ToJustInt, beta: float, *, sym: bool = True, xp: None = None, device: _DeviceNP | None = None
+    M: onp.ToJustInt, beta: onp.ToFloat64, *, sym: bool = True, xp: None = None, device: _DeviceNP | None = None
 ) -> _Float64_1D: ...
 @overload
 def kaiser_bessel_derived(
-    M: onp.ToJustInt, beta: float, *, sym: bool = True, xp: ModuleType, device: Incomplete | None = None
+    M: onp.ToJustInt, beta: onp.ToFloat64, *, sym: bool = True, xp: ModuleType, device: Incomplete | None = None
 ) -> Incomplete: ...
 
 #
 @overload
 def tukey(
-    M: onp.ToJustInt, alpha: float = 0.5, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None
+    M: onp.ToJustInt, alpha: onp.ToFloat64 = 0.5, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None
 ) -> _Float64_1D: ...
 @overload
 def tukey(
-    M: onp.ToJustInt, alpha: float = 0.5, sym: bool = True, *, xp: ModuleType, device: Incomplete | None = None
+    M: onp.ToJustInt, alpha: onp.ToFloat64 = 0.5, sym: bool = True, *, xp: ModuleType, device: Incomplete | None = None
 ) -> Incomplete: ...
 
 #
@@ -212,8 +214,8 @@ def general_cosine(M: onp.ToJustInt, a: onp.ToFloat1D, sym: bool = True) -> _Flo
 @overload
 def exponential(
     M: onp.ToJustInt,
-    center: float | None = None,
-    tau: float = 1.0,
+    center: onp.ToFloat64 | None = None,
+    tau: onp.ToFloat64 = 1.0,
     sym: bool = True,
     *,
     xp: None = None,
@@ -222,8 +224,8 @@ def exponential(
 @overload
 def exponential(
     M: onp.ToJustInt,
-    center: float | None = None,
-    tau: float = 1.0,
+    center: onp.ToFloat64 | None = None,
+    tau: onp.ToFloat64 = 1.0,
     sym: bool = True,
     *,
     xp: ModuleType,
@@ -233,11 +235,11 @@ def exponential(
 #
 @overload
 def general_gaussian(
-    M: onp.ToJustInt, p: float, sig: float, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None
+    M: onp.ToJustInt, p: onp.ToFloat64, sig: onp.ToFloat64, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None
 ) -> _Float64_1D: ...
 @overload
 def general_gaussian(
-    M: onp.ToJustInt, p: float, sig: float, sym: bool = True, *, xp: ModuleType, device: Incomplete | None = None
+    M: onp.ToJustInt, p: onp.ToFloat64, sig: onp.ToFloat64, sym: bool = True, *, xp: ModuleType, device: Incomplete | None = None
 ) -> Incomplete: ...
 
 #
@@ -268,7 +270,7 @@ def taylor(
 @overload  # Kmax=None, return_ratios=False
 def dpss(
     M: onp.ToJustInt,
-    NW: float,
+    NW: onp.ToFloat64,
     Kmax: None = None,
     sym: bool = True,
     norm: _Norm | None = None,
@@ -280,7 +282,7 @@ def dpss(
 @overload  # Kmax=None, return_ratios=True, /
 def dpss(
     M: onp.ToJustInt,
-    NW: float,
+    NW: onp.ToFloat64,
     Kmax: None,
     sym: bool,
     norm: _Norm | None,
@@ -292,7 +294,7 @@ def dpss(
 @overload  # Kmax=None, *, return_ratios=True
 def dpss(
     M: onp.ToJustInt,
-    NW: float,
+    NW: onp.ToFloat64,
     Kmax: None = None,
     sym: bool = True,
     norm: _Norm | None = None,
@@ -304,7 +306,7 @@ def dpss(
 @overload  # Kmax, return_ratios=False
 def dpss(
     M: onp.ToJustInt,
-    NW: float,
+    NW: onp.ToFloat64,
     Kmax: onp.ToJustInt,
     sym: bool = True,
     norm: _Norm | None = None,
@@ -316,7 +318,7 @@ def dpss(
 @overload  # Kmax, return_ratios=True, /
 def dpss(
     M: onp.ToJustInt,
-    NW: float,
+    NW: onp.ToFloat64,
     Kmax: onp.ToJustInt,
     sym: bool,
     norm: _Norm | None,
@@ -328,7 +330,7 @@ def dpss(
 @overload  # Kmax, *, return_ratios=True
 def dpss(
     M: onp.ToJustInt,
-    NW: float,
+    NW: onp.ToFloat64,
     Kmax: onp.ToJustInt,
     sym: bool = True,
     norm: _Norm | None = None,
@@ -340,7 +342,7 @@ def dpss(
 @overload  # xp: ModuleType, return_ratios=True
 def dpss(
     M: onp.ToJustInt,
-    NW: float,
+    NW: onp.ToFloat64,
     Kmax: onp.ToJustInt | None = None,
     sym: bool = True,
     norm: _Norm | None = None,
@@ -352,7 +354,7 @@ def dpss(
 @overload  # xp: ModuleType
 def dpss(
     M: onp.ToJustInt,
-    NW: float,
+    NW: onp.ToFloat64,
     Kmax: onp.ToJustInt | None = None,
     sym: bool = True,
     norm: _Norm | None = None,
