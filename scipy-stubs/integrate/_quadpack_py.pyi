@@ -19,8 +19,8 @@ _BT_co = TypeVar("_BT_co", bound=bool, covariant=True, default=bool)
 # NOTE: Technically `integer[Any]` and `bool_` are also allowed, but there's no valid usecase for that.
 type _IntLike = int | npc.integer
 type _FloatLike = float | npc.floating
-type _ComplexLike = complex | npc.inexact
 type _FloatOrND = _FloatLike | onp.ArrayND[npc.floating]
+type _ComplexOrND = complex | npc.inexact | onp.ArrayND[npc.inexact]
 
 # NOTE: Technically allowing `x: float64` here is type-unsafe. But in practice that isn't likely to be a problem at all.
 type _QuadFunc10[_T] = Callable[[float], _T] | Callable[[np.float64], _T] | LowLevelCallable
@@ -203,7 +203,7 @@ def quad(
 ): ...
 @overload
 def quad(
-    func: _QuadFunc10[_ComplexLike],
+    func: _QuadFunc10[_ComplexOrND],
     a: onp.ToComplex,
     b: onp.ToComplex,
     args: tuple[()],
@@ -221,7 +221,7 @@ def quad(
 ) -> tuple[complex, complex]: ...
 @overload
 def quad(
-    func: _QuadFunc10[_ComplexLike],
+    func: _QuadFunc10[_ComplexOrND],
     a: onp.ToComplex,
     b: onp.ToComplex,
     args: tuple[()] = (),
@@ -240,7 +240,7 @@ def quad(
 ) -> tuple[complex, complex]: ...
 @overload
 def quad(
-    func: _QuadFunc10[_ComplexLike],
+    func: _QuadFunc10[_ComplexOrND],
     a: onp.ToComplex,
     b: onp.ToComplex,
     args: tuple[()] = (),
@@ -259,7 +259,7 @@ def quad(
 ) -> tuple[complex, complex, _QuadComplexFullOutput]: ...
 @overload
 def quad(
-    func: _QuadFunc1N[_ComplexLike],
+    func: _QuadFunc1N[_ComplexOrND],
     a: onp.ToComplex,
     b: onp.ToComplex,
     args: object,
@@ -277,7 +277,7 @@ def quad(
 ) -> tuple[complex, complex]: ...
 @overload
 def quad(
-    func: _QuadFunc1N[_ComplexLike],
+    func: _QuadFunc1N[_ComplexOrND],
     a: onp.ToComplex,
     b: onp.ToComplex,
     args: object,
@@ -296,7 +296,7 @@ def quad(
 ) -> tuple[complex, complex]: ...
 @overload
 def quad(
-    func: _QuadFunc1N[_ComplexLike],
+    func: _QuadFunc1N[_ComplexOrND],
     a: onp.ToComplex,
     b: onp.ToComplex,
     args: object,
@@ -314,7 +314,7 @@ def quad(
 ) -> tuple[complex, complex, _QuadComplexFullOutput]: ...
 @overload
 def quad(
-    func: _QuadFunc1N[_ComplexLike],
+    func: _QuadFunc1N[_ComplexOrND],
     a: onp.ToComplex,
     b: onp.ToComplex,
     args: object,

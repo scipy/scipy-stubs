@@ -84,6 +84,14 @@ assert_type(quad(z0_float_complex, 0, 1, complex_func=TRUE), tuple[complex, comp
 _z1_float_complex: Callable[[float, float], complex]
 assert_type(quad(_z1_float_complex, 0, 1, args=0.4, complex_func=TRUE), tuple[complex, complex])
 
+# (float) -> complex ndarray
+_z0_float_c16nd: Callable[[float], onp.ArrayND[np.complex128]]
+assert_type(quad(_z0_float_c16nd, 0, 1, complex_func=TRUE), tuple[complex, complex])
+
+# (float, str) -> complex ndarray
+_z1_float_c16nd: Callable[[float, str], onp.ArrayND[np.complex128]]
+assert_type(quad(_z1_float_c16nd, 0, 1, args=("",), complex_func=TRUE), tuple[complex, complex])
+
 ###
 # dblquad
 
