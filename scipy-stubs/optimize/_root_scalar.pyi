@@ -44,7 +44,7 @@ class MemoizeDer(Generic[_RT2_co]):  # undocumented
 @overload  # bisect | brentq | brenth | ridder | toms748  (positional)
 def root_scalar(
     f: _Fun1,
-    args: tuple[object, ...],
+    args: object,
     method: Literal["bisect", "brentq", "brenth", "ridder", "toms748"] | None,
     bracket: onp.ToFloat1D,
     fprime: _Fun1 | onp.ToFalse | None = None,
@@ -59,7 +59,7 @@ def root_scalar(
 @overload  # bisect | brentq | brenth | ridder | toms748  (keyword)
 def root_scalar(
     f: _Fun1,
-    args: tuple[object, ...] = (),
+    args: object = (),
     method: Literal["bisect", "brentq", "brenth", "ridder", "toms748"] | None = None,
     *,
     bracket: onp.ToFloat1D,
@@ -75,7 +75,7 @@ def root_scalar(
 @overload  # secant
 def root_scalar(
     f: _Fun1,
-    args: tuple[object, ...] = (),
+    args: object = (),
     method: Literal["secant"] | None = None,
     bracket: None = None,
     fprime: onp.ToFalse | None = None,
@@ -91,7 +91,7 @@ def root_scalar(
 @overload  # newton
 def root_scalar(
     f: _Fun1,
-    args: tuple[object, ...] = (),
+    args: object = (),
     method: Literal["newton"] | None = None,
     bracket: None = None,
     fprime: _Fun1 | onp.ToFalse | None = None,
@@ -107,7 +107,7 @@ def root_scalar(
 @overload  # newton  (fprime=True)
 def root_scalar(
     f: _Fun2 | _Fun3,
-    args: tuple[object, ...] = (),
+    args: object = (),
     method: Literal["newton"] | None = None,
     bracket: None = None,
     *,
@@ -123,7 +123,7 @@ def root_scalar(
 @overload  # halley
 def root_scalar(
     f: _Fun1,
-    args: tuple[object, ...] = (),
+    args: object = (),
     method: Literal["halley"] | None = None,
     bracket: None = None,
     *,
@@ -139,7 +139,7 @@ def root_scalar(
 @overload  # halley (fprime=True)
 def root_scalar(
     f: _Fun2 | _Fun3,
-    args: tuple[object, ...] = (),
+    args: object = (),
     method: Literal["halley"] | None = None,
     bracket: None = None,
     *,
@@ -155,7 +155,7 @@ def root_scalar(
 @overload  # halley (fprime2=True)
 def root_scalar(
     f: _Fun3,
-    args: tuple[object, ...] = (),
+    args: object = (),
     method: Literal["halley"] | None = None,
     bracket: None = None,
     *,

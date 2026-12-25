@@ -140,7 +140,7 @@ class OptimizeResult(_OptimizeResult, Generic[_ScalarT_co, _ShapeT_co]):
 def root(
     fun: _Fun[onp.Array1D[np.float64], _ToFloatOrND],
     x0: _ToFloatOrND,
-    args: tuple[object, ...] = (),
+    args: object = (),
     method: Literal["hybr", "lm"] = "hybr",
     jac: _Fun[onp.Array1D[np.float64], onp.ToFloat2D] | Literal[False] | None = None,
     tol: float | None = None,
@@ -151,7 +151,7 @@ def root(
 def root(
     fun: _Fun[onp.Array1D[np.float64], tuple[_ToFloatOrND, _ToFloatOrND]],
     x0: _ToFloatOrND,
-    args: tuple[object, ...] = (),
+    args: object = (),
     method: Literal["hybr", "lm"] = "hybr",
     *,
     jac: Literal[True],
@@ -163,7 +163,7 @@ def root(
 def root[ScalarT: npc.inexact, ShapeT: tuple[int, ...]](
     fun: _Fun[onp.ArrayND[ScalarT, ShapeT], _ToComplexOrND],
     x0: _ToComplexOrND,
-    args: tuple[object, ...] = (),
+    args: object = (),
     *,
     method: Literal["df-sane", "DF-SANE"],
     jac: None = None,
@@ -175,7 +175,7 @@ def root[ScalarT: npc.inexact, ShapeT: tuple[int, ...]](
 def root[ScalarT: npc.inexact, ShapeT: tuple[int, ...]](
     fun: _Fun[onp.ArrayND[ScalarT, ShapeT], _ToComplexOrND],
     x0: _ToComplexOrND,
-    args: tuple[object, ...] = (),
+    args: object = (),
     *,
     method: _MethodNonlin,
     jac: _Fun[onp.ArrayND[ScalarT, ShapeT], _ToComplexOrND] | Literal[False] | None = None,
@@ -187,7 +187,7 @@ def root[ScalarT: npc.inexact, ShapeT: tuple[int, ...]](
 def root[ScalarT: npc.inexact, ShapeT: tuple[int, ...]](
     fun: _Fun[onp.ArrayND[ScalarT, ShapeT], tuple[_ToComplexOrND, _ToComplexOrND]],
     x0: _ToComplexOrND,
-    args: tuple[object, ...] = (),
+    args: object = (),
     *,
     method: _MethodNonlin,
     jac: Literal[True],
