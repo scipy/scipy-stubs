@@ -1,4 +1,4 @@
-from typing import Literal, assert_type
+from typing import Any, Literal, assert_type
 
 import numpy as np
 import optype.numpy as onp
@@ -7,7 +7,9 @@ from scipy.sparse import csr_array
 from scipy.sparse.linalg import lsqr
 
 a: csr_array[np.float64]
+a_c: csr_array[np.complex128]
 b: onp.Array1D[np.float64]
+b_c: onp.Array1D[np.complex128]
 
 # lsqr
 assert_type(
@@ -25,3 +27,6 @@ assert_type(
         onp.Array1D[np.float64],
     ],
 )
+assert_type(lsqr(a, b_c)[0], onp.Array1D[np.complex128 | Any])
+assert_type(lsqr(a_c, b)[0], onp.Array1D[np.complex128 | Any])
+assert_type(lsqr(a_c, b_c)[0], onp.Array1D[np.complex128 | Any])
