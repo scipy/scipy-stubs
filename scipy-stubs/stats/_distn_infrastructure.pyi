@@ -497,7 +497,7 @@ class _rv_mixin:
     a: Final[float]
     b: Final[float]
     badvalue: Final[float]
-    shapes: Final[str]
+    shapes: Final[str | Any]  # None without shape parameters
     numargs: int
 
     def generic_moment(self, /, n: onp.ToInt | onp.ToIntND, *args: onp.ToFloat) -> _FloatND: ...
