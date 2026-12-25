@@ -29,9 +29,11 @@ type _ToSample = onp.ToFloat1D | onp.ToFloat2D
 type _ToBinsND = onp.ToInt | onp.ToFloat1D | Sequence[onp.ToFloat1D]
 type _ToRangeND = onp.ToFloat2D | None
 
+type _Shape2ND = tuple[int, int, *tuple[Any, ...]]
+
 _InexactT_co = TypeVar("_InexactT_co", bound=npc.inexact, covariant=True, default=np.float64 | Any)
 _Shape1Or2T_co = TypeVar("_Shape1Or2T_co", bound=onp.AtLeast1D, covariant=True, default=tuple[int, *tuple[Any, ...]])
-_Shape2Or3T_co = TypeVar("_Shape2Or3T_co", bound=onp.AtLeast2D, covariant=True, default=tuple[int, int, *tuple[Any, ...]])
+_Shape2Or3T_co = TypeVar("_Shape2Or3T_co", bound=onp.AtLeast2D, covariant=True, default=_Shape2ND)
 
 ###
 
@@ -167,7 +169,7 @@ def binned_statistic_2d(
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
     expand_binnumbers: Literal[False] = False,
-) -> BinnedStatistic2dResult[np.float64, tuple[int, int, *tuple[Any, ...]], tuple[int]]: ...
+) -> BinnedStatistic2dResult[np.float64, _Shape2ND, tuple[int]]: ...
 @overload  # ?d, count|std, expanded (keyword)
 def binned_statistic_2d(
     x: onp.ToFloat1D,
@@ -178,7 +180,7 @@ def binned_statistic_2d(
     range: _ToRangeND = None,
     *,
     expand_binnumbers: Literal[True],
-) -> BinnedStatistic2dResult[np.float64, tuple[int, int, *tuple[Any, ...]], tuple[int, int]]: ...
+) -> BinnedStatistic2dResult[np.float64, _Shape2ND, tuple[int, int]]: ...
 @overload  # ?d real
 def binned_statistic_2d(
     x: onp.ToFloat1D,
@@ -188,7 +190,7 @@ def binned_statistic_2d(
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
     expand_binnumbers: Literal[False] = False,
-) -> BinnedStatistic2dResult[np.float64, tuple[int, int, *tuple[Any, ...]], tuple[int]]: ...
+) -> BinnedStatistic2dResult[np.float64, _Shape2ND, tuple[int]]: ...
 @overload  # ?d real, expanded (keyword)
 def binned_statistic_2d(
     x: onp.ToFloat1D,
@@ -199,7 +201,7 @@ def binned_statistic_2d(
     range: _ToRangeND = None,
     *,
     expand_binnumbers: Literal[True],
-) -> BinnedStatistic2dResult[np.float64, tuple[int, int, *tuple[Any, ...]], tuple[int, int]]: ...
+) -> BinnedStatistic2dResult[np.float64, _Shape2ND, tuple[int, int]]: ...
 @overload  # ?d ~complex
 def binned_statistic_2d(
     x: onp.ToFloat1D,
@@ -209,7 +211,7 @@ def binned_statistic_2d(
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
     expand_binnumbers: Literal[False] = False,
-) -> BinnedStatistic2dResult[np.complex128, tuple[int, int, *tuple[Any, ...]], tuple[int]]: ...
+) -> BinnedStatistic2dResult[np.complex128, _Shape2ND, tuple[int]]: ...
 @overload  # ?d ~complex, expanded (keyword)
 def binned_statistic_2d(
     x: onp.ToFloat1D,
@@ -220,7 +222,7 @@ def binned_statistic_2d(
     range: _ToRangeND = None,
     *,
     expand_binnumbers: Literal[True],
-) -> BinnedStatistic2dResult[np.complex128, tuple[int, int, *tuple[Any, ...]], tuple[int, int]]: ...
+) -> BinnedStatistic2dResult[np.complex128, _Shape2ND, tuple[int, int]]: ...
 @overload  # ?d real, ~complex statistic
 def binned_statistic_2d(
     x: onp.ToFloat1D,
@@ -230,7 +232,7 @@ def binned_statistic_2d(
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
     expand_binnumbers: Literal[False] = False,
-) -> BinnedStatistic2dResult[np.complex128, tuple[int, int, *tuple[Any, ...]], tuple[int]]: ...
+) -> BinnedStatistic2dResult[np.complex128, _Shape2ND, tuple[int]]: ...
 @overload  # ?d real, ~complex statistic, expanded (keyword)
 def binned_statistic_2d(
     x: onp.ToFloat1D,
@@ -241,7 +243,7 @@ def binned_statistic_2d(
     range: _ToRangeND = None,
     *,
     expand_binnumbers: Literal[True],
-) -> BinnedStatistic2dResult[np.complex128, tuple[int, int, *tuple[Any, ...]], tuple[int, int]]: ...
+) -> BinnedStatistic2dResult[np.complex128, _Shape2ND, tuple[int, int]]: ...
 @overload  # 1d, count|std
 def binned_statistic_2d(
     x: onp.ToFloat1D,
@@ -419,7 +421,7 @@ def binned_statistic_2d(
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
     expand_binnumbers: Literal[False] = False,
-) -> BinnedStatistic2dResult[np.float64 | Any, tuple[int, int, *tuple[Any, ...]], tuple[int]]: ...
+) -> BinnedStatistic2dResult[np.float64 | Any, _Shape2ND, tuple[int]]: ...
 @overload  # fallback, expanded (keyword)
 def binned_statistic_2d(
     x: onp.ToFloat1D,
@@ -430,7 +432,7 @@ def binned_statistic_2d(
     range: _ToRangeND = None,
     *,
     expand_binnumbers: Literal[True],
-) -> BinnedStatistic2dResult[np.float64 | Any, tuple[int, int, *tuple[Any, ...]], tuple[int, int]]: ...
+) -> BinnedStatistic2dResult[np.float64 | Any, _Shape2ND, tuple[int, int]]: ...
 
 #
 # NOTE: an expanded 2d `sample` assumes `D > 1`; an `(N, 1)` sample squeezes `binnumber` to 1d at runtime
