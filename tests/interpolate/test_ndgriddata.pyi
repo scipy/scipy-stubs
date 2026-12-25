@@ -13,6 +13,7 @@ from scipy.spatial import Delaunay, KDTree
 pts_2d: onp.Array2D[np.float64]
 vals_f: onp.Array1D[np.float64]
 vals_c: onp.Array1D[np.complex128]
+_c64_1d: onp.Array1D[np.complex64]
 xi: onp.Array2D[np.float64]
 _tri: Delaunay
 _f: float
@@ -31,6 +32,8 @@ assert_type(nn_c, NearestNDInterpolator[np.complex128])
 
 assert_type(NearestNDInterpolator(_tri, _py_f_2d), NearestNDInterpolator[np.float64])
 assert_type(NearestNDInterpolator(_tri, _py_c_2d), NearestNDInterpolator[np.complex128])
+assert_type(NearestNDInterpolator(pts_2d, vals_c), NearestNDInterpolator[np.complex128])
+assert_type(NearestNDInterpolator(pts_2d, _c64_1d), NearestNDInterpolator[Any])
 
 assert_type(nn_f(_f, _f), onp.ArrayND[np.float64])
 assert_type(nn_f.tree, KDTree)
