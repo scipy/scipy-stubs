@@ -685,19 +685,19 @@ zgemm: _function_gemm[np.complex128, complex] = ...
 # (alpha, a, b, [side, lower, trans_a, diag, overwrite_b]) -> b
 @type_check_only
 class _function_trmm[ST: np.generic, AlphaT](Protocol):
-    def __call__(
+    def __call__[ShapeT: tuple[int, ...]](
         self,
         /,
         alpha: AlphaT,
         a: onp.Array2D[ST],
-        b: onp.Array2D[ST],
+        b: onp.ArrayND[ST, ShapeT],
         *,
         side: int = 0,
         lower: int = 0,
         trans_a: int = 0,
         diag: int = 0,
         overwrite_b: int = 0,
-    ) -> onp.Array2D[ST]: ...
+    ) -> onp.ArrayND[ST, ShapeT]: ...
 
 strmm: _function_trmm[np.float32, float] = ...
 dtrmm: _function_trmm[np.float64, float] = ...
