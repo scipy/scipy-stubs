@@ -54,7 +54,7 @@ class _RootOptionsNonlin[JacOptionsT: Mapping[str, object]](TypedDict, total=Fal
 
 @type_check_only
 class _JacOptionsBase(TypedDict, total=False):
-    alpha: float
+    alpha: float | None
 
 @type_check_only
 class _JacOptionsBroyden(_JacOptionsBase, total=False):
@@ -72,9 +72,9 @@ class _JacOptionsExcitingMixing(_JacOptionsBase, total=False):
 
 @type_check_only
 class _JacOptionsKrylov(TypedDict, total=False):
-    rdiff: float
+    rdiff: float | None
     method: Literal["lgmres", "gmres", "bicgstab", "cgs", "minres", "tfqmr"] | Callable[..., tuple[onp.ArrayND[npc.inexact], int]]
-    inner_M: LinearOperator | InverseJacobian
+    inner_M: LinearOperator | InverseJacobian | None
     inner_rtol: float
     inner_atol: float
     inner_maxiter: int

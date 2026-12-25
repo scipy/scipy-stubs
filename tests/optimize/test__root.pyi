@@ -4,7 +4,7 @@ import numpy as np
 import optype.numpy as onp
 
 from scipy.optimize import root
-from scipy.sparse.linalg import minres
+from scipy.sparse.linalg import LinearOperator, minres
 
 ###
 
@@ -23,6 +23,7 @@ def _eta(k: int, x: onp.ArrayND[np.float64], f: onp.ArrayND[np.float64]) -> floa
 
 _x0_f: list[float]
 _x0_c: list[complex]
+_M_or_none: LinearOperator[np.float64] | None
 
 # hybr
 
@@ -61,12 +62,14 @@ assert_type(root(_fn_c_n_1, _x0_c, method="df-sane").x, onp.ArrayND[np.complex12
 # nonlin
 
 assert_type(root(_fn_f_n_1, _x0_f, method="broyden1").x, onp.ArrayND[np.float64])
+assert_type(root(_fn_f_n_1, _x0_f, method="broyden1", options={"jac_options": {"alpha": None}}).x, onp.ArrayND[np.float64])
 assert_type(root(_fn_f_n_1, _x0_f, method="broyden2").x, onp.ArrayND[np.float64])
 assert_type(root(_fn_f_n_1, _x0_f, method="anderson").x, onp.ArrayND[np.float64])
 assert_type(root(_fn_f_n_1, _x0_f, method="linearmixing").x, onp.ArrayND[np.float64])
 assert_type(root(_fn_f_n_1, _x0_f, method="diagbroyden").x, onp.ArrayND[np.float64])
 assert_type(root(_fn_f_n_1, _x0_f, method="excitingmixing").x, onp.ArrayND[np.float64])
 assert_type(root(_fn_f_n_1, _x0_f, method="krylov").x, onp.ArrayND[np.float64])
+assert_type(root(_fn_f_n_1, _x0_f, method="krylov", options={"jac_options": {"inner_M": _M_or_none}}).x, onp.ArrayND[np.float64])
 assert_type(root(_fn_f_n_1, _x0_f, method="krylov", options={"jac_options": {"method": minres}}).x, onp.ArrayND[np.float64])
 
 assert_type(root(_fn_f_n_1, _x0_f, method="krylov").fun, onp.Array1D[np.float64])
