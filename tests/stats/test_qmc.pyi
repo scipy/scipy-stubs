@@ -100,6 +100,7 @@ assert_type(PoissonDisk(2, seed=0), PoissonDisk)  # pyright:ignore[reportDepreca
 assert_type(PoissonDisk(2).radius_factor, float)
 assert_type(PoissonDisk(2).l_bounds, onp.Array1D[np.float64])
 assert_type(PoissonDisk(2).cell_size, np.float64)
+assert_type(PoissonDisk(2).sample_grid, onp.ArrayND[np.float32])
 assert_type(PoissonDisk(2).random(8), onp.Array2D[np.float64])
 assert_type(PoissonDisk(2).fill_space(), onp.Array2D[np.float64])
 assert_type(PoissonDisk(2).radius, float)
