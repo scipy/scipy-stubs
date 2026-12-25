@@ -505,6 +505,7 @@ assert_type(tmean(_c128_1d, (None, 17)), np.complex128)
 
 assert_type(tmean([_f32_1d, _f32_1d], axis=None), np.float32)
 assert_type(tmean([_f64_2d, _f64_2d], axis=0), np.float64 | onp.ArrayND[np.float64])
+assert_type(tmean(_f64_1d, [0, 10]), np.float64)
 
 # tvar
 
@@ -721,6 +722,8 @@ assert_type(tsem(_f32_nd, axis=None), np.float32)
 assert_type(tsem(_f64_nd, axis=None), np.float64)
 assert_type(tsem(_c64_nd, axis=None), np.complex64)
 assert_type(tsem(_c128_nd, axis=None), np.complex128)
+
+assert_type(tsem(_c128_nd, [0, 10], axis=None), np.complex128)
 
 # tmin (same as above)
 
