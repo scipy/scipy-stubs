@@ -43,6 +43,7 @@ _: Exception = _exc
 _bf: BroydenFirst[Any]
 assert_type(BroydenFirst(), BroydenFirst[_Inexact])
 assert_type(BroydenFirst(reduction_method=("svd", 2), max_rank=5), BroydenFirst[_Inexact])
+assert_type(_bf.max_rank, float)
 assert_type(_bf.todense(), onp.Array2D[Any])
 
 ###

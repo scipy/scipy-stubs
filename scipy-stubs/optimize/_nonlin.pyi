@@ -183,7 +183,7 @@ class LowRankMatrix(Generic[_InexactT_co]):
     def svd_reduce(self, /, max_rank: int, to_retain: int | None = None) -> None: ...
 
 class BroydenFirst(GenericBroyden[_InexactT_co], Generic[_InexactT_co]):
-    max_rank: Final[int]
+    max_rank: Final[float]
     Gm: LowRankMatrix[_InexactT_co] | None
 
     def __init__(
