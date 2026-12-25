@@ -113,11 +113,11 @@ def linprog_terse_callback(res: OptimizeResult) -> None: ...
 #
 @overload  # highs (default)
 def linprog(
-    c: onp.ToFloat1D,
+    c: onp.ToFloat | onp.ToFloat1D,
     A_ub: onp.ToFloat2D | _spbase[Any, tuple[int, int]] | None = None,
-    b_ub: onp.ToFloat1D | None = None,
+    b_ub: onp.ToFloat | onp.ToFloat1D | None = None,
     A_eq: onp.ToFloat2D | _spbase[Any, tuple[int, int]] | None = None,
-    b_eq: onp.ToFloat1D | None = None,
+    b_eq: onp.ToFloat | onp.ToFloat1D | None = None,
     bounds: _ToBounds | None = (0, None),
     method: Literal["highs"] = "highs",
     callback: Callable[[OptimizeResult], Unused] | None = None,

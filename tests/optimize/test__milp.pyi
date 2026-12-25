@@ -29,3 +29,4 @@ assert_type(milp([1.0, 2.0], integrality=True).x, onp.Array1D[np.float64] | None
 assert_type(milp([1.0, 2.0], integrality=1.0).x, onp.Array1D[np.float64] | None)
 assert_type(milp([1.0, 2.0], integrality=_i_1d).x, onp.Array1D[np.float64] | None)
 assert_type(milp([1.0, 2.0], integrality=_f64_1d).x, onp.Array1D[np.float64] | None)
+assert_type(milp(1.0).x, onp.Array1D[np.float64] | None)
