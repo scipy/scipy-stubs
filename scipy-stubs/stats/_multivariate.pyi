@@ -61,7 +61,6 @@ type _ToJustIntMaxND = onp.ToJustInt | onp.ToJustIntND
 type _ToFloatStrict1D = onp.ToArrayStrict1D[float, npc.floating]
 type _ToFloatStrict2D = onp.ToArrayStrict2D[float, npc.floating]
 type _ToFloatStrict3D = onp.ToArrayStrict3D[float, npc.floating]
-type _ToFloatND = onp.ToArrayND[float, npc.floating]
 type _ToFloatStrict12D = _ToFloatStrict1D | _ToFloatStrict2D
 type _ToFloatStrict123D = _ToFloatStrict1D | _ToFloatStrict2D | _ToFloatStrict3D
 type _ToFloatMaxND = onp.ToFloat | onp.ToFloatND
@@ -1392,7 +1391,7 @@ class invwishart_frozen(multi_rv_frozen[invwishart_gen], Generic[_F64T_co]):
 class multinomial_gen(multi_rv_generic):
     @overload  # n: 0d, p: Nd -> Nd
     def __call__[ShapeT: tuple[int, ...]](
-        self, /, n: onp.ToInt, p: onp.ArrayND[npc.floating, ShapeT], seed: onp.random.ToRNG | None = None
+        self, /, n: onp.ToInt, p: onp.ArrayND[npc.floating | npc.integer, ShapeT], seed: onp.random.ToRNG | None = None
     ) -> multinomial_frozen[ShapeT]: ...
     @overload  # n: 0d, p: 1d -> 1d
     def __call__(
@@ -1423,12 +1422,14 @@ class multinomial_gen(multi_rv_generic):
         self, /, n: _ToIntStrict2D, p: _ToFloatStrict123D, seed: onp.random.ToRNG | None = None
     ) -> multinomial_frozen[tuple[int, int, int]]: ...
     @overload  # ?d, ?d -> ?d  (fallback)
-    def __call__(self, /, n: onp.ToInt | _ToIntND, p: _ToFloatND, seed: onp.random.ToRNG | None = None) -> multinomial_frozen: ...
+    def __call__(
+        self, /, n: onp.ToInt | _ToIntND, p: onp.ToFloatND, seed: onp.random.ToRNG | None = None
+    ) -> multinomial_frozen: ...
 
     # unlike `pmf`, `logpmf` returns 0d arrays instead of scalars
     @overload  # x: ?d  (pyright workaround)
     def logpmf(
-        self, /, x: onp.ArrayND[npc.floating | npc.integer, _JustAnyShape], n: onp.ToInt | _ToIntND, p: _ToFloatND
+        self, /, x: onp.ArrayND[npc.floating | npc.integer, _JustAnyShape], n: onp.ToInt | _ToIntND, p: onp.ToFloatND
     ) -> onp.ArrayND[np.float64]: ...
     @overload  # x: 1d, n: 0d, p: 1d -> 0d
     def logpmf(self, /, x: onp.ToFloatStrict1D, n: onp.ToInt, p: _ToFloatStrict1D) -> onp.Array0D[np.float64]: ...
@@ -1465,12 +1466,12 @@ class multinomial_gen(multi_rv_generic):
     @overload  # x: 3d, n: 1d, p: {1,2,3}d -> 2d
     def logpmf(self, /, x: onp.ToFloatStrict3D, n: _ToIntStrict1D, p: _ToFloatStrict123D) -> onp.Array2D[np.float64]: ...
     @overload  # x: ?d, ?d, ?d -> ?d  (fallback)
-    def logpmf(self, /, x: onp.ToFloatND, n: onp.ToInt | _ToIntND, p: _ToFloatND) -> onp.ArrayND[np.float64]: ...
+    def logpmf(self, /, x: onp.ToFloatND, n: onp.ToInt | _ToIntND, p: onp.ToFloatND) -> onp.ArrayND[np.float64]: ...
 
     # TODO(@jorenham): more shape-type overloads
     @overload  # x: ?d  (pyright workaround)
     def pmf(
-        self, /, x: onp.ArrayND[npc.floating | npc.integer, _JustAnyShape], n: onp.ToInt | _ToIntND, p: _ToFloatND
+        self, /, x: onp.ArrayND[npc.floating | npc.integer, _JustAnyShape], n: onp.ToInt | _ToIntND, p: onp.ToFloatND
     ) -> onp.ArrayND[np.float64] | Any: ...
     @overload  # x: 1d, n: 0d, p: 1d -> 0d
     def pmf(self, /, x: onp.ToFloatStrict1D, n: onp.ToInt, p: _ToFloatStrict1D) -> np.float64: ...
@@ -1507,12 +1508,12 @@ class multinomial_gen(multi_rv_generic):
     @overload  # x: 3d, n: 1d, p: {1,2,3}d -> 2d
     def pmf(self, /, x: onp.ToFloatStrict3D, n: _ToIntStrict1D, p: _ToFloatStrict123D) -> onp.Array2D[np.float64]: ...
     @overload  # x: ?d, ?d, ?d -> ?d  (fallback)
-    def pmf(self, /, x: onp.ToFloatND, n: onp.ToInt | _ToIntND, p: _ToFloatND) -> onp.ArrayND[np.float64] | Any: ...
+    def pmf(self, /, x: onp.ToFloatND, n: onp.ToInt | _ToIntND, p: onp.ToFloatND) -> onp.ArrayND[np.float64] | Any: ...
 
     # keep in sync with `__call__`
     @overload  # n: 0d, p: Nd -> Nd
     def mean[ShapeT: tuple[int, ...]](
-        self, /, n: onp.ToInt, p: onp.ArrayND[npc.floating, ShapeT]
+        self, /, n: onp.ToInt, p: onp.ArrayND[npc.floating | npc.integer, ShapeT]
     ) -> onp.ArrayND[np.float64, ShapeT]: ...
     @overload  # n: 0d, p: 1d -> 1d
     def mean(self, /, n: onp.ToInt, p: _ToFloatStrict1D) -> onp.Array1D[np.float64]: ...
@@ -1529,7 +1530,7 @@ class multinomial_gen(multi_rv_generic):
     @overload  # n: 2d, p: {1,2,3}d -> 3d
     def mean(self, /, n: _ToIntStrict2D, p: _ToFloatStrict123D) -> onp.Array3D[np.float64]: ...
     @overload  # ?d, ?d -> ?d  (fallback)
-    def mean(self, /, n: onp.ToInt | _ToIntND, p: _ToFloatND) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
+    def mean(self, /, n: onp.ToInt | _ToIntND, p: onp.ToFloatND) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
 
     #
     @overload  # n: {0,N}d, p: ?d -> ?d  (pyright workaround)
@@ -1541,7 +1542,7 @@ class multinomial_gen(multi_rv_generic):
     @overload  # n: 0d, p: 3d -> 4d
     def cov(self, /, n: onp.ToInt, p: _ToFloatStrict3D) -> onp.Array4D[np.float64]: ...
     @overload  # n: ?d, p: Nd -> ?d  (pyright workaround)
-    def cov(self, /, n: onp.ArrayND[npc.integer, _JustAnyShape], p: _ToFloatND) -> onp.ArrayND[np.float64]: ...
+    def cov(self, /, n: onp.ArrayND[npc.integer, _JustAnyShape], p: onp.ToFloatND) -> onp.ArrayND[np.float64]: ...
     @overload  # n: 1d, p: {1,2}d -> 3d
     def cov(self, /, n: _ToIntStrict1D, p: _ToFloatStrict12D) -> onp.Array3D[np.float64]: ...
     @overload  # n: 1d, p: 3d -> 3d
@@ -1549,7 +1550,7 @@ class multinomial_gen(multi_rv_generic):
     @overload  # n: 2d, p: {1,2,3}d -> 4d
     def cov(self, /, n: _ToIntStrict2D, p: _ToFloatStrict123D) -> onp.Array4D[np.float64]: ...
     @overload  # ?d, ?d -> ?d  (fallback)
-    def cov(self, /, n: onp.ToInt | _ToIntND, p: _ToFloatND) -> onp.ArrayND[np.float64]: ...
+    def cov(self, /, n: onp.ToInt | _ToIntND, p: onp.ToFloatND) -> onp.ArrayND[np.float64]: ...
 
     # keep in sync with `cov` (but return `ndim-2`)
     # `entropy` returns 0d arrays instead of bare scalars.
@@ -1562,7 +1563,7 @@ class multinomial_gen(multi_rv_generic):
     @overload  # n: 0d, p: 3d -> 2d
     def entropy(self, /, n: onp.ToInt, p: _ToFloatStrict3D) -> onp.Array2D[np.float64]: ...
     @overload  # n: ?d, p: Nd -> ?d  (pyright workaround)
-    def entropy(self, /, n: onp.ArrayND[npc.integer, _JustAnyShape], p: _ToFloatND) -> onp.ArrayND[np.float64]: ...
+    def entropy(self, /, n: onp.ArrayND[npc.integer, _JustAnyShape], p: onp.ToFloatND) -> onp.ArrayND[np.float64]: ...
     @overload  # n: 1d, p: {1,2}d -> 1d
     def entropy(self, /, n: _ToIntStrict1D, p: _ToFloatStrict12D) -> onp.Array1D[np.float64]: ...
     @overload  # n: 1d, p: 3d -> 2d
@@ -1570,24 +1571,24 @@ class multinomial_gen(multi_rv_generic):
     @overload  # n: 2d, p: {1,2,3}d -> 2d
     def entropy(self, /, n: _ToIntStrict2D, p: _ToFloatStrict123D) -> onp.Array2D[np.float64]: ...
     @overload  # ?d, ?d -> ?d  (fallback)
-    def entropy(self, /, n: onp.ToInt | _ToIntND, p: _ToFloatND) -> onp.ArrayND[np.float64]: ...
+    def entropy(self, /, n: onp.ToInt | _ToIntND, p: onp.ToFloatND) -> onp.ArrayND[np.float64]: ...
 
     # this will currently (1.17.1) raise a `TypeError` for `ndim(n)>0` or `ndim(p)>1`
     @overload
     def rvs(
-        self, /, n: onp.ToInt, p: _ToFloatStrict1D, size: tuple[()] | None = None, random_state: onp.random.ToRNG | None = None
+        self, /, n: onp.ToInt, p: onp.ToFloatStrict1D, size: tuple[()] | None = None, random_state: onp.random.ToRNG | None = None
     ) -> onp.Array1D[np.int_]: ...
     @overload
     def rvs(
-        self, /, n: onp.ToInt, p: _ToFloatStrict1D, size: _ToSize1D, random_state: onp.random.ToRNG | None = None
+        self, /, n: onp.ToInt, p: onp.ToFloatStrict1D, size: _ToSize1D, random_state: onp.random.ToRNG | None = None
     ) -> onp.Array2D[np.int_]: ...
     @overload
     def rvs(
-        self, /, n: onp.ToInt, p: _ToFloatStrict1D, size: _ToSize2D, random_state: onp.random.ToRNG | None = None
+        self, /, n: onp.ToInt, p: onp.ToFloatStrict1D, size: _ToSize2D, random_state: onp.random.ToRNG | None = None
     ) -> onp.Array3D[np.int_]: ...
     @overload
     def rvs(
-        self, /, n: onp.ToInt, p: _ToFloatStrict1D, size: _ToSizeND, random_state: onp.random.ToRNG | None = None
+        self, /, n: onp.ToInt, p: onp.ToFloatStrict1D, size: _ToSizeND, random_state: onp.random.ToRNG | None = None
     ) -> onp.ArrayND[np.int_]: ...
 
 # `_ShapeT_co` corresponds to the shape of the mean
@@ -1595,7 +1596,7 @@ class multinomial_frozen(multi_rv_frozen[multinomial_gen], Generic[_ShapeT_co]):
     n: Final[onp.ArrayND[np.int_]]
     p: Final[onp.ArrayND[np.float64]]
 
-    def __init__(self, /, n: onp.ToInt | _ToIntND, p: _ToFloatND, seed: onp.random.ToRNG | None = None) -> None: ...
+    def __init__(self, /, n: onp.ToInt | _ToIntND, p: onp.ToFloatND, seed: onp.random.ToRNG | None = None) -> None: ...
 
     # unlike `pmf`, `logpmf` returns 0d arrays instead of scalars
     @overload  # self: ?d, x: 1d -> >=0d  (pyright workaround)
