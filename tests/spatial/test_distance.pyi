@@ -55,10 +55,12 @@ _obj_2d: onp.Array2D[np.object_]
 _py_i_1d: list[int]
 _py_f_1d: list[float]
 _py_c_1d: list[complex]
+_py_str_1d: list[str]
 
 _py_i_2d: list[list[int]]
 _py_f_2d: list[list[float]]
 _py_c_2d: list[list[complex]]
+_py_str_2d: list[list[str]]
 
 ###
 
@@ -145,7 +147,9 @@ assert_type(cosine(_f64_2d, _f64_1d), onp.ArrayND[np.float64] | Any)
 assert_type(hamming(_f64_nd, _f64_1d), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(hamming(_f64_1d, _f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(hamming(_f64_1d, _f64_1d), np.float64)
+assert_type(hamming(_py_str_1d, _py_str_1d), np.float64)
 assert_type(hamming(_f64_2d, _f64_1d), onp.ArrayND[np.float64] | Any)
+assert_type(hamming(_py_str_2d, _py_str_1d), onp.ArrayND[np.float64] | Any)
 
 # jaccard
 assert_type(jaccard(_f64_nd, _f64_1d), np.float64 | Any)  # pyrefly:ignore[assert-type]
