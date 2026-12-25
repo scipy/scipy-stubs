@@ -50,8 +50,8 @@ type _QuadFuncN = (
     | LowLevelCallable
 )  # fmt: skip
 
-type _GHFunc = _FloatLike | Callable[[float], _FloatLike] | Callable[[np.float64], _FloatLike]
-type _QRFunc = _FloatLike | Callable[[float, float], _FloatLike] | Callable[[np.float64, np.float64], _FloatLike]
+type _GHFunc = onp.ToFloat | Callable[[float], _FloatOrND] | Callable[[np.float64], _FloatOrND]
+type _QRFunc = onp.ToFloat | Callable[[float, float], _FloatOrND] | Callable[[np.float64, np.float64], _FloatOrND]
 
 type _ToOpts = QuadOpts | dict[str, Any] | Callable[..., QuadOpts | dict[str, Any]]
 

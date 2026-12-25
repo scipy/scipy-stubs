@@ -91,14 +91,18 @@ def _f2_0(x: float, y: float) -> float: ...
 def _f2_1(x: float, y: float, arg1: int) -> float: ...
 def _f2_nd_0(x: float, y: float) -> onp.ArrayND[np.float64]: ...
 def _f2_nd_1(x: float, y: float, arg1: int) -> onp.ArrayND[np.float64]: ...
+def _g_nd(x: float) -> onp.ArrayND[np.float64]: ...
 
 _args: list[int]
+_i64: np.int64
 
 assert_type(dblquad(_f2_0, 0, 1, 0, 1), tuple[float, float])
 assert_type(dblquad(_f2_1, 0, 1, 0, 1, args=(1,)), tuple[float, float])
 assert_type(dblquad(_f2_1, 0, 1, 0, 1, args=_args), tuple[float, float])
 assert_type(dblquad(_f2_nd_0, 0, 1, 0, 1), tuple[float, float])
 assert_type(dblquad(_f2_nd_1, 0, 1, 0, 1, args=(1,)), tuple[float, float])
+assert_type(dblquad(_f2_0, 0, 1, 0, _g_nd), tuple[float, float])
+assert_type(dblquad(_f2_0, 0, 1, 0, _i64), tuple[float, float])
 
 ###
 # tplquad
@@ -112,6 +116,7 @@ assert_type(tplquad(_f3_0, 0, 1, 0, 1, 0, 1), tuple[float, float])
 assert_type(tplquad(_f3_1, 0, 1, 0, 1, 0, 1, args=(1,)), tuple[float, float])
 assert_type(tplquad(_f3_nd_0, 0, 1, 0, 1, 0, 1), tuple[float, float])
 assert_type(tplquad(_f3_nd_1, 0, 1, 0, 1, 0, 1, args=(1,)), tuple[float, float])
+assert_type(tplquad(_f3_0, 0, 1, 0, 1, 0, _f2_nd_0), tuple[float, float])
 
 ###
 # nquad
