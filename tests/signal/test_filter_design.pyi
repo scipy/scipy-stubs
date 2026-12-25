@@ -59,6 +59,7 @@ from scipy.signal import (
 
 ###
 
+_i64: np.int64
 _f32: np.float32
 _f64: np.float64
 _c128: np.complex128
@@ -118,6 +119,7 @@ assert_type(freqz(_f64_1d, _c128_1d, _c128_1d), tuple[onp.ArrayND[np.complex128]
 assert_type(freqz(_f64_1d, _f64_1d, whole=1), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.complex128]])
 assert_type(freqz(_f64_1d, worN=8.0), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.complex128]])
 assert_type(freqz(_f64_1d, worN=8j), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.complex128]])
+assert_type(freqz(_f64_1d, fs=_i64), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.complex128]])
 
 # freqz_zpk
 assert_type(freqz_zpk(_f64_1d, _f64_1d, _f64), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]])
@@ -194,6 +196,7 @@ assert_type(zpk2tf(_f32_1d, _f32_1d, _f32), tuple[onp.Array1D[np.float64 | Any],
 assert_type(zpk2sos(_f64_1d, _f64_1d, 1.0), onp.Array2D[np.float64])
 assert_type(zpk2sos(_f64_1d, _c128_1d, 1.0), onp.Array2D[np.float64])
 assert_type(zpk2sos(_c128_1d, _c128_1d, 1.0), onp.Array2D[np.float64])
+assert_type(zpk2sos(_f32_1d, _f32_1d, _f32), onp.Array2D[np.float64])
 
 # normalize
 assert_type(normalize(_i64_1d, _i64_1d), tuple[onp.ArrayND[np.float64], onp.Array1D[np.float64]])
@@ -406,6 +409,7 @@ assert_type(
 )
 assert_type(butter(8, 0.1, output="sos"), onp.Array2D[np.float64])
 assert_type(butter(8, 0.1, analog=True, output="zpk"), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128], float])
+assert_type(butter(8, _f32, fs=_i64), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
 
 # cheby1
 assert_type(cheby1(8, 3, 0.1), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])

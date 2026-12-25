@@ -9,6 +9,9 @@ from scipy.signal import firls, firwin, firwin2, firwin_2d, kaiser_atten, kaiser
 
 ###
 
+_i64: np.int64
+_f32: np.float32
+
 _py_b_1d: list[bool]
 _py_i_1d: list[int]
 _py_f_1d: list[float]
@@ -48,6 +51,7 @@ assert_type(firwin(1, _u8_1d), onp.Array1D[np.float64])
 assert_type(firwin(1, _i16_1d), onp.Array1D[np.float64])
 assert_type(firwin(1, _f32_1d), onp.Array1D[np.float64])
 assert_type(firwin(1, _f64_1d), onp.Array1D[np.float64])
+assert_type(firwin(1, _f32, fs=_i64), onp.Array1D[np.float64])
 
 # firwin_2d
 

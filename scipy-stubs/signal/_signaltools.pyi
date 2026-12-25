@@ -4,7 +4,7 @@
 # mypy: disable-error-code=overload-overlap
 
 from collections.abc import Callable, Sequence
-from typing import Any, Literal as L, Never, overload, type_check_only
+from typing import Any, Literal as L, Never, SupportsIndex, overload, type_check_only
 from typing_extensions import TypedDict
 
 import numpy as np
@@ -1017,93 +1017,97 @@ def sosfiltfilt(
 #
 @overload
 def order_filter[ShapeT: tuple[int, ...], CoFloat64T: np.float64 | np.float32 | npc.integer](
-    a: nptc.CanArray[ShapeT, np.dtype[CoFloat64T]], domain: onp.ToFloatND, rank: int
+    a: nptc.CanArray[ShapeT, np.dtype[CoFloat64T]], domain: onp.ToFloatND, rank: SupportsIndex
 ) -> onp.ArrayND[CoFloat64T, ShapeT]: ...
 @overload
-def order_filter(a: _ToJustF64_123D, domain: onp.ToFloatND, rank: int) -> onp.ArrayND[np.float64]: ...
+def order_filter(a: _ToJustF64_123D, domain: onp.ToFloatND, rank: SupportsIndex) -> onp.ArrayND[np.float64]: ...
 @overload
-def order_filter(a: _ToJustI64_123D, domain: onp.ToFloatND, rank: int) -> onp.ArrayND[np.int_]: ...
+def order_filter(a: _ToJustI64_123D, domain: onp.ToFloatND, rank: SupportsIndex) -> onp.ArrayND[np.int_]: ...
 @overload
-def order_filter(a: onp.ToFloatND, domain: onp.ToFloatND, rank: int) -> onp.ArrayND[Any, _WorkaroundForPyright]: ...
+def order_filter(a: onp.ToFloatND, domain: onp.ToFloatND, rank: SupportsIndex) -> onp.ArrayND[Any, _WorkaroundForPyright]: ...
 
 #
 @overload
 def medfilt[ShapeT: tuple[int, ...], CoFloat64T: np.float64 | np.float32 | npc.integer](
-    volume: nptc.CanArray[ShapeT, np.dtype[CoFloat64T]], kernel_size: int | onp.ToInt1D | None = None
+    volume: nptc.CanArray[ShapeT, np.dtype[CoFloat64T]], kernel_size: SupportsIndex | onp.ToInt1D | None = None
 ) -> onp.ArrayND[CoFloat64T, ShapeT]: ...
 @overload
-def medfilt(volume: _ToJustF64_123D, kernel_size: int | onp.ToInt1D | None = None) -> onp.ArrayND[np.float64]: ...
+def medfilt(volume: _ToJustF64_123D, kernel_size: SupportsIndex | onp.ToInt1D | None = None) -> onp.ArrayND[np.float64]: ...
 @overload
-def medfilt(volume: _ToJustI64_123D, kernel_size: int | onp.ToInt1D | None = None) -> onp.ArrayND[np.int_]: ...
+def medfilt(volume: _ToJustI64_123D, kernel_size: SupportsIndex | onp.ToInt1D | None = None) -> onp.ArrayND[np.int_]: ...
 @overload
-def medfilt(volume: onp.ToFloatND, kernel_size: int | onp.ToInt1D | None = None) -> onp.ArrayND[Any, _WorkaroundForPyright]: ...
+def medfilt(
+    volume: onp.ToFloatND, kernel_size: SupportsIndex | onp.ToInt1D | None = None
+) -> onp.ArrayND[Any, _WorkaroundForPyright]: ...
 
 #
 @overload
-def medfilt2d(input: onp.ToJustInt64_2D, kernel_size: int | onp.ToInt1D = 3) -> onp.Array2D[np.int_]: ...
+def medfilt2d(input: onp.ToJustInt64_2D, kernel_size: SupportsIndex | onp.ToInt1D = 3) -> onp.Array2D[np.int_]: ...
 @overload
-def medfilt2d(input: onp.ToJustFloat64_2D, kernel_size: int | onp.ToInt1D = 3) -> onp.Array2D[np.float64]: ...
+def medfilt2d(input: onp.ToJustFloat64_2D, kernel_size: SupportsIndex | onp.ToInt1D = 3) -> onp.Array2D[np.float64]: ...
 @overload
 def medfilt2d[CoFloat64T: np.float64 | np.float32 | npc.integer](
-    input: onp.ToArray2D[CoFloat64T, CoFloat64T], kernel_size: int | onp.ToInt1D = 3
+    input: onp.ToArray2D[CoFloat64T, CoFloat64T], kernel_size: SupportsIndex | onp.ToInt1D = 3
 ) -> onp.Array2D[CoFloat64T]: ...
 @overload
-def medfilt2d(input: onp.ToFloat2D, kernel_size: int | onp.ToInt1D = 3) -> onp.Array2D[Any]: ...
+def medfilt2d(input: onp.ToFloat2D, kernel_size: SupportsIndex | onp.ToInt1D = 3) -> onp.Array2D[Any]: ...
 
 #
 @overload  # +float64
 def wiener(
-    im: onp.ToFloat64_ND, mysize: int | onp.ToInt1D | None = None, noise: float | None = None
+    im: onp.ToFloat64_ND, mysize: SupportsIndex | onp.ToInt1D | None = None, noise: float | None = None
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # ~longdouble
 def wiener(
-    im: onp.ToJustLongDoubleND, mysize: int | onp.ToInt1D | None = None, noise: float | None = None
+    im: onp.ToJustLongDoubleND, mysize: SupportsIndex | onp.ToInt1D | None = None, noise: float | None = None
 ) -> onp.ArrayND[np.longdouble]: ...
 @overload  # ~complex128 | ~complex64
 def wiener(
     im: onp.ToArrayND[op.JustComplex, np.complex128 | np.complex64],
-    mysize: int | onp.ToInt1D | None = None,
+    mysize: SupportsIndex | onp.ToInt1D | None = None,
     noise: float | None = None,
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # ~clongdouble
 def wiener(
-    im: onp.ToJustCLongDoubleND, mysize: int | onp.ToInt1D | None = None, noise: float | None = None
+    im: onp.ToJustCLongDoubleND, mysize: SupportsIndex | onp.ToInt1D | None = None, noise: float | None = None
 ) -> onp.ArrayND[np.clongdouble]: ...
 @overload  # fallback
-def wiener(im: onp.ToComplexND, mysize: int | onp.ToInt1D | None = None, noise: float | None = None) -> onp.ArrayND[Any]: ...
+def wiener(
+    im: onp.ToComplexND, mysize: SupportsIndex | onp.ToInt1D | None = None, noise: float | None = None
+) -> onp.ArrayND[Any]: ...
 
 #
 @overload  # float64 | integer | bool, known shape
 def hilbert[ShapeT: tuple[int, ...]](
-    x: nptc.CanArray[ShapeT, np.dtype[np.float64 | npc.integer | np.bool]], N: int | None = None, axis: int = -1
+    x: nptc.CanArray[ShapeT, np.dtype[np.float64 | npc.integer | np.bool]], N: SupportsIndex | None = None, axis: int = -1
 ) -> onp.ArrayND[np.complex128, ShapeT]: ...
 @overload  # float32 | float16, known shape
 def hilbert[ShapeT: tuple[int, ...]](
-    x: nptc.CanArray[ShapeT, np.dtype[np.float32 | np.float16]], N: int | None = None, axis: int = -1
+    x: nptc.CanArray[ShapeT, np.dtype[np.float32 | np.float16]], N: SupportsIndex | None = None, axis: int = -1
 ) -> onp.ArrayND[np.complex64, ShapeT]: ...
 @overload  # longdouble, known shape
 def hilbert[ShapeT: tuple[int, ...]](
-    x: nptc.CanArray[ShapeT, np.dtype[npc.floating80]], N: int | None = None, axis: int = -1
+    x: nptc.CanArray[ShapeT, np.dtype[npc.floating80]], N: SupportsIndex | None = None, axis: int = -1
 ) -> onp.ArrayND[np.clongdouble, ShapeT]: ...
 @overload  # 1d float64 | integer, unknown shape
 def hilbert(
-    x: onp.ToArrayStrict1D[float, np.float64 | npc.integer], N: int | None = None, axis: int = -1
+    x: onp.ToArrayStrict1D[float, np.float64 | npc.integer], N: SupportsIndex | None = None, axis: int = -1
 ) -> onp.Array1D[np.complex128]: ...
 @overload  # 2d float64 | integer, unknown shape
 def hilbert(
-    x: onp.ToArrayStrict2D[float, np.float64 | npc.integer], N: int | None = None, axis: int = -1
+    x: onp.ToArrayStrict2D[float, np.float64 | npc.integer], N: SupportsIndex | None = None, axis: int = -1
 ) -> onp.Array2D[np.complex128]: ...
 @overload  # 3d float64 | integer, unknown shape
 def hilbert(
-    x: onp.ToArrayStrict3D[float, np.float64 | npc.integer], N: int | None = None, axis: int = -1
+    x: onp.ToArrayStrict3D[float, np.float64 | npc.integer], N: SupportsIndex | None = None, axis: int = -1
 ) -> onp.Array3D[np.complex128]: ...
 @overload  # nd float64 | integer, unknown shape
 def hilbert(
-    x: onp.ToArrayND[float, np.float64 | npc.integer], N: int | None = None, axis: int = -1
+    x: onp.ToArrayND[float, np.float64 | npc.integer], N: SupportsIndex | None = None, axis: int = -1
 ) -> onp.ArrayND[np.complex128, _WorkaroundForPyright]: ...
 @overload  # fallback
 def hilbert(
-    x: onp.ToFloatND, N: int | None = None, axis: int = -1
+    x: onp.ToFloatND, N: SupportsIndex | None = None, axis: int = -1
 ) -> onp.ArrayND[np.complex128 | Any, _WorkaroundForPyright]: ...
 
 #
@@ -1295,7 +1299,7 @@ def invresz(
 @overload  # ~f64 | ~f80 | ~c128 | ~c160, known shape, t=None (default)
 def resample[ShapeT: tuple[int, ...], InexactT: npc.inexact64 | npc.inexact80](
     x: nptc.CanArray[ShapeT, np.dtype[InexactT]],
-    num: int,
+    num: SupportsIndex,
     t: None = None,
     axis: int = 0,
     window: _ToResampleWindow | None = None,
@@ -1304,13 +1308,13 @@ def resample[ShapeT: tuple[int, ...], InexactT: npc.inexact64 | npc.inexact80](
 @overload  # ~f64 | ~f80 | ~c128 | ~c160, known shape, t=<given>
 def resample[ShapeT: tuple[int, ...], InexactT: npc.inexact64 | npc.inexact80](
     x: nptc.CanArray[ShapeT, np.dtype[InexactT]],
-    num: int,
+    num: SupportsIndex,
     t: onp.ToFloat1D,
     axis: int = 0,
     window: _ToResampleWindow | None = None,
     domain: _Domain = "time",
 ) -> tuple[onp.ArrayND[InexactT, ShapeT], onp.Array1D[np.float64]]: ...
-@overload  # ~f32 | ~c64, known shape, window: +f32 | None, t=None (default)
+@overload  # ~f32 | ~c64, known shape, num: int, window: +f32 | None, t=None (default)
 def resample[ShapeT: tuple[int, ...], InexactT: npc.inexact32](
     x: nptc.CanArray[ShapeT, np.dtype[InexactT]],
     num: int,
@@ -1319,7 +1323,7 @@ def resample[ShapeT: tuple[int, ...], InexactT: npc.inexact32](
     window: onp.ToFloat32_1D | None = None,
     domain: _Domain = "time",
 ) -> onp.ArrayND[InexactT, ShapeT]: ...
-@overload  # ~f32 | ~c64, known shape, window: +f32 | None, t=<given>
+@overload  # ~f32 | ~c64, known shape, num: int, window: +f32 | None, t=<given>
 def resample[ShapeT: tuple[int, ...], InexactT: npc.inexact32](
     x: nptc.CanArray[ShapeT, np.dtype[InexactT]],
     num: int,
@@ -1331,7 +1335,7 @@ def resample[ShapeT: tuple[int, ...], InexactT: npc.inexact32](
 @overload  # +integer, known shape, t=None (default)
 def resample[ShapeT: tuple[int, ...]](
     x: nptc.CanArray[ShapeT, np.dtype[npc.integer | np.bool]],
-    num: int,
+    num: SupportsIndex,
     t: None = None,
     axis: int = 0,
     window: _ToResampleWindow | None = None,
@@ -1340,13 +1344,13 @@ def resample[ShapeT: tuple[int, ...]](
 @overload  # +integer, known shape, t=<given>
 def resample[ShapeT: tuple[int, ...]](
     x: nptc.CanArray[ShapeT, np.dtype[npc.integer | np.bool]],
-    num: int,
+    num: SupportsIndex,
     t: onp.ToFloat1D,
     axis: int = 0,
     window: _ToResampleWindow | None = None,
     domain: _Domain = "time",
 ) -> tuple[onp.ArrayND[np.float64, ShapeT], onp.Array1D[np.float64]]: ...
-@overload  # ~f16, known shape, window: +f32 | None, t=None (default)
+@overload  # ~f16, known shape, num: int, window: +f32 | None, t=None (default)
 def resample[ShapeT: tuple[int, ...]](
     x: nptc.CanArray[ShapeT, np.dtype[np.float16]],
     num: int,
@@ -1355,7 +1359,7 @@ def resample[ShapeT: tuple[int, ...]](
     window: onp.ToFloat32_1D | None = None,
     domain: _Domain = "time",
 ) -> onp.ArrayND[np.float32, ShapeT]: ...
-@overload  # ~f16, known shape, window: +f32 | None, t=<given>
+@overload  # ~f16, known shape, num: int, window: +f32 | None, t=<given>
 def resample[ShapeT: tuple[int, ...]](
     x: nptc.CanArray[ShapeT, np.dtype[np.float16]],
     num: int,
@@ -1367,7 +1371,7 @@ def resample[ShapeT: tuple[int, ...]](
 @overload  # +float, unknown shape, t=None (default)
 def resample(
     x: onp.ToArrayND[float, np.float64],
-    num: int,
+    num: SupportsIndex,
     t: None = None,
     axis: int = 0,
     window: _ToResampleWindow | None = None,
@@ -1376,7 +1380,7 @@ def resample(
 @overload  # +float, unknown shape, t=<given>
 def resample(
     x: onp.ToArrayND[float, np.float64],
-    num: int,
+    num: SupportsIndex,
     t: onp.ToFloat1D,
     axis: int = 0,
     window: _ToResampleWindow | None = None,
@@ -1385,7 +1389,7 @@ def resample(
 @overload  # ~complex, unknown shape, t=None (default)
 def resample(
     x: onp.ToJustComplex128_ND,
-    num: int,
+    num: SupportsIndex,
     t: None = None,
     axis: int = 0,
     window: _ToResampleWindow | None = None,
@@ -1394,7 +1398,7 @@ def resample(
 @overload  # ~complex, unknown shape, t=<given>
 def resample(
     x: onp.ToJustComplex128_ND,
-    num: int,
+    num: SupportsIndex,
     t: onp.ToFloat1D,
     axis: int = 0,
     window: _ToResampleWindow | None = None,
@@ -1402,12 +1406,17 @@ def resample(
 ) -> tuple[onp.ArrayND[np.complex128], onp.Array1D[np.float64]]: ...
 @overload  # unknown dtype, unknown shape, t=None (default)
 def resample(
-    x: onp.ToComplexND, num: int, t: None = None, axis: int = 0, window: _ToResampleWindow | None = None, domain: _Domain = "time"
+    x: onp.ToComplexND,
+    num: SupportsIndex,
+    t: None = None,
+    axis: int = 0,
+    window: _ToResampleWindow | None = None,
+    domain: _Domain = "time",
 ) -> onp.ArrayND[Any, _WorkaroundForPyright]: ...
 @overload  # unknown dtype, unknown shape, t=<given>
 def resample(
     x: onp.ToComplexND,
-    num: int,
+    num: SupportsIndex,
     t: onp.ToFloat1D,
     axis: int = 0,
     window: _ToResampleWindow | None = None,
@@ -1418,8 +1427,8 @@ def resample(
 @overload  # ~f64 | ~c128, known shape
 def resample_poly[ShapeT: tuple[int, ...], InexactT: npc.inexact64](
     x: nptc.CanArray[ShapeT, np.dtype[InexactT]],
-    up: int,
-    down: int,
+    up: SupportsIndex,
+    down: SupportsIndex,
     axis: int = 0,
     window: _ToWindowOrArray = ("kaiser", 5.0),
     padtype: _PadType = "constant",
@@ -1428,8 +1437,8 @@ def resample_poly[ShapeT: tuple[int, ...], InexactT: npc.inexact64](
 @overload  # ~f32 | ~c64, known shape, window: +f32
 def resample_poly[ShapeT: tuple[int, ...], InexactT: npc.inexact32](
     x: nptc.CanArray[ShapeT, np.dtype[InexactT]],
-    up: int,
-    down: int,
+    up: SupportsIndex,
+    down: SupportsIndex,
     axis: int = 0,
     window: _ToWindowOrF32 = ("kaiser", 5.0),
     padtype: _PadType = "constant",
@@ -1438,8 +1447,8 @@ def resample_poly[ShapeT: tuple[int, ...], InexactT: npc.inexact32](
 @overload  # ~f32 | ~f16, known shape, window: ~f64
 def resample_poly[ShapeT: tuple[int, ...]](
     x: nptc.CanArray[ShapeT, np.dtype[np.float32 | np.float16]],
-    up: int,
-    down: int,
+    up: SupportsIndex,
+    down: SupportsIndex,
     axis: int = 0,
     *,
     window: onp.ToJustFloat64_1D,
@@ -1449,8 +1458,8 @@ def resample_poly[ShapeT: tuple[int, ...]](
 @overload  # +integer, known shape
 def resample_poly[ShapeT: tuple[int, ...]](
     x: nptc.CanArray[ShapeT, np.dtype[npc.integer | np.bool]],
-    up: int,
-    down: int,
+    up: SupportsIndex,
+    down: SupportsIndex,
     axis: int = 0,
     window: _ToWindowOrArray = ("kaiser", 5.0),
     padtype: _PadType = "constant",
@@ -1459,8 +1468,8 @@ def resample_poly[ShapeT: tuple[int, ...]](
 @overload  # ~f16, known shape, window: +f32
 def resample_poly[ShapeT: tuple[int, ...]](
     x: nptc.CanArray[ShapeT, np.dtype[np.float16]],
-    up: int,
-    down: int,
+    up: SupportsIndex,
+    down: SupportsIndex,
     axis: int = 0,
     window: _ToWindowOrF32 = ("kaiser", 5.0),
     padtype: _PadType = "constant",
@@ -1469,8 +1478,8 @@ def resample_poly[ShapeT: tuple[int, ...]](
 @overload  # +float, 1d
 def resample_poly(
     x: Sequence[float],
-    up: int,
-    down: int,
+    up: SupportsIndex,
+    down: SupportsIndex,
     axis: int = 0,
     window: _ToWindowOrArray = ("kaiser", 5.0),
     padtype: _PadType = "constant",
@@ -1479,8 +1488,8 @@ def resample_poly(
 @overload  # +float, unknown shape
 def resample_poly(
     x: onp.ToArrayND[float, np.float64],
-    up: int,
-    down: int,
+    up: SupportsIndex,
+    down: SupportsIndex,
     axis: int = 0,
     window: _ToWindowOrArray = ("kaiser", 5.0),
     padtype: _PadType = "constant",
@@ -1489,8 +1498,8 @@ def resample_poly(
 @overload  # ~complex, 1d
 def resample_poly(
     x: Sequence[op.JustComplex | np.complex128],
-    up: int,
-    down: int,
+    up: SupportsIndex,
+    down: SupportsIndex,
     axis: int = 0,
     window: _ToWindowOrArray = ("kaiser", 5.0),
     padtype: _PadType = "constant",
@@ -1499,8 +1508,8 @@ def resample_poly(
 @overload  # ~complex, unknown shape
 def resample_poly(
     x: onp.SequenceND[op.JustComplex | np.complex128],
-    up: int,
-    down: int,
+    up: SupportsIndex,
+    down: SupportsIndex,
     axis: int = 0,
     window: _ToWindowOrArray = ("kaiser", 5.0),
     padtype: _PadType = "constant",
@@ -1509,8 +1518,8 @@ def resample_poly(
 @overload  # unknown dtype, unknown shape
 def resample_poly(
     x: onp.ToComplex128_ND,
-    up: int,
-    down: int,
+    up: SupportsIndex,
+    down: SupportsIndex,
     axis: int = 0,
     window: _ToWindow | onp.ToComplex1D = ("kaiser", 5.0),
     padtype: _PadType = "constant",
@@ -1521,8 +1530,8 @@ def resample_poly(
 @overload  # f64
 def decimate(
     x: onp.ToArrayND[float, np.float64 | np.float16 | npc.integer | np.bool],
-    q: int,
-    n: int | None = None,
+    q: SupportsIndex,
+    n: SupportsIndex | None = None,
     ftype: _FilterType = "iir",
     axis: int = -1,
     zero_phase: bool = True,
@@ -1530,19 +1539,29 @@ def decimate(
 @overload  # c128
 def decimate(
     x: onp.ToJustComplex128_ND,
-    q: int,
-    n: int | None = None,
+    q: SupportsIndex,
+    n: SupportsIndex | None = None,
     ftype: _FilterType | dlti = "iir",
     axis: int = -1,
     zero_phase: bool = True,
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # T: inexact
 def decimate[InexactT: npc.inexact](
-    x: onp.CanArrayND[InexactT], q: int, n: int | None = None, ftype: _FilterType = "iir", axis: int = -1, zero_phase: bool = True
+    x: onp.CanArrayND[InexactT],
+    q: SupportsIndex,
+    n: SupportsIndex | None = None,
+    ftype: _FilterType = "iir",
+    axis: int = -1,
+    zero_phase: bool = True,
 ) -> onp.ArrayND[InexactT]: ...
 @overload  # fallback
 def decimate(
-    x: onp.ToComplexND, q: int, n: int | None = None, ftype: _FilterType | dlti = "iir", axis: int = -1, zero_phase: bool = True
+    x: onp.ToComplexND,
+    q: SupportsIndex,
+    n: SupportsIndex | None = None,
+    ftype: _FilterType | dlti = "iir",
+    axis: int = -1,
+    zero_phase: bool = True,
 ) -> onp.ArrayND[Any]: ...
 
 # complex periods are always cast to float64, and therefore not supported here

@@ -412,6 +412,7 @@ assert_type(order_filter(_py_f_2d, _f64_2d, 0), onp.ArrayND[np.float64])
 assert_type(order_filter(_i16_2d, _f64_2d, 0), onp.Array2D[np.int16])
 assert_type(order_filter(_f64_2d, _f64_2d, 0), onp.Array2D[np.float64])
 assert_type(order_filter([0.25, 0.5, 1.5], _f64_1d, 0), onp.ArrayND[np.float64])
+assert_type(order_filter(_f64_2d, _f64_2d, _i64), onp.Array2D[np.float64])
 
 # medfilt
 
@@ -427,6 +428,7 @@ assert_type(medfilt(_i16_2d), onp.Array2D[np.int16])
 assert_type(medfilt(_f32_2d), onp.Array2D[np.float32])
 assert_type(medfilt(_f64_2d), onp.Array2D[np.float64])
 assert_type(medfilt([0.25, 0.5, 1.5]), onp.ArrayND[np.float64])
+assert_type(medfilt(_f64_2d, _i64), onp.Array2D[np.float64])
 
 # medfilt2d
 
@@ -435,6 +437,7 @@ assert_type(medfilt2d(_py_f_2d), onp.Array2D[np.float64])
 assert_type(medfilt2d(_u8_2d), onp.Array2D[np.uint8])
 assert_type(medfilt2d(_f32_2d), onp.Array2D[np.float32])
 assert_type(medfilt2d(_f64_2d), onp.Array2D[np.float64])
+assert_type(medfilt2d(_f64_2d, _i64), onp.Array2D[np.float64])
 
 # wiener
 
@@ -446,6 +449,7 @@ assert_type(wiener(_f64_1d), onp.ArrayND[np.float64])
 assert_type(wiener(_f80_1d), onp.ArrayND[np.longdouble])
 assert_type(wiener(_c128_1d), onp.ArrayND[np.complex128])
 assert_type(wiener(_c160_1d), onp.ArrayND[np.clongdouble])
+assert_type(wiener(_f64_1d, _i64), onp.ArrayND[np.float64])
 
 # hilbert
 
@@ -456,6 +460,7 @@ assert_type(hilbert(_u8_1d), onp.Array1D[np.complex128])
 assert_type(hilbert(_f16_1d), onp.Array1D[np.complex64])
 assert_type(hilbert(_f32_1d), onp.Array1D[np.complex64])
 assert_type(hilbert(_f64_1d), onp.Array1D[np.complex128])
+assert_type(hilbert(_f64_1d, _i64), onp.Array1D[np.complex128])
 assert_type(hilbert(_f80_1d), onp.Array1D[np.clongdouble])
 
 assert_type(hilbert(_py_i_2d), onp.Array2D[np.complex128])
@@ -604,6 +609,7 @@ assert_type(resample(_py_c_1d, 1, _f64_1d), tuple[onp.ArrayND[np.complex128], on
 assert_type(resample(_f32_1d, 1, window="hann"), onp.ArrayND[Any, _WA])
 assert_type(resample(_f64_1d, 1, window="hann"), onp.Array1D[np.float64])
 assert_type(resample(_f32_1d, 1, _f64_1d, window="hann"), tuple[onp.ArrayND[Any, _WA], onp.Array1D[np.float64]])
+assert_type(resample(_f32_1d, _i64), onp.ArrayND[Any, _WA])
 
 # resample_poly
 
@@ -642,6 +648,7 @@ assert_type(resample_poly(_f64_1d, 1, 1, padtype="smooth"), onp.Array1D[np.float
 assert_type(resample_poly(_f64_1d, 1, 2, window=_c128_1d), onp.ArrayND[Any, _WA])
 assert_type(resample_poly(_f32_1d, 1, 2, window=_f32_1d), onp.Array1D[np.float32])
 assert_type(resample_poly(_f32_1d, 1, 2, window=_f64_1d), onp.Array1D[np.float64])
+assert_type(resample_poly(_f64_1d, _i64, _i64), onp.Array1D[np.float64])
 
 # sosfilt
 
@@ -664,6 +671,7 @@ assert_type(sosfilt(_f64_2d, _f80_1d, zi=_f64_nd), tuple[onp.ArrayND[Any], onp.A
 
 assert_type(decimate(_py_i_1d, 2), onp.ArrayND[np.float64])
 assert_type(decimate(_f64_1d, 2), onp.ArrayND[np.float64])
+assert_type(decimate(_f64_1d, _i64, _i64), onp.ArrayND[np.float64])
 assert_type(decimate(_f32_1d, 2), onp.ArrayND[np.float32])
 assert_type(decimate(_c128_1d, 2), onp.ArrayND[np.complex128])
 assert_type(decimate(_c64_1d, 2), onp.ArrayND[np.complex64])

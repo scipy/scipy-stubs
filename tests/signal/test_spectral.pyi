@@ -20,6 +20,9 @@ type _C160_ND = onp.ArrayND[np.complex192 | np.complex256]
 
 ###
 
+_i64: np.int64
+_f32: np.float32
+
 _i16_1d: onp.Array1D[np.int16]
 _i64_1d: onp.Array1D[np.int64]
 _f16_1d: onp.Array1D[np.float16]
@@ -54,6 +57,7 @@ assert_type(periodogram(_c64_1d), tuple[_F64_1D, _F32_ND])
 assert_type(periodogram(_c128_1d), tuple[_F64_1D, _F64_ND])
 assert_type(periodogram(_c160_1d), tuple[_F64_1D, _F80_ND])
 assert_type(periodogram(_f64_1d, window=_f64_1d), tuple[_F64_1D, _F64_ND])
+assert_type(periodogram(_f64_1d, _f32, nfft=_i64), tuple[_F64_1D, _F64_ND])
 assert_type(periodogram(_num_1d), tuple[_F64_1D, onp.ArrayND[np.float64 | Any]])
 
 # welch
@@ -68,6 +72,7 @@ assert_type(welch(_c128_1d), tuple[_F64_1D, _F64_ND])
 assert_type(welch(_c160_1d), tuple[_F64_1D, _F80_ND])
 assert_type(welch(_f64_1d, window=_f64_1d), tuple[_F64_1D, _F64_ND])
 assert_type(welch(_f64_1d, window=[1.0, 2.0, 3.0]), tuple[_F64_1D, _F64_ND])
+assert_type(welch(_f64_1d, _f32, nperseg=_i64), tuple[_F64_1D, _F64_ND])
 assert_type(welch(_num_1d), tuple[_F64_1D, onp.ArrayND[np.float64 | Any]])
 assert_type(welch(_f64_1d, detrend=None), tuple[_F64_1D, _F64_ND])
 
@@ -82,6 +87,7 @@ assert_type(csd(_c64_1d, _c64_1d), tuple[_F64_1D, _C64_ND])
 assert_type(csd(_c128_1d, _c128_1d), tuple[_F64_1D, _C128_ND])
 assert_type(csd(_c160_1d, _c160_1d), tuple[_F64_1D, _C160_ND])
 assert_type(csd(_f64_1d, _f64_1d, window=_f64_1d), tuple[_F64_1D, _C128_ND])
+assert_type(csd(_f64_1d, _f64_1d, _f32, nperseg=_i64), tuple[_F64_1D, _C128_ND])
 
 # spectrogram
 
@@ -105,6 +111,7 @@ assert_type(spectrogram(_c160_1d, mode="complex"), tuple[_F64_1D, _F64_1D, _C160
 
 assert_type(spectrogram(_f64_1d, window=_f64_1d), tuple[_F64_1D, _F64_1D, _F64_ND])
 assert_type(spectrogram(_f64_1d, detrend=None), tuple[_F64_1D, _F64_1D, _F64_ND])
+assert_type(spectrogram(_f64_1d, _f32, nperseg=_i64), tuple[_F64_1D, _F64_1D, _F64_ND])
 
 # check_{COLA,NOLA}
 
@@ -112,6 +119,8 @@ assert_type(check_COLA(256, 128, 256), np.bool)
 assert_type(check_NOLA(256, 128, 256), np.bool)
 assert_type(check_COLA(_f64_1d, 8, 4), np.bool)
 assert_type(check_NOLA(_f64_1d, 8, 4), np.bool)
+assert_type(check_COLA("hann", 8, _i64), np.bool)
+assert_type(check_NOLA("hann", 8, _i64), np.bool)
 
 # stft
 
@@ -125,6 +134,7 @@ assert_type(stft(_c128_1d), tuple[_F64_1D, _F64_1D, _C128_ND])
 assert_type(stft(_c160_1d), tuple[_F64_1D, _F64_1D, _C160_ND])
 
 assert_type(stft(_f64_1d, window=_f64_1d), tuple[_F64_1D, _F64_1D, _C128_ND])
+assert_type(stft(_f64_1d, _f32, nperseg=_i64), tuple[_F64_1D, _F64_1D, _C128_ND])
 
 # istft
 
@@ -148,6 +158,7 @@ assert_type(istft(_c128_1d, input_onesided=False), tuple[_F64_1D, _C128_ND])
 assert_type(istft(_c160_1d, input_onesided=False), tuple[_F64_1D, _C160_ND])
 
 assert_type(istft(_c128_1d, window=_f64_1d), tuple[_F64_1D, _F64_ND])
+assert_type(istft(_c128_1d, _f32, nfft=_i64), tuple[_F64_1D, _F64_ND])
 
 # coherence
 
@@ -161,3 +172,4 @@ assert_type(coherence(_c128_1d, _c128_1d), tuple[_F64_1D, _F64_ND])
 assert_type(coherence(_c160_1d, _c160_1d), tuple[_F64_1D, _F80_ND])
 
 assert_type(coherence(_f64_1d, _f64_1d, window=_f64_1d), tuple[_F64_1D, _F64_ND])
+assert_type(coherence(_f64_1d, _f64_1d, _f32, nperseg=_i64), tuple[_F64_1D, _F64_ND])

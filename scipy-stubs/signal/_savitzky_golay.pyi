@@ -1,7 +1,7 @@
 from _typeshed import Incomplete
 from collections.abc import Sequence
 from types import ModuleType
-from typing import Any, Literal, overload
+from typing import Any, Literal, SupportsIndex, overload
 
 import numpy as np
 import optype.numpy as onp
@@ -18,8 +18,8 @@ type _ToFloat64Savgol = npc.floating64 | npc.floating16 | npc.floating80 | npc.i
 
 @overload
 def savgol_coeffs(
-    window_length: int,
-    polyorder: int,
+    window_length: SupportsIndex,
+    polyorder: SupportsIndex,
     deriv: int = 0,
     delta: float = 1.0,
     pos: int | None = None,
@@ -30,8 +30,8 @@ def savgol_coeffs(
 ) -> onp.Array1D[np.float64]: ...
 @overload
 def savgol_coeffs(
-    window_length: int,
-    polyorder: int,
+    window_length: SupportsIndex,
+    polyorder: SupportsIndex,
     deriv: int = 0,
     delta: float = 1.0,
     pos: int | None = None,
@@ -51,8 +51,8 @@ def savgol_coeffs(
 @overload  # f64, shape known
 def savgol_filter[ShapeT: tuple[Any, ...]](
     x: onp.ArrayND[_ToFloat64Savgol, ShapeT],
-    window_length: int,
-    polyorder: int,
+    window_length: SupportsIndex,
+    polyorder: SupportsIndex,
     deriv: int = 0,
     delta: float = 1.0,
     axis: int = -1,
@@ -62,8 +62,8 @@ def savgol_filter[ShapeT: tuple[Any, ...]](
 @overload  # float, 1d
 def savgol_filter(
     x: Sequence[float],
-    window_length: int,
-    polyorder: int,
+    window_length: SupportsIndex,
+    polyorder: SupportsIndex,
     deriv: int = 0,
     delta: float = 1.0,
     axis: int = -1,
@@ -73,8 +73,8 @@ def savgol_filter(
 @overload  # float, 2d
 def savgol_filter(
     x: Sequence[Sequence[float]],
-    window_length: int,
-    polyorder: int,
+    window_length: SupportsIndex,
+    polyorder: SupportsIndex,
     deriv: int = 0,
     delta: float = 1.0,
     axis: int = -1,
@@ -84,8 +84,8 @@ def savgol_filter(
 @overload  # float, 3d
 def savgol_filter(
     x: Sequence[Sequence[Sequence[float]]],
-    window_length: int,
-    polyorder: int,
+    window_length: SupportsIndex,
+    polyorder: SupportsIndex,
     deriv: int = 0,
     delta: float = 1.0,
     axis: int = -1,
@@ -95,8 +95,8 @@ def savgol_filter(
 @overload  # f64, shape unknown
 def savgol_filter(
     x: onp.ToArrayND[float, _ToFloat64Savgol],
-    window_length: int,
-    polyorder: int,
+    window_length: SupportsIndex,
+    polyorder: SupportsIndex,
     deriv: int = 0,
     delta: float = 1.0,
     axis: int = -1,
@@ -106,8 +106,8 @@ def savgol_filter(
 @overload  # f32, shape known
 def savgol_filter[ShapeT: tuple[Any, ...]](
     x: onp.ArrayND[npc.floating32, ShapeT],
-    window_length: int,
-    polyorder: int,
+    window_length: SupportsIndex,
+    polyorder: SupportsIndex,
     deriv: int = 0,
     delta: float = 1.0,
     axis: int = -1,
@@ -117,8 +117,8 @@ def savgol_filter[ShapeT: tuple[Any, ...]](
 @overload  # f32, shape unknown
 def savgol_filter(
     x: onp.ToJustFloat32_ND,
-    window_length: int,
-    polyorder: int,
+    window_length: SupportsIndex,
+    polyorder: SupportsIndex,
     deriv: int = 0,
     delta: float = 1.0,
     axis: int = -1,
@@ -128,8 +128,8 @@ def savgol_filter(
 @overload  # fallback
 def savgol_filter(
     x: onp.ToComplexND,
-    window_length: int,
-    polyorder: int,
+    window_length: SupportsIndex,
+    polyorder: SupportsIndex,
     deriv: int = 0,
     delta: float = 1.0,
     axis: int = -1,
