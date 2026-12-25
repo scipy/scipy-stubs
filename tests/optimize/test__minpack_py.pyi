@@ -32,6 +32,7 @@ def _model_a(x: _Float1D, a: float) -> list[float]: ...
 
 assert_type(fsolve(_func_0d, 1.0), _Float1D)
 assert_type(fsolve(lambda x: x**2, 1.0), _Float1D)
+assert_type(fsolve(_model_a, [1.0, 2.0], args=1.5), _Float1D)
 assert_type(fsolve(_func, [1.0, 2.0], (), None, True), tuple[_Float1D, _InfoDictSolve, _IERFlagSolve, str])
 assert_type(fsolve(_func, [1.0, 2.0], full_output=True), tuple[_Float1D, _InfoDictSolve, _IERFlagSolve, str])
 
@@ -49,6 +50,7 @@ assert_type(leastsq(_func, [1.0, 2.0], (), None, True), tuple[_Float1D, _Float2D
 assert_type(
     leastsq(_func, [1.0, 2.0], full_output=True), tuple[_Float1D, _Float2D | None, _InfoDictLSQ, str, Literal[0, _IERFlag]]
 )
+assert_type(leastsq(_model_a, [1.0, 2.0], args=1.5), tuple[_Float1D, _IERFlag])
 assert_type(leastsq(_func, [1.0, 2.0], full_output=True)[2].get("njev"), int | None)
 
 ###

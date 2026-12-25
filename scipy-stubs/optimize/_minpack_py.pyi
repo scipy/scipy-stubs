@@ -90,7 +90,7 @@ type _InfoDictCurveFit = _InfoDictLSQ | Any  # only `nfev` and `fvec` if `method
 def fsolve(
     func: _Fun1D,
     x0: onp.ToFloat | onp.ToFloat1D,
-    args: tuple[object, ...] = (),
+    args: object = (),
     fprime: _Jac1D | None = None,
     full_output: onp.ToFalse = False,
     col_deriv: bool = False,
@@ -105,7 +105,7 @@ def fsolve(
 def fsolve(
     func: _Fun1D,
     x0: onp.ToFloat | onp.ToFloat1D,
-    args: tuple[object, ...],
+    args: object,
     fprime: _Jac1D | None,
     full_output: onp.ToTrue,
     col_deriv: bool = False,
@@ -120,7 +120,7 @@ def fsolve(
 def fsolve(
     func: _Fun1D,
     x0: onp.ToFloat | onp.ToFloat1D,
-    args: tuple[object, ...] = (),
+    args: object = (),
     fprime: _Jac1D | None = None,
     *,
     full_output: onp.ToTrue,
@@ -138,7 +138,7 @@ def fsolve(
 def leastsq(
     func: _Fun1D,
     x0: onp.ToFloat | onp.ToFloat1D,
-    args: tuple[object, ...] = (),
+    args: object = (),
     Dfun: _Jac1D | None = None,
     full_output: onp.ToFalse = False,
     col_deriv: bool = False,
@@ -154,7 +154,7 @@ def leastsq(
 def leastsq(
     func: _Fun1D,
     x0: onp.ToFloat | onp.ToFloat1D,
-    args: tuple[object, ...],
+    args: object,
     Dfun: _Jac1D | None,
     full_output: onp.ToTrue,
     col_deriv: bool = False,
@@ -170,7 +170,7 @@ def leastsq(
 def leastsq(
     func: _Fun1D,
     x0: onp.ToFloat | onp.ToFloat1D,
-    args: tuple[object, ...] = (),
+    args: object = (),
     Dfun: _Jac1D | None = None,
     *,
     full_output: onp.ToTrue,

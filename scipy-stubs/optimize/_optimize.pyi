@@ -560,7 +560,7 @@ def fminbound(
 def brute(
     func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     ranges: tuple[_ToRange],
-    args: _Args = (),
+    args: object = (),
     Ns: int = 20,
     full_output: onp.ToFalse = 0,
     *,
@@ -572,7 +572,7 @@ def brute(
 def brute(
     func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     ranges: Sequence[_ToRange] | onp.ToFloat2D,
-    args: _Args = (),
+    args: object = (),
     Ns: int = 20,
     full_output: onp.ToFalse = 0,
     finish: _DoesFMin = fmin,
@@ -583,7 +583,7 @@ def brute(
 def brute(
     func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     ranges: tuple[_ToRange],
-    args: _Args = (),
+    args: object = (),
     Ns: int = 20,
     *,
     full_output: onp.ToTrue,
@@ -595,7 +595,7 @@ def brute(
 def brute(
     func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     ranges: tuple[_ToRange],
-    args: _Args = (),
+    args: object = (),
     Ns: int = 20,
     *,
     full_output: onp.ToTrue,
@@ -607,7 +607,7 @@ def brute(
 def brute(
     func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     ranges: tuple[_ToRange, _ToRange],
-    args: _Args = (),
+    args: object = (),
     Ns: int = 20,
     *,
     full_output: onp.ToTrue,
@@ -619,7 +619,7 @@ def brute(
 def brute(
     func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     ranges: tuple[_ToRange, _ToRange, *tuple[_ToRange, ...]],
-    args: _Args = (),
+    args: object = (),
     Ns: int = 20,
     full_output: onp.ToFalse = 0,
     finish: None = ...,
@@ -630,7 +630,7 @@ def brute(
 def brute(
     func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     ranges: tuple[_ToRange, _ToRange, _ToRange, *tuple[_ToRange, ...]],
-    args: _Args = (),
+    args: object = (),
     Ns: int = 20,
     *,
     full_output: onp.ToTrue,
@@ -642,7 +642,7 @@ def brute(
 def brute(
     func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     ranges: Sequence[_ToRange] | onp.ToFloat2D,
-    args: _Args = (),
+    args: object = (),
     Ns: int = 20,
     full_output: onp.ToFalse = 0,
     finish: None = ...,
@@ -653,7 +653,7 @@ def brute(
 def brute(
     func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     ranges: Sequence[_ToRange] | onp.ToFloat2D,
-    args: _Args = (),
+    args: object = (),
     Ns: int = 20,
     *,
     full_output: onp.ToTrue,

@@ -34,25 +34,30 @@ arr_c128_1d: onp.Array1D[np.complex128]
 
 # bisect
 assert_type(bisect(f, 0.0, 1.0), float)
+assert_type(bisect(fa, 0.0, 1.0, args=0.5), float)
 assert_type(bisect(f, 0.0, 1.0, full_output=True), tuple[float, _RR])
 
 # ridder
 assert_type(ridder(f, 0.0, 1.0), float)
+assert_type(ridder(fa, 0.0, 1.0, args=0.5), float)
 assert_type(ridder(f, 0.0, 1.0, full_output=True), tuple[float, _RR])
 
 # brentq
 assert_type(brentq(f, 0.0, 1.0), float)
+assert_type(brentq(fa, 0.0, 1.0, args=0.5), float)
 assert_type(brentq(f0, 0.0, 1.0), float)
 assert_type(brentq(fn, 0.0, 1.0), float)
 assert_type(brentq(f, 0.0, 1.0, full_output=True), tuple[float, _RR])
 
 # brenth
 assert_type(brenth(f, 0.0, 1.0), float)
+assert_type(brenth(fa, 0.0, 1.0, args=0.5), float)
 assert_type(brenth(f, 0.0, 1.0, full_output=True), tuple[float, _RR])
 
 # toms748
 assert_type(toms748(f, 0.0, 1.0), float)
 assert_type(toms748(fa, 0.0, 1.0, args=(0.5,)), float)
+assert_type(toms748(fa, 0.0, 1.0, args=0.5), float)
 assert_type(toms748(f, 0.0, 1.0, full_output=True), tuple[float, _RR])
 
 # newton
@@ -82,6 +87,7 @@ assert_type(root_scalar(f, bracket=[0, 1]), RootResults[float])
 assert_type(root_scalar(fn, bracket=[0, 1]), RootResults[float])
 assert_type(root_scalar(f, bracket=arr_1d), RootResults[float])
 assert_type(root_scalar(f, (), "brentq", [0.0, 1.0]), RootResults[float])
+assert_type(root_scalar(fa, bracket=[0, 1], args=0.5), RootResults[float])
 assert_type(root_scalar(f, bracket=[0, 1], x0=0.5), RootResults[float])
 assert_type(root_scalar(f, bracket=[0, 1], fprime=f, x0=0.5), RootResults[float])
 assert_type(root_scalar(f, method="secant", x0=0.5), RootResults[float])
