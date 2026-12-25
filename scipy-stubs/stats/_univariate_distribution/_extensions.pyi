@@ -158,6 +158,9 @@ class OrderStatisticDistribution(TransformedDistribution[_DistT_co, np.float64, 
     _n_domain: ClassVar[_IntegerInterval] = ...
     _n_param: ClassVar[_RealParameter] = ...
 
+    r: _ParamField[np.float64, _ShapeT_co]
+    n: _ParamField[np.float64, _ShapeT_co]
+
     @overload
     def __init__[DistT0: _Dist[_0D]](
         self: OrderStatisticDistribution[DistT0, _0D],
