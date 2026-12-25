@@ -4,8 +4,9 @@ from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
+from optype.test import assert_subtype
 
-from scipy.interpolate import BPoly, BSpline, NdPPoly, PPoly, interp1d, lagrange  # pyrefly:ignore[deprecated]
+from scipy.interpolate import BPoly, BSpline, CubicSpline, NdPPoly, PPoly, interp1d, lagrange  # pyrefly:ignore[deprecated]
 
 ###
 
@@ -20,6 +21,8 @@ _c64_1d: onp.Array1D[np.complex64]
 _c128_1d: onp.Array1D[np.complex128]
 _c128_2d: onp.Array2D[np.complex128]
 _bspline: BSpline[np.float64]
+_bpoly: BPoly[np.float64]
+_bpoly_c: BPoly[np.complex128, tuple[()]]
 
 ###
 # PPoly
@@ -54,16 +57,18 @@ _ppoly_c.solve()  # type: ignore[misc]  # pyright: ignore[reportUnknownMemberTyp
 _ppoly_c.roots()  # type: ignore[misc]  # pyright: ignore[reportUnknownMemberType, reportAttributeAccessIssue]
 
 assert_type(PPoly.from_spline(_bspline), PPoly[np.float64])
+assert_subtype[PPoly[np.float64 | np.complex128]](PPoly.from_bernstein_basis(_bpoly_c))
+assert_type(CubicSpline.from_bernstein_basis(_bpoly), CubicSpline[np.float64])
 
 ###
 # BPoly
 
-_bpoly: BPoly[np.float64]
 assert_type(_bpoly(0.5), onp.ArrayND[np.float64])
 assert_type(_bpoly.derivative(), BPoly[np.float64])
 assert_type(_bpoly.antiderivative(), BPoly[np.float64])
 assert_type(_bpoly.integrate(0.0, 1.0), onp.ArrayND[np.float64])
 assert_type(BPoly.from_derivatives(_f64_1d, _f64_nd), BPoly[np.float64])
+assert_subtype[BPoly[np.float64 | np.complex128]](BPoly.from_power_basis(_ppoly_c))
 
 ###
 # NdPPoly
