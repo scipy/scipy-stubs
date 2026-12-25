@@ -27,6 +27,7 @@ type _1nd = tuple[int, *tuple[Any, ...]]  # ruff: ignore[snake-case-type-alias]
 
 ###
 
+_i64: np.int64
 _i64_1d: onp.Array1D[np.int64]
 _i64_2d: onp.Array2D[np.int64]
 
@@ -112,6 +113,8 @@ assert_type(_uniform_1d_f64.kurtosis(convention=None), onp.Array1D[np.float64])
 # lmoment
 assert_type(_uniform_0d_f64.lmoment(2), np.float64)
 assert_type(_uniform_1d_f64.lmoment(2), onp.Array1D[np.float64])
+assert_type(_uniform_0d_f64.lmoment(_i64), np.float64)
+assert_type(_uniform_1d_f64.lmoment(_i64), onp.Array1D[np.float64])
 
 # entropy
 assert_type(_uniform_0d_f64.entropy(), np.float64 | Any)
