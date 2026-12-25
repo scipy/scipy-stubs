@@ -235,6 +235,7 @@ assert_type(pointbiserialr(_i8_2d, _f16_2d).pvalue, onp.MArray0D[np.float64])
 # linregress
 assert_type(linregress(_py_i_1d, _f16_1d).slope, np.float64)
 assert_type(linregress(_f64_2d).intercept, np.float64)
+assert_type(linregress(_f32_1d, _f32_1d).slope, np.float64 | Any)
 
 # theilslopes
 assert_type(theilslopes(_py_i_1d, _f16_1d).slope, np.float64)
