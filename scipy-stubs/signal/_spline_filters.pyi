@@ -37,6 +37,8 @@ def spline_filter[FloatDT: np.float32 | np.float64](
 
 #
 @overload
+def gauss_spline(x: float | npc.integer | np.bool, n: onp.ToFloat) -> np.float64: ...
+@overload
 def gauss_spline[ShapeT: tuple[int, ...]](
     x: onp.ArrayND[npc.integer | np.bool, ShapeT], n: onp.ToFloat
 ) -> onp.ArrayND[np.float64, ShapeT]: ...

@@ -98,6 +98,7 @@ assert_type(cspline2d(_c128_2d), _C128_2D)
 
 # gauss_spline
 
+assert_type(gauss_spline(0.0, _n), np.float64)
 assert_type(gauss_spline(_i64_1d, _n), _F64_1D)
 assert_type(gauss_spline(_f16_1d, _n), _F16_1D)
 assert_type(gauss_spline(_f32_1d, _n), _F32_1D)
