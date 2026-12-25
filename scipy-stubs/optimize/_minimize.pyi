@@ -36,7 +36,7 @@ type _RealND = onp.CanArrayND[npc.floating | npc.integer | np.bool]
 type _ToBounds = Iterable[Iterable[onp.ToFloat | None] | _RealND] | _RealND | Bounds
 type _FDMethod = Literal["2-point", "3-point", "cs"]
 type _ToHess = (
-    _Fun1D[onp.ToFloat2D | _spbase[Any, tuple[int, int]] | LinearOperator[Any, tuple[int, int]]]
+    _Fun1D[onp.ToFloat | onp.ToFloat2D | _spbase[Any, tuple[int, int]] | LinearOperator[Any, tuple[int, int]]]
     | _FDMethod
     | HessianUpdateStrategy
 )
