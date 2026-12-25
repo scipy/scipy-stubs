@@ -631,10 +631,15 @@ assert_type(resample_poly(_c128_2d, 1, 1), onp.Array2D[np.complex128])
 # pyrefly: ignore [no-matching-overload]
 resample_poly(_c160_2d, 1, 1)  # type: ignore[type-var]  # pyright: ignore[reportArgumentType, reportCallIssue]
 
+assert_type(resample_poly(_py_c_1d, 1, 1), onp.Array1D[np.complex128])
+assert_type(resample_poly(_py_c_2d, 1, 1), onp.ArrayND[np.complex128])
+
 assert_type(resample_poly(_f64_1d, 1, 1, window=_f64_1d), onp.Array1D[np.float64])
 assert_type(resample_poly(_f64_1d, 1, 1, window=[1.0, 2.0, 3.0]), onp.Array1D[np.float64])
 assert_type(resample_poly(_f64_1d, 1, 1, padtype="smooth"), onp.Array1D[np.float64])
 assert_type(resample_poly(_f64_1d, 1, 2, window=_c128_1d), onp.ArrayND[Any, _WA])
+assert_type(resample_poly(_f32_1d, 1, 2, window=_f32_1d), onp.Array1D[np.float32])
+assert_type(resample_poly(_f32_1d, 1, 2, window=_f64_1d), onp.Array1D[np.float64])
 
 # sosfilt
 
