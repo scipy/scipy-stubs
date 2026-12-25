@@ -5729,7 +5729,7 @@ def ttest_rel(
 @overload  # 1d +f64
 def power_divergence(
     f_obs: _AsFloat64_1D,
-    f_exp: _AsFloat64_1D | None = None,
+    f_exp: float | _AsFloat64_1D | None = None,
     ddof: int = 0,
     axis: int | None = 0,
     lambda_: PowerDivergenceStatistic | float | None = None,
@@ -5740,7 +5740,7 @@ def power_divergence(
 @overload  # 1d ~f32
 def power_divergence(
     f_obs: onp.ToJustFloat32Strict1D,
-    f_exp: onp.ToJustFloat32Strict1D | None = None,
+    f_exp: op.JustFloat | op.JustInt | onp.ToJustFloat32Strict1D | None = None,
     ddof: int = 0,
     axis: int | None = 0,
     lambda_: PowerDivergenceStatistic | float | None = None,
@@ -5751,7 +5751,7 @@ def power_divergence(
 @overload  # ?d +f64, axis=None
 def power_divergence(
     f_obs: _AsFloat64_ND,
-    f_exp: _AsFloat64_ND | None,
+    f_exp: float | _AsFloat64_ND | None,
     ddof: int,
     axis: None,
     lambda_: PowerDivergenceStatistic | float | None = None,
@@ -5762,7 +5762,7 @@ def power_divergence(
 @overload  # ?d +f64, axis=None (keyword)
 def power_divergence(
     f_obs: _AsFloat64_ND,
-    f_exp: _AsFloat64_ND | None = None,
+    f_exp: float | _AsFloat64_ND | None = None,
     ddof: int = 0,
     *,
     axis: None,
@@ -5773,7 +5773,7 @@ def power_divergence(
 @overload  # ?d +f64, keepdims=True
 def power_divergence(
     f_obs: _AsFloat64_ND,
-    f_exp: _AsFloat64_ND | None = None,
+    f_exp: float | _AsFloat64_ND | None = None,
     ddof: int = 0,
     axis: int | tuple[int, ...] | None = 0,
     lambda_: PowerDivergenceStatistic | float | None = None,
@@ -5795,7 +5795,7 @@ def power_divergence(
 @overload  # ?d ~f32, axis=None (keyword)
 def power_divergence(
     f_obs: onp.ToJustFloat32_ND,
-    f_exp: onp.ToJustFloat32_ND | None = None,
+    f_exp: op.JustFloat | op.JustInt | onp.ToJustFloat32_ND | None = None,
     ddof: int = 0,
     *,
     axis: None,
@@ -5806,7 +5806,7 @@ def power_divergence(
 @overload  # ?d ~f32, keepdims=True
 def power_divergence(
     f_obs: onp.ToJustFloat32_ND,
-    f_exp: onp.ToJustFloat32_ND | None = None,
+    f_exp: op.JustFloat | op.JustInt | onp.ToJustFloat32_ND | None = None,
     ddof: int = 0,
     axis: int | tuple[int, ...] | None = 0,
     lambda_: PowerDivergenceStatistic | float | None = None,
@@ -5817,7 +5817,7 @@ def power_divergence(
 @overload  # ?d, ddof: Nd
 def power_divergence(
     f_obs: onp.ToFloatND,
-    f_exp: onp.ToFloatND | None,
+    f_exp: _ToFloatOrND | None,
     ddof: onp.ToIntND,
     axis: int | tuple[int, ...] | None = 0,
     lambda_: PowerDivergenceStatistic | float | None = None,
@@ -5828,7 +5828,7 @@ def power_divergence(
 @overload  # ?d, ddof: Nd (keyword)
 def power_divergence(
     f_obs: onp.ToFloatND,
-    f_exp: onp.ToFloatND | None = None,
+    f_exp: _ToFloatOrND | None = None,
     *,
     ddof: onp.ToIntND,
     axis: int | tuple[int, ...] | None = 0,
@@ -5839,7 +5839,7 @@ def power_divergence(
 @overload  # fallback
 def power_divergence(
     f_obs: onp.ToFloatND,
-    f_exp: onp.ToFloatND | None = None,
+    f_exp: _ToFloatOrND | None = None,
     ddof: int = 0,
     axis: int | tuple[int, ...] | None = 0,
     lambda_: PowerDivergenceStatistic | float | None = None,
@@ -5852,7 +5852,7 @@ def power_divergence(
 @overload  # ?d +f64  (workaround)
 def chisquare(
     f_obs: _AsFloat64StrictND,
-    f_exp: _AsFloat64_ND | None = None,
+    f_exp: float | _AsFloat64_ND | None = None,
     ddof: int = 0,
     axis: int = 0,
     *,
@@ -5863,7 +5863,7 @@ def chisquare(
 @overload  # ?d ~f32  (workaround)
 def chisquare(
     f_obs: _AsFloat32StrictND,
-    f_exp: onp.ToJustFloat32_ND | None = None,
+    f_exp: op.JustFloat | op.JustInt | onp.ToJustFloat32_ND | None = None,
     ddof: int = 0,
     axis: int = 0,
     *,
@@ -5874,7 +5874,7 @@ def chisquare(
 @overload  # 1d +f64
 def chisquare(
     f_obs: _AsFloat64_1D,
-    f_exp: _AsFloat64_1D | None = None,
+    f_exp: float | _AsFloat64_1D | None = None,
     ddof: int = 0,
     axis: int | None = 0,
     *,
@@ -5885,7 +5885,7 @@ def chisquare(
 @overload  # 1d ~f32
 def chisquare(
     f_obs: onp.ToJustFloat32Strict1D,
-    f_exp: onp.ToJustFloat32Strict1D | None = None,
+    f_exp: op.JustFloat | op.JustInt | onp.ToJustFloat32Strict1D | None = None,
     ddof: int = 0,
     axis: int | None = 0,
     *,
@@ -5896,7 +5896,7 @@ def chisquare(
 @overload  # ?d +f64, axis=None
 def chisquare(
     f_obs: _AsFloat64_ND,
-    f_exp: _AsFloat64_ND | None,
+    f_exp: float | _AsFloat64_ND | None,
     ddof: int,
     axis: None,
     *,
@@ -5907,7 +5907,7 @@ def chisquare(
 @overload  # ?d +f64, axis=None (keyword)
 def chisquare(
     f_obs: _AsFloat64_ND,
-    f_exp: _AsFloat64_ND | None = None,
+    f_exp: float | _AsFloat64_ND | None = None,
     ddof: int = 0,
     *,
     axis: None,
@@ -5918,7 +5918,7 @@ def chisquare(
 @overload  # ?d +f64, keepdims=True
 def chisquare(
     f_obs: _AsFloat64_ND,
-    f_exp: _AsFloat64_ND | None = None,
+    f_exp: float | _AsFloat64_ND | None = None,
     ddof: int = 0,
     axis: int | tuple[int, ...] | None = 0,
     *,
@@ -5940,7 +5940,7 @@ def chisquare(
 @overload  # ?d ~f32, axis=None (keyword)
 def chisquare(
     f_obs: onp.ToJustFloat32_ND,
-    f_exp: onp.ToJustFloat32_ND | None = None,
+    f_exp: op.JustFloat | op.JustInt | onp.ToJustFloat32_ND | None = None,
     ddof: int = 0,
     *,
     axis: None,
@@ -5951,7 +5951,7 @@ def chisquare(
 @overload  # ?d ~f32, keepdims=True
 def chisquare(
     f_obs: onp.ToJustFloat32_ND,
-    f_exp: onp.ToJustFloat32_ND | None = None,
+    f_exp: op.JustFloat | op.JustInt | onp.ToJustFloat32_ND | None = None,
     ddof: int = 0,
     axis: int | tuple[int, ...] | None = 0,
     *,
@@ -5962,7 +5962,7 @@ def chisquare(
 @overload  # ?d, ddof: Nd
 def chisquare(
     f_obs: onp.ToFloatND,
-    f_exp: onp.ToFloatND | None,
+    f_exp: _ToFloatOrND | None,
     ddof: onp.ToIntND,
     axis: int | tuple[int, ...] | None = 0,
     *,
@@ -5973,7 +5973,7 @@ def chisquare(
 @overload  # ?d, ddof: Nd (keyword)
 def chisquare(
     f_obs: onp.ToFloatND,
-    f_exp: onp.ToFloatND | None = None,
+    f_exp: _ToFloatOrND | None = None,
     *,
     ddof: onp.ToIntND,
     axis: int | tuple[int, ...] | None = 0,
@@ -5984,7 +5984,7 @@ def chisquare(
 @overload  # fallback
 def chisquare(
     f_obs: onp.ToFloatND,
-    f_exp: onp.ToFloatND | None = None,
+    f_exp: _ToFloatOrND | None = None,
     ddof: int = 0,
     axis: int | tuple[int, ...] | None = 0,
     *,
