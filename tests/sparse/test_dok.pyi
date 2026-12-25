@@ -23,7 +23,6 @@ _f64_list: list[onp.Array1D[np.float64]]
 
 _dtype_any: np.dtype[Any]
 _shape_nd: tuple[int, ...]
-_dtype_any: np.dtype[Any]
 _dict_2d: dict[tuple[int, int], float]
 _keys_1d: list[int]
 _keys_2d: list[tuple[int, int]]
