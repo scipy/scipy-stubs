@@ -581,7 +581,7 @@ class dok_matrix(_dok_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
     def __init__(
         self: dok_matrix[np.int64],
         /,
-        arg1: Sequence[Sequence[op.JustInt] | onp.CanArrayND[np.int64]],
+        arg1: onp.CanArrayND[np.int64] | Sequence[Sequence[op.JustInt] | onp.CanArrayND[np.int64]],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyIntDType | None = None,
         copy: bool = False,

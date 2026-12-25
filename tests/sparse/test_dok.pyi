@@ -22,6 +22,7 @@ _py_c_2d: list[list[complex]]
 _f64_list: list[onp.Array1D[np.float64]]
 
 _dtype_any: np.dtype[Any]
+_i64_2d: onp.Array2D[np.int64]
 _shape_nd: tuple[int, ...]
 _dict_2d: dict[tuple[int, int], float]
 _keys_1d: list[int]
@@ -91,6 +92,7 @@ assert_type(dok_matrix(_py_c_2d), dok_matrix[np.complex128])  # pyright:ignore[r
 
 assert_type(dok_array(_py_f_2d, shape=_py_i_1d), dok_array[np.float64, tuple[int, int]])
 assert_type(dok_matrix(_py_f_2d, shape=_shape_nd), dok_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(dok_matrix(_i64_2d, dtype=int), dok_matrix[np.int64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(dok_array(dok_arr, shape=_py_i_1d), dok_array[ScalarType, tuple[int, int]])
 
 assert_type(dok_array(dok_arr, dtype=np.float64), dok_array[np.float64, tuple[int, int]])
