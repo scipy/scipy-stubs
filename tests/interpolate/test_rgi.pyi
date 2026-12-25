@@ -19,6 +19,7 @@ _solver_args: dict[str, float]
 
 assert_type(interpn((_f64_1d,), _f64_1d, _f64_1d), onp.ArrayND[np.float64])
 assert_type(interpn((_f64_1d, _f64_1d), _py_c_2d, _f64_1d), onp.ArrayND[np.complex128])
+assert_type(interpn((_f64_1d,), _f64_1d, _f64_1d, "cubic_legacy"), onp.ArrayND[np.float64])
 
 ###
 # RegularGridInterpolator
@@ -35,3 +36,4 @@ assert_type(
     RegularGridInterpolator((_f64_1d,), _f64_c128_1d, "cubic", solver=gcrotmk, solver_args=_solver_args),
     RegularGridInterpolator[Any],
 )
+assert_type(RegularGridInterpolator((_f64_1d,), _f64_1d, "cubic_legacy"), RegularGridInterpolator[np.float64])
