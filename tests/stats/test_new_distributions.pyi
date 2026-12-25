@@ -59,6 +59,7 @@ assert_type(_norm.cdf(0.5), Any)
 # Logistic
 
 assert_type(Logistic(), Logistic)
+assert_type(Logistic(tol=None), Logistic)
 
 ###
 # Uniform
