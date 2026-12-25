@@ -575,7 +575,7 @@ class multivariate_normal_gen(multi_rv_generic):
         lower_limit: onp.ToFloat | onp.ToFloatND | None = None,
         rng: onp.random.ToRNG | None = None,
     ) -> np.float64 | onp.ArrayND[np.float64]: ...
-    #
+    # NOTE: `size` is assumed to be > 1, unless it's the literal `1`
     @overload
     def rvs(
         self,
@@ -606,16 +606,20 @@ class multivariate_normal_gen(multi_rv_generic):
     ) -> onp.ArrayND[np.float64]: ...
     @overload
     def rvs(
-        self, /, mean: onp.ToFloat1D | None, cov: _ToCov, size: tuple[int, ...], random_state: onp.random.ToRNG | None = None
-    ) -> onp.ArrayND[np.float64]: ...
+        self,
+        /,
+        mean: onp.ToFloat | onp.ToFloat1D | None = None,
+        cov: _ToCov = 1,
+        size: Literal[1] | None = 1,
+        random_state: onp.random.ToRNG | None = None,
+    ) -> np.float64 | onp.ArrayND[np.float64]: ...
     @overload
     def rvs(
         self,
         /,
-        mean: onp.ToFloat1D | None = None,
-        cov: _ToCov = 1,
-        *,
-        size: tuple[int, ...],
+        mean: onp.ToFloat | onp.ToFloat1D | None,
+        cov: _ToCov,
+        size: int | tuple[int, ...],
         random_state: onp.random.ToRNG | None = None,
     ) -> onp.ArrayND[np.float64]: ...
     @overload
@@ -624,9 +628,10 @@ class multivariate_normal_gen(multi_rv_generic):
         /,
         mean: onp.ToFloat | onp.ToFloat1D | None = None,
         cov: _ToCov = 1,
-        size: int | tuple[int, ...] | None = 1,
+        *,
+        size: int | tuple[int, ...],
         random_state: onp.random.ToRNG | None = None,
-    ) -> np.float64 | onp.ArrayND[np.float64]: ...
+    ) -> onp.ArrayND[np.float64]: ...
 
     #
     def entropy(self, /, mean: onp.ToFloat | onp.ToFloat1D | None = None, cov: _ToCov = 1) -> np.float64: ...
