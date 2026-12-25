@@ -1,6 +1,6 @@
 from _typeshed import Unused
 from collections.abc import Callable, Sequence
-from typing import Any, Concatenate, Literal, SupportsIndex, TypedDict, Unpack, overload, type_check_only
+from typing import Any, Concatenate, Literal, Protocol, SupportsIndex, TypedDict, Unpack, overload, type_check_only
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -55,6 +55,10 @@ type _Derivative[DTypeT: np.dtype[np.bool | npc.number], _ScalarT: np.bool | npc
 _ScalarT = TypeVar("_ScalarT", bound=np.bool | npc.number, default=Any)
 
 @type_check_only
+class _VectorizedFunc[InputT: np.bool | npc.signedinteger | npc.inexact, OutputT: np.bool | npc.number](Protocol):
+    def __call__(self, input: onp.ArrayND[InputT], /, *, axis: tuple[int, ...]) -> onp.ArrayND[OutputT]: ...
+
+@type_check_only
 class _GaussianKwargs(TypedDict, total=False):
     truncate: float
     radius: _Ints
@@ -64,9 +68,9 @@ class _GaussianKwargs(TypedDict, total=False):
 # pyright: reportOverlappingOverload=false
 
 @overload
-def vectorized_filter(
-    input: onp.ToComplexND,
-    function: Callable[..., _ScalarT | onp.ArrayND[_ScalarT]],
+def vectorized_filter[InputT: np.bool | npc.signedinteger | npc.inexact, OutputT: np.bool | npc.number](
+    input: onp.ArrayND[InputT],
+    function: _VectorizedFunc[InputT, OutputT],
     *,
     size: _Ints | None = None,
     footprint: onp.ToComplexND | None = None,
@@ -76,7 +80,7 @@ def vectorized_filter(
     origin: onp.ToInt | onp.ToInt1D | None = None,
     axes: SupportsIndex | Sequence[SupportsIndex] | None = None,
     batch_memory: onp.ToFloat = 1_073_741_824,
-) -> onp.ArrayND[_ScalarT]: ...
+) -> onp.ArrayND[OutputT]: ...
 @overload
 def vectorized_filter(
     input: onp.ToComplexND,
