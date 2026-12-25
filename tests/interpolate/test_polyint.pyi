@@ -14,6 +14,7 @@ from scipy.interpolate import (
 py_int_1d: list[float]
 py_int_2d: list[list[float]]
 py_float_1d: list[float]
+py_mixed_1d: tuple[int, float, int]
 py_float_2d: list[list[float]]
 py_complex_2d: list[list[complex]]
 
@@ -40,6 +41,8 @@ assert_type(KroghInterpolator(i32_1d, py_float_2d), KroghInterpolator[np.float64
 assert_type(KroghInterpolator(i32_1d, py_complex_2d), KroghInterpolator[np.complex128, np.int32])
 assert_type(KroghInterpolator(i32_1d, f32_2d), KroghInterpolator[np.float64, np.int32])
 assert_type(KroghInterpolator(i32_1d, c64_2d), KroghInterpolator[np.complex128, np.int32])
+assert_type(KroghInterpolator(py_mixed_1d, py_float_2d), KroghInterpolator[np.float64, np.float64])
+assert_type(KroghInterpolator(py_mixed_1d, py_complex_2d), KroghInterpolator[np.complex128, np.float64])
 
 krogh_f_f32: KroghInterpolator[np.float64, np.float32]
 krogh_c_f32: KroghInterpolator[np.complex128, np.float32]
