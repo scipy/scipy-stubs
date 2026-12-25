@@ -221,7 +221,7 @@ class RectBivariateSpline(BivariateSpline):
 
 class SphereBivariateSpline(_BivariateSplineBase):
     @override
-    def __call__(  # type: ignore[override,unused-ignore]  # pyright: ignore[reportIncompatibleMethodOverride]  # pyrefly: ignore[bad-override]  # ty: ignore
+    def __call__(  # type: ignore[override,unused-ignore]  # pyright: ignore[reportIncompatibleMethodOverride]  # pyrefly: ignore[bad-override]  # ty: ignore[incompatible-method-override, lost-keyword-for-regular-parameter, unused-ignore-comment]
         self,
         /,
         theta: onp.ToFloat | onp.ToFloatND,
