@@ -39,6 +39,10 @@ assert_type(Bounds(f32_nd, f32_1d), Bounds[tuple[Any, ...], np.float32])
 assert_type(Bounds(f32_nd, f32_2d), Bounds[tuple[Any, ...], np.float32])
 assert_type(Bounds(f32_nd, f32_nd), Bounds[tuple[Any, ...], np.float32])
 
+assert_type(Bounds(f32_1d, f32_1d).residual(floats_1d), tuple[onp.Array1D[np.float64 | Any], onp.Array1D[np.float64 | Any]])
+assert_type(Bounds(f32_1d, f32_1d).residual(f32_1d), tuple[onp.Array1D[np.float64 | Any], onp.Array1D[np.float64 | Any]])
+assert_type(Bounds(floats_1d, floats_1d).residual(floats_1d), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
+
 ###
 # LinearConstraint
 
