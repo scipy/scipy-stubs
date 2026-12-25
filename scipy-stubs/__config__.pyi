@@ -10,16 +10,10 @@ _ConfigCompilerDict = TypedDict(
     "_ConfigCompilerDict",
     {"name": str, "version": str, "linker": str, "commands": str, "args": NotRequired[str], "linker args": NotRequired[str]},
 )
-_ConfigCompilerFortranDict = TypedDict("_ConfigCompilerFortranDict", {"version": str, "include directory": str})
+_ConfigCompilerPythranDict = TypedDict("_ConfigCompilerPythranDict", {"version": str, "include directory": str})
 _ConfigCompilersDict = TypedDict(
     "_ConfigCompilersDict",
-    {
-        "c": _ConfigCompilerDict,
-        "cython": _ConfigCompilerDict,
-        "c++": _ConfigCompilerDict,
-        "fortran": _ConfigCompilerDict,
-        "pythran": _ConfigCompilerFortranDict,
-    },
+    {"c": _ConfigCompilerDict, "cython": _ConfigCompilerDict, "c++": _ConfigCompilerDict, "pythran": _ConfigCompilerPythranDict},
 )
 
 @type_check_only
@@ -62,6 +56,9 @@ _ConfigBuildDependencyLapackDict = TypedDict(
         "has ilp64": bool,
     },
 )
+_ConfigBuildDependencyNumpyDict = TypedDict(
+    "_ConfigBuildDependencyNumpyDict", {"name": Literal["numpy"], "version": str, "detection method": str}
+)
 _ConfigBuildDependencyPybind11Dict = TypedDict(
     "_ConfigBuildDependencyPybind11Dict",
     {"name": Literal["pybind11"], "version": str, "detection method": NotRequired[str], "include directory": str},
@@ -71,12 +68,13 @@ _ConfigBuildDependencyPybind11Dict = TypedDict(
 class _ConfigBuildDependenciesDict(TypedDict):
     blas: _ConfigBuildDependencyBlasDict
     lapack: _ConfigBuildDependencyLapackDict
+    numpy: _ConfigBuildDependencyNumpyDict
     pybind11: _ConfigBuildDependencyPybind11Dict
 
 @type_check_only
 class _ConfigPythonInformationDict(TypedDict):
     path: str
-    version: Literal["3.11", "3.12", "3.13", "3.14"]
+    version: Literal["3.12", "3.13", "3.14", "3.15"]
 
 _ConfigDict = TypedDict(
     "_ConfigDict",
