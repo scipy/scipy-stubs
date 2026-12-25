@@ -56,6 +56,8 @@ def _stat_func_with_positions(x: onp.ArrayND[np.float64], positions: onp.ArrayND
 # output array provided -> returns feature count
 assert_type(label(_f64_2d, output=_i32_i64_nd), int)
 assert_type(label(_i32_2d, output=_i32_i64_nd), int)
+assert_type(label(_u8_2d, output=_u8_2d), int)
+assert_type(label(_u8_2d, output=_f64_2d), int)
 
 # no output -> (labeled_array, num_features)
 assert_type(label(_f64_2d), tuple[onp.ArrayND[np.int32], int])
