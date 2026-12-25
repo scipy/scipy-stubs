@@ -1,6 +1,7 @@
 from typing import Any, Final, Literal
 
 import numpy as np
+import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from scipy.sparse import csr_array, csr_matrix
@@ -19,8 +20,8 @@ class MaximumFlowResult:
 #
 def maximum_flow(
     csgraph: csr_array[npc.integer] | csr_matrix[npc.integer],
-    source: int,
-    sink: int,
+    source: onp.ToInt,
+    sink: onp.ToInt,
     *,
     method: Literal["edmonds_karp", "dinic"] = "dinic",
 ) -> MaximumFlowResult: ...
