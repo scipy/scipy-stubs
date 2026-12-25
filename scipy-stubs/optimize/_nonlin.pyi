@@ -41,11 +41,15 @@ type _TolNorm = Callable[[onp.Array1D[np.float64]], onp.ToFloat] | Callable[[onp
 
 type _Callback = (
     Callable[[onp.Array1D[np.float64], onp.Array1D[np.float64]], Unused]
+    | Callable[[onp.Array1D[np.float32], onp.Array1D[np.float32]], Unused]
     | Callable[[onp.Array1D[np.complex128], onp.Array1D[np.complex128]], Unused]
+    | Callable[[onp.Array1D[np.complex64], onp.Array1D[np.complex64]], Unused]
 )  # fmt: skip
 type _ResidFunc = (
     Callable[[onp.ArrayND[np.float64, Any]], onp.ToComplex | onp.ToComplexND]
+    | Callable[[onp.ArrayND[np.float32, Any]], onp.ToComplex | onp.ToComplexND]
     | Callable[[onp.ArrayND[np.complex128, Any]], onp.ToComplex | onp.ToComplexND]
+    | Callable[[onp.ArrayND[np.complex64, Any]], onp.ToComplex | onp.ToComplexND]
 )  # fmt: skip
 
 _InexactT_co = TypeVar("_InexactT_co", bound=_Inexact, default=_Inexact, covariant=True)

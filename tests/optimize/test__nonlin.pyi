@@ -24,9 +24,11 @@ type _Float64ND = onp.ArrayND[np.float64 | Any]
 
 def _F(x: onp.ArrayND[np.float64]) -> float: ...
 def _F_nd(x: onp.ArrayND[np.float64]) -> onp.ArrayND[np.float64]: ...
+def _F_f32(x: onp.ArrayND[np.float32]) -> onp.ArrayND[np.float32]: ...
 def _norm(x: onp.Array1D[np.float64]) -> float: ...
 def _callback(x: onp.Array1D[np.float64], f: onp.Array1D[np.float64]) -> None: ...
 
+_f32_1d: onp.Array1D[np.float32]
 _M_dense: onp.Array2D[np.float64]
 _M_sparse: csr_array[np.float64, tuple[int, int]]
 
@@ -74,6 +76,7 @@ assert_type(diagbroyden(_F, [1.0, 2.0], tol_norm=_norm), _Float64ND)
 assert_type(excitingmixing(_F, [1.0, 2.0], tol_norm=_norm), _Float64ND)
 assert_type(newton_krylov(_F, [1.0, 2.0], tol_norm=_norm), _Float64ND)
 assert_type(newton_krylov(_F_nd, [1.0, 2.0]), _Float64ND)
+assert_type(newton_krylov(_F_f32, _f32_1d), _Float64ND)
 assert_type(newton_krylov(_F_nd, [1.0, 2.0], inner_M=_M_dense), _Float64ND)
 assert_type(newton_krylov(_F_nd, [1.0, 2.0], inner_M=_M_sparse), _Float64ND)
 assert_type(newton_krylov(_F_nd, [1.0, 2.0], method=minres), _Float64ND)
