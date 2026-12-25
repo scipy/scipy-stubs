@@ -187,6 +187,8 @@ assert_type(multivariate_normal.rvs(cov=_f_2d, size=None), onp.ArrayND[np.float6
 
 assert_type(multivariate_normal.marginal(0).rvs(), np.float64)
 assert_type(multivariate_normal(_f_1d).marginal(0).rvs(), np.float64)
+assert_type(multivariate_normal.marginal(_i64, _f_1d).rvs(), np.float64)
+assert_type(multivariate_normal(_f_1d).marginal(_i64).rvs(), np.float64)
 assert_type(multivariate_normal.marginal(_i_1d).rvs(), np.float64)
 assert_type(multivariate_normal().marginal(_i_1d).rvs(), np.float64)
 assert_type(multivariate_normal.marginal(_i_1d, None, _f_2d).rvs(), onp.Array1D[np.float64])
@@ -604,6 +606,8 @@ assert_type(multivariate_t(shape=_f_2d, df=None).rvs(), onp.Array1D[np.float64])
 
 assert_type(multivariate_t.marginal(0).rvs(), np.float64)
 assert_type(multivariate_t(_f_1d).marginal(0).rvs(), np.float64)
+assert_type(multivariate_t.marginal(_i64, _f_1d).rvs(), np.float64)
+assert_type(multivariate_t(_f_1d).marginal(_i64).rvs(), np.float64)
 assert_type(multivariate_t.marginal(_i_1d).rvs(), np.float64)
 assert_type(multivariate_t().marginal(_i_1d).rvs(), np.float64)
 assert_type(multivariate_t.marginal(_i_1d, None, _f_2d).rvs(), onp.Array1D[np.float64])
