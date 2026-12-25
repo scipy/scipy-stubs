@@ -32,9 +32,12 @@ type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
 ###
 
 #
+@overload
 def spline_filter[InexactDT: npc.inexact32 | npc.inexact64](
     Iin: onp.ArrayND[InexactDT], lmbda: onp.ToFloat = 5.0
 ) -> onp.Array2D[InexactDT]: ...
+@overload
+def spline_filter(Iin: onp.ToJustFloat64_2D, lmbda: onp.ToFloat = 5.0) -> onp.Array2D[np.float64]: ...
 
 # NOTE: Mypy reports a false positive `overload-overlap` error with `numpy<2.1`.
 # mypy: disable-error-code=overload-overlap
