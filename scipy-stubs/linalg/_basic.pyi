@@ -1247,9 +1247,9 @@ def solve_circulant[InexactT: np.float32 | np.complex64](
     baxis: int = 0,
     outaxis: int = 0,
 ) -> onp.Array2D[InexactT]: ...
-@overload  # 1d T:inexact32, Nd T:inexact32
+@overload  # Nd T:inexact32, Nd T:inexact32
 def solve_circulant[InexactT: np.float32 | np.complex64](
-    c: onp.Array1D[InexactT],
+    c: onp.Array1D[InexactT] | op.Just[onp.ArrayND[InexactT]],
     b: onp.ArrayND[InexactT],
     singular: _Singular = "raise",
     tol: float | None = None,

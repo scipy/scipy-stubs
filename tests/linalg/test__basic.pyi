@@ -47,6 +47,7 @@ f32_1d: onp.Array1D[np.float32]
 f32_2d: onp.Array2D[np.float32]
 f32_3d: onp.Array3D[np.float32]
 f32_nd: onp.ArrayND[np.float32]
+f32_1d_mmap: np.memmap[tuple[int], np.dtype[np.float32]]
 
 f64_1d: onp.Array1D[np.float64]
 f64_2d: onp.Array2D[np.float64]
@@ -354,7 +355,8 @@ assert_type(solve_circulant(f16_2d, f16_1d), onp.ArrayND[np.float64 | Any])
 assert_type(solve_circulant(f32_1d, f32_1d), onp.Array1D[np.float32])
 assert_type(solve_circulant(f32_1d, f32_2d), onp.Array2D[np.float32])
 assert_type(solve_circulant(f32_1d, f32_3d), onp.ArrayND[np.float32])
-assert_type(solve_circulant(f32_2d, f32_1d), onp.ArrayND[np.float64 | Any])
+assert_type(solve_circulant(f32_2d, f32_1d), onp.ArrayND[np.float32])
+assert_type(solve_circulant(f32_1d_mmap, f32_3d), onp.ArrayND[np.float32])
 
 assert_type(solve_circulant(f64_1d, f64_1d), onp.Array1D[np.float64])
 assert_type(solve_circulant(f64_1d, f64_2d), onp.Array2D[np.float64])
@@ -369,7 +371,7 @@ assert_type(solve_circulant(f80_2d, f80_1d), onp.ArrayND[np.float64 | Any])
 assert_type(solve_circulant(c64_1d, c64_1d), onp.Array1D[np.complex64])
 assert_type(solve_circulant(c64_1d, c64_2d), onp.Array2D[np.complex64])
 assert_type(solve_circulant(c64_1d, c64_3d), onp.ArrayND[np.complex64])
-assert_type(solve_circulant(c64_2d, c64_1d), onp.ArrayND[np.complex128 | Any])
+assert_type(solve_circulant(c64_2d, c64_1d), onp.ArrayND[np.complex64])
 
 assert_type(solve_circulant(c128_1d, c128_1d), onp.Array1D[np.complex128])
 assert_type(solve_circulant(c128_1d, c128_2d), onp.Array2D[np.complex128])
