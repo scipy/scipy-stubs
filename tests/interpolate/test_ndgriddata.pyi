@@ -16,6 +16,7 @@ vals_c: onp.Array1D[np.complex128]
 xi: onp.Array2D[np.float64]
 _tri: Delaunay
 _f: float
+_py_f_1d: list[float]
 _py_f_2d: list[list[float]]
 _py_c_2d: list[list[complex]]
 
@@ -71,3 +72,4 @@ assert_type(ct_c.grad, onp.Array3D[np.complex128])
 
 assert_type(griddata(pts_2d, vals_f, (_f, _f)), onp.ArrayND[np.float64])
 assert_type(griddata(pts_2d, vals_c, xi), onp.ArrayND[np.complex128])
+assert_type(griddata(vals_f, vals_f, _py_f_1d), onp.ArrayND[np.float64])
