@@ -46,6 +46,11 @@ from scipy.signal import (
 
 ###
 
+# workaround for a strange bug in pyright's overlapping overload detection with `numpy<2.1`
+type _WA = tuple[int] | tuple[Any, ...]
+
+###
+
 _py_f: float
 _py_c: complex
 _f32: np.float32
@@ -151,6 +156,8 @@ assert_type(convolve(_c64_1d, _c64_1d), onp.Array1D[np.complex64])
 assert_type(convolve(_c128_1d, _c128_1d), onp.Array1D[np.complex128])
 assert_type(convolve(_f64_nd, _f64_nd), onp.ArrayND[np.float64])
 assert_type(convolve(_f64_2d, _f64_nd), onp.ArrayND[np.float64])
+assert_type(convolve(_f32_1d, _f64_1d), onp.ArrayND[np.float64])
+assert_type(convolve(_f64_nd, _c64_nd), onp.ArrayND[Any, _WA])
 assert_subtype[onp.ArrayND[np.float64]](convolve(_any_nd, _any_nd))
 
 # correlate (same as convolve)
@@ -166,6 +173,8 @@ assert_type(correlate(_c64_1d, _c64_1d), onp.Array1D[np.complex64])
 assert_type(correlate(_c128_1d, _c128_1d), onp.Array1D[np.complex128])
 assert_type(correlate(_f64_nd, _f64_nd), onp.ArrayND[np.float64])
 assert_type(correlate(_f64_2d, _f64_nd), onp.ArrayND[np.float64])
+assert_type(correlate(_f32_1d, _f64_1d), onp.ArrayND[np.float64])
+assert_type(correlate(_f64_nd, _c64_nd), onp.ArrayND[Any, _WA])
 assert_subtype[onp.ArrayND[np.float64]](correlate(_any_nd, _any_nd))
 
 # convolve2d (same as correlate2d)

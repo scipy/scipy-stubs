@@ -147,13 +147,13 @@ def choose_conv_method(
 @overload  # ?d, Nd generic  (workaround)
 def convolve[ScalarT: npc.number | np.bool](
     in1: onp.ArrayND[ScalarT, _JustAnyShape],
-    in2: onp.CanArrayND[ScalarT],
+    in2: op.Just[onp.ArrayND[ScalarT]],
     mode: onp.ConvolveMode = "full",
     method: _ToConvMethod = "auto",
 ) -> onp.ArrayND[ScalarT]: ...
 @overload  # Nd, ?d generic  (workaround)
 def convolve[ScalarT: npc.number | np.bool](
-    in1: onp.CanArrayND[ScalarT],
+    in1: op.Just[onp.ArrayND[ScalarT]],
     in2: onp.ArrayND[ScalarT, _JustAnyShape],
     mode: onp.ConvolveMode = "full",
     method: _ToConvMethod = "auto",
@@ -161,7 +161,7 @@ def convolve[ScalarT: npc.number | np.bool](
 @overload  # generic
 def convolve[AnyShapeT: (_1D, _2D, _3D), ScalarT: npc.number | np.bool](
     in1: nptc.CanArray[AnyShapeT, np.dtype[ScalarT]],
-    in2: nptc.CanArray[AnyShapeT, np.dtype[ScalarT]],
+    in2: op.Just[onp.ArrayND[ScalarT]],
     mode: onp.ConvolveMode = "full",
     method: _ToConvMethod = "auto",
 ) -> onp.ArrayND[ScalarT, AnyShapeT]: ...
@@ -202,13 +202,13 @@ def convolve(
 @overload  # ?d, Nd generic  (workaround)
 def correlate[ScalarT: npc.number | np.bool](
     in1: onp.ArrayND[ScalarT, _JustAnyShape],
-    in2: onp.CanArrayND[ScalarT],
+    in2: op.Just[onp.ArrayND[ScalarT]],
     mode: onp.ConvolveMode = "full",
     method: _ToConvMethod = "auto",
 ) -> onp.ArrayND[ScalarT]: ...
 @overload  # Nd, ?d generic  (workaround)
 def correlate[ScalarT: npc.number | np.bool](
-    in1: onp.CanArrayND[ScalarT],
+    in1: op.Just[onp.ArrayND[ScalarT]],
     in2: onp.ArrayND[ScalarT, _JustAnyShape],
     mode: onp.ConvolveMode = "full",
     method: _ToConvMethod = "auto",
@@ -216,7 +216,7 @@ def correlate[ScalarT: npc.number | np.bool](
 @overload  # generic
 def correlate[AnyShapeT: (_1D, _2D, _3D), ScalarT: npc.number | np.bool](
     in1: nptc.CanArray[AnyShapeT, np.dtype[ScalarT]],
-    in2: nptc.CanArray[AnyShapeT, np.dtype[ScalarT]],
+    in2: op.Just[onp.ArrayND[ScalarT]],
     mode: onp.ConvolveMode = "full",
     method: _ToConvMethod = "auto",
 ) -> onp.ArrayND[ScalarT, AnyShapeT]: ...
