@@ -427,15 +427,17 @@ assert_type(sparse.bmat([[dia_mat]], dtype=np.int_), sparse.coo_matrix[np.int_])
 assert_type(sparse.bmat([[bsr_arr]]), sparse.coo_array[ScalarType, tuple[int, int]])
 assert_type(sparse.bmat([[dia_arr]], dtype=np.int_), sparse.coo_array[np.int_, tuple[int, int]])
 # NOTE: mypy reports false positive errors here, because of join vs. union approach
-assert_type(sparse.bmat([[csr_mat], [None]]), sparse.coo_matrix[ScalarType] | Any)  # type: ignore[assert-type,arg-type]
+assert_type(sparse.bmat([[csr_mat], [None]]), sparse.coo_matrix[ScalarType] | Any)  # type: ignore[assert-type]
 assert_type(sparse.bmat([[dok_mat], [None]], dtype=np.complex64), sparse.coo_matrix[np.complex64] | Any)
-assert_type(sparse.bmat([[csr_arr], [None]]), sparse.coo_array[ScalarType, tuple[int, int]] | Any)  # type: ignore[assert-type,arg-type]
+assert_type(sparse.bmat([[csr_arr], [None]]), sparse.coo_array[ScalarType, tuple[int, int]] | Any)  # type: ignore[assert-type]
 assert_type(sparse.bmat([[dok_arr], [None]], dtype=np.complex64), sparse.coo_array[np.complex64, tuple[int, int]] | Any)
 assert_type(sparse.bmat([[_spbase_2d, None]]), sparse.coo_array[ScalarType, tuple[int, int]] | Any)
 assert_type(sparse.bmat(_blocks_mixed), sparse.coo_array[ScalarType, tuple[int, int]] | Any)
 assert_type(sparse.bmat([[_spbase_2d, None]], dtype=np.complex64), sparse.coo_array[np.complex64, tuple[int, int]] | Any)
 assert_type(sparse.bmat(_blocks_mixed, dtype=np.complex64), sparse.coo_array[np.complex64, tuple[int, int]] | Any)
 assert_type(sparse.bmat([[csr_mat]], format="csr"), _SpMatrix[ScalarType])
+assert_type(sparse.bmat([[csr_arr, None], [None, csr_arr]], format="csr"), Any)
+assert_type(sparse.bmat(_blocks_mixed, format="csr"), Any)
 assert_type(sparse.bmat([[csr_mat]], format="csc", dtype=sctype), _SpMatrix[ScalarType])
 assert_type(sparse.bmat([[csr_mat]], format="csc", dtype=np.float64), _SpMatrix[np.float64])
 assert_type(
