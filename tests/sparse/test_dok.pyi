@@ -22,6 +22,9 @@ _f64_list: list[onp.Array1D[np.float64]]
 
 _shape_nd: tuple[int, ...]
 _dict_2d: dict[tuple[int, int], float]
+_keys_1d: list[int]
+_keys_2d: list[tuple[int, int]]
+_keys_any: list[Any]
 
 _dok_c64: dok_array[np.complex64, tuple[int, int]]
 _dok_c128: dok_array[np.complex128, tuple[int, int]]
@@ -168,6 +171,18 @@ del dok_vec[1]
 assert_type(dok_arr.update(_dict_2d), None)
 assert_type(dok_arr.update(dok_arr), None)
 assert_type(dok_arr.update(_dict_2d.items()), None)
+
+# .fromkeys()
+assert_type(dok_array.fromkeys(_keys_1d), dok_array[np.int_, tuple[int]])
+assert_type(dok_array.fromkeys(_keys_1d, True), dok_array[np.bool, tuple[int]])
+assert_type(dok_array.fromkeys(_keys_1d, np.float32(1)), dok_array[np.float32, tuple[int]])
+assert_type(dok_array.fromkeys(_keys_1d, 1.0), dok_array[np.float64, tuple[int]])
+assert_type(dok_array.fromkeys(_keys_1d, 1j), dok_array[np.complex128, tuple[int]])
+assert_type(dok_array.fromkeys(_keys_2d), dok_array[np.int_, tuple[int, int]])
+assert_type(dok_array.fromkeys(_keys_2d, 1.0), dok_array[np.float64, tuple[int, int]])
+assert_type(dok_array.fromkeys(_keys_any, 1.0), dok_array[np.float64, tuple[Any, ...]])
+assert_type(dok_matrix.fromkeys(_keys_2d), dok_matrix[np.int_])
+assert_type(dok_matrix.fromkeys(_keys_2d, 1.0), dok_matrix[np.float64])
 
 # .T
 assert_type(dok_vec.T, dok_array[ScalarType, tuple[int]])
