@@ -16,6 +16,7 @@ def _custmin(
 
 bracket: None
 bounds: tuple[float, float]
+options: dict[str, float]
 arr_1d: onp.Array1D[np.float64]
 
 res = minimize_scalar(f)
@@ -49,3 +50,4 @@ res = minimize_scalar(f_nd, bounds=bounds)
 
 assert_type(minimize_scalar(f, bracket, bounds, (), _custmin), OptimizeResult)
 assert_type(minimize_scalar(f, bracket=arr_1d, method=_custmin), OptimizeResult)
+res = minimize_scalar(f, options=options)

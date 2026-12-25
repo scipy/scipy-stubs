@@ -38,6 +38,7 @@ _bool_1d: onp.Array1D[np.bool]
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 _f64_nd: onp.ArrayND[np.float64]
+_options: dict[str, float]
 _f64_1d_list: list[onp.Array1D[np.float64]]
 _constraint = {"type": "ineq", "fun": _g_1d}
 
@@ -58,6 +59,7 @@ assert_type(minimize(_f_jac_f32, _f64_1d, jac=True).fun, np.float32)
 assert_type(minimize(_f_jac_f32, _f64_1d, (), "SLSQP", True).fun, np.float32)
 assert_type(minimize(_f_jac_over, _f64_1d, method="L-BFGS-B", jac=True).fun, float)
 assert_type(minimize(_f_jac_over, _f64_1d, (), "L-BFGS-B", True).fun, float)
+assert_type(minimize(_f_float, _f64_1d, method="L-BFGS-B", options=_options).fun, float)
 assert_type(minimize(_f_float, _f64_1d, method="L-BFGS-B", options={"workers": 2}).fun, float)
 assert_type(minimize(_f_float, _f64_1d, method="TNC", options={"scale": _f64_1d, "offset": _f64_1d}).fun, float)
 
