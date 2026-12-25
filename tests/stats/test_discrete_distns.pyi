@@ -32,6 +32,8 @@ from scipy.stats import (
 _py_i_1d: list[int]
 _py_f_1d: list[float]
 
+def _f64_1d_to_f(x: onp.Array1D[np.float64], /) -> float: ...
+
 assert_subtype[rv_discrete](bernoulli)
 assert_subtype[rv_discrete](betabinom)
 assert_subtype[rv_discrete](betanbinom)
@@ -88,5 +90,7 @@ assert_type(_frozen.expect(lambda k: k, maxcount=2000), np.float64)
 assert_type(_frozen.expect(lambda k: k, tolerance=1e-8), np.float64)
 assert_type(_frozen.expect(lambda k: k, chunksize=64), np.float64)
 assert_type(_frozen.expect(lambda _: 1), np.float64)
+assert_type(_frozen.expect(_f64_1d_to_f), np.float64)
 assert_type(poisson.expect(lambda _: 1, args=(2,), lb=3), np.float64)
+assert_type(poisson.expect(_f64_1d_to_f, args=(2,)), np.float64)
 assert_type(poisson_binom.expect(lambda k: k, args=(_py_f_1d,)), np.float64)

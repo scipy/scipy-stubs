@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from typing import ClassVar, Final, Literal, final, override
+from typing import Any, ClassVar, Final, Literal, final, override
 
 import numpy as np
 import optype.numpy as onp
@@ -74,7 +74,7 @@ class poisson_binom_gen(rv_discrete):
     def expect(
         self,
         /,
-        func: Callable[[onp.Array1D[np.int_]], onp.ToFloat | onp.ToFloatND] | None = None,
+        func: Callable[[onp.Array1D[Any]], onp.ToFloat | onp.ToFloatND] | None = None,
         args: tuple[onp.ToFloat | onp.ToFloat1D, ...] = (),
         loc: onp.ToFloat = 0,
         lb: onp.ToInt | None = None,
