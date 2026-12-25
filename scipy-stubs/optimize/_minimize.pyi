@@ -174,6 +174,7 @@ class _MinimizeScalarResult(_MinimizeScalarResultBase):
     message: LiteralString
     nit: int
     nfev: int
+    status: int  # requires `bounds`
 
 ###
 
