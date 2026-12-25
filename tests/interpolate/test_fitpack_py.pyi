@@ -53,7 +53,8 @@ assert_type(splev(_f64_1d, tck_1d), _FloatND)
 assert_type(splev(2.5, tck_2d), list[_FloatND])
 assert_type(splev(_f64_1d, tck_2d), list[_FloatND])
 assert_type(splev(_f64_1d, tck_prep), list[_FloatND])
-assert_type(splev(_f64_1d, tck_nd), _FloatND | list[_FloatND])
+assert_type(splev(_f64_1d, tck_nd), _FloatND | Any)
+assert_type(splev(_f64_1d, [_f64_1d, _f64_1d, 3]), _FloatND | Any)
 assert_type(splev(_f64_1d, tck_any), Any)
 
 ###
