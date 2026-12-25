@@ -77,6 +77,7 @@ props_h["left_thresholds"]  # type: ignore[typeddict-item]  # pyright: ignore[re
 props_h["prominences"]  # type: ignore[typeddict-item]  # pyright: ignore[reportGeneralTypeIssues]  # pyrefly: ignore[bad-typed-dict-key]
 props_h["widths"]  # type: ignore[typeddict-item]  # pyright: ignore[reportGeneralTypeIssues]  # pyrefly: ignore[bad-typed-dict-key]
 props_h["plateau_sizes"]  # type: ignore[typeddict-item]  # pyright: ignore[reportGeneralTypeIssues]  # pyrefly: ignore[bad-typed-dict-key]
+assert_type(find_peaks(_f64_1d, height=(None, _f64_1d))[0], _Int1D)
 
 # {threshold}
 _, props_t = find_peaks(_f64_1d, threshold=_f64_1d)
