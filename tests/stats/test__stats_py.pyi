@@ -1267,6 +1267,8 @@ assert_type(power_divergence(_f64_1d), Power_divergenceResult[np.float64])
 assert_type(power_divergence(_f32_1d), Power_divergenceResult[np.float32])
 assert_type(power_divergence(_f64_1d, 2.5), Power_divergenceResult[np.float64])
 assert_type(power_divergence(_f32_1d, 2.5), Power_divergenceResult[np.float32])
+assert_type(power_divergence(_f64_nd), Power_divergenceResult[np.float64 | Any])
+assert_type(power_divergence(_f32_nd), Power_divergenceResult[np.float32 | Any])  # pyrefly:ignore[assert-type]
 assert_type(power_divergence(_f64_nd, axis=None), Power_divergenceResult[np.float64])
 assert_type(power_divergence(_f64_nd, 2.5, axis=None), Power_divergenceResult[np.float64])
 assert_type(power_divergence(_f64_nd, axis=(1, 2), keepdims=True), Power_divergenceResult[onp.ArrayND[np.float64]])
