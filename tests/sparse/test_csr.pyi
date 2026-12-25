@@ -43,6 +43,7 @@ csr_matrix(1)  # type: ignore[call-overload]  # pyright: ignore[reportArgumentTy
 
 assert_type(csr_array((2,)), csr_array[np.float64, tuple[int]])
 assert_type(csr_array((2, 3)), csr_array[np.float64, tuple[int, int]])
+assert_type(csr_array(_shape_nd), csr_array[np.float64, tuple[Any, ...]])
 assert_type(csr_array((2,), dtype=np.bool), csr_array[np.bool, tuple[int]])
 assert_type(csr_array((2, 3), dtype=np.bool), csr_array[np.bool, tuple[int, int]])
 assert_type(csr_array((2,), dtype=bool), csr_array[np.bool, tuple[int]])

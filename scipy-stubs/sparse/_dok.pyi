@@ -269,7 +269,7 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
     def __init__[ST: _Scalar](
         self: dok_array[ST, _1D],
         /,
-        arg1: Sequence[ST],
+        arg1: list[ST],
         shape: _ToShape1D | None = None,
         dtype: None = None,
         copy: bool = False,
@@ -379,7 +379,7 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
     def __init__(
         self: dok_array[np.int64, _1D],
         /,
-        arg1: _ToShape1D | onp.ToJustInt64Strict1D,
+        arg1: _ToShape1D | list[int] | onp.CanArray1D[np.int64],
         shape: _ToShape1D | None = None,
         dtype: onp.AnyIntDType | None = None,
         copy: bool = False,
