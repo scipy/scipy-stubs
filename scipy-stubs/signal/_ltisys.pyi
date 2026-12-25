@@ -218,6 +218,17 @@ class lti(LinearTimeInvariant[_ZerosT_co, _PolesT_co, None], Generic[_ZerosT_co,
         self, /, dt: DTT, method: _DiscretizeMethod = "zoh", alpha: float | None = None
     ) -> dlti[_ZerosT_co, _PolesT_co, DTT]: ...
 
+    #
+    @override
+    @type_check_only
+    def to_tf(self, /) -> TransferFunctionContinuous[_PolesT_co]: ...
+    @override
+    @type_check_only
+    def to_zpk(self, /) -> ZerosPolesGainContinuous[_ZerosT_co, _PolesT_co]: ...
+    @override
+    @type_check_only
+    def to_ss(self, /) -> StateSpaceContinuous[_ZerosT_co, _PolesT_co]: ...
+
 #
 class dlti(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Generic[_ZerosT_co, _PolesT_co, _DTT_co]):
     @overload  # +float, +float
@@ -270,6 +281,17 @@ class dlti(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Generic[_ZerosT
     def freqresp(
         self, /, w: onp.ToFloat1D | None = None, n: int = 10_000, whole: onp.ToBool = False
     ) -> tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]]: ...
+
+    #
+    @override
+    @type_check_only
+    def to_tf(self, /) -> TransferFunctionDiscrete[_PolesT_co, _DTT_co]: ...
+    @override
+    @type_check_only
+    def to_zpk(self, /) -> ZerosPolesGainDiscrete[_ZerosT_co, _PolesT_co, _DTT_co]: ...
+    @override
+    @type_check_only
+    def to_ss(self, /) -> StateSpaceDiscrete[_ZerosT_co, _PolesT_co, _DTT_co]: ...
 
 #
 class TransferFunction(LinearTimeInvariant[_PolesT_co, _PolesT_co, _DTT_co], Generic[_PolesT_co, _DTT_co]):
@@ -379,6 +401,10 @@ class TransferFunctionContinuous(TransferFunction[_PolesT_co, None], lti[_PolesT
     @override
     def to_tf(self, /) -> Self: ...
     @override
+    def to_zpk(self, /) -> ZerosPolesGainContinuous[_PolesT_co, _PolesT_co]: ...
+    @override
+    def to_ss(self, /) -> StateSpaceContinuous[_PolesT_co, _PolesT_co]: ...
+    @override
     def to_discrete[DTT: onp.ToComplex | None](
         self, /, dt: DTT, method: _DiscretizeMethod = "zoh", alpha: float | None = None
     ) -> TransferFunctionDiscrete[_PolesT_co, DTT]: ...
@@ -405,6 +431,14 @@ class TransferFunctionDiscrete(
     def output(
         self, /, u: _ToFloat012D | None, t: onp.ToFloat1D, x0: onp.ToFloat1D | None = None
     ) -> tuple[_Float64_1D, _Float64_2D]: ...
+
+    #
+    @override
+    def to_tf(self, /) -> Self: ...
+    @override
+    def to_zpk(self, /) -> ZerosPolesGainDiscrete[_PolesT_co, _PolesT_co, _DTT_co]: ...
+    @override
+    def to_ss(self, /) -> StateSpaceDiscrete[_PolesT_co, _PolesT_co, _DTT_co]: ...
 
 #
 class ZerosPolesGain(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Generic[_ZerosT_co, _PolesT_co, _DTT_co]):
@@ -521,8 +555,18 @@ class ZerosPolesGain(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Gener
 class ZerosPolesGainContinuous(
     ZerosPolesGain[_ZerosT_co, _PolesT_co, None], lti[_ZerosT_co, _PolesT_co], Generic[_ZerosT_co, _PolesT_co]
 ):
+    @overload  # ~integer
+    @override
+    def to_tf(self: ZerosPolesGainContinuous[npc.integer, npc.integer], /) -> TransferFunctionContinuous[np.float64]: ...
+    @overload  # fallback
+    def to_tf(self, /) -> TransferFunctionContinuous[_PolesT_co]: ...
     @override
     def to_zpk(self, /) -> Self: ...
+    @overload  # ~integer
+    @override
+    def to_ss(self: ZerosPolesGainContinuous[npc.integer, npc.integer], /) -> StateSpaceContinuous[np.float64, np.float64]: ...
+    @overload  # fallback
+    def to_ss(self, /) -> StateSpaceContinuous[_ZerosT_co, _PolesT_co]: ...
     # NOTE: real zeros and poles can become complex, depending on the values
     @overload  # +f64
     @override
@@ -602,6 +646,24 @@ class ZerosPolesGainDiscrete(
     def output(
         self, /, u: _ToFloat012D | None, t: onp.ToFloat1D, x0: onp.ToFloat1D | None = None
     ) -> tuple[_Float64_1D, _Float64_2D]: ...
+
+    #
+    @overload  # ~integer
+    @override
+    def to_tf(
+        self: ZerosPolesGainDiscrete[npc.integer, npc.integer, _DTT_co], /
+    ) -> TransferFunctionDiscrete[np.float64, _DTT_co]: ...
+    @overload  # fallback
+    def to_tf(self, /) -> TransferFunctionDiscrete[_PolesT_co, _DTT_co]: ...
+    @override
+    def to_zpk(self, /) -> Self: ...
+    @overload  # ~integer
+    @override
+    def to_ss(
+        self: ZerosPolesGainDiscrete[npc.integer, npc.integer, _DTT_co], /
+    ) -> StateSpaceDiscrete[np.float64, np.float64, _DTT_co]: ...
+    @overload  # fallback
+    def to_ss(self, /) -> StateSpaceDiscrete[_ZerosT_co, _PolesT_co, _DTT_co]: ...
 
 class StateSpace(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Generic[_ZerosT_co, _PolesT_co, _DTT_co]):
     __array_priority__: ClassVar[float] = 100.0
@@ -757,6 +819,10 @@ class StateSpaceContinuous(
     StateSpace[_ZerosT_co, _PolesT_co, None], lti[_ZerosT_co, _PolesT_co], Generic[_ZerosT_co, _PolesT_co]
 ):
     @override
+    def to_tf(self, /, *, input: onp.ToInt = 0) -> TransferFunctionContinuous[_PolesT_co]: ...
+    @override
+    def to_zpk(self, /, *, input: onp.ToInt = 0) -> ZerosPolesGainContinuous[_ZerosT_co, _PolesT_co]: ...
+    @override
     def to_ss(self, /) -> Self: ...
     @override
     def to_discrete[DTT: onp.ToComplex | None](
@@ -819,6 +885,14 @@ class StateSpaceDiscrete(
     def output(
         self, /, u: _ToFloat012D | None, t: onp.ToFloat1D, x0: onp.ToFloat1D | None = None
     ) -> tuple[_Float64_1D, _Float64_2D, _Float64_2D]: ...
+
+    #
+    @override
+    def to_tf(self, /, *, input: onp.ToInt = 0) -> TransferFunctionDiscrete[_PolesT_co, _DTT_co]: ...
+    @override
+    def to_zpk(self, /, *, input: onp.ToInt = 0) -> ZerosPolesGainDiscrete[_ZerosT_co, _PolesT_co, _DTT_co]: ...
+    @override
+    def to_ss(self, /) -> Self: ...
 
 # NOTE: Only used as return type of `place_poles`.
 @final

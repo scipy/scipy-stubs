@@ -141,6 +141,10 @@ assert_type(TransferFunction(_f64_1d, _f32_1d, dt=0.1), TransferFunctionDiscrete
 assert_type(TransferFunction(_f64_1d, _f64_1d, dt=0.1), TransferFunctionDiscrete[np.float64, float])  # type: ignore[assert-type]
 assert_type(TransferFunction(_f64, _f64), TransferFunctionContinuous[np.float64 | Any])  # type: ignore[assert-type]
 assert_type(TransferFunction(_f64, _f64_1d, dt=0.1), TransferFunctionDiscrete[_F32_64, float])  # type: ignore[assert-type]
+assert_type(_tf_cont_f64.to_zpk(), ZerosPolesGainContinuous[np.float64, np.float64])
+assert_type(_tf_cont_f64.to_ss(), StateSpaceContinuous[np.float64, np.float64])
+assert_type(_tf_disc_f64.to_zpk(), ZerosPolesGainDiscrete[np.float64, np.float64, float])
+assert_type(_tf_disc_f64.to_ss(), StateSpaceDiscrete[np.float64, np.float64, float])
 
 # ZerosPolesGain
 assert_type(ZerosPolesGain(_zpk_cont_f32), ZerosPolesGainContinuous[np.float32, np.float32])  # type: ignore[assert-type]
@@ -155,8 +159,11 @@ assert_type(ZerosPolesGain(_i64_1d, _i64_1d, 5, dt=0.1), ZerosPolesGainDiscrete[
 assert_type(ZerosPolesGain(_u8_1d, _u8_1d, 5, dt=0.1), ZerosPolesGainDiscrete[Any, np.float64 | Any, float])  # type: ignore[assert-type]
 assert_type(ZerosPolesGain(_f64_1d, _f64_1d, 5, dt=0.1), ZerosPolesGainDiscrete[np.float64, np.float64, float])  # type: ignore[assert-type]
 assert_type(ZerosPolesGain(_c128_1d, _f64_1d, 5, dt=0.1), ZerosPolesGainDiscrete[np.complex128, np.float64, float])  # type: ignore[assert-type]
-assert_type(_zpk_cont_i64.to_tf(), TransferFunction[np.float64, None])
-assert_type(_zpk_cont_i64.to_ss(), StateSpace[np.float64, np.float64, None])
+assert_type(_zpk_cont_i64.to_tf(), TransferFunctionContinuous[np.float64])
+assert_type(_zpk_cont_i64.to_ss(), StateSpaceContinuous[np.float64, np.float64])
+assert_type(_zpk_disc_i64.to_tf(), TransferFunctionDiscrete[np.float64, float])
+assert_type(_zpk_disc_i64.to_ss(), StateSpaceDiscrete[np.float64, np.float64, float])
+assert_type(_zpk_cont_f64.to_ss(), StateSpaceContinuous[np.float64, np.float64])
 assert_type(_zpk_cont_i64.to_discrete(0.1), ZerosPolesGainDiscrete[np.float64 | Any, np.float64 | Any, float])
 assert_type(_zpk_cont_f64.to_discrete(0.1), ZerosPolesGainDiscrete[np.float64 | Any, np.float64 | Any, float])
 assert_type(_zpk_cont_i64.impulse(), tuple[_VecF64, _ArrF64])
@@ -177,6 +184,10 @@ assert_type(_ss_cont_f32.A, onp.Array2D[np.float32])
 assert_type(_ss_cont_f64.A, onp.Array2D[np.float64])
 assert_type(_ss_cont_c64.A, onp.Array2D[np.complex64])
 assert_type(_ss_cont_c128.A, onp.Array2D[np.complex128])
+assert_type(_ss_cont_f64.to_tf(), TransferFunctionContinuous[np.float64])
+assert_type(_ss_cont_f64.to_zpk(), ZerosPolesGainContinuous[np.float64, np.float64])
+assert_type(_ss_disc_f64.to_tf(), TransferFunctionDiscrete[np.float64, float])
+assert_type(_ss_disc_f64.to_zpk(), ZerosPolesGainDiscrete[np.float64, np.float64, float])
 
 # lti
 assert_type(lti(_f64, _f64_1d), TransferFunctionContinuous[np.float64 | Any])  # type: ignore[assert-type]
@@ -186,6 +197,7 @@ assert_type(lti(_c128_1d, _f64_1d, 5), ZerosPolesGainContinuous[Any, np.float64 
 assert_type(lti(_f64_2d, _f64_2d, _f64_2d, _f64_2d), StateSpaceContinuous[np.float64 | Any, np.float64 | Any])  # type: ignore[assert-type]
 assert_type(lti(_c128_2d, _c128_2d, _c128_2d, _c128_2d), StateSpaceContinuous[Any, np.float64 | Any])  # type: ignore[assert-type]
 assert_type(lti(_f64_1d, _c128_1d, 5), ZerosPolesGainContinuous[Any, np.float64 | Any])  # type: ignore[assert-type]
+assert_type(_lti_f64.to_ss(), StateSpaceContinuous[np.float64, np.float64])
 
 # dlti
 assert_type(dlti(_f64, _f64_1d), TransferFunctionDiscrete[_F32_64, Any])  # type: ignore[assert-type]
@@ -196,6 +208,7 @@ assert_subtype[dlti[Any, np.float64 | Any, float]](dlti(_c128_1d, _f64_1d, 5, dt
 assert_type(dlti(_f64_2d, _f64_2d, _f64_2d, _f64_2d, dt=0.1), StateSpaceDiscrete[_F32_64, _F32_64, float])  # type: ignore[assert-type]
 assert_type(dlti(_c128_2d, _c128_2d, _c128_2d, _c128_2d, dt=0.1), StateSpaceDiscrete[Any, _F32_64, float])  # type: ignore[assert-type]
 assert_subtype[dlti[Any, np.float64 | Any, float]](dlti(_f64_1d, _c128_1d, 5, dt=0.1))
+assert_type(_dlti_f64.to_ss(), StateSpaceDiscrete[np.float64, np.float64, float])
 
 ###
 # zeros / poles
