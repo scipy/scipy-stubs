@@ -192,7 +192,7 @@ assert_type(
 )
 assert_type(
     cont2discrete((_f64_2d, _f64_2d, _i64_2d, _i64_2d), 0.01),
-    tuple[onp.Array2D[Any], onp.Array2D[Any], onp.Array2D[Any], onp.Array2D[Any], float],
+    tuple[onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array2D[np.float64 | Any], onp.Array2D[np.float64 | Any], float],
 )
 assert_type(
     cont2discrete((_f32_2d, _f32_2d, _f32_2d, _f32_2d), 0.01, "bilinear"),

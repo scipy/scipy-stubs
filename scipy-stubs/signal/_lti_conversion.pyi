@@ -241,6 +241,15 @@ def cont2discrete(
     method: _DiscretizeMethod = "zoh",
     alpha: float | None = None,
 ) -> _DiscreteSS[np.float64, np.float64]: ...
+@overload  # (+int | ~f64, +int | ~f64, +f64, +f64)
+def cont2discrete(
+    system: tuple[onp.ToInt2D | onp.ToJustFloat64_2D, onp.ToInt2D | onp.ToJustFloat64_2D, onp.ToFloat64_2D, onp.ToFloat64_2D],
+    dt: float,
+    method: _DiscretizeMethod = "zoh",
+    alpha: float | None = None,
+) -> tuple[
+    onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array2D[np.float64 | Any], onp.Array2D[np.float64 | Any], float
+]: ...
 @overload  # (~f16; 4), method="zoh"
 def cont2discrete(
     system: _Tuple4[onp.ToJustFloat16_2D], dt: float, method: Literal["zoh"] = "zoh", alpha: float | None = None
