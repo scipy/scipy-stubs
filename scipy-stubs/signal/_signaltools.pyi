@@ -84,10 +84,12 @@ type _ToF32Max1D = onp.ToFloat32 | onp.ToFloat32_1D
 type _ToF64Max1D = onp.ToFloat64 | onp.ToFloat64_1D
 type _ToC64Max1D = onp.ToComplex64 | onp.ToComplex64_1D
 type _ToC128Max1D = onp.ToComplex128 | onp.ToComplex128_1D
+type _ToFloatMax1D = onp.ToFloat | onp.ToFloat1D
 type _ToComplexMax1D = onp.ToComplex | onp.ToComplex1D
 type _ToJustF32Max1D = onp.ToJustFloat32 | onp.ToJustFloat32_1D
 type _ToJustC64Max1D = onp.ToJustComplex64 | onp.ToJustComplex64_1D
 type _ToJustC128Max1D = onp.ToJustComplex128 | onp.ToJustComplex128_1D
+type _ToJustComplexMax1D = onp.ToJustComplex | onp.ToJustComplex1D
 
 type _ToWindowOrArray = _ToWindow | onp.ToFloat1D
 type _ToResampleWindow[InexactT: npc.inexact] = Callable[[onp.Array1D[InexactT]], onp.ToFloat1D] | onp.ToFloat1D | _ToWindow
@@ -1196,73 +1198,73 @@ def unique_roots(
 #
 @overload  # real
 def residue(
-    b: onp.ToFloat1D, a: onp.ToFloat1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    b: _ToFloatMax1D, a: onp.ToFloat1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.float64 | np.complex128], onp.Array1D[np.float64 | np.complex128], onp.Array1D[np.float64]]: ...
 @overload  # complex b
 def residue(
-    b: onp.ToJustComplex1D, a: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    b: _ToJustComplexMax1D, a: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128], onp.Array1D[np.float64 | np.complex128]]: ...
 @overload  # complex a
 def residue(
-    b: onp.ToComplex1D, a: onp.ToJustComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    b: _ToComplexMax1D, a: onp.ToJustComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128], onp.Array1D[np.float64 | np.complex128]]: ...
 
 #
 @overload  # real
 def residuez(
-    b: onp.ToFloat1D, a: onp.ToFloat1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    b: _ToFloatMax1D, a: onp.ToFloat1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.float64 | np.complex128], onp.Array1D[np.float64 | np.complex128], onp.Array1D[np.float64]]: ...
 @overload  # complex b
 def residuez(
-    b: onp.ToJustComplex1D, a: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    b: _ToJustComplexMax1D, a: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128], onp.Array1D[np.float64 | np.complex128]]: ...
 @overload  # complex a
 def residuez(
-    b: onp.ToComplex1D, a: onp.ToJustComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    b: _ToComplexMax1D, a: onp.ToJustComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128], onp.Array1D[np.float64 | np.complex128]]: ...
 
 #
 @overload  # real
 def invres(
-    r: onp.ToFloat1D, p: onp.ToFloat1D, k: onp.ToFloat1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    r: _ToFloatMax1D, p: _ToFloatMax1D, k: _ToFloatMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]]: ...
 @overload  # complex r
 def invres(
-    r: onp.ToJustComplex1D, p: onp.ToFloat1D, k: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    r: _ToJustComplexMax1D, p: _ToFloatMax1D, k: _ToComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.float64]]: ...
 @overload  # complex k
 def invres(
-    r: onp.ToComplex1D, p: onp.ToFloat1D, k: onp.ToJustComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    r: _ToComplexMax1D, p: _ToFloatMax1D, k: _ToJustComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.float64]]: ...
 @overload  # complex p
 def invres(
-    r: onp.ToComplex1D, p: onp.ToJustComplex1D, k: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    r: _ToComplexMax1D, p: _ToJustComplexMax1D, k: _ToComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128]]: ...
 @overload  # fallback
 def invres(
-    r: onp.ToComplex1D, p: onp.ToComplex1D, k: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    r: _ToComplexMax1D, p: _ToComplexMax1D, k: _ToComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[Any], onp.Array1D[Any]]: ...
 
 #
 @overload  # real
 def invresz(
-    r: onp.ToFloat1D, p: onp.ToFloat1D, k: onp.ToFloat1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    r: _ToFloatMax1D, p: _ToFloatMax1D, k: _ToFloatMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]]: ...
 @overload  # complex r
 def invresz(
-    r: onp.ToJustComplex1D, p: onp.ToFloat1D, k: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    r: _ToJustComplexMax1D, p: _ToFloatMax1D, k: _ToComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.float64]]: ...
 @overload  # complex k
 def invresz(
-    r: onp.ToComplex1D, p: onp.ToFloat1D, k: onp.ToJustComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    r: _ToComplexMax1D, p: _ToFloatMax1D, k: _ToJustComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.float64]]: ...
 @overload  # complex p
 def invresz(
-    r: onp.ToComplex1D, p: onp.ToJustComplex1D, k: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    r: _ToComplexMax1D, p: _ToJustComplexMax1D, k: _ToComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128]]: ...
 @overload  # fallback
 def invresz(
-    r: onp.ToComplex1D, p: onp.ToComplex1D, k: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    r: _ToComplexMax1D, p: _ToComplexMax1D, k: _ToComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[Any], onp.Array1D[Any]]: ...
 
 # NOTE: We use `AnyInexact64T` as "free" type parameter, which behaves exactly as
