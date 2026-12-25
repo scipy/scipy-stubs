@@ -1,4 +1,5 @@
 import types
+from collections.abc import Sequence
 from typing import Any, Final, Generic, Literal, Never, Self, SupportsIndex, overload, override
 from typing_extensions import TypeVar, deprecated
 
@@ -509,7 +510,7 @@ class NdPPoly(Generic[_CT_co]):
 
     #
     def integrate(
-        self, /, ranges: tuple[tuple[onp.ToFloat, onp.ToFloat], ...], extrapolate: bool | None = None
+        self, /, ranges: Sequence[tuple[onp.ToFloat, onp.ToFloat]], extrapolate: bool | None = None
     ) -> onp.ArrayND[_CT_co]: ...
 
 #
