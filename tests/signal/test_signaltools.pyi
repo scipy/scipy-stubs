@@ -72,6 +72,7 @@ _py_i_2d: list[list[int]]
 _py_f_2d: list[list[float]]
 _py_c_2d: list[list[complex]]
 _f32_list_2d: list[list[np.float32]]
+_f80_list_2d: list[list[npc.floating80]]
 _i8_2d: onp.Array2D[np.int8]
 _u8_2d: onp.Array2D[np.uint8]
 _i16_2d: onp.Array2D[np.int16]
@@ -452,7 +453,9 @@ assert_type(hilbert2(_f80_2d), onp.Array2D[np.clongdouble])
 assert_type(hilbert2(_f_2d), onp.ArrayND[np.complex128 | Any, tuple[int, int, *tuple[Any, ...]] | tuple[Any, ...]])
 assert_type(hilbert2(_f32_list_2d), onp.Array2D[np.complex64])
 assert_type(hilbert2(_f64_3d), onp.Array3D[np.complex128])
+assert_type(hilbert2(_f80_list_2d), onp.Array2D[np.clongdouble])
 assert_type(hilbert2(_f32_nd), onp.ArrayND[np.complex64])
+hilbert2([[1j, 2j]])  # type: ignore[list-item] # pyright: ignore[reportArgumentType, reportCallIssue] # pyrefly: ignore[no-matching-overload]
 
 # detrend
 

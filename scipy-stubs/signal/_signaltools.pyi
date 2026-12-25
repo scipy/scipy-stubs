@@ -1115,9 +1115,17 @@ def hilbert2(
 def hilbert2(
     x: onp.ToJustFloat32_2D | onp.ToJustFloat16_2D, N: int | tuple[int, int] | None = None, axes: tuple[int, int] = (-2, -1)
 ) -> onp.Array2D[np.complex64]: ...
+@overload  # 2d longdouble, unknown shape
+def hilbert2(
+    x: onp.ToJustLongDoubleStrict1D | onp.ToJustLongDoubleStrict2D,
+    N: int | tuple[int, int] | None = None,
+    axes: tuple[int, int] = (-2, -1),
+) -> onp.Array2D[np.clongdouble]: ...
 @overload  # fallback
 def hilbert2(
-    x: onp.ToFloatND, N: int | tuple[int, int] | None = None, axes: tuple[int, int] = (-2, -1)
+    x: onp.ToFloat1D | onp.ToFloat2D | onp.ToFloat3D | Sequence[onp.ToFloat3D],
+    N: int | tuple[int, int] | None = None,
+    axes: tuple[int, int] = (-2, -1),
 ) -> onp.ArrayND[np.complex128 | Any, tuple[int, int, *tuple[Any, ...]] | tuple[Any, ...]]: ...
 
 ###
