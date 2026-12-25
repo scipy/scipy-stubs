@@ -218,6 +218,16 @@ class FloaterHormannInterpolator(_BarycentricRational[_ScalarT_co, _ShapeT_co], 
         axis: int = 0,
     ) -> None: ...
     @overload
+    def __init__[ShapeT: tuple[int, ...]](
+        self: FloaterHormannInterpolator[np.float32, ShapeT],
+        /,
+        points: onp.ToArray1D[npc.floating32 | npc.floating16, npc.floating32 | npc.floating16],
+        values: onp.ArrayND[npc.floating32 | npc.floating16, ShapeT],
+        *,
+        d: int = 3,
+        axis: int = 0,
+    ) -> None: ...
+    @overload
     def __init__(
         self: FloaterHormannInterpolator[np.float64, tuple[int]],
         /,
