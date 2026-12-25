@@ -141,7 +141,7 @@ def estimate_spectral_norm_diff(
 @overload
 def estimate_spectral_norm_diff(
     A: _ToLinOpOrSparse[npc.complexfloating128],
-    B: _ToLinOpOrSparse[npc.complexfloating128],
+    B: _ToLinOpOrSparse[npc.inexact64],
     its: onp.ToInt = 20,
     rng: onp.random.ToRNG | None = None,
 ) -> float: ...
