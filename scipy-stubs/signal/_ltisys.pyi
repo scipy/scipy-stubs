@@ -3,6 +3,7 @@ from typing import Any, ClassVar, Final, Generic, Literal, Self, final, overload
 from typing_extensions import TypeVar
 
 import numpy as np
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -90,6 +91,11 @@ type _ToLTIFloat = _ToTFContFloat | _ToZPKContFloat | _ToSSContFloat
 type _ToLTIInexact = _ToTFContInexact | _ToZPKContInexact | _ToSSContInexact
 type _ToLTIInexact64 = _ToTFContInexact64 | _ToZPKContInexact64 | _ToSSContInexact64
 type _ToDLTI = _ToTFDisc | _ToZPKDisc | _ToSSDisc
+
+# `lti` or `dlti`, but unknown which
+type _JustSystem[DTT: onp.ToComplex | None] = (
+    op.Just[TransferFunction[Any, DTT]] | op.Just[ZerosPolesGain[Any, Any, DTT]] | op.Just[StateSpace[Any, Any, DTT]]
+)
 
 ###
 
@@ -372,6 +378,10 @@ class TransferFunction(LinearTimeInvariant[_PolesT_co, _PolesT_co, _DTT_co], Gen
     def __new__[DTT: onp.ToComplex](
         cls, num: _ToComplex012D, den: _ToComplex01D, /, *, dt: DTT
     ) -> TransferFunctionDiscrete[np.complex128 | Any, DTT]: ...
+    @overload  # lti | dlti
+    def __new__[DTT: onp.ToComplex | None](
+        cls, system: _JustSystem[DTT], /, *, dt: None = None
+    ) -> TransferFunction[np.float64 | Any, DTT]: ...
 
     #
     @property
@@ -505,6 +515,10 @@ class ZerosPolesGain(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Gener
     def __new__[DTT: onp.ToComplex](
         cls, zeros: _ToComplex012D, poles: _ToComplex01D, gain: onp.ToFloat, /, *, dt: DTT
     ) -> ZerosPolesGainDiscrete[Any, np.float64 | Any, DTT]: ...
+    @overload  # lti | dlti
+    def __new__[DTT: onp.ToComplex | None](
+        cls, system: _JustSystem[DTT], /, *, dt: None = None
+    ) -> ZerosPolesGain[Any, np.float64 | Any, DTT]: ...
 
     #
     @property
@@ -714,6 +728,10 @@ class StateSpace(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Generic[_
     def __new__[DTT: onp.ToComplex](
         cls, A: _ToComplex012D, B: _ToComplex012D, C: _ToComplex012D, D: _ToComplex012D, /, *, dt: DTT
     ) -> StateSpaceDiscrete[Any, _Float, DTT]: ...
+    @overload  # lti | dlti
+    def __new__[DTT: onp.ToComplex | None](
+        cls, system: _JustSystem[DTT], /, *, dt: None = None
+    ) -> StateSpace[Any, np.float64 | Any, DTT]: ...
 
     #
     def __neg__(self, /) -> Self: ...
