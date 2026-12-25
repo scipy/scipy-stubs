@@ -112,6 +112,16 @@ assert_type(quad_vec(_f_f64_n, 0.0, 1.0, full_output=True)[0], onp.ArrayND[np.fl
 assert_type(quad_vec(_f_f64_n, 0.0, 1.0, full_output=True)[1], float)
 assert_type(quad_vec(_f_f64_n, 0.0, 1.0, full_output=True)[2].integrals, onp.ArrayND[np.float64])
 
+def _f_f64_0n(x: float) -> np.float64 | npt.NDArray[np.float64]: ...
+
+assert_type(quad_vec(_f_f64_0n, 0.0, 1.0), tuple[onp.ArrayND[np.float64] | Any, float])
+assert_type(quad_vec(_f_f64_0n, 0.0, 1.0, full_output=True)[0], onp.ArrayND[np.float64] | Any)
+
+def _f_float_0n(x: float) -> float | npt.NDArray[np.float64]: ...
+
+assert_type(quad_vec(_f_float_0n, 0.0, 1.0), tuple[onp.ArrayND[np.float64] | Any, float])
+assert_type(quad_vec(_f_float_0n, 0.0, 1.0, full_output=True)[0], onp.ArrayND[np.float64] | Any)
+
 def _f_c64(x: float) -> np.complex64: ...
 
 assert_type(quad_vec(_f_c64, 0.0, 1.0), tuple[np.complex64, float])
