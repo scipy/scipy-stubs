@@ -201,6 +201,11 @@ assert_type(dok_array.fromkeys(_keys_any, 1.0), dok_array[np.float64, tuple[Any,
 assert_type(dok_matrix.fromkeys(_keys_2d), dok_matrix[np.int_])
 assert_type(dok_matrix.fromkeys(_keys_2d, 1.0), dok_matrix[np.float64])
 
+# .__or__(), .__ror__(), .__ior__() (only matrix)
+assert_subtype[dict[Any, Any]](dok_mat | dok_mat)
+assert_subtype[dict[Any, Any]](_dict_2d | dok_mat)
+dok_mat |= _dict_2d
+
 # .T
 assert_type(dok_vec.T, dok_array[ScalarType, tuple[int]])
 assert_type(dok_arr.T, dok_array[ScalarType])
