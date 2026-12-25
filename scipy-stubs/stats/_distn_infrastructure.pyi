@@ -944,14 +944,14 @@ class rv_continuous(_rv_mixin, rv_generic):
         random_state: onp.random.ToRNG | None = None,
         **kwds: onp.ToFloatND,
     ) -> _FloatND: ...
-    @overload  # size: <unknown>
+    @overload  # fallback
     def rvs(
         self,
         /,
         *args: onp.ToFloat | onp.ToFloatND,
         loc: onp.ToFloat | onp.ToFloatND = 0,
         scale: onp.ToFloat | onp.ToFloatND = 1,
-        size: Sequence[SupportsIndex],
+        size: AnyShape | None = None,
         random_state: onp.random.ToRNG | None = None,
         **kwds: onp.ToFloat | onp.ToFloatND,
     ) -> _FloatND | Any: ...
