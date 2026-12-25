@@ -18,6 +18,7 @@ _f64_nd: onp.ArrayND[np.float64]
 
 _i64_0d: np.int64
 _i64_1d: onp.Array1D[np.int64]
+_i64_nd: onp.ArrayND[np.int64]
 
 _f16_1d: onp.Array1D[np.float16]
 
@@ -56,7 +57,7 @@ assert_type(quantile(_f32_2d, 0.5, axis=None), np.float32)
 assert_type(quantile(_f32_1d, 0.5, keepdims=True), onp.Array1D[np.float32])
 assert_type(quantile(_f32_2d, 0.5, keepdims=True), onp.Array2D[np.float32])
 assert_type(quantile(_f32_3d, 0.5, keepdims=True), onp.Array3D[np.float32])
-assert_subtype[np.float32 | onp.ArrayND[np.float32] | Any](quantile(_f32_nd, 0.5))
+assert_type(quantile(_f32_nd, 0.5), np.float32 | Any)  # pyrefly:ignore[assert-type]
 
 # a *sequence* `p` is `float64`, and so co-promotes; only a `float` scalar `p` propagates
 assert_type(quantile(_f32_1d, _py_f_1d), onp.ArrayND[np.float64])
@@ -89,6 +90,9 @@ assert_type(quantile(_f64_2d, _f64_0d), onp.Array1D[np.float64])
 assert_type(quantile(_f64_3d, _f64_0d), onp.Array2D[np.float64])
 assert_type(quantile(_py_f_2d, 0.5, axis=None), np.float64)
 assert_type(quantile(_f64_2d, _f64_0d, axis=None), np.float64)
+assert_type(quantile(_i64_nd, 0.5), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(quantile(_f64_nd, _f64_0d), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(quantile(_f64_nd, 0.5, axis=None), np.float64)
 
 ###
 # estimated_cdf
@@ -104,8 +108,9 @@ assert_type(estimated_cdf(_f64_3d, 0.5), onp.Array2D[np.float64])
 assert_type(estimated_cdf(_f32_3d, 0.5), onp.Array2D[np.float32])
 assert_type(estimated_cdf(_py_f_2d, 0.5, axis=None), np.float64 | Any)
 assert_type(estimated_cdf(_f32_3d, 0.5, axis=None), np.float64 | Any)
-assert_subtype[onp.ArrayND[np.float64] | Any](estimated_cdf(_f64_nd, 0.5))
-assert_subtype[onp.ArrayND[np.float32] | Any](estimated_cdf(_f32_nd, 0.5))
+assert_type(estimated_cdf(_f64_nd, 0.5), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(estimated_cdf(_f32_nd, 0.5), np.float32 | Any)  # pyrefly:ignore[assert-type]
+assert_type(estimated_cdf(_i64_nd, 0.5), np.float64 | Any)  # pyrefly:ignore[assert-type]
 
 assert_type(estimated_cdf(_py_f_1d, 0.5, keepdims=True), onp.Array1D[np.float64])
 assert_type(estimated_cdf(_f64_1d, 0.5, keepdims=True), onp.Array1D[np.float64])
