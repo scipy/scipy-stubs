@@ -222,7 +222,7 @@ class ConfidenceInterval(NamedTuple, Generic[_FloatOrArrayT_co]):
     high: _FloatOrArrayT_co
 
 class DescribeResult(NamedTuple, Generic[_ScalarOrArrayT_co, _FloatOrArrayT_co]):
-    nobs: np.int64
+    nobs: np.int64 | Any
     minmax: tuple[_ScalarOrArrayT_co, _ScalarOrArrayT_co]
     mean: _FloatOrArrayT_co
     variance: _FloatOrArrayT_co
