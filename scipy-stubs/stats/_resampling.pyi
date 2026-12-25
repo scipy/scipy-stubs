@@ -22,6 +22,7 @@ type _Statistic = Callable[..., onp.ToFloat | onp.ToFloatND]
 type _PowerRVS = Callable[..., onp.ArrayND[npc.floating | npc.integer]]
 
 type _JustAnyShape = tuple[Never, Never, Never, Never]
+type _ToFloatArray2ND = onp.ArrayND[npc.floating | npc.integer | np.bool, tuple[int, int, *tuple[Any, ...]]]
 
 _FloatNDT = TypeVar("_FloatNDT", bound=float | npc.floating | onp.ArrayND[npc.floating], default=Any)
 _DistT = TypeVar("_DistT", bound=onp.ArrayND[npc.floating], default=onp.ArrayND[np.float64])
@@ -321,7 +322,7 @@ def bootstrap[FloatT: (np.float64, np.float32, np.float16)](
 ) -> BootstrapResult[onp.ArrayND[FloatT] | Any, onp.ArrayND[FloatT]]: ...
 @overload  # fallback
 def bootstrap(
-    data: Sequence[onp.ToFloatND],
+    data: Sequence[onp.ToFloatND] | _ToFloatArray2ND,
     statistic: _Statistic,
     *,
     n_resamples: int = 9_999,
@@ -486,7 +487,7 @@ def permutation_test[FloatT: (np.float64, np.float32, np.float16)](
 ) -> PermutationTestResult[onp.ArrayND[FloatT] | Any, onp.ArrayND[FloatT]]: ...
 @overload  # fallback
 def permutation_test(
-    data: Sequence[onp.ToFloatND],
+    data: Sequence[onp.ToFloatND] | _ToFloatArray2ND,
     statistic: _Statistic,
     *,
     permutation_type: _PermutationType = "independent",
