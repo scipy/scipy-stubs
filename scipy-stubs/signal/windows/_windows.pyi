@@ -49,7 +49,7 @@ type _ToWindow = (
     | tuple[str]
     | tuple[str, float | onp.ToFloat1D | None]
     | tuple[str, float | None, float]
-    | tuple[str, int, int, bool]
+    | tuple[str, int, float, bool]
 )  # fmt: skip
 
 ###
