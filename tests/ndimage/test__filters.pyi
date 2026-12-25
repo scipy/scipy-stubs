@@ -339,6 +339,7 @@ assert_type(uniform_filter(f64_nd, output=np.float32), onp.ArrayND[np.float32])
 # Callback-based filters: helper callables
 
 def _deriv(a: np.ndarray[Any, np.dtype[np.float64]], axis: int, output: Any, mode: Any, cval: Any) -> onp.ArrayND[Any]: ...
+def _deriv_opt(a: onp.ArrayND[np.float64], axis: int, output: Any, mode: str, cval: float) -> onp.ArrayND[np.float64] | None: ...
 def _filter1d(iline: onp.Array1D[np.float64], oline: onp.Array1D[np.float64]) -> None: ...
 def _filternd(buffer: onp.Array1D[np.float64]) -> float: ...
 def _vf_func(arr: onp.Array1D[Any]) -> np.float64: ...
@@ -351,6 +352,7 @@ assert_type(generic_laplace(f64_2d, _deriv, axes=_axes), onp.Array2D[np.float64]
 assert_type(generic_laplace(float_2d, _deriv), onp.ArrayND[np.float64])  # type: ignore[assert-type]  # pyrefly: ignore[assert-type]
 assert_type(generic_laplace(complex_2d, _deriv), onp.ArrayND[Any])
 assert_subtype[onp.ArrayND[np.float64]](generic_laplace(i32_2d, _deriv, output=f64_2d))
+assert_subtype[onp.ArrayND[np.float64]](generic_laplace(f64_nd, _deriv_opt))
 
 ###
 # generic_gradient_magnitude
@@ -359,6 +361,7 @@ assert_type(generic_gradient_magnitude(f64_2d, _deriv, axes=_axes), onp.Array2D[
 assert_type(generic_gradient_magnitude(float_2d, _deriv), onp.ArrayND[np.float64])  # type: ignore[assert-type]  # pyrefly: ignore[assert-type]
 assert_type(generic_gradient_magnitude(complex_2d, _deriv), onp.ArrayND[Any])
 assert_subtype[onp.ArrayND[np.float64]](generic_gradient_magnitude(i32_2d, _deriv, output=f64_2d))
+assert_subtype[onp.ArrayND[np.float64]](generic_gradient_magnitude(f64_nd, _deriv_opt))
 
 ###
 # generic_filter1d

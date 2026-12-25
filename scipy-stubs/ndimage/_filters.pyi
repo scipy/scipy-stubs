@@ -48,8 +48,8 @@ type _FilterFunc1D = Callable[Concatenate[onp.Array1D[np.float64], onp.Array1D[n
 type _FilterFuncND = Callable[Concatenate[onp.Array1D[np.float64], ...], onp.ToComplex | onp.ToComplexND]
 type _Derivative[DTypeT: np.dtype[np.bool | npc.number], _ScalarT: np.bool | npc.number] = Callable[
     # (input, axis, output, mode, cval, *extra_arguments, **extra_keywords)
-    Concatenate[np.ndarray[Any, DTypeT], int, onp.Array[Any, _ScalarT] | np.dtype[_ScalarT], _Mode, onp.ToComplex, ...],
-    onp.ArrayND[Any],
+    Concatenate[np.ndarray[Any, DTypeT], int, onp.Array[Any, _ScalarT] | np.dtype[_ScalarT], _Mode, Any, ...],
+    onp.ArrayND[Any] | None,
 ]
 
 _ScalarT = TypeVar("_ScalarT", bound=np.bool | npc.number, default=Any)
