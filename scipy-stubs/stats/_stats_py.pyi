@@ -7831,7 +7831,7 @@ def rankdata[FloatT: npc.floating](
 ) -> onp.Array1D[FloatT]: ...
 @overload  # axix: None (default)
 def rankdata(
-    a: onp.ToArrayND, method: _RankMethod = "average", *, axis: None = None, nan_policy: NanPolicy = "propagate"
+    a: onp.ToComplexND, method: _RankMethod = "average", *, axis: None = None, nan_policy: NanPolicy = "propagate"
 ) -> onp.Array1D[np.float64]: ...
 @overload  # shape: T, T:floating, axis: int
 def rankdata[FloatT: npc.floating, ShapeT: tuple[int, ...]](
@@ -7847,7 +7847,11 @@ def rankdata[ShapeT: tuple[int, ...]](
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # shape: T, axis: int
 def rankdata[ShapeT: tuple[int, ...]](
-    a: onp.Array[ShapeT], method: _RankMethod = "average", *, axis: int = 0, nan_policy: NanPolicy = "propagate"
+    a: onp.ArrayND[npc.number | np.bool, ShapeT],
+    method: _RankMethod = "average",
+    *,
+    axis: int = 0,
+    nan_policy: NanPolicy = "propagate",
 ) -> onp.ArrayND[np.float64 | Any, ShapeT]: ...
 @overload  # shape: 1d, axis: int
 def rankdata(
@@ -7863,7 +7867,7 @@ def rankdata(
 ) -> onp.Array3D[np.float64]: ...
 @overload  # shape: ?, axis: int
 def rankdata(
-    a: onp.ToArrayND, method: _RankMethod = "average", *, axis: int = 0, nan_policy: NanPolicy = "propagate"
+    a: onp.ToComplexND, method: _RankMethod = "average", *, axis: int = 0, nan_policy: NanPolicy = "propagate"
 ) -> onp.ArrayND[np.float64 | Any]: ...
 
 #
