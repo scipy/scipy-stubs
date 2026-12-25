@@ -26,11 +26,19 @@ type _Optimizer = (
 
 @type_check_only
 class _PXF1n(Protocol):
+    @overload
     def __call__(self, x: onp.ToFloat, arg0: onp.ToFloat, /, *args: onp.ToFloat) -> np.float64: ...
+    @overload
+    def __call__(self, x: onp.ToFloatND, arg0: onp.ToFloat, /, *args: onp.ToFloat) -> onp.ArrayND[np.float64]: ...
 
 @type_check_only
 class _PXF2n(Protocol):
+    @overload
     def __call__(self, x: onp.ToFloat, arg0: onp.ToFloat, arg1: onp.ToFloat, /, *args: onp.ToFloat) -> np.float64: ...
+    @overload
+    def __call__(
+        self, x: onp.ToFloatND, arg0: onp.ToFloat, arg1: onp.ToFloat, /, *args: onp.ToFloat
+    ) -> onp.ArrayND[np.float64]: ...
 
 @type_check_only
 class _GOFStatFunc(Protocol):
