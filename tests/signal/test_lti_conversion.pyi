@@ -49,6 +49,14 @@ assert_type(
     abcd_normalize(_c128_2d, _c128_2d, _c128_2d, _c128_2d),
     tuple[onp.Array2D[np.complex128], onp.Array2D[np.complex128], onp.Array2D[np.complex128], onp.Array2D[np.complex128]],
 )
+assert_type(
+    abcd_normalize(_f32_2d, _f32_2d, _f32_2d),
+    tuple[onp.Array2D[np.float32], onp.Array2D[np.float32], onp.Array2D[np.float32], onp.Array2D[np.float32]],
+)
+assert_type(
+    abcd_normalize(_f64_2d, _c128_2d, _f64_2d, _f64_2d),
+    tuple[onp.Array2D[Any], onp.Array2D[Any], onp.Array2D[Any], onp.Array2D[Any]],
+)
 
 # tf2ss
 

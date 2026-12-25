@@ -1,6 +1,7 @@
-from typing import Any, Literal, Protocol, TypeVar, final, overload, type_check_only
+from typing import Any, Literal, Protocol, final, overload, type_check_only
 
 import numpy as np
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -10,13 +11,9 @@ __all__ = ["abcd_normalize", "cont2discrete", "ss2tf", "ss2zpk", "tf2ss", "zpk2s
 
 ###
 
-_InexactAT = TypeVar("_InexactAT", bound=npc.inexact, default=np.float64)
-_InexactBT = TypeVar("_InexactBT", bound=npc.inexact, default=np.float64)
-_InexactCT = TypeVar("_InexactCT", bound=npc.inexact, default=np.float64)
-_InexactDT = TypeVar("_InexactDT", bound=npc.inexact, default=np.float64)
-
 type _Tuple4[T] = tuple[T, T, T, T]
 
+type _AsF64MaxND = float | npc.floating64 | npc.integer | onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool]
 type _AsF64Max2D = (
     npc.floating64 | onp.ToArray1D[float, npc.floating64 | npc.integer] | onp.ToArray2D[float, npc.floating64 | npc.integer]
 )
@@ -74,21 +71,18 @@ def tf2ss(
 ) -> tuple[onp.Array2D[Any], onp.Array2D[np.float64], onp.Array2D[Any], onp.Array2D[Any]]: ...
 
 #
-@overload
+@overload  # +int | ~f64
 def abcd_normalize(
-    A: onp.ArrayND[_InexactAT] | _InexactAT | onp.ToIntND | float | None = None,
-    B: onp.ArrayND[_InexactBT] | _InexactAT | onp.ToIntND | float | None = None,
-    C: onp.ArrayND[_InexactCT] | _InexactAT | onp.ToIntND | float | None = None,
-    D: onp.ArrayND[_InexactDT] | _InexactAT | onp.ToIntND | float | None = None,
-) -> tuple[onp.Array2D[_InexactAT], onp.Array2D[_InexactBT], onp.Array2D[_InexactCT], onp.Array2D[_InexactDT]]: ...
-@overload
-def abcd_normalize(
-    A: onp.ToFloatND | onp.ToFloat | None = None,
-    B: onp.ToFloatND | onp.ToFloat | None = None,
-    C: onp.ToFloatND | onp.ToFloat | None = None,
-    D: onp.ToFloatND | onp.ToFloat | None = None,
-) -> _SystemSS[np.float64 | Any]: ...
-@overload
+    A: _AsF64MaxND | None = None, B: _AsF64MaxND | None = None, C: _AsF64MaxND | None = None, D: _AsF64MaxND | None = None
+) -> _SystemSS[np.float64]: ...
+@overload  # ~T
+def abcd_normalize[InexactT: npc.inexact](
+    A: op.Just[onp.ArrayND[InexactT]] | InexactT | float | None = None,
+    B: op.Just[onp.ArrayND[InexactT]] | InexactT | float | None = None,
+    C: op.Just[onp.ArrayND[InexactT]] | InexactT | float | None = None,
+    D: op.Just[onp.ArrayND[InexactT]] | InexactT | float | None = None,
+) -> _SystemSS[InexactT]: ...
+@overload  # fallback
 def abcd_normalize(
     A: onp.ToComplexND | onp.ToComplex | None = None,
     B: onp.ToComplexND | onp.ToComplex | None = None,
