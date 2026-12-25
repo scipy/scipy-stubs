@@ -142,17 +142,6 @@ def quantile(
     keepdims: Literal[False] | None = None,
     weights: onp.ToFloatND | None = None,
 ) -> np.float64: ...
-@overload  # axis=None
-def quantile(
-    x: onp.ToFloatND,
-    p: onp.ToJustFloat,
-    *,
-    method: _QuantileMethodAll = "linear",
-    axis: None,
-    nan_policy: NanPolicy = "propagate",
-    keepdims: Literal[False] | None = None,
-    weights: onp.ToFloatND | None = None,
-) -> np.float64 | Any: ...
 @overload  # keepdims=True, ?d T, 0d float
 def quantile[FloatT: npc.floating, ShapeT: tuple[int, ...]](
     x: onp.ArrayND[FloatT, ShapeT],
@@ -186,17 +175,17 @@ def quantile(
     keepdims: Literal[True],
     weights: onp.ToFloatND | None = None,
 ) -> onp.ArrayND[np.float64 | Any]: ...
-@overload  # Nd, Nd  (fallback)
+@overload  # ?d, 0d  (fallback)
 def quantile(
     x: onp.ToFloatND,
-    p: onp.ToJustFloat | onp.ToJustFloatND,
+    p: onp.ToJustFloat,
     *,
     method: _QuantileMethodAll = "linear",
-    axis: int = 0,
+    axis: int | None = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: bool | None = None,
     weights: onp.ToFloatND | None = None,
-) -> np.float64 | onp.ArrayND[np.float64] | Any: ...
+) -> np.float64 | Any: ...
 
 #
 @overload  # ?d T, 0d float (workaround)
