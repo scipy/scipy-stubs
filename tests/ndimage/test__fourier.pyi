@@ -15,6 +15,8 @@ f64_nd: npt.NDArray[np.float64]
 c64_nd: npt.NDArray[np.complex64]
 c128_nd: npt.NDArray[np.complex128]
 
+_i64: np.int64
+
 int_2d: list[list[int]]
 float_2d: list[list[float]]
 complex_2d: list[list[complex]]
@@ -37,6 +39,7 @@ assert_type(fourier_gaussian(c128_nd, 4), onp.ArrayND[np.complex128])
 assert_type(fourier_gaussian(int_2d, 4), onp.ArrayND[np.float64])
 assert_type(fourier_gaussian(float_2d, 4), onp.ArrayND[np.float64])
 assert_type(fourier_gaussian(complex_2d, 4), onp.ArrayND[np.complex128])
+assert_type(fourier_gaussian(f64_nd, 4, axis=_i64), onp.ArrayND[np.float64])
 
 assert_type(fourier_gaussian(i8_nd, 4, output=output_array), _OutputArray)
 fourier_gaussian(f16_nd, 4, output=output_array)  # type:ignore[arg-type] # pyright:ignore[reportArgumentType, reportCallIssue] # pyrefly:ignore[no-matching-overload]
@@ -91,6 +94,7 @@ assert_type(fourier_shift(c128_nd, 4), onp.ArrayND[np.complex128])
 assert_type(fourier_shift(int_2d, 4), onp.ArrayND[np.complex128])
 assert_type(fourier_shift(float_2d, 4), onp.ArrayND[np.complex128])
 assert_type(fourier_shift(complex_2d, 4), onp.ArrayND[np.complex128])
+assert_type(fourier_shift(f64_nd, 4, axis=_i64), onp.ArrayND[np.complex128])
 
 assert_type(fourier_shift(i8_nd, 4, output=output_array), _OutputArray)
 fourier_shift(f16_nd, 4, output=output_array)  # type:ignore[arg-type] # pyright:ignore[reportArgumentType, reportCallIssue] # pyrefly:ignore[no-matching-overload]

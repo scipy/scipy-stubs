@@ -87,13 +87,13 @@ def label(
 
 #
 @overload
-def find_objects(input: onp.ToInt, max_label: int = 0) -> list[tuple[()] | None]: ...
+def find_objects(input: onp.ToInt, max_label: onp.ToInt = 0) -> list[tuple[()] | None]: ...
 @overload
-def find_objects(input: onp.ToIntND, max_label: int = 0) -> list[tuple[slice[int, int, None], ...] | None]: ...
+def find_objects(input: onp.ToIntND, max_label: onp.ToInt = 0) -> list[tuple[slice[int, int, None], ...] | None]: ...
 
 #
 def value_indices(
-    arr: onp.ToInt | onp.ToIntND, *, ignore_value: int | None = None
+    arr: onp.ToInt | onp.ToIntND, *, ignore_value: onp.ToInt | None = None
 ) -> dict[int | Any, tuple[onp.ArrayND[np.intp], ...]]: ...
 
 #
