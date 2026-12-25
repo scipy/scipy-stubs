@@ -1,6 +1,6 @@
 import types
 from collections.abc import Callable
-from typing import Any, Final, Generic, Literal, Never, overload
+from typing import Any, Final, Generic, Literal, Never, SupportsIndex, overload
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -67,11 +67,11 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
     def from_dual[InexactT: npc.inexact](
         cls,
         dual_win: onp.ArrayND[InexactT],
-        hop: int,
+        hop: SupportsIndex,
         fs: float,
         *,
         fft_mode: _FFTMode1 = "onesided",
-        mfft: int | None = None,
+        mfft: SupportsIndex | None = None,
         scale_to: _ScaleTo | None = None,
         phase_shift: int | None = 0,
     ) -> ShortTimeFFT[InexactT, np.float64]: ...
@@ -80,11 +80,11 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
     def from_dual[InexactT: npc.inexact](
         cls,
         dual_win: onp.ArrayND[InexactT],
-        hop: int,
+        hop: SupportsIndex,
         fs: float,
         *,
         fft_mode: _FFTMode2,
-        mfft: int | None = None,
+        mfft: SupportsIndex | None = None,
         scale_to: _ScaleTo | None = None,
         phase_shift: int | None = 0,
     ) -> ShortTimeFFT[InexactT, np.complex128]: ...
@@ -96,12 +96,12 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
         cls,
         win_param: _ToWindow,
         fs: float,
-        nperseg: int,
-        noverlap: int,
+        nperseg: SupportsIndex,
+        noverlap: SupportsIndex,
         *,
         symmetric_win: bool = False,
         fft_mode: _FFTMode1 = "onesided",
-        mfft: int | None = None,
+        mfft: SupportsIndex | None = None,
         scale_to: _ScaleTo | None = None,
         phase_shift: int | None = 0,
     ) -> ShortTimeFFT[np.float64, np.float64]: ...
@@ -111,12 +111,12 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
         cls,
         win_param: _ToWindow,
         fs: float,
-        nperseg: int,
-        noverlap: int,
+        nperseg: SupportsIndex,
+        noverlap: SupportsIndex,
         *,
         symmetric_win: bool = False,
         fft_mode: _FFTMode2,
-        mfft: int | None = None,
+        mfft: SupportsIndex | None = None,
         scale_to: _ScaleTo | None = None,
         phase_shift: int | None = 0,
     ) -> ShortTimeFFT[np.float64, np.complex128]: ...
@@ -127,11 +127,11 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
     def from_win_equals_dual[InexactT: npc.inexact](
         cls,
         desired_win: onp.ArrayND[InexactT],
-        hop: int,
+        hop: SupportsIndex,
         fs: float,
         *,
         fft_mode: _FFTMode1 = "onesided",
-        mfft: int | None = None,
+        mfft: SupportsIndex | None = None,
         scale_to: _Scaling | None = None,
         phase_shift: int | None = 0,
     ) -> ShortTimeFFT[InexactT, np.float64]: ...
@@ -140,11 +140,11 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
     def from_win_equals_dual[InexactT: npc.inexact](
         cls,
         desired_win: onp.ArrayND[InexactT],
-        hop: int,
+        hop: SupportsIndex,
         fs: float,
         *,
         fft_mode: _FFTMode2,
-        mfft: int | None = None,
+        mfft: SupportsIndex | None = None,
         scale_to: _Scaling | None = None,
         phase_shift: int | None = 0,
     ) -> ShortTimeFFT[InexactT, np.complex128]: ...
@@ -207,7 +207,7 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
     @property
     def mfft(self, /) -> int: ...
     @mfft.setter
-    def mfft(self, /, n_: int) -> None: ...
+    def mfft(self, /, n_: SupportsIndex) -> None: ...
 
     #
     @property
@@ -226,11 +226,11 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
         self: ShortTimeFFT[InexactT, np.float64],
         /,
         win: onp.ArrayND[InexactT],
-        hop: int,
+        hop: SupportsIndex,
         fs: float,
         *,
         fft_mode: _FFTMode1 = "onesided",
-        mfft: int | None = None,
+        mfft: SupportsIndex | None = None,
         dual_win: onp.ArrayND[npc.inexact] | None = None,
         scale_to: _ScaleTo | None = None,
         phase_shift: int | None = 0,
@@ -240,11 +240,11 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
         self: ShortTimeFFT[InexactT, np.complex128],
         /,
         win: onp.ArrayND[InexactT],
-        hop: int,
+        hop: SupportsIndex,
         fs: float,
         *,
         fft_mode: _FFTMode2,
-        mfft: int | None = None,
+        mfft: SupportsIndex | None = None,
         dual_win: onp.ArrayND[npc.inexact] | None = None,
         scale_to: _ScaleTo | None = None,
         phase_shift: int | None = 0,
