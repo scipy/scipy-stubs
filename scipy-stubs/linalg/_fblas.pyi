@@ -6,6 +6,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+type _ToScalar[PyT, ST: np.generic] = PyT | ST | npc.floating | npc.integer | np.bool
 type _ToArray1D[PyT, ST: np.generic] = onp.ToArrayStrict1D[PyT, ST | npc.floating | npc.integer | np.bool]
 type _ToArray2D[PyT, ST: np.generic] = onp.ToArrayStrict2D[PyT, ST | npc.floating | npc.integer | np.bool]
 
@@ -71,18 +72,18 @@ zdotu: _function_dot[np.complex128, complex] = ...
 
 # (a, b) -> (c, s)
 @type_check_only
-class _function_rotg[T](Protocol):
-    def __call__(self, /, a: T, b: T) -> tuple[T, T]: ...
+class _function_rotg[ST: np.generic, T](Protocol):
+    def __call__(self, /, a: _ToScalar[T, ST], b: _ToScalar[T, ST]) -> tuple[T, T]: ...
 
-srotg: _function_rotg[float] = ...
-drotg: _function_rotg[float] = ...
-crotg: _function_rotg[complex] = ...
-zrotg: _function_rotg[complex] = ...
+srotg: _function_rotg[np.float32, float] = ...
+drotg: _function_rotg[np.float64, float] = ...
+crotg: _function_rotg[np.complex64, complex] = ...
+zrotg: _function_rotg[np.complex128, complex] = ...
 
 # (d1, d2, x1, y1) -> param
 @type_check_only
 class _function_rotmg[ST: np.generic](Protocol):
-    def __call__(self, /, d1: float, d2: float, x1: float, y1: float) -> onp.Array1D[ST]: ...
+    def __call__(self, /, d1: onp.ToFloat, d2: onp.ToFloat, x1: onp.ToFloat, y1: onp.ToFloat) -> onp.Array1D[ST]: ...
 
 srotmg: _function_rotmg[np.float32] = ...
 drotmg: _function_rotmg[np.float64] = ...
@@ -117,8 +118,8 @@ class _function_rot[ST: np.generic, PyT](Protocol):
         /,
         x: _ToArray1D[PyT, ST],
         y: _ToArray1D[PyT, ST],
-        c: float,
-        s: float,
+        c: onp.ToFloat,
+        s: onp.ToFloat,
         *,
         n: int = ...,  # = (len(x) - 1 - offx) / abs(incx) + 1
         offx: int = 0,
@@ -161,7 +162,7 @@ class _function_scal[ST: np.generic, T](Protocol):
     def __call__(
         self,
         /,
-        a: T,
+        a: _ToScalar[T, ST],
         x: _ToArray1D[T, ST],
         *,
         n: int = ...,  # = (len(x) - offx) / abs(incx)
@@ -180,7 +181,7 @@ class _function_scal_cszd[ST: np.generic](Protocol):
     def __call__(
         self,
         /,
-        a: float,
+        a: onp.ToFloat,
         x: onp.ToComplexStrict1D,
         *,
         n: int = ...,  # = (len(x) - offx) / abs(incx)
@@ -223,7 +224,7 @@ class _function_axpy[ST: np.generic, T](Protocol):
         y: _ToArray1D[T, ST],
         *,
         n: int = ...,  # = (len(x) - offx) / abs(incx)
-        a: T = ...,  # = 1
+        a: _ToScalar[T, ST] = ...,  # = 1
         offx: int = 0,
         incx: int = 1,
         offy: int = 0,
@@ -274,11 +275,11 @@ class _function_gemv[ST: np.generic, AlphaT](Protocol):
     def __call__(
         self,
         /,
-        alpha: AlphaT,
+        alpha: _ToScalar[AlphaT, ST],
         a: _ToArray2D[AlphaT, ST],
         x: _ToArray1D[AlphaT, ST],
         *,
-        beta: AlphaT = ...,  # = 0
+        beta: _ToScalar[AlphaT, ST] = ...,  # = 0
         y: _ToArray1D[AlphaT, ST] | None = None,
         offx: int = 0,
         incx: int = 1,
@@ -298,11 +299,11 @@ class _function_mv[ST: np.generic, AlphaT](Protocol):
     def __call__(
         self,
         /,
-        alpha: AlphaT,
+        alpha: _ToScalar[AlphaT, ST],
         a: _ToArray2D[AlphaT, ST],
         x: _ToArray1D[AlphaT, ST],
         *,
-        beta: AlphaT = ...,  # = 0
+        beta: _ToScalar[AlphaT, ST] = ...,  # = 0
         y: _ToArray1D[AlphaT, ST] | None = None,
         offx: int = 0,
         incx: int = 1,
@@ -325,7 +326,7 @@ class _function_r[ST: np.generic, AlphaT](Protocol):
     def __call__(
         self,
         /,
-        alpha: AlphaT,
+        alpha: _ToScalar[AlphaT, ST],
         x: _ToArray1D[AlphaT, ST],
         *,
         lower: int = 0,
@@ -411,7 +412,7 @@ class _function_ger[ST: np.generic, AlphaT](Protocol):
     def __call__(
         self,
         /,
-        alpha: AlphaT,
+        alpha: _ToScalar[AlphaT, ST],
         x: _ToArray1D[AlphaT, ST],
         y: _ToArray1D[AlphaT, ST],
         *,
@@ -436,7 +437,7 @@ class _function_r2[ST: np.generic, AlphaT](Protocol):
     def __call__(
         self,
         /,
-        alpha: AlphaT,
+        alpha: _ToScalar[AlphaT, ST],
         x: _ToArray1D[AlphaT, ST],
         y: _ToArray1D[AlphaT, ST],
         *,
@@ -462,7 +463,7 @@ class _function_spr[ST: np.generic, AlphaT](Protocol):
         self,
         /,
         n: int,
-        alpha: AlphaT,
+        alpha: _ToScalar[AlphaT, ST],
         x: _ToArray1D[AlphaT, ST],
         ap: _ToArray1D[AlphaT, ST],
         *,
@@ -489,7 +490,7 @@ class _function_pr2[ST: np.generic, AlphaT](Protocol):
         self,
         /,
         n: int,
-        alpha: AlphaT,
+        alpha: _ToScalar[AlphaT, ST],
         x: _ToArray1D[AlphaT, ST],
         y: _ToArray1D[AlphaT, ST],
         ap: _ToArray1D[AlphaT, ST],
@@ -514,13 +515,13 @@ class _function_bmv[ST: np.generic, AlphaT](Protocol):
         self,
         /,
         k: int,
-        alpha: AlphaT,
+        alpha: _ToScalar[AlphaT, ST],
         a: _ToArray2D[AlphaT, ST],
         x: _ToArray1D[AlphaT, ST],
         *,
         incx: int = 1,
         offx: int = 0,
-        beta: AlphaT = ...,  # = 0
+        beta: _ToScalar[AlphaT, ST] = ...,  # = 0
         y: _ToArray1D[AlphaT, ST] | None = None,
         incy: int = 1,
         offy: int = 0,
@@ -543,13 +544,13 @@ class _function_gbmv[ST: np.generic, AlphaT](Protocol):
         n: int,
         kl: int,
         ku: int,
-        alpha: AlphaT,
+        alpha: _ToScalar[AlphaT, ST],
         a: _ToArray2D[AlphaT, ST],
         x: _ToArray1D[AlphaT, ST],
         *,
         incx: int = 1,
         offx: int = 0,
-        beta: AlphaT = ...,  # = 0
+        beta: _ToScalar[AlphaT, ST] = ...,  # = 0
         y: _ToArray1D[AlphaT, ST] | None = None,
         incy: int = 1,
         offy: int = 0,
@@ -569,13 +570,13 @@ class _function_pmv[ST: np.generic, AlphaT](Protocol):
         self,
         /,
         n: int,
-        alpha: AlphaT,
+        alpha: _ToScalar[AlphaT, ST],
         ap: _ToArray1D[AlphaT, ST],
         x: _ToArray1D[AlphaT, ST],
         *,
         incx: int = 1,
         offx: int = 0,
-        beta: AlphaT = ...,  # = 0
+        beta: _ToScalar[AlphaT, ST] = ...,  # = 0
         y: _ToArray1D[AlphaT, ST] | None = None,
         incy: int = 1,
         offy: int = 0,
@@ -599,10 +600,10 @@ class _function_rk[ST: np.generic, AlphaT](Protocol):
     def __call__(
         self,
         /,
-        alpha: AlphaT,
+        alpha: _ToScalar[AlphaT, ST],
         a: _ToArray2D[AlphaT, ST],
         *,
-        beta: AlphaT = ...,  # = 0
+        beta: _ToScalar[AlphaT, ST] = ...,  # = 0
         c: _ToArray2D[AlphaT, ST] | None = None,
         trans: int = 0,
         lower: int = 0,
@@ -622,11 +623,11 @@ class _function_r2k[ST: np.generic, AlphaT](Protocol):
     def __call__(
         self,
         /,
-        alpha: AlphaT,
+        alpha: _ToScalar[AlphaT, ST],
         a: _ToArray2D[AlphaT, ST],
         b: _ToArray2D[AlphaT, ST],
         *,
-        beta: AlphaT = ...,  # = 0
+        beta: _ToScalar[AlphaT, ST] = ...,  # = 0
         c: _ToArray2D[AlphaT, ST] | None = None,
         trans: int = 0,
         lower: int = 0,
@@ -646,11 +647,11 @@ class _function_mm[ST: np.generic, AlphaT](Protocol):
     def __call__(
         self,
         /,
-        alpha: AlphaT,
+        alpha: _ToScalar[AlphaT, ST],
         a: _ToArray2D[AlphaT, ST],
         b: _ToArray2D[AlphaT, ST],
         *,
-        beta: AlphaT = ...,  # = 0
+        beta: _ToScalar[AlphaT, ST] = ...,  # = 0
         c: _ToArray2D[AlphaT, ST] | None = None,
         side: int = 0,
         lower: int = 0,
@@ -670,11 +671,11 @@ class _function_gemm[ST: np.generic, AlphaT](Protocol):
     def __call__(
         self,
         /,
-        alpha: AlphaT,
+        alpha: _ToScalar[AlphaT, ST],
         a: _ToArray1D[AlphaT, ST] | _ToArray2D[AlphaT, ST],
         b: _ToArray1D[AlphaT, ST] | _ToArray2D[AlphaT, ST],
         *,
-        beta: AlphaT = ...,  # = 0
+        beta: _ToScalar[AlphaT, ST] = ...,  # = 0
         c: _ToArray2D[AlphaT, ST] | None = None,
         trans_a: int = 0,
         trans_b: int = 0,
@@ -692,7 +693,7 @@ class _function_trmm[ST: np.generic, AlphaT](Protocol):
     def __call__[ShapeT: tuple[int, ...]](
         self,
         /,
-        alpha: AlphaT,
+        alpha: _ToScalar[AlphaT, ST],
         a: _ToArray2D[AlphaT, ST],
         b: onp.ArrayND[ST | npc.floating | npc.integer | np.bool, ShapeT],
         *,
