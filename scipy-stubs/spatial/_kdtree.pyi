@@ -98,7 +98,7 @@ class KDTree(cKDTree[_BoxSizeT_co, _BoxSizeDataT_co], Generic[_BoxSizeT_co, _Box
     def __init__(
         self: KDTree[None, None],
         /,
-        data: onp.ToComplexND,
+        data: onp.ToFloat2D,
         leafsize: onp.ToInt = 10,
         compact_nodes: bool = True,
         copy_data: bool = False,
@@ -109,7 +109,7 @@ class KDTree(cKDTree[_BoxSizeT_co, _BoxSizeDataT_co], Generic[_BoxSizeT_co, _Box
     def __init__(
         self: KDTree[_Float1D, _Float1D],
         /,
-        data: onp.ToComplexND,
+        data: onp.ToFloat2D,
         leafsize: onp.ToInt = 10,
         compact_nodes: bool = True,
         copy_data: bool = False,
@@ -120,7 +120,7 @@ class KDTree(cKDTree[_BoxSizeT_co, _BoxSizeDataT_co], Generic[_BoxSizeT_co, _Box
     def __init__(
         self,
         /,
-        data: onp.ToComplexND,
+        data: onp.ToFloat2D,
         leafsize: onp.ToInt = 10,
         compact_nodes: bool = True,
         copy_data: bool = False,
