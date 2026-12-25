@@ -10,6 +10,7 @@ from scipy.optimize import milp
 
 _i_1d: list[int]
 _f64_1d: onp.Array1D[np.float64]
+_options: dict[str, bool]
 
 _res = milp([1.0, 2.0])
 assert_type(_res.x, onp.Array1D[np.float64] | None)
@@ -30,3 +31,4 @@ assert_type(milp([1.0, 2.0], integrality=1.0).x, onp.Array1D[np.float64] | None)
 assert_type(milp([1.0, 2.0], integrality=_i_1d).x, onp.Array1D[np.float64] | None)
 assert_type(milp([1.0, 2.0], integrality=_f64_1d).x, onp.Array1D[np.float64] | None)
 assert_type(milp(1.0).x, onp.Array1D[np.float64] | None)
+assert_type(milp([1.0, 2.0], options=_options).x, onp.Array1D[np.float64] | None)
