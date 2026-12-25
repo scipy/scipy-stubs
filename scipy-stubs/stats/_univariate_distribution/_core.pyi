@@ -337,13 +337,13 @@ class _BaseDistribution(_ProbabilityDistribution[_XT_co], Generic[_XT_co, _Shape
     @override
     @overload
     def lmoment(
-        self: _BaseDist0[npc.number], /, order: int = 1, *, standardize: bool = True, method: _LMomentMethod | None = None
+        self: _BaseDist0[npc.number], /, order: onp.ToInt = 1, *, standardize: bool = True, method: _LMomentMethod | None = None
     ) -> np.float64: ...
     @overload
     def lmoment(  # ty:ignore[incompatible-method-override]
         self: _BaseDistribution[Any, _ShapeT1],
         /,
-        order: int = 1,
+        order: onp.ToInt = 1,
         *,
         standardize: bool = True,
         method: _LMomentMethod | None = None,
