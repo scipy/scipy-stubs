@@ -54,7 +54,7 @@ type _JustAnyShape = tuple[Never, Never, Never, Never]  # workaround for https:/
 #
 @overload
 def toeplitz[ScalarT: np.generic](
-    c: onp.ArrayND[ScalarT, _JustAnyShape], r: onp.ToArrayND[ScalarT, ScalarT] | None = None
+    c: onp.ArrayND[ScalarT, _JustAnyShape], r: op.Just[onp.ArrayND[ScalarT]] | onp.SequenceND[op.Just[ScalarT]] | None = None
 ) -> onp.ArrayND[ScalarT]: ...
 @overload
 def toeplitz(c: list[bool], r: onp.ToBoolStrict1D | None = None) -> _Bool2D: ...  # type: ignore[overload-overlap]
@@ -65,8 +65,8 @@ def toeplitz(c: list[float], r: onp.ToArrayStrict1D[float, npc.floating64] | Non
 @overload
 def toeplitz(c: list[complex], r: onp.ToArrayStrict1D[complex, npc.inexact64] | None = None) -> _Complex2D: ...
 @overload
-def toeplitz[ScalarT: np.generic](
-    c: onp.ToArrayStrict1D[ScalarT, ScalarT], r: onp.ToArrayStrict1D[ScalarT, ScalarT] | None = None
+def toeplitz[ScalarT: np.generic, ShapeT: tuple[int]](
+    c: onp.ToArrayStrict1D[ScalarT, ScalarT], r: op.Just[onp.ArrayND[ScalarT, ShapeT]] | Sequence[op.Just[ScalarT]] | None = None
 ) -> onp.Array2D[ScalarT]: ...
 @overload
 def toeplitz(c: Sequence[list[bool]], r: onp.ToBoolStrict1D | None = None) -> _Bool3D: ...  # type: ignore[overload-overlap]
@@ -77,20 +77,21 @@ def toeplitz(c: Sequence[list[float]], r: onp.ToArrayStrict1D[float, npc.floatin
 @overload
 def toeplitz(c: Sequence[list[complex]], r: onp.ToArrayStrict1D[complex, npc.inexact64] | None = None) -> _Complex3D: ...
 @overload
-def toeplitz[ScalarT: np.generic](
-    c: onp.ToArrayStrict2D[ScalarT, ScalarT], r: onp.ToArrayStrict2D[ScalarT, ScalarT] | None = None
+def toeplitz[ScalarT: np.generic, ShapeT: tuple[int, int]](
+    c: onp.ToArrayStrict2D[ScalarT, ScalarT],
+    r: op.Just[onp.ArrayND[ScalarT, ShapeT]] | Sequence[Sequence[op.Just[ScalarT]]] | None = None,
 ) -> onp.Array3D[ScalarT]: ...
 @overload
-def toeplitz(c: onp.ToJustBoolND, r: onp.ToIntND | None = None) -> _BoolND: ...
+def toeplitz(c: onp.ToJustBoolND, r: onp.ToJustBoolND | None = None) -> _BoolND: ...
 @overload
-def toeplitz(c: onp.ToJustInt64_ND, r: onp.ToIntND | None = None) -> _IntND: ...
+def toeplitz(c: onp.ToJustInt64_ND, r: onp.ToArrayND[int, npc.signedinteger | np.bool] | None = None) -> _IntND: ...
 @overload
 def toeplitz(c: onp.ToJustFloat64_ND, r: onp.ToFloat64_ND | None = None) -> _FloatND: ...
 @overload
 def toeplitz(c: onp.ToJustComplex128_ND, r: onp.ToComplex128_ND | None = None) -> _ComplexND: ...
 @overload
 def toeplitz[ScalarT: np.generic](
-    c: onp.ToArrayND[ScalarT, ScalarT], r: onp.ToArrayND[ScalarT, ScalarT] | None = None
+    c: onp.ToArrayND[ScalarT, ScalarT], r: op.Just[onp.ArrayND[ScalarT]] | onp.SequenceND[op.Just[ScalarT]] | None = None
 ) -> onp.ArrayND[ScalarT]: ...
 @overload
 def toeplitz(c: onp.ToComplex | onp.ToComplexND, r: onp.ToComplex | onp.ToComplexND | None = None) -> onp.ArrayND[Any]: ...
@@ -398,7 +399,7 @@ def hankel(c: onp.ToJustFloat64_ND, r: onp.ToFloat64_ND | None = None) -> _Float
 def hankel(c: onp.ToJustComplex128_ND, r: onp.ToComplex128_ND | None = None) -> _ComplexND: ...
 @overload
 def hankel[ScalarT: np.generic](
-    c: onp.ToArrayND[ScalarT, ScalarT], r: op.Just[onp.ArrayND[ScalarT]] | None = None
+    c: onp.ToArrayND[ScalarT, ScalarT], r: op.Just[onp.ArrayND[ScalarT]] | onp.SequenceND[op.Just[ScalarT]] | None = None
 ) -> onp.ArrayND[ScalarT]: ...
 @overload
 def hankel(c: onp.ToComplexND, r: onp.ToComplexND | None = None) -> onp.ArrayND[Any]: ...
