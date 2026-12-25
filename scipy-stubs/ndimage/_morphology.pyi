@@ -948,7 +948,7 @@ def distance_transform_bf(
     return_indices: onp.ToFalse = False,
     distances: None = None,
     indices: None = None,
-) -> onp.ArrayND[np.float64, _ShapeT]: ...
+) -> onp.ArrayND[np.float64]: ...
 @overload  # metric == "euclidean" (default), return_distances=True (default), return_indices=True
 def distance_transform_bf(
     input: onp.ToFloatND,
@@ -991,7 +991,7 @@ def distance_transform_bf(
     return_indices: onp.ToFalse = False,
     distances: None = None,
     indices: None = None,
-) -> onp.ArrayND[np.uint32, _ShapeT]: ...
+) -> onp.ArrayND[np.uint32]: ...
 @overload  # metric != "euclidean", return_distances=True (default), return_indices=True
 def distance_transform_bf(
     input: onp.ToComplex | onp.ToComplexND,
