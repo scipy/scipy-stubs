@@ -235,14 +235,20 @@ assert_type(lp2lp(_c128, _c128_1d), tuple[onp.ArrayND[Any], onp.Array1D[Any]])
 # lp2hp
 assert_type(lp2hp(_f64, _f64_1d), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
 assert_type(lp2hp(_c128, _c128_1d), tuple[onp.Array1D[Any], onp.Array1D[Any]])
+assert_type(lp2hp(_f32_1d, _f32_1d), tuple[onp.Array1D[Any], onp.Array1D[Any]])
+assert_type(lp2hp(_c64_1d, _c64_1d), tuple[onp.Array1D[Any], onp.Array1D[Any]])
 
 # lp2bp
 assert_type(lp2bp(_f64, _f64_1d), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
 assert_type(lp2bp(_c128, _c128_1d), tuple[onp.Array1D[Any], onp.Array1D[Any]])
+assert_type(lp2bp(_f32_1d, _f32_1d), tuple[onp.Array1D[Any], onp.Array1D[Any]])
+assert_type(lp2bp(_c64_1d, _c64_1d), tuple[onp.Array1D[Any], onp.Array1D[Any]])
 
 # lp2bs
 assert_type(lp2bs(_f64, _f64_1d), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
 assert_type(lp2bs(_c128, _c128_1d), tuple[onp.Array1D[Any], onp.Array1D[Any]])
+assert_type(lp2bs(_f32_1d, _f32_1d), tuple[onp.Array1D[Any], onp.Array1D[Any]])
+assert_type(lp2bs(_c64_1d, _c64_1d), tuple[onp.Array1D[Any], onp.Array1D[Any]])
 
 # lp2lp_zpk
 assert_type(lp2lp_zpk(_f64_1d, _f64_1d, 1.0), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64], float])

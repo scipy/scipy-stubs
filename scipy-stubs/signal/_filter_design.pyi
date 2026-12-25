@@ -80,6 +80,7 @@ type _ToFloat1D = Sequence[_ToFloat] | onp.CanArrayND[np.float32 | np.float64 | 
 type _ToFloatMax1D = onp.ToFloat | onp.ToFloat1D
 type _ToComplexMax1D = onp.ToComplex | onp.ToComplex1D
 type _AsF64Max1D = onp.ToInt | onp.ToInt1D | onp.ToJustFloat64 | onp.ToJustFloat64_1D
+type _AsF64_1D = onp.ToArray1D[float, npc.floating64 | npc.integer | np.bool]
 type _ToJustF32Max1D = onp.ToJustFloat32 | onp.ToJustFloat32_1D
 type _ToJustC64Max1D = onp.ToJustComplex64 | onp.ToJustComplex64_1D
 type _ToJustC128Max1D = onp.ToJustComplex128 | onp.ToJustComplex128_1D
@@ -382,16 +383,12 @@ def lp2lp(
 ) -> tuple[onp.ArrayND[Any], onp.Array1D[Any]]: ...
 
 # lp2hp
-@overload  # +f64, +f64
-def lp2hp(b: float | npc.floating64 | onp.ToFloat64_1D, a: onp.ToFloat64_1D, wo: float = 1.0) -> tuple[_Float1D, _Float1D]: ...
+@overload  # ~f64 | +integer, ~f64 | +integer
+def lp2hp(b: float | npc.floating64 | _AsF64_1D, a: _AsF64_1D, wo: float = 1.0) -> tuple[_Float1D, _Float1D]: ...
 @overload  # +c128, ~c128
-def lp2hp(
-    b: onp.ToComplex128_1D, a: onp.ToJustComplex64_1D | onp.ToJustComplex128_1D, wo: float = 1.0
-) -> tuple[_Complex1D, _Complex1D]: ...
+def lp2hp(b: onp.ToComplex128_1D, a: onp.ToJustComplex128_1D, wo: float = 1.0) -> tuple[_Complex1D, _Complex1D]: ...
 @overload  # ~c128, +c128
-def lp2hp(
-    b: onp.ToJustComplex64_1D | onp.ToJustComplex128_1D, a: onp.ToComplex128_1D, wo: float = 1.0
-) -> tuple[_Complex1D, _Complex1D]: ...
+def lp2hp(b: onp.ToJustComplex128_1D, a: onp.ToComplex128_1D, wo: float = 1.0) -> tuple[_Complex1D, _Complex1D]: ...
 @overload  # +f80, ~f80
 def lp2hp(
     b: onp.ToFloat1D, a: onp.ToJustLongDouble1D, wo: float = 1.0
@@ -414,17 +411,15 @@ def lp2hp(
 ) -> tuple[onp.Array1D[Any], onp.Array1D[Any]]: ...
 
 # keep in sync with `lp2hp` (above)
-@overload  # +f64, +f64
-def lp2bp(
-    b: float | npc.floating64 | onp.ToFloat64_1D, a: onp.ToFloat64_1D, wo: float = 1.0, bw: float = 1.0
-) -> tuple[_Float1D, _Float1D]: ...
+@overload  # ~f64 | +integer, ~f64 | +integer
+def lp2bp(b: float | npc.floating64 | _AsF64_1D, a: _AsF64_1D, wo: float = 1.0, bw: float = 1.0) -> tuple[_Float1D, _Float1D]: ...
 @overload  # +c128, ~c128
 def lp2bp(
-    b: onp.ToComplex128_1D, a: onp.ToJustComplex64_1D | onp.ToJustComplex128_1D, wo: float = 1.0, bw: float = 1.0
+    b: onp.ToComplex128_1D, a: onp.ToJustComplex128_1D, wo: float = 1.0, bw: float = 1.0
 ) -> tuple[_Complex1D, _Complex1D]: ...
 @overload  # ~c128, +c128
 def lp2bp(
-    b: onp.ToJustComplex64_1D | onp.ToJustComplex128_1D, a: onp.ToComplex128_1D, wo: float = 1.0, bw: float = 1.0
+    b: onp.ToJustComplex128_1D, a: onp.ToComplex128_1D, wo: float = 1.0, bw: float = 1.0
 ) -> tuple[_Complex1D, _Complex1D]: ...
 @overload  # +f80, ~f80
 def lp2bp(
@@ -448,17 +443,15 @@ def lp2bp(
 ) -> tuple[onp.Array1D[Any], onp.Array1D[Any]]: ...
 
 # keep in sync with `lp2bp` (above)
-@overload  # +f64, +f64
-def lp2bs(
-    b: float | npc.floating64 | onp.ToFloat64_1D, a: onp.ToFloat64_1D, wo: float = 1.0, bw: float = 1.0
-) -> tuple[_Float1D, _Float1D]: ...
+@overload  # ~f64 | +integer, ~f64 | +integer
+def lp2bs(b: float | npc.floating64 | _AsF64_1D, a: _AsF64_1D, wo: float = 1.0, bw: float = 1.0) -> tuple[_Float1D, _Float1D]: ...
 @overload  # +c128, ~c128
 def lp2bs(
-    b: onp.ToComplex128_1D, a: onp.ToJustComplex64_1D | onp.ToJustComplex128_1D, wo: float = 1.0, bw: float = 1.0
+    b: onp.ToComplex128_1D, a: onp.ToJustComplex128_1D, wo: float = 1.0, bw: float = 1.0
 ) -> tuple[_Complex1D, _Complex1D]: ...
 @overload  # ~c128, +c128
 def lp2bs(
-    b: onp.ToJustComplex64_1D | onp.ToJustComplex128_1D, a: onp.ToComplex128_1D, wo: float = 1.0, bw: float = 1.0
+    b: onp.ToJustComplex128_1D, a: onp.ToComplex128_1D, wo: float = 1.0, bw: float = 1.0
 ) -> tuple[_Complex1D, _Complex1D]: ...
 @overload  # +f80, ~f80
 def lp2bs(
