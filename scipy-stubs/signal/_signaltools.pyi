@@ -1093,22 +1093,43 @@ def hilbert(
 ) -> onp.ArrayND[np.complex128 | Any, _WorkaroundForPyright]: ...
 
 #
-@overload  # float64 | integer
+# the `| tuple[Any, ...]` in the fallback avoids a false positive overlap in pyright with `numpy<2.1`
+@overload  # float64 | integer | bool, known shape
+def hilbert2[Shape2T: tuple[int, int, *tuple[int, ...]]](
+    x: nptc.CanArray[Shape2T, np.dtype[np.float64 | npc.integer | np.bool]],
+    N: int | tuple[int, int] | None = None,
+    axes: tuple[int, int] = (-2, -1),
+) -> onp.ArrayND[np.complex128, Shape2T]: ...
+@overload  # float32 | float16, known shape
+def hilbert2[Shape2T: tuple[int, int, *tuple[int, ...]]](
+    x: nptc.CanArray[Shape2T, np.dtype[np.float32 | np.float16]],
+    N: int | tuple[int, int] | None = None,
+    axes: tuple[int, int] = (-2, -1),
+) -> onp.ArrayND[np.complex64, Shape2T]: ...
+@overload  # longdouble, known shape
+def hilbert2[Shape2T: tuple[int, int, *tuple[int, ...]]](
+    x: nptc.CanArray[Shape2T, np.dtype[npc.floating80]], N: int | tuple[int, int] | None = None, axes: tuple[int, int] = (-2, -1)
+) -> onp.ArrayND[np.clongdouble, Shape2T]: ...
+@overload  # 2d float64 | integer, unknown shape
 def hilbert2(
     x: onp.ToArray2D[float, np.float64 | npc.integer], N: int | tuple[int, int] | None = None, axes: tuple[int, int] = (-2, -1)
 ) -> onp.Array2D[np.complex128]: ...
-@overload  # float32 | float16
+@overload  # 2d float32 | float16, unknown shape
 def hilbert2(
     x: onp.ToJustFloat32_2D | onp.ToJustFloat16_2D, N: int | tuple[int, int] | None = None, axes: tuple[int, int] = (-2, -1)
 ) -> onp.Array2D[np.complex64]: ...
-@overload  # longdouble
+@overload  # 2d longdouble, unknown shape
 def hilbert2(
-    x: onp.ToJustLongDouble2D, N: int | tuple[int, int] | None = None, axes: tuple[int, int] = (-2, -1)
+    x: onp.ToJustLongDoubleStrict1D | onp.ToJustLongDoubleStrict2D,
+    N: int | tuple[int, int] | None = None,
+    axes: tuple[int, int] = (-2, -1),
 ) -> onp.Array2D[np.clongdouble]: ...
 @overload  # fallback
 def hilbert2(
-    x: onp.ToFloat2D, N: int | tuple[int, int] | None = None, axes: tuple[int, int] = (-2, -1)
-) -> onp.Array2D[np.complex128 | Any]: ...
+    x: onp.ToFloat1D | onp.ToFloat2D | onp.ToFloat3D | Sequence[onp.ToFloat3D],
+    N: int | tuple[int, int] | None = None,
+    axes: tuple[int, int] = (-2, -1),
+) -> onp.ArrayND[np.complex128 | Any, tuple[int, int, *tuple[Any, ...]] | tuple[Any, ...]]: ...
 
 ###
 
