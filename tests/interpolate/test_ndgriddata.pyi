@@ -34,6 +34,7 @@ assert_type(NearestNDInterpolator(_tri, _py_f_2d), NearestNDInterpolator[np.floa
 assert_type(NearestNDInterpolator(_tri, _py_c_2d), NearestNDInterpolator[np.complex128])
 assert_type(NearestNDInterpolator(pts_2d, vals_c), NearestNDInterpolator[np.complex128])
 assert_type(NearestNDInterpolator(pts_2d, _c64_1d), NearestNDInterpolator[Any])
+assert_type(NearestNDInterpolator(pts_2d, vals_f, tree_options={"boxsize": 1.0}), NearestNDInterpolator[np.float64])
 
 assert_type(nn_f(_f, _f), onp.ArrayND[np.float64])
 assert_type(nn_f.tree, KDTree)
