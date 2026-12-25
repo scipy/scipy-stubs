@@ -101,7 +101,7 @@ type _ToC128_123D = onp.ToComplex128_1D | onp.ToComplex128_2D | onp.ToComplex128
 type _ToJustC128_123D = onp.ToJustComplex128_1D | onp.ToJustComplex128_2D | onp.ToJustComplex128_3D
 
 type _ToWindowOrArray = _ToWindow | onp.ToFloat1D
-type _ToResampleWindow[InexactT: npc.inexact] = Callable[[onp.Array1D[InexactT]], onp.ToFloat1D] | onp.ToFloat1D | _ToWindow
+type _ToResampleWindow = Callable[[onp.Array1D[np.float64]], onp.ToFloat1D] | onp.ToFloat1D | _ToWindow
 
 # workaround for a strange bug in pyright's overlapping overload detection with `numpy<2.1`
 type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
@@ -1290,41 +1290,50 @@ def invresz(
     r: _ToComplexMax1D, p: _ToComplexMax1D, k: _ToComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[Any], onp.Array1D[Any]]: ...
 
-# NOTE: We use `AnyInexact64T` as "free" type parameter, which behaves exactly as
-# the (hypothetical) `AnyOf[np.float64, np.complex128]` gradual type.
-@overload  # known dtype, known shape, t=None (default)
-def resample[
-    ShapeT: tuple[int, ...],
-    ScalarT: np.float32 | np.float64 | npc.floating80 | npc.complexfloating,
-    AnyInexact64T: (np.float64, np.complex128),
-](
-    x: nptc.CanArray[ShapeT, np.dtype[ScalarT]],
+#
+@overload  # ~f64 | ~f80 | ~c128 | ~c160, known shape, t=None (default)
+def resample[ShapeT: tuple[int, ...], InexactT: npc.inexact64 | npc.inexact80](
+    x: nptc.CanArray[ShapeT, np.dtype[InexactT]],
     num: int,
     t: None = None,
     axis: int = 0,
-    window: _ToResampleWindow[AnyInexact64T] | None = None,
+    window: _ToResampleWindow | None = None,
     domain: _Domain = "time",
-) -> onp.ArrayND[ScalarT, ShapeT]: ...
-@overload  # known dtype, known shape, t=<given>
-def resample[
-    ShapeT: tuple[int, ...],
-    ScalarT: np.float32 | np.float64 | npc.floating80 | npc.complexfloating,
-    AnyInexact64T: (np.float64, np.complex128),
-](
-    x: nptc.CanArray[ShapeT, np.dtype[ScalarT]],
+) -> onp.ArrayND[InexactT, ShapeT]: ...
+@overload  # ~f64 | ~f80 | ~c128 | ~c160, known shape, t=<given>
+def resample[ShapeT: tuple[int, ...], InexactT: npc.inexact64 | npc.inexact80](
+    x: nptc.CanArray[ShapeT, np.dtype[InexactT]],
     num: int,
     t: onp.ToFloat1D,
     axis: int = 0,
-    window: _ToResampleWindow[AnyInexact64T] | None = None,
+    window: _ToResampleWindow | None = None,
     domain: _Domain = "time",
-) -> tuple[onp.ArrayND[ScalarT, ShapeT], onp.Array1D[np.float64]]: ...
+) -> tuple[onp.ArrayND[InexactT, ShapeT], onp.Array1D[np.float64]]: ...
+@overload  # ~f32 | ~c64, known shape, window: +f32 | None, t=None (default)
+def resample[ShapeT: tuple[int, ...], InexactT: npc.inexact32](
+    x: nptc.CanArray[ShapeT, np.dtype[InexactT]],
+    num: int,
+    t: None = None,
+    axis: int = 0,
+    window: onp.ToFloat32_1D | None = None,
+    domain: _Domain = "time",
+) -> onp.ArrayND[InexactT, ShapeT]: ...
+@overload  # ~f32 | ~c64, known shape, window: +f32 | None, t=<given>
+def resample[ShapeT: tuple[int, ...], InexactT: npc.inexact32](
+    x: nptc.CanArray[ShapeT, np.dtype[InexactT]],
+    num: int,
+    t: onp.ToFloat1D,
+    axis: int = 0,
+    window: onp.ToFloat32_1D | None = None,
+    domain: _Domain = "time",
+) -> tuple[onp.ArrayND[InexactT, ShapeT], onp.Array1D[np.float64]]: ...
 @overload  # +integer, known shape, t=None (default)
 def resample[ShapeT: tuple[int, ...]](
     x: nptc.CanArray[ShapeT, np.dtype[npc.integer | np.bool]],
     num: int,
     t: None = None,
     axis: int = 0,
-    window: _ToResampleWindow[np.float64] | None = None,
+    window: _ToResampleWindow | None = None,
     domain: _Domain = "time",
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # +integer, known shape, t=<given>
@@ -1333,25 +1342,25 @@ def resample[ShapeT: tuple[int, ...]](
     num: int,
     t: onp.ToFloat1D,
     axis: int = 0,
-    window: _ToResampleWindow[np.float64] | None = None,
+    window: _ToResampleWindow | None = None,
     domain: _Domain = "time",
 ) -> tuple[onp.ArrayND[np.float64, ShapeT], onp.Array1D[np.float64]]: ...
-@overload  # ~float16, known shape, t=None (default)
+@overload  # ~f16, known shape, window: +f32 | None, t=None (default)
 def resample[ShapeT: tuple[int, ...]](
     x: nptc.CanArray[ShapeT, np.dtype[np.float16]],
     num: int,
     t: None = None,
     axis: int = 0,
-    window: _ToResampleWindow[np.float64] | None = None,
+    window: onp.ToFloat32_1D | None = None,
     domain: _Domain = "time",
 ) -> onp.ArrayND[np.float32, ShapeT]: ...
-@overload  # ~float16, known shape, t=<given>
+@overload  # ~f16, known shape, window: +f32 | None, t=<given>
 def resample[ShapeT: tuple[int, ...]](
     x: nptc.CanArray[ShapeT, np.dtype[np.float16]],
     num: int,
     t: onp.ToFloat1D,
     axis: int = 0,
-    window: _ToResampleWindow[np.float64] | None = None,
+    window: onp.ToFloat32_1D | None = None,
     domain: _Domain = "time",
 ) -> tuple[onp.ArrayND[np.float32, ShapeT], onp.Array1D[np.float64]]: ...
 @overload  # +float, unknown shape, t=None (default)
@@ -1360,7 +1369,7 @@ def resample(
     num: int,
     t: None = None,
     axis: int = 0,
-    window: _ToResampleWindow[np.float64] | None = None,
+    window: _ToResampleWindow | None = None,
     domain: _Domain = "time",
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # +float, unknown shape, t=<given>
@@ -1369,7 +1378,7 @@ def resample(
     num: int,
     t: onp.ToFloat1D,
     axis: int = 0,
-    window: _ToResampleWindow[np.float64] | None = None,
+    window: _ToResampleWindow | None = None,
     domain: _Domain = "time",
 ) -> tuple[onp.ArrayND[np.float64], onp.Array1D[np.float64]]: ...
 @overload  # ~complex, unknown shape, t=None (default)
@@ -1378,7 +1387,7 @@ def resample(
     num: int,
     t: None = None,
     axis: int = 0,
-    window: _ToResampleWindow[np.complex128] | None = None,
+    window: _ToResampleWindow | None = None,
     domain: _Domain = "time",
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # ~complex, unknown shape, t=<given>
@@ -1387,25 +1396,20 @@ def resample(
     num: int,
     t: onp.ToFloat1D,
     axis: int = 0,
-    window: _ToResampleWindow[np.complex128] | None = None,
+    window: _ToResampleWindow | None = None,
     domain: _Domain = "time",
 ) -> tuple[onp.ArrayND[np.complex128], onp.Array1D[np.float64]]: ...
 @overload  # unknown dtype, unknown shape, t=None (default)
-def resample[AnyInexact64T: (np.float64, np.complex128)](
-    x: onp.ToComplexND,
-    num: int,
-    t: None = None,
-    axis: int = 0,
-    window: _ToResampleWindow[AnyInexact64T] | None = None,
-    domain: _Domain = "time",
+def resample(
+    x: onp.ToComplexND, num: int, t: None = None, axis: int = 0, window: _ToResampleWindow | None = None, domain: _Domain = "time"
 ) -> onp.ArrayND[Any, _WorkaroundForPyright]: ...
 @overload  # unknown dtype, unknown shape, t=<given>
-def resample[AnyInexact64T: (np.float64, np.complex128)](
+def resample(
     x: onp.ToComplexND,
     num: int,
     t: onp.ToFloat1D,
     axis: int = 0,
-    window: _ToResampleWindow[AnyInexact64T] | None = None,
+    window: _ToResampleWindow | None = None,
     domain: _Domain = "time",
 ) -> tuple[onp.ArrayND[Any, _WorkaroundForPyright], onp.Array1D[np.float64]]: ...
 
