@@ -148,7 +148,7 @@ def labeled_comprehension(
     index: onp.ToInt,
     func: _ComprehensionFunc[onp.ToComplex],
     out_dtype: onp.AnyFloat64DType | None,
-    default: onp.ToFloat,
+    default: onp.ToFloat | None,
     pass_positions: bool = False,
 ) -> np.float64: ...
 @overload
@@ -158,7 +158,7 @@ def labeled_comprehension(
     index: onp.ToIntND,
     func: _ComprehensionFunc[onp.ToComplex],
     out_dtype: onp.AnyFloat64DType | None,
-    default: onp.ToFloat,
+    default: onp.ToFloat | None,
     pass_positions: bool = False,
 ) -> onp.ArrayND[np.float64]: ...
 @overload
@@ -168,7 +168,7 @@ def labeled_comprehension(
     index: onp.ToInt,
     func: _ComprehensionFunc[onp.ToComplex],
     out_dtype: onp.AnyComplex128DType,
-    default: onp.ToComplex,
+    default: onp.ToComplex | None,
     pass_positions: bool = False,
 ) -> np.complex128: ...
 @overload
@@ -178,7 +178,7 @@ def labeled_comprehension(
     index: onp.ToIntND,
     func: _ComprehensionFunc[onp.ToComplex],
     out_dtype: onp.AnyComplex128DType,
-    default: onp.ToComplex,
+    default: onp.ToComplex | None,
     pass_positions: bool = False,
 ) -> onp.ArrayND[np.complex128]: ...
 
