@@ -99,7 +99,9 @@ type _ToF64 = _ToJustF64 | npc.integer | np.bool
 type _AsF64 = np.float64 | npc.integer | np.bool
 
 type _ToLimits = onp.ToJustFloat64 | onp.ToFloat1D | tuple[onp.ToFloat | None, onp.ToFloat | None] | None
-type _ToSomeLimits = onp.ToJustFloat64 | onp.ToFloat1D | tuple[onp.ToFloat, onp.ToFloat | None] | tuple[None, onp.ToFloat]
+type _ToSomeLimits = (
+    onp.ToJustFloat64 | onp.ToFloat1D | tuple[onp.ToFloat, onp.ToFloat | None] | tuple[onp.ToFloat | None, onp.ToFloat]
+)
 type _ToInclusive = tuple[op.CanBool, op.CanBool]
 type _ToMinMax = tuple[onp.ToComplex | None, onp.ToComplex | None] | None
 
@@ -1244,7 +1246,7 @@ def trimtail[ScalarT: npc.number | np.bool](
 ) -> onp.MArray[ScalarT, _WorkaroundForPyright]: ...
 
 #
-# NOTE: f32/c64 promotes to f64/c128, but not if both limits are `None`, so that is rejected
+# NOTE: f32/c64 promotes to f64/c128, except for `(None, None)`, which is rejected, and `(0, None)`, which can't be
 @overload  # ?d ~f64, axis=None (default)
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean(

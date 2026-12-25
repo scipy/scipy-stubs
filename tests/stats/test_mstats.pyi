@@ -92,6 +92,7 @@ _py_f_1d: list[float]
 _py_f_2d: list[list[float]]
 _py_c_1d: list[complex]
 _py_c_2d: list[list[complex]]
+_py_f_opt: float | None
 
 _b_nd: onp.ArrayND[np.bool]
 
@@ -408,6 +409,7 @@ assert_type(trimmed_mean(_m_f32_nd, axis=0), onp.MArray[np.float64] | Any)  # py
 assert_type(trimmed_mean(_f64_2d, (0.2, 0.2), (1, 1), False, 0), onp.MArray[np.float64] | Any)
 assert_type(trimmed_mean(_f64_1d, 0.1), np.float64)
 assert_type(trimmed_mean(_f32_1d, (None, 0.1)), np.float64)
+assert_type(trimmed_mean(_f64_1d, (_py_f_opt, 0.1)), np.float64)
 assert_type(trimmed_mean(_f32_2d, (0.1, None), axis=0), onp.MArray1D[np.float64])
 
 # trimmed_var
