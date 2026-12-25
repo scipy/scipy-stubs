@@ -4691,6 +4691,19 @@ def spearmanr(
 ) -> _CorrelationResult[onp.Array2D[np.float64] | Any]: ...
 
 #
+@overload  # ?d +floating, ?d | 1d +floating  (workaround)
+def pointbiserialr(
+    x: _ToFloatStrictND,
+    y: _ToFloatStrictND | onp.ToFloatStrict1D,
+    *,
+    axis: int = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: L[False] = False,
+) -> _CorrelationResult[np.float64 | Any]: ...
+@overload  # 1d +floating, ?d +floating  (workaround)
+def pointbiserialr(
+    x: onp.ToFloatStrict1D, y: _ToFloatStrictND, *, axis: int = 0, nan_policy: NanPolicy = "propagate", keepdims: L[False] = False
+) -> _CorrelationResult[np.float64 | Any]: ...
 @overload  # ?d +integer, +integer | ~f64, axis=None
 def pointbiserialr(
     x: onp.ToIntND,
@@ -4785,15 +4798,6 @@ def pointbiserialr(
     nan_policy: NanPolicy = "propagate",
     keepdims: bool = False,
 ) -> _CorrelationResult[np.float32 | Any]: ...
-@overload  # 1d +floating, +floating
-def pointbiserialr(
-    x: onp.ToFloatStrict1D,
-    y: onp.ToFloatStrict1D,
-    *,
-    axis: int | None = 0,
-    nan_policy: NanPolicy = "propagate",
-    keepdims: L[False] = False,
-) -> _CorrelationResult[np.float64 | Any]: ...
 @overload  # 2d +floating, +floating
 def pointbiserialr(
     x: onp.ToFloatStrict2D,
