@@ -19,7 +19,7 @@ type _BootstrapMethod = Literal["percentile", "basic", "bca", "BCa"]
 type _PermutationType = Literal["independent", "samples", "pairings"]
 
 type _Statistic = Callable[..., onp.ToFloat | onp.ToFloatND]
-type _PowerRVS = Callable[..., onp.ToFloat | onp.ToFloatND]
+type _PowerRVS = Callable[..., npc.floating | npc.integer | onp.ArrayND[npc.floating | npc.integer]]
 
 type _JustAnyShape = tuple[Never, Never, Never, Never]
 
