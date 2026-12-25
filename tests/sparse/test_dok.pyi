@@ -2,6 +2,7 @@ from typing import Any, Literal, assert_type
 
 import numpy as np
 import optype.numpy as onp
+from optype.test import assert_subtype
 
 from ._types import ScalarType, dok_arr, dok_mat, dok_vec
 from scipy.sparse import csr_array, dok_array, dok_matrix
@@ -22,6 +23,7 @@ _f64_list: list[onp.Array1D[np.float64]]
 
 _dtype_any: np.dtype[Any]
 _shape_nd: tuple[int, ...]
+_dtype_any: np.dtype[Any]
 _dict_2d: dict[tuple[int, int], float]
 _keys_1d: list[int]
 _keys_2d: list[tuple[int, int]]
@@ -56,6 +58,7 @@ assert_type(dok_array((2, 3), dtype=np.uint8), dok_array[np.uint8, tuple[int, in
 assert_type(dok_array((2, 3), dtype=np.float32), dok_array[np.float32, tuple[int, int]])
 assert_type(dok_array((2, 3), dtype=np.complex64), dok_array[np.complex64, tuple[int, int]])
 assert_type(dok_array((2, 3), None, np.float32), dok_array[np.float32, tuple[int, int]])
+assert_subtype[dok_array[np.float64, tuple[int, int]]](dok_array((2, 3), dtype=_dtype_any))
 
 assert_type(dok_matrix((2, 3), dtype=np.bool), dok_matrix[np.bool])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(dok_matrix((2, 3), dtype=_dtype_any), dok_matrix[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]

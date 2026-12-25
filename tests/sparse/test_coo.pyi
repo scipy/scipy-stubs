@@ -2,6 +2,7 @@ from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
+from optype.test import assert_subtype
 
 from ._types import ScalarType, coo_arr, coo_mat, coo_vec
 from scipy.sparse import coo_array, coo_matrix
@@ -16,6 +17,7 @@ _py_i_2d: list[list[int]]
 _f32_1d: onp.Array1D[np.float32]
 _f64_1d: onp.Array1D[np.float64]
 _shape_nd: tuple[int, ...]
+_dtype_any: np.dtype[Any]
 _intp: np.intp
 _coo_3d: coo_array[ScalarType, tuple[int, int, int]]
 _i32_1d: onp.Array1D[np.int32]
@@ -91,6 +93,7 @@ assert_type(coo_array(coo_arr, None, np.float64), coo_array[np.float64, tuple[in
 assert_type(coo_array(coo_vec, None, np.float64), coo_array[np.float64, tuple[int]])
 assert_type(coo_array(_coo_3d, None, np.float64), coo_array[np.float64, tuple[int, int, int]])
 assert_type(coo_array(coo_arr, dtype=float), coo_array[Any, tuple[int, int]])
+assert_subtype[coo_array[np.float64, tuple[int, int]]](coo_array((2, 3), dtype=_dtype_any))
 
 assert_type(coo_vec.count_nonzero(), np.intp)
 assert_type(coo_arr.count_nonzero(), np.intp)
