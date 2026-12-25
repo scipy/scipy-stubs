@@ -34,7 +34,7 @@ type _DataClass = Literal[
 
 @type_check_only
 class _ReaderKwargs(TypedDict, total=False):
-    byte_order: ByteOrder | None
+    byte_order: ByteOrder | Literal["BIG"] | None
     mat_dtype: bool
     squeeze_me: bool
     chars_as_strings: bool
