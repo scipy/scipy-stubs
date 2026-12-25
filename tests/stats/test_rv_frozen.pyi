@@ -2,6 +2,7 @@ from typing import Any, Literal, assert_type
 
 import numpy as np
 import optype.numpy as onp
+from optype.test import assert_subtype
 
 from scipy.stats import distributions as d
 
@@ -12,6 +13,7 @@ type _Float = np.float64
 _any: Any
 _f64_nd: onp.ArrayND[np.float64]
 _shape_list: list[int]
+_shape_any: tuple[Any, ...]
 _frozen: d.rv_frozen
 
 def _f2c(x: float, /) -> complex: ...
@@ -39,6 +41,7 @@ assert_type(d.gamma.freeze(_f64_nd).ppf(0.5), Any)
 assert_type(d.gamma(_f64_nd).ppf(_f64_nd), onp.ArrayND[np.float64])
 # .rvs()
 assert_type(d.uniform(0.5, 2).rvs(3), onp.Array1D[np.float64])
+assert_subtype[onp.ArrayND[np.float64]](d.uniform(0.5, 2).rvs(_shape_any))
 assert_type(d.uniform(0.5, 2).rvs(size=_shape_list), onp.ArrayND[np.float64] | Any)
 # .interval()
 assert_type(d.uniform(0.5, 2).interval(0.9), tuple[_Float, _Float])
@@ -82,6 +85,9 @@ assert_type(d.binom.freeze(10, _any).ppf(0.5), Any)
 assert_type(d.binom.freeze(10, _f64_nd).ppf(0.5), Any)
 # .dist
 assert_type(d.binom(10, _f64_nd).dist, d.rv_discrete)
+# .rvs()
+assert_type(d.binom(10, 0.3).rvs(), int)
+assert_subtype[onp.ArrayND[np.int64]](d.binom(10, 0.3).rvs(_shape_any))
 # .support()
 assert_type(d.binom(10, 0.3).support(), tuple[np.float64 | Any, np.float64 | Any])
 ###
