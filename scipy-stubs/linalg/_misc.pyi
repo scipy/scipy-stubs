@@ -12,7 +12,7 @@ __all__ = ["LinAlgError", "LinAlgWarning", "bandwidth", "norm"]
 ###
 
 type _Inf = float
-type _Order = Literal["fro", "nuc", 0, 1, -1, 2, -2] | _Inf
+type _Order = Literal["fro", "nuc", 0, 1, -1, 2, -2] | _Inf | npc.integer
 type _Axis = SupportsIndex | tuple[SupportsIndex, SupportsIndex]
 type _SubScalar = npc.inexact64 | npc.integer
 type _BoolF16Inexact80 = np.bool | np.float16 | npc.inexact80

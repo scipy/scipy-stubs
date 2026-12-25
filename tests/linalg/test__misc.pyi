@@ -14,6 +14,7 @@ py_i: int
 py_f: float
 py_c: complex
 
+i64: np.int64
 f32: np.float32
 f80: np.float128
 
@@ -62,6 +63,7 @@ assert_type(norm(f64_nd), float)
 assert_type(norm(c128_nd), float)
 assert_type(norm(py_f_1d), float)
 assert_type(norm(py_f_2d), float)
+assert_type(norm(f64_2d, i64), float)
 assert_type(norm([3.0, 4.0]), float)
 assert_subtype[float](norm(any_nd))
 assert_type(norm(f32_nd), float | np.float32)
