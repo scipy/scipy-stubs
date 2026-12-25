@@ -4,6 +4,7 @@ import numpy as np
 import optype.numpy as onp
 
 from scipy.optimize import (
+    OptimizeResult,
     approx_fprime,
     bracket,
     brent,
@@ -48,6 +49,11 @@ def _f0d(x: float, /) -> float: ...
 def _fprime(x: _Float1D, /) -> _Float1D: ...
 def _grad(x: _Float1D, /) -> list[float]: ...
 def _hess(x: _Float1D, /) -> list[list[float]]: ...
+
+###
+# OptimizeResult
+
+assert_type(OptimizeResult(x=_f64_1d, fun=0.0, success=True), OptimizeResult)
 
 ###
 # rosen
