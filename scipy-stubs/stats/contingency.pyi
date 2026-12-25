@@ -8,7 +8,7 @@ from ._crosstab import crosstab
 from ._odds_ratio import odds_ratio
 from ._relative_risk import relative_risk
 from ._resampling import ResamplingMethod
-from ._typing import BaseBunch, PowerDivergenceStatistic
+from ._typing import BunchMixin, PowerDivergenceStatistic
 
 __all__ = ["association", "chi2_contingency", "crosstab", "expected_freq", "margins", "odds_ratio", "relative_risk"]
 
@@ -21,7 +21,10 @@ type _to_floating = npc.floating | npc.integer | np.bool  # ruff: ignore[snake-c
 # NOTE: On numpy<2.1, pyright reports 12 false positive incompatible overload errors here.
 # pyright: reportOverlappingOverload=false
 
-class Chi2ContingencyResult[ShapeT: tuple[int, ...]](BaseBunch[np.float64, np.float64, int | Any, onp.ArrayND[np.float64]]):
+class Chi2ContingencyResult[ShapeT: tuple[int, ...]](
+    BunchMixin[tuple[np.float64, np.float64, int | Any, onp.ArrayND[np.float64, ShapeT]]],
+    tuple[np.float64, np.float64, int | Any, onp.ArrayND[np.float64, ShapeT]],
+):
     @property
     def statistic(self, /) -> np.float64: ...
     @property
