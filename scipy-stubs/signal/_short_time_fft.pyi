@@ -4,6 +4,7 @@ from typing import Any, Final, Generic, Literal, Never, overload
 from typing_extensions import TypeVar
 
 import numpy as np
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -439,11 +440,23 @@ def _calc_dual_canonical_window[InexactT: npc.inexact](win: onp.ArrayND[InexactT
 def closest_STFT_dual_window[InexactT: npc.inexact](
     win: onp.ArrayND[InexactT],
     hop: onp.ToJustInt,
-    desired_dual: onp.ArrayND[InexactT] | None = None,
+    desired_dual: op.Just[onp.ArrayND[InexactT]] | None = None,
     *,
     scaled: onp.ToTrue = True,
 ) -> tuple[onp.Array1D[InexactT], InexactT]: ...
 @overload
 def closest_STFT_dual_window[InexactT: npc.inexact](
-    win: onp.ArrayND[InexactT], hop: onp.ToJustInt, desired_dual: onp.ArrayND[InexactT] | None = None, *, scaled: onp.ToFalse
+    win: onp.ArrayND[InexactT],
+    hop: onp.ToJustInt,
+    desired_dual: op.Just[onp.ArrayND[InexactT]] | None = None,
+    *,
+    scaled: onp.ToFalse,
 ) -> tuple[onp.Array1D[InexactT], float]: ...
+@overload
+def closest_STFT_dual_window(
+    win: onp.ArrayND[npc.inexact],
+    hop: onp.ToJustInt,
+    desired_dual: onp.ArrayND[npc.inexact] | None = None,
+    *,
+    scaled: bool = True,
+) -> tuple[onp.Array1D[Any], Any]: ...
