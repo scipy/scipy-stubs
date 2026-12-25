@@ -413,7 +413,7 @@ def fixed_quad(
     b: _Limit,
     args: tuple[object, ...] = (),
     n: int = 5,
-) -> tuple[np.float64 | onp.ArrayND[np.float64], None]: ...
+) -> tuple[np.float64 | Any, None]: ...
 @overload  # (1d f64) -> 1d +f64
 def fixed_quad(
     func: _FixedQuadFunc[onp.ToFloat64Strict1D], a: _Limit, b: _Limit, args: tuple[object, ...] = (), n: int = 5
@@ -433,7 +433,7 @@ def fixed_quad(
     b: _Limit,
     args: tuple[object, ...] = (),
     n: int = 5,
-) -> tuple[np.complex128 | onp.ArrayND[np.complex128], None]: ...
+) -> tuple[np.complex128 | Any, None]: ...
 @overload  # (1d f64) -> 1d ~c64 | ~c128
 def fixed_quad(
     func: _FixedQuadFunc[onp.ToArrayStrict1D[op.JustComplex, np.complex64 | np.complex128]],
@@ -461,7 +461,7 @@ def fixed_quad(
 @overload  # (1d f64) -> ?d ~f80 | ~c160 | timedelta64
 def fixed_quad[ScalarT: npc.inexact80 | np.timedelta64](
     func: _FixedQuadFunc[onp.ArrayND[ScalarT, _JustAnyShape]], a: _Limit, b: _Limit, args: tuple[object, ...] = (), n: int = 5
-) -> tuple[ScalarT | onp.ArrayND[ScalarT], None]: ...
+) -> tuple[ScalarT | Any, None]: ...
 @overload  # (1d f64) -> 1d ~f80 | ~c160 | timedelta64
 def fixed_quad[ScalarT: npc.inexact80 | np.timedelta64](
     func: _FixedQuadFunc[onp.Array1D[ScalarT]], a: _Limit, b: _Limit, args: tuple[object, ...] = (), n: int = 5
