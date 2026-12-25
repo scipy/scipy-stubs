@@ -189,7 +189,7 @@ def leastsq(
 def curve_fit(
     f: _Fun1D,
     xdata: onp.ToFloatStrict1D,
-    ydata: onp.ToFloat1D,
+    ydata: onp.ToFloat | onp.ToFloat1D,
     p0: onp.ToFloat | onp.ToFloat1D | None = None,
     sigma: float | onp.ToFloat1D | onp.ToFloat2D | None = None,
     absolute_sigma: bool = False,
@@ -206,7 +206,7 @@ def curve_fit(
 def curve_fit(
     f: _Fun1D,
     xdata: onp.ToFloatStrict1D,
-    ydata: onp.ToFloat1D,
+    ydata: onp.ToFloat | onp.ToFloat1D,
     p0: onp.ToFloat | onp.ToFloat1D | None = None,
     sigma: float | onp.ToFloat1D | onp.ToFloat2D | None = None,
     absolute_sigma: bool = False,
@@ -223,7 +223,7 @@ def curve_fit(
 def curve_fit(
     f: _Fun2D,
     xdata: onp.ToFloatStrict2D,
-    ydata: onp.ToFloat1D,
+    ydata: onp.ToFloat | onp.ToFloat1D,
     p0: onp.ToFloat | onp.ToFloat1D | None = None,
     sigma: float | onp.ToFloat1D | onp.ToFloat2D | None = None,
     absolute_sigma: bool = False,
@@ -240,7 +240,7 @@ def curve_fit(
 def curve_fit(
     f: _Fun2D,
     xdata: onp.ToFloatStrict2D,
-    ydata: onp.ToFloat1D,
+    ydata: onp.ToFloat | onp.ToFloat1D,
     p0: onp.ToFloat | onp.ToFloat1D | None = None,
     sigma: float | onp.ToFloat1D | onp.ToFloat2D | None = None,
     absolute_sigma: bool = False,
@@ -257,7 +257,7 @@ def curve_fit(
 def curve_fit(
     f: _Fun1D | _Fun2D,
     xdata: onp.ToFloat1D | onp.ToFloat2D,
-    ydata: onp.ToFloat1D,
+    ydata: onp.ToFloat | onp.ToFloat1D,
     p0: onp.ToFloat | onp.ToFloat1D | None = None,
     sigma: float | onp.ToFloat1D | onp.ToFloat2D | None = None,
     absolute_sigma: bool = False,
@@ -274,7 +274,7 @@ def curve_fit(
 def curve_fit(
     f: _Fun1D | _Fun2D,
     xdata: onp.ToFloat1D | onp.ToFloat2D,
-    ydata: onp.ToFloat1D,
+    ydata: onp.ToFloat | onp.ToFloat1D,
     p0: onp.ToFloat | onp.ToFloat1D | None = None,
     sigma: float | onp.ToFloat1D | onp.ToFloat2D | None = None,
     absolute_sigma: bool = False,
