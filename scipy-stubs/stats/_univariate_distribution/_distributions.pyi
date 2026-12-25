@@ -1,5 +1,5 @@
 from types import ModuleType
-from typing import Any, ClassVar, Generic, Never, Protocol, Unpack, overload, type_check_only
+from typing import Any, ClassVar, Generic, Never, Unpack, overload
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -14,7 +14,7 @@ from ._core import (
     _CachePolicy,
     _DistOpts,
     _DistOptsNoDType,
-    _JustAnyShape,
+    _HasPhantomParam,
     _ValidationPolicy,
 )
 from ._util import _IntegerInterval, _RealInterval, _RealParameter
@@ -38,34 +38,7 @@ _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, ...], default=tuple[Any, ...
 
 ###
 
-# Type-check-only "phantom" helper types to work around `@property` not being `@overload`able in Python, by effectively emulating
-# a type constructor / type mapping / overloaded type alias.
-
-@type_check_only
-class __HasPhantomParam[T](Protocol):
-    def __phantom_param__(self, /) -> T: ...
-
-@type_check_only
-class __PhantomParamMixin(Generic[_ShapeT_co, _FloatT_co]):
-    # Overloads cannot overlap, because currently none of the mature type-checkers have a powerful enough constraint set solver
-    # that's able to unify the constraint sets that overlapping overloads will inevitably lead to.
-    @type_check_only
-    @overload  # ?-d  (workaround)
-    def __phantom_param__(self: __PhantomParamMixin[_JustAnyShape, Any], /) -> Any: ...
-    @overload
-    def __phantom_param__[ScalarT: npc.floating](self: __PhantomParamMixin[tuple[()], ScalarT], /) -> ScalarT: ...
-    @overload
-    def __phantom_param__[ShapeT: tuple[int, *tuple[int, ...]], ScalarT: npc.floating](
-        self: __PhantomParamMixin[ShapeT, ScalarT], /
-    ) -> onp.Array[ShapeT, ScalarT]: ...
-
-###
-
-class Normal(
-    ContinuousDistribution[_FloatT_co, _ShapeT_co],
-    __PhantomParamMixin[_ShapeT_co, _FloatT_co],
-    Generic[_ShapeT_co, _FloatT_co],
-):  # fmt: skip
+class Normal(ContinuousDistribution[_FloatT_co, _ShapeT_co], Generic[_ShapeT_co, _FloatT_co]):
     _mu_domain: ClassVar[_RealInterval] = ...
     _mu_param: ClassVar[_RealParameter] = ...
     _sigma_domain: ClassVar[_RealInterval] = ...
@@ -76,9 +49,9 @@ class Normal(
     _log_normalization: ClassVar[float] = ...
 
     @property
-    def mu[T](self: __HasPhantomParam[T], /) -> T: ...
+    def mu[T](self: _HasPhantomParam[T], /) -> T: ...
     @property
-    def sigma[T](self: __HasPhantomParam[T], /) -> T: ...
+    def sigma[T](self: _HasPhantomParam[T], /) -> T: ...
 
     #
     @overload
@@ -276,11 +249,7 @@ class Logistic(ContinuousDistribution[np.float64, tuple[()]]):
 
     def __init__(self, /, *, dtype: onp.ToDType[np.float64] | None = None, **kw: Unpack[_DistOptsNoDType]) -> None: ...
 
-class Uniform(
-    ContinuousDistribution[_FloatT_co, _ShapeT_co],
-    __PhantomParamMixin[_ShapeT_co, _FloatT_co],
-    Generic[_ShapeT_co, _FloatT_co],
-):  # fmt: skip
+class Uniform(ContinuousDistribution[_FloatT_co, _ShapeT_co], Generic[_ShapeT_co, _FloatT_co]):
     _a_domain: ClassVar[_RealInterval] = ...
     _a_param: ClassVar[_RealParameter] = ...
     _b_domain: ClassVar[_RealInterval] = ...
@@ -289,11 +258,11 @@ class Uniform(
     _x_param: ClassVar[_RealParameter] = ...
 
     @property
-    def a[T](self: __HasPhantomParam[T], /) -> T: ...
+    def a[T](self: _HasPhantomParam[T], /) -> T: ...
     @property
-    def b[T](self: __HasPhantomParam[T], /) -> T: ...
+    def b[T](self: _HasPhantomParam[T], /) -> T: ...
     @property
-    def ab[T](self: __HasPhantomParam[T], /) -> T: ...  # b - a
+    def ab[T](self: _HasPhantomParam[T], /) -> T: ...  # b - a
 
     # NOTE: `a` and `b` are both required; the defaults are just there to confuse you or something...
     @overload  # a, b: 0-d float
@@ -359,7 +328,7 @@ class Uniform(
     @overload  # b: None -> ValueError
     def __init__(self, /, *, a: _ToFloat_ND | None = None, b: None = None, **kw: Unpack[_DistOpts]) -> Never: ...
 
-class Binomial(DiscreteDistribution[np.float64, _ShapeT_co], __PhantomParamMixin[_ShapeT_co, np.float64], Generic[_ShapeT_co]):
+class Binomial(DiscreteDistribution[np.float64, _ShapeT_co], Generic[_ShapeT_co]):
     _n_domain: ClassVar[_IntegerInterval] = ...
     _p_domain: ClassVar[_RealInterval] = ...
     _x_support: ClassVar[_IntegerInterval] = ...
@@ -370,9 +339,9 @@ class Binomial(DiscreteDistribution[np.float64, _ShapeT_co], __PhantomParamMixin
 
     #
     @property
-    def n[T](self: __HasPhantomParam[T], /) -> T: ...
+    def n[T](self: _HasPhantomParam[T], /) -> T: ...
     @property
-    def p[T](self: __HasPhantomParam[T], /) -> T: ...
+    def p[T](self: _HasPhantomParam[T], /) -> T: ...
 
     #
     @overload  # a, b: 0-d
@@ -395,10 +364,7 @@ class Binomial(DiscreteDistribution[np.float64, _ShapeT_co], __PhantomParamMixin
     def __init__(self: Binomial[onp.AtLeast1D[Any]], /, *, n: _ToFloat_ND, p: onp.ToFloatND, **kw: Unpack[_DistOpts]) -> None: ...
 
 class VonMises(
-    ContinuousDistribution[_FloatT_co, _ShapeT_co],
-    CircularDistribution[_FloatT_co, _ShapeT_co],
-    __PhantomParamMixin[_ShapeT_co, _FloatT_co],
-    Generic[_ShapeT_co, _FloatT_co],
+    ContinuousDistribution[_FloatT_co, _ShapeT_co], CircularDistribution[_FloatT_co, _ShapeT_co], Generic[_ShapeT_co, _FloatT_co]
 ):
     _mu_domain: ClassVar[_RealInterval] = ...
     _mu_param: ClassVar[_RealParameter] = ...
@@ -408,9 +374,9 @@ class VonMises(
     _x_param: ClassVar[_RealParameter] = ...
 
     @property
-    def mu[T](self: __HasPhantomParam[T], /) -> T: ...
+    def mu[T](self: _HasPhantomParam[T], /) -> T: ...
     @property
-    def kappa[T](self: __HasPhantomParam[T], /) -> T: ...
+    def kappa[T](self: _HasPhantomParam[T], /) -> T: ...
 
     #
     @overload  # mu, kappa: 0-d float64

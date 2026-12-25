@@ -85,7 +85,7 @@ class Mixture(_BaseDistribution[_FloatT_co, _0D], Generic[_FloatT_co]):
 
     #
     @override
-    def kurtosis(self, /, *, method: _SMomentMethod | None = None) -> np.float64: ...  # type: ignore[override] # pyright: ignore[reportIncompatibleMethodOverride] # ty: ignore[incompatible-method-override]
+    def kurtosis(self, /, *, method: _SMomentMethod | None = None) -> np.float64: ...  # type: ignore[override] # pyright: ignore[reportIncompatibleMethodOverride] # pyrefly: ignore[bad-override] # ty: ignore[incompatible-method-override]
 
     # always raises NotImplementedError`
     @override

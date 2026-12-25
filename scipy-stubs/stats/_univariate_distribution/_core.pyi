@@ -157,8 +157,24 @@ type _ToFloat0ND = onp.ToFloat | onp.ToFloatND
 
 type _ToQRNG = QMCEngine | onp.random.ToRNG | None
 
+# Type-check-only "phantom" helper type to work around `@property` not being `@overload`able in Python, by effectively emulating
+# a type constructor / type mapping / overloaded type alias.
+@type_check_only
+class _HasPhantomParam[T](Protocol):
+    def __phantom_param__(self, /) -> T: ...
+
 @type_check_only
 class _BaseDistribution(_ProbabilityDistribution[_XT_co], Generic[_XT_co, _ShapeT0_co]):
+    # Overloads cannot overlap, because currently none of the mature type-checkers have a powerful enough constraint set solver
+    # that's able to unify the constraint sets that overlapping overloads will inevitably lead to.
+    @overload  # ?-d  (workaround)
+    def __phantom_param__(self: _BaseDistribution[Any, _JustAnyShape], /) -> Any: ...
+    @overload
+    def __phantom_param__(self: _BaseDist0[_XT], /) -> _XT: ...
+    @overload
+    def __phantom_param__(self: _BaseDistribution[_XT, _ShapeT1], /) -> onp.ArrayND[_XT, _ShapeT1]: ...
+
+    #
     @override
     @overload
     def support(self: _BaseDist0[_XT], /) -> _Tuple2[_XT]: ...
@@ -167,21 +183,11 @@ class _BaseDistribution(_ProbabilityDistribution[_XT_co], Generic[_XT_co, _Shape
 
     #
     @override
-    @overload
-    def median(self: _BaseDist0[_XT], /, *, method: _MedianMethod | None = None) -> _XT: ...
-    @overload
-    def median(  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-method-override]
-        self: _BaseDistribution[_XT, _ShapeT1], /, *, method: _MedianMethod | None = None
-    ) -> onp.Array[_ShapeT1, _XT]: ...
+    def median[T](self: _HasPhantomParam[T], /, *, method: _MedianMethod | None = None) -> T: ...  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-method-override]
 
     #
     @override
-    @overload
-    def mode(self: _BaseDist0[_XT], /, *, method: _ModeMethod | None = None) -> _XT: ...
-    @overload
-    def mode(  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-method-override]
-        self: _BaseDistribution[_XT, _ShapeT1], /, *, method: _ModeMethod | None = None
-    ) -> onp.Array[_ShapeT1, _XT]: ...
+    def mode[T](self: _HasPhantomParam[T], /, *, method: _ModeMethod | None = None) -> T: ...  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-method-override]
 
     #
     @override
@@ -217,54 +223,25 @@ class _BaseDistribution(_ProbabilityDistribution[_XT_co], Generic[_XT_co, _Shape
 
     #
     @override
-    @overload
-    def mean(self: _BaseDist0[_XT], /, *, method: _RMomentMethod | None = None) -> _XT: ...
-    @overload
-    def mean(  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-method-override]
-        self: _BaseDistribution[_XT, _ShapeT1], /, *, method: _RMomentMethod | None = None
-    ) -> onp.ArrayND[_XT, _ShapeT1]: ...
+    def mean[T](self: _HasPhantomParam[T], /, *, method: _RMomentMethod | None = None) -> T: ...  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-method-override]
 
     #
     @override
-    @overload
-    def variance(self: _BaseDist0[_XT], /, *, method: _CMomentMethod | None = None) -> _XT: ...
-    @overload
-    def variance(  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-method-override]
-        self: _BaseDistribution[_XT, _ShapeT1], /, *, method: _CMomentMethod | None = None
-    ) -> onp.ArrayND[_XT, _ShapeT1]: ...
+    def variance[T](self: _HasPhantomParam[T], /, *, method: _CMomentMethod | None = None) -> T: ...  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-method-override]
 
     #
     @override
-    @overload
-    def standard_deviation(self: _BaseDist0[_XT], /, *, method: _CMomentMethod | None = None) -> _XT: ...
-    @overload
-    def standard_deviation(  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-method-override]
-        self: _BaseDistribution[_XT, _ShapeT1], /, *, method: _CMomentMethod | None = None
-    ) -> onp.ArrayND[_XT, _ShapeT1]: ...
+    def standard_deviation[T](self: _HasPhantomParam[T], /, *, method: _CMomentMethod | None = None) -> T: ...  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-method-override]
 
     #
     @override
-    @overload
-    def skewness(self: _BaseDist0[_XT], /, *, method: _SMomentMethod | None = None) -> _XT: ...
-    @overload
-    def skewness(  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-method-override]
-        self: _BaseDistribution[_XT, _ShapeT1], /, *, method: _SMomentMethod | None = None
-    ) -> onp.ArrayND[_XT, _ShapeT1]: ...
+    def skewness[T](self: _HasPhantomParam[T], /, *, method: _SMomentMethod | None = None) -> T: ...  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-method-override]
 
     #
     @override
-    @overload
-    def kurtosis(
-        self: _BaseDist0[_XT], /, *, method: _SMomentMethod | None = None, convention: _KurtosisConvention | None = None
-    ) -> _XT: ...
-    @overload
-    def kurtosis(  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-method-override]
-        self: _BaseDistribution[_XT, _ShapeT1],
-        /,
-        *,
-        method: _SMomentMethod | None = None,
-        convention: _KurtosisConvention | None = None,
-    ) -> onp.ArrayND[_XT, _ShapeT1]: ...
+    def kurtosis[T](  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-method-override]
+        self: _HasPhantomParam[T], /, *, method: _SMomentMethod | None = None, convention: _KurtosisConvention | None = None
+    ) -> T: ...
 
     #
     @override

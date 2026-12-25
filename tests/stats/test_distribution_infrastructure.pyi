@@ -130,6 +130,11 @@ assert_type(_uniform_1d_f64.sample([3, 2]), onp.ArrayND[np.float64])
 assert_subtype[onp.ArrayND[np.float64]](_uniform_0d_f64.sample(_shape_nd))
 assert_type(_uniform_1d_f64.sample(_shape_nd), onp.ArrayND[np.float64])
 
+# mean
+assert_type(_uniform_0d_f64.mean(), np.float64)
+assert_type(_uniform_1d_f64.mean(), onp.Array1D[np.float64])
+assert_type(_uniform_nd_f64.mean(), Any)
+
 # kurtosis
 assert_type(_uniform_0d_f64.kurtosis(convention=None), np.float64)
 assert_type(_uniform_1d_f64.kurtosis(convention=None), onp.Array1D[np.float64])
