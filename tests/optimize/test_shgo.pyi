@@ -22,5 +22,6 @@ assert_type(shgo(_obj, bounds=[(0.0, None), (None, 1.0)]), OptimizeResult)
 assert_type(shgo(_obj, bounds=_f64_2d), OptimizeResult)
 assert_type(shgo(_obj, bounds=Bounds([-5.0], [5.0])), OptimizeResult)
 assert_type(shgo(_obj, bounds=_f64_2d, options={"maxtime": 1.0}), OptimizeResult)
+assert_type(shgo(_obj, bounds=_f64_2d, minimizer_kwargs={"jac": None, "bounds": None}), OptimizeResult)
 
 assert_type(shgo(lambda x: x[0], bounds=_f64_2d), OptimizeResult)
