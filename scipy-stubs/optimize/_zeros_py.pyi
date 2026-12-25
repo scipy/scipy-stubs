@@ -1,5 +1,5 @@
 from collections.abc import Callable, Sequence
-from typing import Concatenate, Final, Generic, Literal, TypeVar, overload
+from typing import Any, Concatenate, Final, Generic, Literal, TypeVar, overload
 
 import numpy as np
 import optype.numpy as onp
@@ -20,6 +20,7 @@ type _Floating = float | npc.floating
 type _ToF64 = npc.floating64 | npc.floating32 | npc.floating16 | npc.integer | np.bool
 
 type _Fun0D = Callable[Concatenate[float, ...], onp.ToFloat] | Callable[Concatenate[np.float64, ...], onp.ToFloat]
+type _FunComplex0D = Callable[Concatenate[complex, ...], onp.ToComplex] | Callable[Concatenate[np.complex128, ...], onp.ToComplex]
 # workaround for https://github.com/python/mypy/issues/22723
 type _FunND[ShapeT: tuple[int, ...]] = (
     Callable[Concatenate[onp.Array[ShapeT, np.float64], ...], onp.Array[ShapeT, np.float64]]
@@ -29,7 +30,7 @@ type _FunND[ShapeT: tuple[int, ...]] = (
 type _State = tuple[_FlagKey, _Float]
 type _Bracket = tuple[_Float, _Float]
 
-_RT_co = TypeVar("_RT_co", bound=_Floating, default=_Float, covariant=True)
+_RT_co = TypeVar("_RT_co", bound=_Floating | npc.complexfloating, default=_Float, covariant=True)
 
 ###
 
@@ -137,6 +138,35 @@ def newton(
     full_output: onp.ToTrue,
     disp: bool = True,
 ) -> tuple[_Float, RootResults[_Float]]: ...
+@overload
+def newton(
+    func: _FunComplex0D,
+    x0: onp.ToJustComplex,
+    fprime: _FunComplex0D | None = None,
+    args: Sequence[object] = (),
+    tol: onp.ToFloat = 1.48e-08,
+    maxiter: onp.ToJustInt = 50,
+    fprime2: _FunComplex0D | None = None,
+    x1: onp.ToComplex | None = None,
+    rtol: onp.ToFloat = 0.0,
+    full_output: onp.ToFalse = False,
+    disp: bool = True,
+) -> np.complex128 | Any: ...
+@overload
+def newton(
+    func: _FunComplex0D,
+    x0: onp.ToJustComplex,
+    fprime: _FunComplex0D | None = None,
+    args: Sequence[object] = (),
+    tol: onp.ToFloat = 1.48e-08,
+    maxiter: onp.ToJustInt = 50,
+    fprime2: _FunComplex0D | None = None,
+    x1: onp.ToComplex | None = None,
+    rtol: onp.ToFloat = 0.0,
+    *,
+    full_output: onp.ToTrue,
+    disp: bool = True,
+) -> tuple[np.complex128 | Any, RootResults[np.complex128 | Any]]: ...
 @overload
 def newton[ShapeT: tuple[int, ...]](
     func: _FunND[ShapeT],

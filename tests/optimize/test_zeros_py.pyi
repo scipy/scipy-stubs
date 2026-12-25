@@ -1,4 +1,4 @@
-from typing import assert_type
+from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
@@ -13,6 +13,7 @@ type _RR = RootResults[float | np.float64]
 ###
 
 def f(x: float) -> float: ...
+def fc(x: complex) -> complex: ...
 def g(x: onp.Array1D[np.float64]) -> onp.Array1D[np.float64]: ...
 def g2(x: onp.Array2D[np.float64]) -> onp.Array2D[np.float64]: ...
 def fa(x: float, a: float) -> float: ...
@@ -48,6 +49,8 @@ assert_type(toms748(f, 0.0, 1.0, full_output=True), tuple[np.float64, _RR])
 # newton
 assert_type(newton(f, 0.5), _Float)
 assert_type(newton(f, 0.5, full_output=True), tuple[_Float, RootResults[_Float]])
+assert_type(newton(fc, 0.5 + 1j), np.complex128 | Any)
+assert_type(newton(fc, 0.5 + 1j, full_output=True), tuple[np.complex128 | Any, RootResults[np.complex128 | Any]])
 assert_type(newton(g, arr_1d), onp.Array1D[np.float64])
 assert_type(newton(g, arr_1d, full_output=True), tuple[onp.Array1D[np.float64], onp.Array1D[np.bool], onp.Array1D[np.bool]])
 assert_type(newton(g2, arr_2d), onp.Array2D[np.float64])
