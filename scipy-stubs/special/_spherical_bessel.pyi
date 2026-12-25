@@ -24,6 +24,9 @@ type _ComplexND = onp.ArrayND[np.complex128 | Any]
 # pyright reports a false positive `reportOverlappingOverload` error on numpy<2.1
 # pyright: reportOverlappingOverload=false
 
+# pyright reports a false positive `reportOverlappingOverload` error on numpy<2.1
+# pyright: reportOverlappingOverload=false
+
 #
 @overload  # (int, T) -> T
 def spherical_jn[ScalarT: _Inexact](n: onp.ToInt, z: ScalarT, derivative: bool = False) -> ScalarT: ...
