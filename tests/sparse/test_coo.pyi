@@ -128,7 +128,10 @@ assert_type(_coo_c128.tensordot(_c64_2d, axes=1), onp.ArrayND[np.complex128] | A
 assert_type(coo_arr.tensordot(_f64_2d, axes=1), onp.ArrayND[np.float64] | Any)
 assert_type(coo_arr.tensordot(_c128_2d, axes=1), onp.ArrayND[np.complex128] | Any)
 assert_type(_coo_i64.tensordot(_py_i_2d, axes=1), onp.ArrayND[np.int64] | Any)
+assert_type(_coo_i64.tensordot([[1, 2], [3, 4]], axes=1), onp.ArrayND[np.int64] | Any)
+assert_type(_coo_f64.tensordot([[1j, 2j], [3j, 4j]], axes=1), onp.ArrayND[np.complex128] | Any)
 assert_type(coo_arr.tensordot(_f32_2d, axes=1), onp.ArrayND[ScalarType] | Any)
+assert_type(coo_arr.tensordot([[True, False], [False, True]], axes=1), onp.ArrayND[ScalarType] | Any)
 assert_type(coo_arr.tensordot(_py_i_2d, axes=1), onp.ArrayND[Any] | Any)
 
 # __getitem__
