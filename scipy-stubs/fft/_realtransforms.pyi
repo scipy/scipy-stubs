@@ -1,6 +1,7 @@
 from typing import Any, SupportsIndex, overload
 
 import numpy as np
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -15,7 +16,7 @@ __all__ = ["dct", "dctn", "dst", "dstn", "idct", "idctn", "idst", "idstn"]
 type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
 
 type _ToIntOrND = onp.ToInt | onp.ToIntND
-type _AsComplex128ND = onp.SequenceND[list[complex]] | list[complex] | onp.ToJustComplex128_ND
+type _AsComplex128ND = onp.SequenceND[list[complex] | op.JustComplex | npc.complexfloating128] | list[complex]
 type _InexactND = onp.ArrayND[np.float64 | Any, _WorkaroundForPyright]
 
 ###
