@@ -11,6 +11,7 @@ _py_f_1d: list[float]
 _py_f_2d: list[list[float]]
 _py_f_nd: list[list[list[list[float]]]]
 
+_i64_0d: np.int64
 _i64_1d: onp.Array1D[np.int64]
 _i64_2d: onp.Array2D[np.int64]
 _i64_nd: onp.ArrayND[np.int64]
@@ -37,6 +38,8 @@ assert_type(lmoment(_i64_1d, 4), np.float64)
 assert_type(lmoment(_f64_1d, 4), np.float64)
 assert_type(lmoment(_f32_1d, 4), np.float32)
 assert_type(lmoment(_f16_1d, 4), np.float32)
+assert_type(lmoment(_f64_1d, _i64_0d), np.float64)
+assert_type(lmoment(_f32_1d, _i64_0d), np.float32)
 assert_type(lmoment(_py_f_1d, 4, axis=None), np.float64)
 assert_type(lmoment(_i64_1d, 4, axis=None), np.float64)
 assert_type(lmoment(_f64_1d, 4, axis=None), np.float64)

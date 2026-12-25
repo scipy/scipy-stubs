@@ -8072,7 +8072,7 @@ def lmoment(
 @overload  # ?d f64, order: 0d
 def lmoment(
     sample: onp.ArrayND[npc.floating64 | npc.integer, _JustAnyShape],
-    order: int,
+    order: onp.ToInt,
     *,
     axis: int = 0,
     keepdims: L[False] = False,
@@ -8083,7 +8083,7 @@ def lmoment(
 @overload  # ?d f64, order: 0d, keepdims=True
 def lmoment(
     sample: onp.ArrayND[npc.floating64 | npc.integer, _JustAnyShape],
-    order: int,
+    order: onp.ToInt,
     *,
     axis: int = 0,
     keepdims: L[True],
@@ -8105,7 +8105,7 @@ def lmoment(
 @overload  # ?d f32, order: 0d
 def lmoment(
     sample: onp.ArrayND[np.float32 | np.float16, _JustAnyShape],
-    order: int,
+    order: onp.ToInt,
     *,
     axis: int = 0,
     keepdims: L[False] = False,
@@ -8116,7 +8116,7 @@ def lmoment(
 @overload  # ?d f32, order: 0d, keepdims=True
 def lmoment(
     sample: onp.ArrayND[np.float32 | np.float16, _JustAnyShape],
-    order: int,
+    order: onp.ToInt,
     *,
     axis: int = 0,
     keepdims: L[True],
@@ -8149,7 +8149,7 @@ def lmoment(
 @overload  # 1d f64, order: 0d
 def lmoment(
     sample: _AsFloat64_1D,
-    order: int,
+    order: onp.ToInt,
     *,
     axis: int | None = 0,
     keepdims: L[False] = False,
@@ -8160,7 +8160,7 @@ def lmoment(
 @overload  # 1d f64, order: 0d, keepdims=True
 def lmoment(
     sample: _AsFloat64_1D,
-    order: int,
+    order: onp.ToInt,
     *,
     axis: int | None = 0,
     keepdims: L[True],
@@ -8193,7 +8193,7 @@ def lmoment(
 @overload  # 1d f32, order: 0d
 def lmoment(
     sample: _AsFloat32_1D,
-    order: int,
+    order: onp.ToInt,
     *,
     axis: int | None = 0,
     keepdims: L[False] = False,
@@ -8204,7 +8204,7 @@ def lmoment(
 @overload  # 1d f32, order: 0d, keepdims=True
 def lmoment(
     sample: _AsFloat32_1D,
-    order: int,
+    order: onp.ToInt,
     *,
     axis: int | None = 0,
     keepdims: L[True],
@@ -8237,7 +8237,7 @@ def lmoment(
 @overload  # 2d f64, order: 0d
 def lmoment(
     sample: _AsFloat64_2D,
-    order: int,
+    order: onp.ToInt,
     *,
     axis: int = 0,
     keepdims: L[False] = False,
@@ -8248,7 +8248,7 @@ def lmoment(
 @overload  # 2d f64, order: 0d, keepdims=True
 def lmoment(
     sample: _AsFloat64_2D,
-    order: int,
+    order: onp.ToInt,
     *,
     axis: int | None = 0,
     keepdims: L[True],
@@ -8281,7 +8281,7 @@ def lmoment(
 @overload  # 2d f32, order: 0d
 def lmoment(
     sample: _AsFloat32_2D,
-    order: int,
+    order: onp.ToInt,
     *,
     axis: int = 0,
     keepdims: L[False] = False,
@@ -8292,7 +8292,7 @@ def lmoment(
 @overload  # 2d f32, order: 0d, keepdims=True
 def lmoment(
     sample: _AsFloat32_2D,
-    order: int,
+    order: onp.ToInt,
     *,
     axis: int | None = 0,
     keepdims: L[True],
@@ -8325,7 +8325,7 @@ def lmoment(
 @overload  # nd f64, order: 0d
 def lmoment(
     sample: _AsFloat64_ND,
-    order: int,
+    order: onp.ToInt,
     *,
     axis: int | tuple[int, ...] = 0,
     keepdims: L[False] = False,
@@ -8336,7 +8336,7 @@ def lmoment(
 @overload  # nd f64, order: 0d, keepdims=True
 def lmoment(
     sample: _AsFloat64_ND,
-    order: int,
+    order: onp.ToInt,
     *,
     axis: int | tuple[int, ...] | None = 0,
     keepdims: L[True],
@@ -8347,7 +8347,7 @@ def lmoment(
 @overload  # nd f64, order: 0d, axis=None
 def lmoment(
     sample: _AsFloat64_ND,
-    order: int,
+    order: onp.ToInt,
     *,
     axis: None,
     keepdims: L[False] = False,
@@ -8380,7 +8380,7 @@ def lmoment(
 @overload  # nd f32, order: 0d
 def lmoment(
     sample: _AsFloat32_ND,
-    order: int,
+    order: onp.ToInt,
     *,
     axis: int | tuple[int, ...] = 0,
     keepdims: L[False] = False,
@@ -8391,7 +8391,7 @@ def lmoment(
 @overload  # nd f32, order: 0d, keepdims=True
 def lmoment(
     sample: _AsFloat32_ND,
-    order: int,
+    order: onp.ToInt,
     *,
     axis: int | tuple[int, ...] | None = 0,
     keepdims: L[True],
@@ -8402,7 +8402,7 @@ def lmoment(
 @overload  # nd f32, order: 0d, axis=None
 def lmoment(
     sample: _AsFloat32_ND,
-    order: int,
+    order: onp.ToInt,
     *,
     axis: None,
     keepdims: L[False] = False,
