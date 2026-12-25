@@ -192,7 +192,7 @@ def epps_singleton_2samp(
     *,
     axis: int | tuple[int, ...] | None = 0,
     nan_policy: NanPolicy = "propagate",
-    keepdims: bool = False,
+    keepdims: onp.ToBool | onp.ToTrue = False,
 ) -> Epps_Singleton_2sampResult: ...
 @overload  # ?d  (workaround)
 def cramervonmises(
@@ -344,7 +344,7 @@ def cramervonmises_2samp(
     *,
     axis: int | tuple[int, ...] | None = 0,
     nan_policy: NanPolicy = "propagate",
-    keepdims: bool = False,
+    keepdims: onp.ToBool | onp.ToTrue = False,
 ) -> CramerVonMisesResult: ...
 
 #
