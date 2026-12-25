@@ -181,6 +181,10 @@ assert_type(
     cont2discrete((_c128_2d, _c128_2d, _c128_2d, _c128_2d), 0.01),
     tuple[onp.Array2D[np.complex128], onp.Array2D[np.complex128], onp.Array2D[np.complex128], onp.Array2D[np.complex128], float],
 )
+assert_type(
+    cont2discrete((_c128_2d, _f64_2d, _f64_2d, _f64_2d), 0.01),
+    tuple[onp.Array2D[Any], onp.Array2D[Any], onp.Array2D[Any], onp.Array2D[Any], float],
+)
 
 assert_type(cont2discrete(_tf_c_f64, 0.01), TransferFunctionDiscrete[np.float64, float])
 assert_type(cont2discrete(_zpk_c_i64, 0.01), ZerosPolesGainDiscrete[np.float64 | Any, np.float64 | Any, float])

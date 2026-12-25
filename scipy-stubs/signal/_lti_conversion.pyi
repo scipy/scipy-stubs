@@ -252,3 +252,7 @@ def cont2discrete(
 def cont2discrete(
     system: _Tuple4[onp.ToJustComplex64_2D], dt: float, method: _DiscretizeMethod = "zoh", alpha: float | None = None
 ) -> _DiscreteSS[np.complex128, np.complex64]: ...
+@overload  # (+complex; 4)
+def cont2discrete(
+    system: _Tuple4[onp.ToComplex2D], dt: float, method: _DiscretizeMethod = "zoh", alpha: float | None = None
+) -> _DiscreteSS[Any, Any]: ...
