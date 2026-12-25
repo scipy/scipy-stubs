@@ -495,11 +495,13 @@ assert_type(tmean(_m_f64_nd, axis=0), onp.MArray[np.float64] | Any)  # pyrefly:i
 
 assert_type(tmean(_f32_3d, axis=0), onp.MArray[np.float64] | Any)
 assert_type(tmean(_f64_nd, (0.0, 1.0), (True, True), 0), onp.MArray[np.float64] | Any)
+assert_type(tmean(_f64_1d, [None, 18.0]), np.float64)
 
 # tvar
 assert_type(tvar(_m_f32_nd), np.float64)
 assert_type(tvar(_c128_2d, (2.0, 18.0)), np.float64)
 assert_type(tvar(_i8_nd, (None, 18.0)), np.float64)
+assert_type(tvar(_i8_nd, [None, 18.0]), np.float64)
 
 # tmin
 assert_type(tmin(_py_b_1d), onp.MArray[np.bool])
@@ -525,6 +527,7 @@ assert_type(tmax(_c160_2d, axis=1), onp.MArray1D[np.complex256])
 assert_type(tsem(_py_c_2d), np.float64)
 assert_type(tsem(_f16_nd, (2.0, None)), np.float64)
 assert_type(tsem(_c160_2d), np.longdouble)
+assert_type(tsem(_f64_1d, [None, 18.0]), np.float64)
 
 # winsorize
 assert_type(winsorize(_i8_2d), onp.MArray2D[np.int8])

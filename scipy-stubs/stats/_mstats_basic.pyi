@@ -1,6 +1,6 @@
 # mypy's false positive `overload-overlap` errors here differ per numpy version
 # mypy: disable-error-code=overload-overlap
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from typing import (
     Any,
     Concatenate,
@@ -100,7 +100,8 @@ type _AsF64 = np.float64 | npc.integer | np.bool
 
 type _ToLimits = onp.ToJustFloat64 | onp.ToFloat1D | tuple[onp.ToFloat | None, onp.ToFloat | None] | None
 type _ToInclusive = tuple[op.CanBool, op.CanBool]
-type _ToMinMax = tuple[onp.ToComplex | None, onp.ToComplex | None] | None
+type _ToFloatMinMax = Sequence[onp.ToFloat | None] | None
+type _ToMinMax = Sequence[onp.ToComplex | None] | None
 
 type _JustAnyShape = tuple[Never, Never, Never, Never]  # workaround for https://github.com/microsoft/pyright/issues/10232
 type _ToFloatStrictND = onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape]
@@ -1711,7 +1712,7 @@ def trimmed_stde(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean(
     a: onp.ToArrayND[float, _AsF64 | np.float32],
-    limits: tuple[onp.ToFloat, onp.ToFloat] | None = None,
+    limits: _ToFloatMinMax = None,
     inclusive: tuple[bool, bool] = (True, True),
     axis: None = None,
 ) -> np.float64: ...
@@ -1719,23 +1720,20 @@ def tmean(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean(
     a: onp.ToArrayND[op.JustComplex, _ToJustC128],
-    limits: tuple[onp.ToComplex, onp.ToComplex] | None = None,
+    limits: _ToMinMax = None,
     inclusive: tuple[bool, bool] = (True, True),
     axis: None = None,
 ) -> np.complex128: ...
 @overload  # ?d T@inexact, axis=None (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean[InexactT: npc.inexact80 | np.float16](
-    a: onp.ToArrayND[InexactT, InexactT],
-    limits: tuple[onp.ToComplex, onp.ToComplex] | None = None,
-    inclusive: tuple[bool, bool] = (True, True),
-    axis: None = None,
+    a: onp.ToArrayND[InexactT, InexactT], limits: _ToMinMax = None, inclusive: tuple[bool, bool] = (True, True), axis: None = None
 ) -> InexactT: ...
 @overload  # ?d +f64, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean(
     a: onp.ArrayND[_AsF64 | np.float32, _JustAnyShape],
-    limits: tuple[onp.ToFloat, onp.ToFloat] | None = None,
+    limits: _ToFloatMinMax = None,
     inclusive: tuple[bool, bool] = (True, True),
     *,
     axis: SupportsIndex,
@@ -1744,7 +1742,7 @@ def tmean(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean(
     a: onp.ArrayND[_ToJustC128, _JustAnyShape],
-    limits: tuple[onp.ToComplex, onp.ToComplex] | None = None,
+    limits: _ToMinMax = None,
     inclusive: tuple[bool, bool] = (True, True),
     *,
     axis: SupportsIndex,
@@ -1753,7 +1751,7 @@ def tmean(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean[InexactT: npc.inexact80 | np.float16](
     a: onp.ArrayND[InexactT, _JustAnyShape],
-    limits: tuple[onp.ToComplex, onp.ToComplex] | None = None,
+    limits: _ToMinMax = None,
     inclusive: tuple[bool, bool] = (True, True),
     *,
     axis: SupportsIndex,
@@ -1762,7 +1760,7 @@ def tmean[InexactT: npc.inexact80 | np.float16](
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean(
     a: onp.ToArrayStrict1D[float, _AsF64 | np.float32],
-    limits: tuple[onp.ToFloat, onp.ToFloat] | None = None,
+    limits: _ToFloatMinMax = None,
     inclusive: tuple[bool, bool] = (True, True),
     *,
     axis: SupportsIndex,
@@ -1771,7 +1769,7 @@ def tmean(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean(
     a: onp.ToArrayStrict1D[op.JustComplex, _ToJustC128],
-    limits: tuple[onp.ToComplex, onp.ToComplex] | None = None,
+    limits: _ToMinMax = None,
     inclusive: tuple[bool, bool] = (True, True),
     *,
     axis: SupportsIndex,
@@ -1780,7 +1778,7 @@ def tmean(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean[InexactT: npc.inexact80 | np.float16](
     a: onp.ToArrayStrict1D[InexactT, InexactT],
-    limits: tuple[onp.ToComplex, onp.ToComplex] | None = None,
+    limits: _ToMinMax = None,
     inclusive: tuple[bool, bool] = (True, True),
     *,
     axis: SupportsIndex,
@@ -1789,7 +1787,7 @@ def tmean[InexactT: npc.inexact80 | np.float16](
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean(
     a: onp.ToArrayStrict2D[float, _AsF64 | np.float32],
-    limits: tuple[onp.ToFloat, onp.ToFloat] | None = None,
+    limits: _ToFloatMinMax = None,
     inclusive: tuple[bool, bool] = (True, True),
     *,
     axis: SupportsIndex,
@@ -1798,7 +1796,7 @@ def tmean(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean(
     a: onp.ToArrayStrict2D[op.JustComplex, _ToJustC128],
-    limits: tuple[onp.ToComplex, onp.ToComplex] | None = None,
+    limits: _ToMinMax = None,
     inclusive: tuple[bool, bool] = (True, True),
     *,
     axis: SupportsIndex,
@@ -1807,7 +1805,7 @@ def tmean(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean[InexactT: npc.inexact80 | np.float16](
     a: onp.ToArrayStrict2D[InexactT, InexactT],
-    limits: tuple[onp.ToComplex, onp.ToComplex] | None = None,
+    limits: _ToMinMax = None,
     inclusive: tuple[bool, bool] = (True, True),
     *,
     axis: SupportsIndex,
@@ -1816,7 +1814,7 @@ def tmean[InexactT: npc.inexact80 | np.float16](
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean(
     a: onp.ToArrayND[float, _AsF64 | np.float32],
-    limits: tuple[onp.ToFloat, onp.ToFloat] | None = None,
+    limits: _ToFloatMinMax = None,
     inclusive: tuple[bool, bool] = (True, True),
     axis: SupportsIndex | None = None,
 ) -> onp.MArray[np.float64] | Any: ...
@@ -1824,7 +1822,7 @@ def tmean(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean(
     a: onp.ToArrayND[op.JustComplex, _ToJustC128],
-    limits: tuple[onp.ToComplex, onp.ToComplex] | None = None,
+    limits: _ToMinMax = None,
     inclusive: tuple[bool, bool] = (True, True),
     axis: SupportsIndex | None = None,
 ) -> onp.MArray[np.complex128] | Any: ...
@@ -1832,7 +1830,7 @@ def tmean(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean[InexactT: npc.inexact80 | np.float16](
     a: onp.ToArrayND[InexactT, InexactT],
-    limits: tuple[onp.ToComplex, onp.ToComplex] | None = None,
+    limits: _ToMinMax = None,
     inclusive: tuple[bool, bool] = (True, True),
     axis: SupportsIndex | None = None,
 ) -> onp.MArray[InexactT] | Any: ...
@@ -1851,7 +1849,7 @@ def tvar(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tvar` instead.")
 def tvar(
     a: onp.ArrayND[npc.number | np.bool],
-    limits: tuple[onp.ToFloat | None, onp.ToFloat | None],
+    limits: Sequence[onp.ToFloat | None],
     inclusive: tuple[bool, bool] = (True, True),
     axis: SupportsIndex | None = 0,
     ddof: onp.ToInt = 1,
@@ -1980,7 +1978,7 @@ def tmax[ScalarT: npc.number | np.bool](
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tsem` instead.")
 def tsem(
     a: onp.ToComplex128_ND,
-    limits: tuple[onp.ToFloat | None, onp.ToFloat | None] | None = None,
+    limits: _ToFloatMinMax = None,
     inclusive: _ToInclusive = (True, True),
     axis: SupportsIndex | None = 0,
     ddof: onp.ToInt = 1,
@@ -1989,7 +1987,7 @@ def tsem(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tsem` instead.")
 def tsem(
     a: onp.ToArrayND[npc.inexact80, npc.inexact80],
-    limits: tuple[onp.ToFloat | None, onp.ToFloat | None] | None = None,
+    limits: _ToFloatMinMax = None,
     inclusive: _ToInclusive = (True, True),
     axis: SupportsIndex | None = 0,
     ddof: onp.ToInt = 1,
@@ -1998,7 +1996,7 @@ def tsem(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tsem` instead.")
 def tsem(
     a: onp.ToComplexND,
-    limits: tuple[onp.ToFloat | None, onp.ToFloat | None] | None = None,
+    limits: _ToFloatMinMax = None,
     inclusive: _ToInclusive = (True, True),
     axis: SupportsIndex | None = 0,
     ddof: onp.ToInt = 1,
