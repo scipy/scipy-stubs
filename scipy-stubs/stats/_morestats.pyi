@@ -1847,8 +1847,12 @@ def false_discovery_control(
     ps: onp.ToFloat, *, axis: SupportsIndex | None = 0, method: Literal["bh", "by"] = "bh"
 ) -> np.float64: ...
 @overload  # T:f32|f64
+def false_discovery_control[FloatT: np.float32 | np.float64, ShapeT: tuple[int, ...]](
+    ps: onp.ArrayND[FloatT, ShapeT], *, axis: SupportsIndex = 0, method: Literal["bh", "by"] = "bh"
+) -> onp.ArrayND[FloatT, ShapeT]: ...
+@overload  # T:f32|f64, axis=None
 def false_discovery_control[FloatT: np.float32 | np.float64](
-    ps: onp.ArrayND[FloatT], *, axis: SupportsIndex | None = 0, method: Literal["bh", "by"] = "bh"
+    ps: onp.ArrayND[FloatT], *, axis: SupportsIndex | None, method: Literal["bh", "by"] = "bh"
 ) -> onp.ArrayND[FloatT]: ...
 @overload  # ~f64
 def false_discovery_control(
@@ -1857,4 +1861,4 @@ def false_discovery_control(
 @overload  # fallback
 def false_discovery_control(
     ps: onp.ToFloatND, *, axis: SupportsIndex | None = 0, method: Literal["bh", "by"] = "bh"
-) -> onp.ArrayND[np.float64] | Any: ...
+) -> onp.ArrayND[np.float64 | Any, _WorkaroundForPyright]: ...
