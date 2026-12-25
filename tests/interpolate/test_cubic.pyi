@@ -39,6 +39,8 @@ assert_type(pchip, PchipInterpolator[tuple[()]])
 pchip_2d = PchipInterpolator(x_1d, y_2d)
 assert_type(pchip_2d, PchipInterpolator[tuple[int]])
 
+assert_type(PchipInterpolator(x_1d, y_1d, extrapolate="periodic"), PchipInterpolator[tuple[()]])
+
 ###
 # Akima1DInterpolator
 
@@ -47,6 +49,8 @@ assert_type(akima, Akima1DInterpolator[tuple[()]])
 
 akima_makima = Akima1DInterpolator(x_1d, y_1d, method="makima")
 assert_type(akima_makima, Akima1DInterpolator[tuple[()]])
+
+assert_type(Akima1DInterpolator(x_1d, y_1d, extrapolate="periodic"), Akima1DInterpolator[tuple[()]])
 
 ###
 # CubicSpline

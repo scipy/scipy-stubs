@@ -142,7 +142,7 @@ class PchipInterpolator(CubicHermiteSpline[np.float64, _ShapeT_co], Generic[_Sha
         x: onp.ToFloat1D,
         y: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
         axis: _ToAxis = 0,
-        extrapolate: bool | None = None,
+        extrapolate: _Extrapolate | None = None,
     ) -> None: ...
     @overload  # 0d
     def __init__(
@@ -151,7 +151,7 @@ class PchipInterpolator(CubicHermiteSpline[np.float64, _ShapeT_co], Generic[_Sha
         x: onp.ToFloat1D,
         y: onp.ToFloatStrict1D,
         axis: _ToAxis = 0,
-        extrapolate: bool | None = None,
+        extrapolate: _Extrapolate | None = None,
     ) -> None: ...
     @overload  # 1d
     def __init__(
@@ -160,7 +160,7 @@ class PchipInterpolator(CubicHermiteSpline[np.float64, _ShapeT_co], Generic[_Sha
         x: onp.ToFloat1D,
         y: onp.ToFloatStrict2D,
         axis: _ToAxis = 0,
-        extrapolate: bool | None = None,
+        extrapolate: _Extrapolate | None = None,
     ) -> None: ...
     @overload  # Nd
     def __init__(
@@ -169,7 +169,7 @@ class PchipInterpolator(CubicHermiteSpline[np.float64, _ShapeT_co], Generic[_Sha
         x: onp.ToFloat1D,
         y: onp.ToFloatND,
         axis: _ToAxis = 0,
-        extrapolate: bool | None = None,
+        extrapolate: _Extrapolate | None = None,
     ) -> None: ...
 
 class Akima1DInterpolator(CubicHermiteSpline[np.float64, _ShapeT_co], Generic[_ShapeT_co]):
@@ -182,7 +182,7 @@ class Akima1DInterpolator(CubicHermiteSpline[np.float64, _ShapeT_co], Generic[_S
         axis: _ToAxis = 0,
         *,
         method: _Akima1DMethod = "akima",
-        extrapolate: bool | None = None,
+        extrapolate: _Extrapolate | None = None,
     ) -> None: ...
     @overload  # 0d
     def __init__(
@@ -193,7 +193,7 @@ class Akima1DInterpolator(CubicHermiteSpline[np.float64, _ShapeT_co], Generic[_S
         axis: _ToAxis = 0,
         *,
         method: _Akima1DMethod = "akima",
-        extrapolate: bool | None = None,
+        extrapolate: _Extrapolate | None = None,
     ) -> None: ...
     @overload  # 1d
     def __init__(
@@ -204,7 +204,7 @@ class Akima1DInterpolator(CubicHermiteSpline[np.float64, _ShapeT_co], Generic[_S
         axis: _ToAxis = 0,
         *,
         method: _Akima1DMethod = "akima",
-        extrapolate: bool | None = None,
+        extrapolate: _Extrapolate | None = None,
     ) -> None: ...
     @overload  # Nd
     def __init__(
@@ -215,7 +215,7 @@ class Akima1DInterpolator(CubicHermiteSpline[np.float64, _ShapeT_co], Generic[_S
         axis: _ToAxis = 0,
         *,
         method: _Akima1DMethod = "akima",
-        extrapolate: bool | None = None,
+        extrapolate: _Extrapolate | None = None,
     ) -> None: ...
 
     # the following (class)methods will raise `NotImplementedError` when called
