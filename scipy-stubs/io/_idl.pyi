@@ -25,7 +25,7 @@ class AttrDict(dict[str, _VT], Generic[_VT]):  # undocumented
 @overload
 def readsav(
     file_name: StrOrBytesPath,
-    idict: dict[str, Any] | None = None,
+    idict: None = None,
     python_dict: Literal[False] = False,
     uncompressed_file_name: str | None = None,
     verbose: bool = False,
@@ -43,7 +43,7 @@ def readsav(
 def readsav(
     file_name: StrOrBytesPath,
     idict: dict[str, Any] | None,
-    python_dict: Literal[True],
+    python_dict: bool = False,
     uncompressed_file_name: str | None = None,
     verbose: bool = False,
 ) -> dict[str, Any]: ...
