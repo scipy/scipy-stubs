@@ -62,7 +62,7 @@ assert_type(splint(0.0, 1.0, tck_nd, full_output=True), tuple[float, None] | lis
 ###
 # sproot
 
-assert_type(sproot(bspl), _Float1D | _Float2D)
+assert_type(sproot(bspl), _Float1D)
 assert_type(sproot(tck_1d), _Float1D)
 assert_type(sproot(tck_2d), list[_Float1D])
 assert_type(sproot(tck_nd), _Float1D | list[_Float1D])
