@@ -7,11 +7,10 @@ from typing_extensions import TypeIs, TypeVar, deprecated
 import numpy as np
 import numpy.typing as npt
 import numpy_typing_compat as nptc
-import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._base import _spbase, sparray
+from ._base import _CanPromote, _Complex128Min, _Float64Min, _ToComplex128, _ToFloat64, _ToInt64, _spbase, sparray
 from ._csr import csr_array, csr_matrix
 from ._data import _data_matrix, _minmax_mixin
 from ._index import _ToSlice
@@ -33,10 +32,8 @@ type _ToData2D[ST: _Scalar, IndexT] = tuple[onp.ArrayND[ST], tuple[onp.ToJustInt
 type _ToData[ST: _Scalar, IndexT] = _ToData2D[ST, IndexT] | _ToData1D[ST] | tuple[onp.ArrayND[ST], onp.ArrayND[npc.integer]]
 type _ToPyData[T] = Sequence[Sequence[T]] | tuple[list[T], tuple[onp.ToJustInt1D, onp.ToJustInt1D]]
 
-type _ScalarOrDense[ST: _Scalar] = onp.ArrayND[ST] | ST
 # excludes `np.dtype[np.bool]`, so that `np.dtype[Any]` is not seen as bool-like
 type _ToBoolDType = type[bool | np.bool] | Literal["bool", "bool_", "b1", "|b1", "?"]
-type _JustND[T] = onp.SequenceND[op.Just[T]]
 
 type _Axes = int | tuple[Sequence[int], Sequence[int]]
 type _ToShapeMin3D = tuple[SupportsIndex, SupportsIndex, SupportsIndex, *tuple[SupportsIndex, ...]]  # ndim > 2
@@ -103,40 +100,34 @@ class _coo_base(_data_matrix[_ScalarT_co, _ShapeT_co], _minmax_mixin[_ScalarT_co
     # NOTE: all combinations (self dtype, other dtype, self shape, other shape, self: array|matrix, other dense|sparse, axes)
     #   would  result in more overloads than that mypy has bugs (i.e. >1_200).
     # NOTE: due to a bug in `axes`, only `int` can be used at the moment (passing a 2-tuple or 2-list raises `TypeError`)
-    @overload
-    def tensordot[ST: _Scalar](
-        self, /, other: _spbase[ST], axes: _Axes = 2
-    ) -> _ScalarT_co | ST | coo_array[_ScalarT_co | ST]: ...
-    @overload
-    def tensordot[ST: _Scalar](
-        self, /, other: onp.ArrayND[ST] | onp.SequenceND[onp.ArrayND[ST]] | onp.SequenceND[ST], axes: _Axes = 2
-    ) -> _ScalarOrDense[_ScalarT_co | ST]: ...
-    @overload
-    def tensordot(self, /, other: onp.SequenceND[bool], axes: _Axes = 2) -> _ScalarOrDense[_ScalarT_co]: ...
-    @overload
+    @overload  # sparse, sparse
+    def tensordot[ST: _Scalar](self, /, other: _CanPromote[_ScalarT_co, ST, Any], axes: _Axes = 2) -> coo_array[ST] | Any: ...
+    @overload  # sparse T, sparse T | bool
+    def tensordot(self, /, other: _spbase[_ScalarT_co | np.bool], axes: _Axes = 2) -> coo_array[_ScalarT_co] | Any: ...
+    @overload  # sparse, sparse  (fallback)
+    def tensordot(self, /, other: _spbase, axes: _Axes = 2) -> coo_array[Any] | Any: ...
+    @overload  # sparse T@(f64 | f80), dense +f64
+    def tensordot(self: _spbase[_Float64Min], /, other: onp.ToFloat64_ND, axes: _Axes = 2) -> onp.ArrayND[_ScalarT_co] | Any: ...
+    @overload  # sparse T@(c128 | c160), dense +c128
     def tensordot(
-        self: _spbase[np.bool | npc.integer8 | npc.integer16 | np.int32 | np.int_], /, other: _JustND[int], axes: _Axes = 2
-    ) -> _ScalarOrDense[np.int_]: ...
-    @overload
+        self: _spbase[_Complex128Min], /, other: onp.ToComplex128_ND, axes: _Axes = 2
+    ) -> onp.ArrayND[_ScalarT_co] | Any: ...
+    @overload  # sparse +f64, dense ~f64
     def tensordot(
-        self: _spbase[np.bool | npc.integer | np.float32 | np.float64], /, other: _JustND[float], axes: _Axes = 2
-    ) -> _ScalarOrDense[np.float64]: ...
-    @overload
+        self: _spbase[_ToFloat64], /, other: onp.ToJustFloat64_ND, axes: _Axes = 2
+    ) -> onp.ArrayND[np.float64] | Any: ...
+    @overload  # sparse +c128, dense ~c128
     def tensordot(
-        self: _spbase[np.bool | npc.integer | npc.inexact32 | npc.inexact64], /, other: _JustND[complex], axes: _Axes = 2
-    ) -> _ScalarOrDense[np.complex128]: ...
-    @overload
-    def tensordot[ST: np.complex128 | npc.complexfloating160](
-        self: _spbase[ST], /, other: _JustND[complex], axes: _Axes = 2
-    ) -> _ScalarOrDense[ST]: ...
-    @overload
-    def tensordot[ST: npc.inexact64 | npc.inexact80](
-        self: _spbase[ST], /, other: _JustND[float], axes: _Axes = 2
-    ) -> _ScalarOrDense[ST]: ...
-    @overload
-    def tensordot[ST: np.uint32 | npc.number64 | npc.inexact80](
-        self: _spbase[ST], /, other: _JustND[int], axes: _Axes = 2
-    ) -> _ScalarOrDense[ST]: ...
+        self: _spbase[_ToComplex128], /, other: onp.ToJustComplex128_ND, axes: _Axes = 2
+    ) -> onp.ArrayND[np.complex128] | Any: ...
+    @overload  # sparse +i64, dense ~i64
+    def tensordot(self: _spbase[_ToInt64], /, other: onp.ToJustInt64_ND, axes: _Axes = 2) -> onp.ArrayND[np.int64] | Any: ...
+    @overload  # sparse T, dense T | bool
+    def tensordot(
+        self, /, other: onp.ToArrayND[bool, _ScalarT_co | np.bool], axes: _Axes = 2
+    ) -> onp.ArrayND[_ScalarT_co] | Any: ...
+    @overload  # sparse, dense  (fallback)
+    def tensordot(self, /, other: onp.ToComplexND, axes: _Axes = 2) -> onp.ArrayND[Any] | Any: ...
 
     #
     @overload  # ?d  (workaround)
