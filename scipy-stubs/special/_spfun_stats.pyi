@@ -1,4 +1,4 @@
-from typing import Any, Final, Literal as L, Never, overload, type_check_only
+from typing import Any, Final, Literal as L, Never, SupportsIndex, TypedDict, Unpack, overload, type_check_only
 
 import numpy as np
 import numpy.typing as npt
@@ -14,6 +14,18 @@ type _ToF32 = np.float32 | np.float16 | npc.integer16 | npc.integer8 | np.bool
 type _JustAnyShape = tuple[Never, Never, Never]
 
 ###
+
+@type_check_only
+class _KwBase(TypedDict, total=False):
+    order: L["K", "A", "C", "F"]
+    casting: L["no", "equiv", "safe", "same_kind", "unsafe"]
+    subok: bool
+    axes: list[SupportsIndex | tuple[SupportsIndex, ...]]
+
+@type_check_only
+class _KwPoissonBinomCDF(_KwBase, TypedDict, total=False):
+    dtype: onp.AnyFloat64DType | None
+    signature: L["if->f", "lf->f", "ld->d"] | tuple[onp.AnyDType | None, onp.AnyDType | None, onp.AnyDType | None]
 
 @overload
 def multigammaln(a: onp.ToFloat, d: onp.ToInt) -> np.float64: ...
@@ -58,6 +70,7 @@ class _PoissonBinomCDF:
         out: onp.ArrayND[npc.floating] | None = None,
         *,
         axis: int = -1,
+        **kw: Unpack[_KwBase],
     ) -> Any: ...
     @overload  # k 0d, p 1d +f64
     def __call__(  # type: ignore[overload-overlap]  # mypy false positive (NBit subtyping)
@@ -68,6 +81,7 @@ class _PoissonBinomCDF:
         out: onp.ArrayND[npc.floating] | None = None,
         *,
         axis: int = -1,
+        **kw: Unpack[_KwBase],
     ) -> np.float64: ...
     @overload  # k 0d, p 1d ~f32
     def __call__(
@@ -78,10 +92,18 @@ class _PoissonBinomCDF:
         out: onp.ArrayND[npc.floating] | None = None,
         *,
         axis: int = -1,
+        **kw: Unpack[_KwBase],
     ) -> np.float32: ...
     @overload  # k Nd, p Nd +f64
     def __call__(  # type: ignore[overload-overlap]  # mypy false positive (NBit subtyping)
-        self, k: onp.ToIntND, p: onp.ToArrayND[float, _AsF64], /, out: onp.ArrayND[npc.floating] | None = None, *, axis: int = -1
+        self,
+        k: onp.ToIntND,
+        p: onp.ToArrayND[float, _AsF64],
+        /,
+        out: onp.ArrayND[npc.floating] | None = None,
+        *,
+        axis: int = -1,
+        **kw: Unpack[_KwBase],
     ) -> onp.ArrayND[np.float64]: ...
     @overload  # k Nd, p Nd ~f32
     def __call__(
@@ -92,6 +114,7 @@ class _PoissonBinomCDF:
         out: onp.ArrayND[npc.floating] | None = None,
         *,
         axis: int = -1,
+        **kw: Unpack[_KwBase],
     ) -> onp.ArrayND[np.float32]: ...
     @overload  # k 0d, p 2d|3d
     def __call__(
@@ -102,6 +125,18 @@ class _PoissonBinomCDF:
         out: onp.ArrayND[npc.floating] | None = None,
         *,
         axis: int = -1,
+        **kw: Unpack[_KwBase],
     ) -> onp.ArrayND[np.float64 | Any]: ...
+    @overload  # dtype= | signature=
+    def __call__(
+        self,
+        k: onp.ToInt | onp.ToIntND,
+        p: onp.ToFloat64_ND,
+        /,
+        out: onp.ArrayND[npc.floating] | None = None,
+        *,
+        axis: int = -1,
+        **kw: Unpack[_KwPoissonBinomCDF],
+    ) -> onp.ArrayND[np.float64 | Any] | Any: ...
 
 poisson_binom_cdf: Final[_PoissonBinomCDF] = ...
