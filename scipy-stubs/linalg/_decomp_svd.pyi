@@ -116,9 +116,9 @@ def svdvals(a: onp.ToComplexND, overwrite_a: bool = False, check_finite: bool = 
 
 #
 @overload
-def diagsvd[RealT: np.bool | npc.integer | npc.floating](
-    s: onp.ToArrayND[RealT, RealT], M: SupportsIndex, N: SupportsIndex
-) -> onp.ArrayND[RealT]: ...
+def diagsvd[ScalarT: npc.number | np.bool](
+    s: onp.ToArrayND[ScalarT, ScalarT], M: SupportsIndex, N: SupportsIndex
+) -> onp.ArrayND[ScalarT]: ...
 @overload
 def diagsvd(s: onp.SequenceND[bool], M: SupportsIndex, N: SupportsIndex) -> onp.ArrayND[np.bool]: ...
 @overload
