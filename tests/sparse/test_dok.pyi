@@ -110,8 +110,7 @@ assert_type(len(dok_mat), int)
 assert_type(dok_vec[0], ScalarType)
 assert_type(dok_arr[0], coo_array[ScalarType, tuple[int]])
 assert_type(dok_mat[0], dok_matrix[ScalarType])
-# pyrefly: ignore [bad-index]
-dok_vec[0, 0]  # type: ignore[index]  # pyright: ignore[reportArgumentType, reportCallIssue]
+assert_type(dok_vec[:, None], Any)
 assert_type(dok_arr[0, 0], ScalarType)
 assert_type(dok_mat[0, 0], ScalarType)
 assert_type(dok_arr[dok_arr > 0], coo_array[ScalarType, tuple[int]])
