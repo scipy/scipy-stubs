@@ -317,32 +317,24 @@ class TransferFunction(LinearTimeInvariant[_PolesT_co, _PolesT_co, _DTT_co], Gen
     def __new__(cls, system: lti[npc.integer, npc.integer], /, *, dt: None = None) -> TransferFunctionContinuous[np.float64]: ...
     @overload  # lti
     def __new__(cls, system: lti, /, *, dt: None = None) -> TransferFunctionContinuous[np.float64 | Any]: ...
-    @overload
+    @overload  # +f64, ~f64
     def __new__(
         cls,
-        num: onp.ToArray1D[float, npc.integer | npc.floating64] | onp.ToArray2D[float, npc.integer | npc.floating64],
-        den: onp.ToFloat1D,
+        num: onp.ToFloat64_1D | onp.ToFloat64_2D,
+        den: onp.ToArray1D[float, npc.floating64 | npc.integer64 | npc.integer32],
         /,
         *,
         dt: None = None,
     ) -> TransferFunctionContinuous[np.float64]: ...
-    @overload
+    @overload  # ~f32, ~f32
     def __new__(
-        cls, num: onp.ToFloat1D | onp.ToFloat2D, den: onp.ToArray1D[float, npc.integer | npc.floating64], /, *, dt: None = None
-    ) -> TransferFunctionContinuous[np.float64]: ...
-    @overload
-    def __new__(
-        cls, num: onp.ToJustFloat32_1D | onp.ToJustFloat32_2D, den: onp.ToFloat32_1D, /, *, dt: None = None
+        cls, num: onp.ToJustFloat32_1D | onp.ToJustFloat32_2D, den: onp.ToJustFloat32_1D, /, *, dt: None = None
     ) -> TransferFunctionContinuous[np.float32]: ...
-    @overload
-    def __new__(
-        cls, num: onp.ToFloat32_1D | onp.ToFloat32_2D, den: onp.ToJustFloat32_1D, /, *, dt: None = None
-    ) -> TransferFunctionContinuous[np.float32]: ...
-    @overload
+    @overload  # +float, +float
     def __new__(
         cls, num: _ToFloat012D, den: _ToFloat01D, /, *, dt: None = None
     ) -> TransferFunctionContinuous[np.float64 | Any]: ...
-    @overload
+    @overload  # +complex, +complex
     def __new__(
         cls, num: _ToComplex012D, den: _ToComplex01D, /, *, dt: None = None
     ) -> TransferFunctionContinuous[np.complex128 | Any]: ...
@@ -358,32 +350,24 @@ class TransferFunction(LinearTimeInvariant[_PolesT_co, _PolesT_co, _DTT_co], Gen
     def __new__[DTT: onp.ToComplex | None](
         cls, system: dlti[Any, Any, DTT], /, *, dt: None = None
     ) -> TransferFunctionDiscrete[np.float64 | Any, DTT]: ...
-    @overload
+    @overload  # +f64, ~f64
     def __new__[DTT: onp.ToComplex](
         cls,
-        num: onp.ToArray1D[float, npc.integer | npc.floating64] | onp.ToArray2D[float, npc.integer | npc.floating64],
-        den: onp.ToFloat1D,
+        num: onp.ToFloat64_1D | onp.ToFloat64_2D,
+        den: onp.ToArray1D[float, npc.floating64 | npc.integer64 | npc.integer32],
         /,
         *,
         dt: DTT,
     ) -> TransferFunctionDiscrete[np.float64, DTT]: ...
-    @overload
+    @overload  # ~f32, ~f32
     def __new__[DTT: onp.ToComplex](
-        cls, num: onp.ToFloat1D | onp.ToFloat2D, den: onp.ToArray1D[float, npc.integer | npc.floating64], /, *, dt: DTT
-    ) -> TransferFunctionDiscrete[np.float64, DTT]: ...
-    @overload
-    def __new__[DTT: onp.ToComplex](
-        cls, num: onp.ToJustFloat32_1D | onp.ToJustFloat32_2D, den: onp.ToFloat32_1D, /, *, dt: DTT
+        cls, num: onp.ToJustFloat32_1D | onp.ToJustFloat32_2D, den: onp.ToJustFloat32_1D, /, *, dt: DTT
     ) -> TransferFunctionDiscrete[np.float32, DTT]: ...
-    @overload
-    def __new__[DTT: onp.ToComplex](
-        cls, num: onp.ToFloat32_1D | onp.ToFloat32_2D, den: onp.ToJustFloat32_1D, /, *, dt: DTT
-    ) -> TransferFunctionDiscrete[np.float32, DTT]: ...
-    @overload
+    @overload  # +float, +float
     def __new__[DTT: onp.ToComplex](
         cls, num: _ToFloat012D, den: _ToFloat01D, /, *, dt: DTT
     ) -> TransferFunctionDiscrete[np.float64 | Any, DTT]: ...
-    @overload
+    @overload  # +complex, +complex
     def __new__[DTT: onp.ToComplex](
         cls, num: _ToComplex012D, den: _ToComplex01D, /, *, dt: DTT
     ) -> TransferFunctionDiscrete[np.complex128 | Any, DTT]: ...
