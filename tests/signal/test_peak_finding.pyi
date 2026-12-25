@@ -17,6 +17,7 @@ type _Float1D = onp.Array1D[np.float64]
 ###
 
 _py_f_1d: list[float]
+_f32: np.float32
 _i64_1d: onp.Array1D[np.int_]
 _f64_1d: onp.Array1D[np.float64]
 
@@ -46,11 +47,16 @@ assert_type(argrelextrema(_py_f_1d, np.greater), tuple[onp.ArrayND[np.intp], ...
 # peak_prominences
 
 assert_type(peak_prominences(_f64_1d, _i64_1d), tuple[onp.Array1D[np.float64], onp.Array1D[np.intp], onp.Array1D[np.intp]])
+assert_type(peak_prominences(_f64_1d, _i64_1d, _f32), tuple[onp.Array1D[np.float64], onp.Array1D[np.intp], onp.Array1D[np.intp]])
 
 # peak_widths
 
 assert_type(
     peak_widths(_f64_1d, _i64_1d),
+    tuple[onp.Array1D[np.float64], onp.Array1D[np.float64], onp.Array1D[np.float64], onp.Array1D[np.float64]],
+)
+assert_type(
+    peak_widths(_f64_1d, _i64_1d, _f32, wlen=_f32),
     tuple[onp.Array1D[np.float64], onp.Array1D[np.float64], onp.Array1D[np.float64], onp.Array1D[np.float64]],
 )
 
@@ -63,6 +69,7 @@ assert_type(find_peaks_cwt(_f64_1d, 0.5), onp.Array1D[np.int_])
 
 # {}
 assert_type(find_peaks(_f64_1d)[0], _Int1D)
+assert_type(find_peaks(_f64_1d, distance=_f32, wlen=20.0, rel_height=_f32)[0], _Int1D)
 _, props_0 = find_peaks(_f64_1d)
 props_0["peak_heights"]  # type: ignore[typeddict-item]  # pyright: ignore[reportGeneralTypeIssues]  # pyrefly: ignore[bad-typed-dict-key]
 props_0["left_thresholds"]  # type: ignore[typeddict-item]  # pyright: ignore[reportGeneralTypeIssues]  # pyrefly: ignore[bad-typed-dict-key]
