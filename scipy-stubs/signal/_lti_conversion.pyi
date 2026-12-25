@@ -15,6 +15,7 @@ type _Tuple4[T] = tuple[T, T, T, T]
 
 type _JustMaxND[ScalarT: np.generic] = op.Just[onp.ArrayND[ScalarT]] | op.Just[ScalarT] | op.JustFloat | op.JustInt
 type _AsF64MaxND = float | npc.floating64 | npc.integer | onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool]
+type _AsF64Max1D = float | npc.floating64 | npc.integer | onp.ToArray1D[float, npc.floating64 | npc.integer]
 type _AsF64Max2D = (
     npc.floating64 | onp.ToArray1D[float, npc.floating64 | npc.integer] | onp.ToArray2D[float, npc.floating64 | npc.integer]
 )
@@ -119,12 +120,12 @@ def ss2tf(
 
 #
 @overload  # ~f64, +f64
-def zpk2ss(z: onp.ToArray1D[float, npc.floating64 | npc.integer], p: onp.ToFloat64_1D, k: float) -> _SystemSS[np.float64]: ...
+def zpk2ss(z: _AsF64Max1D, p: onp.ToFloat64 | onp.ToFloat64_1D, k: float) -> _SystemSS[np.float64]: ...
 @overload  # +f64, ~f64
-def zpk2ss(z: onp.ToFloat64_1D, p: onp.ToArray1D[float, npc.floating64 | npc.integer], k: float) -> _SystemSS[np.float64]: ...
+def zpk2ss(z: onp.ToFloat64 | onp.ToFloat64_1D, p: _AsF64Max1D, k: float) -> _SystemSS[np.float64]: ...
 @overload  # +floating, +floating
 def zpk2ss(
-    z: onp.ToFloat1D, p: onp.ToFloat1D, k: float
+    z: onp.ToFloat | onp.ToFloat1D, p: onp.ToFloat | onp.ToFloat1D, k: float
 ) -> tuple[
     onp.Array2D[np.float64 | Any], onp.Array2D[np.float64], onp.Array2D[np.float64 | Any], onp.Array2D[np.float64 | Any]
 ]: ...
@@ -138,7 +139,7 @@ def zpk2ss(
 ) -> tuple[onp.Array2D[np.complex128], onp.Array2D[np.float64], onp.Array2D[np.complex128], onp.Array2D[np.complex128]]: ...
 @overload  # +complexfloating, +complexfloating
 def zpk2ss(
-    z: onp.ToComplex1D, p: onp.ToComplex1D, k: float
+    z: onp.ToComplex | onp.ToComplex1D, p: onp.ToComplex | onp.ToComplex1D, k: float
 ) -> tuple[onp.Array2D[Any], onp.Array2D[np.float64], onp.Array2D[Any], onp.Array2D[Any]]: ...
 
 #
