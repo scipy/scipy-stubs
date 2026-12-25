@@ -33,13 +33,13 @@ def argrelextrema(
 ) -> tuple[onp.Array1D[np.intp], ...]: ...
 
 #
-def peak_prominences(x: onp.ToArray1D, peaks: onp.ToInt1D, wlen: float | None = None) -> _PeakProminences: ...
+def peak_prominences(x: onp.ToArray1D, peaks: onp.ToInt1D, wlen: onp.ToFloat | None = None) -> _PeakProminences: ...
 def peak_widths(
     x: onp.ToArray1D,
     peaks: onp.ToInt1D,
-    rel_height: float = 0.5,
+    rel_height: onp.ToFloat = 0.5,
     prominence_data: _PeakProminences | None = None,
-    wlen: float | None = None,
+    wlen: onp.ToFloat | None = None,
 ) -> tuple[
     onp.Array1D[np.float64],  # widths
     onp.Array1D[np.float64],  # width_heights
@@ -184,11 +184,11 @@ def find_peaks(
     x: onp.ToFloat1D,
     height: None = None,
     threshold: None = None,
-    distance: float | None = None,
+    distance: onp.ToFloat | None = None,
     prominence: None = None,
     width: None = None,
-    wlen: int | None = None,
-    rel_height: float = 0.5,
+    wlen: onp.ToFloat | None = None,
+    rel_height: onp.ToFloat = 0.5,
     plateau_size: None = None,
 ) -> tuple[onp.Array1D[np.intp], _PeakProperties_0]: ...
 
@@ -198,11 +198,11 @@ def find_peaks(
     x: onp.ToFloat1D,
     height: _PeakCondition,
     threshold: None = None,
-    distance: float | None = None,
+    distance: onp.ToFloat | None = None,
     prominence: None = None,
     width: None = None,
-    wlen: int | None = None,
-    rel_height: float = 0.5,
+    wlen: onp.ToFloat | None = None,
+    rel_height: onp.ToFloat = 0.5,
     plateau_size: None = None,
 ) -> tuple[onp.Array1D[np.intp], _PeakProperties_h]: ...
 @overload  # {threshold}
@@ -211,11 +211,11 @@ def find_peaks(
     height: None = None,
     *,
     threshold: _PeakCondition,
-    distance: float | None = None,
+    distance: onp.ToFloat | None = None,
     prominence: None = None,
     width: None = None,
-    wlen: int | None = None,
-    rel_height: float = 0.5,
+    wlen: onp.ToFloat | None = None,
+    rel_height: onp.ToFloat = 0.5,
     plateau_size: None = None,
 ) -> tuple[onp.Array1D[np.intp], _PeakProperties_t]: ...
 @overload  # {prominence}
@@ -223,12 +223,12 @@ def find_peaks(
     x: onp.ToFloat1D,
     height: None = None,
     threshold: None = None,
-    distance: float | None = None,
+    distance: onp.ToFloat | None = None,
     *,
     prominence: _PeakCondition,
     width: None = None,
-    wlen: int | None = None,
-    rel_height: float = 0.5,
+    wlen: onp.ToFloat | None = None,
+    rel_height: onp.ToFloat = 0.5,
     plateau_size: None = None,
 ) -> tuple[onp.Array1D[np.intp], _PeakProperties_p]: ...
 @overload  # {plateau_size}
@@ -236,11 +236,11 @@ def find_peaks(
     x: onp.ToFloat1D,
     height: None = None,
     threshold: None = None,
-    distance: float | None = None,
+    distance: onp.ToFloat | None = None,
     prominence: None = None,
     width: None = None,
-    wlen: int | None = None,
-    rel_height: float = 0.5,
+    wlen: onp.ToFloat | None = None,
+    rel_height: onp.ToFloat = 0.5,
     *,
     plateau_size: _PeakCondition,
 ) -> tuple[onp.Array1D[np.intp], _PeakProperties_s]: ...
@@ -252,11 +252,11 @@ def find_peaks(
     height: _PeakCondition,
     *,
     threshold: _PeakCondition,
-    distance: float | None = None,
+    distance: onp.ToFloat | None = None,
     prominence: None = None,
     width: None = None,
-    wlen: int | None = None,
-    rel_height: float = 0.5,
+    wlen: onp.ToFloat | None = None,
+    rel_height: onp.ToFloat = 0.5,
     plateau_size: None = None,
 ) -> tuple[onp.Array1D[np.intp], _PeakProperties_ht]: ...
 @overload  # {height, prominence}
@@ -264,12 +264,12 @@ def find_peaks(
     x: onp.ToFloat1D,
     height: _PeakCondition,
     threshold: None = None,
-    distance: float | None = None,
+    distance: onp.ToFloat | None = None,
     *,
     prominence: _PeakCondition,
     width: None = None,
-    wlen: int | None = None,
-    rel_height: float = 0.5,
+    wlen: onp.ToFloat | None = None,
+    rel_height: onp.ToFloat = 0.5,
     plateau_size: None = None,
 ) -> tuple[onp.Array1D[np.intp], _PeakProperties_hp]: ...
 @overload  # {height, plateau_size}
@@ -277,11 +277,11 @@ def find_peaks(
     x: onp.ToFloat1D,
     height: _PeakCondition,
     threshold: None = None,
-    distance: float | None = None,
+    distance: onp.ToFloat | None = None,
     prominence: None = None,
     width: None = None,
-    wlen: int | None = None,
-    rel_height: float = 0.5,
+    wlen: onp.ToFloat | None = None,
+    rel_height: onp.ToFloat = 0.5,
     *,
     plateau_size: _PeakCondition,
 ) -> tuple[onp.Array1D[np.intp], _PeakProperties_hs]: ...
@@ -291,11 +291,11 @@ def find_peaks(
     height: None = None,
     *,
     threshold: _PeakCondition,
-    distance: float | None = None,
+    distance: onp.ToFloat | None = None,
     prominence: _PeakCondition,
     width: None = None,
-    wlen: int | None = None,
-    rel_height: float = 0.5,
+    wlen: onp.ToFloat | None = None,
+    rel_height: onp.ToFloat = 0.5,
     plateau_size: None = None,
 ) -> tuple[onp.Array1D[np.intp], _PeakProperties_tp]: ...
 @overload  # {threshold, plateau_size}
@@ -304,11 +304,11 @@ def find_peaks(
     height: None = None,
     *,
     threshold: _PeakCondition,
-    distance: float | None = None,
+    distance: onp.ToFloat | None = None,
     prominence: None = None,
     width: None = None,
-    wlen: int | None = None,
-    rel_height: float = 0.5,
+    wlen: onp.ToFloat | None = None,
+    rel_height: onp.ToFloat = 0.5,
     plateau_size: _PeakCondition,
 ) -> tuple[onp.Array1D[np.intp], _PeakProperties_ts]: ...
 @overload  # {[prominence], width}
@@ -316,12 +316,12 @@ def find_peaks(
     x: onp.ToFloat1D,
     height: None = None,
     threshold: None = None,
-    distance: float | None = None,
+    distance: onp.ToFloat | None = None,
     prominence: _PeakCondition | None = None,
     *,
     width: _PeakCondition,
-    wlen: int | None = None,
-    rel_height: float = 0.5,
+    wlen: onp.ToFloat | None = None,
+    rel_height: onp.ToFloat = 0.5,
     plateau_size: None = None,
 ) -> tuple[onp.Array1D[np.intp], _PeakProperties_pw]: ...
 @overload  # {prominence, plateau_size}
@@ -329,12 +329,12 @@ def find_peaks(
     x: onp.ToFloat1D,
     height: None = None,
     threshold: None = None,
-    distance: float | None = None,
+    distance: onp.ToFloat | None = None,
     *,
     prominence: _PeakCondition,
     width: None = None,
-    wlen: int | None = None,
-    rel_height: float = 0.5,
+    wlen: onp.ToFloat | None = None,
+    rel_height: onp.ToFloat = 0.5,
     plateau_size: _PeakCondition,
 ) -> tuple[onp.Array1D[np.intp], _PeakProperties_ps]: ...
 
@@ -345,11 +345,11 @@ def find_peaks(
     height: _PeakCondition,
     *,
     threshold: _PeakCondition,
-    distance: float | None = None,
+    distance: onp.ToFloat | None = None,
     prominence: _PeakCondition,
     width: None = None,
-    wlen: int | None = None,
-    rel_height: float = 0.5,
+    wlen: onp.ToFloat | None = None,
+    rel_height: onp.ToFloat = 0.5,
     plateau_size: None = None,
 ) -> tuple[onp.Array1D[np.intp], _PeakProperties_htp]: ...
 @overload  # {height, threshold, plateau_size}
@@ -358,11 +358,11 @@ def find_peaks(
     height: _PeakCondition,
     *,
     threshold: _PeakCondition,
-    distance: float | None = None,
+    distance: onp.ToFloat | None = None,
     prominence: None = None,
     width: None = None,
-    wlen: int | None = None,
-    rel_height: float = 0.5,
+    wlen: onp.ToFloat | None = None,
+    rel_height: onp.ToFloat = 0.5,
     plateau_size: _PeakCondition,
 ) -> tuple[onp.Array1D[np.intp], _PeakProperties_hts]: ...
 @overload  # {height, [prominence], width}
@@ -370,12 +370,12 @@ def find_peaks(
     x: onp.ToFloat1D,
     height: _PeakCondition,
     threshold: None = None,
-    distance: float | None = None,
+    distance: onp.ToFloat | None = None,
     prominence: _PeakCondition | None = None,
     *,
     width: _PeakCondition,
-    wlen: int | None = None,
-    rel_height: float = 0.5,
+    wlen: onp.ToFloat | None = None,
+    rel_height: onp.ToFloat = 0.5,
     plateau_size: None = None,
 ) -> tuple[onp.Array1D[np.intp], _PeakProperties_hpw]: ...
 @overload  # {height, prominence, plateau_size}
@@ -383,12 +383,12 @@ def find_peaks(
     x: onp.ToFloat1D,
     height: _PeakCondition,
     threshold: None = None,
-    distance: float | None = None,
+    distance: onp.ToFloat | None = None,
     *,
     prominence: _PeakCondition,
     width: None = None,
-    wlen: int | None = None,
-    rel_height: float = 0.5,
+    wlen: onp.ToFloat | None = None,
+    rel_height: onp.ToFloat = 0.5,
     plateau_size: _PeakCondition,
 ) -> tuple[onp.Array1D[np.intp], _PeakProperties_hps]: ...
 @overload  # {threshold, [prominence], width}
@@ -397,11 +397,11 @@ def find_peaks(
     height: None = None,
     *,
     threshold: _PeakCondition,
-    distance: float | None = None,
+    distance: onp.ToFloat | None = None,
     prominence: _PeakCondition | None = None,
     width: _PeakCondition,
-    wlen: int | None = None,
-    rel_height: float = 0.5,
+    wlen: onp.ToFloat | None = None,
+    rel_height: onp.ToFloat = 0.5,
     plateau_size: None = None,
 ) -> tuple[onp.Array1D[np.intp], _PeakProperties_tpw]: ...
 @overload  # {threshold, prominence, plateau_size}
@@ -410,11 +410,11 @@ def find_peaks(
     height: None = None,
     *,
     threshold: _PeakCondition,
-    distance: float | None = None,
+    distance: onp.ToFloat | None = None,
     prominence: _PeakCondition,
     width: None = None,
-    wlen: int | None = None,
-    rel_height: float = 0.5,
+    wlen: onp.ToFloat | None = None,
+    rel_height: onp.ToFloat = 0.5,
     plateau_size: _PeakCondition,
 ) -> tuple[onp.Array1D[np.intp], _PeakProperties_tps]: ...
 @overload  # {[prominence], width, plateau_size}
@@ -422,12 +422,12 @@ def find_peaks(
     x: onp.ToFloat1D,
     height: None = None,
     threshold: None = None,
-    distance: float | None = None,
+    distance: onp.ToFloat | None = None,
     prominence: _PeakCondition | None = None,
     *,
     width: _PeakCondition,
-    wlen: int | None = None,
-    rel_height: float = 0.5,
+    wlen: onp.ToFloat | None = None,
+    rel_height: onp.ToFloat = 0.5,
     plateau_size: _PeakCondition,
 ) -> tuple[onp.Array1D[np.intp], _PeakProperties_pws]: ...
 
@@ -438,11 +438,11 @@ def find_peaks(
     height: _PeakCondition,
     *,
     threshold: _PeakCondition,
-    distance: float | None = None,
+    distance: onp.ToFloat | None = None,
     prominence: _PeakCondition | None = None,
     width: _PeakCondition,
-    wlen: int | None = None,
-    rel_height: float = 0.5,
+    wlen: onp.ToFloat | None = None,
+    rel_height: onp.ToFloat = 0.5,
     plateau_size: None = None,
 ) -> tuple[onp.Array1D[np.intp], _PeakProperties_htpw]: ...
 @overload  # {height, threshold, prominence, plateau_size}
@@ -451,11 +451,11 @@ def find_peaks(
     height: _PeakCondition,
     *,
     threshold: _PeakCondition,
-    distance: float | None = None,
+    distance: onp.ToFloat | None = None,
     prominence: _PeakCondition,
     width: None = None,
-    wlen: int | None = None,
-    rel_height: float = 0.5,
+    wlen: onp.ToFloat | None = None,
+    rel_height: onp.ToFloat = 0.5,
     plateau_size: _PeakCondition,
 ) -> tuple[onp.Array1D[np.intp], _PeakProperties_htps]: ...
 @overload  # {height, [prominence], width, plateau_size}
@@ -463,12 +463,12 @@ def find_peaks(
     x: onp.ToFloat1D,
     height: _PeakCondition,
     threshold: None = None,
-    distance: float | None = None,
+    distance: onp.ToFloat | None = None,
     prominence: _PeakCondition | None = None,
     *,
     width: _PeakCondition,
-    wlen: int | None = None,
-    rel_height: float = 0.5,
+    wlen: onp.ToFloat | None = None,
+    rel_height: onp.ToFloat = 0.5,
     plateau_size: _PeakCondition,
 ) -> tuple[onp.Array1D[np.intp], _PeakProperties_hpws]: ...
 @overload  # {threshold, [prominence], width, plateau_size}
@@ -477,11 +477,11 @@ def find_peaks(
     height: None = None,
     *,
     threshold: _PeakCondition,
-    distance: float | None = None,
+    distance: onp.ToFloat | None = None,
     prominence: _PeakCondition | None = None,
     width: _PeakCondition,
-    wlen: int | None = None,
-    rel_height: float = 0.5,
+    wlen: onp.ToFloat | None = None,
+    rel_height: onp.ToFloat = 0.5,
     plateau_size: _PeakCondition,
 ) -> tuple[onp.Array1D[np.intp], _PeakProperties_tpws]: ...
 
@@ -491,11 +491,11 @@ def find_peaks(
     x: onp.ToFloat1D,
     height: _PeakCondition,
     threshold: _PeakCondition,
-    distance: float | None = None,
+    distance: onp.ToFloat | None = None,
     prominence: _PeakCondition | None = None,
     *,
     width: _PeakCondition,
-    wlen: int | None = None,
-    rel_height: float = 0.5,
+    wlen: onp.ToFloat | None = None,
+    rel_height: onp.ToFloat = 0.5,
     plateau_size: _PeakCondition,
 ) -> tuple[onp.Array1D[np.intp], _PeakProperties_htpws]: ...
