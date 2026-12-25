@@ -1,4 +1,4 @@
-from typing import assert_type
+from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
@@ -107,13 +107,13 @@ assert_type(lmoment(_f16_2d, keepdims=True), onp.Array3D[np.float32])
 
 # nd, 0d
 
-assert_type(lmoment(_py_f_nd, 4), onp.ArrayND[np.float64] | np.float64)
+assert_type(lmoment(_py_f_nd, 4), onp.ArrayND[np.float64] | Any)
 # https://github.com/facebook/pyrefly/issues/4910
-assert_type(lmoment(_i64_nd, 4), onp.ArrayND[np.float64] | np.float64)  # pyrefly:ignore[assert-type]
-assert_type(lmoment(_f64_nd, 4), onp.ArrayND[np.float64] | np.float64)  # pyrefly:ignore[assert-type]
-assert_type(lmoment(_f64_nd, 4, axis=(1, 2)), onp.ArrayND[np.float64] | np.float64)
-assert_type(lmoment(_f32_nd, 4), onp.ArrayND[np.float32] | np.float32)  # pyrefly:ignore[assert-type]
-assert_type(lmoment(_f16_nd, 4), onp.ArrayND[np.float32] | np.float32)  # pyrefly:ignore[assert-type]
+assert_type(lmoment(_i64_nd, 4), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(lmoment(_f64_nd, 4), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(lmoment(_f64_nd, 4, axis=(1, 2)), onp.ArrayND[np.float64] | Any)
+assert_type(lmoment(_f32_nd, 4), np.float32 | Any)  # pyrefly:ignore[assert-type]
+assert_type(lmoment(_f16_nd, 4), np.float32 | Any)  # pyrefly:ignore[assert-type]
 assert_type(lmoment(_py_f_nd, 4, axis=None), np.float64)
 assert_type(lmoment(_i64_nd, 4, axis=None), np.float64)
 assert_type(lmoment(_f64_nd, 4, axis=None), np.float64)

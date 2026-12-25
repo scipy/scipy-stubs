@@ -2162,10 +2162,11 @@ def tmax(
 ) -> onp.ArrayND[np.complex128]: ...
 
 #
+# NOTE: `?d` input is assumed to be 1d (0d result), and `Nd` to be >2d input or a tuple `axis` (>0d result)
 @overload
 def gstd(
     a: _ToFloatStrictND, axis: int = 0, ddof: int = 1, *, keepdims: L[False] = False, nan_policy: NanPolicy = "propagate"
-) -> np.float64 | onp.ArrayND[np.float64]: ...
+) -> np.float64 | Any: ...
 @overload
 def gstd[InexactT: npc.inexact](
     a: onp.ArrayND[InexactT], axis: None, ddof: int = 1, *, keepdims: L[False] = False, nan_policy: NanPolicy = "propagate"
@@ -2222,7 +2223,7 @@ def gstd(
     *,
     keepdims: bool = False,
     nan_policy: NanPolicy = "propagate",
-) -> np.float64 | onp.ArrayND[np.float64]: ...
+) -> onp.ArrayND[np.float64] | Any: ...
 
 #
 @overload  # ?d ~f64, order: 0d
@@ -4031,10 +4032,11 @@ def trim1(
 def trim1(a: onp.ToFloatND, proportiontocut: float, tail: _TrimTail = "right", axis: int | None = 0) -> onp.ArrayND[Any]: ...
 
 #
+# NOTE: in practice, `?d` input is mostly 1d (0d result), and `Nd` is mostly >2d input or a tuple `axis` (>0d result)
 @overload
 def trim_mean(
     a: _ToFloatStrictND, proportiontocut: float, axis: int = 0, *, nan_policy: NanPolicy = "propagate", keepdims: L[False] = False
-) -> np.float64 | onp.ArrayND[np.float64]: ...
+) -> np.float64 | Any: ...
 @overload
 def trim_mean[InexactT: npc.inexact](
     a: onp.ArrayND[InexactT],
@@ -4092,7 +4094,7 @@ def trim_mean(
     *,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> np.float64 | onp.ArrayND[np.float64]: ...
+) -> onp.ArrayND[np.float64] | Any: ...
 @overload
 def trim_mean[InexactT: npc.inexact, ShapeT: tuple[int, ...]](
     a: onp.ArrayND[InexactT, ShapeT],
@@ -8060,6 +8062,7 @@ def linregress(
 # multivariate L- and TL-comoments, theoretical L- and TL-moments or `scipy.stats` distributions, and much more ;)
 
 #
+# NOTE: for scalar `order`, `?d` input is assumed to be 1d (0d result), and `Nd` to be >2d input or a tuple `axis` (>0d result)
 @overload  # ?d f64, order: 1d
 def lmoment(
     sample: onp.ArrayND[npc.floating64 | npc.integer, _JustAnyShape],
@@ -8081,7 +8084,7 @@ def lmoment(
     sorted: bool = False,
     standardize: bool = True,
     nan_policy: NanPolicy = "propagate",
-) -> onp.ArrayND[np.float64] | np.float64: ...
+) -> np.float64 | Any: ...
 @overload  # ?d f64, order: 0d, keepdims=True
 def lmoment(
     sample: onp.ArrayND[npc.floating64 | npc.integer, _JustAnyShape],
@@ -8114,7 +8117,7 @@ def lmoment(
     sorted: bool = False,
     standardize: bool = True,
     nan_policy: NanPolicy = "propagate",
-) -> onp.ArrayND[np.float32] | np.float32: ...
+) -> np.float32 | Any: ...
 @overload  # ?d f32, order: 0d, keepdims=True
 def lmoment(
     sample: onp.ArrayND[np.float32 | np.float16, _JustAnyShape],
@@ -8334,7 +8337,7 @@ def lmoment(
     sorted: bool = False,
     standardize: bool = True,
     nan_policy: NanPolicy = "propagate",
-) -> onp.ArrayND[np.float64] | np.float64: ...
+) -> onp.ArrayND[np.float64] | Any: ...
 @overload  # nd f64, order: 0d, keepdims=True
 def lmoment(
     sample: _AsFloat64_ND,
@@ -8389,7 +8392,7 @@ def lmoment(
     sorted: bool = False,
     standardize: bool = True,
     nan_policy: NanPolicy = "propagate",
-) -> onp.ArrayND[np.float32] | np.float32: ...
+) -> onp.ArrayND[np.float32] | Any: ...
 @overload  # nd f32, order: 0d, keepdims=True
 def lmoment(
     sample: _AsFloat32_ND,
