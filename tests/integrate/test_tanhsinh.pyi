@@ -2,6 +2,7 @@ from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
+from optype.test import assert_subtype
 
 from scipy.integrate import nsum, tanhsinh
 
@@ -41,6 +42,8 @@ assert_type(tanhsinh(integrand_c, [0.0, 1.0], [1.0, 2.0], preserve_shape=True).e
 assert_type(tanhsinh(_integrand_fl, [0.0, 0.5], 1.0, preserve_shape=True).integral, onp.ArrayND[np.float64])
 assert_type(tanhsinh(_integrand_cl, [0.0, 0.5], 1.0, preserve_shape=True).integral, onp.ArrayND[np.complex128])
 
+assert_subtype[np.float64](tanhsinh(lambda x: x, 0.0, 1.0).integral)
+
 ###
 # nsum (only reals)
 
@@ -53,3 +56,4 @@ assert_type(nsum(integrand_f, 0.0, 1.0, step=[1, 2]).sum, onp.ArrayND[np.float64
 assert_type(nsum(integrand_f, [0.0], [1.0], step=[1, 2]).sum, onp.ArrayND[np.float64])
 assert_type(nsum(_integrand_fp, 1, np.inf, args=(_i64_1d,)).sum, onp.ArrayND[np.float64] | Any)
 assert_type(nsum(integrand_f, 0.0, 1.0, tolerances=_tolerances).sum, np.float64)
+assert_type(nsum(lambda k: 1 / k**2, 1, np.inf).sum, np.float64)

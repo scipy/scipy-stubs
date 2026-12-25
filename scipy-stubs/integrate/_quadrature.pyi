@@ -12,7 +12,8 @@ __all__ = ["cumulative_simpson", "cumulative_trapezoid", "fixed_quad", "newton_c
 
 ###
 
-type _FixedQuadFunc[T] = Callable[Concatenate[onp.Array1D[np.float64], ...], T]
+# workaround for https://github.com/python/mypy/issues/22723
+type _FixedQuadFunc[T] = Callable[Concatenate[onp.Array1D[np.float64], ...], T] | Callable[[onp.Array1D[np.float64]], T]
 
 # workaround for mypy & pyright's failure to conform to the overload typing specification
 type _JustAnyShape = tuple[Never, Never, Never]

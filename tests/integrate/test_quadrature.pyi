@@ -265,6 +265,7 @@ assert_subtype[tuple[onp.ArrayND[np.complex128] | np.complex128, None]](fixed_qu
 assert_subtype[tuple[onp.ArrayND[npc.complexfloating160] | npc.complexfloating160, None]](fixed_quad(_f_c160_n, 0.0, 1.0))
 assert_subtype[tuple[onp.ArrayND[np.timedelta64] | np.timedelta64, None]](fixed_quad(_f_m64_n, 0.0, 1.0))
 assert_type(fixed_quad(_f_obj_n, 0.0, 1.0), tuple[Any, None])
+assert_subtype[tuple[np.float64, None]](fixed_quad(lambda x: x, 0.0, 1.0))
 
 ###
 # qmc_quad

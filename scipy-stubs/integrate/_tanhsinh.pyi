@@ -15,7 +15,8 @@ type _ArgsND = tuple[onp.ToScalar | onp.ToArrayND, ...]
 type _KwargsND = Mapping[str, onp.ToScalar | onp.ToArrayND]
 type _Callback[ResultT] = Callable[[ResultT], Unused]
 
-type _Integrand[InT, OutT] = Callable[Concatenate[InT, ...], OutT]
+# workaround for https://github.com/python/mypy/issues/22723
+type _Integrand[InT, OutT] = Callable[Concatenate[InT, ...], OutT] | Callable[[InT], OutT]
 type _IntegrandReal = _Integrand[onp.ArrayND[np.float64], onp.ToFloatND]
 type _IntegrandComplex = _Integrand[onp.ArrayND[np.float64] | onp.ArrayND[np.complex128], onp.ToComplexND]
 type _Summand = _Integrand[onp.ArrayND[np.float64], onp.ArrayND[npc.floating]]
@@ -78,7 +79,7 @@ class _NSumResultN(_RichResult[onp.ArrayND[np.bool] | onp.ArrayND[np.int32] | on
 
 #
 @overload  # real f, scalar a, scalar b, preserve_shape=False
-def tanhsinh(
+def tanhsinh(  # type: ignore[overload-overlap]  # mypy false positive
     f: _IntegrandReal,
     a: onp.ToFloat,
     b: onp.ToFloat,
@@ -94,7 +95,7 @@ def tanhsinh(
     callback: _Callback[_TanhSinhResult0[np.float64]] | None = None,
 ) -> _TanhSinhResult0[np.float64]: ...
 @overload  # real f, scalar/array a, array b
-def tanhsinh(
+def tanhsinh(  # type: ignore[overload-overlap]  # mypy false positive
     f: _IntegrandReal,
     a: onp.ToFloat | onp.ToFloatND,
     b: onp.ToFloatND,
@@ -110,7 +111,7 @@ def tanhsinh(
     callback: _Callback[_TanhSinhResultN[np.float64]] | None = None,
 ) -> _TanhSinhResultN[np.float64]: ...
 @overload  # real f, array a, scalar/array b
-def tanhsinh(
+def tanhsinh(  # type: ignore[overload-overlap]  # mypy false positive
     f: _IntegrandReal,
     a: onp.ToFloatND,
     b: onp.ToFloat | onp.ToFloatND,
@@ -126,7 +127,7 @@ def tanhsinh(
     callback: _Callback[_TanhSinhResultN[np.float64]] | None = None,
 ) -> _TanhSinhResultN[np.float64]: ...
 @overload  # real f, fallback
-def tanhsinh(
+def tanhsinh(  # type: ignore[overload-overlap]  # mypy false positive
     f: _IntegrandReal,
     a: onp.ToFloat | onp.ToFloatND,
     b: onp.ToFloat | onp.ToFloatND,
