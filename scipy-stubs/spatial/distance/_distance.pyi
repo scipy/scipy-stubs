@@ -92,6 +92,9 @@ type _Force = Literal["NO", "No", "no", "TOMATRIX", "ToMatrix", "tomatrix", "TOV
 type _JustAnyShape = tuple[Never, Never, Never, Never]
 
 type _ToFloatStrictND = onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape]
+type _ToAnyStrictND = onp.ArrayND[np.generic, _JustAnyShape]
+type _ToAnyStrict1D = onp.ToArrayStrict1D[complex | bytes | str, np.generic]
+type _ToAnyND = onp.ToArrayND[complex | bytes | str, np.generic]
 
 ###
 
@@ -444,13 +447,13 @@ def directed_hausdorff(u: onp.ToFloat2D, v: onp.ToFloat2D, *, seed: onp.random.T
 
 #
 @overload  # ?d, nd  (workaround)
-def hamming(u: _ToFloatStrictND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
+def hamming(u: _ToAnyStrictND, v: _ToAnyND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
 @overload  # nd, ?d  (workaround)
-def hamming(u: onp.ToFloatND, v: _ToFloatStrictND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
+def hamming(u: _ToAnyND, v: _ToAnyStrictND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
 @overload  # 1d, 1d
-def hamming(u: onp.ToFloatStrict1D, v: onp.ToFloatStrict1D, w: onp.ToFloatStrict1D | None = None) -> np.float64: ...
+def hamming(u: _ToAnyStrict1D, v: _ToAnyStrict1D, w: onp.ToFloatStrict1D | None = None) -> np.float64: ...
 @overload  # fallback
-def hamming(u: onp.ToFloatND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> onp.ArrayND[np.float64] | Any: ...
+def hamming(u: _ToAnyND, v: _ToAnyND, w: onp.ToFloatND | None = None) -> onp.ArrayND[np.float64] | Any: ...
 
 #
 @overload  # ?d, nd  (workaround)
