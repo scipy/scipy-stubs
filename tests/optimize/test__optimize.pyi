@@ -26,6 +26,8 @@ from scipy.optimize import (
     rosen_hess_prod,
     show_options,
 )
+from scipy.sparse import csr_array
+from scipy.sparse.linalg import LinearOperator
 
 type _Float = float | np.float64
 type _Float1D = onp.Array1D[np.float64]
@@ -56,6 +58,8 @@ def _f0d_arr(x: float, /) -> onp.Array0D[np.float64]: ...
 def _fprime(x: _Float1D, /) -> _Float1D: ...
 def _grad(x: _Float1D, /) -> list[float]: ...
 def _hess(x: _Float1D, /) -> list[list[float]]: ...
+def _hess_sparse(x: _Float1D, /) -> csr_array[np.float64]: ...
+def _hess_linop(x: _Float1D, /) -> LinearOperator[np.float64]: ...
 def _extra(alpha: float, x: _Float1D, f: float, g: _Float1D, /) -> np.bool: ...
 
 ###
@@ -215,6 +219,8 @@ assert_type(fmin_cg(_f, _x0, full_output=True, retall=True), tuple[_Float1D, _Fl
 
 assert_type(fmin_ncg(_f, _x0, _grad, fhess=_hess, epsilon=_x0), _Float1D)
 assert_type(fmin_ncg(_f, _x0, _f), _Float1D)
+assert_type(fmin_ncg(_f, _x0, _grad, fhess=_hess_sparse), _Float1D)
+assert_type(fmin_ncg(_f, _x0, _grad, fhess=_hess_linop), _Float1D)
 assert_type(fmin_ncg(_f, _x0, _fprime, retall=True), tuple[_Float1D, _AllVecs])
 assert_type(fmin_ncg(_f, _x0, _fprime, full_output=True), tuple[_Float1D, _Float, int, int, int, _WarnFlag])
 assert_type(

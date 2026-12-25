@@ -11,6 +11,8 @@ import optype.numpy.compat as npc
 from ._linesearch import line_search_wolfe2 as line_search
 from ._typing import MethodAll, Solver
 from scipy._lib._util import _RichResult
+from scipy.sparse._base import _spbase
+from scipy.sparse.linalg import LinearOperator
 
 __all__ = [
     "OptimizeResult",
@@ -51,6 +53,7 @@ type _Float1D = onp.Array1D[np.float64]
 type _Float2D = onp.Array2D[np.float64]
 type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
 type _ToFloatingND = onp.ArrayND[npc.floating | npc.integer | np.bool]
+type _ToHess = onp.ToFloat | onp.ToFloatND | _spbase[Any, tuple[int, int]] | LinearOperator[Any, tuple[int, int]]
 type _ToNumber1D = onp.Array1D[npc.number | np.bool]
 type _ToNumericND = onp.ArrayND[npc.number | np.bool | np.timedelta64 | np.object_]
 
@@ -391,7 +394,7 @@ def fmin_ncg(
     x0: onp.ToFloat | onp.ToFloat1D,
     fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND],
     fhess_p: _Fn2[_Float1D, _Float1D, onp.ToFloat | onp.ToFloat1D] | None = None,
-    fhess: _Fn1_1d[onp.ToFloatND] | None = None,
+    fhess: _Fn1_1d[_ToHess] | None = None,
     args: _Args = (),
     avextol: onp.ToFloat = 1e-5,
     epsilon: onp.ToFloat | onp.ToFloat1D = ...,
@@ -409,7 +412,7 @@ def fmin_ncg(
     x0: onp.ToFloat | onp.ToFloat1D,
     fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND],
     fhess_p: _Fn2[_Float1D, _Float1D, onp.ToFloat | onp.ToFloat1D] | None = None,
-    fhess: _Fn1_1d[onp.ToFloatND] | None = None,
+    fhess: _Fn1_1d[_ToHess] | None = None,
     args: _Args = (),
     avextol: onp.ToFloat = 1e-5,
     epsilon: onp.ToFloat | onp.ToFloat1D = ...,
@@ -428,7 +431,7 @@ def fmin_ncg(
     x0: onp.ToFloat | onp.ToFloat1D,
     fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND],
     fhess_p: _Fn2[_Float1D, _Float1D, onp.ToFloat | onp.ToFloat1D] | None = None,
-    fhess: _Fn1_1d[onp.ToFloatND] | None = None,
+    fhess: _Fn1_1d[_ToHess] | None = None,
     args: _Args = (),
     avextol: onp.ToFloat = 1e-5,
     epsilon: onp.ToFloat | onp.ToFloat1D = ...,
@@ -447,7 +450,7 @@ def fmin_ncg(
     x0: onp.ToFloat | onp.ToFloat1D,
     fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND],
     fhess_p: _Fn2[_Float1D, _Float1D, onp.ToFloat | onp.ToFloat1D] | None = None,
-    fhess: _Fn1_1d[onp.ToFloatND] | None = None,
+    fhess: _Fn1_1d[_ToHess] | None = None,
     args: _Args = (),
     avextol: onp.ToFloat = 1e-5,
     epsilon: onp.ToFloat | onp.ToFloat1D = ...,
