@@ -1339,51 +1339,51 @@ def inv(
     assume_a: _AssumeAInv | None = None,
     lower: bool = False,
 ) -> onp.Array2D[np.float32]: ...
-@overload  # Nd bool sequence
+@overload  # 3d bool sequence  (not `SequenceND`: mypy workaround)
 def inv(
-    a: Sequence[onp.SequenceND[bool]],
+    a: Sequence[Sequence[Sequence[bool]]],
     overwrite_a: bool = False,
     check_finite: bool = True,
     *,
     assume_a: _AssumeAInv | None = None,
     lower: bool = False,
-) -> onp.ArrayND[np.float32]: ...
+) -> onp.Array3D[np.float32]: ...
 @overload  # 2d float or int sequence
 def inv(
-    a: Sequence[Sequence[op.JustFloat | op.JustInt]],
+    a: Sequence[Sequence[op.JustFloat | op.JustInt] | list[float]],
     overwrite_a: bool = False,
     check_finite: bool = True,
     *,
     assume_a: _AssumeAInv | None = None,
     lower: bool = False,
 ) -> onp.Array2D[np.float64]: ...
-@overload  # Nd float or int sequence
+@overload  # 3d float or int sequence
 def inv(
-    a: Sequence[onp.SequenceND[op.JustFloat | op.JustInt]],
+    a: Sequence[Sequence[Sequence[op.JustFloat | op.JustInt] | list[float]]],
     overwrite_a: bool = False,
     check_finite: bool = True,
     *,
     assume_a: _AssumeAInv | None = None,
     lower: bool = False,
-) -> onp.ArrayND[np.float64]: ...
+) -> onp.Array3D[np.float64]: ...
 @overload  # 2d complex sequence
 def inv(
-    a: Sequence[Sequence[op.JustComplex]],
+    a: Sequence[Sequence[op.JustComplex] | list[complex]],
     overwrite_a: bool = False,
     check_finite: bool = True,
     *,
     assume_a: _AssumeAInv | None = None,
     lower: bool = False,
 ) -> onp.Array2D[np.complex128]: ...
-@overload  # Nd complex sequence
+@overload  # 3d complex sequence
 def inv(
-    a: Sequence[onp.SequenceND[op.JustComplex]],
+    a: Sequence[Sequence[Sequence[op.JustComplex] | list[complex]]],
     overwrite_a: bool = False,
     check_finite: bool = True,
     *,
     assume_a: _AssumeAInv | None = None,
     lower: bool = False,
-) -> onp.ArrayND[np.complex128]: ...
+) -> onp.Array3D[np.complex128]: ...
 @overload  # generic shape, as float64
 def inv[ShapeT: tuple[int, ...]](
     a: onp.CanArrayND[np.float64 | npc.floating80 | npc.integer64 | npc.integer32, ShapeT],
