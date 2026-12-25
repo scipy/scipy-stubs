@@ -27,6 +27,7 @@ assert_type(Bounds(0.0, 1.0), Bounds[tuple[int], np.float64])
 assert_type(Bounds(floats_1d, floats_1d), Bounds[tuple[int], np.float64])
 assert_type(Bounds([0.5, 1.5], [3.5, 4.5]), Bounds[tuple[int], np.float64])
 assert_type(Bounds(floats_2d, floats_2d), Bounds[tuple[Any, ...], np.float64])
+assert_type(Bounds([[0, 1]], [[3, 4.5]]), Bounds[tuple[Any, ...], np.float64])
 
 assert_type(Bounds(f32_1d, f32_1d), Bounds[tuple[int], np.float32])
 assert_type(Bounds(f32_1d, f32_2d), Bounds[tuple[int, int], np.float32])

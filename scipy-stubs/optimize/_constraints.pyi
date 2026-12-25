@@ -80,8 +80,8 @@ class Bounds(_Constraint[_ShapeT_co, _NumberT_co], Generic[_ShapeT_co, _NumberT_
     def __init__(
         self: Bounds[_AnyShape, np.int_],
         /,
-        lb: Sequence[int] | Sequence[Sequence[int]],
-        ub: Sequence[int] | Sequence[Sequence[int]],
+        lb: Sequence[Sequence[int]],
+        ub: Sequence[Sequence[int]],
         keep_feasible: bool | onp.ToBoolStrict1D = False,
     ) -> None: ...
     @overload
