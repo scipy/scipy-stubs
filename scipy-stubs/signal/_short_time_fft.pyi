@@ -437,9 +437,13 @@ def _calc_dual_canonical_window[InexactT: npc.inexact](win: onp.ArrayND[InexactT
 #
 @overload
 def closest_STFT_dual_window[InexactT: npc.inexact](
-    win: onp.ArrayND[InexactT], hop: int, desired_dual: onp.ArrayND[InexactT] | None = None, *, scaled: onp.ToTrue = True
+    win: onp.ArrayND[InexactT],
+    hop: onp.ToJustInt,
+    desired_dual: onp.ArrayND[InexactT] | None = None,
+    *,
+    scaled: onp.ToTrue = True,
 ) -> tuple[onp.Array1D[InexactT], InexactT]: ...
 @overload
 def closest_STFT_dual_window[InexactT: npc.inexact](
-    win: onp.ArrayND[InexactT], hop: int, desired_dual: onp.ArrayND[InexactT] | None = None, *, scaled: onp.ToFalse
+    win: onp.ArrayND[InexactT], hop: onp.ToJustInt, desired_dual: onp.ArrayND[InexactT] | None = None, *, scaled: onp.ToFalse
 ) -> tuple[onp.Array1D[InexactT], float]: ...
