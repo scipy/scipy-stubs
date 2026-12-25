@@ -288,6 +288,7 @@ assert_type(sparse.expand_dims(csr_vec), sparse.coo_array[ScalarType, tuple[int,
 assert_type(sparse.expand_dims(dok_vec), sparse.coo_array[ScalarType, tuple[int, int]])
 assert_type(sparse.expand_dims(csr_arr), sparse.coo_array[ScalarType, tuple[int, int, int]])
 assert_type(sparse.expand_dims(csr_arr, axis=1), sparse.coo_array[ScalarType, tuple[int, int, int]])
+assert_type(sparse.expand_dims(csr_arr, axis=_i64), sparse.coo_array[ScalarType, tuple[int, int, int]])
 assert_type(sparse.expand_dims(coo_arr), sparse.coo_array[ScalarType, tuple[int, int, int]])
 assert_type(sparse.expand_dims(_coo_3d), sparse.coo_array[ScalarType, tuple[int, int, int, int]])
 assert_type(sparse.expand_dims(_coo_3d, axis=2), sparse.coo_array[ScalarType, tuple[int, int, int, int]])
@@ -299,12 +300,14 @@ assert_type(sparse.expand_dims(csr_mat, axis=1), sparse.coo_matrix[ScalarType])
 # swapaxes
 assert_type(sparse.swapaxes(coo_vec, 0, 0), sparse.coo_array[ScalarType, tuple[int]])
 assert_type(sparse.swapaxes(csr_arr, 0, 1), sparse.coo_array[ScalarType, tuple[int, int]])
+assert_type(sparse.swapaxes(csr_arr, 0, _i64), sparse.coo_array[ScalarType, tuple[int, int]])
 assert_type(sparse.swapaxes(_coo_3d, 0, 2), sparse.coo_array[ScalarType, tuple[int, int, int]])
 assert_type(sparse.swapaxes(csr_mat, 0, 1), sparse.coo_matrix[ScalarType])
 
 ###
 # permute_dims
 assert_type(sparse.permute_dims(csr_arr, (1, 0)), sparse.coo_array[ScalarType, tuple[int, int]])
+assert_type(sparse.permute_dims(_coo_1d, (_i64,)), sparse.coo_array[ScalarType, tuple[int]])
 assert_type(sparse.permute_dims(csr_arr), sparse.coo_array[ScalarType, tuple[int, int]])
 assert_type(sparse.permute_dims(csr_arr, None, copy=True), sparse.coo_array[ScalarType, tuple[int, int]])
 assert_type(sparse.permute_dims(_coo_3d, (2, 0, 1)), sparse.coo_array[ScalarType, tuple[int, int, int]])
