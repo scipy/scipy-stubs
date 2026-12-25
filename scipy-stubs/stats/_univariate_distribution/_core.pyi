@@ -96,7 +96,7 @@ class _ParamField(Protocol[_FloatT_co, _ShapeT_co]):
 
 @type_check_only
 class _DistOptsNoDType(TypedDict, total=False):
-    tol: float | _Null
+    tol: float | _Null | None
     validation_policy: _ValidationPolicy
     cache_policy: _CachePolicy
     xp: ModuleType | None
