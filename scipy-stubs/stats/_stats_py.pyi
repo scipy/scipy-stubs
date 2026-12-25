@@ -4919,18 +4919,18 @@ def weightedtau(
     keepdims: L[False] = False,
     nan_policy: NanPolicy = "propagate",
 ) -> _CorrelationResult[np.float64]: ...
-@overload
+@overload  # ?d, ?d  (workaround)
 def weightedtau(
-    x: onp.ToFloatStrict1D,
-    y: onp.ToFloatStrict1D,
+    x: _ToFloatStrictND,
+    y: _ToFloatStrictND,
     rank: onp.ToInt | onp.ToIntND | None = True,
     weigher: _Weigher | None = None,
     additive: bool = True,
     *,
-    axis: int | None = None,
+    axis: int,
     keepdims: L[False] = False,
     nan_policy: NanPolicy = "propagate",
-) -> _CorrelationResult[np.float64]: ...
+) -> _CorrelationResult[np.float64 | Any]: ...
 @overload
 def weightedtau(
     x: onp.ToFloatStrict2D,
