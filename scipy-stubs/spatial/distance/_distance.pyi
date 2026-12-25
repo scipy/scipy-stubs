@@ -308,9 +308,18 @@ def sokalsneath(u: onp.ToFloatStrict1D, v: onp.ToFloatStrict1D, w: onp.ToFloatSt
 def sokalsneath(u: onp.ToFloatND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> onp.ArrayND[np.float64] | Any: ...
 
 #
-@overload  # ?d, keepdims=False
+@overload  # ?d, {?,1}d, keepdims=False  (workaround)
 def jensenshannon(
-    p: _ToFloatStrictND, q: _ToFloatStrictND, base: float | None = None, *, axis: int = 0, keepdims: Literal[False] = False
+    p: _ToFloatStrictND,
+    q: _ToFloatStrictND | onp.ToFloatStrict1D,
+    base: float | None = None,
+    *,
+    axis: int = 0,
+    keepdims: Literal[False] = False,
+) -> np.float64 | Any: ...
+@overload  # 1d, ?d, keepdims=False  (workaround)
+def jensenshannon(
+    p: onp.ToFloatStrict1D, q: _ToFloatStrictND, base: float | None = None, *, axis: int = 0, keepdims: Literal[False] = False
 ) -> np.float64 | Any: ...
 @overload  # ?d ~f32, keepdims=True
 def jensenshannon[ShapeT: tuple[int, ...]](
