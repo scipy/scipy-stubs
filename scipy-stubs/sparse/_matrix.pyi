@@ -2,14 +2,14 @@
 # mypy: disable-error-code="overload-overlap"
 
 from types import GenericAlias
-from typing import Any, Generic, Self, SupportsIndex, overload, override, type_check_only
+from typing import Any, Generic, Literal, Never, Self, SupportsIndex, overload, override, type_check_only
 from typing_extensions import TypeVar
 
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._base import _CanCS, _spbase
+from ._base import _CanCS, _CanDTypeToCSR, _CanTranspose, _spbase
 from ._bsr import bsr_matrix
 from ._coo import coo_matrix
 from ._csc import csc_matrix
@@ -76,7 +76,12 @@ class spmatrix(_spbase[_ScalarT_co, tuple[int, int]], Generic[_ScalarT_co]):
     def getformat(self, /) -> _Format: ...
     # NOTE: `axis` is only supported by `{coo,csc,csr,lil}_matrix`
     def getnnz(self, /, axis: None = None) -> int: ...
-    def getH(self, /) -> Self: ...
+    @overload  # {dok,lil}_matrix ?  (workaround)
+    def getH(self: _CanDTypeToCSR[Never, Any, Literal["dok", "lil"]], /) -> Any: ...
+    @overload  # {dok,lil}_matrix ~complex -> csc_matrix
+    def getH[OutT](self: _CanDTypeToCSR[npc.complexfloating, _CanTranspose[OutT], Literal["dok", "lil"]], /) -> OutT: ...
+    @overload  # otherwise
+    def getH[OutT](self: _CanTranspose[OutT], /) -> OutT: ...
 
     #
     def getcol[OutT](self: _CanCS[Any, OutT], /, j: onp.ToJustInt) -> OutT: ...
