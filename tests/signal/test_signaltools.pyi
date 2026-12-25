@@ -100,10 +100,10 @@ _dlti: dlti
 
 # choose_conv_method
 
-assert_type(choose_conv_method(_py_i_1d, _py_i_1d), Literal["direct"])
+assert_type(choose_conv_method(_py_i_1d, _py_i_1d), Literal["direct", "fft"])
 assert_type(choose_conv_method(_py_f_1d, _py_f_1d), Literal["direct", "fft"])
 assert_type(choose_conv_method(_py_c_1d, _py_c_1d), Literal["direct", "fft"])
-assert_type(choose_conv_method(_i16_1d, _i16_1d), Literal["direct"])
+assert_type(choose_conv_method(_i16_1d, _i16_1d), Literal["direct", "fft"])
 assert_type(choose_conv_method(_f32_1d, _f32_1d), Literal["direct", "fft"])
 assert_type(choose_conv_method(_f64_1d, _f64_1d), Literal["direct", "fft"])
 assert_type(choose_conv_method(_c64_1d, _c64_1d), Literal["direct", "fft"])

@@ -128,10 +128,6 @@ def _bvalfromboundary(boundary: str) -> int: ...
 #
 @overload
 def choose_conv_method(
-    in1: onp.ToIntND, in2: onp.ToIntND, mode: onp.ConvolveMode = "full", measure: onp.ToFalse = False
-) -> L["direct"]: ...
-@overload
-def choose_conv_method(
     in1: onp.ToComplexND, in2: onp.ToComplexND, mode: onp.ConvolveMode = "full", measure: onp.ToFalse = False
 ) -> L["direct", "fft"]: ...
 @overload
