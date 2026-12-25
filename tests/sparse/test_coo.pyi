@@ -169,6 +169,7 @@ assert_type(coo_matrix([[True]]), coo_matrix[np.bool])  # pyright:ignore[reportD
 assert_type(coo_matrix([[1]]), coo_matrix[np.int_])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(coo_matrix([[1.0]]), coo_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(coo_matrix([[1j]]), coo_matrix[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_subtype[coo_matrix[np.float64]](coo_matrix([[1.0, 0], [0, 2]]))  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(coo_matrix(_py_i_1d), coo_matrix[np.int_])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(coo_matrix(coo_mat, dtype=np.float64), coo_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 

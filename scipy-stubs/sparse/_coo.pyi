@@ -614,7 +614,19 @@ class coo_matrix(_coo_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
     def __init__[IndexT: onp.ToJustInt1D](
         self: coo_matrix[np.bool],
         /,
-        arg1: _ToShape2D | _ToData2D[_Scalar, IndexT] | list[bool] | _ToPyData[bool],
+        arg1: _ToShape2D | _ToData2D[_Scalar, IndexT] | list[bool],
+        shape: _ToShapeND | None = None,
+        dtype: onp.AnyBoolDType | None = None,
+        copy: bool = False,
+        *,
+        maxprint: int | None = None,
+    ) -> None: ...
+    @overload  # matrix-like builtins.bool, dtype: bool-like | None  (separate for pyright)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `coo_array` instead.")
+    def __init__(
+        self: coo_matrix[np.bool],
+        /,
+        arg1: _ToPyData[bool],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyBoolDType | None = None,
         copy: bool = False,
@@ -638,7 +650,19 @@ class coo_matrix(_coo_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
     def __init__(
         self: coo_matrix[np.int_],
         /,
-        arg1: list[int] | _ToPyData[int],
+        arg1: list[int],
+        shape: _ToShapeND | None = None,
+        dtype: onp.AnyIntDType | None = None,
+        copy: bool = False,
+        *,
+        maxprint: int | None = None,
+    ) -> None: ...
+    @overload  # matrix-like builtins.int, dtype: int-like | None  (separate for pyright)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `coo_array` instead.")
+    def __init__(
+        self: coo_matrix[np.int_],
+        /,
+        arg1: _ToPyData[int],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyIntDType | None = None,
         copy: bool = False,
@@ -686,7 +710,14 @@ class coo_matrix(_coo_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
     def __init__[IndexT: onp.ToJustInt1D](
         self,
         /,
-        arg1: onp.ToComplex2D | tuple[SupportsIndex, ...] | _spbase | _ToData[_Scalar, IndexT] | _ToPyData[Any],
+        arg1: (
+            onp.CanArrayND[_Scalar]
+            | Sequence[onp.ToComplex | onp.ToComplex1D]
+            | tuple[SupportsIndex, ...]
+            | _spbase
+            | _ToData[_Scalar, IndexT]
+            | tuple[onp.ToComplex1D, onp.ToJustInt2D]
+        ),
         shape: _ToShapeND | None = None,
         dtype: npt.DTypeLike | None = None,
         copy: bool = False,
