@@ -129,7 +129,7 @@ def diagsvd(s: onp.SequenceND[op.JustFloat], M: SupportsIndex, N: SupportsIndex)
 #
 @overload
 def orth(
-    A: _ToArrayMax2D[float, npc.floating64 | npc.integer | np.bool],
+    A: _ToArrayMax2D[float, npc.floating80 | npc.floating64 | npc.integer64 | npc.integer32],
     rcond: float | None = None,
     *,
     overwrite_a: bool = False,
@@ -138,7 +138,7 @@ def orth(
 ) -> onp.Array2D[np.float64]: ...
 @overload
 def orth(
-    A: onp.ToJustComplex128_2D | onp.ToJustComplex128_1D,
+    A: _ToArrayMax2D[op.JustComplex, npc.complexfloating160 | npc.complexfloating128],
     rcond: float | None = None,
     *,
     overwrite_a: bool = False,
@@ -167,7 +167,7 @@ def orth(
 #
 @overload
 def null_space(
-    A: _ToArrayMax2D[float, npc.floating64 | npc.integer | np.bool],
+    A: _ToArrayMax2D[float, npc.floating80 | npc.floating64 | npc.integer64 | npc.integer32],
     rcond: float | None = None,
     *,
     overwrite_a: bool = False,
@@ -176,7 +176,7 @@ def null_space(
 ) -> onp.Array2D[np.float64]: ...
 @overload
 def null_space(
-    A: onp.ToJustComplex128_2D | onp.ToJustComplex128_1D,
+    A: _ToArrayMax2D[op.JustComplex, npc.complexfloating160 | npc.complexfloating128],
     rcond: float | None = None,
     *,
     overwrite_a: bool = False,
