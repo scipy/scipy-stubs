@@ -2,6 +2,7 @@ from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
+from optype.test import assert_subtype
 
 from scipy.special import (
     ai_zeros,
@@ -69,6 +70,7 @@ _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 _f64_nd: onp.ArrayND[np.float64]
 _c128_nd: onp.ArrayND[np.complex128]
+_any: Any
 
 # sinc
 assert_type(sinc(np.float32(1.0)), np.float32)
@@ -193,6 +195,7 @@ assert_type(assoc_laguerre(_c128_nd, 3), onp.ArrayND[np.complex128])
 assert_type(polygamma(1, 1.0), onp.Array0D[np.float64])
 assert_type(polygamma(1, _f64_nd), onp.ArrayND[np.float64])
 assert_type(polygamma(_i64_nd, 1.0), onp.ArrayND[np.float64])
+assert_subtype[onp.ArrayND[np.float64]](polygamma(1, _any))
 
 # mathieu_even_coef
 assert_type(mathieu_even_coef(1, 1.0), onp.Array1D[np.float64])
