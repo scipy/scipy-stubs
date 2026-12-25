@@ -9,6 +9,7 @@ from optype.test import assert_subtype
 from scipy.spatial.transform import Rotation, Slerp
 
 _f32: np.float32
+_i64: np.int64
 
 _i64_1d: onp.Array1D[np.int64]
 _f64_0d: onp.Array0D[np.float64]
@@ -72,6 +73,7 @@ assert_type(Rotation.from_davenport(_f64_nd, "intrinsic", 0.0), Rotation)
 
 assert_type(Rotation.identity(), Rotation[tuple[()]])
 assert_type(Rotation.identity(4), Rotation[tuple[int]])
+assert_type(Rotation.identity(_i64), Rotation[tuple[int]])
 assert_type(Rotation.identity(shape=_1d), Rotation[tuple[int]])
 assert_type(Rotation.identity(shape=_2d), Rotation[tuple[int, int]])
 assert_type(Rotation.identity(shape=_3d), Rotation[tuple[int, int, int]])
@@ -80,6 +82,7 @@ assert_type(Rotation.identity(shape=_3d), Rotation[tuple[int, int, int]])
 
 assert_type(Rotation.random(), Rotation[tuple[()]])
 assert_type(Rotation.random(4), Rotation[tuple[int]])
+assert_type(Rotation.random(_i64), Rotation[tuple[int]])
 assert_type(Rotation.random(shape=_1d), Rotation[tuple[int]])
 assert_type(Rotation.random(shape=_2d), Rotation[tuple[int, int]])
 assert_type(Rotation.random(shape=_3d), Rotation[tuple[int, int, int]])

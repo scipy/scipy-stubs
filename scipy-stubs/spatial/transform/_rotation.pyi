@@ -445,7 +445,7 @@ class Rotation(Generic[_ShapeT_co]):
     def identity(num: None = None, *, shape: None = None) -> Rotation[tuple[()]]: ...
     @overload
     @staticmethod
-    def identity(num: int, *, shape: None = None) -> Rotation[tuple[int]]: ...
+    def identity(num: int | npc.integer, *, shape: None = None) -> Rotation[tuple[int]]: ...
     @overload
     @staticmethod
     def identity(num: None = None, *, shape: int) -> Rotation[tuple[int]]: ...
@@ -459,7 +459,7 @@ class Rotation(Generic[_ShapeT_co]):
     def random(num: None = None, rng: onp.random.ToRNG | None = None, *, shape: None = None) -> Rotation[tuple[()]]: ...
     @overload
     @staticmethod
-    def random(num: int, rng: onp.random.ToRNG | None = None, *, shape: None = None) -> Rotation[tuple[int]]: ...
+    def random(num: int | npc.integer, rng: onp.random.ToRNG | None = None, *, shape: None = None) -> Rotation[tuple[int]]: ...
     @overload
     @staticmethod
     def random[ShapeT: tuple[int, ...]](
@@ -469,7 +469,7 @@ class Rotation(Generic[_ShapeT_co]):
     @staticmethod
     @deprecated("The `random_state` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
     def random(
-        num: int | None = None, *, shape: int | tuple[int, ...] | None = None, random_state: onp.random.ToRNG | None
+        num: int | npc.integer | None = None, *, shape: int | tuple[int, ...] | None = None, random_state: onp.random.ToRNG | None
     ) -> Rotation: ...
 
     #
