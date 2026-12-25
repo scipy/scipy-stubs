@@ -43,6 +43,7 @@ from scipy.ndimage import (
 # typed numpy arrays - CanArray[_ShapeT, _DTypeT] -> shape+dtype are preserved
 u8_2d: onp.Array2D[np.uint8]
 i32_2d: onp.Array2D[np.int32]
+f16_2d: onp.Array2D[np.float16]
 f32_2d: onp.Array2D[np.float32]
 f64_2d: onp.Array2D[np.float64]
 f64_nd: onp.ArrayND[np.float64]
@@ -225,6 +226,7 @@ assert_type(gaussian_filter(f64_nd, sigma=1), onp.ArrayND[np.float64])
 assert_type(gaussian_filter(c128_nd, sigma=1), onp.ArrayND[np.complex128])
 assert_type(gaussian_filter(i32_2d, sigma=1, output=f64_2d), onp.ArrayND[np.float64])
 assert_type(gaussian_filter(f64_2d, sigma=1, radius=_i64_1d), onp.Array2D[np.float64])
+gaussian_filter(f16_2d, sigma=1)  # type: ignore[type-var]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
 
 ###
 # uniform_filter1d
