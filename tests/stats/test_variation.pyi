@@ -7,6 +7,9 @@ from scipy.stats import variation
 
 ###
 
+_i64: np.int64
+_f64: np.float64
+
 _py_float_1d: list[float]
 _py_float_2d: list[list[float]]
 _py_float_3d: list[list[list[float]]]
@@ -40,6 +43,11 @@ _f64_nd: onp.ArrayND[np.float64]
 _f80_nd: onp.ArrayND[np.float128]
 
 ###
+
+# 0d
+
+assert_type(variation(4.0), np.float64)
+assert_type(variation(_f64), np.float64)
 
 # 1d
 
@@ -143,3 +151,8 @@ assert_type(variation(_f16_nd, keepdims=True), onp.ArrayND[np.float16])
 assert_type(variation(_f32_nd, keepdims=True), onp.ArrayND[np.float32])
 assert_type(variation(_f64_nd, keepdims=True), onp.ArrayND[np.float64])
 assert_type(variation(_f80_nd, keepdims=True), onp.ArrayND[np.float128])
+
+# numpy integers
+
+assert_type(variation(_f64_2d, axis=_i64), onp.ArrayND[np.float64 | Any] | Any)
+assert_type(variation(_f64_2d, ddof=_i64), onp.ArrayND[np.float64 | Any] | Any)
