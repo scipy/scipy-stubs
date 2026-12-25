@@ -1,5 +1,5 @@
 from collections.abc import Callable, Mapping, Sequence
-from typing import Concatenate, Final, Generic, Literal, overload
+from typing import Any, Concatenate, Final, Generic, Literal, overload
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -87,7 +87,7 @@ def root_scalar(
     rtol: onp.ToFloat | None = None,
     maxiter: onp.ToJustInt | None = None,
     options: Mapping[str, object] | None = None,
-) -> RootResults[float]: ...
+) -> RootResults[np.float64 | Any]: ...
 @overload  # newton
 def root_scalar(
     f: _Fun1,
@@ -103,7 +103,7 @@ def root_scalar(
     rtol: onp.ToFloat | None = None,
     maxiter: onp.ToJustInt | None = None,
     options: Mapping[str, object] | None = None,
-) -> RootResults[float]: ...
+) -> RootResults[np.float64 | Any]: ...
 @overload  # newton  (fprime=True)
 def root_scalar(
     f: _Fun2 | _Fun3,
@@ -119,7 +119,7 @@ def root_scalar(
     rtol: onp.ToFloat | None = None,
     maxiter: onp.ToJustInt | None = None,
     options: Mapping[str, object] | None = None,
-) -> RootResults[float]: ...
+) -> RootResults[np.float64 | Any]: ...
 @overload  # halley
 def root_scalar(
     f: _Fun1,
@@ -135,7 +135,7 @@ def root_scalar(
     rtol: onp.ToFloat | None = None,
     maxiter: onp.ToJustInt | None = None,
     options: Mapping[str, object] | None = None,
-) -> RootResults[float]: ...
+) -> RootResults[np.float64 | Any]: ...
 @overload  # halley (fprime=True)
 def root_scalar(
     f: _Fun2 | _Fun3,
@@ -151,7 +151,7 @@ def root_scalar(
     rtol: onp.ToFloat | None = None,
     maxiter: onp.ToJustInt | None = None,
     options: Mapping[str, object] | None = None,
-) -> RootResults[float]: ...
+) -> RootResults[np.float64 | Any]: ...
 @overload  # halley (fprime2=True)
 def root_scalar(
     f: _Fun3,
@@ -167,7 +167,7 @@ def root_scalar(
     rtol: onp.ToFloat | None = None,
     maxiter: onp.ToJustInt | None = None,
     options: Mapping[str, object] | None = None,
-) -> RootResults[float]: ...
+) -> RootResults[np.float64 | Any]: ...
 
 #
 def _root_scalar_brentq_doc() -> None: ...  # undocumented
