@@ -4,6 +4,7 @@ from types import ModuleType
 from typing import Any, Literal as L, SupportsIndex, overload
 
 import numpy as np
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -100,6 +101,7 @@ type _Norm = L["phase", "delay", "mag"]
 
 type _WorNReal = onp.ToFloat | onp.ToFloat1D | None
 type _WorNComplex = onp.ToJustComplex | onp.ToJustComplex1D
+type _WorNInexact = op.JustComplex | op.JustFloat | npc.inexact | onp.ToComplex1D
 
 ###
 
@@ -128,11 +130,11 @@ def freqs_zpk(z: _ToComplexMax1D, p: _ToComplexMax1D, k: onp.ToFloat, worN: _Wor
 def freqs_zpk(z: _ToComplexMax1D, p: _ToComplexMax1D, k: onp.ToFloat, worN: _WorNComplex) -> tuple[_Complex1D, _Complex1D]: ...
 
 #
-@overload  # worN: real
+@overload  # worN: int | None
 def freqz(
     b: onp.ToComplex | onp.ToComplexND,
     a: onp.ToComplex | onp.ToComplexND = 1,
-    worN: _WorNReal = 512,
+    worN: onp.ToInt | None = 512,
     whole: onp.ToBool = False,
     plot: Callable[[_Float1D, _ComplexND], object] | None = None,
     fs: onp.ToFloat = 6.283185307179586,
@@ -148,37 +150,47 @@ def freqz(
     fs: onp.ToFloat = 6.283185307179586,
     include_nyquist: bool = False,
 ) -> tuple[_Float1D, _ComplexND]: ...
-@overload  # ~complex b; worN: complex  (keyword)
+@overload  # ~complex b; worN: inexact | 1d  (keyword)
 def freqz(
     b: onp.ToJustComplex | onp.ToJustComplexND,
     a: onp.ToComplex | onp.ToComplexND = 1,
     *,
-    worN: _WorNComplex,
+    worN: _WorNInexact,
     whole: onp.ToBool = False,
     plot: Callable[[_Complex1D, _ComplexND], object] | None = None,
     fs: onp.ToFloat = 6.283185307179586,
     include_nyquist: bool = False,
 ) -> tuple[_Complex1D, _ComplexND]: ...
-@overload  # ~complex b; worN: complex  (positional)
+@overload  # ~complex b; worN: inexact | 1d  (positional)
 def freqz(
     b: onp.ToJustComplex | onp.ToJustComplexND,
     a: onp.ToComplex | onp.ToComplexND,
-    worN: _WorNComplex,
+    worN: _WorNInexact,
     whole: onp.ToBool = False,
     plot: Callable[[_Complex1D, _ComplexND], object] | None = None,
     fs: onp.ToFloat = 6.283185307179586,
     include_nyquist: bool = False,
 ) -> tuple[_Complex1D, _ComplexND]: ...
-@overload  # ~complex a; worN: complex
+@overload  # ~complex a; worN: inexact | 1d
 def freqz(
     b: onp.ToComplex | onp.ToComplexND,
     a: onp.ToJustComplex | onp.ToJustComplexND,
-    worN: _WorNComplex,
+    worN: _WorNInexact,
     whole: onp.ToBool = False,
     plot: Callable[[_Complex1D, _ComplexND], object] | None = None,
     fs: onp.ToFloat = 6.283185307179586,
     include_nyquist: bool = False,
 ) -> tuple[_Complex1D, _ComplexND]: ...
+@overload  # fallback
+def freqz(
+    b: onp.ToComplex | onp.ToComplexND,
+    a: onp.ToComplex | onp.ToComplexND = 1,
+    worN: onp.ToComplex | onp.ToComplex1D | None = 512,
+    whole: onp.ToBool = False,
+    plot: Callable[[onp.Array1D[np.float64 | Any], _ComplexND], object] | None = None,
+    fs: float = 6.283185307179586,
+    include_nyquist: bool = False,
+) -> tuple[onp.Array1D[np.float64 | Any], _ComplexND]: ...
 
 #
 @overload  # worN: real
