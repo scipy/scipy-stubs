@@ -269,7 +269,7 @@ def cumulative_simpson[ShapeT: tuple[int, ...]](
     x: onp.ToFloatND | None = None,
     dx: float | onp.ToFloatND = 1.0,
     axis: int = -1,
-    initial: float | onp.ToFloatND | None = None,
+    initial: onp.ToFloat64 | onp.ToFloatND | None = None,
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # +float, shape 1d
 def cumulative_simpson(
@@ -278,7 +278,7 @@ def cumulative_simpson(
     x: onp.ToFloatND | None = None,
     dx: float | onp.ToFloatND = 1.0,
     axis: int = -1,
-    initial: float | onp.ToFloatND | None = None,
+    initial: onp.ToFloat64 | onp.ToFloatND | None = None,
 ) -> onp.Array1D[np.float64]: ...
 @overload  # +float, shape 2d
 def cumulative_simpson(
@@ -287,7 +287,7 @@ def cumulative_simpson(
     x: onp.ToFloatND | None = None,
     dx: float | onp.ToFloatND = 1.0,
     axis: int = -1,
-    initial: float | onp.ToFloatND | None = None,
+    initial: onp.ToFloat64 | onp.ToFloatND | None = None,
 ) -> onp.Array2D[np.float64]: ...
 @overload  # +float, shape unknown
 def cumulative_simpson(
@@ -296,7 +296,7 @@ def cumulative_simpson(
     x: onp.ToFloatND | None = None,
     dx: float | onp.ToFloatND = 1.0,
     axis: int = -1,
-    initial: float | onp.ToFloatND | None = None,
+    initial: onp.ToFloat64 | onp.ToFloatND | None = None,
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # T:inexact64, shape known
 def cumulative_simpson[InexactT: npc.inexact64 | npc.inexact80, ShapeT: tuple[int, ...]](
@@ -305,7 +305,7 @@ def cumulative_simpson[InexactT: npc.inexact64 | npc.inexact80, ShapeT: tuple[in
     x: onp.ToFloatND | None = None,
     dx: float | onp.ToFloatND = 1.0,
     axis: int = -1,
-    initial: float | onp.ToFloatND | None = None,
+    initial: onp.ToFloat64 | onp.ToFloatND | None = None,
 ) -> onp.ArrayND[InexactT, ShapeT]: ...
 @overload  # T:float16/32, shape known, matching x
 def cumulative_simpson[FloatT: (np.float16, np.float32), ShapeT: tuple[int, ...]](
@@ -332,7 +332,7 @@ def cumulative_simpson[ShapeT: tuple[int, ...]](
     x: onp.ToJustFloat64_ND | None = None,
     dx: float | onp.ToJustFloat64_ND = 1.0,
     axis: int = -1,
-    initial: float | onp.ToFloatND | None = None,
+    initial: onp.ToFloat64 | onp.ToFloatND | None = None,
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # ~c64, shape known, promoting x
 def cumulative_simpson[ShapeT: tuple[int, ...]](
@@ -341,7 +341,7 @@ def cumulative_simpson[ShapeT: tuple[int, ...]](
     x: onp.ToJustFloat64_ND | None = None,
     dx: float | onp.ToJustFloat64_ND = 1.0,
     axis: int = -1,
-    initial: float | onp.ToFloatND | None = None,
+    initial: onp.ToFloat64 | onp.ToFloatND | None = None,
 ) -> onp.ArrayND[np.complex128, ShapeT]: ...
 @overload  # ~complex, shape 1d
 def cumulative_simpson(
@@ -350,7 +350,7 @@ def cumulative_simpson(
     x: onp.ToFloatND | None = None,
     dx: float | onp.ToFloatND = 1.0,
     axis: int = -1,
-    initial: float | onp.ToFloatND | None = None,
+    initial: onp.ToFloat64 | onp.ToFloatND | None = None,
 ) -> onp.Array1D[np.complex128]: ...
 @overload  # ~complex, shape 2d
 def cumulative_simpson(
@@ -359,7 +359,7 @@ def cumulative_simpson(
     x: onp.ToFloatND | None = None,
     dx: float | onp.ToFloatND = 1.0,
     axis: int = -1,
-    initial: float | onp.ToFloatND | None = None,
+    initial: onp.ToFloat64 | onp.ToFloatND | None = None,
 ) -> onp.Array2D[np.complex128]: ...
 @overload  # ~complex, shape unknown
 def cumulative_simpson(
@@ -368,7 +368,7 @@ def cumulative_simpson(
     x: onp.ToFloatND | None = None,
     dx: float | onp.ToFloatND = 1.0,
     axis: int = -1,
-    initial: float | onp.ToFloatND | None = None,
+    initial: onp.ToFloat64 | onp.ToFloatND | None = None,
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # fallback
 def cumulative_simpson(
@@ -377,7 +377,7 @@ def cumulative_simpson(
     x: onp.ToFloatND | None = None,
     dx: float | onp.ToFloatND = 1.0,
     axis: int = -1,
-    initial: float | onp.ToFloatND | None = None,
+    initial: onp.ToFloat64 | onp.ToFloatND | None = None,
 ) -> onp.ArrayND[Any, tuple[Any, ...] | tuple[int]]: ...  # workaround for pyright on numpy<2.1
 
 # function-based

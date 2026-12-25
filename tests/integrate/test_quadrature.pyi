@@ -14,6 +14,7 @@ from scipy.integrate import cumulative_simpson, cumulative_trapezoid, fixed_quad
 
 _f_0d: float
 _i64_0d: np.int64
+_f32_0d: np.float32
 
 float_1d: list[float]
 float_2d: list[list[float]]
@@ -209,6 +210,8 @@ assert_type(cumulative_simpson(float_2d, dx=float_2d), onp.Array2D[np.float64])
 assert_type(cumulative_simpson(f32_2d, dx=float_2d), onp.Array2D[np.float64])
 assert_type(cumulative_simpson(f64_2d, dx=f64_2d), onp.Array2D[np.float64])
 assert_type(cumulative_simpson(c64_2d, dx=f64_2d), onp.Array2D[np.complex128])
+
+assert_type(cumulative_simpson(f64_1d, initial=_f32_0d), onp.Array1D[np.float64])
 
 ###
 # fixed_quad
