@@ -72,6 +72,8 @@ type _SpArray1D2D[ST: _Scalar] = coo_array[ST, _1D | _2D] | csr_array[ST, _1D | 
 
 type _SpArrayOut[ST: _Scalar] = bsr_array[ST] | csc_array[ST] | csr_array[ST]
 
+type _SpAlways2D[ST: _Scalar] = bsr_array[ST] | csc_array[ST] | dia_array[ST] | lil_array[ST] | spmatrix[ST]
+
 type _SpDIA[ST: _Scalar] = dia_array[ST] | dia_matrix[ST]
 
 type _ToCSRArray[ST: _Scalar, ShapeT: tuple[Any, ...]] = (
@@ -891,6 +893,10 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     ) -> csr_array[ST]: ...
     @overload  # {coo,csr,dia,dok,lil}_matrix, sparse
     def __matmul__[ST: _Scalar](self: _ToCSRMatrix[Any], other: _CanPromote[_ScalarT_co, ST, Any], /) -> csr_matrix[ST]: ...
+    @overload  # spmatrix | {bsr,csc,dia,lil}_array +f64, dense 1d | 2d ~f64
+    def __matmul__[ST: _Float64Min, ShapeT: _1D | _2D](
+        self: _SpAlways2D[_ToFloat64], other: onp.ArrayND[ST, ShapeT], /
+    ) -> onp.ArrayND[ST, ShapeT]: ...
     @overload  # sparse +f64, dense ~f64
     def __matmul__(self: _spbase[_ToFloat64], other: _To2DLike[op.JustFloat, _Float64T], /) -> onp.ArrayND[_Float64T]: ...
     @overload  # sparse bool, dense int
@@ -1025,6 +1031,10 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     def dot[ST: _Scalar](self: _ToCSRArray[Any, _1D | _2D], /, other: _CanPromote[_ScalarT_co, ST, Any]) -> csr_array[ST]: ...
     @overload  # {coo,csr,dia,dok,lil}_matrix, sparse
     def dot[ST: _Scalar](self: _ToCSRMatrix[Any], /, other: _CanPromote[_ScalarT_co, ST, Any]) -> csr_matrix[ST]: ...
+    @overload  # spmatrix | {bsr,csc,dia,lil}_array +f64, dense 1d | 2d ~f64
+    def dot[ST: _Float64Min, ShapeT: _1D | _2D](
+        self: _SpAlways2D[_ToFloat64], /, other: onp.ArrayND[ST, ShapeT]
+    ) -> onp.ArrayND[ST, ShapeT]: ...
     @overload  # sparse +f64, dense ~f64
     def dot(self: _spbase[_ToFloat64], /, other: _To2DLike[op.JustFloat, _Float64T]) -> onp.ArrayND[_Float64T]: ...
     @overload  # sparse bool, dense int
