@@ -25,6 +25,7 @@ def _callback(xk: onp.Array1D[np.float64]) -> None: ...
 
 _x0_f: list[float]
 _x0_c: list[complex]
+_options: dict[str, float]
 _M_or_none: LinearOperator[np.float64] | None
 _M_sparse: csr_array[np.float64, tuple[int, int]]
 
@@ -42,7 +43,9 @@ assert_type(root(_fn_f_n_1, _x0_f).qtf, onp.Array1D[np.float64])
 assert_type(root(_fn_f_n_1, _x0_f).r, onp.Array1D[np.float64])
 assert_type(root(_fn_f_n_1, _x0_f).cov_x, onp.Array2D[np.float64] | None)
 assert_type(root(_fn_f_n_1, _x0_f).ipvt, onp.Array1D[np.int32])
+assert_type(root(_fn_f_n_1, _x0_f, options=_options).x, onp.Array1D[np.float64])
 assert_type(root(_fn_f_1_12, _x0_f, jac=True).x, onp.Array1D[np.float64])
+assert_type(root(_fn_f_1_12, _x0_f, jac=True, options=_options).x, onp.Array1D[np.float64])
 
 assert_type(root(_fn_f_1_1, _x0_f, method="hybr").x, onp.Array1D[np.float64])
 assert_type(root(_fn_f_n_1, _x0_f, method="hybr").x, onp.Array1D[np.float64])
@@ -61,12 +64,14 @@ assert_type(root(_fn_f_1_12, _x0_f, method="lm", jac=True).x, onp.Array1D[np.flo
 assert_type(root(_fn_f_1_1, _x0_f, method="df-sane").x, onp.Array1D[np.float64])
 assert_type(root(_fn_f_n_1, _x0_f, method="DF-SANE").x, onp.ArrayND[np.float64])
 assert_type(root(_fn_f_n_1, _x0_f, method="df-sane", options={"eta_strategy": _eta}).x, onp.ArrayND[np.float64])
+assert_type(root(_fn_f_n_1, _x0_f, method="df-sane", options=_options).x, onp.ArrayND[np.float64])
 assert_type(root(_fn_c_n_1, _x0_c, method="df-sane").x, onp.ArrayND[np.complex128])
 
 # nonlin
 
 assert_type(root(_fn_f_n_1, _x0_f, method="broyden1").x, onp.ArrayND[np.float64])
 assert_type(root(_fn_f_n_1, _x0_f, method="broyden1", options={"jac_options": {"alpha": None}}).x, onp.ArrayND[np.float64])
+assert_type(root(_fn_f_n_1, _x0_f, method="broyden1", options=_options).x, onp.ArrayND[np.float64])
 assert_type(root(_fn_f_n_1, _x0_f, method="broyden2").x, onp.ArrayND[np.float64])
 assert_type(root(_fn_f_n_1, _x0_f, method="anderson").x, onp.ArrayND[np.float64])
 assert_type(root(_fn_f_n_1, _x0_f, method="linearmixing").x, onp.ArrayND[np.float64])
@@ -92,6 +97,7 @@ assert_type(root(_fn_c_n_1, _x0_c, method="krylov").x, onp.ArrayND[np.complex128
 
 assert_type(root(_fn_f_1_12, _x0_f, method="broyden1", jac=True).x, onp.Array1D[np.float64])
 assert_type(root(_fn_f_n_12, _x0_f, method="broyden1", jac=True).x, onp.ArrayND[np.float64])
+assert_type(root(_fn_f_n_12, _x0_f, method="broyden1", jac=True, options=_options).x, onp.ArrayND[np.float64])
 assert_type(root(_fn_c_n_12, _x0_c, method="broyden1", jac=True).x, onp.ArrayND[np.complex128])
 
 assert_type(root(lambda x: x, _x0_f).x, onp.Array1D[np.float64])

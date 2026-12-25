@@ -1,4 +1,4 @@
-from typing import Final, Literal, TypedDict, overload, type_check_only
+from typing import Any, Final, Literal, TypedDict, overload, type_check_only
 
 import numpy as np
 import optype.numpy as onp
@@ -33,9 +33,9 @@ class OptimizeResult(_OptimizeResult):
 
 @overload
 def quadratic_assignment(
-    A: onp.ToFloat2D, B: onp.ToFloat2D, method: Literal["faq"] = "faq", options: _FAQOptions | None = None
+    A: onp.ToFloat2D, B: onp.ToFloat2D, method: Literal["faq"] = "faq", options: _FAQOptions | dict[str, Any] | None = None
 ) -> OptimizeResult: ...
 @overload
 def quadratic_assignment(
-    A: onp.ToFloat2D, B: onp.ToFloat2D, method: Literal["2opt"], options: _2OptOptions | None = None
+    A: onp.ToFloat2D, B: onp.ToFloat2D, method: Literal["2opt"], options: _2OptOptions | dict[str, Any] | None = None
 ) -> OptimizeResult: ...

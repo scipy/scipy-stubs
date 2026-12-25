@@ -77,7 +77,7 @@ def shgo(
     iters: int | None = 1,
     callback: Callable[[onp.Array1D[np.float64]], Unused] | None = None,
     minimizer_kwargs: MinimizerKwargsSHGO | dict[str, Any] | None = None,
-    options: _SHGOOptions | None = None,
+    options: _SHGOOptions | dict[str, Any] | None = None,
     sampling_method: _SamplingMethod = "simplicial",
     *,
     workers: int | _DoesMap = 1,
@@ -93,7 +93,7 @@ def shgo(
     callback: Callable[[onp.Array1D[np.float64]], Unused] | None = None,
     *,
     minimizer_kwargs: MinimizerKwargsJacSHGO | dict[str, Any],
-    options: _SHGOOptions | None = None,
+    options: _SHGOOptions | dict[str, Any] | None = None,
     sampling_method: _SamplingMethod = "simplicial",
     workers: int | _DoesMap = 1,
 ) -> OptimizeResult: ...
@@ -108,7 +108,7 @@ def shgo(
     callback: Callable[[onp.Array1D[np.float64]], Unused] | None = None,
     minimizer_kwargs: MinimizerKwargsSHGO | dict[str, Any] | None = None,
     *,
-    options: _SHGOOptionsJac,
+    options: _SHGOOptionsJac | dict[str, Any],
     sampling_method: _SamplingMethod = "simplicial",
     workers: int | _DoesMap = 1,
 ) -> OptimizeResult: ...

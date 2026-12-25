@@ -1,5 +1,5 @@
 from collections.abc import Sequence
-from typing import Literal, LiteralString, TypedDict, type_check_only
+from typing import Any, Literal, LiteralString, TypedDict, type_check_only
 
 import numpy as np
 import optype.numpy as onp
@@ -71,5 +71,5 @@ def milp(
     integrality: onp.ToFloat | onp.ToFloat1D | None = None,
     bounds: Bounds | tuple[onp.ToFloat | onp.ToFloat1D, onp.ToFloat | onp.ToFloat1D] | None = None,
     constraints: _ToLinearConstraint | Sequence[_ToLinearConstraint] | None = None,
-    options: _OptionsMILP | None = None,
+    options: _OptionsMILP | dict[str, Any] | None = None,
 ) -> _OptimizeResultSucess | _OptimizeResultNoSolution: ...

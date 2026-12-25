@@ -145,7 +145,7 @@ def root(
     jac: _Fun[onp.Array1D[np.float64], onp.ToFloat2D] | Literal[False] | None = None,
     tol: float | None = None,
     callback: _CallbackFn[np.float64, tuple[int]] | None = None,
-    options: _RootOptionsHybr | _RootOptionsLM | None = None,
+    options: _RootOptionsHybr | _RootOptionsLM | dict[str, Any] | None = None,
 ) -> OptimizeResult[np.float64, tuple[int]]: ...
 @overload  # hybr | lm, jac=True
 def root(
@@ -157,7 +157,7 @@ def root(
     jac: Literal[True],
     tol: float | None = None,
     callback: _CallbackFn[np.float64, tuple[int]] | None = None,
-    options: _RootOptionsHybr | _RootOptionsLM | None = None,
+    options: _RootOptionsHybr | _RootOptionsLM | dict[str, Any] | None = None,
 ) -> OptimizeResult[np.float64, tuple[int]]: ...
 @overload  # df-sane, complex
 def root[ScalarT: npc.inexact, ShapeT: tuple[int, ...]](
@@ -169,7 +169,7 @@ def root[ScalarT: npc.inexact, ShapeT: tuple[int, ...]](
     jac: None = None,
     tol: float | None = None,
     callback: _CallbackFn[ScalarT, ShapeT] | None = None,
-    options: _RootOptionsDFSane | None = None,
+    options: _RootOptionsDFSane | dict[str, Any] | None = None,
 ) -> OptimizeResult[ScalarT, ShapeT]: ...
 @overload  # broyden1 | broyden2 | anderson | linearmixing | diagbroyden | excitingmixing | krylov
 def root[ScalarT: npc.inexact, ShapeT: tuple[int, ...]](
@@ -181,7 +181,7 @@ def root[ScalarT: npc.inexact, ShapeT: tuple[int, ...]](
     jac: _Fun[onp.ArrayND[ScalarT, ShapeT], _ToComplexOrND] | Literal[False] | None = None,
     tol: float | None = None,
     callback: _CallbackFn[ScalarT, ShapeT] | None = None,
-    options: _RootOptionsNonlin[_JacOptionsNonlin] | None = None,
+    options: _RootOptionsNonlin[_JacOptionsNonlin] | dict[str, Any] | None = None,
 ) -> OptimizeResult[ScalarT, ShapeT]: ...
 @overload  # broyden1 | broyden2 | anderson | linearmixing | diagbroyden | excitingmixing | krylov, jac=True
 def root[ScalarT: npc.inexact, ShapeT: tuple[int, ...]](
@@ -193,5 +193,5 @@ def root[ScalarT: npc.inexact, ShapeT: tuple[int, ...]](
     jac: Literal[True],
     tol: float | None = None,
     callback: _CallbackFn[ScalarT, ShapeT] | None = None,
-    options: _RootOptionsNonlin[_JacOptionsNonlin] | None = None,
+    options: _RootOptionsNonlin[_JacOptionsNonlin] | dict[str, Any] | None = None,
 ) -> OptimizeResult[ScalarT, ShapeT]: ...

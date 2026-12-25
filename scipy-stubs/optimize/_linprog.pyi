@@ -121,7 +121,7 @@ def linprog(
     bounds: _ToBounds | None = (0, None),
     method: Literal["highs"] = "highs",
     callback: Callable[[OptimizeResult], Unused] | None = None,
-    options: _OptionsHighs | None = None,
+    options: _OptionsHighs | dict[str, Any] | None = None,
     x0: onp.ToFloat1D | None = None,
     integrality: onp.ToFloat | onp.ToFloat1D | None = None,
 ) -> _OptimizeResultHighs: ...
@@ -183,7 +183,7 @@ def linprog(
     bounds: _ToBounds | None = (0, None),
     method: MethodLinprog = "highs",
     callback: Callable[[OptimizeResult], Unused] | None = None,
-    options: _OptionsHighs | None = None,
+    options: _OptionsHighs | dict[str, Any] | None = None,
     x0: onp.ToFloat1D | None = None,
     integrality: onp.ToFloat | onp.ToFloat1D | None = None,
 ) -> _OptimizeResultHighs: ...
