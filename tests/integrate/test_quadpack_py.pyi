@@ -122,6 +122,7 @@ assert_type(tplquad(_f3_0, 0, 1, 0, 1, 0, _f2_nd_0), tuple[float, float])
 # nquad
 
 assert_type(nquad(_f2_0, [(0, 1), (0, 1)]), tuple[float, float])
+assert_type(nquad(_f2_0, [(0, _i64), (0, 1)]), tuple[float, float])
 assert_type(nquad(_f2_1, [(0, 1), (0, 1)], args=(2,)), tuple[float, float])
 assert_type(nquad(_f3_0, [(0, 1), (0, 1), (0, 1)]), tuple[float, float])
 assert_type(nquad(_f3_1, [(0, 1), (0, 1), (0, 1)], args=(2,)), tuple[float, float])

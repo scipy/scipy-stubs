@@ -84,7 +84,7 @@ class _CanLenAndIter(Protocol[_T_co]):
     def __iter__(self, /) -> Iterator[_T_co]: ...
 
 type _SizedIterable[_T] = _CanLenAndIter[_T] | op.CanSequence[int, _T]
-type _QuadRange = _SizedIterable[float]
+type _QuadRange = _SizedIterable[onp.ToFloat]
 _RangeT = TypeVar("_RangeT", bound=_QuadRange, default=_QuadRange)
 _OptT = TypeVar("_OptT", bound=QuadOpts, default=QuadOpts)
 
