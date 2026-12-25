@@ -29,6 +29,7 @@ fc_complex_mat: csc_array[np.complex64] | csc_array[np.complex128]
 b_b: onp.Array1D[np.bool]
 b_f: onp.Array1D[np.float64]
 b_f2d: onp.Array2D[np.float64]
+b_f_nd: onp.ArrayND[np.float64]
 b_f32: onp.Array1D[np.float32]
 b_f32_2d: onp.Array2D[np.float32]
 b_c: onp.Array1D[np.complex128]
@@ -64,6 +65,7 @@ assert_type(use_solver(), None)  # pyright:ignore[reportDeprecated] # pyrefly:ig
 solve_f64 = factorized(f64_mat)
 assert_type(solve_f64(b_f), onp.Array1D[np.float64])
 assert_type(solve_f64(b_f2d), onp.Array2D[np.float64])
+assert_type(solve_f64(b_f_nd), onp.ArrayND[np.float64])
 assert_type(factorized(f64_mat, use_umfpack=False)(b_f), onp.Array1D[np.float64])
 
 solve_c128 = factorized(c128_mat)

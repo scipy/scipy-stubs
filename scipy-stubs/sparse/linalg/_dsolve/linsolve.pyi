@@ -57,12 +57,9 @@ type _AsC128 = npc.integer | np.float16 | npc.inexact32 | npc.inexact64
 
 @type_check_only
 class _SuperLU_solve(Protocol[_NumberT_contra, _InexactT_co]):
-    @overload
-    def __call__(self, rhs: onp.Array1D[_NumberT_contra | np.bool]) -> onp.Array1D[_InexactT_co]: ...
-    @overload
-    def __call__(self, rhs: onp.Array2D[_NumberT_contra | np.bool]) -> onp.Array2D[_InexactT_co]: ...
-    @overload
-    def __call__(self, rhs: onp.ArrayND[_NumberT_contra | np.bool]) -> onp.ArrayND[_InexactT_co]: ...
+    def __call__[ShapeT: tuple[int, ...]](
+        self, rhs: onp.ArrayND[_NumberT_contra | np.bool, ShapeT]
+    ) -> onp.ArrayND[_InexactT_co, ShapeT]: ...
 
 ###
 
