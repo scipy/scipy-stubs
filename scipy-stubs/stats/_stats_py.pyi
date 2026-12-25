@@ -2228,7 +2228,7 @@ def gstd(
 @overload  # ?d ~f64, order: 0d
 def moment(
     a: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
-    order: int = 1,
+    order: onp.ToInt = 1,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     *,
@@ -2248,7 +2248,7 @@ def moment[FloatT: npc.floating](
 @overload  # 1d ~f64, order: 0d
 def moment(
     a: onp.ToArrayStrict1D[float, npc.floating64 | npc.integer | np.bool],
-    order: int = 1,
+    order: onp.ToInt = 1,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     *,
@@ -2268,7 +2268,7 @@ def moment[FloatT: npc.floating](
 @overload  # 2d ~f64, order: 0d
 def moment(
     a: onp.ToArrayStrict2D[float, npc.floating64 | npc.integer | np.bool],
-    order: int = 1,
+    order: onp.ToInt = 1,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     *,
@@ -2288,7 +2288,7 @@ def moment[FloatT: npc.floating](
 @overload  # 3d ~f64, order: 0d
 def moment(
     a: onp.ToArrayStrict3D[float, npc.floating64 | npc.integer | np.bool],
-    order: int = 1,
+    order: onp.ToInt = 1,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     *,
@@ -2308,7 +2308,7 @@ def moment[FloatT: npc.floating](
 @overload  # nd ~f64, order: 0d
 def moment(
     a: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
-    order: int = 1,
+    order: onp.ToInt = 1,
     axis: int | tuple[int, ...] = 0,
     nan_policy: NanPolicy = "propagate",
     *,
@@ -2318,7 +2318,7 @@ def moment(
 @overload  # nd ~f64, order: 0d, axis=None  (positional)
 def moment(
     a: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
-    order: int,
+    order: onp.ToInt,
     axis: None,
     nan_policy: NanPolicy = "propagate",
     *,
@@ -2328,7 +2328,7 @@ def moment(
 @overload  # nd ~f64, order: 0d, axis=None  (keyword)
 def moment(
     a: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
-    order: int = 1,
+    order: onp.ToInt = 1,
     *,
     axis: None,
     nan_policy: NanPolicy = "propagate",
@@ -2348,7 +2348,7 @@ def moment(
 @overload  # nd ~f64, keepdims=True
 def moment(
     a: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
-    order: int | onp.ToIntND = 1,
+    order: onp.ToInt | onp.ToIntND = 1,
     axis: int | tuple[int, ...] | None = 0,
     nan_policy: NanPolicy = "propagate",
     *,
@@ -2418,7 +2418,7 @@ def moment[FloatT: npc.floating](
 @overload  # nd +floating, order: 0d
 def moment(
     a: onp.ToFloatND,
-    order: int = 1,
+    order: onp.ToInt = 1,
     axis: int | tuple[int, ...] = 0,
     nan_policy: NanPolicy = "propagate",
     *,
@@ -2428,7 +2428,7 @@ def moment(
 @overload  # nd +floating, order: 0d, axis=None  (positional)
 def moment(
     a: onp.ToFloatND,
-    order: int,
+    order: onp.ToInt,
     axis: None,
     nan_policy: NanPolicy = "propagate",
     *,
@@ -2438,7 +2438,7 @@ def moment(
 @overload  # nd +floating, order: 0d, axis=None  (keyword)
 def moment(
     a: onp.ToFloatND,
-    order: int = 1,
+    order: onp.ToInt = 1,
     *,
     axis: None,
     nan_policy: NanPolicy = "propagate",
@@ -2458,7 +2458,7 @@ def moment(
 @overload  # nd +floating, keepdims=True
 def moment(
     a: onp.ToFloatND,
-    order: int | onp.ToIntND = 1,
+    order: onp.ToInt | onp.ToIntND = 1,
     axis: int | tuple[int, ...] | None = 0,
     nan_policy: NanPolicy = "propagate",
     *,
