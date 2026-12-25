@@ -1,3 +1,4 @@
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Literal, assert_type
 
 import numpy as np
@@ -14,6 +15,7 @@ type _IERFlag = Literal[1, 2, 3, 4, 5, 6, 7, 8]
 
 _lb_ub: list[list[float]]
 _p0: float
+_ex: ThreadPoolExecutor
 
 ###
 
@@ -61,10 +63,13 @@ assert_type(
     tuple[_Float1D, _Float2D, _InfoDictCurveFit, str, _IERFlag],
 )
 
+def _callback(x: _Float1D, /) -> None: ...
 def _rho(z: _Float1D, /) -> _Float2D: ...
 
 assert_type(curve_fit(_model, [1.0, 2.0], [3.0, 4.0], method="trf", loss=_rho), tuple[_Float1D, _Float2D])
 assert_type(curve_fit(_model, [1.0, 2.0], [3.0, 4.0], diff_step=1e-6), tuple[_Float1D, _Float2D])
+assert_type(curve_fit(_model, [1.0, 2.0], [3.0, 4.0], method="trf", workers=_ex.map), tuple[_Float1D, _Float2D])
+assert_type(curve_fit(_model, [1.0, 2.0], [3.0, 4.0], method="trf", callback=_callback), tuple[_Float1D, _Float2D])
 assert_type(curve_fit(_model, [1.0, 2.0], [3.0, 4.0], bounds=_lb_ub), tuple[_Float1D, _Float2D])
 assert_type(curve_fit(_model_a, [1.0, 2.0], [3.0, 4.0], _p0), tuple[_Float1D, _Float2D])
 
