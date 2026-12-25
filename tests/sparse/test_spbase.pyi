@@ -715,6 +715,10 @@ assert_type(lil_mat.getH(), sparse.lil_matrix[ScalarType])
 assert_type(_dok_mat_c128.getH(), sparse.csc_matrix[np.complex128])
 assert_type(_lil_mat_c128.getH(), sparse.csc_matrix[np.complex128])
 
+class _GetH[ST: npc.number]:
+    csr_mat: sparse.csr_matrix[ST]
+    assert_type(csr_mat.getH(), sparse.csc_matrix[ST])
+
 ###
 # reshape
 
