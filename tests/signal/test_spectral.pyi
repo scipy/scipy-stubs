@@ -28,6 +28,7 @@ _f64_1d: onp.Array1D[np.float64]
 _f80_1d: onp.Array1D[np.float96 | np.float128]
 _c64_1d: onp.Array1D[np.complex64]
 _c128_1d: onp.Array1D[np.complex128]
+_c64_c128_2d: onp.Array2D[np.complex64 | np.complex128]
 _c160_1d: onp.Array1D[np.complex192 | np.complex256]
 _num_1d: onp.Array1D[npc.number]
 
@@ -133,6 +134,7 @@ assert_type(istft(_f80_1d), tuple[_F64_1D, _F80_ND])
 assert_type(istft(_c64_1d), tuple[_F64_1D, _F32_ND])
 assert_type(istft(_c128_1d), tuple[_F64_1D, _F64_ND])
 assert_type(istft(_c160_1d), tuple[_F64_1D, _F80_ND])
+assert_type(istft(_c64_c128_2d), tuple[_F64_1D, onp.Array])
 
 assert_type(istft(_i16_1d, input_onesided=False), tuple[_F64_1D, _C128_ND])
 assert_type(istft(_f16_1d, input_onesided=False), tuple[_F64_1D, _C64_ND])

@@ -490,7 +490,7 @@ def istft(
     noverlap: int | None = None,
     nfft: int | None = None,
     *,
-    input_onesided: bool,
+    input_onesided: bool = True,
     boundary: bool = True,
     time_axis: int = -1,
     freq_axis: int = -2,
