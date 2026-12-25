@@ -5,6 +5,7 @@ from typing import Any, assert_type
 import numpy as np
 import optype.numpy as onp
 
+from scipy.stats._common import ConfidenceInterval
 from scipy.stats.contingency import (
     Chi2ContingencyResult,
     association,
@@ -63,6 +64,7 @@ assert_type(association(_i64_2d), float)
 # odds_ratio
 _or = odds_ratio(_py_i_2d)
 assert_type(_or.statistic, float)
+assert_type(_or.confidence_interval(alternative="less"), ConfidenceInterval[float])
 
 # relative_risk
 _rr = relative_risk(_i64, 100, 5, 100)
