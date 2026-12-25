@@ -2,6 +2,7 @@ from typing import Any, Final, Generic, Literal, Self, SupportsIndex, overload, 
 from typing_extensions import TypeVar
 
 import numpy as np
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -32,23 +33,18 @@ __all__ = ["expm", "inv", "matrix_power"]
 
 type _Structure = Literal["upper_triangular"]
 
-type _CS[ST: npc.number | np.bool] = csc_array[ST] | csc_matrix[ST] | csr_array[ST] | csr_matrix[ST]
-type _NonCS[ST: npc.number | np.bool] = (
-    bsr_array[ST]
-    | bsr_matrix[ST]
-    | coo_array[ST]
-    | coo_matrix[ST]
-    | dok_array[ST]
-    | dok_matrix[ST]
-    | dia_array[ST]
-    | dia_matrix[ST]
-    | lil_array[ST]
-    | lil_matrix[ST]
-)
 type _ToCSRArray[ST: npc.number | np.bool] = coo_array[ST] | csr_array[ST] | dok_array[ST] | lil_array[ST]
 type _ToCSRMatrix[ST: npc.number | np.bool] = coo_matrix[ST] | csr_matrix[ST] | dok_matrix[ST] | lil_matrix[ST]
 type _ToSelf[ST: npc.number | np.bool] = (
-    bsr_array[ST] | bsr_matrix[ST] | csc_array[ST] | csc_matrix[ST] | dia_array[ST] | dia_matrix[ST]
+    bsr_array[ST]
+    | bsr_matrix[ST]
+    | csc_array[ST]
+    | csc_matrix[ST]
+    | dia_array[ST]
+    | dia_matrix[ST]
+    # not the subtypes, because e.g. `coo_array` input results in a `csr_array`
+    | op.Just[sparray]
+    | op.Just[spmatrix]
 )
 
 type _SubF64 = npc.integer64 | npc.integer32
@@ -106,9 +102,9 @@ def expm(A: onp.ToComplex2D) -> onp.Array2D[Any]: ...
 
 #
 @overload
-def matrix_power[ScalarT: npc.number | np.bool](A: _CS[ScalarT] | _NonCS[ScalarT], power: Literal[0]) -> dia_array[ScalarT]: ...
+def matrix_power[ScalarT: npc.number | np.bool](A: _spbase[ScalarT], power: Literal[0]) -> dia_array[ScalarT]: ...
 @overload
-def matrix_power[SparseT: _CS[npc.number | np.bool] | _NonCS[npc.number | np.bool]](A: SparseT, power: Literal[1]) -> SparseT: ...  # type:ignore[overload-overlap]
+def matrix_power[SparseT: _spbase[npc.number | np.bool]](A: SparseT, power: Literal[1]) -> SparseT: ...  # type:ignore[overload-overlap]
 @overload
 def matrix_power[ScalarT: npc.number | np.bool](A: _ToCSRArray[ScalarT], power: Literal[2, 3, 4, 5]) -> csr_array[ScalarT]: ...
 @overload
