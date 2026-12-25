@@ -165,6 +165,7 @@ type _ToFloat64StrictND = onp.ArrayND[npc.floating64 | npc.floating32 | npc.floa
 type _AsFloat64StrictND = onp.ArrayND[npc.floating64 | npc.integer, _JustAnyShape]
 type _AsFloat32StrictND = onp.ArrayND[np.float32, _JustAnyShape]
 
+type _JustMaxND[ScalarT: np.generic] = op.Just[onp.ArrayND[ScalarT]] | op.Just[ScalarT] | op.JustFloat | op.JustInt
 type _ToGenericND[ScalarT: np.generic] = onp.ArrayND[ScalarT] | Sequence[onp.ArrayND[ScalarT] | ScalarT]
 type _ToFloatOrND = onp.ToFloat | onp.ToFloatND
 type _AsFloat64OrND = float | npc.floating64 | onp.ToInt | onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool]
@@ -4991,30 +4992,30 @@ def unpack_TtestResult[FloatOrArrayT: _ScalarOrND[npc.floating]](
 ]: ...  # undocumented
 
 # keep in sync with `ttest_rel`
-@overload  # ?d ~f64
-def ttest_1samp(
-    a: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
-    popmean: _AsFloat64OrND,
-    axis: int = 0,
-    nan_policy: NanPolicy = "propagate",
-    alternative: Alternative = "two-sided",
-    *,
-    keepdims: L[False] = False,
-) -> TtestResult[np.float64 | Any, np.int_ | Any]: ...
 @overload  # ?d ~T
 def ttest_1samp[FloatT: np.float32 | np.float16](
     a: onp.ArrayND[FloatT, _JustAnyShape],
-    popmean: float | FloatT | onp.ToArrayND[float, FloatT],
+    popmean: _JustMaxND[FloatT],
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
     *,
     keepdims: L[False] = False,
 ) -> TtestResult[FloatT | Any, np.int_ | Any]: ...
+@overload  # ?d +floating
+def ttest_1samp(
+    a: _ToFloatStrictND,
+    popmean: _ToFloatOrND,
+    axis: int = 0,
+    nan_policy: NanPolicy = "propagate",
+    alternative: Alternative = "two-sided",
+    *,
+    keepdims: L[False] = False,
+) -> TtestResult[np.float64 | Any, np.int_ | Any]: ...
 @overload  # 1d ~T
 def ttest_1samp[FloatT: np.float32 | np.float16](
     a: onp.Array1D[FloatT],
-    popmean: op.JustFloat | FloatT | onp.ToArrayND[op.JustFloat, FloatT],
+    popmean: _JustMaxND[FloatT],
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
@@ -5044,7 +5045,7 @@ def ttest_1samp(
 @overload  # 2d ~T
 def ttest_1samp[FloatT: np.float32 | np.float16](
     a: onp.Array2D[FloatT],
-    popmean: op.JustFloat | FloatT | onp.ToArrayND[op.JustFloat, FloatT],
+    popmean: _JustMaxND[FloatT],
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
@@ -5074,7 +5075,7 @@ def ttest_1samp(
 @overload  # 3d ~T
 def ttest_1samp[FloatT: np.float32 | np.float16](
     a: onp.Array3D[FloatT],
-    popmean: op.JustFloat | FloatT | onp.ToArrayND[op.JustFloat, FloatT],
+    popmean: _JustMaxND[FloatT],
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
@@ -5124,7 +5125,7 @@ def ttest_1samp(  # type: ignore[overload-overlap]
 @overload  # nd ~T, axis=None
 def ttest_1samp[FloatT: np.float32 | np.float16](
     a: onp.ToArrayND[FloatT, FloatT],
-    popmean: op.JustFloat | FloatT | onp.ToArrayND[op.JustFloat, FloatT],
+    popmean: _JustMaxND[FloatT],
     axis: None,
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
@@ -5134,7 +5135,7 @@ def ttest_1samp[FloatT: np.float32 | np.float16](
 @overload  # nd ~T, keepdims=True
 def ttest_1samp[FloatT: np.float32 | np.float16](
     a: onp.ToArrayND[FloatT, FloatT],
-    popmean: op.JustFloat | FloatT | onp.ToArrayND[op.JustFloat, FloatT],
+    popmean: _JustMaxND[FloatT],
     axis: int | tuple[int, ...] | None = 0,
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
