@@ -3719,12 +3719,20 @@ def zmap[ShapeT: tuple[int, ...]](  # type: ignore[overload-overlap]
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # known inexact dtype, known shape
 def zmap[ShapeT: tuple[int, ...], InexactT: npc.inexact](
-    scores: nptc.CanArray[ShapeT, np.dtype[InexactT]],
-    compare: nptc.CanArray[ShapeT, np.dtype[InexactT]],
+    scores: onp.ArrayND[InexactT, ShapeT],
+    compare: op.Just[onp.ArrayND[InexactT, ShapeT]] | op.Just[onp.Array1D[InexactT]],
     axis: int | None = 0,
     ddof: int = 0,
     nan_policy: NanPolicy = "propagate",
 ) -> onp.ArrayND[InexactT, ShapeT]: ...
+@overload  # ?d, nd  (workaround)
+def zmap(
+    scores: onp.ArrayND[npc.number | np.bool, _JustAnyShape],
+    compare: onp.ArrayND[npc.number | np.bool],
+    axis: int | None = 0,
+    ddof: int = 0,
+    nan_policy: NanPolicy = "propagate",
+) -> onp.ArrayND[Any]: ...
 @overload  # float 1d
 def zmap(
     scores: onp.ToArrayStrict1D[float, npc.floating64 | npc.integer | np.bool],
@@ -3795,19 +3803,7 @@ def zmap(  # the weird shape-type is a workaround for a bug in pyright's overlap
 ) -> onp.ArrayND[np.float64 | Any, tuple[int] | tuple[Any, ...]]: ...
 @overload  # complex fallback
 def zmap(
-    scores: onp.ToComplexND,
-    compare: onp.ToJustComplexND,
-    axis: int | None = 0,
-    ddof: int = 0,
-    nan_policy: NanPolicy = "propagate",
-) -> onp.ArrayND[np.complex128 | Any]: ...
-@overload  # complex fallback
-def zmap(
-    scores: onp.ToJustComplexND,
-    compare: onp.ToComplexND,
-    axis: int | None = 0,
-    ddof: int = 0,
-    nan_policy: NanPolicy = "propagate",
+    scores: onp.ToComplexND, compare: onp.ToComplexND, axis: int | None = 0, ddof: int = 0, nan_policy: NanPolicy = "propagate"
 ) -> onp.ArrayND[np.complex128 | Any]: ...
 
 # NOTE: we assume that explicitly passing `axis` implies that the input is >1d; for 1d input this returns a scalar
