@@ -1220,10 +1220,19 @@ def bartlett(
 ) -> BartlettResult[np.float32 | Any]: ...
 @overload  # ~f64, axis=None
 def bartlett(
-    *samples: _AsF64_ND, axis: None, nan_policy: NanPolicy = "propagate", keepdims: Literal[False] = False
+    sample1: _AsF64_ND,
+    sample2: _AsF64_ND,
+    /,
+    *samples: _AsF64_ND,
+    axis: None,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: Literal[False] = False,
 ) -> BartlettResult[np.float64]: ...
 @overload  # ~f64, keepdims=True
 def bartlett(
+    sample1: _AsF64_ND,
+    sample2: _AsF64_ND,
+    /,
     *samples: _AsF64_ND,
     axis: SupportsIndex | tuple[int, ...] | None = 0,
     nan_policy: NanPolicy = "propagate",
@@ -1231,14 +1240,29 @@ def bartlett(
 ) -> BartlettResult[onp.ArrayND[np.float64]]: ...
 @overload  # 1d ~f64
 def bartlett(
-    *samples: _AsF64_1D, axis: SupportsIndex = 0, nan_policy: NanPolicy = "propagate", keepdims: Literal[False] = False
+    sample1: _AsF64_1D,
+    sample2: _AsF64_1D,
+    /,
+    *samples: _AsF64_1D,
+    axis: SupportsIndex = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: Literal[False] = False,
 ) -> BartlettResult[np.float64]: ...
 @overload  # ~f32, axis=None
 def bartlett(
-    *samples: onp.ToJustFloat32_ND, axis: None, nan_policy: NanPolicy = "propagate", keepdims: Literal[False] = False
+    sample1: onp.ToJustFloat32_ND,
+    sample2: onp.ToJustFloat32_ND,
+    /,
+    *samples: onp.ToJustFloat32_ND,
+    axis: None,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: Literal[False] = False,
 ) -> BartlettResult[np.float32]: ...
 @overload  # ~f32, keepdims=True
 def bartlett(
+    sample1: onp.ToJustFloat32_ND,
+    sample2: onp.ToJustFloat32_ND,
+    /,
     *samples: onp.ToJustFloat32_ND,
     axis: SupportsIndex | tuple[int, ...] | None = 0,
     nan_policy: NanPolicy = "propagate",
@@ -1246,6 +1270,9 @@ def bartlett(
 ) -> BartlettResult[onp.ArrayND[np.float32]]: ...
 @overload  # 1d ~f32
 def bartlett(
+    sample1: onp.ToJustFloat32Strict1D,
+    sample2: onp.ToJustFloat32Strict1D,
+    /,
     *samples: onp.ToJustFloat32Strict1D,
     axis: SupportsIndex = 0,
     nan_policy: NanPolicy = "propagate",
@@ -1253,6 +1280,9 @@ def bartlett(
 ) -> BartlettResult[np.float32]: ...
 @overload  # fallback
 def bartlett(
+    sample1: onp.ToFloatND,
+    sample2: onp.ToFloatND,
+    /,
     *samples: onp.ToFloatND,
     axis: SupportsIndex | tuple[int, ...] | None = 0,
     nan_policy: NanPolicy = "propagate",
@@ -1310,6 +1340,9 @@ def levene(
 ) -> LeveneResult[np.float32 | Any]: ...
 @overload  # ~f64, axis=None
 def levene(
+    sample1: _AsF64_ND,
+    sample2: _AsF64_ND,
+    /,
     *samples: _AsF64_ND,
     center: _CenterMethod = "median",
     proportiontocut: onp.ToFloat = 0.05,
@@ -1319,6 +1352,9 @@ def levene(
 ) -> LeveneResult[np.float64]: ...
 @overload  # ~f64, keepdims=True
 def levene(
+    sample1: _AsF64_ND,
+    sample2: _AsF64_ND,
+    /,
     *samples: _AsF64_ND,
     center: _CenterMethod = "median",
     proportiontocut: onp.ToFloat = 0.05,
@@ -1328,6 +1364,9 @@ def levene(
 ) -> LeveneResult[onp.ArrayND[np.float64]]: ...
 @overload  # 1d ~f64
 def levene(
+    sample1: _AsF64_1D,
+    sample2: _AsF64_1D,
+    /,
     *samples: _AsF64_1D,
     center: _CenterMethod = "median",
     proportiontocut: onp.ToFloat = 0.05,
@@ -1337,6 +1376,9 @@ def levene(
 ) -> LeveneResult[np.float64]: ...
 @overload  # ~f32, axis=None
 def levene(
+    sample1: onp.ToJustFloat32_ND,
+    sample2: onp.ToJustFloat32_ND,
+    /,
     *samples: onp.ToJustFloat32_ND,
     center: _CenterMethod = "median",
     proportiontocut: onp.ToFloat = 0.05,
@@ -1346,6 +1388,9 @@ def levene(
 ) -> LeveneResult[np.float32]: ...
 @overload  # ~f32, keepdims=True
 def levene(
+    sample1: onp.ToJustFloat32_ND,
+    sample2: onp.ToJustFloat32_ND,
+    /,
     *samples: onp.ToJustFloat32_ND,
     center: _CenterMethod = "median",
     proportiontocut: onp.ToFloat = 0.05,
@@ -1355,6 +1400,9 @@ def levene(
 ) -> LeveneResult[onp.ArrayND[np.float32]]: ...
 @overload  # 1d ~f32
 def levene(
+    sample1: onp.ToJustFloat32Strict1D,
+    sample2: onp.ToJustFloat32Strict1D,
+    /,
     *samples: onp.ToJustFloat32Strict1D,
     center: _CenterMethod = "median",
     proportiontocut: onp.ToFloat = 0.05,
@@ -1364,6 +1412,9 @@ def levene(
 ) -> LeveneResult[np.float32]: ...
 @overload  # fallback
 def levene(
+    sample1: onp.ToFloatND,
+    sample2: onp.ToFloatND,
+    /,
     *samples: onp.ToFloatND,
     center: _CenterMethod = "median",
     proportiontocut: onp.ToFloat = 0.05,
@@ -1423,6 +1474,9 @@ def fligner(
 ) -> FlignerResult[np.float32 | Any]: ...
 @overload  # ~f64, axis=None
 def fligner(
+    sample1: _AsF64_ND,
+    sample2: _AsF64_ND,
+    /,
     *samples: _AsF64_ND,
     center: _CenterMethod = "median",
     proportiontocut: onp.ToFloat = 0.05,
@@ -1432,6 +1486,9 @@ def fligner(
 ) -> FlignerResult[np.float64]: ...
 @overload  # ~f64, keepdims=True
 def fligner(
+    sample1: _AsF64_ND,
+    sample2: _AsF64_ND,
+    /,
     *samples: _AsF64_ND,
     center: _CenterMethod = "median",
     proportiontocut: onp.ToFloat = 0.05,
@@ -1441,6 +1498,9 @@ def fligner(
 ) -> FlignerResult[onp.ArrayND[np.float64]]: ...
 @overload  # 1d ~f64
 def fligner(
+    sample1: _AsF64_1D,
+    sample2: _AsF64_1D,
+    /,
     *samples: _AsF64_1D,
     center: _CenterMethod = "median",
     proportiontocut: onp.ToFloat = 0.05,
@@ -1450,6 +1510,9 @@ def fligner(
 ) -> FlignerResult[np.float64]: ...
 @overload  # ~f32, axis=None
 def fligner(
+    sample1: onp.ToJustFloat32_ND,
+    sample2: onp.ToJustFloat32_ND,
+    /,
     *samples: onp.ToJustFloat32_ND,
     center: _CenterMethod = "median",
     proportiontocut: onp.ToFloat = 0.05,
@@ -1459,6 +1522,9 @@ def fligner(
 ) -> FlignerResult[np.float32]: ...
 @overload  # ~f32, keepdims=True
 def fligner(
+    sample1: onp.ToJustFloat32_ND,
+    sample2: onp.ToJustFloat32_ND,
+    /,
     *samples: onp.ToJustFloat32_ND,
     center: _CenterMethod = "median",
     proportiontocut: onp.ToFloat = 0.05,
@@ -1468,6 +1534,9 @@ def fligner(
 ) -> FlignerResult[onp.ArrayND[np.float32]]: ...
 @overload  # 1d ~f32
 def fligner(
+    sample1: onp.ToJustFloat32Strict1D,
+    sample2: onp.ToJustFloat32Strict1D,
+    /,
     *samples: onp.ToJustFloat32Strict1D,
     center: _CenterMethod = "median",
     proportiontocut: onp.ToFloat = 0.05,
@@ -1477,6 +1546,9 @@ def fligner(
 ) -> FlignerResult[np.float32]: ...
 @overload  # fallback
 def fligner(
+    sample1: onp.ToFloatND,
+    sample2: onp.ToFloatND,
+    /,
     *samples: onp.ToFloatND,
     center: _CenterMethod = "median",
     proportiontocut: onp.ToFloat = 0.05,
@@ -1774,6 +1846,9 @@ def median_test(
 ) -> MedianTestResult[np.float64 | Any, np.float64 | Any, onp.ArrayND[np.int_] | Any]: ...
 @overload  # 1d ~f64
 def median_test(
+    sample1: _AsF64_1D,
+    sample2: _AsF64_1D,
+    /,
     *samples: _AsF64_1D,
     ties: Literal["below", "above", "ignore"] = "below",
     correction: bool = True,
@@ -1782,6 +1857,9 @@ def median_test(
 ) -> MedianTestResult[np.float64]: ...
 @overload  # 1d ~f32
 def median_test(
+    sample1: onp.ToJustFloat32Strict1D,
+    sample2: onp.ToJustFloat32Strict1D,
+    /,
     *samples: onp.ToJustFloat32Strict1D,
     ties: Literal["below", "above", "ignore"] = "below",
     correction: bool = True,
@@ -1790,6 +1868,9 @@ def median_test(
 ) -> MedianTestResult[np.float32]: ...
 @overload  # fallback
 def median_test(
+    sample1: onp.ToFloatND,
+    sample2: onp.ToFloatND,
+    /,
     *samples: onp.ToFloatND,
     ties: Literal["below", "above", "ignore"] = "below",
     correction: bool = True,

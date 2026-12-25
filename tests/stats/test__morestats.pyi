@@ -188,6 +188,7 @@ assert_type(levene(_f64_nd, _f64_nd), LeveneResult[np.float64 | Any])  # pyrefly
 assert_type(levene(_f64_1d, _f64_nd), LeveneResult[np.float64 | Any])  # pyrefly:ignore[assert-type]
 assert_type(levene(_f32_nd, _f32_nd), LeveneResult[np.float32 | Any])  # pyrefly:ignore[assert-type]
 assert_type(levene(_f32_1d, _f32_nd), LeveneResult[np.float32 | Any])  # pyrefly:ignore[assert-type]
+assert_type(levene(*_py_f_2d), LeveneResult[np.float64])
 
 ###
 # fligner
