@@ -241,13 +241,13 @@ class HistogramResult(NamedTuple):
 
 class CumfreqResult(NamedTuple):
     cumcount: onp.Array1D[np.float64]
-    lowerlimit: L[0] | npc.floating
+    lowerlimit: np.float64 | Any
     binsize: np.float64
     extrapoints: np.int64
 
 class RelfreqResult(NamedTuple):
     frequency: onp.Array1D[np.float64]
-    lowerlimit: L[0] | npc.floating
+    lowerlimit: np.float64 | Any
     binsize: np.float64
     extrapoints: np.int64
 
