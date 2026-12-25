@@ -126,28 +126,28 @@ def cspline1d_eval[InexactT: npc.inexact](
 #
 @overload
 def qspline1d_eval[ShapeT: tuple[int, ...]](
-    cj: onp.Array1D[np.float64 | npc.floating80],
+    cj: onp.Array1D[npc.floating | npc.integer],
     newx: nptc.CanArray[ShapeT, np.dtype[npc.floating64 | npc.integer | np.bool]],
     dx: onp.ToFloat = 1.0,
     x0: onp.ToFloat = 0,
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload
 def qspline1d_eval[ShapeT: tuple[int, ...]](
-    cj: onp.Array1D[np.float64 | npc.floating80],
+    cj: onp.Array1D[npc.floating | npc.integer],
     newx: nptc.CanArray[ShapeT, np.dtype[npc.floating32]],
     dx: onp.ToFloat = 1.0,
     x0: onp.ToFloat = 0,
 ) -> onp.ArrayND[np.float32, ShapeT]: ...
 @overload
 def qspline1d_eval[ShapeT: tuple[int, ...]](
-    cj: onp.Array1D[np.float64 | npc.floating80],
+    cj: onp.Array1D[npc.floating | npc.integer],
     newx: nptc.CanArray[ShapeT, np.dtype[npc.floating80]],
     dx: onp.ToFloat = 1.0,
     x0: onp.ToFloat = 0,
 ) -> onp.ArrayND[np.longdouble, ShapeT]: ...
 @overload
 def qspline1d_eval(
-    cj: onp.Array1D[np.float64 | npc.floating80],
+    cj: onp.Array1D[npc.floating | npc.integer],
     newx: onp.ToJustFloat64 | onp.ToInt | onp.ToJustFloat64_ND | onp.ToIntND,
     dx: onp.ToFloat = 1.0,
     x0: onp.ToFloat = 0,

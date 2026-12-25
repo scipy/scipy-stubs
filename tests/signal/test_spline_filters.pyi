@@ -150,6 +150,8 @@ assert_type(qspline1d(_c64_2d, _n), _CQ_1D)
 
 assert_type(qspline1d_eval(_f64_1d, _i64_1d), _F64_1D)
 assert_type(qspline1d_eval(_f64_1d, _f64_1d), _F64_1D)
+assert_type(qspline1d_eval(_f32_1d, _f64_1d), _F64_1D)
+assert_type(qspline1d_eval(_i64_1d, _f64_1d), _F64_1D)
 assert_type(qspline1d_eval(_f80_1d, _f64_1d), _F64_1D)
 assert_type(qspline1d_eval(_f64_1d, _f32_1d), _F32_1D)
 assert_type(qspline1d_eval(_f64_1d, _f80_1d), _LD_1D)
