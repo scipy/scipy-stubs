@@ -389,7 +389,7 @@ class _KwBase(TypedDict, total=False):
 
 @type_check_only
 class _Kw11f(_KwBase, TypedDict, total=False):
-    dtype: _ToDType_fd
+    dtype: _ToDType_fd | None
     signature: L["f->f", "d->d"] | _ToDTypes_ff | _ToDTypes_dd
 
 @type_check_only
@@ -409,32 +409,32 @@ class _Kw11fc(_KwBase, TypedDict, total=False):
 
 @type_check_only
 class _Kw12f(_KwBase, TypedDict, total=False):
-    dtype: _ToDType_fd
+    dtype: _ToDType_fd | None
     signature: L["f->ff", "d->dd"] | _ToDTypes_fff | _ToDTypes_ddd
 
 @type_check_only
 class _Kw12c(_KwBase, TypedDict, total=False):
-    dtype: _ToDType_FD
+    dtype: _ToDType_FD | None
     signature: L["f->FF", "d->DD"] | _ToDTypes_fFF | _ToDTypes_dDD
 
 @type_check_only
 class _Kw12fc(_KwBase, TypedDict, total=False):
-    dtype: _ToDType_fdFD
+    dtype: _ToDType_fdFD | None
     signature: L["f->ff", "d->dd", "F->FF", "D->DD"] | _ToDTypes_fff | _ToDTypes_ddd | _ToDTypes_FFF | _ToDTypes_DDD
 
 @type_check_only
 class _Kw14f(_KwBase, TypedDict, total=False):
-    dtype: _ToDType_fd
+    dtype: _ToDType_fd | None
     signature: L["f->ffff", "d->dddd"] | _ToDTypes_fffff | _ToDTypes_ddddd
 
 @type_check_only
 class _Kw14c(_KwBase, TypedDict, total=False):
-    dtype: _ToDType_FD
+    dtype: _ToDType_FD | None
     signature: L["f->FFFF", "d->DDDD"] | _ToDTypes_fFFFF | _ToDTypes_dDDDD
 
 @type_check_only
 class _Kw14fc(_KwBase, TypedDict, total=False):
-    dtype: _ToDType_fdFD
+    dtype: _ToDType_fdFD | None
     signature: (
         L["f->ffff", "d->dddd", "F->FFFF", "D->DDDD"]
         | _ToDTypes_fffff
@@ -450,12 +450,12 @@ class _Kw21ld(_KwBase, TypedDict, total=False):
 
 @type_check_only
 class _Kw21f(_KwBase, TypedDict, total=False):
-    dtype: _ToDType_fd
+    dtype: _ToDType_fd | None
     signature: L["ff->f", "dd->d"] | _ToDTypes_fff | _ToDTypes_ddd
 
 @type_check_only
 class _Kw21ldf(_KwBase, TypedDict, total=False):
-    dtype: _ToDType_fd
+    dtype: _ToDType_fd | None
     signature: L["ff->f", "ld->d", "dd->d"] | _ToDTypes_fff | _ToDTypes_ldd | _ToDTypes_ddd
 
 @type_check_only
@@ -482,22 +482,22 @@ class _Kw21fc2(_KwBase, TypedDict, total=False):
 
 @type_check_only
 class _Kw22f(_KwBase, TypedDict, total=False):
-    dtype: _ToDType_fd
+    dtype: _ToDType_fd | None
     signature: L["ff->ff", "dd->dd"] | _ToDTypes_ffff | _ToDTypes_dddd
 
 @type_check_only
 class _Kw24f(_KwBase, TypedDict, total=False):
-    dtype: _ToDType_fd
+    dtype: _ToDType_fd | None
     signature: L["ff->ffff", "dd->dddd"] | _ToDTypes_f6 | _ToDTypes_d6
 
 @type_check_only
 class _Kw31f(_KwBase, TypedDict, total=False):
-    dtype: _ToDType_fd
+    dtype: _ToDType_fd | None
     signature: L["fff->f", "lld->d", "dld->d", "ddd->d"] | _ToDTypes_ffff | _ToDTypes_lldd | _ToDTypes_dldd | _ToDTypes_dddd
 
 @type_check_only
 class _Kw31fc1(_KwBase, TypedDict, total=False):
-    dtype: _ToDType_fdFD
+    dtype: _ToDType_fdFD | None
     signature: (
         L["fff->f", "idd->d", "ldd->d", "qdd->d", "ddd->d", "ffF->F", "ddD->D"]
         | _ToDTypes_ffff
@@ -509,22 +509,22 @@ class _Kw31fc1(_KwBase, TypedDict, total=False):
 
 @type_check_only
 class _Kw31fc3(_KwBase, TypedDict, total=False):
-    dtype: _ToDType_fdFD
+    dtype: _ToDType_fdFD | None
     signature: L["fff->f", "ddd->d", "FFF->F", "DDD->D"] | _ToDTypes_ffff | _ToDTypes_dddd | _ToDTypes_FFFF | _ToDTypes_DDDD
 
 @type_check_only
 class _Kw32f(_KwBase, TypedDict, total=False):
-    dtype: _ToDType_fd
+    dtype: _ToDType_fd | None
     signature: L["fff->ff", "ddd->dd"] | _ToDTypes_fffff | _ToDTypes_ddddd
 
 @type_check_only
 class _Kw41f(_KwBase, TypedDict, total=False):
-    dtype: _ToDType_fd
+    dtype: _ToDType_fd | None
     signature: L["ffff->f", "dddd->d"] | _ToDTypes_fffff | _ToDTypes_ddddd
 
 @type_check_only
 class _Kw41fc1(_KwBase, TypedDict, total=False):
-    dtype: _ToDType_fdFD
+    dtype: _ToDType_fdFD | None
     signature: (
         L["ffff->f", "iddd->d", "lddd->d", "qddd->d", "dddd->d", "fffF->F", "dddD->D"]
         | _ToDTypes_fffff
@@ -536,7 +536,7 @@ class _Kw41fc1(_KwBase, TypedDict, total=False):
 
 @type_check_only
 class _Kw41fc4(_KwBase, TypedDict, total=False):
-    dtype: _ToDType_fdFD
+    dtype: _ToDType_fdFD | None
     signature: (
         L["ffff->f", "dddd->d", "FFFF->F", "DDDD->D"]
         | _ToDTypes_fffff
@@ -547,12 +547,12 @@ class _Kw41fc4(_KwBase, TypedDict, total=False):
 
 @type_check_only
 class _Kw42f(_KwBase, TypedDict, total=False):
-    dtype: _ToDType_fd
+    dtype: _ToDType_fd | None
     signature: L["ffff->ff", "dddd->dd"] | _ToDTypes_f6 | _ToDTypes_d6
 
 @type_check_only
 class _Kw52f(_KwBase, TypedDict, total=False):
-    dtype: _ToDType_fd
+    dtype: _ToDType_fd | None
     signature: L["fffff->ff", "ddddd->dd"] | _ToDTypes_f7 | _ToDTypes_d7
 
 ###
