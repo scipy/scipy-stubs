@@ -28,7 +28,7 @@ class OdeSolver(Generic[_ScalarT_co]):
     t: float
     t_old: float
     t_bound: float
-    y: onp.ArrayND[_ScalarT_co]
+    y: onp.Array1D[_ScalarT_co]
     vectorized: bool
     fun: Callable[[float, onp.ArrayND[_ScalarT_co]], onp.ArrayND[_ScalarT_co]]
     fun_single: Callable[[float, onp.Array1D[_ScalarT_co]], onp.Array1D[_ScalarT_co]]
