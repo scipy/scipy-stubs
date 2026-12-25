@@ -29,6 +29,7 @@ def _f_f64_nd(x: onp.ArrayND[np.float64]) -> onp.ArrayND[np.float64]: ...
 def _f_f64_nd_0d(x: onp.ArrayND[np.float64]) -> np.float64: ...
 def _f_f64_nd_nd(x: onp.ArrayND[np.float64]) -> onp.ArrayND[np.float64]: ...
 def _f_f64_0d_arg(x: np.float64, a: float) -> np.float64: ...
+def _f_f64_1d_arg(x: onp.Array1D[np.float64], a: onp.Array1D[np.float64]) -> onp.Array1D[np.float64]: ...
 
 ###
 # derivative
@@ -57,6 +58,8 @@ assert_type(jacobian(np.exp, _f64_1d), _JacobianResult[np.float64, tuple[int, *t
 assert_type(hessian(np.exp, _f64_1d), _HessianResult[np.float64, tuple[int, int, *tuple[Any, ...]]])
 
 assert_type(derivative(_f_f64_0d_arg, 1.0, args=(2.0,)), _DerivativeResult0D[np.float64])
+assert_type(derivative(_f_f64_0d_arg, 1.0, args=2.0), _DerivativeResult0D[np.float64])
+assert_type(derivative(_f_f64_1d_arg, _f64_1d, args=2.0), _DerivativeResultND[np.float64, tuple[int]])
 assert_subtype[_DerivativeResult0D[np.float64]](derivative(lambda x: x**2, 1.0))
 assert_type(derivative(_f_f64_0d, 1.0, tolerances={"atol": 0.1}), _DerivativeResult0D[np.float64])
 assert_type(derivative(_f_f64_0d, 1.0, tolerances=_tolerances), _DerivativeResult0D[np.float64])
