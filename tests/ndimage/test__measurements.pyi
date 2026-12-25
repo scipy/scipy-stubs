@@ -268,8 +268,15 @@ assert_type(
     tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64], list[tuple[np.intp, ...]], list[tuple[np.intp, ...]]],
 )
 assert_type(
-    extrema(_f32_2d, index=_intp_1d),
+    extrema(_f32_2d, labels=_i32_1d, index=_intp_1d),
     tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32], list[tuple[np.intp, ...]], list[tuple[np.intp, ...]]],
+)
+
+# array index without labels -> _Extrema0D[_SCT] | _ExtremaND[_SCT]
+assert_type(
+    extrema(_f32_2d, index=_intp_1d),
+    tuple[np.float32, np.float32, tuple[np.intp, ...], tuple[np.intp, ...]]
+    | tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32], list[tuple[np.intp, ...]], list[tuple[np.intp, ...]]],
 )
 
 ###

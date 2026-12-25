@@ -508,30 +508,14 @@ def extrema(
 ) -> _ExtremaND[np.float64]: ...
 @overload
 def extrema(
-    input: onp.ToJustFloat64 | onp.ToJustFloat64_ND, labels: onp.ToInt | onp.ToIntND | None = None, *, index: onp.ToIntND
-) -> _ExtremaND[np.float64]: ...
-@overload
-def extrema(
     input: onp.ToJustComplex128 | onp.ToJustComplex128_ND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND
-) -> _ExtremaND[np.complex128]: ...
-@overload
-def extrema(
-    input: onp.ToJustComplex128 | onp.ToJustComplex128_ND, labels: onp.ToInt | onp.ToIntND | None = None, *, index: onp.ToIntND
 ) -> _ExtremaND[np.complex128]: ...
 @overload
 def extrema[ScalarT: npc.number | np.bool](
     input: _ArrayLike[ScalarT], labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND
 ) -> _ExtremaND[ScalarT]: ...
 @overload
-def extrema[ScalarT: npc.number | np.bool](
-    input: _ArrayLike[ScalarT], labels: onp.ToInt | onp.ToIntND | None = None, *, index: onp.ToIntND
-) -> _ExtremaND[ScalarT]: ...
-@overload
 def extrema(input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND) -> _ExtremaND[Any]: ...
-@overload
-def extrema(
-    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND | None = None, *, index: onp.ToIntND
-) -> _ExtremaND[Any]: ...
 @overload
 def extrema[ScalarT: npc.number | np.bool](
     input: _ArrayLike[ScalarT], labels: onp.ToInt | onp.ToIntND | None = None, index: onp.ToInt | onp.ToIntND | None = None
