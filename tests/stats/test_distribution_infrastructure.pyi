@@ -8,7 +8,19 @@ import optype.numpy as onp
 from matplotlib.axes import Axes
 from optype.test import assert_subtype
 
-from scipy.stats import Binomial, Mixture, Uniform, abs, distributions, exp, log, make_distribution, order_statistic, truncate
+from scipy.stats import (
+    Binomial,
+    Mixture,
+    Normal,
+    Uniform,
+    abs,
+    distributions,
+    exp,
+    log,
+    make_distribution,
+    order_statistic,
+    truncate,
+)
 from scipy.stats._univariate_distribution._core import (
     ContinuousDistribution,
     DiscreteDistribution,
@@ -245,6 +257,8 @@ assert_type(truncate(_uniform_2d_f64, _f64_1d, _f64_1d), TruncatedDistribution[U
 assert_type(truncate(_uniform_2d_f64, _f64_2d, _f64_2d), TruncatedDistribution[Uniform[_2d, np.float64], _2d])
 assert_type(truncate(_uniform_0d_f64, 0, _f64_1d), TruncatedDistribution[Uniform[_0d, np.float64], _1nd] | Any)
 assert_type(truncate(_uniform_0d_f64, 0, _f64_1d).mean(), onp.ArrayND[np.float64, _1nd] | Any)
+assert_type(truncate(_uniform_nd_f64, 0, 1).mean(), Any)
+assert_type(truncate(Uniform(a=_f64_nd, b=1), 0, 1).mean(), Any)
 
 # order_statistic
 assert_type(order_statistic(_uniform_0d_f64, r=0, n=1), OrderStatisticDistribution[Uniform[_0d, np.float64], _0d])
@@ -255,18 +269,25 @@ assert_type(order_statistic(_uniform_2d_f64, r=_i64_1d, n=_i64_1d), OrderStatist
 assert_type(order_statistic(_uniform_2d_f64, r=_i64_2d, n=_i64_2d), OrderStatisticDistribution[Uniform[_2d, np.float64], _2d])
 assert_type(order_statistic(_uniform_0d_f64, r=_i64_1d, n=1), OrderStatisticDistribution[Uniform[_0d, np.float64], _1nd] | Any)
 assert_type(order_statistic(_uniform_0d_f64, r=_i64_1d, n=1).mean(), onp.ArrayND[np.float64, _1nd] | Any)
+assert_type(order_statistic(_uniform_nd_f64, r=0, n=1).mean(), Any)
+assert_type(order_statistic(Uniform(a=_f64_nd, b=1), r=0, n=1).mean(), Any)
 
 # exp
 assert_type(exp(_uniform_0d_f64), MonotonicTransformedDistribution[Uniform[_0d, np.float64], _0d])
 assert_type(exp(_uniform_1d_f64), MonotonicTransformedDistribution[Uniform[_1d, np.float64], _1d])
 assert_type(exp(_uniform_2d_f64), MonotonicTransformedDistribution[Uniform[_2d, np.float64], _2d])
 assert_type(exp(_uniform_3d_f64), MonotonicTransformedDistribution[Uniform[_3d, np.float64], _3d])
+assert_type(exp(_uniform_nd_f64).mean(), Any)
+assert_type(exp(Normal(mu=_f64_nd, sigma=1)).mean(), Any)
+assert_type(exp(Uniform(a=_f64_nd, b=1)).mean(), Any)
 
 # log
 assert_type(log(_uniform_0d_f64), MonotonicTransformedDistribution[Uniform[_0d, np.float64], _0d])
 assert_type(log(_uniform_1d_f64), MonotonicTransformedDistribution[Uniform[_1d, np.float64], _1d])
 assert_type(log(_uniform_2d_f64), MonotonicTransformedDistribution[Uniform[_2d, np.float64], _2d])
 assert_type(log(_uniform_3d_f64), MonotonicTransformedDistribution[Uniform[_3d, np.float64], _3d])
+assert_type(log(_uniform_nd_f64).mean(), Any)
+assert_type(log(Uniform(a=_f64_nd, b=1)).mean(), Any)
 
 # abs
 assert_type(abs(_uniform_0d_f64), FoldedDistribution[Uniform[_0d, np.float64], np.float64, _0d])
