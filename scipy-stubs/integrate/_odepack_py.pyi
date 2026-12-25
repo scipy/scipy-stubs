@@ -12,6 +12,7 @@ __all__ = ["ODEintWarning", "odeint"]
 type _FuncYT[*Ts, R] = Callable[[onp.Array1D[np.float64], float, *Ts], R]
 type _FuncTY[*Ts, R] = Callable[[float, onp.Array1D[np.float64], *Ts], R]
 
+type _ToFloatMax1D = onp.ToFloat1D | onp.ToFloat
 type _ToJac = onp.ToFloat2D | onp.ToFloat1D | float
 
 @type_check_only
@@ -37,7 +38,7 @@ class ODEintWarning(Warning): ...
 @overload  # args=() (default), full_output=False (default), tfirst=False (default)
 def odeint(
     func: _FuncYT[*tuple[()], onp.ToFloat1D | float],
-    y0: onp.ToFloat1D | float,
+    y0: _ToFloatMax1D,
     t: onp.ToFloat1D,
     args: tuple[()] = (),
     Dfun: _FuncYT[*tuple[()], _ToJac] | None = None,
@@ -62,7 +63,7 @@ def odeint(
 @overload  # args=() (default), full_output=False (default), *, tfirst=True
 def odeint(
     func: _FuncTY[*tuple[()], onp.ToFloat1D | float],
-    y0: onp.ToFloat1D | float,
+    y0: _ToFloatMax1D,
     t: onp.ToFloat1D,
     args: tuple[()] = (),
     Dfun: _FuncTY[*tuple[()], _ToJac] | None = None,
@@ -88,7 +89,7 @@ def odeint(
 @overload  # args=() (default), *, full_output=True, tfirst=False (default)
 def odeint(
     func: _FuncYT[*tuple[()], onp.ToFloat1D | float],
-    y0: onp.ToFloat1D | float,
+    y0: _ToFloatMax1D,
     t: onp.ToFloat1D,
     args: tuple[()] = (),
     Dfun: _FuncYT[*tuple[()], _ToJac] | None = None,
@@ -114,7 +115,7 @@ def odeint(
 @overload  # args=() (default), full_output=True, *, tfirst=True
 def odeint(
     func: _FuncTY[*tuple[()], onp.ToFloat1D | float],
-    y0: onp.ToFloat1D | float,
+    y0: _ToFloatMax1D,
     t: onp.ToFloat1D,
     args: tuple[()] = (),
     Dfun: _FuncTY[*tuple[()], _ToJac] | None = None,
@@ -140,7 +141,7 @@ def odeint(
 @overload  # args=<given>, full_output=False (default), tfirst=False (default)
 def odeint[*Ts](
     func: _FuncYT[*Ts, onp.ToFloat1D | float],
-    y0: onp.ToFloat1D | float,
+    y0: _ToFloatMax1D,
     t: onp.ToFloat1D,
     args: tuple[*Ts],
     Dfun: _FuncYT[*Ts, _ToJac] | None = None,
@@ -165,7 +166,7 @@ def odeint[*Ts](
 @overload  # args=<given>, full_output=False (default), *, tfirst=True
 def odeint[*Ts](
     func: _FuncTY[*Ts, onp.ToFloat1D | float],
-    y0: onp.ToFloat1D | float,
+    y0: _ToFloatMax1D,
     t: onp.ToFloat1D,
     args: tuple[*Ts],
     Dfun: _FuncTY[*Ts, _ToJac] | None = None,
@@ -191,7 +192,7 @@ def odeint[*Ts](
 @overload  # args=<given>, *, full_output=True, tfirst=False (default)
 def odeint[*Ts](
     func: _FuncYT[*Ts, onp.ToFloat1D | float],
-    y0: onp.ToFloat1D | float,
+    y0: _ToFloatMax1D,
     t: onp.ToFloat1D,
     args: tuple[*Ts],
     Dfun: _FuncYT[*Ts, _ToJac] | None = None,
@@ -217,7 +218,7 @@ def odeint[*Ts](
 @overload  # args=<given>, *, full_output=True, tfirst=True
 def odeint[*Ts](
     func: _FuncTY[*Ts, onp.ToFloat1D | float],
-    y0: onp.ToFloat1D | float,
+    y0: _ToFloatMax1D,
     t: onp.ToFloat1D,
     args: tuple[*Ts],
     Dfun: _FuncTY[*Ts, _ToJac] | None = None,
