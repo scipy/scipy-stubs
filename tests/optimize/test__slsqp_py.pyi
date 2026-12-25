@@ -10,6 +10,7 @@ _bounds: list[list[float | None]]
 _f64_2d: onp.Array2D[np.float64]
 
 def _func(x: onp.Array1D[np.float64]) -> float: ...
+def _func_1d(x: onp.Array1D[np.float64]) -> onp.Array1D[np.float64]: ...
 
 ###
 # fmin_slsqp
@@ -27,3 +28,6 @@ assert_subtype[str](fmin_slsqp(_func, [0.5, 0.5], full_output=True)[4])
 assert_type(fmin_slsqp(_func, [0.5, 0.5], iprint=False, full_output=True)[0], onp.Array1D[np.float64])
 
 assert_type(fmin_slsqp(lambda x: x[0], [0.5, 0.5]), onp.Array1D[np.float64])
+
+assert_type(fmin_slsqp(_func, [0.5, 0.5], eqcons=[_func_1d]), onp.Array1D[np.float64])
+assert_type(fmin_slsqp(_func, [0.5, 0.5], f_ieqcons=_func, fprime_ieqcons=_func_1d), onp.Array1D[np.float64])
