@@ -1,6 +1,7 @@
 from typing import Any, overload
 
 import numpy as np
+import numpy_typing_compat as nptc
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -48,7 +49,7 @@ def idctn[ShapeT: tuple[int, ...]](
 ) -> onp.Array[ShapeT, np.float32]: ...
 @overload
 def idctn[ShapeT: tuple[int, ...], DTypeT: np.dtype[_Inexact]](
-    x: onp.CanArray[ShapeT, DTypeT],
+    x: nptc.CanArray[ShapeT, DTypeT],
     type: DCTType = 2,
     s: onp.ToInt | onp.ToIntND | None = None,
     axes: AnyShape | None = None,
@@ -110,7 +111,7 @@ def idstn[ShapeT: tuple[int, ...]](
 ) -> onp.Array[ShapeT, np.float32]: ...
 @overload
 def idstn[ShapeT: tuple[int, ...], DTypeT: np.dtype[_Inexact]](
-    x: onp.CanArray[ShapeT, DTypeT],
+    x: nptc.CanArray[ShapeT, DTypeT],
     type: DCTType = 2,
     s: onp.ToInt | onp.ToIntND | None = None,
     axes: AnyShape | None = None,

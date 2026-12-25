@@ -1,3 +1,5 @@
+from typing import assert_type
+
 import numpy as np
 import optype.numpy as onp
 from optype.test import assert_subtype
@@ -71,6 +73,9 @@ c160_3d: onp.Array3D[np.complex256]
 _i64: np.int64
 
 ###
+
+# this must be the first call: pyright used to infer the fallback overload here
+assert_type(fft(f32_1d), onp.Array1D[np.complex64])
 
 ###
 
