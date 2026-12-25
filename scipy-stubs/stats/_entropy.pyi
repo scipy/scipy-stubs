@@ -346,7 +346,7 @@ def entropy(
 def differential_entropy[InexactT: npc.inexact](
     values: onp.ArrayND[InexactT, _JustAnyShape],
     *,
-    window_length: int | None = None,
+    window_length: onp.ToInt | None = None,
     base: onp.ToFloat | None = None,
     axis: int = 0,
     method: _DifferentialMethod = "auto",
@@ -357,7 +357,7 @@ def differential_entropy[InexactT: npc.inexact](
 def differential_entropy(
     values: onp.ArrayND[npc.integer | np.bool, _JustAnyShape],
     *,
-    window_length: int | None = None,
+    window_length: onp.ToInt | None = None,
     base: onp.ToFloat | None = None,
     axis: int = 0,
     method: _DifferentialMethod = "auto",
@@ -368,7 +368,7 @@ def differential_entropy(
 def differential_entropy[InexactT: npc.inexact](
     values: _ToArrayMaxND[InexactT, InexactT],
     *,
-    window_length: int | None = None,
+    window_length: onp.ToInt | None = None,
     base: onp.ToFloat | None = None,
     axis: None,
     method: _DifferentialMethod = "auto",
@@ -379,7 +379,7 @@ def differential_entropy[InexactT: npc.inexact](
 def differential_entropy[InexactT: npc.inexact](
     values: _ToArrayMax1D[InexactT, InexactT],
     *,
-    window_length: int | None = None,
+    window_length: onp.ToInt | None = None,
     base: onp.ToFloat | None = None,
     axis: int = 0,
     method: _DifferentialMethod = "auto",
@@ -390,7 +390,7 @@ def differential_entropy[InexactT: npc.inexact](
 def differential_entropy[InexactT: npc.inexact](
     values: onp.ToArrayStrict2D[InexactT, InexactT],
     *,
-    window_length: int | None = None,
+    window_length: onp.ToInt | None = None,
     base: onp.ToFloat | None = None,
     axis: int = 0,
     method: _DifferentialMethod = "auto",
@@ -401,7 +401,7 @@ def differential_entropy[InexactT: npc.inexact](
 def differential_entropy[InexactT: npc.inexact](
     values: onp.ToArrayStrict3D[InexactT, InexactT],
     *,
-    window_length: int | None = None,
+    window_length: onp.ToInt | None = None,
     base: onp.ToFloat | None = None,
     axis: int = 0,
     method: _DifferentialMethod = "auto",
@@ -412,7 +412,7 @@ def differential_entropy[InexactT: npc.inexact](
 def differential_entropy[InexactT: npc.inexact](
     values: onp.ToArrayND[InexactT, InexactT],
     *,
-    window_length: int | None = None,
+    window_length: onp.ToInt | None = None,
     base: onp.ToFloat | None = None,
     axis: int | tuple[int, ...] = 0,
     method: _DifferentialMethod = "auto",
@@ -423,7 +423,7 @@ def differential_entropy[InexactT: npc.inexact](
 def differential_entropy[InexactT: npc.inexact](
     values: onp.ToArrayND[InexactT, InexactT],
     *,
-    window_length: int | None = None,
+    window_length: onp.ToInt | None = None,
     base: onp.ToFloat | None = None,
     axis: int | tuple[int, ...] = 0,
     method: _DifferentialMethod = "auto",
@@ -434,7 +434,7 @@ def differential_entropy[InexactT: npc.inexact](
 def differential_entropy(
     values: _ToArrayMaxND[_AsF64, float],
     *,
-    window_length: int | None = None,
+    window_length: onp.ToInt | None = None,
     base: onp.ToFloat | None = None,
     axis: None,
     method: _DifferentialMethod = "auto",
@@ -445,7 +445,7 @@ def differential_entropy(
 def differential_entropy(
     values: _ToArrayMax1D[_AsF64, float],
     *,
-    window_length: int | None = None,
+    window_length: onp.ToInt | None = None,
     base: onp.ToFloat | None = None,
     axis: int = 0,
     method: _DifferentialMethod = "auto",
@@ -456,7 +456,7 @@ def differential_entropy(
 def differential_entropy(
     values: onp.ToArrayStrict2D[float, _AsF64],
     *,
-    window_length: int | None = None,
+    window_length: onp.ToInt | None = None,
     base: onp.ToFloat | None = None,
     axis: int = 0,
     method: _DifferentialMethod = "auto",
@@ -467,7 +467,7 @@ def differential_entropy(
 def differential_entropy(
     values: onp.ToArrayStrict3D[float, _AsF64],
     *,
-    window_length: int | None = None,
+    window_length: onp.ToInt | None = None,
     base: onp.ToFloat | None = None,
     axis: int = 0,
     method: _DifferentialMethod = "auto",
@@ -478,7 +478,7 @@ def differential_entropy(
 def differential_entropy(
     values: _ToArrayMaxND[_AsF64, float],
     *,
-    window_length: int | None = None,
+    window_length: onp.ToInt | None = None,
     base: onp.ToFloat | None = None,
     axis: int | tuple[int, ...] = 0,
     method: _DifferentialMethod = "auto",
@@ -489,7 +489,7 @@ def differential_entropy(
 def differential_entropy(
     values: _ToArrayMaxND[_AsF64, float],
     *,
-    window_length: int | None = None,
+    window_length: onp.ToInt | None = None,
     base: onp.ToFloat | None = None,
     axis: int | tuple[int, ...] = 0,
     method: _DifferentialMethod = "auto",
@@ -500,7 +500,7 @@ def differential_entropy(
 def differential_entropy(
     values: onp.ToJustComplex128_ND | onp.ToJustComplex128,
     *,
-    window_length: int | None = None,
+    window_length: onp.ToInt | None = None,
     base: onp.ToFloat | None = None,
     axis: None,
     method: _DifferentialMethod = "auto",
@@ -511,7 +511,7 @@ def differential_entropy(
 def differential_entropy(
     values: onp.ToJustComplex128Strict1D | onp.ToJustComplex128,
     *,
-    window_length: int | None = None,
+    window_length: onp.ToInt | None = None,
     base: onp.ToFloat | None = None,
     axis: int = 0,
     method: _DifferentialMethod = "auto",
@@ -522,7 +522,7 @@ def differential_entropy(
 def differential_entropy(
     values: onp.ToJustComplex128Strict2D,
     *,
-    window_length: int | None = None,
+    window_length: onp.ToInt | None = None,
     base: onp.ToFloat | None = None,
     axis: int = 0,
     method: _DifferentialMethod = "auto",
@@ -533,7 +533,7 @@ def differential_entropy(
 def differential_entropy(
     values: onp.ToJustComplex128Strict3D,
     *,
-    window_length: int | None = None,
+    window_length: onp.ToInt | None = None,
     base: onp.ToFloat | None = None,
     axis: int = 0,
     method: _DifferentialMethod = "auto",
@@ -544,7 +544,7 @@ def differential_entropy(
 def differential_entropy(
     values: onp.ToJustComplex128_ND | onp.ToJustComplex128,
     *,
-    window_length: int | None = None,
+    window_length: onp.ToInt | None = None,
     base: onp.ToFloat | None = None,
     axis: int | tuple[int, ...] = 0,
     method: _DifferentialMethod = "auto",
@@ -555,7 +555,7 @@ def differential_entropy(
 def differential_entropy(
     values: onp.ToJustComplex128_ND | onp.ToJustComplex128,
     *,
-    window_length: int | None = None,
+    window_length: onp.ToInt | None = None,
     base: onp.ToFloat | None = None,
     axis: int | tuple[int, ...] = 0,
     method: _DifferentialMethod = "auto",
@@ -566,7 +566,7 @@ def differential_entropy(
 def differential_entropy(
     values: onp.ToFloatND | onp.ToFloat,
     *,
-    window_length: int | None = None,
+    window_length: onp.ToInt | None = None,
     base: onp.ToFloat | None = None,
     axis: int | tuple[int, ...] | None = 0,
     method: _DifferentialMethod = "auto",
@@ -577,7 +577,7 @@ def differential_entropy(
 def differential_entropy(
     values: onp.ToFloatND | onp.ToFloat,
     *,
-    window_length: int | None = None,
+    window_length: onp.ToInt | None = None,
     base: onp.ToFloat | None = None,
     axis: int | tuple[int, ...] | None = 0,
     method: _DifferentialMethod = "auto",
@@ -588,7 +588,7 @@ def differential_entropy(
 def differential_entropy(
     values: onp.ToComplexND | onp.ToComplex,
     *,
-    window_length: int | None = None,
+    window_length: onp.ToInt | None = None,
     base: onp.ToFloat | None = None,
     axis: int | tuple[int, ...] | None = 0,
     method: _DifferentialMethod = "auto",
@@ -599,7 +599,7 @@ def differential_entropy(
 def differential_entropy(
     values: onp.ToComplexND | onp.ToComplex,
     *,
-    window_length: int | None = None,
+    window_length: onp.ToInt | None = None,
     base: onp.ToFloat | None = None,
     axis: int | tuple[int, ...] | None = 0,
     method: _DifferentialMethod = "auto",
