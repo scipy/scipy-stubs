@@ -108,7 +108,7 @@ def labeled_comprehension[ScalarT: npc.number | np.bool](
     index: onp.ToInt,
     func: _ComprehensionFunc[onp.ToComplex],
     out_dtype: _DTypeLike[ScalarT],
-    default: onp.ToFloat,
+    default: onp.ToFloat | None,
     pass_positions: bool = False,
 ) -> ScalarT: ...
 @overload
@@ -118,7 +118,7 @@ def labeled_comprehension[ScalarT: npc.number | np.bool](
     index: onp.ToIntND,
     func: _ComprehensionFunc[onp.ToComplex],
     out_dtype: _DTypeLike[ScalarT],
-    default: onp.ToFloat,
+    default: onp.ToFloat | None,
     pass_positions: bool = False,
 ) -> onp.ArrayND[ScalarT]: ...
 @overload
