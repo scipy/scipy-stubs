@@ -1,7 +1,7 @@
 from _typeshed import Incomplete
 from collections.abc import Sequence
 from types import ModuleType
-from typing import Any, Literal, LiteralString, overload, type_check_only
+from typing import Any, Literal, LiteralString, NewType, overload
 
 import numpy as np
 import optype.numpy as onp
@@ -28,8 +28,7 @@ type _OutTCKU1 = tuple[_TCKList, _Float1D]
 ###
 
 # `[t, c, k]` where `c` is a list; distinct from `list[Any]`, so that `splev` etc. can recognize it
-@type_check_only
-class _TCKList(list[Any]): ...
+_TCKList = NewType("_TCKList", list[Any])
 
 # NOTE: The docs are incorrect about the return type of `splgrep`
 @overload  # full_output: falsy = ...
