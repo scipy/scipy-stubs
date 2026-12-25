@@ -89,6 +89,7 @@ assert_type(minimize(_f_float, _f64_1d, method="SLSQP", constraints=None).fun, f
 
 assert_type(minimize(_f_float, _f64_1d, method="trust-constr").jac, onp.Array1D[np.float64] | Any)
 assert_type(minimize(_f_float, _f64_1d, method="BFGS").hess_inv, onp.Array2D[np.float64] | Any)
+assert_type(minimize(_f_float, _f64_1d, options={"return_all": True}).allvecs, list[onp.Array1D[np.float64 | Any]])
 
 assert_type(minimize(_f_float, _f64_1d, callback=_callback_x).fun, float)
 assert_type(minimize(_f_float, _f64_1d, callback=lambda p: _f64_1d_list.append(p.copy())).fun, float)

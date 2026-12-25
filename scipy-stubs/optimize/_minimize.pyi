@@ -196,6 +196,7 @@ class OptimizeResult(_OptimizeResult, Generic[_FunT_co]):
     hess: _Float2D  # requires `hess` or `hessp`
     hess_inv: _Float2D | Any  # requires `hess` or `hessp`, depends on solver
     nhev: int  # requires `hess` or `hessp`
+    allvecs: list[onp.Array1D[np.float64 | Any]]  # requires `options={"return_all": True}`
     final_simplex: tuple[_Float2D, _Float1D]  # requires method="Nelder-Mead"
     direc: _Float2D  # requires method="Powell"
     multipliers: _Float1D  # requires method="SLSQP"
