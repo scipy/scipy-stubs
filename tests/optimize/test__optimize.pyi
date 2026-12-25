@@ -59,6 +59,7 @@ assert_type(rosen(_f32_1d), np.float32)
 assert_type(rosen(_c64_1d), np.complex64)
 assert_type(rosen(_f32_2d), onp.Array1D[np.float32])
 assert_type(rosen((_f64_2d, _f64_2d)), onp.ArrayND[np.float64] | Any)
+assert_type(minimize(rosen, _x0, jac=rosen_der).fun, np.float64)
 
 ###
 # rosen_der
