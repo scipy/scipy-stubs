@@ -78,8 +78,11 @@ type _ToFloat = float | np.float32 | np.float64 | npc.integer
 type _ToFloat1D = Sequence[_ToFloat] | onp.CanArrayND[np.float32 | np.float64 | npc.integer]
 
 type _BandStop = L["butter", "cheby", "ellip"]
-type _FType0 = L["butter", "cheby1", "cheby2", "ellip"]
-type _FType = _FType0 | L["bessel"]
+type _FTypeAllPole = L["butter", "butterworth", "cheby1", "chebyshev1", "chebyshevi"]
+type _FTypeFiniteZero = L["cheby2", "chebyshev2", "chebyshevii", "ellip", "elliptic", "cauer"]
+type _FTypeBessel = L["bessel", "bessel_phase", "bessel_delay", "bessel_mag"]
+type _FType0 = _FTypeAllPole | _FTypeFiniteZero
+type _FType = _FType0 | _FTypeBessel
 type _BType0 = L["bandpass", "lowpass", "highpass", "bandstop"]
 type _BType = _BType0 | L["band", "pass", "bp", "bands", "stop", "bs", "low", "lp", "l", "high", "hp", "h"]
 type _BTypeSingle = L["l", "lp", "low", "lowpass", "h", "hp", "high", "highpass"]
@@ -660,7 +663,7 @@ def iirdesign(
     gpass: float,
     gstop: float,
     analog: onp.ToBool = False,
-    ftype: L["cheby2", "ellip"] = "ellip",
+    ftype: _FTypeFiniteZero = "ellip",
     *,
     output: L["zpk"],
     fs: float | None = None,
@@ -673,7 +676,7 @@ def iirdesign(
     gstop: float,
     analog: onp.ToBool = False,
     *,
-    ftype: L["butter", "cheby1"],
+    ftype: _FTypeAllPole,
     output: L["zpk"],
     fs: float | None = None,
 ) -> _ZPK[np.float64, np.complex128, np.float64]: ...
@@ -685,7 +688,7 @@ def iirdesign(
     gstop: float,
     analog: onp.ToBool = False,
     *,
-    ftype: L["butter", "cheby1"],
+    ftype: _FTypeAllPole,
     output: L["zpk"],
     fs: float | None = None,
 ) -> _ZPK[np.complex128, np.complex128, np.float64]: ...
@@ -750,7 +753,7 @@ def iirfilter(
     *,
     analog: onp.ToTrue,
     btype: _BTypeSingle,
-    ftype: L["butter", "cheby1", "bessel"] = "butter",
+    ftype: _FTypeAllPole | _FTypeBessel = "butter",
     output: L["zpk"],
     fs: float | None = None,
 ) -> _ZPK[np.float64, np.complex128, float]: ...
@@ -763,7 +766,7 @@ def iirfilter(
     *,
     btype: _BTypeSingle,
     analog: onp.ToFalse = False,
-    ftype: L["butter", "cheby1", "bessel"] = "butter",
+    ftype: _FTypeAllPole | _FTypeBessel = "butter",
     output: L["zpk"],
     fs: float | None = None,
 ) -> _ZPK[np.float64, np.complex128, np.float64]: ...
@@ -776,7 +779,7 @@ def iirfilter(
     *,
     analog: onp.ToTrue,
     btype: _BTypeSingle,
-    ftype: L["cheby2", "ellip"],
+    ftype: _FTypeFiniteZero,
     output: L["zpk"],
     fs: float | None = None,
 ) -> _ZPK[np.complex128, np.complex128, float]: ...
@@ -789,7 +792,7 @@ def iirfilter(
     *,
     btype: _BTypeSingle,
     analog: onp.ToFalse = False,
-    ftype: L["cheby2", "ellip"],
+    ftype: _FTypeFiniteZero,
     output: L["zpk"],
     fs: float | None = None,
 ) -> _ZPK[np.complex128, np.complex128, np.float64]: ...
