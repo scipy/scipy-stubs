@@ -6,7 +6,13 @@ import optype.numpy as onp
 
 from scipy.sparse import csr_array
 from scipy.sparse.linalg import LinearOperator, aslinearoperator
-from scipy.sparse.linalg._interface import IdentityOperator, MatrixLinearOperator, _CustomLinearOperator, _ProductLinearOperator
+from scipy.sparse.linalg._interface import (
+    IdentityOperator,
+    MatrixLinearOperator,
+    _CustomLinearOperator,
+    _ProductLinearOperator,
+    _ScaledLinearOperator,
+)
 
 _type_int: type[int]
 _type_float: type[float]
@@ -17,6 +23,8 @@ _3d: tuple[int, int, int]
 _nd: tuple[int, ...]
 _shape_any: Any
 _2d_np: tuple[np.int64, np.int64]
+
+_c64: np.complex64
 
 _2d_bool: onp.Array2D[np.bool]
 _2d_i64: onp.Array2D[np.int64]
@@ -105,12 +113,14 @@ assert_type(super(_Diag, _diag).__init__(), None)
 # LinearOperator.dot
 
 assert_type(aslinearoperator(_sp_f64).dot(_sp_f64), csr_array[Any] | Any)
+assert_type(_op_f64.dot(_c64), _ScaledLinearOperator[Any, tuple[int, int]])
 
 ###
 # LinearOperator.rdot
 
 assert_type(_op_f64.rdot(_op_c128), _ProductLinearOperator[np.complex128, np.float64, tuple[int, int]])
 assert_type(aslinearoperator(_sp_f64).rdot(_sp_f64), csr_array[Any] | Any)
+assert_type(_op_f64.rdot(_c64), _ScaledLinearOperator[Any, tuple[int, int]])
 
 ###
 # LinearOperator.__matmul__
