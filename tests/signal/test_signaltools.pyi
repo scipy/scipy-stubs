@@ -411,6 +411,7 @@ assert_type(order_filter(_f64_2d, _i16_2d, 0), onp.Array2D[np.float64])
 assert_type(order_filter(_py_f_2d, _f64_2d, 0), onp.ArrayND[np.float64])
 assert_type(order_filter(_i16_2d, _f64_2d, 0), onp.Array2D[np.int16])
 assert_type(order_filter(_f64_2d, _f64_2d, 0), onp.Array2D[np.float64])
+assert_type(order_filter([0.25, 0.5, 1.5], _f64_1d, 0), onp.ArrayND[np.float64])
 
 # medfilt
 
@@ -425,6 +426,7 @@ assert_type(medfilt(_py_f_2d), onp.ArrayND[np.float64])
 assert_type(medfilt(_i16_2d), onp.Array2D[np.int16])
 assert_type(medfilt(_f32_2d), onp.Array2D[np.float32])
 assert_type(medfilt(_f64_2d), onp.Array2D[np.float64])
+assert_type(medfilt([0.25, 0.5, 1.5]), onp.ArrayND[np.float64])
 
 # medfilt2d
 
