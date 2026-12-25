@@ -10,7 +10,6 @@ from ._fitpack_impl import bisplev, bisplrep, splprep, splrep
 __all__ = ["bisplev", "bisplrep", "insert", "spalde", "splantider", "splder", "splev", "splint", "splprep", "splrep", "sproot"]
 
 type _Float1D = onp.Array1D[np.float64]
-type _Float2D = onp.Array2D[np.float64]
 type _FloatND = onp.ArrayND[np.float64]
 
 type _Ext = Literal[0, 1, 2, 3]
@@ -51,10 +50,8 @@ def splint(a: onp.ToFloat, b: onp.ToFloat, tck: _ToTCKSeq, full_output: Literal[
 def splint(a: onp.ToFloat, b: onp.ToFloat, tck: _ToTCKSeq, full_output: Literal[True, 1]) -> tuple[float, None] | list[float]: ...
 
 # legacy
-@overload  # tck: BSpline
-def sproot(tck: BSpline, mest: int = 10) -> _Float1D | _Float2D: ...
-@overload  # tck: 1-d
-def sproot(tck: _ToTCK1D, mest: int = 10) -> _Float1D: ...
+@overload  # tck: BSpline | 1-d
+def sproot(tck: BSpline | _ToTCK1D, mest: int = 10) -> _Float1D: ...
 @overload  # tck: 2-d
 def sproot(tck: _ToTCK2D, mest: int = 10) -> list[_Float1D]: ...
 @overload  # tck: ?-d
