@@ -84,23 +84,23 @@ INT_TYPES: tuple[type[int], type[npc.integer]] = ...
 
 class IndexMixin(Generic[_ScalarT_co, _ShapeT_co]):
     @overload  # ?d  (workaround)
-    def __getitem__[ST: _Scalar](self: IndexMixin[ST, _JustAnyShape], ix: _AsInt, /) -> coo_array[ST, tuple[int]] | Any: ...
+    def __getitem__[ST: _Scalar](self: IndexMixin[ST, _JustAnyShape], ix: _ToIndex1, /) -> coo_array[ST, tuple[int]] | Any: ...  # type: ignore[overload-overlap]
     @overload
-    def __getitem__[ST: _Scalar](self: IndexMixin[ST, _1D], ix: _AsInt, /) -> ST: ...
+    def __getitem__[ST: _Scalar](self: IndexMixin[ST, _1D], ix: _ToIndex1, /) -> ST: ...  # type: ignore[overload-overlap]
     @overload
     def __getitem__[ST: _Scalar](self: IndexMixin[ST, _1D], ix: None, /) -> coo_array[ST, tuple[int, int]]: ...
     @overload
     def __getitem__[ST: _Scalar](self: IndexMixin[ST, _2D], ix: _ToIndex2, /) -> ST: ...  # type: ignore[overload-overlap]
+    @overload
+    def __getitem__[SelfMatrixT: spmatrix](self: SelfMatrixT, ixs: _ToIndex1Of2, /) -> SelfMatrixT: ...  # type: ignore[misc]
+    @overload
+    def __getitem__[ST: _Scalar](self: sparray[ST], ixs: _ToIndex1Of2, /) -> coo_array[ST, tuple[int]]: ...  # type: ignore[misc]
     @overload
     def __getitem__(self, ixs: _ToSlice1, /) -> Self: ...
     @overload
     def __getitem__[OutT](self: _CanInnerIndex[OutT, _2D], ixs: _ToIndex2Of2, /) -> OutT: ...
     @overload
     def __getitem__[Self2T: IndexMixin[Any, _2D]](self: Self2T, ixs: _ToSlice2, /) -> Self2T: ...
-    @overload
-    def __getitem__[SelfMatrixT: spmatrix](self: SelfMatrixT, ixs: _ToIndex1Of2, /) -> SelfMatrixT: ...  # type: ignore[misc]
-    @overload
-    def __getitem__[ST: _Scalar](self: sparray[ST], ixs: _ToIndex1Of2, /) -> coo_array[ST, tuple[int]]: ...  # type: ignore[misc]
     @overload
     def __getitem__(self, ixs: tuple[_AsInt | _ToSlice | onp.ToInt1D | None, ...], /) -> Any: ...
 
