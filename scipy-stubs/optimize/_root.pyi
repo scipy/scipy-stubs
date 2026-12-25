@@ -78,6 +78,17 @@ class _JacOptionsKrylov(TypedDict, total=False):
     inner_rtol: float
     inner_atol: float
     inner_maxiter: int
+    inner_x0: onp.ToComplex1D | None
+    inner_callback: Callable[[onp.Array1D[Any]], Unused] | Callable[[float], Unused] | None
+    inner_callback_type: Literal["x", "pr_norm", "legacy"]  # gmres
+    inner_restart: int | None  # gmres
+    inner_inner_m: int  # lgmres
+    inner_outer_v: list[tuple[onp.ArrayND[Any], onp.ArrayND[Any] | None]] | None  # lgmres
+    inner_store_outer_Av: bool  # lgmres
+    inner_prepend_outer_v: bool  # lgmres
+    inner_shift: float  # minres
+    inner_show: bool  # minres, tfqmr
+    inner_check: bool  # minres
     outer_k: int
 
 type _JacOptionsNonlin = _JacOptionsBroyden | _JacOptionsAnderson | _JacOptionsExcitingMixing | _JacOptionsKrylov

@@ -17,6 +17,7 @@ def _fn_f_2_23(x: onp.Array2D[np.float64]) -> tuple[list[list[float]], list[list
 def _fn_f_n_12(x: onp.ArrayND[np.float64]) -> tuple[list[float], list[list[float]]]: ...
 def _fn_c_n_12(x: onp.ArrayND[np.complex128]) -> tuple[list[complex], list[list[complex]]]: ...
 def _eta(k: int, x: onp.ArrayND[np.float64], f: onp.ArrayND[np.float64]) -> float: ...
+def _callback(xk: onp.Array1D[np.float64]) -> None: ...
 
 ###
 # root
@@ -69,6 +70,9 @@ assert_type(root(_fn_f_n_1, _x0_f, method="linearmixing").x, onp.ArrayND[np.floa
 assert_type(root(_fn_f_n_1, _x0_f, method="diagbroyden").x, onp.ArrayND[np.float64])
 assert_type(root(_fn_f_n_1, _x0_f, method="excitingmixing").x, onp.ArrayND[np.float64])
 assert_type(root(_fn_f_n_1, _x0_f, method="krylov").x, onp.ArrayND[np.float64])
+assert_type(
+    root(_fn_f_n_1, _x0_f, method="krylov", options={"jac_options": {"inner_callback": _callback}}).x, onp.ArrayND[np.float64]
+)
 assert_type(root(_fn_f_n_1, _x0_f, method="krylov", options={"jac_options": {"inner_M": _M_or_none}}).x, onp.ArrayND[np.float64])
 assert_type(root(_fn_f_n_1, _x0_f, method="krylov", options={"jac_options": {"method": minres}}).x, onp.ArrayND[np.float64])
 
