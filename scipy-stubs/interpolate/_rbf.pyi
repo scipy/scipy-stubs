@@ -3,6 +3,7 @@ from typing import Literal
 
 import numpy as np
 import optype.numpy as onp
+import optype.numpy.compat as npc
 
 __all__ = ["Rbf"]
 
@@ -10,9 +11,16 @@ __all__ = ["Rbf"]
 
 type _Mode = Literal["1-D", "N-D"]
 type _Function = (
-    Literal["multiquadric", "inverse", "gaussian", "linear", "cubic", "quintic", "thin_plate"]
+    Literal[
+        "multiquadric",
+        "inverse", "inverse_multiquadric", "inverse multiquadric",
+        "gaussian",
+        "linear", "cubic", "quintic",
+        "thin_plate", "thin-plate",
+    ]
+    | Callable[[Rbf, onp.Array2D[np.float64]], onp.ArrayND[npc.floating | npc.integer]]
     | Callable[[Rbf, float], onp.ToFloat]
-)
+)  # fmt: skip
 
 ###
 
@@ -37,7 +45,7 @@ class Rbf:
         /,
         *args: onp.ToFloat1D,
         function: _Function = ...,
-        epsilon: onp.ToFloat = ...,
+        epsilon: onp.ToFloat | None = None,
         smooth: onp.ToFloat = ...,
         norm: str | Callable[..., onp.ToFloat2D] = ...,
         mode: _Mode = ...,
