@@ -81,89 +81,93 @@ def trapezoid(
     y: onp.ToComplexND, x: onp.ToFloatND | None = None, dx: onp.ToFloat = 1.0, axis: int = -1
 ) -> onp.ArrayND[np.complex128 | Any] | Any: ...
 
+type _FloatOrInt = float | npc.integer
+type _ToF16 = op.JustFloat | op.JustInt | npc.floating16 | npc.integer8 | np.bool
 type _ToF32ND = onp.ToArrayND[bool, npc.floating32 | npc.floating16 | npc.integer16 | npc.integer8 | np.bool]
 type _ToF64ND = onp.ToArrayND[op.JustFloat | op.JustInt, npc.floating64 | npc.integer32 | npc.integer64]
 
 #
 @overload  # ?d +complex  (workaround)
 def simpson(
-    y: onp.ArrayND[npc.number | np.bool, _JustAnyShape], x: onp.ToFloatND | None = None, *, dx: float = 1.0, axis: int = -1
+    y: onp.ArrayND[npc.number | np.bool, _JustAnyShape], x: onp.ToFloatND | None = None, *, dx: onp.ToFloat = 1.0, axis: int = -1
 ) -> Any: ...
 @overload  # 1d T, +f
 def simpson[InexactT: npc.inexact64 | npc.inexact80](
-    y: onp.Array1D[InexactT], x: onp.ToFloatND | None = None, *, dx: float = 1.0, axis: int = -1
+    y: onp.Array1D[InexactT], x: onp.ToFloatND | None = None, *, dx: onp.ToFloat64 = 1.0, axis: int = -1
 ) -> InexactT: ...
 @overload  # 1d T:+c64, +f32
 def simpson[InexactT: npc.floating16 | npc.inexact32](
-    y: onp.Array1D[InexactT], x: _ToF32ND | None = None, *, dx: float = 1.0, axis: int = -1
+    y: onp.Array1D[InexactT], x: _ToF32ND | None = None, *, dx: op.Just[InexactT] | _ToF16 = ..., axis: int = -1
 ) -> InexactT: ...
 @overload  # 1d ~f32, +f64
-def simpson(y: onp.Array1D[npc.floating16 | npc.floating32], x: _ToF64ND, *, dx: float = 1.0, axis: int = -1) -> np.float64: ...
+def simpson(
+    y: onp.Array1D[npc.floating16 | npc.floating32], x: _ToF64ND, *, dx: onp.ToFloat64 = 1.0, axis: int = -1
+) -> np.float64: ...
 @overload  # 1d ~c64, +f64
-def simpson(y: onp.Array1D[npc.complexfloating64], x: _ToF64ND, *, dx: float = 1.0, axis: int = -1) -> np.complex128: ...
+def simpson(y: onp.Array1D[npc.complexfloating64], x: _ToF64ND, *, dx: onp.ToFloat64 = 1.0, axis: int = -1) -> np.complex128: ...
 @overload  # 1d +i64, +f
 def simpson(
-    y: onp.ToArrayStrict1D[float, npc.integer | np.bool], x: onp.ToFloatND | None = None, *, dx: float = 1.0, axis: int = -1
+    y: onp.ToArrayStrict1D[float, npc.integer | np.bool], x: onp.ToFloatND | None = None, *, dx: _FloatOrInt = 1.0, axis: int = -1
 ) -> np.float64: ...
 @overload  # 1d ~c128, +f
 def simpson(
-    y: onp.ToJustComplex128Strict1D, x: onp.ToFloatND | None = None, *, dx: float = 1.0, axis: int = -1
+    y: onp.ToJustComplex128Strict1D, x: onp.ToFloatND | None = None, *, dx: onp.ToFloat64 = 1.0, axis: int = -1
 ) -> np.complex128: ...
 @overload  # 2d T, +f
 def simpson[InexactT: npc.inexact64 | npc.inexact80](
-    y: onp.Array2D[InexactT], x: onp.ToFloatND | None = None, *, dx: float = 1.0, axis: int = -1
+    y: onp.Array2D[InexactT], x: onp.ToFloatND | None = None, *, dx: onp.ToFloat64 = 1.0, axis: int = -1
 ) -> onp.Array1D[InexactT]: ...
 @overload  # 2d f16|f32, +f32
 def simpson[InexactT: npc.floating16 | npc.inexact32](
-    y: onp.Array2D[InexactT], x: _ToF32ND | None = None, *, dx: float = 1.0, axis: int = -1
+    y: onp.Array2D[InexactT], x: _ToF32ND | None = None, *, dx: op.Just[InexactT] | _ToF16 = ..., axis: int = -1
 ) -> onp.Array1D[InexactT]: ...
 @overload  # 2d ~f16|f32, +f64
 def simpson(
-    y: onp.Array2D[npc.floating16 | npc.floating32], x: _ToF64ND, *, dx: float = 1.0, axis: int = -1
+    y: onp.Array2D[npc.floating16 | npc.floating32], x: _ToF64ND, *, dx: onp.ToFloat64 = 1.0, axis: int = -1
 ) -> onp.Array1D[np.float64]: ...
 @overload  # 2d ~c64, +f64
 def simpson(
-    y: onp.Array2D[npc.complexfloating64], x: _ToF64ND, *, dx: float = 1.0, axis: int = -1
+    y: onp.Array2D[npc.complexfloating64], x: _ToF64ND, *, dx: onp.ToFloat64 = 1.0, axis: int = -1
 ) -> onp.Array1D[np.complex128]: ...
 @overload  # 2d +i64, +f
 def simpson(
-    y: onp.ToArrayStrict2D[float, npc.integer | np.bool], x: onp.ToFloatND | None = None, *, dx: float = 1.0, axis: int = -1
+    y: onp.ToArrayStrict2D[float, npc.integer | np.bool], x: onp.ToFloatND | None = None, *, dx: _FloatOrInt = 1.0, axis: int = -1
 ) -> onp.Array1D[np.float64]: ...
 @overload  # 2d ~c128, +f
 def simpson(
-    y: onp.ToJustComplex128Strict2D, x: onp.ToFloatND | None = None, *, dx: float = 1.0, axis: int = -1
+    y: onp.ToJustComplex128Strict2D, x: onp.ToFloatND | None = None, *, dx: onp.ToFloat64 = 1.0, axis: int = -1
 ) -> onp.Array1D[np.complex128]: ...
 @overload  # Nd T, +f
 def simpson[InexactT: npc.inexact64 | npc.inexact80](
-    y: onp.ArrayND[InexactT], x: onp.ToFloatND | None = None, *, dx: float = 1.0, axis: int = -1
+    y: onp.ArrayND[InexactT], x: onp.ToFloatND | None = None, *, dx: onp.ToFloat64 = 1.0, axis: int = -1
 ) -> onp.ArrayND[InexactT] | Any: ...
 @overload  # Nd T, +f32
 def simpson[InexactT: npc.floating16 | npc.inexact32](
-    y: onp.ArrayND[InexactT], x: _ToF32ND | None = None, *, dx: float = 1.0, axis: int = -1
+    y: onp.ArrayND[InexactT], x: _ToF32ND | None = None, *, dx: op.Just[InexactT] | _ToF16 = ..., axis: int = -1
 ) -> onp.ArrayND[InexactT] | Any: ...
 @overload  # Nd ~f16|f32, +f64
 def simpson(
-    y: onp.ArrayND[npc.floating16 | npc.floating32], x: _ToF64ND, *, dx: float = 1.0, axis: int = -1
+    y: onp.ArrayND[npc.floating16 | npc.floating32], x: _ToF64ND, *, dx: onp.ToFloat64 = 1.0, axis: int = -1
 ) -> onp.ArrayND[np.float64] | Any: ...
 @overload  # Nd ~c64, +f64
 def simpson(
-    y: onp.ArrayND[npc.complexfloating64], x: _ToF64ND, *, dx: float = 1.0, axis: int = -1
+    y: onp.ArrayND[npc.complexfloating64], x: _ToF64ND, *, dx: onp.ToFloat64 = 1.0, axis: int = -1
 ) -> onp.ArrayND[np.complex128] | Any: ...
 @overload  # Nd +f64, +f
 def simpson(
-    y: onp.ToArrayND[float, npc.integer | np.bool], x: onp.ToFloatND | None = None, *, dx: float = 1.0, axis: int = -1
+    y: onp.ToArrayND[float, npc.integer | np.bool], x: onp.ToFloatND | None = None, *, dx: _FloatOrInt = 1.0, axis: int = -1
 ) -> onp.ArrayND[np.float64] | Any: ...
 @overload  # Nd ~c128, +f
 def simpson(
-    y: onp.ToJustComplex128_ND, x: onp.ToFloatND | None = None, *, dx: float = 1.0, axis: int = -1
+    y: onp.ToJustComplex128_ND, x: onp.ToFloatND | None = None, *, dx: onp.ToFloat64 = 1.0, axis: int = -1
 ) -> onp.ArrayND[np.complex128] | Any: ...
 @overload  # Nd +f
 def simpson(
-    y: onp.ToFloatND, x: onp.ToFloatND | None = None, *, dx: float = 1.0, axis: int = -1
+    y: onp.ToFloatND, x: onp.ToFloatND | None = None, *, dx: onp.ToFloat = 1.0, axis: int = -1
 ) -> onp.ArrayND[np.float64 | Any] | Any: ...
 @overload  # Nd +c
 def simpson(
-    y: onp.ToComplexND, x: onp.ToFloatND | None = None, *, dx: float = 1.0, axis: int = -1
+    y: onp.ToComplexND, x: onp.ToFloatND | None = None, *, dx: onp.ToFloat = 1.0, axis: int = -1
 ) -> onp.ArrayND[np.complex128 | Any] | Any: ...
 
 # NOTE: unlike `simpson`, this upcasts sub-64-bits sctypes
@@ -215,7 +219,7 @@ def romb(
 def cumulative_trapezoid[ShapeT: tuple[int, ...]](
     y: onp.ArrayND[npc.integer | np.bool, ShapeT],
     x: onp.ToFloatND | None = None,
-    dx: float = 1.0,
+    dx: _FloatOrInt = 1.0,
     axis: int = -1,
     initial: float | None = None,
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
@@ -223,7 +227,7 @@ def cumulative_trapezoid[ShapeT: tuple[int, ...]](
 def cumulative_trapezoid(
     y: onp.ToArrayStrict1D[float, npc.integer | np.bool],
     x: onp.ToFloatND | None = None,
-    dx: float = 1.0,
+    dx: _FloatOrInt = 1.0,
     axis: int = -1,
     initial: float | None = None,
 ) -> onp.Array1D[np.float64]: ...
@@ -231,7 +235,7 @@ def cumulative_trapezoid(
 def cumulative_trapezoid(
     y: onp.ToArrayStrict2D[float, npc.integer | np.bool],
     x: onp.ToFloatND | None = None,
-    dx: float = 1.0,
+    dx: _FloatOrInt = 1.0,
     axis: int = -1,
     initial: float | None = None,
 ) -> onp.Array2D[np.float64]: ...
@@ -239,7 +243,7 @@ def cumulative_trapezoid(
 def cumulative_trapezoid(
     y: onp.SequenceND[float | onp.CanArrayND[npc.integer | np.bool]],
     x: onp.ToFloatND | None = None,
-    dx: float = 1.0,
+    dx: _FloatOrInt = 1.0,
     axis: int = -1,
     initial: float | None = None,
 ) -> onp.ArrayND[np.float64]: ...
@@ -247,43 +251,63 @@ def cumulative_trapezoid(
 def cumulative_trapezoid[InexactT: npc.inexact64 | npc.inexact80, ShapeT: tuple[int, ...]](
     y: onp.ArrayND[InexactT, ShapeT],
     x: onp.ToFloatND | None = None,
-    dx: float = 1.0,
+    dx: onp.ToFloat64 = 1.0,
     axis: int = -1,
     initial: float | None = None,
 ) -> onp.ArrayND[InexactT, ShapeT]: ...
 @overload  # T:float16/inexact32, x:+f32 | None, shape known
 def cumulative_trapezoid[InexactT: npc.floating16 | npc.inexact32, ShapeT: tuple[int, ...]](
-    y: onp.ArrayND[InexactT, ShapeT], x: _ToF32ND | None = None, dx: float = 1.0, axis: int = -1, initial: float | None = None
+    y: onp.ArrayND[InexactT, ShapeT],
+    x: _ToF32ND | None = None,
+    dx: op.Just[InexactT] | _ToF16 = ...,
+    axis: int = -1,
+    initial: float | None = None,
 ) -> onp.ArrayND[InexactT, ShapeT]: ...
 @overload  # ~f16 | ~f32, x:+f64, shape known
 def cumulative_trapezoid[ShapeT: tuple[int, ...]](
     y: onp.ArrayND[npc.floating16 | npc.floating32, ShapeT],
     x: _ToF64ND,
-    dx: float = 1.0,
+    dx: onp.ToFloat64 = 1.0,
     axis: int = -1,
     initial: float | None = None,
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # ~c64, x:+f64, shape known
 def cumulative_trapezoid[ShapeT: tuple[int, ...]](
-    y: onp.ArrayND[npc.complexfloating64, ShapeT], x: _ToF64ND, dx: float = 1.0, axis: int = -1, initial: float | None = None
+    y: onp.ArrayND[npc.complexfloating64, ShapeT],
+    x: _ToF64ND,
+    dx: onp.ToFloat64 = 1.0,
+    axis: int = -1,
+    initial: float | None = None,
 ) -> onp.ArrayND[np.complex128, ShapeT]: ...
 @overload  # ~complex, shape 1d
 def cumulative_trapezoid(
-    y: onp.ToJustComplex128Strict1D, x: onp.ToFloatND | None = None, dx: float = 1.0, axis: int = -1, initial: float | None = None
+    y: onp.ToJustComplex128Strict1D,
+    x: onp.ToFloatND | None = None,
+    dx: onp.ToFloat64 = 1.0,
+    axis: int = -1,
+    initial: float | None = None,
 ) -> onp.Array1D[np.complex128]: ...
 @overload  # ~complex, shape 2d
 def cumulative_trapezoid(
-    y: onp.ToJustComplex128Strict2D, x: onp.ToFloatND | None = None, dx: float = 1.0, axis: int = -1, initial: float | None = None
+    y: onp.ToJustComplex128Strict2D,
+    x: onp.ToFloatND | None = None,
+    dx: onp.ToFloat64 = 1.0,
+    axis: int = -1,
+    initial: float | None = None,
 ) -> onp.Array2D[np.complex128]: ...
 @overload  # ~complex, shape unknown
 def cumulative_trapezoid(
-    y: onp.ToJustComplex128_ND, x: onp.ToFloatND | None = None, dx: float = 1.0, axis: int = -1, initial: float | None = None
+    y: onp.ToJustComplex128_ND,
+    x: onp.ToFloatND | None = None,
+    dx: onp.ToFloat64 = 1.0,
+    axis: int = -1,
+    initial: float | None = None,
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # fallback
 def cumulative_trapezoid(
     y: onp.ToJustFloatND | onp.ToJustComplexND,  # `ToComplexND` would overlap with the first overload
     x: onp.ToFloatND | None = None,
-    dx: float = 1.0,
+    dx: onp.ToFloat = 1.0,
     axis: int = -1,
     initial: float | None = None,
 ) -> onp.ArrayND[Any, tuple[int] | tuple[Any, ...]]: ...  # union is needed for pyright on `numpy<2.1`
