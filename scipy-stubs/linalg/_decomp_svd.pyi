@@ -72,7 +72,7 @@ def svd(
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # nd float32 | complex64, compute_uv=False (keyword)
 def svd(
-    a: onp.CanArrayND[npc.inexact32 | npc.number16 | npc.integer8 | np.bool],
+    a: onp.CanArrayND[npc.inexact32 | np.float16 | npc.integer16 | npc.integer8 | np.bool],
     full_matrices: bool = True,
     *,
     compute_uv: Literal[False],
