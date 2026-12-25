@@ -116,6 +116,7 @@ _f32_2d: onp.Array2D[np.float32]
 _f32_3d: onp.Array3D[np.float32]
 _f32_nd: onp.ArrayND[np.float32]
 
+_f64: np.float64
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 _f64_3d: onp.Array3D[np.float64]
@@ -184,6 +185,7 @@ assert_type(mode(_m_f64_nd).mode, onp.ArrayND[np.float64 | Any])  # pyrefly:igno
 assert_type(msign(-1), onp.Array0D[np.int_])
 assert_type(msign(-1.0), onp.Array0D[np.float64])
 assert_type(msign(-1j), onp.Array0D[np.complex128])
+assert_type(msign(_f64), onp.ArrayND[np.float64, tuple[int] | tuple[Any, ...]])
 assert_type(msign(_py_i_1d), onp.Array1D[np.int_])
 assert_type(msign(_py_f_2d), onp.ArrayND[np.float64])
 assert_type(msign(_py_c_1d), onp.Array1D[np.complex128])
