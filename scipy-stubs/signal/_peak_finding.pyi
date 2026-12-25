@@ -12,7 +12,9 @@ __all__ = ["argrelextrema", "argrelmax", "argrelmin", "find_peaks", "find_peaks_
 
 type _Mode = Literal["clip", "wrap"]
 type _PeakProminences = tuple[onp.Array1D[np.float64], onp.Array1D[np.intp], onp.Array1D[np.intp]]
-type _PeakCondition = float | onp.ToFloatND | Sequence[float | None]
+type _PeakCondition = (
+    onp.ToFloat | onp.ToFloatND | Sequence[onp.ToFloat | onp.ArrayND[npc.floating | npc.integer | np.bool] | None]
+)
 type _FnWavelet = (
     Callable[Concatenate[int, float, ...], onp.ToComplex1D]
     | Callable[Concatenate[np.intp, np.float64, ...], onp.ToComplex1D]
