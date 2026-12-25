@@ -51,6 +51,7 @@ f32_nd: onp.ArrayND[np.float32]
 f64_1d: onp.Array1D[np.float64]
 f64_2d: onp.Array2D[np.float64]
 f64_3d: onp.Array3D[np.float64]
+f64_4d: onp.ArrayND[np.float64, tuple[int, int, int, int]]
 f64_nd: onp.ArrayND[np.float64]
 f64_2d_list: list[onp.Array2D[np.float64]]
 f_nd: onp.ArrayND[np.float32 | np.float64]
@@ -68,6 +69,7 @@ c64_nd: onp.ArrayND[np.complex64]
 c128_1d: onp.Array1D[np.complex128]
 c128_2d: onp.Array2D[np.complex128]
 c128_3d: onp.Array3D[np.complex128]
+c128_4d: onp.ArrayND[np.complex128, tuple[int, int, int, int]]
 c128_nd: onp.ArrayND[np.complex128]
 
 c160_1d: onp.Array1D[np.complex256]
@@ -452,6 +454,9 @@ assert_type(det(py_b_3d), onp.Array1D[np.float64])
 assert_type(det(py_i_3d), onp.Array1D[np.float64])
 assert_type(det(py_f_3d), onp.Array1D[np.float64])
 assert_type(det(py_c_3d), onp.Array1D[np.complex128])
+
+assert_type(det(f64_4d), onp.ArrayND[np.float64] | Any)
+assert_type(det(c128_4d), onp.ArrayND[np.complex128] | Any)
 
 ###
 # lstsq
