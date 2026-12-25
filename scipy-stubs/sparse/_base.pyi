@@ -131,7 +131,9 @@ class _CanReal(Protocol[_T_co]):
 
 @final
 @type_check_only
-class _CanToCSR(Protocol[_T_co]):  # ruff: ignore[unused-private-protocol]  # used in `_dok` and `_lil`
+class _CanToCSR(Protocol[_T_co, _FormatT_co]):
+    @property
+    def format(self, /) -> _FormatT_co: ...
     def tocsr(self, /) -> _T_co: ...
 
 # `np.ndarray` is not hashable
@@ -938,12 +940,10 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     def __truediv__[ShapeT: tuple[Any, ...]](self, rhs: _spbase[Any, ShapeT], /) -> onp.ArrayND[Any, ShapeT]: ...
 
     #
-    @overload  # dok_array -> csr_array
-    def __pow__[ST: _Scalar, ShapeT: _1D | _2D](self: dok_array[ST, ShapeT], rhs: SupportsIndex, /) -> csr_array[ST, ShapeT]: ...
-    @overload  # lil_array -> csr_array
-    def __pow__[ST: _Scalar](self: lil_array[ST], rhs: SupportsIndex, /) -> csr_array[ST, _2D]: ...
-    @overload  # {coo,dok,lil}_matrix -> csr_matrix
-    def __pow__[ST: _Scalar](self: coo_matrix[ST] | dok_matrix[ST] | lil_matrix[ST], rhs: SupportsIndex, /) -> csr_matrix[ST]: ...
+    @overload  # {dok,lil}_{array,matrix} -> csr_{array,matrix}
+    def __pow__[OutT](self: _CanToCSR[OutT, L["dok", "lil"]], rhs: SupportsIndex, /) -> OutT: ...
+    @overload  # coo_matrix -> csr_matrix
+    def __pow__[ST: _Scalar](self: coo_matrix[ST], rhs: SupportsIndex, /) -> csr_matrix[ST]: ...
     @overload  # otherwise; Self -> Self
     def __pow__[SelfT: bsr_array | csc_array | csr_array | coo_array | dia_array | spmatrix](
         self: SelfT, rhs: SupportsIndex, /
@@ -1082,42 +1082,31 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     minimum = maximum
 
     # NOTE: the `power` format mappings for don't always match with `__pow__`
-    @overload  # {csr,dok}_array -> csr_array
+    @overload  # {csr,dok,lil}_{array,matrix} -> csr_{array,matrix}
+    def power[OutT](self: _CanToCSR[OutT, L["csr", "dok", "lil"]], /, n: SupportsIndex, dtype: None = None) -> OutT: ...
+    @overload  # {csr,dok,lil}_array -> csr_array, dtype=<known>
     def power[ST: _Scalar, ShapeT: _1D | _2D](
-        self: csr_array[ST, ShapeT] | dok_array[ST, ShapeT], /, n: SupportsIndex, dtype: None = None
+        self: _CanCSAsAny[csr_array[Any], ShapeT, L["csr", "dok", "lil"]], /, n: SupportsIndex, dtype: onp.ToDType[ST]
     ) -> csr_array[ST, ShapeT]: ...
-    @overload  # {csr,dok}_array -> csr_array, dtype=<known>
-    def power[ST: _Scalar, ShapeT: _1D | _2D](
-        self: csr_array[Any, ShapeT] | dok_array[Any, ShapeT], /, n: SupportsIndex, dtype: onp.ToDType[ST]
-    ) -> csr_array[ST, ShapeT]: ...
-    @overload  # {csr,dok}_array -> csr_array, dtype=<unknown>
-    def power[ShapeT: _1D | _2D](
-        self: csr_array[Any, ShapeT] | dok_array[Any, ShapeT], /, n: SupportsIndex, dtype: type[complex] | str
-    ) -> csr_array[Any, ShapeT]: ...
-    @overload  # lil_array -> csr_array
-    def power[ST: _Scalar](self: lil_array[ST], /, n: SupportsIndex, dtype: None = None) -> csr_array[ST, _2D]: ...
-    @overload  # lil_array -> csr_array, dtype=<known>
-    def power[ST: _Scalar](self: lil_array[Any], /, n: SupportsIndex, dtype: onp.ToDType[ST]) -> csr_array[ST, _2D]: ...
-    @overload  # lil_array -> csr_array, dtype=<unknown>
-    def power(self: lil_array[Any], /, n: SupportsIndex, dtype: type[complex] | str) -> csr_array[Any, _2D]: ...
-    @overload  # {csr,dok,lil}_matrix -> csr_matrix
-    def power[ST: _Scalar](
-        self: csr_matrix[ST] | dok_matrix[ST] | lil_matrix[ST], /, n: SupportsIndex, dtype: None = None
-    ) -> csr_matrix[ST]: ...
     @overload  # {csr,dok,lil}_matrix -> csr_matrix, dtype=<known>
     def power[ST: _Scalar](
-        self: csr_matrix | dok_matrix | lil_matrix, /, n: SupportsIndex, dtype: onp.ToDType[ST]
+        self: _CanCSAsAny[csr_matrix[Any], Any, L["csr", "dok", "lil"]], /, n: SupportsIndex, dtype: onp.ToDType[ST]
     ) -> csr_matrix[ST]: ...
-    @overload  # {csr,dok,lil}_matrix -> csr_matrix, dtype=<unknown>
-    def power(self: csr_matrix | dok_matrix | lil_matrix, /, n: SupportsIndex, dtype: type[complex] | str) -> csr_matrix[Any]: ...
+    @overload  # {csr,dok,lil}_{array,matrix} -> csr_{array,matrix}, dtype=<unknown>
+    def power[OutT](
+        self: _CanToCSR[_CanAsAny[OutT], L["csr", "dok", "lil"]], /, n: SupportsIndex, dtype: type[complex] | str
+    ) -> OutT: ...
     @overload  # otherwise, Self -> Self
     def power[SelfT: bsr_array | bsr_matrix | csc_array | csc_matrix | coo_array | coo_matrix | dia_array | dia_matrix](
         self: SelfT, /, n: SupportsIndex, dtype: None = None
     ) -> SelfT: ...
-    @overload  # otherwise; Self.__class__ -> Self.__class__ (erased type arguments), dtype=<unknown>
-    def power[SelfKindT: (bsr_array, bsr_matrix, csc_array, csc_matrix, coo_array, coo_matrix, dia_array, dia_matrix)](
-        self: SelfKindT, /, n: SupportsIndex, dtype: onp.ToDType[_Scalar] | type[complex] | str
-    ) -> SelfKindT: ...
+    @overload  # otherwise, dtype=<known> | <unknown>
+    def power[OutT](
+        self: _CanAsAny[OutT, L["bsr", "coo", "csc", "dia"]],
+        /,
+        n: SupportsIndex,
+        dtype: onp.ToDType[_Scalar] | type[complex] | str,
+    ) -> OutT: ...
     @overload  # fallback
     def power(self, /, n: onp.ToComplex, dtype: onp.AnyDType | None = None) -> Any: ...
 
