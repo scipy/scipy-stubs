@@ -205,19 +205,19 @@ def sum_labels[ScalarT: npc.inexact](
 ) -> ScalarT: ...
 @overload
 def sum_labels[ScalarT: npc.inexact](
-    input: onp.ToArrayND[ScalarT, ScalarT], labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None
+    input: onp.ToArrayND[ScalarT, ScalarT], labels: onp.ToFloat | onp.ToFloatND, index: onp.ToInt | None = None
 ) -> ScalarT: ...
 @overload
 def sum_labels(input: _AsUInt64OrND, labels: None = None, index: onp.ToInt | onp.ToIntND | None = None) -> np.uint64: ...
 @overload
-def sum_labels(input: _AsUInt64OrND, labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None) -> np.uint64: ...
+def sum_labels(input: _AsUInt64OrND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToInt | None = None) -> np.uint64: ...
 @overload
 def sum_labels(input: _AsInt64OrND, labels: None = None, index: onp.ToInt | onp.ToIntND | None = None) -> np.int64: ...
 @overload
-def sum_labels(input: _AsInt64OrND, labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None) -> np.int64: ...
+def sum_labels(input: _AsInt64OrND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToInt | None = None) -> np.int64: ...
 @overload
 def sum_labels(
-    input: onp.ToFloat64 | onp.ToFloat64_ND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND
+    input: onp.ToFloat64 | onp.ToFloat64_ND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
 ) -> onp.ArrayND[np.float64]: ...
 @overload
 def sum_labels(
@@ -225,7 +225,7 @@ def sum_labels(
 ) -> np.float64: ...
 @overload
 def sum_labels(
-    input: onp.ToJustFloat64 | onp.ToJustFloat64_ND, labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None
+    input: onp.ToJustFloat64 | onp.ToJustFloat64_ND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToInt | None = None
 ) -> np.float64: ...
 @overload
 def sum_labels(
@@ -233,7 +233,7 @@ def sum_labels(
 ) -> np.complex128: ...
 @overload
 def sum_labels(
-    input: onp.ToJustComplex128 | onp.ToJustComplex128_ND, labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None
+    input: onp.ToJustComplex128 | onp.ToJustComplex128_ND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToInt | None = None
 ) -> np.complex128: ...
 @overload
 def sum_labels(
@@ -241,7 +241,7 @@ def sum_labels(
 ) -> Any: ...
 @overload
 def sum_labels(
-    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None
+    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToInt | None = None
 ) -> Any: ...
 
 sum = sum_labels
@@ -253,29 +253,31 @@ def median[ScalarT: npc.inexact](
 ) -> ScalarT: ...
 @overload
 def median[ScalarT: npc.inexact](
-    input: onp.ToArrayND[ScalarT, ScalarT], labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None
+    input: onp.ToArrayND[ScalarT, ScalarT], labels: onp.ToFloat | onp.ToFloatND, index: onp.ToInt | None = None
 ) -> ScalarT: ...
 @overload
 def median[ScalarT: npc.inexact](
-    input: onp.ToArrayND[ScalarT, ScalarT], labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND
+    input: onp.ToArrayND[ScalarT, ScalarT], labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
 ) -> onp.ArrayND[ScalarT]: ...
 @overload
 def median(input: onp.ToInt | onp.ToIntND, labels: None = None, index: onp.ToInt | onp.ToIntND | None = None) -> np.float64: ...
 @overload
-def median(input: onp.ToInt | onp.ToIntND, labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None) -> np.float64: ...
+def median(input: onp.ToInt | onp.ToIntND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToInt | None = None) -> np.float64: ...
 @overload
-def median(input: onp.ToInt | onp.ToIntND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND) -> onp.ArrayND[np.float64]: ...
+def median(
+    input: onp.ToInt | onp.ToIntND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
+) -> onp.ArrayND[np.float64]: ...
 @overload
 def median(
     input: onp.ToJustFloat64 | onp.ToJustFloat64_ND, labels: None = None, index: onp.ToInt | onp.ToIntND | None = None
 ) -> np.float64: ...
 @overload
 def median(
-    input: onp.ToJustFloat64 | onp.ToJustFloat64_ND, labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None
+    input: onp.ToJustFloat64 | onp.ToJustFloat64_ND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToInt | None = None
 ) -> np.float64: ...
 @overload
 def median(
-    input: onp.ToJustFloat64 | onp.ToJustFloat64_ND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND
+    input: onp.ToJustFloat64 | onp.ToJustFloat64_ND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
 ) -> onp.ArrayND[np.float64]: ...
 @overload
 def median(
@@ -283,18 +285,22 @@ def median(
 ) -> np.complex128: ...
 @overload
 def median(
-    input: onp.ToJustComplex128 | onp.ToJustComplex128_ND, labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None
+    input: onp.ToJustComplex128 | onp.ToJustComplex128_ND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToInt | None = None
 ) -> np.complex128: ...
 @overload
 def median(
-    input: onp.ToJustComplex128 | onp.ToJustComplex128_ND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND
+    input: onp.ToJustComplex128 | onp.ToJustComplex128_ND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
 ) -> onp.ArrayND[np.complex128]: ...
 @overload
 def median(input: onp.ToComplex | onp.ToComplexND, labels: None = None, index: onp.ToInt | onp.ToIntND | None = None) -> Any: ...
 @overload
-def median(input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None) -> Any: ...
+def median(
+    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToInt | None = None
+) -> Any: ...
 @overload
-def median(input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND) -> onp.ArrayND[Any]: ...
+def median(
+    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
+) -> onp.ArrayND[Any]: ...
 
 # keep in sync with `variance` and `standard_deviation`
 @overload
@@ -303,7 +309,7 @@ def mean[ScalarT: npc.inexact80](
 ) -> ScalarT: ...
 @overload
 def mean[ScalarT: npc.inexact80](
-    input: onp.ToArrayND[ScalarT, ScalarT], labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None
+    input: onp.ToArrayND[ScalarT, ScalarT], labels: onp.ToFloat | onp.ToFloatND, index: onp.ToInt | None = None
 ) -> ScalarT: ...
 @overload
 def mean(
@@ -311,20 +317,20 @@ def mean(
 ) -> np.float64: ...
 @overload
 def mean(
-    input: onp.ToFloat64 | onp.ToFloat64_ND, labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None
+    input: onp.ToFloat64 | onp.ToFloat64_ND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToInt | None = None
 ) -> np.float64: ...
 @overload
 def mean(
-    input: onp.ToFloat64 | onp.ToFloat64_ND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND
+    input: onp.ToFloat64 | onp.ToFloat64_ND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
 ) -> onp.ArrayND[np.float64]: ...
 @overload
 def mean(input: _AsComplex128OrND, labels: None = None, index: onp.ToInt | onp.ToIntND | None = None) -> np.complex128: ...
 @overload
-def mean(input: _AsComplex128OrND, labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None) -> np.complex128: ...
+def mean(input: _AsComplex128OrND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToInt | None = None) -> np.complex128: ...
 @overload
 def mean(input: onp.ToComplex | onp.ToComplexND, labels: None = None, index: onp.ToInt | onp.ToIntND | None = None) -> Any: ...
 @overload
-def mean(input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None) -> Any: ...
+def mean(input: onp.ToComplex | onp.ToComplexND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToInt | None = None) -> Any: ...
 
 # keep in sync with `mean` and `standard_deviation`
 @overload
@@ -333,7 +339,7 @@ def variance[ScalarT: npc.inexact80](
 ) -> ScalarT: ...
 @overload
 def variance[ScalarT: npc.inexact80](
-    input: onp.ToArrayND[ScalarT, ScalarT], labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None
+    input: onp.ToArrayND[ScalarT, ScalarT], labels: onp.ToFloat | onp.ToFloatND, index: onp.ToInt | None = None
 ) -> ScalarT: ...
 @overload
 def variance(
@@ -341,22 +347,24 @@ def variance(
 ) -> np.float64: ...
 @overload
 def variance(
-    input: onp.ToFloat64 | onp.ToFloat64_ND, labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None
+    input: onp.ToFloat64 | onp.ToFloat64_ND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToInt | None = None
 ) -> np.float64: ...
 @overload
 def variance(
-    input: onp.ToFloat64 | onp.ToFloat64_ND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND
+    input: onp.ToFloat64 | onp.ToFloat64_ND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
 ) -> onp.ArrayND[np.float64]: ...
 @overload
 def variance(input: _AsComplex128OrND, labels: None = None, index: onp.ToInt | onp.ToIntND | None = None) -> np.complex128: ...
 @overload
-def variance(input: _AsComplex128OrND, labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None) -> np.complex128: ...
+def variance(input: _AsComplex128OrND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToInt | None = None) -> np.complex128: ...
 @overload
 def variance(
     input: onp.ToComplex | onp.ToComplexND, labels: None = None, index: onp.ToInt | onp.ToIntND | None = None
 ) -> Any: ...
 @overload
-def variance(input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None) -> Any: ...
+def variance(
+    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToInt | None = None
+) -> Any: ...
 
 # keep in sync with `mean` and `variance`
 @overload
@@ -365,7 +373,7 @@ def standard_deviation[ScalarT: npc.inexact80](
 ) -> ScalarT: ...
 @overload
 def standard_deviation[ScalarT: npc.inexact80](
-    input: onp.ToArrayND[ScalarT, ScalarT], labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None
+    input: onp.ToArrayND[ScalarT, ScalarT], labels: onp.ToFloat | onp.ToFloatND, index: onp.ToInt | None = None
 ) -> ScalarT: ...
 @overload
 def standard_deviation(
@@ -373,11 +381,11 @@ def standard_deviation(
 ) -> np.float64: ...
 @overload
 def standard_deviation(
-    input: onp.ToFloat64 | onp.ToFloat64_ND, labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None
+    input: onp.ToFloat64 | onp.ToFloat64_ND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToInt | None = None
 ) -> np.float64: ...
 @overload
 def standard_deviation(
-    input: onp.ToFloat64 | onp.ToFloat64_ND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND
+    input: onp.ToFloat64 | onp.ToFloat64_ND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
 ) -> onp.ArrayND[np.float64]: ...
 @overload
 def standard_deviation(
@@ -385,7 +393,7 @@ def standard_deviation(
 ) -> np.complex128: ...
 @overload
 def standard_deviation(
-    input: _AsComplex128OrND, labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None
+    input: _AsComplex128OrND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToInt | None = None
 ) -> np.complex128: ...
 @overload
 def standard_deviation(
@@ -393,198 +401,216 @@ def standard_deviation(
 ) -> Any: ...
 @overload
 def standard_deviation(
-    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: onp.ToInt | None = None
+    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToInt | None = None
 ) -> Any: ...
 
 # keep in sync with `maximum`
 @overload
 def minimum[ScalarT: npc.number | np.bool](
-    input: onp.ToArrayND[ScalarT, ScalarT], labels: onp.ToInt | onp.ToIntND | None = None, index: onp.ToInt | None = None
+    input: onp.ToArrayND[ScalarT, ScalarT], labels: onp.ToFloat | onp.ToFloatND | None = None, index: onp.ToInt | None = None
 ) -> ScalarT: ...
 @overload
 def minimum[ScalarT: npc.number | np.bool](
-    input: onp.ToArrayND[ScalarT, ScalarT], labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND
+    input: onp.ToArrayND[ScalarT, ScalarT], labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
 ) -> onp.ArrayND[ScalarT]: ...
 @overload
 def minimum(
-    input: onp.ToJustInt64 | onp.ToJustInt64_ND, labels: onp.ToInt | onp.ToIntND | None = None, index: onp.ToInt | None = None
+    input: onp.ToJustInt64 | onp.ToJustInt64_ND, labels: onp.ToFloat | onp.ToFloatND | None = None, index: onp.ToInt | None = None
 ) -> np.int64: ...
 @overload
 def minimum(
-    input: onp.ToJustInt64 | onp.ToJustInt64_ND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND
+    input: onp.ToJustInt64 | onp.ToJustInt64_ND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
 ) -> onp.ArrayND[np.int64]: ...
 @overload
 def minimum(
-    input: onp.ToJustFloat64 | onp.ToJustFloat64_ND, labels: onp.ToInt | onp.ToIntND | None = None, index: onp.ToInt | None = None
+    input: onp.ToJustFloat64 | onp.ToJustFloat64_ND,
+    labels: onp.ToFloat | onp.ToFloatND | None = None,
+    index: onp.ToInt | None = None,
 ) -> np.float64: ...
 @overload
 def minimum(
-    input: onp.ToJustFloat64 | onp.ToJustFloat64_ND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND
+    input: onp.ToJustFloat64 | onp.ToJustFloat64_ND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
 ) -> onp.ArrayND[np.float64]: ...
 @overload
 def minimum(
     input: onp.ToJustComplex128 | onp.ToJustComplex128_ND,
-    labels: onp.ToInt | onp.ToIntND | None = None,
+    labels: onp.ToFloat | onp.ToFloatND | None = None,
     index: onp.ToInt | None = None,
 ) -> np.complex128: ...
 @overload
 def minimum(
-    input: onp.ToJustComplex128 | onp.ToJustComplex128_ND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND
+    input: onp.ToJustComplex128 | onp.ToJustComplex128_ND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
 ) -> onp.ArrayND[np.complex128]: ...
 @overload
 def minimum(
-    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND | None = None, index: onp.ToInt | None = None
+    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToFloat | onp.ToFloatND | None = None, index: onp.ToInt | None = None
 ) -> Any: ...
 @overload
-def minimum(input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND) -> onp.ArrayND[Any]: ...
+def minimum(
+    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
+) -> onp.ArrayND[Any]: ...
 @overload
 def minimum(
     input: onp.ToComplex | onp.ToComplexND,
-    labels: onp.ToInt | onp.ToIntND | None = None,
+    labels: onp.ToFloat | onp.ToFloatND | None = None,
     index: onp.ToInt | onp.ToIntND | None = None,
 ) -> Any: ...
 
 # keep in sync with `minimum`
 @overload
 def maximum[ScalarT: npc.number | np.bool](
-    input: onp.ToArrayND[ScalarT, ScalarT], labels: onp.ToInt | onp.ToIntND | None = None, index: onp.ToInt | None = None
+    input: onp.ToArrayND[ScalarT, ScalarT], labels: onp.ToFloat | onp.ToFloatND | None = None, index: onp.ToInt | None = None
 ) -> ScalarT: ...
 @overload
 def maximum[ScalarT: npc.number | np.bool](
-    input: onp.ToArrayND[ScalarT, ScalarT], labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND
+    input: onp.ToArrayND[ScalarT, ScalarT], labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
 ) -> onp.ArrayND[ScalarT]: ...
 @overload
 def maximum(
-    input: onp.ToJustInt64 | onp.ToJustInt64_ND, labels: onp.ToInt | onp.ToIntND | None = None, index: onp.ToInt | None = None
+    input: onp.ToJustInt64 | onp.ToJustInt64_ND, labels: onp.ToFloat | onp.ToFloatND | None = None, index: onp.ToInt | None = None
 ) -> np.int64: ...
 @overload
 def maximum(
-    input: onp.ToJustInt64 | onp.ToJustInt64_ND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND
+    input: onp.ToJustInt64 | onp.ToJustInt64_ND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
 ) -> onp.ArrayND[np.int64]: ...
 @overload
 def maximum(
-    input: onp.ToJustFloat64 | onp.ToJustFloat64_ND, labels: onp.ToInt | onp.ToIntND | None = None, index: onp.ToInt | None = None
+    input: onp.ToJustFloat64 | onp.ToJustFloat64_ND,
+    labels: onp.ToFloat | onp.ToFloatND | None = None,
+    index: onp.ToInt | None = None,
 ) -> np.float64: ...
 @overload
 def maximum(
-    input: onp.ToJustFloat64 | onp.ToJustFloat64_ND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND
+    input: onp.ToJustFloat64 | onp.ToJustFloat64_ND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
 ) -> onp.ArrayND[np.float64]: ...
 @overload
 def maximum(
     input: onp.ToJustComplex128 | onp.ToJustComplex128_ND,
-    labels: onp.ToInt | onp.ToIntND | None = None,
+    labels: onp.ToFloat | onp.ToFloatND | None = None,
     index: onp.ToInt | None = None,
 ) -> np.complex128: ...
 @overload
 def maximum(
-    input: onp.ToJustComplex128 | onp.ToJustComplex128_ND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND
+    input: onp.ToJustComplex128 | onp.ToJustComplex128_ND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
 ) -> onp.ArrayND[np.complex128]: ...
 @overload
 def maximum(
-    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND | None = None, index: onp.ToInt | None = None
+    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToFloat | onp.ToFloatND | None = None, index: onp.ToInt | None = None
 ) -> Any: ...
 @overload
-def maximum(input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND) -> onp.ArrayND[Any]: ...
+def maximum(
+    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
+) -> onp.ArrayND[Any]: ...
 @overload
 def maximum(
     input: onp.ToComplex | onp.ToComplexND,
-    labels: onp.ToInt | onp.ToIntND | None = None,
+    labels: onp.ToFloat | onp.ToFloatND | None = None,
     index: onp.ToInt | onp.ToIntND | None = None,
 ) -> Any: ...
 
 #
 @overload
 def extrema(
-    input: onp.ToJustFloat64 | onp.ToJustFloat64_ND, labels: onp.ToInt | onp.ToIntND | None = None, index: onp.ToInt | None = None
+    input: onp.ToJustFloat64 | onp.ToJustFloat64_ND,
+    labels: onp.ToFloat | onp.ToFloatND | None = None,
+    index: onp.ToInt | None = None,
 ) -> _Extrema0D[np.float64]: ...
 @overload
 def extrema(
     input: onp.ToJustComplex128 | onp.ToJustComplex128_ND,
-    labels: onp.ToInt | onp.ToIntND | None = None,
+    labels: onp.ToFloat | onp.ToFloatND | None = None,
     index: onp.ToInt | None = None,
 ) -> _Extrema0D[np.complex128]: ...
 @overload
 def extrema[ScalarT: npc.number | np.bool](
-    input: _ArrayLike[ScalarT], labels: onp.ToInt | onp.ToIntND | None = None, index: onp.ToInt | None = None
+    input: _ArrayLike[ScalarT], labels: onp.ToFloat | onp.ToFloatND | None = None, index: onp.ToInt | None = None
 ) -> _Extrema0D[ScalarT]: ...
 @overload
 def extrema(
-    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND | None = None, index: onp.ToInt | None = None
+    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToFloat | onp.ToFloatND | None = None, index: onp.ToInt | None = None
 ) -> _Extrema0D[Any]: ...
 @overload
 def extrema(
-    input: onp.ToJustFloat64 | onp.ToJustFloat64_ND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND
+    input: onp.ToJustFloat64 | onp.ToJustFloat64_ND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
 ) -> _ExtremaND[np.float64]: ...
 @overload
 def extrema(
-    input: onp.ToJustComplex128 | onp.ToJustComplex128_ND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND
+    input: onp.ToJustComplex128 | onp.ToJustComplex128_ND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
 ) -> _ExtremaND[np.complex128]: ...
 @overload
 def extrema[ScalarT: npc.number | np.bool](
-    input: _ArrayLike[ScalarT], labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND
+    input: _ArrayLike[ScalarT], labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
 ) -> _ExtremaND[ScalarT]: ...
 @overload
-def extrema(input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND) -> _ExtremaND[Any]: ...
+def extrema(
+    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
+) -> _ExtremaND[Any]: ...
 @overload
 def extrema[ScalarT: npc.number | np.bool](
-    input: _ArrayLike[ScalarT], labels: onp.ToInt | onp.ToIntND | None = None, index: onp.ToInt | onp.ToIntND | None = None
+    input: _ArrayLike[ScalarT], labels: onp.ToFloat | onp.ToFloatND | None = None, index: onp.ToInt | onp.ToIntND | None = None
 ) -> _Extrema0D[ScalarT] | _ExtremaND[ScalarT]: ...
 @overload
 def extrema(
     input: onp.ToComplex | onp.ToComplexND,
-    labels: onp.ToInt | onp.ToIntND | None = None,
+    labels: onp.ToFloat | onp.ToFloatND | None = None,
     index: onp.ToInt | onp.ToIntND | None = None,
 ) -> _Extrema0D[Any] | _ExtremaND[Any]: ...
 
 # keep in sync with `maximum_position`
 @overload
 def minimum_position(
-    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND | None = None, index: onp.ToInt | None = None
+    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToFloat | onp.ToFloatND | None = None, index: onp.ToInt | None = None
 ) -> _Idx0D: ...
 @overload
-def minimum_position(input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND) -> _IdxND: ...
+def minimum_position(
+    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
+) -> _IdxND: ...
 @overload
 def minimum_position(
     input: onp.ToComplex | onp.ToComplexND,
-    labels: onp.ToInt | onp.ToIntND | None = None,
+    labels: onp.ToFloat | onp.ToFloatND | None = None,
     index: onp.ToInt | onp.ToIntND | None = None,
 ) -> _Idx0D | _IdxND: ...
 
 # keep in sync with `minimum_position`
 @overload
 def maximum_position(
-    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND | None = None, index: onp.ToInt | None = None
+    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToFloat | onp.ToFloatND | None = None, index: onp.ToInt | None = None
 ) -> _Idx0D: ...
 @overload
-def maximum_position(input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: onp.ToIntND) -> _IdxND: ...
+def maximum_position(
+    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
+) -> _IdxND: ...
 @overload
 def maximum_position(
     input: onp.ToComplex | onp.ToComplexND,
-    labels: onp.ToInt | onp.ToIntND | None = None,
+    labels: onp.ToFloat | onp.ToFloatND | None = None,
     index: onp.ToInt | onp.ToIntND | None = None,
 ) -> _Idx0D | _IdxND: ...
 
 #
 @overload
 def center_of_mass(
-    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND | None = None, index: onp.ToInt | None = None
+    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToFloat | onp.ToFloatND | None = None, index: onp.ToInt | None = None
 ) -> _Coord0D: ...
 @overload
 def center_of_mass(
     input: onp.ToComplex | onp.ToComplexND,
-    labels: onp.ToInt | onp.ToIntND,
+    labels: onp.ToFloat | onp.ToFloatND,
     index: Sequence[onp.ToInt] | onp.CanArray1D[npc.integer],
 ) -> _Coord1D: ...
 @overload
 def center_of_mass(input: onp.ToComplex | onp.ToComplexND, labels: None = None, *, index: onp.ToIntND) -> _Coord0D: ...
 @overload
 def center_of_mass(
-    input: onp.ToComplex | onp.ToComplexND, labels: onp.ToInt | onp.ToIntND, index: Sequence[Sequence[onp.ToInt | onp.ToIntND]]
+    input: onp.ToComplex | onp.ToComplexND,
+    labels: onp.ToFloat | onp.ToFloatND,
+    index: Sequence[Sequence[onp.ToInt | onp.ToIntND]],
 ) -> _CoordND: ...
 @overload
 def center_of_mass(
     input: onp.ToComplex | onp.ToComplexND,
-    labels: onp.ToInt | onp.ToIntND | None = None,
+    labels: onp.ToFloat | onp.ToFloatND | None = None,
     index: onp.ToInt | onp.ToIntND | None = None,
 ) -> _Coord0D | _Coord1D | _CoordND: ...
 
@@ -595,7 +621,7 @@ def histogram(
     min: onp.ToFloat,
     max: onp.ToFloat,
     bins: onp.ToInt,
-    labels: onp.ToInt | onp.ToIntND | None = None,
+    labels: onp.ToFloat | onp.ToFloatND | None = None,
     index: onp.ToInt | None = None,
 ) -> onp.Array1D[np.intp]: ...
 @overload
@@ -604,7 +630,7 @@ def histogram(
     min: onp.ToFloat,
     max: onp.ToFloat,
     bins: onp.ToInt,
-    labels: onp.ToInt | onp.ToIntND,
+    labels: onp.ToFloat | onp.ToFloatND,
     index: onp.ToIntND,
 ) -> onp.ArrayND[np.object_]: ...
 @overload
@@ -613,7 +639,7 @@ def histogram(
     min: onp.ToFloat,
     max: onp.ToFloat,
     bins: onp.ToInt,
-    labels: onp.ToInt | onp.ToIntND | None,
+    labels: onp.ToFloat | onp.ToFloatND | None,
     index: onp.ToInt | onp.ToIntND | None,
 ) -> onp.ArrayND[Any]: ...
 

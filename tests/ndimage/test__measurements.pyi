@@ -228,6 +228,7 @@ assert_type(mean(_f32_2d, _i32_1d, 1), np.float64)
 assert_type(mean(_i32_2d, _i32_1d, 1), np.float64)
 assert_type(mean(_c64_2d, _i32_1d, 1), np.complex128)
 assert_type(mean(_f80_2d, _i32_1d, 1), np.float128)
+assert_type(mean(_f64_2d, _f64_2d, 1), np.float64)
 assert_type(variance(_i32_2d, _i32_1d, 1), np.float64)
 assert_type(standard_deviation(_py_f_1d, [1, 2], 1), np.float64)
 assert_type(median(_f32_2d, _i32_1d, 1), np.float32)
@@ -306,6 +307,7 @@ assert_type(center_of_mass(_f64_2d, index=_intp_1d), tuple[np.float64, ...])
 # list of int indices -> _Coord1D
 assert_type(center_of_mass(_f64_2d, _i32_1d, [1, 2, 3]), list[tuple[np.float64, ...]])
 assert_type(center_of_mass(_f64_2d, _i32_1d, _intp_1d), list[tuple[np.float64, ...]])
+assert_type(center_of_mass(_f64_2d, _f32_2d, _intp_1d), list[tuple[np.float64, ...]])
 
 ###
 # histogram
@@ -313,6 +315,7 @@ assert_type(center_of_mass(_f64_2d, _i32_1d, _intp_1d), list[tuple[np.float64, .
 # no index / scalar index -> Array1D[np.intp]
 assert_type(histogram(_f64_2d, _f64_0d, _f64_0d, 10), onp.Array1D[np.intp])
 assert_type(histogram(_f64_2d, 0, 100, 10, _i32_1d, 1), onp.Array1D[np.intp])
+assert_type(histogram(_f64_2d, 0, 100, 10, _f64_2d, 1), onp.Array1D[np.intp])
 
 # array index -> ArrayND[np.object_]
 assert_type(histogram(_f64_2d, _f64_0d, _f64_0d, 10, _i32_1d, _intp_1d), onp.ArrayND[np.object_])
