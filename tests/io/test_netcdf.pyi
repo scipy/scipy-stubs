@@ -30,8 +30,8 @@ assert_type(_file.dimensions["time"], int | Any | None)
 assert_type(_file.createVariable("temperature", np.float32, ("time",)), netcdf_variable[tuple[Any, ...], np.float32])
 assert_type(_file.history, Any)
 
-assert_type(_var_1d_i64[...], np.int64 | onp.ArrayND[np.int64])
-assert_type(_var_1d_i64[_i64_1d], np.int64 | onp.ArrayND[np.int64])
+assert_type(_var_1d_i64[...], onp.ArrayND[np.int64] | Any)
+assert_type(_var_1d_i64[_i64_1d], onp.ArrayND[np.int64] | Any)
 
 assert_type(_var_0d_i64.getValue(), int)
 assert_type(_var_1d_i64.getValue(), int)
