@@ -69,6 +69,7 @@ assert_type(assoc_legendre_p_all(3, 2, np.float64(1.0), branch_cut=2, diff_n=2),
 
 # sph_legendre_p
 assert_type(sph_legendre_p(3, 2, 1.0), onp.Array1D[np.float64])
+assert_type(sph_legendre_p(_i64, _i64, 1.0), onp.Array1D[np.float64])
 assert_type(sph_legendre_p(n=3, m=2, theta=np.float32(1.0)), onp.Array1D[np.float64])
 assert_type(sph_legendre_p(n=3, m=2, theta=_f64_1d), _Float2_D)
 assert_type(sph_legendre_p(3, 2, 1.0, diff_n=True), onp.Array1D[np.float64])
