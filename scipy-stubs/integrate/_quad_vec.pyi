@@ -76,8 +76,9 @@ class _Bunch(Generic[_InexactT_co, _ShapeT_co]):  # undocumented
     integrals: onp.ArrayND[_InexactT_co, _ShapeT_co]
 
 # NOTE: Unlike `fixed_quad`, `quad_vec` evaluates `f` at scalar points, so the output
-# shape equals the shape of the returned array of `f` (no axis is reduced), and dtypes
-# below 64 bits precision are not upcast (the quadrature weights are python floats).
+# shape equals the shape of the returned array of `f` (no axis is reduced), but a 0d
+# result is returned as a scalar. Dtypes below 64 bits precision are not upcast (the
+# quadrature weights are python floats).
 # The `integrals` array of the "info dict" has one additional leading axis.
 
 #
@@ -131,7 +132,7 @@ def quad_vec[InexactT: npc.inexact](
     full_output: Literal[False] = False,
     *,
     args: tuple[object, ...] = (),
-) -> tuple[onp.ArrayND[InexactT], float]: ...
+) -> tuple[onp.ArrayND[InexactT] | Any, float]: ...
 @overload  # ?d T:inexact, full_output=True  (mypy & pyright workaround)
 def quad_vec[InexactT: npc.inexact](
     f: _Fun[onp.ArrayND[InexactT, _JustAnyShape]],
@@ -148,7 +149,7 @@ def quad_vec[InexactT: npc.inexact](
     *,
     full_output: Literal[True],
     args: tuple[object, ...] = (),
-) -> tuple[onp.ArrayND[InexactT], float, _Bunch[InexactT]]: ...
+) -> tuple[onp.ArrayND[InexactT] | Any, float, _Bunch[InexactT]]: ...
 @overload  # 1d T:inexact
 def quad_vec[InexactT: npc.inexact](
     f: _Fun[onp.Array1D[InexactT]],
@@ -233,7 +234,7 @@ def quad_vec[InexactT: npc.inexact](
     full_output: Literal[False] = False,
     *,
     args: tuple[object, ...] = (),
-) -> tuple[onp.ArrayND[InexactT], float]: ...
+) -> tuple[onp.ArrayND[InexactT] | Any, float]: ...
 @overload  # Nd T:inexact, full_output=True
 def quad_vec[InexactT: npc.inexact](
     f: _Fun[onp.ArrayND[InexactT]],
@@ -250,7 +251,7 @@ def quad_vec[InexactT: npc.inexact](
     *,
     full_output: Literal[True],
     args: tuple[object, ...] = (),
-) -> tuple[onp.ArrayND[InexactT], float, _Bunch[InexactT]]: ...
+) -> tuple[onp.ArrayND[InexactT] | Any, float, _Bunch[InexactT]]: ...
 @overload  # 0d +integer
 def quad_vec(
     f: _Fun[npc.integer | np.bool],
@@ -301,7 +302,7 @@ def quad_vec(
     full_output: Literal[False] = False,
     *,
     args: tuple[object, ...] = (),
-) -> tuple[onp.ArrayND[np.float64], float]: ...
+) -> tuple[onp.ArrayND[np.float64] | Any, float]: ...
 @overload  # ?d +integer, full_output=True  (mypy & pyright workaround)
 def quad_vec(
     f: _Fun[onp.ArrayND[npc.integer | np.bool, _JustAnyShape]],
@@ -318,7 +319,7 @@ def quad_vec(
     *,
     full_output: Literal[True],
     args: tuple[object, ...] = (),
-) -> tuple[onp.ArrayND[np.float64], float, _Bunch[np.float64]]: ...
+) -> tuple[onp.ArrayND[np.float64] | Any, float, _Bunch[np.float64]]: ...
 @overload  # 1d +integer
 def quad_vec(
     f: _Fun[onp.Array1D[npc.integer | np.bool]],
@@ -403,7 +404,7 @@ def quad_vec(
     full_output: Literal[False] = False,
     *,
     args: tuple[object, ...] = (),
-) -> tuple[onp.ArrayND[np.float64], float]: ...
+) -> tuple[onp.ArrayND[np.float64] | Any, float]: ...
 @overload  # Nd +integer, full_output=True
 def quad_vec(
     f: _Fun[onp.ArrayND[npc.integer | np.bool]],
@@ -420,7 +421,7 @@ def quad_vec(
     *,
     full_output: Literal[True],
     args: tuple[object, ...] = (),
-) -> tuple[onp.ArrayND[np.float64], float, _Bunch[np.float64]]: ...
+) -> tuple[onp.ArrayND[np.float64] | Any, float, _Bunch[np.float64]]: ...
 @overload  # 0d float
 def quad_vec(
     f: _Fun[float],

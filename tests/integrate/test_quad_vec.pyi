@@ -50,8 +50,8 @@ assert_type(quad_vec(_f_i64_2, 0.0, 1.0, full_output=True)[2].integrals, onp.Arr
 
 def _f_i64_n(x: float) -> npt.NDArray[np.int64]: ...
 
-assert_type(quad_vec(_f_i64_n, 0.0, 1.0), tuple[onp.ArrayND[np.float64], float])
-assert_type(quad_vec(_f_i64_n, 0.0, 1.0, full_output=True)[0], onp.ArrayND[np.float64])
+assert_type(quad_vec(_f_i64_n, 0.0, 1.0), tuple[onp.ArrayND[np.float64] | Any, float])
+assert_type(quad_vec(_f_i64_n, 0.0, 1.0, full_output=True)[0], onp.ArrayND[np.float64] | Any)
 assert_type(quad_vec(_f_i64_n, 0.0, 1.0, full_output=True)[1], float)
 assert_type(quad_vec(_f_i64_n, 0.0, 1.0, full_output=True)[2].integrals, onp.ArrayND[np.float64])
 
@@ -78,8 +78,8 @@ assert_type(quad_vec(_f_f32_2, 0.0, 1.0, full_output=True)[2].integrals, onp.Arr
 
 def _f_f32_n(x: float) -> npt.NDArray[np.float32]: ...
 
-assert_type(quad_vec(_f_f32_n, 0.0, 1.0), tuple[onp.ArrayND[np.float32], float])
-assert_type(quad_vec(_f_f32_n, 0.0, 1.0, full_output=True)[0], onp.ArrayND[np.float32])
+assert_type(quad_vec(_f_f32_n, 0.0, 1.0), tuple[onp.ArrayND[np.float32] | Any, float])
+assert_type(quad_vec(_f_f32_n, 0.0, 1.0, full_output=True)[0], onp.ArrayND[np.float32] | Any)
 assert_type(quad_vec(_f_f32_n, 0.0, 1.0, full_output=True)[1], float)
 assert_type(quad_vec(_f_f32_n, 0.0, 1.0, full_output=True)[2].integrals, onp.ArrayND[np.float32])
 
@@ -106,8 +106,8 @@ assert_type(quad_vec(_f_f64_2, 0.0, 1.0, full_output=True)[2].integrals, onp.Arr
 
 def _f_f64_n(x: float) -> npt.NDArray[np.float64]: ...
 
-assert_type(quad_vec(_f_f64_n, 0.0, 1.0), tuple[onp.ArrayND[np.float64], float])
-assert_type(quad_vec(_f_f64_n, 0.0, 1.0, full_output=True)[0], onp.ArrayND[np.float64])
+assert_type(quad_vec(_f_f64_n, 0.0, 1.0), tuple[onp.ArrayND[np.float64] | Any, float])
+assert_type(quad_vec(_f_f64_n, 0.0, 1.0, full_output=True)[0], onp.ArrayND[np.float64] | Any)
 assert_type(quad_vec(_f_f64_n, 0.0, 1.0, full_output=True)[1], float)
 assert_type(quad_vec(_f_f64_n, 0.0, 1.0, full_output=True)[2].integrals, onp.ArrayND[np.float64])
 
@@ -134,8 +134,8 @@ assert_type(quad_vec(_f_c64_2, 0.0, 1.0, full_output=True)[2].integrals, onp.Arr
 
 def _f_c64_n(x: float) -> npt.NDArray[np.complex64]: ...
 
-assert_type(quad_vec(_f_c64_n, 0.0, 1.0), tuple[onp.ArrayND[np.complex64], float])
-assert_type(quad_vec(_f_c64_n, 0.0, 1.0, full_output=True)[0], onp.ArrayND[np.complex64])
+assert_type(quad_vec(_f_c64_n, 0.0, 1.0), tuple[onp.ArrayND[np.complex64] | Any, float])
+assert_type(quad_vec(_f_c64_n, 0.0, 1.0, full_output=True)[0], onp.ArrayND[np.complex64] | Any)
 assert_type(quad_vec(_f_c64_n, 0.0, 1.0, full_output=True)[1], float)
 assert_type(quad_vec(_f_c64_n, 0.0, 1.0, full_output=True)[2].integrals, onp.ArrayND[np.complex64])
 
@@ -162,8 +162,8 @@ assert_type(quad_vec(_f_c128_2, 0.0, 1.0, full_output=True)[2].integrals, onp.Ar
 
 def _f_c128_n(x: float) -> npt.NDArray[np.complex128]: ...
 
-assert_type(quad_vec(_f_c128_n, 0.0, 1.0), tuple[onp.ArrayND[np.complex128], float])
-assert_type(quad_vec(_f_c128_n, 0.0, 1.0, full_output=True)[0], onp.ArrayND[np.complex128])
+assert_type(quad_vec(_f_c128_n, 0.0, 1.0), tuple[onp.ArrayND[np.complex128] | Any, float])
+assert_type(quad_vec(_f_c128_n, 0.0, 1.0, full_output=True)[0], onp.ArrayND[np.complex128] | Any)
 assert_type(quad_vec(_f_c128_n, 0.0, 1.0, full_output=True)[1], float)
 assert_type(quad_vec(_f_c128_n, 0.0, 1.0, full_output=True)[2].integrals, onp.ArrayND[np.complex128])
 
@@ -174,7 +174,7 @@ assert_type(quad_vec(_f_any, 0.0, 1.0, full_output=True)[0], Any)
 
 def _f_any_n(x: float) -> npt.NDArray[Any]: ...
 
-assert_type(quad_vec(_f_any_n, 0.0, 1.0)[0], onp.ArrayND[Any])
+assert_subtype[onp.ArrayND[Any]](quad_vec(_f_any_n, 0.0, 1.0)[0])
 
 assert_type(quad_vec(_f_f64_1, 0.0, 1.0, workers=_ex.map), tuple[onp.Array1D[np.float64], float])
 assert_subtype[tuple[onp.ArrayND[np.float64], float]](quad_vec(lambda x: x * _f64_nd, 0.0, 1.0))
