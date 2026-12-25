@@ -41,6 +41,7 @@ _uniform_1d_f64: Uniform[_1d, np.float64]
 _uniform_2d_f64: Uniform[_2d, np.float64]
 _uniform_3d_f64: Uniform[_3d, np.float64]
 _uniform_1nd_f64: Uniform[_1nd, np.float64]
+_uniform_nd_f64: Uniform[tuple[Any, ...], np.float64]
 
 _binomial_0d: Binomial[_0d]
 
@@ -230,6 +231,8 @@ assert_type(abs(_uniform_0d_f64), FoldedDistribution[Uniform[_0d, np.float64], n
 assert_type(abs(_uniform_1d_f64), FoldedDistribution[Uniform[_1d, np.float64], np.float64, _1d])
 assert_type(abs(_uniform_2d_f64), FoldedDistribution[Uniform[_2d, np.float64], np.float64, _2d])
 assert_type(abs(_uniform_3d_f64), FoldedDistribution[Uniform[_3d, np.float64], np.float64, _3d])
+assert_type(abs(_uniform_1nd_f64), FoldedDistribution[Uniform[_1nd, np.float64], np.float64, _1nd])
+assert_type(abs(_uniform_nd_f64), FoldedDistribution[Uniform[tuple[Any, ...], np.float64], np.float64, tuple[Any, ...]])
 
 # Mixture
 assert_type(Mixture([_uniform_0d_f64, _uniform_0d_f64]), Mixture[np.float64])
