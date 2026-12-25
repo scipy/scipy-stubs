@@ -680,6 +680,7 @@ assert_type(list(coo_vec), list[ScalarType])
 
 assert_type(coo_mat**2, sparse.csr_matrix[ScalarType])
 assert_type(dok_mat**2, sparse.csr_matrix[ScalarType])
+assert_type(_csr_arr_1d_f64**2, sparse.csr_array[np.float64, tuple[int]])
 
 ###
 # power

@@ -967,7 +967,7 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     @overload  # coo_matrix -> csr_matrix
     def __pow__[ST: _Scalar](self: coo_matrix[ST], rhs: SupportsIndex, /) -> csr_matrix[ST]: ...
     @overload  # otherwise; Self -> Self
-    def __pow__[SelfT: bsr_array | csc_array | csr_array | coo_array | dia_array | spmatrix](
+    def __pow__[SelfT: bsr_array | csc_array | csr_array[Any, Any] | coo_array | dia_array | spmatrix](
         self: SelfT, rhs: SupportsIndex, /
     ) -> SelfT: ...
     @overload  # fallback
