@@ -420,6 +420,9 @@ assert_type(_csr_arr_f64 / _py_f_1d, sparse.coo_array[Any])
 assert_type(_csr_mat_f64 / _py_f_2d, sparse.coo_matrix[Any])
 assert_type(_dia_arr_f64 / f64_2d, sparse.dia_array[Any])
 assert_type(_dia_mat_f64 / f64_2d, sparse.dia_matrix[Any])
+assert_type(_csr_arr_f80 / _csr_arr_f80, onp.Array2D[Any])
+assert_type(_csr_arr_f64 / _csr_arr_f80, onp.Array2D[np.float64])
+assert_type(_csr_mat_f80 / _csr_mat_f80, onp.Matrix[Any])
 
 # __add__ (same as __radd__)
 
