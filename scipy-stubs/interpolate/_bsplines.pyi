@@ -4,6 +4,7 @@ from typing import Any, Generic, Literal, Self, SupportsIndex, TypeVar, overload
 
 import numpy as np
 import optype.numpy as onp
+import optype.numpy.compat as npc
 
 from scipy.interpolate import CubicSpline
 from scipy.sparse import csr_array
@@ -12,7 +13,7 @@ __all__ = ["BSpline", "make_interp_spline", "make_lsq_spline", "make_smoothing_s
 
 ###
 
-_CT_co = TypeVar("_CT_co", bound=np.float64 | np.complex128, default=np.float64, covariant=True)
+_CT_co = TypeVar("_CT_co", bound=npc.inexact64, default=np.float64, covariant=True)
 
 type _Extrapolate = Literal["periodic"] | bool
 type _BCType = Literal["not-a-knot", "natural", "clamped", "periodic"]
@@ -97,19 +98,24 @@ class BSpline(Generic[_CT_co]):
     def basis_element(cls, t: onp.ToFloat1D, extrapolate: _Extrapolate = True) -> BSpline[np.float64]: ...
 
     #
+    @overload
     @classmethod
-    def from_power_basis(cls, pp: CubicSpline[_CT_co], bc_type: _BCType = "not-a-knot") -> Self: ...  # ty: ignore[invalid-generic-class]
+    def from_power_basis(cls, pp: CubicSpline[_CT_co], bc_type: _BCType = "not-a-knot") -> Self: ...
+    @overload
+    @classmethod
+    def from_power_basis[CT: npc.inexact64](cls, pp: CubicSpline[CT], bc_type: _BCType = "not-a-knot") -> BSpline[CT]: ...
 
     #
+    @overload
     @classmethod
     def construct_fast(
-        cls,
-        t: onp.ArrayND[np.float64],
-        c: onp.ArrayND[_CT_co],  # ty: ignore[invalid-generic-class]
-        k: int,
-        extrapolate: _Extrapolate = True,
-        axis: int = 0,
+        cls, t: onp.ArrayND[np.float64], c: onp.ArrayND[_CT_co], k: int, extrapolate: _Extrapolate = True, axis: int = 0
     ) -> Self: ...
+    @overload
+    @classmethod
+    def construct_fast[CT: npc.inexact64](
+        cls, t: onp.ArrayND[np.float64], c: onp.ArrayND[CT], k: int, extrapolate: _Extrapolate = True, axis: int = 0
+    ) -> BSpline[CT]: ...
 
     #
     @classmethod
