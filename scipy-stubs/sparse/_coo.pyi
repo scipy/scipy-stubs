@@ -38,7 +38,7 @@ type _ToBoolDType = type[bool | np.bool] | Literal["bool", "bool_", "b1", "|b1",
 # NOTE: mypy doesn't check the items of list literals for the recursive `onp.To*ND` aliases
 type _ToDense[T, ST: _Scalar] = onp.ToArray1D[T, ST] | onp.ToArray2D[T, ST] | onp.ToArray3D[T, ST]
 
-type _Axes = int | tuple[Sequence[int], Sequence[int]]
+type _Axes = int | Sequence[Sequence[int]]
 type _ToShapeMin3D = tuple[SupportsIndex, SupportsIndex, SupportsIndex, *tuple[SupportsIndex, ...]]  # ndim > 2
 
 type _IndexMask = _spbase[np.bool] | onp.ArrayND[np.bool]
@@ -102,7 +102,6 @@ class _coo_base(_data_matrix[_ScalarT_co, _ShapeT_co], _minmax_mixin[_ScalarT_co
 
     # NOTE: all combinations (self dtype, other dtype, self shape, other shape, self: array|matrix, other dense|sparse, axes)
     #   would  result in more overloads than that mypy has bugs (i.e. >1_200).
-    # NOTE: due to a bug in `axes`, only `int` can be used at the moment (passing a 2-tuple or 2-list raises `TypeError`)
     @overload  # sparse, sparse
     def tensordot[ST: _Scalar](self, /, other: _CanPromote[_ScalarT_co, ST, Any], axes: _Axes = 2) -> coo_array[ST] | Any: ...
     @overload  # sparse T, sparse T | bool

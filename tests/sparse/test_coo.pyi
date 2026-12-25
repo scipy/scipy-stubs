@@ -133,6 +133,7 @@ assert_type(_coo_f64.tensordot([[1j, 2j], [3j, 4j]], axes=1), onp.ArrayND[np.com
 assert_type(coo_arr.tensordot(_f32_2d, axes=1), onp.ArrayND[ScalarType] | Any)
 assert_type(coo_arr.tensordot([[True, False], [False, True]], axes=1), onp.ArrayND[ScalarType] | Any)
 assert_type(coo_arr.tensordot(_py_i_2d, axes=1), onp.ArrayND[Any] | Any)
+assert_type(coo_arr.tensordot(coo_arr, axes=[_py_i_1d, _py_i_1d]), coo_array[ScalarType] | Any)
 
 # __getitem__
 assert_type(coo_vec[_intp], ScalarType)
