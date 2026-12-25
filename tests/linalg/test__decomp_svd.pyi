@@ -2,6 +2,7 @@ from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
+import optype.numpy.compat as npc
 from optype.test import assert_subtype
 
 from scipy.linalg import diagsvd, null_space, orth, subspace_angles, svd, svdvals
@@ -27,6 +28,7 @@ _c64_nd: onp.ArrayND[np.complex64]
 _c128_nd: onp.ArrayND[np.complex128]
 _c160_nd: onp.ArrayND[np.complex256]
 _f_nd: onp.ArrayND[np.float32 | np.float64]
+_n_nd: onp.ArrayND[npc.number]
 
 _bool_2d: onp.Array2D[np.bool]
 _i8_2d: onp.Array2D[np.int8]
@@ -49,6 +51,8 @@ _f64_3d: onp.Array3D[np.float64]
 assert_type(svd(_py_i_2d), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64], onp.ArrayND[np.float64]])
 assert_type(svd(_py_f_2d), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64], onp.ArrayND[np.float64]])
 assert_type(svd(_py_c_2d), tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.float64], onp.ArrayND[np.complex128]])
+assert_type(svd(_bool_nd), tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32], onp.ArrayND[np.float32]])
+assert_type(svd(_i8_nd), tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32], onp.ArrayND[np.float32]])
 assert_type(svd(_f16_nd), tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32], onp.ArrayND[np.float32]])
 assert_type(svd(_f32_nd), tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32], onp.ArrayND[np.float32]])
 assert_type(svd(_f64_nd), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64], onp.ArrayND[np.float64]])
@@ -61,6 +65,8 @@ assert_type(svd(_f_nd), tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.floa
 assert_type(svd(_py_i_2d, compute_uv=False), onp.ArrayND[np.float64])
 assert_type(svd(_py_f_2d, compute_uv=False), onp.ArrayND[np.float64])
 assert_type(svd(_py_c_2d, compute_uv=False), onp.ArrayND[np.float64])
+assert_type(svd(_bool_nd, compute_uv=False), onp.ArrayND[np.float32])
+assert_type(svd(_i8_nd, compute_uv=False), onp.ArrayND[np.float32])
 assert_type(svd(_f16_nd, compute_uv=False), onp.ArrayND[np.float32])
 assert_type(svd(_f32_nd, compute_uv=False), onp.ArrayND[np.float32])
 assert_type(svd(_f64_nd, compute_uv=False), onp.ArrayND[np.float64])
@@ -69,6 +75,7 @@ assert_type(svd(_c64_nd, compute_uv=False), onp.ArrayND[np.float32])
 assert_type(svd(_c128_nd, compute_uv=False), onp.ArrayND[np.float64])
 assert_type(svd(_c160_nd, compute_uv=False), onp.ArrayND[np.float64])
 assert_type(svd(_f_nd, compute_uv=False), onp.ArrayND[np.float64 | Any])
+assert_type(svd(_n_nd, compute_uv=False), onp.ArrayND[np.float64 | Any])
 
 # svdvals
 
