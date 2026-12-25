@@ -37,6 +37,10 @@ from scipy.signal.windows import (
 
 ###
 
+_i64: np.int64
+
+###
+
 # get_window
 assert_type(signal_get_window("hann", 64), onp.Array1D[np.float64])
 assert_type(signal_get_window(4.0, 64), onp.Array1D[np.float64])
@@ -56,6 +60,7 @@ assert_type(get_window(("general_gaussian", 1.5, 3.0), 64), onp.Array1D[np.float
 assert_type(get_window(("dpss", 2, 4, True), 64), onp.Array1D[np.float64])
 assert_type(get_window("hann", 64, fftbins=False), onp.Array1D[np.float64])
 assert_type(get_window("hann", 64, xp=np), Any)
+assert_type(get_window("hann", _i64), onp.Array1D[np.float64])
 
 # barthann
 assert_type(barthann(64), onp.Array1D[np.float64])
@@ -95,6 +100,7 @@ assert_type(hamming(64, xp=np), Any)
 
 # hann
 assert_type(hann(64), onp.Array1D[np.float64])
+assert_type(hann(_i64), onp.Array1D[np.float64])
 assert_type(hann(64, xp=np), Any)
 
 # lanczos
@@ -156,7 +162,9 @@ assert_type(taylor(64, sll=25.5, xp=np), Any)
 
 # dpss
 assert_type(dpss(64, 3), onp.Array1D[np.float64])
+assert_type(dpss(_i64, 3), onp.Array1D[np.float64])
 assert_type(dpss(64, 3, 2), onp.Array2D[np.float64])
+assert_type(dpss(64, 3, _i64), onp.Array2D[np.float64])
 assert_type(dpss(64, 3, return_ratios=True), tuple[onp.Array1D[np.float64], onp.Array0D[np.float64]])
 assert_type(dpss(64, 3, 2, return_ratios=True), tuple[onp.Array2D[np.float64], onp.Array1D[np.float64]])
 assert_type(dpss(64, 3, 2, xp=np), Any)
