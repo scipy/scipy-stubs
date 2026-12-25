@@ -1,5 +1,6 @@
 # type-tests for `stats/_distribution_infrastructure.pyi`
 
+from collections.abc import Callable
 from typing import Any, assert_type, type_check_only
 
 import numpy as np
@@ -97,6 +98,16 @@ class _ICDFDuckRV:
     @property
     def support(self) -> tuple[float, float]: ...
     def icdf(self, x: onp.ArrayND[np.float64], quack: float) -> onp.ArrayND[np.float64]: ...
+
+@type_check_only
+class _ArraySupportDuckRV:
+    @property
+    def __make_distribution_version__(self) -> str: ...
+    @property
+    def parameters(self) -> dict[str, tuple[float, float]]: ...
+    @property
+    def support(self) -> tuple[float, Callable[..., onp.ArrayND[np.float64]]]: ...
+    def cdf(self, x: onp.ArrayND[np.float64], quack: float) -> onp.ArrayND[np.float64]: ...
 
 ###
 
@@ -223,6 +234,7 @@ assert_type(make_distribution(_DuckRV())(quack=_f64_1d).cdf(1.0), onp.Array1D[np
 assert_subtype[ContinuousDistribution[np.float64, _0d]](make_distribution(_MultiDuckRV())(quack=1.0))
 assert_type(make_distribution(_CDFDuckRV())(quack=_f64_1d).cdf(1.0), onp.Array1D[np.float64])
 assert_subtype[ContinuousDistribution[np.float64, _0d]](make_distribution(_ICDFDuckRV())(quack=1.0))
+assert_subtype[ContinuousDistribution[np.float64, _0d]](make_distribution(_ArraySupportDuckRV())(quack=1.0))
 assert_subtype[DiscreteDistribution[np.float64, _0d]](make_distribution(_DiscreteDuckRV())(n=9, p=0.5))
 assert_type(make_distribution(_DiscreteDuckRV())(n=_i64_1d, p=_f64_1d).cdf(1.0), onp.Array1D[np.float64])
 

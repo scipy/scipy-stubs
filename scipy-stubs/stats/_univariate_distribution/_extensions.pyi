@@ -45,7 +45,7 @@ type _ToJustIntMax2D = onp.ToJustIntStrict2D | _ToJustIntMax1D
 type _ToJustIntMax3D = onp.ToJustIntStrict3D | _ToJustIntMax2D
 type _ToJustIntMaxND = onp.ToJustIntND | onp.ToJustInt
 
-type _ParameterEndpoint = onp.ToFloat | Callable[..., onp.ToFloat] | str
+type _ParameterEndpoint = onp.ToFloat | _DuckMethod | str
 type _ParameterTuple = tuple[_ParameterEndpoint, _ParameterEndpoint]
 
 # NOTE: `TypedDict` with `NotRequired` cannot be used, because `NotRequired` does not
