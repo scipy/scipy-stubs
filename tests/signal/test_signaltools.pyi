@@ -494,6 +494,8 @@ assert_type(detrend(_f16_1d), onp.ArrayND[np.float64])
 assert_type(detrend(_f32_1d), onp.ArrayND[np.float32])
 assert_type(detrend(_c64_1d), onp.ArrayND[np.complex64])
 assert_type(detrend(_c128_1d), onp.ArrayND[np.complex128])
+assert_type(detrend(_f64_1d, type="l"), onp.ArrayND[np.float64])
+assert_type(detrend(_f64_1d, type="c"), onp.ArrayND[np.float64])
 
 # unique_roots
 
