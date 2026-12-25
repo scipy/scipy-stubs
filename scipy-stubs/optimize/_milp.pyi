@@ -66,7 +66,7 @@ class OptimizeResult(_OptimizeResult):
     mip_gap: _Float | None
 
 def milp(
-    c: onp.ToFloat1D,
+    c: onp.ToFloat | onp.ToFloat1D,
     *,
     integrality: onp.ToFloat | onp.ToFloat1D | None = None,
     bounds: Bounds | tuple[onp.ToFloat | onp.ToFloat1D, onp.ToFloat | onp.ToFloat1D] | None = None,
