@@ -323,7 +323,7 @@ def nonlin_solve(
 #
 def broyden1(
     F: _ResidFunc,
-    xin: onp.ToComplexND,
+    xin: onp.ToComplex | onp.ToComplexND,
     iter: onp.ToInt | None = None,
     alpha: onp.ToFloat | None = None,
     reduction_method: _ReductionMethod = "restart",
@@ -340,7 +340,7 @@ def broyden1(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 def broyden2(
     F: _ResidFunc,
-    xin: onp.ToComplexND,
+    xin: onp.ToComplex | onp.ToComplexND,
     iter: onp.ToInt | None = None,
     alpha: onp.ToFloat | None = None,
     reduction_method: _ReductionMethod = "restart",
@@ -357,7 +357,7 @@ def broyden2(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 def anderson(
     F: _ResidFunc,
-    xin: onp.ToComplexND,
+    xin: onp.ToComplex | onp.ToComplexND,
     iter: onp.ToInt | None = None,
     alpha: onp.ToFloat | None = None,
     w0: onp.ToFloat = 0.01,
@@ -374,7 +374,7 @@ def anderson(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 def linearmixing(
     F: _ResidFunc,
-    xin: onp.ToComplexND,
+    xin: onp.ToComplex | onp.ToComplexND,
     iter: onp.ToInt | None = None,
     alpha: onp.ToFloat | None = None,
     verbose: bool = False,
@@ -389,7 +389,7 @@ def linearmixing(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 def diagbroyden(
     F: _ResidFunc,
-    xin: onp.ToComplexND,
+    xin: onp.ToComplex | onp.ToComplexND,
     iter: onp.ToInt | None = None,
     alpha: onp.ToFloat | None = None,
     verbose: bool = False,
@@ -404,7 +404,7 @@ def diagbroyden(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 def excitingmixing(
     F: _ResidFunc,
-    xin: onp.ToComplexND,
+    xin: onp.ToComplex | onp.ToComplexND,
     iter: onp.ToInt | None = None,
     alpha: onp.ToFloat | None = None,
     alphamax: onp.ToFloat = 1.0,
@@ -420,7 +420,7 @@ def excitingmixing(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 def newton_krylov(
     F: _ResidFunc,
-    xin: onp.ToComplexND,
+    xin: onp.ToComplex | onp.ToComplexND,
     iter: onp.ToInt | None = None,
     rdiff: onp.ToFloat | None = None,
     method: _KrylovMethod = "lgmres",
