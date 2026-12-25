@@ -45,6 +45,10 @@ dense_1d_f128: np.ndarray[tuple[int], np.dtype[np.float128]]
 dense_1d_c128: np.ndarray[tuple[int], np.dtype[np.complex128]]
 _f64_1d: np.ndarray[tuple[int], np.dtype[np.float64]]
 _c64_1d: np.ndarray[tuple[int], np.dtype[np.complex64]]
+_f32_2d: np.ndarray[tuple[int, int], np.dtype[np.float32]]
+_f64_2d: np.ndarray[tuple[int, int], np.dtype[np.float64]]
+_f32_mat: np.matrix[tuple[int, int], np.dtype[np.float32]]
+_f64_mat: np.matrix[tuple[int, int], np.dtype[np.float64]]
 dense_2d: np.ndarray[tuple[int, int], np.dtype[ScalarType]]
 dense_1d_list: list[np.ndarray[tuple[int], np.dtype[ScalarType]]]
 dense_nd: np.ndarray[tuple[int, ...], np.dtype[ScalarType]]
@@ -266,7 +270,11 @@ assert_type(sparse.kron(csr_arr, _int_2d), Any)
 assert_type(sparse.kron(_int_2d, csr_mat), Any)
 assert_type(sparse.kron(csr_arr, int_list), Any)
 assert_type(sparse.kron(int_list, csr_mat), Any)
-sparse.kron(csr_arr, [[csr_arr, None]])  # type: ignore[type-var]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
+sparse.kron(csr_arr, [[csr_arr, None]])  # type: ignore[arg-type, type-var]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
+assert_type(sparse.kron(_f32_2d, _f64_2d), Any)
+assert_type(sparse.kron(_f32_mat, _f64_mat), Any)
+assert_type(sparse.kron(_f64_mat, _f64_2d, format="csr"), sparse.csr_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.kron(dense_2d, _coo_3d), Any)
 
 # kronsum
 assert_type(sparse.kronsum(any_mat, any_mat), sparse.csr_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
@@ -287,6 +295,8 @@ assert_type(sparse.kronsum(any_arr, dense_2d, format="lil"), sparse.lil_array[Sc
 assert_type(sparse.kronsum(dense_2d, any_arr, format="lil"), sparse.lil_array[ScalarType])
 assert_type(sparse.kronsum(csr_arr, _int_2d), Any)
 assert_type(sparse.kronsum(_int_2d, csr_mat), Any)
+assert_type(sparse.kronsum(_f32_2d, _f64_2d), Any)
+assert_type(sparse.kronsum(_f64_mat, _f64_mat), sparse.csr_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 ###
 # expand_dims

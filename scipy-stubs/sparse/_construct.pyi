@@ -63,10 +63,13 @@ type _SpMatrix[ScalarT: _Numeric] = (
 
 type _ToArray1D2D[ScalarT: _Numeric] = onp.CanArrayND[ScalarT] | Seq[ScalarT | Seq[ScalarT] | onp.CanArrayND[ScalarT]]
 type _ToDiagonals[ScalarT: _Numeric] = onp.CanArrayND[ScalarT] | Seq[ScalarT | Seq[ScalarT] | op.Just[onp.ArrayND[ScalarT]]]
-type _ToSpMatrix[ScalarT: _Numeric] = spmatrix[ScalarT] | onp.ToArray2D[Never, ScalarT]
+type _ToDense2D[ScalarT: _Numeric] = (
+    op.Just[onp.ArrayND[ScalarT]] | op.Just[onp.Matrix[ScalarT]] | Seq[Seq[ScalarT] | op.Just[onp.ArrayND[ScalarT]]]
+)
+type _ToSpMatrix[ScalarT: _Numeric] = spmatrix[ScalarT] | _ToDense2D[ScalarT]
 type _ToSparse1D[ScalarT: _Numeric] = _spbase[ScalarT, tuple[int]] | onp.ToArray1D[Never, ScalarT]
-type _ToSparse1D2D[ScalarT: _Numeric] = _spbase[ScalarT, tuple[int] | tuple[int, int]] | onp.ToArray2D[Never, ScalarT]
-type _ToSparse2D[ScalarT: _Numeric] = _spbase[ScalarT, tuple[int, int]] | onp.ToArray2D[Never, ScalarT]
+type _ToSparse1D2D[ScalarT: _Numeric] = _spbase[ScalarT, tuple[int] | tuple[int, int]] | _ToDense2D[ScalarT]
+type _ToSparse2D[ScalarT: _Numeric] = _spbase[ScalarT, tuple[int, int]] | _ToDense2D[ScalarT]
 
 type _FmtBSR = Literal["bsr"]
 type _FmtCOO = Literal["coo"]
@@ -1554,10 +1557,10 @@ def kron[ST: _Numeric](A: _ToSparse1D2D[ST], B: _SpArray2D[ST], format: _FmtDIA)
 def kron[ST: _Numeric](A: _ToSparse1D2D[ST], B: _SpArray2D[ST], format: _FmtDOK) -> _DOKArray2D[ST]: ...
 @overload  # A: sparray, B: sparse, format: "lil"
 def kron[ST: _Numeric](A: _ToSparse1D2D[ST], B: _SpArray2D[ST], format: _FmtLIL) -> lil_array[ST]: ...
-@overload  # A: sparse or array-like, B: sequence  (fallback)
-def kron(A: _spbase | _ToDense, B: Seq[_ToDenseItem], format: _Format | None = None) -> Any: ...
-@overload  # A: sequence, B: sparse or array-like  (fallback)
-def kron(A: Seq[_ToDenseItem], B: _spbase | _ToDense, format: _Format | None = None) -> Any: ...
+@overload  # A: sparse or array-like, B: array-like  (fallback)
+def kron(A: _spbase | _ToDense, B: _ToDense, format: _Format | None = None) -> Any: ...
+@overload  # A: array-like, B: sparse  (fallback)
+def kron(A: _ToDense, B: _spbase, format: _Format | None = None) -> Any: ...
 
 #
 @overload  # A: spmatrix or 2d array-like, B: spmatrix or 2d array-like, format: "csr" | None
@@ -1615,14 +1618,10 @@ def kronsum[ScalarT: _Numeric](A: _ToSparse2D[ScalarT], B: _SpArray2D[ScalarT], 
 def kronsum[ScalarT: _Numeric](A: _ToSparse2D[ScalarT], B: _SpArray2D[ScalarT], format: _FmtDOK) -> _DOKArray2D[ScalarT]: ...
 @overload  # A: sparse, B: sparray, format: "lil"
 def kronsum[ScalarT: _Numeric](A: _ToSparse2D[ScalarT], B: _SpArray2D[ScalarT], format: _FmtLIL) -> lil_array[ScalarT]: ...
-@overload  # A: sparse or 2d array-like, B: nested sequence  (fallback)
-def kronsum(
-    A: _spbase[Any, tuple[int, int]] | onp.ToComplex2D, B: Seq[onp.ToComplex1D], format: _Format | None = None
-) -> Any: ...
-@overload  # A: nested sequence, B: sparse or 2d array-like  (fallback)
-def kronsum(
-    A: Seq[onp.ToComplex1D], B: _spbase[Any, tuple[int, int]] | onp.ToComplex2D, format: _Format | None = None
-) -> Any: ...
+@overload  # A: sparse or 2d array-like, B: 2d array-like  (fallback)
+def kronsum(A: _spbase[Any, tuple[int, int]] | onp.ToComplex2D, B: onp.ToComplex2D, format: _Format | None = None) -> Any: ...
+@overload  # A: 2d array-like, B: sparse  (fallback)
+def kronsum(A: onp.ToComplex2D, B: _spbase[Any, tuple[int, int]], format: _Format | None = None) -> Any: ...
 
 # NOTE: keep in sync with `vstack`
 # NOTE: the bound of `T` stops mypy from joining blocks of different formats to `_spbase`
