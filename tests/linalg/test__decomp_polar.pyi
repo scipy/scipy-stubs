@@ -32,6 +32,8 @@ _f32_3d: onp.Array3D[np.float32]
 _f64_3d: onp.Array3D[np.float64]
 _c128_3d: onp.Array3D[np.complex128]
 
+_f64_nd: onp.ArrayND[np.float64]
+
 _any_2d: onp.Array2D[Any]
 _any_3d: onp.Array3D[Any]
 
@@ -57,6 +59,8 @@ assert_type(polar(_c160_2d), tuple[onp.Array2D[np.complex128], onp.Array2D[np.co
 assert_type(polar(_f32_3d), tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32]])
 assert_type(polar(_f64_3d), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])
 assert_type(polar(_c128_3d), tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]])
+
+assert_type(polar(_f64_nd), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])
 
 assert_subtype[tuple[onp.Array2D[np.float64], onp.Array2D[np.float64]]](polar(_any_2d))
 assert_subtype[tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]](polar(_any_3d))

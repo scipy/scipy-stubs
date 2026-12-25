@@ -126,6 +126,8 @@ assert_type(rq(_f32_3d), tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32]]
 assert_type(rq(_f64_3d), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])
 assert_type(rq(_c128_3d), tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]])
 
+assert_type(rq(_f64_nd), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])
+
 assert_type(rq(_f64_2d, mode="economic"), tuple[onp.Array2D[np.float64], onp.Array2D[np.float64]])
 assert_type(rq(_f64_2d, mode="r"), onp.Array2D[np.float64])
 assert_type(rq(_f64_3d, mode="r"), onp.ArrayND[np.float64])
@@ -133,6 +135,7 @@ assert_type(rq(_f32_2d, mode="r"), onp.Array2D[np.float32])
 assert_type(rq(_c64_2d, mode="r"), onp.Array2D[np.complex64])
 assert_type(rq(_c128_2d, mode="r"), onp.Array2D[np.complex128])
 assert_type(rq(_c128_3d, mode="r"), onp.ArrayND[np.complex128])
+assert_type(rq(_f64_nd, mode="r"), onp.ArrayND[np.float64])
 
 assert_type(rq(_bool_2d), tuple[onp.Array2D[np.float64 | Any], onp.Array2D[np.float64 | Any]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(rq(_f16_2d), tuple[onp.Array2D[np.float64 | Any], onp.Array2D[np.float64 | Any]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]

@@ -26,6 +26,7 @@ type _NoValueType = op.JustObject
 
 # workaround for mypy & pyright's failure to conform to the overload typing specification
 type _JustAnyShape = tuple[Never, Never, Never, Never]
+type _Inexact = npc.inexact64 | npc.inexact32
 
 ###
 
@@ -676,6 +677,14 @@ def qr_multiply(
 ) -> tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any], onp.ArrayND[np.int32]]: ...
 
 #
+@overload  # ?d ~f32 | ~f64 | ~c64 | ~c128, mode: {full, economic}  (workaround)
+def rq[ScalarT: _Inexact](
+    a: onp.ArrayND[ScalarT, _JustAnyShape],
+    overwrite_a: bool = False,
+    lwork: _NoValueType = ...,
+    mode: _ModeFullEcon = "full",
+    check_finite: bool = True,
+) -> _Tuple2[onp.ArrayND[ScalarT]]: ...
 @overload  # 2d +f64, mode: {full, economic}
 def rq(
     a: _AsF64Strict2D,
@@ -688,6 +697,15 @@ def rq(
 def rq(
     a: _AsF64ND, overwrite_a: bool = False, lwork: _NoValueType = ..., mode: _ModeFullEcon = "full", check_finite: bool = True
 ) -> _Tuple2[onp.ArrayND[np.float64]]: ...
+@overload  # ?d ~f32 | ~f64 | ~c64 | ~c128, mode: r  (workaround)
+def rq[ScalarT: _Inexact](
+    a: onp.ArrayND[ScalarT, _JustAnyShape],
+    overwrite_a: bool = False,
+    lwork: _NoValueType = ...,
+    *,
+    mode: _ModeR,
+    check_finite: bool = True,
+) -> onp.ArrayND[ScalarT]: ...
 @overload  # 2d +f64, mode: r
 def rq(
     a: _AsF64Strict2D, overwrite_a: bool = False, lwork: _NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
