@@ -104,6 +104,7 @@ _i64_1d: onp.Array1D[np.int64]
 _i64_2d: onp.Array2D[np.int64]
 _i64_nd: onp.ArrayND[np.int64]
 
+_f16_0d: np.float16
 _f16_1d: onp.Array1D[np.float16]
 _f16_2d: onp.Array2D[np.float16]
 _f16_nd: onp.ArrayND[np.float16]
@@ -1281,6 +1282,7 @@ assert_type(ttest_ind_from_stats(0, 1, 10, 0, 1, 10), Ttest_indResult[np.float64
 assert_type(ttest_ind_from_stats(_f64_0d, 1.0, _i64_0d, 0.0, 1.0, 10), Ttest_indResult[np.float64])
 assert_type(ttest_ind_from_stats(0.0, 1.0, 10.0, 0.0, 1.0, _f64_0d), Ttest_indResult[np.float64])
 assert_type(ttest_ind_from_stats(0.0, 1.0, 10, 0.0, 1.0, 10, equal_var=_bool_0d), Ttest_indResult[np.float64])
+assert_type(ttest_ind_from_stats(_f16_0d, 1.0, 10, 0.0, 1.0, 10), Ttest_indResult[np.float64 | Any])
 assert_type(ttest_ind_from_stats(_f32_0d, 1.0, 10, 0.0, 1.0, 10), Ttest_indResult[np.float32])
 assert_type(ttest_ind_from_stats(_f32_0d, _f64_0d, 10, _f32_0d, _f32_0d, 10), Ttest_indResult[np.float64 | Any])
 assert_type(ttest_ind_from_stats(_f32_0d, 1.0, _f64_0d, 0.0, 1.0, _f64_0d), Ttest_indResult[np.float64 | Any])
@@ -1288,6 +1290,7 @@ assert_type(ttest_ind_from_stats(_f32_0d, 1.0, _f64_0d, 0.0, 1.0, _f64_0d), Ttes
 assert_type(ttest_ind_from_stats(_f64_1d, _f64_1d, 10, _f64_1d, _f64_1d, 10), Ttest_indResult[onp.ArrayND[np.float64]])
 assert_type(ttest_ind_from_stats(_f64_1d, _f64_1d, _f64_1d, _f64_1d, _f64_1d, _f64_1d), Ttest_indResult[onp.ArrayND[np.float64]])
 assert_type(ttest_ind_from_stats(_i64_1d, 1.0, _i64_1d, 0.0, 1.0, 10), Ttest_indResult[onp.ArrayND[np.float64]])
+assert_type(ttest_ind_from_stats(_f16_1d, 1.0, 10, _f16_1d, 1.0, 10), Ttest_indResult[onp.ArrayND[np.float64 | Any]])
 assert_type(ttest_ind_from_stats(_f32_1d, 1.0, 10, _f32_1d, 1.0, 10), Ttest_indResult[onp.ArrayND[np.float32]])
 assert_type(ttest_ind_from_stats(_f32_1d, _f64_0d, 10, _f32_1d, 1.0, 10), Ttest_indResult[onp.ArrayND[np.float64 | Any]])
 assert_type(ttest_ind_from_stats(_f32_1d, 1.0, _i64_1d, 0.0, 1.0, 10), Ttest_indResult[onp.ArrayND[np.float64 | Any]])
