@@ -27,3 +27,4 @@ assert_type(r.rtol, float)
 
 assert_type(cubature(f, [0], [1], workers=_ex.map).estimate, onp.ArrayND[np.float64] | Any)
 assert_type(cubature(lambda x: x, [0], [1]).estimate, onp.ArrayND[np.float64] | Any)
+assert_type(cubature(f, [0], [1], max_subdivisions=None).subdivisions, int)

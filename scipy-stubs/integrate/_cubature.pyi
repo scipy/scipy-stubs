@@ -49,7 +49,7 @@ def cubature[VT, RT](
     rule: _Rule = "gk21",
     rtol: float = 1e-8,
     atol: float = 0,
-    max_subdivisions: int = 10_000,
+    max_subdivisions: int | None = 10_000,
     args: tuple[object, ...] = (),
     workers: int | Callable[[Callable[[VT], RT], Iterable[VT]], Iterable[RT]] = 1,
     points: Sequence[onp.ToFloat1D] | None = None,
