@@ -369,6 +369,7 @@ assert_type(sparse.hstack([csc_arr, csc_arr], format="dia", dtype=np.complex64),
 assert_type(sparse.hstack([csc_arr, csc_arr], format="dok", dtype=np.complex64), sparse.dok_array[np.complex64, tuple[int, int]])
 assert_type(sparse.hstack([csc_arr, csc_arr], format="lil", dtype=np.complex64), sparse.lil_array[np.complex64])
 assert_type(sparse.hstack([csr_mat, dense_2d]), Any)
+sparse.hstack([dia_arr, csr_arr]).tocsr()
 assert_type(sparse.hstack([csr_arr, None]), Any)
 
 ###
@@ -418,6 +419,7 @@ assert_type(sparse.vstack([csc_arr, csc_arr], format="dok", dtype=np.complex64),
 assert_type(sparse.vstack([csc_arr, csc_arr], format="lil", dtype=np.complex64), sparse.lil_array[np.complex64])
 assert_type(sparse.vstack([csr_arr, dense_1d], format="csr"), Any)
 assert_type(sparse.vstack([csr_arr, None], format="csr"), Any)
+sparse.vstack([dia_arr, csr_arr]).tocsr()
 
 ###
 # block_array
@@ -472,6 +474,7 @@ assert_type(sparse.bmat([[_spbase_2d, None]], dtype=_dtype_str), sparse.coo_arra
 assert_type(sparse.bmat(_blocks_mixed, dtype=_dtype_str), sparse.coo_array[Any, tuple[int, int]] | Any)
 assert_type(sparse.bmat([[csr_arr, dense_2d]]), Any)
 assert_type(sparse.bmat([[csr_arr, dense_2d]], dtype=np.complex64), Any)
+sparse.bmat([[dia_arr, csr_arr]]).tocsr()
 
 # block_diag
 assert_type(sparse.block_diag([any_arr, any_arr]), sparse.coo_array[ScalarType, tuple[int, int]])
