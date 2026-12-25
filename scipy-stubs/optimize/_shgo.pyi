@@ -1,5 +1,5 @@
 from collections.abc import Callable, Iterable, Sequence
-from typing import Any, Concatenate, Literal, Protocol, TypedDict, overload, type_check_only
+from typing import Any, Concatenate, Literal, NotRequired, Protocol, Required, TypedDict, overload, type_check_only
 
 import numpy as np
 import optype.numpy as onp
@@ -19,7 +19,7 @@ type _ToBounds = Sequence[tuple[onp.ToFloat | None, onp.ToFloat | None]] | onp.T
 type _SamplingMethod = Callable[[int, int], onp.ToFloat2D] | Literal["simplicial", "halton", "sobol"]
 
 @type_check_only
-class _SHGOOptions(TypedDict, total=False):
+class _SHGOOptionsBase(TypedDict, total=False):
     f_min: float
     f_tol: float
     maxiter: int
@@ -28,13 +28,20 @@ class _SHGOOptions(TypedDict, total=False):
     maxtime: float
     minhgrd: int
     symmetry: Sequence[int] | bool
-    jac: _Fun1D[onp.ToFloat1D] | bool  # gradient
     hess: _Fun1D[onp.ToFloat2D]
     hessp: Callable[Concatenate[onp.Array1D[np.float64], onp.Array1D[np.float64], ...], onp.ToFloat1D]
     minimize_every_iter: bool
     local_iter: int
     infty_constraints: bool
     disp: bool
+
+@type_check_only
+class _SHGOOptions(_SHGOOptionsBase):
+    jac: NotRequired[_Fun1D[onp.ToFloat1D] | bool]  # gradient
+
+@type_check_only
+class _SHGOOptionsJac(_SHGOOptionsBase):
+    jac: Required[Literal[True]]
 
 @type_check_only
 class _DoesMap(Protocol):
@@ -82,6 +89,21 @@ def shgo(
     *,
     minimizer_kwargs: MinimizerKwargsJacSHGO | dict[str, Any],
     options: _SHGOOptions | None = None,
+    sampling_method: _SamplingMethod = "simplicial",
+    workers: int | _DoesMap = 1,
+) -> OptimizeResult: ...
+@overload  # options={"jac": True, ...}
+def shgo(
+    func: _Fun1D[tuple[onp.ToFloat, onp.ToFloat1D]],
+    bounds: _ToBounds,
+    args: tuple[object, ...] = (),
+    constraints: Constraints | None = None,
+    n: int = 100,
+    iters: int = 1,
+    callback: Callable[[onp.Array1D[np.float64]], None] | None = None,
+    minimizer_kwargs: MinimizerKwargsSHGO | dict[str, Any] | None = None,
+    *,
+    options: _SHGOOptionsJac,
     sampling_method: _SamplingMethod = "simplicial",
     workers: int | _DoesMap = 1,
 ) -> OptimizeResult: ...
