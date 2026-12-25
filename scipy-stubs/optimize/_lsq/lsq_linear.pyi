@@ -1,8 +1,7 @@
-from typing import Final, Literal, SupportsIndex, type_check_only
+from typing import Any, Final, Literal, SupportsIndex, type_check_only
 
 import numpy as np
 import optype.numpy as onp
-import optype.numpy.compat as npc
 
 from scipy.optimize import OptimizeResult
 from scipy.optimize._typing import Bound
@@ -21,10 +20,10 @@ type _TerminationStatus = Literal[-1, 0, 1, 2, 3]
 class _OptimizeResult(OptimizeResult):
     x: _Float1D
     fun: _Float1D
-    cost: _Float
-    optimality: _Float
+    cost: np.float64 | Any
+    optimality: np.float64 | Any
     active_mask: onp.Array1D[np.intp | np.float64]
-    unbounded_sol: tuple[float | onp.ArrayND[npc.number], ...]
+    unbounded_sol: tuple[_Float1D, *tuple[Any, ...]]
     nit: int
     status: _TerminationStatus
     message: str
