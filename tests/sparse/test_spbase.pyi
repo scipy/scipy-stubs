@@ -739,14 +739,17 @@ assert_type(csr_arr.setdiag(1, _i64), None)
 _shape_1d: tuple[int]
 _shape_3d: tuple[int, int, int]
 _shape_nd: tuple[int, ...]
+_shape_list: list[int]
 
 assert_type(csr_arr.reshape(_shape_1d), sparse.coo_array[ScalarType, tuple[int]])
 assert_type(csr_arr.reshape(shape_2d), sparse.coo_array[ScalarType, tuple[int, int]])
 assert_type(csr_arr.reshape(3, 2), sparse.coo_array[ScalarType, tuple[int, int]])
 assert_type(csr_arr.reshape(_shape_3d), sparse.coo_array[ScalarType, tuple[int, int, int, *tuple[Any, ...]]])
 assert_type(csr_arr.reshape(_shape_nd), sparse.coo_array[ScalarType])
+assert_type(csr_arr.reshape(_shape_list), sparse.coo_array[ScalarType])
 assert_type(csr_mat.reshape(3, 2), sparse.coo_matrix[ScalarType])
 assert_type(lil_arr.reshape(3, 2), sparse.lil_array[ScalarType])
+assert_type(lil_arr.reshape(_shape_list), sparse.lil_array[ScalarType])
 assert_type(lil_mat.reshape(3, 2), sparse.lil_matrix[ScalarType])
 
 ###

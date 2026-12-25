@@ -1275,15 +1275,15 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     ) -> coo_array[ST, tuple[int, int, int, *tuple[Any, ...]]]: ...
     @overload  # sparray, ?d
     def reshape[ST: _Scalar](
-        self: sparray[ST], /, *shape: SupportsIndex | tuple[SupportsIndex, ...], order: L["C", "F"] = "C", copy: bool = False
+        self: sparray[ST], /, *shape: SupportsIndex | Sequence[SupportsIndex], order: L["C", "F"] = "C", copy: bool = False
     ) -> coo_array[ST]: ...
     @overload  # spmatrix
     def reshape[ST: _Scalar](
-        self: spmatrix[ST], /, *shape: SupportsIndex | tuple[SupportsIndex, ...], order: L["C", "F"] = "C", copy: bool = False
+        self: spmatrix[ST], /, *shape: SupportsIndex | Sequence[SupportsIndex], order: L["C", "F"] = "C", copy: bool = False
     ) -> coo_matrix[ST]: ...
     @overload  # fallback
     def reshape[ST: _Scalar](
-        self: _spbase[ST], /, *shape: SupportsIndex | tuple[SupportsIndex, ...], order: L["C", "F"] = "C", copy: bool = False
+        self: _spbase[ST], /, *shape: SupportsIndex | Sequence[SupportsIndex], order: L["C", "F"] = "C", copy: bool = False
     ) -> _spbase[ST]: ...
 
     #
