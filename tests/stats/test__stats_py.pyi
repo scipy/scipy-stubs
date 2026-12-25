@@ -1373,6 +1373,8 @@ assert_type(kstest(_f32_nd, _f32_nd, axis=None), KstestResult[np.float32, np.int
 assert_type(kstest(_f32_nd, _f32_nd, axis=(1, 2), keepdims=True), KstestResult[onp.ArrayND[np.float32], onp.ArrayND[np.int8]])
 assert_type(kstest(_f32_1d, _f64_1d), KstestResult[np.float64 | Any, np.int8])
 assert_type(kstest(_i64_1d, _f32_1d), KstestResult[np.float64 | Any, np.int8])
+assert_type(kstest(_f16_1d, _f32_1d), KstestResult[np.float64 | Any, np.int8])
+assert_type(kstest(_f16_2d, _f32_2d, axis=None), KstestResult[np.float64 | Any, np.int8])
 
 # tiecorrect
 
