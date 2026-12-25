@@ -98,6 +98,7 @@ assert_type(FloaterHormannInterpolator(_f32_1d, _f16_1d), FloaterHormannInterpol
 assert_type(FloaterHormannInterpolator(_f16_1d, _f32_1d), FloaterHormannInterpolator[np.float32, tuple[int]])
 assert_type(FloaterHormannInterpolator(_f32_1d, _c64_1d), FloaterHormannInterpolator[Any])
 assert_type(FloaterHormannInterpolator(_f64_1d, _f64_nd), FloaterHormannInterpolator[np.float64])
+assert_type(FloaterHormannInterpolator(_f64_1d, _f32_nd), FloaterHormannInterpolator[np.float64])
 assert_type(FloaterHormannInterpolator(_i64_1d, _f32_nd), FloaterHormannInterpolator[Any])
 assert_type(FloaterHormannInterpolator(_i64_1d, _f64_nd), FloaterHormannInterpolator[np.float64])
 assert_type(FloaterHormannInterpolator(_f64_1d, _c128_nd), FloaterHormannInterpolator[np.complex128])
