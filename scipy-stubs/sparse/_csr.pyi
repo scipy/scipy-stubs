@@ -425,7 +425,7 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         /,
         arg1: _ToMatrix[ST],
         shape: _ToShapeND | None = None,
-        dtype: onp.ToDType[ST] | None = None,
+        dtype: None = None,
         copy: bool = False,
         *,
         maxprint: int | None = None,
@@ -464,6 +464,30 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         *,
         dtype: onp.AnyBoolDType,
         copy: bool = False,
+        maxprint: int | None = None,
+    ) -> None: ...
+    @overload  # 2-d shape-like | 2-D, dtype: <known> (keyword)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
+    def __init__[IndexT: onp.ToJustInt1D](
+        self,
+        /,
+        arg1: onp.ToComplex2D | _spbase | _ToShape2D | _ToData[onp.ToArray1D[_Scalar, _Scalar], IndexT],
+        shape: _ToShapeND | None = None,
+        *,
+        dtype: onp.ToDType[_ScalarT_co],
+        copy: bool = False,
+        maxprint: int | None = None,
+    ) -> None: ...
+    @overload  # 2-D, dtype: <known> (positional)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
+    def __init__[IndexT: onp.ToJustInt1D](
+        self,
+        /,
+        arg1: onp.ToComplex2D | _spbase | _ToData[onp.ToArray1D[_Scalar, _Scalar], IndexT],
+        shape: _ToShapeND | None,
+        dtype: onp.ToDType[_ScalarT_co],
+        copy: bool = False,
+        *,
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d array-like bool, dtype: bool-like | None
@@ -512,30 +536,6 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
         dtype: onp.AnyComplex128DType | None = None,
         copy: bool = False,
         *,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # 2-D, dtype: <known> (positional)
-    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
-    def __init__[IndexT: onp.ToJustInt1D](
-        self,
-        /,
-        arg1: onp.ToComplex2D | _ToData[onp.ToArray1D[_Scalar, _Scalar], IndexT],
-        shape: _ToShapeND | None,
-        dtype: onp.ToDType[_ScalarT_co],
-        copy: bool = False,
-        *,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # 2-d shape-like | 2-D, dtype: <known> (keyword)
-    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
-    def __init__[IndexT: onp.ToJustInt1D](
-        self,
-        /,
-        arg1: onp.ToComplex2D | _ToShape2D | _ToData[onp.ToArray1D[_Scalar, _Scalar], IndexT],
-        shape: _ToShapeND | None = None,
-        *,
-        dtype: onp.ToDType[_ScalarT_co],
-        copy: bool = False,
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # dtype: <unknown>

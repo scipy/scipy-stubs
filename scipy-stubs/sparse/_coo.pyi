@@ -583,7 +583,7 @@ class coo_matrix(_coo_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
         /,
         arg1: _spbase[_ScalarT_co, _ShapeT_co] | onp.CanArrayND[_ScalarT_co],
         shape: _ShapeT_co | _ToShapeND | None = None,
-        dtype: onp.ToDType[_ScalarT_co] | None = None,
+        dtype: None = None,
         copy: bool = False,
         *,
         maxprint: int | None = None,
@@ -624,12 +624,12 @@ class coo_matrix(_coo_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 2-d shape-like, dtype: <known>
+    @overload  # 2-d shape-like | 2-D, dtype: <known> (keyword)
     @deprecated("Will be removed in SciPy 2.2.0 or later. Use `coo_array` instead.")
     def __init__[IndexT: onp.ToJustInt1D](
         self,
         /,
-        arg1: _ToShape2D | _ToData2D[_Scalar, IndexT],
+        arg1: _ToShape2D | onp.ToComplex2D | _spbase | _ToData[_Scalar, IndexT],
         shape: _ToShapeND | None = None,
         *,
         dtype: onp.ToDType[_ScalarT_co],
@@ -677,23 +677,11 @@ class coo_matrix(_coo_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
     def __init__[ST: _Scalar, IndexT: onp.ToJustInt1D](
         self: coo_matrix[ST],
         /,
-        arg1: onp.ToComplexStrict2D | _ToData2D[_Scalar, IndexT],
+        arg1: onp.ToComplex2D | _spbase | _ToData[_Scalar, IndexT],
         shape: _ToShapeND | None,
         dtype: onp.ToDType[ST],
         copy: bool = False,
         *,
-        maxprint: int | None = None,
-    ) -> None: ...
-    @overload  # 2-D, dtype: <known> (keyword)
-    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `coo_array` instead.")
-    def __init__[ST: _Scalar](
-        self: coo_matrix[ST],
-        /,
-        arg1: onp.ToComplexStrict2D,
-        shape: _ToShapeND | None = None,
-        *,
-        dtype: onp.ToDType[ST],
-        copy: bool = False,
         maxprint: int | None = None,
     ) -> None: ...
     @overload

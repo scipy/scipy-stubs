@@ -114,6 +114,8 @@ assert_type(csr_array(csr_arr, dtype=float), csr_array[np.float64, tuple[int, in
 assert_type(csr_array(_f32_nd, dtype=np.float64), csr_array[np.float64, tuple[Any, ...]])
 assert_type(csr_array(_f32_nd, dtype=float), csr_array[np.float64, tuple[Any, ...]])
 assert_type(csr_array(_i_2d, dtype=_float_opt), csr_array[Any])
+assert_type(csr_matrix(_f32_nd, dtype=np.float64), csr_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(csr_matrix(csr_mat, dtype=np.float64), csr_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 # https://github.com/scipy/scipy-stubs/issues/1060
 

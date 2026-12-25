@@ -85,6 +85,7 @@ assert_type(dok_array(dok_arr, dtype=np.float64), dok_array[np.float64, tuple[in
 assert_type(dok_array(dok_arr, None, np.float64), dok_array[np.float64, tuple[int, int]])
 assert_type(dok_array(dok_vec, None, np.float64), dok_array[np.float64, tuple[int]])
 assert_type(dok_array(dok_arr, dtype=float), dok_array[Any, tuple[Any, ...]])
+assert_type(dok_matrix(dok_mat, dtype=np.float64), dok_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 ###
 # DOK-specific tests
