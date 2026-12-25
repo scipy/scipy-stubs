@@ -58,7 +58,7 @@ def label(
     input: onp.ToComplex | onp.ToComplexND,
     structure: onp.ToComplex | onp.ToComplexND | None = None,
     *,
-    output: onp.ArrayND[np.int32 | np.intp],
+    output: onp.ArrayND[npc.floating64 | npc.floating32 | npc.integer],
 ) -> int: ...
 @overload  # output=<known dtype>
 def label[ScalarT: npc.number | np.bool](
