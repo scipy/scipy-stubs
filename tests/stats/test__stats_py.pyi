@@ -1541,6 +1541,7 @@ assert_type(energy_distance(_f64_1d, _f64_1d), np.float64)
 # expectile
 
 assert_type(expectile(_f64_1d), np.float64)
+assert_type(expectile(_f64_1d, _f32_0d), np.float64)
 assert_type(expectile(_f64_2d), onp.Array1D[np.float64])
 assert_type(expectile(_f64_3d), onp.ArrayND[np.float64] | Any)
 assert_type(expectile(_f64_nd), Any)
