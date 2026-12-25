@@ -165,7 +165,7 @@ def root[ScalarT: npc.inexact, ShapeT: tuple[int, ...]](
     x0: _ToComplexOrND,
     args: tuple[object, ...] = (),
     *,
-    method: Literal["df-sane"],
+    method: Literal["df-sane", "DF-SANE"],
     jac: None = None,
     tol: float | None = None,
     callback: _CallbackFn[ScalarT, ShapeT] | None = None,
