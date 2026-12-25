@@ -4,6 +4,7 @@ from typing import Any, Generic, Literal, Self, SupportsIndex, TypeVar, overload
 
 import numpy as np
 import optype.numpy as onp
+import optype.numpy.compat as npc
 
 from scipy.interpolate import CubicSpline
 from scipy.sparse import csr_array
@@ -108,9 +109,7 @@ class BSpline(Generic[_CT_co]):
     def from_power_basis(cls, pp: CubicSpline[_CT_co], bc_type: _BCType = "not-a-knot") -> Self: ...
     @overload
     @classmethod
-    def from_power_basis[CT: np.float64 | np.complex128](
-        cls, pp: CubicSpline[CT], bc_type: _BCType = "not-a-knot"
-    ) -> BSpline[CT]: ...
+    def from_power_basis[CT: npc.inexact64](cls, pp: CubicSpline[CT], bc_type: _BCType = "not-a-knot") -> BSpline[CT]: ...
 
     #
     @overload
@@ -120,7 +119,7 @@ class BSpline(Generic[_CT_co]):
     ) -> Self: ...
     @overload
     @classmethod
-    def construct_fast[CT: np.float64 | np.complex128](
+    def construct_fast[CT: npc.inexact64](
         cls, t: onp.ArrayND[np.float64], c: onp.ArrayND[CT], k: int, extrapolate: _Extrapolate = True, axis: int = 0
     ) -> BSpline[CT]: ...
 
