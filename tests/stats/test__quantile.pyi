@@ -18,6 +18,8 @@ _f64_nd: onp.ArrayND[np.float64]
 
 _i64_1d: onp.Array1D[np.int64]
 
+_f16_1d: onp.Array1D[np.float16]
+
 _f32_1d: onp.Array1D[np.float32]
 _f32_2d: onp.Array2D[np.float32]
 _f32_3d: onp.Array3D[np.float32]
@@ -151,3 +153,5 @@ assert_type(estimated_cdf(_f64_3d, _f32_1d), onp.ArrayND[np.float64])
 assert_type(estimated_cdf(_f32_3d, _f32_1d), onp.ArrayND[np.float32])
 assert_type(estimated_cdf(_f64_nd, _f32_1d), onp.ArrayND[np.float64])
 assert_type(estimated_cdf(_f32_nd, _f32_1d), onp.ArrayND[np.float32])
+assert_type(estimated_cdf(_f32_1d, _f16_1d), onp.ArrayND[np.float64 | Any])
+assert_type(estimated_cdf(_f16_1d, _f32_1d), onp.ArrayND[np.float64 | Any])

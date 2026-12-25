@@ -382,7 +382,7 @@ def estimated_cdf(
 @overload  # Nd float, Nd T
 def estimated_cdf[FloatT: npc.floating](
     x: onp.ToArrayND[float, FloatT],
-    y: onp.ToArrayND[FloatT, FloatT],
+    y: op.Just[onp.ArrayND[FloatT]],
     *,
     method: _QuantileMethod = "linear",
     axis: int | None = 0,
