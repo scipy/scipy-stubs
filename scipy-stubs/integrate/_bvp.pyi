@@ -87,7 +87,7 @@ class BVPResult(Generic[_InexactT]):
     x: Final[onp.Array1D[np.float64]]
     rms_residuals: Final[onp.Array1D[np.float64]]
     niter: Final[int]
-    status: Final[Literal[0, 1, 2]]
+    status: Final[Literal[0, 1, 2, 3]]
     message: Final[str]
     success: Final[bool]
 
