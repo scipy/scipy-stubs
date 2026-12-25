@@ -13,6 +13,7 @@ from scipy.integrate import cumulative_simpson, cumulative_trapezoid, fixed_quad
 ###
 
 _f_0d: float
+_f64_0d: np.float64
 _i64_0d: np.int64
 _f32_0d: np.float32
 _f64_arr_0d: onp.Array0D[np.float64]
@@ -23,11 +24,13 @@ float_2d: list[list[float]]
 complex_1d: list[complex]
 complex_2d: list[list[complex]]
 
+i8_1d: onp.Array1D[np.int8]
 i64_1d: onp.Array1D[np.int64]
 i64_2d: onp.Array2D[np.int64]
 i64_nd: onp.ArrayND[np.int64]
 i64_2d_list: list[onp.Array2D[np.int64]]
 
+f16_1d: onp.Array1D[np.float16]
 f32_1d: onp.Array1D[np.float32]
 f32_2d: onp.Array2D[np.float32]
 f32_nd: onp.ArrayND[np.float32]
@@ -114,6 +117,16 @@ assert_type(simpson(c128_1d), np.complex128)
 assert_type(simpson(c128_2d), onp.Array1D[np.complex128])
 assert_type(simpson(c128_nd), Any)
 
+assert_type(simpson(i8_1d, dx=_i64_0d), np.float64)
+assert_type(simpson(i8_1d, dx=_f32_0d), onp.ArrayND[np.float64 | Any] | Any)
+assert_type(simpson(f16_1d, dx=_f_0d), np.float16)
+assert_type(simpson(f16_1d, dx=_f32_0d), onp.ArrayND[np.float64 | Any] | Any)
+assert_type(simpson(f32_1d, dx=_f_0d), np.float32)
+assert_type(simpson(f32_1d, dx=_f32_0d), np.float32)
+assert_type(simpson(f32_1d, dx=_f64_0d), onp.ArrayND[np.float64 | Any] | Any)
+assert_type(simpson(f64_1d, dx=_f32_0d), np.float64)
+assert_type(simpson(c64_2d, dx=_i64_0d), onp.ArrayND[np.complex128 | Any] | Any)
+
 ###
 # romb
 
@@ -180,6 +193,13 @@ assert_type(cumulative_trapezoid(c64_nd), onp.ArrayND[np.complex64])  # pyrefly:
 assert_type(cumulative_trapezoid(c128_1d), onp.Array1D[np.complex128])
 assert_type(cumulative_trapezoid(c128_2d), onp.Array2D[np.complex128])
 assert_type(cumulative_trapezoid(c128_nd), onp.ArrayND[np.complex128])
+
+assert_type(cumulative_trapezoid(f16_1d, dx=_f32_0d), onp.ArrayND[Any, tuple[int] | tuple[Any, ...]])
+assert_type(cumulative_trapezoid(f32_1d, dx=_f_0d), onp.Array1D[np.float32])
+assert_type(cumulative_trapezoid(f32_1d, dx=_f32_0d), onp.Array1D[np.float32])
+assert_type(cumulative_trapezoid(f32_1d, dx=_f64_0d), onp.ArrayND[Any, tuple[int] | tuple[Any, ...]])
+assert_type(cumulative_trapezoid(f32_1d, f64_1d, dx=_i64_0d), onp.Array1D[np.float64])
+assert_type(cumulative_trapezoid(f64_1d, dx=_i64_0d), onp.Array1D[np.float64])
 
 assert_type(cumulative_trapezoid(f64_2d, initial=_f_0d), onp.Array2D[np.float64])
 
