@@ -94,14 +94,26 @@ assert_type(super(_Diag, _diag).__init__(np.float64, _2d), None)
 assert_type(super(_Diag, _diag).__init__(), None)
 
 ###
+# LinearOperator.dot
+
+assert_type(aslinearoperator(_sp_f64).dot(_sp_f64), csr_array[Any] | Any)
+
+###
 # LinearOperator.rdot
 
 assert_type(_op_f64.rdot(_op_c128), _ProductLinearOperator[np.complex128, np.float64, tuple[int, int]])
+assert_type(aslinearoperator(_sp_f64).rdot(_sp_f64), csr_array[Any] | Any)
+
+###
+# LinearOperator.__matmul__
+
+assert_type(aslinearoperator(_sp_f64) @ _sp_f64, csr_array[Any] | Any)
 
 ###
 # LinearOperator.__rmatmul__
 
 assert_type(_op_f64.__rmatmul__(_op_c128), _ProductLinearOperator[np.complex128, np.float64, tuple[int, int]])  # ruff: ignore[unnecessary-dunder-call]
+assert_type(_sp_f64 @ aslinearoperator(_sp_f64), csr_array[Any] | Any)
 
 ###
 # IdentityOperator

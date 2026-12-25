@@ -9,6 +9,7 @@ import numpy_typing_compat as nptc
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy.sparse import csr_array
 from scipy.sparse._base import _spbase
 
 __all__ = ["LinearOperator", "aslinearoperator"]
@@ -307,6 +308,8 @@ class LinearOperator(Generic[_SCT_co, _ShapeT_co]):
     def dot(self, /, x: onp.ToJustComplex128_ND) -> onp.ArrayND[np.complex128]: ...
     @overload
     def dot(self, /, x: onp.ToComplexND) -> onp.ArrayND[Any]: ...
+    @overload
+    def dot(self, /, x: _spbase[Any, _Shape]) -> csr_array[Any] | Any: ...
     __mul__ = dot
 
     # keep in sync with `dot`
@@ -324,6 +327,8 @@ class LinearOperator(Generic[_SCT_co, _ShapeT_co]):
     def rdot(self, /, x: onp.ToJustComplex128_ND) -> onp.ArrayND[np.complex128]: ...
     @overload
     def rdot(self, /, x: onp.ToComplexND) -> onp.ArrayND[Any]: ...
+    @overload
+    def rdot(self, /, x: _spbase[Any, _Shape]) -> csr_array[Any] | Any: ...
     __rmul__ = rdot
 
     #
@@ -337,6 +342,8 @@ class LinearOperator(Generic[_SCT_co, _ShapeT_co]):
     def __matmul__(self, /, x: onp.ToJustComplex128_ND) -> onp.ArrayND[np.complex128]: ...
     @overload
     def __matmul__(self, /, x: onp.ToComplexND) -> onp.ArrayND[Any]: ...
+    @overload
+    def __matmul__(self, /, x: _spbase[Any, _Shape]) -> csr_array[Any] | Any: ...
     __call__ = __matmul__
 
     # TODO(@jorenham): shape-typing
@@ -350,6 +357,8 @@ class LinearOperator(Generic[_SCT_co, _ShapeT_co]):
     def __rmatmul__(self, /, x: onp.ToJustComplex128_ND) -> onp.ArrayND[np.complex128]: ...
     @overload
     def __rmatmul__(self, /, x: onp.ToComplexND) -> onp.ArrayND[Any]: ...
+    @overload
+    def __rmatmul__(self, /, x: _spbase[Any, _Shape]) -> csr_array[Any] | Any: ...
 
     #
     @overload
