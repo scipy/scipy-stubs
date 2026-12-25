@@ -80,3 +80,13 @@ def _bc1_list(ya: npt.NDArray[np.float64], yb: npt.NDArray[np.float64], p: npt.N
 
 assert_type(solve_bvp(fun0, _bc0_list, x, y).y, onp.Array2D[np.float64])
 assert_type(solve_bvp(fun1, _bc1_list, x, y, p=[6]).y, onp.Array2D[np.float64])
+
+# array-like `fun` results
+
+def _fun0_list(x: npt.NDArray[np.float64], y: npt.NDArray[np.float64]) -> list[npt.NDArray[np.float64]]: ...
+def _fun1_list(x: npt.NDArray[np.float64], y: npt.NDArray[np.float64], p: npt.NDArray[np.float64]) -> list[list[np.float64]]: ...
+def _fun_c128_list(x: npt.NDArray[np.float64], y: npt.NDArray[np.complex128]) -> list[npt.NDArray[np.complex128]]: ...
+
+assert_type(solve_bvp(_fun0_list, bc0, x, y).y, onp.Array2D[np.float64])
+assert_type(solve_bvp(_fun1_list, bc1, x, y, p=[6]).y, onp.Array2D[np.float64])
+assert_type(solve_bvp(_fun_c128_list, _bc_c128, x, _z).y, onp.Array2D[np.complex128])
