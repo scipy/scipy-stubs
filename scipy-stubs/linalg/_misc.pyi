@@ -48,14 +48,14 @@ def norm(
 def norm(
     a: _BoolF16Inexact80, ord: _Order | None = None, axis: None = None, keepdims: bool = False, check_finite: bool = True
 ) -> np.float64 | Any: ...
+@overload  # Nd +inexact64  (before `~integer`: workaround)
+def norm(
+    a: _AsInexact64ND, ord: _Order | None = None, axis: None = None, keepdims: Literal[False] = False, check_finite: bool = True
+) -> float: ...
 @overload  # Nd ~integer
 def norm(
     a: _ToIntND, ord: _Order | None = None, axis: None = None, keepdims: Literal[False] = False, check_finite: bool = True
 ) -> np.float64: ...
-@overload  # Nd +inexact64
-def norm(
-    a: _AsInexact64ND, ord: _Order | None = None, axis: None = None, keepdims: Literal[False] = False, check_finite: bool = True
-) -> float: ...
 @overload  # Nd ~inexact32
 def norm(
     a: _AsInexact32ND, ord: _Order | None = None, axis: None = None, keepdims: Literal[False] = False, check_finite: bool = True
