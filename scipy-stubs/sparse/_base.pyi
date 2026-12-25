@@ -1290,6 +1290,10 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     ) -> _spbase[ST]: ...
 
     #
+    @overload  # dtype: ?  (workaround)
+    def astype[OutT](
+        self: _CanAsAny[OutT], /, dtype: onp.ToDType[Never], casting: _Casting = "unsafe", copy: bool = True
+    ) -> OutT: ...
     @overload  # current type
     def astype(self, /, dtype: onp.ToDType[_ScalarT_co], casting: _Casting = "unsafe", copy: bool = True) -> Self: ...
     @overload  # known type -> sparray
