@@ -4,6 +4,7 @@ from typing import Any, overload
 from typing_extensions import TypeVar
 
 import numpy as np
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -14,8 +15,6 @@ __all__ = ["lgmres"]
 
 ###
 
-type _Float = np.float32 | np.float64
-type _Complex = np.complex64 | np.complex128
 type _Inexact = npc.inexact64 | npc.inexact32
 
 type _ToInt = npc.integer | np.bool
@@ -23,48 +22,30 @@ type _ToLinearOperator[_ScalarT: npc.number | np.bool] = onp.CanArrayND[_ScalarT
 
 type _Callback[_ScalarT: npc.number | np.bool] = Callable[[onp.Array1D[_ScalarT]], Unused]
 
-_FloatT = TypeVar("_FloatT", bound=_Float, default=np.float64)
-_ComplexT = TypeVar("_ComplexT", bound=_Complex, default=np.complex128)
+_Inexact64T = TypeVar("_Inexact64T", bound=np.float64 | np.complex128, default=np.float64)
 
 ###
 
-@overload
+@overload  # f64 | c128 | int, real
 def lgmres(
-    A: _ToLinearOperator[_FloatT | _ToInt],
+    A: _ToLinearOperator[_Inexact64T | _ToInt],
     b: onp.ToFloat1D,
-    x0: onp.ToFloat1D | None = None,
-    *,
-    rtol: onp.ToFloat = 1e-5,
-    atol: onp.ToFloat = 0.0,
-    maxiter: int = 1_000,
-    M: _ToLinearOperator[_FloatT | _ToInt] | None = None,
-    callback: _Callback[_FloatT] | None = None,
-    inner_m: int = 30,
-    outer_k: int = 3,
-    outer_v: list[tuple[onp.ArrayND[Any], Any]] | None = None,
-    store_outer_Av: bool = True,
-    prepend_outer_v: bool = False,
-) -> tuple[onp.Array1D[_FloatT], int]: ...
-@overload
-def lgmres(
-    A: _ToLinearOperator[_ComplexT],
-    b: onp.ToComplex1D,
     x0: onp.ToComplex1D | None = None,
     *,
     rtol: onp.ToFloat = 1e-5,
     atol: onp.ToFloat = 0.0,
     maxiter: int = 1_000,
     M: _ToLinearOperator[_Inexact | _ToInt] | None = None,
-    callback: _Callback[_ComplexT] | None = None,
+    callback: _Callback[_Inexact64T] | None = None,
     inner_m: int = 30,
     outer_k: int = 3,
     outer_v: list[tuple[onp.ArrayND[Any], Any]] | None = None,
     store_outer_Av: bool = True,
     prepend_outer_v: bool = False,
-) -> tuple[onp.Array1D[_ComplexT], int]: ...
-@overload
+) -> tuple[onp.Array1D[_Inexact64T], int]: ...
+@overload  # f64 | c128 | int, complex
 def lgmres(
-    A: _ToLinearOperator[_Float | _ToInt],
+    A: _ToLinearOperator[np.float64 | np.complex128 | _ToInt],
     b: onp.ToJustComplex1D,
     x0: onp.ToComplex1D | None = None,
     *,
@@ -79,3 +60,37 @@ def lgmres(
     store_outer_Av: bool = True,
     prepend_outer_v: bool = False,
 ) -> tuple[onp.Array1D[np.complex128], int]: ...
+@overload  # f32 | c64, same or f32
+def lgmres[Inexact32T: np.float32 | np.complex64](
+    A: _ToLinearOperator[Inexact32T],
+    b: op.Just[onp.ArrayND[Inexact32T]] | onp.ToJustFloat32_1D,
+    x0: onp.ToComplex1D | None = None,
+    *,
+    rtol: onp.ToFloat = 1e-5,
+    atol: onp.ToFloat = 0.0,
+    maxiter: int = 1_000,
+    M: _ToLinearOperator[_Inexact | _ToInt] | None = None,
+    callback: _Callback[Inexact32T] | None = None,
+    inner_m: int = 30,
+    outer_k: int = 3,
+    outer_v: list[tuple[onp.ArrayND[Any], Any]] | None = None,
+    store_outer_Av: bool = True,
+    prepend_outer_v: bool = False,
+) -> tuple[onp.Array1D[Inexact32T], int]: ...
+@overload  # fallback
+def lgmres(
+    A: _ToLinearOperator[_Inexact | _ToInt],
+    b: onp.ToComplex1D,
+    x0: onp.ToComplex1D | None = None,
+    *,
+    rtol: onp.ToFloat = 1e-5,
+    atol: onp.ToFloat = 0.0,
+    maxiter: int = 1_000,
+    M: _ToLinearOperator[_Inexact | _ToInt] | None = None,
+    callback: _Callback[Any] | None = None,
+    inner_m: int = 30,
+    outer_k: int = 3,
+    outer_v: list[tuple[onp.ArrayND[Any], Any]] | None = None,
+    store_outer_Av: bool = True,
+    prepend_outer_v: bool = False,
+) -> tuple[onp.Array1D[np.float64 | Any], int]: ...
