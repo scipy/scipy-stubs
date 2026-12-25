@@ -44,6 +44,7 @@ assert_type(eigs(_a_f32, return_eigenvectors=False), onp.Array1D[np.complex64])
 assert_type(eigs(_a_c128, return_eigenvectors=False), onp.Array1D[np.complex64])
 assert_subtype[tuple[onp.Array1D[np.complex128], onp.Array2D[np.complex128]]](eigs(_a_any))
 assert_subtype[onp.Array1D[np.complex128]](eigs(_a_any, return_eigenvectors=False))
+assert_type(eigs(_a_f, maxiter=1e3), tuple[onp.Array1D[np.complex128], onp.Array2D[np.complex128]])
 assert_type(eigs(_a_f, _i64, tol=_f32), tuple[onp.Array1D[np.complex128], onp.Array2D[np.complex128]])
 
 # eigsh
@@ -60,4 +61,5 @@ assert_type(eigsh(_a_f32, return_eigenvectors=False), onp.Array1D[np.float32])
 assert_type(eigsh(_a_c128, return_eigenvectors=False), onp.Array1D[np.float32])
 assert_subtype[tuple[onp.Array1D[np.float64], onp.Array2D[np.float64]]](eigsh(_a_any))
 assert_subtype[onp.Array1D[np.float64]](eigsh(_a_any, return_eigenvectors=False))
+assert_type(eigsh(_a_f, maxiter=1e3), tuple[onp.Array1D[np.float64], onp.Array2D[np.float64]])
 assert_type(eigsh(_a_f, _i64, tol=_f32), tuple[onp.Array1D[np.float64], onp.Array2D[np.float64]])
