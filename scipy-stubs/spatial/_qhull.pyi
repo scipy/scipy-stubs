@@ -9,7 +9,7 @@ __all__ = ["ConvexHull", "Delaunay", "HalfspaceIntersection", "QhullError", "Vor
 
 ###
 
-# on numpy<2.1 pyright reports false positive incompatible overload errors for `plane_distance` and `lift_points` in `Delaunay`
+# on numpy<2.1 pyright reports false positive incompatible overload errors for `lift_points` in `Delaunay`
 # pyright: reportOverlappingOverload=false
 
 # workaround for type-checkers that don't comply to the overload spec
@@ -169,12 +169,9 @@ class Delaunay(_QhullUser):
     def find_simplex(self, /, xi: onp.ToFloatND, bruteforce: bool = False, tol: float | None = None) -> onp.ArrayND[np.int32]: ...
 
     #
-    @overload
     def plane_distance[ShapeT: tuple[int, ...]](
-        self, /, xi: onp.ArrayND[npc.floating | npc.integer, ShapeT]
+        self, /, xi: onp.ArrayND[npc.floating | npc.integer | np.bool, ShapeT]
     ) -> onp.ArrayND[np.float64, ShapeT]: ...
-    @overload
-    def plane_distance(self, /, xi: onp.ToFloatND) -> onp.ArrayND[np.float64]: ...
 
     #
     @overload
