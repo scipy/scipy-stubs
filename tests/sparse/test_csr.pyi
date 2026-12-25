@@ -31,6 +31,7 @@ _index: SupportsIndex
 _float_opt: type[float] | None
 _shape_nd: tuple[int, ...]
 _ixs: tuple[slice | int, ...]
+_idx: tuple[int, ...]
 
 ###
 # NOTE: Keep these tests in sync with the `dok` tests.
@@ -265,6 +266,7 @@ assert_type(csr_mat[_i_2d, _i_2d], csr_matrix[ScalarType])
 assert_type(csr_mat[csr_mat > 0], onp.Matrix[ScalarType])
 
 assert_type(csr_arr[_ixs], Any)
+assert_type(csr_arr[_idx], Any)
 assert_type(csr_vec[:, None], Any)
 assert_type(csr_arr[0, :, None], Any)
 assert_type(csr_vec[_intp], ScalarType)

@@ -24,6 +24,7 @@ _f64_list: list[onp.Array1D[np.float64]]
 _dtype_any: np.dtype[Any]
 _i64_2d: onp.Array2D[np.int64]
 _shape_nd: tuple[int, ...]
+_idx: tuple[int, ...]
 _dict_2d: dict[tuple[int, int], float]
 _keys_1d: list[int]
 _intp_list: list[np.intp]
@@ -126,6 +127,7 @@ assert_type(dok_arr[_intp_list], dok_array[ScalarType, tuple[int, int]])
 assert_type(dok_arr[range(2)], dok_array[ScalarType, tuple[int, int]])
 assert_type(dok_arr[0, _intp_list], coo_array[ScalarType, tuple[int]])
 assert_type(dok_arr[:, _intp_list], dok_array[ScalarType, tuple[int, int]])
+assert_type(dok_arr[_idx], Any)
 assert_type(dok_arr[0, :, None], Any)
 assert_type(dok_mat[0, :], dok_matrix[ScalarType])
 assert_type(dok_mat[_intp_list], dok_matrix[ScalarType])
