@@ -360,6 +360,10 @@ assert_type(iirfilter(8, 0.1, output="sos"), onp.Array2D[np.float64])
 assert_type(
     iirfilter(8, 0.1, btype="low", analog=True, output="zpk"), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128], float]
 )
+assert_type(
+    iirfilter(8, 0.1, 1, 40, "low", ftype="butter", output="zpk"),
+    tuple[onp.Array1D[np.complex128 | Any], onp.Array1D[np.complex128], float],
+)
 
 # butter
 assert_type(butter(8, 0.1), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
