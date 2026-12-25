@@ -167,6 +167,8 @@ type _AsFloat32StrictND = onp.ArrayND[np.float32, _JustAnyShape]
 
 type _ToGenericND[ScalarT: np.generic] = onp.ArrayND[ScalarT] | Sequence[onp.ArrayND[ScalarT] | ScalarT]
 type _ToFloatOrND = onp.ToFloat | onp.ToFloatND
+type _JustScalar[ScalarT: np.generic] = op.Just[ScalarT] | op.JustFloat | op.JustInt
+type _JustOrND[ScalarT: np.generic] = _JustScalar[ScalarT] | op.Just[onp.ArrayND[ScalarT]]
 type _AsFloat64OrND = float | npc.floating64 | onp.ToInt | onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool]
 
 @type_check_only
@@ -5209,21 +5211,21 @@ def ttest_ind_from_stats(
 @overload  # 0d, T@floating mean1
 def ttest_ind_from_stats[FloatT: npc.floating](
     mean1: FloatT,
-    std1: float | FloatT,
+    std1: _JustScalar[FloatT],
     nobs1: int,
-    mean2: float | FloatT,
-    std2: float | FloatT,
+    mean2: _JustScalar[FloatT],
+    std2: _JustScalar[FloatT],
     nobs2: int,
     equal_var: bool = True,
     alternative: Alternative = "two-sided",
 ) -> Ttest_indResult[FloatT]: ...
 @overload  # 0d, T@floating std1
 def ttest_ind_from_stats[FloatT: npc.floating](
-    mean1: float | FloatT,
+    mean1: _JustScalar[FloatT],
     std1: FloatT,
     nobs1: int,
-    mean2: float | FloatT,
-    std2: float | FloatT,
+    mean2: _JustScalar[FloatT],
+    std2: _JustScalar[FloatT],
     nobs2: int,
     equal_var: bool = True,
     alternative: Alternative = "two-sided",
@@ -5231,21 +5233,21 @@ def ttest_ind_from_stats[FloatT: npc.floating](
 @overload  # Nd mean1, T@floating
 def ttest_ind_from_stats[FloatT: npc.floating](
     mean1: onp.ArrayND[FloatT],
-    std1: onp.ToArrayND[float, FloatT] | FloatT | float,
+    std1: _JustOrND[FloatT],
     nobs1: int,
-    mean2: onp.ToArrayND[float, FloatT] | FloatT | float,
-    std2: onp.ToArrayND[float, FloatT] | FloatT | float,
+    mean2: _JustOrND[FloatT],
+    std2: _JustOrND[FloatT],
     nobs2: int,
     equal_var: bool = True,
     alternative: Alternative = "two-sided",
 ) -> Ttest_indResult[onp.ArrayND[FloatT]]: ...
 @overload  # Nd std1, T@floating
 def ttest_ind_from_stats[FloatT: npc.floating](
-    mean1: onp.ToArrayND[float, FloatT] | FloatT | float,
+    mean1: _JustOrND[FloatT],
     std1: onp.ArrayND[FloatT],
     nobs1: int,
-    mean2: onp.ToArrayND[float, FloatT] | FloatT | float,
-    std2: onp.ToArrayND[float, FloatT] | FloatT | float,
+    mean2: _JustOrND[FloatT],
+    std2: _JustOrND[FloatT],
     nobs2: int,
     equal_var: bool = True,
     alternative: Alternative = "two-sided",
