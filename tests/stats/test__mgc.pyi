@@ -18,6 +18,7 @@ _f64_2d: onp.Array2D[np.float64]
 _mgc = multiscale_graphcorr(_f64_2d, _f64_2d)
 assert_type(_mgc, MGCResult)
 assert_type(_mgc.statistic, np.float64)
+assert_type(_mgc.stat, np.float64)
 assert_type(_mgc.pvalue, np.float64)
 assert_type(_mgc[0], np.float64)
 

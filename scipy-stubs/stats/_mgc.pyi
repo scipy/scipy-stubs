@@ -21,6 +21,8 @@ class _MGCDict(TypedDict, closed=True):
 ###
 
 class MGCResult(BunchMixin[tuple[np.float64, np.float64, _MGCDict]], tuple[np.float64, np.float64, _MGCDict]):
+    stat: np.float64  # alias of `statistic` for backwards compatibility
+
     @property
     def statistic(self, /) -> np.float64: ...
     @property
