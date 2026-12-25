@@ -121,6 +121,7 @@ _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 _f64_3d: onp.Array3D[np.float64]
 _f64_nd: onp.ArrayND[np.float64]
+_f64_int_nd: onp.ArrayND[np.float64, tuple[int, ...]]
 
 _f80_1d: onp.Array1D[np.float128]
 _f80_2d: onp.Array2D[np.float128]
@@ -720,6 +721,7 @@ assert_type(mquantiles(_i64_2d, axis=1), onp.MArray2D[np.float64])
 assert_type(mquantiles(_f80_2d, axis=0), onp.MArray2D[np.float128])
 assert_type(mquantiles(_f64_nd, axis=0), onp.MArray[np.float64] | Any)
 assert_type(mquantiles(_f80_nd, axis=0), onp.MArray[np.float128] | Any)
+assert_type(mquantiles(_f64_int_nd, axis=0), onp.MArray[np.float64] | Any)
 
 # scoreatpercentile
 assert_type(scoreatpercentile(_i8_nd, 50), onp.MArray[np.float64] | Any)
