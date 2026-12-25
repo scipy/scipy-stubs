@@ -250,6 +250,18 @@ class LinearOperator(Generic[_SCT_co, _ShapeT_co]):
         rmatmat: _FunMatMat | None = None,
         xp: ModuleType | None = None,
     ) -> None: ...
+    @overload  # unknown shape length
+    def __init__[ShapeT: tuple[SupportsIndex, ...]](  # `ShapeT` keeps mypy from matching `Any` shapes here
+        self: LinearOperator[Any],
+        /,
+        shape: ShapeT,  # pyright: ignore[reportInvalidTypeVarUse]
+        matvec: _FunMatVec,
+        rmatvec: _FunMatVec | None = None,
+        matmat: _FunMatMat | None = None,
+        dtype: Incomplete | None = None,
+        rmatmat: _FunMatMat | None = None,
+        xp: ModuleType | None = None,
+    ) -> None: ...
     @overload  # subclass
     def __init__(
         self, /, dtype: Incomplete = ..., shape: Iterable[SupportsIndex] = ..., xp: ModuleType | None = None
@@ -530,6 +542,18 @@ class _CustomLinearOperator(LinearOperator[_SCT_co, _ShapeT_co], Generic[_SCT_co
         *,
         matmat: _FunMatMat,
         dtype: type | str | None = None,
+        rmatmat: _FunMatMat | None = None,
+        xp: ModuleType | None = None,
+    ) -> None: ...
+    @overload  # unknown shape length
+    def __init__[ShapeT: tuple[SupportsIndex, ...]](  # `ShapeT` keeps mypy from matching `Any` shapes here
+        self: _CustomLinearOperator[Any],
+        /,
+        shape: ShapeT,  # pyright: ignore[reportInvalidTypeVarUse]
+        matvec: _FunMatVec,
+        rmatvec: _FunMatVec | None = None,
+        matmat: _FunMatMat | None = None,
+        dtype: Incomplete | None = None,
         rmatmat: _FunMatMat | None = None,
         xp: ModuleType | None = None,
     ) -> None: ...
