@@ -1,8 +1,10 @@
+import io
 from typing import Any, Literal, assert_type
 
 from scipy.io import loadmat, savemat, whosmat
-from scipy.io.matlab import mat_struct
+from scipy.io.matlab import mat_struct, matfile_version
 
+_bytes_io: io.BytesIO
 _s: mat_struct
 
 ###
@@ -69,3 +71,7 @@ assert_type(
 # mat_struct
 assert_type(_s._fieldnames, list[str])  # ruff: ignore[private-member-access]
 assert_type(_s.stringfield, Any)
+
+# matfile_version
+assert_type(matfile_version("file.mat"), tuple[Literal[0, 1, 2], int])
+assert_type(matfile_version(_bytes_io), tuple[Literal[0, 1, 2], int])
