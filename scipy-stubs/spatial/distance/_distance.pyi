@@ -1,5 +1,5 @@
 from collections.abc import Callable, Sequence
-from typing import Any, Literal, Never, overload
+from typing import Any, Concatenate, Literal, Never, overload
 from typing_extensions import deprecated
 
 import numpy as np
@@ -83,7 +83,7 @@ type _MetricNameJS = Literal["jensenshannon", "js"]
 
 ###
 
-type _MetricFunc = Callable[[onp.Array1D[np.float64], onp.Array1D[np.float64]], onp.ToFloat | None]
+type _MetricFunc = Callable[Concatenate[onp.Array1D, onp.Array1D, ...], onp.ToFloat | None]
 type _Metric = _MetricName | _MetricNameMinkowski | _MetricNameSEuclidean | _MetricNameMahalanobis | _MetricNameJS | _MetricFunc  # ruff: ignore[unused-private-type-alias]
 
 type _Force = Literal["NO", "No", "no", "TOMATRIX", "ToMatrix", "tomatrix", "TOVECTOR", "ToVector", "tovector"]
