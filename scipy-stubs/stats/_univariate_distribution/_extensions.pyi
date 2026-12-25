@@ -18,6 +18,7 @@ from ._core import (
     _BaseDistribution,
     _CachePolicy,
     _DistOpts,
+    _JustAtLeast1D,
     _Null,
     _PXFMethod,
     _ParamField,
@@ -215,6 +216,10 @@ class OrderStatisticDistribution(TransformedDistribution[_DistT_co, np.float64, 
 
 # still waiting on the intersection type PEP...
 
+@overload  # X: ?-d | >=1-d  (workaround)
+def truncate[DistT: _Dist[_JustAtLeast1D]](
+    X: DistT, lb: _ToFloat0ND = ..., ub: _ToFloat0ND = ...
+) -> _TruncDist[DistT, tuple[Any, ...]]: ...
 @overload
 def truncate[DistT0: _Dist[_0D]](X: DistT0, lb: onp.ToFloat = ..., ub: onp.ToFloat = ...) -> _TruncDist[DistT0, _0D]: ...
 @overload
@@ -229,6 +234,10 @@ def truncate[DistT: _Dist[tuple[int, ...]]](
 ) -> _TruncDist[DistT, tuple[int, *tuple[Any, ...]]] | Any: ...
 
 #
+@overload  # X: ?-d | >=1-d  (workaround)
+def order_statistic[DistT: _Dist[_JustAtLeast1D]](
+    X: DistT, /, *, r: _ToJustIntMaxND, n: _ToJustIntMaxND
+) -> OrderStatisticDistribution[DistT, tuple[Any, ...]]: ...
 @overload
 def order_statistic[DistT0: _Dist[_0D]](
     X: DistT0, /, *, r: onp.ToJustInt, n: onp.ToJustInt
@@ -254,6 +263,8 @@ def order_statistic[DistT: _Dist[tuple[int, ...]]](
 def abs[T: FoldedDistribution[Any, Any, Any]](X: op.CanAbs[T], /) -> T: ...
 
 #
+@overload  # X: ?-d | >=1-d  (workaround)
+def exp[DistT: _Dist[_JustAtLeast1D]](X: DistT, /) -> MonotonicTransformedDistribution[DistT, tuple[Any, ...]]: ...
 @overload
 def exp[DistT0: _Dist[_0D]](X: DistT0, /) -> MonotonicTransformedDistribution[DistT0, _0D]: ...
 @overload
@@ -266,6 +277,8 @@ def exp[DistT3: _Dist[_3D]](X: DistT3, /) -> MonotonicTransformedDistribution[Di
 def exp[DistT: _Dist[tuple[int, ...]]](X: DistT, /) -> MonotonicTransformedDistribution[DistT, tuple[Any, ...]]: ...
 
 #
+@overload  # X: ?-d | >=1-d  (workaround)
+def log[DistT: _Dist[_JustAtLeast1D]](X: DistT, /) -> MonotonicTransformedDistribution[DistT, tuple[Any, ...]]: ...
 @overload
 def log[DistT0: _Dist[_0D]](X: DistT0, /) -> MonotonicTransformedDistribution[DistT0, _0D]: ...
 @overload
