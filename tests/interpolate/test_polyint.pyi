@@ -15,6 +15,7 @@ py_int_1d: list[float]
 py_int_2d: list[list[float]]
 py_float_1d: list[float]
 py_float_2d: list[list[float]]
+py_complex_1d: list[complex]
 py_complex_2d: list[list[complex]]
 
 i32_1d: onp.Array1D[np.int32]
@@ -86,6 +87,9 @@ assert_type(bary_f_f32.derivatives(0), np.ndarray[tuple[Any, ...], np.dtype[np.f
 assert_type(bary_c_f32.derivatives(0), np.ndarray[tuple[Any, ...], np.dtype[np.complex128]])
 
 assert_type(bary_f_f32.wi, onp.Array1D[np.float64 | Any])
+
+assert_type(bary_f_f32.add_xi(py_float_1d, py_float_1d), None)
+assert_type(bary_c_f32.add_xi(py_float_1d, py_complex_1d), None)
 
 ###
 # krogh_interpolate
