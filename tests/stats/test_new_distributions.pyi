@@ -12,6 +12,7 @@ from scipy.stats._univariate_distribution._distributions import StandardNormal
 
 _i64: np.int64
 _f32: np.float32
+_f64: np.float64
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 _f64_3d: onp.Array3D[np.float64]
@@ -32,6 +33,9 @@ assert_type(_norm_1d_f32.sigma, onp.Array1D[np.float32])
 assert_type(Normal(), StandardNormal)  # type:ignore[assert-type]
 assert_type(Normal(mu=0.0, sigma=1.0), Normal[tuple[()], np.float64])
 assert_type(Normal(mu=_i64, sigma=_i64), Normal[tuple[()], np.float64])
+assert_type(Normal(mu=_f32, sigma=_f32), Normal[tuple[()], np.float32])
+assert_type(Normal(mu=_f32, sigma=_f64), Normal[tuple[()], np.float64 | Any])
+assert_type(Normal(mu=_f64, sigma=_f32), Normal[tuple[()], np.float64 | Any])
 assert_type(Normal(mu=0.0, sigma=[1.0]), Normal[tuple[int], np.float64 | Any])
 assert_type(Normal(mu=0.0, sigma=[[1.0]]), Normal[tuple[int, int], np.float64 | Any])
 assert_type(Normal(mu=0.0, sigma=[[[1.0]]]), Normal[tuple[int, int, int], np.float64 | Any])
@@ -77,6 +81,8 @@ assert_type(_unif_1d_f32.ab, onp.Array1D[np.float32])
 
 assert_type(Uniform(a=0.0, b=1.0), Uniform[tuple[()], np.float64])
 assert_type(Uniform(a=_i64, b=_i64), Uniform[tuple[()], np.float64])
+assert_type(Uniform(a=_f32, b=_f32), Uniform[tuple[()], np.float32])
+assert_type(Uniform(a=_f32, b=_f64), Uniform[tuple[()], np.float64 | Any])
 assert_type(Uniform(a=0.0, b=[1.0]), Uniform[tuple[int], np.float64 | Any])
 assert_type(Uniform(a=0.0, b=[[1.0]]), Uniform[tuple[int, int], np.float64 | Any])
 assert_type(Uniform(a=0.0, b=[[[1.0]]]), Uniform[tuple[int, int, int], np.float64 | Any])
@@ -141,6 +147,8 @@ assert_type(VonMises(mu=0.0, kappa=1), VonMises[tuple[()], np.float64])
 assert_type(VonMises(mu=_f32, kappa=1), VonMises[tuple[()], np.float32])
 assert_type(VonMises(mu=0, kappa=_f32), VonMises[tuple[()], np.float32])
 assert_type(VonMises(mu=_i64, kappa=_f32), VonMises[tuple[()], np.float64 | Any])
+assert_type(VonMises(mu=_f32, kappa=_f32), VonMises[tuple[()], np.float32])
+assert_type(VonMises(mu=_f32, kappa=_f64), VonMises[tuple[()], np.float64 | Any])
 assert_type(VonMises(mu=_f64_1d, kappa=1.0), VonMises[tuple[int], np.float64 | Any])
 assert_type(VonMises(mu=0.0, kappa=_f64_1d), VonMises[tuple[int], np.float64 | Any])
 assert_type(VonMises(mu=_f64_2d, kappa=1.0), VonMises[tuple[int, int], np.float64 | Any])
