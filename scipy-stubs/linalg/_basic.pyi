@@ -140,6 +140,17 @@ def solve(
     assume_a: _AssumeA | None = None,
     transposed: bool = False,
 ) -> onp.ArrayND[np.float64]: ...
+@overload  # Nd ~complex128, ?d +float64 | ~complex128  (workaround)
+def solve(
+    a: _InputComplex,
+    b: onp.ArrayND[np.complex128 | npc.complexfloating160 | npc.floating | npc.integer | np.bool, _JustAnyShape],
+    lower: bool = False,
+    overwrite_a: bool = False,
+    overwrite_b: bool = False,
+    check_finite: bool = True,
+    assume_a: _AssumeA | None = None,
+    transposed: bool = False,
+) -> onp.ArrayND[np.complex128]: ...
 @overload  # Nd +complexfloating, ?d +complexfloating  (workaround)
 def solve(
     a: onp.ToComplexND,
