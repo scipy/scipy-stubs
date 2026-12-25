@@ -44,8 +44,8 @@ class _OptimizeResultSucess(_OptimizeResult):
 
 @type_check_only
 class _OptimizeResultNoSolution(_OptimizeResult):
-    x: None
-    fun: None
+    x: onp.Array1D[np.float64] | None
+    fun: _Float | None
     status: Literal[1, 2, 3, 4]
     message: LiteralString
     success: Literal[False]
