@@ -1,4 +1,4 @@
-from typing import assert_type
+from typing import Any, assert_type
 
 import numpy as np
 
@@ -26,6 +26,7 @@ csr_arr_ui16: sparse.csr_array[np.uint16 | np.int16]
 csr_arr_ui32_64: sparse.csr_array[np.uint32 | np.int32 | np.uint64 | np.int64]
 csr_mat_ui16: sparse.csr_matrix[np.uint16 | np.int16]
 csr_mat_ui32_64: sparse.csr_matrix[np.uint32 | np.int32 | np.uint64 | np.int64]
+csr_mat_any: sparse.csr_matrix
 
 dia_arr_ui16: sparse.dia_array[np.uint16 | np.int16]
 dia_arr_ui32_64: sparse.dia_array[np.uint32 | np.int32 | np.uint64 | np.int64]
@@ -90,6 +91,7 @@ assert_type(csr_mat.sign(), sparse.csr_matrix[ScalarType])
 assert_type(csr_mat.sqrt(), sparse.csr_matrix[ScalarType])
 assert_type(csr_mat_ui16.sqrt(), sparse.csr_matrix[np.float32])
 assert_type(csr_mat_ui32_64.sqrt(), sparse.csr_matrix[np.float64])
+assert_type(csr_mat_any.sqrt(), sparse.csr_matrix[Any])
 
 ###
 # DIA
