@@ -3,6 +3,7 @@ from typing import Any, ClassVar, Generic, Never, Protocol, Unpack, overload, ty
 from typing_extensions import TypeVar
 
 import numpy as np
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -115,11 +116,11 @@ class Normal(
     ) -> Normal[_0D, np.float64]: ...
     @overload  # mu: 0-d <known dtype>, sigma: 0-d
     def __new__[FloatT: npc.floating](
-        cls, /, *, mu: FloatT, sigma: FloatT | onp.ToInt, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
+        cls, /, *, mu: FloatT, sigma: op.Just[FloatT] | onp.ToInt, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
     ) -> Normal[_0D, FloatT]: ...
     @overload  # a, sigma: 0-d <known dtype>
     def __new__[FloatT: npc.floating](
-        cls, /, *, mu: FloatT | onp.ToInt, sigma: FloatT, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
+        cls, /, *, mu: onp.ToInt, sigma: FloatT, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
     ) -> Normal[_0D, FloatT]: ...
     @overload  # a, sigma: 0-d
     def __new__(
@@ -195,11 +196,17 @@ class Normal(
     ) -> None: ...
     @overload  # mu: 0-d <known dtype>, sigma: 0-d
     def __init__[FloatT: npc.floating](
-        self: Normal[_0D, FloatT], /, *, mu: FloatT, sigma: FloatT | onp.ToInt, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
+        self: Normal[_0D, FloatT],
+        /,
+        *,
+        mu: FloatT,
+        sigma: op.Just[FloatT] | onp.ToInt,
+        dtype: None = None,
+        **kw: Unpack[_DistOptsNoDType],
     ) -> None: ...
     @overload  # a, sigma: 0-d <known dtype>
     def __init__[FloatT: npc.floating](
-        self: Normal[_0D, FloatT], /, *, mu: FloatT | onp.ToInt, sigma: FloatT, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
+        self: Normal[_0D, FloatT], /, *, mu: onp.ToInt, sigma: FloatT, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
     ) -> None: ...
     @overload  # a, sigma: 0-d
     def __init__(
@@ -304,11 +311,17 @@ class Uniform(
     ) -> None: ...
     @overload  # a: 0-d <known dtype>, b: 0-d
     def __init__[FloatT: npc.floating](
-        self: Uniform[_0D, FloatT], /, *, a: FloatT, b: FloatT | onp.ToInt, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
+        self: Uniform[_0D, FloatT],
+        /,
+        *,
+        a: FloatT,
+        b: op.Just[FloatT] | onp.ToInt,
+        dtype: None = None,
+        **kw: Unpack[_DistOptsNoDType],
     ) -> None: ...
     @overload  # a, b: 0-d <known dtype>
     def __init__[FloatT: npc.floating](
-        self: Uniform[_0D, FloatT], /, *, a: FloatT | onp.ToInt, b: FloatT, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
+        self: Uniform[_0D, FloatT], /, *, a: onp.ToInt, b: FloatT, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
     ) -> None: ...
     @overload  # a, b: 0-d
     def __init__(self: Uniform[_0D, np.float64 | Any], /, *, a: onp.ToFloat, b: onp.ToFloat, **kw: Unpack[_DistOpts]) -> None: ...
@@ -415,11 +428,17 @@ class VonMises(
     ) -> None: ...
     @overload  # mu: 0-d <known dtype>, kappa: 0-d
     def __init__[FloatT: npc.floating](
-        self: VonMises[_0D, FloatT], /, *, mu: FloatT, kappa: FloatT | int, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
+        self: VonMises[_0D, FloatT],
+        /,
+        *,
+        mu: FloatT,
+        kappa: op.Just[FloatT] | int,
+        dtype: None = None,
+        **kw: Unpack[_DistOptsNoDType],
     ) -> None: ...
     @overload  # mu: 0-d, kappa: 0-d <known dtype>
     def __init__[FloatT: npc.floating](
-        self: VonMises[_0D, FloatT], /, *, mu: FloatT | int, kappa: FloatT, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
+        self: VonMises[_0D, FloatT], /, *, mu: int, kappa: FloatT, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
     ) -> None: ...
     @overload  # mu, kappa: 0-d
     def __init__(
