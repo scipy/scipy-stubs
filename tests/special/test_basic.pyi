@@ -295,12 +295,14 @@ assert_type(comb(5, 2, exact=True), int)
 assert_type(comb(5.0, 2.0), np.float64)
 assert_type(comb(5.0, _f64_nd), onp.ArrayND[np.float64])
 assert_type(comb(_f64_nd, 2.0), onp.ArrayND[np.float64])
+assert_type(comb(_any, _f64_nd), onp.ArrayND[np.float64])
 
 # perm
 assert_type(perm(5, 2, True), int)
 assert_type(perm(5.0, 2.0), np.float64)
 assert_type(perm(5.0, _f64_nd), onp.ArrayND[np.float64])
 assert_type(perm(_f64_nd, 2.0), onp.ArrayND[np.float64])
+assert_type(perm(_any, _f64_nd), onp.ArrayND[np.float64])
 
 # factorial
 assert_type(factorial(5), np.float64)

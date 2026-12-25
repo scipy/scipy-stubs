@@ -328,10 +328,6 @@ def comb(
 def comb(
     N: onp.ToFloatND, k: _ToFloatOrND, *, exact: onp.ToFalse = False, repetition: bool = False
 ) -> onp.ArrayND[np.float64]: ...
-@overload
-def comb(
-    N: _ToFloatOrND, k: _ToFloatOrND, *, exact: onp.ToFalse = False, repetition: bool = False
-) -> np.float64 | onp.ArrayND[np.float64]: ...
 
 #
 @overload
@@ -342,8 +338,6 @@ def perm(N: onp.ToFloat, k: onp.ToFloat, exact: onp.ToFalse = False) -> np.float
 def perm(N: _ToFloatOrND, k: onp.ToFloatND, exact: onp.ToFalse = False) -> onp.ArrayND[np.float64]: ...
 @overload
 def perm(N: onp.ToFloatND, k: _ToFloatOrND, exact: onp.ToFalse = False) -> onp.ArrayND[np.float64]: ...
-@overload
-def perm(N: _ToFloatOrND, k: _ToFloatOrND, exact: onp.ToFalse = False) -> np.float64 | onp.ArrayND[np.float64]: ...
 
 #
 @overload  # 0d ~int, exact=True
