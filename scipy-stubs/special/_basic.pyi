@@ -1,6 +1,9 @@
 # mypy reports false positive `overload-overlap` errors for `zeta`, which vary per numpy version
 # mypy: disable-error-code=overload-overlap
 
+# pyright reports a false positive `reportOverlappingOverload` error on numpy<2.1
+# pyright: reportOverlappingOverload=false
+
 from typing import Any, Literal as L, Unpack, overload, type_check_only
 from typing_extensions import TypedDict
 
@@ -503,6 +506,10 @@ def softplus(
 def softplus(
     x: onp.ToIntND, *, out: None = None, dtype: None = None, **kwds: Unpack[_KwBase]
 ) -> onp.ArrayND[np.float64 | Any]: ...
+@overload  # +float, dtype=T:floating
+def softplus[FloatingT: npc.floating](
+    x: onp.ToFloat, *, out: None = None, dtype: onp.ToDType[FloatingT], where: onp.ToBool = True, **kwds: Unpack[_KwSoftplus]
+) -> FloatingT: ...
 @overload  # T:floating
 def softplus[FloatingT: npc.floating](
     x: FloatingT,
@@ -511,10 +518,6 @@ def softplus[FloatingT: npc.floating](
     dtype: onp.ToDType[FloatingT] | None = None,
     where: onp.ToBool = True,
     **kwds: Unpack[_KwSoftplus],
-) -> FloatingT: ...
-@overload  # +float, dtype=T:floating
-def softplus[FloatingT: npc.floating](
-    x: onp.ToFloat, *, out: None = None, dtype: onp.ToDType[FloatingT], where: onp.ToBool = True, **kwds: Unpack[_KwSoftplus]
 ) -> FloatingT: ...
 @overload  # +float, dtype=
 def softplus(
@@ -550,6 +553,10 @@ def softplus(
 def softplus(
     x: onp.ToJustFloat64_ND, *, out: None = None, dtype: onp.AnyFloat64DType | None = None, **kwds: Unpack[_KwBase]
 ) -> onp.ArrayND[np.float64]: ...
+@overload  # Nd +floating, dtype=T:floating
+def softplus[FloatingT: npc.floating, ShapeT: tuple[int, ...]](
+    x: onp.ArrayND[npc.floating, ShapeT], *, out: None = None, dtype: onp.ToDType[FloatingT], **kwds: Unpack[_KwBase]
+) -> onp.ArrayND[FloatingT, ShapeT]: ...
 @overload  # Nd T:floating
 def softplus[FloatingT: npc.floating, ShapeT: tuple[int, ...]](
     x: onp.ArrayND[FloatingT, ShapeT], *, out: None = None, dtype: onp.ToDType[FloatingT] | None = None, **kwds: Unpack[_KwBase]

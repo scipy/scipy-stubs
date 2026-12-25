@@ -67,6 +67,8 @@ _bool_nd: onp.ArrayND[np.bool]
 _i64_0d: onp.Array0D[np.int64]
 _i64_nd: onp.ArrayND[np.int64]
 _f32_1d: onp.Array1D[np.float32]
+_f32_dtype_opt: type[np.float32] | None
+_f32_1d_mmap: np.memmap[tuple[int], np.dtype[np.float32]]
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 _f64_nd: onp.ArrayND[np.float64]
@@ -373,9 +375,14 @@ assert_type(softplus(np.int32(1)), np.float64 | Any)
 assert_type(softplus(np.float32(1.0)), np.float32)
 assert_type(softplus(_i64_nd), onp.ArrayND[np.float64 | Any])
 assert_type(softplus(_f32_1d), onp.Array1D[np.float32])
+assert_type(softplus(_f32_1d_mmap), onp.Array1D[np.float32])
 assert_type(softplus(_f64_1d), onp.Array1D[np.float64])
 assert_type(softplus(np.float32(1.0), dtype=np.float32), np.float32)
+assert_type(softplus(np.float32(1.0), dtype=np.float64), np.float64)
 assert_type(softplus(_f64_2d, dtype=np.float64), onp.Array2D[np.float64])
+assert_type(softplus(_f32_1d, dtype=np.float32), onp.Array1D[np.float32])
+assert_type(softplus(_f32_1d, dtype=np.float64), onp.Array1D[np.float64])
+assert_type(softplus(_f32_1d, dtype=_f32_dtype_opt), onp.Array1D[np.float32])
 assert_type(softplus(1.0, where=True), np.float64)
 assert_type(softplus(1.0, where=_bool_nd), onp.ArrayND[np.float64 | Any])
 assert_type(softplus(_f64_nd, out=_f64_nd), onp.ArrayND[np.float64])
