@@ -56,6 +56,8 @@ assert_type(odeint(pend_ty, y0, t, full_output=True, args=(b, c), tfirst=True)[1
 assert_type(odeint(pend, y0, t, args=_params), _MatF64)
 assert_type(odeint(pend_ty, y0, t, args=_params, tfirst=True), _MatF64)
 
+odeint(pend_ty, y0, t, args=(b, c))  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
+
 assert_type(odeint(_f_0d, 1.0, t, Dfun=_f_0d), _MatF64)
 assert_type(odeint(_f_0d, 1.0, t, Dfun=_jac_1d), _MatF64)
 assert_type(odeint(_f_0d, _f32, t), _MatF64)

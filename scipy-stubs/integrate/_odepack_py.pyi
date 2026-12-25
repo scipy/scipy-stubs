@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from typing import Literal, overload, type_check_only
+from typing import Concatenate, Literal, overload, type_check_only
 from typing_extensions import TypedDict
 
 import numpy as np
@@ -11,6 +11,16 @@ __all__ = ["ODEintWarning", "odeint"]
 
 type _FuncYT[*Ts, R] = Callable[[onp.Array1D[np.float64], float, *Ts], R]
 type _FuncTY[*Ts, R] = Callable[[float, onp.Array1D[np.float64], *Ts], R]
+
+# for `args` of unknown length
+type _FuncYTArgs[R] = (
+    Callable[Concatenate[onp.Array1D[np.float64], float, ...], R]
+    | Callable[Concatenate[onp.Array1D[np.float64], np.float64, ...], R]
+)  # fmt: skip
+type _FuncTYArgs[R] = (
+    Callable[Concatenate[float, onp.Array1D[np.float64], ...], R]
+    | Callable[Concatenate[np.float64, onp.Array1D[np.float64], ...], R]
+)  # fmt: skip
 
 type _ToFloatMax1D = onp.ToFloat1D | onp.ToFloat
 type _ToJac = onp.ToFloat2D | onp.ToFloat1D | float
@@ -241,13 +251,13 @@ def odeint[*Ts](
     printmessg: bool | Literal[0, 1] = 0,
     tfirst: Literal[True, 1],
 ) -> tuple[onp.Array2D[np.float64], _InfoDict]: ...
-@overload  # args=<unknown length>, full_output=False (default)
+@overload  # args=<unknown length>, full_output=False (default), tfirst=False (default)
 def odeint(
-    func: Callable[..., onp.ToFloat1D | float],
+    func: _FuncYTArgs[onp.ToFloat1D | float],
     y0: _ToFloatMax1D,
     t: onp.ToFloat1D,
     args: tuple[object, ...],
-    Dfun: Callable[..., _ToJac] | None = None,
+    Dfun: _FuncYTArgs[_ToJac] | None = None,
     col_deriv: bool | Literal[0, 1] = 0,
     full_output: Literal[False, 0] = 0,
     ml: int | None = None,
@@ -264,5 +274,31 @@ def odeint(
     mxordn: int = 12,
     mxords: int = 5,
     printmessg: bool | Literal[0, 1] = 0,
-    tfirst: bool | Literal[0, 1] = False,
+    tfirst: Literal[False, 0] = False,
+) -> onp.Array2D[np.float64]: ...
+@overload  # args=<unknown length>, full_output=False (default), *, tfirst=True
+def odeint(
+    func: _FuncTYArgs[onp.ToFloat1D | float],
+    y0: _ToFloatMax1D,
+    t: onp.ToFloat1D,
+    args: tuple[object, ...],
+    Dfun: _FuncTYArgs[_ToJac] | None = None,
+    col_deriv: bool | Literal[0, 1] = 0,
+    full_output: Literal[False, 0] = 0,
+    ml: int | None = None,
+    mu: int | None = None,
+    rtol: float | onp.ToFloat1D | None = None,
+    atol: float | onp.ToFloat1D | None = None,
+    tcrit: onp.ToFloat1D | None = None,
+    h0: float = 0.0,
+    hmax: float = 0.0,
+    hmin: float = 0.0,
+    ixpr: bool | Literal[0, 1] = 0,
+    mxstep: int = 0,
+    mxhnil: int = 0,
+    mxordn: int = 12,
+    mxords: int = 5,
+    printmessg: bool | Literal[0, 1] = 0,
+    *,
+    tfirst: Literal[True, 1],
 ) -> onp.Array2D[np.float64]: ...
