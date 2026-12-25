@@ -7608,7 +7608,7 @@ def brunnermunzel(
     keepdims: bool = False,
 ) -> BrunnerMunzelResult[np.float64 | Any]: ...
 
-#
+# NOTE: in practice, `?d` input is mostly 1d (0d result), and `Nd` is mostly >2d input or a tuple `axis` (>0d result)
 @overload  # ?d T@floating
 def combine_pvalues[FloatT: npc.floating](
     pvalues: onp.ArrayND[FloatT, _JustAnyShape],
@@ -7618,7 +7618,7 @@ def combine_pvalues[FloatT: npc.floating](
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> SignificanceResult[FloatT | onp.ArrayND[FloatT]]: ...
+) -> SignificanceResult[FloatT | Any]: ...
 @overload  # 1d float
 def combine_pvalues(
     pvalues: Sequence[float],
@@ -7668,7 +7668,7 @@ def combine_pvalues[FloatT: npc.floating](
     axis: int | tuple[int, ...] = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
-) -> SignificanceResult[FloatT | onp.ArrayND[FloatT]]: ...
+) -> SignificanceResult[onp.ArrayND[FloatT] | Any]: ...
 @overload  # Nd T@floating, axis=None
 def combine_pvalues[FloatT: npc.floating](
     pvalues: onp.ArrayND[FloatT],

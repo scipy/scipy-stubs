@@ -1494,7 +1494,9 @@ assert_type(combine_pvalues(_f64_1d), SignificanceResult[np.float64])
 assert_type(combine_pvalues(_py_f_2d), SignificanceResult[onp.Array1D[np.float64]])
 assert_type(combine_pvalues(_f32_2d), SignificanceResult[onp.Array1D[np.float32]])
 assert_type(combine_pvalues(_f64_2d), SignificanceResult[onp.Array1D[np.float64]])
-assert_type(combine_pvalues(_f64_2d, axis=(0, 1)), SignificanceResult[np.float64 | onp.ArrayND[np.float64]])
+assert_type(combine_pvalues(_f64_2d, axis=(0, 1)), SignificanceResult[onp.ArrayND[np.float64] | Any])
+# pyright 1.1.412 regression workaround on numpy<2.1
+assert_subtype[SignificanceResult[np.float64 | Any]](combine_pvalues(_f64_nd))
 assert_type(combine_pvalues(_i64_1d), SignificanceResult[np.float64 | Any])
 assert_type(combine_pvalues([_f64_1d, _f64_1d], axis=1), SignificanceResult[np.float64 | Any])
 
