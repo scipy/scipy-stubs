@@ -45,6 +45,8 @@ assert_type(AAA(_f80_1d, _f80_1d), AAA[npc.floating80])
 assert_type(AAA(_c64_1d, _c64_1d), AAA[np.complex64])
 assert_type(AAA(_c128_1d, _c128_1d), AAA[np.complex128])
 assert_type(AAA(_c160_1d, _c160_1d), AAA[npc.complexfloating160])
+assert_type(AAA(_i64_1d, _c64_1d), AAA[Any])
+assert_type(AAA(_f64_1d, _c64_1d), AAA[Any])
 assert_type(AAA(_f64_1d, _f64_1d, return_best=True), AAA[np.float64])
 
 assert_type(_aaa(1), onp.ArrayND[np.float64])
