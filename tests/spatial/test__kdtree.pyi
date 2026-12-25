@@ -49,9 +49,10 @@ assert_type(_ctree.query(_f64_nd), tuple[onp.ArrayND[np.float64] | Any, onp.Arra
 
 assert_type(_ctree.query_ball_point(_f64_1d, 1.0), list[int])
 assert_type(_ctree.query_ball_point(_f64_1d, 1.0, return_length=True), np.intp)
-assert_type(_ctree.query_ball_point(_f64_2d, _f64_1d), onp.Array1D[np.object_])
+assert_type(_ctree.query_ball_point(_f64_2d, _f64_1d), onp.ArrayND[np.object_])
+assert_type(next(iter(_ctree.query_ball_point(_f64_2d, _f64_1d))), Any)
 assert_type(_ctree.query_ball_point(_f64_2d, _f64_1d, return_length=True), onp.Array1D[np.intp])
-assert_type(_ctree.query_ball_point(_f64_2d, 1.0), onp.Array1D[np.object_])
+assert_type(_ctree.query_ball_point(_f64_2d, 1.0), onp.ArrayND[np.object_])
 assert_type(_ctree.query_ball_point(_f64_2d, 1.0, return_length=True), onp.Array1D[np.intp])
 assert_type(_ctree.query_ball_point(_f64_nd, 1.0), onp.ArrayND[np.object_] | Any)  # pyrefly:ignore[assert-type]
 assert_type(_ctree.query_ball_point(_f64_nd, 1.0, return_length=True), onp.ArrayND[np.intp] | Any)  # pyrefly:ignore[assert-type]
@@ -143,7 +144,7 @@ assert_type(_tree.query(_f64_nd), tuple[onp.ArrayND[np.float64] | Any, onp.Array
 
 assert_type(_tree.query_ball_point(_f64_1d, r=1.0), list[int])
 assert_type(_tree.query_ball_point(_f64_1d, r=1.0, return_length=True), np.intp)
-assert_type(_tree.query_ball_point(_f64_2d, r=_f64_1d), onp.Array1D[np.object_])
+assert_type(_tree.query_ball_point(_f64_2d, r=_f64_1d), onp.ArrayND[np.object_])
 assert_type(_tree.query_ball_point(_f64_2d, r=_f64_1d, return_length=True), onp.Array1D[np.intp])
 
 # KDTree.query_ball_tree

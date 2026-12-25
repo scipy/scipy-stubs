@@ -241,7 +241,7 @@ class cKDTree(_CythonMixin, Generic[_BoxSizeT_co, _BoxSizeDataT_co]):
         workers: int | None = None,
         return_sorted: bool | None = None,
         return_length: L[False] = False,
-    ) -> onp.Array1D[np.object_]: ...
+    ) -> onp.ArrayND[np.object_]: ...
     @overload
     def query_ball_point(
         self,
