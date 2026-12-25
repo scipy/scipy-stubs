@@ -223,9 +223,9 @@ assert_type(sum(_f32_2d, None, _intp_1d), np.float32)
 assert_type(median(_f32_2d, None, _intp_1d), np.float32)
 
 # complex or longdouble input with labels and an array index raises a TypeError at runtime
-assert_type(mean(_c128_2d, _i32_1d, _intp_1d), onp.ArrayND[Any])
-assert_type(mean(_py_c_1d, [1, 2], [1, 2]), onp.ArrayND[Any])
-assert_type(sum(_f80_2d, _i32_1d, _intp_1d), onp.ArrayND[Any])
+mean(_c128_2d, _i32_1d, _intp_1d)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
+mean(_py_c_1d, [1, 2], [1, 2])  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
+sum(_f80_2d, _i32_1d, _intp_1d)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
 
 ###
 # minimum / maximum
