@@ -29,6 +29,9 @@ type _MappingFunc = (
 )
 type _ArrayOrDType[ScalarT: np.generic] = onp.ArrayND[ScalarT] | type[ScalarT] | np.dtype[ScalarT]
 
+# NOTE: On numpy<2.1, pyright reports a false positive incompatible overload error for `affine_transform`.
+# pyright: reportOverlappingOverload=false
+
 #
 @overload
 def spline_filter1d(
@@ -346,6 +349,18 @@ def map_coordinates(
 ) -> onp.ArrayND[np.complex128]: ...
 
 #
+@overload
+def affine_transform[ScalarT: npc.number | np.bool, ShapeT: tuple[int, ...]](
+    input: onp.ArrayND[ScalarT, ShapeT],
+    matrix: onp.ToFloat1D | onp.ToFloat2D,
+    offset: onp.ToFloat | onp.ToFloat1D = 0.0,
+    output_shape: None = None,
+    output: None = None,
+    order: onp.ToInt = 3,
+    mode: _Mode = "constant",
+    cval: onp.ToFloat = 0.0,
+    prefilter: bool = True,
+) -> onp.ArrayND[ScalarT, ShapeT]: ...
 @overload
 def affine_transform[ScalarT: npc.number | np.bool](
     input: onp.ArrayND[ScalarT],
