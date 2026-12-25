@@ -654,6 +654,8 @@ assert_type(_csr_arr_f64.astype(_dtype_str), sparse.csr_array[Any, tuple[int, in
 # asformat
 
 assert_type(_csr_arr_f64.asformat(None), sparse.csr_array[np.float64, tuple[int, int]])
+assert_type(_csr_arr_f64.asformat("array"), onp.Array2D[np.float64])
+assert_type(_csr_mat_f64.asformat("dense"), onp.Matrix[np.float64])
 
 ###
 # __assoc_promote__
