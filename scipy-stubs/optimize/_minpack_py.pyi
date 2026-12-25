@@ -30,6 +30,7 @@ type _JacMethod = Literal["2-point", "3-point", "cs"]
 type _CurveFitMethod = Literal["lm", "trf", "dogbox"]
 type _NanPolicy = Literal["raise", "omit"]  # no "propagate"
 type _IERFlag = Literal[1, 2, 3, 4, 5, 6, 7, 8]
+type _IERFlagSolve = Literal[0, 1, 2, 3, 4, 5]
 
 @final
 @type_check_only
@@ -110,7 +111,7 @@ def fsolve(
     epsfcn: float | None = None,
     factor: float | None = 100,
     diag: onp.ToFloat1D | None = None,
-) -> tuple[_Float1D, _InfoDictSolve, _IERFlag, str]: ...
+) -> tuple[_Float1D, _InfoDictSolve, _IERFlagSolve, str]: ...
 @overload  # full_output=True (keyword)
 def fsolve(
     func: _Fun1D,
@@ -126,7 +127,7 @@ def fsolve(
     epsfcn: float | None = None,
     factor: float | None = 100,
     diag: onp.ToFloat1D | None = None,
-) -> tuple[_Float1D, _InfoDictSolve, _IERFlag, str]: ...
+) -> tuple[_Float1D, _InfoDictSolve, _IERFlagSolve, str]: ...
 
 #
 @overload  # full_output=False (default)

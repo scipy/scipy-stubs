@@ -11,6 +11,7 @@ from scipy.optimize._minpack_py import _InfoDictCurveFit, _InfoDictLSQ, _InfoDic
 type _Float1D = onp.Array1D[np.float64]
 type _Float2D = onp.Array2D[np.float64]
 type _IERFlag = Literal[1, 2, 3, 4, 5, 6, 7, 8]
+type _IERFlagSolve = Literal[0, 1, 2, 3, 4, 5]
 
 _lb_ub: list[list[float]]
 _p0: float
@@ -28,8 +29,8 @@ def _model_a(x: _Float1D, a: float) -> list[float]: ...
 
 assert_type(fsolve(_func_0d, 1.0), _Float1D)
 assert_type(fsolve(lambda x: x**2, 1.0), _Float1D)
-assert_type(fsolve(_func, [1.0, 2.0], (), None, True), tuple[_Float1D, _InfoDictSolve, _IERFlag, str])
-assert_type(fsolve(_func, [1.0, 2.0], full_output=True), tuple[_Float1D, _InfoDictSolve, _IERFlag, str])
+assert_type(fsolve(_func, [1.0, 2.0], (), None, True), tuple[_Float1D, _InfoDictSolve, _IERFlagSolve, str])
+assert_type(fsolve(_func, [1.0, 2.0], full_output=True), tuple[_Float1D, _InfoDictSolve, _IERFlagSolve, str])
 
 _info: _InfoDictSolve
 assert_type(_info["nfev"], int)
