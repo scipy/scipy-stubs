@@ -33,8 +33,6 @@ type _ToCSC[ST: _Scalar, IndexT] = (
 type _ToAnyCSC[IndexT] = (
     tuple[SupportsIndex, ...] | _Sparse2D[_Scalar] | onp.ToArray2D[complex, _Scalar] | _RawCSC[onp.ToComplex1D, IndexT]
 )
-type _ToBoolCSC[IndexT] = Sequence[Sequence[bool]] | _RawCSC[Sequence[bool], IndexT]
-type _ToIntCSC[IndexT] = Sequence[Sequence[int]] | _RawCSC[Sequence[int], IndexT]
 type _ToFloatCSC[IndexT] = Sequence[Sequence[float]] | _RawCSC[Sequence[float], IndexT] | _ToShape2D
 type _ToComplexCSC[IndexT] = Sequence[Sequence[complex]] | _RawCSC[Sequence[complex], IndexT]
 
@@ -114,7 +112,18 @@ class csc_array(_csc_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     def __init__[IndexT: _ToIndices](
         self: csc_array[np.bool],
         /,
-        arg1: _ToBoolCSC[IndexT],
+        arg1: _RawCSC[Sequence[bool], IndexT],
+        shape: _ToShapeND | None = None,
+        dtype: None = None,
+        copy: bool = False,
+        *,
+        maxprint: int | None = None,
+    ) -> None: ...
+    @overload  # 2-d sequence bool  (separate for pyright)
+    def __init__(
+        self: csc_array[np.bool],
+        /,
+        arg1: Sequence[Sequence[bool]],
         shape: _ToShapeND | None = None,
         dtype: None = None,
         copy: bool = False,
@@ -125,7 +134,18 @@ class csc_array(_csc_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     def __init__[IndexT: _ToIndices](
         self: csc_array[np.int_],
         /,
-        arg1: _ToIntCSC[IndexT],
+        arg1: _RawCSC[Sequence[int], IndexT],
+        shape: _ToShapeND | None = None,
+        dtype: None = None,
+        copy: bool = False,
+        *,
+        maxprint: int | None = None,
+    ) -> None: ...
+    @overload  # 2-d sequence ~int  (separate for pyright)
+    def __init__(
+        self: csc_array[np.int_],
+        /,
+        arg1: Sequence[Sequence[int]],
         shape: _ToShapeND | None = None,
         dtype: None = None,
         copy: bool = False,
@@ -333,7 +353,19 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     def __init__[IndexT: _ToIndices](
         self: csc_matrix[np.bool],
         /,
-        arg1: list[bool] | _ToBoolCSC[IndexT],
+        arg1: list[bool] | _RawCSC[Sequence[bool], IndexT],
+        shape: _ToShapeND | None = None,
+        dtype: None = None,
+        copy: bool = False,
+        *,
+        maxprint: int | None = None,
+    ) -> None: ...
+    @overload  # 2-d sequence bool  (separate for pyright)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
+    def __init__(
+        self: csc_matrix[np.bool],
+        /,
+        arg1: Sequence[Sequence[bool]],
         shape: _ToShapeND | None = None,
         dtype: None = None,
         copy: bool = False,
@@ -345,7 +377,19 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     def __init__[IndexT: _ToIndices](
         self: csc_matrix[np.int_],
         /,
-        arg1: list[int] | _ToIntCSC[IndexT],
+        arg1: list[int] | _RawCSC[Sequence[int], IndexT],
+        shape: _ToShapeND | None = None,
+        dtype: None = None,
+        copy: bool = False,
+        *,
+        maxprint: int | None = None,
+    ) -> None: ...
+    @overload  # 2-d sequence ~int  (separate for pyright)
+    @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csc_array` instead.")
+    def __init__(
+        self: csc_matrix[np.int_],
+        /,
+        arg1: Sequence[Sequence[int]],
         shape: _ToShapeND | None = None,
         dtype: None = None,
         copy: bool = False,
