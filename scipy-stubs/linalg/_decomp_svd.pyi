@@ -15,7 +15,9 @@ type _SVD_ND[ScalarT1: np.generic, ScalarT2: np.generic] = tuple[
     onp.ArrayND[ScalarT1],
 ]  # fmt: skip
 
-type _ToArrayMax2D[PyScalarT, ScalarT: np.generic] = onp.ToArray2D[PyScalarT, ScalarT] | onp.ToArray1D[PyScalarT, ScalarT]
+type _ToArrayMax2D[PyScalarT, ScalarT: np.generic] = (
+    onp.ToArray2D[PyScalarT, ScalarT] | onp.ToArray1D[PyScalarT, ScalarT] | PyScalarT | ScalarT
+)
 
 type _LapackDriver = Literal["gesdd", "gesvd"]
 
@@ -156,7 +158,7 @@ def orth[InexactT: npc.inexact64 | npc.inexact32](
 ) -> onp.Array2D[InexactT]: ...
 @overload
 def orth(
-    A: onp.ToComplex2D | onp.ToComplex1D,
+    A: onp.ToComplex2D | onp.ToComplex1D | onp.ToComplex,
     rcond: onp.ToFloat | None = None,
     *,
     overwrite_a: bool = False,
@@ -194,7 +196,7 @@ def null_space[InexactT: npc.inexact64 | npc.inexact32](
 ) -> onp.Array2D[InexactT]: ...
 @overload
 def null_space(
-    A: onp.ToComplex2D | onp.ToComplex1D,
+    A: onp.ToComplex2D | onp.ToComplex1D | onp.ToComplex,
     rcond: onp.ToFloat | None = None,
     *,
     overwrite_a: bool = False,

@@ -105,6 +105,9 @@ assert_type(diagsvd([1.0, 2.0], 2, 3), onp.ArrayND[np.float64])  # type: ignore[
 
 # orth
 
+assert_type(orth(1.0), onp.Array2D[np.float64])
+assert_type(orth(1j), onp.Array2D[np.complex128])
+assert_type(orth(_f32), onp.Array2D[np.float32])
 assert_type(orth(_f64_nd), onp.Array2D[np.float64])
 assert_type(orth(_py_f_1d), onp.Array2D[np.float64])
 assert_type(orth(_py_f_2d), onp.Array2D[np.float64])
@@ -120,6 +123,9 @@ orth(_py_f_3d)  # type:ignore[arg-type] # pyright:ignore[reportArgumentType,repo
 
 # null_space
 
+assert_type(null_space(1.0), onp.Array2D[np.float64])
+assert_type(null_space(1j), onp.Array2D[np.complex128])
+assert_type(null_space(_f32), onp.Array2D[np.float32])
 assert_type(null_space(_f64_nd), onp.Array2D[np.float64])
 assert_type(null_space(_py_f_1d), onp.Array2D[np.float64])
 assert_type(null_space(_py_f_2d), onp.Array2D[np.float64])
