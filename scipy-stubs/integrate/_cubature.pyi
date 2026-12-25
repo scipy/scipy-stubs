@@ -39,7 +39,10 @@ class CubatureResult(Generic[_ShapeT_co]):
     rtol: float
 
 def cubature[VT, RT](
-    f: Callable[Concatenate[onp.Array2D[np.float64], ...], onp.ToFloatND],
+    f: (
+        Callable[Concatenate[onp.Array2D[np.float64], ...], onp.ToFloatND]
+        | Callable[[onp.Array2D[np.float64]], onp.ToFloatND]  # workaround for https://github.com/python/mypy/issues/22723
+    ),
     a: onp.ToFloat1D,
     b: onp.ToFloat1D,
     *,

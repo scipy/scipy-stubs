@@ -4,12 +4,14 @@ from typing import assert_type
 import numpy as np
 import numpy.typing as npt
 import optype.numpy as onp
+from optype.test import assert_subtype
 
 from scipy.integrate import quad_vec
 
 ###
 
 _ex: ThreadPoolExecutor
+_f64_nd: onp.ArrayND[np.float64]
 
 def _f_float(x: float) -> float: ...
 
@@ -166,3 +168,4 @@ assert_type(quad_vec(_f_c128_n, 0.0, 1.0, full_output=True)[1], float)
 assert_type(quad_vec(_f_c128_n, 0.0, 1.0, full_output=True)[2].integrals, onp.ArrayND[np.complex128])
 
 assert_type(quad_vec(_f_f64_1, 0.0, 1.0, workers=_ex.map), tuple[onp.Array1D[np.float64], float])
+assert_subtype[tuple[onp.ArrayND[np.float64], float]](quad_vec(lambda x: x * _f64_nd, 0.0, 1.0))
