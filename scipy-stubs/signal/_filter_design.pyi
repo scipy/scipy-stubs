@@ -551,26 +551,9 @@ def lp2hp_zpk(
 ) -> _ZPK[np.complex128 | Any, np.complex128 | Any, np.float64 | Any]: ...
 
 # lp2bp_zpk
-@overload
-def lp2bp_zpk(
-    z: onp.ToInt1D | onp.ToJustFloat64_1D | onp.ToJustComplex128_1D,
-    p: onp.ToInt1D | onp.ToJustFloat64_1D | onp.ToJustComplex128_1D,
-    k: onp.ToFloat64,
-    wo: float = 1.0,
-    bw: float = 1.0,
-) -> _ZPK[np.complex128, np.complex128, float]: ...
-@overload
-def lp2bp_zpk(
-    z: onp.ToJustFloat32_1D | onp.ToJustComplex64_1D,
-    p: onp.ToJustFloat32_1D | onp.ToJustComplex64_1D,
-    k: onp.ToFloat32,
-    wo: float = 1.0,
-    bw: float = 1.0,
-) -> _ZPK[np.complex64, np.complex64, float]: ...
-@overload
 def lp2bp_zpk(
     z: onp.ToComplex1D, p: onp.ToComplex1D, k: onp.ToFloat, wo: float = 1.0, bw: float = 1.0
-) -> _ZPK[np.complex128 | Any, np.complex128 | Any, float]: ...
+) -> _ZPK[np.complex128, np.complex128, float]: ...
 
 # lp2bs_zpk
 @overload
