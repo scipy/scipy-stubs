@@ -5832,7 +5832,7 @@ def ttest_rel(
 def power_divergence(
     f_obs: _AsFloat64StrictND,
     f_exp: float | _AsFloat64_ND | None = None,
-    ddof: int = 0,
+    ddof: onp.ToInt = 0,
     axis: int = 0,
     lambda_: PowerDivergenceStatistic | float | None = None,
     *,
@@ -5854,7 +5854,7 @@ def power_divergence(
 def power_divergence(
     f_obs: _AsFloat64_1D,
     f_exp: float | _AsFloat64_1D | None = None,
-    ddof: int = 0,
+    ddof: onp.ToInt = 0,
     axis: int | None = 0,
     lambda_: PowerDivergenceStatistic | float | None = None,
     *,
@@ -5876,7 +5876,7 @@ def power_divergence(
 def power_divergence(
     f_obs: _AsFloat64_ND,
     f_exp: float | _AsFloat64_ND | None,
-    ddof: int,
+    ddof: onp.ToInt,
     axis: None,
     lambda_: PowerDivergenceStatistic | float | None = None,
     *,
@@ -5887,7 +5887,7 @@ def power_divergence(
 def power_divergence(
     f_obs: _AsFloat64_ND,
     f_exp: float | _AsFloat64_ND | None = None,
-    ddof: int = 0,
+    ddof: onp.ToInt = 0,
     *,
     axis: None,
     lambda_: PowerDivergenceStatistic | float | None = None,
@@ -5898,7 +5898,7 @@ def power_divergence(
 def power_divergence(
     f_obs: _AsFloat64_ND,
     f_exp: float | _AsFloat64_ND | None = None,
-    ddof: int = 0,
+    ddof: onp.ToInt = 0,
     axis: int | tuple[int, ...] | None = 0,
     lambda_: PowerDivergenceStatistic | float | None = None,
     *,
@@ -5964,7 +5964,7 @@ def power_divergence(
 def power_divergence(
     f_obs: onp.ToFloatND,
     f_exp: _ToFloatOrND | None = None,
-    ddof: int = 0,
+    ddof: onp.ToInt = 0,
     axis: int | tuple[int, ...] | None = 0,
     lambda_: PowerDivergenceStatistic | float | None = None,
     *,
@@ -5977,7 +5977,7 @@ def power_divergence(
 def chisquare(
     f_obs: _AsFloat64StrictND,
     f_exp: float | _AsFloat64_ND | None = None,
-    ddof: int = 0,
+    ddof: onp.ToInt = 0,
     axis: int = 0,
     *,
     sum_check: bool = True,
@@ -5999,7 +5999,7 @@ def chisquare(
 def chisquare(
     f_obs: _AsFloat64_1D,
     f_exp: float | _AsFloat64_1D | None = None,
-    ddof: int = 0,
+    ddof: onp.ToInt = 0,
     axis: int | None = 0,
     *,
     sum_check: bool = True,
@@ -6021,7 +6021,7 @@ def chisquare(
 def chisquare(
     f_obs: _AsFloat64_ND,
     f_exp: float | _AsFloat64_ND | None,
-    ddof: int,
+    ddof: onp.ToInt,
     axis: None,
     *,
     sum_check: bool = True,
@@ -6032,7 +6032,7 @@ def chisquare(
 def chisquare(
     f_obs: _AsFloat64_ND,
     f_exp: float | _AsFloat64_ND | None = None,
-    ddof: int = 0,
+    ddof: onp.ToInt = 0,
     *,
     axis: None,
     sum_check: bool = True,
@@ -6043,7 +6043,7 @@ def chisquare(
 def chisquare(
     f_obs: _AsFloat64_ND,
     f_exp: float | _AsFloat64_ND | None = None,
-    ddof: int = 0,
+    ddof: onp.ToInt = 0,
     axis: int | tuple[int, ...] | None = 0,
     *,
     sum_check: bool = True,
@@ -6109,7 +6109,7 @@ def chisquare(
 def chisquare(
     f_obs: onp.ToFloatND,
     f_exp: _ToFloatOrND | None = None,
-    ddof: int = 0,
+    ddof: onp.ToInt = 0,
     axis: int | tuple[int, ...] | None = 0,
     *,
     sum_check: bool = True,
