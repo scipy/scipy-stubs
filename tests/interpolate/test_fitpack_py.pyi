@@ -44,12 +44,14 @@ tck_nd: list[_Float1D | list[_Float1D] | int]
 tck_any: tuple[Any, Any, Any]
 tck_prep, _ = splprep(_f64_2d)
 bspl: BSpline[np.float64]
+bspl_c: BSpline[np.complex128]
 
 ###
 # splev
 
 assert_type(splev(2.5, bspl), _FloatND)
 assert_type(splev(_f64_1d, bspl), _FloatND)
+assert_type(splev(_f64_1d, bspl_c), onp.ArrayND[np.complex128])
 assert_type(splev(2.5, tck_1d), _FloatND)
 assert_type(splev(2.5, tck_1d, _i64), _FloatND)
 assert_type(splev(_f64_1d, tck_1d), _FloatND)
@@ -117,12 +119,14 @@ assert_type(insert(0.5, tck_any), Any)
 # splder / splantider
 
 assert_type(splder(bspl), BSpline[np.float64])
+assert_type(splder(bspl_c), BSpline[np.complex128])
 assert_type(splder(tck_1d), _TCK1D)
 assert_type(splder(tck_1d, _i64), _TCK1D)
 assert_type(splder(tck_a2d), _TCKND)
 assert_subtype[_TCKND](splder(tck_and))
 
 assert_type(splantider(bspl), BSpline[np.float64])
+assert_type(splantider(bspl_c), BSpline[np.complex128])
 assert_type(splantider(tck_1d), _TCK1D)
 assert_type(splantider(tck_1d, _i64), _TCK1D)
 assert_type(splantider(tck_a2d), _TCKND)
