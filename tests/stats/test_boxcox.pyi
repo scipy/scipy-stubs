@@ -12,6 +12,9 @@ from scipy.stats import boxcox, boxcox_llf, boxcox_normmax, boxcox_normplot
 
 ###
 
+_i64_0d: np.int64
+_f64_0d: np.float64
+
 _py_float_1d: list[float]
 _i8_1d: onp.Array1D[np.int8]
 _f16_1d: onp.Array1D[np.float16]
@@ -78,6 +81,10 @@ assert_type(boxcox_llf(0.5, _f64_2d, axis=(0, 1)), onp.ArrayND[np.float64 | Any]
 
 assert_type(boxcox_llf(0.5, _i8_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(boxcox_llf(0.5, _f32_nd), np.float32 | Any)  # pyrefly:ignore[assert-type]
+
+assert_type(boxcox_llf(_i64_0d, _f64_1d), np.float64)
+assert_type(boxcox_llf(_f64_0d, _f64_1d), np.float64)
+assert_type(boxcox_llf(_f64_0d, _f32_1d), np.float64 | Any)
 
 # boxcox
 
