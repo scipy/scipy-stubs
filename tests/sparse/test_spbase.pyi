@@ -672,6 +672,8 @@ assert_type(next(iter(_csr_arr_1d_f64)), np.float64)
 assert_type(next(iter(_coo_arr_1d_f64)), np.float64)
 assert_type(next(iter(csr_mat)), sparse.csr_matrix[ScalarType])
 assert_type(list(csr_arr), list[sparse.csr_array[ScalarType, tuple[int]]])
+assert_type(list(coo_arr), list[sparse.coo_array[ScalarType, tuple[int]]])
+assert_type(list(coo_vec), list[ScalarType])
 
 ###
 # __pow__
