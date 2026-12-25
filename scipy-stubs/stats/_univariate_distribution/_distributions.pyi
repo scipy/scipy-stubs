@@ -80,10 +80,6 @@ class Normal(
     #
     @overload
     def __new__(cls, mu: None = None, sigma: None = None) -> StandardNormal: ...
-    @overload  # default
-    def __new__(
-        cls, /, *, dtype: onp.ToDType[np.float64] | None = None, **kw: Unpack[_DistOptsNoDType]
-    ) -> Normal[_0D, np.float64]: ...
     @overload  # mu: N-d <known shape, dtype>
     def __new__[FloatT: npc.floating, ShapeT: tuple[int, ...]](  # pyright: ignore[reportOverlappingOverload]
         cls,
@@ -109,8 +105,8 @@ class Normal(
         cls,
         /,
         *,
-        mu: float | onp.ToInt,
-        sigma: float | onp.ToInt,
+        mu: float | onp.ToInt = 0.0,
+        sigma: float | onp.ToInt = 1.0,
         dtype: onp.ToDType[np.float64] | None = None,
         **kw: Unpack[_DistOptsNoDType],
     ) -> Normal[_0D, np.float64]: ...
@@ -160,10 +156,6 @@ class Normal(
     ) -> Normal[onp.AtLeast1D[Any], np.float64 | Any]: ...
 
     #
-    @overload  # default
-    def __init__(
-        self: Normal[_0D, np.float64], /, *, dtype: onp.ToDType[np.float64] | None = None, **kw: Unpack[_DistOptsNoDType]
-    ) -> None: ...
     @overload  # mu: N-d <known shape, dtype>
     def __init__[FloatT: npc.floating, ShapeT: tuple[int, ...]](
         self: Normal[ShapeT, FloatT],
@@ -189,8 +181,8 @@ class Normal(
         self: Normal[_0D, np.float64],
         /,
         *,
-        mu: float | onp.ToInt,
-        sigma: float | onp.ToInt,
+        mu: float | onp.ToInt = 0.0,
+        sigma: float | onp.ToInt = 1.0,
         dtype: onp.ToDType[np.float64] | None = None,
         **kw: Unpack[_DistOptsNoDType],
     ) -> None: ...
