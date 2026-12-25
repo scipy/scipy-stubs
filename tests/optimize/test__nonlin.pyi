@@ -54,6 +54,7 @@ assert_type(KrylovJacobian(), KrylovJacobian[_Inexact])
 ###
 # broyden1, broyden2, anderson, linearmixing, diagbroyden, excitingmixing, newton_krylov
 
+assert_type(broyden1(_F, 1.0), _Float64ND)
 assert_type(broyden1(_F, [1.0, 2.0], tol_norm=_norm), _Float64ND)
 assert_type(broyden2(_F, [1.0, 2.0], tol_norm=_norm), _Float64ND)
 assert_type(anderson(_F, [1.0, 2.0], tol_norm=_norm), _Float64ND)
