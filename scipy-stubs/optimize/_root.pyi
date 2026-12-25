@@ -73,7 +73,7 @@ class _JacOptionsExcitingMixing(_JacOptionsBase, total=False):
 @type_check_only
 class _JacOptionsKrylov(TypedDict, total=False):
     rdiff: float
-    method: Literal["lgmres", "gmres", "bicgstab", "cgs", "minres", "tfqmr"] | Callable[..., onp.ToFloatND]
+    method: Literal["lgmres", "gmres", "bicgstab", "cgs", "minres", "tfqmr"] | Callable[..., tuple[onp.ArrayND[npc.inexact], int]]
     inner_M: LinearOperator | InverseJacobian
     inner_rtol: float
     inner_atol: float
