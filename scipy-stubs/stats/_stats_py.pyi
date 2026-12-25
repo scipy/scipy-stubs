@@ -4024,43 +4024,50 @@ def sigmaclip(
 #
 @overload  # T@+floating
 def trimboth[ScalarT: npc.floating | npc.integer | np.bool](
-    a: onp.ArrayND[ScalarT], proportiontocut: float, axis: int | None = 0
+    a: onp.ArrayND[ScalarT], proportiontocut: onp.ToFloat, axis: int | None = 0
 ) -> onp.ArrayND[ScalarT]: ...
 @overload  # ~int
-def trimboth(a: onp.SequenceND[int], proportiontocut: float, axis: int | None = 0) -> onp.ArrayND[np.int_]: ...
+def trimboth(a: onp.SequenceND[int], proportiontocut: onp.ToFloat, axis: int | None = 0) -> onp.ArrayND[np.int_]: ...
 @overload  # ~float
 def trimboth(
-    a: onp.SequenceND[list[float]] | list[float], proportiontocut: float, axis: int | None = 0
+    a: onp.SequenceND[list[float]] | list[float], proportiontocut: onp.ToFloat, axis: int | None = 0
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # fallback
-def trimboth(a: onp.ToFloatND, proportiontocut: float, axis: int | None = 0) -> onp.ArrayND[Any]: ...
+def trimboth(a: onp.ToFloatND, proportiontocut: onp.ToFloat, axis: int | None = 0) -> onp.ArrayND[Any]: ...
 
 #
 @overload  # T@+floating
 def trim1[ScalarT: npc.floating | npc.integer | np.bool](
-    a: onp.ArrayND[ScalarT], proportiontocut: float, tail: _TrimTail = "right", axis: int | None = 0
+    a: onp.ArrayND[ScalarT], proportiontocut: onp.ToFloat, tail: _TrimTail = "right", axis: int | None = 0
 ) -> onp.ArrayND[ScalarT]: ...
 @overload  # ~int
 def trim1(
-    a: onp.SequenceND[int], proportiontocut: float, tail: _TrimTail = "right", axis: int | None = 0
+    a: onp.SequenceND[int], proportiontocut: onp.ToFloat, tail: _TrimTail = "right", axis: int | None = 0
 ) -> onp.ArrayND[np.int_]: ...
 @overload  # ~float
 def trim1(
-    a: onp.SequenceND[list[float]] | list[float], proportiontocut: float, tail: _TrimTail = "right", axis: int | None = 0
+    a: onp.SequenceND[list[float]] | list[float], proportiontocut: onp.ToFloat, tail: _TrimTail = "right", axis: int | None = 0
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # fallback
-def trim1(a: onp.ToFloatND, proportiontocut: float, tail: _TrimTail = "right", axis: int | None = 0) -> onp.ArrayND[Any]: ...
+def trim1(
+    a: onp.ToFloatND, proportiontocut: onp.ToFloat, tail: _TrimTail = "right", axis: int | None = 0
+) -> onp.ArrayND[Any]: ...
 
 #
 # NOTE: in practice, `?d` input is mostly 1d (0d result), and `Nd` is mostly >2d input or a tuple `axis` (>0d result)
 @overload
 def trim_mean(
-    a: _ToFloatStrictND, proportiontocut: float, axis: int = 0, *, nan_policy: NanPolicy = "propagate", keepdims: L[False] = False
+    a: _ToFloatStrictND,
+    proportiontocut: onp.ToFloat,
+    axis: int = 0,
+    *,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: L[False] = False,
 ) -> np.float64 | Any: ...
 @overload
 def trim_mean[InexactT: npc.inexact](
     a: onp.ArrayND[InexactT],
-    proportiontocut: float,
+    proportiontocut: onp.ToFloat,
     axis: None,
     *,
     nan_policy: NanPolicy = "propagate",
@@ -4069,7 +4076,7 @@ def trim_mean[InexactT: npc.inexact](
 @overload
 def trim_mean[InexactT: npc.inexact](
     a: onp.ToArrayStrict1D[InexactT, InexactT],
-    proportiontocut: float,
+    proportiontocut: onp.ToFloat,
     axis: int = 0,
     *,
     nan_policy: NanPolicy = "propagate",
@@ -4078,7 +4085,7 @@ def trim_mean[InexactT: npc.inexact](
 @overload
 def trim_mean(
     a: onp.ToFloat64Strict1D,
-    proportiontocut: float,
+    proportiontocut: onp.ToFloat,
     axis: int | None = 0,
     *,
     nan_policy: NanPolicy = "propagate",
@@ -4087,7 +4094,7 @@ def trim_mean(
 @overload
 def trim_mean[InexactT: npc.inexact](
     a: onp.ToArrayStrict2D[InexactT, InexactT],
-    proportiontocut: float,
+    proportiontocut: onp.ToFloat,
     axis: int = 0,
     *,
     nan_policy: NanPolicy = "propagate",
@@ -4096,7 +4103,7 @@ def trim_mean[InexactT: npc.inexact](
 @overload
 def trim_mean(
     a: onp.ToFloat64Strict2D,
-    proportiontocut: float,
+    proportiontocut: onp.ToFloat,
     axis: int = 0,
     *,
     nan_policy: NanPolicy = "propagate",
@@ -4104,12 +4111,12 @@ def trim_mean(
 ) -> onp.Array1D[np.float64]: ...
 @overload
 def trim_mean(
-    a: onp.ToFloatND, proportiontocut: float, axis: None, *, nan_policy: NanPolicy = "propagate", keepdims: L[False] = False
+    a: onp.ToFloatND, proportiontocut: onp.ToFloat, axis: None, *, nan_policy: NanPolicy = "propagate", keepdims: L[False] = False
 ) -> np.float64: ...
 @overload
 def trim_mean(
     a: onp.ToFloatND,
-    proportiontocut: float,
+    proportiontocut: onp.ToFloat,
     axis: int | tuple[int, ...] = 0,
     *,
     nan_policy: NanPolicy = "propagate",
@@ -4118,7 +4125,7 @@ def trim_mean(
 @overload
 def trim_mean[InexactT: npc.inexact, ShapeT: tuple[int, ...]](
     a: onp.ArrayND[InexactT, ShapeT],
-    proportiontocut: float,
+    proportiontocut: onp.ToFloat,
     axis: int | tuple[int, ...] | None = 0,
     *,
     nan_policy: NanPolicy = "propagate",
@@ -4127,7 +4134,7 @@ def trim_mean[InexactT: npc.inexact, ShapeT: tuple[int, ...]](
 @overload
 def trim_mean(
     a: onp.ToFloatND,
-    proportiontocut: float,
+    proportiontocut: onp.ToFloat,
     axis: int | tuple[int, ...] | None = 0,
     *,
     nan_policy: NanPolicy = "propagate",
