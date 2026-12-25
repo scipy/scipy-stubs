@@ -534,8 +534,8 @@ def fmin_powell(
 @overload  # full_output: False = ...
 def fminbound(
     func: _Fn1_0d[_ToFloat0D],
-    x1: onp.ToFloat,
-    x2: onp.ToFloat,
+    x1: _ToFloat0D,
+    x2: _ToFloat0D,
     args: _Args = (),
     xtol: onp.ToFloat = 1e-05,
     maxfun: int = 500,
@@ -545,8 +545,8 @@ def fminbound(
 @overload  # full_output: True (keyword)
 def fminbound(
     func: _Fn1_0d[onp.ToFloat],
-    x1: onp.ToFloat,
-    x2: onp.ToFloat,
+    x1: _ToFloat0D,
+    x2: _ToFloat0D,
     args: _Args = (),
     xtol: onp.ToFloat = 1e-05,
     maxfun: int = 500,
