@@ -7,10 +7,11 @@ import optype.numpy as onp
 
 from scipy.linalg import get_lapack_funcs
 from scipy.linalg.blas import _FortranFunction
-from scipy.linalg.lapack import cgesvdx, cgesvdx_lwork, clansb, cpbcon, ctbcon, dstemr
+from scipy.linalg.lapack import cgesvdx, cgesvdx_lwork, clansb, cpbcon, ctbcon, dgesv, dstemr
 
 _c64_2d: onp.Array2D[np.complex64]
 _f64_1d: onp.Array1D[np.float64]
+_f64_2d: onp.Array2D[np.float64]
 
 ###
 # get_lapack_funcs
@@ -37,6 +38,11 @@ assert_type(cpbcon(1, _c64_2d, 1.0), tuple[float, int])
 ###
 # ctbcon
 assert_type(ctbcon(1, _c64_2d), tuple[float, int])
+
+###
+# dgesv
+assert_type(dgesv(_f64_2d, _f64_1d), tuple[onp.Array2D[np.float64], onp.Array1D[np.int32], onp.Array1D[np.float64], int])
+assert_type(dgesv(_f64_2d, _f64_2d), tuple[onp.Array2D[np.float64], onp.Array1D[np.int32], onp.Array2D[np.float64], int])
 
 ###
 # dstemr
