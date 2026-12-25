@@ -51,8 +51,7 @@ type _Float64_1D = onp.Array1D[np.float64]
 type _Float64_2D = onp.Array2D[np.float64]
 type _Complex1D = onp.Array1D[_Complex]
 
-type _ToFloat12D = onp.ToFloat1D | onp.ToFloat2D
-type _ToFloat012D = onp.ToFloat | _ToFloat12D
+type _ToFloat012D = onp.ToFloat | onp.ToFloat1D | onp.ToFloat2D
 type _ToFloat01D = onp.ToFloat | onp.ToFloat1D
 type _ToComplex12D = onp.ToComplex1D | onp.ToComplex2D
 type _ToComplex012D = onp.ToComplex | _ToComplex12D
@@ -386,13 +385,13 @@ class TransferFunction(LinearTimeInvariant[_PolesT_co, _PolesT_co, _DTT_co], Gen
     @property
     def num(self, /) -> _Array12D[_PolesT_co]: ...
     @num.setter
-    def num(self, num: _ToFloat12D, /) -> None: ...
+    def num(self, num: _ToComplex12D, /) -> None: ...
 
     #
     @property
     def den(self, /) -> onp.Array1D[_PolesT_co]: ...
     @den.setter
-    def den(self, den: onp.ToFloat1D, /) -> None: ...
+    def den(self, den: onp.ToComplex1D, /) -> None: ...
 
     #
     @override

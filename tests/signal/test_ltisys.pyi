@@ -146,6 +146,8 @@ assert_type(_tf_cont_f64.to_zpk(), ZerosPolesGainContinuous[np.float64, np.float
 assert_type(_tf_cont_f64.to_ss(), StateSpaceContinuous[np.float64, np.float64])
 assert_type(_tf_disc_f64.to_zpk(), ZerosPolesGainDiscrete[np.float64, np.float64, float])
 assert_type(_tf_disc_f64.to_ss(), StateSpaceDiscrete[np.float64, np.float64, float])
+TransferFunction(_f64_1d, _f64_1d).num = _c128_1d
+TransferFunction(_f64_1d, _f64_1d).den = _c128_1d
 
 # ZerosPolesGain
 assert_type(ZerosPolesGain(_zpk_cont_f32), ZerosPolesGainContinuous[np.float32, np.float32])  # type: ignore[assert-type]
