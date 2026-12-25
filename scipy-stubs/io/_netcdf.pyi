@@ -78,7 +78,7 @@ class netcdf_file(ExitMixin):
     mode: Final[_FileModeRWA]
     version_byte: Final[int]
     maskandscale: Final[bool]
-    dimensions: Final[dict[str, int | None]]
+    dimensions: Final[dict[str, int | Any | None]]
     variables: Final[dict[str, netcdf_variable]]
 
     def __init__(
@@ -98,7 +98,7 @@ class netcdf_file(ExitMixin):
     def __setattr__(self, attr: str, value: object, /) -> None: ...
 
     #
-    def createDimension(self, /, name: str, length: int | None) -> None: ...
+    def createDimension(self, /, name: str, length: onp.ToInt | None) -> None: ...
 
     #
     @overload

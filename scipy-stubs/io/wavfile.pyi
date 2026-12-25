@@ -285,5 +285,5 @@ class WAVE_FORMAT(IntEnum):  # undocumented
 
 def read(filename: FileName | IO[bytes], mmap: bool = False) -> tuple[int, onp.Array]: ...
 def write(
-    filename: FileName | IO[bytes], rate: int, data: onp.ArrayND[npc.signedinteger | np.uint8 | np.float32 | np.float64]
+    filename: FileName | IO[bytes], rate: onp.ToInt, data: onp.ArrayND[npc.signedinteger | np.uint8 | np.float32 | np.float64]
 ) -> None: ...
