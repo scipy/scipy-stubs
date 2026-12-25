@@ -465,6 +465,7 @@ def ppcc_plot(
 ) -> _Tuple2[onp.ArrayND[np.float64]]: ...
 
 # technically this also supports conplex data, but since boxcox is only for real data, we limit to real here as well
+# NOTE: `?d` input is assumed to be 1d (0d result), and `Nd` to be >2d input or a tuple `axis` (>0d result)
 @overload
 def boxcox_llf(
     lmb: float | np.float64,
@@ -473,7 +474,7 @@ def boxcox_llf(
     axis: int = 0,
     keepdims: Literal[False] = False,
     nan_policy: NanPolicy = "propagate",
-) -> onp.ArrayND[np.float64] | np.float64: ...
+) -> np.float64 | Any: ...
 @overload
 def boxcox_llf(
     lmb: float | np.float64,
@@ -518,7 +519,7 @@ def boxcox_llf[FloatingT: npc.floating](
     axis: int = 0,
     keepdims: Literal[False] = False,
     nan_policy: NanPolicy = "propagate",
-) -> onp.ArrayND[FloatingT] | FloatingT: ...
+) -> FloatingT | Any: ...
 @overload
 def boxcox_llf[FloatingT: npc.floating](
     lmb: float | np.float64,
@@ -593,6 +594,7 @@ def boxcox_llf(
 ) -> onp.ArrayND[np.float64 | Any] | Any: ...
 
 # keep in sync with `boxcox_llf`
+# NOTE: `?d` input is assumed to be 1d (0d result), and `Nd` to be >2d input or a tuple `axis` (>0d result)
 @overload
 def yeojohnson_llf(
     lmb: float | np.float64,
@@ -601,7 +603,7 @@ def yeojohnson_llf(
     axis: int = 0,
     keepdims: Literal[False] = False,
     nan_policy: NanPolicy = "propagate",
-) -> onp.ArrayND[np.float64] | np.float64: ...
+) -> np.float64 | Any: ...
 @overload
 def yeojohnson_llf(
     lmb: float | np.float64,
@@ -646,7 +648,7 @@ def yeojohnson_llf[FloatingT: npc.floating](
     axis: int = 0,
     keepdims: Literal[False] = False,
     nan_policy: NanPolicy = "propagate",
-) -> onp.ArrayND[FloatingT] | FloatingT: ...
+) -> FloatingT | Any: ...
 @overload
 def yeojohnson_llf[FloatingT: npc.floating](
     lmb: float | np.float64,

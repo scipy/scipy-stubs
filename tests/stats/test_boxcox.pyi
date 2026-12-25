@@ -24,6 +24,9 @@ _f16_2d: onp.Array2D[np.float16]
 _f32_2d: onp.Array2D[np.float32]
 _f64_2d: onp.Array2D[np.float64]
 
+_i8_nd: onp.ArrayND[np.int8]
+_f32_nd: onp.ArrayND[np.float32]
+
 _ax: Axes
 
 class _CustomResult:
@@ -72,6 +75,9 @@ assert_type(boxcox_llf(0.5, _f16_2d, keepdims=True), onp.ArrayND[np.float16])
 assert_type(boxcox_llf(0.5, _f32_2d, keepdims=True), onp.ArrayND[np.float32])
 assert_type(boxcox_llf(0.5, _f64_2d, axis=(0, 1), keepdims=True), onp.ArrayND[np.float64])
 assert_type(boxcox_llf(0.5, _f64_2d, axis=(0, 1)), onp.ArrayND[np.float64 | Any] | Any)
+
+assert_type(boxcox_llf(0.5, _i8_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(boxcox_llf(0.5, _f32_nd), np.float32 | Any)  # pyrefly:ignore[assert-type]
 
 # boxcox
 
