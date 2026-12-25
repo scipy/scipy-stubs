@@ -22,8 +22,9 @@ class OptimizeResult(_OptimizeResult):
 
 def biteopt(
     func: (
-        Callable[Concatenate[onp.Array1D[np.float64], ...], onp.ToFloat]
-        | Callable[[onp.Array1D[np.float64]], onp.ToFloat]  # workaround for https://github.com/python/mypy/issues/22723
+        Callable[Concatenate[onp.Array1D[np.float64], ...], onp.ToFloat | onp.ToFloat1D]
+        # workaround for https://github.com/python/mypy/issues/22723
+        | Callable[[onp.Array1D[np.float64]], onp.ToFloat | onp.ToFloat1D]
     ),
     bounds: onp.ToFloat2D | Bounds,
     *,
