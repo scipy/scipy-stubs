@@ -5,7 +5,7 @@ from typing import Any, assert_type
 import numpy as np
 import optype.numpy as onp
 
-from scipy.stats import pearsonr
+from scipy.stats import MonteCarloMethod, pearsonr
 
 ###
 
@@ -124,3 +124,5 @@ assert_type(pearsonr(_f16_1d, _f16_1d).pvalue, np.float64 | Any)
 assert_type(pearsonr(_f16_2d, _f16_2d, axis=None).pvalue, np.float64 | Any)
 assert_type(pearsonr(_f16_2d, _f16_2d).pvalue, onp.ArrayND[np.float64 | Any])
 assert_type(pearsonr(_f64_1d, _f64_1d).pvalue, np.float64)
+
+assert_type(pearsonr(_f64_1d, _f64_1d, method=MonteCarloMethod(99)).pvalue, np.float64)

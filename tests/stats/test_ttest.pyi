@@ -5,7 +5,7 @@ from typing import Any, assert_type
 import numpy as np
 import optype.numpy as onp
 
-from scipy.stats import ttest_1samp, ttest_ind, ttest_rel
+from scipy.stats import PermutationMethod, ttest_1samp, ttest_ind, ttest_rel
 
 ###
 
@@ -109,6 +109,8 @@ assert_type(ttest_ind(_f16_3d, _f16_3d).statistic, onp.Array2D[np.float16])
 assert_type(ttest_ind(_f32_3d, _f32_3d).statistic, onp.Array2D[np.float32])
 assert_type(ttest_ind(_f64_3d, _f64_3d).statistic, onp.Array2D[np.float64])
 assert_type(ttest_ind(_f64_3d, _f64_3d, axis=(1, 2)).statistic, onp.ArrayND[np.float64 | Any] | np.float64 | Any)
+
+assert_type(ttest_ind(_f64_1d, _f64_1d, method=PermutationMethod(99)).pvalue, np.float64)
 
 # https://github.com/facebook/pyrefly/issues/4910
 assert_type(ttest_ind(_i8_nd, _i8_nd).statistic, np.float64 | Any)  # pyrefly:ignore[assert-type]
