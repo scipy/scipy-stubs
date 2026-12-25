@@ -73,7 +73,7 @@ def spline_filter[ScalarT: np.generic](
 def geometric_transform[ArrayT: onp.ArrayND[np.bool | npc.integer | npc.inexact32 | npc.inexact64]](
     input: ArrayT,
     mapping: _MappingFunc,
-    output_shape: Sequence[int] | None = None,
+    output_shape: None = None,
     output: None = None,
     order: onp.ToInt = 3,
     mode: _Mode = "constant",
@@ -82,6 +82,19 @@ def geometric_transform[ArrayT: onp.ArrayND[np.bool | npc.integer | npc.inexact3
     extra_arguments: tuple[object, ...] = (),
     extra_keywords: dict[str, Any] | None = None,
 ) -> ArrayT: ...
+@overload
+def geometric_transform[ScalarT: np.bool | npc.integer | npc.inexact32 | npc.inexact64](
+    input: onp.ArrayND[ScalarT],
+    mapping: _MappingFunc,
+    output_shape: Sequence[int] | None,
+    output: None = None,
+    order: onp.ToInt = 3,
+    mode: _Mode = "constant",
+    cval: onp.ToFloat = 0.0,
+    prefilter: bool = True,
+    extra_arguments: tuple[object, ...] = (),
+    extra_keywords: dict[str, Any] | None = None,
+) -> onp.ArrayND[ScalarT]: ...
 @overload
 def geometric_transform(
     input: onp.SequenceND[int],
