@@ -38,6 +38,7 @@ type _ToF64Max3D = onp.ToArrayStrict3D[float, _AsF64] | _ToF64Max2D
 # NOTE: The (many) [overload-overlap] mypy errors in `entropy` are false positives, so we instead rely on pyright for this.
 # mypy: disable-error-code=overload-overlap
 
+# NOTE: in practice, `?d` input is mostly 1d (0d result), and `Nd` is mostly >2d input or a tuple `axis` (>0d result)
 @overload  # ?d float64 | int  (workaround)
 def entropy(
     pk: onp.ArrayND[_AsF64, _JustAnyShape],
@@ -227,7 +228,7 @@ def entropy(
     *,
     nan_policy: NanPolicy = "propagate",
     keepdims: bool = False,
-) -> np.float64 | onp.ArrayND[np.float64]: ...
+) -> onp.ArrayND[np.float64] | Any: ...
 @overload
 def entropy(
     pk: onp.ToFloat64_ND | onp.ToFloat64,
@@ -237,7 +238,7 @@ def entropy(
     *,
     nan_policy: NanPolicy = "propagate",
     keepdims: bool = False,
-) -> np.float64 | onp.ArrayND[np.float64]: ...
+) -> onp.ArrayND[np.float64] | Any: ...
 @overload  # Nd float32 | float16, axis=None (positional) -> 0d float32
 def entropy(
     pk: _ToArrayMaxND[_AsF32, np.float32],
@@ -327,7 +328,7 @@ def entropy(
     *,
     nan_policy: NanPolicy = "propagate",
     keepdims: bool = False,
-) -> np.float32 | onp.ArrayND[np.float32]: ...
+) -> onp.ArrayND[np.float32] | Any: ...
 @overload  # fallback
 def entropy(
     pk: onp.ToFloat64 | onp.ToFloat64_ND,
@@ -340,6 +341,7 @@ def entropy(
 ) -> np.float64 | Any | onp.ArrayND[np.float64 | Any]: ...
 
 #
+# NOTE: in practice, `?d` input is mostly 1d (0d result), and `Nd` is mostly >2d input or a tuple `axis` (>0d result)
 @overload  # ?d known inexact dtype  (workaround)
 def differential_entropy[InexactT: npc.inexact](
     values: onp.ArrayND[InexactT, _JustAnyShape],
@@ -427,7 +429,7 @@ def differential_entropy[InexactT: npc.inexact](
     method: _DifferentialMethod = "auto",
     nan_policy: NanPolicy = "propagate",
     keepdims: bool = False,
-) -> InexactT | onp.ArrayND[InexactT]: ...
+) -> onp.ArrayND[InexactT] | Any: ...
 @overload  # Nd float64 | +integer, axis=None
 def differential_entropy(
     values: _ToArrayMaxND[_AsF64, float],
@@ -493,7 +495,7 @@ def differential_entropy(
     method: _DifferentialMethod = "auto",
     nan_policy: NanPolicy = "propagate",
     keepdims: bool = False,
-) -> np.float64 | onp.ArrayND[np.float64]: ...
+) -> onp.ArrayND[np.float64] | Any: ...
 @overload  # Nd ~complex, axis=None
 def differential_entropy(
     values: onp.ToJustComplex128_ND | onp.ToJustComplex128,
@@ -559,7 +561,7 @@ def differential_entropy(
     method: _DifferentialMethod = "auto",
     nan_policy: NanPolicy = "propagate",
     keepdims: bool = False,
-) -> np.complex128 | onp.ArrayND[np.complex128]: ...
+) -> onp.ArrayND[np.complex128] | Any: ...
 @overload  # floating fallback, keepdims=True
 def differential_entropy(
     values: onp.ToFloatND | onp.ToFloat,
