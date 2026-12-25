@@ -29,6 +29,7 @@ stft_c128_1 = ShortTimeFFT(c128_1d, hop=32, fs=1.0)
 stft_c128_2 = ShortTimeFFT(c128_1d, hop=32, fs=1.0, fft_mode="twosided")
 assert_type(stft_c128_1, ShortTimeFFT[np.complex128, np.float64])
 assert_type(stft_c128_2, ShortTimeFFT[np.complex128, np.complex128])
+assert_type(ShortTimeFFT(_f32_1d, 32, 1.0, dual_win=f64_1d), ShortTimeFFT[np.float32, np.float64])
 
 ###
 # properties

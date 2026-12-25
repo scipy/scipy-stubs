@@ -228,7 +228,7 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
         *,
         fft_mode: _FFTMode1 = "onesided",
         mfft: int | None = None,
-        dual_win: onp.ArrayND[InexactT] | None = None,
+        dual_win: onp.ArrayND[npc.inexact] | None = None,
         scale_to: _ScaleTo | None = None,
         phase_shift: int | None = 0,
     ) -> None: ...
@@ -242,7 +242,7 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
         *,
         fft_mode: _FFTMode2,
         mfft: int | None = None,
-        dual_win: onp.ArrayND[InexactT] | None = None,
+        dual_win: onp.ArrayND[npc.inexact] | None = None,
         scale_to: _ScaleTo | None = None,
         phase_shift: int | None = 0,
     ) -> None: ...
