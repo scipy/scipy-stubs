@@ -1,16 +1,17 @@
 import io
+from _typeshed import SupportsRead
 from typing import IO, Any, Final, Literal, Unpack, overload, override, type_check_only
 from typing_extensions import TypedDict, deprecated
 
 import optype as op
 import optype.numpy as onp
 
-from scipy.io._typing import FileLike
+from scipy.io._typing import FileLike, FileName
 from scipy.sparse import coo_array, coo_matrix, sparray, spmatrix
 
 __all__ = ["mminfo", "mmread", "mmwrite"]
 
-type _Source = FileLike[bytes] | IO[str]
+type _Source = FileName | SupportsRead[bytes] | IO[str]
 type _NoValueType = op.JustObject
 
 type _Format = Literal["coordinate", "array"]
