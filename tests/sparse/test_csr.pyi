@@ -261,6 +261,10 @@ assert_type(csr_vec.T, csr_array[ScalarType, tuple[int]])
 assert_type(csr_arr.T, csc_array[ScalarType])
 assert_type(csr_mat.T, csc_matrix[ScalarType])
 
+# mT
+assert_type(csr_arr.mT, csc_array[ScalarType])
+assert_type(csr_mat.mT, csc_matrix[ScalarType])
+
 # transpose
 assert_type(csr_vec.transpose(), csr_array[ScalarType, tuple[int]])
 assert_type(csr_arr.transpose(), csc_array[ScalarType])
