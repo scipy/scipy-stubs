@@ -906,17 +906,6 @@ def black_tophat(
 ) -> onp.ArrayND[Any]: ...
 
 #
-@overload  # return_distances=False, return_indices=False (default)
-def distance_transform_bf(
-    input: onp.ToFloatND,
-    metric: _Metric1 | _Metric2 | _Metric3 = "euclidean",
-    sampling: onp.ToFloat | onp.ToFloat1D | None = None,
-    *,
-    return_distances: Literal[False],
-    return_indices: Literal[False] = False,
-    distances: None = None,
-    indices: None = None,
-) -> None: ...
 @overload  # return_distances=False, return_indices=True
 def distance_transform_bf(
     input: onp.ToFloatND,
@@ -933,7 +922,7 @@ def distance_transform_bf(
     input: onp.ToFloatND,
     metric: _Metric1 = "euclidean",
     sampling: onp.ToFloat | onp.ToFloat1D | None = None,
-    return_distances: bool = True,
+    return_distances: Literal[True] = True,
     return_indices: Literal[False] = False,
     *,
     distances: onp.ArrayND[np.float64],
@@ -944,7 +933,7 @@ def distance_transform_bf(
     input: onp.ToFloatND,
     metric: _Metric1 = "euclidean",
     sampling: onp.ToFloat | onp.ToFloat1D | None = None,
-    return_distances: bool = True,
+    return_distances: Literal[True] = True,
     *,
     return_indices: Literal[True],
     distances: onp.ArrayND[np.float64],
@@ -976,7 +965,7 @@ def distance_transform_bf(
     input: onp.ToComplex | onp.ToComplexND,
     metric: _Metric2 | _Metric3,
     sampling: None = None,
-    return_distances: bool = True,
+    return_distances: Literal[True] = True,
     return_indices: Literal[False] = False,
     *,
     distances: onp.ArrayND[np.uint32],
@@ -987,7 +976,7 @@ def distance_transform_bf(
     input: onp.ToComplex | onp.ToComplexND,
     metric: _Metric2 | _Metric3,
     sampling: None = None,
-    return_distances: bool = True,
+    return_distances: Literal[True] = True,
     *,
     return_indices: Literal[True],
     distances: onp.ArrayND[np.uint32],
@@ -1041,7 +1030,7 @@ def distance_transform_bf(
     input: onp.ToComplex | onp.ToComplexND,
     metric: _Metric1 | _Metric2 | _Metric3 = "euclidean",
     sampling: onp.ToFloat | onp.ToFloat1D | None = None,
-    return_distances: bool = True,
+    return_distances: Literal[True] = True,
     *,
     return_indices: Literal[True],
     distances: onp.ArrayND[np.float64] | onp.ArrayND[np.uint32],
@@ -1060,16 +1049,6 @@ def distance_transform_bf(
 ) -> None: ...
 
 #
-@overload  # return_distances=False, return_indices=False (default)
-def distance_transform_cdt(
-    input: onp.ToFloatND,
-    metric: _Metric2 | _Metric3 | onp.ToFloatND = "chessboard",
-    *,
-    return_distances: Literal[False],
-    return_indices: Literal[False] = False,
-    distances: None = None,
-    indices: None = None,
-) -> None: ...
 @overload  # return_distances=False, return_indices=True
 def distance_transform_cdt(
     input: onp.ToFloatND,
@@ -1084,7 +1063,7 @@ def distance_transform_cdt(
 def distance_transform_cdt(
     input: onp.ToFloatND,
     metric: _Metric2 | _Metric3 | onp.ToFloatND = "chessboard",
-    return_distances: bool = True,
+    return_distances: Literal[True] = True,
     return_indices: Literal[False] = False,
     *,
     distances: onp.ArrayND[np.int32],
@@ -1094,7 +1073,7 @@ def distance_transform_cdt(
 def distance_transform_cdt(
     input: onp.ToFloatND,
     metric: _Metric2 | _Metric3 | onp.ToFloatND = "chessboard",
-    return_distances: bool = True,
+    return_distances: Literal[True] = True,
     *,
     return_indices: Literal[True],
     distances: onp.ArrayND[np.int32],
@@ -1133,7 +1112,7 @@ def distance_transform_cdt(
 def distance_transform_cdt(
     input: onp.ToFloatND,
     metric: _Metric2 | _Metric3 | onp.ToFloatND = "chessboard",
-    return_distances: bool = True,
+    return_distances: Literal[True] = True,
     *,
     return_indices: Literal[True],
     distances: onp.ArrayND[np.int32],
@@ -1151,16 +1130,6 @@ def distance_transform_cdt(
 ) -> None: ...
 
 #
-@overload  # return_distances=False, return_indices=False (default)
-def distance_transform_edt(
-    input: onp.ToFloatND,
-    sampling: onp.ToFloat | onp.ToFloat1D | None = None,
-    *,
-    return_distances: Literal[False],
-    return_indices: Literal[False] = False,
-    distances: None = None,
-    indices: None = None,
-) -> None: ...
 @overload  # return_distances=False, return_indices=True
 def distance_transform_edt(
     input: onp.ToFloatND,
@@ -1175,7 +1144,7 @@ def distance_transform_edt(
 def distance_transform_edt(
     input: onp.ToFloatND,
     sampling: onp.ToFloat | onp.ToFloat1D | None = None,
-    return_distances: bool = True,
+    return_distances: Literal[True] = True,
     return_indices: Literal[False] = False,
     *,
     distances: onp.ArrayND[np.float64],
@@ -1185,7 +1154,7 @@ def distance_transform_edt(
 def distance_transform_edt(
     input: onp.ToFloatND,
     sampling: onp.ToFloat | onp.ToFloat1D | None = None,
-    return_distances: bool = True,
+    return_distances: Literal[True] = True,
     *,
     return_indices: Literal[True],
     distances: onp.ArrayND[np.float64],
@@ -1224,7 +1193,7 @@ def distance_transform_edt(
 def distance_transform_edt(
     input: onp.ToFloatND,
     sampling: onp.ToFloat | onp.ToFloat1D | None = None,
-    return_distances: bool = True,
+    return_distances: Literal[True] = True,
     *,
     return_indices: Literal[True],
     distances: onp.ArrayND[np.float64],
