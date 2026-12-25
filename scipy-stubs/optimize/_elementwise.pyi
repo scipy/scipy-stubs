@@ -22,11 +22,13 @@ type _FunArgs[ShapeT: tuple[int, ...]] = (
 type _F64OrND[ShapeT: tuple[int, ...]] = np.float64 | onp.ArrayND[np.float64, ShapeT] | Any
 
 @type_check_only
-class _Tolerances(TypedDict, total=False, closed=True):
+class _TolerancesDict(TypedDict, total=False, closed=True):
     xatol: onp.ToFloat
     xrtol: onp.ToFloat
     fatol: onp.ToFloat
     frtol: onp.ToFloat
+
+type _Tolerances = _TolerancesDict | Mapping[str, onp.ToFloat]
 
 @type_check_only
 class _ResultBase[ShapeT: tuple[int, ...], BrackT](_RichResult):

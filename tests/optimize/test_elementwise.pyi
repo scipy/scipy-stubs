@@ -16,6 +16,7 @@ def _f_2d(x: onp.Array2D[np.float64]) -> onp.Array2D[np.float64]: ...
 def _g_1d(x: onp.Array1D[np.float64], a: float) -> onp.Array1D[np.float64]: ...
 
 _f64_1d: onp.Array1D[np.float64]
+_tolerances: dict[str, float]
 
 # find_root
 assert_type(find_root(_f_1d, (-1.0, 1.0)).success, _BOr1D)
@@ -26,6 +27,7 @@ assert_type(find_root(_f_1d, (-1.0, 1.0)).nfev, _I32Or1D)
 assert_type(find_root(_f_1d, (-1.0, 1.0)).nit, _I32Or1D)
 assert_type(find_root(_f_1d, (-1.0, 1.0)).bracket, tuple[_F64Or1D, _F64Or1D])
 assert_type(find_root(_f_1d, (-1.0, 1.0)).f_bracket, tuple[_F64Or1D, _F64Or1D])
+assert_type(find_root(_f_1d, (-1.0, 1.0), tolerances=_tolerances).x, _F64Or1D)
 assert_type(find_root(_f_2d, (-1.0, 1.0)).x, _F64Or2D)
 assert_type(find_root(_g_1d, (-1.0, 1.0), args=(0.5,)).x, _F64Or1D)
 assert_type(find_root(_g_1d, (-1.0, 1.0), args=0.5).x, _F64Or1D)
@@ -43,6 +45,7 @@ assert_type(find_minimum(_f_1d, (-1.0, 0.0, 1.0)).nfev, _I32Or1D)
 assert_type(find_minimum(_f_1d, (-1.0, 0.0, 1.0)).nit, _I32Or1D)
 assert_type(find_minimum(_f_1d, (-1.0, 0.0, 1.0)).bracket, tuple[_F64Or1D, _F64Or1D, _F64Or1D])
 assert_type(find_minimum(_f_1d, (-1.0, 0.0, 1.0)).f_bracket, tuple[_F64Or1D, _F64Or1D, _F64Or1D])
+assert_type(find_minimum(_f_1d, (-1.0, 0.0, 1.0), tolerances=_tolerances).x, _F64Or1D)
 assert_type(find_minimum(_f_2d, (-1.0, 0.0, 1.0)).x, _F64Or2D)
 assert_type(find_minimum(_g_1d, (-1.0, 0.0, 1.0), args=(0.5,)).x, _F64Or1D)
 assert_type(find_minimum(_g_1d, (-1.0, 0.0, 1.0), args=0.5).x, _F64Or1D)
