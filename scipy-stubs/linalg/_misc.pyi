@@ -96,6 +96,15 @@ def norm(
     keepdims: Literal[False] = False,
     check_finite: bool = True,
 ) -> np.float64: ...
+@overload  # 2d +inexact64, axis: 0d
+def norm(
+    a: onp.ToArrayStrict2D[complex, _SubScalar],
+    ord: _Order | None = None,
+    *,
+    axis: SupportsIndex,
+    keepdims: Literal[False] = False,
+    check_finite: bool = True,
+) -> onp.Array1D[np.float64]: ...
 @overload  # 2d +inexact64, axis: 2-tuple
 def norm(
     a: onp.ToArrayStrict2D[complex, _SubScalar],
