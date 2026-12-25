@@ -1,6 +1,6 @@
 # ruff: file-ignore[complex-default-for-annotated-parameter-in-stub]
 
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from typing import Any, Concatenate, Final, Generic, Literal, Protocol, overload, type_check_only
 from typing_extensions import TypeVar, deprecated
 
@@ -85,7 +85,8 @@ class _DoesMap(Protocol):
 # NOTE: Unlike the docs suggest, `OptimizeResult` has no attributes by default:
 #   For example, `RootResult` does not have any of the documented attributes,
 #   even though it is a subclass of `OptimizeResult`
-class OptimizeResult(_RichResult[_ResultValueT_co], Generic[_ResultValueT_co]): ...
+class OptimizeResult(_RichResult[_ResultValueT_co], Generic[_ResultValueT_co]):
+    def __init__(self, arg: Mapping[str, Any] = ..., /, **kwargs: Any) -> None: ...
 
 #
 class OptimizeWarning(UserWarning): ...
