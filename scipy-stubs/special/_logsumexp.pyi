@@ -9,6 +9,9 @@ from scipy._typing import AnyShape
 
 __all__ = ["log_softmax", "logsumexp", "softmax"]
 
+# `Just` keeps `ArrayND[Any]` gradual
+type _ToBool_D = onp.ToBool | op.Just[onp.ArrayND[np.bool]] | onp.SequenceND[bool]
+
 # Mypy reports four false positive `overload-overlap` only with `numpy<2.1`
 # mypy: disable-error-code="overload-overlap"
 
@@ -134,7 +137,7 @@ def logsumexp(
 def logsumexp[FloatingT: npc.floating](
     a: FloatingT | onp.ToArrayND[Never, FloatingT],
     axis: None = None,
-    b: onp.ToFloat | onp.ToFloatND | None = None,
+    b: op.Just[FloatingT] | op.Just[onp.ArrayND[FloatingT]] | op.JustFloat | op.JustInt | _ToBool_D | None = None,
     keepdims: onp.ToFalse = False,
     *,
     return_sign: onp.ToTrue,
@@ -179,7 +182,7 @@ def logsumexp(
 def logsumexp[FloatingT: npc.floating](
     a: FloatingT | onp.ToArrayND[Never, FloatingT],
     axis: AnyShape | None = None,
-    b: onp.ToFloat | onp.ToFloatND | None = None,
+    b: op.Just[FloatingT] | op.Just[onp.ArrayND[FloatingT]] | op.JustFloat | op.JustInt | _ToBool_D | None = None,
     *,
     keepdims: onp.ToTrue,
     return_sign: onp.ToTrue,
@@ -224,7 +227,7 @@ def logsumexp(
 def logsumexp[FloatingT: npc.floating](
     a: FloatingT | onp.ToArrayND[Never, FloatingT],
     axis: AnyShape,
-    b: onp.ToFloat | onp.ToFloatND | None = None,
+    b: op.Just[FloatingT] | op.Just[onp.ArrayND[FloatingT]] | op.JustFloat | op.JustInt | _ToBool_D | None = None,
     keepdims: onp.ToFalse = False,
     *,
     return_sign: onp.ToTrue,

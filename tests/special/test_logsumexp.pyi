@@ -11,6 +11,7 @@ py_f_1d: list[float]
 py_if_1d: list[int | float]
 py_c_1d: list[complex]
 
+b1_1d: onp.Array1D[np.bool]
 f16_0d: np.float16
 f16_1d: np.ndarray[tuple[int], np.dtype[np.float16]]
 c64_0d: np.complex64
@@ -76,6 +77,12 @@ assert_type(logsumexp(c64_0d, axis=0, return_sign=True), tuple[onp.ArrayND[np.fl
 assert_type(logsumexp(c64_1d, axis=0, return_sign=True), tuple[onp.ArrayND[np.float32] | Any, onp.ArrayND[np.complex64] | Any])
 
 assert_type(logsumexp(f16_1d, b=py_f_1d), onp.ArrayND[np.float64 | Any] | Any)
+assert_type(logsumexp(f16_1d, b=f16_1d, return_sign=True), tuple[np.float16, np.float16])
+assert_type(logsumexp(f16_1d, b=b1_1d, return_sign=True), tuple[np.float16, np.float16])
+assert_type(
+    logsumexp(f16_1d, b=py_f_1d, return_sign=True),
+    tuple[onp.ArrayND[np.float64 | Any] | Any, onp.ArrayND[np.float64 | Any] | Any],
+)
 
 # softmax
 
