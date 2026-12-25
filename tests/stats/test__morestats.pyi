@@ -62,6 +62,16 @@ _py_f_2d: list[list[float]]
 _ax: Axes
 _mc_method: MonteCarloMethod
 
+class _CustomDist:
+    def ppf(self, q: onp.ArrayND[np.float64], c: float) -> onp.ArrayND[np.float64]: ...
+
+class _CustomPlot:
+    def plot(self, *args: object) -> None: ...
+    def text(self, x: float, y: float, s: str) -> None: ...
+
+_custom_dist: _CustomDist
+_custom_plot: _CustomPlot
+
 ###
 # bayes_mvs
 
@@ -106,6 +116,10 @@ assert_type(probplot(_f32_1d, fit=False), tuple[onp.Array1D[np.float64], onp.Arr
 assert_type(probplot(_f64_1d, sparams=None, fit=False), tuple[onp.Array1D[np.float64], onp.ArrayND[np.float64]])
 assert_type(probplot(_f64_1d, plot=_ax), tuple[tuple[onp.Array1D[np.float64], onp.ArrayND[np.float64]], _tuple3[np.float64]])
 assert_type(probplot(_f64_1d, dist="landau"), tuple[tuple[onp.Array1D[np.float64], onp.ArrayND[np.float64]], _tuple3[np.float64]])
+assert_type(
+    probplot(_f64_1d, _py_f, _custom_dist, plot=_custom_plot),
+    tuple[tuple[onp.Array1D[np.float64], onp.ArrayND[np.float64]], _tuple3[np.float64]],
+)
 assert_type(probplot(_py_i_1d, _py_f), tuple[tuple[onp.Array1D[np.float64], onp.ArrayND[np.float64 | Any]], _tuple3[np.float64]])
 assert_type(probplot(_f32_1d, _py_f), tuple[tuple[onp.Array1D[np.float64], onp.ArrayND[np.float32]], _tuple3[np.float64]])
 assert_type(probplot(_f64_1d, _py_f), tuple[tuple[onp.Array1D[np.float64], onp.ArrayND[np.float64]], _tuple3[np.float64]])
@@ -127,6 +141,7 @@ assert_type(ppcc_plot(_f64_1d, 0.0, 2.0), tuple[onp.ArrayND[np.float64], onp.Arr
 assert_type(ppcc_plot(_f64_1d, 0.0, 2.0, plot=_ax), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])
 assert_type(ppcc_plot(_f64_1d, 0.0, 2.0, N=_i64_0d), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])
 assert_type(ppcc_plot(_f64_1d, 1.0, 2.0, "dweibull"), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])
+assert_type(ppcc_plot(_f64_1d, 1.0, 2.0, _custom_dist, _custom_plot), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])
 
 ###
 # anderson
