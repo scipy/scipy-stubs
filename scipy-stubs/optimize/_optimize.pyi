@@ -730,6 +730,8 @@ def bracket(
 
 # rosenbrock
 
+@overload  # ?d  (workaround)
+def rosen(x: onp.ArrayND[npc.number | np.bool, _JustAnyShape]) -> Any: ...
 @overload
 def rosen[ScalarT: npc.inexact](x: onp.Array1D[ScalarT]) -> ScalarT: ...
 @overload  # includes `~f64`, and before `>1d`  (workaround for pyrefly)
