@@ -48,6 +48,7 @@ f64_nd: onp.ArrayND[np.float64]
 c64_nd: onp.ArrayND[np.complex64]
 c128_nd: onp.ArrayND[np.complex128]
 _axes: tuple[int]
+_axes_list: list[int]
 _i64: np.int64
 _i64_1d: onp.Array1D[np.int64]
 
@@ -166,6 +167,7 @@ assert_type(laplace(complex_2d), onp.ArrayND[np.complex128])
 assert_type(laplace(f64_nd), onp.ArrayND[np.float64])
 assert_type(laplace(c128_nd), onp.ArrayND[np.complex128])
 assert_type(laplace(i32_2d, output=f64_2d), onp.ArrayND[np.float64])
+assert_type(laplace(f64_nd, axes=1), onp.ArrayND[np.float64])
 
 ###
 # gaussian_laplace
@@ -241,6 +243,7 @@ assert_type(uniform_filter(f64_nd), onp.ArrayND[np.float64])
 assert_type(uniform_filter(c128_nd), onp.ArrayND[np.complex128])
 assert_type(uniform_filter(i32_2d, output=f64_2d), onp.ArrayND[np.float64])
 assert_type(uniform_filter(f64_2d, size=_i64), onp.Array2D[np.float64])
+assert_type(uniform_filter(f64_2d, axes=_axes_list), onp.Array2D[np.float64])
 
 ###
 # maximum_filter1d
@@ -388,3 +391,4 @@ assert_type(generic_filter(i32_2d, _filternd, size=3, output=f64_2d), onp.ArrayN
 assert_type(vectorized_filter(f64_2d, _vf_func_nd, size=3, mode="valid", batch_memory=np.inf), onp.ArrayND[np.float64])
 assert_type(vectorized_filter(float_2d, _vf_func, size=3), onp.ArrayND[np.float64])  # type: ignore[assert-type]  # mypy bug
 assert_type(vectorized_filter(f64_2d, _vf_func_nd, size=3, output=f32_2d), onp.ArrayND[np.float32])
+assert_type(vectorized_filter(f64_nd, _vf_func_nd, size=3, axes=1), onp.ArrayND[np.float64])
