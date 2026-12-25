@@ -20,8 +20,8 @@ _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, *tuple[int, ...]], default=t
 
 @dataclasses.dataclass
 class CubatureRegion(Generic[_ShapeT_co]):
-    estimate: onp.ArrayND[np.float64, _ShapeT_co]
-    error: onp.ArrayND[np.float64, _ShapeT_co]
+    estimate: onp.ArrayND[np.float64, _ShapeT_co] | Any
+    error: onp.ArrayND[np.float64, _ShapeT_co] | Any
     a: onp.Array1D[np.float64]
     b: onp.Array1D[np.float64]
     _xp: ModuleType
@@ -30,8 +30,8 @@ class CubatureRegion(Generic[_ShapeT_co]):
 
 @dataclasses.dataclass
 class CubatureResult(Generic[_ShapeT_co]):
-    estimate: onp.ArrayND[np.float64, _ShapeT_co]
-    error: onp.ArrayND[np.float64, _ShapeT_co]
+    estimate: onp.ArrayND[np.float64, _ShapeT_co] | Any
+    error: onp.ArrayND[np.float64, _ShapeT_co] | Any
     status: _Status
     regions: list[CubatureRegion[_ShapeT_co]]
     subdivisions: int
