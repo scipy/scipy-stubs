@@ -2521,10 +2521,20 @@ def random_array(
     rng: onp.random.ToRNG | None = None,
     data_sampler: _DataSampler | None = None,
 ) -> lil_array[Any]: ...
+@overload  # shape: <unknown>, format: <unknown>, dtype: <unknown>
+def random_array(
+    shape: tuple[int, ...],
+    *,
+    density: float | npc.floating = 0.01,
+    format: _Format = "coo",
+    dtype: _ToDType | None = None,
+    rng: onp.random.ToRNG | None = None,
+    data_sampler: _DataSampler | None = None,
+) -> coo_array[Any, Any] | Any: ...
 @overload  # random_state=<given>
 @deprecated("The `random_state` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
 def random_array(
-    shape: tuple[int, *tuple[int, ...]],
+    shape: tuple[int, ...],
     *,
     density: float | npc.floating = 0.01,
     format: _Format = "coo",
