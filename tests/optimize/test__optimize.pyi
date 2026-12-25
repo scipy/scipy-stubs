@@ -49,6 +49,7 @@ def _f_vec(x: _Float1D, /) -> _Float1D: ...
 def _f_size1(x: _Float1D, /) -> onp.Array1D[np.float64]: ...
 def _f_f32(x: _Float1D, /) -> np.float32: ...
 def _f0d(x: float, /) -> float: ...
+def _f0d_arr(x: float, /) -> onp.Array0D[np.float64]: ...
 def _fprime(x: _Float1D, /) -> _Float1D: ...
 def _grad(x: _Float1D, /) -> list[float]: ...
 def _hess(x: _Float1D, /) -> list[list[float]]: ...
@@ -125,6 +126,7 @@ assert_type(brent(_f0d, full_output=True), tuple[_Float, _Float, int, int])
 assert_type(brent(_f0d, brack=[0, 2]), _Float)
 assert_type(brent(_f0d, brack=[0, 1, 2]), _Float)
 assert_type(brent(_f0d, brack=_f64_1d), _Float)
+assert_type(brent(_f0d_arr), _Float)
 
 ###
 # golden
@@ -134,12 +136,14 @@ assert_type(golden(_f0d, (), None, 1e-5, True), tuple[_Float, _Float, int])
 assert_type(golden(_f0d, full_output=True), tuple[_Float, _Float, int])
 assert_type(golden(_f0d, brack=[0, 2]), _Float)
 assert_type(golden(_f0d, brack=_f64_1d), _Float)
+assert_type(golden(_f0d_arr), _Float)
 
 ###
 # fminbound
 
 assert_type(fminbound(_f0d, 0.0, 1.0), _Float)
 assert_type(fminbound(_f0d, 0.0, 1.0, full_output=True), tuple[_Float, _Float, _WarnFlag, int])
+assert_type(fminbound(_f0d_arr, 0.0, 1.0), _Float)
 
 ###
 # brute
