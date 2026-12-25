@@ -52,6 +52,9 @@ type _AsInt64OrND = int | npc.signedinteger | np.bool | onp.ToArrayND[int, npc.s
 # Mypy reports false positive `overload-overlap` errors on `numpy<2.5`, so we're forced to disable the error module-wide.
 # mypy: disable-error-code="overload-overlap"
 
+# NOTE: On numpy<2.1, pyright reports a false positive incompatible overload error for `label`.
+# pyright: reportOverlappingOverload=false
+
 #
 @overload  # output=<array>
 def label(
@@ -67,6 +70,12 @@ def label[ScalarT: npc.number | np.bool](
     *,
     output: type[ScalarT] | np.dtype[ScalarT],
 ) -> tuple[onp.ArrayND[ScalarT], int]: ...
+@overload  # output: None  (default), known shape
+def label[ShapeT: tuple[int, ...]](
+    input: onp.ArrayND[npc.floating | npc.integer | np.bool, ShapeT],
+    structure: onp.ToComplex | onp.ToComplexND | None = None,
+    output: None = None,
+) -> tuple[onp.ArrayND[np.int32, ShapeT], int]: ...
 @overload  # output: None  (default)
 def label(
     input: onp.ToComplex | onp.ToComplexND, structure: onp.ToComplex | onp.ToComplexND | None = None, output: None = None
