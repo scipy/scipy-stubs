@@ -11,8 +11,7 @@ from scipy.sparse._base import _spbase
 
 ###
 
-type _Max3 = Literal[0, 1, 2, 3]
-type _Max4 = Literal[_Max3, 4]
+type _Max4 = Literal[0, 1, 2, 3, 4]
 
 type _Float = float | np.float64
 type _ToFloat2D = onp.ToFloat2D | _spbase[np.bool | npc.integer | np.float32 | np.float64 | npc.floating80]
@@ -69,7 +68,7 @@ class OptimizeResult(_OptimizeResult):
 def milp(
     c: onp.ToFloat1D,
     *,
-    integrality: _Max3 | bool | npc.integer | Sequence[_Max3 | npc.integer] | onp.CanArrayND[npc.integer] | None = None,
+    integrality: onp.ToFloat | onp.ToFloat1D | None = None,
     bounds: Bounds | tuple[onp.ToFloat | onp.ToFloat1D, onp.ToFloat | onp.ToFloat1D] | None = None,
     constraints: _ToLinearConstraint | Sequence[_ToLinearConstraint] | None = None,
     options: _OptionsMILP | None = None,
