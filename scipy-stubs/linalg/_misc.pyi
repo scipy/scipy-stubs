@@ -1,3 +1,4 @@
+from collections.abc import Sequence
 from typing import Any, Literal, Never, SupportsIndex, overload
 from typing_extensions import deprecated
 
@@ -98,7 +99,7 @@ def norm(
 ) -> np.float64: ...
 @overload  # 2d +inexact64, axis: 0d
 def norm(
-    a: onp.ToArrayStrict2D[complex, _SubScalar],
+    a: onp.Array2D[_SubScalar] | Sequence[Sequence[complex | _SubScalar]],
     ord: _Order | None = None,
     *,
     axis: SupportsIndex,
