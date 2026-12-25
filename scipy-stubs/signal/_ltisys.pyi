@@ -274,7 +274,7 @@ class dlti(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Generic[_ZerosT
 
     #
     def output(
-        self, /, u: _ToFloat012D | None, t: onp.ToFloat1D, x0: _ToFloat01D | None = None
+        self, /, u: _ToFloat012D | None, t: onp.ToFloat1D | None, x0: _ToFloat01D | None = None
     ) -> tuple[_Float64_1D, _Float64_2D] | tuple[_Float64_1D, _Float64_2D, _Float64_2D]: ...
     def impulse(
         self, /, x0: _ToFloat01D | None = None, t: onp.ToFloat1D | None = None, n: int | None = None
@@ -435,7 +435,7 @@ class TransferFunctionDiscrete(
     #
     @override
     def output(
-        self, /, u: _ToFloat012D | None, t: onp.ToFloat1D, x0: _ToFloat01D | None = None
+        self, /, u: _ToFloat012D | None, t: onp.ToFloat1D | None, x0: _ToFloat01D | None = None
     ) -> tuple[_Float64_1D, _Float64_2D]: ...
 
     #
@@ -650,7 +650,7 @@ class ZerosPolesGainDiscrete(
     #
     @override
     def output(
-        self, /, u: _ToFloat012D | None, t: onp.ToFloat1D, x0: _ToFloat01D | None = None
+        self, /, u: _ToFloat012D | None, t: onp.ToFloat1D | None, x0: _ToFloat01D | None = None
     ) -> tuple[_Float64_1D, _Float64_2D]: ...
 
     #
@@ -921,7 +921,7 @@ class StateSpaceDiscrete(
     #
     @override
     def output(
-        self, /, u: _ToFloat012D | None, t: onp.ToFloat1D, x0: _ToFloat01D | None = None
+        self, /, u: _ToFloat012D | None, t: onp.ToFloat1D | None, x0: _ToFloat01D | None = None
     ) -> tuple[_Float64_1D, _Float64_2D, _Float64_2D]: ...
 
     #
