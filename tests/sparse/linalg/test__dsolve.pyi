@@ -34,6 +34,7 @@ b_f32: onp.Array1D[np.float32]
 b_f32_2d: onp.Array2D[np.float32]
 b_c: onp.Array1D[np.complex128]
 b_c2d: onp.Array2D[np.complex128]
+b_c_nd: onp.ArrayND[np.complex128]
 b_c64: onp.Array1D[np.complex64]
 b_c64_2d: onp.Array2D[np.complex64]
 b_sparse: csc_array[np.float64]
@@ -100,9 +101,11 @@ assert_type(spsolve(c128_csc, b_sparse_1d), coo_array[np.complex128, tuple[int]]
 assert_type(spsolve(b_sparse, b_sparse_1d_c128), coo_array[Any, tuple[int]])
 assert_type(spsolve(f64_mat, b_f), onp.Array1D[np.float64])
 assert_type(spsolve(f64_mat, b_f2d), onp.Array2D[np.float64])
+assert_type(spsolve(f64_mat, b_f_nd), onp.ArrayND[np.float64])
 assert_type(spsolve(c128_mat, b_c), onp.Array1D[np.complex128])
 assert_type(spsolve(c128_mat, b_c2d), onp.Array2D[np.complex128])
-assert_type(spsolve(f64_mat, b_c), onp.ArrayND[np.complex128 | Any])
+assert_type(spsolve(c128_mat, b_c_nd), onp.ArrayND[np.complex128])
+assert_type(spsolve(f64_mat, b_c), onp.ArrayND[np.complex128 | Any, tuple[int, *tuple[Any, ...]] | tuple[Any, ...]])
 assert_type(spsolve(f32_mat, b_f32), onp.Array1D[Any])
 assert_type(spsolve(f32_mat, b_f), onp.Array1D[np.float64])
 assert_type(spsolve(c64_mat, b_f32), onp.Array1D[Any])
@@ -111,9 +114,11 @@ assert_type(spsolve(b_sparse, b_sparse, trans="T", rhs_block_size=2), csc_array[
 # spsolve_triangular
 assert_type(spsolve_triangular(f64_mat, b_f), onp.Array1D[np.float64])
 assert_type(spsolve_triangular(f64_mat, b_f2d), onp.Array2D[np.float64])
+assert_type(spsolve_triangular(f64_mat, b_f_nd), onp.ArrayND[np.float64])
 assert_type(spsolve_triangular(c128_mat, b_c), onp.Array1D[np.complex128])
 assert_type(spsolve_triangular(c128_mat, b_c2d), onp.Array2D[np.complex128])
-assert_type(spsolve_triangular(f64_mat, b_c), onp.ArrayND[np.complex128 | Any])
+assert_type(spsolve_triangular(c128_mat, b_c_nd), onp.ArrayND[np.complex128])
+assert_type(spsolve_triangular(f64_mat, b_c), onp.ArrayND[np.complex128 | Any, tuple[int, *tuple[Any, ...]] | tuple[Any, ...]])
 assert_type(spsolve_triangular(f32_mat, b_f32), onp.Array1D[Any])
 assert_type(spsolve_triangular(f32_mat, b_f), onp.Array1D[np.float64])
 
