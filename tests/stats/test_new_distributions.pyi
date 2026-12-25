@@ -31,6 +31,7 @@ assert_type(_norm_0d_f32.mu, np.float32)
 assert_type(_norm_0d_f32.sigma, np.float32)
 assert_type(_norm_1d_f32.mu, onp.Array1D[np.float32])
 assert_type(_norm_1d_f32.sigma, onp.Array1D[np.float32])
+assert_type(_norm.mu, Any)
 
 assert_type(Normal(), StandardNormal)  # type:ignore[assert-type]
 assert_type(Normal(mu=2.0), Normal[tuple[()], np.float64])

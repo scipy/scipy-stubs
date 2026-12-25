@@ -89,6 +89,8 @@ type _FoldDist[DistT: _Dist[tuple[int, ...]], FloatT: npc.floating, ShapeT: tupl
 @type_check_only
 class _ParamField(Protocol[_FloatT_co, _ShapeT_co]):
     # This actually works (even on mypy)!
+    @overload  # ?-d  (workaround)
+    def __get__(self: _ParamField[Any, _JustAnyShape], obj: object, tp: type | None = None, /) -> Any: ...
     @overload
     def __get__(self: _ParamField[_FloatT, _0D], obj: object, tp: type | None = None, /) -> _FloatT: ...
     @overload
