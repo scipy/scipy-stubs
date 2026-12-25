@@ -1,5 +1,5 @@
 from collections.abc import Callable, Sequence
-from typing import Any, Final, overload, override
+from typing import Any, Final, Protocol, overload, override, type_check_only
 
 import numpy as np
 import optype.numpy as onp
@@ -61,6 +61,15 @@ type _PointsWeightsMuConst = tuple[onp.Array1D[np.float64], onp.Array1D[np.float
 
 ###
 
+@type_check_only
+class _WeightFunc(Protocol):
+    @overload
+    def __call__(self, x: float, /) -> float: ...
+    @overload
+    def __call__(self, x: onp.ArrayND[npc.floating | npc.integer], /) -> onp.ArrayND[np.float64] | Any: ...
+
+###
+
 # we need this to avoid false positives on numpy<2.1
 # pyright: reportOverlappingOverload = false
 
@@ -73,7 +82,7 @@ class orthopoly1d(np.poly1d):  # undocumented
 
     limits: Final[tuple[float, float]]
     weights: Final[onp.Array2D[np.float64]]
-    weight_func: Final[Callable[[float], float]]
+    weight_func: Final[_WeightFunc]
     normcoef: Final[float]
 
     def __init__(
