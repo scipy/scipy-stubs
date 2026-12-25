@@ -451,6 +451,7 @@ assert_type(sparse.bmat([[csr_arr, None]], dtype=_dtype_str), sparse.coo_array[A
 assert_type(sparse.bmat([[_spbase_2d, None]], dtype=_dtype_str), sparse.coo_array[Any, tuple[int, int]] | Any)
 assert_type(sparse.bmat(_blocks_mixed, dtype=_dtype_str), sparse.coo_array[Any, tuple[int, int]] | Any)
 assert_type(sparse.bmat([[csr_arr, dense_2d]]), Any)
+assert_type(sparse.bmat([[csr_arr, dense_2d]], dtype=np.complex64), Any)
 
 # block_diag
 assert_type(sparse.block_diag([any_arr, any_arr]), sparse.coo_array[ScalarType, tuple[int, int]])
