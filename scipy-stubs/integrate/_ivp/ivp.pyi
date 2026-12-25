@@ -30,15 +30,15 @@ type _Events[Inexact64T: np.float64 | np.complex128, *Ts] = (
 )  # fmt: skip
 
 # for `args` of unknown length
-type _FuncArgs[FloatT: _Float, Inexact64T: np.float64 | np.complex128, OutT] = (
+type _FuncArgs[FloatT: _Float, Inexact64T: npc.inexact64, OutT] = (
     Callable[Concatenate[FloatT, onp.Array1D[Inexact64T], ...], OutT]
     | Callable[Concatenate[FloatT, onp.Array2D[Inexact64T], ...], OutT]
 )  # fmt: skip
-type _FuncEventArgs[Inexact64T: np.float64 | np.complex128] = (
+type _FuncEventArgs[Inexact64T: npc.inexact64] = (
     Callable[Concatenate[np.float64, onp.ArrayND[Inexact64T], ...], _Float]
     | Callable[Concatenate[float, onp.ArrayND[Inexact64T], ...], _Float]
 )  # fmt: skip
-type _EventsArgs[Inexact64T: np.float64 | np.complex128] = (
+type _EventsArgs[Inexact64T: npc.inexact64] = (
     Sequence[_FuncEventArgs[Inexact64T]]
     | _FuncEventArgs[Inexact64T]
 )  # fmt: skip
