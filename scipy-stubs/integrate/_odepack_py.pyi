@@ -241,3 +241,28 @@ def odeint[*Ts](
     printmessg: bool | Literal[0, 1] = 0,
     tfirst: Literal[True, 1],
 ) -> tuple[onp.Array2D[np.float64], _InfoDict]: ...
+@overload  # args=<unknown length>, full_output=False (default)
+def odeint(
+    func: Callable[..., onp.ToFloat1D | float],
+    y0: _ToFloatMax1D,
+    t: onp.ToFloat1D,
+    args: tuple[object, ...],
+    Dfun: Callable[..., _ToJac] | None = None,
+    col_deriv: bool | Literal[0, 1] = 0,
+    full_output: Literal[False, 0] = 0,
+    ml: int | None = None,
+    mu: int | None = None,
+    rtol: float | onp.ToFloat1D | None = None,
+    atol: float | onp.ToFloat1D | None = None,
+    tcrit: onp.ToFloat1D | None = None,
+    h0: float = 0.0,
+    hmax: float = 0.0,
+    hmin: float = 0.0,
+    ixpr: bool | Literal[0, 1] = 0,
+    mxstep: int = 0,
+    mxhnil: int = 0,
+    mxordn: int = 12,
+    mxords: int = 5,
+    printmessg: bool | Literal[0, 1] = 0,
+    tfirst: bool | Literal[0, 1] = False,
+) -> onp.Array2D[np.float64]: ...
