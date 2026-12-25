@@ -16,7 +16,6 @@ type _Side = Literal["left", "right"]
 
 type _ASF64 = npc.floating64 | npc.floating80 | npc.integer64 | npc.integer32
 type _AsC128 = npc.complexfloating128 | npc.complexfloating160
-type _Inexact = np.float32 | np.float64 | np.complex64 | np.complex128
 
 # workaround for mypy & pyright's failure to conform to the overload typing specification
 type _JustAnyShape = tuple[Never, Never, Never, Never]
@@ -24,7 +23,9 @@ type _JustAnyShape = tuple[Never, Never, Never, Never]
 ###
 
 @overload  # ?d ~f32 | ~f64 | ~c64 | ~c128  (workaround)
-def polar[ScalarT: _Inexact](a: onp.ArrayND[ScalarT, _JustAnyShape], side: _Side = "right") -> _Tuple2[onp.ArrayND[ScalarT]]: ...
+def polar[ScalarT: np.complex128 | np.complex64 | np.float64 | np.float32](
+    a: onp.ArrayND[ScalarT, _JustAnyShape], side: _Side = "right"
+) -> _Tuple2[onp.ArrayND[ScalarT]]: ...
 @overload  # 2d +f64
 def polar(a: onp.ToArrayStrict2D[float, _ASF64], side: _Side = "right") -> _Tuple2[onp.Array2D[np.float64]]: ...
 @overload  # nd +f64
