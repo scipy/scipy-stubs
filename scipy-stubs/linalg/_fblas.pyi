@@ -667,8 +667,8 @@ class _function_gemm[ST: np.generic, AlphaT](Protocol):
         self,
         /,
         alpha: AlphaT,
-        a: onp.Array2D[ST],
-        b: onp.Array2D[ST],
+        a: onp.Array1D[ST] | onp.Array2D[ST],
+        b: onp.Array1D[ST] | onp.Array2D[ST],
         *,
         beta: AlphaT = ...,  # = 0
         c: onp.Array2D[ST] | None = None,
