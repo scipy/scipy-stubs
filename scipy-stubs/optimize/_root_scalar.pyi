@@ -150,14 +150,14 @@ def root_scalar(
     maxiter: onp.ToJustInt | None = None,
     options: Mapping[str, object] | None = None,
 ) -> RootResults[float]: ...
-@overload  # halley (fprime=True, fprime2=True)
+@overload  # halley (fprime2=True)
 def root_scalar(
     f: _Fun3,
     args: tuple[object, ...] = (),
     method: Literal["halley"] | None = None,
     bracket: None = None,
     *,
-    fprime: onp.ToTrue,
+    fprime: onp.ToTrue | None = None,
     fprime2: onp.ToTrue,
     x0: onp.ToFloat,
     x1: None = None,

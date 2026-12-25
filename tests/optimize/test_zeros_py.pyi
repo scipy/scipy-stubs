@@ -66,3 +66,4 @@ assert_type(root_scalar(k, method="newton", fprime=True, x0=0.5), RootResults[fl
 assert_type(root_scalar(f, method="halley", fprime=f, fprime2=f, x0=0.5), RootResults[float])
 assert_type(root_scalar(k, method="halley", fprime=True, fprime2=f, x0=0.5), RootResults[float])
 assert_type(root_scalar(k, method="halley", fprime=True, fprime2=True, x0=0.5), RootResults[float])
+assert_type(root_scalar(k, method="halley", fprime2=True, x0=0.5), RootResults[float])
