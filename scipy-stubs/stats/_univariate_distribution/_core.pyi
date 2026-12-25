@@ -96,7 +96,7 @@ class _ParamField(Protocol[_FloatT_co, _ShapeT_co]):
 
 @type_check_only
 class _DistOptsNoDType(TypedDict, total=False):
-    tol: float | _Null | None
+    tol: float | npc.floating | _Null | None
     validation_policy: _ValidationPolicy
     cache_policy: _CachePolicy
     xp: ModuleType | None
@@ -1183,7 +1183,7 @@ class UnivariateDistribution(_BaseDistribution[_XT_co, _ShapeT0_co], Generic[_XT
     def __init__(
         self,
         *,
-        tol: float | _Null | None = ...,
+        tol: float | npc.floating | _Null | None = ...,
         validation_policy: _ValidationPolicy = None,
         cache_policy: _CachePolicy = None,
         xp: ModuleType | None = None,
@@ -1199,7 +1199,7 @@ class UnivariateDistribution(_BaseDistribution[_XT_co, _ShapeT0_co], Generic[_XT
     @property
     def tol(self, /) -> float | Any: ...
     @tol.setter
-    def tol(self, tol: float | _Null | None, /) -> None: ...
+    def tol(self, tol: float | npc.floating | _Null | None, /) -> None: ...
 
     #
     @property

@@ -332,7 +332,7 @@ class _CustomDistributionMixin:
     def __init__(
         self,
         *,
-        tol: float | _Null | None = ...,
+        tol: float | npc.floating | _Null | None = ...,
         validation_policy: _ValidationPolicy = None,
         cache_policy: _CachePolicy = None,
         **parameters: onp.ToFloat | onp.ToFloatND | None,
