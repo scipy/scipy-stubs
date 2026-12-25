@@ -146,12 +146,28 @@ assert_type(
     zpk2ss(_py_f, _py_f, 1),
     tuple[onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array2D[np.float64]],
 )
-assert_type(zpk2ss(_py_c, _py_f, 1), tuple[onp.Array2D[Any], onp.Array2D[np.float64], onp.Array2D[Any], onp.Array2D[Any]])
+assert_type(
+    zpk2ss(_py_c, _py_f, 1),
+    tuple[
+        onp.Array2D[np.complex128 | Any],
+        onp.Array2D[np.float64],
+        onp.Array2D[np.complex128 | Any],
+        onp.Array2D[np.complex128 | Any],
+    ],
+)
 assert_type(
     zpk2ss(_f64_1d, _f64_1d, _f32),
     tuple[onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array2D[np.float64]],
 )
-assert_type(zpk2ss(_f64_1d, _f64_1d, _c64), tuple[onp.Array2D[Any], onp.Array2D[np.float64], onp.Array2D[Any], onp.Array2D[Any]])
+assert_type(
+    zpk2ss(_f64_1d, _f64_1d, _c64),
+    tuple[
+        onp.Array2D[np.complex128 | Any],
+        onp.Array2D[np.float64],
+        onp.Array2D[np.complex128 | Any],
+        onp.Array2D[np.complex128 | Any],
+    ],
+)
 
 # ss2zpk
 
