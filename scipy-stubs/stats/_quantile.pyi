@@ -38,11 +38,22 @@ def quantile[FloatT: npc.floating](
     p: op.JustFloat,
     *,
     method: _QuantileMethodAll = "linear",
-    axis: int | None = 0,
+    axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] | None = None,
     weights: None = None,
-) -> FloatT | onp.ArrayND[FloatT] | Any: ...
+) -> FloatT | Any: ...
+@overload  # ?d, 0d  (workaround)
+def quantile(
+    x: onp.ArrayND[npc.floating | npc.integer, _JustND],
+    p: onp.ToJustFloat,
+    *,
+    method: _QuantileMethodAll = "linear",
+    axis: int = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: Literal[False] | None = None,
+    weights: onp.ToFloatND | None = None,
+) -> np.float64 | Any: ...
 @overload  # 1d T, 0d float
 def quantile[FloatT: npc.floating](
     x: onp.ToArrayStrict1D[FloatT, FloatT],
