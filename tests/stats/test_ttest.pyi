@@ -74,6 +74,8 @@ assert_type(ttest_1samp(_f32_1d, _f64_0d).statistic, np.float64 | Any)
 assert_type(ttest_1samp(_i8_1d, _f32_1d).statistic, np.float64 | Any)
 assert_type(ttest_1samp(_i8_1d, _f64_1d).statistic, np.float64)
 assert_type(ttest_1samp(_f64_1d, _f32_1d).statistic, np.float64 | Any)
+assert_type(ttest_1samp(_f32_1d, _f16_1d).statistic, np.float64 | Any)
+assert_type(ttest_1samp(_f32_1d, 0).statistic, np.float32)
 
 assert_type(ttest_1samp(_f64_nd, 0.0, axis=None).statistic, np.float64)
 assert_type(ttest_1samp(_f64_nd, 0.0, axis=(1, 2), keepdims=True).statistic, onp.ArrayND[np.float64])
@@ -85,6 +87,7 @@ assert_type(ttest_1samp(_py_i_2d, 0).df, onp.Array1D[np.int_])
 assert_type(ttest_1samp(_py_i_3d, 0).df, onp.Array2D[np.int_])
 # https://github.com/facebook/pyrefly/issues/4910
 assert_type(ttest_1samp(_i8_nd, 0).df, np.int_ | Any)  # pyrefly:ignore[assert-type]
+assert_type(ttest_1samp(_f32_nd, _f64_0d).df, np.int_ | Any)  # pyrefly:ignore[assert-type]
 
 # ttest_ind
 
