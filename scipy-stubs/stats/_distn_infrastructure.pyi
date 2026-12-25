@@ -1211,6 +1211,16 @@ class rv_discrete(_rv_mixin, rv_generic):
     def rvs(
         self,
         /,
+        *args: onp.ToFloat,
+        loc: onp.ToFloat = 0,
+        size: SupportsIndex | tuple[SupportsIndex],
+        random_state: onp.random.ToRNG | None = None,
+        **kwds: onp.ToFloat,
+    ) -> onp.Array1D[np.int64]: ...
+    @overload
+    def rvs(
+        self,
+        /,
         *args: _ToFloatOrND,
         loc: _ToFloatOrND = 0,
         size: SupportsIndex | tuple[SupportsIndex, *tuple[SupportsIndex, ...]],
