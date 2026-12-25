@@ -8,6 +8,9 @@ from scipy.optimize import milp
 ###
 # milp
 
+_i_1d: list[int]
+_f64_1d: onp.Array1D[np.float64]
+
 _res = milp([1.0, 2.0])
 assert_type(_res.x, onp.Array1D[np.float64] | None)
 assert_type(_res.fun, float | np.float64 | None)
@@ -19,3 +22,6 @@ assert_type(_res.mip_dual_bound, float | np.float64 | None)
 assert_type(_res.mip_gap, float | np.float64 | None)
 assert_type(milp([1.0, 2.0], bounds=(0, 1), integrality=1).x, onp.Array1D[np.float64] | None)
 assert_type(milp([1.0, 2.0], integrality=True).x, onp.Array1D[np.float64] | None)
+assert_type(milp([1.0, 2.0], integrality=1.0).x, onp.Array1D[np.float64] | None)
+assert_type(milp([1.0, 2.0], integrality=_i_1d).x, onp.Array1D[np.float64] | None)
+assert_type(milp([1.0, 2.0], integrality=_f64_1d).x, onp.Array1D[np.float64] | None)

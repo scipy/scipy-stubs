@@ -12,6 +12,7 @@ c: list[float]
 
 bound: Bound
 bounds: Sequence[Bound]
+_i_1d: list[int]
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 _f64_csr: csr_array[np.float64]
@@ -36,6 +37,7 @@ _8: OptimizeResult[np.float64] = linprog(c, bounds=_f64_2d, method="revised simp
 _9: OptimizeResult[np.float64] = linprog(c, bounds=_f64_2d, method="simplex")  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 _10: OptimizeResult[np.float64] = linprog(c, A_ub=_f64_csr, b_ub=_f64_1d, bounds=_f64_2d, method=_method)
 _11: OptimizeResult[np.float64] = linprog(c, method="highs", options={"mip_rel_gap": 1e-3})
+_12: OptimizeResult[np.float64] = linprog(c, integrality=_i_1d)
 
 ###
 # linprog_verbose_callback
