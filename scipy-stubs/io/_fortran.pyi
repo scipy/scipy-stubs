@@ -1,4 +1,4 @@
-from typing import IO, Any, Literal, Self, overload
+from typing import IO, Literal, Self, overload
 
 import numpy as np
 import optype.numpy as onp
@@ -38,9 +38,9 @@ class FortranFile(ExitMixin):
     @overload
     def read_record[ScalarT: np.generic](self, /, *, dtype: onp.ToDType[ScalarT]) -> onp.Array1D[ScalarT]: ...
     @overload
-    def read_record(self, dtype0: str | type, /, *, dtype: None = None) -> onp.ArrayND: ...
+    def read_record(self, dtype0: onp.AnyDType, /, *, dtype: None = None) -> onp.ArrayND: ...
     @overload
-    def read_record(self, /, *, dtype: str | type) -> onp.ArrayND: ...
+    def read_record(self, /, *, dtype: onp.AnyDType) -> onp.ArrayND: ...
     @overload
     def read_record[T1: np.generic, T2: np.generic](
         self, dtype0: onp.ToDType[T1], dtype1: onp.ToDType[T2], /, *, dtype: None = None
@@ -51,17 +51,10 @@ class FortranFile(ExitMixin):
     ) -> tuple[onp.Array1D[T1], onp.Array1D[T2]]: ...
     @overload
     def read_record(
-        self,
-        dtype0: np.dtype[Any] | str | type,
-        dtype1: np.dtype[Any] | str | type,
-        /,
-        *dtypes: np.dtype[Any] | str | type,
-        dtype: np.dtype[Any] | str | type | None = None,
+        self, dtype0: onp.AnyDType, dtype1: onp.AnyDType, /, *dtypes: onp.AnyDType, dtype: onp.AnyDType | None = None
     ) -> tuple[onp.ArrayND, ...]: ...
     @overload
-    def read_record(
-        self, dtype0: np.dtype[Any] | str | type, /, *, dtype: np.dtype[Any] | str | type
-    ) -> tuple[onp.ArrayND, ...]: ...
+    def read_record(self, dtype0: onp.AnyDType, /, *, dtype: onp.AnyDType) -> tuple[onp.ArrayND, ...]: ...
 
     #
     @overload
