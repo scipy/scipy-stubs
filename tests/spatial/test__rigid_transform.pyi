@@ -59,6 +59,9 @@ assert_type(_tf_nd[0], RigidTransform)
 assert_type(_tf_1d[:1], RigidTransform[tuple[int]])
 assert_type(_tf_2d[:1], RigidTransform[tuple[int, int]])
 assert_type(_tf_nd[:1], RigidTransform)
+assert_type(_tf_1d[None], RigidTransform)
+assert_type(_tf_nd[None], RigidTransform)
+assert_type(_tf_1d[[[0, 1], [1, 0]]], RigidTransform)
 
 # __setitem__
 _tf_1d[...] = _tf_0d

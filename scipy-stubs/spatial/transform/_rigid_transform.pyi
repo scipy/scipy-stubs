@@ -78,7 +78,9 @@ class RigidTransform(Generic[_ShapeT_co]):
     @overload
     def __getitem__(self: RigidTransform[tuple[int, int]], indexer: SupportsIndex, /) -> RigidTransform[tuple[int]]: ...
     @overload
-    def __getitem__(self: RigidTransform[tuple[int, *tuple[int, ...]]], indexer: SupportsIndex, /) -> RigidTransform: ...
+    def __getitem__(
+        self: RigidTransform[tuple[int, *tuple[int, ...]]], indexer: SupportsIndex | onp.ToIntND | None, /
+    ) -> RigidTransform: ...
 
     #
     def __setitem__(
