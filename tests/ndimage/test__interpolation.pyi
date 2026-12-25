@@ -53,6 +53,8 @@ assert_type(spline_filter1d(_f64_2d), onp.ArrayND[np.float64])
 assert_type(spline_filter1d(_py_f_2d), onp.ArrayND[np.float64])
 
 assert_type(spline_filter1d(_f64_2d, output=complex), onp.ArrayND[np.complex128])
+assert_type(spline_filter1d(_f64_2d, output=float), onp.ArrayND[np.float64])
+assert_type(spline_filter1d(_f64_2d, output=int), onp.ArrayND[Any])
 assert_type(spline_filter1d(_f64_2d, output=_dtype), onp.ArrayND[Any])
 
 assert_type(spline_filter1d(_f64_2d, 3, -1, np.dtype(np.float32)), onp.ArrayND[np.float32])
@@ -65,6 +67,8 @@ assert_type(spline_filter(_f64_2d), onp.ArrayND[np.float64])
 assert_type(spline_filter(_py_f_2d), onp.ArrayND[np.float64])
 
 assert_type(spline_filter(_f64_2d, output=complex), onp.ArrayND[np.complex128])
+assert_type(spline_filter(_f64_2d, output=float), onp.ArrayND[np.float64])
+assert_type(spline_filter(_f64_2d, output=int), onp.ArrayND[Any])
 assert_type(spline_filter(_f64_2d, output=_dtype), onp.ArrayND[Any])
 
 assert_type(spline_filter(_f64_2d, 3, np.dtype(np.float32)), onp.ArrayND[np.float32])

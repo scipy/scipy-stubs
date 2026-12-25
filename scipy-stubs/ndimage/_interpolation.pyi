@@ -32,6 +32,10 @@ type _ArrayOrDType[ScalarT: np.generic] = onp.ArrayND[ScalarT] | type[ScalarT] |
 #
 @overload
 def spline_filter1d(
+    input: onp.ToComplexND, order: onp.ToInt = 3, axis: int = -1, *, output: type[int] | str, mode: _Mode = "mirror"
+) -> onp.ArrayND[Any]: ...
+@overload
+def spline_filter1d(
     input: onp.ToFloatND,
     order: onp.ToInt = 3,
     axis: int = -1,
@@ -50,12 +54,12 @@ def spline_filter1d[ScalarT: np.generic](
 def spline_filter1d[ScalarT: np.generic](
     input: onp.ToComplexND, order: onp.ToInt = 3, axis: int = -1, *, output: _ArrayOrDType[ScalarT], mode: _Mode = "mirror"
 ) -> onp.ArrayND[ScalarT]: ...
-@overload
-def spline_filter1d(
-    input: onp.ToComplexND, order: onp.ToInt = 3, axis: int = -1, *, output: str, mode: _Mode = "mirror"
-) -> onp.ArrayND[Any]: ...
 
 #
+@overload
+def spline_filter(
+    input: onp.ToComplexND, order: onp.ToInt = 3, *, output: type[int] | str, mode: _Mode = "mirror"
+) -> onp.ArrayND[Any]: ...
 @overload
 def spline_filter(
     input: onp.ToFloatND,
@@ -75,8 +79,6 @@ def spline_filter[ScalarT: np.generic](
 def spline_filter[ScalarT: np.generic](
     input: onp.ToComplexND, order: onp.ToInt = 3, *, output: _ArrayOrDType[ScalarT], mode: _Mode = "mirror"
 ) -> onp.ArrayND[ScalarT]: ...
-@overload
-def spline_filter(input: onp.ToComplexND, order: onp.ToInt = 3, *, output: str, mode: _Mode = "mirror") -> onp.ArrayND[Any]: ...
 
 #
 @overload
