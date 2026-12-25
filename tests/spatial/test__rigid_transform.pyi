@@ -20,6 +20,7 @@ _rot_1d: Rotation[tuple[int]]
 _rot_2d: Rotation[tuple[int, int]]
 _rot_nd: Rotation[tuple[Any, ...]]
 
+_i64: np.int64
 _i64_2d: onp.Array2D[np.int64]
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
@@ -133,6 +134,7 @@ assert_type(RigidTransform.from_dual_quat(_f64_nd), RigidTransform)
 # identity
 assert_type(RigidTransform.identity(), RigidTransform[tuple[()]])
 assert_type(RigidTransform.identity(4), RigidTransform[tuple[int]])
+assert_type(RigidTransform.identity(_i64), RigidTransform[tuple[int]])
 assert_type(RigidTransform.identity(shape=4), RigidTransform[tuple[int]])
 
 # concatenate
