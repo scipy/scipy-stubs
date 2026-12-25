@@ -65,6 +65,7 @@ _llc: LowLevelCallable[CapsuleType, ct.c_void_p]
 
 # plain-Python sequences -> the JustInt / JustFloat64 / JustComplex128 overloads
 int_2d: list[list[int]]
+float_1d: list[float]
 float_2d: list[list[float]]
 complex_2d: list[list[complex]]
 
@@ -345,6 +346,7 @@ assert_type(uniform_filter(f64_nd, output=np.float32), onp.ArrayND[np.float32])
 
 def _deriv(a: np.ndarray[Any, np.dtype[np.float64]], axis: int, output: Any, mode: Any, cval: Any) -> onp.ArrayND[Any]: ...
 def _deriv_opt(a: onp.ArrayND[np.float64], axis: int, output: Any, mode: str, cval: float) -> onp.ArrayND[np.float64] | None: ...
+def _deriv_args(a: onp.ArrayND[np.float64], axis: int, output: Any, mode: str, cval: float, *args: float) -> None: ...
 def _filter1d(iline: onp.Array1D[np.float64], oline: onp.Array1D[np.float64]) -> None: ...
 def _filternd(buffer: onp.Array1D[np.float64]) -> float: ...
 def _vf_func_nd(arr: onp.ArrayND[np.float64], *, axis: tuple[int, ...]) -> onp.ArrayND[np.float64]: ...
@@ -358,6 +360,7 @@ assert_type(generic_laplace(float_2d, _deriv), onp.ArrayND[np.float64])  # type:
 assert_type(generic_laplace(complex_2d, _deriv), onp.ArrayND[Any])
 assert_subtype[onp.ArrayND[np.float64]](generic_laplace(i32_2d, _deriv, output=f64_2d))
 assert_subtype[onp.ArrayND[np.float64]](generic_laplace(f64_nd, _deriv_opt))
+assert_subtype[onp.ArrayND[np.float64]](generic_laplace(f64_nd, _deriv_args, extra_arguments=float_1d))
 
 ###
 # generic_gradient_magnitude
@@ -367,6 +370,7 @@ assert_type(generic_gradient_magnitude(float_2d, _deriv), onp.ArrayND[np.float64
 assert_type(generic_gradient_magnitude(complex_2d, _deriv), onp.ArrayND[Any])
 assert_subtype[onp.ArrayND[np.float64]](generic_gradient_magnitude(i32_2d, _deriv, output=f64_2d))
 assert_subtype[onp.ArrayND[np.float64]](generic_gradient_magnitude(f64_nd, _deriv_opt))
+assert_subtype[onp.ArrayND[np.float64]](generic_gradient_magnitude(f64_nd, _deriv_args, extra_arguments=float_1d))
 
 ###
 # generic_filter1d
