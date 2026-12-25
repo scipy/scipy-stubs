@@ -25,6 +25,7 @@ from scipy.linalg.lapack import (
 
 _py_i_2d: list[list[int]]
 _py_c_2d: list[list[complex]]
+_f32: np.float32
 _b_1d: onp.Array1D[np.bool]
 _i64_1d: onp.Array1D[np.int64]
 _i64_2d: onp.Array2D[np.int64]
@@ -56,6 +57,7 @@ assert_type(clansb(1, _c64_2d), float)
 ###
 # cpbcon
 assert_type(cpbcon(1, _c64_2d, 1.0), tuple[float, int])
+assert_type(cpbcon(1, _c64_2d, _f32), tuple[float, int])
 
 ###
 # ctbcon

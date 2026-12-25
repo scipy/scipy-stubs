@@ -11,6 +11,7 @@ import optype.numpy.compat as npc
 type _rcond = float  # ruff: ignore[snake-case-type-alias]
 type _info = int  # ruff: ignore[snake-case-type-alias]
 
+type _ToScalar[PyT, ST: np.generic] = PyT | ST | npc.floating | npc.integer | np.bool
 type _ToArray1D[PyT, ST: np.generic] = onp.ToArrayStrict1D[PyT, ST | npc.floating | npc.integer | np.bool]
 type _ToArray2D[PyT, ST: np.generic] = onp.ToArrayStrict2D[PyT, ST | npc.floating | npc.integer | np.bool]
 type _CoArrayND[ST: np.generic, ShapeT: tuple[int, ...]] = onp.ArrayND[ST | npc.floating | npc.integer | np.bool, ShapeT]
@@ -27,7 +28,7 @@ class _function_gbcon[ST: np.generic, PyT](Protocol):
         ku: int,
         ab: _ToArray2D[PyT, ST],
         ipiv: onp.ToIntStrict1D,
-        anorm: float,
+        anorm: onp.ToFloat,
         *,
         norm: str | bytes = "1",
         ldab: int = ...,  # = 2 * kl + ku + 1
@@ -41,7 +42,7 @@ zgbcon: _function_gbcon[np.complex128, complex] = ...
 # (a, anorm, [norm]) -> (rcond, info)
 @type_check_only
 class _function_gecon[ST: np.generic, PyT](Protocol):
-    def __call__(self, /, a: _ToArray2D[PyT, ST], anorm: float, *, norm: str | bytes = "1") -> tuple[_rcond, _info]: ...
+    def __call__(self, /, a: _ToArray2D[PyT, ST], anorm: onp.ToFloat, *, norm: str | bytes = "1") -> tuple[_rcond, _info]: ...
 
 sgecon: _function_gecon[np.float32, float] = ...
 dgecon: _function_gecon[np.float64, float] = ...
@@ -372,7 +373,7 @@ class _function_gelsd_sd[ST: np.generic](Protocol):
         lwork: int,
         size_iwork: int,
         *,
-        cond: float = -1.0,
+        cond: onp.ToFloat = -1.0,
         overwrite_a: int = 0,
         overwrite_b: int = 0,
     ) -> tuple[onp.ArrayND[ST, ShapeT], onp.Array1D[ST], int, _info]: ...
@@ -392,7 +393,7 @@ class _function_gelsd_cz[CT: np.generic, RT: np.generic](Protocol):
         size_rwork: int,
         size_iwork: int,
         *,
-        cond: float = -1.0,
+        cond: onp.ToFloat = -1.0,
         overwrite_a: int = 0,
         overwrite_b: int = 0,
     ) -> tuple[onp.ArrayND[CT, ShapeT], onp.Array1D[RT], int, _info]: ...
@@ -403,7 +404,9 @@ zgelsd: _function_gelsd_cz[np.complex128, np.float64] = ...
 # (m, n, nrhs, [cond, lwork]) -> (work, iwork, info)
 @type_check_only
 class _function_gelsd_lwork_sd(Protocol):
-    def __call__(self, /, m: int, n: int, nrhs: int, *, cond: float = -1.0, lwork: int = -1) -> tuple[float, int, _info]: ...
+    def __call__(
+        self, /, m: int, n: int, nrhs: int, *, cond: onp.ToFloat = -1.0, lwork: int = -1
+    ) -> tuple[float, int, _info]: ...
 
 sgelsd_lwork: _function_gelsd_lwork_sd = ...
 dgelsd_lwork: _function_gelsd_lwork_sd = ...
@@ -412,7 +415,7 @@ dgelsd_lwork: _function_gelsd_lwork_sd = ...
 @type_check_only
 class _function_gelsd_lwork_cz(Protocol):
     def __call__(
-        self, /, m: int, n: int, nrhs: int, *, cond: float = -1.0, lwork: int = -1
+        self, /, m: int, n: int, nrhs: int, *, cond: onp.ToFloat = -1.0, lwork: int = -1
     ) -> tuple[complex, float, int, _info]: ...
 
 cgelsd_lwork: _function_gelsd_lwork_cz = ...
@@ -427,7 +430,7 @@ class _function_gelss_sd[ST: np.generic](Protocol):
         a: onp.ToFloatStrict2D,
         b: onp.ArrayND[npc.floating | npc.integer | np.bool, ShapeT],
         *,
-        cond: float = -1.0,
+        cond: onp.ToFloat = -1.0,
         lwork: int = ...,  # = max(3 * minmn + max(2 * minmn, max(maxmn, nrhs)), 1)
         overwrite_a: int = 0,
         overwrite_b: int = 0,
@@ -444,7 +447,7 @@ class _function_gelss_cz[CT: np.generic, RT: np.generic](Protocol):
         a: onp.ToComplexStrict2D,
         b: onp.ArrayND[npc.number | np.bool, ShapeT],
         *,
-        cond: float = -1.0,
+        cond: onp.ToFloat = -1.0,
         lwork: int = ...,  # = max(2 * minmn + max(maxmn, nrhs), 1)
         overwrite_a: int = 0,
         overwrite_b: int = 0,
@@ -456,7 +459,7 @@ zgelss: _function_gelss_cz[np.complex128, np.float64] = ...
 # (m, n, nrhs, [cond, lwork]) -> (work, info)
 @type_check_only
 class _function_gelss_lwork[WorkT](Protocol):
-    def __call__(self, /, m: int, n: int, nrhs: int, *, cond: float = -1.0, lwork: int = -1) -> tuple[WorkT, _info]: ...
+    def __call__(self, /, m: int, n: int, nrhs: int, *, cond: onp.ToFloat = -1.0, lwork: int = -1) -> tuple[WorkT, _info]: ...
 
 sgelss_lwork: _function_gelss_lwork[float] = ...
 dgelss_lwork: _function_gelss_lwork[float] = ...
@@ -472,7 +475,7 @@ class _function_gelsy[ST: np.generic, PyT](Protocol):
         a: _ToArray2D[PyT, ST],
         b: _CoArrayND[ST, ShapeT],
         jptv: onp.ToIntStrict1D,
-        cond: float,
+        cond: onp.ToFloat,
         lwork: int,
         *,
         overwrite_a: int = 0,
@@ -487,7 +490,7 @@ zgelsy: _function_gelsy[np.complex128, complex] = ...
 # (m, n, nrhs, cond, [lwork]) -> (work, info)
 @type_check_only
 class _function_gelsy_lwork[WorkT](Protocol):
-    def __call__(self, /, m: int, n: int, nrhs: int, cond: float, *, lwork: int = -1) -> tuple[WorkT, _info]: ...
+    def __call__(self, /, m: int, n: int, nrhs: int, cond: onp.ToFloat, *, lwork: int = -1) -> tuple[WorkT, _info]: ...
 
 sgelsy_lwork: _function_gelsy_lwork[float] = ...
 dgelsy_lwork: _function_gelsy_lwork[float] = ...
@@ -735,8 +738,8 @@ class _function_gesvdx[ST: np.generic, RT: np.generic, PyT](Protocol):
         compute_u: int = 1,
         compute_vh: int = 1,
         range: str | bytes = "A",
-        vl: float = 0.0,
-        vu: float = 0.0,
+        vl: onp.ToFloat = 0.0,
+        vu: onp.ToFloat = 0.0,
         il: int = 1,
         iu: int = ...,  # = min(m, n)
         lwork: int = ...,
@@ -1081,7 +1084,7 @@ class _function_gtcon[ST: np.generic, PyT](Protocol):
         du: _ToArray1D[PyT, ST],
         du2: _ToArray1D[PyT, ST],
         ipiv: onp.ToIntStrict1D,
-        anorm: float,
+        anorm: onp.ToFloat,
         *,
         norm: str | bytes = "1",
     ) -> tuple[_rcond, _info]: ...
@@ -1217,8 +1220,8 @@ class _function_hbevx[CT: np.generic, RT: np.generic](Protocol):
         self,
         /,
         ab: onp.ToComplexStrict2D,
-        vl: float,
-        vu: float,
+        vl: onp.ToFloat,
+        vu: onp.ToFloat,
         il: int,
         iu: int,
         *,
@@ -1226,7 +1229,7 @@ class _function_hbevx[CT: np.generic, RT: np.generic](Protocol):
         compute_v: int = 1,
         range: int = 0,
         lower: int = 0,
-        abstol: float = 0.0,
+        abstol: onp.ToFloat = 0.0,
         mmax: int = ...,  # = (((iu - il + 1) if range == 2 else n) if compute_v else 1)
         overwrite_ab: int = 1,
     ) -> tuple[onp.Array1D[RT], onp.Array2D[CT], int, onp.Array1D[np.int32], _info]: ...
@@ -1238,7 +1241,7 @@ zhbevx: _function_hbevx[np.complex128, np.float64] = ...
 @type_check_only
 class _function_hecon(Protocol):
     def __call__(
-        self, /, a: onp.ToComplexStrict2D, ipiv: onp.ToIntStrict1D, anorm: float, *, lower: int = 0
+        self, /, a: onp.ToComplexStrict2D, ipiv: onp.ToIntStrict1D, anorm: onp.ToFloat, *, lower: int = 0
     ) -> tuple[_rcond, _info]: ...
 
 checon: _function_hecon = ...
@@ -1315,11 +1318,11 @@ class _function_heevr[CT: np.generic, RT: np.generic](Protocol):
         compute_v: int = 1,
         range: str | bytes = "A",
         lower: int = 0,
-        vl: float = 0.0,
-        vu: float = 1.0,
+        vl: onp.ToFloat = 0.0,
+        vu: onp.ToFloat = 1.0,
         il: int = 1,
         iu: int = ...,  # = n
-        abstol: float = 0.0,
+        abstol: onp.ToFloat = 0.0,
         lwork: int = ...,  # = max(2 * n, 1)
         lrwork: int = ...,  # = max(24 * n, 1)
         liwork: int = ...,  # = max(1, 10 * n)
@@ -1348,11 +1351,11 @@ class _function_heevx[CT: np.generic, RT: np.generic](Protocol):
         compute_v: int = 1,
         range: str | bytes = "A",
         lower: int = 0,
-        vl: float = 0.0,
-        vu: float = 1.0,
+        vl: onp.ToFloat = 0.0,
+        vu: onp.ToFloat = 1.0,
         il: int = 1,
         iu: int = ...,  # = n
-        abstol: float = 0.0,
+        abstol: onp.ToFloat = 0.0,
         lwork: int = ...,  # = max(2 * n, 1)
         overwrite_a: int = 0,
     ) -> tuple[onp.Array1D[RT], onp.Array2D[CT], int, onp.Array1D[np.int32], _info]: ...
@@ -1441,11 +1444,11 @@ class _function_hegvx[CT: np.generic, RT: np.generic](Protocol):
         jobz: str | bytes = "V",
         range: str | bytes = "A",
         uplo: str | bytes = "L",
-        vl: float = 0.0,
-        vu: float = 1.0,
+        vl: onp.ToFloat = 0.0,
+        vu: onp.ToFloat = 1.0,
         il: int = 1,
         iu: int = ...,  # = n
-        abstol: float = 0.0,
+        abstol: onp.ToFloat = 0.0,
         lwork: int = ...,  # = max(2 * n, 1)
         overwrite_a: int = 0,
         overwrite_b: int = 0,
@@ -1600,9 +1603,9 @@ class _function_hfrk[ST: np.generic](Protocol):
         /,
         n: int,
         k: int,
-        alpha: float,
+        alpha: onp.ToFloat,
         a: onp.ToComplexStrict2D,
-        beta: float,
+        beta: onp.ToFloat,
         c: onp.ToComplexStrict1D,
         *,
         transr: str | bytes = "N",
@@ -1689,7 +1692,7 @@ class _function_larf[ST: np.generic, PyT](Protocol):
         self,
         /,
         v: _ToArray1D[PyT, ST],
-        tau: PyT,
+        tau: _ToScalar[PyT, ST],
         c: _ToArray2D[PyT, ST],
         work: _ToArray1D[PyT, ST],
         *,
@@ -1707,7 +1710,7 @@ zlarf: _function_larf[np.complex128, complex] = ...
 @type_check_only
 class _function_larfg[ST: np.generic, PyT](Protocol):
     def __call__(
-        self, /, n: int, alpha: PyT, x: _ToArray1D[PyT, ST], *, incx: int = 1, overwrite_x: int = 0
+        self, /, n: int, alpha: _ToScalar[PyT, ST], x: _ToArray1D[PyT, ST], *, incx: int = 1, overwrite_x: int = 0
     ) -> tuple[PyT, onp.Array1D[ST], PyT]: ...
 
 slarfg: _function_larfg[np.float32, float] = ...
@@ -1717,19 +1720,19 @@ zlarfg: _function_larfg[np.complex128, complex] = ...
 
 # (f, g) -> (cs, sn, r)
 @type_check_only
-class _function_lartg[WorkT](Protocol):
-    def __call__(self, /, f: WorkT, g: WorkT) -> tuple[float, WorkT, WorkT]: ...
+class _function_lartg[ST: np.generic, WorkT](Protocol):
+    def __call__(self, /, f: _ToScalar[WorkT, ST], g: _ToScalar[WorkT, ST]) -> tuple[float, WorkT, WorkT]: ...
 
-slartg: _function_lartg[float] = ...
-dlartg: _function_lartg[float] = ...
-clartg: _function_lartg[complex] = ...
-zlartg: _function_lartg[complex] = ...
+slartg: _function_lartg[np.float32, float] = ...
+dlartg: _function_lartg[np.float64, float] = ...
+clartg: _function_lartg[np.complex64, complex] = ...
+zlartg: _function_lartg[np.complex128, complex] = ...
 
 # (i, d, z, [rho]) -> (delta, sigma, work, info)
 @type_check_only
 class _function_lasd4[ST: np.generic](Protocol):
     def __call__(
-        self, /, i: int, d: onp.ToFloatStrict1D, z: onp.ToFloatStrict1D, *, rho: float = 1.0
+        self, /, i: int, d: onp.ToFloatStrict1D, z: onp.ToFloatStrict1D, *, rho: onp.ToFloat = 1.0
     ) -> tuple[onp.Array1D[ST], float, onp.Array1D[ST], _info]: ...
 
 slasd4: _function_lasd4[np.float32] = ...
@@ -1930,7 +1933,7 @@ class _function_pbcon[ST: np.generic, PyT](Protocol):
         /,
         kd: int,
         ab: _ToArray2D[PyT, ST],
-        anorm: float,
+        anorm: onp.ToFloat,
         *,
         ldab: int = ...,  # = kd + 1
         uplo: str | bytes = "U",
@@ -2045,7 +2048,7 @@ zpftrs: _function_pftrs[np.complex128, complex] = ...
 # (a, anorm, [uplo]) -> (rcond, info)
 @type_check_only
 class _function_pocon[ST: np.generic, PyT](Protocol):
-    def __call__(self, /, a: _ToArray2D[PyT, ST], anorm: float, *, uplo: str | bytes = "U") -> tuple[_rcond, _info]: ...
+    def __call__(self, /, a: _ToArray2D[PyT, ST], anorm: onp.ToFloat, *, uplo: str | bytes = "U") -> tuple[_rcond, _info]: ...
 
 spocon: _function_pocon[np.float32, float] = ...
 dpocon: _function_pocon[np.float64, float] = ...
@@ -2135,7 +2138,7 @@ zpotrs: _function_potrs[np.complex128, complex] = ...
 # (n, ap, anorm, [lower]) -> (rcond, info)
 @type_check_only
 class _function_ppcon[ST: np.generic, PyT](Protocol):
-    def __call__(self, /, n: int, ap: _ToArray1D[PyT, ST], anorm: float, *, lower: int = 0) -> tuple[_rcond, _info]: ...
+    def __call__(self, /, n: int, ap: _ToArray1D[PyT, ST], anorm: onp.ToFloat, *, lower: int = 0) -> tuple[_rcond, _info]: ...
 
 sppcon: _function_ppcon[np.float32, float] = ...
 dppcon: _function_ppcon[np.float64, float] = ...
@@ -2194,7 +2197,7 @@ zpptrs: _function_pptrs[np.complex128, complex] = ...
 @type_check_only
 class _function_pstf2[ST: np.generic, PyT](Protocol):
     def __call__(
-        self, /, a: _ToArray2D[PyT, ST], *, tol: float = -1.0, lower: int = 0, overwrite_a: int = 0
+        self, /, a: _ToArray2D[PyT, ST], *, tol: onp.ToFloat = -1.0, lower: int = 0, overwrite_a: int = 0
     ) -> tuple[onp.Array2D[ST], onp.Array1D[np.int32], int, _info]: ...
 
 spstf2: _function_pstf2[np.float32, float] = ...
@@ -2205,7 +2208,7 @@ zpstf2: _function_pstf2[np.complex128, complex] = ...
 @type_check_only
 class _function_pstrf[ST: np.generic, PyT](Protocol):
     def __call__(
-        self, /, a: _ToArray2D[PyT, ST], *, tol: float = -1.0, lower: int = 0, overwrite_a: int = 0
+        self, /, a: _ToArray2D[PyT, ST], *, tol: onp.ToFloat = -1.0, lower: int = 0, overwrite_a: int = 0
     ) -> tuple[onp.Array2D[ST], onp.Array1D[np.int32], int, _info]: ...
 
 spstrf: _function_pstrf[np.float32, float] = ...
@@ -2327,8 +2330,8 @@ class _function_rot[ST: np.generic](Protocol):
         /,
         x: onp.ToComplexStrict1D,
         y: onp.ToComplexStrict1D,
-        c: float,
-        s: complex,
+        c: onp.ToFloat,
+        s: onp.ToComplex,
         *,
         n: int = ...,  # = (lx - 1 - offx) / abs(incx) + 1
         offx: int = 0,
@@ -2384,8 +2387,8 @@ class _function_sbevx[ST: np.generic](Protocol):
         self,
         /,
         ab: onp.ToFloatStrict2D,
-        vl: float,
-        vu: float,
+        vl: onp.ToFloat,
+        vu: onp.ToFloat,
         il: int,
         iu: int,
         *,
@@ -2393,7 +2396,7 @@ class _function_sbevx[ST: np.generic](Protocol):
         compute_v: int = 1,
         range: int = 0,
         lower: int = 0,
-        abstol: float = 0.0,
+        abstol: onp.ToFloat = 0.0,
         mmax: int = ...,  # = (((iu - il + 1) if range == 2 else n) if compute_v else 1)
         overwrite_ab: int = 1,
     ) -> tuple[onp.Array1D[ST], onp.Array2D[ST], int, onp.Array1D[np.int32], _info]: ...
@@ -2409,9 +2412,9 @@ class _function_sfrk[ST: np.generic](Protocol):
         /,
         n: int,
         k: int,
-        alpha: float,
+        alpha: onp.ToFloat,
         a: onp.ToFloatStrict2D,
-        beta: float,
+        beta: onp.ToFloat,
         c: onp.ToFloatStrict1D,
         *,
         transr: str | bytes = "N",
@@ -2432,11 +2435,11 @@ class _function_stebz[ST: np.generic](Protocol):
         d: onp.ToFloatStrict1D,
         e: onp.ToFloatStrict1D,
         range: int,
-        vl: float,
-        vu: float,
+        vl: onp.ToFloat,
+        vu: onp.ToFloat,
         il: int,
         iu: int,
-        tol: float,
+        tol: onp.ToFloat,
         order: str | bytes,
     ) -> tuple[int, onp.Array1D[ST], onp.Array1D[np.int32], onp.Array1D[np.int32], _info]: ...
 
@@ -2468,8 +2471,8 @@ class _function_stemr[ST: np.generic](Protocol):
         d: onp.ToFloatStrict1D,
         e: onp.ToFloatStrict1D,
         range: int,
-        vl: float,
-        vu: float,
+        vl: onp.ToFloat,
+        vu: onp.ToFloat,
         il: int,
         iu: int,
         *,
@@ -2492,8 +2495,8 @@ class _function_stemr_lwork(Protocol):
         d: onp.ToFloatStrict1D,
         e: onp.ToFloatStrict1D,
         range: int,
-        vl: float,
-        vu: float,
+        vl: onp.ToFloat,
+        vu: onp.ToFloat,
         il: int,
         iu: int,
         *,
@@ -2548,7 +2551,7 @@ dstevd: _function_stevd[np.float64] = ...
 @type_check_only
 class _function_sycon[ST: np.generic, PyT](Protocol):
     def __call__(
-        self, /, a: _ToArray2D[PyT, ST], ipiv: onp.ToIntStrict1D, anorm: float, *, lower: int = 0
+        self, /, a: _ToArray2D[PyT, ST], ipiv: onp.ToIntStrict1D, anorm: onp.ToFloat, *, lower: int = 0
     ) -> tuple[_rcond, _info]: ...
 
 ssycon: _function_sycon[np.float32, float] = ...
@@ -2640,11 +2643,11 @@ class _function_syevr[ST: np.generic](Protocol):
         compute_v: int = 1,
         range: str | bytes = "A",
         lower: int = 0,
-        vl: float = 0.0,
-        vu: float = 1.0,
+        vl: onp.ToFloat = 0.0,
+        vu: onp.ToFloat = 1.0,
         il: int = 1,
         iu: int = ...,  # = n
-        abstol: float = 0.0,
+        abstol: onp.ToFloat = 0.0,
         lwork: int = ...,  # = max(26 * n, 1)
         liwork: int = ...,  # = max(1, 10 * n)
         overwrite_a: int = 0,
@@ -2672,11 +2675,11 @@ class _function_syevx[ST: np.generic](Protocol):
         compute_v: int = 1,
         range: str | bytes = "A",
         lower: int = 0,
-        vl: float = 0.0,
-        vu: float = 1.0,
+        vl: onp.ToFloat = 0.0,
+        vu: onp.ToFloat = 1.0,
         il: int = 1,
         iu: int = ...,  # = n
-        abstol: float = 0.0,
+        abstol: onp.ToFloat = 0.0,
         lwork: int = ...,  # = max(8 * n, 1)
         overwrite_a: int = 0,
     ) -> tuple[onp.Array1D[ST], onp.Array2D[ST], int, onp.Array1D[np.int32], _info]: ...
@@ -2764,11 +2767,11 @@ class _function_sygvx[ST: np.generic](Protocol):
         jobz: str | bytes = "V",
         range: str | bytes = "A",
         uplo: str | bytes = "L",
-        vl: float = 0.0,
-        vu: float = 1.0,
+        vl: onp.ToFloat = 0.0,
+        vu: onp.ToFloat = 1.0,
         il: int = 1,
         iu: int = ...,  # = n
-        abstol: float = 0.0,
+        abstol: onp.ToFloat = 0.0,
         lwork: int = ...,  # = max(8 * n, 1)
         overwrite_a: int = 0,
         overwrite_b: int = 0,
@@ -2999,7 +3002,7 @@ class _function_tfsm[ST: np.generic, PyT](Protocol):
     def __call__[ShapeT: tuple[int, ...]](
         self,
         /,
-        alpha: PyT,
+        alpha: _ToScalar[PyT, ST],
         a: _ToArray1D[PyT, ST],
         b: _CoArrayND[ST, ShapeT],
         *,
