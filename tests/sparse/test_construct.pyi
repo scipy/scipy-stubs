@@ -254,6 +254,7 @@ assert_type(sparse.kron(csr_arr, _int_2d), Any)
 assert_type(sparse.kron(_int_2d, csr_mat), Any)
 assert_type(sparse.kron(csr_arr, int_list), Any)
 assert_type(sparse.kron(int_list, csr_mat), Any)
+sparse.kron(csr_arr, [[csr_arr, None]])  # type: ignore[type-var]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
 
 # kronsum
 assert_type(sparse.kronsum(any_mat, any_mat), sparse.csr_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
