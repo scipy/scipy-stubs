@@ -62,15 +62,21 @@ assert_type(
 )
 assert_type(
     tf2ss(_c128_2d, _f64_1d),
-    tuple[onp.Array2D[np.complex128 | Any], onp.Array2D[np.float64], onp.Array2D[np.complex128], onp.Array2D[np.complex128]],
+    tuple[
+        onp.Array2D[np.complex128 | Any], onp.Array2D[np.float64], onp.Array2D[np.complex128 | Any], onp.Array2D[np.complex128]
+    ],
 )
 assert_type(
     tf2ss(_c128_2d, _c64_1d),
-    tuple[onp.Array2D[np.complex128 | Any], onp.Array2D[np.float64], onp.Array2D[np.complex128], onp.Array2D[np.complex128]],
+    tuple[
+        onp.Array2D[np.complex128 | Any], onp.Array2D[np.float64], onp.Array2D[np.complex128 | Any], onp.Array2D[np.complex128]
+    ],
 )
 assert_type(
     tf2ss(_c128_2d, _py_c),
-    tuple[onp.Array2D[np.complex128 | Any], onp.Array2D[np.float64], onp.Array2D[np.complex128], onp.Array2D[np.complex128]],
+    tuple[
+        onp.Array2D[np.complex128 | Any], onp.Array2D[np.float64], onp.Array2D[np.complex128 | Any], onp.Array2D[np.complex128]
+    ],
 )
 assert_type(
     tf2ss(_py_f, _f32_1d),

@@ -51,7 +51,7 @@ class _CanToDiscrete[T](Protocol):
 
 ###
 
-# NOTE: `A` only depends on `den`, so it can be real if `num` is complex
+# NOTE: `A` only depends on `den`, so it can be real if `num` is complex; `A` and `C` are real if `den` has length 1
 @overload  # ~f64, +f64
 def tf2ss(num: _AsF64Max2D, den: onp.ToFloat64 | onp.ToFloat64_1D) -> _SystemSS[np.float64]: ...
 @overload  # +floating, +floating
@@ -63,7 +63,9 @@ def tf2ss(
 @overload  # ~c128, +c128
 def tf2ss(
     num: _AsC128Max2D, den: onp.ToComplex128 | onp.ToComplex128_1D
-) -> tuple[onp.Array2D[np.complex128 | Any], onp.Array2D[np.float64], onp.Array2D[np.complex128], onp.Array2D[np.complex128]]: ...
+) -> tuple[
+    onp.Array2D[np.complex128 | Any], onp.Array2D[np.float64], onp.Array2D[np.complex128 | Any], onp.Array2D[np.complex128]
+]: ...
 @overload  # ~complexfloating, ~complexfloating
 def tf2ss(
     num: onp.ToJustComplex | onp.ToJustComplex1D | onp.ToJustComplex2D, den: onp.ToJustComplex | onp.ToJustComplex1D
