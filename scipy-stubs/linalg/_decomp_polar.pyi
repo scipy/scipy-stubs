@@ -23,7 +23,7 @@ type _JustAnyShape = tuple[Never, Never, Never, Never]
 ###
 
 @overload  # ?d ~f32 | ~f64 | ~c64 | ~c128  (workaround)
-def polar[ScalarT: np.complex128 | np.complex64 | np.float64 | np.float32](
+def polar[ScalarT: npc.inexact64 | npc.inexact32](
     a: onp.ArrayND[ScalarT, _JustAnyShape], side: _Side = "right"
 ) -> _Tuple2[onp.ArrayND[ScalarT]]: ...
 @overload  # 2d +f64

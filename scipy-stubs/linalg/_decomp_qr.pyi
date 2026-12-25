@@ -26,7 +26,7 @@ type _NoValueType = op.JustObject
 
 # workaround for mypy & pyright's failure to conform to the overload typing specification
 type _JustAnyShape = tuple[Never, Never, Never, Never]
-type _Inexact = np.complex128 | np.complex64 | np.float64 | np.float32
+type _Inexact = npc.inexact64 | npc.inexact32
 
 ###
 
