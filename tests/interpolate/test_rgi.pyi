@@ -12,6 +12,7 @@ RegularGridInterpolator(np.array([], dtype=np.float64), np.array([], dtype=np.fl
 ###
 # interpn
 
+_f32_1d: onp.Array1D[np.float32]
 _f64_1d: onp.Array1D[np.float64]
 _f64_c128_1d: onp.Array1D[np.float64 | np.complex128]
 _py_c_2d: list[list[complex]]
@@ -21,6 +22,7 @@ assert_type(interpn((_f64_1d,), _f64_1d, _f64_1d), onp.ArrayND[np.float64])
 assert_type(interpn((_f64_1d, _f64_1d), _py_c_2d, _f64_1d), onp.ArrayND[np.complex128])
 assert_type(interpn((_f64_1d,), _f64_1d, _f64_1d, "cubic_legacy"), onp.ArrayND[np.float64])
 assert_type(interpn((_f64_1d, _f64_1d), _py_c_2d, _f64_1d, "splinef2d"), onp.ArrayND[Any])
+assert_type(interpn((_f64_1d,), _f32_1d, _f64_1d, "nearest"), onp.ArrayND[np.float32])
 
 ###
 # RegularGridInterpolator

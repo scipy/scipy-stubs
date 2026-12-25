@@ -91,6 +91,15 @@ class RegularGridInterpolator(Generic[_CT_co]):
     ) -> onp.ArrayND[_CT_co]: ...
 
 @overload
+def interpn[InexactT: npc.inexact](  # type: ignore[overload-overlap,unused-ignore]  # mypy with numpy<2.5
+    points: _ToPoints,
+    values: onp.ToArrayND[InexactT, InexactT],
+    xi: onp.ToFloatND,
+    method: Literal["nearest"],
+    bounds_error: bool = True,
+    fill_value: onp.ToComplex | None = ...,  # np.nan
+) -> onp.ArrayND[InexactT]: ...
+@overload
 def interpn(
     points: _ToPoints,
     values: onp.ToFloatND,
