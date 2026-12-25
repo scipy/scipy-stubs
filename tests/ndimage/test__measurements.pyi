@@ -286,9 +286,9 @@ assert_type(center_of_mass(_f64_2d, _i32_1d, _intp_1d), list[tuple[np.float64, .
 ###
 # histogram
 
-# no index / scalar index -> ArrayND[np.intp]
-assert_type(histogram(_f64_2d, _f64_0d, _f64_0d, 10), onp.ArrayND[np.intp])
-assert_type(histogram(_f64_2d, 0, 100, 10, _i32_1d, 1), onp.ArrayND[np.intp])
+# no index / scalar index -> Array1D[np.intp]
+assert_type(histogram(_f64_2d, _f64_0d, _f64_0d, 10), onp.Array1D[np.intp])
+assert_type(histogram(_f64_2d, 0, 100, 10, _i32_1d, 1), onp.Array1D[np.intp])
 
 # array index -> ArrayND[np.object_]
 assert_type(histogram(_f64_2d, _f64_0d, _f64_0d, 10, _i32_1d, _intp_1d), onp.ArrayND[np.object_])
