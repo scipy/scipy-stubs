@@ -23,7 +23,9 @@ type _Extrapolate = Literal["periodic"] | bool
 type _CubicBCName = Literal["not-a-knot", "clamped", "natural"]
 type _CubicBCOrder = Literal[1, 2]
 type _CubicBCType[DerivT] = Literal[_CubicBCName, "periodic"] | _Tuple2[_CubicBCName | tuple[_CubicBCOrder, DerivT]]
-type _ToFloatBCType = _CubicBCType[onp.ToFloat | onp.ToFloatND]
+type _ToFloatBCType = _CubicBCType[
+    onp.ToFloat | onp.ToFloat1D | onp.ToFloat2D | onp.ToFloat3D | onp.ArrayND[npc.floating | npc.integer | np.bool]
+]
 type _ToComplexBCType = _CubicBCType[onp.ToComplex | onp.ToComplexND]
 
 type _PreparedInput[CT: np.float64 | np.complex128, AxisT: _ToAxis] = tuple[

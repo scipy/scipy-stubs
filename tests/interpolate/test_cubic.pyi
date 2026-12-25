@@ -80,6 +80,9 @@ assert_type(cs_bc, CubicSpline[np.float64, tuple[()]])
 cs_bc_c = CubicSpline(x_1d, y_1d, bc_type=("natural", (1, 1j)))
 assert_type(cs_bc_c, CubicSpline[Any])
 
+cs_bc_c_2d = CubicSpline(x_1d, y_2d, bc_type=("natural", (1, [0, 1j])))
+assert_type(cs_bc_c_2d, CubicSpline[Any])
+
 ###
 # pchip_interpolate
 
