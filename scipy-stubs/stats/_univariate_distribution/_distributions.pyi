@@ -72,11 +72,11 @@ class Normal(ContinuousDistribution[_FloatT_co, _ShapeT_co], Generic[_ShapeT_co,
     ) -> Normal[ShapeT, FloatT]: ...
     @overload  # mu: 0-d <known dtype>, sigma: 0-d
     def __new__[FloatT: npc.floating](
-        cls, /, *, mu: FloatT, sigma: op.Just[FloatT] | onp.ToInt = 1, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
+        cls, /, *, mu: FloatT, sigma: op.Just[FloatT] | int = 1, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
     ) -> Normal[_0D, FloatT]: ...
     @overload  # a, sigma: 0-d <known dtype>
     def __new__[FloatT: npc.floating](
-        cls, /, *, mu: op.Just[FloatT] | onp.ToInt = 0, sigma: FloatT, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
+        cls, /, *, mu: op.Just[FloatT] | int = 0, sigma: FloatT, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
     ) -> Normal[_0D, FloatT]: ...
     @overload  # mu, sigma: 0-d float
     def __new__(
@@ -152,7 +152,7 @@ class Normal(ContinuousDistribution[_FloatT_co, _ShapeT_co], Generic[_ShapeT_co,
         /,
         *,
         mu: FloatT,
-        sigma: op.Just[FloatT] | onp.ToInt = 1,
+        sigma: op.Just[FloatT] | int = 1,
         dtype: None = None,
         **kw: Unpack[_DistOptsNoDType],
     ) -> None: ...
@@ -161,7 +161,7 @@ class Normal(ContinuousDistribution[_FloatT_co, _ShapeT_co], Generic[_ShapeT_co,
         self: Normal[_0D, FloatT],
         /,
         *,
-        mu: op.Just[FloatT] | onp.ToInt = 0,
+        mu: op.Just[FloatT] | int = 0,
         sigma: FloatT,
         dtype: None = None,
         **kw: Unpack[_DistOptsNoDType],
@@ -277,17 +277,11 @@ class Uniform(ContinuousDistribution[_FloatT_co, _ShapeT_co], Generic[_ShapeT_co
     ) -> None: ...
     @overload  # a: 0-d <known dtype>, b: 0-d
     def __init__[FloatT: npc.floating](
-        self: Uniform[_0D, FloatT],
-        /,
-        *,
-        a: FloatT,
-        b: op.Just[FloatT] | onp.ToInt,
-        dtype: None = None,
-        **kw: Unpack[_DistOptsNoDType],
+        self: Uniform[_0D, FloatT], /, *, a: FloatT, b: op.Just[FloatT] | int, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
     ) -> None: ...
     @overload  # a, b: 0-d <known dtype>
     def __init__[FloatT: npc.floating](
-        self: Uniform[_0D, FloatT], /, *, a: onp.ToInt, b: FloatT, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
+        self: Uniform[_0D, FloatT], /, *, a: int, b: FloatT, dtype: None = None, **kw: Unpack[_DistOptsNoDType]
     ) -> None: ...
     @overload  # a, b: 0-d
     def __init__(self: Uniform[_0D, np.float64 | Any], /, *, a: onp.ToFloat, b: onp.ToFloat, **kw: Unpack[_DistOpts]) -> None: ...
