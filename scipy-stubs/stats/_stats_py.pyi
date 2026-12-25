@@ -7945,7 +7945,7 @@ def linregress(
 @overload  # T:f32|f64 1d, 1d
 def linregress[FloatT: np.float32 | np.float64](
     x: onp.Array1D[FloatT],
-    y: onp.Array1D[FloatT],
+    y: op.Just[onp.Array1D[FloatT]],
     alternative: Alternative = "two-sided",
     *,
     axis: int = 0,
@@ -7965,7 +7965,7 @@ def linregress(
 @overload  # T:f32|f64 2d, 2d
 def linregress[FloatT: np.float32 | np.float64](
     x: onp.Array2D[FloatT],
-    y: onp.Array2D[FloatT],
+    y: op.Just[onp.Array2D[FloatT]],
     alternative: Alternative = "two-sided",
     *,
     axis: int = 0,
@@ -7985,7 +7985,7 @@ def linregress(
 @overload  # T:f32|f64 3d, 3d
 def linregress[FloatT: np.float32 | np.float64](
     x: onp.Array3D[FloatT],
-    y: onp.Array3D[FloatT],
+    y: op.Just[onp.Array3D[FloatT]],
     alternative: Alternative = "two-sided",
     *,
     axis: int = 0,
@@ -8002,20 +8002,20 @@ def linregress(
     keepdims: L[False] = False,
     nan_policy: NanPolicy = "propagate",
 ) -> LinregressResult[onp.Array2D[np.float64]]: ...
-@overload  # nd, nd
+@overload  # 2d|3d, 2d|3d
 def linregress(
-    x: onp.ToFloatND,
-    y: onp.ToFloatND,
+    x: onp.ToFloatStrict2D | onp.ToFloatStrict3D,
+    y: onp.ToFloatStrict2D | onp.ToFloatStrict3D,
     alternative: Alternative = "two-sided",
     *,
-    axis: int | tuple[int, ...] = 0,
+    axis: int = 0,
     keepdims: L[False] = False,
     nan_policy: NanPolicy = "propagate",
-) -> LinregressResult[np.float64 | Any]: ...
+) -> LinregressResult[onp.ArrayND[np.float64 | Any]]: ...
 @overload  # T:f32|f64 keepdims=True
 def linregress[FloatT: np.float32 | np.float64](
     x: onp.ArrayND[FloatT],
-    y: onp.ArrayND[FloatT],
+    y: op.Just[onp.ArrayND[FloatT]],
     alternative: Alternative = "two-sided",
     *,
     axis: int | tuple[int, ...] | None = 0,
@@ -8035,7 +8035,7 @@ def linregress(
 @overload  # T:f32|f64 axis=None
 def linregress[FloatT: np.float32 | np.float64](
     x: onp.ArrayND[FloatT],
-    y: onp.ArrayND[FloatT],
+    y: op.Just[onp.ArrayND[FloatT]],
     alternative: Alternative = "two-sided",
     *,
     axis: None,
@@ -8052,6 +8052,26 @@ def linregress(
     keepdims: L[False] = False,
     nan_policy: NanPolicy = "propagate",
 ) -> LinregressResult[np.float64]: ...
+@overload  # nd, nd, keepdims=True
+def linregress(
+    x: onp.ToFloatND,
+    y: onp.ToFloatND,
+    alternative: Alternative = "two-sided",
+    *,
+    axis: int | tuple[int, ...] | None = 0,
+    keepdims: L[True],
+    nan_policy: NanPolicy = "propagate",
+) -> LinregressResult[onp.ArrayND[np.float64 | Any]]: ...
+@overload  # nd, nd
+def linregress(
+    x: onp.ToFloatND,
+    y: onp.ToFloatND,
+    alternative: Alternative = "two-sided",
+    *,
+    axis: int | tuple[int, ...] | None = 0,
+    keepdims: L[False] = False,
+    nan_policy: NanPolicy = "propagate",
+) -> LinregressResult[np.float64 | Any]: ...
 
 # NOTE: `lmoment` is currently numerically unstable after `order > 16`.
 # See https://github.com/jorenham/Lmo/ for a more stable implementation that additionally supports generalized trimmed TL-moments,
