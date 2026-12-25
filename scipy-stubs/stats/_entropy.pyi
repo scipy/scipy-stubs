@@ -38,7 +38,7 @@ type _ToF64Max3D = onp.ToArrayStrict3D[float, _AsF64] | _ToF64Max2D
 # NOTE: The (many) [overload-overlap] mypy errors in `entropy` are false positives, so we instead rely on pyright for this.
 # mypy: disable-error-code=overload-overlap
 
-# NOTE: in practice, `?d` input is mostly 1d (0d result), and `Nd` is mostly >2d input or a tuple `axis` (>0d result)
+# NOTE: in practice, `?d` input is mostly 1d (0d result), and `Nd` is mostly >3d input or a tuple `axis` (>0d result)
 @overload  # ?d float64 | int  (workaround)
 def entropy(
     pk: onp.ArrayND[_AsF64, _JustAnyShape],
@@ -338,10 +338,10 @@ def entropy(
     *,
     nan_policy: NanPolicy = "propagate",
     keepdims: bool = False,
-) -> np.float64 | Any | onp.ArrayND[np.float64 | Any]: ...
+) -> onp.ArrayND[np.float64 | Any] | Any: ...
 
 #
-# NOTE: in practice, `?d` input is mostly 1d (0d result), and `Nd` is mostly >2d input or a tuple `axis` (>0d result)
+# NOTE: in practice, `?d` input is mostly 1d (0d result), and `Nd` is mostly >3d input or a tuple `axis` (>0d result)
 @overload  # ?d known inexact dtype  (workaround)
 def differential_entropy[InexactT: npc.inexact](
     values: onp.ArrayND[InexactT, _JustAnyShape],
@@ -583,7 +583,7 @@ def differential_entropy(
     method: _DifferentialMethod = "auto",
     nan_policy: NanPolicy = "propagate",
     keepdims: bool = False,
-) -> np.float64 | Any | onp.ArrayND[np.float64 | Any]: ...
+) -> onp.ArrayND[np.float64 | Any] | Any: ...
 @overload  # inexact fallback, keepdims=True
 def differential_entropy(
     values: onp.ToComplexND | onp.ToComplex,
@@ -605,4 +605,4 @@ def differential_entropy(
     method: _DifferentialMethod = "auto",
     nan_policy: NanPolicy = "propagate",
     keepdims: bool = False,
-) -> np.complex128 | Any | onp.ArrayND[np.complex128 | Any]: ...
+) -> onp.ArrayND[np.complex128 | Any] | Any: ...
