@@ -104,9 +104,9 @@ def variation[FloatingT: npc.floating](
     *,
     keepdims: Literal[False] = False,
 ) -> onp.ArrayND[FloatingT] | Any: ...
-@overload  # 1d ~T:floating
+@overload  # 0d | 1d ~T:floating
 def variation[FloatingT: npc.floating](
-    a: onp.ToArrayStrict1D[FloatingT, FloatingT],
+    a: FloatingT | onp.ToArrayStrict1D[FloatingT, FloatingT],
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     ddof: int = 0,

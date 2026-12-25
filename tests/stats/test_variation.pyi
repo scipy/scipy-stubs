@@ -8,6 +8,7 @@ from scipy.stats import variation
 ###
 
 _i64: np.int64
+_f32: np.float32
 _f64: np.float64
 
 _py_float_1d: list[float]
@@ -47,6 +48,7 @@ _f80_nd: onp.ArrayND[np.float128]
 # 0d
 
 assert_type(variation(4.0), np.float64)
+assert_type(variation(_f32), np.float32)
 assert_type(variation(_f64), np.float64)
 
 # 1d
