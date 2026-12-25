@@ -18,6 +18,7 @@ _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 
 _py_f_1d: list[float]
+_f32_1d_list: list[np.float32]
 _tolerances: dict[str, float]
 
 def _f_f32_0d(x: np.float32) -> np.float32: ...
@@ -46,6 +47,9 @@ assert_type(
 assert_type(derivative(np.exp, _f64_1d), _DerivativeResultND[np.float64, tuple[int]])
 assert_type(derivative(np.exp, _i64_1d), _DerivativeResultND[np.float64, tuple[int]])
 assert_type(derivative(np.exp, _py_f_1d), _DerivativeResultND[np.float64, tuple[int]])
+assert_type(derivative(np.exp, _f32_1d_list), _DerivativeResultND[np.float32, tuple[Any, ...]])
+assert_type(jacobian(np.exp, _f32_1d_list), _JacobianResult[np.float32, tuple[int, *tuple[Any, ...]]])
+assert_type(hessian(np.exp, _f32_1d_list), _HessianResult[np.float32, tuple[int, int, *tuple[Any, ...]]])
 assert_type(jacobian(np.exp, _f64_1d), _JacobianResult[np.float64, tuple[int, *tuple[Any, ...]]])
 assert_type(hessian(np.exp, _f64_1d), _HessianResult[np.float64, tuple[int, int, *tuple[Any, ...]]])
 

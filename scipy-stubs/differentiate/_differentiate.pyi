@@ -190,7 +190,7 @@ def derivative(
 @overload  # Nd <known>
 def derivative[FloatT: npc.floating](
     f: _FunctionNN[FloatT],
-    x: FloatT | onp.CanArrayND[FloatT],
+    x: FloatT | onp.ToArrayND[FloatT, FloatT],
     *,
     args: _ToArgsND = (),
     kwargs: _ToKwargsND | None = None,
@@ -220,7 +220,7 @@ def jacobian(
 @overload  # <known>
 def jacobian[FloatT: npc.floating](
     f: Callable[[onp.ArrayND[FloatT]], onp.ToFloat | onp.ToFloatND],
-    x: onp.CanArrayND[FloatT],
+    x: onp.ToArrayND[FloatT, FloatT],
     *,
     tolerances: _Tolerances | None = None,
     maxiter: ConvertibleToInt = 10,
@@ -245,7 +245,7 @@ def hessian(
 @overload  # <known>
 def hessian[FloatT: npc.floating](
     f: Callable[[onp.ArrayND[FloatT]], onp.ToFloat | onp.ToFloatND],
-    x: onp.CanArrayND[FloatT],
+    x: onp.ToArrayND[FloatT, FloatT],
     *,
     tolerances: _Tolerances | None = None,
     maxiter: ConvertibleToInt = 10,
