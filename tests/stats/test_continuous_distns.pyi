@@ -269,6 +269,7 @@ assert_subtype[type[rv_continuous]](distributions.norm_gen)
 
 assert_type(rv_histogram(np.histogram(_f64_nd)), rv_histogram)
 assert_type(rv_histogram((_py_f_1d, _py_f_1d), density=False), rv_histogram)
+assert_type(rv_histogram(np.histogram(_f64_nd), seed=np.random), rv_histogram)
 
 ###
 
@@ -277,6 +278,7 @@ assert_type(rv_histogram((_py_f_1d, _py_f_1d), density=False), rv_histogram)
 assert_type(norm.rvs(), np.float64)
 assert_type(norm.rvs(size=None), np.float64)
 assert_type(norm.rvs(size=()), np.float64)
+assert_type(norm.rvs(random_state=np.random), np.float64)
 assert_type(norm.rvs(0.5, 1.2), np.float64)
 assert_type(norm.rvs(loc=0.5, scale=1.2), np.float64)
 assert_type(expon.rvs(), np.float64)
