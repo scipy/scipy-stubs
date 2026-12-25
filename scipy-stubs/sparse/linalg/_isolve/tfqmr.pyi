@@ -35,23 +35,10 @@ def tfqmr(
     callback: _Callback[_Inexact64T] | None = None,
     show: bool = False,
 ) -> tuple[onp.Array1D[_Inexact64T], int]: ...
-@overload  # f64 | c128 | int, complex
-def tfqmr(
-    A: _ToLinearOperator[np.float64 | np.complex128 | npc.integer | np.bool],
-    b: onp.ToJustComplex1D,
-    x0: onp.ToComplex1D | None = None,
-    *,
-    rtol: float = 1e-5,
-    atol: float = 0.0,
-    maxiter: int | None = None,
-    M: _ToLinearOperator[npc.inexact64 | npc.inexact32 | npc.integer | np.bool] | None = None,
-    callback: _Callback[np.complex128] | None = None,
-    show: bool = False,
-) -> tuple[onp.Array1D[np.complex128], int]: ...
-@overload  # f32 | c64, same or f32
+@overload  # f32 | c64, same or f32 | i64
 def tfqmr[Inexact32T: np.float32 | np.complex64](
     A: _ToLinearOperator[Inexact32T],
-    b: op.Just[onp.ArrayND[Inexact32T]] | onp.ToJustFloat32_1D,
+    b: op.Just[onp.ArrayND[Inexact32T]] | onp.ToJustFloat32_1D | onp.ToJustInt64_1D,
     x0: onp.ToComplex1D | None = None,
     *,
     rtol: float = 1e-5,
@@ -61,6 +48,19 @@ def tfqmr[Inexact32T: np.float32 | np.complex64](
     callback: _Callback[Inexact32T] | None = None,
     show: bool = False,
 ) -> tuple[onp.Array1D[Inexact32T], int]: ...
+@overload  # any, c128
+def tfqmr(
+    A: _ToLinearOperator[npc.inexact64 | npc.inexact32 | npc.integer | np.bool],
+    b: onp.ToJustComplex128_1D,
+    x0: onp.ToComplex1D | None = None,
+    *,
+    rtol: float = 1e-5,
+    atol: float = 0.0,
+    maxiter: int | None = None,
+    M: _ToLinearOperator[npc.inexact64 | npc.inexact32 | npc.integer | np.bool] | None = None,
+    callback: _Callback[np.complex128] | None = None,
+    show: bool = False,
+) -> tuple[onp.Array1D[np.complex128], int]: ...
 @overload  # fallback
 def tfqmr(
     A: _ToLinearOperator[npc.inexact64 | npc.inexact32 | npc.integer | np.bool],
