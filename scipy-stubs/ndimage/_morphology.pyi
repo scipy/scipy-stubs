@@ -87,6 +87,19 @@ def generate_binary_structure(rank: onp.ToInt, connectivity: onp.ToInt) -> onp.A
 
 #
 @overload
+def binary_erosion[ShapeT: tuple[int, ...]](
+    input: onp.ArrayND[npc.floating | npc.integer | np.bool, ShapeT],
+    structure: onp.ToFloatND | None = None,
+    iterations: SupportsIndex = 1,
+    mask: onp.ToFloatND | None = None,
+    output: None = None,
+    border_value: SupportsIndex = 0,
+    origin: _Origin = 0,
+    brute_force: bool = False,
+    *,
+    axes: _Ints | None = None,
+) -> onp.ArrayND[np.bool, ShapeT]: ...
+@overload
 def binary_erosion(
     input: onp.ToFloatND,
     structure: onp.ToFloatND | None = None,
@@ -115,6 +128,19 @@ def binary_erosion[OutputArrayT: onp.ArrayND[np.bool | npc.integer | npc.floatin
 
 # keep in sync with `binary_erosion`
 @overload
+def binary_dilation[ShapeT: tuple[int, ...]](
+    input: onp.ArrayND[npc.floating | npc.integer | np.bool, ShapeT],
+    structure: onp.ToFloatND | None = None,
+    iterations: SupportsIndex = 1,
+    mask: onp.ToFloatND | None = None,
+    output: None = None,
+    border_value: SupportsIndex = 0,
+    origin: _Origin = 0,
+    brute_force: bool = False,
+    *,
+    axes: _Ints | None = None,
+) -> onp.ArrayND[np.bool, ShapeT]: ...
+@overload
 def binary_dilation(
     input: onp.ToFloatND,
     structure: onp.ToFloatND | None = None,
@@ -141,7 +167,7 @@ def binary_dilation[OutputArrayT: onp.ArrayND[np.bool | npc.integer | npc.floati
     axes: _Ints | None = None,
 ) -> OutputArrayT: ...
 
-# keep in sync with `binary_erosion` (but with shuffled `mask`, `output` and `origin`)
+# keep roughly in sync with `binary_erosion` (but with shuffled `mask`, `output` and `origin`)
 @overload
 def binary_opening(
     input: onp.ToFloatND,
@@ -169,7 +195,7 @@ def binary_opening[OutputArrayT: onp.ArrayND[np.bool | npc.integer | npc.floatin
     axes: _Ints | None = None,
 ) -> OutputArrayT: ...
 
-# keep in sync with `binary_erosion`
+# keep roughly in sync with `binary_erosion`
 @overload
 def binary_closing(
     input: onp.ToFloatND,
@@ -246,6 +272,15 @@ def binary_propagation[OutputArrayT: onp.ArrayND[np.bool | npc.integer | npc.flo
 ) -> OutputArrayT: ...
 
 # keep roughly in sync with `binary_erosion`
+@overload
+def binary_fill_holes[ShapeT: tuple[int, ...]](
+    input: onp.ArrayND[npc.floating | npc.integer | np.bool, ShapeT],
+    structure: onp.ToFloatND | None = None,
+    output: None = None,
+    origin: _Origin = 0,
+    *,
+    axes: _Ints | None = None,
+) -> onp.ArrayND[np.bool, ShapeT]: ...
 @overload
 def binary_fill_holes(
     input: onp.ToFloatND,
