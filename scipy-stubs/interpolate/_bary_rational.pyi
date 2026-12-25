@@ -3,6 +3,7 @@ from typing import Any, Generic, overload
 from typing_extensions import TypeVar
 
 import numpy as np
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -207,20 +208,10 @@ class FloaterHormannInterpolator(_BarycentricRational[_ScalarT_co, _ShapeT_co], 
     weights: onp.Array1D[_ScalarT_co]
 
     @overload
-    def __init__(
-        self: FloaterHormannInterpolator[np.float64, tuple[int]],
-        /,
-        points: onp.ToArray1D[float, npc.floating64 | npc.floating16 | npc.integer | np.bool],
-        values: onp.ToArrayStrict1D[float, npc.floating64 | npc.floating16 | npc.integer | np.bool],
-        *,
-        d: int = 3,
-        axis: int = 0,
-    ) -> None: ...
-    @overload
     def __init__[ST: npc.inexact, ShapeT: tuple[int, ...]](
         self: FloaterHormannInterpolator[ST, ShapeT],
         /,
-        points: onp.ToArray1D[ST, ST],
+        points: op.Just[onp.ArrayND[ST]],
         values: onp.ArrayND[ST, ShapeT],
         *,
         d: int = 3,
@@ -250,7 +241,7 @@ class FloaterHormannInterpolator(_BarycentricRational[_ScalarT_co, _ShapeT_co], 
     def __init__(
         self: FloaterHormannInterpolator[np.complex128, tuple[int]],
         /,
-        points: onp.ToComplex128_1D,
+        points: onp.ToArray1D[complex, npc.inexact64 | npc.integer | np.bool],
         values: onp.ToComplex128Strict1D,
         *,
         d: int = 3,
@@ -260,7 +251,7 @@ class FloaterHormannInterpolator(_BarycentricRational[_ScalarT_co, _ShapeT_co], 
     def __init__(
         self: FloaterHormannInterpolator[np.complex128, tuple[int, int]],
         /,
-        points: onp.ToComplex128_1D,
+        points: onp.ToArray1D[complex, npc.inexact64 | npc.integer | np.bool],
         values: onp.ToComplex128Strict2D,
         *,
         d: int = 3,
