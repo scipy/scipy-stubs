@@ -63,6 +63,7 @@ assert_type(lil_array(data2, shape=_shape_nd), lil_array[ScalarType])
 assert_type(lil_array(_f64_2d, dtype=np.float32), lil_array[np.float32])
 assert_type(lil_array(_py_f_2d, dtype=int), lil_array[np.int_])
 assert_type(lil_array(_py_f_2d, dtype=complex), lil_array[np.complex128])
+assert_type(lil_array([[1.0, 0], [0, 2]]), lil_array[np.float64])
 
 # lil_array(S)
 assert_type(lil_array(lil_arr), lil_array[ScalarType])
