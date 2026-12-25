@@ -279,7 +279,7 @@ def cumulative_trapezoid(
     dx: float = 1.0,
     axis: int = -1,
     initial: float | None = None,
-) -> onp.Array: ...
+) -> onp.ArrayND[Any, tuple[int] | tuple[Any, ...]]: ...  # union is needed for pyright on `numpy<2.1`
 
 # NOTE: unlike `cumulative_trapezoid`, propagates 64bit sctypes if it matches `x`
 @overload  # +int, shape known
