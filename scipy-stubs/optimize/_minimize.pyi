@@ -224,24 +224,9 @@ class OptimizeResult(_OptimizeResult, Generic[_FunT_co]):
 class _CobylaResult(OptimizeResult[np.float64]):
     nfev: np.intp  # type:ignore[assignment]  # pyright:ignore[reportIncompatibleVariableOverride] # pyrefly:ignore[bad-override] # ty:ignore[incompatible-attribute-override]
 
-@overload  # identity function with and one parameter, `jac` not truthy
-def minimize[Float1DT: _Float1D](
-    fun: Callable[Concatenate[Float1DT, ...], Float1DT],
-    x0: onp.ToFloat,
-    args: object = (),
-    method: MethodMimimize | None = None,
-    jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | _FDMethod | onp.ToFalse | None = None,
-    hess: _ToHess | None = None,
-    hessp: _Fun1Dp[onp.ToFloat1D] | None = None,
-    bounds: Bounds | None = None,
-    constraints: Constraints | None = (),
-    tol: onp.ToFloat | None = None,
-    callback: _CallbackResult | _CallbackVector | _CallbackVectorState | None = None,
-    options: _MinimizeOptions | dict[str, Any] | None = None,
-) -> OptimizeResult[np.float64]: ...
 @overload  # method={COBYLA}  (positional)
 def minimize(
-    fun: _Fun1D[onp.ToFloat],
+    fun: _Fun1D[onp.ToFloat | onp.ToFloat1D],
     x0: onp.ToFloat | onp.ToFloat1D,
     args: object,
     method: _MethodCobyla,
@@ -256,7 +241,7 @@ def minimize(
 ) -> _CobylaResult: ...
 @overload  # method={COBYLA}  (keyword)
 def minimize(
-    fun: _Fun1D[onp.ToFloat],
+    fun: _Fun1D[onp.ToFloat | onp.ToFloat1D],
     x0: onp.ToFloat | onp.ToFloat1D,
     args: object = (),
     *,
@@ -272,7 +257,7 @@ def minimize(
 ) -> _CobylaResult: ...
 @overload  # method={nelder-mead,COBYQA}  (positional)
 def minimize(
-    fun: _Fun1D[onp.ToFloat],
+    fun: _Fun1D[onp.ToFloat | onp.ToFloat1D],
     x0: onp.ToFloat | onp.ToFloat1D,
     args: object,
     method: _MethodF64,
@@ -287,7 +272,7 @@ def minimize(
 ) -> OptimizeResult[np.float64]: ...
 @overload  # method={nelder-mead,COBYQA}  (keyword)
 def minimize(
-    fun: _Fun1D[onp.ToFloat],
+    fun: _Fun1D[onp.ToFloat | onp.ToFloat1D],
     x0: onp.ToFloat | onp.ToFloat1D,
     args: object = (),
     *,
@@ -304,6 +289,21 @@ def minimize(
 @overload  # `fun` return scalar, `jac` not truthy
 def minimize[FunT: onp.ToFloat](
     fun: _Fun1D[FunT],
+    x0: onp.ToFloat | onp.ToFloat1D,
+    args: object = (),
+    method: MethodMimimize | None = None,
+    jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | _FDMethod | onp.ToFalse | None = None,
+    hess: _ToHess | None = None,
+    hessp: _Fun1Dp[onp.ToFloat1D] | None = None,
+    bounds: Bounds | None = None,
+    constraints: Constraints | None = (),
+    tol: onp.ToFloat | None = None,
+    callback: _CallbackResult | _CallbackVector | _CallbackVectorState | None = None,
+    options: _MinimizeOptions | dict[str, Any] | None = None,
+) -> OptimizeResult[FunT]: ...
+@overload  # `fun` return size-1 array, `jac` not truthy
+def minimize[FunT: npc.floating | npc.integer](
+    fun: _Fun1D[onp.ArrayND[FunT]],
     x0: onp.ToFloat | onp.ToFloat1D,
     args: object = (),
     method: MethodMimimize | None = None,
