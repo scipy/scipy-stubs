@@ -3,11 +3,15 @@ from typing import Any, Literal, Never, overload
 
 import numpy as np
 import optype.numpy as onp
+import optype.numpy.compat as npc
 
 from ._bsplines import BSpline
 from ._fitpack_impl import _TCKList, bisplev, bisplrep, splprep, splrep
 
 __all__ = ["bisplev", "bisplrep", "insert", "spalde", "splantider", "splder", "splev", "splint", "splprep", "splrep", "sproot"]
+
+# workaround for https://github.com/microsoft/pyright/issues/10232
+type _JustAnyShape = tuple[Never, Never, Never]
 
 type _Float1D = onp.Array1D[np.float64]
 type _FloatND = onp.ArrayND[np.float64]
@@ -15,12 +19,15 @@ type _FloatND = onp.ArrayND[np.float64]
 type _Ext = Literal[0, 1, 2, 3]
 
 type _TCK1D = tuple[_Float1D, _Float1D, int]
+type _TCKND = tuple[_Float1D, _FloatND, int]
 type _TCK2D = tuple[_Float1D, list[_Float1D], int]
-type _ToTCK = tuple[onp.ToFloat1D, onp.ToFloat1D | onp.ToFloat2D, int]
 type _ToTCK1D = tuple[onp.ToFloat1D, onp.ToFloatStrict1D, int]
 type _ToTCK2D = tuple[onp.ToFloat1D, onp.ToFloatStrict2D, int]
 type _ToTCKAny = tuple[onp.ToFloat1D, Never, int]
 type _ToTCKSeq = Sequence[onp.ToFloat1D | onp.ToFloat2D | int]
+type _ToTCKArray[ShapeT: tuple[int, ...]] = tuple[
+    onp.Array1D[npc.floating | npc.integer], onp.ArrayND[npc.floating | npc.integer, ShapeT], int
+]
 
 ###
 
@@ -101,19 +108,19 @@ def insert(x: onp.ToFloat, tck: _ToTCKSeq, m: onp.ToInt = 1, per: bool | Literal
 #
 @overload  # tck: BSpline
 def splder(tck: BSpline, n: onp.ToInt = 1) -> BSpline[np.float64]: ...
+@overload  # tck: ?-d  (workaround)
+def splder(tck: _ToTCKArray[_JustAnyShape], n: onp.ToInt = 1) -> _TCKND: ...
 @overload  # tck: 1-d
-def splder(tck: _ToTCK1D, n: onp.ToInt = 1) -> _TCK1D: ...
-@overload  # tck: 2-d
-def splder(tck: _ToTCK2D, n: onp.ToInt = 1) -> _TCK2D: ...
-@overload  # tck: ?-d
-def splder(tck: _ToTCK, n: onp.ToInt = 1) -> _TCK1D | _TCK2D: ...
+def splder(tck: _ToTCKArray[tuple[int]], n: onp.ToInt = 1) -> _TCK1D: ...
+@overload  # tck: n-d
+def splder(tck: _ToTCKArray[tuple[Any, ...]], n: onp.ToInt = 1) -> _TCKND: ...
 
 #
 @overload  # tck: BSpline
 def splantider(tck: BSpline, n: onp.ToInt = 1) -> BSpline[np.float64]: ...
-@overload  # tck: 1-D
-def splantider(tck: _ToTCK1D, n: onp.ToInt = 1) -> _TCK1D: ...
-@overload  # tck: 2-D
-def splantider(tck: _ToTCK2D, n: onp.ToInt = 1) -> _TCK2D: ...
-@overload  # tck: ?-D
-def splantider(tck: _ToTCK, n: onp.ToInt = 1) -> _TCK1D | _TCK2D: ...
+@overload  # tck: ?-d  (workaround)
+def splantider(tck: _ToTCKArray[_JustAnyShape], n: onp.ToInt = 1) -> _TCKND: ...
+@overload  # tck: 1-d
+def splantider(tck: _ToTCKArray[tuple[int]], n: onp.ToInt = 1) -> _TCK1D: ...
+@overload  # tck: n-d
+def splantider(tck: _ToTCKArray[tuple[Any, ...]], n: onp.ToInt = 1) -> _TCKND: ...
