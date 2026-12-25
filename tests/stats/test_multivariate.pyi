@@ -608,6 +608,7 @@ assert_type(multivariate_t.marginal(_i_1d, _f_1d, df=_f).rvs(), onp.Array1D[np.f
 assert_type(multivariate_t(_f_1d, df=_f).marginal(_i_1d).rvs(), onp.Array1D[np.float64])
 
 assert_type(multivariate_t(df=_f).df, float | Any)
+assert_type(multivariate_t().allow_singular, bool)
 
 # multivariate_hypergeom
 

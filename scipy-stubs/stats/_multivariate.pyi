@@ -2236,6 +2236,7 @@ class multivariate_t_frozen(multi_rv_frozen[multivariate_t_gen], Generic[_ShapeT
     loc: Final[onp.Array1D[np.float64]]
     shape: Final[onp.Array2D[np.float64]]
     shape_info: Final[_PSD]
+    allow_singular: Final[bool]
 
     #
     @overload  # 0d?, 0d
