@@ -86,6 +86,7 @@ assert_type(chirp(_c128_1d, 0.0, 1.0, 1.0), onp.Array1D[np.complex128])
 assert_type(chirp(_c128_2d, 0.0, 1.0, 1.0), onp.Array2D[np.complex128])
 assert_type(chirp(_f64_2d, 0.0, 1.0, 1.0, complex=_bool), onp.Array2D[Any])
 assert_type(chirp([0.0, 1.0], 0.0, 1.0, 1.0, complex=_bool), onp.ArrayND[Any, _WA])
+assert_type(chirp(_f64_1d, 1.0, 1.0, 2.0, method="log"), onp.Array1D[np.float64])
 
 # sweep_poly
 
