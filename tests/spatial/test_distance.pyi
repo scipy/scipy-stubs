@@ -279,6 +279,7 @@ assert_type(num_obs_y(_f64_1d), int)
 # is_valid_dm
 assert_type(is_valid_dm(_f64_2d), bool)
 assert_type(is_valid_dm(_f64_2d, tol=_f32), bool)
+assert_type(is_valid_dm(_f64_2d, name=None), bool)
 
 # is_valid_y
 assert_type(is_valid_y(_f64_1d), bool)
