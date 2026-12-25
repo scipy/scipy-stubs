@@ -73,10 +73,10 @@ REVERSE: Final[dict[_TypeSpec, _TypeNC]] = ...
 
 class netcdf_file(ExitMixin):
     fp: Final[IO[bytes]]
-    filename: Final[str]
+    filename: Final[str | Any]
     use_mmap: Final[bool]
     mode: Final[_FileModeRWA]
-    version_byte: Final[int]
+    version_byte: Final[int | Any]
     maskandscale: Final[bool]
     dimensions: Final[dict[str, int | Any | None]]
     variables: Final[dict[str, netcdf_variable]]
