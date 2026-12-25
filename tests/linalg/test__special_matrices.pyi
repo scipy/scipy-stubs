@@ -41,6 +41,7 @@ _py_f_3d: list[list[list[float]]]
 _py_c_1d: list[complex]
 _py_c_2d: list[list[complex]]
 _py_c_3d: list[list[list[complex]]]
+_py_c_1d_tuple: tuple[float, complex, float]
 
 _u8_1d: onp.Array1D[np.uint8]
 _u8_2d: onp.Array2D[np.uint8]
@@ -137,7 +138,8 @@ assert_type(circulant(_py_f_3d), onp.ArrayND[np.float64])
 
 assert_type(circulant(_py_c_1d), onp.Array2D[np.complex128])
 assert_type(circulant(_py_c_2d), onp.Array3D[np.complex128])
-assert_type(circulant(_py_c_3d), onp.ArrayND[np.complex128])
+assert_type(circulant(_py_c_3d), onp.ArrayND[np.complex128 | Any])
+assert_type(circulant(_py_c_1d_tuple), onp.ArrayND[np.complex128 | Any])
 
 assert_type(circulant(_u8_1d), onp.Array2D[np.uint8])
 assert_type(circulant(_u8_2d), onp.Array3D[np.uint8])
@@ -165,7 +167,8 @@ assert_type(convolution_matrix(_py_f_3d, 4), onp.ArrayND[np.float64])
 
 assert_type(convolution_matrix(_py_c_1d, 4), onp.Array2D[np.complex128])
 assert_type(convolution_matrix(_py_c_2d, 4), onp.Array3D[np.complex128])
-assert_type(convolution_matrix(_py_c_3d, 4), onp.ArrayND[np.complex128])
+assert_type(convolution_matrix(_py_c_3d, 4), onp.ArrayND[np.complex128 | Any])
+assert_type(convolution_matrix(_py_c_1d_tuple, 4), onp.ArrayND[np.complex128 | Any])
 
 assert_type(convolution_matrix(_u8_1d, 4), onp.Array2D[np.uint8])
 assert_type(convolution_matrix(_u8_2d, 4), onp.Array3D[np.uint8])
@@ -190,6 +193,7 @@ assert_type(fiedler(_py_f_3d), onp.ArrayND[np.float64])
 assert_type(fiedler(_py_c_1d), onp.Array2D[np.float64])
 assert_type(fiedler(_py_c_2d), onp.Array3D[np.float64])
 assert_type(fiedler(_py_c_3d), onp.ArrayND[np.float64 | Any])
+assert_subtype[onp.Array2D[np.float64]](fiedler(_py_c_1d_tuple))
 
 assert_type(fiedler(_u8_1d), onp.Array2D[np.uint8])
 assert_type(fiedler(_u8_2d), onp.Array3D[np.uint8])
@@ -220,6 +224,7 @@ assert_type(companion(_py_f_3d), onp.ArrayND[np.float64])
 assert_type(companion(_py_c_1d), onp.Array2D[np.complex128])
 assert_type(companion(_py_c_2d), onp.Array3D[np.complex128])
 assert_type(companion(_py_c_3d), onp.ArrayND[np.complex128])
+assert_type(companion(_py_c_1d_tuple), onp.Array2D[np.complex128])
 
 assert_type(companion(_u8_1d), onp.Array2D[np.float64])
 assert_type(companion(_u8_2d), onp.Array3D[np.float64])
@@ -244,6 +249,7 @@ assert_type(fiedler_companion(_py_f_3d), onp.ArrayND[np.float64])
 assert_type(fiedler_companion(_py_c_1d), onp.Array2D[np.complex128])
 assert_type(fiedler_companion(_py_c_2d), onp.Array3D[np.complex128])
 assert_type(fiedler_companion(_py_c_3d), onp.ArrayND[np.complex128])
+assert_type(fiedler_companion(_py_c_1d_tuple), onp.Array2D[np.complex128])
 
 assert_type(fiedler_companion(_u8_1d), onp.Array2D[np.float64])
 assert_type(fiedler_companion(_u8_2d), onp.Array3D[np.float64])
