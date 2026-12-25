@@ -34,7 +34,7 @@ class SuperLU(Generic[_InexactT_co]):
 
     #
     def solve[ShapeT: tuple[int] | tuple[int, int]](
-        self, /, rhs: onp.ArrayND[npc.number, ShapeT], trans: _Trans = "N"
+        self, /, rhs: onp.ArrayND[npc.number | np.bool, ShapeT], trans: _Trans = "N"
     ) -> onp.ArrayND[_InexactT_co, ShapeT]: ...
 
 def gssv(
