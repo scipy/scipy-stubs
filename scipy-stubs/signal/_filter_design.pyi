@@ -246,14 +246,9 @@ def group_delay(
 ) -> tuple[_Complex1D, _Float1D]: ...
 
 #
-@overload  # worN: real
 def freqz_sos(
-    sos: onp.ToFloat2D, worN: _WorNReal = 512, whole: onp.ToBool = False, fs: float = 6.283185307179586
+    sos: onp.ToFloat2D, worN: int | onp.ToComplex1D | None = 512, whole: onp.ToBool = False, fs: float = 6.283185307179586
 ) -> tuple[_Float1D, _Complex1D]: ...
-@overload  # worN: real
-def freqz_sos(
-    sos: onp.ToFloat2D, worN: onp.ToJustComplex1D, whole: onp.ToBool = False, fs: float = 6.283185307179586
-) -> tuple[_Complex1D, _Complex1D]: ...
 
 sosfreqz = freqz_sos
 
