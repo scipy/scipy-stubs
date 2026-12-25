@@ -34,6 +34,9 @@ __all__ = [
 _NumberT_contra = TypeVar("_NumberT_contra", bound=npc.number, contravariant=True)
 _InexactT_co = TypeVar("_InexactT_co", bound=np.float32 | np.float64 | np.complex64 | np.complex128, covariant=True)
 
+# workaround for a pyright false positive `reportOverlappingOverload` with `numpy<2.1`
+type _WorkaroundForPyright = tuple[int, *tuple[Any, ...]] | tuple[Any, ...]
+
 type _PermcSpec = Literal["COLAMD", "NATURAL", "MMD_ATA", "MMD_AT_PLUS_A"]
 type _Trans = Literal["N", "T", "H"]
 
@@ -208,6 +211,16 @@ def spsolve[ShapeT: tuple[int, ...]](  # type: ignore[overload-overlap,unused-ig
     trans: _Trans = "N",
     rhs_block_size: int = 10,
 ) -> onp.ArrayND[Any, ShapeT]: ...
+@overload  # 2d float, 1d or 2d float
+def spsolve[ShapeT: tuple[int, ...]](  # type: ignore[overload-overlap,unused-ignore]  # mypy false positive with numpy<2.1
+    A: _ToFloatMat,
+    b: onp.ArrayND[_ToFloat, ShapeT],
+    permc_spec: _PermcSpec | None = None,
+    use_umfpack: bool = True,
+    *,
+    trans: _Trans = "N",
+    rhs_block_size: int = 10,
+) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # 2d float, 1d float
 def spsolve(
     A: _ToFloatMat,
@@ -228,16 +241,16 @@ def spsolve(
     trans: _Trans = "N",
     rhs_block_size: int = 10,
 ) -> onp.Array2D[np.float64]: ...
-@overload  # 2d float, 1d or 2d float
-def spsolve(
-    A: _ToFloatMat,
-    b: onp.ToFloat2D | onp.ToFloat1D,
+@overload  # 2d complex, 1d or 2d complex
+def spsolve[ShapeT: tuple[int, ...]](  # type: ignore[overload-overlap,unused-ignore]  # mypy false positive with numpy<2.1
+    A: _ToComplexMat,
+    b: onp.ArrayND[npc.number | np.bool, ShapeT],
     permc_spec: _PermcSpec | None = None,
     use_umfpack: bool = True,
     *,
     trans: _Trans = "N",
     rhs_block_size: int = 10,
-) -> onp.ArrayND[np.float64]: ...
+) -> onp.ArrayND[np.complex128, ShapeT]: ...
 @overload  # 2d complex, 1d complex
 def spsolve(
     A: _ToComplexMat,
@@ -258,16 +271,6 @@ def spsolve(
     trans: _Trans = "N",
     rhs_block_size: int = 10,
 ) -> onp.Array2D[np.complex128]: ...
-@overload  # 2d complex, 1d or 2d complex
-def spsolve(
-    A: _ToComplexMat,
-    b: onp.ToComplex2D | onp.ToComplex1D,
-    permc_spec: _PermcSpec | None = None,
-    use_umfpack: bool = True,
-    *,
-    trans: _Trans = "N",
-    rhs_block_size: int = 10,
-) -> onp.ArrayND[np.complex128]: ...
 @overload  # 2d inexact, 1d or 2d inexact
 def spsolve(
     A: _ToInexactMat,
@@ -277,7 +280,7 @@ def spsolve(
     *,
     trans: _Trans = "N",
     rhs_block_size: int = 10,
-) -> onp.ArrayND[np.complex128 | Any]: ...
+) -> onp.ArrayND[np.complex128 | Any, _WorkaroundForPyright]: ...
 
 #
 @overload  # 2d +c64, 1d or 2d +c64
@@ -289,6 +292,15 @@ def spsolve_triangular[ShapeT: tuple[int, ...]](  # type: ignore[overload-overla
     overwrite_b: bool = False,
     unit_diagonal: bool = False,
 ) -> onp.ArrayND[Any, ShapeT]: ...
+@overload  # 2d float, 1d or 2d float
+def spsolve_triangular[ShapeT: tuple[int, ...]](  # type: ignore[overload-overlap,unused-ignore]  # mypy false positive with numpy<2.1
+    A: _ToFloatMat,
+    b: onp.ArrayND[_ToFloat, ShapeT],
+    lower: bool = True,
+    overwrite_A: bool = False,
+    overwrite_b: bool = False,
+    unit_diagonal: bool = False,
+) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # 2d float, 1d float
 def spsolve_triangular(
     A: _ToFloatMat,
@@ -307,15 +319,15 @@ def spsolve_triangular(
     overwrite_b: bool = False,
     unit_diagonal: bool = False,
 ) -> onp.Array2D[np.float64]: ...
-@overload  # 2d float, 1d or 2d float
-def spsolve_triangular(
-    A: _ToFloatMat,
-    b: _ToFloatMat | onp.ToFloat1D,
+@overload  # 2d complex, 1d or 2d complex
+def spsolve_triangular[ShapeT: tuple[int, ...]](  # type: ignore[overload-overlap,unused-ignore]  # mypy false positive with numpy<2.1
+    A: _ToComplexMat,
+    b: onp.ArrayND[npc.number | np.bool, ShapeT],
     lower: bool = True,
     overwrite_A: bool = False,
     overwrite_b: bool = False,
     unit_diagonal: bool = False,
-) -> onp.ArrayND[np.float64]: ...
+) -> onp.ArrayND[np.complex128, ShapeT]: ...
 @overload  # 2d complex, 1d complex
 def spsolve_triangular(
     A: _ToComplexMat,
@@ -334,15 +346,6 @@ def spsolve_triangular(
     overwrite_b: bool = False,
     unit_diagonal: bool = False,
 ) -> onp.Array2D[np.complex128]: ...
-@overload  # 2d complex, 1d or 2d complex
-def spsolve_triangular(
-    A: _ToComplexMat,
-    b: _ToInexactMat | onp.ToComplex1D,
-    lower: bool = True,
-    overwrite_A: bool = False,
-    overwrite_b: bool = False,
-    unit_diagonal: bool = False,
-) -> onp.ArrayND[np.complex128]: ...
 @overload  # 2d inexact, 1d or 2d inexact
 def spsolve_triangular(
     A: _ToInexactMat,
@@ -351,7 +354,7 @@ def spsolve_triangular(
     overwrite_A: bool = False,
     overwrite_b: bool = False,
     unit_diagonal: bool = False,
-) -> onp.ArrayND[np.complex128 | Any]: ...
+) -> onp.ArrayND[np.complex128 | Any, _WorkaroundForPyright]: ...
 
 # NOTE: keep in sync with `spilu`
 # NOTE: the mypy ignores work around a mypy bug in overload overlap checking
