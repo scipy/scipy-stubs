@@ -32,6 +32,7 @@ _i_2d: list[list[int]]
 _i_3d: list[list[list[int]]]
 
 _i64: np.int64
+_i64_1d: onp.Array1D[np.int64]
 _i64_2d: onp.Array2D[np.int64]
 _i64_nd: onp.ArrayND[np.int64]
 
@@ -791,6 +792,9 @@ assert_type(dirichlet_multinomial(_f_2d, 1).logpmf(_i_3d), onp.Array2D[np.float6
 assert_type(dirichlet_multinomial(_f_2d, _i_2d).logpmf(_i64_nd), onp.Array[tuple[int, int, *tuple[Any, ...]], np.float64])  # pyrefly:ignore[assert-type]
 assert_type(dirichlet_multinomial.logpmf(_i_1d, _f_4d, 1), np.float64 | onp.ArrayND[np.float64])
 assert_type(dirichlet_multinomial(_f_4d, 1).logpmf(_i_1d), np.float64 | onp.ArrayND[np.float64])
+assert_type(dirichlet_multinomial.logpmf(_i_1d, _i64_1d, 1), np.float64)
+assert_type(dirichlet_multinomial(_i64_1d, 1).logpmf(_i_1d), np.float64)
+assert_type(dirichlet_multinomial.logpmf(_i_1d, _i64_nd, 1), np.float64 | onp.ArrayND[np.float64])  # pyrefly:ignore[assert-type]
 
 assert_type(dirichlet_multinomial.pmf(_i_1d, _f_1d, _i_1d), onp.Array1D[np.float64])
 assert_type(dirichlet_multinomial(_f_1d, _i_1d).pmf(_i_1d), onp.Array1D[np.float64])
@@ -813,6 +817,9 @@ assert_type(dirichlet_multinomial.mean(_f_2d, _i_2d), onp.Array3D[np.float64])
 assert_type(dirichlet_multinomial(_f_2d, _i_2d).mean(), onp.Array3D[np.float64])
 assert_type(dirichlet_multinomial.mean(_f_1d, _i_3d), onp.ArrayND[np.float64, tuple[int] | tuple[Any, ...]])
 assert_type(dirichlet_multinomial(_f_1d, _i_3d).mean(), onp.ArrayND[np.float64])
+assert_type(dirichlet_multinomial.mean(_i64_nd, 1), onp.ArrayND[np.float64])
+assert_type(dirichlet_multinomial.mean(_i64_2d, 1), onp.Array2D[np.float64])
+assert_type(dirichlet_multinomial(_i64_2d, 1).mean(), onp.Array2D[np.float64])
 
 assert_type(dirichlet_multinomial.var(_f_1d, 1), onp.Array1D[np.float64])
 assert_type(dirichlet_multinomial(_f_1d, 1).var(), onp.Array1D[np.float64])
