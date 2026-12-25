@@ -33,7 +33,7 @@ class _InfoDict(TypedDict, closed=True):
 status_messages: Final[dict[int, str]] = ...
 task_messages: Final[dict[int, str]] = ...
 
-class LbfgsInvHessProduct(LinearOperator[np.float64]):
+class LbfgsInvHessProduct(LinearOperator[np.float64, tuple[int, int]]):
     sk: Final[onp.Array2D[np.float64]]
     yk: Final[onp.Array2D[np.float64]]
     n_corrs: Final[int]
