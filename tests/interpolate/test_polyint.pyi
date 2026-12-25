@@ -69,6 +69,7 @@ assert_type(BarycentricInterpolator(i32_1d, py_float_2d), BarycentricInterpolato
 assert_type(BarycentricInterpolator(i32_1d, py_complex_2d), BarycentricInterpolator[np.complex128])
 assert_type(BarycentricInterpolator(i32_1d, f32_2d), BarycentricInterpolator[np.float64])
 assert_type(BarycentricInterpolator(i32_1d, c64_2d), BarycentricInterpolator[np.complex128])
+assert_type(BarycentricInterpolator(f64_1d, f64_1d, wi=i32_1d), BarycentricInterpolator[np.float64])
 assert_type(
     BarycentricInterpolator(py_float_1d, py_float_2d, random_state=0),  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
     BarycentricInterpolator[Any],
