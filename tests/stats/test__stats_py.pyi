@@ -1297,6 +1297,8 @@ assert_type(ttest_ind_from_stats(_f32_1d, 1.0, _f64_1d, 0.0, 1.0, _f64_1d), Ttes
 
 assert_type(power_divergence(_f64_1d), Power_divergenceResult[np.float64])
 assert_type(power_divergence(_f32_1d), Power_divergenceResult[np.float32])
+assert_type(power_divergence(_f64_1d, ddof=_i64_0d), Power_divergenceResult[np.float64])
+assert_type(power_divergence(_f32_1d, ddof=_i64_0d), Power_divergenceResult[np.float64 | Any])
 assert_type(power_divergence(_f64_1d, 2.5), Power_divergenceResult[np.float64])
 assert_type(power_divergence(_f32_1d, 2.5), Power_divergenceResult[np.float32])
 assert_type(power_divergence(_f64_nd), Power_divergenceResult[np.float64 | Any])
@@ -1316,6 +1318,8 @@ assert_type(chisquare(_f64_1d, _f64_1d), Power_divergenceResult[np.float64])
 assert_type(chisquare(_f64_1d, 2.5), Power_divergenceResult[np.float64])
 assert_type(chisquare(_f32_1d, 2.5), Power_divergenceResult[np.float32])
 assert_type(chisquare(_f64_1d, ddof=1), Power_divergenceResult[np.float64])
+assert_type(chisquare(_f64_1d, ddof=_i64_0d), Power_divergenceResult[np.float64])
+assert_type(chisquare(_f32_1d, ddof=_i64_0d), Power_divergenceResult[np.float64 | Any])
 assert_type(chisquare(_f64_1d, axis=None), Power_divergenceResult[np.float64])
 assert_type(chisquare(_f64_1d, axis=1), Power_divergenceResult[np.float64])
 
