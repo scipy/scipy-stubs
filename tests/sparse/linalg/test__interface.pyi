@@ -14,6 +14,9 @@ _type_complex: type[complex]
 
 _2d: tuple[int, int]
 _3d: tuple[int, int, int]
+_nd: tuple[int, ...]
+_shape_any: Any
+_2d_np: tuple[np.int64, np.int64]
 
 _2d_bool: onp.Array2D[np.bool]
 _2d_i64: onp.Array2D[np.int64]
@@ -87,6 +90,11 @@ assert_type(LinearOperator(_2d, mv, None, None, complex), LinearOperator[np.comp
 
 assert_type(LinearOperator(_2d, matmat=mm, dtype=np.int16), LinearOperator[np.int16, tuple[int, int]])
 assert_type(LinearOperator(_2d, matmat=mm), LinearOperator[Any, tuple[int, int]])
+
+assert_type(LinearOperator(_nd, mv, dtype=np.float64), LinearOperator[Any])
+assert_type(LinearOperator(_2d_np, mv), LinearOperator[Any])
+assert_type(LinearOperator(_shape_any, mv, dtype=np.float64), LinearOperator[np.float64, Any])
+LinearOperator(_2d, mv, dtype=123)  # type:ignore[call-overload]  # pyright:ignore[reportArgumentType, reportCallIssue]  # pyrefly:ignore[no-matching-overload]
 
 assert_type(_Diag(3), _Diag)
 assert_type(_Subclass(np.float64, _2d), _Subclass)
