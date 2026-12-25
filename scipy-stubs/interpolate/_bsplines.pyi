@@ -103,19 +103,26 @@ class BSpline(Generic[_CT_co]):
     def basis_element(cls, t: onp.ToComplexND, extrapolate: _Extrapolate = True) -> BSpline[Any]: ...
 
     #
+    @overload
     @classmethod
-    def from_power_basis(cls, pp: CubicSpline[_CT_co], bc_type: _BCType = "not-a-knot") -> Self: ...  # ty: ignore[invalid-generic-class]
+    def from_power_basis(cls, pp: CubicSpline[_CT_co], bc_type: _BCType = "not-a-knot") -> Self: ...
+    @overload
+    @classmethod
+    def from_power_basis[CT: np.float64 | np.complex128](
+        cls, pp: CubicSpline[CT], bc_type: _BCType = "not-a-knot"
+    ) -> BSpline[CT]: ...
 
     #
+    @overload
     @classmethod
     def construct_fast(
-        cls,
-        t: onp.ArrayND[np.float64],
-        c: onp.ArrayND[_CT_co],  # ty: ignore[invalid-generic-class]
-        k: int,
-        extrapolate: _Extrapolate = True,
-        axis: int = 0,
+        cls, t: onp.ArrayND[np.float64], c: onp.ArrayND[_CT_co], k: int, extrapolate: _Extrapolate = True, axis: int = 0
     ) -> Self: ...
+    @overload
+    @classmethod
+    def construct_fast[CT: np.float64 | np.complex128](
+        cls, t: onp.ArrayND[np.float64], c: onp.ArrayND[CT], k: int, extrapolate: _Extrapolate = True, axis: int = 0
+    ) -> BSpline[CT]: ...
 
     #
     @classmethod
