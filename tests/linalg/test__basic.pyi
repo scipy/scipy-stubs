@@ -404,6 +404,7 @@ assert_type(inv(py_i_2d), onp.Array2D[np.float64])
 assert_type(inv(py_f_2d), onp.Array2D[np.float64])
 assert_type(inv(py_c_2d), onp.Array2D[np.complex128])
 assert_type(inv([[1.0, 2.0], [3.0, 4.0]]), onp.Array2D[np.float64])
+assert_type(inv([[True, 0.5], [0.5, 1.0]]), onp.Array2D[np.float64])
 assert_type(inv([[2, 1j], [-1j, 2]]), onp.Array2D[np.complex128])
 
 assert_subtype[onp.Array3D[np.float32]](inv(f32_3d))

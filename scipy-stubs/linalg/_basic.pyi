@@ -1349,7 +1349,7 @@ def inv(
 ) -> onp.Array3D[np.float32]: ...
 @overload  # 2d float or int sequence
 def inv(
-    a: Sequence[Sequence[op.JustFloat | op.JustInt]],
+    a: Sequence[Sequence[op.JustFloat | op.JustInt] | list[float]],
     overwrite_a: bool = False,
     check_finite: bool = True,
     *,
@@ -1358,7 +1358,7 @@ def inv(
 ) -> onp.Array2D[np.float64]: ...
 @overload  # 3d float or int sequence
 def inv(
-    a: Sequence[Sequence[Sequence[op.JustFloat | op.JustInt]]],
+    a: Sequence[Sequence[Sequence[op.JustFloat | op.JustInt] | list[float]]],
     overwrite_a: bool = False,
     check_finite: bool = True,
     *,
