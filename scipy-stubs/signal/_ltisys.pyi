@@ -73,7 +73,7 @@ type _ToTFDiscInexact = tuple[_ToComplex012D, _ToComplex01D, onp.ToFloat]
 
 # zeros, poles, gain
 type _ToZPKContFloat = tuple[_ToFloat01D, _ToFloat01D, _ToFloat01D]
-type _ToZPKContInexact = tuple[_ToComplex01D, _ToComplex01D, _ToFloat01D]
+type _ToZPKContInexact = tuple[_ToComplex01D, _ToComplex01D, _ToComplex01D]
 type _ToZPKContInexact64 = tuple[_ToC128Max1D, _ToC128Max1D, _ToFloat01D]
 # zeros, poles, gain, dt
 type _ToZPKDisc = tuple[_ToComplex01D, _ToComplex01D, _ToFloat01D, onp.ToFloat]
