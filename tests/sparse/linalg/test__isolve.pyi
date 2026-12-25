@@ -7,6 +7,7 @@ import optype.numpy.compat as npc
 from scipy.sparse import csr_array
 from scipy.sparse.linalg import bicg, bicgstab, cg, cgs, gmres, qmr
 
+_i64: np.int64
 a_f64: csr_array[np.float64]
 a_c128: csr_array[np.complex128]
 _a_f32: csr_array[np.float32]
@@ -92,6 +93,7 @@ assert_type(gmres(_a_i64, _b_f32, callback=_callback_f, callback_type="x"), tupl
 assert_type(gmres(a_f64, b_f, callback=_callback_x, callback_type="x"), tuple[onp.Array1D[np.float64], int])
 # pyrefly: ignore[no-matching-overload]
 gmres(a_f64, b_f, callback=_callback_x)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType, reportCallIssue]
+assert_type(gmres(a_f64, b_f, restart=_i64), tuple[onp.Array1D[np.float64], int])
 
 # qmr
 assert_type(qmr(a_f64, b_f), tuple[onp.Array1D[np.float64], int])

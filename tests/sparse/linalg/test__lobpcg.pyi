@@ -7,6 +7,9 @@ from scipy.sparse.linalg import lobpcg
 
 ###
 
+_i64: np.int64
+_f32: np.float32
+
 _f16_2d: onp.Array2D[np.float16]
 _f32_2d: onp.Array2D[np.float32]
 _f64_2d: onp.Array2D[np.float64]
@@ -16,6 +19,7 @@ _c128_2d: onp.Array2D[np.complex128]
 ###
 
 assert_type(lobpcg(_f64_2d, _f64_2d), tuple[onp.Array1D[np.float64], onp.Array2D[np.float64]])
+assert_type(lobpcg(_f64_2d, _f64_2d, tol=_f32, maxiter=_i64), tuple[onp.Array1D[np.float64], onp.Array2D[np.float64]])
 assert_type(
     lobpcg(_f64_2d, _f64_2d, retLambdaHistory=True),
     tuple[onp.Array1D[np.float64], onp.Array2D[np.float64], list[onp.Array1D[np.float64]]],

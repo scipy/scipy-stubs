@@ -80,10 +80,10 @@ type _FmtDOK = Literal["dok"]
 type _FmtLIL = Literal["lil"]
 
 # TODO(julvandenbroeck): find a way to separate float and complex
-type _ToComplex1D2D = onp.CanArrayND[_Numeric] | Seq[complex | onp.ToComplex1D]
+type _ToComplex1D2D = onp.CanArrayND[_Numeric] | Seq[onp.ToComplex | onp.ToComplex1D]
 type _ToDenseItem = onp.ToComplex | onp.ToComplex1D | onp.ToComplex2D
 type _ToDense = onp.CanArrayND[_Numeric] | Seq[_ToDenseItem]
-type _Offsets = int | Seq[int] | onp.CanArrayND[npc.integer]
+type _Offsets = onp.ToJustInt | onp.ToJustInt1D
 type _ToDiagsShape = _ToShape2D | list[int] | onp.Array1D[npc.integer]
 
 type _DataRVS = Callable[[int], onp.ArrayND[_Numeric]]
@@ -95,7 +95,9 @@ type _ToBlocksSparse[ScalarT: _Numeric] = _ToBlocks[_spbase[ScalarT]]
 type _ToBlocksUnkown = _ToBlocks[_spbase | onp.ToComplex1D | onp.ToComplex2D] | onp.ArrayND[np.object_]
 
 type _ToMatsDiag[ScalarT: _Numeric] = Iterable[_spbase[ScalarT] | onp.ToArrayND[Never, ScalarT]]
-type _ToMatsDiagUnknown = Iterable[_spbase | onp.ArrayND[_Numeric] | complex | Seq[onp.ToComplex] | Seq[onp.ToComplex1D]]
+type _ToMatsDiagUnknown = Iterable[
+    _spbase | onp.ArrayND[_Numeric] | complex | npc.number | Seq[onp.ToComplex] | Seq[onp.ToComplex1D]
+]
 
 @type_check_only
 class _DataSampler(Protocol):
