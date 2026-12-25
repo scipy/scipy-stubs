@@ -49,5 +49,6 @@ class Rbf:
         smooth: onp.ToFloat = ...,
         norm: str | Callable[..., onp.ToFloat2D] = ...,
         mode: _Mode = ...,
+        **kwargs: object,
     ) -> None: ...
     def __call__(self, /, *args: onp.ToFloat | onp.ToFloatND) -> onp.ArrayND[np.float64]: ...

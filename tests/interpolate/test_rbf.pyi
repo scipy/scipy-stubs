@@ -14,6 +14,7 @@ def _rbf_func(self: Rbf, r: onp.Array2D[np.float64]) -> onp.Array2D[np.float64]:
 
 assert_type(Rbf(_f64_1d, _f64_1d, _f64_1d), Rbf)
 assert_type(Rbf(_f64_1d, _f64_1d, function=_rbf_func), Rbf)
+assert_type(Rbf(_f64_1d, _f64_1d, function=_rbf_func, scale=2.0), Rbf)
 assert_type(Rbf(_f64_1d, _f64_1d, function="thin-plate", epsilon=None), Rbf)
 assert_type(_rbf(_f64_1d), onp.ArrayND[np.float64])
 assert_type(_rbf.N, int)
