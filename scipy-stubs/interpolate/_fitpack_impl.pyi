@@ -38,12 +38,12 @@ def splprep(
     u: onp.ToFloat1D | None = None,
     ub: onp.ToFloat | None = None,
     ue: onp.ToFloat | None = None,
-    k: int = 3,
+    k: onp.ToInt = 3,
     task: _Task = 0,
     s: onp.ToFloat | None = None,
     t: onp.ToFloat1D | None = None,
     full_output: onp.ToFalse = 0,
-    nest: int | None = None,
+    nest: onp.ToInt | None = None,
     per: bool | Literal[0, 1] = 0,
     quiet: bool | Literal[0, 1] = 1,
 ) -> _OutTCKU1: ...
@@ -54,12 +54,12 @@ def splprep(
     u: onp.ToFloat1D | None,
     ub: onp.ToFloat | None,
     ue: onp.ToFloat | None,
-    k: int,
+    k: onp.ToInt,
     task: _Task,
     s: onp.ToFloat | None,
     t: onp.ToFloat1D | None,
     full_output: onp.ToTrue,
-    nest: int | None = None,
+    nest: onp.ToInt | None = None,
     per: bool | Literal[0, 1] = 0,
     quiet: bool | Literal[0, 1] = 1,
 ) -> tuple[_OutTCKU1, float, int, LiteralString]: ...
@@ -70,13 +70,13 @@ def splprep(
     u: onp.ToFloat1D | None = None,
     ub: onp.ToFloat | None = None,
     ue: onp.ToFloat | None = None,
-    k: int = 3,
+    k: onp.ToInt = 3,
     task: _Task = 0,
     s: onp.ToFloat | None = None,
     t: onp.ToFloat1D | None = None,
     *,
     full_output: onp.ToTrue,
-    nest: int | None = None,
+    nest: onp.ToInt | None = None,
     per: bool | Literal[0, 1] = 0,
     quiet: bool | Literal[0, 1] = 1,
 ) -> tuple[_OutTCKU1, float, int, LiteralString]: ...
@@ -160,8 +160,8 @@ def bisplrep(
     xe: onp.ToFloat | None = None,
     yb: onp.ToFloat | None = None,
     ye: onp.ToFloat | None = None,
-    kx: int = 3,
-    ky: int = 3,
+    kx: onp.ToInt = 3,
+    ky: onp.ToInt = 3,
     task: _Task = 0,
     s: onp.ToFloat | None = None,
     eps: onp.ToFloat = 1e-16,
@@ -182,8 +182,8 @@ def bisplrep(
     xe: onp.ToFloat | None,
     yb: onp.ToFloat | None,
     ye: onp.ToFloat | None,
-    kx: int,
-    ky: int,
+    kx: onp.ToInt,
+    ky: onp.ToInt,
     task: _Task,
     s: onp.ToFloat | None,
     eps: onp.ToFloat,
@@ -204,8 +204,8 @@ def bisplrep(
     xe: onp.ToFloat | None = None,
     yb: onp.ToFloat | None = None,
     ye: onp.ToFloat | None = None,
-    kx: int = 3,
-    ky: int = 3,
+    kx: onp.ToInt = 3,
+    ky: onp.ToInt = 3,
     task: _Task = 0,
     s: onp.ToFloat | None = None,
     eps: onp.ToFloat = 1e-16,
@@ -220,11 +220,11 @@ def bisplrep(
 
 # requires `len(tck) == 5`
 @overload
-def bisplev(x: onp.ToFloat, y: onp.ToFloat, tck: _ToTCK, dx: int = 0, dy: int = 0) -> np.float64: ...
+def bisplev(x: onp.ToFloat, y: onp.ToFloat, tck: _ToTCK, dx: onp.ToInt = 0, dy: onp.ToInt = 0) -> np.float64: ...
 @overload
-def bisplev(x: onp.ToFloat, y: onp.ToFloat1D, tck: _ToTCK, dx: int = 0, dy: int = 0) -> _Float1D: ...
+def bisplev(x: onp.ToFloat, y: onp.ToFloat1D, tck: _ToTCK, dx: onp.ToInt = 0, dy: onp.ToInt = 0) -> _Float1D: ...
 @overload
-def bisplev(x: onp.ToFloat1D, y: onp.ToFloat | onp.ToFloat1D, tck: _ToTCK, dx: int = 0, dy: int = 0) -> _Float2D: ...
+def bisplev(x: onp.ToFloat1D, y: onp.ToFloat | onp.ToFloat1D, tck: _ToTCK, dx: onp.ToInt = 0, dy: onp.ToInt = 0) -> _Float2D: ...
 
 #
 def dblint(xa: onp.ToFloat, xb: onp.ToFloat, ya: onp.ToFloat, yb: onp.ToFloat, tck: _ToTCK) -> float: ...

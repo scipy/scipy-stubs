@@ -10,11 +10,15 @@ from scipy.sparse import csr_array
 # https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.BSpline.html
 
 k: int
+_i64: np.int64
 t: list[int]
 c: list[int]
 spl = BSpline(t, c, k)
 assert_type(spl, BSpline[np.float64])
 assert_type(spl(2.5), onp.ArrayND[np.float64])
+assert_type(spl(2.5, _i64), onp.ArrayND[np.float64])
+assert_type(spl.derivative(_i64), BSpline[np.float64])
+assert_type(spl.antiderivative(_i64), BSpline[np.float64])
 assert_type(BSpline.basis_element(t), BSpline[np.float64])
 assert_type(BSpline.design_matrix(2.5, t, k), csr_array[np.float64, tuple[int, int]])
 
@@ -31,10 +35,12 @@ _f64_2d: onp.Array2D[np.float64]
 _c128_1d: onp.Array1D[np.complex128]
 _f64_c128_1d: onp.Array1D[np.float64 | np.complex128]
 _deriv: list[tuple[int, float]]
+_deriv_i64: list[tuple[np.int64, float]]
 
 assert_type(make_interp_spline(_f64_1d, _f64_1d), BSpline[np.float64])
 assert_type(make_interp_spline(_f64_1d, _c128_1d), BSpline[np.complex128])
 assert_type(make_interp_spline(_f64_1d, _f64_1d, bc_type=(_deriv, "natural")), BSpline[np.float64])
+assert_type(make_interp_spline(_f64_1d, _f64_1d, bc_type=(_deriv_i64, "natural")), BSpline[np.float64])
 assert_type(make_interp_spline(_f64_1d, _c128_1d, bc_type=(_deriv, "natural")), BSpline[np.complex128])
 
 ###

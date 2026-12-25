@@ -6,6 +6,7 @@ import optype.numpy as onp
 
 from scipy.interpolate import BSpline, generate_knots, make_splprep, make_splrep
 
+_i64: np.int64
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 
@@ -13,13 +14,16 @@ _f64_2d: onp.Array2D[np.float64]
 # generate_knots
 
 assert_type(generate_knots(_f64_1d, _f64_1d), Generator[onp.Array1D[np.float64]])
+assert_type(generate_knots(_f64_1d, _f64_1d, k=_i64, nest=_i64), Generator[onp.Array1D[np.float64]])
 
 ###
 # make_splrep
 
 assert_type(make_splrep(_f64_1d, _f64_1d), BSpline[np.float64])
+assert_type(make_splrep(_f64_1d, _f64_1d, k=_i64, nest=_i64), BSpline[np.float64])
 
 ###
 # make_splprep
 
 assert_type(make_splprep(_f64_2d), tuple[BSpline[np.float64], onp.Array1D[np.float64]])
+assert_type(make_splprep(_f64_2d, k=_i64, nest=_i64), tuple[BSpline[np.float64], onp.Array1D[np.float64]])

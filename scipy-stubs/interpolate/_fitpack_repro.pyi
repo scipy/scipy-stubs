@@ -2,7 +2,6 @@ from collections.abc import Callable, Generator
 from typing import Any, Final, Literal, type_check_only
 
 import numpy as np
-import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -130,9 +129,9 @@ def generate_knots(
     w: onp.ToFloat1D | None = None,
     xb: onp.ToFloat | None = None,
     xe: onp.ToFloat | None = None,
-    k: op.JustInt = 3,
+    k: onp.ToJustInt = 3,
     s: onp.ToFloat = 0,
-    nest: op.JustInt | None = None,
+    nest: onp.ToJustInt | None = None,
     bc_type: _BCType | None = None,
 ) -> Generator[onp.Array1D[np.float64]]: ...
 
@@ -144,10 +143,10 @@ def make_splrep(
     w: onp.ToFloat1D | None = None,
     xb: onp.ToFloat | None = None,
     xe: onp.ToFloat | None = None,
-    k: op.JustInt = 3,
+    k: onp.ToJustInt = 3,
     s: onp.ToFloat = 0,
     t: onp.ToFloat1D | None = None,
-    nest: op.JustInt | None = None,
+    nest: onp.ToJustInt | None = None,
     bc_type: _BCType | None = None,
 ) -> BSpline: ...
 
@@ -159,9 +158,9 @@ def make_splprep(
     u: onp.ToFloat1D | None = None,
     ub: onp.ToFloat | None = None,
     ue: onp.ToFloat | None = None,
-    k: op.JustInt = 3,
+    k: onp.ToJustInt = 3,
     s: onp.ToFloat = 0,
     t: onp.ToFloat1D | None = None,
-    nest: op.JustInt | None = None,
+    nest: onp.ToJustInt | None = None,
     bc_type: _BCType | None = None,
 ) -> tuple[BSpline, onp.Array1D[np.float64]]: ...

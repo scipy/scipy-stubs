@@ -51,19 +51,19 @@ class UnivariateSpline:
 
     #
     @overload  # 0d
-    def __call__(self, /, x: onp.ToFloat, nu: int = 0, ext: _Ext | None = None) -> onp.Array0D[np.float64]: ...
+    def __call__(self, /, x: onp.ToFloat, nu: onp.ToInt = 0, ext: _Ext | None = None) -> onp.Array0D[np.float64]: ...
     @overload  # 1d
-    def __call__(self, /, x: onp.ToFloatStrict1D, nu: int = 0, ext: _Ext | None = None) -> onp.Array1D[np.float64]: ...
+    def __call__(self, /, x: onp.ToFloatStrict1D, nu: onp.ToInt = 0, ext: _Ext | None = None) -> onp.Array1D[np.float64]: ...
     @overload  # 2d
-    def __call__(self, /, x: onp.ToFloatStrict2D, nu: int = 0, ext: _Ext | None = None) -> onp.Array2D[np.float64]: ...
+    def __call__(self, /, x: onp.ToFloatStrict2D, nu: onp.ToInt = 0, ext: _Ext | None = None) -> onp.Array2D[np.float64]: ...
     @overload  # 3d
-    def __call__(self, /, x: onp.ToFloatStrict3D, nu: int = 0, ext: _Ext | None = None) -> onp.Array3D[np.float64]: ...
+    def __call__(self, /, x: onp.ToFloatStrict3D, nu: onp.ToInt = 0, ext: _Ext | None = None) -> onp.Array3D[np.float64]: ...
     @overload  # known shape
     def __call__[ShapeT: tuple[int, ...]](
-        self, /, x: onp.ArrayND[npc.floating | npc.integer, ShapeT], nu: int = 0, ext: _Ext | None = None
+        self, /, x: onp.ArrayND[npc.floating | npc.integer, ShapeT], nu: onp.ToInt = 0, ext: _Ext | None = None
     ) -> onp.ArrayND[np.float64, ShapeT]: ...
     @overload  # ?d
-    def __call__(self, /, x: onp.ToFloatND, nu: int = 0, ext: _Ext | None = None) -> onp.ArrayND[np.float64]: ...
+    def __call__(self, /, x: onp.ToFloatND, nu: onp.ToInt = 0, ext: _Ext | None = None) -> onp.ArrayND[np.float64]: ...
 
     #
     def get_knots(self, /) -> _Float1D: ...
@@ -74,8 +74,8 @@ class UnivariateSpline:
     #
     def roots(self, /) -> _Float1D: ...  # requires `self.k == 3`
     def derivatives(self, /, x: onp.ToFloat) -> _Float1D: ...
-    def derivative(self, /, n: int = 1) -> UnivariateSpline: ...
-    def antiderivative(self, /, n: int = 1) -> UnivariateSpline: ...
+    def derivative(self, /, n: onp.ToInt = 1) -> UnivariateSpline: ...
+    def antiderivative(self, /, n: onp.ToInt = 1) -> UnivariateSpline: ...
     def integral(self, /, a: onp.ToFloat, b: onp.ToFloat) -> float: ...
 
     #
@@ -125,35 +125,51 @@ class _BivariateSplineBase:  # undocumented
         /,
         x: onp.ToFloat | onp.ToFloatND,
         y: onp.ToFloat | onp.ToFloatND,
-        dx: int = 0,
-        dy: int = 0,
+        dx: onp.ToInt = 0,
+        dy: onp.ToInt = 0,
         grid: Literal[True] = True,
     ) -> onp.Array2D[np.float64]: ...
     @overload  # 0d, 0d, grid=False
     def __call__(
-        self, /, x: onp.ToFloat, y: onp.ToFloat, dx: int = 0, dy: int = 0, *, grid: Literal[False]
+        self, /, x: onp.ToFloat, y: onp.ToFloat, dx: onp.ToInt = 0, dy: onp.ToInt = 0, *, grid: Literal[False]
     ) -> onp.Array0D[np.float64]: ...
     @overload  # 1d, {0,1}d, grid=False
     def __call__(
-        self, /, x: onp.ToFloatStrict1D, y: onp.ToFloat | onp.ToFloatStrict1D, dx: int = 0, dy: int = 0, *, grid: Literal[False]
+        self,
+        /,
+        x: onp.ToFloatStrict1D,
+        y: onp.ToFloat | onp.ToFloatStrict1D,
+        dx: onp.ToInt = 0,
+        dy: onp.ToInt = 0,
+        *,
+        grid: Literal[False],
     ) -> onp.Array1D[np.float64]: ...
     @overload  # 0d, 1d, grid=False
     def __call__(
-        self, /, x: onp.ToFloat, y: onp.ToFloatStrict1D, dx: int = 0, dy: int = 0, *, grid: Literal[False]
+        self, /, x: onp.ToFloat, y: onp.ToFloatStrict1D, dx: onp.ToInt = 0, dy: onp.ToInt = 0, *, grid: Literal[False]
     ) -> onp.Array1D[np.float64]: ...
     @overload  # ?d, ?d, grid=False
     def __call__(
-        self, /, x: onp.ToFloat | onp.ToFloatND, y: onp.ToFloat | onp.ToFloatND, dx: int = 0, dy: int = 0, *, grid: Literal[False]
+        self,
+        /,
+        x: onp.ToFloat | onp.ToFloatND,
+        y: onp.ToFloat | onp.ToFloatND,
+        dx: onp.ToInt = 0,
+        dy: onp.ToInt = 0,
+        *,
+        grid: Literal[False],
     ) -> onp.ArrayND[np.float64]: ...
 
     #
     def get_residual(self, /) -> float: ...
     def get_knots(self, /) -> tuple[_Float1D, _Float1D]: ...
     def get_coeffs(self, /) -> _Float1D: ...
-    def partial_derivative(self, /, dx: int, dy: int) -> _DerivedBivariateSpline: ...
+    def partial_derivative(self, /, dx: onp.ToInt, dy: onp.ToInt) -> _DerivedBivariateSpline: ...
 
 class BivariateSpline(_BivariateSplineBase):
-    def ev(self, /, xi: onp.ToFloat | onp.ToFloatND, yi: onp.ToFloat | onp.ToFloatND, dx: int = 0, dy: int = 0) -> _FloatND: ...
+    def ev(
+        self, /, xi: onp.ToFloat | onp.ToFloatND, yi: onp.ToFloat | onp.ToFloatND, dx: onp.ToInt = 0, dy: onp.ToInt = 0
+    ) -> _FloatND: ...
     def integral(self, /, xa: onp.ToFloat, xb: onp.ToFloat, ya: onp.ToFloat, yb: onp.ToFloat) -> float: ...
 
 class _DerivedBivariateSpline(_BivariateSplineBase):  # undocumented
@@ -175,8 +191,8 @@ class SmoothBivariateSpline(BivariateSpline):
         z: onp.ToFloat1D,
         w: onp.ToFloat1D | None = None,
         bbox: _ToBBox = [None, None, None, None],
-        kx: int = 3,
-        ky: int = 3,
+        kx: onp.ToInt = 3,
+        ky: onp.ToInt = 3,
         s: onp.ToFloat | None = None,
         eps: float = 1e-16,
     ) -> None: ...
@@ -196,8 +212,8 @@ class LSQBivariateSpline(BivariateSpline):
         ty: onp.ToFloat1D,
         w: onp.ToFloat1D | None = None,
         bbox: _ToBBox = [None, None, None, None],
-        kx: int = 3,
-        ky: int = 3,
+        kx: onp.ToInt = 3,
+        ky: onp.ToInt = 3,
         eps: float | None = None,
     ) -> None: ...
 
@@ -213,10 +229,10 @@ class RectBivariateSpline(BivariateSpline):
         y: onp.ToFloat1D,
         z: onp.ToFloat2D,
         bbox: _ToBBox = [None, None, None, None],
-        kx: int = 3,
-        ky: int = 3,
+        kx: onp.ToInt = 3,
+        ky: onp.ToInt = 3,
         s: onp.ToFloat = 0,
-        maxit: int = 20,
+        maxit: onp.ToInt = 20,
     ) -> None: ...
 
 class SphereBivariateSpline(_BivariateSplineBase):
@@ -226,12 +242,12 @@ class SphereBivariateSpline(_BivariateSplineBase):
         /,
         theta: onp.ToFloat | onp.ToFloatND,
         phi: onp.ToFloat | onp.ToFloatND,
-        dtheta: int = 0,
-        dphi: int = 0,
+        dtheta: onp.ToInt = 0,
+        dphi: onp.ToInt = 0,
         grid: bool = True,
     ) -> _FloatND: ...
     def ev(
-        self, /, theta: onp.ToFloat | onp.ToFloatND, phi: onp.ToFloat | onp.ToFloatND, dtheta: int = 0, dphi: int = 0
+        self, /, theta: onp.ToFloat | onp.ToFloatND, phi: onp.ToFloat | onp.ToFloatND, dtheta: onp.ToInt = 0, dphi: onp.ToInt = 0
     ) -> _FloatND: ...
 
 class SmoothSphereBivariateSpline(SphereBivariateSpline):
