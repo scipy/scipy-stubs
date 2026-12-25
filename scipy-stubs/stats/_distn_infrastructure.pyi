@@ -1550,20 +1550,20 @@ class _rv_continuous_0(rv_continuous):
         size: tuple[()] | None = None,
         random_state: onp.random.ToRNG | None = None,
     ) -> np.float64: ...
+    @overload  # size: (int, [int, ...])
+    def rvs[ShapeT: tuple[int, *tuple[int, ...]]](
+        self, /, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1, *, size: ShapeT, random_state: onp.random.ToRNG | None = None
+    ) -> onp.ArrayND[np.float64, ShapeT]: ...
     @overload  # size: int
     def rvs(
         self,
         /,
-        loc: onp.ToFloat = 0,
-        scale: onp.ToFloat = 1,
+        loc: _ToFloatOrND = 0,
+        scale: _ToFloatOrND = 1,
         *,
         size: SupportsIndex,
         random_state: onp.random.ToRNG | None = None,
     ) -> onp.Array1D[np.float64]: ...
-    @overload  # size: (int, [int, ...])
-    def rvs[ShapeT: tuple[int, *tuple[int, ...]]](
-        self, /, loc: onp.ToFloat = 0, scale: onp.ToFloat = 1, *, size: ShapeT, random_state: onp.random.ToRNG | None = None
-    ) -> onp.ArrayND[np.float64, ShapeT]: ...
     @overload  # size: (index, ...)
     def rvs(
         self,

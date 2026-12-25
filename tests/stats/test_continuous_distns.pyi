@@ -293,6 +293,8 @@ assert_type(norm.rvs(_f64_nd), onp.ArrayND[np.float64])
 assert_type(gamma.rvs(_f64_nd, size=None), onp.ArrayND[np.float64])
 assert_type(norm.rvs(loc=_f64_nd), onp.ArrayND[np.float64])
 assert_type(norm.rvs(scale=_f64_nd), onp.ArrayND[np.float64])
+assert_type(norm.rvs(loc=_f64_nd, size=4), onp.Array1D[np.float64])
+assert_type(norm.rvs(scale=_f64_nd, size=(_n, _n)), onp.Array2D[np.float64])
 
 # .fit
 
