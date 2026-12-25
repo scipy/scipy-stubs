@@ -116,6 +116,9 @@ assert_type(ttest_ind(_f64_3d, _f64_3d, axis=(1, 2)).statistic, onp.ArrayND[np.f
 
 assert_type(ttest_ind(_f64_1d, _f64_1d, method=PermutationMethod(99)).pvalue, np.float64)
 
+assert_type(ttest_ind(_f16_1d, _f32_1d).statistic, np.float64 | Any)
+assert_type(ttest_ind(_f16_2d, _f32_2d).statistic, onp.Array1D[np.float64 | Any])
+
 # https://github.com/facebook/pyrefly/issues/4910
 assert_type(ttest_ind(_i8_nd, _i8_nd).statistic, np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(ttest_ind(_f16_nd, _f16_nd).statistic, np.float16 | Any)  # pyrefly:ignore[assert-type]
@@ -145,6 +148,9 @@ assert_type(ttest_rel(_f16_3d, _f16_3d).statistic, onp.Array2D[np.float16])
 assert_type(ttest_rel(_f32_3d, _f32_3d).statistic, onp.Array2D[np.float32])
 assert_type(ttest_rel(_f64_3d, _f64_3d).statistic, onp.Array2D[np.float64])
 assert_type(ttest_rel(_f64_3d, _f64_3d, axis=(1, 2)).statistic, onp.ArrayND[np.float64 | Any] | np.float64 | Any)
+
+assert_type(ttest_rel(_f16_1d, _f32_1d).statistic, np.float64 | Any)
+assert_type(ttest_rel(_f16_2d, _f32_2d).statistic, onp.Array1D[np.float64 | Any])
 
 assert_type(ttest_rel(_py_i_1d, _py_i_1d).df, np.int_)
 assert_type(ttest_rel(_py_i_2d, _py_i_2d).df, onp.Array1D[np.int_])

@@ -5340,7 +5340,7 @@ def ttest_ind(
 @overload  # 1d ~T
 def ttest_ind[FloatT: np.float32 | np.float16](
     a: onp.ToArrayStrict1D[FloatT, FloatT],
-    b: onp.ToArrayStrict1D[FloatT, FloatT],
+    b: op.Just[onp.Array1D[FloatT]],
     *,
     axis: int = 0,
     equal_var: bool = True,
@@ -5379,7 +5379,7 @@ def ttest_ind(
 @overload  # 2d ~T
 def ttest_ind[FloatT: np.float32 | np.float16](
     a: onp.ToArrayStrict2D[FloatT, FloatT],
-    b: onp.ToArrayStrict2D[FloatT, FloatT],
+    b: op.Just[onp.Array2D[FloatT]],
     *,
     axis: int = 0,
     equal_var: bool = True,
@@ -5418,7 +5418,7 @@ def ttest_ind(
 @overload  # 3d ~T
 def ttest_ind[FloatT: np.float32 | np.float16](
     a: onp.ToArrayStrict3D[FloatT, FloatT],
-    b: onp.ToArrayStrict3D[FloatT, FloatT],
+    b: op.Just[onp.Array3D[FloatT]],
     *,
     axis: int = 0,
     equal_var: bool = True,
@@ -5442,7 +5442,7 @@ def ttest_ind(
     keepdims: L[False] = False,
 ) -> TtestResult[onp.Array2D[np.float64 | Any]]: ...
 @overload  # nd ~f64, axis=None
-def ttest_ind(  # type: ignore[overload-overlap]
+def ttest_ind(
     a: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     b: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     *,
@@ -5455,7 +5455,7 @@ def ttest_ind(  # type: ignore[overload-overlap]
     keepdims: L[False] = False,
 ) -> TtestResult[np.float64]: ...
 @overload  # nd ~f64, keepdims=True
-def ttest_ind(  # type: ignore[overload-overlap]
+def ttest_ind(
     a: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     b: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     *,
@@ -5470,7 +5470,7 @@ def ttest_ind(  # type: ignore[overload-overlap]
 @overload  # nd ~T, axis=None
 def ttest_ind[FloatT: np.float32 | np.float16](
     a: onp.ToArrayND[FloatT, FloatT],
-    b: onp.ToArrayND[FloatT, FloatT],
+    b: op.Just[onp.ArrayND[FloatT]],
     *,
     axis: None,
     equal_var: bool = True,
@@ -5483,7 +5483,7 @@ def ttest_ind[FloatT: np.float32 | np.float16](
 @overload  # nd ~T, keepdims=True
 def ttest_ind[FloatT: np.float32 | np.float16](
     a: onp.ToArrayND[FloatT, FloatT],
-    b: onp.ToArrayND[FloatT, FloatT],
+    b: op.Just[onp.ArrayND[FloatT]],
     *,
     axis: int | tuple[int, ...] | None = 0,
     equal_var: bool = True,
@@ -5567,7 +5567,7 @@ def ttest_rel(
 @overload  # 1d ~T
 def ttest_rel[FloatT: np.float32 | np.float16](
     a: onp.ToArrayStrict1D[FloatT, FloatT],
-    b: onp.ToArrayStrict1D[FloatT, FloatT],
+    b: op.Just[onp.Array1D[FloatT]],
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
@@ -5597,7 +5597,7 @@ def ttest_rel(
 @overload  # 2d ~T
 def ttest_rel[FloatT: np.float32 | np.float16](
     a: onp.ToArrayStrict2D[FloatT, FloatT],
-    b: onp.ToArrayStrict2D[FloatT, FloatT],
+    b: op.Just[onp.Array2D[FloatT]],
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
@@ -5627,7 +5627,7 @@ def ttest_rel(
 @overload  # 3d ~T
 def ttest_rel[FloatT: np.float32 | np.float16](
     a: onp.ToArrayStrict3D[FloatT, FloatT],
-    b: onp.ToArrayStrict3D[FloatT, FloatT],
+    b: op.Just[onp.Array3D[FloatT]],
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
@@ -5645,7 +5645,7 @@ def ttest_rel(
     keepdims: L[False] = False,
 ) -> TtestResult[onp.Array2D[np.float64 | Any], onp.Array2D[np.int_]]: ...
 @overload  # nd ~f64, axis=None
-def ttest_rel(  # type: ignore[overload-overlap]
+def ttest_rel(
     a: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     b: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     axis: None,
@@ -5655,7 +5655,7 @@ def ttest_rel(  # type: ignore[overload-overlap]
     keepdims: L[False] = False,
 ) -> TtestResult[np.float64, np.int_]: ...
 @overload  # nd ~f64, keepdims=True
-def ttest_rel(  # type: ignore[overload-overlap]
+def ttest_rel(
     a: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     b: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     axis: int | tuple[int, ...] | None = 0,
@@ -5667,7 +5667,7 @@ def ttest_rel(  # type: ignore[overload-overlap]
 @overload  # nd ~T, axis=None
 def ttest_rel[FloatT: np.float32 | np.float16](
     a: onp.ToArrayND[FloatT, FloatT],
-    b: onp.ToArrayND[FloatT, FloatT],
+    b: op.Just[onp.ArrayND[FloatT]],
     axis: None,
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
@@ -5677,7 +5677,7 @@ def ttest_rel[FloatT: np.float32 | np.float16](
 @overload  # nd ~T, keepdims=True
 def ttest_rel[FloatT: np.float32 | np.float16](
     a: onp.ToArrayND[FloatT, FloatT],
-    b: onp.ToArrayND[FloatT, FloatT],
+    b: op.Just[onp.ArrayND[FloatT]],
     axis: int | tuple[int, ...] | None = 0,
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
