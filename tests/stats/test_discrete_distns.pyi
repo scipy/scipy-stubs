@@ -32,6 +32,7 @@ from scipy.stats import (
 
 _py_i_1d: list[int]
 _py_f_1d: list[float]
+_shape_any: tuple[Any, ...]
 
 def _f64_1d_to_f(x: onp.Array1D[np.float64], /) -> float: ...
 
@@ -72,6 +73,7 @@ assert_type(poisson.rvs(1.0, size=None), int)
 assert_type(poisson.rvs(1.0, size=()), int)
 assert_type(poisson.rvs(1.0, size=4), onp.Array1D[np.int64])
 assert_type(poisson.rvs(1.0, size=(4, 2)), onp.ArrayND[np.int64])
+assert_subtype[onp.ArrayND[np.int64]](poisson.rvs(1.0, size=_shape_any))
 assert_type(poisson.rvs(_py_f_1d), onp.ArrayND[np.int64] | Any)
 
 # .pmf (same as .logpmf, .cdf, .logcdf, .sf, .logsf, .ppf, .isf)
