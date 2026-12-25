@@ -25,7 +25,7 @@ type _ToLinearOperator[_NumericT: npc.number | np.bool] = (
 
 type _Callback[_NumericT: npc.number | np.bool] = Callable[[onp.Array1D[_NumericT]], Unused]
 
-type _Truncate = Literal["oldest", "newest"]
+type _Truncate = Literal["oldest", "smallest"]
 
 _FloatT = TypeVar("_FloatT", bound=_Float, default=np.float64)
 _ComplexT = TypeVar("_ComplexT", bound=_Complex, default=np.complex128)
