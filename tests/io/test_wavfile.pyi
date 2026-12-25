@@ -13,6 +13,8 @@ file_str: str
 file_path: Path
 file_io: io.BytesIO
 
+_i64: np.int64
+
 _u8_1d: onp.Array1D[np.uint8]
 _i16_1d: onp.Array1D[np.int16]
 _i32_1d: onp.Array1D[np.int32]
@@ -34,5 +36,6 @@ assert_type(write(file_str, 44100, _i32_1d), None)
 assert_type(write(file_str, 44100, _i64_1d), None)
 assert_type(write(file_str, 44100, _f32_1d), None)
 assert_type(write(file_str, 44100, _f64_1d), None)
+assert_type(write(file_str, _i64, _f64_1d), None)
 assert_type(write(file_path, 44100, _f64_1d), None)
 assert_type(write(file_io, 44100, _f64_1d), None)
