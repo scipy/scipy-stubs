@@ -46,7 +46,7 @@ def expm_multiply(
     num: SupportsIndex | None = None,
     endpoint: bool | None = None,
     traceA: onp.ToComplex | None = None,
-) -> onp.ArrayND[Any]: ...
+) -> onp.ArrayND[np.complex128 | Any]: ...
 @overload  # ~sparse, +f64, +f64
 def expm_multiply(
     A: _ToLinearOperator[_AsFloat64],
