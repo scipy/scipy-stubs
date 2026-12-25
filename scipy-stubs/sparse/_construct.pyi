@@ -16,7 +16,7 @@ from ._dia import dia_array, dia_matrix
 from ._dok import dok_array, dok_matrix
 from ._lil import lil_array, lil_matrix
 from ._matrix import spmatrix
-from ._typing import _CanStack, _CanStackAs, _Format
+from ._typing import _CanStack, _CanStackAs, _Format, _ToShapeND
 
 __all__ = [
     "block_array",
@@ -2541,7 +2541,7 @@ def random_array(
 ) -> lil_array[Any]: ...
 @overload  # shape: <unknown>, format: <unknown>, dtype: <unknown>
 def random_array(
-    shape: tuple[int, ...],
+    shape: _ToShapeND,
     *,
     density: float | npc.floating = 0.01,
     format: _Format = "coo",
@@ -2552,7 +2552,7 @@ def random_array(
 @overload  # random_state=<given>
 @deprecated("The `random_state` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
 def random_array(
-    shape: tuple[int, ...],
+    shape: _ToShapeND,
     *,
     density: float | npc.floating = 0.01,
     format: _Format = "coo",
