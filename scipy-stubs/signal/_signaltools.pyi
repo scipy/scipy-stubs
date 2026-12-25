@@ -101,6 +101,7 @@ type _ToC128_123D = onp.ToComplex128_1D | onp.ToComplex128_2D | onp.ToComplex128
 type _ToJustC128_123D = onp.ToJustComplex128_1D | onp.ToJustComplex128_2D | onp.ToJustComplex128_3D
 
 type _ToWindowOrArray = _ToWindow | onp.ToFloat1D
+type _ToWindowOrF32 = _ToWindow | onp.ToFloat32_1D
 type _ToResampleWindow = Callable[[onp.Array1D[np.float64]], onp.ToFloat1D] | onp.ToFloat1D | _ToWindow
 
 # workaround for a strange bug in pyright's overlapping overload detection with `numpy<2.1`
@@ -1414,16 +1415,37 @@ def resample(
 ) -> tuple[onp.ArrayND[Any, _WorkaroundForPyright], onp.Array1D[np.float64]]: ...
 
 # NOTE: This does not support the (useless) `up == down` case, which at runtime can return ANY dtype.
-@overload  # known dtype, known shape
-def resample_poly[ShapeT: tuple[int, ...], InexactT2: npc.inexact64 | npc.inexact32](
-    x: nptc.CanArray[ShapeT, np.dtype[InexactT2]],
+@overload  # ~f64 | ~c128, known shape
+def resample_poly[ShapeT: tuple[int, ...], InexactT: npc.inexact64](
+    x: nptc.CanArray[ShapeT, np.dtype[InexactT]],
     up: int,
     down: int,
     axis: int = 0,
     window: _ToWindowOrArray = ("kaiser", 5.0),
     padtype: _PadType = "constant",
     cval: float | None = None,
-) -> onp.ArrayND[InexactT2, ShapeT]: ...
+) -> onp.ArrayND[InexactT, ShapeT]: ...
+@overload  # ~f32 | ~c64, known shape, window: +f32
+def resample_poly[ShapeT: tuple[int, ...], InexactT: npc.inexact32](
+    x: nptc.CanArray[ShapeT, np.dtype[InexactT]],
+    up: int,
+    down: int,
+    axis: int = 0,
+    window: _ToWindowOrF32 = ("kaiser", 5.0),
+    padtype: _PadType = "constant",
+    cval: float | None = None,
+) -> onp.ArrayND[InexactT, ShapeT]: ...
+@overload  # ~f32 | ~f16, known shape, window: ~f64
+def resample_poly[ShapeT: tuple[int, ...]](
+    x: nptc.CanArray[ShapeT, np.dtype[np.float32 | np.float16]],
+    up: int,
+    down: int,
+    axis: int = 0,
+    *,
+    window: onp.ToJustFloat64_1D,
+    padtype: _PadType = "constant",
+    cval: float | None = None,
+) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # +integer, known shape
 def resample_poly[ShapeT: tuple[int, ...]](
     x: nptc.CanArray[ShapeT, np.dtype[npc.integer | np.bool]],
@@ -1434,13 +1456,13 @@ def resample_poly[ShapeT: tuple[int, ...]](
     padtype: _PadType = "constant",
     cval: float | None = None,
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
-@overload  # ~float16, known shape
+@overload  # ~f16, known shape, window: +f32
 def resample_poly[ShapeT: tuple[int, ...]](
     x: nptc.CanArray[ShapeT, np.dtype[np.float16]],
     up: int,
     down: int,
     axis: int = 0,
-    window: _ToWindowOrArray = ("kaiser", 5.0),
+    window: _ToWindowOrF32 = ("kaiser", 5.0),
     padtype: _PadType = "constant",
     cval: float | None = None,
 ) -> onp.ArrayND[np.float32, ShapeT]: ...
