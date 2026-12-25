@@ -33,7 +33,7 @@ type _InexactND = onp.ArrayND[_Inexact]
 
 type _JacobianMethod = Literal["anderson", "krylov", "broyden1", "broyden2", "diagbroyden", "excitingmixing", "linearmixing"]
 type _KrylovMethod = Literal["lgmres", "gmres", "bicgstab", "cgs", "minres", "tfqmr"]
-type _ReductionMethod = Literal["restart", "simple", "svd"]
+type _ReductionMethod = Literal["restart", "simple", "svd"] | tuple[Literal["svd"], int]
 type _LineSearch = Literal["armijo", "wolfe"]
 type _TolNorm = Callable[[onp.Array1D[np.float64]], onp.ToFloat] | Callable[[onp.Array1D[np.complex128]], onp.ToFloat]
 

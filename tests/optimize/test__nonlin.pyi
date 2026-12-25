@@ -36,6 +36,7 @@ _: Exception = _exc
 
 _bf: BroydenFirst[Any]
 assert_type(BroydenFirst(), BroydenFirst[_Inexact])
+assert_type(BroydenFirst(reduction_method=("svd", 2), max_rank=5), BroydenFirst[_Inexact])
 assert_type(_bf.todense(), onp.Array2D[Any])
 
 ###
@@ -55,6 +56,7 @@ assert_type(KrylovJacobian(), KrylovJacobian[_Inexact])
 # broyden1, broyden2, anderson, linearmixing, diagbroyden, excitingmixing, newton_krylov
 
 assert_type(broyden1(_F, [1.0, 2.0], tol_norm=_norm), _Float64ND)
+assert_type(broyden1(_F, [1.0, 2.0], reduction_method=("svd", 2), max_rank=5), _Float64ND)
 assert_type(broyden2(_F, [1.0, 2.0], tol_norm=_norm), _Float64ND)
 assert_type(anderson(_F, [1.0, 2.0], tol_norm=_norm), _Float64ND)
 assert_type(linearmixing(_F, [1.0, 2.0], f_tol=1e-10, tol_norm=_norm), _Float64ND)
