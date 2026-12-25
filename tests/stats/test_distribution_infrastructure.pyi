@@ -117,6 +117,10 @@ assert_type(_uniform_0d_f64.plot(t=("x", -1, 5), ax=_ax), Axes)
 assert_type(_binomial_0d.plot("x", "pmf", ax=_ax), Axes)
 assert_type(_binomial_0d.plot("x", "logpmf", ax=_ax), Axes)
 
+# sample
+assert_type(_uniform_0d_f64.sample([3, 2]), onp.ArrayND[np.float64] | Any)
+assert_type(_uniform_1d_f64.sample(3), onp.ArrayND[np.float64] | Any)
+
 # kurtosis
 assert_type(_uniform_0d_f64.kurtosis(convention=None), np.float64)
 assert_type(_uniform_1d_f64.kurtosis(convention=None), onp.Array1D[np.float64])
