@@ -68,7 +68,10 @@ type _BoundaryConditions = L["fill", "wrap", "symm"]
 type _ResidueType = L["avg", "mean", "min", "minimum", "max", "maximum"]
 type _Domain = L["time", "freq"]
 type _TrendType = L["linear", "constant"]
-type _PadType = L["constant", "line", "mean", "median", "maximum", "minimum", "symmetric", "reflect", "edge", "wrap"]
+type _PadType = L[
+    "constant", "line", "mean", "median", "maximum", "minimum",
+    "symmetric", "antisymmetric", "reflect", "antireflect", "edge", "smooth", "wrap",
+]  # fmt: skip
 type _FiltFiltPadType = L["odd", "even", "constant"] | None
 type _FiltFiltMethod = L["pad", "gust"]
 type _ResidualKind = L["lowpass", "all"]
