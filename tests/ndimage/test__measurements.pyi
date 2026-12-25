@@ -100,6 +100,7 @@ assert_type(labeled_comprehension(_f64_2d, _i32_1d, 1, _stat_func, np.intp, 0), 
 # out_dtype: AnyFloat64DType | None -> np.float64
 assert_type(labeled_comprehension(_f64_2d, _i32_1d, 1, _stat_func, None, 0.0), np.float64)
 assert_type(labeled_comprehension(_f64_2d, _i32_1d, 1, _stat_func, np.float64, 0.0), np.float64)
+assert_type(labeled_comprehension(_f64_2d, _i32_1d, 1, _stat_func, np.float64, None), np.float64)
 # out_dtype: AnyComplex128DType -> np.complex128
 assert_type(labeled_comprehension(_f64_2d, _i32_1d, 1, _stat_func, np.complex128, 0.0), np.complex128)
 
@@ -112,6 +113,7 @@ assert_type(labeled_comprehension(_f64_2d, _i32_1d, _intp_1d, _stat_func, np.int
 # out_dtype: AnyFloat64DType | None -> ArrayND[np.float64]
 assert_type(labeled_comprehension(_f64_2d, _i32_1d, _intp_1d, _stat_func, None, 0.0), onp.ArrayND[np.float64])
 assert_type(labeled_comprehension(_f64_2d, _i32_1d, _intp_1d, np.mean, np.float64, 0.0), onp.ArrayND[np.float64])
+assert_type(labeled_comprehension(_f64_2d, _i32_1d, _intp_1d, _stat_func, float, None), onp.ArrayND[np.float64])
 # out_dtype: AnyComplex128DType -> ArrayND[np.complex128]
 assert_type(labeled_comprehension(_f64_2d, _i32_1d, _intp_1d, _stat_func, np.complex128, 0.0), onp.ArrayND[np.complex128])
 
