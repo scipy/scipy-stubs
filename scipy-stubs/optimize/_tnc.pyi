@@ -52,6 +52,6 @@ def fmin_tnc(
     xtol: float = -1,
     pgtol: float = -1,
     rescale: float = -1,
-    disp: bool | None = None,
+    disp: int | None = None,
     callback: Callable[[onp.Array1D[np.float64]], None] | None = None,
 ) -> tuple[onp.Array1D[np.float64], int, _ReturnCode]: ...
