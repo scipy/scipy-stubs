@@ -76,7 +76,7 @@ jobs:
           awk '
             /^$/ || /^[+-] [^:]+:([0-9]+:)* note: / { next }
             /^[^ ]+ \(https?:.*\)$/ { project = $0; next }
-            project { print project; project = "" }
+            project { print separator project; project = ""; separator = "\n" }
             { print }
           ' mypy_primer.diff > filtered.diff
           mv filtered.diff mypy_primer.diff

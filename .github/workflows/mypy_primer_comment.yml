@@ -51,47 +51,52 @@ jobs:
       - name: generate comment content
         id: generate-comment
         if: ${{ steps.download-mypy_primer-diff.outputs.found_artifact == 'true' }}
-        run: |
-          # Guard against malicious mypy_primer results that symlink to a secret
-          # file on this runner
-          if [[ -L "$RUNNER_TEMP/artifacts/mypy_primer.diff" ]]
-          then
-              echo "Error: mypy_primer.diff cannot be a symlink"
-              exit 1
-          fi
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const fs = require("fs");
+            const diffPath = `${process.env.RUNNER_TEMP}/artifacts/mypy_primer.diff`;
 
-          # Note this identifier is used to find the comment to update on
-          # subsequent runs
-          echo '<!-- generated-comment mypy_primer -->' >> comment.md
+            // Guard against malicious mypy_primer results that symlink to a secret
+            // file on this runner
+            if (fs.lstatSync(diffPath).isSymbolicLink()) {
+              throw new Error("mypy_primer.diff cannot be a symlink");
+            }
 
-          echo '## `mypy_primer` results' >> comment.md
-          if [ -s "$RUNNER_TEMP/artifacts/mypy_primer.diff" ]; then
-            echo "has-changes=true" >> "$GITHUB_OUTPUT"
-            echo '⚠️ Changes were detected when running mypy on open source projects' >> comment.md
-            echo '' >> comment.md
-            # Write a separate diff for each project
-            awk '
-              function flush() {
-                if (diff) {
-                  printf "<details>\n<summary>%s: +%d -%d</summary>\n\n", project, added, removed
-                  printf "```diff\n%s```\n\n</details>\n\n", diff
-                }
-                diff = ""; added = removed = 0
-              }
-              /^[A-Za-z0-9._-]+ \(https:[A-Za-z0-9.\/_-]+\)$/ {
-                flush()
-                project = "<a href=\"" substr($2, 2, length($2) - 2) "\">" $1 "</a>"
-                next
-              }
-              /^\+/ { added++ }
-              /^-/ { removed++ }
-              { diff = diff $0 "\n" }
-              END { flush() }
-            ' "$RUNNER_TEMP/artifacts/mypy_primer.diff" >> comment.md
-          else
-            echo "has-changes=false" >> "$GITHUB_OUTPUT"
-            echo '✅ No ecosystem changes detected' >> comment.md
-          fi
+            // The first line of a project is `name (url)`, the others are its diff
+            function formatProject(project) {
+              const [header, ...diff] = project.split("\n");
+              const [, name, url] = header.match(/^(\S+) \((\S+)\)$/);
+              const added = diff.filter((line) => line.startsWith("+")).length;
+              const removed = diff.filter((line) => line.startsWith("-")).length;
+
+              return [
+                "<details>",
+                `<summary><a href="${url}">${name}</a>: +${added} -${removed}</summary>`,
+                "",
+                "```diff",
+                ...diff,
+                "```",
+                "</details>",
+              ].join("\n");
+            }
+
+            const data = fs.readFileSync(diffPath, "utf8").trim();
+            const results = data
+              ? [
+                  "⚠️ Changes were detected when running mypy on open source projects",
+                  ...data.split("\n\n").map(formatProject),
+                ]
+              : ["✅ No ecosystem changes detected"];
+
+            const comment = [
+              // This identifier is used to find the comment to update on subsequent runs
+              "<!-- generated-comment mypy_primer -->",
+              "## `mypy_primer` results",
+              ...results,
+            ];
+            fs.writeFileSync("comment.md", comment.join("\n\n"));
+            core.setOutput("has-changes", Boolean(data));
 
       - name: create or update comment
         if: steps.generate-comment.outcome == 'success'
