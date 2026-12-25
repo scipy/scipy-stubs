@@ -22,6 +22,7 @@ _py_c_2d: list[list[complex]]
 _f64_list: list[onp.Array1D[np.float64]]
 
 _dtype_any: np.dtype[Any]
+_i64_2d: onp.Array2D[np.int64]
 _shape_nd: tuple[int, ...]
 _dict_2d: dict[tuple[int, int], float]
 _keys_1d: list[int]
@@ -79,16 +80,19 @@ assert_type(dok_array(_py_c_1d), dok_array[np.complex128, tuple[int]])
 assert_type(dok_array(_py_b_2d), dok_array[np.bool, tuple[int, int]])
 assert_type(dok_array(_py_i_2d), dok_array[np.int64, tuple[int, int]])
 assert_type(dok_array(_py_f_2d), dok_array[np.float64, tuple[int, int]])
+assert_subtype[dok_array[np.float64]](dok_array([[1.0, 0], [0, 2]]))
 assert_type(dok_array(_py_c_2d), dok_array[np.complex128, tuple[int, int]])
 
 assert_type(dok_matrix(_py_b_2d), dok_matrix[np.bool])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(dok_matrix(_py_b_2d, dtype=_dtype_any), dok_matrix[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(dok_matrix(_py_i_2d), dok_matrix[np.int64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(dok_matrix(_py_f_2d), dok_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_subtype[dok_matrix[np.float64]](dok_matrix([[1.0, 0], [0, 2]]))  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(dok_matrix(_py_c_2d), dok_matrix[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_type(dok_array(_py_f_2d, shape=_py_i_1d), dok_array[np.float64, tuple[int, int]])
 assert_type(dok_matrix(_py_f_2d, shape=_shape_nd), dok_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(dok_matrix(_i64_2d, dtype=int), dok_matrix[np.int64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(dok_array(dok_arr, shape=_py_i_1d), dok_array[ScalarType, tuple[int, int]])
 
 assert_type(dok_array(dok_arr, dtype=np.float64), dok_array[np.float64, tuple[int, int]])

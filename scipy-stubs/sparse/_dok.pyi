@@ -363,7 +363,18 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
     def __init__(
         self: dok_array[np.int64, _2D],
         /,
-        arg1: _ToShape2D | onp.ToJustInt64Strict2D,
+        arg1: _ToShape2D | onp.CanArrayND[np.int64, _2D],
+        shape: _ToShapeND | None = None,
+        dtype: onp.AnyIntDType | None = None,
+        copy: bool = False,
+        *,
+        maxprint: int | None = None,
+    ) -> None: ...
+    @overload  # 2-d sequence ~int, dtype: int-like | None  (separate for pyright)
+    def __init__(
+        self: dok_array[np.int64, _2D],
+        /,
+        arg1: Sequence[Sequence[op.JustInt] | onp.CanArrayND[np.int64]],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyIntDType | None = None,
         copy: bool = False,
@@ -407,7 +418,7 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
     def __init__(
         self: dok_array[Any, _AnyD],
         /,
-        arg1: onp.ToComplex1D | onp.ToComplex2D | _spbase,
+        arg1: onp.CanArrayND[_Scalar] | Sequence[onp.ToComplex | onp.ToComplex1D] | _spbase,
         shape: _ToShape1D | _ToShapeND | None = None,
         dtype: npt.DTypeLike | None = None,
         copy: bool = False,
@@ -570,7 +581,7 @@ class dok_matrix(_dok_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
     def __init__(
         self: dok_matrix[np.int64],
         /,
-        arg1: onp.ToJustInt64Strict2D,
+        arg1: onp.CanArrayND[np.int64] | Sequence[Sequence[op.JustInt] | onp.CanArrayND[np.int64]],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyIntDType | None = None,
         copy: bool = False,
