@@ -46,6 +46,10 @@ def spline_filter1d[ScalarT: np.generic](
 def spline_filter1d[ScalarT: np.generic](
     input: onp.ToComplexND, order: onp.ToInt = 3, axis: int = -1, *, output: _ArrayOrDType[ScalarT], mode: _Mode = "mirror"
 ) -> onp.ArrayND[ScalarT]: ...
+@overload
+def spline_filter1d(
+    input: onp.ToComplexND, order: onp.ToInt = 3, axis: int = -1, *, output: str, mode: _Mode = "mirror"
+) -> onp.ArrayND[Any]: ...
 
 #
 @overload
@@ -67,6 +71,8 @@ def spline_filter[ScalarT: np.generic](
 def spline_filter[ScalarT: np.generic](
     input: onp.ToComplexND, order: onp.ToInt = 3, *, output: _ArrayOrDType[ScalarT], mode: _Mode = "mirror"
 ) -> onp.ArrayND[ScalarT]: ...
+@overload
+def spline_filter(input: onp.ToComplexND, order: onp.ToInt = 3, *, output: str, mode: _Mode = "mirror") -> onp.ArrayND[Any]: ...
 
 #
 @overload
@@ -126,7 +132,7 @@ def geometric_transform(
     input: onp.ToComplexND,
     mapping: _MappingFunc,
     output_shape: Sequence[int] | None = None,
-    output: None = None,
+    output: str | None = None,
     order: onp.ToInt = 3,
     mode: _Mode = "constant",
     cval: onp.ToComplex = 0.0,
@@ -263,7 +269,7 @@ def map_coordinates(
 def map_coordinates(
     input: onp.ToComplexND,
     coordinates: onp.ToFloatND,
-    output: None = None,
+    output: str | None = None,
     order: onp.ToInt = 3,
     mode: _Mode = "constant",
     cval: onp.ToComplex = 0.0,
@@ -375,7 +381,7 @@ def affine_transform(
     matrix: onp.ToFloat1D | onp.ToFloat2D,
     offset: onp.ToFloat | onp.ToFloat1D = 0.0,
     output_shape: Sequence[int] | None = None,
-    output: None = None,
+    output: str | None = None,
     order: onp.ToInt = 3,
     mode: _Mode = "constant",
     cval: onp.ToComplex = 0.0,
@@ -492,7 +498,7 @@ def shift(
 def shift(
     input: onp.ToComplexND,
     shift: onp.ToFloat | onp.ToFloatND,
-    output: None = None,
+    output: str | None = None,
     order: onp.ToInt = 3,
     mode: _Mode = "constant",
     cval: onp.ToComplex = 0.0,
@@ -602,7 +608,7 @@ def zoom(
 def zoom(
     input: onp.ToComplexND,
     zoom: onp.ToFloat | onp.ToFloatND,
-    output: None = None,
+    output: str | None = None,
     order: onp.ToInt = 3,
     mode: _Mode = "constant",
     cval: onp.ToComplex = 0.0,
@@ -726,7 +732,7 @@ def rotate(
     angle: onp.ToFloat,
     axes: tuple[int, int] = (1, 0),
     reshape: bool = True,
-    output: None = None,
+    output: str | None = None,
     order: onp.ToInt = 3,
     mode: _Mode = "constant",
     cval: onp.ToComplex = 0.0,
