@@ -30,6 +30,7 @@ assert_type(dia_array(_shape2, dtype=np.float32), dia_array[np.float32])
 assert_type(dia_array(_shape2, dtype=np.complex64), dia_array[np.complex64])
 assert_type(dia_array(_shape2, shape=_shape_nd), dia_array[np.float64])
 assert_type(dia_array(_shape2, None, np.float32), dia_array[np.float32])
+assert_type(dia_array(_shape_nd, dtype=np.int8), dia_array[np.int8])
 
 assert_type(dia_matrix(_shape2), dia_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(dia_matrix(_shape2, dtype=np.bool), dia_matrix[np.bool])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
