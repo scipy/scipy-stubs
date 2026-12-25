@@ -227,7 +227,7 @@ class PoissonDisk(QMCEngine[np.float64]):
     grid_size: Final[onp.Array1D[np.int_]]
 
     sample_pool: list[onp.Array1D]
-    sample_grid: onp.Array2D[np.float32]
+    sample_grid: onp.ArrayND[np.float32]
 
     @overload
     def __init__(
