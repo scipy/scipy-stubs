@@ -1175,7 +1175,7 @@ class dirichlet_gen(multi_rv_generic):
     def entropy(self, /, alpha: onp.ToFloat1D) -> np.float64: ...
     @overload
     def rvs(
-        self, /, alpha: onp.ToFloat1D, size: tuple[()], random_state: onp.random.ToRNG | None = None
+        self, /, alpha: onp.ToFloat1D, size: tuple[()] | None, random_state: onp.random.ToRNG | None = None
     ) -> onp.Array1D[np.float64]: ...
     @overload
     def rvs(
@@ -1208,7 +1208,7 @@ class dirichlet_frozen(multi_rv_frozen[dirichlet_gen]):
     def cov(self, /) -> onp.Array2D[np.float64]: ...
     def entropy(self, /) -> np.float64: ...
     @overload
-    def rvs(self, /, size: tuple[()], random_state: onp.random.ToRNG | None = None) -> onp.Array1D[np.float64]: ...
+    def rvs(self, /, size: tuple[()] | None, random_state: onp.random.ToRNG | None = None) -> onp.Array1D[np.float64]: ...
     @overload
     def rvs(self, /, size: _ToSize1D = 1, random_state: onp.random.ToRNG | None = None) -> onp.Array2D[np.float64]: ...
     @overload
@@ -1685,7 +1685,7 @@ class multinomial_frozen(multi_rv_frozen[multinomial_gen], Generic[_ShapeT_co]):
     # this will currently (1.17.1) raise a `TypeError` for >1d `_ShapeT_co`
     @overload
     def rvs(
-        self: multinomial_frozen[tuple[int]], /, size: tuple[()], random_state: onp.random.ToRNG | None = None
+        self: multinomial_frozen[tuple[int]], /, size: tuple[()] | None, random_state: onp.random.ToRNG | None = None
     ) -> onp.Array1D[np.int_]: ...
     @overload
     def rvs(
@@ -2190,7 +2190,7 @@ class multivariate_t_gen(multi_rv_generic):
         loc: onp.ToFloat | None = None,
         shape: onp.ToFloat | None = 1,
         df: onp.ToFloat | None = 1,
-        size: Literal[1] = 1,
+        size: Literal[1] | None = 1,
         random_state: onp.random.ToRNG | None = None,
     ) -> np.float64: ...
     @overload  # shape=<2d> (positional)
@@ -2200,7 +2200,7 @@ class multivariate_t_gen(multi_rv_generic):
         loc: onp.ToFloat1D | None,
         shape: onp.ToFloat2D,
         df: onp.ToFloat | None = 1,
-        size: _ToSizeND = 1,
+        size: _ToSizeND | None = 1,
         random_state: onp.random.ToRNG | None = None,
     ) -> onp.ArrayND[np.float64]: ...
     @overload  # shape=<2d> (keyword)
@@ -2211,7 +2211,7 @@ class multivariate_t_gen(multi_rv_generic):
         *,
         shape: onp.ToFloat2D,
         df: onp.ToFloat | None = 1,
-        size: _ToSizeND = 1,
+        size: _ToSizeND | None = 1,
         random_state: onp.random.ToRNG | None = None,
     ) -> onp.ArrayND[np.float64]: ...
     @overload  # size=(int, ...)
@@ -2232,7 +2232,7 @@ class multivariate_t_gen(multi_rv_generic):
         loc: onp.ToFloat | onp.ToFloat1D | None = None,
         shape: _ToFloatMax2D | None = 1,
         df: onp.ToFloat | None = 1,
-        size: _ToSizeND = 1,
+        size: _ToSizeND | None = 1,
         random_state: onp.random.ToRNG | None = None,
     ) -> onp.ArrayND[np.float64] | Any: ...
 
@@ -2495,7 +2495,7 @@ class multivariate_t_frozen(multi_rv_frozen[multivariate_t_gen], Generic[_ShapeT
     def rvs(
         self: multivariate_t_frozen[_JustAnyShape],
         /,
-        size: Literal[1] | tuple[()] = 1,
+        size: Literal[1] | tuple[()] | None = 1,
         random_state: onp.random.ToRNG | None = None,
     ) -> onp.Array1D[np.float64] | Any: ...
     @overload  # ?d, 1d  (workaround)
@@ -2504,7 +2504,10 @@ class multivariate_t_frozen(multi_rv_frozen[multivariate_t_gen], Generic[_ShapeT
     ) -> _Array1ND[np.float64]: ...
     @overload  # 0d, 0d
     def rvs(
-        self: multivariate_t_frozen[tuple[()]], /, size: Literal[1] | tuple[()] = 1, random_state: onp.random.ToRNG | None = None
+        self: multivariate_t_frozen[tuple[()]],
+        /,
+        size: Literal[1] | tuple[()] | None = 1,
+        random_state: onp.random.ToRNG | None = None,
     ) -> np.float64: ...
     @overload  # 0d, 1d
     def rvs(
@@ -2512,7 +2515,10 @@ class multivariate_t_frozen(multi_rv_frozen[multivariate_t_gen], Generic[_ShapeT
     ) -> onp.Array1D[np.float64]: ...
     @overload  # 1d, 0d
     def rvs(
-        self: multivariate_t_frozen[tuple[int]], /, size: Literal[1] | tuple[()] = 1, random_state: onp.random.ToRNG | None = None
+        self: multivariate_t_frozen[tuple[int]],
+        /,
+        size: Literal[1] | tuple[()] | None = 1,
+        random_state: onp.random.ToRNG | None = None,
     ) -> onp.Array1D[np.float64]: ...
     @overload  # 1d, 1d
     def rvs(
@@ -2520,7 +2526,7 @@ class multivariate_t_frozen(multi_rv_frozen[multivariate_t_gen], Generic[_ShapeT
     ) -> onp.Array2D[np.float64]: ...
     @overload  # ?d, 0d  (fallback)
     def rvs(
-        self, /, size: Literal[1] | tuple[()] = 1, random_state: onp.random.ToRNG | None = None
+        self, /, size: Literal[1] | tuple[()] | None = 1, random_state: onp.random.ToRNG | None = None
     ) -> onp.Array1D[np.float64] | Any: ...
     @overload  # ?d, 1d  (fallback)
     def rvs(self, /, size: _ToSize1D, random_state: onp.random.ToRNG | None = None) -> _Array1ND[np.float64]: ...
@@ -2907,7 +2913,7 @@ class multivariate_hypergeom_frozen(multi_rv_frozen[multivariate_hypergeom_gen],
     @overload  # ?d, ?d  (workaround)
     def rvs(self, /, size: _JustAnyShape, random_state: onp.random.ToRNG | None = None) -> _Array1ND[np.int_]: ...
     @overload  # ?d, 0d
-    def rvs(self, /, size: tuple[()], random_state: onp.random.ToRNG | None = None) -> onp.Array1D[np.int_]: ...
+    def rvs(self, /, size: tuple[()] | None, random_state: onp.random.ToRNG | None = None) -> onp.Array1D[np.int_]: ...
     @overload  # ?d, 1d
     def rvs(self, /, size: int | tuple[int] = 1, random_state: onp.random.ToRNG | None = None) -> onp.Array2D[np.int_]: ...
     @overload  # ?d, 2d
