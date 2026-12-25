@@ -347,6 +347,7 @@ def _filter1d(iline: onp.Array1D[np.float64], oline: onp.Array1D[np.float64]) ->
 def _filternd(buffer: onp.Array1D[np.float64]) -> float: ...
 def _vf_func(arr: onp.Array1D[Any]) -> np.float64: ...
 def _vf_func_nd(arr: onp.ArrayND[np.float64], *, axis: tuple[int, ...]) -> onp.ArrayND[np.float64]: ...
+def _vf_func_c128(arr: onp.ArrayND[np.complex128], *, axis: tuple[int, ...]) -> onp.ArrayND[np.complex128]: ...
 
 ###
 # generic_laplace
@@ -392,5 +393,6 @@ assert_type(vectorized_filter(f64_2d, _vf_func_nd, size=3, mode="valid", batch_m
 assert_type(vectorized_filter(float_2d, _vf_func, size=3), onp.ArrayND[np.float64])  # type: ignore[assert-type]  # mypy bug
 assert_type(vectorized_filter(f64_2d, _vf_func_nd, size=3, output=f32_2d), onp.ArrayND[np.float32])
 assert_type(vectorized_filter(f64_nd, _vf_func_nd, size=3, axes=1), onp.ArrayND[np.float64])
+assert_type(vectorized_filter(_c128_1d, _vf_func_c128, size=3, mode="constant", cval=1j), onp.ArrayND[np.complex128])
 assert_type(vectorized_filter(f64_2d, _vf_func_nd, size=[3, 3]), onp.ArrayND[np.float64])
 assert_type(vectorized_filter(f64_2d, _vf_func_nd, footprint=[[True, False], [False, True]]), onp.ArrayND[np.float64])
