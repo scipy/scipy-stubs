@@ -40,6 +40,8 @@ _blocks_mixed: list[list[sparse.spmatrix[ScalarType] | sparse.sparray[ScalarType
 dense_1d: np.ndarray[tuple[int], np.dtype[ScalarType]]
 dense_1d_f128: np.ndarray[tuple[int], np.dtype[np.float128]]
 dense_1d_c128: np.ndarray[tuple[int], np.dtype[np.complex128]]
+_f64_1d: np.ndarray[tuple[int], np.dtype[np.float64]]
+_c64_1d: np.ndarray[tuple[int], np.dtype[np.complex64]]
 dense_2d: np.ndarray[tuple[int, int], np.dtype[ScalarType]]
 dense_1d_list: list[np.ndarray[tuple[int], np.dtype[ScalarType]]]
 dense_nd: np.ndarray[tuple[int, ...], np.dtype[ScalarType]]
@@ -70,6 +72,7 @@ assert_type(sparse.diags_array([[1, 2.0], [2]], offsets=[0, 1]), sparse.dia_arra
 assert_type(sparse.diags_array([3j, 5j]), sparse.dia_array[Any])
 assert_type(sparse.diags_array([[1, 2.0], [3j]], offsets=[0, 1]), sparse.dia_array[Any])
 assert_type(sparse.diags_array([[1, 2.0], 3j], offsets=[0, 1]), sparse.dia_array[Any])
+assert_type(sparse.diags_array([_f64_1d, _c64_1d], offsets=[0, 1]), sparse.dia_array[Any])
 assert_type(sparse.diags_array([dense_1d, [1.0, 2.0]], offsets=[0, 1]), sparse.dia_array[Any])
 assert_type(sparse.diags_array([dense_1d, [1.0, 2.0]], offsets=[0, 1], format="csr"), sparse.csr_array[Any, tuple[int, int]])
 assert_type(sparse.diags_array(dense_1d), sparse.dia_array[ScalarType])
@@ -122,6 +125,7 @@ assert_type(sparse.diags(dense_2d, format="dok"), sparse.dok_matrix[ScalarType])
 assert_type(sparse.diags(dense_2d, format="lil"), sparse.lil_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(sparse.diags(dense_1d_list, int_list), sparse.dia_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(sparse.diags([dense_1d, [1.0, 2.0]], offsets=[0, 1]), sparse.dia_matrix[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.diags([_f64_1d, _c64_1d], offsets=[0, 1]), sparse.dia_matrix[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 # spdiags (legacy, `diags_array` is preferred)
 assert_type(sparse.spdiags(dense_1d, int_list, 4, 4), sparse.dia_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(sparse.spdiags(dense_1d, int_list, 4, 4, format="bsr"), sparse.bsr_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
