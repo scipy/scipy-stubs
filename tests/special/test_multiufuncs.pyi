@@ -23,6 +23,8 @@ type _Complex0D = onp.Array0D[np.complex128]
 type _Complex2D = onp.Array2D[np.complex128]
 type _Complex1_D = onp.ArrayND[np.complex128, onp.AtLeast1D[Any]]
 type _Complex3_D = onp.ArrayND[np.complex128, onp.AtLeast3D[Any]]
+type _Complex4_D = onp.ArrayND[np.complex128, tuple[int, int, int, int, *tuple[Any, ...]]]
+type _Complex5_D = onp.ArrayND[np.complex128, tuple[int, int, int, int, int, *tuple[Any, ...]]]
 
 ###
 
@@ -92,5 +94,7 @@ assert_type(sph_harm_y(3, 2, 1.0, 2.0, diff_n=_i), Any)
 assert_type(sph_harm_y_all(_i64, _i64, 1.0, 2.0), _Complex2D)
 assert_type(sph_harm_y_all(n=_i64, m=_i64, theta=np.float32(1.0), phi=np.float32(2.0)), onp.Array2D[np.complex64])
 assert_type(sph_harm_y_all(_i64, _i64, 1.0, _f64_1d), _Complex3_D)
+assert_type(sph_harm_y_all(_i64, _i64, 1.0, _f64_1d, diff_n=1), tuple[_Complex3_D, _Complex4_D])
+assert_type(sph_harm_y_all(_i64, _i64, 1.0, _f64_1d, diff_n=2), tuple[_Complex3_D, _Complex4_D, _Complex5_D])
 assert_type(sph_harm_y_all(3, 2, 1.0, 2.0, diff_n=0), _Complex2D)
 assert_type(sph_harm_y_all(3, 2, 1.0, 2.0, diff_n=_i), Any)
