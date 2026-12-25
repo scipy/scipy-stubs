@@ -140,6 +140,7 @@ assert_type(circulant(_py_c_1d), onp.Array2D[np.complex128])
 assert_type(circulant(_py_c_2d), onp.Array3D[np.complex128])
 assert_type(circulant(_py_c_3d), onp.ArrayND[np.complex128 | Any])
 assert_type(circulant(_py_c_1d_tuple), onp.ArrayND[np.complex128 | Any])
+assert_type(circulant(_py_f_0d), onp.ArrayND[np.complex128 | Any])
 
 assert_type(circulant(_u8_1d), onp.Array2D[np.uint8])
 assert_type(circulant(_u8_2d), onp.Array3D[np.uint8])
