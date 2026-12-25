@@ -41,6 +41,7 @@ from scipy.ndimage import (
 # Test variables
 
 # typed numpy arrays - CanArray[_ShapeT, _DTypeT] -> shape+dtype are preserved
+u8_2d: onp.Array2D[np.uint8]
 i32_2d: onp.Array2D[np.int32]
 f32_2d: onp.Array2D[np.float32]
 f64_2d: onp.Array2D[np.float64]
@@ -346,7 +347,6 @@ def _deriv(a: np.ndarray[Any, np.dtype[np.float64]], axis: int, output: Any, mod
 def _deriv_opt(a: onp.ArrayND[np.float64], axis: int, output: Any, mode: str, cval: float) -> onp.ArrayND[np.float64] | None: ...
 def _filter1d(iline: onp.Array1D[np.float64], oline: onp.Array1D[np.float64]) -> None: ...
 def _filternd(buffer: onp.Array1D[np.float64]) -> float: ...
-def _vf_func(arr: onp.Array1D[Any]) -> np.float64: ...
 def _vf_func_nd(arr: onp.ArrayND[np.float64], *, axis: tuple[int, ...]) -> onp.ArrayND[np.float64]: ...
 def _vf_func_c128(arr: onp.ArrayND[np.complex128], *, axis: tuple[int, ...]) -> onp.ArrayND[np.complex128]: ...
 
@@ -391,9 +391,11 @@ assert_type(generic_filter(i32_2d, _filternd, size=3, output=f64_2d), onp.ArrayN
 # vectorized_filter
 
 assert_type(vectorized_filter(f64_2d, _vf_func_nd, size=3, mode="valid", batch_memory=np.inf), onp.ArrayND[np.float64])
-assert_type(vectorized_filter(float_2d, _vf_func, size=3), onp.ArrayND[np.float64])  # type: ignore[assert-type]  # mypy bug
+assert_type(vectorized_filter(float_2d, _vf_func_nd, size=3), onp.ArrayND[Any])
 assert_type(vectorized_filter(f64_2d, _vf_func_nd, size=3, output=f32_2d), onp.ArrayND[np.float32])
 assert_type(vectorized_filter(f64_nd, _vf_func_nd, size=3, axes=1), onp.ArrayND[np.float64])
 assert_type(vectorized_filter(_c128_1d, _vf_func_c128, size=3, mode="constant", cval=1j), onp.ArrayND[np.complex128])
 assert_type(vectorized_filter(f64_2d, _vf_func_nd, size=[3, 3]), onp.ArrayND[np.float64])
 assert_type(vectorized_filter(f64_2d, _vf_func_nd, footprint=[[True, False], [False, True]]), onp.ArrayND[np.float64])
+assert_subtype[onp.ArrayND[np.float32]](vectorized_filter(f32_2d, np.mean, size=3))
+assert_type(vectorized_filter(u8_2d, np.sum, size=3), onp.ArrayND[Any])
