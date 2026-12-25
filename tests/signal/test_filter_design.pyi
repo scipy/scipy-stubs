@@ -329,6 +329,10 @@ assert_type(
     tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128], np.float64],
 )
 assert_type(iirdesign(0.2, 0.3, 1, 40, output="sos"), onp.Array2D[np.float64])
+assert_type(
+    iirdesign(0.2, 0.3, 1, 40, ftype="butterworth", output="zpk"),
+    tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128], np.float64],
+)
 
 # iirfilter
 assert_type(iirfilter(8, 0.1), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
@@ -363,6 +367,10 @@ assert_type(
 assert_type(
     iirfilter(8, 0.1, 1, 40, "low", ftype="butter", output="zpk"),
     tuple[onp.Array1D[np.complex128 | Any], onp.Array1D[np.complex128], float],
+)
+assert_type(
+    iirfilter(8, 0.1, btype="low", ftype="bessel_mag", output="zpk"),
+    tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128], np.float64],
 )
 
 # butter
