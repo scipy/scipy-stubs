@@ -44,8 +44,9 @@ type _Modes = _Mode | Sequence[_Mode]
 type _Ints = onp.ToInt | onp.ToInt1D
 type _AnyOutput = onp.ArrayND[npc.number | np.bool] | onp.AnyDType
 
+# NOTE: mypy reports false positive `overload-overlap` errors for `npc.inexact64` on numpy<2.5
 type _RealScalar = np.float64 | npc.floating32 | npc.integer | np.bool
-type _Scalar = npc.inexact64 | npc.inexact32 | npc.integer | np.bool
+type _Scalar = np.float64 | np.complex128 | npc.inexact32 | npc.integer | np.bool
 type _ToRealND = onp.ToArrayND[float, _RealScalar]
 type _ToND = onp.ToArrayND[complex, _Scalar]
 
