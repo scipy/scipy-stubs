@@ -24,6 +24,9 @@ type _ModeRaw = Literal["raw"]
 
 type _NoValueType = op.JustObject
 
+# workaround for mypy & pyright's failure to conform to the overload typing specification
+type _JustAnyShape = tuple[Never, Never, Never, Never]
+
 ###
 
 # NOTE: mypy incorrectly sees disjoint dtypes like `np.complex64` and `np.complex128` as overlapping
@@ -391,6 +394,26 @@ def qr(
 ) -> tuple[_Tuple2[onp.ArrayND[np.float64 | Any]], onp.ArrayND[np.float64 | Any], onp.ArrayND[np.int32]]: ...
 
 #
+@overload  # 2d +f64, c: ?d  (workaround)
+def qr_multiply(
+    a: _AsF64Strict2D,
+    c: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+    mode: _Side = "right",
+    pivoting: onp.ToFalse = False,
+    conjugate: bool = False,
+    overwrite_a: bool = False,
+    overwrite_c: bool = False,
+) -> tuple[onp.ArrayND[np.float64], onp.Array2D[np.float64]]: ...
+@overload  # 2d +f32, c: ?d  (workaround)
+def qr_multiply(
+    a: onp.ToFloat32Strict2D,
+    c: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+    mode: _Side = "right",
+    pivoting: onp.ToFalse = False,
+    conjugate: bool = False,
+    overwrite_a: bool = False,
+    overwrite_c: bool = False,
+) -> tuple[onp.ArrayND[np.float32], onp.Array2D[np.float32]]: ...
 @overload  # 2d +f64, c: 1d
 def qr_multiply(
     a: _AsF64Strict2D,
@@ -579,6 +602,16 @@ def qr_multiply(
     overwrite_a: bool = False,
     overwrite_c: bool = False,
 ) -> tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128], onp.ArrayND[np.int32]]: ...
+@overload  # 2d +float, c: ?d  (workaround)
+def qr_multiply(
+    a: onp.ToFloatStrict2D,
+    c: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+    mode: _Side = "right",
+    pivoting: onp.ToFalse = False,
+    conjugate: bool = False,
+    overwrite_a: bool = False,
+    overwrite_c: bool = False,
+) -> tuple[onp.ArrayND[np.float64 | Any], onp.Array2D[np.float64 | Any]]: ...
 @overload  # 2d +float, c: 1d
 def qr_multiply(
     a: onp.ToFloatStrict2D,
