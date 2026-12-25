@@ -130,6 +130,7 @@ assert_type(convolve(complex_2d, weights_nd, origin=(0, 1)), onp.ArrayND[np.comp
 assert_type(convolve(f64_nd, weights_nd, output=np.float32, origin=(0, 1)), onp.ArrayND[np.float32])
 assert_type(convolve(f64_nd, c128_nd, output="f4", origin=(0, 1)), onp.ArrayND[Any])
 assert_type(convolve(i32_2d, weights_nd, output=f64_2d), onp.ArrayND[np.float64])
+convolve(f64_2d, weights_nd, mode=["reflect", "wrap"])  # type: ignore[call-overload]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
 
 ###
 # prewitt
