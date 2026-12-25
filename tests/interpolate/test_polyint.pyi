@@ -85,6 +85,7 @@ assert_type(
 
 bary_f_f32: BarycentricInterpolator[np.float64]
 bary_c_f32: BarycentricInterpolator[np.complex128]
+bary: BarycentricInterpolator
 
 assert_type(bary_f_f32(0), np.ndarray[tuple[Any, ...], np.dtype[np.float64]])
 assert_type(bary_c_f32(0), np.ndarray[tuple[Any, ...], np.dtype[np.complex128]])
@@ -99,6 +100,9 @@ assert_type(bary_f_f32.wi, onp.Array1D[np.float64 | Any])
 
 assert_type(BarycentricInterpolator(py_float_1d).set_yi(py_float_1d), None)
 assert_type(BarycentricInterpolator(py_float_1d).set_yi(py_complex_1d), None)
+assert_type(bary.set_yi(py_float_1d), None)
+assert_type(bary.set_yi(c128_2d), None)
+assert_type(bary.add_xi(py_float_1d, py_float_1d), None)
 assert_type(bary_f_f32.set_yi(None), None)
 assert_type(bary_c_f32.set_yi(None), None)
 assert_type(bary_f_f32.add_xi(py_float_1d, py_float_1d), None)
