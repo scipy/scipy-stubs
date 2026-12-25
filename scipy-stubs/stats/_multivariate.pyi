@@ -95,6 +95,8 @@ _RVG_co = TypeVar("_RVG_co", bound=multi_rv_generic, default=multi_rv_generic, c
 _RVF_co = TypeVar("_RVF_co", bound=multi_rv_frozen, covariant=True)
 
 _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, ...], default=ShapeND, covariant=True)
+# the type of a single realization: a scalar if `dim == 1`, and 2d otherwise
+_F64T_co = TypeVar("_F64T_co", bound=np.float64 | onp.Array2D[np.float64], default=onp.Array2D[np.float64] | Any, covariant=True)
 
 @type_check_only
 class rng_mixin:
@@ -1217,9 +1219,18 @@ class dirichlet_frozen(multi_rv_frozen[dirichlet_gen]):
     def rvs(self, /, size: _ToSizeND, random_state: onp.random.ToRNG | None = None) -> _Array1ND[np.float64]: ...
 
 class wishart_gen(multi_rv_generic):
+    @overload  # scale: 0d
     def __call__(
-        self, /, df: onp.ToFloat | None = None, scale: _ToFloatMax2D | None = None, seed: onp.random.ToRNG | None = None
-    ) -> wishart_frozen: ...
+        self, /, df: onp.ToFloat | None = None, scale: onp.ToFloat | None = None, seed: onp.random.ToRNG | None = None
+    ) -> wishart_frozen[np.float64]: ...
+    @overload  # scale: 1d | 2d
+    def __call__(
+        self, /, df: onp.ToFloat | None, scale: onp.ToFloat1D | onp.ToFloat2D, seed: onp.random.ToRNG | None = None
+    ) -> wishart_frozen[onp.Array2D[np.float64]]: ...
+    @overload  # scale: 1d | 2d, keyword
+    def __call__(
+        self, /, df: onp.ToFloat | None = None, *, scale: onp.ToFloat1D | onp.ToFloat2D, seed: onp.random.ToRNG | None = None
+    ) -> wishart_frozen[onp.Array2D[np.float64]]: ...
 
     #
     def logpdf(self, /, x: _ToFloatMaxND, df: onp.ToFloat, scale: _ToFloatMax2D) -> np.float64 | Any: ...
@@ -1260,7 +1271,7 @@ class wishart_gen(multi_rv_generic):
         self, /, df: onp.ToFloat, scale: _ToFloatMax2D, size: _ToSizeND = 1, random_state: onp.random.ToRNG | None = None
     ) -> onp.ArrayND[np.float64] | Any: ...
 
-class wishart_frozen(multi_rv_frozen[wishart_gen]):
+class wishart_frozen(multi_rv_frozen[wishart_gen], Generic[_F64T_co]):
     # pyrefly: ignore [bad-override]
     __class_getitem__: ClassVar[None] = None  # type:ignore[assignment]  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-attribute-override]
 
@@ -1270,29 +1281,51 @@ class wishart_frozen(multi_rv_frozen[wishart_gen]):
     C: Final[onp.Array2D[np.float64]]
     log_det_scale: Final[float]
 
-    def __init__(self, /, df: onp.ToFloat, scale: _ToFloatMax2D, seed: onp.random.ToRNG | None = None) -> None: ...
+    @overload  # scale: 0d
+    def __init__(
+        self: wishart_frozen[np.float64], /, df: onp.ToFloat, scale: onp.ToFloat, seed: onp.random.ToRNG | None = None
+    ) -> None: ...
+    @overload  # scale: 1d | 2d
+    def __init__(
+        self: wishart_frozen[onp.Array2D[np.float64]],
+        /,
+        df: onp.ToFloat,
+        scale: onp.ToFloat1D | onp.ToFloat2D,
+        seed: onp.random.ToRNG | None = None,
+    ) -> None: ...
 
     #
     def logpdf(self, /, x: _ToFloatMaxND) -> np.float64 | Any: ...
     def pdf(self, /, x: _ToFloatMaxND) -> np.float64 | Any: ...
 
     #
-    def mode(self, /) -> np.float64 | onp.Array2D[np.float64] | None: ...
-    def mean(self, /) -> np.float64 | onp.Array2D[np.float64]: ...
-    def var(self, /) -> np.float64 | onp.Array2D[np.float64]: ...
+    def mode(self, /) -> _F64T_co | None: ...
+    def mean(self, /) -> _F64T_co: ...
+    def var(self, /) -> _F64T_co: ...
     def entropy(self, /) -> np.float64: ...
 
     #
     @overload
+    def rvs(self, /, size: Literal[1] = 1, random_state: onp.random.ToRNG | None = None) -> _F64T_co: ...
+    @overload
     def rvs(self, /, size: onp.AtLeast2D, random_state: onp.random.ToRNG | None = None) -> _Array2ND[np.float64]: ...
     @overload
-    def rvs(self, /, size: _ToSizeND = 1, random_state: onp.random.ToRNG | None = None) -> onp.ArrayND[np.float64] | Any: ...
+    def rvs(self, /, size: _ToSizeND, random_state: onp.random.ToRNG | None = None) -> onp.ArrayND[np.float64] | Any: ...
 
 class invwishart_gen(wishart_gen):
-    @override
-    def __call__(  # type: ignore[override]  # pyright: ignore[reportIncompatibleMethodOverride]  # pyrefly: ignore[bad-override]
-        self, /, df: onp.ToFloat | None = None, scale: _ToFloatMax2D | None = None, seed: onp.random.ToRNG | None = None
-    ) -> invwishart_frozen: ...  # ty: ignore[incompatible-method-override]
+    @override  # type:ignore[override]
+    @overload  # scale: 0d
+    def __call__(  # pyrefly:ignore[bad-override]
+        self, /, df: onp.ToFloat | None = None, scale: onp.ToFloat | None = None, seed: onp.random.ToRNG | None = None
+    ) -> invwishart_frozen[np.float64]: ...
+    @overload  # scale: 1d | 2d
+    def __call__(
+        self, /, df: onp.ToFloat | None, scale: onp.ToFloat1D | onp.ToFloat2D, seed: onp.random.ToRNG | None = None
+    ) -> invwishart_frozen[onp.Array2D[np.float64]]: ...
+    @overload  # scale: 1d | 2d, keyword
+    def __call__(  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-method-override]
+        self, /, df: onp.ToFloat | None = None, *, scale: onp.ToFloat1D | onp.ToFloat2D, seed: onp.random.ToRNG | None = None
+    ) -> invwishart_frozen[onp.Array2D[np.float64]]: ...
 
     #
     @override
@@ -1315,7 +1348,7 @@ class invwishart_gen(wishart_gen):
     @overload
     def var(self, /, df: onp.ToFloat, scale: onp.ToFloat1D | onp.ToFloat2D) -> onp.Array2D[np.float64] | None: ...  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-method-override]
 
-class invwishart_frozen(multi_rv_frozen[invwishart_gen]):
+class invwishart_frozen(multi_rv_frozen[invwishart_gen], Generic[_F64T_co]):
     # pyrefly: ignore [bad-override]
     __class_getitem__: ClassVar[None] = None  # type:ignore[assignment]  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-attribute-override]
 
@@ -1325,23 +1358,36 @@ class invwishart_frozen(multi_rv_frozen[invwishart_gen]):
     C: Final[onp.Array2D[np.float64]]
     log_det_scale: Final[np.float64]
 
-    def __init__(self, /, df: onp.ToFloat, scale: _ToFloatMax2D, seed: onp.random.ToRNG | None = None) -> None: ...
+    @overload  # scale: 0d
+    def __init__(
+        self: invwishart_frozen[np.float64], /, df: onp.ToFloat, scale: onp.ToFloat, seed: onp.random.ToRNG | None = None
+    ) -> None: ...
+    @overload  # scale: 1d | 2d
+    def __init__(
+        self: invwishart_frozen[onp.Array2D[np.float64]],
+        /,
+        df: onp.ToFloat,
+        scale: onp.ToFloat1D | onp.ToFloat2D,
+        seed: onp.random.ToRNG | None = None,
+    ) -> None: ...
 
     #
     def logpdf(self, /, x: _ToFloatMaxND) -> np.float64 | Any: ...
     def pdf(self, /, x: _ToFloatMaxND) -> np.float64 | Any: ...
 
     #
-    def mode(self, /) -> np.float64 | onp.Array2D[np.float64]: ...
-    def mean(self, /) -> np.float64 | onp.Array2D[np.float64] | None: ...
-    def var(self, /) -> np.float64 | onp.Array2D[np.float64] | None: ...
+    def mode(self, /) -> _F64T_co: ...
+    def mean(self, /) -> _F64T_co | None: ...
+    def var(self, /) -> _F64T_co | None: ...
     def entropy(self, /) -> np.float64: ...
 
     #
     @overload
+    def rvs(self, /, size: Literal[1] = 1, random_state: onp.random.ToRNG | None = None) -> _F64T_co: ...
+    @overload
     def rvs(self, /, size: onp.AtLeast2D, random_state: onp.random.ToRNG | None = None) -> _Array2ND[np.float64]: ...
     @overload
-    def rvs(self, /, size: _ToSizeND = 1, random_state: onp.random.ToRNG | None = None) -> onp.ArrayND[np.float64] | Any: ...
+    def rvs(self, /, size: _ToSizeND, random_state: onp.random.ToRNG | None = None) -> onp.ArrayND[np.float64] | Any: ...
 
 class multinomial_gen(multi_rv_generic):
     @overload  # n: 0d, p: Nd -> Nd
