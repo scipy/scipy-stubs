@@ -1332,11 +1332,14 @@ def mode[ST: _Real0D](
 ) -> ModeResult[onp.ArrayND[ST], onp.ArrayND[np.intp]]: ...
 @overload  # real ?d, axis=None, keepdims=False (default)
 def mode(
-    a: onp.ToFloat | onp.ToFloatND, axis: None, nan_policy: NanPolicy = "propagate", keepdims: L[False] = False
+    a: float | _Real0D | onp.ToArrayND[float, _Real0D],
+    axis: None,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: L[False] = False,
 ) -> ModeResult[np.float64 | Any, np.intp]: ...
 @overload  # real ?d, keepdims=True (keyword)
 def mode(
-    a: onp.ToFloat | onp.ToFloatND,
+    a: float | _Real0D | onp.ToArrayND[float, _Real0D],
     axis: int | tuple[int, ...] | None = 0,
     nan_policy: NanPolicy = "propagate",
     *,
@@ -1344,7 +1347,7 @@ def mode(
 ) -> ModeResult[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.intp]]: ...
 @overload  # real ?d
 def mode(
-    a: onp.ToFloat | onp.ToFloatND,
+    a: float | _Real0D | onp.ToArrayND[float, _Real0D],
     axis: int | tuple[int, ...] | None = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: bool = False,
