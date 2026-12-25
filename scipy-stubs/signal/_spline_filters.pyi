@@ -28,9 +28,9 @@ type _ComplexQ = np.complex128 | np.clongdouble
 ###
 
 #
-def spline_filter[FloatDT: np.float32 | np.float64](
-    Iin: onp.ArrayND[FloatDT], lmbda: onp.ToFloat = 5.0
-) -> onp.Array2D[FloatDT]: ...
+def spline_filter[InexactDT: npc.inexact32 | npc.inexact64](
+    Iin: onp.ArrayND[InexactDT], lmbda: onp.ToFloat = 5.0
+) -> onp.Array2D[InexactDT]: ...
 
 # NOTE: Mypy reports a false positive `overload-overlap` error with `numpy<2.1`.
 # mypy: disable-error-code=overload-overlap
