@@ -193,6 +193,12 @@ assert_type(csr_arr.count_nonzero(0), _Index1D)
 assert_type(csr_vec.count_nonzero(axis=0), np.intp)
 assert_type(csr_arr.count_nonzero(axis=0), _Index1D)
 
+# max (same as nanmax, min, and nanmin)
+assert_type(csr_array(_f32_nd).max(axis=0), coo_array[np.float32] | Any)
+
+# argmax (same as argmin)
+assert_type(csr_array(_f32_nd).argmax(axis=0), onp.ArrayND[np.intp] | Any)
+
 # .getnnz() (only matrix)
 assert_type(csr_mat.getnnz(), int)
 assert_type(csr_mat.getnnz(None), int)
