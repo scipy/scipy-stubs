@@ -335,7 +335,7 @@ def siegelslopes(
 @overload  # ?d +floating  (workaround)
 def siegelslopes(
     y: _ToFloatStrictND,
-    x: onp.ToFloatND | None = None,
+    x: _ToFloatStrictND | onp.ToFloatStrict1D | None = None,
     method: _SiegelSlopesMethod = "hierarchical",
     *,
     axis: int,
@@ -449,7 +449,7 @@ def theilslopes(
 @overload  # ?d +floating  (workaround)
 def theilslopes(
     y: _ToFloatStrictND,
-    x: onp.ToFloatND | None = None,
+    x: _ToFloatStrictND | onp.ToFloatStrict1D | None = None,
     alpha: float | npc.floating = 0.95,
     method: _TheilSlopesMethod = "separate",
     *,

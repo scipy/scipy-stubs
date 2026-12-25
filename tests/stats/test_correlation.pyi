@@ -59,6 +59,7 @@ assert_type(theilslopes(_f32_2d, axis=0).slope, onp.Array1D[np.float32])
 assert_type(theilslopes(_f32_2d, axis=(0, 1), keepdims=True).slope, onp.ArrayND[np.float32])
 assert_type(theilslopes(_f32_1d, _f64_1d).slope, np.float64 | Any)
 assert_type(theilslopes(_f64_nd, axis=0).slope, np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(theilslopes(_f64_nd, _f64_2d, axis=0).slope, onp.Array1D[np.float64])  # pyrefly:ignore[assert-type]
 assert_type(theilslopes(_f64_2d, axis=(0, 1)).slope, np.float64 | Any)
 
 # siegelslopes
@@ -69,4 +70,5 @@ assert_type(siegelslopes(_f32_2d, axis=0).slope, onp.Array1D[np.float32])
 assert_type(siegelslopes(_f32_2d, axis=(0, 1), keepdims=True).slope, onp.ArrayND[np.float32])
 assert_type(siegelslopes(_f32_1d, _f64_1d).slope, np.float64 | Any)
 assert_type(siegelslopes(_f64_nd, axis=0).slope, np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(siegelslopes(_f64_nd, _f64_2d, axis=0).slope, onp.Array1D[np.float64])  # pyrefly:ignore[assert-type]
 assert_type(siegelslopes(_f64_2d, axis=(0, 1)).slope, np.float64 | Any)
