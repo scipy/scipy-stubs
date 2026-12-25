@@ -15,6 +15,7 @@ from scipy.integrate import cumulative_simpson, cumulative_trapezoid, fixed_quad
 _f_0d: float
 _i64_0d: np.int64
 _f32_0d: np.float32
+_f64_arr_0d: onp.Array0D[np.float64]
 
 float_1d: list[float]
 float_2d: list[list[float]]
@@ -283,6 +284,8 @@ assert_subtype[tuple[onp.ArrayND[npc.complexfloating160] | npc.complexfloating16
 assert_subtype[tuple[onp.ArrayND[np.timedelta64] | np.timedelta64, None]](fixed_quad(_f_m64_n, 0.0, 1.0))
 assert_type(fixed_quad(_f_obj_n, 0.0, 1.0), tuple[Any, None])
 assert_subtype[tuple[np.float64, None]](fixed_quad(lambda x: x, 0.0, 1.0))
+assert_type(fixed_quad(_f_f64_1, 0, _i64_0d), tuple[np.float64, None])  # pyrefly:ignore[assert-type]
+assert_type(fixed_quad(_f_f64_1, _f64_arr_0d, _f64_arr_0d), tuple[np.float64, None])  # pyrefly:ignore[assert-type]
 
 ###
 # qmc_quad

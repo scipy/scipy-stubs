@@ -85,8 +85,8 @@ class _Bunch(Generic[_InexactT_co, _ShapeT_co]):  # undocumented
 @overload  # 0d T:inexact
 def quad_vec[InexactT: npc.inexact](
     f: _Fun[InexactT],
-    a: float,
-    b: float,
+    a: onp.ToFloat,
+    b: onp.ToFloat,
     epsabs: float = 1e-200,
     epsrel: float = 1e-08,
     norm: _Norm = "2",
@@ -102,8 +102,8 @@ def quad_vec[InexactT: npc.inexact](
 @overload  # 0d T:inexact, full_output=True
 def quad_vec[InexactT: npc.inexact](
     f: _Fun[InexactT],
-    a: float,
-    b: float,
+    a: onp.ToFloat,
+    b: onp.ToFloat,
     epsabs: float = 1e-200,
     epsrel: float = 1e-08,
     norm: _Norm = "2",
@@ -119,8 +119,8 @@ def quad_vec[InexactT: npc.inexact](
 @overload  # ?d T:inexact  (mypy & pyright workaround)
 def quad_vec[InexactT: npc.inexact](
     f: _Fun[onp.ArrayND[InexactT, _JustAnyShape]],
-    a: float,
-    b: float,
+    a: onp.ToFloat,
+    b: onp.ToFloat,
     epsabs: float = 1e-200,
     epsrel: float = 1e-08,
     norm: _Norm = "2",
@@ -136,8 +136,8 @@ def quad_vec[InexactT: npc.inexact](
 @overload  # ?d T:inexact, full_output=True  (mypy & pyright workaround)
 def quad_vec[InexactT: npc.inexact](
     f: _Fun[onp.ArrayND[InexactT, _JustAnyShape]],
-    a: float,
-    b: float,
+    a: onp.ToFloat,
+    b: onp.ToFloat,
     epsabs: float = 1e-200,
     epsrel: float = 1e-08,
     norm: _Norm = "2",
@@ -153,8 +153,8 @@ def quad_vec[InexactT: npc.inexact](
 @overload  # 1d T:inexact
 def quad_vec[InexactT: npc.inexact](
     f: _Fun[onp.Array1D[InexactT]],
-    a: float,
-    b: float,
+    a: onp.ToFloat,
+    b: onp.ToFloat,
     epsabs: float = 1e-200,
     epsrel: float = 1e-08,
     norm: _Norm = "2",
@@ -170,8 +170,8 @@ def quad_vec[InexactT: npc.inexact](
 @overload  # 1d T:inexact, full_output=True
 def quad_vec[InexactT: npc.inexact](
     f: _Fun[onp.Array1D[InexactT]],
-    a: float,
-    b: float,
+    a: onp.ToFloat,
+    b: onp.ToFloat,
     epsabs: float = 1e-200,
     epsrel: float = 1e-08,
     norm: _Norm = "2",
@@ -187,8 +187,8 @@ def quad_vec[InexactT: npc.inexact](
 @overload  # 2d T:inexact
 def quad_vec[InexactT: npc.inexact](
     f: _Fun[onp.Array2D[InexactT]],
-    a: float,
-    b: float,
+    a: onp.ToFloat,
+    b: onp.ToFloat,
     epsabs: float = 1e-200,
     epsrel: float = 1e-08,
     norm: _Norm = "2",
@@ -204,8 +204,8 @@ def quad_vec[InexactT: npc.inexact](
 @overload  # 2d T:inexact, full_output=True
 def quad_vec[InexactT: npc.inexact](
     f: _Fun[onp.Array2D[InexactT]],
-    a: float,
-    b: float,
+    a: onp.ToFloat,
+    b: onp.ToFloat,
     epsabs: float = 1e-200,
     epsrel: float = 1e-08,
     norm: _Norm = "2",
@@ -221,8 +221,8 @@ def quad_vec[InexactT: npc.inexact](
 @overload  # Nd T:inexact
 def quad_vec[InexactT: npc.inexact](
     f: _Fun[onp.ArrayND[InexactT] | InexactT],
-    a: float,
-    b: float,
+    a: onp.ToFloat,
+    b: onp.ToFloat,
     epsabs: float = 1e-200,
     epsrel: float = 1e-08,
     norm: _Norm = "2",
@@ -238,8 +238,8 @@ def quad_vec[InexactT: npc.inexact](
 @overload  # Nd T:inexact, full_output=True
 def quad_vec[InexactT: npc.inexact](
     f: _Fun[onp.ArrayND[InexactT] | InexactT],
-    a: float,
-    b: float,
+    a: onp.ToFloat,
+    b: onp.ToFloat,
     epsabs: float = 1e-200,
     epsrel: float = 1e-08,
     norm: _Norm = "2",
@@ -255,8 +255,8 @@ def quad_vec[InexactT: npc.inexact](
 @overload  # 0d +integer
 def quad_vec(
     f: _Fun[npc.integer | np.bool],
-    a: float,
-    b: float,
+    a: onp.ToFloat,
+    b: onp.ToFloat,
     epsabs: float = 1e-200,
     epsrel: float = 1e-08,
     norm: _Norm = "2",
@@ -272,8 +272,8 @@ def quad_vec(
 @overload  # 0d +integer, full_output=True
 def quad_vec(
     f: _Fun[npc.integer | np.bool],
-    a: float,
-    b: float,
+    a: onp.ToFloat,
+    b: onp.ToFloat,
     epsabs: float = 1e-200,
     epsrel: float = 1e-08,
     norm: _Norm = "2",
@@ -289,8 +289,8 @@ def quad_vec(
 @overload  # ?d +integer  (mypy & pyright workaround)
 def quad_vec(
     f: _Fun[onp.ArrayND[npc.integer | np.bool, _JustAnyShape]],
-    a: float,
-    b: float,
+    a: onp.ToFloat,
+    b: onp.ToFloat,
     epsabs: float = 1e-200,
     epsrel: float = 1e-08,
     norm: _Norm = "2",
@@ -306,8 +306,8 @@ def quad_vec(
 @overload  # ?d +integer, full_output=True  (mypy & pyright workaround)
 def quad_vec(
     f: _Fun[onp.ArrayND[npc.integer | np.bool, _JustAnyShape]],
-    a: float,
-    b: float,
+    a: onp.ToFloat,
+    b: onp.ToFloat,
     epsabs: float = 1e-200,
     epsrel: float = 1e-08,
     norm: _Norm = "2",
@@ -323,8 +323,8 @@ def quad_vec(
 @overload  # 1d +integer
 def quad_vec(
     f: _Fun[onp.Array1D[npc.integer | np.bool]],
-    a: float,
-    b: float,
+    a: onp.ToFloat,
+    b: onp.ToFloat,
     epsabs: float = 1e-200,
     epsrel: float = 1e-08,
     norm: _Norm = "2",
@@ -340,8 +340,8 @@ def quad_vec(
 @overload  # 1d +integer, full_output=True
 def quad_vec(
     f: _Fun[onp.Array1D[npc.integer | np.bool]],
-    a: float,
-    b: float,
+    a: onp.ToFloat,
+    b: onp.ToFloat,
     epsabs: float = 1e-200,
     epsrel: float = 1e-08,
     norm: _Norm = "2",
@@ -357,8 +357,8 @@ def quad_vec(
 @overload  # 2d +integer
 def quad_vec(
     f: _Fun[onp.Array2D[npc.integer | np.bool]],
-    a: float,
-    b: float,
+    a: onp.ToFloat,
+    b: onp.ToFloat,
     epsabs: float = 1e-200,
     epsrel: float = 1e-08,
     norm: _Norm = "2",
@@ -374,8 +374,8 @@ def quad_vec(
 @overload  # 2d +integer, full_output=True
 def quad_vec(
     f: _Fun[onp.Array2D[npc.integer | np.bool]],
-    a: float,
-    b: float,
+    a: onp.ToFloat,
+    b: onp.ToFloat,
     epsabs: float = 1e-200,
     epsrel: float = 1e-08,
     norm: _Norm = "2",
@@ -391,8 +391,8 @@ def quad_vec(
 @overload  # 0d float
 def quad_vec(
     f: _Fun[float],
-    a: float,
-    b: float,
+    a: onp.ToFloat,
+    b: onp.ToFloat,
     epsabs: float = 1e-200,
     epsrel: float = 1e-08,
     norm: _Norm = "2",
@@ -408,8 +408,8 @@ def quad_vec(
 @overload  # 0d float, full_output=True
 def quad_vec(
     f: _Fun[float],
-    a: float,
-    b: float,
+    a: onp.ToFloat,
+    b: onp.ToFloat,
     epsabs: float = 1e-200,
     epsrel: float = 1e-08,
     norm: _Norm = "2",
@@ -425,8 +425,8 @@ def quad_vec(
 @overload  # Nd +float64
 def quad_vec(
     f: _Fun[onp.ArrayND[np.float64 | npc.integer | np.bool] | op.JustFloat],
-    a: float,
-    b: float,
+    a: onp.ToFloat,
+    b: onp.ToFloat,
     epsabs: float = 1e-200,
     epsrel: float = 1e-08,
     norm: _Norm = "2",
@@ -442,8 +442,8 @@ def quad_vec(
 @overload  # Nd +float64, full_output=True
 def quad_vec(
     f: _Fun[onp.ArrayND[np.float64 | npc.integer | np.bool] | op.JustFloat],
-    a: float,
-    b: float,
+    a: onp.ToFloat,
+    b: onp.ToFloat,
     epsabs: float = 1e-200,
     epsrel: float = 1e-08,
     norm: _Norm = "2",
@@ -459,8 +459,8 @@ def quad_vec(
 @overload  # 0d complex
 def quad_vec(
     f: _Fun[complex],
-    a: float,
-    b: float,
+    a: onp.ToFloat,
+    b: onp.ToFloat,
     epsabs: float = 1e-200,
     epsrel: float = 1e-08,
     norm: _Norm = "2",
@@ -476,8 +476,8 @@ def quad_vec(
 @overload  # 0d complex, full_output=True
 def quad_vec(
     f: _Fun[op.JustComplex],
-    a: float,
-    b: float,
+    a: onp.ToFloat,
+    b: onp.ToFloat,
     epsabs: float = 1e-200,
     epsrel: float = 1e-08,
     norm: _Norm = "2",
