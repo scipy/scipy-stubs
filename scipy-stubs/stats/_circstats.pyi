@@ -269,19 +269,31 @@ def directional_stats[ScalarT: npc.floating](
 ) -> DirectionalStats[onp.ArrayND[ScalarT], ScalarT | Any]: ...
 @overload  # ?d +integer
 def directional_stats(
-    samples: onp.ArrayND[npc.integer | np.bool, _JustAnyShape], *, axis: SupportsIndex = 0, normalize: bool = True
+    samples: onp.ArrayND[npc.integer | np.bool, _JustAnyShape] | Sequence[onp.ArrayND[npc.integer | np.bool, _JustAnyShape]],
+    *,
+    axis: SupportsIndex = 0,
+    normalize: bool = True,
 ) -> DirectionalStats[onp.ArrayND[np.float64], np.float64 | Any]: ...
 @overload  # ?d ~c128
 def directional_stats(
-    samples: onp.ArrayND[npc.complexfloating128, _JustAnyShape], *, axis: SupportsIndex = 0, normalize: bool = True
+    samples: onp.ArrayND[npc.complexfloating128, _JustAnyShape] | Sequence[onp.ArrayND[npc.complexfloating128, _JustAnyShape]],
+    *,
+    axis: SupportsIndex = 0,
+    normalize: bool = True,
 ) -> DirectionalStats[onp.ArrayND[np.complex128], np.float64 | Any]: ...
 @overload  # ?d ~c64
 def directional_stats(
-    samples: onp.ArrayND[npc.complexfloating64, _JustAnyShape], *, axis: SupportsIndex = 0, normalize: bool = True
+    samples: onp.ArrayND[npc.complexfloating64, _JustAnyShape] | Sequence[onp.ArrayND[npc.complexfloating64, _JustAnyShape]],
+    *,
+    axis: SupportsIndex = 0,
+    normalize: bool = True,
 ) -> DirectionalStats[onp.ArrayND[np.complex64], np.float32 | Any]: ...
 @overload  # ?d ~c160
 def directional_stats(
-    samples: onp.ArrayND[npc.complexfloating160, _JustAnyShape], *, axis: SupportsIndex = 0, normalize: bool = True
+    samples: onp.ArrayND[npc.complexfloating160, _JustAnyShape] | Sequence[onp.ArrayND[npc.complexfloating160, _JustAnyShape]],
+    *,
+    axis: SupportsIndex = 0,
+    normalize: bool = True,
 ) -> DirectionalStats[onp.ArrayND[np.clongdouble], np.longdouble | Any]: ...
 @overload  # 2d +T@floating
 def directional_stats[ScalarT: npc.floating](
