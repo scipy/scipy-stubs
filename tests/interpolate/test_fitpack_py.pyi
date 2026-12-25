@@ -121,4 +121,6 @@ assert_type(bisplrep(_f64_1d, _f64_1d, _f64_1d, full_output=True), tuple[_OutTCK
 # bisplev
 
 assert_type(bisplev(2.5, 2.5, tck_1d), np.float64)
+assert_type(bisplev(2.5, _f64_1d, tck_1d), _Float1D)
+assert_type(bisplev(_f64_1d, 2.5, tck_1d), _Float2D)
 assert_type(bisplev(_f64_1d, _f64_1d, tck_1d), _Float2D)
