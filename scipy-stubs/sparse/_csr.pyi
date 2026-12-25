@@ -115,23 +115,23 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         *,
         maxprint: int | None = None,
     ) -> None: ...
-    @overload  # 2-d array-like (know dtype)
-    def __init__[ST: _Scalar](
+    @overload  # (data, ij) | (data, indices, indptr) (know dtype)
+    def __init__[ST: _Scalar, IndexT: onp.ToJustInt1D](
         self: csr_array[ST, tuple[int, int]],
         /,
-        arg1: onp.ToArray2D[ST, ST],
-        shape: _ToShape2D | None = None,
+        arg1: _ToData[onp.ToArray1D[ST, ST], IndexT],
+        shape: _ToShapeND | None = None,
         dtype: None = None,
         copy: bool = False,
         *,
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d array-like (know dtype)
-    def __init__[ST: _Scalar, IndexT: onp.ToJustInt1D](
+    def __init__[ST: _Scalar](
         self: csr_array[ST, tuple[int, int]],
         /,
-        arg1: _ToData[onp.ToArray1D[ST, ST], IndexT],
-        shape: _ToShapeND | None = None,
+        arg1: onp.ToArray2D[ST, ST],
+        shape: _ToShape2D | None = None,
         dtype: None = None,
         copy: bool = False,
         *,

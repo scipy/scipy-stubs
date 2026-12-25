@@ -20,6 +20,7 @@ _py_c_2d: list[list[complex]]
 
 _f32_1d: onp.Array1D[np.float32]
 _f32_nd: onp.ArrayND[np.float32]
+_i32_1d: onp.Array1D[np.int32]
 _b_2d: onp.Array2D[np.bool]
 _i_2d: onp.Array2D[np.intp]
 
@@ -116,6 +117,7 @@ assert_type(csr_array((_py_i_1d, (_py_i_1d, _py_i_1d))), csr_array[np.int64])
 assert_type(csr_array((_py_f_1d, (_py_i_1d, _py_i_1d))), csr_array[np.float64])
 assert_type(csr_array((_py_c_1d, (_py_i_1d, _py_i_1d))), csr_array[np.complex128])
 assert_type(csr_array((_f32_1d, [_py_i_1d, _py_i_1d])), csr_array[np.float32])
+assert_type(csr_array((_f32_1d, _i32_1d, _i32_1d)), csr_array[np.float32])
 # pyrefly: ignore [no-matching-overload]
 csr_array((_py_b_2d, (_py_i_1d, _py_i_1d)))  # type: ignore[type-var] # pyright: ignore[reportArgumentType, reportCallIssue]
 # pyrefly: ignore [no-matching-overload]
