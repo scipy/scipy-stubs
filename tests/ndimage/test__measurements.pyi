@@ -35,6 +35,7 @@ _f16_2d: onp.Array2D[np.float16]
 _f32_2d: onp.Array2D[np.float32]
 _f64_0d: np.float64
 _f64_2d: onp.Array2D[np.float64]
+_f64_nd: onp.ArrayND[np.float64]
 _f80_2d: onp.Array2D[np.float128]
 _c64_2d: onp.Array2D[np.complex64]
 _c128_2d: onp.Array2D[np.complex128]
@@ -62,8 +63,10 @@ assert_type(label(_u8_2d, output=_u8_2d), int)
 assert_type(label(_u8_2d, output=_f64_2d), int)
 
 # no output -> (labeled_array, num_features)
-assert_type(label(_f64_2d), tuple[onp.ArrayND[np.int32], int])
-assert_type(label(_i32_2d), tuple[onp.ArrayND[np.int32], int])
+assert_type(label(_f64_2d), tuple[onp.Array2D[np.int32], int])
+assert_type(label(_i32_2d), tuple[onp.Array2D[np.int32], int])
+assert_type(label(_f64_nd), tuple[onp.ArrayND[np.int32], int])
+assert_type(label(_py_i_2d), tuple[onp.ArrayND[np.int32], int])
 
 # output dtype -> (labeled_array of that dtype, num_features)
 assert_type(label(_f64_2d, output=np.uint32), tuple[onp.ArrayND[np.uint32], int])
