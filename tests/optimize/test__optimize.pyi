@@ -44,6 +44,7 @@ _c64_1d: onp.Array1D[np.complex64]
 
 def _f(x: _Float1D, /) -> float: ...
 def _f_vec(x: _Float1D, /) -> _Float1D: ...
+def _f_size1(x: _Float1D, /) -> onp.Array1D[np.float64]: ...
 def _f0d(x: float, /) -> float: ...
 def _fprime(x: _Float1D, /) -> _Float1D: ...
 def _grad(x: _Float1D, /) -> list[float]: ...
@@ -140,6 +141,7 @@ _py_f2_n: list[tuple[float, float]]
 
 assert_type(brute(_f, _py_f2_1), _Float1D)
 assert_type(brute(_f, _py_f2_2), _Float1D)
+assert_type(brute(_f_size1, _py_f2_1), _Float1D)
 assert_type(brute(_f, _py_f2_1, finish=None), np.float64)
 assert_type(brute(_f, _py_f2_1, full_output=True, finish=None), tuple[np.float64, np.float64, _Float1D, _Float1D])
 assert_type(brute(_f, _py_f2_2, full_output=True), tuple[_Float1D, np.float64, _Float3D, onp.Array2D[np.float64 | Any]])
@@ -158,6 +160,7 @@ assert_type(brute(_f, _f64_2d, full_output=True), tuple[_Float1D | Any, np.float
 
 assert_type(fmin(_f, _x0), _Float1D)
 assert_type(fmin(lambda x: x[0], _x0), _Float1D)
+assert_type(fmin(_f_size1, _x0), _Float1D)
 assert_type(fmin(_f, _x0, retall=True), tuple[_Float1D, _AllVecs])
 assert_type(fmin(_f, _x0, full_output=True), tuple[_Float1D, np.float64, int, int, _WarnFlag])
 assert_type(fmin(_f, _x0, full_output=True, retall=True), tuple[_Float1D, np.float64, int, int, _WarnFlag, _AllVecs])
