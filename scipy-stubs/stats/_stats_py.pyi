@@ -167,7 +167,7 @@ type _AsFloat32StrictND = onp.ArrayND[np.float32, _JustAnyShape]
 
 type _ToGenericND[ScalarT: np.generic] = onp.ArrayND[ScalarT] | Sequence[onp.ArrayND[ScalarT] | ScalarT]
 type _ToFloatOrND = onp.ToFloat | onp.ToFloatND
-type _JustScalar[ScalarT: np.generic] = op.Just[ScalarT] | op.JustFloat | op.JustInt
+type _JustScalar[ScalarT: np.generic] = op.Just[ScalarT] | op.Just[float] | op.Just[int]
 type _JustOrND[ScalarT: np.generic] = _JustScalar[ScalarT] | op.Just[onp.ArrayND[ScalarT]]
 type _AsFloat64OrND = float | npc.floating64 | onp.ToInt | onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool]
 
