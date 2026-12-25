@@ -68,6 +68,7 @@ type _ToTFContInexact = tuple[_ToComplex012D, _ToComplex01D]
 type _ToTFContInexact64 = tuple[_ToC128Max2D, _ToC128Max1D]
 # numerator, denominator, dt
 type _ToTFDisc = tuple[_ToFloat012D, _ToComplex01D, onp.ToFloat]
+type _ToTFDiscInexact = tuple[_ToComplex012D, _ToComplex01D, onp.ToFloat]
 
 # zeros, poles, gain
 type _ToZPKContFloat = tuple[_ToFloat01D, _ToFloat01D, onp.ToFloat]
@@ -1131,9 +1132,11 @@ def dstep(
 ) -> tuple[onp.Array1D[np.float64], tuple[onp.Array2D[np.float64], ...]]: ...
 
 #
-def dbode(system: dlti | _ToDLTI, w: onp.ToFloat1D | None = None, n: int = 100) -> _Tuple3[onp.Array1D[np.float64 | Any]]: ...
+def dbode(
+    system: dlti | _ToTFDiscInexact | _ToDLTI, w: onp.ToFloat1D | None = None, n: int = 100
+) -> _Tuple3[onp.Array1D[np.float64 | Any]]: ...
 
 #
 def dfreqresp(
-    system: dlti | _ToDLTI, w: onp.ToFloat1D | None = None, n: int = 10_000, whole: onp.ToBool = False
+    system: dlti | _ToTFDiscInexact | _ToDLTI, w: onp.ToFloat1D | None = None, n: int = 10_000, whole: onp.ToBool = False
 ) -> tuple[onp.Array1D[np.float64 | Any], onp.Array1D[np.complex128 | Any]]: ...
