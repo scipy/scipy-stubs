@@ -299,13 +299,13 @@ type _ToSubFloat_D = _ToSubFloat | _ToSubFloatND
 type _SubFloat32 = np.float16 | npc.integer16 | npc.integer8 | np.bool  # -> float32
 type _SubFloat64 = npc.integer32 | npc.integer64  # -> float64
 type _ToSubFloat32 = bool | _SubFloat32
-type _ToSubFloat64 = op.JustFloat | op.JustInt | _SubFloat64
+type _ToSubFloat64 = op.JustFloat | op.JustInt | np.float64 | _SubFloat64
 type _ToSubFloat32ND = _ToND[_SubFloat32, bool]
 type _ToSubFloat64ND = _ToND[_SubFloat64, op.JustFloat | op.JustInt]
 type _ToFloat64NoF32 = op.JustFloat | np.float64 | onp.ToInt
 
 type _ToSubComplex = op.JustComplex | _ToSubFloat  # does not overlap with complex64 | complex128
-type _ToSubComplex128 = op.JustComplex | _ToSubFloat64
+type _ToSubComplex128 = op.JustComplex | np.complex128 | _ToSubFloat64
 type _ToSubComplex128ND = _ToND[_SubFloat64, op.JustComplex | op.JustFloat | op.JustInt]
 
 type _ToND[CoT: np.generic, ToT] = onp.CanArrayND[CoT] | onp.SequenceND[onp.CanArrayND[CoT]] | onp.SequenceND[ToT]
@@ -784,7 +784,7 @@ class _UFunc11dfg[NameT: LiteralString](_UFunc11[NameT]):
     def types(self, /) -> list[L["d->d", "f->f", "g->g"]]: ...
     #
     @overload  # scalar, +f64
-    def __call__(self, x: _ToSubFloat, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.float64: ...
+    def __call__(self, x: _ToSubFloat | np.float64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.float64: ...
     @overload  # Nd, +f64
     def __call__(self, x: _ToSubFloatND, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> _Float64ND: ...
     @overload  # f32 | f64 | g (scalar | Nd)
@@ -809,7 +809,7 @@ class _UFunc11c[NameT: LiteralString](_UFunc11[NameT]):
     def types(self, /) -> list[L["F->F", "D->D"]]: ...
     #
     @overload
-    def __call__(self, x: _ToSubComplex128 | np.float64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.complex128: ...
+    def __call__(self, x: _ToSubComplex128, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.complex128: ...
     @overload
     def __call__(self, x: _ToSubComplex128ND, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> _Complex128ND: ...
     @overload
@@ -836,7 +836,7 @@ class _UFunc11fc[NameT: LiteralString](_UFunc11[NameT]):
     @overload
     def __call__(self, x: _ToSubFloat64ND, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> _Float64ND: ...
     @overload
-    def __call__(self, x: op.JustComplex, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.complex128: ...
+    def __call__(self, x: op.JustComplex | np.complex128, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.complex128: ...
     @overload
     def __call__[ST: _Inexact_D](self, x: ST, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> ST: ...
     @overload
@@ -1225,7 +1225,7 @@ class _UFunc21fc1[NameT: LiteralString](_UFunc21[NameT]):
     ) -> np.complex128: ...
     @overload
     def __call__(
-        self, a: _ToFloat64NoF32, b: op.JustComplex, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
+        self, a: _ToFloat64NoF32, b: op.JustComplex | np.complex128, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
     ) -> np.complex128: ...
     @overload
     def __call__[ST: _Complex_D](self, a: _ToFloat32NoI64, b: ST, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> ST: ...
@@ -1249,6 +1249,15 @@ class _UFunc21fc1[NameT: LiteralString](_UFunc21[NameT]):
     def __call__(
         self, a: onp.ToFloat64, b: onp.ToFloat64, /, out: _Out1[None] = None, **kw: Unpack[_Kw21fc1]
     ) -> np.float64 | Any: ...
+    @overload
+    def __call__(
+        self,
+        a: onp.ToFloat64,
+        b: op.JustComplex | np.complex64 | np.complex128,
+        /,
+        out: _Out1[None] = None,
+        **kw: Unpack[_Kw21fc1],
+    ) -> np.complex128 | Any: ...
     @overload
     def __call__(
         self, a: _ToFloat64OrND, b: onp.ToFloat64_ND, /, out: _Out1[None] = None, **kw: Unpack[_Kw21fc1]
@@ -1301,7 +1310,7 @@ class _UFunc21ldfc1[NameT: LiteralString](_UFunc21[NameT]):
     def __call__(self, a: np.float64, b: np.complex64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.complex128: ...
     @overload
     def __call__(
-        self, a: _ToFloat64NoF32, b: op.JustComplex, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
+        self, a: _ToFloat64NoF32, b: op.JustComplex | np.complex128, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
     ) -> np.complex128: ...
     @overload
     def __call__[ST: _Complex_D](self, a: _ToFloat32, b: ST, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> ST: ...
@@ -1321,6 +1330,15 @@ class _UFunc21ldfc1[NameT: LiteralString](_UFunc21[NameT]):
     def __call__(
         self, a: onp.ToFloat64, b: onp.ToFloat64, /, out: _Out1[None] = None, **kw: Unpack[_Kw21fc1]
     ) -> np.float64 | Any: ...
+    @overload
+    def __call__(
+        self,
+        a: onp.ToFloat64,
+        b: op.JustComplex | np.complex64 | np.complex128,
+        /,
+        out: _Out1[None] = None,
+        **kw: Unpack[_Kw21fc1],
+    ) -> np.complex128 | Any: ...
     @overload
     def __call__(
         self, a: _ToFloat64OrND, b: onp.ToFloat64_ND, /, out: _Out1[None] = None, **kw: Unpack[_Kw21fc1]
@@ -1721,7 +1739,13 @@ class _UFunc31fc1[NameT: LiteralString](_UFunc31[NameT]):
     ) -> np.complex128: ...
     @overload
     def __call__(
-        self, n: _ToFloat64NoF32, a: _ToFloat64NoF32, x: op.JustComplex, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
+        self,
+        n: _ToFloat64NoF32,
+        a: _ToFloat64NoF32,
+        x: op.JustComplex | np.complex128,
+        /,
+        out: _Out1[None] = None,
+        **kw: Unpack[_KwBase],
     ) -> np.complex128: ...
     @overload
     def __call__[ST: _Complex_D](
@@ -1863,7 +1887,13 @@ class _UFunc31ldfc1[NameT: LiteralString](_UFunc31[NameT]):
     ) -> np.complex128: ...
     @overload
     def __call__(
-        self, n: _ToFloat64NoF32, a: _ToFloat64NoF32, x: op.JustComplex, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
+        self,
+        n: _ToFloat64NoF32,
+        a: _ToFloat64NoF32,
+        x: op.JustComplex | np.complex128,
+        /,
+        out: _Out1[None] = None,
+        **kw: Unpack[_KwBase],
     ) -> np.complex128: ...
     @overload
     def __call__[ST: _Complex_D](
@@ -2505,7 +2535,7 @@ class _UFunc41fc1[NameT: LiteralString](_UFunc41[NameT]):
         n: _ToFloat64NoF32,
         a: _ToFloat64NoF32,
         b: _ToFloat64NoF32,
-        x: op.JustComplex,
+        x: op.JustComplex | np.complex128,
         /,
         out: _Out1[None] = None,
         **kw: Unpack[_KwBase],
@@ -2867,7 +2897,7 @@ class _UFunc41ldfc1[NameT: LiteralString](_UFunc41[NameT]):
         n: _ToFloat64NoF32,
         a: _ToFloat64NoF32,
         b: _ToFloat64NoF32,
-        x: op.JustComplex,
+        x: op.JustComplex | np.complex128,
         /,
         out: _Out1[None] = None,
         **kw: Unpack[_KwBase],

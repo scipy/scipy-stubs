@@ -27,6 +27,9 @@ _f4: np.float32
 _f8: np.float64
 _c8: np.complex64
 _c16: np.complex128
+_f_f8: float | np.float64
+_c_c16: complex | np.complex128
+_f8_c16: np.float64 | np.complex128
 
 _any_nd: onp.ArrayND[Any]
 _b1_nd: onp.ArrayND[np.bool]
@@ -87,6 +90,7 @@ assert_type(sp.cbrt([0]), _Float64ND)
 assert_type(sp.cbrt(0.0), np.float64)
 assert_type(sp.cbrt([0.0]), _Float64ND)
 assert_type(sp.cbrt(_f8, dtype=np.float32), np.float64 | Any)
+assert_type(sp.cbrt(_f_f8), np.float64)
 # pyrefly: ignore [no-matching-overload]
 sp.cbrt(0j)  # type:ignore[call-overload]  # pyright: ignore[reportArgumentType, reportCallIssue]
 sp.cbrt([0j])  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
@@ -141,18 +145,21 @@ assert_type(sp.logit(0), np.float64)
 assert_type(sp.logit([0]), _Float64ND)
 assert_type(sp.logit(0.0), np.float64)
 assert_type(sp.logit([0.0]), _Float64ND)
+assert_type(sp.logit(_f_f8), np.float64)
 
 # _UFunc11c - TODO: wofz
 assert_type(sp.wofz(_f8), np.complex128)
 assert_type(sp.wofz(1j), np.complex128)
 assert_type(sp.wofz(_i4_nd), _Complex128ND)
 assert_type(sp.wofz(_c16, dtype=np.complex64), np.complex128 | Any)
+assert_type(sp.wofz(_c_c16), np.complex128)
 
 # _UFunc11fc - TODO: erf
 assert_type(sp.erf(_i4), np.float64)
 assert_type(sp.erf(_i4_nd), _Float64ND)
 assert_type(sp.erf(_f8, dtype=np.float32), np.float64 | Any)
 assert_type(sp.erf(_c16, dtype=np.complex64), np.complex128 | Any)
+assert_type(sp.erf(_c_c16), np.complex128)
 
 # _UFunc12 - TODO
 
@@ -261,6 +268,9 @@ assert_type(sp.jv(_i4, _c8), np.complex128)
 assert_type(sp.jv(_i4, _c8_1d), onp.Array1D[np.complex128])
 assert_type(sp.jv(_i4, _c16_1d), onp.Array1D[np.complex128])
 assert_type(sp.jv(2.0, _f8, dtype=np.float32), np.float64 | Any)
+assert_type(sp.jv(2.0, _c8, dtype=np.complex64), np.complex128 | Any)
+assert_type(sp.jv(2.0, _c_c16), np.complex128)
+assert_type(sp.jv(2.0, _f8_c16), np.float64 | np.complex128)
 
 # _UFunc21ldfc1
 assert_type(sp.eval_legendre.ntypes, L[7])
@@ -281,6 +291,8 @@ assert_type(sp.eval_legendre(1.0, _i4_nd), _Float64ND)
 assert_type(sp.eval_legendre(_f8_nd, _f8), _Float64ND)
 assert_type(sp.eval_legendre(_f8, _f8_nd), _Float64ND)
 assert_type(sp.eval_legendre(2.0, _f8, dtype=np.float32), np.float64 | Any)
+assert_type(sp.eval_legendre(_f8, _c16, signature="fF->F"), np.complex128 | Any)
+assert_type(sp.eval_legendre(2.0, _c_c16), np.complex128)
 
 # _UFunc21fc2
 assert_type(sp.xlogy(_f4_nd, 2.0), _Float32ND)
@@ -407,6 +419,7 @@ assert_type(sp.hyp1f1(_f8_nd, _f8, _f8), _Float64ND)
 assert_type(sp.hyp1f1(_f8, _f8_nd, _f8), _Float64ND)
 assert_type(sp.hyp1f1(_f8, _f8, _f8_nd), _Float64ND)
 assert_type(sp.hyp1f1(1.0, 2.0, _f8, dtype=np.float32), np.float64 | Any)
+assert_type(sp.hyp1f1(1.0, 2.0, _c_c16), np.complex128)
 
 # _UFunc31lddfc1
 assert_type(sp.eval_gegenbauer.ntypes, L[7])
@@ -428,6 +441,7 @@ assert_type(sp.eval_gegenbauer(_f8_nd, _f8, _f8), _Float64ND)
 assert_type(sp.eval_gegenbauer(_f8, _f8_nd, _f8), _Float64ND)
 assert_type(sp.eval_gegenbauer(_f8, _f8, _f8_nd), _Float64ND)
 assert_type(sp.eval_gegenbauer(1.0, 2.0, _f8, dtype=np.float32), np.float64 | Any)
+assert_type(sp.eval_gegenbauer(1.0, 2.0, _c_c16), np.complex128)
 
 # _UFunc31fc3
 assert_type(sp.elliprd(1, 2.0, 3.0), np.float64)
@@ -468,6 +482,7 @@ assert_type(sp.hyp2f1(_f8, _f8_nd, _f8, _f8), _Float64ND)
 assert_type(sp.hyp2f1(_f8, _f8, _f8_nd, _f8), _Float64ND)
 assert_type(sp.hyp2f1(_f8, _f8, _f8, _f8_nd), _Float64ND)
 assert_type(sp.hyp2f1(1.0, 2.0, 3.0, _f8, dtype=np.float32), np.float64 | Any)
+assert_type(sp.hyp2f1(1.0, 2.0, 3.0, _c_c16), np.complex128)
 
 # _UFunc41ldfc1
 assert_type(sp.eval_jacobi.ntypes, L[7])
@@ -477,6 +492,7 @@ assert_type(sp.eval_jacobi(_i4_nd, 2.0, 3.0, _f4), _Float64ND)
 assert_type(sp.eval_jacobi(1, 2.0, 3.0, _f4_nd), _Float64ND)
 assert_type(sp.eval_jacobi(2.0, 2.0, 3.0, _f4), np.float32)
 assert_type(sp.eval_jacobi(2.0, 2.0, 3.0, _f8, dtype=np.float32), np.float64 | Any)
+assert_type(sp.eval_jacobi(2.0, 2.0, 3.0, _c_c16), np.complex128)
 assert_type(sp.eval_jacobi(1, 2.0, 3.0, _c8), np.complex64)
 assert_type(sp.eval_jacobi(1, _f8, 3.0, _c16), np.complex128)
 assert_type(sp.eval_jacobi(_f8, 2.0, 3.0, _c8), np.complex128)
