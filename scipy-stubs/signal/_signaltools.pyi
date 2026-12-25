@@ -1560,6 +1560,16 @@ def envelope[ScalarT: np.float32 | np.float64 | npc.floating80 | npc.complexfloa
     axis: int = -1,
 ) -> onp.ArrayND[ScalarT]: ...
 @overload
+def envelope(
+    z: onp.ArrayND[npc.integer | np.bool],
+    bp_in: tuple[int | None, int | None] = (1, None),
+    *,
+    n_out: int | None = None,
+    squared: bool = False,
+    residual: _ResidualKind = "lowpass",
+    axis: int = -1,
+) -> onp.ArrayND[np.float64]: ...
+@overload
 def envelope[ShapeT: tuple[int, ...]](
     z: onp.ArrayND[np.float16 | np.complex64, ShapeT],
     bp_in: tuple[int | None, int | None] = (1, None),
@@ -1581,7 +1591,7 @@ def envelope[FloatT: np.float32 | np.float64 | npc.floating80, ShapeT: tuple[int
 ) -> onp.ArrayND[FloatT, ShapeT]: ...
 @overload
 def envelope[ShapeT: tuple[int, ...]](
-    z: onp.ArrayND[npc.complexfloating128, ShapeT],
+    z: onp.ArrayND[npc.complexfloating128 | npc.integer | np.bool, ShapeT],
     bp_in: tuple[int | None, int | None] = (1, None),
     *,
     n_out: int | None = None,
