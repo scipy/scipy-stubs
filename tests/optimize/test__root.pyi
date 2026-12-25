@@ -54,6 +54,7 @@ assert_type(root(_fn_f_1_12, _x0_f, method="lm", jac=True).x, onp.Array1D[np.flo
 # df-sane
 
 assert_type(root(_fn_f_1_1, _x0_f, method="df-sane").x, onp.Array1D[np.float64])
+assert_type(root(_fn_f_n_1, _x0_f, method="DF-SANE").x, onp.ArrayND[np.float64])
 assert_type(root(_fn_f_n_1, _x0_f, method="df-sane", options={"eta_strategy": _eta}).x, onp.ArrayND[np.float64])
 assert_type(root(_fn_c_n_1, _x0_c, method="df-sane").x, onp.ArrayND[np.complex128])
 
