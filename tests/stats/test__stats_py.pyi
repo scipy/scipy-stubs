@@ -88,6 +88,7 @@ from scipy.stats._stats_py import (
 
 ###
 
+_bool_0d: np.bool
 _bool_1d: onp.Array1D[np.bool]
 _bool_2d: onp.Array2D[np.bool]
 _bool_3d: onp.Array3D[np.bool]
@@ -1238,6 +1239,7 @@ assert_type(ttest_ind_from_stats(0.0, 1.0, 10, 0.0, 1.0, 10), Ttest_indResult[np
 assert_type(ttest_ind_from_stats(0, 1, 10, 0, 1, 10), Ttest_indResult[np.float64])
 assert_type(ttest_ind_from_stats(_f64_0d, 1.0, _i64_0d, 0.0, 1.0, 10), Ttest_indResult[np.float64])
 assert_type(ttest_ind_from_stats(0.0, 1.0, 10.0, 0.0, 1.0, _f64_0d), Ttest_indResult[np.float64])
+assert_type(ttest_ind_from_stats(0.0, 1.0, 10, 0.0, 1.0, 10, equal_var=_bool_0d), Ttest_indResult[np.float64])
 assert_type(ttest_ind_from_stats(_f32_0d, 1.0, 10, 0.0, 1.0, 10), Ttest_indResult[np.float32])
 assert_type(ttest_ind_from_stats(_f32_0d, 1.0, _f64_0d, 0.0, 1.0, _f64_0d), Ttest_indResult[np.float64 | Any])
 
