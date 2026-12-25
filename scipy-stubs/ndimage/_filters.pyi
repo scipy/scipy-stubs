@@ -44,13 +44,25 @@ type _Modes = _Mode | Sequence[_Mode]
 type _Ints = onp.ToInt | onp.ToInt1D
 type _AnyOutput = onp.ArrayND[npc.number | np.bool] | onp.AnyDType
 
-type _FilterFunc1D = Callable[Concatenate[onp.Array1D[np.float64], onp.Array1D[np.float64], ...], Unused]
-type _FilterFuncND = Callable[Concatenate[onp.Array1D[np.float64], ...], onp.ToComplex | onp.ToComplexND]
-type _Derivative[DTypeT: np.dtype[np.bool | npc.number], _ScalarT: np.bool | npc.number] = Callable[
-    # (input, axis, output, mode, cval, *extra_arguments, **extra_keywords)
-    Concatenate[np.ndarray[Any, DTypeT], int, onp.Array[Any, _ScalarT] | np.dtype[_ScalarT], _Mode, Any, ...],
-    onp.ArrayND[Any] | None,
-]
+# workaround for https://github.com/python/mypy/issues/22723
+type _FilterFunc1D = (
+    Callable[Concatenate[onp.Array1D[np.float64], onp.Array1D[np.float64], ...], Unused]
+    | Callable[[onp.Array1D[np.float64], onp.Array1D[np.float64]], Unused]
+)
+# workaround for https://github.com/python/mypy/issues/22723
+type _FilterFuncND = (
+    Callable[Concatenate[onp.Array1D[np.float64], ...], onp.ToComplex | onp.ToComplexND]
+    | Callable[[onp.Array1D[np.float64]], onp.ToComplex | onp.ToComplexND]
+)
+# workaround for https://github.com/python/mypy/issues/22723
+type _Derivative[DTypeT: np.dtype[np.bool | npc.number], _ScalarT: np.bool | npc.number] = (
+    Callable[
+        # (input, axis, output, mode, cval, *extra_arguments, **extra_keywords)
+        Concatenate[np.ndarray[Any, DTypeT], int, onp.Array[Any, _ScalarT] | np.dtype[_ScalarT], _Mode, Any, ...],
+        onp.ArrayND[Any] | None,
+    ]
+    | Callable[[np.ndarray[Any, DTypeT], int, onp.Array[Any, _ScalarT] | np.dtype[_ScalarT], _Mode, Any], onp.ArrayND[Any] | None]
+)
 
 _ScalarT = TypeVar("_ScalarT", bound=np.bool | npc.number, default=Any)
 
