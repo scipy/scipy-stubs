@@ -436,4 +436,5 @@ def newton_krylov(
     tol_norm: _TolNorm | None = None,
     line_search: _LineSearch | None = "armijo",
     callback: _Callback | None = None,
+    **kw: object,
 ) -> onp.ArrayND[np.float64 | Any]: ...
