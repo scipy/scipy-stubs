@@ -35,7 +35,7 @@ MAX_FACTOR: Final = 10
 class Radau(OdeSolver[np.float64]):
     max_step: float
     rtol: float
-    atol: float
+    atol: onp.ArrayND[np.float64]
     h_abs: float
     h_abs_old: float | None
     error_norm_old: float | None

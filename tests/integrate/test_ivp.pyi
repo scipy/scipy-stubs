@@ -29,6 +29,7 @@ assert_type(BDF(_f_f64, 0.0, _f64_nd, 10.0, atol=_f64_nd), BDF[np.float64])
 assert_type(BDF(_f_c128, 0.0, _c128_nd, 10.0, atol=_f64_nd), BDF[np.complex128])
 assert_type(BDF(_f_c128, 0.0, _c128_nd, 10.0).dense_output(), DenseOutput[np.complex128])
 assert_type(BDF(_f_c128, 0.0, _c128_nd, 10.0).y, onp.Array1D[np.complex128])
+assert_type(BDF(_f_f64, 0.0, _f64_nd, 10.0).atol, onp.ArrayND[np.float64])
 # DOP853
 assert_type(DOP853(_f_f64, 0.0, _f64_nd, 10.0, rtol=_f64_nd, atol=_f64_nd), DOP853[np.float64])
 assert_type(DOP853(_f_c128, 0.0, _c128_nd, 10.0, rtol=_f64_nd, atol=_f64_nd), DOP853[np.complex128])
@@ -45,6 +46,7 @@ assert_type(RK45(_f_c128, 0.0, _c128_nd, 10.0, rtol=_f64_nd, atol=_f64_nd), RK45
 assert_type(RK45(_f_f64, 0.0, _f64_nd, 10.0).dense_output(), DenseOutput[np.float64])
 assert_type(RK45(_f_c128, 0.0, _c128_nd, 10.0).dense_output(), DenseOutput[np.complex128])
 assert_type(RK45(_f_c128, 0.0, _c128_nd, 10.0).y, onp.Array1D[np.complex128])
+assert_type(RK45(_f_f64, 0.0, _f64_nd, 10.0).atol, onp.ArrayND[np.float64])
 assert_type(_rk45.dense_output(), DenseOutput[np.float64 | Any])
 assert_type(RK45(_f_f64, 0.0, _any_nd, 10.0).dense_output(), DenseOutput[np.float64 | Any])
 assert_type(RK45(_f_f64_list, 0.0, _f_list, 10.0), RK45[np.float64])
@@ -62,6 +64,7 @@ assert_type(LSODA(_f_f64_list, 0.0, _f_list, 10.0), LSODA)
 assert_type(LSODA(_f_f64_list, 0.0, _f_list, 10.0, jac=_jac_list), LSODA)
 # LSODA
 assert_type(Radau(_f_f64, 0.0, _f64_nd, 10.0, atol=_f64_nd), Radau)
+assert_type(Radau(_f_f64, 0.0, _f64_nd, 10.0).atol, onp.ArrayND[np.float64])
 
 ###
 # DenseOutput

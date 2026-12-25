@@ -31,7 +31,7 @@ class RungeKutta(OdeSolver[_ScalarT_co], Generic[_ScalarT_co]):
     K: onp.ArrayND[_ScalarT_co]
     max_step: float
     rtol: float
-    atol: float
+    atol: onp.ArrayND[np.float64]
     h_abs: float
     error_exponent: float
     h_previous: float | None
