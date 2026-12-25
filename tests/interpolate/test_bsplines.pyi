@@ -41,6 +41,7 @@ assert_type(make_lsq_spline(_f64_1d, _f64_1d, _f64_1d), BSpline[np.float64])
 assert_type(make_lsq_spline(_f64_1d, _c128_1d, _f64_1d), BSpline[np.complex128])
 assert_type(make_lsq_spline(_f64_1d, _f64_2d, _f64_1d, clamp_values=(_f64_1d, None)), BSpline[np.float64])
 assert_type(make_lsq_spline(_f64_1d, _c128_1d, _f64_1d, clamp_values=(0.0, 1.0)), BSpline[np.complex128])
+assert_type(make_lsq_spline(_f64_1d, _f64_1d, _f64_1d, clamp_values=[0.0, None]), BSpline[np.float64])
 assert_type(make_lsq_spline(_f64_1d, _f64_c128_1d, _f64_1d, bc_type="periodic"), BSpline[Any])
 
 ###
