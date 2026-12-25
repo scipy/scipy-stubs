@@ -142,8 +142,8 @@ class _coo_base(_data_matrix[_ScalarT_co, _ShapeT_co], _minmax_mixin[_ScalarT_co
     @overload  # ?d  (workaround)
     def __getitem__[ST: _Scalar](self: _coo_base[ST, _JustAnyShape], key: _AsInt, /) -> coo_array[ST] | Any: ...
     @overload
-    def __getitem__[IndexT: npc.integer | np.bool](
-        self, key: slice | EllipsisType | range | list[int] | list[bool] | list[IndexT] | onp.ArrayND[npc.integer] | tuple[()], /
+    def __getitem__[IndexT: int | npc.integer | np.bool](
+        self, key: slice | EllipsisType | range | list[IndexT] | onp.ArrayND[npc.integer] | tuple[()], /
     ) -> Self: ...
     @overload
     def __getitem__[ST: _Scalar](self: _coo_base[ST, tuple[int]], key: _AsInt, /) -> ST: ...
