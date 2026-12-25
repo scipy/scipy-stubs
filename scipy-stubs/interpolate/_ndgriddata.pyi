@@ -23,7 +23,7 @@ class _TreeOptions(TypedDict, total=False):
     compact_nodes: bool
     copy_data: bool
     balanced_tree: bool
-    boxsize: onp.ToFloatND | None
+    boxsize: onp.ToFloat | onp.ToFloatND | None
 
 @type_check_only
 class _QueryOptions(TypedDict, total=False):
