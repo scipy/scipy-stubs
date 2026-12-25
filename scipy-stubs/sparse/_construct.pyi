@@ -2530,7 +2530,7 @@ def random_array(
     dtype: _ToDType | None = None,
     rng: onp.random.ToRNG | None = None,
     data_sampler: _DataSampler | None = None,
-) -> coo_array[Any, Any] | Any: ...
+) -> coo_array[Any, tuple[Any, ...]] | Any: ...
 @overload  # random_state=<given>
 @deprecated("The `random_state` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
 def random_array(
@@ -2541,7 +2541,7 @@ def random_array(
     dtype: _ToDType | None = None,
     random_state: onp.random.ToRNG | None,
     data_sampler: _DataSampler | None = None,
-) -> coo_array[Any, Any] | Any: ...
+) -> coo_array[Any, tuple[Any, ...]] | Any: ...
 
 # NOTE: `random_array` should be prefered over `random`
 @overload  # format: <default>, dtype: <default>
