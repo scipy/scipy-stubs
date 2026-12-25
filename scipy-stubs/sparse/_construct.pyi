@@ -1724,7 +1724,7 @@ def hstack(blocks: Seq[sparray], format: _FmtDOK, dtype: _ToDType) -> _DOKArray2
 def hstack(blocks: Seq[sparray], format: _FmtLIL, dtype: _ToDType) -> lil_array: ...
 @overload
 def hstack(
-    blocks: Seq[_spbase | spmatrix | onp.ToComplex1D | onp.ToComplex2D],
+    blocks: Seq[_spbase | spmatrix | onp.ToComplex1D | onp.ToComplex2D | None],
     format: _Format | None = None,
     dtype: _ToDType | None = None,
 ) -> Incomplete: ...
@@ -1846,7 +1846,7 @@ def vstack(blocks: Seq[sparray], format: _FmtDOK, dtype: _ToDType) -> _DOKArray2
 def vstack(blocks: Seq[sparray], format: _FmtLIL, dtype: _ToDType) -> lil_array: ...
 @overload
 def vstack(
-    blocks: Seq[_spbase | spmatrix | onp.ToComplex1D | onp.ToComplex2D],
+    blocks: Seq[_spbase | spmatrix | onp.ToComplex1D | onp.ToComplex2D | None],
     format: _Format | None = None,
     dtype: _ToDType | None = None,
 ) -> Incomplete: ...
