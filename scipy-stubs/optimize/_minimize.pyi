@@ -29,6 +29,7 @@ type _Fun1D[RT] = Callable[Concatenate[_Float1D, ...], RT] | Callable[[_Float1D]
 # workaround for https://github.com/python/mypy/issues/22723
 type _Fun1Dp[RT] = Callable[Concatenate[_Float1D, _Float1D, ...], RT] | Callable[[_Float1D, _Float1D], RT]
 
+type _ToFloatOrArray = onp.ToFloat | onp.ArrayND[npc.floating | npc.integer]
 type _ToJac[T] = tuple[T, *tuple[onp.ToFloat | onp.ToFloat1D, ...]]
 
 type _FDMethod = Literal["2-point", "3-point", "cs"]
@@ -226,7 +227,7 @@ class _CobylaResult(OptimizeResult[np.float64]):
 
 @overload  # method={COBYLA}  (positional)
 def minimize(
-    fun: _Fun1D[onp.ToFloat | onp.ToFloat1D],
+    fun: _Fun1D[_ToFloatOrArray],
     x0: onp.ToFloat | onp.ToFloat1D,
     args: object,
     method: _MethodCobyla,
@@ -241,7 +242,7 @@ def minimize(
 ) -> _CobylaResult: ...
 @overload  # method={COBYLA}  (keyword)
 def minimize(
-    fun: _Fun1D[onp.ToFloat | onp.ToFloat1D],
+    fun: _Fun1D[_ToFloatOrArray],
     x0: onp.ToFloat | onp.ToFloat1D,
     args: object = (),
     *,
@@ -257,7 +258,7 @@ def minimize(
 ) -> _CobylaResult: ...
 @overload  # method={nelder-mead,COBYQA}  (positional)
 def minimize(
-    fun: _Fun1D[onp.ToFloat | onp.ToFloat1D],
+    fun: _Fun1D[_ToFloatOrArray],
     x0: onp.ToFloat | onp.ToFloat1D,
     args: object,
     method: _MethodF64,
@@ -272,7 +273,7 @@ def minimize(
 ) -> OptimizeResult[np.float64]: ...
 @overload  # method={nelder-mead,COBYQA}  (keyword)
 def minimize(
-    fun: _Fun1D[onp.ToFloat | onp.ToFloat1D],
+    fun: _Fun1D[_ToFloatOrArray],
     x0: onp.ToFloat | onp.ToFloat1D,
     args: object = (),
     *,

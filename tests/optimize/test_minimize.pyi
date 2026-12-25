@@ -78,6 +78,7 @@ assert_type(minimize(_g_1d, _f64_1d, method="COBYLA").nfev, np.intp)
 assert_type(minimize(_g_1d, _f64_1d, (), "COBYLA").nfev, np.intp)
 assert_type(minimize(_g_1d, _f64_1d, method="COBYQA").fun, np.float64)
 assert_type(minimize(_g_1d, _f64_1d, (), "COBYQA").fun, np.float64)
+minimize(_f_jac_float, 0.5, method="COBYLA")  # type: ignore[call-overload] # pyright: ignore[reportArgumentType, reportCallIssue] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
 assert_type(minimize(_f_f32, _f64_1d, method="COBYLA").maxcv, float)
 assert_type(minimize(_f_f32, _f64_1d, (), "COBYLA").nfev, np.intp)
 assert_type(minimize(_f_f32, _f64_1d, method="cobyqa").nfev, int)
