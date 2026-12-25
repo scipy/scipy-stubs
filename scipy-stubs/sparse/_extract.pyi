@@ -30,7 +30,9 @@ _SCT = TypeVar("_SCT", bound=npc.number | np.bool, default=Any)
 ###
 
 #
-def find(A: _spbase[_SCT] | _ToDense[Any]) -> tuple[onp.Array1D[np.int32], onp.Array1D[np.int32], onp.Array1D[_SCT]]: ...
+def find(
+    A: _spbase[_SCT] | onp.CanArrayND[_SCT] | Seq[Any],
+) -> tuple[onp.Array1D[np.int32], onp.Array1D[np.int32], onp.Array1D[_SCT]]: ...
 
 # NOTE: `tril` and `triu` have identical signatures
 @overload  # sparray -> coo_array (default)

@@ -24,6 +24,14 @@ assert_type(
         np.ndarray[tuple[int], np.dtype[ScalarType]],
     ],
 )
+assert_type(
+    sparse.find(_dense_2d),
+    tuple[
+        np.ndarray[tuple[int], np.dtype[np.int32]],
+        np.ndarray[tuple[int], np.dtype[np.int32]],
+        np.ndarray[tuple[int], np.dtype[ScalarType]],
+    ],
+)
 
 # tril
 assert_type(sparse.tril(any_mat), sparse.coo_matrix[ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
