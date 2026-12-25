@@ -1,13 +1,13 @@
 import re
 from collections.abc import Iterable, Iterator, Sequence
 from csv import Dialect
-from typing import Any, ClassVar, Final, Generic, Self
+from typing import IO, Any, ClassVar, Final, Generic, Self
 from typing_extensions import TypeVar
 
 import numpy as np
 import optype.numpy as onp
 
-from scipy.io._typing import FileLike
+from scipy.io._typing import FileName
 
 __all__ = ["ArffError", "MetaData", "ParseArffError", "loadarff"]
 
@@ -96,4 +96,4 @@ def read_relational_attribute(ofile: Iterator[str], relational_attribute: Relati
 def read_header(ofile: Iterator[str]) -> tuple[str, list[Attribute]]: ...  # undocumented
 
 #
-def loadarff(f: FileLike[str]) -> tuple[onp.Array1D[np.void], MetaData]: ...
+def loadarff(f: FileName | IO[str]) -> tuple[onp.Array1D[np.void], MetaData]: ...
