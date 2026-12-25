@@ -5348,10 +5348,10 @@ def ttest_ind[FloatT: np.float32 | np.float16](
     method: ResamplingMethod | None = None,
     keepdims: L[False] = False,
 ) -> TtestResult[FloatT]: ...
-@overload  # 1d +floating
+@overload  # 1d +floating, 0d | 1d +floating
 def ttest_ind(
     a: onp.ToFloatStrict1D,
-    b: onp.ToFloatStrict1D,
+    b: onp.ToFloat | onp.ToFloatStrict1D,
     *,
     axis: int = 0,
     equal_var: bool = True,

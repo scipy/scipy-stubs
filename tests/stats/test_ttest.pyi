@@ -94,6 +94,7 @@ assert_type(ttest_ind(_i8_1d, _i8_1d).statistic, np.float64)
 assert_type(ttest_ind(_f16_1d, _f16_1d).statistic, np.float16)
 assert_type(ttest_ind(_f32_1d, _f32_1d).statistic, np.float32)
 assert_type(ttest_ind(_f64_1d, _f64_1d).statistic, np.float64)
+assert_type(ttest_ind(_py_f_1d, 0.0).statistic, np.float64 | Any)
 
 assert_type(ttest_ind(_py_i_2d, _py_i_2d).statistic, onp.Array1D[np.float64])
 assert_type(ttest_ind(_py_f_2d, _py_f_2d).statistic, onp.Array1D[np.float64])
