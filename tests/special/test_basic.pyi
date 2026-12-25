@@ -184,9 +184,11 @@ assert_type(assoc_laguerre(1.0, 3), np.float64)
 assert_type(assoc_laguerre(1j, 3), np.complex128)
 assert_type(assoc_laguerre(1.0, 3, _f64_nd), onp.ArrayND[np.float64])
 assert_type(assoc_laguerre(1.0, _i64_nd), onp.ArrayND[np.float64])
+assert_type(assoc_laguerre(1.0, _f64_nd), onp.ArrayND[np.float64])
 assert_type(assoc_laguerre(_f64_nd, 3), onp.ArrayND[np.float64])
 assert_type(assoc_laguerre(1j, 3, _f64_nd), onp.ArrayND[np.complex128])
 assert_type(assoc_laguerre(1j, _i64_nd), onp.ArrayND[np.complex128])
+assert_type(assoc_laguerre(1j, _f64_nd), onp.ArrayND[np.complex128])
 assert_type(assoc_laguerre(_c128_nd, 3), onp.ArrayND[np.complex128])
 
 # polygamma
