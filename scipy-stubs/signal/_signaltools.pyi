@@ -1218,6 +1218,10 @@ def invres(
 def invres(
     r: onp.ToComplex1D, p: onp.ToJustComplex1D, k: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128]]: ...
+@overload  # fallback
+def invres(
+    r: onp.ToComplex1D, p: onp.ToComplex1D, k: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+) -> tuple[onp.Array1D[Any], onp.Array1D[Any]]: ...
 
 #
 @overload  # real
@@ -1236,6 +1240,10 @@ def invresz(
 def invresz(
     r: onp.ToComplex1D, p: onp.ToJustComplex1D, k: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128]]: ...
+@overload  # fallback
+def invresz(
+    r: onp.ToComplex1D, p: onp.ToComplex1D, k: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+) -> tuple[onp.Array1D[Any], onp.Array1D[Any]]: ...
 
 # NOTE: We use `AnyInexact64T` as "free" type parameter, which behaves exactly as
 # the (hypothetical) `AnyOf[np.float64, np.complex128]` gradual type.
