@@ -24,7 +24,7 @@ type _ToFloat = npc.floating | npc.integer | np.bool
 type _ToFloat0ND = onp.ToFloat | onp.ToFloatND
 
 type _ToIdx = SupportsIndex | Iterable[SupportsIndex] | Literal["mid"]
-type _ChirpMethod = Literal["linear", "quadratic", "logarithmic", "hyperbolic"]
+type _ChirpMethod = Literal["linear", "lin", "li", "quadratic", "quad", "q", "logarithmic", "log", "lo", "hyperbolic", "hyp"]
 
 ###
 
