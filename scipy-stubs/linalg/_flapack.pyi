@@ -21,7 +21,7 @@ class _function_gbcon[ST: np.generic](Protocol):
         kl: int,
         ku: int,
         ab: onp.Array2D[ST],
-        ipiv: onp.Array1D[np.int32],
+        ipiv: onp.ToIntStrict1D,
         anorm: float,
         *,
         norm: str | bytes = "1",
@@ -86,7 +86,7 @@ class _function_gbtrs[ST: np.generic](Protocol):
         kl: int,
         ku: int,
         b: onp.ArrayND[ST, ShapeT],
-        ipiv: onp.Array1D[np.int32],
+        ipiv: onp.ToIntStrict1D,
         *,
         trans: int = 0,
         n: int = ...,  # = ab.shape[1]
@@ -458,7 +458,7 @@ class _function_gelsy[ST: np.generic](Protocol):
         /,
         a: onp.Array2D[ST],
         b: onp.ArrayND[ST, ShapeT],
-        jptv: onp.Array1D[np.int32],
+        jptv: onp.ToIntStrict1D,
         cond: float,
         lwork: int,
         *,
@@ -609,8 +609,8 @@ class _function_gesc2[ST: np.generic](Protocol):
         /,
         lu: onp.Array2D[ST],
         rhs: onp.Array1D[ST],
-        ipiv: onp.Array1D[np.int32],
-        jpiv: onp.Array1D[np.int32],
+        ipiv: onp.ToIntStrict1D,
+        jpiv: onp.ToIntStrict1D,
         *,
         overwrite_rhs: int = 0,
     ) -> tuple[onp.Array1D[ST], float]: ...
@@ -757,7 +757,7 @@ class _function_gesvx[ST: np.generic, RT: np.generic](Protocol):
         fact: str | bytes = "E",
         trans: str | bytes = "N",
         af: onp.Array2D[ST] | None = None,
-        ipiv: onp.Array1D[np.int32] | None = None,
+        ipiv: onp.ToIntStrict1D | None = None,
         equed: str | bytes = "B",
         r: onp.Array1D[RT] | None = None,
         c: onp.Array1D[RT] | None = None,
@@ -814,7 +814,7 @@ class _function_getri[ST: np.generic](Protocol):
         self,
         /,
         lu: onp.Array2D[ST],
-        piv: onp.Array1D[np.int32],
+        piv: onp.ToIntStrict1D,
         *,
         lwork: int = ...,  # = max(3 * n, 1)
         overwrite_lu: int = 0,
@@ -839,14 +839,7 @@ zgetri_lwork: _function_getri_lwork[complex] = ...
 @type_check_only
 class _function_getrs[ST: np.generic](Protocol):
     def __call__[ShapeT: tuple[int, ...]](
-        self,
-        /,
-        lu: onp.Array2D[ST],
-        piv: onp.Array1D[np.int32],
-        b: onp.ArrayND[ST, ShapeT],
-        *,
-        trans: int = 0,
-        overwrite_b: int = 0,
+        self, /, lu: onp.Array2D[ST], piv: onp.ToIntStrict1D, b: onp.ArrayND[ST, ShapeT], *, trans: int = 0, overwrite_b: int = 0
     ) -> tuple[onp.ArrayND[ST, ShapeT], _info]: ...
 
 sgetrs: _function_getrs[np.float32] = ...
@@ -1067,7 +1060,7 @@ class _function_gtcon[ST: np.generic](Protocol):
         d: onp.Array1D[ST],
         du: onp.Array1D[ST],
         du2: onp.Array1D[ST],
-        ipiv: onp.Array1D[np.int32],
+        ipiv: onp.ToIntStrict1D,
         anorm: float,
         *,
         norm: str | bytes = "1",
@@ -1117,7 +1110,7 @@ class _function_gtsvx[ST: np.generic, RT: np.generic](Protocol):
         df: onp.Array1D[ST] | None = None,
         duf: onp.Array1D[ST] | None = None,
         du2: onp.Array1D[ST] | None = None,
-        ipiv: onp.Array1D[np.int32] | None = None,
+        ipiv: onp.ToIntStrict1D | None = None,
     ) -> tuple[
         onp.Array1D[ST],
         onp.Array1D[ST],
@@ -1166,7 +1159,7 @@ class _function_gttrs[ST: np.generic](Protocol):
         d: onp.Array1D[ST],
         du: onp.Array1D[ST],
         du2: onp.Array1D[ST],
-        ipiv: onp.Array1D[np.int32],
+        ipiv: onp.ToIntStrict1D,
         b: onp.ArrayND[ST, ShapeT],
         *,
         trans: str | bytes = "N",
@@ -1225,7 +1218,7 @@ zhbevx: _function_hbevx[np.complex128, np.float64] = ...
 @type_check_only
 class _function_hecon[ST: np.generic](Protocol):
     def __call__(
-        self, /, a: onp.Array2D[ST], ipiv: onp.Array1D[np.int32], anorm: float, *, lower: int = 0
+        self, /, a: onp.Array2D[ST], ipiv: onp.ToIntStrict1D, anorm: float, *, lower: int = 0
     ) -> tuple[_rcond, _info]: ...
 
 checon: _function_hecon[np.complex64] = ...
@@ -1485,7 +1478,7 @@ class _function_hesvx[CT: np.generic, RT: np.generic](Protocol):
         b: onp.Array1D[CT] | onp.Array2D[CT],
         *,
         af: onp.Array2D[CT] | None = None,
-        ipiv: onp.Array1D[np.int32] | None = None,
+        ipiv: onp.ToIntStrict1D | None = None,
         lwork: int = ...,  # = max(2 * n, 1)
         factored: int = 0,
         lower: int = 0,
@@ -1556,7 +1549,7 @@ zhetrf_lwork: _function_hetrf_lwork = ...
 @type_check_only
 class _function_hetri[ST: np.generic](Protocol):
     def __call__(
-        self, /, a: onp.Array2D[ST], ipiv: onp.Array1D[np.int32], *, lower: int = 0, overwrite_a: int = 0
+        self, /, a: onp.Array2D[ST], ipiv: onp.ToIntStrict1D, *, lower: int = 0, overwrite_a: int = 0
     ) -> tuple[onp.Array2D[ST], _info]: ...
 
 chetri: _function_hetri[np.complex64] = ...
@@ -1566,14 +1559,7 @@ zhetri: _function_hetri[np.complex128] = ...
 @type_check_only
 class _function_hetrs[ST: np.generic](Protocol):
     def __call__[ShapeT: tuple[int, ...]](
-        self,
-        /,
-        a: onp.Array2D[ST],
-        ipiv: onp.Array1D[np.int32],
-        b: onp.ArrayND[ST, ShapeT],
-        *,
-        lower: int = 0,
-        overwrite_b: int = 0,
+        self, /, a: onp.Array2D[ST], ipiv: onp.ToIntStrict1D, b: onp.ArrayND[ST, ShapeT], *, lower: int = 0, overwrite_b: int = 0
     ) -> tuple[onp.ArrayND[ST, ShapeT], _info]: ...
 
 chetrs: _function_hetrs[np.complex64] = ...
@@ -1729,7 +1715,7 @@ class _function_laswp[ST: np.generic](Protocol):
         self,
         /,
         a: onp.Array2D[ST],
-        piv: onp.Array1D[np.int32],
+        piv: onp.ToIntStrict1D,
         *,
         k1: int = 0,
         k2: int = ...,  # = npiv - 1
@@ -2421,13 +2407,7 @@ dstebz: _function_stebz[np.float64] = ...
 @type_check_only
 class _function_stein[ST: np.generic](Protocol):
     def __call__(
-        self,
-        /,
-        d: onp.Array1D[ST],
-        e: onp.Array1D[ST],
-        w: onp.Array1D[ST],
-        iblock: onp.Array1D[np.int32],
-        isplit: onp.Array1D[np.int32],
+        self, /, d: onp.Array1D[ST], e: onp.Array1D[ST], w: onp.Array1D[ST], iblock: onp.ToIntStrict1D, isplit: onp.ToIntStrict1D
     ) -> tuple[onp.Array2D[ST], _info]: ...
 
 sstein: _function_stein[np.float32] = ...
@@ -2522,7 +2502,7 @@ dstevd: _function_stevd[np.float64] = ...
 @type_check_only
 class _function_sycon[ST: np.generic](Protocol):
     def __call__(
-        self, /, a: onp.Array2D[ST], ipiv: onp.Array1D[np.int32], anorm: float, *, lower: int = 0
+        self, /, a: onp.Array2D[ST], ipiv: onp.ToIntStrict1D, anorm: float, *, lower: int = 0
     ) -> tuple[_rcond, _info]: ...
 
 ssycon: _function_sycon[np.float32] = ...
@@ -2534,7 +2514,7 @@ zsycon: _function_sycon[np.complex128] = ...
 @type_check_only
 class _function_syconv[ST: np.generic](Protocol):
     def __call__(
-        self, /, a: onp.Array2D[ST], ipiv: onp.Array1D[np.int32], *, lower: int = 0, way: int = 0, overwrite_a: int = 0
+        self, /, a: onp.Array2D[ST], ipiv: onp.ToIntStrict1D, *, lower: int = 0, way: int = 0, overwrite_a: int = 0
     ) -> tuple[onp.Array2D[ST], onp.Array1D[ST], _info]: ...
 
 ssyconv: _function_syconv[np.float32] = ...
@@ -2799,7 +2779,7 @@ class _function_sysvx[ST: np.generic, RT: np.generic](Protocol):
         b: onp.ArrayND[ST, ShapeT],
         *,
         af: onp.Array2D[ST] | None = None,
-        ipiv: onp.Array1D[np.int32] | None = None,
+        ipiv: onp.ToIntStrict1D | None = None,
         lwork: int = ...,  # = max(3 * n, 1)
         factored: int = 0,
         lower: int = 0,
@@ -2900,7 +2880,7 @@ zsytrf_lwork: _function_sytrf_lwork[complex] = ...
 @type_check_only
 class _function_sytri[ST: np.generic](Protocol):
     def __call__(
-        self, /, a: onp.Array2D[ST], ipiv: onp.Array1D[np.int32], *, lower: int = 0, overwrite_a: int = 0
+        self, /, a: onp.Array2D[ST], ipiv: onp.ToIntStrict1D, *, lower: int = 0, overwrite_a: int = 0
     ) -> tuple[onp.Array2D[ST], _info]: ...
 
 ssytri: _function_sytri[np.float32] = ...
@@ -2912,14 +2892,7 @@ zsytri: _function_sytri[np.complex128] = ...
 @type_check_only
 class _function_sytrs[ST: np.generic](Protocol):
     def __call__[ShapeT: tuple[int, ...]](
-        self,
-        /,
-        a: onp.Array2D[ST],
-        ipiv: onp.Array1D[np.int32],
-        b: onp.ArrayND[ST, ShapeT],
-        *,
-        lower: int = 0,
-        overwrite_b: int = 0,
+        self, /, a: onp.Array2D[ST], ipiv: onp.ToIntStrict1D, b: onp.ArrayND[ST, ShapeT], *, lower: int = 0, overwrite_b: int = 0
     ) -> tuple[onp.ArrayND[ST, ShapeT], _info]: ...
 
 ssytrs: _function_sytrs[np.float32] = ...

@@ -7,9 +7,22 @@ import optype.numpy as onp
 
 from scipy.linalg import get_lapack_funcs
 from scipy.linalg.blas import _FortranFunction
-from scipy.linalg.lapack import cgesvdx, cgesvdx_lwork, clansb, cpbcon, ctbcon, dgees, dgesv, dstemr, dtgsen_lwork, dtrsen_lwork
+from scipy.linalg.lapack import (
+    cgesvdx,
+    cgesvdx_lwork,
+    clansb,
+    cpbcon,
+    ctbcon,
+    dgees,
+    dgelsy,
+    dgesv,
+    dstemr,
+    dtgsen_lwork,
+    dtrsen_lwork,
+)
 
 _b_1d: onp.Array1D[np.bool]
+_i64_1d: onp.Array1D[np.int64]
 _c64_2d: onp.Array2D[np.complex64]
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
@@ -55,6 +68,13 @@ assert_type(
         onp.Array1D[np.float64],
         int,
     ],
+)
+
+###
+# dgelsy
+assert_type(
+    dgelsy(_f64_2d, _f64_2d, _i64_1d, 1e-10, 100),
+    tuple[onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array1D[np.int32], int, int],
 )
 
 ###
