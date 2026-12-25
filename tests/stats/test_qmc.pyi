@@ -94,6 +94,7 @@ assert_type(PoissonDisk(2), PoissonDisk)
 assert_type(PoissonDisk(d=2), PoissonDisk)
 assert_type(PoissonDisk(2, radius=0.1, hypersphere="surface", ncandidates=10), PoissonDisk)
 assert_type(PoissonDisk(2, l_bounds=[0.0, 0.0], u_bounds=[1.0, 1.0]), PoissonDisk)
+assert_type(PoissonDisk(2, l_bounds=0, u_bounds=5), PoissonDisk)
 assert_type(PoissonDisk(2, rng=0), PoissonDisk)
 assert_type(PoissonDisk(2, seed=0), PoissonDisk)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 

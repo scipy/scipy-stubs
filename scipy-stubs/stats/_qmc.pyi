@@ -240,8 +240,8 @@ class PoissonDisk(QMCEngine[np.float64]):
         ncandidates: onp.ToJustInt = 30,
         optimization: _MethodQMC | None = None,
         rng: onp.random.ToRNG | None = None,
-        l_bounds: onp.ToFloat1D | None = None,
-        u_bounds: onp.ToFloat1D | None = None,
+        l_bounds: onp.ToFloat1D | onp.ToFloat | None = None,
+        u_bounds: onp.ToFloat1D | onp.ToFloat | None = None,
     ) -> None: ...
     @overload
     @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
@@ -255,8 +255,8 @@ class PoissonDisk(QMCEngine[np.float64]):
         ncandidates: onp.ToJustInt = 30,
         optimization: _MethodQMC | None = None,
         seed: onp.random.ToRNG | None,
-        l_bounds: onp.ToFloat1D | None = None,
-        u_bounds: onp.ToFloat1D | None = None,
+        l_bounds: onp.ToFloat1D | onp.ToFloat | None = None,
+        u_bounds: onp.ToFloat1D | onp.ToFloat | None = None,
     ) -> None: ...
 
     #
