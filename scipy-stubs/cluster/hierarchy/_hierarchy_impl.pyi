@@ -48,7 +48,7 @@ __all__ = [
 type _LinkageMethod = Literal["single", "complete", "average", "weighted", "centroid", "median", "ward"]
 type _ClusterCriterion = Literal["inconsistent", "distance", "maxclust", "monocrit", "maxclust_monocrit"]
 type _SortOrder = Literal["ascending", "descending"]
-type _TruncateMode = Literal["lastp", "level"]
+type _TruncateMode = Literal["lastp", "level", "mtica", "none"]
 type _Orientation = Literal["top", "bottom", "left", "right"]
 
 @type_check_only
