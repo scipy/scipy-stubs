@@ -29,7 +29,7 @@ type _AtLeast3D = tuple[int, int, int, *tuple[int, ...]]
 
 type _ToData1D[ST: _Scalar] = tuple[onp.ArrayND[ST], tuple[onp.ToJustInt1D]]
 type _ToData2D[ST: _Scalar, IndexT] = tuple[onp.ArrayND[ST], tuple[onp.ToJustInt1D, onp.ToJustInt1D] | list[IndexT]]
-type _ToData[ST: _Scalar, IndexT] = _ToData2D[ST, IndexT] | _ToData1D[ST]
+type _ToData[ST: _Scalar, IndexT] = _ToData2D[ST, IndexT] | _ToData1D[ST] | tuple[onp.ArrayND[ST], onp.ArrayND[npc.integer]]
 type _ToPyData[T] = Sequence[Sequence[T]] | tuple[list[T], tuple[onp.ToJustInt1D, onp.ToJustInt1D]]
 
 type _ScalarOrDense[ST: _Scalar] = onp.ArrayND[ST] | ST
