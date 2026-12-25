@@ -295,6 +295,10 @@ assert_subtype[tuple[onp.ArrayND[np.complex128], np.float64]](funm(c128_nd, func
 assert_subtype[tuple[onp.Array2D[np.float32 | np.complex64], np.float32]](funm(f32_2d, func_c64, False))
 assert_subtype[tuple[onp.ArrayND[np.complex64], np.float32]](funm(c64_nd, func_c64, False))
 assert_subtype[tuple[onp.Array2D[np.float64 | np.complex128], np.float64]](funm(i32_2d, func_c128, False))
+assert_type(funm(f64_3d, np.sin, False)[1], np.float64 | Any)
+assert_type(funm(f32_2d, np.sin, False)[1], np.float32 | Any)
+assert_type(funm(c128_3d, np.sin, False)[1], np.float64 | Any)
+assert_type(funm(c64_nd, np.sin, False)[1], np.float32 | Any)
 
 ###
 # khatri_rao
