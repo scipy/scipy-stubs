@@ -51,6 +51,8 @@ c128_csc_mat: csc_matrix[np.complex128]
 f64_lil: lil_array[np.float64]
 f64_spbase: _spbase[np.float64, tuple[int, int]]
 
+drop_rules: list[str]
+
 # use_solver
 assert_type(use_solver(useUmfpack=False), None)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(use_solver(useUmfpack=True), None)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
@@ -120,6 +122,7 @@ assert_type(spilu(c64_mat), SuperLU[np.complex64])
 assert_type(spilu(c128_mat), SuperLU[np.complex128])
 assert_type(spilu(fc_float_mat), SuperLU[np.float32 | np.float64])
 assert_type(spilu(fc_complex_mat), SuperLU[np.complex64 | np.complex128])
+assert_type(spilu(f64_mat, drop_rule=drop_rules), SuperLU[np.float64])
 
 # SuperLU.solve
 lu_f64 = splu(f64_mat)

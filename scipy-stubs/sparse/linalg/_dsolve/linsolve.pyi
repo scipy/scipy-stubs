@@ -1,4 +1,4 @@
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from typing import Any, Literal, Protocol, overload, type_check_only
 from typing_extensions import TypeVar, deprecated
 
@@ -405,7 +405,7 @@ def spilu(  # type: ignore[overload-overlap]
     A: _ToF64Mat,
     drop_tol: onp.ToFloat | None = None,
     fill_factor: onp.ToFloat | None = None,
-    drop_rule: str | None = None,
+    drop_rule: str | Sequence[str] | None = None,
     permc_spec: _PermcSpec | None = None,
     diag_pivot_thresh: onp.ToFloat | None = None,
     relax: int | None = None,
@@ -417,7 +417,7 @@ def spilu(  # type: ignore[overload-overlap]
     A: _ToC128Mat,
     drop_tol: onp.ToFloat | None = None,
     fill_factor: onp.ToFloat | None = None,
-    drop_rule: str | None = None,
+    drop_rule: str | Sequence[str] | None = None,
     permc_spec: _PermcSpec | None = None,
     diag_pivot_thresh: onp.ToFloat | None = None,
     relax: int | None = None,
@@ -429,7 +429,7 @@ def spilu(
     A: _ToF32Mat,
     drop_tol: onp.ToFloat | None = None,
     fill_factor: onp.ToFloat | None = None,
-    drop_rule: str | None = None,
+    drop_rule: str | Sequence[str] | None = None,
     permc_spec: _PermcSpec | None = None,
     diag_pivot_thresh: onp.ToFloat | None = None,
     relax: int | None = None,
@@ -441,7 +441,7 @@ def spilu(
     A: _ToC64Mat,
     drop_tol: onp.ToFloat | None = None,
     fill_factor: onp.ToFloat | None = None,
-    drop_rule: str | None = None,
+    drop_rule: str | Sequence[str] | None = None,
     permc_spec: _PermcSpec | None = None,
     diag_pivot_thresh: onp.ToFloat | None = None,
     relax: int | None = None,
@@ -453,7 +453,7 @@ def spilu(
     A: _ToFloatMat,
     drop_tol: onp.ToFloat | None = None,
     fill_factor: onp.ToFloat | None = None,
-    drop_rule: str | None = None,
+    drop_rule: str | Sequence[str] | None = None,
     permc_spec: _PermcSpec | None = None,
     diag_pivot_thresh: onp.ToFloat | None = None,
     relax: int | None = None,
@@ -465,7 +465,7 @@ def spilu(
     A: _ToComplexMat,
     drop_tol: onp.ToFloat | None = None,
     fill_factor: onp.ToFloat | None = None,
-    drop_rule: str | None = None,
+    drop_rule: str | Sequence[str] | None = None,
     permc_spec: _PermcSpec | None = None,
     diag_pivot_thresh: onp.ToFloat | None = None,
     relax: int | None = None,
@@ -477,7 +477,7 @@ def spilu(
     A: _ToInexactMat,
     drop_tol: onp.ToFloat | None = None,
     fill_factor: onp.ToFloat | None = None,
-    drop_rule: str | None = None,
+    drop_rule: str | Sequence[str] | None = None,
     permc_spec: _PermcSpec | None = None,
     diag_pivot_thresh: onp.ToFloat | None = None,
     relax: int | None = None,
