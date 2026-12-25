@@ -275,9 +275,9 @@ See the `scipy` columns below for which classes are subscriptable at runtime.
 
 ### `scipy.spatial`
 
-| generic type             | `scipy-stubs` | `scipy` |                                                                                           |
-| ------------------------ | ------------- | ------- | ----------------------------------------------------------------------------------------- |
-| `Rectangle[T: floating]` | `>=2.0.0.0`   |         | [docs](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.Rectangle.html) |
+| generic type             | `scipy-stubs` | `scipy`   |                                                                                           |
+| ------------------------ | ------------- | --------- | ----------------------------------------------------------------------------------------- |
+| `Rectangle[T: floating]` | `>=2.0.0.0`   | `>=2.0.1` | [docs](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.Rectangle.html) |
 
 ### `scipy.spatial.transform`
 
