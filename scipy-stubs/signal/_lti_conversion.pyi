@@ -140,11 +140,15 @@ def zpk2ss(
 @overload  # ~c128, +c128
 def zpk2ss(
     z: onp.ToJustComplex128_1D, p: onp.ToComplex128_1D, k: float
-) -> tuple[onp.Array2D[np.complex128], onp.Array2D[np.float64], onp.Array2D[np.complex128], onp.Array2D[np.complex128]]: ...
+) -> tuple[
+    onp.Array2D[np.complex128 | Any], onp.Array2D[np.float64], onp.Array2D[np.complex128 | Any], onp.Array2D[np.complex128 | Any]
+]: ...
 @overload  # +c128, ~c128
 def zpk2ss(
     z: onp.ToComplex128_1D, p: onp.ToJustComplex128_1D, k: float
-) -> tuple[onp.Array2D[np.complex128], onp.Array2D[np.float64], onp.Array2D[np.complex128], onp.Array2D[np.complex128]]: ...
+) -> tuple[
+    onp.Array2D[np.complex128 | Any], onp.Array2D[np.float64], onp.Array2D[np.complex128 | Any], onp.Array2D[np.complex128 | Any]
+]: ...
 @overload  # +complexfloating, +complexfloating
 def zpk2ss(
     z: onp.ToComplex1D, p: onp.ToComplex1D, k: float

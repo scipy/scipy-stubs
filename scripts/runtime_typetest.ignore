@@ -35,8 +35,6 @@ linalg/test__special_matrices\.pyi: fiedler\(_any_nd\)
 signal/test_spectral\.pyi: csd\((\w+), \1.*\)
 # `up == down`: returns a copy
 signal/test_signaltools\.pyi: resample_poly\(\w+, 1, 1\)
-# complex zeros and poles in conjugate pairs, or without imaginary part: real output
-signal/test_lti_conversion\.pyi: zpk2ss\(_c128_1d, _c128_1d, 1\)
 # no peaks: `f64` indices
 signal/test_peak_finding\.pyi: find_peaks_cwt\(.+\)
 # no iterations: integer Hessian
