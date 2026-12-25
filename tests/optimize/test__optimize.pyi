@@ -40,9 +40,11 @@ _x0: list[float]
 _i8_1d: onp.Array1D[np.int8]
 _f64_1d: _Float1D
 _f64_2d: _Float2D
+_f64_nd: _FloatND
 _f32_1d: onp.Array1D[np.float32]
 _f32_2d: onp.Array2D[np.float32]
 _c64_1d: onp.Array1D[np.complex64]
+_c64_nd: onp.ArrayND[np.complex64, tuple[int, ...]]
 
 def _f(x: _Float1D, /) -> float: ...
 def _f_vec(x: _Float1D, /) -> _Float1D: ...
@@ -68,6 +70,8 @@ assert_type(rosen(_i8_1d), np.float64)
 assert_type(rosen(_f32_1d), np.float32)
 assert_type(rosen(_c64_1d), np.complex64)
 assert_type(rosen(_f32_2d), onp.Array1D[np.float32])
+assert_type(rosen(_f64_nd), Any)
+assert_type(rosen(_c64_nd), onp.ArrayND[np.complex64] | np.complex64)
 assert_type(rosen((_f64_2d, _f64_2d)), onp.ArrayND[np.float64] | Any)
 assert_type(minimize(rosen, _x0, jac=rosen_der).fun, np.float64)
 
