@@ -9,6 +9,7 @@ from scipy.integrate import complex_ode, ode
 _f64_1d: onp.Array1D[np.float64]
 
 def _f_f64(t: float, y: onp.Array1D[np.float64]) -> list[float]: ...
+def _solout(t: float, y: onp.Array1D[np.float64]) -> int: ...
 
 ###
 # ode (based on the docstring example)
@@ -26,6 +27,7 @@ r1.set_initial_value(y0, t0).set_f_params(2.0).set_jac_params(2.0)
 assert_type(r1.t, float)
 assert_type(r1.integrate(t), onp.Array1D[np.complex128])
 assert_type(ode(_f_f64).set_integrator("lsoda", rtol=_f64_1d, atol=_f64_1d), ode[np.float64, *tuple[()]])
+ode(_f_f64).set_integrator("dopri5").set_solout(_solout)
 
 # complex_ode
 
