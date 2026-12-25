@@ -102,7 +102,9 @@ assert_type(bvs.get_residual(), float)
 ssbs = SmoothSphereBivariateSpline(x, y, y)
 assert_type(ssbs, SmoothSphereBivariateSpline)
 assert_type(ssbs(x, y), onp.ArrayND[np.float64])
+assert_type(ssbs(1.0, 1.0), onp.ArrayND[np.float64])
 assert_type(ssbs.ev(x, y), onp.ArrayND[np.float64])
+assert_type(ssbs.ev(x, 1.0), onp.ArrayND[np.float64])
 
 # LSQSphereBivariateSpline
 
