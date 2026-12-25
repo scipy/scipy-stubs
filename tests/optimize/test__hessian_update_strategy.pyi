@@ -26,6 +26,7 @@ assert_type(BFGS(exception_strategy="skip_update"), BFGS)
 assert_type(BFGS(exception_strategy="damp_update", min_curvature=1e-4), BFGS)
 assert_type(_bfgs.get_matrix(), onp.Array2D[np.float64])
 assert_type(_bfgs.dot(_arr_1d), onp.Array1D[np.float64])
+assert_type(_bfgs @ _arr_1d, onp.Array1D[np.float64])
 
 ###
 # SR1
