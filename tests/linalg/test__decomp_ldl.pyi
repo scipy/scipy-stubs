@@ -29,6 +29,7 @@ c64_3d: onp.Array3D[np.complex64]
 c128_2d: onp.Array2D[np.complex128]
 c128_3d: onp.Array3D[np.complex128]
 c160_2d: onp.Array2D[np.complex256]
+c_2d: onp.Array2D[np.complex64 | np.complex128]
 
 f_2d: onp.Array2D[np.float32 | np.float64]
 inexact_3d: onp.Array3D[npc.inexact]
@@ -59,6 +60,11 @@ assert_type(ldl(py_complex_2d), tuple[onp.Array2D[np.complex128], onp.Array2D[np
 assert_type(ldl(c128_2d), tuple[onp.Array2D[np.complex128], onp.Array2D[np.complex128], onp.Array1D[np.int32]])
 assert_type(ldl(c160_2d), tuple[onp.Array2D[np.complex128], onp.Array2D[np.complex128], onp.Array1D[np.int32]])
 assert_type(ldl(c128_3d), tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128], onp.ArrayND[np.int32]])
+
+# -> complex64 | complex128
+assert_type(
+    ldl(c_2d), tuple[onp.Array2D[np.complex64 | np.complex128], onp.Array2D[np.complex64 | np.complex128], onp.Array1D[np.int32]]
+)
 
 # -> float64 | Any
 assert_type(ldl(f_2d), tuple[onp.Array2D[np.float64 | Any], onp.Array2D[np.float64 | Any], onp.Array1D[np.int32]])
