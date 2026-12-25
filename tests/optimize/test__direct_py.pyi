@@ -9,6 +9,7 @@ from scipy.optimize import direct
 # direct
 
 def _func(x: onp.Array1D[np.float64]) -> float: ...
+def _callback(xk: onp.Array1D[np.float64]) -> onp.Array1D[np.float64]: ...
 
 _bounds_2d: onp.Array2D[np.float64]
 
@@ -27,3 +28,4 @@ assert_type(_res.nfev, int)
 assert_type(_res.nit, int)
 
 assert_type(direct(lambda x: x[0], _bounds_2d).x, onp.Array1D[np.float64])
+assert_type(direct(_func, _bounds_2d, callback=_callback).x, onp.Array1D[np.float64])
