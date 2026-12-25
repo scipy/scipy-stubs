@@ -458,7 +458,7 @@ def fixed_quad(
 
 #
 def qmc_quad(
-    func: Callable[[onp.ArrayND[np.float64]], onp.ArrayND[npc.number] | npc.number],
+    func: Callable[[onp.ArrayND[np.float64]], onp.ArrayND[npc.number | np.bool] | onp.ToComplex],
     a: float | onp.ToFloat1D,
     b: float | onp.ToFloat1D,
     *,
