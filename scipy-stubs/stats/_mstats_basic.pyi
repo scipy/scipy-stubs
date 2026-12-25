@@ -100,8 +100,8 @@ type _AsF64 = np.float64 | npc.integer | np.bool
 
 type _ToLimits = onp.ToJustFloat64 | onp.ToFloat1D | tuple[onp.ToFloat | None, onp.ToFloat | None] | None
 type _ToInclusive = tuple[op.CanBool, op.CanBool]
-type _ToFloatMinMax = Sequence[onp.ToFloat | None] | None
-type _ToMinMax = Sequence[onp.ToComplex | None] | None
+type _RealLimits = Sequence[onp.ToFloat | None]
+type _ComplexLimits = Sequence[onp.ToComplex | None]
 
 type _JustAnyShape = tuple[Never, Never, Never, Never]  # workaround for https://github.com/microsoft/pyright/issues/10232
 type _ToFloatStrictND = onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape]
@@ -866,97 +866,111 @@ def kstest(
 #
 @overload  # 1d bool
 @deprecated("Will be removed in SciPy 2.4.0.")
-def trima(a: list[bool], limits: _ToMinMax = None, inclusive: _ToInclusive = (True, True)) -> onp.MArray1D[np.bool]: ...
+def trima(
+    a: list[bool], limits: _ComplexLimits | None = None, inclusive: _ToInclusive = (True, True)
+) -> onp.MArray1D[np.bool]: ...
 @overload  # ?d bool
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trima(
-    a: onp.SequenceND[list[bool]], limits: _ToMinMax = None, inclusive: _ToInclusive = (True, True)
+    a: onp.SequenceND[list[bool]], limits: _ComplexLimits | None = None, inclusive: _ToInclusive = (True, True)
 ) -> onp.MArray[np.bool]: ...
 @overload  # 1d ~int
 @deprecated("Will be removed in SciPy 2.4.0.")
-def trima(a: list[int], limits: _ToMinMax = None, inclusive: _ToInclusive = (True, True)) -> onp.MArray1D[np.int_]: ...
+def trima(
+    a: list[int], limits: _ComplexLimits | None = None, inclusive: _ToInclusive = (True, True)
+) -> onp.MArray1D[np.int_]: ...
 @overload  # ?d ~int
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trima(
-    a: onp.SequenceND[list[int]], limits: _ToMinMax = None, inclusive: _ToInclusive = (True, True)
+    a: onp.SequenceND[list[int]], limits: _ComplexLimits | None = None, inclusive: _ToInclusive = (True, True)
 ) -> onp.MArray[np.int_]: ...
 @overload  # 1d ~float
 @deprecated("Will be removed in SciPy 2.4.0.")
-def trima(a: list[float], limits: _ToMinMax = None, inclusive: _ToInclusive = (True, True)) -> onp.MArray1D[np.float64]: ...
+def trima(
+    a: list[float], limits: _ComplexLimits | None = None, inclusive: _ToInclusive = (True, True)
+) -> onp.MArray1D[np.float64]: ...
 @overload  # ?d ~float
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trima(
-    a: onp.SequenceND[list[float]], limits: _ToMinMax = None, inclusive: _ToInclusive = (True, True)
+    a: onp.SequenceND[list[float]], limits: _ComplexLimits | None = None, inclusive: _ToInclusive = (True, True)
 ) -> onp.MArray[np.float64]: ...
 @overload  # 1d ~complex
 @deprecated("Will be removed in SciPy 2.4.0.")
-def trima(a: list[complex], limits: _ToMinMax = None, inclusive: _ToInclusive = (True, True)) -> onp.MArray1D[np.complex128]: ...
+def trima(
+    a: list[complex], limits: _ComplexLimits | None = None, inclusive: _ToInclusive = (True, True)
+) -> onp.MArray1D[np.complex128]: ...
 @overload  # ?d ~complex
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trima(
-    a: onp.SequenceND[list[complex]], limits: _ToMinMax = None, inclusive: _ToInclusive = (True, True)
+    a: onp.SequenceND[list[complex]], limits: _ComplexLimits | None = None, inclusive: _ToInclusive = (True, True)
 ) -> onp.MArray[np.complex128]: ...
 @overload  # ?d T@+number
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trima[ShapeT: tuple[int, ...], ScalarT: npc.number | np.bool](
-    a: onp.ArrayND[ScalarT, ShapeT], limits: _ToMinMax = None, inclusive: _ToInclusive = (True, True)
+    a: onp.ArrayND[ScalarT, ShapeT], limits: _ComplexLimits | None = None, inclusive: _ToInclusive = (True, True)
 ) -> onp.MArray[ScalarT, ShapeT]: ...
 @overload  # Nd T@+number
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trima[ScalarT: npc.number | np.bool](
-    a: onp.ToArrayND[ScalarT, ScalarT], limits: _ToMinMax = None, inclusive: _ToInclusive = (True, True)
+    a: onp.ToArrayND[ScalarT, ScalarT], limits: _ComplexLimits | None = None, inclusive: _ToInclusive = (True, True)
 ) -> onp.MArray[ScalarT, _WorkaroundForPyright]: ...
 
 #
 @overload  # 1d bool
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimr(
-    a: list[bool], limits: _ToMinMax = None, inclusive: _ToInclusive = (True, True), axis: SupportsIndex | None = None
+    a: list[bool], limits: _ComplexLimits | None = None, inclusive: _ToInclusive = (True, True), axis: SupportsIndex | None = None
 ) -> onp.MArray1D[np.bool]: ...
 @overload  # ?d bool
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimr(
     a: onp.SequenceND[list[bool]],
-    limits: _ToMinMax = None,
+    limits: _ComplexLimits | None = None,
     inclusive: _ToInclusive = (True, True),
     axis: SupportsIndex | None = None,
 ) -> onp.MArray[np.bool]: ...
 @overload  # 1d ~int
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimr(
-    a: list[int], limits: _ToMinMax = None, inclusive: _ToInclusive = (True, True), axis: SupportsIndex | None = None
+    a: list[int], limits: _ComplexLimits | None = None, inclusive: _ToInclusive = (True, True), axis: SupportsIndex | None = None
 ) -> onp.MArray1D[np.int_]: ...
 @overload  # ?d ~int
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimr(
     a: onp.SequenceND[list[int]],
-    limits: _ToMinMax = None,
+    limits: _ComplexLimits | None = None,
     inclusive: _ToInclusive = (True, True),
     axis: SupportsIndex | None = None,
 ) -> onp.MArray[np.int_]: ...
 @overload  # 1d ~float
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimr(
-    a: list[float], limits: _ToMinMax = None, inclusive: _ToInclusive = (True, True), axis: SupportsIndex | None = None
+    a: list[float],
+    limits: _ComplexLimits | None = None,
+    inclusive: _ToInclusive = (True, True),
+    axis: SupportsIndex | None = None,
 ) -> onp.MArray1D[np.float64]: ...
 @overload  # ?d ~float
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimr(
     a: onp.SequenceND[list[float]],
-    limits: _ToMinMax = None,
+    limits: _ComplexLimits | None = None,
     inclusive: _ToInclusive = (True, True),
     axis: SupportsIndex | None = None,
 ) -> onp.MArray[np.float64]: ...
 @overload  # 1d ~complex
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimr(
-    a: list[complex], limits: _ToMinMax = None, inclusive: _ToInclusive = (True, True), axis: SupportsIndex | None = None
+    a: list[complex],
+    limits: _ComplexLimits | None = None,
+    inclusive: _ToInclusive = (True, True),
+    axis: SupportsIndex | None = None,
 ) -> onp.MArray1D[np.complex128]: ...
 @overload  # ?d ~complex
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimr(
     a: onp.SequenceND[list[complex]],
-    limits: _ToMinMax = None,
+    limits: _ComplexLimits | None = None,
     inclusive: _ToInclusive = (True, True),
     axis: SupportsIndex | None = None,
 ) -> onp.MArray[np.complex128]: ...
@@ -964,7 +978,7 @@ def trimr(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimr[ShapeT: tuple[int, ...], ScalarT: npc.number | np.bool](
     a: onp.ArrayND[ScalarT, ShapeT],
-    limits: _ToMinMax = None,
+    limits: _ComplexLimits | None = None,
     inclusive: _ToInclusive = (True, True),
     axis: SupportsIndex | None = None,
 ) -> onp.MArray[ScalarT, ShapeT]: ...
@@ -972,7 +986,7 @@ def trimr[ShapeT: tuple[int, ...], ScalarT: npc.number | np.bool](
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimr[ScalarT: npc.number | np.bool](
     a: onp.ToArrayND[ScalarT, ScalarT],
-    limits: _ToMinMax = None,
+    limits: _ComplexLimits | None = None,
     inclusive: _ToInclusive = (True, True),
     axis: SupportsIndex | None = None,
 ) -> onp.MArray[ScalarT, _WorkaroundForPyright]: ...
@@ -1712,7 +1726,7 @@ def trimmed_stde(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean(
     a: onp.ToArrayND[float, _AsF64 | np.float32],
-    limits: _ToFloatMinMax = None,
+    limits: _RealLimits | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     axis: None = None,
 ) -> np.float64: ...
@@ -1720,20 +1734,23 @@ def tmean(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean(
     a: onp.ToArrayND[op.JustComplex, _ToJustC128],
-    limits: _ToMinMax = None,
+    limits: _ComplexLimits | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     axis: None = None,
 ) -> np.complex128: ...
 @overload  # ?d T@inexact, axis=None (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean[InexactT: npc.inexact80 | np.float16](
-    a: onp.ToArrayND[InexactT, InexactT], limits: _ToMinMax = None, inclusive: tuple[bool, bool] = (True, True), axis: None = None
+    a: onp.ToArrayND[InexactT, InexactT],
+    limits: _ComplexLimits | None = None,
+    inclusive: tuple[bool, bool] = (True, True),
+    axis: None = None,
 ) -> InexactT: ...
 @overload  # ?d +f64, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean(
     a: onp.ArrayND[_AsF64 | np.float32, _JustAnyShape],
-    limits: _ToFloatMinMax = None,
+    limits: _RealLimits | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     *,
     axis: SupportsIndex,
@@ -1742,7 +1759,7 @@ def tmean(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean(
     a: onp.ArrayND[_ToJustC128, _JustAnyShape],
-    limits: _ToMinMax = None,
+    limits: _ComplexLimits | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     *,
     axis: SupportsIndex,
@@ -1751,7 +1768,7 @@ def tmean(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean[InexactT: npc.inexact80 | np.float16](
     a: onp.ArrayND[InexactT, _JustAnyShape],
-    limits: _ToMinMax = None,
+    limits: _ComplexLimits | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     *,
     axis: SupportsIndex,
@@ -1760,7 +1777,7 @@ def tmean[InexactT: npc.inexact80 | np.float16](
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean(
     a: onp.ToArrayStrict1D[float, _AsF64 | np.float32],
-    limits: _ToFloatMinMax = None,
+    limits: _RealLimits | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     *,
     axis: SupportsIndex,
@@ -1769,7 +1786,7 @@ def tmean(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean(
     a: onp.ToArrayStrict1D[op.JustComplex, _ToJustC128],
-    limits: _ToMinMax = None,
+    limits: _ComplexLimits | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     *,
     axis: SupportsIndex,
@@ -1778,7 +1795,7 @@ def tmean(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean[InexactT: npc.inexact80 | np.float16](
     a: onp.ToArrayStrict1D[InexactT, InexactT],
-    limits: _ToMinMax = None,
+    limits: _ComplexLimits | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     *,
     axis: SupportsIndex,
@@ -1787,7 +1804,7 @@ def tmean[InexactT: npc.inexact80 | np.float16](
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean(
     a: onp.ToArrayStrict2D[float, _AsF64 | np.float32],
-    limits: _ToFloatMinMax = None,
+    limits: _RealLimits | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     *,
     axis: SupportsIndex,
@@ -1796,7 +1813,7 @@ def tmean(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean(
     a: onp.ToArrayStrict2D[op.JustComplex, _ToJustC128],
-    limits: _ToMinMax = None,
+    limits: _ComplexLimits | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     *,
     axis: SupportsIndex,
@@ -1805,7 +1822,7 @@ def tmean(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean[InexactT: npc.inexact80 | np.float16](
     a: onp.ToArrayStrict2D[InexactT, InexactT],
-    limits: _ToMinMax = None,
+    limits: _ComplexLimits | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     *,
     axis: SupportsIndex,
@@ -1814,7 +1831,7 @@ def tmean[InexactT: npc.inexact80 | np.float16](
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean(
     a: onp.ToArrayND[float, _AsF64 | np.float32],
-    limits: _ToFloatMinMax = None,
+    limits: _RealLimits | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     axis: SupportsIndex | None = None,
 ) -> onp.MArray[np.float64] | Any: ...
@@ -1822,7 +1839,7 @@ def tmean(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean(
     a: onp.ToArrayND[op.JustComplex, _ToJustC128],
-    limits: _ToMinMax = None,
+    limits: _ComplexLimits | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     axis: SupportsIndex | None = None,
 ) -> onp.MArray[np.complex128] | Any: ...
@@ -1830,7 +1847,7 @@ def tmean(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean[InexactT: npc.inexact80 | np.float16](
     a: onp.ToArrayND[InexactT, InexactT],
-    limits: _ToMinMax = None,
+    limits: _ComplexLimits | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     axis: SupportsIndex | None = None,
 ) -> onp.MArray[InexactT] | Any: ...
@@ -1849,7 +1866,7 @@ def tvar(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tvar` instead.")
 def tvar(
     a: onp.ArrayND[npc.number | np.bool],
-    limits: Sequence[onp.ToFloat | None],
+    limits: _RealLimits,
     inclusive: tuple[bool, bool] = (True, True),
     axis: SupportsIndex | None = 0,
     ddof: onp.ToInt = 1,
@@ -1978,7 +1995,7 @@ def tmax[ScalarT: npc.number | np.bool](
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tsem` instead.")
 def tsem(
     a: onp.ToComplex128_ND,
-    limits: _ToFloatMinMax = None,
+    limits: _RealLimits | None = None,
     inclusive: _ToInclusive = (True, True),
     axis: SupportsIndex | None = 0,
     ddof: onp.ToInt = 1,
@@ -1987,7 +2004,7 @@ def tsem(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tsem` instead.")
 def tsem(
     a: onp.ToArrayND[npc.inexact80, npc.inexact80],
-    limits: _ToFloatMinMax = None,
+    limits: _RealLimits | None = None,
     inclusive: _ToInclusive = (True, True),
     axis: SupportsIndex | None = 0,
     ddof: onp.ToInt = 1,
@@ -1996,7 +2013,7 @@ def tsem(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tsem` instead.")
 def tsem(
     a: onp.ToComplexND,
-    limits: _ToFloatMinMax = None,
+    limits: _RealLimits | None = None,
     inclusive: _ToInclusive = (True, True),
     axis: SupportsIndex | None = 0,
     ddof: onp.ToInt = 1,
