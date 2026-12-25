@@ -158,6 +158,7 @@ assert_type(solve(py_c_2d, py_c_3d), onp.ArrayND[np.complex128])
 assert_type(solve(py_c_3d, py_c_1d), onp.ArrayND[np.complex128])
 
 assert_type(solve(f64_2d, f64_nd), onp.ArrayND[np.float64])
+assert_subtype[onp.ArrayND[np.complex128]](solve(c128_nd, c128_nd))
 assert_type(solve(f16_2d, f16_nd), onp.ArrayND[Any])
 assert_type(solve(py_f, py_f_1d), onp.ArrayND[np.float64 | Any])
 assert_type(solve(py_c, py_c_1d), onp.ArrayND[Any])
