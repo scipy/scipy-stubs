@@ -19,7 +19,7 @@ _FunT_co = TypeVar("_FunT_co", bound=onp.ToFloat, default=float, covariant=True)
 # workaround for https://github.com/python/mypy/issues/22723
 type _Fun1D[RT] = Callable[Concatenate[onp.Array1D[np.float64], ...], RT] | Callable[[onp.Array1D[np.float64]], RT]
 type _ToBounds = Bounds | tuple[onp.ToFloat1D, onp.ToFloat1D] | onp.ToFloat2D
-type _CallbackFun = Callable[[onp.Array1D[np.float64], float, Literal[0, 1, 2]], Unused]
+type _CallbackFun[FloatT: float | np.float64] = Callable[[onp.Array1D[np.float64], FloatT, Literal[0, 1, 2]], Unused]
 
 ###
 
@@ -48,7 +48,7 @@ def dual_annealing[FunT: onp.ToFloat](
     maxfun: onp.ToFloat = 10_000_000.0,
     rng: onp.random.ToRNG | None = None,
     no_local_search: bool = False,
-    callback: _CallbackFun | None = None,
+    callback: _CallbackFun[float] | _CallbackFun[np.float64] | None = None,
     x0: onp.ToFloat1D | None = None,
 ) -> OptimizeResult[FunT]: ...
 @overload  # minimizer_kwargs={"jac": True, ...}
@@ -66,7 +66,7 @@ def dual_annealing[FunT: onp.ToFloat](
     maxfun: onp.ToFloat = 10_000_000.0,
     rng: onp.random.ToRNG | None = None,
     no_local_search: bool = False,
-    callback: _CallbackFun | None = None,
+    callback: _CallbackFun[float] | _CallbackFun[np.float64] | None = None,
     x0: onp.ToFloat1D | None = None,
 ) -> OptimizeResult[FunT]: ...
 @overload  # seed=<given>
@@ -85,6 +85,6 @@ def dual_annealing[FunT: onp.ToFloat](
     *,
     seed: onp.random.ToRNG | None,
     no_local_search: bool = False,
-    callback: _CallbackFun | None = None,
+    callback: _CallbackFun[float] | _CallbackFun[np.float64] | None = None,
     x0: onp.ToFloat1D | None = None,
 ) -> OptimizeResult[FunT]: ...
