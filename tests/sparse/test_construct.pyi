@@ -33,6 +33,7 @@ shape_2d: tuple[int, int]
 shape_3d: tuple[int, int, int]
 _coo_1d: sparse.coo_array[ScalarType, tuple[int]]
 _coo_3d: sparse.coo_array[ScalarType, tuple[int, int, int]]
+_coo_4d: sparse.coo_array[ScalarType, tuple[int, int, int, int]]
 _sparray_nd: sparse.sparray[ScalarType]
 _spbase_2d: _spbase[ScalarType, tuple[int, int]]
 _blocks_mixed: list[list[sparse.spmatrix[ScalarType] | sparse.sparray[ScalarType, tuple[int, int]] | None]]
@@ -275,6 +276,7 @@ assert_type(sparse.expand_dims(csr_arr, axis=1), sparse.coo_array[ScalarType, tu
 assert_type(sparse.expand_dims(coo_arr), sparse.coo_array[ScalarType, tuple[int, int, int]])
 assert_type(sparse.expand_dims(_coo_3d), sparse.coo_array[ScalarType, tuple[int, int, int, int]])
 assert_type(sparse.expand_dims(_coo_3d, axis=2), sparse.coo_array[ScalarType, tuple[int, int, int, int]])
+assert_type(sparse.expand_dims(_coo_4d), sparse.coo_array[ScalarType, tuple[int, int, int, int, int, *tuple[Any, ...]]])
 assert_type(sparse.expand_dims(csr_mat), sparse.coo_matrix[ScalarType])
 assert_type(sparse.expand_dims(csr_mat, axis=1), sparse.coo_matrix[ScalarType])
 
