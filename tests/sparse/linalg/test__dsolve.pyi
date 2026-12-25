@@ -42,6 +42,7 @@ bsr_: bsr_array
 csr_: csr_array
 lil_: lil_array
 
+b_csc: csc_array[np.bool]
 i16_csc: csc_array[np.int16]
 c128_csc: csc_array[np.complex128]
 f64_csr: csr_array[np.float64]
@@ -69,6 +70,7 @@ assert_type(solve_c128(b_c2d), onp.Array2D[np.complex128])
 solve_f32 = factorized(f32_mat)
 assert_type(solve_f32(b_f32), onp.Array1D[np.float32])
 assert_type(solve_f32(b_f32_2d), onp.Array2D[np.float32])
+assert_type(factorized(b_csc)(b_f32), onp.Array1D[np.float32])
 
 solve_c64 = factorized(c64_mat)
 assert_type(solve_c64(b_c64), onp.Array1D[np.complex64])
