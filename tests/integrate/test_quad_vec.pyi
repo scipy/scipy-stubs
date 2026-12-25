@@ -11,12 +11,14 @@ from scipy.integrate import quad_vec
 ###
 
 _ex: ThreadPoolExecutor
+_f32: np.float32
 _f64_nd: onp.ArrayND[np.float64]
 
 def _norm(x: onp.ArrayND[np.float64]) -> np.float64: ...
 def _f_float(x: float) -> float: ...
 
 assert_type(quad_vec(_f_float, 0.0, 1.0), tuple[float, float])
+assert_type(quad_vec(_f_float, 0, _f32), tuple[float, float])
 assert_type(quad_vec(_f_float, 0.0, 1.0, full_output=True)[0], float)
 assert_type(quad_vec(_f_float, 0.0, 1.0, full_output=True)[1], float)
 assert_type(quad_vec(_f_float, 0.0, 1.0, full_output=True)[2].integrals, onp.Array1D[np.float64])
