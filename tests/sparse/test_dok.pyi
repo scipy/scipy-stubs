@@ -25,6 +25,7 @@ _dtype_any: np.dtype[Any]
 _shape_nd: tuple[int, ...]
 _dict_2d: dict[tuple[int, int], float]
 _keys_1d: list[int]
+_intp_list: list[np.intp]
 _keys_2d: list[tuple[int, int]]
 _keys_any: list[Any]
 
@@ -117,8 +118,15 @@ assert_type(dok_arr[dok_arr > 0], coo_array[ScalarType, tuple[int]])
 assert_type(dok_arr[0, :], coo_array[ScalarType, tuple[int]])
 assert_type(dok_arr[_py_i_1d, _py_i_1d], coo_array[ScalarType, tuple[int]])
 assert_type(dok_arr[:, _py_i_1d], dok_array[ScalarType, tuple[int, int]])
+assert_type(dok_arr[[0, 1]], dok_array[ScalarType, tuple[int, int]])
+assert_type(dok_arr[_intp_list], dok_array[ScalarType, tuple[int, int]])
+assert_type(dok_arr[range(2)], dok_array[ScalarType, tuple[int, int]])
+assert_type(dok_arr[0, _intp_list], coo_array[ScalarType, tuple[int]])
+assert_type(dok_arr[:, _intp_list], dok_array[ScalarType, tuple[int, int]])
 assert_type(dok_arr[0, :, None], Any)
 assert_type(dok_mat[0, :], dok_matrix[ScalarType])
+assert_type(dok_mat[_intp_list], dok_matrix[ScalarType])
+assert_type(dok_mat[0, _intp_list], dok_matrix[ScalarType])
 
 # __neg__, __round__
 assert_type(-dok_vec, dok_array[ScalarType, tuple[int]])

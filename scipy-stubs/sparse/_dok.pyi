@@ -2,7 +2,6 @@
 # mypy: disable-error-code="misc, override"
 
 from collections.abc import Iterable, Iterator, Sequence
-from types import EllipsisType
 from typing import (
     Any,
     ClassVar,
@@ -28,7 +27,7 @@ import optype.numpy.compat as npc
 from ._base import _CanAsFloat64, _CanDTypeAsAny, _CanToCSR, _spbase, sparray
 from ._coo import coo_array, coo_matrix
 from ._csr import csr_array, csr_matrix
-from ._index import IndexMixin
+from ._index import IndexMixin, _ToSlice
 from ._matrix import spmatrix
 from ._typing import _ToShape1D, _ToShape2D, _ToShapeND
 
@@ -50,8 +49,7 @@ type _ToMatrixPy[T] = Sequence[T] | Sequence[Sequence[T]]
 type _ToKey1D = onp.ToJustInt | tuple[onp.ToJustInt]
 type _ToKey2D = tuple[onp.ToJustInt, onp.ToJustInt]
 
-type _ToIndices[ShapeT: tuple[int, ...]] = onp.CanArrayND[npc.integer | np.bool, ShapeT] | list[int] | list[bool]
-type _ToSlice = slice | EllipsisType
+type _ToIndices[ShapeT: tuple[int, ...]] = onp.CanArrayND[npc.integer | np.bool, ShapeT] | Sequence[int | npc.integer | np.bool]
 type _ToMultiIndex = _ToSlice | _ToIndices[_1D]
 
 type _ToKeys1 = Iterable[_ToKey1D]
@@ -422,8 +420,18 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
     @override
     @overload
     # pyrefly: ignore[bad-override]
-    def __getitem__(
-        self, key: _ToIndices[_1D] | onp.CanArrayND[npc.integer] | _spbase[np.bool, _1D] | _ToSlice | tuple[()], /
+    def __getitem__[IndexT: int | npc.integer | np.bool](
+        self,
+        key: (
+            onp.CanArrayND[npc.integer]
+            | onp.CanArrayND[np.bool, _1D]
+            | _spbase[np.bool, _1D]
+            | _ToSlice
+            | range
+            | list[IndexT]
+            | tuple[()]
+        ),
+        /,
     ) -> Self: ...
     @overload
     def __getitem__[ST: _Scalar](self: dok_array[ST, _NoD], key: _ToKey1D, /) -> Any: ...
@@ -662,12 +670,14 @@ class dok_matrix(_dok_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
     #
     @override
     @overload
-    def __getitem__(  # pyrefly: ignore[bad-override]
+    def __getitem__[IndexT: int | npc.integer | np.bool](  # pyrefly: ignore[bad-override]
         self,
         key: (
             _ToKey1D
+            | onp.CanArrayND[npc.integer | np.bool]
             | _ToSlice
-            | _ToIndices[_AnyD]
+            | range
+            | list[IndexT]
             | _spbase[np.bool]
             | tuple[()]
             | tuple[_ToSlice, onp.ToJustInt | _ToMultiIndex]
