@@ -20,6 +20,7 @@ _solver_args: dict[str, float]
 assert_type(interpn((_f64_1d,), _f64_1d, _f64_1d), onp.ArrayND[np.float64])
 assert_type(interpn((_f64_1d, _f64_1d), _py_c_2d, _f64_1d), onp.ArrayND[np.complex128])
 assert_type(interpn((_f64_1d,), _f64_1d, _f64_1d, "cubic_legacy"), onp.ArrayND[np.float64])
+assert_type(interpn((_f64_1d, _f64_1d), _py_c_2d, _f64_1d, "splinef2d"), onp.ArrayND[Any])
 
 ###
 # RegularGridInterpolator

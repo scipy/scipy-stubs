@@ -104,7 +104,7 @@ def interpn(
     points: _ToPoints,
     values: onp.ToJustComplexND,
     xi: onp.ToFloatND,
-    method: _MethodN = "linear",
+    method: _MethodReal = "linear",
     bounds_error: bool = True,
     fill_value: onp.ToComplex | None = ...,  # np.nan
 ) -> onp.ArrayND[np.complex128]: ...
