@@ -4,43 +4,47 @@ from typing import Protocol, type_check_only
 
 import numpy as np
 import optype.numpy as onp
+import optype.numpy.compat as npc
+
+type _ToArray1D[PyT, ST: np.generic] = onp.ToArrayStrict1D[PyT, ST | npc.floating | npc.integer | np.bool]
+type _ToArray2D[PyT, ST: np.generic] = onp.ToArrayStrict2D[PyT, ST | npc.floating | npc.integer | np.bool]
 
 ###
 # level 1
 
 # (x, [n, offx, incx]) -> s
 @type_check_only
-class _function_asum[ST: np.generic, T](Protocol):
+class _function_asum[ST: np.generic, PyT, T](Protocol):
     def __call__(
         self,
         /,
-        x: onp.Array1D[ST],
+        x: _ToArray1D[PyT, ST],
         *,
         n: int = ...,  # = (len(x) - offx) / abs(incx)
         offx: int = 0,
         incx: int = 1,
     ) -> T: ...
 
-sasum: _function_asum[np.float32, float] = ...
-dasum: _function_asum[np.float64, float] = ...
-scasum: _function_asum[np.complex64, float] = ...
-dzasum: _function_asum[np.complex128, float] = ...
+sasum: _function_asum[np.float32, float, float] = ...
+dasum: _function_asum[np.float64, float, float] = ...
+scasum: _function_asum[np.complex64, complex, float] = ...
+dzasum: _function_asum[np.complex128, complex, float] = ...
 
 # (x, [n, offx, incx]) -> k
-type _function_amax[ST: np.generic] = _function_asum[ST, int]
+type _function_amax[ST: np.generic, PyT] = _function_asum[ST, PyT, int]
 
-isamax: _function_amax[np.float32] = ...
-idamax: _function_amax[np.float64] = ...
-icamax: _function_amax[np.complex64] = ...
-izamax: _function_amax[np.complex128] = ...
+isamax: _function_amax[np.float32, float] = ...
+idamax: _function_amax[np.float64, float] = ...
+icamax: _function_amax[np.complex64, complex] = ...
+izamax: _function_amax[np.complex128, complex] = ...
 
 # (x, [n, offx, incx]) -> n2
-type _function_nrm2[ST: np.generic] = _function_asum[ST, float]
+type _function_nrm2[ST: np.generic, PyT] = _function_asum[ST, PyT, float]
 
-snrm2: _function_nrm2[np.float32] = ...
-dnrm2: _function_nrm2[np.float64] = ...
-scnrm2: _function_nrm2[np.complex64] = ...
-dznrm2: _function_nrm2[np.complex128] = ...
+snrm2: _function_nrm2[np.float32, float] = ...
+dnrm2: _function_nrm2[np.float64, float] = ...
+scnrm2: _function_nrm2[np.complex64, complex] = ...
+dznrm2: _function_nrm2[np.complex128, complex] = ...
 
 # (x, y, [n, offx, incx, offy, incy]) -> xy
 @type_check_only
@@ -48,8 +52,8 @@ class _function_dot[ST: np.generic, T](Protocol):
     def __call__(
         self,
         /,
-        x: onp.Array1D[ST],
-        y: onp.Array1D[ST],
+        x: _ToArray1D[T, ST],
+        y: _ToArray1D[T, ST],
         *,
         n: int = ...,  # = (len(x) - offx) / abs(incx)
         offx: int = 0,
@@ -89,9 +93,9 @@ class _function_rotm[ST: np.generic](Protocol):
     def __call__(
         self,
         /,
-        x: onp.Array1D[ST],
-        y: onp.Array1D[ST],
-        param: onp.Array1D[ST],
+        x: onp.ToFloatStrict1D,
+        y: onp.ToFloatStrict1D,
+        param: onp.ToFloatStrict1D,
         *,
         n: int = ...,  # = (len(x) - offx) / abs(incx)
         offx: int = 0,
@@ -107,12 +111,12 @@ drotm: _function_rotm[np.float64] = ...
 
 # (x, y, c, s, [n, offx, incx, offy, incy, overwrite_x, overwrite_y]) -> (x, y)
 @type_check_only
-class _function_rot[ST: np.generic](Protocol):
+class _function_rot[ST: np.generic, PyT](Protocol):
     def __call__(
         self,
         /,
-        x: onp.Array1D[ST],
-        y: onp.Array1D[ST],
+        x: _ToArray1D[PyT, ST],
+        y: _ToArray1D[PyT, ST],
         c: float,
         s: float,
         *,
@@ -125,19 +129,19 @@ class _function_rot[ST: np.generic](Protocol):
         overwrite_y: int = 0,
     ) -> tuple[onp.Array1D[ST], onp.Array1D[ST]]: ...
 
-srot: _function_rot[np.float32] = ...
-drot: _function_rot[np.float64] = ...
-csrot: _function_rot[np.complex64] = ...
-zdrot: _function_rot[np.complex128] = ...
+srot: _function_rot[np.float32, float] = ...
+drot: _function_rot[np.float64, float] = ...
+csrot: _function_rot[np.complex64, complex] = ...
+zdrot: _function_rot[np.complex128, complex] = ...
 
 # (x, y, [n, offx, incx, offy, incy]) -> (x, y)
 @type_check_only
-class _function_swap[ST: np.generic](Protocol):
+class _function_swap[ST: np.generic, PyT](Protocol):
     def __call__(
         self,
         /,
-        x: onp.Array1D[ST],
-        y: onp.Array1D[ST],
+        x: _ToArray1D[PyT, ST],
+        y: _ToArray1D[PyT, ST],
         *,
         n: int = ...,  # = (len(x) - offx) / abs(incx)
         offx: int = 0,
@@ -146,10 +150,10 @@ class _function_swap[ST: np.generic](Protocol):
         incy: int = 1,
     ) -> tuple[onp.Array1D[ST], onp.Array1D[ST]]: ...
 
-sswap: _function_swap[np.float32] = ...
-dswap: _function_swap[np.float64] = ...
-cswap: _function_swap[np.complex64] = ...
-zswap: _function_swap[np.complex128] = ...
+sswap: _function_swap[np.float32, float] = ...
+dswap: _function_swap[np.float64, float] = ...
+cswap: _function_swap[np.complex64, complex] = ...
+zswap: _function_swap[np.complex128, complex] = ...
 
 # (a, x, [n, offx, incx]) -> x
 @type_check_only
@@ -158,7 +162,7 @@ class _function_scal[ST: np.generic, T](Protocol):
         self,
         /,
         a: T,
-        x: onp.Array1D[ST],
+        x: _ToArray1D[T, ST],
         *,
         n: int = ...,  # = (len(x) - offx) / abs(incx)
         offx: int = 0,
@@ -177,7 +181,7 @@ class _function_scal_cszd[ST: np.generic](Protocol):
         self,
         /,
         a: float,
-        x: onp.Array1D[ST],
+        x: onp.ToComplexStrict1D,
         *,
         n: int = ...,  # = (len(x) - offx) / abs(incx)
         offx: int = 0,
@@ -190,12 +194,12 @@ zdscal: _function_scal_cszd[np.complex128] = ...
 
 # (x, y, [n, offx, incx, offy, incy]) -> y
 @type_check_only
-class _function_copy[ST: np.generic](Protocol):
+class _function_copy[ST: np.generic, PyT](Protocol):
     def __call__(
         self,
         /,
-        x: onp.Array1D[ST],
-        y: onp.Array1D[ST],
+        x: _ToArray1D[PyT, ST],
+        y: _ToArray1D[PyT, ST],
         *,
         n: int = ...,  # = (len(x) - offx) / abs(incx)
         offx: int = 0,
@@ -204,10 +208,10 @@ class _function_copy[ST: np.generic](Protocol):
         incy: int = 1,
     ) -> onp.Array1D[ST]: ...
 
-scopy: _function_copy[np.float32] = ...
-dcopy: _function_copy[np.float64] = ...
-ccopy: _function_copy[np.complex64] = ...
-zcopy: _function_copy[np.complex128] = ...
+scopy: _function_copy[np.float32, float] = ...
+dcopy: _function_copy[np.float64, float] = ...
+ccopy: _function_copy[np.complex64, complex] = ...
+zcopy: _function_copy[np.complex128, complex] = ...
 
 # (x, y, [n, a, offx, incx, offy, incy]) -> z
 @type_check_only
@@ -215,8 +219,8 @@ class _function_axpy[ST: np.generic, T](Protocol):
     def __call__(
         self,
         /,
-        x: onp.Array1D[ST],
-        y: onp.Array1D[ST],
+        x: _ToArray1D[T, ST],
+        y: _ToArray1D[T, ST],
         *,
         n: int = ...,  # = (len(x) - offx) / abs(incx)
         a: T = ...,  # = 1
@@ -236,12 +240,12 @@ zaxpy: _function_axpy[np.complex128, complex] = ...
 
 # (a, x, [offx, incx, lower, trans, diag, overwrite_x]) -> x
 @type_check_only
-class _function_trmv[ST: np.generic](Protocol):
+class _function_trmv[ST: np.generic, PyT](Protocol):
     def __call__(
         self,
         /,
-        a: onp.Array2D[ST],
-        x: onp.Array1D[ST],
+        a: _ToArray2D[PyT, ST],
+        x: _ToArray1D[PyT, ST],
         *,
         offx: int = 0,
         incx: int = 1,
@@ -251,18 +255,18 @@ class _function_trmv[ST: np.generic](Protocol):
         overwrite_x: int = 0,
     ) -> onp.Array1D[ST]: ...
 
-strmv: _function_trmv[np.float32] = ...
-dtrmv: _function_trmv[np.float64] = ...
-ctrmv: _function_trmv[np.complex64] = ...
-ztrmv: _function_trmv[np.complex128] = ...
+strmv: _function_trmv[np.float32, float] = ...
+dtrmv: _function_trmv[np.float64, float] = ...
+ctrmv: _function_trmv[np.complex64, complex] = ...
+ztrmv: _function_trmv[np.complex128, complex] = ...
 
 # (a, x, [incx, offx, lower, trans, diag, overwrite_x]) -> xout
-type _function_trsv[ST: np.generic] = _function_trmv[ST]
+type _function_trsv[ST: np.generic, PyT] = _function_trmv[ST, PyT]
 
-strsv: _function_trsv[np.float32] = ...
-dtrsv: _function_trsv[np.float64] = ...
-ctrsv: _function_trsv[np.complex64] = ...
-ztrsv: _function_trsv[np.complex128] = ...
+strsv: _function_trsv[np.float32, float] = ...
+dtrsv: _function_trsv[np.float64, float] = ...
+ctrsv: _function_trsv[np.complex64, complex] = ...
+ztrsv: _function_trsv[np.complex128, complex] = ...
 
 # (alpha, a, x, [beta, y, offx, incx, offy, incy, trans, overwrite_y]) -> y
 @type_check_only
@@ -271,11 +275,11 @@ class _function_gemv[ST: np.generic, AlphaT](Protocol):
         self,
         /,
         alpha: AlphaT,
-        a: onp.Array2D[ST],
-        x: onp.Array1D[ST],
+        a: _ToArray2D[AlphaT, ST],
+        x: _ToArray1D[AlphaT, ST],
         *,
         beta: AlphaT = ...,  # = 0
-        y: onp.Array1D[ST] | None = None,
+        y: _ToArray1D[AlphaT, ST] | None = None,
         offx: int = 0,
         incx: int = 1,
         offy: int = 0,
@@ -295,11 +299,11 @@ class _function_mv[ST: np.generic, AlphaT](Protocol):
         self,
         /,
         alpha: AlphaT,
-        a: onp.Array2D[ST],
-        x: onp.Array1D[ST],
+        a: _ToArray2D[AlphaT, ST],
+        x: _ToArray1D[AlphaT, ST],
         *,
         beta: AlphaT = ...,  # = 0
-        y: onp.Array1D[ST] | None = None,
+        y: _ToArray1D[AlphaT, ST] | None = None,
         offx: int = 0,
         incx: int = 1,
         offy: int = 0,
@@ -322,13 +326,13 @@ class _function_r[ST: np.generic, AlphaT](Protocol):
         self,
         /,
         alpha: AlphaT,
-        x: onp.Array1D[ST],
+        x: _ToArray1D[AlphaT, ST],
         *,
         lower: int = 0,
         incx: int = 1,
         offx: int = 0,
         n: int = ...,  # = (len(x) - 1 - offx) / abs(incx) + 1
-        a: onp.Array2D[ST] | None = None,
+        a: _ToArray2D[AlphaT, ST] | None = None,
         overwrite_a: int = 0,
     ) -> onp.Array2D[ST]: ...
 
@@ -341,13 +345,13 @@ zher: _function_r[np.complex128, complex] = ...
 
 # (k, a, x, [incx, offx, lower, trans, diag, overwrite_x]) -> xout
 @type_check_only
-class _function_tbsv[ST: np.generic](Protocol):
+class _function_tbsv[ST: np.generic, PyT](Protocol):
     def __call__(
         self,
         /,
         k: int,
-        a: onp.Array2D[ST],
-        x: onp.Array1D[ST],
+        a: _ToArray2D[PyT, ST],
+        x: _ToArray1D[PyT, ST],
         *,
         incx: int = 1,
         offx: int = 0,
@@ -357,20 +361,20 @@ class _function_tbsv[ST: np.generic](Protocol):
         overwrite_x: int = 0,
     ) -> onp.Array1D[ST]: ...
 
-stbsv: _function_tbsv[np.float32] = ...
-dtbsv: _function_tbsv[np.float64] = ...
-ctbsv: _function_tbsv[np.complex64] = ...
-ztbsv: _function_tbsv[np.complex128] = ...
+stbsv: _function_tbsv[np.float32, float] = ...
+dtbsv: _function_tbsv[np.float64, float] = ...
+ctbsv: _function_tbsv[np.complex64, complex] = ...
+ztbsv: _function_tbsv[np.complex128, complex] = ...
 
 # (n, ap, x, [incx, offx, lower, trans, diag, overwrite_x]) -> xout
 @type_check_only
-class _function_tpsv[ST: np.generic](Protocol):
+class _function_tpsv[ST: np.generic, PyT](Protocol):
     def __call__(
         self,
         /,
         n: int,
-        ap: onp.Array1D[ST],
-        x: onp.Array1D[ST],
+        ap: _ToArray1D[PyT, ST],
+        x: _ToArray1D[PyT, ST],
         *,
         incx: int = 1,
         offx: int = 0,
@@ -380,26 +384,26 @@ class _function_tpsv[ST: np.generic](Protocol):
         overwrite_x: int = 0,
     ) -> onp.Array1D[ST]: ...
 
-stpsv: _function_tpsv[np.float32] = ...
-dtpsv: _function_tpsv[np.float64] = ...
-ctpsv: _function_tpsv[np.complex64] = ...
-ztpsv: _function_tpsv[np.complex128] = ...
+stpsv: _function_tpsv[np.float32, float] = ...
+dtpsv: _function_tpsv[np.float64, float] = ...
+ctpsv: _function_tpsv[np.complex64, complex] = ...
+ztpsv: _function_tpsv[np.complex128, complex] = ...
 
 # (k, a, x, [incx, offx, lower, trans, diag, overwrite_x]) -> xout
-type _function_tbmv[ST: np.generic] = _function_tbsv[ST]
+type _function_tbmv[ST: np.generic, PyT] = _function_tbsv[ST, PyT]
 
-stbmv: _function_tbmv[np.float32] = ...
-dtbmv: _function_tbmv[np.float64] = ...
-ctbmv: _function_tbmv[np.complex64] = ...
-ztbmv: _function_tbmv[np.complex128] = ...
+stbmv: _function_tbmv[np.float32, float] = ...
+dtbmv: _function_tbmv[np.float64, float] = ...
+ctbmv: _function_tbmv[np.complex64, complex] = ...
+ztbmv: _function_tbmv[np.complex128, complex] = ...
 
 # (n, ap, x, [incx, offx, lower, trans, diag, overwrite_x]) -> xout
-type _function_tpmv[ST: np.generic] = _function_tpsv[ST]
+type _function_tpmv[ST: np.generic, PyT] = _function_tpsv[ST, PyT]
 
-stpmv: _function_tpmv[np.float32] = ...
-dtpmv: _function_tpmv[np.float64] = ...
-ctpmv: _function_tpmv[np.complex64] = ...
-ztpmv: _function_tpmv[np.complex128] = ...
+stpmv: _function_tpmv[np.float32, float] = ...
+dtpmv: _function_tpmv[np.float64, float] = ...
+ctpmv: _function_tpmv[np.complex64, complex] = ...
+ztpmv: _function_tpmv[np.complex128, complex] = ...
 
 # (alpha, x, y, [incx, incy, a, overwrite_x, overwrite_y, overwrite_a]) -> a
 @type_check_only
@@ -408,12 +412,12 @@ class _function_ger[ST: np.generic, AlphaT](Protocol):
         self,
         /,
         alpha: AlphaT,
-        x: onp.Array1D[ST],
-        y: onp.Array1D[ST],
+        x: _ToArray1D[AlphaT, ST],
+        y: _ToArray1D[AlphaT, ST],
         *,
         incx: int = 1,
         incy: int = 1,
-        a: onp.Array2D[ST] | None = None,
+        a: _ToArray2D[AlphaT, ST] | None = None,
         overwrite_x: int = 0,
         overwrite_y: int = 0,
         overwrite_a: int = 0,
@@ -433,8 +437,8 @@ class _function_r2[ST: np.generic, AlphaT](Protocol):
         self,
         /,
         alpha: AlphaT,
-        x: onp.Array1D[ST],
-        y: onp.Array1D[ST],
+        x: _ToArray1D[AlphaT, ST],
+        y: _ToArray1D[AlphaT, ST],
         *,
         lower: int = 0,
         incx: int = 1,
@@ -442,7 +446,7 @@ class _function_r2[ST: np.generic, AlphaT](Protocol):
         incy: int = 1,
         offy: int = 0,
         n: int = ...,
-        a: onp.Array2D[ST] | None = None,
+        a: _ToArray2D[AlphaT, ST] | None = None,
         overwrite_a: int = 0,
     ) -> onp.Array2D[ST]: ...
 
@@ -459,8 +463,8 @@ class _function_spr[ST: np.generic, AlphaT](Protocol):
         /,
         n: int,
         alpha: AlphaT,
-        x: onp.Array1D[ST],
-        ap: onp.Array1D[ST],
+        x: _ToArray1D[AlphaT, ST],
+        ap: _ToArray1D[AlphaT, ST],
         *,
         incx: int = 1,
         offx: int = 0,
@@ -486,9 +490,9 @@ class _function_pr2[ST: np.generic, AlphaT](Protocol):
         /,
         n: int,
         alpha: AlphaT,
-        x: onp.Array1D[ST],
-        y: onp.Array1D[ST],
-        ap: onp.Array1D[ST],
+        x: _ToArray1D[AlphaT, ST],
+        y: _ToArray1D[AlphaT, ST],
+        ap: _ToArray1D[AlphaT, ST],
         *,
         incx: int = 1,
         offx: int = 0,
@@ -511,13 +515,13 @@ class _function_bmv[ST: np.generic, AlphaT](Protocol):
         /,
         k: int,
         alpha: AlphaT,
-        a: onp.Array2D[ST],
-        x: onp.Array1D[ST],
+        a: _ToArray2D[AlphaT, ST],
+        x: _ToArray1D[AlphaT, ST],
         *,
         incx: int = 1,
         offx: int = 0,
         beta: AlphaT = ...,  # = 0
-        y: onp.Array1D[ST] | None = None,
+        y: _ToArray1D[AlphaT, ST] | None = None,
         incy: int = 1,
         offy: int = 0,
         lower: int = 0,
@@ -540,13 +544,13 @@ class _function_gbmv[ST: np.generic, AlphaT](Protocol):
         kl: int,
         ku: int,
         alpha: AlphaT,
-        a: onp.Array2D[ST],
-        x: onp.Array1D[ST],
+        a: _ToArray2D[AlphaT, ST],
+        x: _ToArray1D[AlphaT, ST],
         *,
         incx: int = 1,
         offx: int = 0,
         beta: AlphaT = ...,  # = 0
-        y: onp.Array1D[ST] | None = None,
+        y: _ToArray1D[AlphaT, ST] | None = None,
         incy: int = 1,
         offy: int = 0,
         trans: int = 0,
@@ -566,13 +570,13 @@ class _function_pmv[ST: np.generic, AlphaT](Protocol):
         /,
         n: int,
         alpha: AlphaT,
-        ap: onp.Array1D[ST],
-        x: onp.Array1D[ST],
+        ap: _ToArray1D[AlphaT, ST],
+        x: _ToArray1D[AlphaT, ST],
         *,
         incx: int = 1,
         offx: int = 0,
         beta: AlphaT = ...,  # = 0
-        y: onp.Array1D[ST] | None = None,
+        y: _ToArray1D[AlphaT, ST] | None = None,
         incy: int = 1,
         offy: int = 0,
         lower: int = 0,
@@ -596,10 +600,10 @@ class _function_rk[ST: np.generic, AlphaT](Protocol):
         self,
         /,
         alpha: AlphaT,
-        a: onp.Array2D[ST],
+        a: _ToArray2D[AlphaT, ST],
         *,
         beta: AlphaT = ...,  # = 0
-        c: onp.Array2D[ST] | None = None,
+        c: _ToArray2D[AlphaT, ST] | None = None,
         trans: int = 0,
         lower: int = 0,
         overwrite_c: int = 0,
@@ -619,11 +623,11 @@ class _function_r2k[ST: np.generic, AlphaT](Protocol):
         self,
         /,
         alpha: AlphaT,
-        a: onp.Array2D[ST],
-        b: onp.Array2D[ST],
+        a: _ToArray2D[AlphaT, ST],
+        b: _ToArray2D[AlphaT, ST],
         *,
         beta: AlphaT = ...,  # = 0
-        c: onp.Array2D[ST] | None = None,
+        c: _ToArray2D[AlphaT, ST] | None = None,
         trans: int = 0,
         lower: int = 0,
         overwrite_c: int = 0,
@@ -643,11 +647,11 @@ class _function_mm[ST: np.generic, AlphaT](Protocol):
         self,
         /,
         alpha: AlphaT,
-        a: onp.Array2D[ST],
-        b: onp.Array2D[ST],
+        a: _ToArray2D[AlphaT, ST],
+        b: _ToArray2D[AlphaT, ST],
         *,
         beta: AlphaT = ...,  # = 0
-        c: onp.Array2D[ST] | None = None,
+        c: _ToArray2D[AlphaT, ST] | None = None,
         side: int = 0,
         lower: int = 0,
         overwrite_c: int = 0,
@@ -667,11 +671,11 @@ class _function_gemm[ST: np.generic, AlphaT](Protocol):
         self,
         /,
         alpha: AlphaT,
-        a: onp.Array1D[ST] | onp.Array2D[ST],
-        b: onp.Array1D[ST] | onp.Array2D[ST],
+        a: _ToArray1D[AlphaT, ST] | _ToArray2D[AlphaT, ST],
+        b: _ToArray1D[AlphaT, ST] | _ToArray2D[AlphaT, ST],
         *,
         beta: AlphaT = ...,  # = 0
-        c: onp.Array2D[ST] | None = None,
+        c: _ToArray2D[AlphaT, ST] | None = None,
         trans_a: int = 0,
         trans_b: int = 0,
         overwrite_c: int = 0,
@@ -689,8 +693,8 @@ class _function_trmm[ST: np.generic, AlphaT](Protocol):
         self,
         /,
         alpha: AlphaT,
-        a: onp.Array2D[ST],
-        b: onp.ArrayND[ST, ShapeT],
+        a: _ToArray2D[AlphaT, ST],
+        b: onp.ArrayND[ST | npc.floating | npc.integer | np.bool, ShapeT],
         *,
         side: int = 0,
         lower: int = 0,
