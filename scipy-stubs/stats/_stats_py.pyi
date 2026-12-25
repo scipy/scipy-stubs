@@ -7863,7 +7863,7 @@ def rankdata(
 @overload  # Nd, axis=None
 def expectile(
     a: onp.ToFloatND,
-    alpha: float = 0.5,
+    alpha: onp.ToFloat64 = 0.5,
     *,
     weights: onp.ToFloatND | None = None,
     axis: None,
@@ -7873,7 +7873,7 @@ def expectile(
 @overload  # ?d  (workaround)
 def expectile(
     a: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
-    alpha: float = 0.5,
+    alpha: onp.ToFloat64 = 0.5,
     *,
     weights: onp.ToFloatND | None = None,
     axis: int | tuple[int, ...] | None = 0,
@@ -7883,7 +7883,7 @@ def expectile(
 @overload  # 1d
 def expectile(
     a: onp.ToFloatStrict1D,
-    alpha: float = 0.5,
+    alpha: onp.ToFloat64 = 0.5,
     *,
     weights: onp.ToFloatND | None = None,
     axis: int | tuple[int, ...] | None = 0,
@@ -7893,7 +7893,7 @@ def expectile(
 @overload  # 2d
 def expectile(
     a: onp.ToFloatStrict2D,
-    alpha: float = 0.5,
+    alpha: onp.ToFloat64 = 0.5,
     *,
     weights: onp.ToFloatND | None = None,
     axis: int = 0,
@@ -7903,7 +7903,7 @@ def expectile(
 @overload  # Nd
 def expectile(
     a: onp.ToFloatND,
-    alpha: float = 0.5,
+    alpha: onp.ToFloat64 = 0.5,
     *,
     weights: onp.ToFloatND | None = None,
     axis: int | tuple[int, ...] = 0,
@@ -7913,7 +7913,7 @@ def expectile(
 @overload  # known shape, keepdims=True
 def expectile[ShapeT: tuple[int, ...]](
     a: onp.ArrayND[npc.floating | npc.integer, ShapeT],
-    alpha: float = 0.5,
+    alpha: onp.ToFloat64 = 0.5,
     *,
     weights: onp.ToFloatND | None = None,
     axis: int | tuple[int, ...] | None = 0,
@@ -7923,7 +7923,7 @@ def expectile[ShapeT: tuple[int, ...]](
 @overload  # Nd, keepdims=True
 def expectile(
     a: onp.ToFloatND,
-    alpha: float = 0.5,
+    alpha: onp.ToFloat64 = 0.5,
     *,
     weights: onp.ToFloatND | None = None,
     axis: int | tuple[int, ...] | None = 0,
