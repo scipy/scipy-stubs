@@ -247,6 +247,19 @@ class NonlinearConstraint(Generic[_BoundT_co, _KeepFeasibleT_co]):
         finite_diff_rel_step: onp.ToFloat | onp.ToFloat1D | None = None,
         finite_diff_jac_sparsity: _ToFloat2D | None = None,
     ) -> None: ...
+    @overload  # workaround for mypy, which joins mixed `lb` and `ub` to `object`
+    def __init__[LowerT: onp.ToFloat | onp.ToFloat1D, UpperT: onp.ToFloat | onp.ToFloat1D](
+        self: NonlinearConstraint[LowerT | UpperT, bool | Any],
+        /,
+        fun: Callable[[onp.Array1D[np.float64]], onp.ToFloat | onp.ToFloat1D],
+        lb: LowerT,
+        ub: UpperT,
+        jac: _ToJac = "2-point",
+        hess: _ToHess | None = None,
+        keep_feasible: bool | onp.ToBool1D = False,
+        finite_diff_rel_step: onp.ToFloat | onp.ToFloat1D | None = None,
+        finite_diff_jac_sparsity: _ToFloat2D | None = None,
+    ) -> None: ...
 
 class PreparedConstraint:  # undocumented
     fun: Final[VectorFunction | LinearVectorFunction]
