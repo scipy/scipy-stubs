@@ -163,9 +163,11 @@ assert_type(symiirorder1(_f32_1d, _c, _c, _n), _F32_1D)
 assert_type(symiirorder1(_f64_1d, _c, _c, _n), _F64_1D)
 assert_type(symiirorder1(_c64_2d, _c, _c, _n), _C64_2D)
 assert_type(symiirorder1(_c128_1d, _c, _c, _n), _C128_1D)
+assert_type(symiirorder1(_i64_1d, _n, _n, _n), _F64_1D)
 
 # symiirorder2
 
 assert_type(symiirorder2(_f32_2d, _n, _n, _n), _F32_2D)
 assert_type(symiirorder2(_f64_1d, _n, _n, _n), _F64_1D)
 assert_type(symiirorder2(_f64_2d, _n, _n, _n), _F64_2D)
+assert_type(symiirorder2(_i64_1d, _n, _n, _n), _F64_1D)
