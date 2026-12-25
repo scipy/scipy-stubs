@@ -103,8 +103,7 @@ class LinearTimeInvariant(Generic[_ZerosT_co, _PolesT_co, _DTT_co]):
     #
     def __new__(cls, /, *system: *tuple[()], dt: None = None) -> Self: ...
 
-    # NOTE: only defined here, because mypy ignores `__new__` in classes that also define `__init__`:
-    # https://github.com/python/mypy/issues/17251
+    # workaround for https://github.com/python/mypy/issues/17251 (don't define `__init__` in subclasses that define `__new__`)
     def __init__(  # pyright: ignore[reportInconsistentConstructor]
         self, /, *system: object, dt: object = ...
     ) -> None: ...
