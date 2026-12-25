@@ -4,10 +4,11 @@ from typing_extensions import TypeVar
 
 import numpy as np
 import optype.numpy as onp
+import optype.numpy.compat as npc
 
 from .base import DenseOutput, OdeSolver
 
-_ScalarT_co = TypeVar("_ScalarT_co", bound=np.float64 | np.complex128, default=np.float64 | Any, covariant=True)
+_ScalarT_co = TypeVar("_ScalarT_co", bound=npc.inexact64, default=np.float64 | Any, covariant=True)
 
 ###
 

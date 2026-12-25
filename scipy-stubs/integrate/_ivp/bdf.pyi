@@ -11,7 +11,7 @@ from scipy.sparse import csc_matrix, sparray, spmatrix
 
 ###
 
-_ScalarT_co = TypeVar("_ScalarT_co", bound=np.float64 | np.complex128, default=np.float64 | Any, covariant=True)
+_ScalarT_co = TypeVar("_ScalarT_co", bound=npc.inexact64, default=np.float64 | Any, covariant=True)
 
 type _LU = tuple[onp.ArrayND[npc.inexact], onp.ArrayND[npc.integer]]
 type _FuncLU = Callable[[onp.ArrayND[np.float64]], _LU] | Callable[[onp.ArrayND[np.complex128]], _LU]
@@ -101,7 +101,7 @@ class BdfDenseOutput(DenseOutput[np.float64]):
 
 def compute_R(order: int, factor: float) -> onp.ArrayND[np.float64]: ...
 def change_D(D: onp.ArrayND[np.float64], order: int, factor: float) -> None: ...
-def solve_bdf_system[ScalarT: np.float64 | np.complex128](
+def solve_bdf_system[ScalarT: npc.inexact64](
     fun: Callable[[float, onp.ArrayND[ScalarT]], onp.ToComplex1D],
     t_new: onp.ToFloat,
     y_predict: onp.ArrayND[ScalarT],

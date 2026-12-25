@@ -7,7 +7,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-_ScalarT_co = TypeVar("_ScalarT_co", bound=np.float64 | np.complex128, default=np.float64 | Any, covariant=True)
+_ScalarT_co = TypeVar("_ScalarT_co", bound=npc.inexact64, default=np.float64 | Any, covariant=True)
 _InexactT_co = TypeVar("_InexactT_co", bound=npc.inexact, default=np.float64 | Any, covariant=True)
 
 type _ToFunReal = Callable[[float, onp.ArrayND[np.float64]], onp.ToFloatND]
