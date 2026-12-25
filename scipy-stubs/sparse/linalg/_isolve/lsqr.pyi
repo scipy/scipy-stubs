@@ -33,7 +33,7 @@ type _Result[ScalarT: npc.inexact64, VarT: np.float64] = tuple[
 @overload
 def lsqr(
     A: _ToMatrix[_Real],
-    b: onp.ToFloat1D,
+    b: onp.ToFloat | onp.ToFloat1D,
     damp: float = 0.0,
     atol: float = 1e-6,
     btol: float = 1e-6,
@@ -46,7 +46,7 @@ def lsqr(
 @overload
 def lsqr(
     A: _ToMatrix[npc.number | np.bool],
-    b: onp.ToComplex1D,
+    b: onp.ToComplex | onp.ToComplex1D,
     damp: float = 0.0,
     atol: float = 1e-6,
     btol: float = 1e-6,

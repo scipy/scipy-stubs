@@ -30,3 +30,5 @@ assert_type(
 assert_type(lsqr(a, b_c)[0], onp.Array1D[np.complex128 | Any])
 assert_type(lsqr(a_c, b)[0], onp.Array1D[np.complex128 | Any])
 assert_type(lsqr(a_c, b_c)[0], onp.Array1D[np.complex128 | Any])
+assert_type(lsqr(a[:1], 3.0)[0], onp.Array1D[np.float64])
+assert_type(lsqr(a[:1], 3j)[0], onp.Array1D[np.complex128 | Any])
