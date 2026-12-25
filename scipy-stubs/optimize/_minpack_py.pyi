@@ -325,7 +325,7 @@ def fixed_point[OutT: onp.ToComplex](
 @overload  # 1-d real
 def fixed_point(
     func: _Fun[_Float1D, onp.ToFloat1D],
-    x0: onp.ToFloat1D,
+    x0: onp.ToFloatStrict1D,
     args: tuple[object, ...] = (),
     xtol: float = 1e-8,
     maxiter: int = 500,
@@ -334,7 +334,7 @@ def fixed_point(
 @overload  # 1-d complex
 def fixed_point(
     func: _Fun[onp.Array1D[np.complex128], onp.ToComplex1D],
-    x0: onp.ToJustComplex1D,
+    x0: onp.ToJustComplexStrict1D,
     args: tuple[object, ...] = (),
     xtol: float = 1e-8,
     maxiter: int = 500,
@@ -343,7 +343,7 @@ def fixed_point(
 @overload  # 2-d real
 def fixed_point(
     func: _Fun[_Float2D, onp.ToFloat2D],
-    x0: onp.ToFloat2D,
+    x0: onp.ToFloatStrict2D,
     args: tuple[object, ...] = (),
     xtol: float = 1e-8,
     maxiter: int = 500,
@@ -352,7 +352,7 @@ def fixed_point(
 @overload  # 2-d complex
 def fixed_point(
     func: _Fun[onp.Array2D[np.complex128], onp.ToComplex2D],
-    x0: onp.ToJustComplex2D,
+    x0: onp.ToJustComplexStrict2D,
     args: tuple[object, ...] = (),
     xtol: float = 1e-8,
     maxiter: int = 500,
@@ -361,7 +361,7 @@ def fixed_point(
 @overload  # 3-d real
 def fixed_point(
     func: _Fun[onp.Array3D[np.float64], onp.ToFloat3D],
-    x0: onp.ToFloat3D,
+    x0: onp.ToFloatStrict3D,
     args: tuple[object, ...] = (),
     xtol: float = 1e-8,
     maxiter: int = 500,
@@ -370,7 +370,7 @@ def fixed_point(
 @overload  # 3-d complex
 def fixed_point(
     func: _Fun[onp.Array3D[np.complex128], onp.ToComplex3D],
-    x0: onp.ToJustComplex3D,
+    x0: onp.ToJustComplexStrict3D,
     args: tuple[object, ...] = (),
     xtol: float = 1e-8,
     maxiter: int = 500,
