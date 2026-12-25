@@ -775,11 +775,11 @@ def show_options(solver: Solver | None = None, method: MethodAll | None = None, 
 #
 @overload
 def approx_fprime(
-    xk: onp.ToFloat1D, f: _Fn1_1d[_Float], epsilon: onp.ToFloat | onp.ToFloat1D = ..., *args: object
+    xk: onp.ToFloat1D, f: _Fn1_1d[onp.ToFloat64], epsilon: onp.ToFloat | onp.ToFloat1D = ..., *args: object
 ) -> _Float1D: ...
 @overload
 def approx_fprime(
-    xk: onp.ToFloat1D, f: _Fn1_1d[_Float1D], epsilon: onp.ToFloat | onp.ToFloat1D = ..., *args: object
+    xk: onp.ToFloat1D, f: _Fn1_1d[onp.ToFloat64_1D], epsilon: onp.ToFloat | onp.ToFloat1D = ..., *args: object
 ) -> _Float2D: ...
 
 #
