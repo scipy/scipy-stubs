@@ -7842,18 +7842,18 @@ def energy_distance(
 ) -> np.float64: ...
 
 #
-@overload  # T:floating, axix: None (default)
-def rankdata[FloatT: npc.floating](
-    a: onp.ArrayND[FloatT], method: _RankMethod = "average", *, axis: None = None, nan_policy: NanPolicy = "propagate"
-) -> onp.Array1D[FloatT]: ...
+@overload  # T:inexact, axix: None (default)
+def rankdata[InexactT: npc.inexact](
+    a: onp.ArrayND[InexactT], method: _RankMethod = "average", *, axis: None = None, nan_policy: NanPolicy = "propagate"
+) -> onp.Array1D[InexactT]: ...
 @overload  # axix: None (default)
 def rankdata(
-    a: onp.ToComplexND, method: _RankMethod = "average", *, axis: None = None, nan_policy: NanPolicy = "propagate"
+    a: onp.ToFloatND, method: _RankMethod = "average", *, axis: None = None, nan_policy: NanPolicy = "propagate"
 ) -> onp.Array1D[np.float64]: ...
-@overload  # shape: T, T:floating, axis: int
-def rankdata[FloatT: npc.floating, ShapeT: tuple[int, ...]](
-    a: onp.ArrayND[FloatT, ShapeT], method: _RankMethod = "average", *, axis: int = 0, nan_policy: NanPolicy = "propagate"
-) -> onp.ArrayND[FloatT, ShapeT]: ...
+@overload  # shape: T, T:inexact, axis: int
+def rankdata[InexactT: npc.inexact, ShapeT: tuple[int, ...]](
+    a: onp.ArrayND[InexactT, ShapeT], method: _RankMethod = "average", *, axis: int = 0, nan_policy: NanPolicy = "propagate"
+) -> onp.ArrayND[InexactT, ShapeT]: ...
 @overload  # shape: T, axis: int
 def rankdata[ShapeT: tuple[int, ...]](
     a: onp.ArrayND[npc.integer | np.bool, ShapeT],
@@ -7882,9 +7882,9 @@ def rankdata(
 def rankdata(
     a: Sequence[Sequence[Sequence[float]]], method: _RankMethod = "average", *, axis: int = 0, nan_policy: NanPolicy = "propagate"
 ) -> onp.Array3D[np.float64]: ...
-@overload  # shape: ?, axis: int
+@overload  # shape: ?, axis: int | None
 def rankdata(
-    a: onp.ToComplexND, method: _RankMethod = "average", *, axis: int = 0, nan_policy: NanPolicy = "propagate"
+    a: onp.ToComplexND, method: _RankMethod = "average", *, axis: int | None = None, nan_policy: NanPolicy = "propagate"
 ) -> onp.ArrayND[np.float64 | Any]: ...
 
 #
