@@ -17,6 +17,7 @@ from scipy.signal._ltisys import (
 
 ###
 
+_i64_2d: onp.Array2D[np.int64]
 _f16_2d: onp.Array2D[np.float16]
 _f32: np.float32
 _f32_1d: onp.Array1D[np.float32]
@@ -207,6 +208,22 @@ assert_type(
 )
 assert_type(
     cont2discrete((_c128_2d, _f64_2d, _f64_2d, _f64_2d), 0.01),
+    tuple[onp.Array2D[Any], onp.Array2D[Any], onp.Array2D[Any], onp.Array2D[Any], float],
+)
+assert_type(
+    cont2discrete((_i64_2d, _i64_2d, _f64_2d, _f64_2d), 0.01),
+    tuple[onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array2D[np.float64], float],
+)
+assert_type(
+    cont2discrete((_f64_2d, _f64_2d, _i64_2d, _i64_2d), 0.01),
+    tuple[onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array2D[np.float64 | Any], onp.Array2D[np.float64 | Any], float],
+)
+assert_type(
+    cont2discrete((_f32_2d, _f32_2d, _f32_2d, _f32_2d), 0.01, "bilinear"),
+    tuple[onp.Array2D[Any], onp.Array2D[Any], onp.Array2D[Any], onp.Array2D[Any], float],
+)
+assert_type(
+    cont2discrete((_c64_2d, _c64_2d, _c64_2d, _c64_2d), 0.01, "impulse"),
     tuple[onp.Array2D[Any], onp.Array2D[Any], onp.Array2D[Any], onp.Array2D[Any], float],
 )
 
