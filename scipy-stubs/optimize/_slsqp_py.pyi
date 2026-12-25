@@ -14,7 +14,6 @@ __all__ = ["approx_jacobian", "fmin_slsqp"]
 
 # workaround for https://github.com/python/mypy/issues/22723
 type _Fun[RT] = Callable[Concatenate[onp.Array1D[np.float64], ...], RT] | Callable[[onp.Array1D[np.float64]], RT]
-type _Fun0D = _Fun[onp.ToFloat]
 type _Fun1D = _Fun[onp.ToFloat1D]
 type _FunCon = _Fun[onp.ToFloat | onp.ToFloat1D]
 type _FunConJac = _Fun[onp.ToFloat1D | onp.ToFloat2D]
@@ -50,12 +49,12 @@ class _ConsDict(TypedDict):
 __docformat__: Final = "restructuredtext en"  # undocumented
 
 # private
-def approx_jacobian(x: onp.ToFloat1D, func: _Fun0D, epsilon: onp.ToFloat, *args: object) -> onp.Array2D[np.float64]: ...
+def approx_jacobian(x: onp.ToFloat1D, func: _FunCon, epsilon: onp.ToFloat, *args: object) -> onp.Array2D[np.float64]: ...
 
 # public
 @overload
 def fmin_slsqp(
-    func: _Fun0D,
+    func: _FunCon,
     x0: onp.ToFloat1D,
     eqcons: Sequence[_FunCon] = (),
     f_eqcons: _FunCon | None = None,
@@ -76,7 +75,7 @@ def fmin_slsqp(
 ) -> onp.Array1D[np.float64]: ...
 @overload
 def fmin_slsqp(
-    func: _Fun0D,
+    func: _FunCon,
     x0: onp.ToFloat1D,
     eqcons: Sequence[_FunCon] = (),
     f_eqcons: _FunCon | None = None,

@@ -27,6 +27,8 @@ assert_type(fmin_slsqp(_func, [0.5, 0.5], full_output=True)[3], Literal[-1, 0, 1
 assert_subtype[str](fmin_slsqp(_func, [0.5, 0.5], full_output=True)[4])
 assert_type(fmin_slsqp(_func, [0.5, 0.5], iprint=False, full_output=True)[0], onp.Array1D[np.float64])
 
+assert_type(fmin_slsqp(_func_1d, [0.5]), onp.Array1D[np.float64])
+assert_type(fmin_slsqp(_func_1d, [0.5], full_output=True)[1], float | np.float64)
 assert_type(fmin_slsqp(lambda x: x[0], [0.5, 0.5]), onp.Array1D[np.float64])
 
 assert_type(fmin_slsqp(_func, [0.5, 0.5], eqcons=[_func_1d]), onp.Array1D[np.float64])

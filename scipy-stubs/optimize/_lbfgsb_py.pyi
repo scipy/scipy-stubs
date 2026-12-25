@@ -83,7 +83,7 @@ def fmin_l_bfgs_b(
 ) -> _FMinResult: ...
 @overload  # fprime, no approx_grad
 def fmin_l_bfgs_b(
-    func: _Fn[onp.ToFloat, *_Ts],
+    func: _Fn[_ToFloatOr1D, *_Ts],
     x0: _ToFloatOr1D,
     fprime: _Fn[onp.ToFloat1D, *_Ts],
     args: tuple[*_Ts] | list[Any] = ...,  # stubdefaulter: ignore[missing-default]
@@ -101,7 +101,7 @@ def fmin_l_bfgs_b(
 ) -> _FMinResult: ...
 @overload  # no fprime, approx_grad (keyword)
 def fmin_l_bfgs_b(
-    func: _Fn[onp.ToFloat, *_Ts] | _Fn[_ToFloatAnd1D, *_Ts],
+    func: _Fn[_ToFloatOr1D, *_Ts] | _Fn[_ToFloatAnd1D, *_Ts],
     x0: _ToFloatOr1D,
     fprime: None = None,
     args: tuple[*_Ts] | list[Any] = ...,  # stubdefaulter: ignore[missing-default]
