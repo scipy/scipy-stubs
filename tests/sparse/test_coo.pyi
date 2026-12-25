@@ -20,6 +20,8 @@ _f32_nd: onp.ArrayND[np.float32]
 _shape_nd: tuple[int, ...]
 _dtype_any: np.dtype[Any]
 _intp: np.intp
+_intp_list: list[np.intp]
+_range: range
 _coo_3d: coo_array[ScalarType, tuple[int, int, int]]
 _i32_1d: onp.Array1D[np.int32]
 _b_2d: onp.Array2D[np.bool]
@@ -123,6 +125,12 @@ assert_type(coo_arr[coo_arr > 0], coo_array[ScalarType])
 assert_type(coo_arr[:, _i32_1d], coo_array[ScalarType, tuple[int, int]])
 assert_type(coo_arr[0, :, None], coo_array[ScalarType] | Any)
 assert_type(_coo_3d[_intp, :], coo_array[ScalarType])
+assert_type(coo_arr[[0, 1]], coo_array[ScalarType, tuple[int, int]])
+assert_type(coo_arr[_intp_list], coo_array[ScalarType, tuple[int, int]])
+assert_type(coo_arr[_intp:], coo_array[ScalarType, tuple[int, int]])
+assert_type(coo_arr[_range], coo_array[ScalarType, tuple[int, int]])
+assert_type(coo_arr[:, _intp_list], coo_array[ScalarType, tuple[int, int]])
+assert_type(coo_arr[0, _range], coo_array[ScalarType, tuple[int]])
 assert_type(coo_array(_f32_nd)[0], coo_array[np.float32] | Any)
 
 # __setitem__
