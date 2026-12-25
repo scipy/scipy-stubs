@@ -175,7 +175,7 @@ class KDTree(cKDTree[_BoxSizeT_co, _BoxSizeDataT_co], Generic[_BoxSizeT_co, _Box
         workers: int | None = 1,
     ) -> tuple[onp.Array1D[np.float64], onp.Array1D[np.intp]]: ...
     @overload  # 2d
-    def query(  # pyright:ignore[reportIncompatibleMethodOverride]  # ty:ignore[incompatible-method-override]
+    def query(
         self,
         /,
         x: onp.ToFloatStrict2D,
@@ -185,6 +185,17 @@ class KDTree(cKDTree[_BoxSizeT_co, _BoxSizeDataT_co], Generic[_BoxSizeT_co, _Box
         distance_upper_bound: float = float("inf"),  # ruff: ignore[complex-default-for-annotated-parameter-in-stub]
         workers: int | None = 1,
     ) -> tuple[onp.Array2D[np.float64] | Any, onp.Array2D[np.intp] | Any]: ...
+    @overload  # fallback
+    def query(  # pyright:ignore[reportIncompatibleMethodOverride]  # ty:ignore[incompatible-method-override]
+        self,
+        /,
+        x: onp.ToFloatND,
+        k: onp.ToInt | onp.ToInt1D = 1,
+        eps: onp.ToFloat = 0.0,
+        p: onp.ToFloat = 2.0,
+        distance_upper_bound: float = float("inf"),  # ruff: ignore[complex-default-for-annotated-parameter-in-stub]
+        workers: int | None = 1,
+    ) -> tuple[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.intp] | Any]: ...
 
 @overload  # ?d, nd  (workaround)
 @deprecated("This function is deprecated in favor of `scipy.spatial.distance.minkowski` and will be removed in SciPy 2.1.0.")
