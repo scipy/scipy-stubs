@@ -48,6 +48,7 @@ type _ToCov = _AsCov | onp.ToFloat | onp.ToFloat1D
 type _ToIntStrict1D = onp.ToArrayStrict1D[int, npc.integer]
 type _ToIntStrict2D = onp.ToArrayStrict2D[int, npc.integer]
 type _ToIntStrict3D = onp.ToArrayStrict3D[int, npc.integer]
+type _ToInt1D = onp.ToArray1D[int, npc.integer]
 type _ToIntND = onp.ToArrayND[int, npc.integer]
 type _ToIntStrict12D = _ToIntStrict1D | _ToIntStrict2D
 type _ToIntStrict123D = _ToIntStrict1D | _ToIntStrict2D | _ToIntStrict3D
@@ -636,23 +637,27 @@ class multivariate_normal_gen(multi_rv_generic):
     #
     @overload  # 0d
     def marginal(
-        self, dimensions: int, mean: onp.ToFloat | onp.ToFloat1D | None = None, cov: _ToCov = 1, allow_singular: bool = False
+        self,
+        dimensions: int | npc.integer,
+        mean: onp.ToFloat | onp.ToFloat1D | None = None,
+        cov: _ToCov = 1,
+        allow_singular: bool = False,
     ) -> multivariate_normal_frozen[tuple[()]]: ...
     @overload  # 1d, mean: 0d, cov: 0d
     def marginal(
-        self, dimensions: onp.ToInt1D, mean: onp.ToFloat | None = None, cov: onp.ToFloat = 1, allow_singular: bool = False
+        self, dimensions: _ToInt1D, mean: onp.ToFloat | None = None, cov: onp.ToFloat = 1, allow_singular: bool = False
     ) -> multivariate_normal_frozen[tuple[()]]: ...
     @overload  # 1d, cov: 2d  (positional)
     def marginal(
-        self, dimensions: onp.ToInt1D, mean: onp.ToFloat | onp.ToFloat1D | None, cov: _AsCov, allow_singular: bool = False
+        self, dimensions: _ToInt1D, mean: onp.ToFloat | onp.ToFloat1D | None, cov: _AsCov, allow_singular: bool = False
     ) -> multivariate_normal_frozen[tuple[int]]: ...
     @overload  # 1d, cov: 2d  (keyword)
     def marginal(
-        self, dimensions: onp.ToInt1D, mean: onp.ToFloat1D | None = None, *, cov: _AsCov, allow_singular: bool = False
+        self, dimensions: _ToInt1D, mean: onp.ToFloat1D | None = None, *, cov: _AsCov, allow_singular: bool = False
     ) -> multivariate_normal_frozen[tuple[int]]: ...
     @overload  # 1d, mean: 1d
     def marginal(
-        self, dimensions: onp.ToInt1D, mean: onp.ToFloat1D, cov: _ToCov = 1, allow_singular: bool = False
+        self, dimensions: _ToInt1D, mean: onp.ToFloat1D, cov: _ToCov = 1, allow_singular: bool = False
     ) -> multivariate_normal_frozen[tuple[int]]: ...
 
 #
@@ -973,9 +978,9 @@ class multivariate_normal_frozen(multi_rv_frozen[multivariate_normal_gen], Gener
 
     #
     @overload  # 0d
-    def marginal(self, dimensions: int) -> multivariate_normal_frozen[tuple[()]]: ...
+    def marginal(self, dimensions: int | npc.integer) -> multivariate_normal_frozen[tuple[()]]: ...
     @overload  # 1d
-    def marginal(self, dimensions: onp.ToInt1D) -> multivariate_normal_frozen[_ShapeT_co]: ...
+    def marginal(self, dimensions: _ToInt1D) -> multivariate_normal_frozen[_ShapeT_co]: ...
 
 class matrix_normal_gen(multi_rv_generic):
     def __call__(
@@ -2182,7 +2187,7 @@ class multivariate_t_gen(multi_rv_generic):
     @overload  # 0d
     def marginal(
         self,
-        dimensions: int,
+        dimensions: int | npc.integer,
         loc: onp.ToFloat | onp.ToFloat1D | None = None,
         shape: _ToFloatMax2D | None = 1,
         df: onp.ToFloat | None = 1,
@@ -2191,7 +2196,7 @@ class multivariate_t_gen(multi_rv_generic):
     @overload  # 1d, loc: 0d, shape: 0d
     def marginal(
         self,
-        dimensions: onp.ToInt1D,
+        dimensions: _ToInt1D,
         loc: onp.ToFloat | None = None,
         shape: onp.ToFloat | None = 1,
         df: onp.ToFloat | None = 1,
@@ -2200,7 +2205,7 @@ class multivariate_t_gen(multi_rv_generic):
     @overload  # 1d, shape: 2d  (positional)
     def marginal(
         self,
-        dimensions: onp.ToInt1D,
+        dimensions: _ToInt1D,
         loc: onp.ToFloat1D | None,
         shape: onp.ToFloat2D,
         df: onp.ToFloat | None = 1,
@@ -2209,7 +2214,7 @@ class multivariate_t_gen(multi_rv_generic):
     @overload  # 1d, shape: 2d  (keyword)
     def marginal(
         self,
-        dimensions: onp.ToInt1D,
+        dimensions: _ToInt1D,
         loc: onp.ToFloat1D | None = None,
         *,
         shape: onp.ToFloat2D,
@@ -2219,7 +2224,7 @@ class multivariate_t_gen(multi_rv_generic):
     @overload  # 1d, loc: 1d
     def marginal(
         self,
-        dimensions: onp.ToInt1D,
+        dimensions: _ToInt1D,
         loc: onp.ToFloat1D,
         shape: _ToFloatMax2D | None = 1,
         df: onp.ToFloat | None = 1,
@@ -2470,9 +2475,9 @@ class multivariate_t_frozen(multi_rv_frozen[multivariate_t_gen], Generic[_ShapeT
 
     #
     @overload  # 0d
-    def marginal(self, dimensions: int) -> multivariate_t_frozen[tuple[()]]: ...
+    def marginal(self, dimensions: int | npc.integer) -> multivariate_t_frozen[tuple[()]]: ...
     @overload  # 1d
-    def marginal(self, dimensions: onp.ToInt1D) -> multivariate_t_frozen[_ShapeT_co]: ...
+    def marginal(self, dimensions: _ToInt1D) -> multivariate_t_frozen[_ShapeT_co]: ...
 
 # NOTE: `m` and `n` are broadcastable (but doing so will break `.rvs()` at runtime...)
 class multivariate_hypergeom_gen(multi_rv_generic):
