@@ -50,6 +50,8 @@ _u8_nd: onp.ArrayND[np.uint8]
 
 _u64_1d: onp.Array1D[np.uint64]
 
+_i64: np.int64
+
 _f32_1d: onp.Array1D[np.float32]
 _f32_1d_lit: onp.ArrayND[np.float32, tuple[Literal[3]]]
 _f32_1d_list: list[np.float32]
@@ -176,6 +178,7 @@ assert_type(convolution_matrix(_u8_3d, 4), onp.ArrayND[np.uint8])
 assert_type(convolution_matrix(_u8_nd, 4), onp.ArrayND[np.uint8])
 
 assert_type(convolution_matrix(_f32_1d, 4), onp.Array2D[np.float32])
+assert_type(convolution_matrix(_f32_1d, _i64), onp.Array2D[np.float32])
 assert_type(convolution_matrix(_f32_2d, 4), onp.Array3D[np.float32])
 assert_type(convolution_matrix(_f32_3d, 4), onp.ArrayND[np.float32])
 assert_type(convolution_matrix(_f32_nd, 4), onp.ArrayND[np.float32])
