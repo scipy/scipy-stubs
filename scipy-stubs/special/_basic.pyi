@@ -317,7 +317,13 @@ def obl_cv_seq(m: onp.ToInt, n: onp.ToInt, c: onp.ToFloat) -> _f8_1d: ...
 
 #
 @overload
-def comb(N: onp.ToInt | onp.Array0D[npc.integer], k: onp.ToInt, *, exact: onp.ToTrue, repetition: bool = False) -> int: ...
+def comb(
+    N: onp.ToInt | onp.Array0D[npc.integer],
+    k: onp.ToInt | onp.Array0D[npc.integer],
+    *,
+    exact: onp.ToTrue,
+    repetition: bool = False,
+) -> int: ...
 @overload
 def comb(N: onp.ToFloat, k: onp.ToFloat, *, exact: onp.ToFalse = False, repetition: bool = False) -> np.float64: ...
 @overload
