@@ -192,6 +192,8 @@ class rv_frozen(Generic[_RVT_co, _FloatNDT_co]):
     @overload
     def rvs(self, /, size: tuple[()] | None = None, random_state: onp.random.ToRNG | None = None) -> _FloatNDT_co: ...
     @overload
+    def rvs(self, /, size: SupportsIndex | tuple[SupportsIndex], random_state: onp.random.ToRNG | None = None) -> _Float1D: ...
+    @overload
     def rvs(
         self,
         /,
