@@ -303,7 +303,7 @@ class PPoly(_PPolyBase[_CT_co, _ShapeT_co], Generic[_CT_co, _ShapeT_co]):
     def from_bernstein_basis(cls, bp: BPoly[_CT_co, _ShapeT_co], extrapolate: _Extrapolate | None = None) -> Self: ...
     @overload
     @classmethod
-    def from_bernstein_basis[CT: np.float64 | np.complex128, ShapeT: tuple[int, ...]](
+    def from_bernstein_basis[CT: npc.inexact64, ShapeT: tuple[int, ...]](
         cls, bp: BPoly[CT, ShapeT], extrapolate: _Extrapolate | None = None
     ) -> PPoly[CT, ShapeT]: ...
 
@@ -427,7 +427,7 @@ class BPoly(_PPolyBase[_CT_co, _ShapeT_co], Generic[_CT_co, _ShapeT_co]):
     def from_power_basis(cls, pp: PPoly[_CT_co, _ShapeT_co], extrapolate: _Extrapolate | None = None) -> Self: ...
     @overload
     @classmethod
-    def from_power_basis[CT: np.float64 | np.complex128, ShapeT: tuple[int, ...]](
+    def from_power_basis[CT: npc.inexact64, ShapeT: tuple[int, ...]](
         cls, pp: PPoly[CT, ShapeT], extrapolate: _Extrapolate | None = None
     ) -> BPoly[CT, ShapeT]: ...
 
