@@ -492,13 +492,22 @@ class NdPPoly(Generic[_CT_co]):
     def __class_getitem__(cls, arg: object, /) -> types.GenericAlias: ...
 
     #
+    @overload
     @classmethod
     def construct_fast(
         cls,
-        c: onp.ArrayND[_CT_co],  # at least 2d  # ty: ignore[invalid-generic-class]
+        c: onp.ArrayND[_CT_co],  # at least 2d
         x: tuple[onp.ArrayND[np.float64], ...],
         extrapolate: _Extrapolate | None = None,
     ) -> Self: ...
+    @overload
+    @classmethod
+    def construct_fast[CT: npc.inexact64](
+        cls,
+        c: onp.ArrayND[CT],  # at least 2d
+        x: tuple[onp.ArrayND[np.float64], ...],
+        extrapolate: _Extrapolate | None = None,
+    ) -> NdPPoly[CT]: ...
 
     #
     @overload

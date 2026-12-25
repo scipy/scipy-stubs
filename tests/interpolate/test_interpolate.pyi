@@ -74,6 +74,8 @@ assert_subtype[BPoly[np.float64 | np.complex128]](BPoly.from_power_basis(_ppoly_
 # NdPPoly
 
 _ndppoly: NdPPoly[np.float64]
+assert_type(NdPPoly.construct_fast(_f64_2d, (_f64_1d,)), NdPPoly[np.float64])
+assert_subtype[NdPPoly[np.float64 | np.complex128]](NdPPoly.construct_fast(_c128_2d, (_f64_1d,)))
 assert_type(_ndppoly(0.5), onp.ArrayND[np.float64])
 assert_type(_ndppoly(0.5, nu=[1]), onp.ArrayND[np.float64])
 assert_type(_ndppoly.derivative((1,)), NdPPoly[np.float64])
