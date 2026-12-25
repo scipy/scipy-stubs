@@ -23,7 +23,7 @@ type _JacMethod = Literal["2-point", "3-point", "cs"]
 type _ToJac2D = onp.ToFloat2D | _spbase
 # workaround for https://github.com/python/mypy/issues/22723
 type _Fun1D[RT] = Callable[Concatenate[_Float1D, ...], RT] | Callable[[_Float1D], RT]
-type _JacFunction = _Fun1D[_ToJac2D | LinearOperator]
+type _JacFunction = _Fun1D[onp.ToFloat | onp.ToFloat1D | _ToJac2D | LinearOperator]
 type _ToJac = _JacFunction | _JacMethod
 
 type _ToBounds = Sequence[onp.ToFloat | onp.ToFloat1D] | onp.ToFloat1D | onp.ToFloat2D | Bounds
