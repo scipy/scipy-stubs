@@ -99,6 +99,9 @@ type _ToF64 = _ToJustF64 | npc.integer | np.bool
 type _AsF64 = np.float64 | npc.integer | np.bool
 
 type _ToLimits = onp.ToJustFloat64 | onp.ToFloat1D | tuple[onp.ToFloat | None, onp.ToFloat | None] | None
+type _ToSomeLimits = (
+    onp.ToJustFloat64 | onp.ToFloat1D | tuple[onp.ToFloat, onp.ToFloat | None] | tuple[onp.ToFloat | None, onp.ToFloat]
+)
 type _ToInclusive = tuple[op.CanBool, op.CanBool]
 type _SeqToFloat = Sequence[onp.ToFloat | None]
 type _SeqToComplex = Sequence[onp.ToComplex | None]
@@ -992,7 +995,7 @@ def trimr[ScalarT: npc.number | np.bool](
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trim(
     a: list[bool],
-    limits: tuple[onp.ToFloat, onp.ToFloat] | None = None,
+    limits: _ToMinMax = None,
     inclusive: tuple[bool, bool] = (True, True),
     relative: bool = False,
     axis: SupportsIndex | None = None,
@@ -1001,7 +1004,7 @@ def trim(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trim(
     a: onp.SequenceND[list[bool]],
-    limits: tuple[onp.ToFloat, onp.ToFloat] | None = None,
+    limits: _ToMinMax = None,
     inclusive: tuple[bool, bool] = (True, True),
     relative: bool = False,
     axis: SupportsIndex | None = None,
@@ -1010,7 +1013,7 @@ def trim(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trim(
     a: list[int],
-    limits: tuple[onp.ToFloat, onp.ToFloat] | None = None,
+    limits: _ToMinMax = None,
     inclusive: tuple[bool, bool] = (True, True),
     relative: bool = False,
     axis: SupportsIndex | None = None,
@@ -1019,7 +1022,7 @@ def trim(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trim(
     a: onp.SequenceND[list[int]],
-    limits: tuple[onp.ToFloat, onp.ToFloat] | None = None,
+    limits: _ToMinMax = None,
     inclusive: tuple[bool, bool] = (True, True),
     relative: bool = False,
     axis: SupportsIndex | None = None,
@@ -1028,7 +1031,7 @@ def trim(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trim(
     a: list[float],
-    limits: tuple[onp.ToFloat, onp.ToFloat] | None = None,
+    limits: _ToMinMax = None,
     inclusive: tuple[bool, bool] = (True, True),
     relative: bool = False,
     axis: SupportsIndex | None = None,
@@ -1037,7 +1040,7 @@ def trim(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trim(
     a: onp.SequenceND[list[float]],
-    limits: tuple[onp.ToFloat, onp.ToFloat] | None = None,
+    limits: _ToMinMax = None,
     inclusive: tuple[bool, bool] = (True, True),
     relative: bool = False,
     axis: SupportsIndex | None = None,
@@ -1046,7 +1049,7 @@ def trim(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trim(
     a: list[complex],
-    limits: tuple[onp.ToComplex, onp.ToComplex] | None = None,
+    limits: _ToMinMax = None,
     inclusive: tuple[bool, bool] = (True, True),
     relative: bool = False,
     axis: SupportsIndex | None = None,
@@ -1055,7 +1058,7 @@ def trim(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trim(
     a: onp.SequenceND[list[complex]],
-    limits: tuple[onp.ToComplex, onp.ToComplex] | None = None,
+    limits: _ToMinMax = None,
     inclusive: tuple[bool, bool] = (True, True),
     relative: bool = False,
     axis: SupportsIndex | None = None,
@@ -1064,7 +1067,7 @@ def trim(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trim[ShapeT: tuple[int, ...], ScalarT: npc.number | np.bool](
     a: onp.ArrayND[ScalarT, ShapeT],
-    limits: tuple[onp.ToComplex, onp.ToComplex] | None = None,
+    limits: _ToMinMax = None,
     inclusive: tuple[bool, bool] = (True, True),
     relative: bool = False,
     axis: SupportsIndex | None = None,
@@ -1073,7 +1076,7 @@ def trim[ShapeT: tuple[int, ...], ScalarT: npc.number | np.bool](
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trim[ScalarT: npc.number | np.bool](
     a: onp.ToArrayND[ScalarT, ScalarT],
-    limits: tuple[onp.ToComplex, onp.ToComplex] | None = None,
+    limits: _ToMinMax = None,
     inclusive: tuple[bool, bool] = (True, True),
     relative: bool = False,
     axis: SupportsIndex | None = None,
@@ -1254,12 +1257,12 @@ def trimtail[ScalarT: npc.number | np.bool](
 ) -> onp.MArray[ScalarT, _WorkaroundForPyright]: ...
 
 #
-# NOTE: f32/c64 promotes to f64/c128
+# NOTE: f32/c64 promotes to f64/c128, except for `(None, None)`, which is rejected, and `(0, None)`, which can't be
 @overload  # ?d ~f64, axis=None (default)
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean(
     a: onp.ToArrayND[float, _AsF64 | np.float32],
-    limits: tuple[onp.ToFloat, onp.ToFloat] = (0.1, 0.1),
+    limits: _ToSomeLimits = (0.1, 0.1),
     inclusive: _ToInclusive = (1, 1),
     relative: bool = True,
     axis: None = None,
@@ -1268,7 +1271,7 @@ def trimmed_mean(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean(
     a: onp.ToArrayND[op.JustComplex, _ToJustC128],
-    limits: tuple[onp.ToFloat, onp.ToFloat] = (0.1, 0.1),
+    limits: _ToSomeLimits = (0.1, 0.1),
     inclusive: _ToInclusive = (1, 1),
     relative: bool = True,
     axis: None = None,
@@ -1277,7 +1280,7 @@ def trimmed_mean(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean[InexactT: npc.inexact80 | np.float16](
     a: onp.ToArrayND[InexactT, InexactT],
-    limits: tuple[onp.ToFloat, onp.ToFloat] = (0.1, 0.1),
+    limits: _ToSomeLimits = (0.1, 0.1),
     inclusive: _ToInclusive = (1, 1),
     relative: bool = True,
     axis: None = None,
@@ -1286,7 +1289,7 @@ def trimmed_mean[InexactT: npc.inexact80 | np.float16](
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean(
     a: onp.ArrayND[_AsF64 | np.float32, _JustAnyShape],
-    limits: tuple[onp.ToFloat, onp.ToFloat] = (0.1, 0.1),
+    limits: _ToSomeLimits = (0.1, 0.1),
     inclusive: _ToInclusive = (1, 1),
     relative: bool = True,
     *,
@@ -1296,7 +1299,7 @@ def trimmed_mean(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean(
     a: onp.ArrayND[_ToJustC128, _JustAnyShape],
-    limits: tuple[onp.ToFloat, onp.ToFloat] = (0.1, 0.1),
+    limits: _ToSomeLimits = (0.1, 0.1),
     inclusive: _ToInclusive = (1, 1),
     relative: bool = True,
     *,
@@ -1306,7 +1309,7 @@ def trimmed_mean(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean[InexactT: npc.inexact80 | np.float16](
     a: onp.ArrayND[InexactT, _JustAnyShape],
-    limits: tuple[onp.ToFloat, onp.ToFloat] = (0.1, 0.1),
+    limits: _ToSomeLimits = (0.1, 0.1),
     inclusive: _ToInclusive = (1, 1),
     relative: bool = True,
     *,
@@ -1316,7 +1319,7 @@ def trimmed_mean[InexactT: npc.inexact80 | np.float16](
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean(
     a: onp.ToArrayStrict1D[float, _AsF64 | np.float32],
-    limits: tuple[onp.ToFloat, onp.ToFloat] = (0.1, 0.1),
+    limits: _ToSomeLimits = (0.1, 0.1),
     inclusive: _ToInclusive = (1, 1),
     relative: bool = True,
     *,
@@ -1326,7 +1329,7 @@ def trimmed_mean(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean(
     a: onp.ToArrayStrict1D[op.JustComplex, _ToJustC128],
-    limits: tuple[onp.ToFloat, onp.ToFloat] = (0.1, 0.1),
+    limits: _ToSomeLimits = (0.1, 0.1),
     inclusive: _ToInclusive = (1, 1),
     relative: bool = True,
     *,
@@ -1336,7 +1339,7 @@ def trimmed_mean(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean[InexactT: npc.inexact80 | np.float16](
     a: onp.ToArrayStrict1D[InexactT, InexactT],
-    limits: tuple[onp.ToFloat, onp.ToFloat] = (0.1, 0.1),
+    limits: _ToSomeLimits = (0.1, 0.1),
     inclusive: _ToInclusive = (1, 1),
     relative: bool = True,
     *,
@@ -1346,7 +1349,7 @@ def trimmed_mean[InexactT: npc.inexact80 | np.float16](
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean(
     a: onp.ToArrayStrict2D[float, _AsF64 | np.float32],
-    limits: tuple[onp.ToFloat, onp.ToFloat] = (0.1, 0.1),
+    limits: _ToSomeLimits = (0.1, 0.1),
     inclusive: _ToInclusive = (1, 1),
     relative: bool = True,
     *,
@@ -1356,7 +1359,7 @@ def trimmed_mean(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean(
     a: onp.ToArrayStrict2D[op.JustComplex, _ToJustC128],
-    limits: tuple[onp.ToFloat, onp.ToFloat] = (0.1, 0.1),
+    limits: _ToSomeLimits = (0.1, 0.1),
     inclusive: _ToInclusive = (1, 1),
     relative: bool = True,
     *,
@@ -1366,7 +1369,7 @@ def trimmed_mean(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean[InexactT: npc.inexact80 | np.float16](
     a: onp.ToArrayStrict2D[InexactT, InexactT],
-    limits: tuple[onp.ToFloat, onp.ToFloat] = (0.1, 0.1),
+    limits: _ToSomeLimits = (0.1, 0.1),
     inclusive: _ToInclusive = (1, 1),
     relative: bool = True,
     *,
@@ -1376,7 +1379,7 @@ def trimmed_mean[InexactT: npc.inexact80 | np.float16](
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean(
     a: onp.ToArrayStrict3D[float, _AsF64 | np.float32],
-    limits: tuple[onp.ToFloat, onp.ToFloat] = (0.1, 0.1),
+    limits: _ToSomeLimits = (0.1, 0.1),
     inclusive: _ToInclusive = (1, 1),
     relative: bool = True,
     *,
@@ -1386,7 +1389,7 @@ def trimmed_mean(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean(
     a: onp.ToArrayStrict3D[op.JustComplex, _ToJustC128],
-    limits: tuple[onp.ToFloat, onp.ToFloat] = (0.1, 0.1),
+    limits: _ToSomeLimits = (0.1, 0.1),
     inclusive: _ToInclusive = (1, 1),
     relative: bool = True,
     *,
@@ -1396,7 +1399,7 @@ def trimmed_mean(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean[InexactT: npc.inexact80 | np.float16](
     a: onp.ToArrayStrict3D[InexactT, InexactT],
-    limits: tuple[onp.ToFloat, onp.ToFloat] = (0.1, 0.1),
+    limits: _ToSomeLimits = (0.1, 0.1),
     inclusive: _ToInclusive = (1, 1),
     relative: bool = True,
     *,
@@ -1406,7 +1409,7 @@ def trimmed_mean[InexactT: npc.inexact80 | np.float16](
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean(
     a: onp.ToArrayND[float, _AsF64 | np.float32],
-    limits: tuple[onp.ToFloat, onp.ToFloat] = (0.1, 0.1),
+    limits: _ToSomeLimits = (0.1, 0.1),
     inclusive: _ToInclusive = (1, 1),
     relative: bool = True,
     axis: SupportsIndex | None = None,
@@ -1415,7 +1418,7 @@ def trimmed_mean(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean(
     a: onp.ToArrayND[op.JustComplex, _ToJustC128],
-    limits: tuple[onp.ToFloat, onp.ToFloat] = (0.1, 0.1),
+    limits: _ToSomeLimits = (0.1, 0.1),
     inclusive: _ToInclusive = (1, 1),
     relative: bool = True,
     axis: SupportsIndex | None = None,
@@ -1424,7 +1427,7 @@ def trimmed_mean(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean[InexactT: npc.inexact80 | np.float16](
     a: onp.ToArrayND[InexactT, InexactT],
-    limits: tuple[onp.ToFloat, onp.ToFloat] = (0.1, 0.1),
+    limits: _ToSomeLimits = (0.1, 0.1),
     inclusive: _ToInclusive = (1, 1),
     relative: bool = True,
     axis: SupportsIndex | None = None,
