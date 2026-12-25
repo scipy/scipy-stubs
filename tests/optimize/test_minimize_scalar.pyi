@@ -17,6 +17,7 @@ def _custmin(
 bracket: None
 bounds: tuple[float, float]
 options: dict[str, float]
+arr_0d: onp.Array0D[np.float64]
 arr_1d: onp.Array1D[np.float64]
 
 res = minimize_scalar(f)
@@ -39,6 +40,7 @@ res = minimize_scalar(f, bracket=[0, 1, 2])
 res = minimize_scalar(f, bracket=arr_1d)
 res = minimize_scalar(f, bounds=[0, 2], method="bounded")
 res = minimize_scalar(f, bounds=arr_1d, method="bounded")
+res = minimize_scalar(f, bounds=(0, arr_0d), method="bounded")
 res = minimize_scalar(f, options={"disp": True})
 
 # https://github.com/scipy/scipy-stubs/issues/465

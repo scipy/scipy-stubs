@@ -40,6 +40,7 @@ type _BracketInfo = tuple[_Float, _Float, _Float, _Float, _Float, _Float, int]
 
 _x0: list[float]
 _i8_1d: onp.Array1D[np.int8]
+_f64_0d: onp.Array0D[np.float64]
 _f64_1d: _Float1D
 _f64_2d: _Float2D
 _f64_nd: _FloatND
@@ -156,6 +157,7 @@ assert_type(golden(_f0d_arr), _Float)
 # fminbound
 
 assert_type(fminbound(_f0d, 0.0, 1.0), _Float)
+assert_type(fminbound(_f0d, 0.0, _f64_0d), _Float)
 assert_type(fminbound(_f0d, 0.0, 1.0, full_output=True), tuple[_Float, _Float, _WarnFlag, int])
 assert_type(fminbound(_f0d_arr, 0.0, 1.0), _Float)
 

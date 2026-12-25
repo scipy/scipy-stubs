@@ -263,8 +263,8 @@ def newton(
 @overload
 def bisect(
     f: _Fun0D,
-    a: onp.ToFloat,
-    b: onp.ToFloat,
+    a: _ToFloat0D,
+    b: _ToFloat0D,
     args: object = (),
     xtol: onp.ToFloat = 2e-12,
     rtol: onp.ToFloat = ...,
@@ -275,8 +275,8 @@ def bisect(
 @overload
 def bisect(
     f: _Fun0D,
-    a: onp.ToFloat,
-    b: onp.ToFloat,
+    a: _ToFloat0D,
+    b: _ToFloat0D,
     args: object = (),
     xtol: onp.ToFloat = 2e-12,
     rtol: onp.ToFloat = ...,
@@ -290,8 +290,8 @@ def bisect(
 @overload
 def ridder(
     f: _Fun0D,
-    a: onp.ToFloat,
-    b: onp.ToFloat,
+    a: _ToFloat0D,
+    b: _ToFloat0D,
     args: object = (),
     xtol: onp.ToFloat = 2e-12,
     rtol: onp.ToFloat = ...,
@@ -302,8 +302,8 @@ def ridder(
 @overload
 def ridder(
     f: _Fun0D,
-    a: onp.ToFloat,
-    b: onp.ToFloat,
+    a: _ToFloat0D,
+    b: _ToFloat0D,
     args: object = (),
     xtol: onp.ToFloat = 2e-12,
     rtol: onp.ToFloat = ...,
@@ -317,8 +317,8 @@ def ridder(
 @overload
 def brentq(
     f: _Fun0D,
-    a: onp.ToFloat,
-    b: onp.ToFloat,
+    a: _ToFloat0D,
+    b: _ToFloat0D,
     args: object = (),
     xtol: onp.ToFloat = 2e-12,
     rtol: onp.ToFloat = ...,
@@ -329,8 +329,8 @@ def brentq(
 @overload
 def brentq(
     f: _Fun0D,
-    a: onp.ToFloat,
-    b: onp.ToFloat,
+    a: _ToFloat0D,
+    b: _ToFloat0D,
     args: object = (),
     xtol: onp.ToFloat = 2e-12,
     rtol: onp.ToFloat = ...,
@@ -344,8 +344,8 @@ def brentq(
 @overload
 def brenth(
     f: _Fun0D,
-    a: onp.ToFloat,
-    b: onp.ToFloat,
+    a: _ToFloat0D,
+    b: _ToFloat0D,
     args: object = (),
     xtol: onp.ToFloat = 2e-12,
     rtol: onp.ToFloat = ...,
@@ -356,8 +356,8 @@ def brenth(
 @overload
 def brenth(
     f: _Fun0D,
-    a: onp.ToFloat,
-    b: onp.ToFloat,
+    a: _ToFloat0D,
+    b: _ToFloat0D,
     args: object = (),
     xtol: onp.ToFloat = 2e-12,
     rtol: onp.ToFloat = ...,

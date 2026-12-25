@@ -6,14 +6,13 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._typing import Bound
-
 __all__ = ["approx_jacobian", "fmin_slsqp"]
 
 ###
 
 # workaround for https://github.com/python/mypy/issues/22723
 type _Fun[RT] = Callable[Concatenate[onp.Array1D[np.float64], ...], RT] | Callable[[onp.Array1D[np.float64]], RT]
+type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
 type _Fun1D = _Fun[onp.ToFloat1D]
 type _FunCon = _Fun[onp.ToFloat | onp.ToFloat1D]
 type _FunConJac = _Fun[onp.ToFloat1D | onp.ToFloat2D]
@@ -60,7 +59,7 @@ def fmin_slsqp(
     f_eqcons: _FunCon | None = None,
     ieqcons: Sequence[_FunCon] = (),
     f_ieqcons: _FunCon | None = None,
-    bounds: Sequence[Bound] | onp.ToFloat2D = (),
+    bounds: Sequence[Sequence[_ToFloat0D | None]] | onp.ToFloat2D = (),
     fprime: _Fun1D | None = None,
     fprime_eqcons: _FunConJac | None = None,
     fprime_ieqcons: _FunConJac | None = None,
@@ -81,7 +80,7 @@ def fmin_slsqp(
     f_eqcons: _FunCon | None = None,
     ieqcons: Sequence[_FunCon] = (),
     f_ieqcons: _FunCon | None = None,
-    bounds: Sequence[Bound] | onp.ToFloat2D = (),
+    bounds: Sequence[Sequence[_ToFloat0D | None]] | onp.ToFloat2D = (),
     fprime: _Fun1D | None = None,
     fprime_eqcons: _FunConJac | None = None,
     fprime_ieqcons: _FunConJac | None = None,
