@@ -70,8 +70,11 @@ assert_type(BPoly.from_derivatives(_f64_1d, _f64_nd), BPoly[np.float64])
 
 _ndppoly: NdPPoly[np.float64]
 assert_type(_ndppoly(0.5), onp.ArrayND[np.float64])
+assert_type(_ndppoly(0.5, nu=[1]), onp.ArrayND[np.float64])
 assert_type(_ndppoly.derivative((1,)), NdPPoly[np.float64])
+assert_type(_ndppoly.derivative([1]), NdPPoly[np.float64])
 assert_type(_ndppoly.antiderivative((1,)), NdPPoly[np.float64])
+assert_type(_ndppoly.antiderivative([1]), NdPPoly[np.float64])
 assert_type(_ndppoly.integrate(((0.0, 1.0),)), onp.ArrayND[np.float64])
 
 ###
