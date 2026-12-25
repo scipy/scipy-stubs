@@ -483,6 +483,10 @@ assert_type(
     residue(_f64_1d, _c128_1d),
     tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128], onp.Array1D[np.float64 | np.complex128]],
 )
+assert_type(
+    residue(_py_f, _f64_1d),
+    tuple[onp.Array1D[np.float64 | np.complex128], onp.Array1D[np.float64 | np.complex128], onp.Array1D[np.float64]],
+)
 
 # residuez
 
@@ -498,6 +502,10 @@ assert_type(
     residuez(_f64_1d, _c128_1d),
     tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128], onp.Array1D[np.float64 | np.complex128]],
 )
+assert_type(
+    residuez(_py_f, _f64_1d),
+    tuple[onp.Array1D[np.float64 | np.complex128], onp.Array1D[np.float64 | np.complex128], onp.Array1D[np.float64]],
+)
 
 # invres
 
@@ -505,6 +513,8 @@ assert_type(invres(_f64_1d, _f64_1d, _f64_1d), tuple[onp.Array1D[np.float64], on
 assert_type(invres(_c128_1d, _f64_1d, _f64_1d), tuple[onp.Array1D[np.complex128], onp.Array1D[np.float64]])
 assert_type(invres(_f64_1d, _f64_1d, _c128_1d), tuple[onp.Array1D[np.complex128], onp.Array1D[np.float64]])
 assert_type(invres(_f64_1d, _c128_1d, _f64_1d), tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128]])
+assert_type(invres(_py_f, _py_f, _py_f), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
+assert_type(invres(_py_c, _py_c, _py_f), tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128]])
 assert_type(invres(_f64_c128_1d, _f64_c128_1d, _f64_1d), tuple[onp.Array1D[Any], onp.Array1D[Any]])
 
 # invresz
@@ -513,6 +523,8 @@ assert_type(invresz(_f64_1d, _f64_1d, _f64_1d), tuple[onp.Array1D[np.float64], o
 assert_type(invresz(_c128_1d, _f64_1d, _f64_1d), tuple[onp.Array1D[np.complex128], onp.Array1D[np.float64]])
 assert_type(invresz(_f64_1d, _f64_1d, _c128_1d), tuple[onp.Array1D[np.complex128], onp.Array1D[np.float64]])
 assert_type(invresz(_f64_1d, _c128_1d, _f64_1d), tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128]])
+assert_type(invresz(_py_f, _py_f, _py_f), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
+assert_type(invresz(_py_c, _py_c, _py_f), tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128]])
 assert_type(invresz(_f64_c128_1d, _f64_c128_1d, _f64_1d), tuple[onp.Array1D[Any], onp.Array1D[Any]])
 
 # resample
