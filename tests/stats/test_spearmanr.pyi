@@ -60,3 +60,4 @@ assert_type(spearmanr(_f16_nd).statistic, onp.Array2D[np.float64] | Any)
 assert_type(spearmanr(_f64_nd).statistic, onp.Array2D[np.float64] | Any)
 
 assert_type(spearmanr(_f64_1d, _f64_1d).correlation, np.float64)
+assert_type(spearmanr(_f64_1d, _f64_1d)[0], np.float64)

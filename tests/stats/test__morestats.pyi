@@ -227,13 +227,14 @@ assert_type(wilcoxon(_f64_2d, _f64_2d), WilcoxonResult[onp.Array1D[np.float64]])
 assert_type(wilcoxon(_f64_nd, _f64_nd), WilcoxonResult[np.float64 | Any])  # pyrefly:ignore[assert-type]
 assert_type(wilcoxon(_f32_nd), WilcoxonResult[np.float32 | Any])  # pyrefly:ignore[assert-type]
 assert_type(wilcoxon(_f64_2d, _f64_2d, axis=(0, 1)), WilcoxonResult[onp.ArrayND[np.float64] | Any])
+assert_type(wilcoxon(_f64_1d)[0], np.float64)
 
 ###
 # median_test
 
 assert_type(median_test(_f64_1d, _f64_1d), MedianTestResult[np.float64])
 assert_type(median_test(_f64_1d, _f64_1d, _f64_1d), MedianTestResult[np.float64])
-assert_type(median_test(_f64_1d, _f64_1d)[3], onp.Array2D[np.int_])  # pyrefly:ignore[assert-type]
+assert_type(median_test(_f64_1d, _f64_1d)[3], onp.Array2D[np.int_])
 assert_type(median_test(_f32_1d, _f32_1d), MedianTestResult[np.float32])
 assert_type(median_test(_f64_nd, _f64_nd), MedianTestResult[np.float64 | Any, np.float64 | Any, onp.ArrayND[np.int_] | Any])  # pyrefly:ignore[assert-type]
 assert_type(median_test(_f64_1d, _f64_nd), MedianTestResult[np.float64 | Any, np.float64 | Any, onp.ArrayND[np.int_] | Any])  # pyrefly:ignore[assert-type]

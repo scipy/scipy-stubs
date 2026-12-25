@@ -24,7 +24,7 @@ import optype.numpy.compat as npc
 
 from ._stats_mstats_common import SiegelslopesResult, TheilslopesResult
 from ._stats_py import KstestResult, LinregressResult, PearsonRResult, _CorrelationResult
-from ._typing import Alternative, BaseBunch, NanPolicy
+from ._typing import Alternative, BunchMixin, NanPolicy
 
 __all__ = [
     "argstoarray",
@@ -206,8 +206,8 @@ class KruskalResult(_TestResult[np.float64, np.float64]): ...
 class FriedmanchisquareResult(_TestResult[np.float64, np.float64]): ...
 class BrunnerMunzelResult(_TestResult[np.float64, np.float64]): ...
 
-class SenSeasonalSlopesResult(  # zuban: ignore[type-var]
-    BaseBunch[onp.MArray1D[_SlopeT_co], _SlopeT_co], Generic[_SlopeT_co]
+class SenSeasonalSlopesResult(
+    BunchMixin[tuple[onp.MArray1D[_SlopeT_co], _SlopeT_co]], tuple[onp.MArray1D[_SlopeT_co], _SlopeT_co], Generic[_SlopeT_co]
 ):
     def __new__(_cls, intra_slope: onp.MArray1D[_SlopeT_co], inter_slope: _SlopeT_co) -> Self: ...
     def __init__(self, /, intra_slope: onp.MArray1D[_SlopeT_co], inter_slope: _SlopeT_co) -> None: ...

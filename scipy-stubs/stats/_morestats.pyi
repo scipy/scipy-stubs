@@ -11,7 +11,7 @@ from ._continuous_distns import gengamma_gen, invgamma_gen, norm_gen, t_gen
 from ._distn_infrastructure import rv_continuous_frozen
 from ._resampling import MonteCarloMethod, PermutationMethod
 from ._stats_py import SignificanceResult
-from ._typing import Alternative, BaseBunch, NanPolicy
+from ._typing import Alternative, BunchMixin, NanPolicy
 from scipy.optimize import OptimizeResult
 
 __all__ = [
@@ -191,7 +191,7 @@ class Mean(_ConfidenceInterval): ...
 class Variance(_ConfidenceInterval): ...
 class Std_dev(_ConfidenceInterval): ...
 
-class WilcoxonResult(BaseBunch[_NDT_co, _NDT_co], Generic[_NDT_co]):  # pyright: ignore[reportInvalidTypeArguments]  # zuban: ignore[type-var]
+class WilcoxonResult(BunchMixin[tuple[_NDT_co, _NDT_co]], tuple[_NDT_co, _NDT_co], Generic[_NDT_co]):
     zstatistic: _NDT_co  # might not be set (depends on `method`)
 
     @property
@@ -204,7 +204,9 @@ class WilcoxonResult(BaseBunch[_NDT_co, _NDT_co], Generic[_NDT_co]):  # pyright:
     def __init__(self, /, statistic: _NDT_co, pvalue: _NDT_co) -> None: ...
 
 class MedianTestResult(
-    BaseBunch[_StatisticT_co, _StatisticT_co, _MedianT_co, _TableT_co], Generic[_MedianT_co, _StatisticT_co, _TableT_co]
+    BunchMixin[tuple[_StatisticT_co, _StatisticT_co, _MedianT_co, _TableT_co]],
+    tuple[_StatisticT_co, _StatisticT_co, _MedianT_co, _TableT_co],
+    Generic[_MedianT_co, _StatisticT_co, _TableT_co],
 ):
     @property
     def statistic(self, /) -> _StatisticT_co: ...

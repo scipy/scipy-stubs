@@ -12,7 +12,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._resampling import BootstrapMethod, MonteCarloMethod, PermutationMethod, ResamplingMethod
-from ._typing import Alternative, BaseBunch, BunchMixin, NanPolicy, PowerDivergenceStatistic
+from ._typing import Alternative, BunchMixin, NanPolicy, PowerDivergenceStatistic
 
 __all__ = [
     "alexandergovern",
@@ -185,9 +185,7 @@ class _TestResultTuple(NamedTuple, Generic[_FloatOrArrayT_co]):
     pvalue: _FloatOrArrayT_co
 
 @type_check_only
-class _TestResultBunch(  # zuban: ignore[type-var]
-    BaseBunch[_FloatOrArrayT_co, _FloatOrArrayT2_co], Generic[_FloatOrArrayT_co, _FloatOrArrayT2_co]
-):
+class _TestResultBunch(BunchMixin[tuple[_FloatOrArrayT_co, _FloatOrArrayT2_co]], Generic[_FloatOrArrayT_co, _FloatOrArrayT2_co]):
     @property
     def statistic(self, /) -> _FloatOrArrayT_co: ...
     @property
@@ -286,17 +284,29 @@ class QuantileTestResult(Generic[_FloatOrArrayT]):
 
     def confidence_interval(self, /, confidence_level: float = 0.95) -> ConfidenceInterval[_FloatOrArrayT]: ...
 
-class SignificanceResult(_TestResultBunch[_FloatOrArrayT_co, _FloatOrArrayT_co], Generic[_FloatOrArrayT_co]): ...
+class SignificanceResult(
+    _TestResultBunch[_FloatOrArrayT_co, _FloatOrArrayT_co],
+    tuple[_FloatOrArrayT_co, _FloatOrArrayT_co],
+    Generic[_FloatOrArrayT_co],
+): ...
 
 @type_check_only
-class _CorrelationResult(SignificanceResult[_FloatOrArrayT_co], Generic[_FloatOrArrayT_co]):
+class _CorrelationResult(  # type: ignore[misc]  # mypy false positive
+    SignificanceResult[_FloatOrArrayT_co], tuple[_FloatOrArrayT_co, _FloatOrArrayT_co], Generic[_FloatOrArrayT_co]
+):
     correlation: _FloatOrArrayT_co
 
 class PearsonRResultBase(
-    _TestResultBunch[_FloatOrArrayT_co, _FloatOrArrayT2_co], Generic[_FloatOrArrayT_co, _FloatOrArrayT2_co]
+    _TestResultBunch[_FloatOrArrayT_co, _FloatOrArrayT2_co],
+    tuple[_FloatOrArrayT_co, _FloatOrArrayT2_co],
+    Generic[_FloatOrArrayT_co, _FloatOrArrayT2_co],
 ): ...
 
-class PearsonRResult(PearsonRResultBase[_FloatOrArrayT_co, _FloatOrArrayT2_co], Generic[_FloatOrArrayT_co, _FloatOrArrayT2_co]):
+class PearsonRResult(  # type: ignore[misc]  # mypy false positive
+    PearsonRResultBase[_FloatOrArrayT_co, _FloatOrArrayT2_co],
+    tuple[_FloatOrArrayT_co, _FloatOrArrayT2_co],
+    Generic[_FloatOrArrayT_co, _FloatOrArrayT2_co],
+):
     _alternative: Alternative
     _n: int
     _x: onp.ArrayND[_Real0D]
@@ -319,7 +329,11 @@ class PearsonRResult(PearsonRResultBase[_FloatOrArrayT_co, _FloatOrArrayT2_co], 
         self, /, confidence_level: float = 0.95, method: BootstrapMethod | None = None
     ) -> ConfidenceInterval[_FloatOrArrayT_co]: ...
 
-class TtestResultBase(_TestResultBunch[_FloatOrArrayT_co, _FloatOrArrayT_co], Generic[_FloatOrArrayT_co, _IntFloatOrArrayT_co]):
+class TtestResultBase(
+    _TestResultBunch[_FloatOrArrayT_co, _FloatOrArrayT_co],
+    tuple[_FloatOrArrayT_co, _FloatOrArrayT_co],
+    Generic[_FloatOrArrayT_co, _IntFloatOrArrayT_co],
+):
     @property
     def df(self, /) -> _IntFloatOrArrayT_co: ...
 
@@ -327,7 +341,11 @@ class TtestResultBase(_TestResultBunch[_FloatOrArrayT_co, _FloatOrArrayT_co], Ge
     def __new__(_cls, statistic: _FloatOrArrayT_co, pvalue: _FloatOrArrayT_co, *, df: _FloatOrArrayT_co) -> Self: ...
     def __init__(self, /, statistic: _FloatOrArrayT_co, pvalue: _FloatOrArrayT_co, *, df: _FloatOrArrayT_co) -> None: ...
 
-class TtestResult(TtestResultBase[_FloatOrArrayT_co, _IntFloatOrArrayT_co], Generic[_FloatOrArrayT_co, _IntFloatOrArrayT_co]):
+class TtestResult(  # type: ignore[misc]  # mypy false positive
+    TtestResultBase[_FloatOrArrayT_co, _IntFloatOrArrayT_co],
+    tuple[_FloatOrArrayT_co, _FloatOrArrayT_co],
+    Generic[_FloatOrArrayT_co, _IntFloatOrArrayT_co],
+):
     _alternative: Alternative
     _standard_error: _FloatOrArrayT_co
     _estimate: _FloatOrArrayT_co
@@ -349,7 +367,11 @@ class TtestResult(TtestResultBase[_FloatOrArrayT_co, _IntFloatOrArrayT_co], Gene
     ) -> None: ...
     def confidence_interval(self, /, confidence_level: float = 0.95) -> ConfidenceInterval[_FloatOrArrayT_co]: ...
 
-class KstestResult(_TestResultBunch[_FloatOrArrayT_co, _FloatOrArrayT_co], Generic[_FloatOrArrayT_co, _SignOrArrayT_co]):
+class KstestResult(
+    _TestResultBunch[_FloatOrArrayT_co, _FloatOrArrayT_co],
+    tuple[_FloatOrArrayT_co, _FloatOrArrayT_co],
+    Generic[_FloatOrArrayT_co, _SignOrArrayT_co],
+):
     @property
     def statistic_location(self, /) -> _FloatOrArrayT_co | Any: ...
     @property
