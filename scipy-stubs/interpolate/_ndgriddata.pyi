@@ -79,7 +79,7 @@ class NearestNDInterpolator(_NDInterpolatorWrapper[_CT_co], Generic[_CT_co]):
         self: NearestNDInterpolator[np.complex128],
         /,
         x: onp.ToFloat2D | Delaunay,
-        y: onp.ToJustComplexND,
+        y: onp.ToJustComplex128_ND,
         rescale: bool = False,
         tree_options: _TreeOptions | None = None,
     ) -> None: ...
