@@ -262,7 +262,7 @@ type _OutArray = onp.ArrayND[npc.number]
 type _Out1[MaybeOutT: _OutArray | None] = tuple[MaybeOutT] | MaybeOutT
 
 # NOTE: The `TypeAliasType` helps with readability of error messages
-type _ToBool_D = bool | onp.ToBoolND
+type _ToBool_D = onp.ToBool | onp.ToBoolND
 type _ToInt_D = onp.ToInt | onp.ToIntND
 
 type _Float32ND = onp.ArrayND[np.float32]
