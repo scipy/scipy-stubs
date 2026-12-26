@@ -2,11 +2,14 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 from optype.test import assert_subtype
 
 from scipy.stats import mannwhitneyu
+from scipy.stats._mannwhitneyu import MannwhitneyuResult
 
 ###
 
@@ -171,3 +174,4 @@ assert_type(mannwhitneyu(_f64_nd, _f64_nd, axis=None).pvalue, np.float64)
 assert_type(mannwhitneyu(_i16_nd, _i16_nd, keepdims=True).pvalue, onp.ArrayND[np.float64])
 assert_type(mannwhitneyu(_f32_nd, _f32_nd, keepdims=True).pvalue, onp.ArrayND[np.float32])
 assert_type(mannwhitneyu(_f64_nd, _f64_nd, keepdims=True).pvalue, onp.ArrayND[np.float64])
+assert_type(mannwhitneyu(xp.arange(8.0), xp.arange(8.0)), MannwhitneyuResult[Array, Array])

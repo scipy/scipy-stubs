@@ -1,11 +1,14 @@
 # type-tests for `stats/_binomtest.pyi`
 
-from typing import assert_type
+from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.stats import binomtest
+from scipy.stats._binomtest import BinomTestResult
 
 ###
 
@@ -35,3 +38,4 @@ assert_type(_r_1d.proportion_ci().high, onp.ArrayND[np.float64])
 assert_type(binomtest(_i64_1d, _i64).statistic, onp.ArrayND[np.float64])
 assert_type(binomtest(_i64, _i64, [0.5]).statistic, onp.ArrayND[np.float64])
 assert_type(binomtest(_f64_1d, _f64_1d).statistic, onp.ArrayND[np.float64])
+assert_type(binomtest(xp.ones(3), 9), BinomTestResult[Array | Any, Array])

@@ -8,6 +8,7 @@ from . import _resampling
 from ._stats_mstats_common import SiegelslopesResult, TheilslopesResult
 from ._stats_py import SignificanceResult
 from ._typing import NanPolicy
+from scipy._typing import XPArray
 
 __all__ = ["chatterjeexi", "siegelslopes", "spearmanrho", "theilslopes"]
 
@@ -32,6 +33,17 @@ type _AsF32StrictND = onp.ArrayND[np.float32, _JustAnyShape]
 
 ###
 
+@overload  # array API
+def chatterjeexi[ArrayT: XPArray](
+    x: ArrayT,
+    y: XPArray,
+    *,
+    axis: SupportsIndex | tuple[int, ...] | None = 0,
+    y_continuous: bool = False,
+    method: _PermutationMethod = "asymptotic",
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> SignificanceResult[ArrayT]: ...
 @overload  # ?d +f64, Nd +f64  (workaround)
 def chatterjeexi(
     x: _AsF64StrictND,
@@ -166,6 +178,18 @@ def chatterjeexi(
 ) -> SignificanceResult[np.float64 | Any]: ...
 
 # keep in sync with `chatterjeexi` above
+@overload  # array API
+def spearmanrho[ArrayT: XPArray](
+    x: ArrayT,
+    y: XPArray,
+    /,
+    *,
+    alternative: _Alternative = "two-sided",
+    method: None = None,
+    axis: int | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> SignificanceResult[ArrayT]: ...
 @overload  # ?d +f64, Nd +f64  (workaround)
 def spearmanrho(
     x: _AsF64StrictND,
@@ -312,6 +336,16 @@ def spearmanrho(
 ) -> SignificanceResult[np.float64 | Any]: ...
 
 #
+@overload  # array API
+def siegelslopes[ArrayT: XPArray](
+    y: ArrayT,
+    x: XPArray | None = None,
+    method: _SiegelSlopesMethod = "hierarchical",
+    *,
+    axis: int | tuple[int, ...] | None = None,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> SiegelslopesResult[ArrayT]: ...
 @overload  # ?d +f64, axis=None
 def siegelslopes(
     y: _AsF64_ND,
@@ -424,6 +458,17 @@ def siegelslopes(
 ) -> SiegelslopesResult[np.float64 | Any]: ...
 
 #
+@overload  # array API
+def theilslopes[ArrayT: XPArray](
+    y: ArrayT,
+    x: XPArray | None = None,
+    alpha: float | npc.floating = 0.95,
+    method: _TheilSlopesMethod = "separate",
+    *,
+    axis: int | tuple[int, ...] | None = None,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> TheilslopesResult[ArrayT]: ...
 @overload  # ?d +f64, axis=None
 def theilslopes(
     y: _AsF64_ND,

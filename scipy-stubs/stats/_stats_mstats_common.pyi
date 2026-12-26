@@ -7,10 +7,13 @@ import optype.numpy.compat as npc
 
 from . import distributions as distributions
 from ._typing import BunchMixin
+from scipy._typing import XPArray
 
 __all__ = ["_find_repeats"]
 
-_ResultT_co = TypeVar("_ResultT_co", bound=npc.floating | onp.ArrayND[npc.floating], default=np.float64 | Any, covariant=True)
+_ResultT_co = TypeVar(
+    "_ResultT_co", bound=npc.floating | onp.ArrayND[npc.floating] | XPArray, default=np.float64 | Any, covariant=True
+)
 
 ###
 

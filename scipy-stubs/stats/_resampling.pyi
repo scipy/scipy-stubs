@@ -10,6 +10,7 @@ from numpy._globals import _NoValueType
 
 from ._common import ConfidenceInterval
 from ._typing import Alternative
+from scipy._typing import XPArray
 
 __all__ = ["bootstrap", "monte_carlo_test", "permutation_test"]
 
@@ -24,8 +25,8 @@ type _PowerRVS = Callable[..., npc.floating | npc.integer | onp.ArrayND[npc.floa
 type _JustAnyShape = tuple[Never, Never, Never, Never]
 type _ToFloatArray2ND = onp.ArrayND[npc.floating | npc.integer | np.bool, tuple[int, int, *tuple[Any, ...]]]
 
-_FloatNDT = TypeVar("_FloatNDT", bound=float | npc.floating | onp.ArrayND[npc.floating], default=Any)
-_DistT = TypeVar("_DistT", bound=onp.ArrayND[npc.floating], default=onp.ArrayND[np.float64])
+_FloatNDT = TypeVar("_FloatNDT", bound=float | npc.floating | onp.ArrayND[npc.floating] | XPArray, default=Any)
+_DistT = TypeVar("_DistT", bound=onp.ArrayND[npc.floating] | XPArray, default=onp.ArrayND[np.float64])
 
 @type_check_only
 class _RVSCallable(Protocol):
