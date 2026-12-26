@@ -6,6 +6,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 from array_api_strict._array_object import Array
+from optype.test import assert_subtype
 
 from scipy.cluster.hierarchy import (
     ClusterNode,
@@ -206,9 +207,9 @@ assert_type(num_obs_linkage(linkage(xp.ones(3))), int)
 # DisjointSet(Iterable[T]) produces a DisjointSet[T] with universal set of type T.
 assert_type(DisjointSet(_py_str_1d), DisjointSet[str])
 assert_type(DisjointSet(_py_int_1d), DisjointSet[int])
-# NOTE: Directly using assert_type fails with numpy arrays for all numpy<=2.0. Instead, use assignment statements.
-_10: DisjointSet[np.int32] = DisjointSet(_i32_1d)
-_11: DisjointSet[np.int64] = DisjointSet(_i64_1d)
+# NOTE: `assert_type` fails with numpy arrays for numpy<2.2
+assert_subtype[DisjointSet[np.int32]](DisjointSet(_i32_1d))
+assert_subtype[DisjointSet[np.int64]](DisjointSet(_i64_1d))
 # DisjointSet() produces a DisjointSet[Any] because T is unbound.
 assert_type(DisjointSet(), DisjointSet[Any])
 

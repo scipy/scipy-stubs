@@ -2,6 +2,7 @@ from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
+from optype.test import assert_subtype
 
 from scipy.optimize import (
     BroydenFirst,
@@ -37,7 +38,7 @@ _M_sparse: csr_array[np.float64, tuple[int, int]]
 
 _exc: NoConvergence
 assert_type(_exc, NoConvergence)
-_: Exception = _exc
+assert_subtype[Exception](_exc)
 
 ###
 # BroydenFirst

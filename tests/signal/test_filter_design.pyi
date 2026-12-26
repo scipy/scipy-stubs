@@ -7,6 +7,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 from array_api_strict._array_object import Array
+from optype.test import assert_subtype
 
 from scipy.signal import (
     BadCoefficients,
@@ -87,8 +88,8 @@ _c128_2d: onp.Array2D[np.complex128]
 assert_type(BadCoefficients(), BadCoefficients)
 assert_type(BadCoefficients("bad coefficients"), BadCoefficients)
 
-_bad_coefficients: UserWarning = BadCoefficients()
-_bad_coefficients_with_message: UserWarning = BadCoefficients("bad coefficients")
+assert_subtype[UserWarning](BadCoefficients())
+assert_subtype[UserWarning](BadCoefficients("bad coefficients"))
 
 # findfreqs
 assert_type(findfreqs(_f64_1d, _f64_1d, 10), onp.Array1D[np.float64])
