@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 from optype.test import assert_subtype
 
 from scipy.linalg import cossin
@@ -72,3 +74,5 @@ assert_subtype[
         tuple[onp.ArrayND[_C128ish], onp.ArrayND[_C128ish]],
     ]
 ](cossin(_c128_nd, separate=True))
+assert_type(cossin(xp.eye(4), 2, 2), tuple[Array, Array, Array])
+assert_type(cossin(xp.eye(4), 2, 2, separate=True), tuple[tuple[Array, Array], Array, tuple[Array, Array]])

@@ -24,6 +24,8 @@ type _Sequence2D[T] = Sequence[Sequence[T]]
 # NOTE: The ignored `overload-overlap` mypy errors are false positives
 
 # keep in sync with `cholesky_banded` and `cho_factor`
+@overload  # array API
+def cholesky[ArrayT: XPArray](a: ArrayT, lower: bool = False, overwrite_a: bool = False, check_finite: bool = True) -> ArrayT: ...
 @overload  # Nd +f64
 def cholesky[Shape2T: tuple[int, int, *tuple[int, ...]]](  # type: ignore[overload-overlap]
     a: nptc.CanArray[Shape2T, np.dtype[_as_f64]], lower: bool = False, overwrite_a: bool = False, check_finite: bool = True
@@ -69,6 +71,10 @@ def cholesky(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 
 # keep in sync with `cholesky` (but swap `lower` and `overwrite_*`)
+@overload  # array API
+def cholesky_banded[ArrayT: XPArray](
+    ab: ArrayT, overwrite_ab: bool = False, lower: bool = False, check_finite: bool = True
+) -> ArrayT: ...
 @overload  # Nd +f64
 def cholesky_banded[Shape2T: tuple[int, int, *tuple[int, ...]]](  # type: ignore[overload-overlap]
     ab: nptc.CanArray[Shape2T, np.dtype[_as_f64]], overwrite_ab: bool = False, lower: bool = False, check_finite: bool = True
@@ -114,6 +120,10 @@ def cholesky_banded(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 
 # keep in sync with `cholesky`
+@overload  # array API
+def cho_factor[ArrayT: XPArray](
+    a: ArrayT, lower: bool = False, overwrite_a: bool = False, check_finite: bool = True
+) -> tuple[ArrayT, bool]: ...
 @overload  # Nd +f64
 def cho_factor[Shape2T: tuple[int, int, *tuple[int, ...]]](  # type: ignore[overload-overlap]
     a: nptc.CanArray[Shape2T, np.dtype[_as_f64]], lower: bool = False, overwrite_a: bool = False, check_finite: bool = True
