@@ -320,6 +320,8 @@ class _JustFloating[T](Protocol):
     def __class__(self, t: type[T], /) -> None: ...
     def is_integer(self, /) -> bool: ...
 
+type _XPOrFloat[T: XPArray] = T | op.JustFloat | op.JustInt
+
 type _ToND[CoT: np.generic, ToT] = onp.CanArrayND[CoT] | onp.SequenceND[onp.CanArrayND[CoT]] | onp.SequenceND[ToT]
 
 type _ToFloat32 = op.JustFloat | int | np.float32 | _SubFloat32
@@ -881,6 +883,8 @@ class _UFunc12f[NameT: LiteralString](_UFunc12[NameT]):
     @override
     def types(self, /) -> list[L["f->ff", "d->dd"]]: ...
     #
+    @overload  # array API
+    def __call__[ArrayT: XPArray](self, x: ArrayT, /) -> _Tuple2[ArrayT]: ...
     @overload
     def __call__(self, x: _ToSubFloat64, /, out: _None2 = ..., **kw: Unpack[_KwBase]) -> _Tuple2[np.float64]: ...
     @overload
@@ -907,6 +911,8 @@ class _UFunc12c[NameT: LiteralString](_UFunc12[NameT]):
     @override
     def types(self, /) -> list[L["f->FF", "d->DD"]]: ...
     #
+    @overload  # array API
+    def __call__[ArrayT: XPArray](self, x: ArrayT, /) -> _Tuple2[ArrayT]: ...
     @overload
     def __call__(self, x: _ToSubFloat64, /, out: _None2 = ..., **kw: Unpack[_KwBase]) -> _Tuple2[np.complex128]: ...
     @overload
@@ -931,6 +937,8 @@ class _UFunc12fc[NameT: LiteralString](_UFunc12[NameT]):
     @override
     def types(self, /) -> list[L["f->ff", "d->dd", "F->FF", "D->DD"]]: ...
     #
+    @overload  # array API
+    def __call__[ArrayT: XPArray](self, x: ArrayT, /) -> _Tuple2[ArrayT]: ...
     @overload
     def __call__(self, x: _ToSubFloat64, /, out: _None2 = ..., **kw: Unpack[_KwBase]) -> _Tuple2[np.float64]: ...
     @overload
@@ -961,6 +969,8 @@ class _UFunc14f[NameT: LiteralString](_UFunc14[NameT]):
     @override
     def types(self, /) -> list[L["f->ffff", "d->dddd"]]: ...
     #
+    @overload  # array API
+    def __call__[ArrayT: XPArray](self, x: ArrayT, /) -> _Tuple4[ArrayT]: ...
     @overload
     def __call__(self, x: _ToSubFloat64, /, out: _None4 = ..., **kw: Unpack[_KwBase]) -> _Tuple4[np.float64]: ...
     @overload
@@ -987,6 +997,8 @@ class _UFunc14c[NameT: LiteralString](_UFunc14[NameT]):
     @override
     def types(self, /) -> list[L["f->FFFF", "d->DDDD"]]: ...
     #
+    @overload  # array API
+    def __call__[ArrayT: XPArray](self, x: ArrayT, /) -> _Tuple4[ArrayT]: ...
     @overload
     def __call__(self, x: _ToSubFloat64, /, out: _None4 = ..., **kw: Unpack[_KwBase]) -> _Tuple4[np.complex128]: ...
     @overload
@@ -1011,6 +1023,8 @@ class _UFunc14fc[NameT: LiteralString](_UFunc14[NameT]):
     @override
     def types(self, /) -> list[L["f->ffff", "d->dddd", "F->FFFF", "D->DDDD"]]: ...
     #
+    @overload  # array API
+    def __call__[ArrayT: XPArray](self, x: ArrayT, /) -> _Tuple4[ArrayT]: ...
     @overload
     def __call__(self, x: _ToSubFloat64, /, out: _None4 = ..., **kw: Unpack[_KwBase]) -> _Tuple4[np.float64]: ...
     @overload
@@ -1042,6 +1056,8 @@ class _UFunc21ld[NameT: LiteralString](_UFunc21[NameT]):
     #
     @overload
     def __call__(self, n: onp.ToInt, x: onp.ToFloat64, /, out: _Out1[None] = None, **kw: Unpack[_Kw21ld]) -> np.float64: ...
+    @overload  # array API
+    def __call__[T1: XPArray, T2: XPArray](self, n: T1 | op.JustInt, x: _XPOrFloat[T2], /) -> T1 | T2: ...
     @overload
     def __call__(self, n: onp.ToIntND, x: _ToFloat64OrND, /, out: _Out1[None] = None, **kw: Unpack[_Kw21ld]) -> _Float64ND: ...
     @overload
@@ -1061,6 +1077,8 @@ class _UFunc21f[NameT: LiteralString](_UFunc21[NameT]):
     #
     @overload
     def __call__(self, a: _ToSubFloat64, b: _ToSubFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.float64: ...
+    @overload  # array API
+    def __call__[T1: XPArray, T2: XPArray](self, a: _XPOrFloat[T1], b: _XPOrFloat[T2], /) -> T1 | T2: ...
     @overload
     def __call__(
         self, a: _SubFloat64 | np.float64, b: onp.ToFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
@@ -1114,6 +1132,8 @@ class _UFunc21ldf[NameT: LiteralString](_UFunc21[NameT]):
     #
     @overload
     def __call__(self, a: _ToSubFloat64, b: _ToSubFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.float64: ...
+    @overload  # array API
+    def __call__[T1: XPArray, T2: XPArray](self, a: _XPOrFloat[T1], b: _XPOrFloat[T2], /) -> T1 | T2: ...
     @overload
     def __call__(self, a: onp.ToInt, b: onp.ToFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.float64: ...
     @overload
@@ -1172,6 +1192,8 @@ class _UFunc21c1[NameT: LiteralString](_UFunc21[NameT]):
     def __call__(
         self, a: _ToSubFloat64, b: _ToSubComplex128, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
     ) -> np.complex128: ...
+    @overload  # array API
+    def __call__[T1: XPArray, T2: XPArray](self, a: _XPOrFloat[T1], b: _XPOrFloat[T2], /) -> T1 | T2: ...
     @overload
     def __call__(
         self, a: _AsFloat64ND, b: _ToComplex128_D, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
@@ -1223,6 +1245,8 @@ class _UFunc21fc1[NameT: LiteralString](_UFunc21[NameT]):
     #
     @overload
     def __call__(self, a: _ToSubFloat64, b: _ToSubFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.float64: ...
+    @overload  # array API
+    def __call__[T1: XPArray, T2: XPArray](self, a: _XPOrFloat[T1], b: _XPOrFloat[T2], /) -> T1 | T2: ...
     @overload
     def __call__(
         self, a: _SubFloat64 | np.float64, b: onp.ToFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
@@ -1312,6 +1336,8 @@ class _UFunc21ldfc1[NameT: LiteralString](_UFunc21[NameT]):
     #
     @overload
     def __call__(self, a: _ToSubFloat64, b: _ToSubFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.float64: ...
+    @overload  # array API
+    def __call__[T1: XPArray, T2: XPArray](self, a: _XPOrFloat[T1], b: _XPOrFloat[T2], /) -> T1 | T2: ...
     @overload
     def __call__(self, a: onp.ToInt, b: onp.ToFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.float64: ...
     @overload
@@ -1396,6 +1422,8 @@ class _UFunc21fc2[NameT: LiteralString](_UFunc21[NameT]):
     #
     @overload
     def __call__(self, a: _ToSubFloat64, b: _ToSubFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.float64: ...
+    @overload  # array API
+    def __call__[T1: XPArray, T2: XPArray](self, a: _XPOrFloat[T1], b: _XPOrFloat[T2], /) -> T1 | T2: ...
     @overload
     def __call__[ST: _Inexact_D](self, a: _ToFloat32, b: ST, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> ST: ...
     @overload
@@ -1470,6 +1498,8 @@ class _UFunc22f[NameT: LiteralString](_UFunc22[NameT]):
     def __call__(
         self, v: _ToSubFloat64, x: _ToSubFloat64, /, out: _None2 = ..., **kw: Unpack[_KwBase]
     ) -> _Tuple2[np.float64]: ...
+    @overload  # array API
+    def __call__[T1: XPArray, T2: XPArray](self, v: _XPOrFloat[T1], x: _XPOrFloat[T2], /) -> _Tuple2[T1 | T2]: ...
     @overload
     def __call__[ST: _Float_D](self, v: _ToFloat32, x: ST, /, out: _None2 = ..., **kw: Unpack[_KwBase]) -> _Tuple2[ST]: ...
     @overload
@@ -1526,6 +1556,8 @@ class _UFunc24f[NameT: LiteralString](_UFunc24[NameT]):
     def __call__(
         self, u: _ToSubFloat64, m: _ToSubFloat64, /, out: _None4 = ..., **kw: Unpack[_KwBase]
     ) -> _Tuple4[np.float64]: ...
+    @overload  # array API
+    def __call__[T1: XPArray, T2: XPArray](self, u: _XPOrFloat[T1], m: _XPOrFloat[T2], /) -> _Tuple4[T1 | T2]: ...
     @overload
     def __call__[ST: _Float](
         self, u: op.Just[ST] | _JustND[ST] | _ToFloat32, m: _JustND[ST], /, out: _None4 = ..., **kw: Unpack[_KwBase]
@@ -1581,6 +1613,10 @@ class _UFunc31f[NameT: LiteralString](_UFunc31[NameT]):
     def __call__(
         self, a: _ToSubFloat64, b: _ToSubFloat64, x: _ToSubFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
     ) -> np.float64: ...
+    @overload  # array API
+    def __call__[T1: XPArray, T2: XPArray, T3: XPArray](
+        self, a: _XPOrFloat[T1], b: _XPOrFloat[T2], x: _XPOrFloat[T3], /
+    ) -> T1 | T2 | T3: ...
     @overload
     def __call__[ST: _Float_D](
         self,
@@ -1689,6 +1725,10 @@ class _UFunc31ldf[NameT: LiteralString](_UFunc31[NameT]):
     def __call__(
         self, a: _ToSubFloat64, b: _ToSubFloat64, x: _ToSubFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
     ) -> np.float64: ...
+    @overload  # array API
+    def __call__[T1: XPArray, T2: XPArray, T3: XPArray](
+        self, a: _XPOrFloat[T1], b: _XPOrFloat[T2], x: _XPOrFloat[T3], /
+    ) -> T1 | T2 | T3: ...
     @overload
     def __call__(
         self, a: onp.ToInt, b: onp.ToInt, x: onp.ToFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
@@ -1765,6 +1805,10 @@ class _UFunc31fc1[NameT: LiteralString](_UFunc31[NameT]):
     def __call__(
         self, n: _ToSubFloat64, a: _ToSubFloat64, x: _ToSubFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
     ) -> np.float64: ...
+    @overload  # array API
+    def __call__[T1: XPArray, T2: XPArray, T3: XPArray](
+        self, n: _XPOrFloat[T1], a: _XPOrFloat[T2], x: _XPOrFloat[T3], /
+    ) -> T1 | T2 | T3: ...
     @overload
     def __call__[ST: _Double_D](
         self, n: onp.ToFloat64, a: onp.ToFloat64, x: ST, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
@@ -1903,6 +1947,10 @@ class _UFunc31ldfc1[NameT: LiteralString](_UFunc31[NameT]):
     def __call__(
         self, n: _ToSubFloat64, a: _ToSubFloat64, x: _ToSubFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
     ) -> np.float64: ...
+    @overload  # array API
+    def __call__[T1: XPArray, T2: XPArray, T3: XPArray](
+        self, n: _XPOrFloat[T1], a: _XPOrFloat[T2], x: _XPOrFloat[T3], /
+    ) -> T1 | T2 | T3: ...
     @overload
     def __call__(
         self, n: onp.ToInt, a: onp.ToFloat64, x: onp.ToFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
@@ -2057,6 +2105,10 @@ class _UFunc31fc3[NameT: LiteralString](_UFunc31[NameT]):
     def __call__(
         self, x: _ToSubFloat64, y: _ToSubFloat64, z: _ToSubFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
     ) -> np.float64: ...
+    @overload  # array API
+    def __call__[T1: XPArray, T2: XPArray, T3: XPArray](
+        self, x: _XPOrFloat[T1], y: _XPOrFloat[T2], z: _XPOrFloat[T3], /
+    ) -> T1 | T2 | T3: ...
     @overload
     def __call__[ST: _Inexact](
         self,
@@ -2162,6 +2214,10 @@ class _UFunc32f[NameT: LiteralString](_UFunc32[NameT]):
     def __call__(
         self, m: _ToSubFloat64, q: _ToSubFloat64, x: _ToSubFloat64, /, out: _None2 = ..., **kw: Unpack[_KwBase]
     ) -> _Tuple2[np.float64]: ...
+    @overload  # array API
+    def __call__[T1: XPArray, T2: XPArray, T3: XPArray](
+        self, m: _XPOrFloat[T1], q: _XPOrFloat[T2], x: _XPOrFloat[T3], /
+    ) -> _Tuple2[T1 | T2 | T3]: ...
     @overload
     def __call__[ST: _Float](
         self,
@@ -2284,6 +2340,10 @@ class _UFunc41f[NameT: LiteralString](_UFunc41[NameT]):
         out: _Out1[None] = None,
         **kw: Unpack[_KwBase],
     ) -> np.float64: ...
+    @overload  # array API
+    def __call__[T1: XPArray, T2: XPArray, T3: XPArray, T4: XPArray](
+        self, dfn: _XPOrFloat[T1], dfd: _XPOrFloat[T2], nc: _XPOrFloat[T3], f: _XPOrFloat[T4], /
+    ) -> T1 | T2 | T3 | T4: ...
     @overload
     def __call__[ST: _Float](
         self,
@@ -2505,6 +2565,10 @@ class _UFunc41fc1[NameT: LiteralString](_UFunc41[NameT]):
         out: _Out1[None] = None,
         **kw: Unpack[_KwBase],
     ) -> np.float64: ...
+    @overload  # array API
+    def __call__[T1: XPArray, T2: XPArray, T3: XPArray, T4: XPArray](
+        self, n: _XPOrFloat[T1], a: _XPOrFloat[T2], b: _XPOrFloat[T3], x: _XPOrFloat[T4], /
+    ) -> T1 | T2 | T3 | T4: ...
     @overload
     def __call__[ST: _Double_D](
         self, n: onp.ToFloat64, a: onp.ToFloat64, b: onp.ToFloat64, x: ST, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
@@ -2833,6 +2897,10 @@ class _UFunc41ldfc1[NameT: LiteralString](_UFunc41[NameT]):
         out: _Out1[None] = None,
         **kw: Unpack[_KwBase],
     ) -> np.float64: ...
+    @overload  # array API
+    def __call__[T1: XPArray, T2: XPArray, T3: XPArray, T4: XPArray](
+        self, n: _XPOrFloat[T1], a: _XPOrFloat[T2], b: _XPOrFloat[T3], x: _XPOrFloat[T4], /
+    ) -> T1 | T2 | T3 | T4: ...
     @overload
     def __call__(
         self,
@@ -3216,6 +3284,10 @@ class _UFunc41fc4[NameT: LiteralString](_UFunc41[NameT]):
         out: _Out1[None] = None,
         **kw: Unpack[_KwBase],
     ) -> np.float64: ...
+    @overload  # array API
+    def __call__[T1: XPArray, T2: XPArray, T3: XPArray, T4: XPArray](
+        self, x: _XPOrFloat[T1], y: _XPOrFloat[T2], z: _XPOrFloat[T3], p: _XPOrFloat[T4], /
+    ) -> T1 | T2 | T3 | T4: ...
     @overload
     def __call__[ST: _Inexact](
         self,
@@ -3484,6 +3556,10 @@ class _UFunc42f[NameT: LiteralString](_UFunc42[NameT]):
     def __call__(
         self, m: _ToSubFloat64, n: _ToSubFloat64, c: _ToSubFloat64, x: _ToSubFloat64, /, out: _None2 = ..., **kw: Unpack[_KwBase]
     ) -> _Tuple2[np.float64]: ...
+    @overload  # array API
+    def __call__[T1: XPArray, T2: XPArray, T3: XPArray, T4: XPArray](
+        self, m: _XPOrFloat[T1], n: _XPOrFloat[T2], c: _XPOrFloat[T3], x: _XPOrFloat[T4], /
+    ) -> _Tuple2[T1 | T2 | T3 | T4]: ...
     @overload
     def __call__[ST: _Float](
         self,
@@ -3698,6 +3774,10 @@ class _UFunc52f[NameT: LiteralString](_UFunc52[NameT]):
         out: _None2 = ...,
         **kw: Unpack[_KwBase],
     ) -> _Tuple2[np.float64]: ...
+    @overload  # array API
+    def __call__[T1: XPArray, T2: XPArray, T3: XPArray, T4: XPArray, T5: XPArray](
+        self, m: _XPOrFloat[T1], n: _XPOrFloat[T2], c: _XPOrFloat[T3], cv: _XPOrFloat[T4], x: _XPOrFloat[T5], /
+    ) -> _Tuple2[T1 | T2 | T3 | T4 | T5]: ...
     @overload
     def __call__[ST: _Float](
         self,
