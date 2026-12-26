@@ -1,5 +1,5 @@
 from collections.abc import Callable, Sequence
-from typing import Any, Concatenate, Final, Generic, Literal, TypeVar, overload
+from typing import Any, Concatenate, Final, Generic, Literal, NamedTuple, TypeVar, overload, type_check_only
 
 import numpy as np
 import optype.numpy as onp
@@ -35,6 +35,12 @@ type _State = tuple[_FlagKey, _Float]
 type _Bracket = tuple[_Float, _Float]
 
 _RT_co = TypeVar("_RT_co", bound=float | npc.inexact, default=_Float, covariant=True)
+
+@type_check_only
+class _ArrayNewtonResult[ShapeT: tuple[int, ...], ScalarT: np.float64 | np.complex128](NamedTuple):
+    root: onp.ArrayND[ScalarT, ShapeT]
+    converged: onp.ArrayND[np.bool, ShapeT]
+    zero_der: onp.ArrayND[np.bool, ShapeT]
 
 ###
 
@@ -199,7 +205,7 @@ def newton[ShapeT: tuple[int, ...]](
     *,
     full_output: onp.ToTrue,
     disp: bool = True,
-) -> tuple[onp.Array[ShapeT, np.float64], onp.Array[ShapeT, np.bool], onp.Array[ShapeT, np.bool]]: ...
+) -> _ArrayNewtonResult[ShapeT, np.float64]: ...
 @overload
 def newton[ShapeT: tuple[int, ...]](
     func: _FunComplexND[ShapeT],
@@ -228,7 +234,7 @@ def newton[ShapeT: tuple[int, ...]](
     *,
     full_output: onp.ToTrue,
     disp: bool = True,
-) -> tuple[onp.Array[ShapeT, np.complex128], onp.Array[ShapeT, np.bool], onp.Array[ShapeT, np.bool]]: ...
+) -> _ArrayNewtonResult[ShapeT, np.complex128]: ...
 @overload
 def newton(
     func: _FunND[tuple[int]],
@@ -257,7 +263,7 @@ def newton(
     *,
     full_output: onp.ToTrue,
     disp: bool = True,
-) -> tuple[onp.Array1D[np.float64], onp.Array1D[np.bool], onp.Array1D[np.bool]]: ...
+) -> _ArrayNewtonResult[tuple[int], np.float64]: ...
 
 #
 @overload
