@@ -1,8 +1,10 @@
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
+from array_api_strict._array_object import Array
 from optype.test import assert_subtype
 
 from scipy.linalg import diagsvd, null_space, orth, subspace_angles, svd, svdvals
@@ -78,6 +80,8 @@ assert_type(svd(_c128_nd, compute_uv=False), onp.ArrayND[np.float64])
 assert_type(svd(_c160_nd, compute_uv=False), onp.ArrayND[np.float64])
 assert_type(svd(_f_nd, compute_uv=False), onp.ArrayND[np.float64 | Any])
 assert_type(svd(_n_nd, compute_uv=False), onp.ArrayND[np.float64 | Any])
+assert_type(svd(xp.eye(3)), tuple[Array, Array, Array])
+assert_type(svd(xp.eye(3), compute_uv=False), Array)
 
 # svdvals
 
@@ -93,6 +97,7 @@ assert_type(svdvals(_c64_nd), onp.ArrayND[np.float32])
 assert_type(svdvals(_c128_nd), onp.ArrayND[np.float64])
 assert_type(svdvals(_py_f_2d), onp.ArrayND[np.float64])
 assert_type(svdvals(_py_c_2d), onp.ArrayND[np.float64])
+assert_type(svdvals(xp.eye(3)), Array)
 
 # diagsvd
 
@@ -102,6 +107,7 @@ assert_type(diagsvd(_c128_nd, 3, 4), onp.ArrayND[np.complex128])
 assert_type(diagsvd([True, False], 2, 3), onp.ArrayND[np.bool])  # type: ignore[assert-type]  # mypy bug
 assert_type(diagsvd([1, 2], 2, 3), onp.ArrayND[np.intp])  # type: ignore[assert-type]  # mypy bug
 assert_type(diagsvd([1.0, 2.0], 2, 3), onp.ArrayND[np.float64])  # type: ignore[assert-type]  # mypy bug
+assert_type(diagsvd(xp.ones(3), 3, 3), Array)
 
 # orth
 
@@ -120,6 +126,7 @@ assert_type(orth(_c160_nd), onp.Array2D[np.complex128])
 assert_type(orth(_i8_nd), onp.Array2D[np.float64 | Any])
 assert_type(orth(_f64_nd, overwrite_a=True, check_finite=False, lapack_driver="gesvd"), onp.Array2D[np.float64])
 orth(_py_f_3d)  # type:ignore[arg-type] # pyright:ignore[reportArgumentType,reportCallIssue] # pyrefly:ignore[no-matching-overload]
+assert_type(orth(xp.eye(3)), Array)
 
 # null_space
 
@@ -137,6 +144,7 @@ assert_type(null_space(_f80_nd), onp.Array2D[np.float64])
 assert_type(null_space(_c160_nd), onp.Array2D[np.complex128])
 assert_type(null_space(_i8_nd), onp.Array2D[np.float64 | Any])
 null_space(_py_f_3d)  # type:ignore[arg-type] # pyright:ignore[reportArgumentType,reportCallIssue] # pyrefly:ignore[no-matching-overload]
+assert_type(null_space(xp.eye(3)), Array)
 
 # subspace_angles
 
@@ -160,3 +168,4 @@ assert_subtype[onp.ArrayND[np.float64]](subspace_angles(_f64_nd, _f64_2d))
 assert_subtype[onp.ArrayND[np.float64]](subspace_angles(_f64_2d, _f64_nd))
 assert_subtype[onp.ArrayND[np.float32]](subspace_angles(_f32_nd, _f32_2d))
 assert_subtype[onp.ArrayND[np.float32]](subspace_angles(_f32_2d, _f32_nd))
+assert_type(subspace_angles(xp.eye(3), xp.eye(3)), Array)

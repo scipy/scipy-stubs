@@ -6,6 +6,8 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import XPArray
+
 __all__ = ["rsf2csf", "schur"]
 
 ###
@@ -41,6 +43,25 @@ type _JustAnyShape = tuple[Never, Never, Never, Never]
 # mypy: disable-error-code=overload-overlap
 
 #
+@overload  # array API
+def schur[ArrayT: XPArray](
+    a: ArrayT,
+    output: _Output = "real",
+    lwork: _NoValueType = ...,
+    overwrite_a: bool = False,
+    sort: None = None,
+    check_finite: bool = True,
+) -> _Tuple2[ArrayT]: ...
+@overload  # array API
+def schur[ArrayT: XPArray](
+    a: ArrayT,
+    output: _Output = "real",
+    lwork: _NoValueType = ...,
+    overwrite_a: bool = False,
+    *,
+    sort: _Sort,
+    check_finite: bool = True,
+) -> tuple[ArrayT, ArrayT, ArrayT]: ...
 @overload  # Nd f64
 def schur[Shape2T: tuple[int, int, *tuple[int, ...]]](
     a: onp.ArrayND[_as_f64, Shape2T],
@@ -468,6 +489,8 @@ def schur(
 ) -> _Tuple2iAny[onp.ArrayND[np.float64 | Any]]: ...
 
 # will raise for dtypes that don't have character code in `ilfdFD`
+@overload  # array API
+def rsf2csf[ArrayT: XPArray](T: ArrayT, Z: XPArray, check_finite: bool = True) -> _Tuple2[ArrayT]: ...
 @overload  # ?d c128|f64|c64|f32|i64|i32, ?d c128|f64|i64|i32
 def rsf2csf(
     T: onp.ToArrayND[complex, npc.inexact64 | npc.inexact32 | npc.integer64 | npc.integer32],

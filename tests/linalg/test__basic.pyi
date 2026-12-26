@@ -858,6 +858,8 @@ assert_type(matrix_balance(f32_3d, separate=True), tuple[onp.Array3D[np.float32]
 assert_type(matrix_balance(f64_3d, separate=True), tuple[onp.Array3D[np.float64], _ScalePermND[np.float64]])
 assert_type(matrix_balance(c64_3d, separate=True), tuple[onp.Array3D[np.complex64], _ScalePermND[np.complex64]])
 assert_type(matrix_balance(c128_3d, separate=True), tuple[onp.Array3D[np.complex128], _ScalePermND[np.complex128]])
+assert_type(matrix_balance(xp.eye(3)), tuple[Array, Array])
+assert_type(matrix_balance(xp.eye(3), separate=True), tuple[Array, tuple[Array, Array]])
 
 ###
 # matmul_toeplitz

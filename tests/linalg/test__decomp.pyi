@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 from optype.test import assert_subtype
 
 from scipy.linalg import (
@@ -68,6 +70,7 @@ assert_type(eigvals(_f128_nd), onp.ArrayND[np.complex128])  # pyright:ignore[rep
 assert_type(eigvals(_f32_nd, _f128_nd), onp.ArrayND[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_subtype[onp.ArrayND[np.complex128]](eigvals(_any_nd))
+assert_type(eigvals(xp.eye(3)), Array)
 
 ###
 # eigvalsh
@@ -95,6 +98,7 @@ assert_type(eigvalsh(_f128_nd), onp.ArrayND[np.float64])  # pyright:ignore[repor
 assert_type(eigvalsh(_f32_nd, _f128_nd), onp.ArrayND[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_subtype[onp.ArrayND[np.float64]](eigvalsh(_any_nd))
+assert_type(eigvalsh(xp.eye(3)), Array)
 
 ###
 # eigvalsh_tridiagonal
@@ -121,11 +125,12 @@ assert_type(eigvalsh_tridiagonal(_f64_nd, _f16_nd), onp.ArrayND[np.float64])  # 
 assert_type(eigvalsh_tridiagonal(_f128_nd, _f32_nd), onp.ArrayND[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(eigvalsh_tridiagonal(_f32_nd, _f128_nd), onp.ArrayND[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
-eigvalsh_tridiagonal(_c128_nd, _c128_nd)  # type: ignore[arg-type]  # pyright:ignore[reportArgumentType, reportCallIssue] # pyrefly:ignore[no-matching-overload]
+eigvalsh_tridiagonal(_c128_nd, _c128_nd)  # type: ignore[arg-type, type-var]  # pyright:ignore[reportArgumentType, reportCallIssue] # pyrefly:ignore[no-matching-overload]
 
 assert_subtype[onp.ArrayND[np.float64]](eigvalsh_tridiagonal(_any_nd, _any_nd))
 assert_subtype[onp.ArrayND[np.float64]](eigvalsh_tridiagonal(_any_nd, _any_nd, "v", _py_f_1d))
 assert_subtype[onp.ArrayND[np.float64]](eigvalsh_tridiagonal(_any_nd, _any_nd, "i", _py_i_1d))
+assert_type(eigvalsh_tridiagonal(xp.ones(3), xp.ones(2)), Array)
 
 ###
 # eigvals_banded
@@ -155,6 +160,7 @@ assert_type(eigvals_banded(_c256_nd), onp.ArrayND[np.float64])  # pyright:ignore
 assert_subtype[onp.ArrayND[np.float64]](eigvals_banded(_any_nd))
 assert_subtype[onp.ArrayND[np.float64]](eigvals_banded(_any_nd, select="v", select_range=[0.5, 1.5]))
 assert_subtype[onp.ArrayND[np.float64]](eigvals_banded(_any_nd, select="i", select_range=[0, 2]))
+assert_type(eigvals_banded(xp.ones((1, 3))), Array)
 
 ###
 # eigh_tridiagonal
@@ -183,10 +189,12 @@ assert_type(eigh_tridiagonal(_f128_nd, _f32_nd), tuple[onp.ArrayND[np.float64], 
 assert_type(eigh_tridiagonal(_f32_nd, _f128_nd), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(eigh_tridiagonal(_f16_nd, _f16_nd, True), onp.ArrayND[np.float32])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
-eigh_tridiagonal(_c128_nd, _c128_nd)  # type: ignore[arg-type]  # pyright:ignore[reportArgumentType, reportCallIssue] # pyrefly:ignore[no-matching-overload]
+eigh_tridiagonal(_c128_nd, _c128_nd)  # type: ignore[arg-type, type-var]  # pyright:ignore[reportArgumentType, reportCallIssue] # pyrefly:ignore[no-matching-overload]
 
 assert_subtype[tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]](eigh_tridiagonal(_any_nd, _any_nd))
 assert_subtype[onp.ArrayND[np.float64]](eigh_tridiagonal(_any_nd, _any_nd, True))
+assert_type(eigh_tridiagonal(xp.ones(3), xp.ones(2)), tuple[Array, Array])
+assert_type(eigh_tridiagonal(xp.ones(3), xp.ones(2), True), Array)
 
 ###
 # eigh
@@ -227,6 +235,8 @@ assert_type(eigh(_c256_nd, eigvals_only=True), onp.ArrayND[np.float64])  # pyrig
 
 assert_subtype[tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]](eigh(_any_nd))
 assert_subtype[onp.ArrayND[np.float64]](eigh(_any_nd, eigvals_only=True))
+assert_type(eigh(xp.eye(3)), tuple[Array, Array])
+assert_type(eigh(xp.eye(3), eigvals_only=True), Array)
 
 ###
 # eig
@@ -274,6 +284,10 @@ assert_subtype[tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]]](ei
 assert_subtype[onp.ArrayND[np.complex128]](eig(_any_nd, right=False))
 assert_subtype[tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]]](eig(_any_nd, left=True, right=False))
 assert_subtype[tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]]](eig(_any_nd, left=True))
+assert_type(eig(xp.eye(3), right=False), Array)
+assert_type(eig(xp.eye(3)), tuple[Array, Array])
+assert_type(eig(xp.eye(3), left=True, right=False), tuple[Array, Array])
+assert_type(eig(xp.eye(3), left=True), tuple[Array, Array, Array])
 
 ###
 # eig_banded
@@ -308,6 +322,8 @@ assert_type(eig_banded(_c256_nd, eigvals_only=True), onp.ArrayND[np.float64])  #
 assert_subtype[tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]](eig_banded(_any_nd))
 assert_subtype[onp.ArrayND[np.float64]](eig_banded(_any_nd, True, True))
 assert_subtype[onp.ArrayND[np.float64]](eig_banded(_any_nd, eigvals_only=True))
+assert_type(eig_banded(xp.ones((1, 3))), tuple[Array, Array])
+assert_type(eig_banded(xp.ones((1, 3)), eigvals_only=True), Array)
 
 ###
 # hessenberg
@@ -332,6 +348,8 @@ assert_type(hessenberg(_c256_nd), onp.ArrayND[np.complex128])  # pyright:ignore[
 
 assert_subtype[onp.ArrayND[np.float64]](hessenberg(_any_nd))
 assert_subtype[tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]](hessenberg(_any_nd, True))
+assert_type(hessenberg(xp.eye(3)), Array)
+assert_type(hessenberg(xp.eye(3), True), tuple[Array, Array])
 
 ###
 # cdf2rdf
@@ -339,3 +357,4 @@ assert_subtype[tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]](hessenbe
 assert_type(cdf2rdf(_c128_nd, _c128_nd), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])
 assert_type(cdf2rdf(_c64_nd, _c64_nd), tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float64]])
 assert_type(cdf2rdf(_i32_nd, _f64_nd), tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any]])
+assert_type(cdf2rdf(xp.ones(3), xp.eye(3)), tuple[Array, Array])

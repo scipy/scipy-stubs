@@ -7,6 +7,8 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 import optype.typing as opt
 
+from scipy._typing import XPArray
+
 __all__ = [
     "cdf2rdf",
     "eig",
@@ -55,6 +57,53 @@ type _DriverAuto = Literal["auto"]
 # NOTE: mypy incorrectly sees disjoint dtypes like `npc.integer32` and `npc.integer8` as overlapping
 # mypy: disable-error-code=overload-overlap
 
+@overload  # array API
+def eig[ArrayT: XPArray](
+    a: ArrayT,
+    b: XPArray | None = None,
+    left: onp.ToFalse = False,
+    *,
+    right: onp.ToFalse,
+    overwrite_a: bool = False,
+    overwrite_b: bool = False,
+    check_finite: bool = True,
+    homogeneous_eigvals: bool = False,
+) -> ArrayT: ...
+@overload  # array API
+def eig[ArrayT: XPArray](
+    a: ArrayT,
+    b: XPArray | None = None,
+    left: onp.ToFalse = False,
+    right: onp.ToTrue = True,
+    overwrite_a: bool = False,
+    overwrite_b: bool = False,
+    check_finite: bool = True,
+    homogeneous_eigvals: bool = False,
+) -> tuple[ArrayT, ArrayT]: ...
+@overload  # array API
+def eig[ArrayT: XPArray](
+    a: ArrayT,
+    b: XPArray | None = None,
+    *,
+    left: onp.ToTrue,
+    right: onp.ToFalse,
+    overwrite_a: bool = False,
+    overwrite_b: bool = False,
+    check_finite: bool = True,
+    homogeneous_eigvals: bool = False,
+) -> tuple[ArrayT, ArrayT]: ...
+@overload  # array API
+def eig[ArrayT: XPArray](
+    a: ArrayT,
+    b: XPArray | None = None,
+    *,
+    left: onp.ToTrue,
+    right: onp.ToTrue = True,
+    overwrite_a: bool = False,
+    overwrite_b: bool = False,
+    check_finite: bool = True,
+    homogeneous_eigvals: bool = False,
+) -> tuple[ArrayT, ArrayT, ArrayT]: ...
 @overload  # +c128, +complex | None, right: False
 def eig(
     a: _ToC128ND,
@@ -398,6 +447,36 @@ def eig(
 ) -> tuple[onp.ArrayND[np.complex128 | Any], onp.ArrayND[np.complex128 | Any], onp.ArrayND[np.complex128 | Any]]: ...
 
 #
+@overload  # array API
+def eigh[ArrayT: XPArray](
+    a: ArrayT,
+    b: XPArray | None = None,
+    *,
+    lower: bool = True,
+    eigvals_only: Literal[False] = False,
+    overwrite_a: bool = False,
+    overwrite_b: bool = False,
+    type: _EigHType = 1,
+    check_finite: bool = True,
+    subset_by_index: _EigHSubsetByIndex | None = None,
+    subset_by_value: _EigHSubsetByValue | None = None,
+    driver: _DriverEV | _DriverGV | None = None,
+) -> tuple[ArrayT, ArrayT]: ...
+@overload  # array API
+def eigh[ArrayT: XPArray](
+    a: ArrayT,
+    b: XPArray | None = None,
+    *,
+    lower: bool = True,
+    eigvals_only: Literal[True],
+    overwrite_a: bool = False,
+    overwrite_b: bool = False,
+    type: _EigHType = 1,
+    check_finite: bool = True,
+    subset_by_index: _EigHSubsetByIndex | None = None,
+    subset_by_value: _EigHSubsetByValue | None = None,
+    driver: _DriverEV | _DriverGV | None = None,
+) -> ArrayT: ...
 @overload  # +f64, +float | None
 def eigh(
     a: _ToF64ND,
@@ -882,6 +961,29 @@ def eigh(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 
 #
+@overload  # array API
+def eig_banded[ArrayT: XPArray](
+    a_band: ArrayT,
+    lower: bool = False,
+    eigvals_only: Literal[False] = False,
+    overwrite_a_band: bool = False,
+    select: _Select = "a",
+    select_range: _SelectRange | None = None,
+    max_ev: onp.ToInt = 0,
+    check_finite: bool = True,
+) -> tuple[ArrayT, ArrayT]: ...
+@overload  # array API
+def eig_banded[ArrayT: XPArray](
+    a_band: ArrayT,
+    lower: bool = False,
+    *,
+    eigvals_only: Literal[True],
+    overwrite_a_band: bool = False,
+    select: _Select = "a",
+    select_range: _SelectRange | None = None,
+    max_ev: onp.ToInt = 0,
+    check_finite: bool = True,
+) -> ArrayT: ...
 @overload  # +f64
 def eig_banded(
     a_band: _ToF64ND,
@@ -1117,6 +1219,15 @@ def eig_banded(
 ) -> tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any]] | onp.ArrayND[np.float64 | Any]: ...
 
 # keep structurally in sync with `eigvalsh`
+@overload  # array API
+def eigvals[ArrayT: XPArray](
+    a: ArrayT,
+    b: XPArray | None = None,
+    overwrite_a: bool = False,
+    overwrite_b: bool = False,
+    check_finite: bool = True,
+    homogeneous_eigvals: bool = False,
+) -> ArrayT: ...
 @overload  # +c128, +complex | None
 def eigvals(
     a: _ToC128ND,
@@ -1215,6 +1326,20 @@ def eigvals(
 ) -> onp.ArrayND[np.complex128 | Any]: ...
 
 # keep structurally in sync with `eigvals`
+@overload  # array API
+def eigvalsh[ArrayT: XPArray](
+    a: ArrayT,
+    b: XPArray | None = None,
+    *,
+    lower: bool = True,
+    overwrite_a: bool = False,
+    overwrite_b: bool = False,
+    type: _EigHType = 1,
+    check_finite: bool = True,
+    subset_by_index: _EigHSubsetByIndex | None = None,
+    subset_by_value: _EigHSubsetByValue | None = None,
+    driver: _DriverEV | _DriverGV | None = None,
+) -> ArrayT: ...
 @overload  # +c128, +complex | None
 def eigvalsh(
     a: _ToC128ND,
@@ -1363,6 +1488,15 @@ def eigvalsh(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 
 #
+@overload  # array API
+def eigvals_banded[ArrayT: XPArray](
+    a_band: ArrayT,
+    lower: bool = False,
+    overwrite_a_band: bool = False,
+    select: _Select = "a",
+    select_range: _SelectRange | None = None,
+    check_finite: bool = True,
+) -> ArrayT: ...
 @overload  # +c128
 def eigvals_banded(
     a_band: _ToC128ND,
@@ -1516,6 +1650,16 @@ def eigvals_banded(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 
 #
+@overload  # array API
+def eigvalsh_tridiagonal[ArrayT: XPArray](
+    d: ArrayT,
+    e: XPArray,
+    select: _Select = "a",
+    select_range: _SelectRange | None = None,
+    check_finite: bool = True,
+    tol: onp.ToFloat = 0.0,
+    lapack_driver: _DriverSTE | _DriverAuto = "auto",
+) -> ArrayT: ...
 @overload  # +f64, +float
 def eigvalsh_tridiagonal(
     d: _ToF64ND,
@@ -1803,6 +1947,28 @@ def eigvalsh_tridiagonal(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 
 #
+@overload  # array API
+def eigh_tridiagonal[ArrayT: XPArray](
+    d: ArrayT,
+    e: XPArray,
+    eigvals_only: Literal[False] = False,
+    select: _Select = "a",
+    select_range: _SelectRange | None = None,
+    check_finite: bool = True,
+    tol: onp.ToFloat = 0.0,
+    lapack_driver: _DriverSTE | _DriverAuto = "auto",
+) -> tuple[ArrayT, ArrayT]: ...
+@overload  # array API
+def eigh_tridiagonal[ArrayT: XPArray](
+    d: ArrayT,
+    e: XPArray,
+    eigvals_only: Literal[True],
+    select: _Select = "a",
+    select_range: _SelectRange | None = None,
+    check_finite: bool = True,
+    tol: onp.ToFloat = 0.0,
+    lapack_driver: _DriverSTE | _DriverAuto = "auto",
+) -> ArrayT: ...
 @overload  # +f64, +float
 def eigh_tridiagonal(
     d: _ToF64ND,
@@ -2013,6 +2179,14 @@ def eigh_tridiagonal(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 
 #
+@overload  # array API
+def hessenberg[ArrayT: XPArray](
+    a: ArrayT, calc_q: Literal[False] = False, overwrite_a: bool = False, check_finite: bool = True
+) -> ArrayT: ...
+@overload  # array API
+def hessenberg[ArrayT: XPArray](
+    a: ArrayT, calc_q: Literal[True], overwrite_a: bool = False, check_finite: bool = True
+) -> tuple[ArrayT, ArrayT]: ...
 @overload  # +f64
 def hessenberg(
     a: _ToF64ND, calc_q: Literal[False] = False, overwrite_a: bool = False, check_finite: bool = True
@@ -2089,6 +2263,8 @@ def hessenberg(
 ) -> onp.ArrayND[np.float64 | Any] | tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any]]: ...
 
 #
+@overload  # array API
+def cdf2rdf[ArrayT: XPArray](w: ArrayT, v: XPArray) -> tuple[ArrayT, ArrayT]: ...
 @overload  # ~f64 | ~c128, +c128
 def cdf2rdf(
     w: onp.ToJustFloat64_ND | onp.ToJustComplex128_ND, v: onp.ToComplex128_ND

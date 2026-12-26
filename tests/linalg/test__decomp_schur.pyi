@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 from optype.test import assert_subtype
 
 from scipy.linalg import rsf2csf, schur
@@ -134,6 +136,8 @@ assert_type(schur(_c160_2d_list), _Res2_ND[np.complex128])
 assert_type(schur(_c160_2d_list, sort="lhp"), _Res3_ND[np.complex128])
 assert_type(schur(_py_f_2d, output="c"), _Res2_ND[np.complex128])
 assert_type(schur(_py_c_2d), _Res2_ND[np.complex128])
+assert_type(schur(xp.eye(3)), tuple[Array, Array])
+assert_type(schur(xp.eye(3), sort="lhp"), tuple[Array, Array, Array])
 
 ###
 # rsf2csf
@@ -144,3 +148,4 @@ assert_type(rsf2csf(_f32_2d, _f64_2d), _Res2_ND[np.complex128])
 assert_type(rsf2csf(_f64_2d, _f64_2d), _Res2_ND[np.complex128])
 assert_type(rsf2csf(_c64_2d, _c64_2d), _Res2_ND[np.complex64])
 assert_type(rsf2csf(_c128_2d, _c128_2d), _Res2_ND[np.complex128])
+assert_type(rsf2csf(xp.eye(3), xp.eye(3)), tuple[Array, Array])

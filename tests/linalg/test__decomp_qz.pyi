@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 from optype.test import assert_subtype
 
 from scipy.linalg import ordqz, qz
@@ -69,6 +71,7 @@ assert_type(qz(f80_2d, f80_2d, "complex"), _Tuple4[onp.ArrayND[np.float64 | Any]
 
 assert_subtype[_Tuple4[onp.ArrayND[np.float64]]](qz(any_2d, any_2d))
 assert_subtype[_Tuple4[onp.ArrayND[np.complex128]]](qz(any_2d, any_2d, "complex"))
+assert_type(qz(xp.eye(3), xp.eye(3)), _Tuple4[Array])
 
 ###
 # ordqz
