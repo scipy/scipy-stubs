@@ -72,7 +72,7 @@ assert_type(laplacian(_f32_2d, form="function"), _Fn[np.float32 | Any])
 assert_type(laplacian(_f64_nd, form="function"), _Fn[np.float64 | Any])
 assert_type(laplacian(_i64_2d, normed=True, form="function"), _Fn[np.float64 | Any])
 assert_type(laplacian(_dia_arr, form="function", return_diag=True), tuple[_Fn[np.float32 | Any], onp.Array1D[np.float32]])
-assert_type(laplacian(_f32_2d, form="function")(_f64_nd), onp.Array2D[np.float32 | Any])
+assert_type(laplacian(_f32_2d, form="function")(_f32_2d), onp.Array2D[np.float32 | Any])
 
 assert_type(laplacian(_f32_2d, False, True), tuple[_AnyLaplacian, onp.Array1D[Any]])
 assert_type(laplacian(_i64_2d, True, True), tuple[_AnyLaplacian, onp.Array1D[Any]])

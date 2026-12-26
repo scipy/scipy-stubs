@@ -166,7 +166,7 @@ assert_type(qspline1d_eval(_f64_1d, _f80_1d), _LD_1D)
 assert_type(qspline1d_eval(_f64_1d, _f32_2d), _F32_2D)
 assert_type(qspline1d_eval(_f64_1d, 1.5), onp.ArrayND[np.float64, tuple[int] | tuple[Any, ...]])
 assert_type(qspline1d_eval(_f64_1d, _f16_1d), onp.ArrayND[np.float64 | Any, tuple[int] | tuple[Any, ...]])
-assert_subtype[_F64_1D](qspline1d_eval(_f64_1d, _any_nd))
+assert_subtype[onp.ArrayND[np.float64]](qspline1d_eval(_f64_1d, _any_nd))
 assert_type(qspline1d_eval(xp.ones(3), xp.ones(2)), Array)
 
 # qspline2d
