@@ -18,7 +18,6 @@ type AnyShape = SupportsIndex | Sequence[SupportsIndex]
 # Using an alias keeps mypy 2.5 from treating overloaded self types as ambiguous.
 type ShapeND = tuple[Any, ...]
 
-# the `xp` module; mypy only finds `matmul` and `stack` when it matches `torch` with a protocol
 # https://data-apis.org/array-api/latest/API_specification/generated/array_api.stack.html
 @type_check_only
 class CanStack[ArrayT](Protocol):
