@@ -4,6 +4,8 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import XPArray
+
 __all__ = ["fourier_ellipsoid", "fourier_gaussian", "fourier_shift", "fourier_uniform"]
 
 ###
@@ -50,6 +52,14 @@ def _get_output_fourier_complex(output: None, input: onp.ToJustComplex64_ND) -> 
 def _get_output_fourier_complex(output: None, input: _Input) -> onp.ArrayND[_ScalarComplex]: ...
 
 # NOTE: Keep in sync with `fourier_uniform` and `fourier_ellipsoid` (but note the different 2nd parameter names)
+@overload  # array API
+def fourier_gaussian[ArrayT: XPArray](
+    input: ArrayT,
+    sigma: _Sigma | XPArray,
+    n: SupportsIndex = -1,
+    axis: SupportsIndex = -1,
+    output: XPArray | type[_Scalar] | None = None,
+) -> ArrayT: ...
 @overload  # output: <T: ndarray> (positional)
 def fourier_gaussian[OutputArrayT: onp.ArrayND[_Scalar]](
     input: _Input, sigma: _Sigma, n: SupportsIndex, axis: SupportsIndex, output: OutputArrayT
@@ -88,6 +98,14 @@ def fourier_gaussian(
 ) -> onp.ArrayND[_Scalar]: ...
 
 # NOTE: Keep in sync with `fourier_ellipsoid` and `fourier_gaussian` (but note the different 2nd parameter name)
+@overload  # array API
+def fourier_uniform[ArrayT: XPArray](
+    input: ArrayT,
+    size: _Sigma | XPArray,
+    n: SupportsIndex = -1,
+    axis: SupportsIndex = -1,
+    output: XPArray | type[_Scalar] | None = None,
+) -> ArrayT: ...
 @overload  # output: <T: ndarray> (positional)
 def fourier_uniform[OutputArrayT: onp.ArrayND[_Scalar]](
     input: _Input, size: _Sigma, n: SupportsIndex, axis: SupportsIndex, output: OutputArrayT
@@ -126,6 +144,14 @@ def fourier_uniform(
 ) -> onp.ArrayND[_Scalar]: ...
 
 # NOTE: Keep in sync with `fourier_uniform` and `fourier_gaussian` (but note the different 2nd parameter name)
+@overload  # array API
+def fourier_ellipsoid[ArrayT: XPArray](
+    input: ArrayT,
+    size: _Sigma | XPArray,
+    n: SupportsIndex = -1,
+    axis: SupportsIndex = -1,
+    output: XPArray | type[_Scalar] | None = None,
+) -> ArrayT: ...
 @overload  # output: <T: ndarray> (positional)
 def fourier_ellipsoid[OutputArrayT: onp.ArrayND[_Scalar]](
     input: _Input, size: _Sigma, n: SupportsIndex, axis: SupportsIndex, output: OutputArrayT
@@ -164,6 +190,14 @@ def fourier_ellipsoid(
 ) -> onp.ArrayND[_Scalar]: ...
 
 # NOTE: Unlike the other three functions, this always returns complex output
+@overload  # array API
+def fourier_shift[ArrayT: XPArray](
+    input: ArrayT,
+    shift: _Sigma | XPArray,
+    n: SupportsIndex = -1,
+    axis: SupportsIndex = -1,
+    output: XPArray | type[_ScalarComplex] | None = None,
+) -> ArrayT: ...
 @overload  # output: <T: ndarray> (positional)
 def fourier_shift[OutputArrayComplexT: onp.ArrayND[_ScalarComplex]](
     input: _Input, shift: _Sigma, n: SupportsIndex, axis: SupportsIndex, output: OutputArrayComplexT

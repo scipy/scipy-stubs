@@ -7,6 +7,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from scipy._lib._ccallback import LowLevelCallable
+from scipy._typing import XPArray
 
 __all__ = [
     "affine_transform",
@@ -28,11 +29,20 @@ type _MappingFunc = (
     | LowLevelCallable[Any, Any]
 )
 type _ArrayOrDType[ScalarT: np.generic] = onp.ArrayND[ScalarT] | type[ScalarT] | np.dtype[ScalarT]
+type _AnyDType = np.dtype[Any] | type[Any] | str  # no arrays
 
 # NOTE: On numpy<2.1, pyright reports a false positive incompatible overload error for `affine_transform`.
 # pyright: reportOverlappingOverload=false
 
 #
+@overload  # array API
+def spline_filter1d[ArrayT: XPArray](
+    input: ArrayT,
+    order: onp.ToInt = 3,
+    axis: onp.ToInt = -1,
+    output: XPArray | _AnyDType = np.float64,  # ruff: ignore[complex-default-for-annotated-parameter-in-stub]
+    mode: _Mode = "mirror",
+) -> ArrayT: ...
 @overload
 def spline_filter1d(
     input: onp.ToComplexND, order: onp.ToInt = 3, axis: onp.ToInt = -1, *, output: type[int] | str, mode: _Mode = "mirror"
@@ -59,6 +69,13 @@ def spline_filter1d[ScalarT: np.generic](
 ) -> onp.ArrayND[ScalarT]: ...
 
 #
+@overload  # array API
+def spline_filter[ArrayT: XPArray](
+    input: ArrayT,
+    order: onp.ToInt = 3,
+    output: XPArray | _AnyDType = np.float64,  # ruff: ignore[complex-default-for-annotated-parameter-in-stub]
+    mode: _Mode = "mirror",
+) -> ArrayT: ...
 @overload
 def spline_filter(
     input: onp.ToComplexND, order: onp.ToInt = 3, *, output: type[int] | str, mode: _Mode = "mirror"
@@ -84,6 +101,19 @@ def spline_filter[ScalarT: np.generic](
 ) -> onp.ArrayND[ScalarT]: ...
 
 #
+@overload  # array API
+def geometric_transform[ArrayT: XPArray](
+    input: ArrayT,
+    mapping: _MappingFunc,
+    output_shape: onp.ToInt1D | None = None,
+    output: XPArray | _AnyDType | None = None,
+    order: onp.ToInt = 3,
+    mode: _Mode = "constant",
+    cval: onp.ToComplex = 0.0,
+    prefilter: bool = True,
+    extra_arguments: tuple[object, ...] = (),
+    extra_keywords: dict[str, Any] | None = None,
+) -> ArrayT: ...
 @overload
 def geometric_transform[ArrayT: onp.ArrayND[np.bool | npc.integer | npc.inexact32 | npc.inexact64]](
     input: ArrayT,
@@ -247,6 +277,16 @@ def geometric_transform(
 ) -> onp.ArrayND[np.complex128]: ...
 
 #
+@overload  # array API
+def map_coordinates[ArrayT: XPArray](
+    input: ArrayT,
+    coordinates: XPArray,
+    output: XPArray | _AnyDType | None = None,
+    order: onp.ToInt = 3,
+    mode: _Mode = "constant",
+    cval: onp.ToComplex = 0.0,
+    prefilter: bool = True,
+) -> ArrayT: ...
 @overload
 def map_coordinates[ScalarT: npc.number | np.bool](
     input: onp.ArrayND[ScalarT],
@@ -349,6 +389,18 @@ def map_coordinates(
 ) -> onp.ArrayND[np.complex128]: ...
 
 #
+@overload  # array API
+def affine_transform[ArrayT: XPArray](
+    input: ArrayT,
+    matrix: XPArray,
+    offset: onp.ToFloat | onp.ToFloat1D | XPArray = 0.0,
+    output_shape: onp.ToInt1D | None = None,
+    output: XPArray | _AnyDType | None = None,
+    order: onp.ToInt = 3,
+    mode: _Mode = "constant",
+    cval: onp.ToComplex = 0.0,
+    prefilter: bool = True,
+) -> ArrayT: ...
 @overload
 def affine_transform[ScalarT: npc.number | np.bool, ShapeT: tuple[int, ...]](
     input: onp.ArrayND[ScalarT, ShapeT],
@@ -488,6 +540,16 @@ def affine_transform(
 ) -> onp.ArrayND[np.complex128]: ...
 
 #
+@overload  # array API
+def shift[ArrayT: XPArray](
+    input: ArrayT,
+    shift: onp.ToFloat | onp.ToFloatND | XPArray,
+    output: XPArray | _AnyDType | None = None,
+    order: onp.ToInt = 3,
+    mode: _Mode = "constant",
+    cval: onp.ToComplex = 0.0,
+    prefilter: bool = True,
+) -> ArrayT: ...
 @overload
 def shift[ArrayT: onp.ArrayND[np.bool | npc.integer | npc.inexact32 | npc.inexact64]](
     input: ArrayT,
@@ -590,6 +652,18 @@ def shift(
 ) -> onp.ArrayND[np.complex128]: ...
 
 #
+@overload  # array API
+def zoom[ArrayT: XPArray](
+    input: ArrayT,
+    zoom: onp.ToFloat | onp.ToFloatND,
+    output: XPArray | _AnyDType | None = None,
+    order: onp.ToInt = 3,
+    mode: _Mode = "constant",
+    cval: onp.ToComplex = 0.0,
+    prefilter: bool = True,
+    *,
+    grid_mode: bool = False,
+) -> ArrayT: ...
 @overload
 def zoom[ArrayT: onp.ArrayND[np.bool | npc.integer | npc.inexact32 | npc.inexact64]](
     input: ArrayT,
@@ -712,6 +786,18 @@ def zoom(
 ) -> onp.ArrayND[np.complex128]: ...
 
 #
+@overload  # array API
+def rotate[ArrayT: XPArray](
+    input: ArrayT,
+    angle: onp.ToFloat,
+    axes: tuple[onp.ToInt, onp.ToInt] = (1, 0),
+    reshape: bool = True,
+    output: XPArray | _AnyDType | None = None,
+    order: onp.ToInt = 3,
+    mode: _Mode = "constant",
+    cval: onp.ToComplex = 0.0,
+    prefilter: bool = True,
+) -> ArrayT: ...
 @overload
 def rotate[ArrayT: onp.ArrayND[np.bool | npc.integer | npc.inexact32 | npc.inexact64]](
     input: ArrayT,
