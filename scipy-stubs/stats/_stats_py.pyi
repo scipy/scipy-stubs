@@ -2301,7 +2301,7 @@ def moment[FloatT: npc.floating](
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     *,
-    center: op.JustFloat | op.JustInt | op.Just[FloatT] | None = None,
+    center: op.JustFloat | int | op.Just[FloatT] | None = None,
     keepdims: L[False] = False,
 ) -> FloatT | Any: ...
 @overload  # 1d ~f64, order: 0d
@@ -2321,7 +2321,7 @@ def moment[FloatT: npc.floating](
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     *,
-    center: op.JustFloat | op.JustInt | op.Just[FloatT] | None = None,
+    center: op.JustFloat | int | op.Just[FloatT] | None = None,
     keepdims: L[False] = False,
 ) -> FloatT: ...
 @overload  # 2d ~f64, order: 0d
@@ -2341,7 +2341,7 @@ def moment[FloatT: npc.floating](
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     *,
-    center: op.JustFloat | op.JustInt | op.Just[FloatT] | None = None,
+    center: op.JustFloat | int | op.Just[FloatT] | None = None,
     keepdims: L[False] = False,
 ) -> onp.Array1D[FloatT]: ...
 @overload  # 3d ~f64, order: 0d
@@ -2361,7 +2361,7 @@ def moment[FloatT: npc.floating](
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     *,
-    center: op.JustFloat | op.JustInt | op.Just[FloatT] | None = None,
+    center: op.JustFloat | int | op.Just[FloatT] | None = None,
     keepdims: L[False] = False,
 ) -> onp.Array2D[FloatT]: ...
 @overload  # nd ~f64, order: 0d
@@ -2421,7 +2421,7 @@ def moment[FloatT: npc.floating](
     axis: int | tuple[int, ...] = 0,
     nan_policy: NanPolicy = "propagate",
     *,
-    center: op.JustFloat | op.JustInt | op.Just[FloatT] | None = None,
+    center: op.JustFloat | int | op.Just[FloatT] | None = None,
     keepdims: L[False] = False,
 ) -> onp.ArrayND[FloatT] | Any: ...
 @overload  # nd ~T: floating, order: 0d, axis=None  (positional)
@@ -2431,7 +2431,7 @@ def moment[FloatT: npc.floating](
     axis: None,
     nan_policy: NanPolicy = "propagate",
     *,
-    center: op.JustFloat | op.JustInt | op.Just[FloatT] | None = None,
+    center: op.JustFloat | int | op.Just[FloatT] | None = None,
     keepdims: L[False] = False,
 ) -> FloatT: ...
 @overload  # nd ~T: floating, order: 0d, axis=None  (keyword)
@@ -2441,7 +2441,7 @@ def moment[FloatT: npc.floating](
     *,
     axis: None,
     nan_policy: NanPolicy = "propagate",
-    center: op.JustFloat | op.JustInt | op.Just[FloatT] | None = None,
+    center: op.JustFloat | int | op.Just[FloatT] | None = None,
     keepdims: L[False] = False,
 ) -> FloatT: ...
 @overload  # nd ~f32, order: nd
@@ -2471,7 +2471,7 @@ def moment[FloatT: npc.floating](
     axis: int | tuple[int, ...] | None = 0,
     nan_policy: NanPolicy = "propagate",
     *,
-    center: op.JustFloat | op.JustInt | op.Just[FloatT] | None = None,
+    center: op.JustFloat | int | op.Just[FloatT] | None = None,
     keepdims: L[True],
 ) -> onp.ArrayND[FloatT]: ...
 @overload  # 1d +floating, order: 0d
