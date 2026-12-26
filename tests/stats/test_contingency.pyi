@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.stats._common import ConfidenceInterval
 from scipy.stats.contingency import (
@@ -41,6 +43,7 @@ assert_type(margins(_f64_2d), list[onp.Array2D[np.float64]])
 assert_type(margins(_f64_3d), list[onp.Array3D[np.float64]])
 assert_type(margins(_f64_nd), list[onp.ArrayND[np.float64]])
 assert_type(margins(_bool_2d), list[onp.ArrayND[np.int_]])
+assert_type(margins(xp.ones((3, 2))), list[Array])
 
 # expected_freq
 assert_type(expected_freq(_py_f_2d), onp.ArrayND[np.float64])
@@ -50,6 +53,7 @@ assert_type(expected_freq(_f64_2d), onp.Array2D[np.float64])
 assert_type(expected_freq(_f64_3d), onp.Array3D[np.float64])
 assert_type(expected_freq(_f64_nd), onp.ArrayND[np.float64])
 assert_type(expected_freq(_any_2d), onp.Array2D[Any])
+assert_type(expected_freq(xp.ones((3, 2))), Array)
 
 # chi2_contingency
 assert_type(chi2_contingency(_f32_2d, correction=False), Chi2ContingencyResult[tuple[int, int]])

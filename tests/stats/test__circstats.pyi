@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 from optype.test import assert_subtype
 
 from scipy.stats import circmean, circmedian, circstd, circvar, directional_stats
@@ -57,6 +59,7 @@ assert_type(circmedian(_f32_2d, axis=None), np.float32)
 assert_type(circmedian(_f64_2d), Any)
 assert_type(circmedian(_f32), np.float32)
 assert_type(circmedian(_f64), np.float64)
+assert_type(circmedian(xp.ones(3)), Array)
 
 ###
 # circmean
@@ -68,6 +71,7 @@ assert_type(circmean(_f64_nd, axis=(1, 2), keepdims=True), onp.ArrayND[np.float6
 assert_type(circmean(_f32_1d), np.float32)
 assert_type(circmean(_f32), np.float32)
 assert_type(circmean(_f64), np.float64)
+assert_type(circmean(xp.ones(3)), Array)
 
 ###
 # circvar
@@ -79,6 +83,7 @@ assert_type(circvar(_f64_nd, axis=(1, 2), keepdims=True), onp.ArrayND[np.float64
 assert_type(circvar(_f32_1d), np.float32)
 assert_type(circvar(_f32), np.float32)
 assert_type(circvar(_f64), np.float64)
+assert_type(circvar(xp.ones(3)), Array)
 
 ###
 # circstd
@@ -90,6 +95,7 @@ assert_type(circstd(_f64_nd, axis=(1, 2), keepdims=True), onp.ArrayND[np.float64
 assert_type(circstd(_f32_1d), np.float32)
 assert_type(circstd(_f32), np.float32)
 assert_type(circstd(_f64), np.float64)
+assert_type(circstd(xp.ones(3)), Array)
 
 ###
 # directional_stats
@@ -124,3 +130,4 @@ assert_type(directional_stats(_list_i16_nd), DirectionalStats[onp.ArrayND[np.flo
 assert_type(directional_stats(_list_f64_nd), DirectionalStats[onp.ArrayND[np.float64], np.float64 | Any])  # pyrefly:ignore[assert-type]
 # pyrefly:ignore[assert-type]
 assert_type(directional_stats(_c160_nd), DirectionalStats[onp.ArrayND[np.clongdouble], np.longdouble | Any])
+assert_type(directional_stats(xp.ones((3, 2))), DirectionalStats[Array, Array])

@@ -6,6 +6,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._typing import NanPolicy
+from scipy._typing import XPArray
 
 ###
 
@@ -23,6 +24,15 @@ type _co_integer = npc.integer | np.bool  # ruff: ignore[snake-case-type-alias]
 # but for completely different overloads.
 # mypy: disable-error-code=overload-overlap
 
+@overload  # array API
+def variation[ArrayT: XPArray](
+    a: ArrayT,
+    axis: SupportsIndex | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    ddof: onp.ToInt = 0,
+    *,
+    keepdims: bool = False,
+) -> ArrayT: ...
 @overload  # ?d +int: inexact
 def variation(
     a: onp.ArrayND[_co_integer, _JustAnyShape],

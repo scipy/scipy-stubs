@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 from optype.test import assert_subtype
 
 from scipy.stats import estimated_cdf, quantile
@@ -93,6 +95,7 @@ assert_type(quantile(_f64_2d, _f64_0d, axis=None), np.float64)
 assert_type(quantile(_i64_nd, 0.5), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(quantile(_f64_nd, _f64_0d), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(quantile(_f64_nd, 0.5, axis=None), np.float64)
+assert_type(quantile(xp.ones(3), 0.5), Array)
 
 ###
 # estimated_cdf
@@ -170,3 +173,4 @@ assert_type(estimated_cdf(_f64_2d, _i64_0d), onp.Array1D[np.float64])
 assert_type(estimated_cdf(_f64_3d, _i64_0d), onp.Array2D[np.float64])
 assert_subtype[onp.ArrayND[np.float64] | Any](estimated_cdf(_f64_nd, _i64_0d))
 assert_type(estimated_cdf(_f32_1d, _f32_0d), np.float64 | Any)
+assert_type(estimated_cdf(xp.ones(3), 0.5), Array)

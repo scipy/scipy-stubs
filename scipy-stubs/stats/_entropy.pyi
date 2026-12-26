@@ -6,6 +6,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._typing import NanPolicy
+from scipy._typing import XPArray
 
 __all__ = ["differential_entropy", "entropy"]
 
@@ -39,6 +40,16 @@ type _ToF64Max3D = onp.ToArrayStrict3D[float, _AsF64] | _ToF64Max2D
 # mypy: disable-error-code=overload-overlap
 
 # NOTE: in practice, `?d` input is mostly 1d (0d result), and `Nd` is mostly >3d input or a tuple `axis` (>0d result)
+@overload  # array API
+def entropy[ArrayT: XPArray](
+    pk: ArrayT,
+    qk: XPArray | None = None,
+    base: onp.ToFloat | None = None,
+    axis: int | tuple[int, ...] | None = 0,
+    *,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> ArrayT: ...
 @overload  # ?d float64 | int  (workaround)
 def entropy(
     pk: onp.ArrayND[_AsF64, _JustAnyShape],
@@ -342,6 +353,17 @@ def entropy(
 
 #
 # NOTE: in practice, `?d` input is mostly 1d (0d result), and `Nd` is mostly >3d input or a tuple `axis` (>0d result)
+@overload  # array API
+def differential_entropy[ArrayT: XPArray](
+    values: ArrayT,
+    *,
+    window_length: onp.ToInt | None = None,
+    base: onp.ToFloat | None = None,
+    axis: int | tuple[int, ...] | None = 0,
+    method: _DifferentialMethod = "auto",
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> ArrayT: ...
 @overload  # ?d known inexact dtype  (workaround)
 def differential_entropy[InexactT: npc.inexact](
     values: onp.ArrayND[InexactT, _JustAnyShape],
