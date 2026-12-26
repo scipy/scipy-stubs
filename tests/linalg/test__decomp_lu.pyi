@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.linalg import lu, lu_factor, lu_solve
 
@@ -121,6 +123,7 @@ assert_type(lu_solve((_f80_2d, _i32_1d), _f80_1d), onp.ArrayND[np.float64])
 assert_type(lu_solve((_c64_2d, _i32_1d), _c64_1d), onp.ArrayND[np.complex64])
 assert_type(lu_solve((_c128_2d, _i32_1d), _c128_1d), onp.ArrayND[np.complex128])
 assert_type(lu_solve((_c160_2d, _i32_1d), _c160_1d), onp.ArrayND[np.complex128])
+assert_type(lu_solve((xp.eye(3), xp.arange(3)), xp.ones(3)), Array)
 
 ###
 # lu

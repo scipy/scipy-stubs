@@ -6,6 +6,8 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import XPArray
+
 __all__ = [
     "solve_continuous_are",
     "solve_continuous_lyapunov",
@@ -35,6 +37,8 @@ type _AsF64ND = onp.ToArrayND[float, npc.floating64 | npc.integer32 | npc.intege
 # NOTE: mypy incorrectly sees disjoint dtypes like `npc.floating32` and `npc.floating64` as overlapping
 # mypy: disable-error-code=overload-overlap
 
+@overload  # array API
+def solve_sylvester[ArrayT: XPArray](a: ArrayT, b: XPArray, q: XPArray) -> ArrayT: ...
 @overload  # ~f64, +float, +float
 def solve_sylvester(a: _AsF64ND, b: _ToF32F64ND, q: _ToF32F64ND) -> onp.ArrayND[np.float64]: ...
 @overload  # ~bool | ~f16 | ~f80 | ~c160, +complex, +complex
@@ -82,6 +86,8 @@ def solve_sylvester(a: onp.ToComplexND, b: _AsF64ND, q: onp.ToJustComplex64_ND) 
 def solve_sylvester(a: onp.ToComplexND, b: onp.ToComplexND, q: onp.ToComplexND) -> onp.ArrayND[np.complex128 | Any]: ...
 
 #
+@overload  # array API
+def solve_continuous_lyapunov[ArrayT: XPArray](a: ArrayT, q: XPArray) -> ArrayT: ...
 @overload  # ~f64, +float
 def solve_continuous_lyapunov(a: _AsF64ND, q: _ToF32F64ND) -> onp.ArrayND[np.float64]: ...
 @overload  # ~bool | ~f16 | ~f80 | ~c160, +complex
@@ -123,6 +129,8 @@ def _solve_discrete_lyapunov_direct(a: onp.Array2D[npc.number], q: onp.Array2D[n
 def _solve_discrete_lyapunov_bilinear(a: onp.Array2D[npc.number], q: onp.Array2D[npc.number]) -> _Inexact64_2D: ...
 
 #
+@overload  # array API
+def solve_discrete_lyapunov[ArrayT: XPArray](a: ArrayT, q: XPArray, method: _DiscreteMethod | None = None) -> ArrayT: ...
 @overload  # ~f64, +float
 def solve_discrete_lyapunov(a: _AsF64ND, q: _ToF32F64ND, method: _DiscreteMethod | None = None) -> onp.ArrayND[np.float64]: ...
 @overload  # ~bool | ~f16 | ~f80 | ~c160, +complex
@@ -153,6 +161,10 @@ def solve_discrete_lyapunov(
 ) -> onp.ArrayND[np.complex128 | Any]: ...
 
 #
+@overload  # array API
+def solve_continuous_are[ArrayT: XPArray](
+    a: ArrayT, b: XPArray, q: XPArray, r: XPArray, e: XPArray | None = None, s: XPArray | None = None, balanced: bool = True
+) -> ArrayT: ...
 @overload  # real
 def solve_continuous_are(
     a: _ToF32F64ND,
@@ -324,6 +336,10 @@ def solve_continuous_are(
 ) -> onp.ArrayND[np.complex128 | Any]: ...
 
 #
+@overload  # array API
+def solve_discrete_are[ArrayT: XPArray](
+    a: ArrayT, b: XPArray, q: XPArray, r: XPArray, e: XPArray | None = None, s: XPArray | None = None, balanced: bool = True
+) -> ArrayT: ...
 @overload  # real
 def solve_discrete_are(
     a: _ToF32F64ND,

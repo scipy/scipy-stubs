@@ -5,6 +5,8 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import XPArray
+
 __all__ = ["lu", "lu_factor", "lu_solve"]
 
 ###
@@ -93,6 +95,10 @@ def lu_factor(
 ) -> tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.int32]]: ...
 
 # keep in sync with `cho_solve` in `_decomp_cholesky`
+@overload  # array API
+def lu_solve[ArrayT: XPArray](
+    lu_and_piv: tuple[ArrayT, XPArray], b: XPArray, trans: _Trans = 0, overwrite_b: bool = False, check_finite: bool = True
+) -> ArrayT: ...
 @overload  # nd +f64\+f32, ?d +f64
 def lu_solve(  # type: ignore[overload-overlap]
     lu_and_piv: tuple[onp.ToArrayND[float, _as_f64], _PivND],
