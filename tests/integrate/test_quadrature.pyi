@@ -328,6 +328,8 @@ assert_type(_r.standard_error, np.float64)
 assert_type(qmc_quad(_f_f64_0n, 0, 1).integral, np.float64)
 assert_type(qmc_quad(_f_b1_n, 0, 1).integral, np.float64)
 assert_type(qmc_quad(_f_py_0, 0, 1).integral, np.float64)
+assert_type(qmc_quad(lambda x: xp.sum(x, axis=0), xp.zeros(2), xp.ones(2)).integral, Array)
+assert_type(qmc_quad(lambda x: xp.sum(x, axis=0), 0, xp.ones(2)).integral, Array)
 
 ###
 # newton-cotes
