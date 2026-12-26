@@ -1,8 +1,10 @@
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Literal, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.optimize import curve_fit, fixed_point, fsolve, leastsq
 from scipy.optimize._minpack_py import _InfoDictCurveFit, _InfoDictLSQ, _InfoDictSolve
@@ -123,3 +125,4 @@ assert_type(fixed_point(_fp1d_c, [0.5 + 0j, 1.0 + 0j]), onp.Array1D[np.complex12
 assert_type(fixed_point(_fp2d, [[0.5, 1.0], [1.5, 2.0]]), _Float2D)
 assert_type(fixed_point(_fp_nd, _x0_2d), _Float2D)
 assert_type(fixed_point(_fp_nd, _x0_3d), onp.Array3D[np.float64])
+assert_type(fixed_point(xp.cos, xp.asarray(0.5)), Array)
