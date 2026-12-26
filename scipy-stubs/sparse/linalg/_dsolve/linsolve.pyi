@@ -70,6 +70,7 @@ class _SuperLU_solve(Protocol[_NumberT_contra, _InexactT_co]):
 
 ###
 
+@deprecated("`MatrixRankWarning` is deprecated and will be removed in SciPy 2.2.0. Functions now raise a `LinAlgError` instead.")
 class MatrixRankWarning(UserWarning): ...
 
 @deprecated(
