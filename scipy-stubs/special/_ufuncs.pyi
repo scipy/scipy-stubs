@@ -1321,6 +1321,10 @@ class _UFunc21ldfc1[NameT: LiteralString](_UFunc21[NameT]):
     @overload
     def __call__[ST: _Complex_D](self, a: _ToFloat32, b: ST, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> ST: ...
     @overload
+    def __call__[ST: _Float_D](
+        self, a: _JustFloating[ST] | _ToFloat32, b: op.Just[ST], /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
+    ) -> ST: ...
+    @overload
     def __call__[ST: _Float](
         self, a: op.Just[ST] | _JustND[ST] | _ToFloat32, b: _JustND[ST], /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
     ) -> onp.ArrayND[ST]: ...
@@ -1332,10 +1336,6 @@ class _UFunc21ldfc1[NameT: LiteralString](_UFunc21[NameT]):
     def __call__(self, a: _AsFloat64ND, b: _ToFloat64OrND, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> _Float64ND: ...
     @overload
     def __call__(self, a: _ToFloat64OrND, b: _AsFloat64ND, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> _Float64ND: ...
-    @overload
-    def __call__[ST: _Float_D](
-        self, a: op.Just[ST] | _ToFloat32, b: ST, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
-    ) -> ST: ...
     @overload
     def __call__[ST: _Float_D](
         self, a: ST, b: op.Just[ST] | _ToFloat32, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
@@ -1764,6 +1764,16 @@ class _UFunc31fc1[NameT: LiteralString](_UFunc31[NameT]):
         self, n: _ToFloat32, a: _ToFloat32, x: ST, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
     ) -> ST: ...
     @overload
+    def __call__[ST: _Float_D](
+        self,
+        n: _JustFloating[ST] | _ToFloat32,
+        a: _JustFloating[ST] | _ToFloat32,
+        x: op.Just[ST],
+        /,
+        out: _Out1[None] = None,
+        **kw: Unpack[_KwBase],
+    ) -> ST: ...
+    @overload
     def __call__[ST: _Float](
         self,
         n: op.Just[ST] | _JustND[ST] | _ToFloat32,
@@ -1805,10 +1815,6 @@ class _UFunc31fc1[NameT: LiteralString](_UFunc31[NameT]):
     def __call__(
         self, n: _ToFloat64OrND, a: _ToFloat64OrND, x: _AsFloat64ND, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
     ) -> _Float64ND: ...
-    @overload
-    def __call__[ST: _Float_D](
-        self, n: op.Just[ST] | _ToFloat32, a: op.Just[ST] | _ToFloat32, x: ST, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
-    ) -> ST: ...
     @overload
     def __call__[ST: _Float_D](
         self, n: op.Just[ST] | _ToFloat32, a: ST, x: op.Just[ST] | _ToFloat32, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
@@ -1912,6 +1918,16 @@ class _UFunc31ldfc1[NameT: LiteralString](_UFunc31[NameT]):
         self, n: _ToFloat32, a: _ToFloat32, x: ST, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
     ) -> ST: ...
     @overload
+    def __call__[ST: _Float_D](
+        self,
+        n: _JustFloating[ST] | _ToFloat32,
+        a: _JustFloating[ST] | _ToFloat32,
+        x: op.Just[ST],
+        /,
+        out: _Out1[None] = None,
+        **kw: Unpack[_KwBase],
+    ) -> ST: ...
+    @overload
     def __call__[ST: _Float](
         self,
         n: op.Just[ST] | _JustND[ST] | _ToFloat32,
@@ -1953,10 +1969,6 @@ class _UFunc31ldfc1[NameT: LiteralString](_UFunc31[NameT]):
     def __call__(
         self, n: _ToFloat64OrND, a: _ToFloat64OrND, x: _AsFloat64ND, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
     ) -> _Float64ND: ...
-    @overload
-    def __call__[ST: _Float_D](
-        self, n: op.Just[ST] | _ToFloat32, a: op.Just[ST] | _ToFloat32, x: ST, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
-    ) -> ST: ...
     @overload
     def __call__[ST: _Float_D](
         self, n: op.Just[ST] | _ToFloat32, a: ST, x: op.Just[ST] | _ToFloat32, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
@@ -2518,6 +2530,17 @@ class _UFunc41fc1[NameT: LiteralString](_UFunc41[NameT]):
         self, n: _ToFloat32, a: _ToFloat32, b: _ToFloat32, x: ST, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
     ) -> ST: ...
     @overload
+    def __call__[ST: _Float_D](
+        self,
+        n: _JustFloating[ST] | _ToFloat32,
+        a: _JustFloating[ST] | _ToFloat32,
+        b: _JustFloating[ST] | _ToFloat32,
+        x: op.Just[ST],
+        /,
+        out: _Out1[None] = None,
+        **kw: Unpack[_KwBase],
+    ) -> ST: ...
+    @overload
     def __call__[ST: _Float](
         self,
         n: op.Just[ST] | _JustND[ST] | _ToFloat32,
@@ -2605,17 +2628,6 @@ class _UFunc41fc1[NameT: LiteralString](_UFunc41[NameT]):
         out: _Out1[None] = None,
         **kw: Unpack[_KwBase],
     ) -> _Float64ND: ...
-    @overload
-    def __call__[ST: _Float_D](
-        self,
-        n: op.Just[ST] | _ToFloat32,
-        a: op.Just[ST] | _ToFloat32,
-        b: op.Just[ST] | _ToFloat32,
-        x: ST,
-        /,
-        out: _Out1[None] = None,
-        **kw: Unpack[_KwBase],
-    ) -> ST: ...
     @overload
     def __call__[ST: _Float_D](
         self,
@@ -2901,6 +2913,17 @@ class _UFunc41ldfc1[NameT: LiteralString](_UFunc41[NameT]):
         self, n: _ToFloat32, a: _ToFloat32, b: _ToFloat32, x: ST, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
     ) -> ST: ...
     @overload
+    def __call__[ST: _Float_D](
+        self,
+        n: _JustFloating[ST] | _ToFloat32,
+        a: _JustFloating[ST] | _ToFloat32,
+        b: _JustFloating[ST] | _ToFloat32,
+        x: op.Just[ST],
+        /,
+        out: _Out1[None] = None,
+        **kw: Unpack[_KwBase],
+    ) -> ST: ...
+    @overload
     def __call__[ST: _Float](
         self,
         n: op.Just[ST] | _JustND[ST] | _ToFloat32,
@@ -2988,17 +3011,6 @@ class _UFunc41ldfc1[NameT: LiteralString](_UFunc41[NameT]):
         out: _Out1[None] = None,
         **kw: Unpack[_KwBase],
     ) -> _Float64ND: ...
-    @overload
-    def __call__[ST: _Float_D](
-        self,
-        n: op.Just[ST] | _ToFloat32,
-        a: op.Just[ST] | _ToFloat32,
-        b: op.Just[ST] | _ToFloat32,
-        x: ST,
-        /,
-        out: _Out1[None] = None,
-        **kw: Unpack[_KwBase],
-    ) -> ST: ...
     @overload
     def __call__[ST: _Float_D](
         self,
