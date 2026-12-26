@@ -93,6 +93,7 @@ assert_type(sp.cbrt([0.0]), _Float64ND)
 assert_type(sp.cbrt(_f8, dtype=np.float32), np.float64 | Any)
 assert_type(sp.cbrt(_f_f8), np.float64)
 assert_type(sp.cbrt(_f8, dtype=None), np.float64 | Any)
+assert_type(sp.cbrt(_f8_nd, where=_b1), _Float64ND)
 # pyrefly: ignore [no-matching-overload]
 sp.cbrt(0j)  # type:ignore[call-overload]  # pyright: ignore[reportArgumentType, reportCallIssue]
 sp.cbrt([0j])  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
