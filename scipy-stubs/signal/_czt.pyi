@@ -6,6 +6,8 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import CanStack
+
 __all__ = ["CZT", "ZoomFFT", "czt", "czt_points", "zoom_fft"]
 
 ###
@@ -104,6 +106,16 @@ def czt_points[ComplexT: npc.complexfloating](
     device: Literal["cpu"] | None = None,
     dtype: onp.ToDType[ComplexT],
 ) -> onp.Array1D[ComplexT]: ...
+@overload
+def czt_points[ArrayT](
+    m: SupportsIndex,
+    w: onp.ToComplex | None = None,
+    a: onp.ToComplex = 1 + 0j,
+    *,
+    xp: CanStack[ArrayT],
+    device: object | None = None,
+    dtype: object | None = None,
+) -> ArrayT: ...
 @overload
 def czt_points(
     m: SupportsIndex,

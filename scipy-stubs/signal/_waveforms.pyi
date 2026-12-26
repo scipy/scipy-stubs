@@ -8,7 +8,7 @@ import numpy.typing as npt
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import AnyShape
+from scipy._typing import AnyShape, CanStack
 
 __all__ = ["chirp", "gausspulse", "sawtooth", "square", "sweep_poly", "unit_impulse"]
 
@@ -291,6 +291,15 @@ def unit_impulse(
     xp: None = None,
     device: Literal["cpu"] | None = None,
 ) -> onp.ArrayND[Any, Any]: ...
+@overload  # xp: CanStack
+def unit_impulse[ArrayT](
+    shape: onp.ToInt | AnyShape,
+    idx: _ToIdx | None = None,
+    dtype: object | None = None,
+    *,
+    xp: CanStack[ArrayT],
+    device: object | None = None,
+) -> ArrayT: ...
 @overload  # xp: ModuleType
 def unit_impulse(
     shape: onp.ToInt | AnyShape,

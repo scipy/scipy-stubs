@@ -8,6 +8,8 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import CanStack
+
 __all__ = [
     "BadCoefficients",
     "band_stop_obj",
@@ -1157,23 +1159,33 @@ def ellipord(
 @overload
 def buttap(N: int, *, xp: None = None, device: None = None) -> tuple[_Float1D, _Complex1D, float]: ...
 @overload
+def buttap[ArrayT](N: int, *, xp: CanStack[ArrayT], device: object = None) -> tuple[ArrayT, ArrayT, float]: ...
+@overload
 def buttap(N: int, *, xp: ModuleType, device: object = None) -> tuple[Incomplete, Incomplete, float]: ...
 
 #
 @overload
 def cheb1ap(N: int, rp: float, *, xp: None = None, device: None = None) -> tuple[_Float1D, _Complex1D, float]: ...
 @overload
-def cheb1ap(N: int, rp: float, *, xp: ModuleType, device: object = None) -> tuple[Incomplete, Incomplete, float]: ...
+def cheb1ap[ArrayT](N: int, rp: float, *, xp: CanStack[ArrayT], device: object = None) -> tuple[ArrayT, ArrayT, Any]: ...
+@overload
+def cheb1ap(N: int, rp: float, *, xp: ModuleType, device: object = None) -> tuple[Incomplete, Incomplete, Incomplete]: ...
 
 #
 @overload
 def cheb2ap(N: int, rs: float, *, xp: None = None, device: None = None) -> tuple[_Complex1D, _Complex1D, float]: ...
 @overload
-def cheb2ap(N: int, rs: float, *, xp: ModuleType, device: object = None) -> tuple[Incomplete, Incomplete, float]: ...
+def cheb2ap[ArrayT](N: int, rs: float, *, xp: CanStack[ArrayT], device: object = None) -> tuple[ArrayT, ArrayT, Any]: ...
+@overload
+def cheb2ap(N: int, rs: float, *, xp: ModuleType, device: object = None) -> tuple[Incomplete, Incomplete, Incomplete]: ...
 
 #
 @overload
 def ellipap(N: int, rp: float, rs: float, *, xp: None = None, device: None = None) -> tuple[_Complex1D, _Complex1D, float]: ...
+@overload
+def ellipap[ArrayT](
+    N: int, rp: float, rs: float, *, xp: CanStack[ArrayT], device: object = None
+) -> tuple[ArrayT, ArrayT, float]: ...
 @overload
 def ellipap(N: int, rp: float, rs: float, *, xp: ModuleType, device: object = None) -> tuple[Incomplete, Incomplete, float]: ...
 
@@ -1181,11 +1193,19 @@ def ellipap(N: int, rp: float, rs: float, *, xp: ModuleType, device: object = No
 @overload
 def besselap(N: int, norm: _Norm = "phase", *, xp: None = None, device: None = None) -> tuple[_Float1D, _Complex1D, float]: ...
 @overload
+def besselap[ArrayT](
+    N: int, norm: _Norm = "phase", *, xp: CanStack[ArrayT], device: object = None
+) -> tuple[ArrayT, ArrayT, float]: ...
+@overload
 def besselap(N: int, norm: _Norm = "phase", *, xp: ModuleType, device: object = None) -> tuple[Incomplete, Incomplete, float]: ...
 
 #
 @overload
 def iirnotch(w0: float, Q: float, fs: onp.ToFloat = 2.0, *, xp: None = None, device: None = None) -> _Ba1D[np.float64]: ...
+@overload
+def iirnotch[ArrayT](
+    w0: float, Q: float, fs: onp.ToFloat = 2.0, *, xp: CanStack[ArrayT], device: object = None
+) -> tuple[ArrayT, ArrayT]: ...
 @overload
 def iirnotch(
     w0: float, Q: float, fs: onp.ToFloat = 2.0, *, xp: ModuleType, device: object = None
@@ -1194,6 +1214,10 @@ def iirnotch(
 #
 @overload
 def iirpeak(w0: float, Q: float, fs: onp.ToFloat = 2.0, *, xp: None = None, device: None = None) -> _Ba1D[np.float64]: ...
+@overload
+def iirpeak[ArrayT](
+    w0: float, Q: float, fs: onp.ToFloat = 2.0, *, xp: CanStack[ArrayT], device: object = None
+) -> tuple[ArrayT, ArrayT]: ...
 @overload
 def iirpeak(
     w0: float, Q: float, fs: onp.ToFloat = 2.0, *, xp: ModuleType, device: object = None
@@ -1211,6 +1235,17 @@ def iircomb(
     xp: None = None,
     device: None = None,
 ) -> _Ba1D[np.float64]: ...
+@overload
+def iircomb[ArrayT](
+    w0: float,
+    Q: float,
+    ftype: L["notch", "peak"] = "notch",
+    fs: onp.ToFloat = 2.0,
+    *,
+    pass_zero: bool = False,
+    xp: CanStack[ArrayT],
+    device: object = None,
+) -> tuple[ArrayT, ArrayT]: ...
 @overload
 def iircomb(
     w0: float,
@@ -1235,6 +1270,17 @@ def gammatone(
     xp: None = None,
     device: None = None,
 ) -> _Ba1D[np.float64]: ...
+@overload
+def gammatone[ArrayT](
+    freq: float,
+    ftype: L["fir", "iir"],
+    order: _Order | None = None,
+    numtaps: int | None = None,
+    fs: onp.ToFloat | None = None,
+    *,
+    xp: CanStack[ArrayT],
+    device: object = None,
+) -> tuple[ArrayT, ArrayT]: ...
 @overload
 def gammatone(
     freq: float,

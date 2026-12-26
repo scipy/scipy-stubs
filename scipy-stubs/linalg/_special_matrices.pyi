@@ -9,6 +9,8 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import CanStack
+
 __all__ = [
     "block_diag",
     "circulant",
@@ -342,6 +344,10 @@ def dft(
     n: onp.ToInt, scale: L["sqrtn", "n"] | None = None, *, xp: None = None, device: _DeviceNP | None = None
 ) -> _Complex2D: ...
 @overload
+def dft[ArrayT](
+    n: onp.ToInt, scale: L["sqrtn", "n"] | None = None, *, xp: CanStack[ArrayT], device: object | None = None
+) -> ArrayT: ...
+@overload
 def dft(n: onp.ToInt, scale: L["sqrtn", "n"] | None = None, *, xp: ModuleType, device: object | None = None) -> Incomplete: ...
 
 #
@@ -361,6 +367,8 @@ def hadamard[NumberT: npc.number | np.object_](
 ) -> onp.Array2D[NumberT]: ...
 @overload
 def hadamard(n: onp.ToInt, dtype: npt.DTypeLike, *, xp: None = None, device: _DeviceNP | None = None) -> onp.Array2D: ...
+@overload
+def hadamard[ArrayT](n: onp.ToInt, dtype: object = ..., *, xp: CanStack[ArrayT], device: object | None = None) -> ArrayT: ...
 @overload
 def hadamard(n: onp.ToInt, dtype: object = ..., *, xp: ModuleType, device: object | None = None) -> Incomplete: ...
 
@@ -410,11 +418,15 @@ def hankel(c: onp.ToComplexND, r: onp.ToComplexND | None = None) -> onp.ArrayND[
 @overload
 def helmert(n: onp.ToInt, full: bool = False, *, xp: None = None, device: _DeviceNP | None = None) -> _Float2D: ...
 @overload
+def helmert[ArrayT](n: onp.ToInt, full: bool = False, *, xp: CanStack[ArrayT], device: object | None = None) -> ArrayT: ...
+@overload
 def helmert(n: onp.ToInt, full: bool = False, *, xp: ModuleType, device: object | None = None) -> Incomplete: ...
 
 #
 @overload
 def hilbert(n: onp.ToInt, *, xp: None = None, device: _DeviceNP | None = None) -> _Float2D: ...
+@overload
+def hilbert[ArrayT](n: onp.ToInt, *, xp: CanStack[ArrayT], device: object | None = None) -> ArrayT: ...
 @overload
 def hilbert(n: onp.ToInt, *, xp: ModuleType, device: object | None = None) -> Incomplete: ...
 

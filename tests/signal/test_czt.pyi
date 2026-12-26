@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 from optype.test import assert_subtype
 
 from scipy.signal import CZT, ZoomFFT, czt, czt_points, zoom_fft
@@ -52,7 +54,7 @@ assert_type(ZoomFFT(_i64, _f32, _i64, fs=_f32), ZoomFFT)
 
 assert_type(czt_points(16), onp.Array1D[np.complex128])
 assert_type(czt_points(16, dtype=np.complex64), onp.Array1D[np.complex64])
-assert_type(czt_points(16, xp=np), Any)
+assert_type(czt_points(16, xp=xp), Array)
 assert_type(czt_points(_i64, _c64, _c64), onp.Array1D[np.complex128])
 assert_type(czt_points(_i64, _f80, _f80), onp.Array1D[np.complex128 | Any])
 
