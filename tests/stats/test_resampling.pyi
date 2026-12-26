@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.stats import (
     BootstrapMethod,
@@ -40,6 +42,7 @@ def _statistic_3d(x: onp.Array3D[np.float64], y: onp.Array3D[np.float64]) -> onp
 def _statistic_nd(x: onp.ArrayND[np.float64], y: onp.ArrayND[np.float64]) -> onp.ArrayND[np.float64]: ...
 def _statistic_union(x: onp.ArrayND[np.float64], y: onp.ArrayND[np.float64]) -> np.float64 | onp.ArrayND[np.float64]: ...
 def _rvs_union(size: tuple[int, ...]) -> np.float64 | onp.ArrayND[np.float64]: ...
+def _rvs_xp(size: tuple[int, ...]) -> Array: ...
 def _rvs_loc(size: tuple[int, ...], loc: float) -> onp.ArrayND[np.float64]: ...
 
 ###
@@ -70,6 +73,7 @@ assert_type(
     bootstrap((_f64_1d,), np.mean, random_state=0),  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
     BootstrapResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64 | Any]],
 )
+assert_type(bootstrap((xp.arange(8.0),), xp.mean), BootstrapResult[Array, Array])
 
 # permutation_test
 assert_type(permutation_test((_py_f_1d, _py_f_1d), _statistic_1d), PermutationTestResult[np.float64, onp.Array1D[np.float64]])
@@ -98,6 +102,7 @@ assert_type(
     permutation_test((_f64_1d, _f64_1d), _statistic_1d, random_state=0),  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
     PermutationTestResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64 | Any]],
 )
+assert_type(permutation_test((xp.arange(8.0), xp.arange(8.0)), xp.vecdot), PermutationTestResult[Array, Array])
 
 # monte_carlo_test
 assert_type(
@@ -142,6 +147,7 @@ assert_type(
     monte_carlo_test((_f64_1d, _f64_1d), (np.random.standard_normal, np.random.standard_normal), _statistic_1d),
     MonteCarloTestResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64]],
 )
+assert_type(monte_carlo_test(xp.arange(8.0), _rvs_xp, xp.mean), MonteCarloTestResult[Array, Array])
 
 # BootstrapMethod
 assert_type(BootstrapMethod(), BootstrapMethod)
@@ -169,3 +175,5 @@ assert_type(power(_statistic_1d, np.random.standard_normal, 10), PowerResult[onp
 assert_type(power(jarque_bera, np.random.standard_normal, 10), PowerResult[onp.ArrayND[np.float64] | Any])
 assert_type(power(jarque_bera, _rvs_union, 10), PowerResult[onp.ArrayND[np.float64] | Any])
 assert_type(power(jarque_bera, _rvs_loc, 10, kwargs={"loc": 0.5}), PowerResult[onp.ArrayND[np.float64] | Any])
+assert_type(power(jarque_bera, _rvs_xp, 10), PowerResult[onp.ArrayND[np.float64] | Any])
+assert_type(power(jarque_bera, _rvs_xp, xp.asarray([10, 20])), PowerResult[Array])

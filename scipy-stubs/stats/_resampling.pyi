@@ -20,7 +20,8 @@ type _BootstrapMethod = Literal["percentile", "basic", "bca", "BCa"]
 type _PermutationType = Literal["independent", "samples", "pairings"]
 
 type _Statistic = Callable[..., onp.ToFloat | onp.ToFloatND]
-type _PowerRVS = Callable[..., npc.floating | npc.integer | onp.ArrayND[npc.floating | npc.integer]]
+type _XPCallable = Callable[..., XPArray]
+type _PowerRVS = Callable[..., npc.floating | npc.integer | onp.ArrayND[npc.floating | npc.integer] | XPArray]
 
 type _JustAnyShape = tuple[Never, Never, Never, Never]
 type _ToFloatArray2ND = onp.ArrayND[npc.floating | npc.integer | np.bool, tuple[int, int, *tuple[Any, ...]]]
@@ -35,7 +36,7 @@ class _RVSCallable(Protocol):
 @type_check_only
 class _HasPValue(Protocol):
     @property
-    def pvalue(self, /) -> onp.ToFloat | onp.ToFloatND: ...
+    def pvalue(self, /) -> onp.ToFloat | onp.ToFloatND | XPArray: ...
 
 ###
 
@@ -146,8 +147,21 @@ class BootstrapMethod(ResamplingMethod):
     ) -> None: ...
 
 #
+@overload  # array API
+def power[ArrayT: XPArray](
+    test: Callable[..., XPArray | _HasPValue],
+    rvs: _XPCallable | Sequence[_XPCallable],
+    n_observations: ArrayT,
+    *,
+    significance: onp.ToFloat | XPArray = 0.01,
+    vectorized: bool | None = None,
+    n_resamples: onp.ToInt = 10_000,
+    batch: onp.ToInt | None = None,
+    kwargs: Mapping[str, object] | None = None,
+) -> PowerResult[ArrayT]: ...
+@overload
 def power(
-    test: Callable[..., onp.ToFloat | onp.ToFloatND | _HasPValue],
+    test: Callable[..., onp.ToFloat | onp.ToFloatND | XPArray | _HasPValue],
     rvs: _PowerRVS | Sequence[_PowerRVS],
     n_observations: onp.ToJustInt | onp.ToJustInt1D | onp.ToJustInt2D,
     *,
@@ -161,6 +175,22 @@ def power(
 ###
 
 # NOTE: `?d` input can be 1d (0d result), but `Nd` input is mostly >3d (>0d result)
+@overload  # array API
+def bootstrap[ArrayT: XPArray](
+    data: Sequence[ArrayT],
+    statistic: _XPCallable,
+    *,
+    n_resamples: onp.ToInt = 9_999,
+    batch: onp.ToInt | None = None,
+    vectorized: bool | None = None,
+    paired: bool = False,
+    axis: int = 0,
+    confidence_level: float = 0.95,
+    alternative: Alternative = "two-sided",
+    method: _BootstrapMethod = "BCa",
+    bootstrap_result: BootstrapResult[Any, Any] | None = None,
+    rng: onp.random.ToRNG | None = None,
+) -> BootstrapResult[ArrayT, ArrayT]: ...
 @overload  # ?d +f64
 def bootstrap(
     data: Sequence[onp.ArrayND[npc.integer, _JustAnyShape]],
@@ -356,6 +386,19 @@ def bootstrap(
 ) -> BootstrapResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64 | Any]]: ...
 
 # NOTE: `?d` input can be 1d (0d result), but `Nd` input is mostly >3d (>0d result)
+@overload  # array API
+def permutation_test[ArrayT: XPArray](
+    data: Sequence[ArrayT],
+    statistic: _XPCallable,
+    *,
+    permutation_type: _PermutationType = "independent",
+    vectorized: bool | None = None,
+    n_resamples: onp.ToFloat = 9_999,
+    batch: onp.ToInt | None = None,
+    alternative: Alternative = "two-sided",
+    axis: int = 0,
+    rng: onp.random.ToRNG | None = None,
+) -> PermutationTestResult[ArrayT, ArrayT]: ...
 @overload  # ?d +f64
 def permutation_test(
     data: Sequence[onp.ArrayND[npc.integer, _JustAnyShape]],
@@ -515,6 +558,18 @@ def permutation_test(
 ) -> PermutationTestResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64 | Any]]: ...
 
 # NOTE: `?d` input can be 1d (0d result), but `Nd` input is mostly >3d (>0d result)
+@overload  # array API
+def monte_carlo_test[ArrayT: XPArray](
+    data: ArrayT | Sequence[ArrayT],
+    rvs: _XPCallable | Sequence[_XPCallable],
+    statistic: _XPCallable,
+    *,
+    vectorized: bool | None = None,
+    n_resamples: onp.ToInt = 9_999,
+    batch: onp.ToInt | None = None,
+    alternative: Alternative = "two-sided",
+    axis: int = 0,
+) -> MonteCarloTestResult[ArrayT, ArrayT]: ...
 @overload  # ?d ~floating  (workaround)
 def monte_carlo_test[FloatT: npc.floating](
     data: onp.ArrayND[FloatT, _JustAnyShape],
