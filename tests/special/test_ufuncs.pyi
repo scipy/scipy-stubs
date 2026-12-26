@@ -178,6 +178,7 @@ assert_type(sp.it2i0k0(_f8, dtype=np.float32), tuple[np.float64 | Any, np.float6
 # _UFunc12c
 assert_type(sp.modfresnelm(1.0), tuple[np.complex128, np.complex128])
 assert_type(sp.modfresnelm(_i4_nd), tuple[_Complex128ND, _Complex128ND])
+assert_type(sp.modfresnelm(_f8_nd), tuple[_Complex128ND, _Complex128ND])
 
 # _UFunc12fc
 assert_type(sp.fresnel(1.0), tuple[np.float64, np.float64])
@@ -196,6 +197,7 @@ assert_type(sp.itairy(_f8, dtype=np.float32), tuple[np.float64 | Any, np.float64
 # _UFunc14c
 assert_type(sp.kelvin(1.0), tuple[np.complex128, np.complex128, np.complex128, np.complex128])
 assert_type(sp.kelvin(_i4_nd), tuple[_Complex128ND, _Complex128ND, _Complex128ND, _Complex128ND])
+assert_type(sp.kelvin(_f8_nd), tuple[_Complex128ND, _Complex128ND, _Complex128ND, _Complex128ND])
 
 # _UFunc14fc
 assert_type(sp.airy(1.0), tuple[np.float64, np.float64, np.float64, np.float64])
