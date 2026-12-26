@@ -1281,6 +1281,8 @@ def detrend(
 ) -> onp.ArrayND[Any]: ...
 
 #
+@overload  # array API
+def unique_roots[ArrayT: XPArray](p: ArrayT, tol: float = 0.001, rtype: _ResidueType = "min") -> _Tuple2[ArrayT]: ...
 @overload  # f64
 def unique_roots(
     p: onp.ToJustFloat64_1D, tol: float = 0.001, rtype: _ResidueType = "min"
@@ -1303,6 +1305,10 @@ def unique_roots(
 ) -> tuple[onp.Array1D[Any], onp.Array1D[np.int_]]: ...
 
 #
+@overload  # array API
+def residue[ArrayT: XPArray](
+    b: XPArray | complex, a: ArrayT, tol: float = 0.001, rtype: _ResidueType = "avg"
+) -> tuple[ArrayT, ArrayT, ArrayT]: ...
 @overload  # real
 def residue(
     b: _ToFloatMax1D, a: onp.ToFloat1D, tol: float = 0.001, rtype: _ResidueType = "avg"
@@ -1321,6 +1327,10 @@ def residue(
 ) -> tuple[onp.Array1D[np.complex128 | Any], onp.Array1D[np.complex128 | Any], onp.Array1D[np.float64 | np.complex128]]: ...
 
 #
+@overload  # array API
+def residuez[ArrayT: XPArray](
+    b: XPArray | complex, a: ArrayT, tol: float = 0.001, rtype: _ResidueType = "avg"
+) -> tuple[ArrayT, ArrayT, ArrayT]: ...
 @overload  # real
 def residuez(
     b: _ToFloatMax1D, a: onp.ToFloat1D, tol: float = 0.001, rtype: _ResidueType = "avg"
@@ -1339,6 +1349,10 @@ def residuez(
 ) -> tuple[onp.Array1D[np.complex128 | Any], onp.Array1D[np.complex128 | Any], onp.Array1D[np.float64 | np.complex128]]: ...
 
 #
+@overload  # array API
+def invres[ArrayT: XPArray](
+    r: ArrayT, p: XPArray, k: XPArray | complex, tol: float = 0.001, rtype: _ResidueType = "avg"
+) -> _Tuple2[ArrayT]: ...
 @overload  # real
 def invres(
     r: _ToFloatMax1D, p: _ToFloatMax1D, k: _ToFloatMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
@@ -1361,6 +1375,10 @@ def invres(
 ) -> tuple[onp.Array1D[Any], onp.Array1D[Any]]: ...
 
 #
+@overload  # array API
+def invresz[ArrayT: XPArray](
+    r: ArrayT, p: XPArray, k: XPArray | complex, tol: float = 0.001, rtype: _ResidueType = "avg"
+) -> _Tuple2[ArrayT]: ...
 @overload  # real
 def invresz(
     r: _ToFloatMax1D, p: _ToFloatMax1D, k: _ToFloatMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"

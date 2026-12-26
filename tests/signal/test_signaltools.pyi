@@ -537,6 +537,7 @@ assert_type(unique_roots(_py_i_1d), tuple[onp.Array1D[np.int_], onp.Array1D[np.i
 assert_type(unique_roots(_c128_1d), tuple[onp.Array1D[np.complex128], onp.Array1D[np.int_]])
 assert_type(unique_roots(_py_i_1d, rtype="avg"), tuple[onp.Array1D[Any], onp.Array1D[np.int_]])
 assert_subtype[tuple[onp.Array1D[Any], onp.Array1D[np.int_]]](unique_roots(_py_fc_1d))
+assert_type(unique_roots(xp.ones(3)), tuple[Array, Array])
 
 # residue
 
@@ -559,6 +560,7 @@ assert_type(
 assert_subtype[tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128], onp.Array1D[np.float64 | np.complex128]]](
     residue(_py_fc_1d, _f64_1d)
 )
+assert_type(residue(xp.ones(2), xp.ones(3)), tuple[Array, Array, Array])
 
 # residuez
 
@@ -581,6 +583,7 @@ assert_type(
 assert_subtype[tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128], onp.Array1D[np.float64 | np.complex128]]](
     residuez(_py_fc_1d, _f64_1d)
 )
+assert_type(residuez(xp.ones(2), xp.ones(3)), tuple[Array, Array, Array])
 
 # invres
 
@@ -591,6 +594,7 @@ assert_type(invres(_f64_1d, _c128_1d, _f64_1d), tuple[onp.Array1D[np.complex128]
 assert_type(invres(_py_f, _py_f, _py_f), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
 assert_type(invres(_py_c, _py_c, _py_f), tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128]])
 assert_type(invres(_f64_c128_1d, _f64_c128_1d, _f64_1d), tuple[onp.Array1D[Any], onp.Array1D[Any]])
+assert_type(invres(xp.ones(2), xp.ones(2), xp.ones(1)), tuple[Array, Array])
 
 # invresz
 
@@ -601,6 +605,7 @@ assert_type(invresz(_f64_1d, _c128_1d, _f64_1d), tuple[onp.Array1D[np.complex128
 assert_type(invresz(_py_f, _py_f, _py_f), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
 assert_type(invresz(_py_c, _py_c, _py_f), tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128]])
 assert_type(invresz(_f64_c128_1d, _f64_c128_1d, _f64_1d), tuple[onp.Array1D[Any], onp.Array1D[Any]])
+assert_type(invresz(xp.ones(2), xp.ones(2), xp.ones(1)), tuple[Array, Array])
 
 # resample
 
