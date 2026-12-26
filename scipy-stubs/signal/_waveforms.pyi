@@ -8,7 +8,7 @@ import numpy.typing as npt
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import AnyShape, CanStack
+from scipy._typing import AnyShape, CanStack, XPArray
 
 __all__ = ["chirp", "gausspulse", "sawtooth", "square", "sweep_poly", "unit_impulse"]
 
@@ -29,6 +29,8 @@ type _ChirpMethod = Literal["linear", "lin", "li", "quadratic", "quad", "q", "lo
 ###
 
 #
+@overload  # array API
+def sawtooth[ArrayT: XPArray](t: ArrayT, width: float | XPArray = 1.0) -> ArrayT: ...
 @overload  # 0d T
 def sawtooth[FloatT: npc.floating](t: FloatT, width: float = 1.0) -> onp.Array0D[FloatT]: ...
 @overload  # Nd T
@@ -51,6 +53,8 @@ def sawtooth(t: onp.SequenceND[float] | onp.ToIntND, width: float = 1.0) -> onp.
 def sawtooth(t: _ToFloat0ND, width: _ToFloat0ND = 1.0) -> onp.ArrayND[np.float64 | Any, _WorkaroundForPyright]: ...
 
 #
+@overload  # array API
+def square[ArrayT: XPArray](t: ArrayT, duty: float | XPArray = 0.5) -> ArrayT: ...
 @overload  # 0d T
 def square[FloatT: npc.floating](t: FloatT, duty: float = 0.5) -> onp.Array0D[FloatT]: ...
 @overload  # Nd T
@@ -73,6 +77,18 @@ def square(t: onp.SequenceND[float] | onp.ToIntND, duty: float = 0.5) -> onp.Arr
 def square(t: _ToFloat0ND, duty: _ToFloat0ND = 0.5) -> onp.ArrayND[np.float64 | Any, _WorkaroundForPyright]: ...
 
 #
+@overload  # array API
+def chirp[ArrayT: XPArray](
+    t: ArrayT,
+    f0: onp.ToFloat,
+    t1: onp.ToFloat,
+    f1: onp.ToFloat,
+    method: _ChirpMethod = "linear",
+    phi: float = 0,
+    vertex_zero: bool = True,
+    *,
+    complex: bool = False,
+) -> ArrayT: ...
 @overload  # +f64 0d, complex: False
 def chirp(
     t: onp.ToFloat64,
@@ -311,6 +327,49 @@ def unit_impulse(
 ) -> Incomplete: ...
 
 #
+@overload  # array API
+def gausspulse[ArrayT: XPArray](
+    t: ArrayT,
+    fc: onp.ToFloat = 1000,
+    bw: onp.ToFloat = 0.5,
+    bwr: onp.ToFloat = -6,
+    tpr: onp.ToFloat = -60,
+    retquad: onp.ToFalse = False,
+    retenv: onp.ToFalse = False,
+) -> ArrayT: ...
+@overload  # array API
+def gausspulse[ArrayT: XPArray](
+    t: ArrayT,
+    fc: onp.ToFloat = 1000,
+    bw: onp.ToFloat = 0.5,
+    bwr: onp.ToFloat = -6,
+    tpr: onp.ToFloat = -60,
+    retquad: onp.ToFalse = False,
+    *,
+    retenv: onp.ToTrue,
+) -> _Tuple2[ArrayT]: ...
+@overload  # array API
+def gausspulse[ArrayT: XPArray](
+    t: ArrayT,
+    fc: onp.ToFloat = 1000,
+    bw: onp.ToFloat = 0.5,
+    bwr: onp.ToFloat = -6,
+    tpr: onp.ToFloat = -60,
+    *,
+    retquad: onp.ToTrue,
+    retenv: onp.ToFalse = False,
+) -> _Tuple2[ArrayT]: ...
+@overload  # array API
+def gausspulse[ArrayT: XPArray](
+    t: ArrayT,
+    fc: onp.ToFloat = 1000,
+    bw: onp.ToFloat = 0.5,
+    bwr: onp.ToFloat = -6,
+    tpr: onp.ToFloat = -60,
+    *,
+    retquad: onp.ToTrue,
+    retenv: onp.ToTrue,
+) -> _Tuple3[ArrayT]: ...
 @overload  # "cutoff"
 def gausspulse(
     t: Literal["cutoff"],

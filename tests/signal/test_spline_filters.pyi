@@ -2,9 +2,11 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
+from array_api_strict._array_object import Array
 from optype.test import assert_subtype
 
 from scipy.signal import (
@@ -79,6 +81,7 @@ assert_type(cspline1d(_f64_1d), _F64_1D)
 assert_type(cspline1d(_f80_1d), _F80_1D)
 assert_type(cspline1d(_c128_1d), _C128_1D)
 assert_type(cspline1d(_c160_1d), _C160_1D)
+assert_type(cspline1d(xp.ones(3)), Array)
 
 # cspline1d_eval
 
@@ -89,6 +92,7 @@ assert_type(cspline1d_eval(_c128_1d, _f64_1d), _C128_1D)
 assert_type(cspline1d_eval(_c160_1d, _f64_1d), _C160_1D)
 assert_type(cspline1d_eval(_f64_1d, _f64_2d), _F64_2D)
 assert_type(cspline1d_eval(_f64_1d, 1.5), onp.ArrayND[np.float64, tuple[int] | tuple[Any, ...]])
+assert_type(cspline1d_eval(xp.ones(3), xp.ones(2)), Array)
 
 # cspline2d
 
@@ -99,6 +103,7 @@ assert_type(cspline2d(_c128_1d), _C128_1D)
 assert_type(cspline2d(_c128_2d), _C128_2D)
 assert_type(cspline2d(_f32_2d), _F32_2D)
 assert_type(cspline2d(_c64_2d), _C64_2D)
+assert_type(cspline2d(xp.ones((64, 64))), Array)
 
 # gauss_spline
 
@@ -121,6 +126,7 @@ assert_type(gauss_spline(_py_c_1d, _n), _CQ_1D)
 assert_type(gauss_spline(_py_c_2d, _n), _CQ_2D)
 assert_type(gauss_spline(_py_c_3d, _n), _CQ_3D)
 assert_type(gauss_spline(_c_nd_like, _n), _CQ_ND)
+assert_type(gauss_spline(xp.ones(3), 3), Array)
 
 # spline_filter
 
@@ -131,6 +137,7 @@ assert_type(spline_filter(_f64_2d, _n), _F64_2D)
 assert_type(spline_filter(_c64_2d, 0), _C64_2D)
 assert_type(spline_filter(_c128_2d, 0), _C128_2D)
 assert_type(spline_filter(_py_f_2d, 0.1), _F64_2D)
+assert_type(spline_filter(xp.ones((64, 64))), Array)
 
 # qspline1d
 
@@ -145,6 +152,7 @@ assert_type(qspline1d(_f_nd_like, _n), _FQ_1D)
 assert_type(qspline1d(_c_nd_like, _n), _CQ_1D)
 assert_type(qspline1d(_f32_2d, _n), _FQ_1D)
 assert_type(qspline1d(_c64_2d, _n), _CQ_1D)
+assert_type(qspline1d(xp.ones(3)), Array)
 
 # qspline1d_eval
 
@@ -159,6 +167,7 @@ assert_type(qspline1d_eval(_f64_1d, _f32_2d), _F32_2D)
 assert_type(qspline1d_eval(_f64_1d, 1.5), onp.ArrayND[np.float64, tuple[int] | tuple[Any, ...]])
 assert_type(qspline1d_eval(_f64_1d, _f16_1d), onp.ArrayND[np.float64 | Any, tuple[int] | tuple[Any, ...]])
 assert_subtype[_F64_1D](qspline1d_eval(_f64_1d, _any_nd))
+assert_type(qspline1d_eval(xp.ones(3), xp.ones(2)), Array)
 
 # qspline2d
 
@@ -170,6 +179,7 @@ assert_type(qspline2d(_c128_2d, _n), _C128_2D)
 assert_type(qspline2d(_py_f_2d, _n), _F64_2D)
 assert_type(qspline2d(_f32_2d, _n), _F32_2D)
 assert_type(qspline2d(_c64_2d, _n), _C64_2D)
+assert_type(qspline2d(xp.ones((64, 64))), Array)
 
 # symiirorder1
 
@@ -178,6 +188,7 @@ assert_type(symiirorder1(_f64_1d, _c, _c, _n), _F64_1D)
 assert_type(symiirorder1(_c64_2d, _c, _c, _n), _C64_2D)
 assert_type(symiirorder1(_c128_1d, _c, _c, _n), _C128_1D)
 assert_type(symiirorder1(_i64_1d, _n, _n, _n), _F64_1D)
+assert_type(symiirorder1(xp.ones(64), 0.5, 0.2), Array)
 
 # symiirorder2
 
@@ -185,3 +196,4 @@ assert_type(symiirorder2(_f32_2d, _n, _n, _n), _F32_2D)
 assert_type(symiirorder2(_f64_1d, _n, _n, _n), _F64_1D)
 assert_type(symiirorder2(_f64_2d, _n, _n, _n), _F64_2D)
 assert_type(symiirorder2(_i64_1d, _n, _n, _n), _F64_1D)
+assert_type(symiirorder2(xp.ones(64), 0.5, 0.2), Array)

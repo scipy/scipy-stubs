@@ -6,6 +6,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._spline import sepfir2d
+from scipy._typing import XPArray
 
 __all__ = [
     "cspline1d",
@@ -32,6 +33,8 @@ type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
 ###
 
 #
+@overload  # array API
+def spline_filter[ArrayT: XPArray](Iin: ArrayT, lmbda: onp.ToFloat = 5.0) -> ArrayT: ...
 @overload
 def spline_filter[InexactDT: npc.inexact32 | npc.inexact64](
     Iin: onp.ArrayND[InexactDT], lmbda: onp.ToFloat = 5.0
@@ -43,6 +46,8 @@ def spline_filter(Iin: onp.ToJustFloat64_2D, lmbda: onp.ToFloat = 5.0) -> onp.Ar
 # mypy: disable-error-code=overload-overlap
 
 #
+@overload  # array API
+def gauss_spline[ArrayT: XPArray](x: ArrayT, n: onp.ToFloat) -> ArrayT: ...
 @overload
 def gauss_spline(x: float | npc.integer | np.bool, n: onp.ToFloat) -> np.float64: ...
 @overload
@@ -71,6 +76,8 @@ def gauss_spline(x: onp.ToJustComplexStrict3D, n: onp.ToFloat) -> onp.Array3D[_C
 def gauss_spline(x: onp.ToJustComplexND, n: onp.ToFloat) -> onp.ArrayND[_ComplexQ]: ...
 
 #
+@overload  # array API
+def cspline1d[ArrayT: XPArray](signal: ArrayT, lamb: onp.ToFloat = 0.0) -> ArrayT: ...
 @overload
 def cspline1d[InexactQT: npc.inexact64 | npc.inexact80](
     signal: onp.ArrayND[InexactQT], lamb: onp.ToFloat = 0.0
@@ -81,6 +88,8 @@ def cspline1d(signal: onp.ToFloatND, lamb: onp.ToFloat = 0.0) -> onp.Array1D[_Fl
 def cspline1d(signal: onp.ToJustComplexND, lamb: onp.ToFloat = 0.0) -> onp.Array1D[_ComplexQ]: ...
 
 #
+@overload  # array API
+def qspline1d[ArrayT: XPArray](signal: ArrayT, lamb: onp.ToFloat = 0.0) -> ArrayT: ...
 @overload
 def qspline1d[InexactQT: npc.inexact64 | npc.inexact80](
     signal: onp.ArrayND[InexactQT], lamb: onp.ToFloat = 0.0
@@ -91,6 +100,8 @@ def qspline1d(signal: onp.ToFloatND, lamb: onp.ToFloat = 0.0) -> onp.Array1D[_Fl
 def qspline1d(signal: onp.ToJustComplexND, lamb: onp.ToFloat = 0.0) -> onp.Array1D[_ComplexQ]: ...
 
 #
+@overload  # array API
+def cspline2d[ArrayT: XPArray](signal: ArrayT, lamb: onp.ToFloat = 0.0, precision: onp.ToFloat = -1.0) -> ArrayT: ...
 @overload
 def cspline2d[InexactDT: npc.inexact32 | npc.inexact64, ShapeT: tuple[int, ...]](
     signal: onp.ArrayND[InexactDT, ShapeT], lamb: onp.ToFloat = 0.0, precision: onp.ToFloat = -1.0
@@ -103,6 +114,8 @@ def cspline2d(
 ) -> onp.Array2D[np.complex128]: ...
 
 #
+@overload  # array API
+def qspline2d[ArrayT: XPArray](signal: ArrayT, lamb: onp.ToFloat = 0.0, precision: onp.ToFloat = -1.0) -> ArrayT: ...
 @overload
 def qspline2d[InexactDT: npc.inexact32 | npc.inexact64, ShapeT: tuple[int, ...]](
     signal: onp.ArrayND[InexactDT, ShapeT], lamb: onp.ToFloat = 0.0, precision: onp.ToFloat = -1.0
@@ -111,6 +124,8 @@ def qspline2d[InexactDT: npc.inexact32 | npc.inexact64, ShapeT: tuple[int, ...]]
 def qspline2d(signal: onp.ToFloatND, lamb: onp.ToFloat = 0.0, precision: onp.ToFloat = -1.0) -> onp.Array2D[np.float64]: ...
 
 #
+@overload  # array API
+def cspline1d_eval[ArrayT: XPArray](cj: ArrayT, newx: XPArray | float, dx: onp.ToFloat = 1.0, x0: onp.ToFloat = 0) -> ArrayT: ...
 @overload
 def cspline1d_eval[InexactT: npc.inexact, ShapeT: tuple[int, ...]](
     cj: onp.Array1D[InexactT],
@@ -124,6 +139,8 @@ def cspline1d_eval[InexactT: npc.inexact](
 ) -> onp.ArrayND[InexactT, _WorkaroundForPyright]: ...
 
 #
+@overload  # array API
+def qspline1d_eval[ArrayT: XPArray](cj: ArrayT, newx: XPArray | float, dx: onp.ToFloat = 1.0, x0: onp.ToFloat = 0) -> ArrayT: ...
 @overload
 def qspline1d_eval[ShapeT: tuple[int, ...]](
     cj: onp.Array1D[npc.floating | npc.integer],
@@ -158,6 +175,10 @@ def qspline1d_eval(
 ) -> onp.ArrayND[np.float64 | Any, _WorkaroundForPyright]: ...
 
 #
+@overload  # array API
+def symiirorder1[ArrayT: XPArray](
+    signal: ArrayT, c0: onp.ToComplex, z1: onp.ToComplex, precision: onp.ToFloat = -1.0
+) -> ArrayT: ...
 @overload
 def symiirorder1[InexactDT: npc.inexact32 | npc.inexact64, ShapeT: tuple[int, ...]](
     signal: onp.ArrayND[InexactDT, ShapeT], c0: onp.ToComplex, z1: onp.ToComplex, precision: onp.ToFloat = -1.0
@@ -168,6 +189,8 @@ def symiirorder1[ShapeT: tuple[int, ...]](
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
 
 #
+@overload  # array API
+def symiirorder2[ArrayT: XPArray](input: ArrayT, r: onp.ToFloat, omega: onp.ToFloat, precision: onp.ToFloat = -1.0) -> ArrayT: ...
 @overload
 def symiirorder2[FloatDT: np.float32 | np.float64, ShapeT: tuple[int, ...]](
     input: onp.ArrayND[FloatDT, ShapeT], r: onp.ToFloat, omega: onp.ToFloat, precision: onp.ToFloat = -1.0
