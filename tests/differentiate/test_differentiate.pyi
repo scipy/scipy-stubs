@@ -145,4 +145,4 @@ assert_type(_res_hes.error, onp.ArrayND[np.float64, tuple[int, int, *tuple[Any, 
 assert_type(_res_hes.nfev, onp.ArrayND[np.int64, tuple[int, int, *tuple[Any, ...]]])
 assert_type(_res_hes.success, onp.ArrayND[np.bool, tuple[int, int, *tuple[Any, ...]]])
 assert_type(_res_hes.ddf, onp.ArrayND[np.float64, tuple[int, int, *tuple[Any, ...]]])
-assert_type(hessian(xp.sum, xp.ones(3)).ddf, Array)
+assert_type(hessian(lambda x: xp.sum(x**2, axis=0), xp.ones(3)).ddf, Array)
