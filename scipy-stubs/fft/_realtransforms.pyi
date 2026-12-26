@@ -7,7 +7,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._typing import DCTType, NormalizationMode
-from scipy._typing import AnyShape
+from scipy._typing import AnyShape, XPArray
 
 __all__ = ["dct", "dctn", "dst", "dstn", "idct", "idctn", "idst", "idstn"]
 
@@ -23,6 +23,18 @@ type _InexactND = onp.ArrayND[np.float64 | Any, _WorkaroundForPyright]
 ###
 # NOTE: These have (almost) identical signatures, so be sure to keep them in sync.
 
+@overload  # array API
+def dctn[ArrayT: XPArray](
+    x: ArrayT,
+    type: DCTType = 2,
+    s: _ToIntOrND | None = None,
+    axes: AnyShape | None = None,
+    norm: NormalizationMode | None = None,
+    overwrite_x: bool = False,
+    workers: SupportsIndex | None = None,
+    *,
+    orthogonalize: bool | None = None,
+) -> ArrayT: ...
 @overload
 def dctn[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc.floating80 | npc.complexfloating]](
     x: nptc.CanArray[ShapeT, DTypeT],
@@ -97,6 +109,18 @@ def dctn(
 ) -> _InexactND: ...
 
 #
+@overload  # array API
+def idctn[ArrayT: XPArray](
+    x: ArrayT,
+    type: DCTType = 2,
+    s: _ToIntOrND | None = None,
+    axes: AnyShape | None = None,
+    norm: NormalizationMode | None = None,
+    overwrite_x: bool = False,
+    workers: SupportsIndex | None = None,
+    *,
+    orthogonalize: bool | None = None,
+) -> ArrayT: ...
 @overload
 def idctn[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc.floating80 | npc.complexfloating]](
     x: nptc.CanArray[ShapeT, DTypeT],
@@ -171,6 +195,17 @@ def idctn(
 ) -> _InexactND: ...
 
 #
+@overload  # array API
+def dstn[ArrayT: XPArray](
+    x: ArrayT,
+    type: DCTType = 2,
+    s: _ToIntOrND | None = None,
+    axes: AnyShape | None = None,
+    norm: NormalizationMode | None = None,
+    overwrite_x: bool = False,
+    workers: SupportsIndex | None = None,
+    orthogonalize: bool | None = None,
+) -> ArrayT: ...
 @overload
 def dstn[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc.floating80 | npc.complexfloating]](
     x: nptc.CanArray[ShapeT, DTypeT],
@@ -239,6 +274,18 @@ def dstn(
 ) -> _InexactND: ...
 
 #
+@overload  # array API
+def idstn[ArrayT: XPArray](
+    x: ArrayT,
+    type: DCTType = 2,
+    s: _ToIntOrND | None = None,
+    axes: AnyShape | None = None,
+    norm: NormalizationMode | None = None,
+    overwrite_x: bool = False,
+    workers: SupportsIndex | None = None,
+    *,
+    orthogonalize: bool | None = None,
+) -> ArrayT: ...
 @overload
 def idstn[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc.floating80 | npc.complexfloating]](
     x: nptc.CanArray[ShapeT, DTypeT],
@@ -313,6 +360,17 @@ def idstn(
 ) -> _InexactND: ...
 
 #
+@overload  # array API
+def dct[ArrayT: XPArray](
+    x: ArrayT,
+    type: DCTType = 2,
+    n: SupportsIndex | None = None,
+    axis: SupportsIndex = -1,
+    norm: NormalizationMode | None = None,
+    overwrite_x: bool = False,
+    workers: SupportsIndex | None = None,
+    orthogonalize: bool | None = None,
+) -> ArrayT: ...
 @overload
 def dct[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc.floating80 | npc.complexfloating]](
     x: nptc.CanArray[ShapeT, DTypeT],
@@ -381,6 +439,17 @@ def dct(
 ) -> _InexactND: ...
 
 #
+@overload  # array API
+def idct[ArrayT: XPArray](
+    x: ArrayT,
+    type: DCTType = 2,
+    n: SupportsIndex | None = None,
+    axis: SupportsIndex = -1,
+    norm: NormalizationMode | None = None,
+    overwrite_x: bool = False,
+    workers: SupportsIndex | None = None,
+    orthogonalize: bool | None = None,
+) -> ArrayT: ...
 @overload
 def idct[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc.floating80 | npc.complexfloating]](
     x: nptc.CanArray[ShapeT, DTypeT],
@@ -449,6 +518,17 @@ def idct(
 ) -> _InexactND: ...
 
 #
+@overload  # array API
+def dst[ArrayT: XPArray](
+    x: ArrayT,
+    type: DCTType = 2,
+    n: SupportsIndex | None = None,
+    axis: SupportsIndex = -1,
+    norm: NormalizationMode | None = None,
+    overwrite_x: bool = False,
+    workers: SupportsIndex | None = None,
+    orthogonalize: bool | None = None,
+) -> ArrayT: ...
 @overload
 def dst[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc.floating80 | npc.complexfloating]](
     x: nptc.CanArray[ShapeT, DTypeT],
@@ -517,6 +597,17 @@ def dst(
 ) -> _InexactND: ...
 
 #
+@overload  # array API
+def idst[ArrayT: XPArray](
+    x: ArrayT,
+    type: DCTType = 2,
+    n: SupportsIndex | None = None,
+    axis: SupportsIndex = -1,
+    norm: NormalizationMode | None = None,
+    overwrite_x: bool = False,
+    workers: SupportsIndex | None = None,
+    orthogonalize: bool | None = None,
+) -> ArrayT: ...
 @overload
 def idst[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc.floating80 | npc.complexfloating]](
     x: nptc.CanArray[ShapeT, DTypeT],
