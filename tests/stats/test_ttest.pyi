@@ -2,10 +2,13 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.stats import PermutationMethod, ttest_1samp, ttest_ind, ttest_rel
+from scipy.stats._stats_py import TtestResult
 
 ###
 
@@ -90,6 +93,7 @@ assert_type(ttest_1samp(_py_i_3d, 0).df, onp.Array2D[np.int_])
 # https://github.com/facebook/pyrefly/issues/4910
 assert_type(ttest_1samp(_i8_nd, 0).df, np.int_ | Any)  # pyrefly:ignore[assert-type]
 assert_type(ttest_1samp(_f32_nd, _f64_0d).df, np.int_ | Any)  # pyrefly:ignore[assert-type]
+assert_type(ttest_1samp(xp.arange(8.0), 0), TtestResult[Array, Array])
 
 # ttest_ind
 
@@ -129,6 +133,7 @@ assert_type(ttest_ind(_i8_nd, _i8_nd).statistic, np.float64 | Any)  # pyrefly:ig
 assert_type(ttest_ind(_f16_nd, _f16_nd).statistic, np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(ttest_ind(_f32_nd, _f32_nd).statistic, np.float32 | Any)  # pyrefly:ignore[assert-type]
 assert_type(ttest_ind(_f64_nd, _f64_nd).statistic, np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(ttest_ind(xp.arange(8.0), xp.arange(8.0)), TtestResult[Array, Array])
 
 # ttest_rel
 
@@ -160,3 +165,4 @@ assert_type(ttest_rel(_py_i_3d, _py_i_3d).df, onp.Array2D[np.int_])
 # https://github.com/facebook/pyrefly/issues/4910
 assert_type(ttest_rel(_i8_nd, _i8_nd).df, np.int_ | Any)  # pyrefly:ignore[assert-type]
 assert_type(ttest_rel(_f16_nd, _f16_nd).df, np.int_ | Any)  # pyrefly:ignore[assert-type]
+assert_type(ttest_rel(xp.arange(8.0), xp.ones(8)), TtestResult[Array, Array])

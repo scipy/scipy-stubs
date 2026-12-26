@@ -2,10 +2,13 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.stats import MonteCarloMethod, pearsonr
+from scipy.stats._stats_py import PearsonRResult
 
 ###
 
@@ -127,3 +130,4 @@ assert_type(pearsonr(_f64_1d, _f64_1d).pvalue, np.float64)
 assert_type(pearsonr(_f64_1d, _f64_1d)[1], np.float64)
 
 assert_type(pearsonr(_f64_1d, _f64_1d, method=MonteCarloMethod(99)).pvalue, np.float64)
+assert_type(pearsonr(xp.arange(8.0), xp.arange(8.0)), PearsonRResult[Array, Array])

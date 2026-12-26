@@ -85,7 +85,7 @@ __all__ = [
 
 ###
 
-_FloatOrArrayT = TypeVar("_FloatOrArrayT", bound=npc.floating | onp.ArrayND[npc.floating], default=np.float64 | Any)
+_FloatOrArrayT = TypeVar("_FloatOrArrayT", bound=npc.floating | onp.ArrayND[npc.floating] | XPArray, default=np.float64 | Any)
 _FloatT_co = TypeVar("_FloatT_co", bound=npc.floating, default=np.float64 | Any, covariant=True)
 _RealT_co = TypeVar("_RealT_co", bound=_Real0D, default=np.float64 | Any, covariant=True)
 
@@ -103,7 +103,7 @@ _IntFloatOrArrayT_co = TypeVar(
     covariant=True,
 )
 _SignOrArrayT_co = TypeVar(
-    "_SignOrArrayT_co", bound=np.int8 | onp.ArrayND[np.int8], default=np.int8 | onp.ArrayND[np.int8], covariant=True
+    "_SignOrArrayT_co", bound=np.int8 | onp.ArrayND[np.int8] | XPArray, default=np.int8 | onp.ArrayND[np.int8], covariant=True
 )
 _FloatOrArrayT2_co = TypeVar(
     "_FloatOrArrayT2_co",
@@ -160,6 +160,8 @@ type _ToCDF = (
     Callable[Concatenate[onp.ArrayND[np.float64], ...], onp.ToFloat | onp.ToFloatND]
     | Callable[[onp.ArrayND[np.float64]], onp.ToFloat | onp.ToFloatND]
 )
+
+type _ToXPCDF = Callable[Concatenate[Any, ...], XPArray] | Callable[[Any], XPArray]
 
 type _JustAnyShape = tuple[Never, Never, Never, Never]  # workaround for https://github.com/microsoft/pyright/issues/10232
 type _AsFloat64_1D = onp.ToArrayStrict1D[float, npc.floating64 | npc.integer]
@@ -3037,6 +3039,15 @@ def describe(
 
 # keep in sync with `kurtosistest` and `normaltest`
 # NOTE: in practice, `?d` input is mostly 1d (0d result), and `Nd` is mostly >2d input or a tuple `axis` (>0d result)
+@overload  # array API
+def skewtest[ArrayT: XPArray](
+    a: ArrayT,
+    axis: int | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    alternative: Alternative = "two-sided",
+    *,
+    keepdims: bool = False,
+) -> SkewtestResult[ArrayT]: ...
 @overload  # ?d ~f64, axis=None
 def skewtest(
     a: onp.ToArrayND[float, npc.floating64 | npc.integer],
@@ -3202,6 +3213,15 @@ def skewtest(
 
 # keep in sync with `skewtest` and `normaltest`
 # NOTE: in practice, `?d` input is mostly 1d (0d result), and `Nd` is mostly >2d input or a tuple `axis` (>0d result)
+@overload  # array API
+def kurtosistest[ArrayT: XPArray](
+    a: ArrayT,
+    axis: int | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    alternative: Alternative = "two-sided",
+    *,
+    keepdims: bool = False,
+) -> KurtosistestResult[ArrayT]: ...
 @overload  # ?d ~f64, axis=None
 def kurtosistest(
     a: onp.ToArrayND[float, npc.floating64 | npc.integer],
@@ -3367,6 +3387,10 @@ def kurtosistest(
 
 # keep in sync with `skewtest` and `kurtosistest`
 # NOTE: in practice, `?d` input is mostly 1d (0d result), and `Nd` is mostly >2d input or a tuple `axis` (>0d result)
+@overload  # array API
+def normaltest[ArrayT: XPArray](
+    a: ArrayT, axis: int | tuple[int, ...] | None = 0, nan_policy: NanPolicy = "propagate", *, keepdims: bool = False
+) -> NormaltestResult[ArrayT]: ...
 @overload  # ?d ~f64, axis=None
 def normaltest(
     a: onp.ToArrayND[float, npc.floating64 | npc.integer],
@@ -3486,6 +3510,10 @@ def normaltest(
 
 # keep in sync with `skewtest`, `kurtosistest`, and `normaltest` (but with axis=None instead of axis=0)
 # NOTE: we assume that explicitly passing `axis` implies that the input is >1d; for 1d input this returns a scalar
+@overload  # array API
+def jarque_bera[ArrayT: XPArray](
+    x: ArrayT, *, axis: int | tuple[int, ...] | None = None, nan_policy: NanPolicy = "propagate", keepdims: bool = False
+) -> SignificanceResult[ArrayT]: ...
 @overload  # ?d ~f64, axis=None (default)
 def jarque_bera(
     x: onp.ToArrayND[float, npc.floating64 | npc.integer],
@@ -4398,6 +4426,17 @@ def trim_mean(
 ) -> onp.ArrayND[np.float64]: ...
 
 #
+@overload  # array API
+def f_oneway[ArrayT: XPArray](
+    sample1: ArrayT,
+    sample2: XPArray,
+    /,
+    *samples: XPArray,
+    axis: int | tuple[int, ...] | None = 0,
+    equal_var: bool = True,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> F_onewayResult[ArrayT]: ...
 @overload  # ?d +f64, ?d|1d +f64
 def f_oneway(
     sample1: _AsFloat64StrictND,
@@ -4631,6 +4670,16 @@ def f_oneway(
 ) -> F_onewayResult[np.float64 | Any]: ...
 
 #
+@overload  # array API
+def alexandergovern[ArrayT: XPArray](
+    sample1: ArrayT,
+    sample2: XPArray,
+    /,
+    *samples: XPArray,
+    nan_policy: NanPolicy = "propagate",
+    axis: int | tuple[int, ...] | None = 0,
+    keepdims: bool = False,
+) -> AlexanderGovernResult[ArrayT]: ...
 @overload  # ?d ~f64 | +integer, axis=None
 def alexandergovern(
     sample1: _AsFloat64_ND,
@@ -4783,6 +4832,10 @@ def alexandergovern(
 ) -> AlexanderGovernResult[np.float64 | Any]: ...
 
 #
+@overload  # array API
+def pearsonr[ArrayT: XPArray](
+    x: ArrayT, y: XPArray, *, alternative: Alternative = "two-sided", method: None = None, axis: int | None = 0
+) -> PearsonRResult[ArrayT, ArrayT]: ...
 @overload  # ?d +float, ?d|1d +float  (workaround)
 def pearsonr(
     x: _ToFloatStrictND,
@@ -4939,6 +4992,10 @@ def spearmanr(
 ) -> _CorrelationResult[onp.Array2D[np.float64] | Any]: ...
 
 #
+@overload  # array API
+def pointbiserialr[ArrayT: XPArray](
+    x: ArrayT, y: XPArray, *, axis: int | tuple[int, ...] | None = 0, nan_policy: NanPolicy = "propagate", keepdims: bool = False
+) -> _CorrelationResult[ArrayT]: ...
 @overload  # ?d +floating, ?d | 1d +floating  (workaround)
 def pointbiserialr(
     x: _ToFloatStrictND,
@@ -5084,6 +5141,18 @@ def pointbiserialr(
 ) -> _CorrelationResult[np.float64 | Any]: ...
 
 #
+@overload  # array API
+def kendalltau[ArrayT: XPArray](
+    x: ArrayT,
+    y: XPArray,
+    *,
+    nan_policy: NanPolicy = "propagate",
+    method: _KendallTauMethod = "auto",
+    variant: _KendallTauVariant = "b",
+    alternative: Alternative = "two-sided",
+    axis: int | tuple[int, ...] | None = None,
+    keepdims: bool = False,
+) -> _CorrelationResult[ArrayT]: ...
 @overload  # nd ~f64, nd +f64, axis=None  (default)
 def kendalltau(
     x: _F64I32I64_ND,
@@ -5290,6 +5359,16 @@ def unpack_TtestResult[FloatOrArrayT: _ScalarOrND[npc.floating]](
 ]: ...  # undocumented
 
 # keep in sync with `ttest_rel`
+@overload  # array API
+def ttest_1samp[ArrayT: XPArray](
+    a: ArrayT,
+    popmean: _XPOrFloat,
+    axis: int | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    alternative: Alternative = "two-sided",
+    *,
+    keepdims: bool = False,
+) -> TtestResult[ArrayT, ArrayT]: ...
 @overload  # ?d ~f64
 def ttest_1samp(
     a: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
@@ -5472,6 +5551,17 @@ def ttest_1samp(
 ) -> TtestResult[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.int_]] | TtestResult[np.float64 | Any, np.int_]: ...
 
 #
+@overload  # array API
+def ttest_ind_from_stats[ArrayT: XPArray](
+    mean1: ArrayT,
+    std1: _XPOrFloat,
+    nobs1: _XPOrFloat,
+    mean2: _XPOrFloat,
+    std2: _XPOrFloat,
+    nobs2: _XPOrFloat,
+    equal_var: onp.ToBool = True,
+    alternative: Alternative = "two-sided",
+) -> Ttest_indResult[ArrayT]: ...
 @overload  # 0d, ~f64
 def ttest_ind_from_stats(
     mean1: float | npc.floating64 | onp.ToInt,
@@ -5595,6 +5685,19 @@ def ttest_ind_from_stats(
 ) -> Ttest_indResult[onp.ArrayND[np.float64 | Any] | Any]: ...
 
 # keep in sync with `ttest_rel`
+@overload  # array API
+def ttest_ind[ArrayT: XPArray](
+    a: ArrayT,
+    b: XPArray,
+    *,
+    axis: int | tuple[int, ...] | None = 0,
+    equal_var: onp.ToBool = True,
+    nan_policy: NanPolicy = "propagate",
+    alternative: Alternative = "two-sided",
+    trim: onp.ToFloat = 0,
+    method: _MonteCarloOrPermutation | None = None,
+    keepdims: bool = False,
+) -> TtestResult[ArrayT, ArrayT]: ...
 @overload  # ?d ~f16 | ~f64
 def ttest_ind(
     a: onp.ArrayND[npc.floating64 | npc.floating16 | npc.integer | np.bool, _JustAnyShape],
@@ -5831,6 +5934,16 @@ def ttest_ind(
 ) -> TtestResult[onp.ArrayND[np.float64 | Any] | np.float64 | Any]: ...
 
 # keep in sync with `ttest_ind`
+@overload  # array API
+def ttest_rel[ArrayT: XPArray](
+    a: ArrayT,
+    b: XPArray,
+    axis: int | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    alternative: Alternative = "two-sided",
+    *,
+    keepdims: bool = False,
+) -> TtestResult[ArrayT, ArrayT]: ...
 @overload  # ?d ~f16 | ~f64
 def ttest_rel(
     a: onp.ArrayND[npc.floating64 | npc.floating16 | npc.integer | np.bool, _JustAnyShape],
@@ -6013,6 +6126,17 @@ def ttest_rel(
 ) -> TtestResult[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.int_]] | TtestResult[np.float64 | Any, np.int_]: ...
 
 #
+@overload  # array API
+def power_divergence[ArrayT: XPArray](
+    f_obs: ArrayT,
+    f_exp: _XPOrFloat | None = None,
+    ddof: onp.ToInt = 0,
+    axis: int | tuple[int, ...] | None = 0,
+    lambda_: PowerDivergenceStatistic | float | None = None,
+    *,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> Power_divergenceResult[ArrayT]: ...
 @overload  # ?d +f64  (workaround)
 def power_divergence(
     f_obs: _AsFloat64StrictND,
@@ -6158,6 +6282,17 @@ def power_divergence(
 ) -> Power_divergenceResult[np.float64 | Any]: ...
 
 #
+@overload  # array API
+def chisquare[ArrayT: XPArray](
+    f_obs: ArrayT,
+    f_exp: _XPOrFloat | None = None,
+    ddof: onp.ToInt = 0,
+    axis: int | tuple[int, ...] | None = 0,
+    *,
+    sum_check: bool = True,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> Power_divergenceResult[ArrayT]: ...
 @overload  # ?d +f64  (workaround)
 def chisquare(
     f_obs: _AsFloat64StrictND,
@@ -6303,6 +6438,18 @@ def chisquare(
 ) -> Power_divergenceResult[np.float64 | Any]: ...
 
 #
+@overload  # array API
+def ks_1samp[ArrayT: XPArray](
+    x: ArrayT,
+    cdf: _ToXPCDF,
+    args: Sequence[object] = (),
+    alternative: Alternative = "two-sided",
+    method: _KS1TestMethod = "auto",
+    *,
+    axis: int | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> KstestResult[ArrayT, ArrayT]: ...
 @overload  # ?d
 def ks_1samp(
     x: _ToFloat64StrictND,
@@ -6449,6 +6596,17 @@ def ks_1samp(
 ) -> KstestResult[np.float64 | Any, np.int8 | Any]: ...
 
 #
+@overload  # array API
+def ks_2samp[ArrayT: XPArray](
+    data1: ArrayT,
+    data2: XPArray,
+    alternative: Alternative = "two-sided",
+    method: _KS2TestMethod = "auto",
+    *,
+    axis: int | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> KstestResult[ArrayT, ArrayT]: ...
 @overload  # ?d +f64, ?d|1d +f64
 def ks_2samp(
     data1: _AsFloat64StrictND,
@@ -6671,6 +6829,19 @@ def ks_2samp(
 ) -> _KstestResultN: ...
 
 # 1-sample iff `cdf` is a name or callable
+@overload  # array API
+def kstest[ArrayT: XPArray](
+    rvs: ArrayT,
+    cdf: XPArray | _ToXPCDF,
+    args: Sequence[object] = (),
+    N: int = 20,
+    alternative: Alternative = "two-sided",
+    method: _KS2TestMethod = "auto",
+    *,
+    axis: int | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> KstestResult[ArrayT, ArrayT]: ...
 @overload  # 1-sample, ?d
 def kstest(
     rvs: _ToFloat64StrictND,
@@ -7273,6 +7444,16 @@ def ranksums(
 ) -> RanksumsResult[onp.ArrayND[np.float64]]: ...
 
 #
+@overload  # array API
+def kruskal[ArrayT: XPArray](
+    sample1: ArrayT,
+    sample2: XPArray,
+    /,
+    *samples: XPArray,
+    nan_policy: NanPolicy = "propagate",
+    axis: int | tuple[int, ...] | None = 0,
+    keepdims: bool = False,
+) -> KruskalResult[ArrayT]: ...
 @overload  # ?d +f64, ?d|1d +f64
 def kruskal(
     sample1: _AsFloat64StrictND,
@@ -7485,6 +7666,17 @@ def kruskal(
 ) -> KruskalResult[np.float64 | Any]: ...
 
 #
+@overload  # array API
+def friedmanchisquare[ArrayT: XPArray](
+    sample1: ArrayT,
+    sample2: XPArray,
+    sample3: XPArray,
+    /,
+    *samples: XPArray,
+    axis: int | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> FriedmanchisquareResult[ArrayT]: ...
 @overload  # ?d ~f64 | +integer, axis=None
 def friedmanchisquare(
     sample1: _AsFloat64_ND,
@@ -7685,6 +7877,17 @@ def friedmanchisquare(
 ) -> FriedmanchisquareResult[np.float64 | Any]: ...
 
 #
+@overload  # array API
+def brunnermunzel[ArrayT: XPArray](
+    x: ArrayT,
+    y: XPArray,
+    alternative: Alternative = "two-sided",
+    distribution: L["t", "normal"] = "t",
+    nan_policy: NanPolicy = "propagate",
+    *,
+    axis: int | tuple[int, ...] | None = 0,
+    keepdims: bool = False,
+) -> BrunnerMunzelResult[ArrayT]: ...
 @overload  # ?d +f64, ?d|1d +f64
 def brunnermunzel(
     x: _AsFloat64StrictND,
@@ -7918,6 +8121,16 @@ def brunnermunzel(
 ) -> BrunnerMunzelResult[np.float64 | Any]: ...
 
 # NOTE: in practice, `?d` input is mostly 1d (0d result), and `Nd` is mostly >2d input or a tuple `axis` (>0d result)
+@overload  # array API
+def combine_pvalues[ArrayT: XPArray](
+    pvalues: ArrayT,
+    method: _CombinePValuesMethod = "fisher",
+    weights: XPArray | None = None,
+    *,
+    axis: int | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> SignificanceResult[ArrayT]: ...
 @overload  # ?d T@floating
 def combine_pvalues[FloatT: npc.floating](
     pvalues: onp.ArrayND[FloatT, _JustAnyShape],
@@ -8055,6 +8268,16 @@ def quantile_test_iv(
 ) -> tuple[onp.ArrayND[_Real0D], _Real0D, npc.floating, Alternative]: ...
 
 #
+@overload  # array API
+def quantile_test[ArrayT: XPArray](
+    x: ArrayT,
+    *,
+    q: float | XPArray = 0.0,
+    p: float | XPArray = 0.5,
+    alternative: Alternative = "two-sided",
+    axis: int | None = 0,
+    keepdims: bool | None = None,
+) -> QuantileTestResult[ArrayT]: ...
 @overload  # 1d T@floating
 def quantile_test[FloatT: npc.floating](
     x: onp.Array1D[FloatT],
@@ -8271,6 +8494,16 @@ def expectile(
 ) -> onp.ArrayND[np.float64]: ...
 
 #
+@overload  # array API
+def linregress[ArrayT: XPArray](
+    x: ArrayT,
+    y: XPArray,
+    alternative: Alternative = "two-sided",
+    *,
+    axis: int | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> LinregressResult[ArrayT]: ...
 @overload  # ?d, ?d
 def linregress(
     x: _ToFloatStrictND,
