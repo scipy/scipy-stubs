@@ -170,7 +170,7 @@ type _ToFloat64StrictND = onp.ArrayND[npc.floating64 | npc.floating32 | npc.floa
 type _AsFloat64StrictND = onp.ArrayND[npc.floating64 | npc.integer, _JustAnyShape]
 type _AsFloat32StrictND = onp.ArrayND[np.float32, _JustAnyShape]
 
-type _JustMaxND[ScalarT: np.generic] = op.Just[onp.ArrayND[ScalarT]] | op.Just[ScalarT] | op.JustFloat | op.JustInt
+type _JustMaxND[ScalarT: np.generic] = op.Just[onp.ArrayND[ScalarT]] | op.Just[ScalarT] | op.JustFloat | int
 type _ToGenericND[ScalarT: np.generic] = onp.ArrayND[ScalarT] | Sequence[onp.ArrayND[ScalarT] | ScalarT]
 type _ToFloatOrND = onp.ToFloat | onp.ToFloatND
 type _JustScalar[ScalarT: np.generic] = op.Just[ScalarT] | op.Just[float] | op.Just[int]
@@ -4073,8 +4073,8 @@ def sigmaclip[IntT: npc.integer](
 @overload
 def sigmaclip[FloatT: npc.floating](
     a: onp.ArrayND[FloatT],
-    low: op.JustFloat | op.JustInt = ...,  # 4.0
-    high: op.JustFloat | op.JustInt = ...,  # 4.0
+    low: op.JustFloat | int = ...,  # 4.0
+    high: op.JustFloat | int = ...,  # 4.0
     *,
     nan_policy: NanPolicy = "propagate",
 ) -> SigmaclipResult[FloatT, FloatT]: ...
@@ -5849,7 +5849,7 @@ def power_divergence(
 @overload  # ?d ~f32  (workaround)
 def power_divergence(
     f_obs: _AsFloat32StrictND,
-    f_exp: op.JustFloat | op.JustInt | onp.ToJustFloat32_ND | None = None,
+    f_exp: op.JustFloat | int | onp.ToJustFloat32_ND | None = None,
     ddof: int = 0,
     axis: int = 0,
     lambda_: PowerDivergenceStatistic | float | None = None,
@@ -5871,7 +5871,7 @@ def power_divergence(
 @overload  # 1d ~f32
 def power_divergence(
     f_obs: onp.ToJustFloat32Strict1D,
-    f_exp: op.JustFloat | op.JustInt | onp.ToJustFloat32Strict1D | None = None,
+    f_exp: op.JustFloat | int | onp.ToJustFloat32Strict1D | None = None,
     ddof: int = 0,
     axis: int | None = 0,
     lambda_: PowerDivergenceStatistic | float | None = None,
@@ -5926,7 +5926,7 @@ def power_divergence(
 @overload  # ?d ~f32, axis=None (keyword)
 def power_divergence(
     f_obs: onp.ToJustFloat32_ND,
-    f_exp: op.JustFloat | op.JustInt | onp.ToJustFloat32_ND | None = None,
+    f_exp: op.JustFloat | int | onp.ToJustFloat32_ND | None = None,
     ddof: int = 0,
     *,
     axis: None,
@@ -5937,7 +5937,7 @@ def power_divergence(
 @overload  # ?d ~f32, keepdims=True
 def power_divergence(
     f_obs: onp.ToJustFloat32_ND,
-    f_exp: op.JustFloat | op.JustInt | onp.ToJustFloat32_ND | None = None,
+    f_exp: op.JustFloat | int | onp.ToJustFloat32_ND | None = None,
     ddof: int = 0,
     axis: int | tuple[int, ...] | None = 0,
     lambda_: PowerDivergenceStatistic | float | None = None,
@@ -5994,7 +5994,7 @@ def chisquare(
 @overload  # ?d ~f32  (workaround)
 def chisquare(
     f_obs: _AsFloat32StrictND,
-    f_exp: op.JustFloat | op.JustInt | onp.ToJustFloat32_ND | None = None,
+    f_exp: op.JustFloat | int | onp.ToJustFloat32_ND | None = None,
     ddof: int = 0,
     axis: int = 0,
     *,
@@ -6016,7 +6016,7 @@ def chisquare(
 @overload  # 1d ~f32
 def chisquare(
     f_obs: onp.ToJustFloat32Strict1D,
-    f_exp: op.JustFloat | op.JustInt | onp.ToJustFloat32Strict1D | None = None,
+    f_exp: op.JustFloat | int | onp.ToJustFloat32Strict1D | None = None,
     ddof: int = 0,
     axis: int | None = 0,
     *,
@@ -6071,7 +6071,7 @@ def chisquare(
 @overload  # ?d ~f32, axis=None (keyword)
 def chisquare(
     f_obs: onp.ToJustFloat32_ND,
-    f_exp: op.JustFloat | op.JustInt | onp.ToJustFloat32_ND | None = None,
+    f_exp: op.JustFloat | int | onp.ToJustFloat32_ND | None = None,
     ddof: int = 0,
     *,
     axis: None,
@@ -6082,7 +6082,7 @@ def chisquare(
 @overload  # ?d ~f32, keepdims=True
 def chisquare(
     f_obs: onp.ToJustFloat32_ND,
-    f_exp: op.JustFloat | op.JustInt | onp.ToJustFloat32_ND | None = None,
+    f_exp: op.JustFloat | int | onp.ToJustFloat32_ND | None = None,
     ddof: int = 0,
     axis: int | tuple[int, ...] | None = 0,
     *,
