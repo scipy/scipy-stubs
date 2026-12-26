@@ -8,6 +8,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from scipy._lib._util import _RichResult
+from scipy._typing import XPArray
 
 ###
 
@@ -16,6 +17,7 @@ type _Function[InT, OutT] = Callable[Concatenate[InT, ...], OutT] | Callable[[In
 type _Function00[FloatT: npc.floating] = _Function[FloatT, onp.ToFloat]
 type _Function11[FloatT: npc.floating] = _Function[onp.Array1D[FloatT], onp.ToFloat1D]
 type _FunctionNN[FloatT: npc.floating] = _Function[onp.ArrayND[FloatT], onp.ToFloatND]
+type _FunctionXP = _Function[Any, XPArray]
 
 type _AsF64ND = onp.ToArrayND[float, np.float64 | npc.integer | np.bool]
 
@@ -75,8 +77,51 @@ class _HessianResult[FloatT: npc.floating, ShapeT: tuple[int, ...]](
     success: onp.ArrayND[np.bool, ShapeT]
     ddf: onp.ArrayND[FloatT, ShapeT]
 
+@type_check_only
+class _DerivativeResultXP[ArrayT: XPArray](_RichResult[ArrayT]):
+    success: ArrayT
+    status: ArrayT
+    nfev: ArrayT
+    nit: ArrayT
+    x: ArrayT
+    df: ArrayT
+    error: ArrayT
+
+@type_check_only
+class _JacobianResultXP[ArrayT: XPArray](_RichResult[ArrayT]):
+    status: ArrayT
+    df: ArrayT
+    error: ArrayT
+    nit: ArrayT
+    nfev: ArrayT
+    success: ArrayT
+
+@type_check_only
+class _HessianResultXP[ArrayT: XPArray](_RichResult[ArrayT]):
+    status: ArrayT
+    error: ArrayT
+    nfev: ArrayT
+    success: ArrayT
+    ddf: ArrayT
+
 ###
 
+@overload  # array API
+def derivative[ArrayT: XPArray](
+    f: _FunctionXP,
+    x: ArrayT,
+    *,
+    args: tuple[onp.ToScalar | XPArray, ...] | onp.ToComplex | XPArray = (),
+    kwargs: Mapping[str, onp.ToScalar | XPArray] | None = None,
+    tolerances: _Tolerances | None = None,
+    maxiter: ConvertibleToInt = 10,
+    order: ConvertibleToInt = 8,
+    initial_step: onp.ToFloat | onp.ToFloatND | XPArray = 0.5,
+    step_factor: onp.ToFloat = 2.0,
+    step_direction: onp.ToFloat | onp.ToFloatND | XPArray = 0,
+    preserve_shape: bool = False,
+    callback: Callable[[_DerivativeResultXP[ArrayT]], Unused] | None = None,
+) -> _DerivativeResultXP[ArrayT]: ...
 @overload  # ?d f64
 def derivative(
     f: _FunctionNN[np.float64],
@@ -207,6 +252,18 @@ def derivative[FloatT: npc.floating](
 ) -> _DerivativeResultND[FloatT, tuple[Any, ...]]: ...
 
 #
+@overload  # array API
+def jacobian[ArrayT: XPArray](
+    f: Callable[[Any], XPArray],
+    x: ArrayT,
+    *,
+    tolerances: _Tolerances | None = None,
+    maxiter: ConvertibleToInt = 10,
+    order: ConvertibleToInt = 8,
+    initial_step: onp.ToFloat | onp.ToFloatND | XPArray = 0.5,
+    step_factor: onp.ToFloat = 2.0,
+    step_direction: onp.ToFloat | onp.ToFloatND | XPArray = 0,
+) -> _JacobianResultXP[ArrayT]: ...
 @overload  # f64
 def jacobian(
     f: Callable[[onp.ArrayND[np.float64]], onp.ToFloat | onp.ToFloatND],
@@ -233,6 +290,17 @@ def jacobian[FloatT: npc.floating](
 ) -> _JacobianResult[FloatT, tuple[int, *tuple[Any, ...]]]: ...
 
 #
+@overload  # array API
+def hessian[ArrayT: XPArray](
+    f: Callable[[Any], XPArray],
+    x: ArrayT,
+    *,
+    tolerances: _Tolerances | None = None,
+    maxiter: ConvertibleToInt = 10,
+    order: ConvertibleToInt = 8,
+    initial_step: onp.ToFloat | onp.ToFloatND | XPArray = 0.5,
+    step_factor: onp.ToFloat = 2.0,
+) -> _HessianResultXP[ArrayT]: ...
 @overload  # f64
 def hessian(
     f: Callable[[onp.ArrayND[np.float64]], onp.ToFloat | onp.ToFloatND],
