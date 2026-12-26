@@ -184,11 +184,13 @@ assert_type(sp.erf(xp.ones(3)), Array)
 assert_type(sp.it2i0k0(1.0), tuple[np.float64, np.float64])
 assert_type(sp.it2i0k0(_i4_nd), tuple[_Float64ND, _Float64ND])
 assert_type(sp.it2i0k0(_f8, dtype=np.float32), tuple[np.float64 | Any, np.float64 | Any])
+assert_type(sp.iti0k0(xp.ones(3)), tuple[Array, Array])
 
 # _UFunc12c
 assert_type(sp.modfresnelm(1.0), tuple[np.complex128, np.complex128])
 assert_type(sp.modfresnelm(_i4_nd), tuple[_Complex128ND, _Complex128ND])
 assert_type(sp.modfresnelm(_f8_nd), tuple[_Complex128ND, _Complex128ND])
+assert_type(sp.modfresnelm(xp.ones(3)), tuple[Array, Array])
 
 # _UFunc12fc
 assert_type(sp.fresnel(1.0), tuple[np.float64, np.float64])
@@ -196,6 +198,7 @@ assert_type(sp.fresnel(_i4_nd), tuple[_Float64ND, _Float64ND])
 assert_type(sp.fresnel(_f8, dtype=np.float32), tuple[np.float64 | Any, np.float64 | Any])
 assert_type(sp.fresnel(_f8, dtype=None), tuple[np.float64 | Any, np.float64 | Any])
 assert_type(sp.sici(_f8_nd, (_f4_nd, _f8_nd)), tuple[_Float32ND, _Float64ND])
+assert_type(sp.sici(xp.ones(3)), tuple[Array, Array])
 
 # _UFunc14 - TODO
 
@@ -203,11 +206,13 @@ assert_type(sp.sici(_f8_nd, (_f4_nd, _f8_nd)), tuple[_Float32ND, _Float64ND])
 assert_type(sp.itairy(1.0), tuple[np.float64, np.float64, np.float64, np.float64])
 assert_type(sp.itairy(_i4_nd), tuple[_Float64ND, _Float64ND, _Float64ND, _Float64ND])
 assert_type(sp.itairy(_f8, dtype=np.float32), tuple[np.float64 | Any, np.float64 | Any, np.float64 | Any, np.float64 | Any])
+assert_type(sp.itairy(xp.ones(3)), tuple[Array, Array, Array, Array])
 
 # _UFunc14c
 assert_type(sp.kelvin(1.0), tuple[np.complex128, np.complex128, np.complex128, np.complex128])
 assert_type(sp.kelvin(_i4_nd), tuple[_Complex128ND, _Complex128ND, _Complex128ND, _Complex128ND])
 assert_type(sp.kelvin(_f8_nd), tuple[_Complex128ND, _Complex128ND, _Complex128ND, _Complex128ND])
+assert_type(sp.kelvin(xp.ones(3)), tuple[Array, Array, Array, Array])
 
 # _UFunc14fc
 assert_type(sp.airy(1.0), tuple[np.float64, np.float64, np.float64, np.float64])
@@ -219,6 +224,7 @@ assert_type(
         onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any]
     ],
 )
+assert_type(sp.airy(xp.ones(3)), tuple[Array, Array, Array, Array])
 
 ###
 
@@ -242,6 +248,7 @@ assert_type(sp.beta(_f4_1d, 5), onp.Array1D[np.float32])
 assert_type(sp.beta(_f8_1d, _f8_nd), _Float64ND)
 assert_type(sp.beta(_f8, 2.0, dtype=np.float32), np.float64 | Any)
 assert_type(sp.beta(_f4_nd, _f8_nd), _Float64ND)
+assert_type(sp.gammainc(2, xp.ones(3)), Array)
 
 # _UFunc21ldf
 assert_type(sp.yn.ntypes, L[3])
@@ -262,6 +269,7 @@ assert_type(sp.yn(_f8, _f8_nd), _Float64ND)
 assert_type(sp.yn(_f8, 2.0, dtype=np.float32), np.float64 | Any)
 assert_type(sp.yn(_f4_nd, _f8_nd), _Float64ND)
 assert_type(sp.yn(_f4, _i4), np.float64 | Any)
+assert_type(sp.expn(2, xp.ones(3)), Array)
 
 # _UFunc21c1
 assert_type(sp.hankel1(1, _f8), np.complex128)
@@ -275,10 +283,12 @@ assert_type(sp.hankel1(_i4, _c8), np.complex128)
 assert_type(sp.hankel1(_i4, _c8_1d), onp.Array1D[np.complex128])
 assert_type(sp.hankel1(_i4, _c16_1d), onp.Array1D[np.complex128])
 assert_type(sp.hankel1(1.0, _c16, signature="fF->F"), np.complex128 | Any)
+assert_type(sp.hankel1(2, xp.ones(3)), Array)
 
 # _UFunc21ld
 assert_type(sp.eval_hermite.ntypes, L[2])
 assert_type(sp.eval_hermite.types, list[L["ld->d", "qd->d"]])
+assert_type(sp.eval_hermite(2, xp.ones(3)), Array)
 
 # _UFunc21fc1
 assert_type(sp.jn.__name__, L["jv"])
@@ -310,6 +320,7 @@ assert_type(sp.jv(2.0, _c_c16), np.complex128)
 assert_type(sp.jv(2.0, _f8_c16), np.float64 | np.complex128)
 assert_type(sp.jv(_f8_nd, _c16_nd), onp.ArrayND[np.complex128 | Any])
 assert_type(sp.jv(_f8_nd, _f4_nd), _Float64ND)
+assert_type(sp.jv(2, xp.ones(3)), Array)
 
 # _UFunc21ldfc1
 assert_type(sp.eval_legendre.ntypes, L[7])
@@ -337,6 +348,7 @@ assert_type(sp.eval_legendre(2.0, _c_c16), np.complex128)
 assert_type(sp.eval_legendre(1, _f8, dtype=complex), np.float64 | Any)
 assert_type(sp.eval_legendre(_f4_nd, _f8_nd), _Float64ND)
 assert_type(sp.eval_legendre(_i4, _c8), np.complex128)
+assert_type(sp.eval_chebyc(2, xp.ones(3)), Array)
 
 # _UFunc21fc2
 assert_type(sp.xlogy(_f4_nd, 2.0), _Float32ND)
@@ -355,6 +367,7 @@ assert_type(sp.xlogy(_c16, 2.0, dtype=np.complex64), np.complex128 | Any)
 assert_type(sp.xlogy(_i4, _f4), np.float64 | Any)
 assert_type(sp.xlogy(_i4, _c8), np.complex128)
 assert_type(sp.xlogy(_i4, _f8_1d), onp.Array1D[np.float64])
+assert_type(sp.xlogy(2, xp.ones(3)), Array)
 
 # _UFunc22 - TODO
 
@@ -367,6 +380,7 @@ assert_type(sp.pbdv(_f8_nd, _f4_nd), tuple[_Float64ND, _Float64ND])
 assert_type(sp.pbdv(_f8, _f8_nd), tuple[_Float64ND, _Float64ND])
 assert_type(sp.pbdv(_f8, 2.0, dtype=np.float32), tuple[np.float64 | Any, np.float64 | Any])
 assert_type(sp.pbdv(_i4, _f4), tuple[np.float64 | Any, np.float64 | Any])
+assert_type(sp.pbdv(2, xp.ones(3)), tuple[Array, Array])
 
 # _UFunc24 - TODO
 
@@ -379,6 +393,7 @@ assert_type(sp.ellipj(_f8, _f8_nd), tuple[_Float64ND, _Float64ND, _Float64ND, _F
 assert_type(sp.ellipj(_f8, 0.5, dtype=np.float32), tuple[np.float64 | Any, np.float64 | Any, np.float64 | Any, np.float64 | Any])
 assert_type(sp.ellipj(_f8_nd, _f4_nd), tuple[_Float64ND, _Float64ND, _Float64ND, _Float64ND])
 assert_type(sp.ellipj(_f4, _i4), tuple[np.float64 | Any, np.float64 | Any, np.float64 | Any, np.float64 | Any])
+assert_type(sp.ellipj(2, xp.ones(3)), tuple[Array, Array, Array, Array])
 
 ###
 
@@ -401,6 +416,7 @@ assert_type(sp.voigt_profile(1.0, 1.0, _f4_1d), onp.Array1D[np.float32])
 assert_type(sp.voigt_profile(_f8_1d, _f8_nd, 1.0), _Float64ND)
 assert_type(sp.voigt_profile(_f8, 1.0, 1.0, dtype=np.float32), np.float64 | Any)
 assert_type(sp.voigt_profile(_f4_nd, _f8_nd, 1.0), _Float64ND)
+assert_type(sp.betainc(2, xp.ones(3), 0.5), Array)
 
 # _UFunc32 - TODO
 
@@ -417,6 +433,7 @@ assert_type(sp.mathieu_se(1.0, 2.0, _f8, dtype=np.float32), tuple[np.float64 | A
 assert_type(sp.mathieu_cem(1.0, 2.0, _f8), tuple[np.float64 | Any, np.float64 | Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(sp.mathieu_cem(_f8_nd, _f8, _f8), tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(sp.mathieu_cem(_f8, _f8, _f8, out=(_f8_nd, _f8_nd)), tuple[_Float64ND, _Float64ND])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sp.mathieu_modcem1(2, xp.ones(3), 0.5), tuple[Array, Array])
 
 # _UFunc42f
 assert_type(sp.pro_ang1(_f4, 1.0, 1.0, 1.0), tuple[np.float32, np.float32])
@@ -434,6 +451,7 @@ assert_type(sp.pro_ang1(_f8, _f8, _f8, _f8_nd), tuple[_Float64ND, _Float64ND])
 assert_type(sp.pro_ang1(_f8, 1.0, 1.0, 1.0, dtype=np.float32), tuple[np.float64 | Any, np.float64 | Any])
 assert_type(sp.pro_ang1(_f4_nd, 1.0, 1.0, _f8_nd), tuple[_Float64ND, _Float64ND])
 assert_type(sp.pro_ang1(_i4, 1.0, 1.0, _f4), tuple[np.float64 | Any, np.float64 | Any])
+assert_type(sp.obl_ang1(2, 1.0, xp.ones(3), 0.5), tuple[Array, Array])
 
 # _UFunc52f
 assert_type(sp.pro_ang1_cv(_f4, 1.0, 1.0, 1.0, 1.0), tuple[np.float32, np.float32])
@@ -451,6 +469,7 @@ assert_type(sp.pro_ang1_cv(_f8, _f8, _f8_nd, _f8, _f8), tuple[_Float64ND, _Float
 assert_type(sp.pro_ang1_cv(_f8, _f8, _f8, _f8_nd, _f8), tuple[_Float64ND, _Float64ND])
 assert_type(sp.pro_ang1_cv(_f8, _f8, _f8, _f8, _f8_nd), tuple[_Float64ND, _Float64ND])
 assert_type(sp.pro_ang1_cv(_f8_nd, 1.0, 1.0, 1.0, _f4_nd), tuple[_Float64ND, _Float64ND])
+assert_type(sp.obl_ang1_cv(2, 1.0, xp.ones(3), 0.5, 0.5), tuple[Array, Array])
 
 # _UFunc31lldf
 assert_type(sp.nbdtr.ntypes, L[3])
@@ -468,6 +487,7 @@ assert_type(sp.nbdtr(1.0, 2.0, _f4), np.float32)
 assert_type(sp.nbdtr(1.0, 2.0, _f8, dtype=np.float32), np.float64 | Any)
 assert_type(sp.nbdtr(_f8_nd, 2.0, _f4_nd), _Float64ND)
 assert_type(sp.nbdtr(_i4, 2.0, _f4), np.float64 | Any)
+assert_type(sp.nbdtr(2, xp.ones(3), 0.5), Array)
 
 # _UFunc31fc1
 assert_type(sp.hyp1f1(_f8, 2.0, _c16), np.complex128)
@@ -488,6 +508,7 @@ assert_type(sp.hyp1f1(1.0, 2.0, _c_c16), np.complex128)
 assert_type(sp.hyp1f1(_f4_nd, _f8_nd, 0.5), _Float64ND)
 assert_type(sp.hyp1f1(_i4, 2.0, _f4), np.float64 | Any)
 assert_type(sp.hyp1f1(_i4, 2.0, _c8), np.complex128)
+assert_type(sp.hyp1f1(2, xp.ones(3), 0.5), Array)
 
 # _UFunc31lddfc1
 assert_type(sp.eval_gegenbauer.ntypes, L[7])
@@ -513,6 +534,7 @@ assert_type(sp.eval_gegenbauer(_f8_1d, 2.0, _f8_nd), _Float64ND)
 assert_type(sp.eval_gegenbauer(1.0, 2.0, _f8, dtype=np.float32), np.float64 | Any)
 assert_type(sp.eval_gegenbauer(1.0, 2.0, _c_c16), np.complex128)
 assert_type(sp.eval_gegenbauer(2.0, _f8_nd, _f4_nd), _Float64ND)
+assert_type(sp.eval_gegenbauer(2, xp.ones(3), 0.5), Array)
 
 # _UFunc31fc3
 assert_type(sp.elliprd(1, 2.0, 3.0), np.float64)
@@ -527,6 +549,7 @@ assert_type(sp.elliprd(1.0, _f8, _c8), np.complex128 | Any)
 assert_type(sp.elliprd(1.0, _f8_nd, _c8_nd), onp.ArrayND[np.complex128 | Any])
 assert_type(sp.elliprd(_i4, 2.0, _f4), np.float64 | Any)
 assert_type(sp.elliprd(1.0, 2.0, _f8, dtype=np.float32), np.float64 | Any)
+assert_type(sp.elliprd(2, xp.ones(3), 0.5), Array)
 
 ###
 
@@ -543,6 +566,7 @@ assert_type(sp.ncfdtr(_f8, _f8, _f8, _f8_nd), _Float64ND)
 assert_type(sp.ncfdtr(1.0, 2.0, 3.0, _f8, dtype=np.float32), np.float64 | Any)
 assert_type(sp.ncfdtr(_f4_nd, 2.0, 3.0, _f8_nd), _Float64ND)
 assert_type(sp.ncfdtr(_i4, 2.0, 3.0, _f4), np.float64 | Any)
+assert_type(sp.ncfdtr(2, 1.0, xp.ones(3), 0.5), Array)
 
 # _UFunc41fc1
 assert_type(sp.hyp2f1(1.0, 2.0, _f8, _c16), np.complex128)
@@ -565,6 +589,7 @@ assert_type(sp.hyp2f1(1.0, 2.0, 3.0, _f8, dtype=np.float32), np.float64 | Any)
 assert_type(sp.hyp2f1(1.0, 2.0, 3.0, _c_c16), np.complex128)
 assert_type(sp.hyp2f1(_f4_nd, 2.0, _f8_nd, 0.5), _Float64ND)
 assert_type(sp.hyp2f1(1.0, 2.0, _i4, _f4), np.float64 | Any)
+assert_type(sp.hyp2f1(2, 1.0, xp.ones(3), 0.5), Array)
 
 # _UFunc41ldfc1
 assert_type(sp.eval_jacobi.ntypes, L[7])
@@ -594,6 +619,7 @@ assert_type(sp.eval_jacobi(_f8, _f8, _f8_nd, _f8), _Float64ND)
 assert_type(sp.eval_jacobi(_f8, _f8, _f8, _f8_nd), _Float64ND)
 assert_type(sp.eval_jacobi(2.0, _f4_nd, _f8_nd, 0.5), _Float64ND)
 assert_type(sp.eval_jacobi(2.0, 2.0, _i4, _f4), np.float64 | Any)
+assert_type(sp.eval_jacobi(2, 1.0, xp.ones(3), 0.5), Array)
 
 # _UFunc41fc4
 assert_type(sp.elliprj(1, 2.0, 3.0, 4.0), np.float64)
@@ -610,6 +636,7 @@ assert_type(sp.elliprj(1.0, 2.0, _f8, _c8), np.complex128 | Any)
 assert_type(sp.elliprj(1.0, 2.0, _f8_nd, _c8_nd), onp.ArrayND[np.complex128 | Any])
 assert_type(sp.elliprj(1.0, 2.0, 3.0, 4.0, dtype=np.float32), np.float64 | Any)
 assert_type(sp.elliprj(1.0, 2.0, 3.0, _f8_nd, dtype=complex), onp.ArrayND[np.float64 | Any])
+assert_type(sp.elliprj(2, 1.0, xp.ones(3), 0.5), Array)
 
 # _UFunc42 - TODO
 
