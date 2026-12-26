@@ -1,7 +1,9 @@
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy import constants
 
@@ -22,6 +24,7 @@ assert_type(constants.convert_temperature(_f32_nd, "Celsius", "Kelvin"), onp.Arr
 assert_type(constants.convert_temperature(_f64_nd, "Celsius", "Kelvin"), onp.ArrayND[np.float64])
 assert_type(constants.convert_temperature(_c64_nd, "Celsius", "Kelvin"), onp.ArrayND[np.complex64])
 assert_type(constants.convert_temperature(_f32_list, "Celsius", "Kelvin"), onp.ArrayND[np.float64 | Any])
+assert_type(constants.convert_temperature(xp.arange(3.0), "Celsius", "Kelvin"), Array)
 
 assert_type(constants.lambda2nu(1), np.float64)
 assert_type(constants.lambda2nu([1]), onp.ArrayND[np.float64])
@@ -30,6 +33,7 @@ assert_type(constants.lambda2nu(_f32_nd), onp.ArrayND[np.float32])
 assert_type(constants.lambda2nu(_f64_nd), onp.ArrayND[np.float64])
 assert_type(constants.lambda2nu(_c64_nd), onp.ArrayND[np.complex64])
 assert_type(constants.lambda2nu(_f32_list), onp.ArrayND[np.float64 | Any])
+assert_type(constants.lambda2nu(xp.ones(3)), Array)
 
 assert_type(constants.nu2lambda(1), np.float64)
 assert_type(constants.nu2lambda([1]), onp.ArrayND[np.float64])
@@ -38,6 +42,7 @@ assert_type(constants.nu2lambda(_f32_nd), onp.ArrayND[np.float32])
 assert_type(constants.nu2lambda(_f64_nd), onp.ArrayND[np.float64])
 assert_type(constants.nu2lambda(_c64_nd), onp.ArrayND[np.complex64])
 assert_type(constants.nu2lambda(_f32_list), onp.ArrayND[np.float64 | Any])
+assert_type(constants.nu2lambda(xp.ones(3)), Array)
 
 ###
 
