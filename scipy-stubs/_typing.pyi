@@ -27,4 +27,5 @@ class CanStack[ArrayT](Protocol):
     def stack(self, arrays: Any, /) -> ArrayT: ...
 
 # https://data-apis.org/array-api/latest/API_specification/generated/array_api.array.__dlpack_device__.html
+# NOTE: This is broader than what SciPy promises to support.
 type XPArray = CanDLPackDevice[IntEnum]
