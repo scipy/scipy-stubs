@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.stats import mode
 from scipy.stats._stats_py import ModeResult
@@ -91,3 +93,4 @@ assert_type(mode(py_c_1d), ModeResult)
 assert_type(mode(py_c_2d), ModeResult)
 assert_type(mode(py_c_2d, axis=None), ModeResult)
 assert_type(mode(py_c_2d, keepdims=True), ModeResult)
+assert_type(mode(xp.ones(3)), ModeResult[Array, Array])

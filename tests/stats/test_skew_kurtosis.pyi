@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.stats import kurtosis, skew
 
@@ -95,6 +97,7 @@ assert_type(skew(_f64_nd, axis=None), np.float64)
 assert_type(skew(_i16_nd, keepdims=True), onp.ArrayND[np.float64])
 assert_type(skew(_f32_nd, keepdims=True), onp.ArrayND[np.float32])
 assert_type(skew(_f64_nd, axis=(1, 2), keepdims=True), onp.ArrayND[np.float64])
+assert_type(skew(xp.ones(3)), Array)
 
 ###
 # kurtosis
@@ -161,3 +164,4 @@ assert_type(kurtosis(_f64_nd, axis=None), np.float64)
 assert_type(kurtosis(_i16_nd, keepdims=True), onp.ArrayND[np.float64])
 assert_type(kurtosis(_f32_nd, keepdims=True), onp.ArrayND[np.float32])
 assert_type(kurtosis(_f64_nd, axis=(1, 2), keepdims=True), onp.ArrayND[np.float64])
+assert_type(kurtosis(xp.ones(3)), Array)

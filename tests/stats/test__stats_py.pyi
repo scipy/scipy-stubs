@@ -3,8 +3,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 from optype.test import assert_subtype
 
 from scipy.stats import (
@@ -241,6 +243,7 @@ assert_type(gmean([_f32_0d, _f32_0d]), np.float32)
 assert_type(gmean([_f64_1d, _f64_1d]), onp.Array1D[np.float64])
 assert_type(gmean([_f64_2d, _f64_2d]), onp.ArrayND[np.float64] | Any)
 assert_type(gmean([_f32_1d, _f32_1d], axis=None), np.float32)
+assert_type(gmean(xp.ones(3)), Array)
 
 # hmean (same as above)
 
@@ -337,6 +340,7 @@ assert_type(hmean([_f32_0d, _f32_0d]), np.float32)
 assert_type(hmean([_f64_1d, _f64_1d]), onp.Array1D[np.float64])
 assert_type(hmean([_f64_2d, _f64_2d]), onp.ArrayND[np.float64] | Any)
 assert_type(hmean([_f32_1d, _f32_1d], axis=None), np.float32)
+assert_type(hmean(xp.ones(3)), Array)
 
 # pmean (same as above)
 
@@ -433,6 +437,7 @@ assert_type(pmean([_f32_0d, _f32_0d], 2), np.float32)
 assert_type(pmean([_f64_1d, _f64_1d], 2), onp.Array1D[np.float64])
 assert_type(pmean([_f64_2d, _f64_2d], 2), onp.ArrayND[np.float64] | Any)
 assert_type(pmean([_f32_1d, _f32_1d], 2, axis=None), np.float32)
+assert_type(pmean(xp.ones(3), 2), Array)
 
 # tmean
 
@@ -513,6 +518,7 @@ assert_type(tmean(_c128_1d, (None, 17)), np.complex128)
 assert_type(tmean([_f32_1d, _f32_1d], axis=None), np.float32)
 assert_type(tmean([_f64_2d, _f64_2d], axis=0), onp.ArrayND[np.float64] | Any)
 assert_type(tmean(_f64_1d, [0, 10]), np.float64)
+assert_type(tmean(xp.ones(3)), Array)
 
 # tvar
 
@@ -592,6 +598,7 @@ assert_type(tvar(_c128_1d, (None, 17)), np.complex128)
 
 assert_type(tvar([_f32_1d, _f32_1d], axis=None), np.float32)
 assert_type(tvar([_f64_2d, _f64_2d]), onp.ArrayND[np.float64] | Any)
+assert_type(tvar(xp.ones(3)), Array)
 
 # tstd (same as above)
 
@@ -661,6 +668,7 @@ assert_type(tstd(_f32_nd, axis=None), np.float32)
 assert_type(tstd(_f64_nd, axis=None), np.float64)
 assert_type(tstd(_c64_nd, axis=None), np.complex64)
 assert_type(tstd(_c128_nd, axis=None), np.complex128)
+assert_type(tstd(xp.ones(3)), Array)
 
 # tsem (same as above)
 
@@ -732,6 +740,7 @@ assert_type(tsem(_c64_nd, axis=None), np.complex64)
 assert_type(tsem(_c128_nd, axis=None), np.complex128)
 
 assert_type(tsem(_c128_nd, [0, 10], axis=None), np.complex128)
+assert_type(tsem(xp.ones(3)), Array)
 
 # tmin (same as above)
 
@@ -821,6 +830,7 @@ assert_type(tmin([[1, 2.5], [3, 4.5]]), onp.Array1D[np.float64])
 
 assert_type(tmin([_f32_1d, _f32_1d], axis=None), np.float32)
 assert_type(tmin([_f64_2d, _f64_2d]), onp.ArrayND[np.float64] | Any)
+assert_type(tmin(xp.ones(3)), Array)
 
 # tmax (same as above)
 
@@ -910,6 +920,7 @@ assert_type(tmax([[1, 2.5], [3, 4.5]]), onp.Array1D[np.float64])
 
 assert_type(tmax([_f32_1d, _f32_1d], axis=None), np.float32)
 assert_type(tmax([_f64_2d, _f64_2d]), onp.ArrayND[np.float64] | Any)
+assert_type(tmax(xp.ones(3)), Array)
 
 # gstd
 
@@ -921,6 +932,7 @@ assert_type(gstd(_f64_3d, axis=(1, 2)), onp.ArrayND[np.float64] | Any)
 assert_type(gstd(_py_f_1d), np.float64)
 assert_type(gstd(_f32_2d), onp.Array1D[np.float32])
 assert_type(gstd(_py_f_2d), onp.Array1D[np.float64])
+assert_type(gstd(xp.ones(3)), Array)
 
 # describe
 
@@ -942,6 +954,7 @@ assert_type(describe(_f64_1d, axis=None), DescribeResult[np.float64, np.float64]
 assert_type(describe(_f64_2d, axis=None), DescribeResult[np.float64, np.float64])
 
 assert_type(describe(_f64_2d, nan_policy="omit").nobs, np.int64 | Any)
+assert_type(describe(xp.ones(3)), DescribeResult[Array, Array])
 
 # skewtest
 
@@ -1122,6 +1135,7 @@ assert_type(
     tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64], onp.ArrayND[np.float64], onp.ArrayND[np.float64]],
 )
 assert_type(obrientransform(_f64_1d, _f64_1d, _f64_1d, _f64_1d, _f64_1d), tuple[onp.ArrayND[np.float64], ...])
+assert_type(obrientransform(xp.arange(3.0), xp.arange(4.0)), tuple[Array, ...])
 
 # sigmaclip
 
@@ -1162,6 +1176,7 @@ assert_type(trim_mean(_py_f_1d, 0.1), np.float64)
 assert_type(trim_mean(_f32_2d, 0.1), onp.Array1D[np.float32])
 assert_type(trim_mean(_py_f_2d, 0.1), onp.Array1D[np.float64])
 assert_type(trim_mean(_f64_1d, _f32_0d), np.float64)
+assert_type(trim_mean(xp.ones(3), 0.1), Array)
 
 # f_oneway
 
@@ -1616,6 +1631,7 @@ assert_type(expectile(_f64_1d, keepdims=True), onp.Array1D[np.float64])
 assert_type(expectile(_f64_2d, keepdims=True), onp.Array2D[np.float64])
 assert_type(expectile(_f64_3d, axis=(1, 2), keepdims=True), onp.Array3D[np.float64])
 assert_type(expectile(_py_f_2d, keepdims=True), onp.ArrayND[np.float64])
+assert_type(expectile(xp.ones(3)), Array)
 
 # iqr
 
@@ -1664,6 +1680,7 @@ assert_type(iqr(_f32_nd, axis=1), onp.ArrayND[np.float32])
 assert_type(iqr(_f64_nd, axis=1), onp.ArrayND[np.float64])
 
 assert_type(iqr(_f64_nd, rng=[10, 90]), np.float64)
+assert_type(iqr(xp.ones(3)), Array)
 
 # median_abs_deviation
 
@@ -1687,6 +1704,7 @@ assert_type(median_abs_deviation(_f64_1d, scale=_f32_0d), np.float64)
 assert_type(median_abs_deviation(_i64_2d, scale=_f64_1d), onp.ArrayND[np.float64] | Any)
 assert_type(median_abs_deviation(_f64_2d, scale=_py_f_1d), onp.ArrayND[np.float64] | Any)
 assert_type(median_abs_deviation(_f64_2d, scale=_f64_1d, keepdims=True), onp.ArrayND[np.float64])
+assert_type(median_abs_deviation(xp.ones(3)), Array)
 
 # zscore
 
@@ -1725,6 +1743,7 @@ assert_type(zscore(_f32_2d, axis=None), onp.Array2D[np.float32])
 assert_type(zscore(_f64_2d, axis=None), onp.Array2D[np.float64])
 assert_type(zscore(_c64_2d, axis=None), onp.Array2D[np.complex64])
 assert_type(zscore(_c128_2d, axis=None), onp.Array2D[np.complex128])
+assert_type(zscore(xp.ones(3)), Array)
 
 # gzscore
 
@@ -1763,6 +1782,7 @@ assert_type(gzscore(_f32_2d, axis=None), onp.Array2D[np.float32])
 assert_type(gzscore(_f64_2d, axis=None), onp.Array2D[np.float64])
 assert_type(gzscore(_c64_2d, axis=None), onp.Array2D[np.complex64])
 assert_type(gzscore(_c128_2d, axis=None), onp.Array2D[np.complex128])
+assert_type(gzscore(xp.ones(3)), Array)
 
 # zmap
 
@@ -1811,6 +1831,7 @@ assert_type(zmap(_f32_1d, _c64_1d), onp.ArrayND[np.complex128 | Any])
 assert_type(zmap(_c64_1d, _f64_1d), onp.ArrayND[np.complex128 | Any])
 assert_type(zmap(_f32_0d, _f32_1d), onp.ArrayND[np.float64 | Any, tuple[int] | tuple[Any, ...]])
 assert_type(zmap(1j, _c128_1d), onp.ArrayND[np.complex128 | Any])
+assert_type(zmap(xp.ones(3), xp.ones(3)), Array)
 
 # siegelslopes
 

@@ -13,6 +13,7 @@ import optype.numpy.compat as npc
 
 from ._resampling import BootstrapMethod, MonteCarloMethod, PermutationMethod, ResamplingMethod
 from ._typing import Alternative, BunchMixin, NanPolicy, PowerDivergenceStatistic
+from scipy._typing import XPArray
 
 __all__ = [
     "alexandergovern",
@@ -88,16 +89,16 @@ _FloatOrArrayT = TypeVar("_FloatOrArrayT", bound=npc.floating | onp.ArrayND[npc.
 _FloatT_co = TypeVar("_FloatT_co", bound=npc.floating, default=np.float64 | Any, covariant=True)
 _RealT_co = TypeVar("_RealT_co", bound=_Real0D, default=np.float64 | Any, covariant=True)
 
-_IntOrArrayT_co = TypeVar("_IntOrArrayT_co", bound=_ScalarOrND[np.intp], default=_ScalarOrND[np.intp], covariant=True)
+_IntOrArrayT_co = TypeVar("_IntOrArrayT_co", bound=_ScalarOrND[np.intp] | XPArray, default=_ScalarOrND[np.intp], covariant=True)
 _FloatOrArrayT_co = TypeVar(
     "_FloatOrArrayT_co",
-    bound=float | npc.floating | onp.ArrayND[npc.floating, Any],
+    bound=float | npc.floating | onp.ArrayND[npc.floating, Any] | XPArray,
     default=float | onp.ArrayND[np.float64],
     covariant=True,
 )
 _IntFloatOrArrayT_co = TypeVar(
     "_IntFloatOrArrayT_co",
-    bound=float | npc.integer | npc.floating | onp.ArrayND[npc.integer | npc.floating, Any],
+    bound=float | npc.integer | npc.floating | onp.ArrayND[npc.integer | npc.floating, Any] | XPArray,
     default=_FloatOrArrayT_co,
     covariant=True,
 )
@@ -105,13 +106,20 @@ _SignOrArrayT_co = TypeVar(
     "_SignOrArrayT_co", bound=np.int8 | onp.ArrayND[np.int8], default=np.int8 | onp.ArrayND[np.int8], covariant=True
 )
 _FloatOrArrayT2_co = TypeVar(
-    "_FloatOrArrayT2_co", bound=float | _ScalarOrND[npc.floating], default=float | onp.ArrayND[np.float64], covariant=True
+    "_FloatOrArrayT2_co",
+    bound=float | _ScalarOrND[npc.floating] | XPArray,
+    default=float | onp.ArrayND[np.float64],
+    covariant=True,
 )
-_ScalarOrArrayT_co = TypeVar("_ScalarOrArrayT_co", bound=_ScalarOrND[npc.number], default=_ScalarOrND[Any], covariant=True)
+_ScalarOrArrayT_co = TypeVar(
+    "_ScalarOrArrayT_co", bound=_ScalarOrND[npc.number] | XPArray, default=_ScalarOrND[Any], covariant=True
+)
 
 type _Real0D = npc.integer | npc.floating
 
 type _ScalarOrND[SCT: np.generic] = SCT | onp.ArrayND[SCT]
+
+type _XPOrFloat = XPArray | op.JustFloat | op.JustInt
 
 type _InterpolationMethod = L[
     "linear",
@@ -452,6 +460,16 @@ class LinregressResult(
 
 # keep in sync with `hmean` and `pmean`
 # NOTE: `?d` input is mostly 1d (0d result), and `Nd` is mostly >2d input or a tuple `axis` (>0d result)
+@overload  # array API
+def gmean[ArrayT: XPArray](
+    a: ArrayT,
+    axis: int | tuple[int, ...] | None = 0,
+    dtype: Any = None,
+    weights: XPArray | None = None,
+    *,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> ArrayT: ...
 @overload  # ?d T@inexact
 def gmean[InexactT: npc.inexact](
     a: onp.ArrayND[InexactT, _JustAnyShape],
@@ -725,6 +743,16 @@ def gmean(
 
 # keep in sync with `gmean` and `pmean`
 # NOTE: `?d` input is mostly 1d (0d result), and `Nd` is mostly >2d input or a tuple `axis` (>0d result)
+@overload  # array API
+def hmean[ArrayT: XPArray](
+    a: ArrayT,
+    axis: int | tuple[int, ...] | None = 0,
+    dtype: Any = None,
+    *,
+    weights: XPArray | None = None,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> ArrayT: ...
 @overload  # ?d T@inexact
 def hmean[InexactT: npc.inexact](
     a: onp.ArrayND[InexactT, _JustAnyShape],
@@ -998,6 +1026,17 @@ def hmean(
 
 # keep in sync with `gmean` and `hmean`
 # NOTE: `?d` input is mostly 1d (0d result), and `Nd` is mostly >2d input or a tuple `axis` (>0d result)
+@overload  # array API
+def pmean[ArrayT: XPArray](
+    a: ArrayT,
+    p: float,
+    *,
+    axis: int | tuple[int, ...] | None = 0,
+    dtype: Any = None,
+    weights: XPArray | None = None,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> ArrayT: ...
 @overload  # ?d T@inexact
 def pmean[InexactT: npc.inexact](
     a: onp.ArrayND[InexactT, _JustAnyShape],
@@ -1297,6 +1336,10 @@ def pmean(
 ) -> Any: ...
 
 # NOTE: The three mypy `overload-overlap` errors are false positive
+@overload  # array API
+def mode[ArrayT: XPArray](
+    a: ArrayT, axis: int | tuple[int, ...] | None = 0, nan_policy: NanPolicy = "propagate", keepdims: bool = False
+) -> ModeResult[ArrayT, ArrayT]: ...
 @overload  # int {0,1}d, keepdims=False (default)
 def mode(
     a: int | Sequence[int], axis: int | None = 0, nan_policy: NanPolicy = "propagate", keepdims: L[False] = False
@@ -1388,6 +1431,16 @@ def mode(
 ) -> ModeResult: ...
 
 #
+@overload  # array API
+def tmean[ArrayT: XPArray](
+    a: ArrayT,
+    limits: _RealLimits | None = None,
+    inclusive: tuple[bool, bool] = (True, True),
+    axis: int | tuple[int, ...] | None = None,
+    *,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> ArrayT: ...
 @overload  # ?d T@inexact, axis=None  (default)
 def tmean[InexactT: npc.inexact](
     a: _ToGenericND[InexactT],
@@ -1561,6 +1614,17 @@ def tmean(
 
 #
 # NOTE: `?d` input is assumed to be 1d (0d result), and `Nd` to be >2d input or a tuple `axis` (>0d result)
+@overload  # array API
+def tvar[ArrayT: XPArray](
+    a: ArrayT,
+    limits: _RealLimits | None = None,
+    inclusive: tuple[bool, bool] = (True, True),
+    axis: int | tuple[int, ...] | None = 0,
+    ddof: int = 1,
+    *,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> ArrayT: ...
 @overload  # ?d T@inexact
 def tvar[InexactT: npc.inexact](
     a: onp.ArrayND[InexactT, _JustAnyShape],
@@ -1755,6 +1819,16 @@ tsem = tvar
 
 # keep in sync with `tmax`, and structurally with `tvar` and `tmean`
 # NOTE: `?d` input is assumed to be 1d (0d result), and `Nd` to be >2d input or a tuple `axis` (>0d result)
+@overload  # array API
+def tmin[ArrayT: XPArray](
+    a: ArrayT,
+    lowerlimit: _XPOrFloat | None = None,
+    axis: int | tuple[int, ...] | None = 0,
+    inclusive: bool = True,
+    nan_policy: NanPolicy = "propagate",
+    *,
+    keepdims: bool = False,
+) -> ArrayT: ...
 @overload  # ?d T@inexact
 def tmin[InexactT: npc.inexact](
     a: onp.ArrayND[InexactT, _JustAnyShape],
@@ -1988,6 +2062,16 @@ def tmin(
 
 # keep in sync with `tmin`, and structurally with `tvar` and `tmean`
 # NOTE: `?d` input is assumed to be 1d (0d result), and `Nd` to be >2d input or a tuple `axis` (>0d result)
+@overload  # array API
+def tmax[ArrayT: XPArray](
+    a: ArrayT,
+    upperlimit: _XPOrFloat | None = None,
+    axis: int | tuple[int, ...] | None = 0,
+    inclusive: bool = True,
+    nan_policy: NanPolicy = "propagate",
+    *,
+    keepdims: bool = False,
+) -> ArrayT: ...
 @overload  # ?d T@inexact
 def tmax[InexactT: npc.inexact](
     a: onp.ArrayND[InexactT, _JustAnyShape],
@@ -2221,6 +2305,15 @@ def tmax(
 
 #
 # NOTE: `?d` input is assumed to be 1d (0d result), and `Nd` to be >2d input or a tuple `axis` (>0d result)
+@overload  # array API
+def gstd[ArrayT: XPArray](
+    a: ArrayT,
+    axis: int | tuple[int, ...] | None = 0,
+    ddof: int = 1,
+    *,
+    keepdims: bool = False,
+    nan_policy: NanPolicy = "propagate",
+) -> ArrayT: ...
 @overload
 def gstd(
     a: _ToFloatStrictND, axis: int = 0, ddof: int = 1, *, keepdims: L[False] = False, nan_policy: NanPolicy = "propagate"
@@ -2284,6 +2377,16 @@ def gstd(
 ) -> onp.ArrayND[np.float64] | Any: ...
 
 #
+@overload  # array API
+def moment[ArrayT: XPArray](
+    a: ArrayT,
+    order: onp.ToInt | onp.ToIntND | XPArray = 1,
+    axis: int | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    *,
+    center: _XPOrFloat | None = None,
+    keepdims: bool = False,
+) -> ArrayT: ...
 @overload  # ?d ~f64, order: 0d
 def moment(
     a: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
@@ -2526,6 +2629,15 @@ def moment(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 
 # keep in sync with kurtosis
+@overload  # array API
+def skew[ArrayT: XPArray](
+    a: ArrayT,
+    axis: int | tuple[int, ...] | None = 0,
+    bias: bool = True,
+    nan_policy: NanPolicy = "propagate",
+    *,
+    keepdims: bool = False,
+) -> ArrayT: ...
 @overload  # ?d ~f64
 def skew(
     a: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
@@ -2676,6 +2788,16 @@ def skew(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 
 # keep in sync with skew
+@overload  # array API
+def kurtosis[ArrayT: XPArray](
+    a: ArrayT,
+    axis: int | tuple[int, ...] | None = 0,
+    fisher: bool = True,
+    bias: bool = True,
+    nan_policy: NanPolicy = "propagate",
+    *,
+    keepdims: bool = False,
+) -> ArrayT: ...
 @overload  # ?d ~f64
 def kurtosis(
     a: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
@@ -2848,6 +2970,10 @@ def kurtosis(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 
 #
+@overload  # array API
+def describe[ArrayT: XPArray](
+    a: ArrayT, axis: int | None = 0, ddof: int = 1, bias: bool = True, nan_policy: NanPolicy = "propagate"
+) -> DescribeResult[ArrayT, ArrayT]: ...
 @overload  # ?d T@integer, axis=None
 def describe[IntT: npc.integer](
     a: onp.ArrayND[IntT], axis: None, ddof: int = 1, bias: bool = True, nan_policy: NanPolicy = "propagate"
@@ -3553,6 +3679,10 @@ def relfreq(
 #
 @overload
 def obrientransform(*, nan_policy: NanPolicy = "propagate") -> tuple[()]: ...
+@overload  # array API
+def obrientransform[ArrayT: XPArray](
+    x0: ArrayT, /, *samples: XPArray, nan_policy: NanPolicy = "propagate"
+) -> tuple[ArrayT, ...]: ...
 @overload
 def obrientransform(x0: onp.ToFloatND, /, *, nan_policy: NanPolicy = "propagate") -> tuple[onp.ArrayND[np.float64]]: ...
 @overload
@@ -3571,6 +3701,15 @@ def obrientransform(
 def obrientransform(*samples: onp.ToFloatND, nan_policy: NanPolicy = "propagate") -> tuple[onp.ArrayND[np.float64], ...]: ...
 
 #
+@overload  # array API
+def sem[ArrayT: XPArray](
+    a: ArrayT,
+    axis: int | tuple[int, ...] | None = 0,
+    ddof: int = 1,
+    nan_policy: NanPolicy = "propagate",
+    *,
+    keepdims: bool = False,
+) -> ArrayT: ...
 @overload  # ?d ~inexact64 | ~inexact80 | +integer  (workaround)
 def sem(
     a: onp.ArrayND[npc.inexact64 | npc.inexact80 | npc.integer | np.bool, _JustAnyShape],
@@ -3703,6 +3842,8 @@ def sem(
 ) -> onp.ArrayND[np.float64 | Any] | Any: ...
 
 # NOTE: keep in sync with `gzscore` and `zmap`
+@overload  # array API
+def zscore[ArrayT: XPArray](a: ArrayT, axis: int | None = 0, ddof: int = 0, nan_policy: NanPolicy = "propagate") -> ArrayT: ...
 @overload  # +integer, known shape
 def zscore[ShapeT: tuple[int, ...]](
     a: nptc.CanArray[ShapeT, np.dtype[npc.integer | np.bool]],
@@ -3748,6 +3889,10 @@ def zscore(
 ) -> onp.ArrayND[np.complex128 | Any]: ...
 
 # NOTE: keep in sync with `zscore` and `zmap`
+@overload  # array API
+def gzscore[ArrayT: XPArray](
+    a: ArrayT, *, axis: int | None = 0, ddof: int = 0, nan_policy: NanPolicy = "propagate"
+) -> ArrayT: ...
 @overload  # +integer, known shape
 def gzscore[ShapeT: tuple[int, ...]](
     a: nptc.CanArray[ShapeT, np.dtype[npc.integer | np.bool]],
@@ -3794,6 +3939,10 @@ def gzscore(
 ) -> onp.ArrayND[np.complex128 | Any]: ...
 
 # keep roughly in sync with `zscore` and `gzscore`
+@overload  # array API
+def zmap[ArrayT: XPArray](
+    scores: _XPOrFloat, compare: ArrayT, axis: int | None = 0, ddof: int = 0, nan_policy: NanPolicy = "propagate"
+) -> ArrayT: ...
 @overload  # +integer, known shape
 def zmap[ShapeT: tuple[int, ...]](  # type: ignore[overload-overlap]
     scores: nptc.CanArray[ShapeT, np.dtype[npc.floating64 | npc.integer | np.bool]],
@@ -3900,6 +4049,16 @@ def zmap(
 ) -> onp.ArrayND[np.complex128 | Any]: ...
 
 # NOTE: we assume that explicitly passing `axis` implies that the input is >1d; for 1d input this returns a scalar
+@overload  # array API
+def iqr[ArrayT: XPArray](
+    x: ArrayT,
+    axis: int | Sequence[int] | None = None,
+    rng: Sequence[float] = (25, 75),
+    scale: L["normal"] | float | XPArray = 1.0,
+    nan_policy: NanPolicy = "propagate",
+    interpolation: _InterpolationMethod = "linear",
+    keepdims: bool = False,
+) -> ArrayT: ...
 @overload  # T@floating, axis=None (default)
 def iqr[FloatT: npc.floating](
     x: FloatT | onp.ToArrayND[FloatT, FloatT],
@@ -3964,6 +4123,16 @@ def iqr(
 ) -> onp.ArrayND[np.float64]: ...
 
 #
+@overload  # array API
+def median_abs_deviation[ArrayT: XPArray](
+    x: ArrayT,
+    axis: int | tuple[int, ...] | None = 0,
+    center: Callable[..., XPArray] | None = None,
+    scale: L["normal"] | float | XPArray = 1.0,
+    nan_policy: NanPolicy = "propagate",
+    *,
+    keepdims: bool = False,
+) -> ArrayT: ...
 @overload  # ?d T@floating  (workaround)
 def median_abs_deviation[FloatT: npc.floating](
     x: onp.ArrayND[FloatT, _JustAnyShape],
@@ -4133,6 +4302,15 @@ def trim1(
 
 #
 # NOTE: in practice, `?d` input is mostly 1d (0d result), and `Nd` is mostly >2d input or a tuple `axis` (>0d result)
+@overload  # array API
+def trim_mean[ArrayT: XPArray](
+    a: ArrayT,
+    proportiontocut: onp.ToFloat,
+    axis: int | tuple[int, ...] | None = 0,
+    *,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> ArrayT: ...
 @overload
 def trim_mean(
     a: _ToFloatStrictND,
@@ -7961,6 +8139,10 @@ def energy_distance(
 ) -> np.float64: ...
 
 #
+@overload  # array API
+def rankdata[ArrayT: XPArray](
+    a: ArrayT, method: _RankMethod = "average", *, axis: int | None = None, nan_policy: NanPolicy = "propagate"
+) -> ArrayT: ...
 @overload  # T:inexact, axix: None (default)
 def rankdata[InexactT: npc.inexact](
     a: onp.ArrayND[InexactT], method: _RankMethod = "average", *, axis: None = None, nan_policy: NanPolicy = "propagate"
@@ -8007,6 +8189,16 @@ def rankdata(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 
 #
+@overload  # array API
+def expectile[ArrayT: XPArray](
+    a: ArrayT,
+    alpha: float | XPArray = 0.5,
+    *,
+    weights: XPArray | None = None,
+    axis: int | tuple[int, ...] | None = None,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> ArrayT: ...
 @overload  # Nd, axis=None
 def expectile(
     a: onp.ToFloatND,
@@ -8226,6 +8418,17 @@ def linregress(
 
 #
 # NOTE: for scalar `order`, `?d` input is assumed to be 1d (0d result), and `Nd` to be >2d input or a tuple `axis` (>0d result)
+@overload  # array API
+def lmoment[ArrayT: XPArray](
+    sample: ArrayT,
+    order: onp.ToInt | onp.ToIntND | XPArray | None = None,
+    *,
+    axis: int | tuple[int, ...] | None = 0,
+    sorted: bool = False,
+    standardize: bool = True,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> ArrayT: ...
 @overload  # ?d f64, order: 1d
 def lmoment(
     sample: onp.ArrayND[npc.floating64 | npc.integer, _JustAnyShape],

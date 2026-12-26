@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.stats import moment
 
@@ -183,3 +185,4 @@ assert_type(moment(_f16_nd, [1, 2], keepdims=True), onp.ArrayND[np.float64])
 assert_type(moment(_f32_nd, [1, 2], keepdims=True), onp.ArrayND[np.float64])
 assert_type(moment(_f64_nd, [1, 2], keepdims=True), onp.ArrayND[np.float64])
 assert_type(moment(_f80_nd, [1, 2], keepdims=True), onp.ArrayND[np.longdouble])
+assert_type(moment(xp.ones(3)), Array)

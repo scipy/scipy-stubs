@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.stats import rankdata
 
@@ -83,3 +85,4 @@ assert_type(rankdata(_f64_3d, axis=0), onp.Array3D[np.float64])
 
 assert_type(rankdata(_i8_nd, axis=0), onp.ArrayND[np.float64])
 assert_type(rankdata(_f64_nd, axis=0), onp.ArrayND[np.float64])
+assert_type(rankdata(xp.ones(3)), Array)

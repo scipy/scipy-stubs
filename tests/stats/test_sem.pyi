@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.stats import sem
 
@@ -94,3 +96,4 @@ assert_type(sem(f32_2d, keepdims=True), onp.ArrayND[np.float32])
 assert_type(sem(f64_2d, axis=(0, 1), keepdims=True), onp.ArrayND[np.float64])
 assert_type(sem(c64_2d, keepdims=True), onp.ArrayND[np.float32])
 assert_type(sem(c128_2d, keepdims=True), onp.ArrayND[np.float64])
+assert_type(sem(xp.ones(3)), Array)
