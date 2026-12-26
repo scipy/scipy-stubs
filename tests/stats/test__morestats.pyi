@@ -155,6 +155,7 @@ assert_type(anderson(_f32_1d, "logistic"), SignificanceResult[np.float64])
 assert_type(anderson(_f32_1d, method=_mc_method), SignificanceResult[np.float64 | Any])
 assert_type(anderson(_f64_2d, axis=None), SignificanceResult[np.float64])
 assert_type(anderson(_f64_2d), SignificanceResult[onp.ArrayND[np.float64] | Any])
+assert_type(anderson(xp.arange(8.0)), SignificanceResult[Array])
 
 ###
 # anderson_ksamp
@@ -164,6 +165,7 @@ assert_type(anderson_ksamp([_f64_1d, _f64_1d]), SignificanceResult[np.float64])
 assert_type(anderson_ksamp([_f32_1d, _f32_1d]), SignificanceResult[np.float32])
 assert_type(anderson_ksamp([_f64_2d, _f64_2d], axis=None), SignificanceResult[np.float64])
 assert_type(anderson_ksamp([_f64_2d, _f64_2d]), SignificanceResult[onp.ArrayND[np.float64] | Any])
+assert_type(anderson_ksamp([xp.arange(8.0), xp.arange(8.0)]), SignificanceResult[Array])
 
 ###
 # shapiro
@@ -269,18 +271,26 @@ assert_type(
 
 assert_type(shapiro(_f32_1d).statistic, np.float32)
 assert_type(shapiro(_f32_1d, keepdims=True).statistic, onp.ArrayND[np.float32])
+assert_type(shapiro(xp.arange(8.0)), ShapiroResult[Array])
 assert_type(ansari(_f32_1d, _f32_1d, axis=None).statistic, np.float32)
+assert_type(ansari(xp.arange(8.0), xp.arange(8.0)), AnsariResult[Array])
 assert_type(bartlett(_f32_1d, _f32_1d, axis=None).statistic, np.float32)
+assert_type(bartlett(xp.arange(8.0), xp.arange(8.0)), BartlettResult[Array])
 assert_type(levene(_f32_1d, _f32_1d, axis=None).statistic, np.float32)
+assert_type(levene(xp.arange(8.0), xp.arange(8.0)), LeveneResult[Array])
 assert_type(fligner(_f32_1d, _f32_1d, axis=None).statistic, np.float32)
+assert_type(fligner(xp.arange(8.0), xp.arange(8.0)), FlignerResult[Array])
 assert_type(mood(_f32_1d, _f32_1d, None).statistic, np.float32)
+assert_type(mood(xp.arange(8.0), xp.arange(8.0)), SignificanceResult[Array])
 assert_type(wilcoxon(_f32_1d).statistic, np.float32)
+assert_type(wilcoxon(xp.arange(8.0)), WilcoxonResult[Array])
 assert_type(kstat(_f32_1d), np.float32)
 assert_type(kstat(xp.ones(3)), Array)
 assert_type(kstatvar(_f32_1d), np.float32)
 assert_type(kstatvar(xp.ones(3)), Array)
 assert_type(false_discovery_control(_f32_1d), onp.Array1D[np.float32])
 assert_type(median_test(_f32_1d, _f32_1d).median, np.float32)
+assert_type(median_test(xp.arange(8.0), xp.arange(8.0)), MedianTestResult[Array, Array, Array])
 
 ###
 # false_discovery_control

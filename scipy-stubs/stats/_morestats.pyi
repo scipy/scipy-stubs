@@ -50,12 +50,14 @@ __all__ = [
 _NDT_co = TypeVar(
     "_NDT_co",
     covariant=True,
-    bound=npc.floating | onp.ArrayND[npc.floating],
+    bound=npc.floating | onp.ArrayND[npc.floating] | XPArray,
     default=np.float64 | onp.ArrayND[np.float64],
 )  # fmt: skip
-_MedianT_co = TypeVar("_MedianT_co", bound=npc.floating | onp.ArrayND[npc.floating], default=np.float64, covariant=True)
-_StatisticT_co = TypeVar("_StatisticT_co", bound=np.float64 | onp.ArrayND[np.float64], default=np.float64, covariant=True)
-_TableT_co = TypeVar("_TableT_co", bound=onp.ArrayND[np.int_], default=onp.Array2D[np.int_], covariant=True)
+_MedianT_co = TypeVar("_MedianT_co", bound=npc.floating | onp.ArrayND[npc.floating] | XPArray, default=np.float64, covariant=True)
+_StatisticT_co = TypeVar(
+    "_StatisticT_co", bound=np.float64 | onp.ArrayND[np.float64] | XPArray, default=np.float64, covariant=True
+)
+_TableT_co = TypeVar("_TableT_co", bound=onp.ArrayND[np.int_] | XPArray, default=onp.Array2D[np.int_], covariant=True)
 
 type _AsF64 = float | npc.floating64 | onp.ToInt
 type _AsF64_1D = onp.ToArrayStrict1D[float, npc.floating64 | npc.integer | np.bool]
@@ -907,6 +909,16 @@ def yeojohnson_normplot(
 ) -> _Tuple2[onp.Array1D[np.float64]]: ...
 
 #
+@overload  # array API
+def anderson[ArrayT: XPArray](
+    x: ArrayT,
+    dist: _RVCAnderson = "norm",
+    *,
+    method: Literal["interpolate"] = "interpolate",
+    axis: SupportsIndex | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> SignificanceResult[ArrayT]: ...
 @overload  # ?d  (workaround)
 def anderson(
     x: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
@@ -979,6 +991,16 @@ def anderson(
 ) -> SignificanceResult[onp.ArrayND[np.float64] | Any]: ...
 
 #
+@overload  # array API
+def anderson_ksamp[ArrayT: XPArray](
+    samples: Sequence[ArrayT],
+    *,
+    variant: _AndersonVariant = "midrank",
+    method: None = None,
+    axis: SupportsIndex | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> SignificanceResult[ArrayT]: ...
 @overload  # ?d  (workaround)
 def anderson_ksamp(
     samples: (
@@ -1034,6 +1056,10 @@ def anderson_ksamp(
 ) -> SignificanceResult[onp.ArrayND[np.float64] | Any]: ...
 
 # NOTE: we assume that explicitly passing `axis` implies that the input is >1d; for 1d input this returns a scalar
+@overload  # array API
+def shapiro[ArrayT: XPArray](
+    x: ArrayT, *, axis: SupportsIndex | tuple[int, ...] | None = None, nan_policy: NanPolicy = "propagate", keepdims: bool = False
+) -> ShapiroResult[ArrayT]: ...
 @overload  # T:f32|f64, axis=None (default)
 def shapiro[FloatT: np.float32 | np.float64](
     x: onp.ArrayND[FloatT], *, axis: None = None, nan_policy: NanPolicy = "propagate", keepdims: Literal[False] = False
@@ -1068,6 +1094,17 @@ def shapiro(
 ) -> ShapiroResult[onp.ArrayND[np.float64] | Any]: ...
 
 # NOTE: we assume that `?d` input is 1d (0d result), and that the fallback is used for >1d input (>0d result)
+@overload  # array API
+def ansari[ArrayT: XPArray](
+    x: ArrayT,
+    y: XPArray,
+    alternative: Alternative = "two-sided",
+    *,
+    axis: SupportsIndex | tuple[int, ...] | None = 0,
+    method: _AnsariMethod = "auto",
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> AnsariResult[ArrayT]: ...
 @overload  # ?d ~f64, ?d|1d ~f64  (workaround)
 def ansari(
     x: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
@@ -1191,6 +1228,16 @@ def ansari(
 ) -> AnsariResult[onp.ArrayND[np.float64] | Any]: ...
 
 # NOTE: we assume that `?d` input is 1d (0d result), and that the fallback is used for >1d input (>0d result)
+@overload  # array API
+def bartlett[ArrayT: XPArray](
+    sample1: ArrayT,
+    sample2: XPArray,
+    /,
+    *samples: XPArray,
+    axis: SupportsIndex | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> BartlettResult[ArrayT]: ...
 @overload  # ?d ~f64, ?d|1d ~f64  (workaround)
 def bartlett(
     sample1: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
@@ -1303,6 +1350,18 @@ def bartlett(
 ) -> BartlettResult[onp.ArrayND[np.float64] | Any]: ...
 
 # NOTE: we assume that `?d` input is 1d (0d result), and that the fallback is used for >1d input (>0d result)
+@overload  # array API
+def levene[ArrayT: XPArray](
+    sample1: ArrayT,
+    sample2: XPArray,
+    /,
+    *samples: XPArray,
+    center: _CenterMethod = "median",
+    proportiontocut: onp.ToFloat = 0.05,
+    axis: SupportsIndex | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> LeveneResult[ArrayT]: ...
 @overload  # ?d ~f64, ?d|1d ~f64  (workaround)
 def levene(
     sample1: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
@@ -1437,6 +1496,18 @@ def levene(
 ) -> LeveneResult[onp.ArrayND[np.float64] | Any]: ...
 
 # NOTE: we assume that `?d` input is 1d (0d result), and that the fallback is used for >1d input (>0d result)
+@overload  # array API
+def fligner[ArrayT: XPArray](
+    sample1: ArrayT,
+    sample2: XPArray,
+    /,
+    *samples: XPArray,
+    center: _CenterMethod = "median",
+    proportiontocut: onp.ToFloat = 0.05,
+    axis: SupportsIndex | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> FlignerResult[ArrayT]: ...
 @overload  # ?d ~f64, ?d|1d ~f64  (workaround)
 def fligner(
     sample1: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
@@ -1571,6 +1642,16 @@ def fligner(
 ) -> FlignerResult[onp.ArrayND[np.float64] | Any]: ...
 
 # NOTE: we assume that `?d` input is 1d (0d result), and that the fallback is used for >1d input (>0d result)
+@overload  # array API
+def mood[ArrayT: XPArray](
+    x: ArrayT,
+    y: XPArray,
+    axis: SupportsIndex | tuple[int, ...] | None = 0,
+    alternative: Alternative = "two-sided",
+    *,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> SignificanceResult[ArrayT]: ...
 @overload  # ?d ~f64, ?d|1d ~f64  (workaround)
 def mood(
     x: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
@@ -1683,6 +1764,19 @@ def mood(
 ) -> SignificanceResult[onp.ArrayND[np.float64] | Any]: ...
 
 # NOTE: we assume that `?d` input is 1d (0d result), and that the fallback is used for >1d input (>0d result)
+@overload  # array API
+def wilcoxon[ArrayT: XPArray](
+    x: ArrayT,
+    y: XPArray | None = None,
+    zero_method: _ZeroMethod = "wilcox",
+    correction: bool = False,
+    alternative: Alternative = "two-sided",
+    method: _WilcoxonMethod = "auto",
+    *,
+    axis: SupportsIndex | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> WilcoxonResult[ArrayT]: ...
 @overload  # ?d ~f64  (workaround)
 def wilcoxon(
     x: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
@@ -1835,6 +1929,17 @@ def wilcoxon_result_unpacker(res: WilcoxonResult, _: int) -> _Tuple2[np.float64]
 def wilcoxon_outputs(kwds: dict[str, str]) -> Literal[2, 3]: ...  # undocumented
 
 #
+@overload  # array API
+def median_test[ArrayT: XPArray](
+    sample1: ArrayT,
+    sample2: XPArray,
+    /,
+    *samples: XPArray,
+    ties: Literal["below", "above", "ignore"] = "below",
+    correction: bool = True,
+    lambda_: onp.ToFloat | str = 1,
+    nan_policy: NanPolicy = "propagate",
+) -> MedianTestResult[ArrayT, ArrayT, ArrayT]: ...
 @overload  # ?d, ?d|1d  (workaround)
 def median_test(
     sample1: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],

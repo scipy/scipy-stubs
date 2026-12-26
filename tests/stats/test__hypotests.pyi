@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.stats import (
     barnard_exact,
@@ -70,6 +72,7 @@ assert_type(epps_singleton_2samp(_f64_nd, _f64_nd), Epps_Singleton_2sampResult[n
 assert_type(epps_singleton_2samp(_f64_1d, _f64_nd), Epps_Singleton_2sampResult[np.float64 | Any])  # pyrefly:ignore[assert-type]
 assert_type(epps_singleton_2samp(_f32_nd, _f32_nd), Epps_Singleton_2sampResult[np.float32 | Any])  # pyrefly:ignore[assert-type]
 assert_type(epps_singleton_2samp(_f32_1d, _f32_nd), Epps_Singleton_2sampResult[np.float32 | Any])  # pyrefly:ignore[assert-type]
+assert_type(epps_singleton_2samp(xp.arange(8.0), xp.arange(8.0)), Epps_Singleton_2sampResult[Array])
 
 # cramervonmises
 
@@ -86,6 +89,7 @@ assert_type(cramervonmises(_f64_1d, "norm").statistic, np.float64)
 assert_type(cramervonmises(_f64_1d, "norm").pvalue, np.float64)
 
 assert_type(cramervonmises(_f64_nd, _cdf), CramerVonMisesResult[np.float64 | Any])  # pyrefly:ignore[assert-type]
+assert_type(cramervonmises(xp.ones(3), xp.abs), CramerVonMisesResult[Array])
 
 # cramervonmises_2samp
 
@@ -108,6 +112,7 @@ assert_type(cramervonmises_2samp(_f64_nd, _f64_nd), CramerVonMisesResult[np.floa
 assert_type(cramervonmises_2samp(_f64_1d, _f64_nd), CramerVonMisesResult[np.float64 | Any])  # pyrefly:ignore[assert-type]
 assert_type(cramervonmises_2samp(_f32_nd, _f32_nd), CramerVonMisesResult[np.float32 | Any])  # pyrefly:ignore[assert-type]
 assert_type(cramervonmises_2samp(_f32_1d, _f32_nd), CramerVonMisesResult[np.float32 | Any])  # pyrefly:ignore[assert-type]
+assert_type(cramervonmises_2samp(xp.arange(8.0), xp.arange(8.0)), CramerVonMisesResult[Array])
 
 # poisson_means_test
 

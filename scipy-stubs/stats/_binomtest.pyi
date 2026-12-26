@@ -1,18 +1,20 @@
 from types import ModuleType
-from typing import Generic, Literal, overload
+from typing import Any, Generic, Literal, overload
 from typing_extensions import TypeVar
 
 import numpy as np
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._common import ConfidenceInterval
 from ._typing import Alternative
+from scipy._typing import XPArray
 
 ###
 
-_NumT_co = TypeVar("_NumT_co", bound=int | onp.ArrayND[np.float64], default=int, covariant=True)
-_StatT_co = TypeVar("_StatT_co", bound=np.float64 | onp.ArrayND[np.float64], default=np.float64, covariant=True)
+_NumT_co = TypeVar("_NumT_co", bound=int | onp.ArrayND[np.float64] | XPArray, default=int, covariant=True)
+_StatT_co = TypeVar("_StatT_co", bound=np.float64 | onp.ArrayND[np.float64] | XPArray, default=np.float64, covariant=True)
 
 type _ToCountND = onp.ToArrayND[float, npc.floating64 | npc.integer]
 
@@ -33,6 +35,10 @@ class BinomTestResult(Generic[_NumT_co, _StatT_co]):
         self, /, confidence_level: float = 0.95, method: Literal["exact", "wilson", "wilsoncc"] = "exact"
     ) -> ConfidenceInterval[_StatT_co]: ...
 
+@overload  # array API
+def binomtest[ArrayT: XPArray](
+    k: ArrayT, n: XPArray | op.JustFloat | op.JustInt, p: float | XPArray = 0.5, alternative: Alternative = "two-sided"
+) -> BinomTestResult[ArrayT | Any, ArrayT]: ...
 @overload
 def binomtest(
     k: int | npc.integer, n: int | npc.integer, p: float = 0.5, alternative: Alternative = "two-sided"

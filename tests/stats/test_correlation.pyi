@@ -2,10 +2,13 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.stats import chatterjeexi, siegelslopes, spearmanrho, theilslopes
+from scipy.stats._stats_py import SignificanceResult
 
 ###
 
@@ -33,6 +36,7 @@ assert_type(chatterjeexi(_f32_1d, _f32_nd).statistic, np.float32 | Any)  # pyref
 assert_type(chatterjeexi(_f64_2d, _f64_2d, axis=(0, 1)).statistic, np.float64 | Any)
 assert_type(chatterjeexi(_f64_1d, _f64_1d, axis=None).statistic, np.float64)
 assert_type(chatterjeexi(_f64_2d, _f64_2d, axis=None).statistic, np.float64 | Any)
+assert_type(chatterjeexi(xp.arange(8.0), xp.arange(8.0)), SignificanceResult[Array])
 
 # spearmanrho
 assert_type(spearmanrho(_f64_1d, _f64_1d).statistic, np.float64)
@@ -49,6 +53,7 @@ assert_type(spearmanrho(_f32_1d, _f32_nd).statistic, np.float32 | Any)  # pyrefl
 assert_type(spearmanrho(_f64_2d, _f64_2d, axis=(0, 1)).statistic, np.float64 | Any)
 assert_type(spearmanrho(_f64_1d, _f64_1d, axis=None).statistic, np.float64)
 assert_type(spearmanrho(_f64_2d, _f64_2d, axis=None).statistic, np.float64 | Any)
+assert_type(spearmanrho(xp.arange(8.0), xp.arange(8.0)), SignificanceResult[Array])
 
 # theilslopes
 assert_type(theilslopes(_f64_1d).slope, np.float64)

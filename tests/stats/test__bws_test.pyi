@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 from optype.test import assert_subtype
 
 from scipy.stats import bws_test
@@ -40,3 +42,4 @@ assert_type(bws_test(_f64_1d, _f64_1d, axis=None), PermutationTestResult[np.floa
 assert_type(bws_test(_f64_2d, _f64_2d, axis=None), PermutationTestResult[np.float64, onp.Array1D[np.float64]])
 assert_type(bws_test(_f32_2d, _f32_2d, axis=None), PermutationTestResult[np.float32, onp.Array1D[np.float32]])
 assert_type(bws_test(_f64_nd, _f64_nd, axis=None), PermutationTestResult[np.float64, onp.Array1D[np.float64]])
+assert_type(bws_test(xp.arange(8.0), xp.arange(8.0)), PermutationTestResult[Array, Array])

@@ -1857,6 +1857,7 @@ assert_type(siegelslopes(_f64_1d), SiegelslopesResult[np.float64])
 assert_type(siegelslopes(_f64_nd, axis=None), SiegelslopesResult[np.float64])
 assert_type(siegelslopes(_f64_2d, axis=0), SiegelslopesResult[onp.Array1D[np.float64]])
 assert_type(siegelslopes(_f64_nd, keepdims=True), SiegelslopesResult[onp.ArrayND[np.float64]])
+assert_type(siegelslopes(xp.arange(8.0)), SiegelslopesResult[Array])
 
 # theilslopes
 
@@ -1864,3 +1865,4 @@ assert_type(theilslopes(_f64_1d), TheilslopesResult[np.float64])
 assert_type(theilslopes(_f64_nd, axis=None), TheilslopesResult[np.float64])
 assert_type(theilslopes(_f64_2d, axis=0), TheilslopesResult[onp.Array1D[np.float64]])
 assert_type(theilslopes(_f64_nd, keepdims=True), TheilslopesResult[onp.ArrayND[np.float64]])
+assert_type(theilslopes(xp.arange(8.0)), TheilslopesResult[Array])

@@ -6,6 +6,7 @@ import optype.numpy.compat as npc
 
 from ._resampling import PermutationMethod, PermutationTestResult
 from ._typing import Alternative
+from scipy._typing import XPArray
 
 ###
 
@@ -14,6 +15,15 @@ type _JustAnyShape = tuple[Never, Never, Never, Never]
 ###
 
 # NOTE: `?d` input can be 1d (0d result), but `Nd` input is mostly >3d (>0d result)
+@overload  # array API
+def bws_test[ArrayT: XPArray](
+    x: ArrayT,
+    y: XPArray,
+    *,
+    alternative: Alternative = "two-sided",
+    axis: int | None = 0,
+    method: PermutationMethod | None = None,
+) -> PermutationTestResult[ArrayT, ArrayT]: ...
 @overload  # Nd +f64, axis: None
 def bws_test(
     x: onp.ToArrayND[float, npc.integer],

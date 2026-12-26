@@ -11,6 +11,7 @@ import optype.numpy.compat as npc
 from ._common import ConfidenceInterval
 from ._stats_py import SignificanceResult
 from ._typing import Alternative, NanPolicy
+from scipy._typing import XPArray
 
 __all__ = [
     "barnard_exact",
@@ -38,11 +39,12 @@ type _ToCDF = (
     | Callable[Concatenate[onp.ArrayND[np.float64], ...], onp.ToFloat | onp.ToFloatND]
     | Callable[[onp.ArrayND[np.float64]], onp.ToFloat | onp.ToFloatND]
 )
+type _ToXPCDF = Callable[Concatenate[Any, ...], XPArray] | Callable[[Any], XPArray]
 type _ToCDFArgs = tuple[onp.ToFloat, ...]
 
 type _CV2Method = Literal["auto", "asymptotic", "exact"]
 
-_FloatOrNDT = TypeVar("_FloatOrNDT", bound=np.float32 | np.float64 | onp.ArrayND[np.float64], default=Any)
+_FloatOrNDT = TypeVar("_FloatOrNDT", bound=np.float32 | np.float64 | onp.ArrayND[np.float64] | XPArray, default=Any)
 
 ###
 
@@ -99,6 +101,16 @@ class BarnardExactResult:
     statistic: Final[float]
     pvalue: Final[float]
 
+@overload  # array API
+def epps_singleton_2samp[ArrayT: XPArray](
+    x: ArrayT,
+    y: XPArray,
+    t: onp.ToFloatND | XPArray = (0.4, 0.8),
+    *,
+    axis: int | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> Epps_Singleton_2sampResult[ArrayT]: ...
 @overload  # ?d +f64, ?d|1d +f64  (workaround)
 def epps_singleton_2samp(
     x: _AsF64StrictND,
@@ -199,6 +211,16 @@ def epps_singleton_2samp(
     nan_policy: NanPolicy = "propagate",
     keepdims: onp.ToBool | onp.ToTrue = False,
 ) -> Epps_Singleton_2sampResult: ...
+@overload  # array API
+def cramervonmises[ArrayT: XPArray](
+    rvs: ArrayT,
+    cdf: _ToXPCDF,
+    args: _ToCDFArgs = (),
+    *,
+    axis: int | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> CramerVonMisesResult[ArrayT]: ...
 @overload  # ?d  (workaround)
 def cramervonmises(
     rvs: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
@@ -251,6 +273,16 @@ def cramervonmises(
 ) -> CramerVonMisesResult: ...
 
 #
+@overload  # array API
+def cramervonmises_2samp[ArrayT: XPArray](
+    x: ArrayT,
+    y: XPArray,
+    method: _CV2Method = "auto",
+    *,
+    axis: int | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> CramerVonMisesResult[ArrayT]: ...
 @overload  # ?d +f64, ?d|1d +f64  (workaround)
 def cramervonmises_2samp(
     x: _AsF64StrictND,

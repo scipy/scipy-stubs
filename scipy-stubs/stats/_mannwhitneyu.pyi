@@ -7,12 +7,15 @@ import optype.numpy.compat as npc
 
 from ._resampling import PermutationMethod
 from ._typing import Alternative, NanPolicy
+from scipy._typing import XPArray
 
 ###
 
 # `Any` is used as shape-type for numpy<2.1 compatibility (because on numpy 2.0 it's invariant)
-_StatisticT_co = TypeVar("_StatisticT_co", bound=npc.floating | onp.ArrayND[npc.floating, Any], default=Any, covariant=True)
-_PValueT_co = TypeVar("_PValueT_co", bound=npc.floating | onp.ArrayND[npc.floating, Any], default=Any, covariant=True)
+_StatisticT_co = TypeVar(
+    "_StatisticT_co", bound=npc.floating | onp.ArrayND[npc.floating, Any] | XPArray, default=Any, covariant=True
+)
+_PValueT_co = TypeVar("_PValueT_co", bound=npc.floating | onp.ArrayND[npc.floating, Any] | XPArray, default=Any, covariant=True)
 
 type _ToInteger = npc.integer | np.bool
 type _ToFloat64 = npc.floating64 | npc.floating32 | npc.floating16 | _ToInteger
@@ -55,6 +58,18 @@ def mwu_result_object[StatT: npc.floating | onp.ArrayND[npc.floating], PValT: np
 
 # NOTE: in practice, `?d` input is mostly 1d (0d result), and `Nd` is mostly >3d input or a tuple `axis` (>0d result)
 # NOTE: `axis=None` can also be passed positionally at runtime, but that isn't done in practice, so we only accept it as keyword.
+@overload  # array API
+def mannwhitneyu[ArrayT: XPArray](
+    x: ArrayT,
+    y: XPArray,
+    use_continuity: bool = True,
+    alternative: Alternative = "two-sided",
+    axis: int | tuple[int, ...] | None = 0,
+    method: _MannWhitneyUMethod = "auto",
+    *,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> MannwhitneyuResult[ArrayT, ArrayT]: ...
 @overload  # ?d ~f64, +f64
 def mannwhitneyu(
     x: onp.ArrayND[_AsFloat64, _JustAnyShape],
