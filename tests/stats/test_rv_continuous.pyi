@@ -16,39 +16,39 @@ def _f2c(x: float, /) -> complex: ...
 
 ###
 
-mydist = rv_continuous(name="mydist")
+_mydist = rv_continuous(name="mydist")
 assert_type(rv_continuous(a=_i64, b=_f32, xtol=_f32), rv_continuous)
 
 ###
 # rvs
 
 # scalar size (default)
-assert_type(mydist.rvs(), np.float64)
-assert_type(mydist.rvs(0.5), np.float64)
-assert_type(mydist.rvs(0.5, 0.1), np.float64)
-assert_type(mydist.rvs(0.5, 0.1, 1.2), np.float64)
-assert_type(mydist.rvs(loc=0), np.float64)
-assert_type(mydist.rvs(scale=1), np.float64)
-assert_type(mydist.rvs(s=0.5), np.float64)
+assert_type(_mydist.rvs(), np.float64)
+assert_type(_mydist.rvs(0.5), np.float64)
+assert_type(_mydist.rvs(0.5, 0.1), np.float64)
+assert_type(_mydist.rvs(0.5, 0.1, 1.2), np.float64)
+assert_type(_mydist.rvs(loc=0), np.float64)
+assert_type(_mydist.rvs(scale=1), np.float64)
+assert_type(_mydist.rvs(s=0.5), np.float64)
 
 # custom size
-assert_type(mydist.rvs(size=()), np.float64)
-assert_type(mydist.rvs(size=4), onp.Array1D[np.float64])
-assert_type(mydist.rvs(size=(4,)), onp.Array1D[np.float64])
-assert_type(mydist.rvs(size=(4, 2)), onp.Array2D[np.float64])
-assert_type(mydist.rvs(s=0.5, size=_shape_nd), onp.ArrayND[np.float64] | Any)
+assert_type(_mydist.rvs(size=()), np.float64)
+assert_type(_mydist.rvs(size=4), onp.Array1D[np.float64])
+assert_type(_mydist.rvs(size=(4,)), onp.Array1D[np.float64])
+assert_type(_mydist.rvs(size=(4, 2)), onp.Array2D[np.float64])
+assert_type(_mydist.rvs(s=0.5, size=_shape_nd), onp.ArrayND[np.float64] | Any)
 
 # batching
-assert_type(mydist.rvs(_f64_nd), onp.ArrayND[np.float64])
-assert_type(mydist.rvs(0.5, _f64_nd), onp.ArrayND[np.float64])
-assert_type(mydist.rvs(0.5, 0.1, _f64_nd), onp.ArrayND[np.float64])
-assert_type(mydist.rvs(loc=_f64_nd), onp.ArrayND[np.float64])
-assert_type(mydist.rvs(scale=_f64_nd), onp.ArrayND[np.float64])
-assert_type(mydist.rvs(s=_f64_nd), onp.ArrayND[np.float64])
+assert_type(_mydist.rvs(_f64_nd), onp.ArrayND[np.float64])
+assert_type(_mydist.rvs(0.5, _f64_nd), onp.ArrayND[np.float64])
+assert_type(_mydist.rvs(0.5, 0.1, _f64_nd), onp.ArrayND[np.float64])
+assert_type(_mydist.rvs(loc=_f64_nd), onp.ArrayND[np.float64])
+assert_type(_mydist.rvs(scale=_f64_nd), onp.ArrayND[np.float64])
+assert_type(_mydist.rvs(s=_f64_nd), onp.ArrayND[np.float64])
 
 ###
 # expect
 
-assert_type(mydist.expect(), np.float64)
-assert_type(mydist.expect(limlst=100, maxp1=100), np.float64)
-assert_type(mydist.expect(_f2c, complex_func=True), np.complex128)
+assert_type(_mydist.expect(), np.float64)
+assert_type(_mydist.expect(limlst=100, maxp1=100), np.float64)
+assert_type(_mydist.expect(_f2c, complex_func=True), np.complex128)

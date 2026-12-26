@@ -26,9 +26,9 @@ assert_type(chi2_contingency(_f64_2d, lambda_="log-likelihood"), Chi2Contingency
 
 ###
 
-res = chi2_contingency(_f64_2d)
-assert_type(res.statistic, np.float64)
-assert_type(res.pvalue, np.float64)
-assert_type(res.dof, int | Any)
-assert_type(res.expected_freq, onp.Array2D[np.float64])
-assert_type(res[3], onp.Array2D[np.float64])
+_res = chi2_contingency(_f64_2d)
+assert_type(_res.statistic, np.float64)
+assert_type(_res.pvalue, np.float64)
+assert_type(_res.dof, int | Any)
+assert_type(_res.expected_freq, onp.Array2D[np.float64])
+assert_type(_res[3], onp.Array2D[np.float64])
