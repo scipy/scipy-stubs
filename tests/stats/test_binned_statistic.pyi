@@ -4,6 +4,7 @@ from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
+import optype.numpy.compat as npc
 from optype.test import assert_subtype
 
 from scipy.stats import binned_statistic, binned_statistic_2d, binned_statistic_dd
@@ -62,7 +63,7 @@ assert_subtype[onp.Array[tuple[int] | tuple[int, int], np.float64 | np.complex12
 assert_type(binned_statistic(_f64_1d, _f64_nd).statistic, onp.ArrayND[np.float64, tuple[int, *tuple[Any, ...]]])
 
 # unsupported `values` dtypes fall back to a gradual result; on numpy<2.2 `longdouble` is `floating[Any]`, so it matches `_AsF64`
-assert_subtype[onp.ArrayND[np.float64 | np.complex128]](binned_statistic(_f64_1d, _g_1d, "median").statistic)
+assert_subtype[onp.ArrayND[npc.inexact]](binned_statistic(_f64_1d, _g_1d, "median").statistic)
 
 assert_type(binned_statistic(_f64_1d, _f64_1d, range=_py_i_1d).statistic, onp.Array1D[np.float64])
 assert_type(binned_statistic(_f64_1d, _f64_1d, range=_py_i_2d).statistic, onp.Array1D[np.float64])
@@ -102,7 +103,7 @@ assert_subtype[onp.Array[tuple[int, int] | tuple[int, int, int], np.float64 | np
     binned_statistic_2d(_f64_1d, _f64_1d, _c128_nd, "sum").statistic
 )
 assert_type(binned_statistic_2d(_f64_1d, _f64_1d, _f64_nd).statistic, onp.ArrayND[np.float64, tuple[int, int, *tuple[Any, ...]]])
-assert_subtype[onp.ArrayND[np.float64 | np.complex128]](binned_statistic_2d(_f64_1d, _f64_1d, _g_1d, "median").statistic)
+assert_subtype[onp.ArrayND[npc.inexact]](binned_statistic_2d(_f64_1d, _f64_1d, _g_1d, "median").statistic)
 
 assert_type(binned_statistic_2d(_f64_1d, _f64_1d, _f64_1d, range=_py_i_2d).statistic, onp.Array2D[np.float64])
 
@@ -133,7 +134,7 @@ assert_type(binned_statistic_dd(_f64_2d, _c128_1d, _to_c128_c).statistic, onp.Ar
 
 assert_type(binned_statistic_dd(_f64_2d, _c128_nd, "sum", expand_binnumbers=True).statistic, onp.ArrayND[np.complex128])
 
-assert_subtype[onp.ArrayND[np.float64 | np.complex128]](binned_statistic_dd(_f64_2d, _g_1d, "median").statistic)
+assert_subtype[onp.ArrayND[npc.inexact]](binned_statistic_dd(_f64_2d, _g_1d, "median").statistic)
 
 _dd_result = binned_statistic_dd(_f64_2d, _f64_1d)
 assert_type(binned_statistic_dd(_f64_2d, _c128_1d, binned_statistic_result=_dd_result).statistic, onp.ArrayND[np.complex128])
