@@ -7,6 +7,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from scipy._lib._util import _RichResult
+from scipy._typing import XPArray
 
 ###
 
@@ -18,6 +19,8 @@ type _FunArgs[ShapeT: tuple[int, ...]] = (
     Callable[Concatenate[onp.ArrayND[np.float64, ShapeT], ...], onp.ArrayND[npc.floating]]
     | Callable[[onp.ArrayND[np.float64, ShapeT]], onp.ArrayND[npc.floating]]
 )
+
+type _XPFunc = Callable[Concatenate[Any, ...], XPArray] | Callable[[Any], XPArray]
 
 type _F64OrND[ShapeT: tuple[int, ...]] = np.float64 | onp.ArrayND[np.float64, ShapeT] | Any
 
@@ -61,9 +64,35 @@ class _BracketRootResult[ShapeT: tuple[int, ...]](_ResultBase[ShapeT, _Tuple2[_F
 @final
 class _BracketMinResult[ShapeT: tuple[int, ...]](_ResultBase[ShapeT, _Tuple3[_F64OrND[ShapeT]]]): ...
 
+@type_check_only
+class _BracketResultXP[ArrayT: XPArray, BrackT](_RichResult):
+    success: ArrayT
+    status: ArrayT
+    nfev: ArrayT
+    nit: ArrayT
+    bracket: BrackT
+    f_bracket: BrackT
+
+@type_check_only
+class _FindResultXP[ArrayT: XPArray, BrackT](_BracketResultXP[ArrayT, BrackT]):
+    x: ArrayT
+    f_x: ArrayT
+
 ###
 
-# TODO(@jorenham): array-api support
+@overload  # array API
+def find_root[ArrayT: XPArray](
+    f: _XPFunc,
+    init: tuple[ArrayT, XPArray],
+    /,
+    *,
+    args: object = (),
+    kwargs: Mapping[str, object] | None = None,
+    tolerances: _Tolerances | None = None,
+    maxiter: onp.ToJustInt | None = None,
+    callback: Callable[[_FindResultXP[ArrayT, _Tuple2[ArrayT]]], None] | None = None,
+    preserve_shape: bool = False,
+) -> _FindResultXP[ArrayT, _Tuple2[ArrayT]]: ...
 @overload
 def find_root[ShapeT: tuple[int, ...]](
     f: Callable[[onp.ArrayND[np.float64, ShapeT]], onp.ArrayND[npc.floating]],
@@ -117,7 +146,20 @@ def find_root(
     preserve_shape: bool,
 ) -> _FindRootResult[tuple[Any, ...]]: ...
 
-# TODO(@jorenham): array-api support
+#
+@overload  # array API
+def find_minimum[ArrayT: XPArray](
+    f: _XPFunc,
+    init: tuple[ArrayT, XPArray, XPArray],
+    /,
+    *,
+    args: object = (),
+    kwargs: Mapping[str, object] | None = None,
+    tolerances: _Tolerances | None = None,
+    maxiter: onp.ToJustInt = 100,
+    callback: Callable[[_FindResultXP[ArrayT, _Tuple3[ArrayT]]], None] | None = None,
+    preserve_shape: bool = False,
+) -> _FindResultXP[ArrayT, _Tuple3[ArrayT]]: ...
 @overload
 def find_minimum[ShapeT: tuple[int, ...]](
     f: Callable[[onp.ArrayND[np.float64, ShapeT]], onp.ArrayND[npc.floating]],
@@ -171,7 +213,21 @@ def find_minimum(
     preserve_shape: bool,
 ) -> _FindMinResult[tuple[Any, ...]]: ...
 
-# TODO(@jorenham): array-api support
+#
+@overload  # array API
+def bracket_root[ArrayT: XPArray](
+    f: _XPFunc,
+    xl0: ArrayT,
+    xr0: onp.ToFloat | XPArray | None = None,
+    *,
+    xmin: onp.ToFloat | XPArray | None = None,
+    xmax: onp.ToFloat | XPArray | None = None,
+    factor: onp.ToFloat | XPArray | None = None,
+    args: object = (),
+    kwargs: Mapping[str, object] | None = None,
+    maxiter: onp.ToJustInt = 1_000,
+    preserve_shape: bool = False,
+) -> _BracketResultXP[ArrayT, _Tuple2[ArrayT]]: ...
 @overload
 def bracket_root[ShapeT: tuple[int, ...]](
     f: Callable[[onp.ArrayND[np.float64, ShapeT]], onp.ArrayND[npc.floating]],
@@ -229,7 +285,22 @@ def bracket_root(
     preserve_shape: bool,
 ) -> _BracketRootResult[tuple[Any, ...]]: ...
 
-# TODO(@jorenham): array-api support
+#
+@overload  # array API
+def bracket_minimum[ArrayT: XPArray](
+    f: _XPFunc,
+    xm0: ArrayT,
+    *,
+    xl0: onp.ToFloat | XPArray | None = None,
+    xr0: onp.ToFloat | XPArray | None = None,
+    xmin: onp.ToFloat | XPArray | None = None,
+    xmax: onp.ToFloat | XPArray | None = None,
+    factor: onp.ToFloat | XPArray | None = None,
+    args: object = (),
+    kwargs: Mapping[str, object] | None = None,
+    maxiter: onp.ToJustInt = 1_000,
+    preserve_shape: bool = False,
+) -> _BracketResultXP[ArrayT, _Tuple3[ArrayT]]: ...
 @overload
 def bracket_minimum[ShapeT: tuple[int, ...]](
     f: Callable[[onp.ArrayND[np.float64, ShapeT]], onp.ArrayND[npc.floating]],
