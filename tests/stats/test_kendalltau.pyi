@@ -2,10 +2,13 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.stats import kendalltau
+from scipy.stats._stats_py import _CorrelationResult
 
 ###
 
@@ -87,3 +90,4 @@ assert_type(kendalltau(_f64_2d, _f64_2d, axis=1, keepdims=True).statistic, onp.A
 assert_type(kendalltau(_f64_3d, _f64_3d, axis=(1, 2), keepdims=True).statistic, onp.ArrayND[np.float64 | Any])
 
 assert_type(kendalltau(_f64_1d, _f64_1d).correlation, np.float64)
+assert_type(kendalltau(xp.arange(8.0), xp.arange(8.0)), _CorrelationResult[Array])
