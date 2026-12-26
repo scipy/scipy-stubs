@@ -29,10 +29,10 @@ _i32_nd: onp.ArrayND[np.int32]
 _f16_nd: onp.ArrayND[np.float16]
 _f32_nd: onp.ArrayND[np.float32]
 _f64_nd: onp.ArrayND[np.float64]
-_f128_nd: onp.ArrayND[np.float128]
+_f80_nd: onp.ArrayND[np.float128]
 _c64_nd: onp.ArrayND[np.complex64]
 _c128_nd: onp.ArrayND[np.complex128]
-_c256_nd: onp.ArrayND[np.complex256]
+_c160_nd: onp.ArrayND[np.complex256]
 _any_nd: onp.ArrayND[Any]
 
 _i64_1d: onp.Array1D[np.int64]
@@ -66,8 +66,8 @@ assert_type(eigvals(_f32_nd, None), onp.ArrayND[np.complex64])
 # deprecated input dtypes
 assert_type(eigvals(_f16_nd), onp.ArrayND[np.complex64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(eigvals(_f16_nd, _f64_nd), onp.ArrayND[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(eigvals(_f128_nd), onp.ArrayND[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(eigvals(_f32_nd, _f128_nd), onp.ArrayND[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(eigvals(_f80_nd), onp.ArrayND[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(eigvals(_f32_nd, _f80_nd), onp.ArrayND[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_subtype[onp.ArrayND[np.complex128]](eigvals(_any_nd))
 assert_type(eigvals(xp.eye(3)), Array)
@@ -94,8 +94,8 @@ assert_type(eigvalsh(_f32_nd, None), onp.ArrayND[np.float32])
 # deprecated input dtypes
 assert_type(eigvalsh(_f16_nd), onp.ArrayND[np.float32])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(eigvalsh(_f16_nd, _f64_nd), onp.ArrayND[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(eigvalsh(_f128_nd), onp.ArrayND[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(eigvalsh(_f32_nd, _f128_nd), onp.ArrayND[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(eigvalsh(_f80_nd), onp.ArrayND[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(eigvalsh(_f32_nd, _f80_nd), onp.ArrayND[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_subtype[onp.ArrayND[np.float64]](eigvalsh(_any_nd))
 assert_type(eigvalsh(xp.eye(3)), Array)
@@ -122,8 +122,8 @@ assert_type(eigvalsh_tridiagonal(_py_f_1d, _py_f_1d, "i", _py_i_1d), onp.ArrayND
 assert_type(eigvalsh_tridiagonal(_f16_nd, _f16_nd), onp.ArrayND[np.float32])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(eigvalsh_tridiagonal(_f16_nd, _f64_nd), onp.ArrayND[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(eigvalsh_tridiagonal(_f64_nd, _f16_nd), onp.ArrayND[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(eigvalsh_tridiagonal(_f128_nd, _f32_nd), onp.ArrayND[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(eigvalsh_tridiagonal(_f32_nd, _f128_nd), onp.ArrayND[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(eigvalsh_tridiagonal(_f80_nd, _f32_nd), onp.ArrayND[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(eigvalsh_tridiagonal(_f32_nd, _f80_nd), onp.ArrayND[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 eigvalsh_tridiagonal(_c128_nd, _c128_nd)  # type: ignore[arg-type, type-var]  # pyright:ignore[reportArgumentType, reportCallIssue] # pyrefly:ignore[no-matching-overload]
 
@@ -154,8 +154,8 @@ assert_type(eigvals_banded(_c64_nd, select="i", select_range=[0, 2]), onp.ArrayN
 assert_type(eigvals_banded(_c128_nd, select="v", select_range=[0.5, 1.5]), onp.ArrayND[np.float64])
 
 assert_type(eigvals_banded(_f16_nd), onp.ArrayND[np.float32])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(eigvals_banded(_f128_nd), onp.ArrayND[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(eigvals_banded(_c256_nd), onp.ArrayND[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(eigvals_banded(_f80_nd), onp.ArrayND[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(eigvals_banded(_c160_nd), onp.ArrayND[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_subtype[onp.ArrayND[np.float64]](eigvals_banded(_any_nd))
 assert_subtype[onp.ArrayND[np.float64]](eigvals_banded(_any_nd, select="v", select_range=[0.5, 1.5]))
@@ -185,8 +185,8 @@ assert_type(eigh_tridiagonal(_f32_nd, _f32_nd, True, "v", _py_f_1d), onp.ArrayND
 assert_type(eigh_tridiagonal(_py_f_1d, _py_f_1d, True, "i", _py_i_1d), onp.ArrayND[np.float64])
 
 assert_type(eigh_tridiagonal(_f16_nd, _f16_nd), tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(eigh_tridiagonal(_f128_nd, _f32_nd), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(eigh_tridiagonal(_f32_nd, _f128_nd), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(eigh_tridiagonal(_f80_nd, _f32_nd), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(eigh_tridiagonal(_f32_nd, _f80_nd), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(eigh_tridiagonal(_f16_nd, _f16_nd, True), onp.ArrayND[np.float32])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 eigh_tridiagonal(_c128_nd, _c128_nd)  # type: ignore[arg-type, type-var]  # pyright:ignore[reportArgumentType, reportCallIssue] # pyrefly:ignore[no-matching-overload]
@@ -226,12 +226,12 @@ assert_type(eigh(_f32_nd, subset_by_index=[0, 1], driver="evx"), tuple[onp.Array
 assert_type(eigh(_f16_nd), tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(eigh(_f16_nd, _c64_nd), tuple[onp.ArrayND[np.float32], onp.ArrayND[np.complex64]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(eigh(_f16_nd, _f64_nd), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(eigh(_f128_nd), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(eigh(_f128_nd, _c64_nd), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.complex128]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(eigh(_c64_nd, _f128_nd), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.complex128]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(eigh(_c256_nd), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.complex128]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(eigh(_f80_nd), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(eigh(_f80_nd, _c64_nd), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.complex128]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(eigh(_c64_nd, _f80_nd), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.complex128]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(eigh(_c160_nd), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.complex128]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(eigh(_f16_nd, eigvals_only=True), onp.ArrayND[np.float32])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(eigh(_c256_nd, eigvals_only=True), onp.ArrayND[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(eigh(_c160_nd, eigvals_only=True), onp.ArrayND[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_subtype[tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]](eigh(_any_nd))
 assert_subtype[onp.ArrayND[np.float64]](eigh(_any_nd, eigvals_only=True))
@@ -276,8 +276,8 @@ assert_type(
 
 assert_type(eig(_f16_nd), tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.complex64]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(eig(_f32_nd, _f16_nd), tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.complex64]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(eig(_f128_nd), tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(eig(_c256_nd), tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(eig(_f80_nd), tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(eig(_c160_nd), tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(eig(_f16_nd, right=False), onp.ArrayND[np.complex64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_subtype[tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]]](eig(_any_nd))
@@ -314,10 +314,10 @@ assert_type(eig_banded(_c64_nd, eigvals_only=True, select="v", select_range=_py_
 assert_type(eig_banded(_f64_nd, True, True, select="i", select_range=_py_i_1d), onp.ArrayND[np.float64])
 
 assert_type(eig_banded(_f16_nd), tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(eig_banded(_f128_nd), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(eig_banded(_c256_nd), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.complex128]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(eig_banded(_f80_nd), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(eig_banded(_c160_nd), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.complex128]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(eig_banded(_f16_nd, eigvals_only=True), onp.ArrayND[np.float32])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(eig_banded(_c256_nd, eigvals_only=True), onp.ArrayND[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(eig_banded(_c160_nd, eigvals_only=True), onp.ArrayND[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_subtype[tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]](eig_banded(_any_nd))
 assert_subtype[onp.ArrayND[np.float64]](eig_banded(_any_nd, True, True))
@@ -343,8 +343,8 @@ assert_type(hessenberg(_c64_nd, True), tuple[onp.ArrayND[np.complex64], onp.Arra
 assert_type(hessenberg(_c128_nd, calc_q=True), tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]])
 
 assert_type(hessenberg(_f16_nd), onp.ArrayND[np.float32])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(hessenberg(_f128_nd), onp.ArrayND[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(hessenberg(_c256_nd), onp.ArrayND[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(hessenberg(_f80_nd), onp.ArrayND[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(hessenberg(_c160_nd), onp.ArrayND[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_subtype[onp.ArrayND[np.float64]](hessenberg(_any_nd))
 assert_subtype[tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]](hessenberg(_any_nd, True))

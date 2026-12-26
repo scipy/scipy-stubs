@@ -29,7 +29,7 @@ _c128_2d: onp.Array2D[np.complex128]
 _f64_3d: onp.Array3D[np.float64]
 _c128_3d: onp.Array3D[np.complex128]
 
-_b1_nd: onp.ArrayND[np.bool]
+_bool_nd: onp.ArrayND[np.bool]
 _f16_nd: onp.ArrayND[np.float16]
 _f64_nd: onp.ArrayND[np.float64]
 _f32_nd: onp.ArrayND[np.float32]
@@ -37,7 +37,7 @@ _f80_nd: onp.ArrayND[np.float128]
 _i32_nd: onp.ArrayND[np.int32]
 _c64_nd: onp.ArrayND[np.complex64]
 _c128_nd: onp.ArrayND[np.complex128]
-_c256_nd: onp.ArrayND[np.complex256]
+_c160_nd: onp.ArrayND[np.complex256]
 _any_nd: onp.ArrayND[Any]
 
 _py_f_1d: list[float]
@@ -71,10 +71,10 @@ assert_type(norm([3.0, 4.0]), float)
 assert_subtype[float](norm(_any_nd))
 assert_type(norm(_f32_nd), float | np.float32)
 assert_type(norm(_c64_nd), float | np.float32)
-assert_type(norm(_b1_nd), np.float64 | Any)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(norm(_bool_nd), np.float64 | Any)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(norm(_f16_nd), np.float64 | Any)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(norm(_f80_nd), np.float64 | Any)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(norm(_c256_nd), np.float64 | Any)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(norm(_c160_nd), np.float64 | Any)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_type(norm(_f64_nd, keepdims=True), onp.ArrayND[np.float64])
 assert_type(norm(_f64_nd, None, 0, keepdims=True), onp.ArrayND[np.float64])
@@ -83,7 +83,7 @@ assert_type(norm(_py_f_2d, keepdims=True), onp.ArrayND[np.float64])
 assert_type(norm(_f32_nd, keepdims=True), onp.ArrayND[np.float32])
 assert_type(norm(_c64_nd, keepdims=True), onp.ArrayND[np.float32])
 assert_type(norm(_f80_nd, keepdims=True), onp.ArrayND[np.float64 | Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(norm(_c256_nd, keepdims=True), onp.ArrayND[np.float64 | Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(norm(_c160_nd, keepdims=True), onp.ArrayND[np.float64 | Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_type(norm(_f64_2d, keepdims=True), onp.Array2D[np.float64])
 assert_type(norm(_f32_2d, keepdims=True), onp.Array2D[np.float32])
@@ -96,10 +96,10 @@ assert_subtype[onp.ArrayND[np.float64]](norm(_c128_nd, axis=0))
 assert_type(norm(_py_f_2d, axis=0), onp.Array1D[np.float64])
 assert_type(norm(_f32_2d, axis=0), onp.ArrayND[np.float32])
 assert_subtype[onp.ArrayND[np.float32]](norm(_c64_nd, axis=0))
-assert_type(norm(_b1_nd, axis=0), onp.ArrayND[np.float64 | Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(norm(_bool_nd, axis=0), onp.ArrayND[np.float64 | Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(norm(_f16_nd, axis=0), onp.ArrayND[np.float64 | Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(norm(_f80_nd, axis=0), onp.ArrayND[np.float64 | Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(norm(_c256_nd, axis=0), onp.ArrayND[np.float64 | Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(norm(_c160_nd, axis=0), onp.ArrayND[np.float64 | Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(norm(_py_f_1d, axis=0), np.float64)
 assert_type(norm(_f64_2d, axis=(0, 1)), np.float64)
 assert_type(norm(_f32_1d, axis=0), np.float32)

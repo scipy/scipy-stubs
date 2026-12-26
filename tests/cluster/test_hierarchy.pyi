@@ -45,11 +45,11 @@ from scipy.cluster.hierarchy import (
 
 ###
 
-_py_str_1d: list[str]
-_py_int_1d: list[int]
-_py_float_1d: list[float]
-_py_complex_1d: list[complex]
-_py_float_2d: list[list[float]]
+_py_s_1d: list[str]
+_py_i_1d: list[int]
+_py_f_1d: list[float]
+_py_c_1d: list[complex]
+_py_f_2d: list[list[float]]
 
 _i32_1d: onp.Array1D[np.int32]
 _i64_1d: onp.Array1D[np.int64]
@@ -71,7 +71,7 @@ assert_type(fcluster(linkage(xp.ones(3)), 1.5), Array)
 # fclusterdata
 assert_type(fclusterdata(_f64_2d, 1.5), onp.Array1D[np.int32])
 assert_type(fclusterdata(_f64_2d, t=1.5), onp.Array1D[np.int32])
-assert_type(fclusterdata(_f64_2d, 1.5, "inconsistent", R=_py_float_2d), onp.Array1D[np.int32])
+assert_type(fclusterdata(_f64_2d, 1.5, "inconsistent", R=_py_f_2d), onp.Array1D[np.int32])
 assert_type(fclusterdata(xp.ones((3, 2)), 1.5), Array)
 # leaders
 assert_type(leaders(_f64_2d, _i32_1d), tuple[onp.Array1D[np.int32], onp.Array1D[np.int32]])
@@ -109,8 +109,8 @@ assert_type(cophenet(_f64_2d, _f64_1d), tuple[np.float64, onp.Array1D[np.float64
 assert_type(cophenet(_f64_2d, _f80_1d), tuple[np.longdouble, onp.Array1D[np.float64]])
 assert_type(cophenet(_f64_2d, _c128_1d), tuple[np.complex128, onp.Array1D[np.float64]])
 assert_type(cophenet(_f64_2d, _c160_1d), tuple[np.clongdouble, onp.Array1D[np.float64]])
-assert_type(cophenet(_f64_2d, _py_float_1d), tuple[np.float64, onp.Array1D[np.float64]])
-assert_type(cophenet(_f64_2d, _py_complex_1d), tuple[np.complex128, onp.Array1D[np.float64]])
+assert_type(cophenet(_f64_2d, _py_f_1d), tuple[np.float64, onp.Array1D[np.float64]])
+assert_type(cophenet(_f64_2d, _py_c_1d), tuple[np.complex128, onp.Array1D[np.float64]])
 assert_type(cophenet(linkage(xp.ones(3))), Array)
 assert_type(cophenet(linkage(xp.ones(3)), xp.ones(3)), tuple[Array, Array])
 # {from,to}_mlab_linkage
@@ -141,7 +141,7 @@ assert_type(dendrogram(_f64_2d)["dcoord"], list[list[float]])
 assert_type(dendrogram(_f64_2d)["ivl"], list[str | Any])
 assert_type(dendrogram(_f64_2d)["leaves"], list[int])
 assert_type(dendrogram(_f64_2d)["leaves_color_list"], list[str])
-assert_type(dendrogram(_f64_2d, labels=_py_int_1d)["leaves"], list[int])
+assert_type(dendrogram(_f64_2d, labels=_py_i_1d)["leaves"], list[int])
 assert_type(dendrogram(_f64_2d, truncate_mode="mtica")["leaves"], list[int])
 assert_type(dendrogram(_f64_2d, truncate_mode="none")["leaves"], list[int])
 assert_type(dendrogram(linkage(xp.ones(3)))["leaves"], list[int])
@@ -166,7 +166,7 @@ assert_type(cut_tree(_f64_2d, n_clusters=3), onp.Array2D[np.int64])
 assert_type(cut_tree(_f64_2d, height=0.5), onp.Array2D[np.int64])
 assert_type(cut_tree(linkage(xp.ones(3))), Array)
 # optimal_leaf_order
-assert_type(optimal_leaf_ordering(_f64_2d, _py_float_2d), onp.Array2D[np.float64])
+assert_type(optimal_leaf_ordering(_f64_2d, _py_f_2d), onp.Array2D[np.float64])
 assert_type(optimal_leaf_ordering(linkage(xp.ones(3)), xp.ones(3)), Array)
 
 ###
@@ -205,8 +205,8 @@ assert_type(num_obs_linkage(linkage(xp.ones(3))), int)
 # DisjointSet
 
 # DisjointSet(Iterable[T]) produces a DisjointSet[T] with universal set of type T.
-assert_type(DisjointSet(_py_str_1d), DisjointSet[str])
-assert_type(DisjointSet(_py_int_1d), DisjointSet[int])
+assert_type(DisjointSet(_py_s_1d), DisjointSet[str])
+assert_type(DisjointSet(_py_i_1d), DisjointSet[int])
 # NOTE: `assert_type` fails with numpy arrays for numpy<2.2
 assert_subtype[DisjointSet[np.int32]](DisjointSet(_i32_1d))
 assert_subtype[DisjointSet[np.int64]](DisjointSet(_i64_1d))

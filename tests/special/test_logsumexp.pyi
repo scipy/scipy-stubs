@@ -13,7 +13,7 @@ _py_f_1d: list[float]
 _py_if_1d: list[int | float]
 _py_c_1d: list[complex]
 
-_b1_1d: onp.Array1D[np.bool]
+_bool_1d: onp.Array1D[np.bool]
 _f16_0d: np.float16
 _f16_1d: np.ndarray[tuple[int], np.dtype[np.float16]]
 _f32_0d: np.float32
@@ -92,7 +92,7 @@ assert_type(logsumexp(_c64_1d, b=_c64_1d), np.complex64)
 assert_type(logsumexp(_c64_0d, b=_c128_0d), onp.ArrayND[np.complex128 | Any] | Any)
 assert_type(logsumexp(_c64_1d, b=_c128_1d), onp.ArrayND[np.complex128 | Any] | Any)
 assert_type(logsumexp(_f16_1d, b=_f16_1d, return_sign=True), tuple[np.float16, np.float16])
-assert_type(logsumexp(_f16_1d, b=_b1_1d, return_sign=True), tuple[np.float16, np.float16])
+assert_type(logsumexp(_f16_1d, b=_bool_1d, return_sign=True), tuple[np.float16, np.float16])
 assert_type(
     logsumexp(_f16_1d, b=_py_f_1d, return_sign=True),
     tuple[onp.ArrayND[np.float64 | Any] | Any, onp.ArrayND[np.float64 | Any] | Any],

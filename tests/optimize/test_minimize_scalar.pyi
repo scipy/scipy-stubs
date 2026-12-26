@@ -17,8 +17,8 @@ def _custmin(
 _bracket: None
 _bounds: tuple[float, float]
 _options: dict[str, float]
-_arr_0d: onp.Array0D[np.float64]
-_arr_1d: onp.Array1D[np.float64]
+_f64_0d: onp.Array0D[np.float64]
+_f64_1d: onp.Array1D[np.float64]
 
 _res = minimize_scalar(_f)
 assert_type(_res.success, bool)
@@ -37,10 +37,10 @@ _res = minimize_scalar(_f, bounds=_bounds, method="Bounded")
 
 _res = minimize_scalar(_f, bracket=[0, 2])
 _res = minimize_scalar(_f, bracket=[0, 1, 2])
-_res = minimize_scalar(_f, bracket=_arr_1d)
+_res = minimize_scalar(_f, bracket=_f64_1d)
 _res = minimize_scalar(_f, bounds=[0, 2], method="bounded")
-_res = minimize_scalar(_f, bounds=_arr_1d, method="bounded")
-_res = minimize_scalar(_f, bounds=(0, _arr_0d), method="bounded")
+_res = minimize_scalar(_f, bounds=_f64_1d, method="bounded")
+_res = minimize_scalar(_f, bounds=(0, _f64_0d), method="bounded")
 _res = minimize_scalar(_f, options={"disp": True})
 
 # https://github.com/scipy/scipy-stubs/issues/465
@@ -52,5 +52,5 @@ _res = minimize_scalar(_f_nd)
 _res = minimize_scalar(_f_nd, bounds=_bounds)
 
 assert_type(minimize_scalar(_f, _bracket, _bounds, (), _custmin), OptimizeResult)
-assert_type(minimize_scalar(_f, bracket=_arr_1d, method=_custmin), OptimizeResult)
+assert_type(minimize_scalar(_f, bracket=_f64_1d, method=_custmin), OptimizeResult)
 _res = minimize_scalar(_f, options=_options)

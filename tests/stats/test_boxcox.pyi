@@ -18,14 +18,14 @@ from scipy.stats import boxcox, boxcox_llf, boxcox_normmax, boxcox_normplot
 _i64_0d: np.int64
 _f64_0d: np.float64
 
-_py_float_1d: list[float]
+_py_f_1d: list[float]
 _i8_1d: onp.Array1D[np.int8]
 _f16_1d: onp.Array1D[np.float16]
 _f32_1d: onp.Array1D[np.float32]
 _f64_1d: onp.Array1D[np.float64]
 _floating_1d: onp.Array1D[npc.floating]
 
-_py_float_2d: list[list[float]]
+_py_f_2d: list[list[float]]
 _i8_2d: onp.Array2D[np.int8]
 _f16_2d: onp.Array2D[np.float16]
 _f32_2d: onp.Array2D[np.float32]
@@ -46,38 +46,38 @@ _custom_optimizer: Callable[[Callable[[float], Any]], _CustomResult]
 
 # boxcox_llf
 
-assert_type(boxcox_llf(0.5, _py_float_1d), np.float64)
+assert_type(boxcox_llf(0.5, _py_f_1d), np.float64)
 assert_type(boxcox_llf(0.5, _i8_1d), np.float64)
 assert_type(boxcox_llf(0.5, _f16_1d), np.float16)
 assert_type(boxcox_llf(0.5, _f32_1d), np.float32)
 assert_type(boxcox_llf(0.5, _f64_1d), np.float64)
 assert_type(boxcox_llf(0.5, _floating_1d), npc.floating)
 
-assert_type(boxcox_llf(0.5, _py_float_1d, axis=None), np.float64)
+assert_type(boxcox_llf(0.5, _py_f_1d, axis=None), np.float64)
 assert_type(boxcox_llf(0.5, _i8_1d, axis=None), np.float64)
 assert_type(boxcox_llf(0.5, _f16_1d, axis=None), np.float16)
 assert_type(boxcox_llf(0.5, _f32_1d, axis=None), np.float32)
 assert_type(boxcox_llf(0.5, _f64_1d, axis=None), np.float64)
 
-assert_type(boxcox_llf(0.5, _py_float_1d, keepdims=True), onp.ArrayND[np.float64])
+assert_type(boxcox_llf(0.5, _py_f_1d, keepdims=True), onp.ArrayND[np.float64])
 assert_type(boxcox_llf(0.5, _i8_1d, keepdims=True), onp.ArrayND[np.float64])
 assert_type(boxcox_llf(0.5, _f16_1d, keepdims=True), onp.ArrayND[np.float16])
 assert_type(boxcox_llf(0.5, _f32_1d, keepdims=True), onp.ArrayND[np.float32])
 assert_type(boxcox_llf(0.5, _f64_1d, keepdims=True), onp.ArrayND[np.float64])
 
-assert_type(boxcox_llf(0.5, _py_float_2d), onp.Array1D[np.float64])
+assert_type(boxcox_llf(0.5, _py_f_2d), onp.Array1D[np.float64])
 assert_type(boxcox_llf(0.5, _i8_2d), onp.Array1D[np.float64])
 assert_type(boxcox_llf(0.5, _f16_2d), onp.Array1D[np.float16])
 assert_type(boxcox_llf(0.5, _f32_2d), onp.Array1D[np.float32])
 assert_type(boxcox_llf(0.5, _f64_2d), onp.Array1D[np.float64])
 
-assert_type(boxcox_llf(0.5, _py_float_2d, axis=None), np.float64)
+assert_type(boxcox_llf(0.5, _py_f_2d, axis=None), np.float64)
 assert_type(boxcox_llf(0.5, _i8_2d, axis=None), np.float64)
 assert_type(boxcox_llf(0.5, _f16_2d, axis=None), np.float16)
 assert_type(boxcox_llf(0.5, _f32_2d, axis=None), np.float32)
 assert_type(boxcox_llf(0.5, _f64_2d, axis=None), np.float64)
 
-assert_type(boxcox_llf(0.5, _py_float_2d, keepdims=True), onp.ArrayND[np.float64])
+assert_type(boxcox_llf(0.5, _py_f_2d, keepdims=True), onp.ArrayND[np.float64])
 assert_type(boxcox_llf(0.5, _i8_2d, axis=(0, 1), keepdims=True), onp.ArrayND[np.float64])
 assert_type(boxcox_llf(0.5, _f16_2d, keepdims=True), onp.ArrayND[np.float16])
 assert_type(boxcox_llf(0.5, _f32_2d, keepdims=True), onp.ArrayND[np.float32])
@@ -103,7 +103,7 @@ assert_type(boxcox(_f16_1d, alpha=0.1), tuple[onp.Array1D[np.float64], np.float6
 assert_type(boxcox(_f32_1d, alpha=0.1), tuple[onp.Array1D[np.float64], np.float64, tuple[float, float]])
 assert_type(boxcox(_f64_1d, alpha=0.1), tuple[onp.Array1D[np.float64], np.float64, tuple[float, float]])
 assert_type(boxcox(_f64_2d, 0.5), onp.Array2D[np.float64])
-assert_type(boxcox(_py_float_2d, 0.5), onp.ArrayND[np.float64 | Any, tuple[int] | tuple[Any, ...]])
+assert_type(boxcox(_py_f_2d, 0.5), onp.ArrayND[np.float64 | Any, tuple[int] | tuple[Any, ...]])
 assert_type(boxcox(_f32_2d, 0.5), onp.Array2D[np.float32 | Any])
 assert_type(boxcox(_f32_2d, np.float64(0.5)), onp.Array2D[np.float64])
 

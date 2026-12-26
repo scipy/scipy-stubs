@@ -23,7 +23,7 @@ _f32_1d: onp.Array1D[np.float32]
 _f32_nd: onp.ArrayND[np.float32]
 _i32_1d: onp.Array1D[np.int32]
 _i32_nd: onp.ArrayND[np.int32]
-_b_2d: onp.Array2D[np.bool]
+_bool_2d: onp.Array2D[np.bool]
 _i_2d: onp.Array2D[np.intp]
 
 _i64: np.int64
@@ -250,7 +250,7 @@ assert_type(_csr_arr[None, 0], csr_array[_ScalarType, tuple[int, int]])
 assert_type(_csr_arr[_py_i_1d, _py_i_1d], np.ndarray[tuple[int], np.dtype[_ScalarType]])
 assert_type(_csr_arr[_i_2d, _i_2d], csr_array[_ScalarType, tuple[int, int]])
 assert_type(_csr_arr[_csr_arr > 0], onp.Array1D[_ScalarType])
-assert_type(_csr_arr[_b_2d], onp.Array1D[_ScalarType])
+assert_type(_csr_arr[_bool_2d], onp.Array1D[_ScalarType])
 
 # pyrefly: ignore [bad-index]
 _csr_mat[None]  # type: ignore[call-overload]  # pyright: ignore[reportArgumentType, reportCallIssue]

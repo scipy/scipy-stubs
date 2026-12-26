@@ -20,11 +20,11 @@ _i64_0d: np.int64
 _f32_0d: np.float32
 _f64_arr_0d: onp.Array0D[np.float64]
 
-_float_1d: list[float]
-_float_2d: list[list[float]]
+_py_f_1d: list[float]
+_py_f_2d: list[list[float]]
 
-_complex_1d: list[complex]
-_complex_2d: list[list[complex]]
+_py_c_1d: list[complex]
+_py_c_2d: list[list[complex]]
 
 _i8_1d: onp.Array1D[np.int8]
 _i64_1d: onp.Array1D[np.int64]
@@ -54,11 +54,11 @@ _c128_nd: onp.ArrayND[np.complex128]
 ###
 # trapezoid
 
-assert_type(trapezoid(_float_1d), np.float64)
-assert_type(trapezoid(_float_2d), onp.Array1D[np.float64])
+assert_type(trapezoid(_py_f_1d), np.float64)
+assert_type(trapezoid(_py_f_2d), onp.Array1D[np.float64])
 
-assert_type(trapezoid(_complex_1d), np.complex128)
-assert_type(trapezoid(_complex_2d), onp.Array1D[np.complex128])
+assert_type(trapezoid(_py_c_1d), np.complex128)
+assert_type(trapezoid(_py_c_2d), onp.Array1D[np.complex128])
 
 assert_type(trapezoid(_i64_1d), np.float64)
 assert_type(trapezoid(_i64_2d), onp.Array1D[np.float64])
@@ -87,11 +87,11 @@ assert_type(trapezoid(xp.arange(5.0), xp.arange(5.0)), Array)
 ###
 # simpson
 
-assert_type(simpson(_float_1d), np.float64)
-assert_type(simpson(_float_2d), onp.Array1D[np.float64])
+assert_type(simpson(_py_f_1d), np.float64)
+assert_type(simpson(_py_f_2d), onp.Array1D[np.float64])
 
-assert_type(simpson(_complex_1d), np.complex128)
-assert_type(simpson(_complex_2d), onp.Array1D[np.complex128])
+assert_type(simpson(_py_c_1d), np.complex128)
+assert_type(simpson(_py_c_2d), onp.Array1D[np.complex128])
 
 assert_type(simpson(_i64_1d), np.float64)
 assert_type(simpson(_i64_2d), onp.Array1D[np.float64])
@@ -134,13 +134,13 @@ assert_type(simpson(xp.arange(5.0)), Array)
 ###
 # romb
 
-assert_type(romb(_float_1d), np.float64)
-assert_type(romb(_float_2d), onp.Array1D[np.float64])
-assert_type(romb(_float_1d, show=True), np.float64)
+assert_type(romb(_py_f_1d), np.float64)
+assert_type(romb(_py_f_2d), onp.Array1D[np.float64])
+assert_type(romb(_py_f_1d, show=True), np.float64)
 assert_type(romb(_f64_1d, show=True), np.float64)
 
-assert_type(romb(_complex_1d), np.complex128)
-assert_type(romb(_complex_2d), onp.Array1D[np.complex128])
+assert_type(romb(_py_c_1d), np.complex128)
+assert_type(romb(_py_c_2d), onp.Array1D[np.complex128])
 
 assert_type(romb(_i64_1d), np.float64)
 assert_type(romb(_i64_2d), onp.Array1D[np.float64])
@@ -168,11 +168,11 @@ assert_type(romb(xp.arange(5.0)), Array)
 ###
 # cumulative_trapezoid
 
-assert_type(cumulative_trapezoid(_float_1d), onp.Array1D[np.float64])
-assert_type(cumulative_trapezoid(_float_2d), onp.Array2D[np.float64])
+assert_type(cumulative_trapezoid(_py_f_1d), onp.Array1D[np.float64])
+assert_type(cumulative_trapezoid(_py_f_2d), onp.Array2D[np.float64])
 
-assert_type(cumulative_trapezoid(_complex_1d), onp.Array1D[np.complex128])
-assert_type(cumulative_trapezoid(_complex_2d), onp.Array2D[np.complex128])
+assert_type(cumulative_trapezoid(_py_c_1d), onp.Array1D[np.complex128])
+assert_type(cumulative_trapezoid(_py_c_2d), onp.Array2D[np.complex128])
 
 assert_type(cumulative_trapezoid(_i64_1d), onp.Array1D[np.float64])
 assert_type(cumulative_trapezoid(_i64_2d), onp.Array2D[np.float64])
@@ -212,11 +212,11 @@ assert_type(cumulative_trapezoid(xp.arange(5.0), initial=0), Array)
 ###
 # cumulative_simpson
 
-assert_type(cumulative_simpson(_float_1d), onp.Array1D[np.float64])
-assert_type(cumulative_simpson(_float_2d), onp.Array2D[np.float64])
+assert_type(cumulative_simpson(_py_f_1d), onp.Array1D[np.float64])
+assert_type(cumulative_simpson(_py_f_2d), onp.Array2D[np.float64])
 
-assert_type(cumulative_simpson(_complex_1d), onp.Array1D[np.complex128])
-assert_type(cumulative_simpson(_complex_2d), onp.Array2D[np.complex128])
+assert_type(cumulative_simpson(_py_c_1d), onp.Array1D[np.complex128])
+assert_type(cumulative_simpson(_py_c_2d), onp.Array2D[np.complex128])
 
 assert_type(cumulative_simpson(_i64_1d), onp.Array1D[np.float64])
 assert_type(cumulative_simpson(_i64_2d), onp.Array2D[np.float64])
@@ -246,8 +246,8 @@ assert_type(cumulative_simpson(_c128_1d), onp.Array1D[np.complex128])
 assert_type(cumulative_simpson(_c128_2d), onp.Array2D[np.complex128])
 assert_type(cumulative_simpson(_c128_nd), onp.ArrayND[np.complex128])
 
-assert_type(cumulative_simpson(_float_2d, dx=_float_2d), onp.Array2D[np.float64])
-assert_type(cumulative_simpson(_f32_2d, dx=_float_2d), onp.Array2D[np.float64])
+assert_type(cumulative_simpson(_py_f_2d, dx=_py_f_2d), onp.Array2D[np.float64])
+assert_type(cumulative_simpson(_f32_2d, dx=_py_f_2d), onp.Array2D[np.float64])
 assert_type(cumulative_simpson(_f64_2d, dx=_f64_2d), onp.Array2D[np.float64])
 assert_type(cumulative_simpson(_c64_2d, dx=_f64_2d), onp.Array2D[np.complex128])
 

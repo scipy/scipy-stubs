@@ -58,8 +58,8 @@ _dtype_str: str
 _dtype_str_opt: str | None
 _dtype_any: np.dtype[Any]
 
-_int_list: list[int]
-_int_2d: list[list[int]]
+_py_i_1d: list[int]
+_py_i_2d: list[list[int]]
 _i64: np.int64
 _i64_nd: np.ndarray[tuple[int, ...], np.dtype[np.int64]]
 
@@ -87,7 +87,7 @@ assert_type(sparse.diags_array([_dense_1d, [1.0, 2.0]], offsets=[0, 1], format="
 assert_type(sparse.diags_array(_dense_1d), sparse.dia_array[_ScalarType])
 assert_type(sparse.diags_array(_dense_1d_f128), sparse.dia_array[np.float128])
 assert_type(sparse.diags_array(_dense_1d_c128), sparse.dia_array[np.complex128])
-assert_type(sparse.diags_array(_dense_2d, offsets=_int_list), sparse.dia_array[_ScalarType])
+assert_type(sparse.diags_array(_dense_2d, offsets=_py_i_1d), sparse.dia_array[_ScalarType])
 assert_type(sparse.diags_array(_dense_1d, dtype="bool"), sparse.dia_array[np.bool])
 assert_type(sparse.diags_array(_dense_2d, dtype="bool"), sparse.dia_array[np.bool])
 assert_type(sparse.diags_array(_dense_1d, dtype=int), sparse.dia_array[np.int_])
@@ -103,8 +103,8 @@ assert_type(sparse.diags_array(_dense_2d, format="csr"), sparse.csr_array[_Scala
 assert_type(sparse.diags_array(_dense_2d, format="dia"), sparse.dia_array[_ScalarType])
 assert_type(sparse.diags_array(_dense_2d, format="dok"), sparse.dok_array[_ScalarType, tuple[int, int]])
 assert_type(sparse.diags_array(_dense_2d, format="lil"), sparse.lil_array[_ScalarType])
-assert_type(sparse.diags_array(_dense_1d_list, offsets=_int_list), sparse.dia_array[_ScalarType])
-assert_type(sparse.diags_array(_dense_1d_list, offsets=_int_list, dtype=np.float128), sparse.dia_array[np.float128])
+assert_type(sparse.diags_array(_dense_1d_list, offsets=_py_i_1d), sparse.dia_array[_ScalarType])
+assert_type(sparse.diags_array(_dense_1d_list, offsets=_py_i_1d, dtype=np.float128), sparse.dia_array[np.float128])
 assert_type(sparse.diags_array(_dense_nd), sparse.dia_array[_ScalarType])
 assert_type(sparse.diags_array(_dense_nd, dtype=int), sparse.dia_array[np.int_])
 assert_type(sparse.diags_array(_dense_1d_list, offsets=_i64_nd), sparse.dia_array[_ScalarType])
@@ -121,13 +121,13 @@ assert_type(sparse.diags(_dense_1d, format="csc"), sparse.csc_matrix[_ScalarType
 assert_type(sparse.diags(_dense_1d, format="csr"), sparse.csr_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(sparse.diags(_dense_1d, format="dia"), sparse.dia_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(sparse.diags(_dense_1d, format="dok"), sparse.dok_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.diags(_dense_1d, _int_list, (5, 5), format="bsr"), sparse.bsr_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.diags(_dense_1d, _int_list, (5, 5), format="coo"), sparse.coo_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.diags(_dense_1d, _int_list, (5, 5), format="csc"), sparse.csc_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.diags(_dense_1d, _int_list, (5, 5), format="csr"), sparse.csr_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.diags(_dense_1d, _int_list, (5, 5), format="dia"), sparse.dia_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.diags(_dense_1d, _int_list, (5, 5), format="dok"), sparse.dok_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.diags(_dense_1d, _int_list, (5, 5), format="lil"), sparse.lil_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.diags(_dense_1d, _py_i_1d, (5, 5), format="bsr"), sparse.bsr_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.diags(_dense_1d, _py_i_1d, (5, 5), format="coo"), sparse.coo_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.diags(_dense_1d, _py_i_1d, (5, 5), format="csc"), sparse.csc_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.diags(_dense_1d, _py_i_1d, (5, 5), format="csr"), sparse.csr_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.diags(_dense_1d, _py_i_1d, (5, 5), format="dia"), sparse.dia_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.diags(_dense_1d, _py_i_1d, (5, 5), format="dok"), sparse.dok_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.diags(_dense_1d, _py_i_1d, (5, 5), format="lil"), sparse.lil_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(sparse.diags(_dense_2d), sparse.dia_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(sparse.diags(_dense_2d, format="bsr"), sparse.bsr_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(sparse.diags(_dense_2d, format="coo"), sparse.coo_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
@@ -136,44 +136,44 @@ assert_type(sparse.diags(_dense_2d, format="csr"), sparse.csr_matrix[_ScalarType
 assert_type(sparse.diags(_dense_2d, format="dia"), sparse.dia_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(sparse.diags(_dense_2d, format="dok"), sparse.dok_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(sparse.diags(_dense_2d, format="lil"), sparse.lil_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.diags(_dense_1d_list, _int_list), sparse.dia_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.diags(_dense_1d_list, _py_i_1d), sparse.dia_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(sparse.diags([_dense_1d, [1.0, 2.0]], offsets=[0, 1]), sparse.dia_matrix[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(sparse.diags([_f64_1d, _c64_1d], offsets=[0, 1]), sparse.dia_matrix[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 # spdiags (legacy, `diags_array` is preferred)
-assert_type(sparse.spdiags(_dense_1d, _int_list, 4, 4), sparse.dia_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_1d, _int_list, 4, 4, format="bsr"), sparse.bsr_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_1d, _int_list, 4, 4, format="coo"), sparse.coo_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_1d, _int_list, 4, 4, format="csc"), sparse.csc_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_1d, _int_list, 4, 4, format="csr"), sparse.csr_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_1d, _int_list, 4, 4, format="dia"), sparse.dia_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_1d, _int_list, 4, 4, format="dok"), sparse.dok_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_1d, _int_list, 4, 4, format="lil"), sparse.lil_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_1d, _int_list, _shape_2d), sparse.dia_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_1d, _int_list, _shape_2d, format="bsr"), sparse.bsr_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_1d, _int_list, _shape_2d, format="coo"), sparse.coo_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_1d, _int_list, _shape_2d, format="csc"), sparse.csc_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_1d, _int_list, _shape_2d, format="csr"), sparse.csr_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_1d, _int_list, _shape_2d, format="dia"), sparse.dia_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_1d, _int_list, _shape_2d, format="dok"), sparse.dok_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_1d, _int_list, _shape_2d, format="lil"), sparse.lil_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_2d, _int_list, 4, 4), sparse.dia_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_2d, _int_list, 4, 4, format="bsr"), sparse.bsr_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_2d, _int_list, 4, 4, format="coo"), sparse.coo_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_2d, _int_list, 4, 4, format="csc"), sparse.csc_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_2d, _int_list, 4, 4, format="csr"), sparse.csr_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_2d, _int_list, 4, 4, format="dia"), sparse.dia_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_2d, _int_list, 4, 4, format="dok"), sparse.dok_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_2d, _int_list, 4, 4, format="lil"), sparse.lil_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_2d, _int_list, _shape_2d), sparse.dia_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_2d, _int_list, _shape_2d, format="bsr"), sparse.bsr_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_2d, _int_list, _shape_2d, format="coo"), sparse.coo_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_2d, _int_list, _shape_2d, format="csc"), sparse.csc_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_2d, _int_list, _shape_2d, format="csr"), sparse.csr_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_2d, _int_list, _shape_2d, format="dia"), sparse.dia_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_2d, _int_list, _shape_2d, format="dok"), sparse.dok_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_2d, _int_list, _shape_2d, format="lil"), sparse.lil_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_1d_list, _int_list, 4, 4), sparse.dia_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(sparse.spdiags(_dense_1d, _int_list, _i64, _i64), sparse.dia_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_1d, _py_i_1d, 4, 4), sparse.dia_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_1d, _py_i_1d, 4, 4, format="bsr"), sparse.bsr_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_1d, _py_i_1d, 4, 4, format="coo"), sparse.coo_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_1d, _py_i_1d, 4, 4, format="csc"), sparse.csc_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_1d, _py_i_1d, 4, 4, format="csr"), sparse.csr_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_1d, _py_i_1d, 4, 4, format="dia"), sparse.dia_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_1d, _py_i_1d, 4, 4, format="dok"), sparse.dok_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_1d, _py_i_1d, 4, 4, format="lil"), sparse.lil_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_1d, _py_i_1d, _shape_2d), sparse.dia_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_1d, _py_i_1d, _shape_2d, format="bsr"), sparse.bsr_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_1d, _py_i_1d, _shape_2d, format="coo"), sparse.coo_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_1d, _py_i_1d, _shape_2d, format="csc"), sparse.csc_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_1d, _py_i_1d, _shape_2d, format="csr"), sparse.csr_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_1d, _py_i_1d, _shape_2d, format="dia"), sparse.dia_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_1d, _py_i_1d, _shape_2d, format="dok"), sparse.dok_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_1d, _py_i_1d, _shape_2d, format="lil"), sparse.lil_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_2d, _py_i_1d, 4, 4), sparse.dia_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_2d, _py_i_1d, 4, 4, format="bsr"), sparse.bsr_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_2d, _py_i_1d, 4, 4, format="coo"), sparse.coo_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_2d, _py_i_1d, 4, 4, format="csc"), sparse.csc_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_2d, _py_i_1d, 4, 4, format="csr"), sparse.csr_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_2d, _py_i_1d, 4, 4, format="dia"), sparse.dia_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_2d, _py_i_1d, 4, 4, format="dok"), sparse.dok_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_2d, _py_i_1d, 4, 4, format="lil"), sparse.lil_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_2d, _py_i_1d, _shape_2d), sparse.dia_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_2d, _py_i_1d, _shape_2d, format="bsr"), sparse.bsr_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_2d, _py_i_1d, _shape_2d, format="coo"), sparse.coo_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_2d, _py_i_1d, _shape_2d, format="csc"), sparse.csc_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_2d, _py_i_1d, _shape_2d, format="csr"), sparse.csr_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_2d, _py_i_1d, _shape_2d, format="dia"), sparse.dia_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_2d, _py_i_1d, _shape_2d, format="dok"), sparse.dok_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_2d, _py_i_1d, _shape_2d, format="lil"), sparse.lil_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_1d_list, _py_i_1d, 4, 4), sparse.dia_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(sparse.spdiags(_dense_1d, _py_i_1d, _i64, _i64), sparse.dia_matrix[_ScalarType])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 ###
 # eye_array
@@ -268,10 +268,10 @@ assert_type(sparse.kron(_coo_3d, _coo_3d, format="coo"), sparse.coo_array[_Scala
 assert_type(sparse.kron(_sparray_nd, _sparray_nd, format="coo"), sparse.coo_array[_ScalarType, tuple[Any, ...]])
 assert_type(sparse.kron(_sparray_nd, _sparray_nd, format="csr"), sparse.csr_array[_ScalarType, tuple[Any, ...]])
 assert_type(sparse.kron(_sparray_nd, _sparray_nd, format="dok"), sparse.dok_array[_ScalarType, tuple[Any, ...]])
-assert_type(sparse.kron(_csr_arr, _int_2d), Any)
-assert_type(sparse.kron(_int_2d, _csr_mat), Any)
-assert_type(sparse.kron(_csr_arr, _int_list), Any)
-assert_type(sparse.kron(_int_list, _csr_mat), Any)
+assert_type(sparse.kron(_csr_arr, _py_i_2d), Any)
+assert_type(sparse.kron(_py_i_2d, _csr_mat), Any)
+assert_type(sparse.kron(_csr_arr, _py_i_1d), Any)
+assert_type(sparse.kron(_py_i_1d, _csr_mat), Any)
 sparse.kron(_csr_arr, [[_csr_arr, None]])  # type: ignore[arg-type, type-var]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
 assert_type(sparse.kron(_f32_2d, _f64_2d), Any)
 assert_type(sparse.kron(_f32_mat, _f64_mat), Any)
@@ -295,8 +295,8 @@ assert_type(sparse.kronsum(_any_arr, _any_arr, format="dok"), sparse.dok_array[_
 assert_type(sparse.kronsum(_any_arr, _any_arr, format="lil"), sparse.lil_array[_ScalarType])
 assert_type(sparse.kronsum(_any_arr, _dense_2d, format="lil"), sparse.lil_array[_ScalarType])
 assert_type(sparse.kronsum(_dense_2d, _any_arr, format="lil"), sparse.lil_array[_ScalarType])
-assert_type(sparse.kronsum(_csr_arr, _int_2d), Any)
-assert_type(sparse.kronsum(_int_2d, _csr_mat), Any)
+assert_type(sparse.kronsum(_csr_arr, _py_i_2d), Any)
+assert_type(sparse.kronsum(_py_i_2d, _csr_mat), Any)
 assert_type(sparse.kronsum(_f32_2d, _f64_2d), Any)
 assert_type(sparse.kronsum(_f64_mat, _f64_mat), sparse.csr_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
