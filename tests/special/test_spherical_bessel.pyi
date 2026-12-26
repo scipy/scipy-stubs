@@ -27,6 +27,7 @@ _z_i64: np.int64
 _z_i32_arr: onp.ArrayND[np.int32]
 _z_complex: complex
 _z_complex_arr: onp.ArrayND[np.complex128]
+_py_c_1d: list[complex]
 
 ###
 
@@ -48,6 +49,7 @@ assert_type(spherical_jn(_n_scalar, _z_i8), np.complex128 | Any)
 assert_type(spherical_jn(_n_scalar, _z_i64), np.float64)
 assert_type(spherical_jn(_n_scalar, _z_i32_arr), _FloatND)
 assert_type(spherical_jn(_n_scalar, [1.0, 2.0]), _FloatND)
+assert_type(spherical_jn(_n_scalar, _py_c_1d), onp.ArrayND[np.complex128 | Any])
 
 # spherical_yn
 assert_type(spherical_yn(_n_scalar, _z_float), np.float64)
@@ -61,6 +63,8 @@ assert_type(spherical_yn(_n_scalar, _z_f32), np.float32)
 assert_type(spherical_yn(_n_scalar, _z_f32_arr), onp.ArrayND[np.float32])
 assert_type(spherical_yn(_n_scalar, _z_f32_can), onp.ArrayND[np.float32])
 assert_type(spherical_yn(_n_arr, _z_f32), onp.ArrayND[np.float32])
+assert_type(spherical_yn(_n_scalar, [1.0, 2.0]), _FloatND)
+assert_type(spherical_yn(_n_scalar, _py_c_1d), onp.ArrayND[np.complex128 | Any])
 
 # spherical_in
 assert_type(spherical_in(_n_scalar, _z_float), np.float64)
@@ -74,6 +78,8 @@ assert_type(spherical_in(_n_scalar, _z_f32), np.float32)
 assert_type(spherical_in(_n_scalar, _z_f32_arr), onp.ArrayND[np.float32])
 assert_type(spherical_in(_n_scalar, _z_f32_can), onp.ArrayND[np.float32])
 assert_type(spherical_in(_n_arr, _z_f32), onp.ArrayND[np.float32])
+assert_type(spherical_in(_n_scalar, [1.0, 2.0]), _FloatND)
+assert_type(spherical_in(_n_scalar, _py_c_1d), onp.ArrayND[np.complex128 | Any])
 
 # spherical_kn
 assert_type(spherical_kn(_n_scalar, _z_float), np.float64)
@@ -87,3 +93,5 @@ assert_type(spherical_kn(_n_scalar, _z_f32), np.float32)
 assert_type(spherical_kn(_n_scalar, _z_f32_arr), onp.ArrayND[np.float32])
 assert_type(spherical_kn(_n_scalar, _z_f32_can), onp.ArrayND[np.float32])
 assert_type(spherical_kn(_n_arr, _z_f32), onp.ArrayND[np.float32])
+assert_type(spherical_kn(_n_scalar, [1.0, 2.0]), _FloatND)
+assert_type(spherical_kn(_n_scalar, _py_c_1d), onp.ArrayND[np.complex128 | Any])

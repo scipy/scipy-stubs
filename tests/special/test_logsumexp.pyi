@@ -18,11 +18,14 @@ _f16_0d: np.float16
 _f16_1d: np.ndarray[tuple[int], np.dtype[np.float16]]
 _f32_0d: np.float32
 _f32_1d: onp.Array1D[np.float32]
+_f32_can: onp.CanArrayND[np.float32]
 _f64_1d: onp.Array1D[np.float64]
 _c64_0d: np.complex64
 _c64_1d: np.ndarray[tuple[int], np.dtype[np.complex64]]
 _c128_0d: np.complex128
 _c128_1d: onp.Array1D[np.complex128]
+_c160_0d: np.complex256
+_c160_1d: onp.Array1D[np.complex256]
 
 ###
 # logsumexp
@@ -105,6 +108,15 @@ assert_type(
 assert_type(logsumexp(xp.ones(3)), Array)
 assert_type(logsumexp(xp.ones(3), axis=0, b=xp.ones(3), keepdims=True), Array)
 assert_type(logsumexp(xp.ones(3), b=2.0, return_sign=True), tuple[Array, Array])
+assert_type(logsumexp(_c160_0d, return_sign=True), tuple[np.longdouble, np.clongdouble])
+assert_type(logsumexp(_c160_0d, keepdims=True, return_sign=True), tuple[onp.ArrayND[np.longdouble], onp.ArrayND[np.clongdouble]])
+assert_type(
+    logsumexp(_c160_0d, axis=0, return_sign=True), tuple[onp.ArrayND[np.longdouble] | Any, onp.ArrayND[np.clongdouble] | Any]
+)
+assert_type(
+    logsumexp(_c160_0d, b=_c160_1d, return_sign=True),
+    tuple[onp.ArrayND[np.float64 | Any] | Any, onp.ArrayND[np.complex128 | Any] | Any],
+)
 
 # softmax
 
@@ -119,6 +131,7 @@ assert_type(softmax(_f16_1d), np.ndarray[tuple[int], np.dtype[np.float16]])
 assert_type(softmax(_c64_1d), np.ndarray[tuple[int], np.dtype[np.complex64]])
 
 assert_type(softmax(xp.ones(3)), Array)
+assert_type(softmax(_f32_can), onp.ArrayND[np.float32])
 
 # log_softmax
 
@@ -133,3 +146,4 @@ assert_type(log_softmax(_f16_1d), np.ndarray[tuple[int], np.dtype[np.float16]])
 assert_type(log_softmax(_c64_1d), np.ndarray[tuple[int], np.dtype[np.complex64]])
 
 assert_type(log_softmax(xp.ones(3)), Array)
+assert_type(log_softmax(_f32_can), onp.ArrayND[np.float32])
