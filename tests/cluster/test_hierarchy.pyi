@@ -1,9 +1,11 @@
 from collections.abc import Iterator
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
+from array_api_strict._array_object import Array
 
 from scipy.cluster.hierarchy import (
     ClusterNode,
@@ -64,18 +66,22 @@ c160_1d: onp.Array1D[npc.complexfloating160]
 assert_type(fcluster(f64_2d, 1.5), onp.Array1D[np.int32])
 assert_type(fcluster(f64_2d, t=1.5), onp.Array1D[np.int32])
 assert_type(fcluster(f64_2d, 1.5, "inconsistent", R=f64_2d), onp.Array1D[np.int32])
+assert_type(fcluster(linkage(xp.ones(3)), 1.5), Array)
 # fclusterdata
 assert_type(fclusterdata(f64_2d, 1.5), onp.Array1D[np.int32])
 assert_type(fclusterdata(f64_2d, t=1.5), onp.Array1D[np.int32])
 assert_type(fclusterdata(f64_2d, 1.5, "inconsistent", R=_py_float_2d), onp.Array1D[np.int32])
+assert_type(fclusterdata(xp.ones((3, 2)), 1.5), Array)
 # leaders
 assert_type(leaders(f64_2d, i32_1d), tuple[onp.Array1D[np.int32], onp.Array1D[np.int32]])
+assert_type(leaders(linkage(xp.ones(3)), fcluster(linkage(xp.ones(3)), 1.5)), tuple[Array, Array])
 
 ###
 
 # linkage
 assert_type(linkage(f64_1d), onp.Array2D[np.float64])
 assert_type(linkage(f64_2d), onp.Array2D[np.float64])
+assert_type(linkage(xp.ones(3)), Array)
 # linkage aliases
 assert_type(single(f64_2d), onp.Array2D[np.float64])
 assert_type(complete(f64_2d), onp.Array2D[np.float64])
@@ -84,6 +90,13 @@ assert_type(weighted(f64_2d), onp.Array2D[np.float64])
 assert_type(centroid(f64_2d), onp.Array2D[np.float64])
 assert_type(median(f64_2d), onp.Array2D[np.float64])
 assert_type(ward(f64_2d), onp.Array2D[np.float64])
+assert_type(single(xp.ones(3)), Array)
+assert_type(complete(xp.ones(3)), Array)
+assert_type(average(xp.ones(3)), Array)
+assert_type(weighted(xp.ones(3)), Array)
+assert_type(centroid(xp.ones(3)), Array)
+assert_type(median(xp.ones(3)), Array)
+assert_type(ward(xp.ones(3)), Array)
 
 ###
 
@@ -97,17 +110,25 @@ assert_type(cophenet(f64_2d, c128_1d), tuple[np.complex128, onp.Array1D[np.float
 assert_type(cophenet(f64_2d, c160_1d), tuple[np.clongdouble, onp.Array1D[np.float64]])
 assert_type(cophenet(f64_2d, py_float_1d), tuple[np.float64, onp.Array1D[np.float64]])
 assert_type(cophenet(f64_2d, py_complex_1d), tuple[np.complex128, onp.Array1D[np.float64]])
+assert_type(cophenet(linkage(xp.ones(3))), Array)
+assert_type(cophenet(linkage(xp.ones(3)), xp.ones(3)), tuple[Array, Array])
 # {from,to}_mlab_linkage
 assert_type(from_mlab_linkage(f64_2d), onp.Array2D[np.float64])
 assert_type(to_mlab_linkage(f64_2d), onp.Array2D[np.float64])
+assert_type(from_mlab_linkage(to_mlab_linkage(linkage(xp.ones(3)))), Array)
+assert_type(to_mlab_linkage(linkage(xp.ones(3))), Array)
 # inconsistent
 assert_type(inconsistent(f64_2d), onp.Array2D[np.float64])
+assert_type(inconsistent(linkage(xp.ones(3))), Array)
 # maxinconsts
 assert_type(maxinconsts(f64_2d, f64_2d), onp.Array1D[np.float64])
+assert_type(maxinconsts(linkage(xp.ones(3)), inconsistent(linkage(xp.ones(3)))), Array)
 # maxdists
 assert_type(maxdists(f64_2d), onp.Array1D[np.float64])
+assert_type(maxdists(linkage(xp.ones(3))), Array)
 # maxRstat
 assert_type(maxRstat(f64_2d, f64_2d, 0), onp.Array1D[np.float64])
+assert_type(maxRstat(linkage(xp.ones(3)), inconsistent(linkage(xp.ones(3))), 0), Array)
 
 ###
 
@@ -122,6 +143,7 @@ assert_type(dendrogram(f64_2d)["leaves_color_list"], list[str])
 assert_type(dendrogram(f64_2d, labels=py_int_1d)["leaves"], list[int])
 assert_type(dendrogram(f64_2d, truncate_mode="mtica")["leaves"], list[int])
 assert_type(dendrogram(f64_2d, truncate_mode="none")["leaves"], list[int])
+assert_type(dendrogram(linkage(xp.ones(3)))["leaves"], list[int])
 # set_link_color_palette
 assert_type(set_link_color_palette(["red", "green", "blue"]), None)
 
@@ -129,19 +151,23 @@ assert_type(set_link_color_palette(["red", "green", "blue"]), None)
 
 # leaves_list
 assert_type(leaves_list(f64_2d), onp.Array1D[np.int32])
+assert_type(leaves_list(linkage(xp.ones(3))), Array)
 # to_tree
 assert_type(to_tree(f64_2d), ClusterNode)
 assert_type(to_tree(f64_2d, False), ClusterNode)
 assert_type(to_tree(f64_2d, True), tuple[ClusterNode, list[ClusterNode]])
 assert_type(to_tree(f64_2d, False), ClusterNode)
+assert_type(to_tree(linkage(xp.ones(3))), ClusterNode)
 # cut_tree
 assert_type(cut_tree(f64_2d), onp.Array2D[np.int64])
 assert_type(cut_tree(f64_2d, n_clusters=i32_1d), onp.Array2D[np.int64])
 assert_type(cut_tree(f64_2d, height=f64_1d), onp.Array2D[np.int64])
 assert_type(cut_tree(f64_2d, n_clusters=3), onp.Array2D[np.int64])
 assert_type(cut_tree(f64_2d, height=0.5), onp.Array2D[np.int64])
+assert_type(cut_tree(linkage(xp.ones(3))), Array)
 # optimal_leaf_order
 assert_type(optimal_leaf_ordering(f64_2d, _py_float_2d), onp.Array2D[np.float64])
+assert_type(optimal_leaf_ordering(linkage(xp.ones(3)), xp.ones(3)), Array)
 
 ###
 
@@ -149,24 +175,30 @@ assert_type(optimal_leaf_ordering(f64_2d, _py_float_2d), onp.Array2D[np.float64]
 assert_type(is_valid_im(f64_2d), bool)
 assert_type(is_valid_im(c128_2d), bool)
 assert_type(is_valid_im(f64_2d, throw=True), bool)
+assert_type(is_valid_im(linkage(xp.ones(3))), bool)
 # pyrefly: ignore [no-matching-overload]
 is_valid_im(c128_2d, throw=True)  # type:ignore[call-overload]  # pyright:ignore[reportArgumentType, reportCallIssue]
 # is_valid_linkage
 assert_type(is_valid_linkage(f64_2d), bool)
 assert_type(is_valid_linkage(c128_2d), bool)
 assert_type(is_valid_linkage(f64_2d, throw=True), bool)
+assert_type(is_valid_linkage(linkage(xp.ones(3))), bool)
 # pyrefly: ignore [no-matching-overload]
 is_valid_linkage(c128_2d, throw=True)  # type:ignore[call-overload]  # pyright:ignore[reportArgumentType, reportCallIssue]
 # is_isomorphic
 assert_type(is_isomorphic(f64_1d, f64_1d), np.bool)
 assert_type(is_isomorphic(c128_1d, c128_1d), np.bool)
 assert_type(is_isomorphic(c160_1d, c160_1d), np.bool)
+assert_type(is_isomorphic(xp.ones(3), xp.ones(3)), Array)
 # is_monotonic
 assert_type(is_monotonic(f64_2d), np.bool)
+assert_type(is_monotonic(linkage(xp.ones(3))), Array)
 # corresponds
 assert_type(correspond(f64_2d, f64_1d), bool)
+assert_type(correspond(linkage(xp.ones(3)), xp.ones(3)), bool)
 # num_obs_linkage
 assert_type(num_obs_linkage(f64_2d), int)
+assert_type(num_obs_linkage(linkage(xp.ones(3))), int)
 
 ###
 
