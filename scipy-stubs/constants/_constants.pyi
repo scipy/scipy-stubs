@@ -4,6 +4,8 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import XPArray
+
 __all__ = [
     "N_A",
     "Avogadro",
@@ -365,7 +367,7 @@ kgf: Final = 9.80665
 kilogram_force: Final = kgf
 
 @overload
-def convert_temperature[ArrayLikeT: npc.inexact | onp.ArrayND[npc.inexact]](
+def convert_temperature[ArrayLikeT: npc.inexact | onp.ArrayND[npc.inexact] | XPArray](
     val: ArrayLikeT, old_scale: _TempScale, new_scale: _TempScale
 ) -> ArrayLikeT: ...
 @overload
@@ -379,7 +381,7 @@ def convert_temperature(val: onp.ToFloatND, old_scale: _TempScale, new_scale: _T
 
 #
 @overload
-def lambda2nu[ArrayLikeT: npc.inexact | onp.ArrayND[npc.inexact]](lambda_: ArrayLikeT) -> ArrayLikeT: ...
+def lambda2nu[ArrayLikeT: npc.inexact | onp.ArrayND[npc.inexact] | XPArray](lambda_: ArrayLikeT) -> ArrayLikeT: ...
 @overload
 def lambda2nu(lambda_: onp.ToInt | onp.ToJustFloat64) -> np.float64: ...
 @overload
@@ -389,7 +391,7 @@ def lambda2nu(lambda_: onp.ToFloatND) -> onp.ArrayND[np.float64 | Any]: ...
 
 #
 @overload
-def nu2lambda[ArrayLikeT: npc.inexact | onp.ArrayND[npc.inexact]](nu: ArrayLikeT) -> ArrayLikeT: ...
+def nu2lambda[ArrayLikeT: npc.inexact | onp.ArrayND[npc.inexact] | XPArray](nu: ArrayLikeT) -> ArrayLikeT: ...
 @overload
 def nu2lambda(nu: onp.ToInt | onp.ToJustFloat64) -> np.float64: ...
 @overload
