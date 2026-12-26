@@ -15,7 +15,7 @@ import optype.numpy.compat as npc
 
 from ._ltisys import dlti
 from .windows._windows import _ToWindow
-from scipy._typing import AnyShape
+from scipy._typing import AnyShape, XPArray
 
 __all__ = [
     "choose_conv_method",
@@ -140,18 +140,22 @@ def _bvalfromboundary(boundary: str) -> int: ...
 #
 @overload
 def choose_conv_method(
-    in1: onp.ToComplexND, in2: onp.ToComplexND, mode: onp.ConvolveMode = "full", measure: onp.ToFalse = False
+    in1: onp.ToComplexND | XPArray, in2: onp.ToComplexND | XPArray, mode: onp.ConvolveMode = "full", measure: onp.ToFalse = False
 ) -> L["direct", "fft"]: ...
 @overload
 def choose_conv_method(
-    in1: onp.ToComplexND, in2: onp.ToComplexND, mode: onp.ConvolveMode, measure: onp.ToTrue
+    in1: onp.ToComplexND | XPArray, in2: onp.ToComplexND | XPArray, mode: onp.ConvolveMode, measure: onp.ToTrue
 ) -> tuple[_ConvMethod, _ConvMeasureDict]: ...
 @overload
 def choose_conv_method(
-    in1: onp.ToComplexND, in2: onp.ToComplexND, mode: onp.ConvolveMode = "full", *, measure: onp.ToTrue
+    in1: onp.ToComplexND | XPArray, in2: onp.ToComplexND | XPArray, mode: onp.ConvolveMode = "full", *, measure: onp.ToTrue
 ) -> tuple[_ConvMethod, _ConvMeasureDict]: ...
 
 # NOTE: keep in sync with `correlate`
+@overload  # array API
+def convolve[ArrayT: XPArray](
+    in1: ArrayT, in2: XPArray, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
+) -> ArrayT: ...
 @overload  # ?d, Nd generic  (workaround)
 def convolve[ScalarT: npc.number | np.bool](
     in1: onp.ArrayND[ScalarT, _JustAnyShape],
@@ -207,6 +211,10 @@ def convolve(
 ) -> onp.ArrayND[Any, _WorkaroundForPyright]: ...
 
 # NOTE: keep in sync with `convolve`
+@overload  # array API
+def correlate[ArrayT: XPArray](
+    in1: ArrayT, in2: XPArray, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
+) -> ArrayT: ...
 @overload  # ?d, Nd generic  (workaround)
 def correlate[ScalarT: npc.number | np.bool](
     in1: onp.ArrayND[ScalarT, _JustAnyShape],
@@ -262,6 +270,14 @@ def correlate(
 ) -> onp.ArrayND[Any, _WorkaroundForPyright]: ...
 
 # NOTE: keep in sync with `correlate2d`
+@overload  # array API
+def convolve2d[ArrayT: XPArray](
+    in1: ArrayT,
+    in2: XPArray,
+    mode: onp.ConvolveMode = "full",
+    boundary: _BoundaryConditions = "fill",
+    fillvalue: onp.ToComplex = 0,
+) -> ArrayT: ...
 @overload  # generic
 def convolve2d[ScalarT: npc.number | np.bool](
     in1: onp.CanArrayND[ScalarT],
@@ -328,6 +344,14 @@ def convolve2d(
 ) -> onp.Array2D[Any]: ...
 
 # NOTE: keep in sync with `convolve2d`
+@overload  # array API
+def correlate2d[ArrayT: XPArray](
+    in1: ArrayT,
+    in2: XPArray,
+    mode: onp.ConvolveMode = "full",
+    boundary: _BoundaryConditions = "fill",
+    fillvalue: onp.ToComplex = 0,
+) -> ArrayT: ...
 @overload  # generic
 def correlate2d[ScalarT: npc.number | np.bool](
     in1: onp.CanArrayND[ScalarT],
@@ -394,6 +418,10 @@ def correlate2d(
 ) -> onp.Array2D[Any]: ...
 
 # NOTE: keep in sync with `oaconvolve`
+@overload  # array API
+def fftconvolve[ArrayT: XPArray](
+    in1: ArrayT, in2: XPArray, mode: onp.ConvolveMode = "full", axes: AnyShape | None = None
+) -> ArrayT: ...
 @overload  # ?d, Nd float64 | integer | bool, float64 | integer | bool  (workaround)
 def fftconvolve(
     in1: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
@@ -468,6 +496,10 @@ def fftconvolve(
 ) -> onp.ArrayND[Any, _WorkaroundForPyright]: ...
 
 # NOTE: keep in sync with `fftconvolve`
+@overload  # array API
+def oaconvolve[ArrayT: XPArray](
+    in1: ArrayT, in2: XPArray, mode: onp.ConvolveMode = "full", axes: AnyShape | None = None
+) -> ArrayT: ...
 @overload  # ?d, Nd float64 | integer | bool, float64 | integer | bool  (workaround)
 def oaconvolve(
     in1: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
@@ -542,6 +574,8 @@ def oaconvolve(
 ) -> onp.ArrayND[Any, _WorkaroundForPyright]: ...
 
 #
+@overload  # array API
+def deconvolve[ArrayT: XPArray](signal: ArrayT, divisor: XPArray) -> _Tuple2[ArrayT]: ...
 @overload  # +float64, +float64
 def deconvolve(signal: onp.ToFloat64_1D, divisor: onp.ToFloat64_1D) -> _Tuple2[onp.Array1D[np.float64]]: ...
 @overload  # ~longdouble, +floating
@@ -569,6 +603,10 @@ def correlation_lags(in1_len: int, in2_len: int, mode: onp.ConvolveMode = "full"
 ###
 
 #
+@overload  # array API
+def lfilter_zi[ArrayT: XPArray](b: ArrayT, a: XPArray | complex) -> ArrayT: ...
+@overload  # array API
+def lfilter_zi[ArrayT: XPArray](b: complex, a: ArrayT) -> ArrayT: ...
 @overload  # ~float64, ~float64
 def lfilter_zi(
     b: _ToArrayMax1D[float, npc.floating64 | npc.integer | np.bool],
@@ -594,6 +632,8 @@ def lfilter_zi(b: op.JustInt | op.JustFloat | op.JustComplex | _ToC64Max1D, a: _
 def lfilter_zi(b: _ToComplexMax1D, a: _ToComplexMax1D) -> onp.Array1D[Any]: ...
 
 #
+@overload  # array API
+def lfiltic[ArrayT: XPArray](b: XPArray | complex, a: XPArray | complex, y: ArrayT, x: XPArray | None = None) -> ArrayT: ...
 @overload  # ~float64 | integer, +float64, +float64, +float64 | None
 def lfiltic(
     b: _ToArrayMax1D[float, np.float64 | npc.integer], a: _ToF64Max1D, y: _ToF64Max1D, x: _ToF64Max1D | None = None
@@ -634,6 +674,14 @@ def lfiltic(b: _ToC64Max1D, a: _ToC64Max1D, y: _ToJustC64Max1D, x: _ToC64Max1D |
 def lfiltic(b: _ToComplexMax1D, a: _ToComplexMax1D, y: _ToComplexMax1D, x: _ToComplexMax1D | None = None) -> onp.Array1D[Any]: ...
 
 #
+@overload  # array API
+def lfilter[ArrayT: XPArray](
+    b: XPArray | complex, a: XPArray | complex, x: ArrayT, axis: int = -1, zi: None = None
+) -> ArrayT: ...
+@overload  # array API
+def lfilter[ArrayT: XPArray](
+    b: XPArray | complex, a: XPArray | complex, x: ArrayT, axis: int = -1, *, zi: XPArray
+) -> _Tuple2[ArrayT]: ...
 @overload  # ~float64 | integer, +float64, +float64, zi: None (default)
 def lfilter(
     b: _ToArrayMax1D[float, np.float64 | npc.integer], a: _ToF64Max1D, x: onp.ToFloat64_ND, axis: int = -1, zi: None = None
@@ -738,6 +786,17 @@ def lfilter(
 ) -> _Tuple2[onp.ArrayND[Any]]: ...
 
 #
+@overload  # array API
+def filtfilt[ArrayT: XPArray](
+    b: XPArray | complex,
+    a: XPArray | complex,
+    x: ArrayT,
+    axis: int = -1,
+    padtype: _FiltFiltPadType = "odd",
+    padlen: int | None = None,
+    method: _FiltFiltMethod = "pad",
+    irlen: int | None = None,
+) -> ArrayT: ...
 @overload  # ~float64 | integer, +float64, +float64
 def filtfilt(
     b: _ToArrayMax1D[float, np.float64 | npc.integer],
@@ -883,6 +942,8 @@ def filtfilt(
 ) -> onp.ArrayND[Any]: ...
 
 #
+@overload  # array API
+def sosfilt_zi[ArrayT: XPArray](sos: ArrayT) -> ArrayT: ...
 @overload  # T -> T
 def sosfilt_zi[InexactT: npc.inexact](sos: onp.ToArray2D[InexactT, InexactT]) -> onp.Array2D[InexactT]: ...
 @overload  # +float -> float64
@@ -893,6 +954,10 @@ def sosfilt_zi(sos: onp.ToJustComplex128_2D) -> onp.Array2D[np.complex128]: ...
 def sosfilt_zi(sos: onp.ToComplex2D) -> onp.Array2D[Any]: ...
 
 #
+@overload  # array API
+def sosfilt[ArrayT: XPArray](sos: XPArray, x: ArrayT, axis: int = -1, zi: None = None) -> ArrayT: ...
+@overload  # array API
+def sosfilt[ArrayT: XPArray](sos: XPArray, x: ArrayT, axis: int = -1, *, zi: XPArray) -> _Tuple2[ArrayT]: ...
 @overload  # ~float64 | integer, +float64, zi: None (default)
 def sosfilt(
     sos: onp.ToArray2D[float, np.float64 | npc.integer], x: onp.ToFloat64_ND, axis: int = -1, zi: None = None
@@ -953,6 +1018,10 @@ def sosfilt(sos: onp.ToComplex2D, x: onp.ToComplexND, axis: int = -1, zi: None =
 def sosfilt(sos: onp.ToComplex2D, x: onp.ToComplexND, *, axis: int = -1, zi: onp.ToComplexND) -> _Tuple2[onp.ArrayND[Any]]: ...
 
 #
+@overload  # array API
+def sosfiltfilt[ArrayT: XPArray](
+    sos: XPArray, x: ArrayT, axis: int = -1, padtype: _FiltFiltPadType = "odd", padlen: int | None = None
+) -> ArrayT: ...
 @overload  # ~float64 | integer, +float64
 def sosfiltfilt(
     sos: onp.ToArray2D[float, np.float64 | npc.integer],
@@ -1015,6 +1084,8 @@ def sosfiltfilt(
 ) -> onp.ArrayND[Any]: ...
 
 #
+@overload  # array API
+def order_filter[ArrayT: XPArray](a: ArrayT, domain: XPArray, rank: SupportsIndex) -> ArrayT: ...
 @overload
 def order_filter[ShapeT: tuple[int, ...], CoFloat64T: np.float64 | np.float32 | npc.integer](
     a: nptc.CanArray[ShapeT, np.dtype[CoFloat64T]], domain: onp.ToFloatND, rank: SupportsIndex
@@ -1027,6 +1098,8 @@ def order_filter(a: _ToJustI64_123D, domain: onp.ToFloatND, rank: SupportsIndex)
 def order_filter(a: onp.ToFloatND, domain: onp.ToFloatND, rank: SupportsIndex) -> onp.ArrayND[Any, _WorkaroundForPyright]: ...
 
 #
+@overload  # array API
+def medfilt[ArrayT: XPArray](volume: ArrayT, kernel_size: SupportsIndex | onp.ToInt1D | XPArray | None = None) -> ArrayT: ...
 @overload
 def medfilt[ShapeT: tuple[int, ...], CoFloat64T: np.float64 | np.float32 | npc.integer](
     volume: nptc.CanArray[ShapeT, np.dtype[CoFloat64T]], kernel_size: SupportsIndex | onp.ToInt1D | None = None
@@ -1041,6 +1114,8 @@ def medfilt(
 ) -> onp.ArrayND[Any, _WorkaroundForPyright]: ...
 
 #
+@overload  # array API
+def medfilt2d[ArrayT: XPArray](input: ArrayT, kernel_size: SupportsIndex | onp.ToInt1D | XPArray = 3) -> ArrayT: ...
 @overload
 def medfilt2d(input: onp.ToJustInt64_2D, kernel_size: SupportsIndex | onp.ToInt1D = 3) -> onp.Array2D[np.int_]: ...
 @overload
@@ -1053,6 +1128,10 @@ def medfilt2d[CoFloat64T: np.float64 | np.float32 | npc.integer](
 def medfilt2d(input: onp.ToFloat2D, kernel_size: SupportsIndex | onp.ToInt1D = 3) -> onp.Array2D[Any]: ...
 
 #
+@overload  # array API
+def wiener[ArrayT: XPArray](
+    im: ArrayT, mysize: SupportsIndex | onp.ToInt1D | XPArray | None = None, noise: float | None = None
+) -> ArrayT: ...
 @overload  # +float64
 def wiener(
     im: onp.ToFloat64_ND, mysize: SupportsIndex | onp.ToInt1D | None = None, noise: float | None = None
@@ -1077,6 +1156,8 @@ def wiener(
 ) -> onp.ArrayND[Any]: ...
 
 #
+@overload  # array API
+def hilbert[ArrayT: XPArray](x: ArrayT, N: SupportsIndex | None = None, axis: int = -1) -> ArrayT: ...
 @overload  # float64 | integer | bool, known shape
 def hilbert[ShapeT: tuple[int, ...]](
     x: nptc.CanArray[ShapeT, np.dtype[np.float64 | npc.integer | np.bool]], N: SupportsIndex | None = None, axis: int = -1
@@ -1112,6 +1193,8 @@ def hilbert(
 
 #
 # the `| tuple[Any, ...]` in the fallback avoids a false positive overlap in pyright with `numpy<2.1`
+@overload  # array API
+def hilbert2[ArrayT: XPArray](x: ArrayT, N: int | tuple[int, int] | None = None, axes: tuple[int, int] = (-2, -1)) -> ArrayT: ...
 @overload  # float64 | integer | bool, known shape
 def hilbert2[Shape2T: tuple[int, int, *tuple[int, ...]]](
     x: nptc.CanArray[Shape2T, np.dtype[np.float64 | npc.integer | np.bool]],
@@ -1152,6 +1235,10 @@ def hilbert2(
 ###
 
 #
+@overload  # array API
+def detrend[ArrayT: XPArray](
+    data: ArrayT, axis: int = -1, type: _TrendType = "linear", bp: int | XPArray = 0, overwrite_data: bool = False
+) -> ArrayT: ...
 @overload  # +f64
 def detrend(
     data: onp.ToIntND | onp.ToJustFloat64_ND | onp.ToJustFloat16_ND,
@@ -1296,6 +1383,24 @@ def invresz(
 ) -> tuple[onp.Array1D[Any], onp.Array1D[Any]]: ...
 
 #
+@overload  # array API
+def resample[ArrayT: XPArray](
+    x: ArrayT,
+    num: SupportsIndex,
+    t: None = None,
+    axis: int = 0,
+    window: _ToWindow | Callable[[Any], XPArray] | XPArray | None = None,
+    domain: _Domain = "time",
+) -> ArrayT: ...
+@overload  # array API
+def resample[ArrayT: XPArray](
+    x: ArrayT,
+    num: SupportsIndex,
+    t: XPArray,
+    axis: int = 0,
+    window: _ToWindow | Callable[[Any], XPArray] | XPArray | None = None,
+    domain: _Domain = "time",
+) -> _Tuple2[ArrayT]: ...
 @overload  # ~f64 | ~f80 | ~c128 | ~c160, known shape, t=None (default)
 def resample[ShapeT: tuple[int, ...], InexactT: npc.inexact64 | npc.inexact80](
     x: nptc.CanArray[ShapeT, np.dtype[InexactT]],
@@ -1424,6 +1529,16 @@ def resample(
 ) -> tuple[onp.ArrayND[Any, _WorkaroundForPyright], onp.Array1D[np.float64]]: ...
 
 # NOTE: This does not support the (useless) `up == down` case, which at runtime can return ANY dtype.
+@overload  # array API
+def resample_poly[ArrayT: XPArray](
+    x: ArrayT,
+    up: SupportsIndex,
+    down: SupportsIndex,
+    axis: int = 0,
+    window: _ToWindow | XPArray = ("kaiser", 5.0),
+    padtype: _PadType = "constant",
+    cval: float | None = None,
+) -> ArrayT: ...
 @overload  # ~f64 | ~c128, known shape
 def resample_poly[ShapeT: tuple[int, ...], InexactT: npc.inexact64](
     x: nptc.CanArray[ShapeT, np.dtype[InexactT]],
@@ -1571,6 +1686,16 @@ def vectorstrength(events: _ToFloatMax1D, period: float | npc.integer) -> _Tuple
 def vectorstrength(events: _ToFloatMax1D, period: onp.ToFloat1D) -> _Tuple2[onp.Array1D[np.float64]]: ...
 
 #
+@overload  # array API
+def envelope[ArrayT: XPArray](
+    z: ArrayT,
+    bp_in: tuple[int | None, int | None] = (1, None),
+    *,
+    n_out: int | None = None,
+    squared: bool = False,
+    residual: _ResidualKind | None = "lowpass",
+    axis: int = -1,
+) -> ArrayT: ...
 @overload  # ?d f16  (workaround)
 def envelope(
     z: onp.ArrayND[np.float16, _JustAnyShape],

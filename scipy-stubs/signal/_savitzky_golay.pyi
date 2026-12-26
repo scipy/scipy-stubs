@@ -7,7 +7,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import CanStack
+from scipy._typing import CanStack, XPArray
 
 ###
 
@@ -62,6 +62,17 @@ def savgol_coeffs(
 # pyright: reportOverlappingOverload=false
 
 #
+@overload  # array API
+def savgol_filter[ArrayT: XPArray](
+    x: ArrayT,
+    window_length: SupportsIndex,
+    polyorder: SupportsIndex,
+    deriv: int = 0,
+    delta: float = 1.0,
+    axis: int = -1,
+    mode: _Mode = "interp",
+    cval: float = 0.0,
+) -> ArrayT: ...
 @overload  # f64, shape known
 def savgol_filter[ShapeT: tuple[Any, ...]](
     x: onp.ArrayND[_ToFloat64Savgol, ShapeT],
