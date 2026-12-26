@@ -1,7 +1,9 @@
-from typing import Any, assert_type
+from typing import assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.fft import fftfreq, fftshift, ifftshift, next_fast_len, prev_fast_len, rfftfreq
 
@@ -41,13 +43,13 @@ assert_type(fftfreq(8), onp.Array1D[np.float64])
 assert_type(fftfreq(8, 2.0), onp.Array1D[np.float64])
 assert_type(fftfreq(8, d=2.0), onp.Array1D[np.float64])
 assert_type(fftfreq(8, 1j), onp.Array1D[np.complex128])
-assert_type(fftfreq(_i64, _f32, xp=np), Any)
+assert_type(fftfreq(_i64, _f32, xp=xp), Array)
 # rfftfreq (same as fftfreq)
 assert_type(rfftfreq(8), onp.Array1D[np.float64])
 assert_type(rfftfreq(8, 2.0), onp.Array1D[np.float64])
 assert_type(rfftfreq(8, d=2.0), onp.Array1D[np.float64])
 assert_type(rfftfreq(8, 1j), onp.Array1D[np.complex128])
-assert_type(rfftfreq(_i64, _f32, xp=np), Any)
+assert_type(rfftfreq(_i64, _f32, xp=xp), Array)
 
 # fftshift (same as ifftshift)
 assert_type(fftshift(_list_bool), onp.ArrayND[np.bool])

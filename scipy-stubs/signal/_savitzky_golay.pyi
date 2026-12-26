@@ -7,6 +7,8 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import CanStack
+
 ###
 
 type _Mode = Literal["mirror", "constant", "nearest", "wrap", "interp"]
@@ -28,6 +30,18 @@ def savgol_coeffs(
     xp: None = None,
     device: None = None,
 ) -> onp.Array1D[np.float64]: ...
+@overload
+def savgol_coeffs[ArrayT](
+    window_length: SupportsIndex,
+    polyorder: SupportsIndex,
+    deriv: int = 0,
+    delta: float = 1.0,
+    pos: int | None = None,
+    use: Literal["conv", "dot"] = "conv",
+    *,
+    xp: CanStack[ArrayT],
+    device: object | None = None,
+) -> ArrayT: ...
 @overload
 def savgol_coeffs(
     window_length: SupportsIndex,

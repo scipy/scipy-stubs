@@ -1,10 +1,11 @@
 # type-tests for `signal/_savitzky_golay.pyi`
 
-from _typeshed import Incomplete
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.signal import savgol_coeffs, savgol_filter
 
@@ -42,7 +43,7 @@ assert_type(savgol_coeffs(5, 3), onp.Array1D[np.float64])
 assert_type(savgol_coeffs(5, 3, deriv=2), onp.Array1D[np.float64])
 assert_type(savgol_coeffs(5, 3, deriv=2, delta=0.5), onp.Array1D[np.float64])
 assert_type(savgol_coeffs(5, 3, deriv=2, delta=0.5, pos=1), onp.Array1D[np.float64])
-assert_type(savgol_coeffs(5, 3, xp=np), Incomplete)
+assert_type(savgol_coeffs(5, 3, xp=xp), Array)
 assert_type(savgol_coeffs(5, _i64), onp.Array1D[np.float64])
 
 # savgol_filter

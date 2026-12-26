@@ -6,7 +6,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import AnyShape
+from scipy._typing import AnyShape, CanStack
 
 def next_fast_len(target: SupportsIndex, real: bool = False) -> int: ...
 def prev_fast_len(target: SupportsIndex, real: bool = False) -> int: ...
@@ -20,6 +20,10 @@ def fftfreq(
 def fftfreq(
     n: int | npc.integer, d: onp.ToJustComplex, *, xp: None = None, device: Literal["cpu"] | None = None
 ) -> onp.Array1D[np.complex128]: ...
+@overload  # xp: CanStack
+def fftfreq[ArrayT](
+    n: int | npc.integer, d: onp.ToComplex = 1.0, *, xp: CanStack[ArrayT], device: object | None = None
+) -> ArrayT: ...
 @overload  # xp: ModuleType -> xp.fft.fftfreq
 def fftfreq(n: int | npc.integer, d: onp.ToComplex = 1.0, *, xp: ModuleType, device: object | None = None) -> Incomplete: ...
 
@@ -32,6 +36,10 @@ def rfftfreq(
 def rfftfreq(
     n: int | npc.integer, d: onp.ToJustComplex, *, xp: None = None, device: Literal["cpu"] | None = None
 ) -> onp.Array1D[np.complex128]: ...
+@overload
+def rfftfreq[ArrayT](
+    n: int | npc.integer, d: onp.ToComplex = 1.0, *, xp: CanStack[ArrayT], device: object | None = None
+) -> ArrayT: ...
 @overload
 def rfftfreq(n: int | npc.integer, d: onp.ToComplex = 1.0, *, xp: ModuleType, device: object | None = None) -> Incomplete: ...
 

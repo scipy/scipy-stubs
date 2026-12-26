@@ -1,7 +1,9 @@
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.signal import chirp, gausspulse, sawtooth, square, sweep_poly, unit_impulse
 
@@ -109,7 +111,7 @@ assert_type(unit_impulse(10, 3, np.dtype(np.int32)), onp.Array1D[np.int32])
 assert_type(unit_impulse(_shape_2d, 3, np.dtype(np.complex128)), onp.Array2D[np.complex128])
 assert_type(unit_impulse([3, 3], 3, np.dtype(np.complex128)), onp.ArrayND[np.complex128, _WA])
 assert_type(unit_impulse(10, dtype=int), onp.ArrayND[Any, Any])
-assert_type(unit_impulse(10, xp=np), Any)
+assert_type(unit_impulse(10, xp=xp), Array)
 
 # gausspulse
 

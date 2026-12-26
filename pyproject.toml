@@ -70,6 +70,7 @@ type = [
   { include-group = "extras" },
   { include-group = "ci" },
   "array-api-compat==1.16.0", # bundled as `_lib.array_api_compat`
+  "array-api-strict==2.6.1", # needed for the array API type-tests
   "pytest==9.2.0", # needed for `_lib._array_api.make_xp_pytest_*`
   "matplotlib==3.11.2", # needed for `spatial._plotutils` and `stats._fit.FitResult.plot`
   "basedpyright==1.40.2",

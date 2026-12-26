@@ -2,9 +2,9 @@
 
 from collections.abc import Sequence
 from types import TracebackType
-from typing import Any, SupportsIndex, final, type_check_only
+from typing import Any, Protocol, SupportsIndex, final, type_check_only
 
-__all__ = "AnyShape", "ExitMixin", "ShapeND"
+__all__ = "AnyShape", "CanStack", "ExitMixin", "ShapeND"
 
 # helper mixins
 @type_check_only
@@ -17,3 +17,8 @@ type AnyShape = SupportsIndex | Sequence[SupportsIndex]
 
 # Using an alias keeps mypy 2.5 from treating overloaded self types as ambiguous.
 type ShapeND = tuple[Any, ...]
+
+# the `xp` module; mypy only finds `matmul` and `stack` when it matches `torch` with a protocol
+@type_check_only
+class CanStack[ArrayT](Protocol):
+    def stack(self, arrays: Any, /) -> ArrayT: ...
