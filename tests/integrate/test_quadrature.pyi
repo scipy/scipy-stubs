@@ -2,10 +2,12 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import numpy.typing as npt
 import optype.numpy as onp
 import optype.numpy.compat as npc
+from array_api_strict._array_object import Array
 from optype.test import assert_subtype
 
 from scipy.integrate import cumulative_simpson, cumulative_trapezoid, fixed_quad, newton_cotes, qmc_quad, romb, simpson, trapezoid
@@ -80,6 +82,7 @@ assert_type(trapezoid(c128_nd), Any)
 
 assert_type(trapezoid(f32_1d, dx=_f32_0d), np.float32)
 assert_type(trapezoid(f64_2d, dx=_i64_0d), onp.Array1D[np.float64])
+assert_type(trapezoid(xp.arange(5.0), xp.arange(5.0)), Array)
 
 ###
 # simpson
@@ -126,6 +129,7 @@ assert_type(simpson(f32_1d, dx=_f32_0d), np.float32)
 assert_type(simpson(f32_1d, dx=_f64_0d), onp.ArrayND[np.float64 | Any] | Any)
 assert_type(simpson(f64_1d, dx=_f32_0d), np.float64)
 assert_type(simpson(c64_2d, dx=_i64_0d), onp.ArrayND[np.complex128 | Any] | Any)
+assert_type(simpson(xp.arange(5.0)), Array)
 
 ###
 # romb
@@ -159,6 +163,7 @@ assert_type(romb(c128_2d), onp.Array1D[np.complex128])
 assert_type(romb(c128_nd), Any)
 
 assert_type(romb(f64_1d, dx=_f32_0d), np.float64)
+assert_type(romb(xp.arange(5.0)), Array)
 
 ###
 # cumulative_trapezoid
@@ -202,6 +207,7 @@ assert_type(cumulative_trapezoid(f32_1d, f64_1d, dx=_i64_0d), onp.Array1D[np.flo
 assert_type(cumulative_trapezoid(f64_1d, dx=_i64_0d), onp.Array1D[np.float64])
 
 assert_type(cumulative_trapezoid(f64_2d, initial=_f_0d), onp.Array2D[np.float64])
+assert_type(cumulative_trapezoid(xp.arange(5.0), initial=0), Array)
 
 ###
 # cumulative_simpson
@@ -246,6 +252,7 @@ assert_type(cumulative_simpson(f64_2d, dx=f64_2d), onp.Array2D[np.float64])
 assert_type(cumulative_simpson(c64_2d, dx=f64_2d), onp.Array2D[np.complex128])
 
 assert_type(cumulative_simpson(f64_1d, initial=_f32_0d), onp.Array1D[np.float64])
+assert_type(cumulative_simpson(xp.arange(5.0), initial=xp.asarray(0.0)), Array)
 
 ###
 # fixed_quad
@@ -308,6 +315,8 @@ assert_type(fixed_quad(_f_obj_n, 0.0, 1.0), tuple[Any, None])
 assert_subtype[tuple[np.float64, None]](fixed_quad(lambda x: x, 0.0, 1.0))
 assert_type(fixed_quad(_f_f64_1, 0, _i64_0d), tuple[np.float64, None])  # pyrefly:ignore[assert-type]
 assert_type(fixed_quad(_f_f64_1, _f64_arr_0d, _f64_arr_0d), tuple[np.float64, None])  # pyrefly:ignore[assert-type]
+assert_type(fixed_quad(xp.sin, xp.asarray(0.0), 1.0), tuple[Array, None])
+assert_type(fixed_quad(xp.sin, 0.0, xp.asarray(1.0)), tuple[Array, None])
 
 ###
 # qmc_quad

@@ -8,6 +8,8 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import XPArray
+
 ###
 
 type _Floating = float | npc.floating
@@ -82,6 +84,23 @@ class _Bunch(Generic[_InexactT_co, _ShapeT_co]):  # undocumented
 # The `integrals` array of the "info dict" has one additional leading axis.
 
 #
+@overload  # array API
+def quad_vec[ArrayT: XPArray](
+    f: _Fun[ArrayT],
+    a: onp.ToFloat | XPArray,
+    b: onp.ToFloat | XPArray,
+    epsabs: float = 1e-200,
+    epsrel: float = 1e-08,
+    norm: _Norm = "2",
+    cache_size: float = 100_000_000,
+    limit: float = 10_000,
+    workers: int | _DoesMap = 1,
+    points: onp.ToFloat1D | None = None,
+    quadrature: _Quadrature | None = None,
+    full_output: Literal[False] = False,
+    *,
+    args: tuple[object, ...] = (),
+) -> tuple[ArrayT, float]: ...
 @overload  # 0d T:inexact
 def quad_vec[InexactT: npc.inexact](
     f: _Fun[InexactT],
