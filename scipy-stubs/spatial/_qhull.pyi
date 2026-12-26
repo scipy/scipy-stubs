@@ -178,7 +178,7 @@ class Delaunay(_QhullUser):
     #
     @overload
     def lift_points[ShapeT: tuple[int, ...]](
-        self, /, x: onp.ArrayND[npc.floating | npc.integer, ShapeT]
+        self, /, x: onp.ArrayND[npc.floating | npc.integer | np.bool, ShapeT]
     ) -> onp.ArrayND[np.float64, ShapeT]: ...
     @overload
     def lift_points(self, /, x: onp.ToFloatND) -> onp.ArrayND[np.float64]: ...
