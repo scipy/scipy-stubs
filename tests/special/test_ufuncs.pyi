@@ -482,6 +482,8 @@ assert_type(sp.elliprd(_c16_nd, _c16, _c16), _Complex128ND)
 assert_type(sp.elliprd(_c16, _c16_nd, _c16), _Complex128ND)
 assert_type(sp.elliprd(_c16, _c16, _c16_nd), _Complex128ND)
 assert_type(sp.elliprd(1.0, _f8, 1j), np.complex128 | Any)
+assert_type(sp.elliprd(1.0, _f8, _c8), np.complex128 | Any)
+assert_type(sp.elliprd(1.0, _f8_nd, _c8_nd), onp.ArrayND[np.complex128 | Any])
 assert_type(sp.elliprd(1.0, 2.0, _f8, dtype=np.float32), np.float64 | Any)
 
 ###
@@ -555,6 +557,8 @@ assert_type(sp.elliprj(_c16, _c16_nd, _c16, _c16), _Complex128ND)
 assert_type(sp.elliprj(_c16, _c16, _c16_nd, _c16), _Complex128ND)
 assert_type(sp.elliprj(_c16, _c16, _c16, _c16_nd), _Complex128ND)
 assert_type(sp.elliprj(1.0, 2.0, _f8, 1j), np.complex128 | Any)
+assert_type(sp.elliprj(1.0, 2.0, _f8, _c8), np.complex128 | Any)
+assert_type(sp.elliprj(1.0, 2.0, _f8_nd, _c8_nd), onp.ArrayND[np.complex128 | Any])
 assert_type(sp.elliprj(1.0, 2.0, 3.0, 4.0, dtype=np.float32), np.float64 | Any)
 assert_type(sp.elliprj(1.0, 2.0, 3.0, _f8_nd, dtype=complex), onp.ArrayND[np.float64 | Any])
 
