@@ -111,7 +111,7 @@ def linprog_verbose_callback(res: OptimizeResult) -> None: ...
 def linprog_terse_callback(res: OptimizeResult) -> None: ...
 
 #
-@overload  # highs (default)
+@overload  # highs
 def linprog(
     c: onp.ToFloat | onp.ToFloat1D,
     A_ub: onp.ToFloat2D | _spbase[Any, tuple[int, int]] | None = None,
@@ -119,7 +119,7 @@ def linprog(
     A_eq: onp.ToFloat2D | _spbase[Any, tuple[int, int]] | None = None,
     b_eq: onp.ToFloat | onp.ToFloat1D | None = None,
     bounds: _ToBounds | None = (0, None),
-    method: Literal["highs"] = "highs",
+    method: MethodLinprog = "highs",
     callback: Callable[[OptimizeResult], Unused] | None = None,
     options: _OptionsHighs | dict[str, Any] | None = None,
     x0: onp.ToFloat1D | None = None,
@@ -173,17 +173,3 @@ def linprog(
     x0: onp.ToFloat1D | None = None,
     integrality: onp.ToFloat | onp.ToFloat1D | None = None,
 ) -> OptimizeResult: ...
-@overload  # any "highs"
-def linprog(
-    c: onp.ToFloat1D,
-    A_ub: onp.ToFloat2D | _spbase[Any, tuple[int, int]] | None = None,
-    b_ub: onp.ToFloat1D | None = None,
-    A_eq: onp.ToFloat2D | _spbase[Any, tuple[int, int]] | None = None,
-    b_eq: onp.ToFloat1D | None = None,
-    bounds: _ToBounds | None = (0, None),
-    method: MethodLinprog = "highs",
-    callback: Callable[[OptimizeResult], Unused] | None = None,
-    options: _OptionsHighs | dict[str, Any] | None = None,
-    x0: onp.ToFloat1D | None = None,
-    integrality: onp.ToFloat | onp.ToFloat1D | None = None,
-) -> _OptimizeResultHighs: ...
