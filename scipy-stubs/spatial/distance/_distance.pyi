@@ -7,6 +7,8 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import XPArray
+
 __all__ = [
     "braycurtis",
     "canberra",
@@ -88,7 +90,7 @@ type _MetricFunc = (
     Callable[Concatenate[onp.Array1D, onp.Array1D, ...], onp.ToFloat | None]
     | Callable[[onp.Array1D, onp.Array1D], onp.ToFloat | None]
 )
-type _Metric = _MetricName | _MetricNameMinkowski | _MetricNameSEuclidean | _MetricNameMahalanobis | _MetricNameJS | _MetricFunc  # ruff: ignore[unused-private-type-alias]
+type _Metric = _MetricName | _MetricNameMinkowski | _MetricNameSEuclidean | _MetricNameMahalanobis | _MetricNameJS | _MetricFunc
 
 type _Force = Literal["NO", "No", "no", "TOMATRIX", "ToMatrix", "tomatrix", "TOVECTOR", "ToVector", "tovector"]
 
@@ -166,6 +168,17 @@ def cdist(
 ) -> onp.Array2D[np.float64]: ...
 
 #
+@overload  # array API
+def pdist[ArrayT: XPArray](
+    X: ArrayT,
+    metric: _Metric = "euclidean",
+    *,
+    out: XPArray | None = None,
+    w: XPArray | None = None,
+    V: XPArray | None = None,
+    VI: XPArray | None = None,
+    **kwargs: object,
+) -> ArrayT: ...
 @overload  # weighted
 def pdist(
     X: onp.ToFloat2D,
@@ -220,6 +233,8 @@ def pdist(
 ) -> onp.Array1D[np.float64]: ...
 
 #
+@overload  # array API
+def squareform[ArrayT: XPArray](X: ArrayT, force: _Force = "no", checks: bool = True) -> ArrayT: ...
 @overload  # ?d T@(bool | number)
 def squareform[ScalarT: npc.number | np.bool](
     X: onp.ArrayND[ScalarT, _JustAnyShape], force: _Force = "no", checks: bool = True
@@ -248,6 +263,8 @@ def squareform[ScalarT: npc.number | np.bool](
 def squareform(X: onp.ToComplexND, force: _Force = "no", checks: bool = True) -> onp.ArrayND: ...
 
 #
+@overload  # array API
+def correlation[ArrayT: XPArray](u: ArrayT, v: XPArray, w: XPArray | None = None, centered: bool = True) -> ArrayT: ...
 @overload  # ?d, nd  (workaround)
 def correlation(
     u: _ToFloatStrictND, v: onp.ToFloatND, w: onp.ToFloatND | None = None, centered: bool = True
@@ -270,6 +287,8 @@ def correlation(
 ) -> onp.ArrayND[np.float64] | Any: ...
 
 #
+@overload  # array API
+def cosine[ArrayT: XPArray](u: ArrayT, v: XPArray, w: XPArray | None = None) -> ArrayT: ...
 @overload  # ?d, nd  (workaround)
 def cosine(u: _ToFloatStrictND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
 @overload  # nd, ?d  (workaround)
@@ -282,6 +301,8 @@ def cosine(u: onp.ToFloatStrict1D, v: onp.ToFloatStrict1D, w: onp.ToFloatStrict1
 def cosine(u: onp.ToFloatND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> onp.ArrayND[np.float64] | Any: ...
 
 #
+@overload  # array API
+def mahalanobis[ArrayT: XPArray](u: ArrayT, v: XPArray, VI: XPArray) -> ArrayT: ...
 @overload  # ?d, nd  (workaround)
 def mahalanobis(u: _ToFloatStrictND, v: onp.ToFloatND, VI: onp.ToFloatND) -> np.float64 | Any: ...
 @overload  # nd, ?d  (workaround)
@@ -294,6 +315,8 @@ def mahalanobis(u: onp.ToFloatStrict1D, v: onp.ToFloatStrict1D, VI: onp.ToFloatS
 def mahalanobis(u: onp.ToComplexND, v: onp.ToComplexND, VI: onp.ToComplexND) -> onp.ArrayND[np.float64] | Any: ...
 
 #
+@overload  # array API
+def sokalsneath[ArrayT: XPArray](u: ArrayT, v: XPArray, w: XPArray | None = None) -> ArrayT: ...
 @overload  # ?d, nd  (workaround)
 def sokalsneath(u: _ToFloatStrictND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
 @overload  # nd, ?d  (workaround)
@@ -308,6 +331,10 @@ def sokalsneath(u: onp.ToFloatStrict1D, v: onp.ToFloatStrict1D, w: onp.ToFloatSt
 def sokalsneath(u: onp.ToFloatND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> onp.ArrayND[np.float64] | Any: ...
 
 #
+@overload  # array API
+def jensenshannon[ArrayT: XPArray](
+    p: ArrayT, q: XPArray, base: onp.ToFloat | None = None, *, axis: int = 0, keepdims: bool = False
+) -> ArrayT: ...
 @overload  # ?d, {?,1}d, keepdims=False  (workaround)
 def jensenshannon(
     p: _ToFloatStrictND,
@@ -408,6 +435,8 @@ def jensenshannon(
 ) -> onp.ArrayND[np.float64]: ...
 
 #
+@overload  # array API
+def braycurtis[ArrayT: XPArray](u: ArrayT, v: XPArray, w: XPArray | None = None) -> ArrayT: ...
 @overload  # ?d, nd  (workaround)
 def braycurtis(u: _ToFloatStrictND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
 @overload  # nd, ?d  (workaround)
@@ -418,6 +447,8 @@ def braycurtis(u: onp.ToFloatStrict1D, v: onp.ToFloatStrict1D, w: onp.ToFloatStr
 def braycurtis(u: onp.ToComplexND, v: onp.ToComplexND, w: onp.ToFloatND | None = None) -> onp.ArrayND[np.float64] | Any: ...
 
 #
+@overload  # array API
+def canberra[ArrayT: XPArray](u: ArrayT, v: XPArray, w: XPArray | None = None) -> ArrayT: ...
 @overload  # ?d, nd  (workaround)
 def canberra(u: _ToFloatStrictND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
 @overload  # nd, ?d  (workaround)
@@ -428,6 +459,8 @@ def canberra(u: onp.ToFloatStrict1D, v: onp.ToFloatStrict1D, w: onp.ToFloatStric
 def canberra(u: onp.ToComplexND, v: onp.ToComplexND, w: onp.ToFloatND | None = None) -> onp.ArrayND[np.float64] | Any: ...
 
 #
+@overload  # array API
+def chebyshev[ArrayT: XPArray](u: ArrayT, v: XPArray, w: XPArray | None = None) -> ArrayT: ...
 @overload  # ?d, nd  (workaround)
 def chebyshev(u: _ToComplexStrictND, v: onp.ToComplexND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
 @overload  # nd, ?d  (workaround)
@@ -444,6 +477,8 @@ def chebyshev(u: onp.ToComplexStrict1D, v: onp.ToComplexStrict1D, w: onp.ToFloat
 def chebyshev(u: onp.ToComplexND, v: onp.ToComplexND, w: onp.ToFloatND | None = None) -> onp.ArrayND[np.float64] | Any: ...
 
 #
+@overload  # array API
+def cityblock[ArrayT: XPArray](u: ArrayT, v: XPArray, w: XPArray | None = None) -> ArrayT: ...
 @overload  # ?d, nd  (workaround)
 def cityblock(u: _ToFloatStrictND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
 @overload  # nd, ?d  (workaround)
@@ -456,6 +491,8 @@ def cityblock(u: onp.ToFloatStrict1D, v: onp.ToFloatStrict1D, w: onp.ToFloatStri
 def cityblock(u: onp.ToComplexND, v: onp.ToComplexND, w: onp.ToFloatND | None = None) -> onp.ArrayND[np.float64] | Any: ...
 
 #
+@overload  # array API
+def dice[ArrayT: XPArray](u: ArrayT, v: XPArray, w: XPArray | None = None) -> ArrayT: ...
 @overload  # ?d, nd  (workaround)
 def dice(u: _ToFloatStrictND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
 @overload  # nd, ?d  (workaround)
@@ -477,6 +514,8 @@ def directed_hausdorff(u: onp.ToFloat2D, v: onp.ToFloat2D, rng: onp.random.ToRNG
 def directed_hausdorff(u: onp.ToFloat2D, v: onp.ToFloat2D, *, seed: onp.random.ToRNG | None) -> tuple[float, int, int]: ...
 
 #
+@overload  # array API
+def hamming[ArrayT: XPArray](u: ArrayT, v: XPArray, w: XPArray | None = None) -> ArrayT: ...
 @overload  # ?d, nd  (workaround)
 def hamming(u: _ToAnyStrictND, v: _ToAnyND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
 @overload  # nd, ?d  (workaround)
@@ -487,6 +526,8 @@ def hamming(u: _ToAnyStrict1D, v: _ToAnyStrict1D, w: onp.ToFloatStrict1D | None 
 def hamming(u: _ToAnyND, v: _ToAnyND, w: onp.ToFloatND | None = None) -> onp.ArrayND[np.float64] | Any: ...
 
 #
+@overload  # array API
+def jaccard[ArrayT: XPArray](u: ArrayT, v: XPArray, w: XPArray | None = None) -> ArrayT: ...
 @overload  # ?d, nd  (workaround)
 def jaccard(u: _ToFloatStrictND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
 @overload  # nd, ?d  (workaround)
@@ -501,6 +542,8 @@ def jaccard(u: onp.ToFloatStrict1D, v: onp.ToFloatStrict1D, w: onp.ToFloatStrict
 def jaccard(u: onp.ToFloatND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> onp.ArrayND[np.float64] | Any: ...
 
 #
+@overload  # array API
+def rogerstanimoto[ArrayT: XPArray](u: ArrayT, v: XPArray, w: XPArray | None = None) -> ArrayT: ...
 @overload  # ?d, nd  (workaround)
 def rogerstanimoto(u: _ToFloatStrictND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
 @overload  # nd, ?d  (workaround)
@@ -515,6 +558,8 @@ def rogerstanimoto(u: onp.ToFloatStrict1D, v: onp.ToFloatStrict1D, w: onp.ToFloa
 def rogerstanimoto(u: onp.ToFloatND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> onp.ArrayND[np.float64] | Any: ...
 
 #
+@overload  # array API
+def russellrao[ArrayT: XPArray](u: ArrayT, v: XPArray, w: XPArray | None = None) -> ArrayT: ...
 @overload  # ?d, nd  (workaround)
 def russellrao(u: _ToFloatStrictND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
 @overload  # nd, ?d  (workaround)
@@ -529,6 +574,8 @@ def russellrao(u: onp.ToFloatStrict1D, v: onp.ToFloatStrict1D, w: onp.ToFloatStr
 def russellrao(u: onp.ToFloatND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> onp.ArrayND[np.float64] | Any: ...
 
 #
+@overload  # array API
+def seuclidean[ArrayT: XPArray](u: ArrayT, v: XPArray, V: XPArray) -> ArrayT: ...
 @overload  # ?d, nd  (workaround)
 def seuclidean(u: _ToComplexStrictND, v: onp.ToComplexND, V: onp.ToFloatND) -> np.float64 | Any: ...
 @overload  # nd, ?d  (workaround)
@@ -539,6 +586,8 @@ def seuclidean(u: onp.ToComplexStrict1D, v: onp.ToComplexStrict1D, V: onp.ToFloa
 def seuclidean(u: onp.ToComplexND, v: onp.ToComplexND, V: onp.ToFloatND) -> onp.ArrayND[np.float64] | Any: ...
 
 #
+@overload  # array API
+def yule[ArrayT: XPArray](u: ArrayT, v: XPArray, w: XPArray | None = None) -> ArrayT: ...
 @overload  # ?d, nd  (workaround)
 def yule(u: _ToFloatStrictND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
 @overload  # nd, ?d  (workaround)
@@ -556,6 +605,8 @@ type _ToComplexMax2D = onp.ToComplexStrict2D | onp.ToComplexStrict1D
 type _ToComplexMax3D = onp.ToComplexStrict3D | _ToComplexMax2D
 
 #
+@overload  # array API
+def minkowski[ArrayT: XPArray](u: ArrayT, v: XPArray, p: onp.ToFloat = 2, w: XPArray | None = None) -> ArrayT: ...
 @overload  # ?d, nd  (workaround)
 def minkowski(
     u: _ToComplexStrictND, v: onp.ToComplexND, p: onp.ToFloat = 2, w: onp.ToFloatND | None = None
@@ -590,6 +641,8 @@ def minkowski(
 ) -> onp.ArrayND[np.float64] | Any: ...
 
 #
+@overload  # array API
+def euclidean[ArrayT: XPArray](u: ArrayT, v: XPArray, w: XPArray | None = None) -> ArrayT: ...
 @overload  # ?d, nd  (workaround)
 def euclidean(u: _ToComplexStrictND, v: onp.ToComplexND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
 @overload  # nd, ?d  (workaround)
@@ -610,6 +663,8 @@ def euclidean(u: onp.ToComplexStrict3D, v: _ToComplexMax3D, w: onp.ToFloatStrict
 def euclidean(u: onp.ToComplexND, v: onp.ToComplexND, w: onp.ToFloatND | None = None) -> onp.ArrayND[np.float64] | Any: ...
 
 #
+@overload  # array API
+def sqeuclidean[ArrayT: XPArray](u: ArrayT, v: XPArray, w: XPArray | None = None) -> ArrayT: ...
 @overload  # ?d, nd  (workaround)
 def sqeuclidean(u: _ToFloatStrictND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
 @overload  # nd, ?d  (workaround)
@@ -628,9 +683,9 @@ def sqeuclidean(u: onp.ToFloatND, v: onp.ToFloatND, w: onp.ToFloatND | None = No
 def sqeuclidean(u: onp.ToComplexND, v: onp.ToComplexND, w: onp.ToFloatND | None = None) -> onp.ArrayND[np.complex128] | Any: ...
 
 #
-def num_obs_dm(d: onp.ToArray2D) -> int: ...
-def num_obs_y(Y: onp.ToArray1D) -> int: ...
+def num_obs_dm(d: onp.ToArray2D | XPArray) -> int: ...
+def num_obs_y(Y: onp.ToArray1D | XPArray) -> int: ...
 def is_valid_dm(
-    D: onp.ToArray2D, tol: onp.ToFloat = 0.0, throw: bool = False, name: str | None = "D", warning: bool = False
+    D: onp.ToArray2D | XPArray, tol: onp.ToFloat = 0.0, throw: bool = False, name: str | None = "D", warning: bool = False
 ) -> bool: ...
-def is_valid_y(y: onp.ToArray1D, warning: bool = False, throw: bool = False, name: str | None = None) -> bool: ...
+def is_valid_y(y: onp.ToArray1D | XPArray, warning: bool = False, throw: bool = False, name: str | None = None) -> bool: ...
