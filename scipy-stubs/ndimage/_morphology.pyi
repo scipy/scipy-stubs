@@ -7,6 +7,8 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import XPArray
+
 __all__ = [
     "binary_closing",
     "binary_dilation",
@@ -49,6 +51,12 @@ _OriginScalarT = TypeVar("_OriginScalarT", bound=int | npc.integer, default=int)
 # pyright: reportOverlappingOverload=false
 
 # `iterations` 0 or 1 returns a copy of `structure` (dtype kept); a plain `int` is assumed to be > 1.
+@overload  # array API
+def iterate_structure[ArrayT: XPArray](structure: ArrayT, iterations: onp.ToInt, origin: None = None) -> ArrayT: ...
+@overload  # array API
+def iterate_structure[ArrayT: XPArray, OriginT: int | npc.integer](
+    structure: ArrayT, iterations: onp.ToInt, origin: OriginT | Iterable[OriginT]
+) -> tuple[ArrayT, list[OriginT]]: ...
 @overload  # known shape, iterations=0|1
 def iterate_structure[ScalarT: np.bool | npc.integer | npc.floating, ShapeT: tuple[int, ...]](  # type: ignore[overload-overlap]
     structure: onp.ArrayND[ScalarT, ShapeT], iterations: Literal[0, 1], origin: _Origin | None = None
@@ -87,6 +95,19 @@ def generate_binary_structure(rank: Literal[3], connectivity: onp.ToInt) -> onp.
 def generate_binary_structure(rank: onp.ToInt, connectivity: onp.ToInt) -> onp.ArrayND[np.bool]: ...
 
 #
+@overload  # array API
+def binary_erosion[ArrayT: XPArray](
+    input: ArrayT,
+    structure: XPArray | None = None,
+    iterations: SupportsIndex = 1,
+    mask: XPArray | None = None,
+    output: XPArray | None = None,
+    border_value: SupportsIndex = 0,
+    origin: _Origin = 0,
+    brute_force: bool = False,
+    *,
+    axes: _Ints | None = None,
+) -> ArrayT: ...
 @overload
 def binary_erosion[ShapeT: tuple[int, ...]](
     input: onp.ArrayND[npc.floating | npc.integer | np.bool, ShapeT],
@@ -128,6 +149,19 @@ def binary_erosion[OutputArrayT: onp.ArrayND[np.bool | npc.integer | npc.floatin
 ) -> OutputArrayT: ...
 
 # keep in sync with `binary_erosion`
+@overload  # array API
+def binary_dilation[ArrayT: XPArray](
+    input: ArrayT,
+    structure: XPArray | None = None,
+    iterations: SupportsIndex = 1,
+    mask: XPArray | None = None,
+    output: XPArray | None = None,
+    border_value: SupportsIndex = 0,
+    origin: _Origin = 0,
+    brute_force: bool = False,
+    *,
+    axes: _Ints | None = None,
+) -> ArrayT: ...
 @overload
 def binary_dilation[ShapeT: tuple[int, ...]](
     input: onp.ArrayND[npc.floating | npc.integer | np.bool, ShapeT],
@@ -169,6 +203,19 @@ def binary_dilation[OutputArrayT: onp.ArrayND[np.bool | npc.integer | npc.floati
 ) -> OutputArrayT: ...
 
 # keep roughly in sync with `binary_erosion` (but with shuffled `mask`, `output` and `origin`)
+@overload  # array API
+def binary_opening[ArrayT: XPArray](
+    input: ArrayT,
+    structure: XPArray | None = None,
+    iterations: SupportsIndex = 1,
+    output: XPArray | None = None,
+    origin: _Origin = 0,
+    mask: XPArray | None = None,
+    border_value: SupportsIndex = 0,
+    brute_force: bool = False,
+    *,
+    axes: _Ints | None = None,
+) -> ArrayT: ...
 @overload
 def binary_opening(
     input: onp.ToFloatND,
@@ -197,6 +244,19 @@ def binary_opening[OutputArrayT: onp.ArrayND[np.bool | npc.integer | npc.floatin
 ) -> OutputArrayT: ...
 
 # keep roughly in sync with `binary_erosion`
+@overload  # array API
+def binary_closing[ArrayT: XPArray](
+    input: ArrayT,
+    structure: XPArray | None = None,
+    iterations: SupportsIndex = 1,
+    output: XPArray | None = None,
+    origin: _Origin = 0,
+    mask: XPArray | None = None,
+    border_value: SupportsIndex = 0,
+    brute_force: bool = False,
+    *,
+    axes: _Ints | None = None,
+) -> ArrayT: ...
 @overload
 def binary_closing(
     input: onp.ToFloatND,
@@ -225,6 +285,17 @@ def binary_closing[OutputArrayT: onp.ArrayND[np.bool | npc.integer | npc.floatin
 ) -> OutputArrayT: ...
 
 # keep roughly in sync with `binary_erosion`
+@overload  # array API
+def binary_hit_or_miss[ArrayT: XPArray](
+    input: ArrayT,
+    structure1: XPArray | None = None,
+    structure2: XPArray | None = None,
+    output: XPArray | None = None,
+    origin1: _Origin = 0,
+    origin2: _Origin | None = None,
+    *,
+    axes: _Ints | None = None,
+) -> ArrayT: ...
 @overload
 def binary_hit_or_miss(
     input: onp.ToFloatND,
@@ -249,6 +320,17 @@ def binary_hit_or_miss(
 ) -> None: ...
 
 # keep roughly in sync with `binary_erosion`
+@overload  # array API
+def binary_propagation[ArrayT: XPArray](
+    input: ArrayT,
+    structure: XPArray | None = None,
+    mask: XPArray | None = None,
+    output: XPArray | None = None,
+    border_value: SupportsIndex = 0,
+    origin: _Origin = 0,
+    *,
+    axes: _Ints | None = None,
+) -> ArrayT: ...
 @overload
 def binary_propagation(
     input: onp.ToFloatND,
@@ -273,6 +355,15 @@ def binary_propagation[OutputArrayT: onp.ArrayND[np.bool | npc.integer | npc.flo
 ) -> OutputArrayT: ...
 
 # keep roughly in sync with `binary_erosion`
+@overload  # array API
+def binary_fill_holes[ArrayT: XPArray](
+    input: ArrayT,
+    structure: XPArray | None = None,
+    output: XPArray | None = None,
+    origin: _Origin = 0,
+    *,
+    axes: _Ints | None = None,
+) -> ArrayT: ...
 @overload
 def binary_fill_holes[ShapeT: tuple[int, ...]](
     input: onp.ArrayND[npc.floating | npc.integer | np.bool, ShapeT],
@@ -302,6 +393,19 @@ def binary_fill_holes(
 ) -> None: ...
 
 #
+@overload  # array API
+def grey_erosion[ArrayT: XPArray](
+    input: ArrayT,
+    size: _Ints | None = None,
+    footprint: XPArray | None = None,
+    structure: XPArray | None = None,
+    output: XPArray | None = None,
+    mode: _Mode = "reflect",
+    cval: onp.ToFloat = 0.0,
+    origin: _Origin = 0,
+    *,
+    axes: _Ints | None = None,
+) -> ArrayT: ...
 @overload
 def grey_erosion[OutputArrayT: onp.ArrayND[np.bool | npc.integer | npc.floating]](
     input: OutputArrayT,
@@ -382,6 +486,19 @@ def grey_erosion(
 ) -> onp.ArrayND[Any]: ...
 
 # keep in sync with `grey_erosion`
+@overload  # array API
+def grey_dilation[ArrayT: XPArray](
+    input: ArrayT,
+    size: _Ints | None = None,
+    footprint: XPArray | None = None,
+    structure: XPArray | None = None,
+    output: XPArray | None = None,
+    mode: _Mode = "reflect",
+    cval: onp.ToFloat = 0.0,
+    origin: _Origin = 0,
+    *,
+    axes: _Ints | None = None,
+) -> ArrayT: ...
 @overload
 def grey_dilation[OutputArrayT: onp.ArrayND[np.bool | npc.integer | npc.floating]](
     input: OutputArrayT,
@@ -462,6 +579,19 @@ def grey_dilation(
 ) -> onp.ArrayND[Any]: ...
 
 # keep in sync with `grey_erosion`
+@overload  # array API
+def grey_opening[ArrayT: XPArray](
+    input: ArrayT,
+    size: _Ints | None = None,
+    footprint: XPArray | None = None,
+    structure: XPArray | None = None,
+    output: XPArray | None = None,
+    mode: _Mode = "reflect",
+    cval: onp.ToFloat = 0.0,
+    origin: _Origin = 0,
+    *,
+    axes: _Ints | None = None,
+) -> ArrayT: ...
 @overload
 def grey_opening[OutputArrayT: onp.ArrayND[np.bool | npc.integer | npc.floating]](
     input: OutputArrayT,
@@ -542,6 +672,19 @@ def grey_opening(
 ) -> onp.ArrayND[Any]: ...
 
 # keep in sync with `grey_erosion`
+@overload  # array API
+def grey_closing[ArrayT: XPArray](
+    input: ArrayT,
+    size: _Ints | None = None,
+    footprint: XPArray | None = None,
+    structure: XPArray | None = None,
+    output: XPArray | None = None,
+    mode: _Mode = "reflect",
+    cval: onp.ToFloat = 0.0,
+    origin: _Origin = 0,
+    *,
+    axes: _Ints | None = None,
+) -> ArrayT: ...
 @overload
 def grey_closing[OutputArrayT: onp.ArrayND[np.bool | npc.integer | npc.floating]](
     input: OutputArrayT,
@@ -622,6 +765,19 @@ def grey_closing(
 ) -> onp.ArrayND[Any]: ...
 
 # keep roughly in sync with `grey_erosion`
+@overload  # array API
+def morphological_gradient[ArrayT: XPArray](
+    input: ArrayT,
+    size: _Ints | None = None,
+    footprint: XPArray | None = None,
+    structure: XPArray | None = None,
+    output: XPArray | None = None,
+    mode: _Mode = "reflect",
+    cval: onp.ToFloat = 0.0,
+    origin: _Origin = 0,
+    *,
+    axes: _Ints | None = None,
+) -> ArrayT: ...
 @overload
 def morphological_gradient[OutputArrayT: onp.ArrayND[npc.integer | npc.floating]](
     input: OutputArrayT,
@@ -689,6 +845,19 @@ def morphological_gradient(
 ) -> onp.ArrayND[Any]: ...
 
 # keep roughly in sync with `grey_erosion`
+@overload  # array API
+def morphological_laplace[ArrayT: XPArray](
+    input: ArrayT,
+    size: _Ints | None = None,
+    footprint: XPArray | None = None,
+    structure: XPArray | None = None,
+    output: XPArray | None = None,
+    mode: _Mode = "reflect",
+    cval: onp.ToFloat = 0.0,
+    origin: _Origin = 0,
+    *,
+    axes: _Ints | None = None,
+) -> ArrayT: ...
 @overload
 def morphological_laplace[OutputArrayT: onp.ArrayND[npc.integer | npc.floating]](
     input: OutputArrayT,
@@ -756,6 +925,19 @@ def morphological_laplace(
 ) -> onp.ArrayND[Any]: ...
 
 # keep in sync with `grey_erosion`
+@overload  # array API
+def white_tophat[ArrayT: XPArray](
+    input: ArrayT,
+    size: _Ints | None = None,
+    footprint: XPArray | None = None,
+    structure: XPArray | None = None,
+    output: XPArray | None = None,
+    mode: _Mode = "reflect",
+    cval: onp.ToFloat = 0.0,
+    origin: _Origin = 0,
+    *,
+    axes: _Ints | None = None,
+) -> ArrayT: ...
 @overload
 def white_tophat[OutputArrayT: onp.ArrayND[np.bool | npc.integer | npc.floating]](
     input: OutputArrayT,
@@ -836,6 +1018,19 @@ def white_tophat(
 ) -> onp.ArrayND[Any]: ...
 
 # keep in sync with `grey_erosion`
+@overload  # array API
+def black_tophat[ArrayT: XPArray](
+    input: ArrayT,
+    size: _Ints | None = None,
+    footprint: XPArray | None = None,
+    structure: XPArray | None = None,
+    output: XPArray | None = None,
+    mode: _Mode = "reflect",
+    cval: onp.ToFloat = 0.0,
+    origin: _Origin = 0,
+    *,
+    axes: _Ints | None = None,
+) -> ArrayT: ...
 @overload
 def black_tophat[OutputArrayT: onp.ArrayND[np.bool | npc.integer | npc.floating]](
     input: OutputArrayT,
@@ -916,6 +1111,38 @@ def black_tophat(
 ) -> onp.ArrayND[Any]: ...
 
 #
+@overload  # array API
+def distance_transform_bf[ArrayT: XPArray](
+    input: ArrayT,
+    metric: _Metric1 | _Metric2 | _Metric3 = "euclidean",
+    sampling: onp.ToFloat | onp.ToFloat1D | XPArray | None = None,
+    return_distances: onp.ToTrue = True,
+    return_indices: onp.ToFalse = False,
+    distances: None = None,
+    indices: None = None,
+) -> ArrayT: ...
+@overload  # array API
+def distance_transform_bf[ArrayT: XPArray](
+    input: ArrayT,
+    metric: _Metric1 | _Metric2 | _Metric3 = "euclidean",
+    sampling: onp.ToFloat | onp.ToFloat1D | XPArray | None = None,
+    return_distances: onp.ToTrue = True,
+    *,
+    return_indices: onp.ToTrue,
+    distances: None = None,
+    indices: XPArray | None = None,
+) -> tuple[ArrayT, ArrayT]: ...
+@overload  # array API
+def distance_transform_bf[ArrayT: XPArray](
+    input: ArrayT,
+    metric: _Metric1 | _Metric2 | _Metric3 = "euclidean",
+    sampling: onp.ToFloat | onp.ToFloat1D | XPArray | None = None,
+    *,
+    return_distances: onp.ToFalse,
+    return_indices: onp.ToTrue,
+    distances: None = None,
+    indices: XPArray | None = None,
+) -> ArrayT: ...
 @overload  # return_distances=False, return_indices=True
 def distance_transform_bf(
     input: onp.ToFloatND,
@@ -1059,6 +1286,35 @@ def distance_transform_bf(
 ) -> None: ...
 
 #
+@overload  # array API
+def distance_transform_cdt[ArrayT: XPArray](
+    input: ArrayT,
+    metric: _Metric2 | _Metric3 | onp.ToFloatND | XPArray = "chessboard",
+    return_distances: onp.ToTrue = True,
+    return_indices: onp.ToFalse = False,
+    distances: XPArray | None = None,
+    indices: None = None,
+) -> ArrayT: ...
+@overload  # array API
+def distance_transform_cdt[ArrayT: XPArray](
+    input: ArrayT,
+    metric: _Metric2 | _Metric3 | onp.ToFloatND | XPArray = "chessboard",
+    return_distances: onp.ToTrue = True,
+    *,
+    return_indices: onp.ToTrue,
+    distances: XPArray | None = None,
+    indices: XPArray | None = None,
+) -> tuple[ArrayT, ArrayT]: ...
+@overload  # array API
+def distance_transform_cdt[ArrayT: XPArray](
+    input: ArrayT,
+    metric: _Metric2 | _Metric3 | onp.ToFloatND | XPArray = "chessboard",
+    *,
+    return_distances: onp.ToFalse,
+    return_indices: onp.ToTrue,
+    distances: None = None,
+    indices: XPArray | None = None,
+) -> ArrayT: ...
 @overload  # return_distances=False, return_indices=True
 def distance_transform_cdt(
     input: onp.ToFloatND,
@@ -1149,6 +1405,35 @@ def distance_transform_cdt(
 ) -> None: ...
 
 #
+@overload  # array API
+def distance_transform_edt[ArrayT: XPArray](
+    input: ArrayT,
+    sampling: onp.ToFloat | onp.ToFloat1D | XPArray | None = None,
+    return_distances: onp.ToTrue = True,
+    return_indices: onp.ToFalse = False,
+    distances: XPArray | None = None,
+    indices: None = None,
+) -> ArrayT: ...
+@overload  # array API
+def distance_transform_edt[ArrayT: XPArray](
+    input: ArrayT,
+    sampling: onp.ToFloat | onp.ToFloat1D | XPArray | None = None,
+    return_distances: onp.ToTrue = True,
+    *,
+    return_indices: onp.ToTrue,
+    distances: XPArray | None = None,
+    indices: XPArray | None = None,
+) -> tuple[ArrayT, ArrayT]: ...
+@overload  # array API
+def distance_transform_edt[ArrayT: XPArray](
+    input: ArrayT,
+    sampling: onp.ToFloat | onp.ToFloat1D | XPArray | None = None,
+    *,
+    return_distances: onp.ToFalse,
+    return_indices: onp.ToTrue,
+    distances: None = None,
+    indices: XPArray | None = None,
+) -> ArrayT: ...
 @overload  # return_distances=False, return_indices=True
 def distance_transform_edt(
     input: onp.ToFloatND,
