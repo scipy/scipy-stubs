@@ -19,6 +19,7 @@ type AnyShape = SupportsIndex | Sequence[SupportsIndex]
 type ShapeND = tuple[Any, ...]
 
 # the `xp` module; mypy only finds `matmul` and `stack` when it matches `torch` with a protocol
+# https://data-apis.org/array-api/latest/API_specification/generated/array_api.stack.html
 @type_check_only
 class CanStack[ArrayT](Protocol):
     def stack(self, arrays: Any, /) -> ArrayT: ...
