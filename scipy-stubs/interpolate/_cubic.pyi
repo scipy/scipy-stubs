@@ -9,7 +9,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._interpolate import PPoly
-from scipy._typing import ShapeND
+from scipy._typing import ShapeND, XPArray
 
 __all__ = ["Akima1DInterpolator", "CubicHermiteSpline", "CubicSpline", "PchipInterpolator", "pchip_interpolate"]
 
@@ -325,6 +325,14 @@ class CubicSpline(CubicHermiteSpline[_CT_co, _ShapeT_co], Generic[_CT_co, _Shape
         extrapolate: _Extrapolate | None = None,
     ) -> None: ...
 
+@overload  # array API
+def pchip_interpolate[ArrayT: XPArray](
+    xi: ArrayT, yi: XPArray, x: onp.ToFloat | onp.ToFloat1D | XPArray, der: int | npc.integer = 0, axis: _ToAxis = 0
+) -> ArrayT: ...
+@overload  # array API, der: Iterable[int]
+def pchip_interpolate[ArrayT: XPArray](
+    xi: ArrayT, yi: XPArray, x: onp.ToFloat | onp.ToFloat1D | XPArray, der: Iterable[int | npc.integer], axis: _ToAxis = 0
+) -> list[ArrayT]: ...
 @overload  # der: int
 def pchip_interpolate(
     xi: onp.ToFloat1D, yi: onp.ToFloatND, x: onp.ToFloat | onp.ToFloat1D, der: int | npc.integer = 0, axis: _ToAxis = 0

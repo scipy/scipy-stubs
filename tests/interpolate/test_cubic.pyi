@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.interpolate import Akima1DInterpolator, CubicHermiteSpline, CubicSpline, PchipInterpolator, pchip_interpolate
 
@@ -92,3 +94,5 @@ assert_type(cs_bc_c_2d, CubicSpline[Any])
 
 assert_type(pchip_interpolate(x_1d, y_1d, 0.5), onp.ArrayND[np.float64])
 assert_type(pchip_interpolate(x_1d, y_1d, x_1d), onp.ArrayND[np.float64])
+assert_type(pchip_interpolate(xp.arange(5.0), xp.arange(5.0), 0.5), Array)
+assert_type(pchip_interpolate(xp.arange(5.0), xp.arange(5.0), 0.5, der=[0, 1]), list[Array])

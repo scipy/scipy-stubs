@@ -7,6 +7,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import XPArray
 from scipy.spatial import Delaunay, KDTree
 
 __all__ = ["CloughTocher2DInterpolator", "LinearNDInterpolator", "NearestNDInterpolator", "griddata"]
@@ -175,6 +176,16 @@ class CloughTocher2DInterpolator(_NDInterpolatorWrapper[_CT_co], Generic[_CT_co]
     ) -> None: ...
 
 #
+@overload  # array API
+def griddata[ArrayT: XPArray](
+    points: ArrayT,
+    values: XPArray,
+    xi: _ToXi | XPArray | tuple[onp.ToFloat | XPArray, ...],
+    method: _Method = "linear",
+    fill_value: onp.ToComplex = ...,  # np.nan
+    rescale: bool = False,
+    simplex_tolerance: float = 1.0,
+) -> ArrayT: ...
 @overload
 def griddata(
     points: onp.ToFloat1D | onp.ToFloat2D,

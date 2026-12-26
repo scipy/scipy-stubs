@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.interpolate import CloughTocher2DInterpolator, LinearNDInterpolator, NearestNDInterpolator, griddata
 from scipy.spatial import Delaunay, KDTree
@@ -77,3 +79,4 @@ assert_type(ct_c.grad, onp.Array3D[np.complex128])
 assert_type(griddata(pts_2d, vals_f, (_f, _f)), onp.ArrayND[np.float64])
 assert_type(griddata(pts_2d, vals_c, xi), onp.ArrayND[np.complex128])
 assert_type(griddata(vals_f, vals_f, _py_f_1d), onp.ArrayND[np.float64])
+assert_type(griddata(xp.arange(5.0), xp.arange(5.0), xp.arange(3.0)), Array)
