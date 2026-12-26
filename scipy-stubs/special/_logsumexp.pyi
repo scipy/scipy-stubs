@@ -20,7 +20,7 @@ type _ToBool_D = onp.ToBool | op.Just[onp.ArrayND[np.bool]] | Sequence[bool] | S
 def logsumexp[FloatingT: npc.floating](
     a: FloatingT | onp.ToArrayND[Never, FloatingT],
     axis: None = None,
-    b: op.Just[FloatingT] | op.Just[onp.ArrayND[FloatingT]] | op.JustFloat | op.JustInt | None = None,
+    b: op.Just[FloatingT] | op.Just[onp.ArrayND[FloatingT]] | op.JustFloat | int | None = None,
     keepdims: onp.ToFalse = False,
     return_sign: onp.ToFalse = False,
 ) -> FloatingT: ...
@@ -28,7 +28,7 @@ def logsumexp[FloatingT: npc.floating](
 def logsumexp[ComplexT: npc.complexfloating](
     a: ComplexT | onp.ToArrayND[Never, ComplexT],
     axis: None = None,
-    b: op.Just[ComplexT] | op.Just[onp.ArrayND[ComplexT]] | op.JustComplex | op.JustFloat | op.JustInt | None = None,
+    b: op.Just[ComplexT] | op.Just[onp.ArrayND[ComplexT]] | op.JustComplex | op.JustFloat | int | None = None,
     keepdims: onp.ToFalse = False,
     return_sign: onp.ToFalse = False,
 ) -> ComplexT: ...
@@ -52,7 +52,7 @@ def logsumexp(
 def logsumexp[FloatingT: npc.floating](
     a: FloatingT | onp.ToArrayND[Never, FloatingT],
     axis: AnyShape | None = None,
-    b: op.Just[FloatingT] | op.Just[onp.ArrayND[FloatingT]] | op.JustFloat | op.JustInt | None = None,
+    b: op.Just[FloatingT] | op.Just[onp.ArrayND[FloatingT]] | op.JustFloat | int | None = None,
     *,
     keepdims: onp.ToTrue,
     return_sign: onp.ToFalse = False,
@@ -61,7 +61,7 @@ def logsumexp[FloatingT: npc.floating](
 def logsumexp[ComplexT: npc.complexfloating](
     a: ComplexT | onp.ToArrayND[Never, ComplexT],
     axis: AnyShape | None = None,
-    b: op.Just[ComplexT] | op.Just[onp.ArrayND[ComplexT]] | op.JustComplex | op.JustFloat | op.JustInt | None = None,
+    b: op.Just[ComplexT] | op.Just[onp.ArrayND[ComplexT]] | op.JustComplex | op.JustFloat | int | None = None,
     *,
     keepdims: onp.ToTrue,
     return_sign: onp.ToFalse = False,
@@ -88,7 +88,7 @@ def logsumexp(
 def logsumexp[FloatingT: npc.floating](
     a: FloatingT | onp.ToArrayND[Never, FloatingT],
     axis: AnyShape,
-    b: op.Just[FloatingT] | op.Just[onp.ArrayND[FloatingT]] | op.JustFloat | op.JustInt | None = None,
+    b: op.Just[FloatingT] | op.Just[onp.ArrayND[FloatingT]] | op.JustFloat | int | None = None,
     *,
     keepdims: onp.ToFalse = False,
     return_sign: onp.ToFalse = False,
@@ -97,7 +97,7 @@ def logsumexp[FloatingT: npc.floating](
 def logsumexp[ComplexT: npc.complexfloating](
     a: ComplexT | onp.ToArrayND[Never, ComplexT],
     axis: AnyShape,
-    b: op.Just[ComplexT] | op.Just[onp.ArrayND[ComplexT]] | op.JustComplex | op.JustFloat | op.JustInt | None = None,
+    b: op.Just[ComplexT] | op.Just[onp.ArrayND[ComplexT]] | op.JustComplex | op.JustFloat | int | None = None,
     *,
     keepdims: onp.ToFalse = False,
     return_sign: onp.ToFalse = False,
@@ -138,7 +138,7 @@ def logsumexp(
 def logsumexp[FloatingT: npc.floating](
     a: FloatingT | onp.ToArrayND[Never, FloatingT],
     axis: None = None,
-    b: op.Just[FloatingT] | op.Just[onp.ArrayND[FloatingT]] | op.JustFloat | op.JustInt | _ToBool_D | None = None,
+    b: op.Just[FloatingT] | op.Just[onp.ArrayND[FloatingT]] | op.JustFloat | int | _ToBool_D | None = None,
     keepdims: onp.ToFalse = False,
     *,
     return_sign: onp.ToTrue,
@@ -183,7 +183,7 @@ def logsumexp(
 def logsumexp[FloatingT: npc.floating](
     a: FloatingT | onp.ToArrayND[Never, FloatingT],
     axis: AnyShape | None = None,
-    b: op.Just[FloatingT] | op.Just[onp.ArrayND[FloatingT]] | op.JustFloat | op.JustInt | _ToBool_D | None = None,
+    b: op.Just[FloatingT] | op.Just[onp.ArrayND[FloatingT]] | op.JustFloat | int | _ToBool_D | None = None,
     *,
     keepdims: onp.ToTrue,
     return_sign: onp.ToTrue,
@@ -228,7 +228,7 @@ def logsumexp(
 def logsumexp[FloatingT: npc.floating](
     a: FloatingT | onp.ToArrayND[Never, FloatingT],
     axis: AnyShape,
-    b: op.Just[FloatingT] | op.Just[onp.ArrayND[FloatingT]] | op.JustFloat | op.JustInt | _ToBool_D | None = None,
+    b: op.Just[FloatingT] | op.Just[onp.ArrayND[FloatingT]] | op.JustFloat | int | _ToBool_D | None = None,
     keepdims: onp.ToFalse = False,
     *,
     return_sign: onp.ToTrue,

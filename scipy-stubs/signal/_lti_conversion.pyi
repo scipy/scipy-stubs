@@ -13,7 +13,7 @@ __all__ = ["abcd_normalize", "cont2discrete", "ss2tf", "ss2zpk", "tf2ss", "zpk2s
 
 type _ToSS[ScalarT: np.generic, T] = tuple[onp.CanArrayND[ScalarT], T, T, T]
 
-type _JustMaxND[ScalarT: np.generic] = op.Just[onp.ArrayND[ScalarT]] | op.Just[ScalarT] | op.JustFloat | op.JustInt
+type _JustMaxND[ScalarT: np.generic] = op.Just[onp.ArrayND[ScalarT]] | op.Just[ScalarT] | op.JustFloat | int
 type _AsF64MaxND = float | npc.floating64 | npc.integer | onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool]
 type _AsF64Max1D = float | npc.floating64 | npc.integer | onp.ToArray1D[float, npc.floating64 | npc.integer]
 type _AsF64Max2D = (
