@@ -16,6 +16,7 @@ import ast
 import collections.abc
 import contextlib
 import functools
+import math
 import os
 import re
 import resource
@@ -168,33 +169,39 @@ def _build_dtype(tp: TypeForm[object]) -> type[np.generic]:
     raise _UnsupportedError(tp)
 
 
-def _build_ndim(tp: TypeForm[object], profile: _Profile) -> int:
+def _build_shape(tp: TypeForm[object], profile: _Profile) -> tuple[int, ...]:
+    n = profile.size
     tp = _members(tp)[0]
     args = typing.get_args(tp)
     if tp is Any or tp is tuple or Ellipsis in args:
-        return profile.ndim
+        return (n,) * profile.ndim
     if any(getattr(arg, "__unpacked__", False) for arg in args):
-        return max(profile.ndim, len(args) - 1)
-    return 0 if args == ((),) else len(args)
+        return (n,) * max(profile.ndim, len(args) - 1)
+    if args == ((),):
+        return ()
+    return tuple(
+        typing.get_args(arg)[0] if typing.get_origin(arg) is Literal else n
+        for arg in args
+    )
 
 
 def _build_array(
-    ndim: int, dtype: type[np.generic], profile: _Profile
+    shape: tuple[int, ...], dtype: type[np.generic], profile: _Profile
 ) -> onp.ArrayND[np.generic]:
-    n = profile.size
-    shape = (n,) * ndim
-
     if issubclass(dtype, np.character):
         return np.full(shape, "a", dtype)
     if issubclass(dtype, np.bool):
-        return (np.indices(shape).sum(0) % 2 == 0) if ndim else np.array(True)
+        return (np.indices(shape).sum(0) % 2 == 0) if shape else np.array(True)
 
-    values = np.arange(1.0, n**ndim + 1).reshape(shape)
-    if profile.fill == "spd" and ndim >= 2:
-        values = np.broadcast_to(np.diag(np.arange(n) + n + 2.0) + 1, shape)
-    elif profile.fill == "wave":
-        values = 4 + 3 * np.sin(1.7 * values)
-    return values.astype(dtype)
+    if profile.fill == "spd" and len(shape) >= 2:
+        n, k = shape[-2], shape[-1]
+        spd = np.eye(n, k) * (np.arange(k) + n + 2.0) + 1
+        return np.broadcast_to(spd, shape).astype(dtype)
+
+    values = np.arange(1.0, math.prod(shape) + 1)
+    if profile.fill == "wave":
+        values = np.sin(values * 1.7) * 3 + 4
+    return values.reshape(shape).astype(dtype)
 
 
 def _build_sequence(item: TypeForm[object], profile: _Profile) -> list[object]:
@@ -204,7 +211,8 @@ def _build_sequence(item: TypeForm[object], profile: _Profile) -> list[object]:
         (leaf,), ndim = typing.get_args(leaf), ndim + 1
         leaf = _expand(leaf)
     if leaf in _PY_DTYPES:
-        values: list[object] = _build_array(ndim, _PY_DTYPES[leaf], profile).tolist()
+        shape = (profile.size,) * ndim
+        values: list[object] = _build_array(shape, _PY_DTYPES[leaf], profile).tolist()
         return values
     return [_build(item, profile) for _ in range(profile.size)]
 
@@ -213,10 +221,10 @@ def _build_scipy(tp: TypeForm[object], cls: type, profile: _Profile) -> object:
     args = typing.get_args(tp)
     if cls.__module__.startswith("scipy.sparse"):
         dtype, shape = (*args, Any, Any)[:2]
-        ndim = _build_ndim(shape, profile._replace(ndim=2))
-        return cls(_build_array(ndim, _build_dtype(dtype), profile))
+        shape = _build_shape(shape, profile._replace(ndim=2))
+        return cls(_build_array(shape, _build_dtype(dtype), profile))
     if issubclass(cls, (Rotation, RigidTransform)):
-        shape = (profile.size,) * (_build_ndim(args[0], profile) if args else 1)
+        shape = _build_shape(args[0], profile) if args else (profile.size,)
         return cls.identity(shape=shape)
     raise _UnsupportedError(cls)
 
@@ -225,15 +233,15 @@ def _build_numpy(tp: TypeForm[object], cls: type, profile: _Profile) -> object:
     args = typing.get_args(tp)
     if issubclass(cls, np.ndarray):
         shape, dtype = (*args, Any, Any)[:2]
-        array = _build_array(_build_ndim(shape, profile), _build_dtype(dtype), profile)
+        array = _build_array(_build_shape(shape, profile), _build_dtype(dtype), profile)
         return array.view(cls) if issubclass(cls, np.ma.MaskedArray) else array
     if issubclass(cls, np.generic):
         dtype = _build_dtype(tp)
         if issubclass(dtype, np.floating):
             return dtype(0.5)
-        return _build_array(0, dtype, profile)[()]
+        return _build_array((), dtype, profile)[()]
     if issubclass(cls, np.dtype):
-        return _build_array(0, _build_dtype(tp), profile).dtype
+        return _build_array((), _build_dtype(tp), profile).dtype
     if cls is np.random.Generator:
         return np.random.default_rng(0)
     if cls is np.random.RandomState:
@@ -269,7 +277,7 @@ def _build(tp: TypeForm[object], profile: _Profile) -> object:
     tp = _members(tp)[0]
     origin, args = typing.get_origin(tp), typing.get_args(tp)
     if tp is Any:
-        return _build_array(profile.ndim, np.float64, profile)
+        return _build_array(_build_shape(Any, profile), np.float64, profile)
     if tp in _PY_VALUES:
         return _PY_VALUES[tp]
     if origin is Literal:
