@@ -4,6 +4,8 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import XPArray
+
 __all__ = ["ishermitian", "issymmetric"]
 
 ###
@@ -16,6 +18,8 @@ type _JustAnyShape = tuple[Never, Never]
 
 ###
 
+@overload  # array API
+def issymmetric[ArrayT: XPArray](a: ArrayT, atol: onp.ToFloat | None = None, rtol: onp.ToFloat | None = None) -> ArrayT: ...
 @overload  # ?d  (workaround)
 def issymmetric(
     a: onp.ArrayND[_Numeric, _JustAnyShape], atol: onp.ToFloat | None = None, rtol: onp.ToFloat | None = None
@@ -30,6 +34,8 @@ def issymmetric[ShapeT: onp.AtLeast3D](
 def issymmetric(a: onp.CanArrayND[_Numeric], atol: onp.ToFloat | None = None, rtol: onp.ToFloat | None = None) -> bool | Any: ...
 
 #
+@overload  # array API
+def ishermitian[ArrayT: XPArray](a: ArrayT, atol: onp.ToFloat | None = None, rtol: onp.ToFloat | None = None) -> ArrayT: ...
 @overload  # ?d  (workaround)
 def ishermitian(
     a: onp.ArrayND[_Numeric, _JustAnyShape], atol: onp.ToFloat | None = None, rtol: onp.ToFloat | None = None

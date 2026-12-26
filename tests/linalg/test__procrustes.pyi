@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 from optype.test import assert_subtype
 
 from scipy.linalg import orthogonal_procrustes
@@ -33,3 +35,4 @@ assert_type(orthogonal_procrustes(_c64_nd, _c128_nd), tuple[onp.ArrayND[np.compl
 assert_type(orthogonal_procrustes(_c128_nd, _f64_nd), tuple[onp.ArrayND[np.complex128], np.float64 | Any])
 assert_type(orthogonal_procrustes(_c128_nd, _c128_nd), tuple[onp.ArrayND[np.complex128], np.float64 | Any])
 assert_subtype[tuple[onp.ArrayND[np.complex128], np.float64 | Any]](orthogonal_procrustes(_py_ic_2d, _f64_nd))
+assert_type(orthogonal_procrustes(xp.eye(3), xp.eye(3)), tuple[Array, Array])

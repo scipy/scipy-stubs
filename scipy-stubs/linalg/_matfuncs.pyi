@@ -7,6 +7,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._expm_frechet import expm_cond, expm_frechet
+from scipy._typing import XPArray
 
 __all__ = [
     "coshm",
@@ -62,6 +63,8 @@ def _maybe_real[ShapeT: tuple[int, ...]](
 ) -> onp.ArrayND[np.float32, ShapeT]: ...  # undocumented
 
 # NOTE: with fractional `t`, real input can have either real or complex output depending on the sign of the eigenvalues
+@overload  # array API
+def fractional_matrix_power[ArrayT: XPArray](A: ArrayT, t: onp.ToFloat) -> ArrayT: ...
 @overload  # Nd T, +int t
 def fractional_matrix_power[NumberT: npc.inexact64 | npc.inexact32 | npc.integer, ShapeT: _AtLeast2D_ish](
     A: onp.ArrayND[NumberT, ShapeT], t: _ToPosInt
@@ -137,6 +140,8 @@ def fractional_matrix_power(A: onp.ToComplexND, t: onp.ToFloat) -> onp.ArrayND[A
 # mypy: disable-error-code="overload-overlap"
 
 # NOTE: real input can have either real or complex output depending on the sign of the values
+@overload  # array API
+def sqrtm[ArrayT: XPArray](A: ArrayT) -> ArrayT: ...
 @overload  # Nd ~f64
 def sqrtm[ShapeT: _AtLeast2D_ish](
     A: onp.ArrayND[npc.floating64 | npc.integer, ShapeT],
@@ -170,6 +175,8 @@ def sqrtm(A: Sequence[Sequence[list[complex]]]) -> onp.Array3D[np.complex128]: .
 def sqrtm(A: onp.ToComplex | onp.ToComplexND) -> onp.ArrayND[Any, _AnyShapeOrTriviallyMaybeAlso2D]: ...
 
 # NOTE: real input can have either real or complex output depending on the sign of the values
+@overload  # array API
+def logm[ArrayT: XPArray](A: ArrayT) -> ArrayT: ...
 @overload  # Nd ~f64
 def logm[ShapeT: _AtLeast2D_ish](
     A: onp.ArrayND[npc.floating64 | npc.integer, ShapeT],
@@ -203,6 +210,8 @@ def logm(A: Sequence[Sequence[list[complex]]]) -> onp.Array3D[np.complex128]: ..
 def logm(A: onp.ToComplexND) -> onp.ArrayND[Any, _AnyShapeOrTriviallyMaybeAlso2D]: ...
 
 # keep in sync with `cosm`, `sinm`, and `tanm`
+@overload  # array API
+def expm[ArrayT: XPArray](A: ArrayT) -> ArrayT: ...
 @overload  # Nd ~f64
 def expm[ShapeT: _AtLeast2D_ish](A: onp.ArrayND[npc.floating64 | npc.integer, ShapeT]) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # Nd ~f32
@@ -234,6 +243,8 @@ def _exp_sinch[ComplexT: npc.complexfloating, ShapeT: tuple[int, ...]](
 ) -> onp.ArrayND[ComplexT, ShapeT]: ...  # undocumented
 
 # keep in sync with `expm`
+@overload  # array API
+def cosm[ArrayT: XPArray](A: ArrayT) -> ArrayT: ...
 @overload  # Nd ~f64
 def cosm[ShapeT: _AtLeast2D_ish](A: onp.ArrayND[npc.floating64 | npc.integer, ShapeT]) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # Nd ~f32
@@ -260,6 +271,8 @@ def cosm(A: Sequence[Sequence[list[complex]]]) -> onp.Array3D[np.complex128]: ..
 def cosm(A: onp.ToComplexND) -> onp.ArrayND[Any, _AnyShapeOrTriviallyMaybeAlso2D]: ...
 
 # keep in sync with `expm`
+@overload  # array API
+def sinm[ArrayT: XPArray](A: ArrayT) -> ArrayT: ...
 @overload  # Nd ~f64
 def sinm[ShapeT: _AtLeast2D_ish](A: onp.ArrayND[npc.floating64 | npc.integer, ShapeT]) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # Nd ~f32
@@ -286,6 +299,8 @@ def sinm(A: Sequence[Sequence[list[complex]]]) -> onp.Array3D[np.complex128]: ..
 def sinm(A: onp.ToComplexND) -> onp.ArrayND[Any, _AnyShapeOrTriviallyMaybeAlso2D]: ...
 
 # keep in sync with `expm`
+@overload  # array API
+def tanm[ArrayT: XPArray](A: ArrayT) -> ArrayT: ...
 @overload  # Nd ~f64
 def tanm[ShapeT: _AtLeast2D_ish](A: onp.ArrayND[npc.floating64 | npc.integer, ShapeT]) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # Nd ~f32
@@ -312,6 +327,8 @@ def tanm(A: Sequence[Sequence[list[complex]]]) -> onp.Array3D[np.complex128]: ..
 def tanm(A: onp.ToComplexND) -> onp.ArrayND[Any, _AnyShapeOrTriviallyMaybeAlso2D]: ...
 
 # keep in sync with `sinhm` and `tanhm` (and `expm`, minus the `bool` overload)
+@overload  # array API
+def coshm[ArrayT: XPArray](A: ArrayT) -> ArrayT: ...
 @overload  # Nd ~f64
 def coshm[ShapeT: _AtLeast2D_ish](A: onp.ArrayND[npc.floating64 | npc.integer, ShapeT]) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # Nd ~f32
@@ -335,6 +352,8 @@ def coshm(A: Sequence[Sequence[list[complex]]]) -> onp.Array3D[np.complex128]: .
 def coshm(A: onp.ToComplexND) -> onp.ArrayND[Any, _AnyShapeOrTriviallyMaybeAlso2D]: ...
 
 # keep in sync with `coshm`
+@overload  # array API
+def sinhm[ArrayT: XPArray](A: ArrayT) -> ArrayT: ...
 @overload  # Nd ~f64
 def sinhm[ShapeT: _AtLeast2D_ish](A: onp.ArrayND[npc.floating64 | npc.integer, ShapeT]) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # Nd ~f32
@@ -358,6 +377,8 @@ def sinhm(A: Sequence[Sequence[list[complex]]]) -> onp.Array3D[np.complex128]: .
 def sinhm(A: onp.ToComplexND) -> onp.ArrayND[Any, _AnyShapeOrTriviallyMaybeAlso2D]: ...
 
 # keep in sync with `coshm`
+@overload  # array API
+def tanhm[ArrayT: XPArray](A: ArrayT) -> ArrayT: ...
 @overload  # Nd ~f64
 def tanhm[ShapeT: _AtLeast2D_ish](A: onp.ArrayND[npc.floating64 | npc.integer, ShapeT]) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # Nd ~f32
@@ -439,6 +460,8 @@ def funm(
 
 # NOTE: at runtime the out dtype is value-dependent, which we ignore here, because it seems to be unintentional.
 # https://github.com/scipy/scipy/issues/25657
+@overload  # array API
+def signm[ArrayT: XPArray](A: ArrayT) -> ArrayT: ...
 @overload  # Nd ~f64
 def signm[ShapeT: _AtLeast2D_ish](A: onp.ArrayND[npc.floating64 | npc.integer, ShapeT]) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # Nd ~f32
@@ -468,6 +491,8 @@ def signm(A: Sequence[Sequence[list[complex]]]) -> onp.Array3D[np.complex128]: .
 def signm(A: onp.ToComplexND) -> onp.ArrayND[Any, _AnyShapeOrTriviallyMaybeAlso2D]: ...
 
 #
+@overload  # array API
+def khatri_rao[ArrayT: XPArray](a: ArrayT, b: XPArray) -> ArrayT: ...
 @overload  # ?d T, Nd T
 def khatri_rao[ScalarT: (np.uint8, np.int32, np.int64, np.float32, np.float64, np.complex64, np.complex128)](
     a: onp.ArrayND[ScalarT, _JustAnyShape], b: onp.ArrayND[ScalarT]
