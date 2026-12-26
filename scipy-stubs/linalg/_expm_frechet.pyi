@@ -5,6 +5,8 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import XPArray
+
 __all__ = ["expm_cond", "expm_frechet"]
 
 ###
@@ -14,6 +16,14 @@ type _AsF64ND = onp.ToArrayND[float, npc.floating64 | npc.integer32 | npc.intege
 
 ###
 
+@overload  # array API
+def expm_frechet[ArrayT: XPArray](
+    A: ArrayT, E: XPArray, method: _Method | None = None, compute_expm: onp.ToTrue = True, check_finite: bool = True
+) -> tuple[ArrayT, ArrayT]: ...
+@overload  # array API
+def expm_frechet[ArrayT: XPArray](
+    A: ArrayT, E: XPArray, method: _Method | None = None, *, compute_expm: onp.ToFalse, check_finite: bool = True
+) -> ArrayT: ...
 @overload  # Nd T, Nd T
 def expm_frechet[ScalarT: npc.inexact32 | npc.complexfloating128](
     A: onp.ArrayND[ScalarT],
@@ -69,6 +79,8 @@ def expm_frechet(
 ) -> onp.ArrayND[Any]: ...
 
 #
+@overload  # array API
+def expm_cond[ArrayT: XPArray](A: ArrayT, check_finite: bool = True) -> ArrayT: ...
 @overload  # ?d  (workaround)
 def expm_cond(A: onp.ArrayND[npc.number, tuple[Never, Never, Never, Never]], check_finite: bool = True) -> np.float64 | Any: ...
 @overload  # 2d ~float64 | ~complex128

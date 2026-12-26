@@ -129,6 +129,7 @@ assert_type(toeplitz(_f32_nd, _f64_nd), onp.ArrayND[Any])
 assert_type(toeplitz(_py_i_1d, _py_f_1d), onp.ArrayND[Any])
 assert_type(toeplitz(_py_f_0d), onp.ArrayND[Any])
 assert_type(toeplitz(_f64_1d, _py_f_0d), onp.ArrayND[Any])
+assert_type(toeplitz(xp.ones(3)), Array)
 
 # circulant
 
@@ -159,6 +160,7 @@ assert_type(circulant(_f32_1d), onp.Array2D[np.float32])
 assert_type(circulant(_f32_2d), onp.Array3D[np.float32])
 assert_type(circulant(_f32_3d), onp.ArrayND[np.float32])
 assert_type(circulant(_f32_nd), onp.ArrayND[np.float32])
+assert_type(circulant(xp.ones(3)), Array)
 
 # convolution_matrix
 
@@ -189,6 +191,7 @@ assert_type(convolution_matrix(_f32_1d, _i64), onp.Array2D[np.float32])
 assert_type(convolution_matrix(_f32_2d, 4), onp.Array3D[np.float32])
 assert_type(convolution_matrix(_f32_3d, 4), onp.ArrayND[np.float32])
 assert_type(convolution_matrix(_f32_nd, 4), onp.ArrayND[np.float32])
+assert_type(convolution_matrix(xp.ones(3), 4), Array)
 
 # fiedler
 
@@ -220,6 +223,7 @@ assert_type(fiedler(_c128_2d), onp.Array3D[np.float64 | Any])
 assert_type(fiedler(_c128_nd), onp.ArrayND[np.float64 | Any])
 
 assert_subtype[onp.ArrayND[np.float32]](fiedler(_any_nd))
+assert_type(fiedler(xp.ones(3)), Array)
 
 # companion
 
@@ -245,6 +249,7 @@ assert_type(companion(_f32_1d), onp.Array2D[np.float32])
 assert_type(companion(_f32_2d), onp.Array3D[np.float32])
 assert_type(companion(_f32_3d), onp.ArrayND[np.float32])
 assert_type(companion(_f32_nd), onp.ArrayND[np.float32])
+assert_type(companion(xp.ones(3)), Array)
 
 # fiedler_companion
 
@@ -270,6 +275,7 @@ assert_type(fiedler_companion(_f32_1d), onp.Array2D[np.float32])
 assert_type(fiedler_companion(_f32_2d), onp.Array3D[np.float32])
 assert_type(fiedler_companion(_f32_3d), onp.ArrayND[np.float32])
 assert_type(fiedler_companion(_f32_nd), onp.ArrayND[np.float32])
+assert_type(fiedler_companion(xp.ones(3)), Array)
 
 # leslie
 
@@ -293,6 +299,7 @@ assert_type(leslie(_u8_2d, _f32_1d), onp.ArrayND[Any])
 assert_type(leslie(_py_f_2d, _py_i_1d), onp.ArrayND[Any])
 assert_subtype[onp.ArrayND[np.float64 | Any]](leslie(_f64_nd, _py_f_1d))
 assert_subtype[onp.ArrayND[np.float64 | Any]](leslie(_py_f_1d, _f64_nd))
+assert_type(leslie(xp.ones(3), xp.ones(2)), Array)
 
 # block_diag
 
@@ -323,6 +330,7 @@ assert_type(block_diag(_f64_1d, _c128_1d), onp.Array2D[np.complex128])
 assert_type(block_diag(_u8_1d, _f32_1d), onp.Array2D[np.float64 | Any])
 assert_type(block_diag(_i64_1d, _u64_1d), onp.Array2D[np.float64 | Any])
 assert_type(block_diag(_b1_1d, 1), onp.Array2D[np.float64 | Any])
+assert_type(block_diag(xp.eye(3), xp.ones(3)), Array)
 
 # dft
 
@@ -370,6 +378,7 @@ assert_type(hankel(_f32_2d), onp.ArrayND[np.float32])
 assert_type(hankel(_u8_2d, _f32_2d), onp.ArrayND[Any])
 assert_type(hankel(_py_i_2d, _py_f_2d), onp.ArrayND[Any])
 assert_subtype[onp.Array2D[np.float64]](hankel(_any_1d))
+assert_type(hankel(xp.ones(3)), Array)
 
 # helmert
 

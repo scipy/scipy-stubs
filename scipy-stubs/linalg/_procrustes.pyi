@@ -5,6 +5,8 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import XPArray
+
 __all__ = ["orthogonal_procrustes"]
 
 ###
@@ -15,6 +17,8 @@ type _AsC128ND = onp.ToJustComplex128_ND | onp.ToJustCLongDoubleND
 
 ###
 
+@overload  # array API
+def orthogonal_procrustes[ArrayT: XPArray](A: ArrayT, B: XPArray, check_finite: bool = True) -> tuple[ArrayT, ArrayT]: ...
 @overload  # ~f64, +f64
 def orthogonal_procrustes(  # type: ignore[overload-overlap]
     A: _AsF64ND, B: onp.ToFloatND, check_finite: bool = True

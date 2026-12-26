@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 from optype.test import assert_subtype
 
 from scipy.linalg import bandwidth, norm
@@ -48,6 +50,7 @@ assert_type(bandwidth(f64_2d), tuple[int, int])
 assert_type(bandwidth(f64_3d), tuple[onp.Array1D[np.int64], onp.Array1D[np.int64]])
 assert_type(bandwidth(c128_2d), tuple[int, int])
 assert_type(bandwidth(c128_3d), tuple[onp.Array1D[np.int64], onp.Array1D[np.int64]])
+assert_type(bandwidth(xp.eye(3)), tuple[Array, Array])
 
 ###
 # norm
@@ -101,3 +104,4 @@ assert_type(norm(py_f_1d, axis=0), np.float64)
 assert_type(norm(f64_2d, axis=(0, 1)), np.float64)
 assert_type(norm(f32_1d, axis=0), np.float32)
 assert_type(norm(f32_2d, axis=(0, 1)), np.float32)
+assert_type(norm(xp.eye(3)), Array)

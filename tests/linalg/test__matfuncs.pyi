@@ -3,9 +3,11 @@
 from collections.abc import Callable
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
+from array_api_strict._array_object import Array
 from optype.test import assert_subtype
 
 from scipy.linalg import (
@@ -190,6 +192,13 @@ assert_type(tanhm(f32_nd), onp.ArrayND[np.float32])
 assert_type(tanhm(f64_nd), onp.ArrayND[np.float64])
 assert_type(tanhm(c64_nd), onp.ArrayND[np.complex64])
 assert_type(tanhm(c128_nd), onp.ArrayND[np.complex128])
+assert_type(expm(xp.eye(3)), Array)
+assert_type(cosm(xp.eye(3)), Array)
+assert_type(sinm(xp.eye(3)), Array)
+assert_type(tanm(xp.eye(3)), Array)
+assert_type(coshm(xp.eye(3)), Array)
+assert_type(sinhm(xp.eye(3)), Array)
+assert_type(tanhm(xp.eye(3)), Array)
 
 ###
 # sqrtm
@@ -215,6 +224,7 @@ assert_type(sqrtm(c64_nd), onp.ArrayND[np.complex64])
 assert_type(sqrtm(c128_nd), onp.ArrayND[np.complex128])
 assert_type(sqrtm(c160_nd), onp.ArrayND[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(sqrtm(py_c_0d), onp.ArrayND[Any, tuple[int, int] | tuple[Any, ...]])
+assert_type(sqrtm(xp.eye(3)), Array)
 
 ###
 # logm
@@ -239,6 +249,7 @@ assert_type(logm(f64_nd), onp.ArrayND[np.float64 | np.complex128])
 assert_type(logm(c64_nd), onp.ArrayND[np.complex128])
 assert_type(logm(c128_nd), onp.ArrayND[np.complex128])
 assert_type(logm(c160_nd), onp.ArrayND[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(logm(xp.eye(3)), Array)
 
 ###
 # signm
@@ -263,6 +274,7 @@ assert_type(signm(f64_nd), onp.ArrayND[np.float64])
 assert_type(signm(c64_nd), onp.ArrayND[np.complex64])
 assert_type(signm(c128_nd), onp.ArrayND[np.complex128])
 assert_type(signm(c160_nd), onp.ArrayND[np.complex128])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(signm(xp.eye(3)), Array)
 
 ###
 # funm
@@ -341,6 +353,7 @@ assert_type(khatri_rao(b1_2d, f64_2d), onp.ArrayND[Any])  # pyright:ignore[repor
 assert_type(khatri_rao(f64_2d, f16_2d), onp.ArrayND[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(khatri_rao(f80_2d, f64_2d), onp.ArrayND[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(khatri_rao(c160_nd, c128_2d), onp.ArrayND[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(khatri_rao(xp.eye(3), xp.eye(3)), Array)
 
 ###
 # fractional_matrix_power
@@ -381,3 +394,4 @@ assert_type(fractional_matrix_power(f64_nd, 2), onp.ArrayND[np.float64])
 assert_type(fractional_matrix_power(f64_nd, 0.5), onp.ArrayND[np.float64 | np.complex128])
 assert_type(fractional_matrix_power(c128_nd, np.float64(1.0)), onp.ArrayND[np.complex128])
 assert_type(fractional_matrix_power(c160_nd, 2), onp.ArrayND[np.complex256])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(fractional_matrix_power(xp.eye(3), 0.5), Array)

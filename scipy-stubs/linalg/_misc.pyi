@@ -7,6 +7,8 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 from numpy.linalg import LinAlgError
 
+from scipy._typing import XPArray
+
 __all__ = ["LinAlgError", "LinAlgWarning", "bandwidth", "norm"]
 
 ###
@@ -36,6 +38,10 @@ class LinAlgWarning(RuntimeWarning): ...
 # NOTE: the `inexact{32,64,80}` groups are disjoint
 # mypy: disable-error-code=overload-overlap
 
+@overload  # array API
+def norm[ArrayT: XPArray](
+    a: ArrayT, ord: _Order | None = None, axis: _Axis | None = None, keepdims: bool = False, check_finite: bool = True
+) -> ArrayT: ...
 @overload  # 0d +inexact64
 def norm(
     a: complex | _SubScalar, ord: _Order | None = None, axis: None = None, keepdims: bool = False, check_finite: bool = True
@@ -225,6 +231,8 @@ def norm(
 def _datacopied(arr: onp.ArrayND[Any], original: onp.CanArrayND[Any]) -> bool: ...  # undocumented
 
 #
+@overload  # array API
+def bandwidth[ArrayT: XPArray](a: ArrayT) -> tuple[ArrayT, ArrayT]: ...
 @overload  # pyright workaround
 def bandwidth(a: onp.ArrayND[npc.number, tuple[Never, Never, Never, Never]]) -> tuple[int | Any, int | Any]: ...
 @overload

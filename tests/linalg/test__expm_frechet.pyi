@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 from optype.test import assert_subtype
 
 from scipy.linalg import expm_cond, expm_frechet
@@ -48,6 +50,8 @@ assert_type(expm_frechet(_i32_2d, _f32_2d, compute_expm=False), onp.ArrayND[np.f
 assert_type(expm_frechet(_f64_2d, _c128_2d, compute_expm=False), onp.ArrayND[Any])
 assert_type(expm_frechet(_f32_2d, _f64_2d, compute_expm=False), onp.ArrayND[Any])
 assert_type(expm_frechet(_c64_2d, _f32_2d, compute_expm=False), onp.ArrayND[Any])
+assert_type(expm_frechet(xp.eye(3), xp.eye(3)), tuple[Array, Array])
+assert_type(expm_frechet(xp.eye(3), xp.eye(3), compute_expm=False), Array)
 
 ###
 # expm_cond
@@ -58,3 +62,4 @@ assert_type(expm_cond(_f64_3d), onp.Array1D[np.float64 | Any])
 assert_subtype[np.float64 | Any](expm_cond(_f64_nd))
 assert_type(expm_cond(_c64_2d), np.float32)
 assert_type(expm_cond(_c128_2d), np.float64)
+assert_type(expm_cond(xp.eye(3)), Array)

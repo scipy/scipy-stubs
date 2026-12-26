@@ -9,7 +9,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import CanStack
+from scipy._typing import CanStack, XPArray
 
 __all__ = [
     "block_diag",
@@ -56,6 +56,8 @@ type _JustAnyShape = tuple[Never, Never, Never, Never]  # workaround for https:/
 ###
 
 #
+@overload  # array API
+def toeplitz[ArrayT: XPArray](c: ArrayT, r: XPArray | None = None) -> ArrayT: ...
 @overload
 def toeplitz[ScalarT: np.generic](
     c: onp.ArrayND[ScalarT, _JustAnyShape], r: op.Just[onp.ArrayND[ScalarT]] | onp.SequenceND[op.Just[ScalarT]] | None = None
@@ -101,6 +103,8 @@ def toeplitz[ScalarT: np.generic](
 def toeplitz(c: onp.ToComplex | onp.ToComplexND, r: onp.ToComplex | onp.ToComplexND | None = None) -> onp.ArrayND[Any]: ...
 
 # keep in sync with convolution_matrix
+@overload  # array API
+def circulant[ArrayT: XPArray](c: ArrayT) -> ArrayT: ...
 @overload
 def circulant[ScalarT: np.generic](c: onp.ArrayND[ScalarT, _JustAnyShape]) -> onp.ArrayND[ScalarT]: ...
 @overload
@@ -135,6 +139,8 @@ def circulant[ScalarT: np.generic](c: onp.ToArrayND[ScalarT, ScalarT]) -> onp.Ar
 def circulant(c: onp.ToComplex | onp.ToComplexND) -> onp.ArrayND[np.complex128 | Any]: ...
 
 # keep in sync with circulant
+@overload  # array API
+def convolution_matrix[ArrayT: XPArray](a: ArrayT, n: onp.ToInt, mode: _ConvMode = "full") -> ArrayT: ...
 @overload
 def convolution_matrix[ScalarT: np.generic](
     a: onp.ArrayND[ScalarT, _JustAnyShape], n: onp.ToInt, mode: _ConvMode = "full"
@@ -177,6 +183,8 @@ def convolution_matrix[ScalarT: np.generic](
 def convolution_matrix(a: onp.ToComplexND, n: onp.ToInt, mode: _ConvMode = "full") -> onp.ArrayND[np.complex128 | Any]: ...
 
 #
+@overload  # array API
+def fiedler[ArrayT: XPArray](a: ArrayT) -> ArrayT: ...
 @overload
 def fiedler[ScalarT: npc.integer | npc.floating | np.object_](a: onp.ArrayND[ScalarT, _JustAnyShape]) -> onp.ArrayND[ScalarT]: ...
 @overload
@@ -211,6 +219,8 @@ def fiedler[ScalarT: npc.integer | npc.floating | np.object_](a: onp.ToArrayND[S
 def fiedler(a: onp.ToArrayND[complex | npc.number | np.object_, npc.number | np.object_]) -> onp.ArrayND[np.float64 | Any]: ...
 
 # keep in sync with fiedler_companion
+@overload  # array API
+def companion[ArrayT: XPArray](a: ArrayT) -> ArrayT: ...
 @overload
 def companion[InexactT: npc.inexact | np.object_](a: onp.ArrayND[InexactT, _JustAnyShape]) -> onp.ArrayND[InexactT]: ...
 @overload
@@ -235,6 +245,8 @@ def companion(a: Sequence[list[complex] | tuple[complex, ...]]) -> _Complex3D: .
 def companion(a: onp.SequenceND[list[complex] | tuple[complex, ...]]) -> _ComplexND: ...
 
 # keep in sync with companion
+@overload  # array API
+def fiedler_companion[ArrayT: XPArray](a: ArrayT) -> ArrayT: ...
 @overload
 def fiedler_companion[InexactT: npc.inexact | np.object_](a: onp.ArrayND[InexactT, _JustAnyShape]) -> onp.ArrayND[InexactT]: ...
 @overload
@@ -263,6 +275,8 @@ def fiedler_companion(a: Sequence[list[complex] | tuple[complex, ...]]) -> _Comp
 def fiedler_companion(a: onp.SequenceND[list[complex] | tuple[complex, ...]]) -> _ComplexND: ...
 
 #
+@overload  # array API
+def leslie[ArrayT: XPArray](f: ArrayT, s: XPArray) -> ArrayT: ...
 @overload  # ?d  (workaround)
 def leslie[ScalarT: np.generic](f: onp.ArrayND[ScalarT, _JustAnyShape], s: onp.ToComplexND) -> onp.ArrayND[ScalarT | Any]: ...
 @overload  # ?d  (workaround)
@@ -293,6 +307,8 @@ def leslie[ScalarT: np.generic](f: onp.ToArrayND[ScalarT, ScalarT], s: op.Just[o
 def leslie(f: onp.ToComplexND, s: onp.ToComplexND) -> onp.ArrayND[Any]: ...
 
 #
+@overload  # array API
+def block_diag[ArrayT: XPArray](arr0: ArrayT, /, *arrs: XPArray | op.JustFloat | op.JustInt) -> ArrayT: ...
 @overload
 def block_diag(
     arr0: onp.ToJustFloat64 | onp.ToJustFloat64_1D | onp.ToJustFloat64_2D = ...,
@@ -373,6 +389,8 @@ def hadamard[ArrayT](n: onp.ToInt, dtype: object = ..., *, xp: CanStack[ArrayT],
 def hadamard(n: onp.ToInt, dtype: object = ..., *, xp: ModuleType, device: object | None = None) -> Incomplete: ...
 
 #
+@overload  # array API
+def hankel[ArrayT: XPArray](c: ArrayT, r: XPArray | None = None) -> ArrayT: ...
 @overload
 def hankel[ScalarT: np.generic](
     c: onp.ArrayND[ScalarT, _JustAnyShape], r: onp.ToComplexND | None = None
