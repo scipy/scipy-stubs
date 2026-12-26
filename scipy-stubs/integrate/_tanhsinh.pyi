@@ -76,6 +76,14 @@ class _NSumResultN(_RichResult[onp.ArrayND[np.bool] | onp.ArrayND[np.int32] | on
     status: Final[onp.ArrayND[np.int32]]
     nfev: Final[onp.ArrayND[np.int32]]
 
+@type_check_only
+class _NSumResultXP[ArrayT: XPArray](_RichResult[ArrayT]):
+    sum: ArrayT
+    error: ArrayT
+    success: ArrayT
+    status: ArrayT
+    nfev: ArrayT
+
 ###
 
 #
@@ -254,6 +262,32 @@ def nsum(
     maxterms: float = 0x10_00_00,
     tolerances: _Tolerances | None = None,
 ) -> _NSumResult0: ...
+@overload  # array API
+def nsum[ArrayT: XPArray](
+    f: _Integrand[Any, XPArray],
+    a: ArrayT,
+    b: onp.ToFloat | XPArray,
+    *,
+    step: onp.ToFloat | XPArray = 1,
+    args: tuple[onp.ToScalar | XPArray, ...] | onp.ToComplex | XPArray = (),
+    kwargs: Mapping[str, onp.ToScalar | XPArray] | None = None,
+    log: bool = False,
+    maxterms: float = 0x10_00_00,
+    tolerances: _Tolerances | None = None,
+) -> _NSumResultXP[ArrayT]: ...
+@overload  # array API
+def nsum[ArrayT: XPArray](
+    f: _Integrand[Any, XPArray],
+    a: onp.ToFloat,
+    b: ArrayT,
+    *,
+    step: onp.ToFloat | XPArray = 1,
+    args: tuple[onp.ToScalar | XPArray, ...] | onp.ToComplex | XPArray = (),
+    kwargs: Mapping[str, onp.ToScalar | XPArray] | None = None,
+    log: bool = False,
+    maxterms: float = 0x10_00_00,
+    tolerances: _Tolerances | None = None,
+) -> _NSumResultXP[ArrayT]: ...
 @overload  # scalar/array a, array b, scalar/array step
 def nsum(
     f: _Summand,

@@ -1,5 +1,6 @@
 from collections.abc import Callable
-from typing import Any, Concatenate, NamedTuple, Never, overload
+from typing import Any, Concatenate, Generic, NamedTuple, Never, overload
+from typing_extensions import TypeVar
 
 import numpy as np
 import optype as op
@@ -22,14 +23,16 @@ type _XPFunc = Callable[Concatenate[Any, ...], XPArray] | Callable[[Any], XPArra
 # workaround for mypy & pyright's failure to conform to the overload typing specification
 type _JustAnyShape = tuple[Never, Never, Never]
 
+_FloatOrArrayT_co = TypeVar("_FloatOrArrayT_co", bound=np.float64 | XPArray, default=np.float64, covariant=True)
+
 ###
 
 # mypy reports false positive `overload-overlap` errors for `cumulative_simpson` only on `numpy<2.1`
 # mypy: disable-error-code=overload-overlap
 
-class QMCQuadResult(NamedTuple):
-    integral: np.float64
-    standard_error: np.float64
+class QMCQuadResult(NamedTuple, Generic[_FloatOrArrayT_co]):
+    integral: _FloatOrArrayT_co
+    standard_error: _FloatOrArrayT_co
 
 # sample-based integration
 
@@ -541,6 +544,29 @@ def fixed_quad(
 ) -> tuple[Any, None]: ...
 
 #
+@overload  # array API
+def qmc_quad[ArrayT: XPArray](
+    func: Callable[[Any], XPArray],
+    a: ArrayT,
+    b: float | XPArray,
+    *,
+    n_estimates: int = 8,
+    n_points: int = 1_024,
+    qrng: QMCEngine | None = None,
+    log: bool = False,
+) -> QMCQuadResult[ArrayT]: ...
+@overload  # array API
+def qmc_quad[ArrayT: XPArray](
+    func: Callable[[Any], XPArray],
+    a: float,
+    b: ArrayT,
+    *,
+    n_estimates: int = 8,
+    n_points: int = 1_024,
+    qrng: QMCEngine | None = None,
+    log: bool = False,
+) -> QMCQuadResult[ArrayT]: ...
+@overload
 def qmc_quad(
     func: Callable[[onp.ArrayND[np.float64]], onp.ArrayND[npc.number | np.bool] | onp.ToComplex],
     a: float | onp.ToFloat1D,

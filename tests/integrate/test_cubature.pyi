@@ -1,9 +1,11 @@
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Literal, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import numpy.typing as npt
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.integrate import cubature
 
@@ -28,3 +30,4 @@ assert_type(r.rtol, float)
 assert_type(cubature(f, [0], [1], workers=_ex.map).estimate, onp.ArrayND[np.float64] | Any)
 assert_type(cubature(lambda x: x, [0], [1]).estimate, onp.ArrayND[np.float64] | Any)
 assert_type(cubature(f, [0], [1], max_subdivisions=None).subdivisions, int)
+assert_type(cubature(lambda x: xp.sum(x, axis=-1), xp.zeros(2), xp.ones(2)).estimate, Array)
