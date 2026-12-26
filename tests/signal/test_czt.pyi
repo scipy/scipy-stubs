@@ -67,6 +67,7 @@ assert_subtype[onp.ArrayND[np.complex128]](czt(_f64_nd))
 assert_type(czt(_f80_nd), onp.ArrayND[np.clongdouble])
 assert_type(czt(_f64_1d, _i64, _c64, _c64), onp.Array1D[np.complex128])
 assert_type(czt(_f64_1d, _i64, _f80, _f80), onp.ArrayND[np.complex128 | Any])
+assert_type(czt(xp.ones(3)), Array)
 
 # zoom_fft
 
@@ -76,3 +77,4 @@ assert_type(zoom_fft(_f64_3d, 0.5), onp.Array3D[np.complex128])
 assert_subtype[onp.ArrayND[np.complex128]](zoom_fft(_f64_nd, 0.5))
 assert_type(zoom_fft(_f80_nd, 0.5), onp.ArrayND[np.clongdouble])
 assert_type(zoom_fft(_f64_1d, _f32, _i64, fs=_f32), onp.Array1D[np.complex128])
+assert_type(zoom_fft(xp.ones(3), 0.5), Array)

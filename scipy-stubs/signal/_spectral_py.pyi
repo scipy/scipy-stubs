@@ -6,6 +6,8 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._signaltools import _ToWindowOrArray, _TrendType
+from .windows._windows import _ToWindow
+from scipy._typing import XPArray
 
 __all__ = ["check_COLA", "check_NOLA", "coherence", "csd", "istft", "lombscargle", "periodogram", "spectrogram", "stft", "welch"]
 
@@ -24,6 +26,7 @@ type _ToInexact64ND = onp.ToArrayND[complex, npc.inexact64 | npc.integer64 | npc
 type _ToInexact80ND = onp.ToArrayND[npc.inexact80, npc.inexact80]
 
 type _Detrend = _TrendType | Literal[False] | Callable[[onp.ArrayND], onp.ArrayND] | None
+type _DetrendXP = _TrendType | Literal[False] | Callable[[Any], Any] | None
 type _Scaling = Literal["density", "spectrum"]
 type _LegacyScaling = Literal["psd", "spectrum"]
 type _Average = Literal["mean", "median"]
@@ -31,6 +34,16 @@ type _Boundary = Literal["even", "odd", "constant", "zeros"] | None
 
 ###
 
+@overload  # array API
+def lombscargle[ArrayT: XPArray](
+    x: ArrayT,
+    y: XPArray,
+    freqs: XPArray,
+    *,
+    normalize: Literal["power", "normalize", "amplitude"] | bool = False,
+    weights: XPArray | None = None,
+    floating_mean: bool = False,
+) -> ArrayT: ...
 @overload  # normalize=<other> (default)
 def lombscargle(
     x: onp.ToFloat1D,
@@ -56,6 +69,17 @@ def lombscargle(
 # mypy: disable-error-code=overload-overlap
 
 #
+@overload  # array API
+def periodogram[ArrayT: XPArray](
+    x: ArrayT,
+    fs: onp.ToFloat64 = 1.0,
+    window: _ToWindow | XPArray | None = "boxcar",
+    nfft: SupportsIndex | None = None,
+    detrend: _DetrendXP = "constant",
+    return_onesided: bool = True,
+    scaling: _Scaling = "density",
+    axis: int = -1,
+) -> tuple[ArrayT, ArrayT]: ...
 @overload  # f64
 def periodogram(
     x: _ToInexact64ND,
@@ -102,6 +126,20 @@ def periodogram(
 ) -> tuple[_float64_1d, onp.ArrayND[np.float64 | Any]]: ...
 
 #
+@overload  # array API
+def welch[ArrayT: XPArray](
+    x: ArrayT,
+    fs: onp.ToFloat64 = 1.0,
+    window: _ToWindow | XPArray = "hann_periodic",
+    nperseg: SupportsIndex | None = None,
+    noverlap: SupportsIndex | None = None,
+    nfft: SupportsIndex | None = None,
+    detrend: _DetrendXP = "constant",
+    return_onesided: bool = True,
+    scaling: _Scaling = "density",
+    axis: int = -1,
+    average: _Average = "mean",
+) -> tuple[ArrayT, ArrayT]: ...
 @overload  # f64
 def welch(
     x: _ToInexact64ND,
@@ -328,6 +366,11 @@ def spectrogram(
 
 #
 def check_COLA(window: _ToWindowOrArray, nperseg: SupportsIndex, noverlap: SupportsIndex, tol: float = 1e-10) -> np.bool: ...
+@overload  # array API
+def check_NOLA[ArrayT: XPArray](
+    window: ArrayT, nperseg: SupportsIndex, noverlap: SupportsIndex, tol: float = 1e-10
+) -> ArrayT: ...
+@overload
 def check_NOLA(window: _ToWindowOrArray, nperseg: SupportsIndex, noverlap: SupportsIndex, tol: float = 1e-10) -> np.bool: ...
 
 #

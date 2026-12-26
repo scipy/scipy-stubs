@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.signal import firls, firwin, firwin2, firwin_2d, kaiser_atten, kaiser_beta, kaiserord, minimum_phase, remez
 
@@ -75,6 +77,7 @@ assert_type(firwin2(9, _u8_1d, _u8_1d), onp.Array1D[np.float64])
 assert_type(firwin2(9, _i16_1d, _i16_1d), onp.Array1D[np.float64])
 assert_type(firwin2(9, _f32_1d, _f32_1d), onp.Array1D[np.float64])
 assert_type(firwin2(9, _f64_1d, _f64_1d), onp.Array1D[np.float64])
+assert_type(firwin2(9, xp.linspace(0, 1, 3), xp.ones(3)), Array)
 
 # firls
 
@@ -94,6 +97,7 @@ assert_type(firls(9, _f64_2d, _f64_2d), onp.Array1D[np.float64])
 
 assert_type(firls(9, _f64_1d, _f64_2d), onp.Array1D[np.float64])
 assert_type(firls(9, _f64_2d, _f64_1d), onp.Array1D[np.float64])
+assert_type(firls(9, xp.linspace(0, 1, 4), xp.ones(4)), Array)
 
 # remez
 
@@ -103,6 +107,7 @@ assert_type(remez(9, _u8_1d, _u8_1d), onp.Array1D[np.float64])
 assert_type(remez(9, _i16_1d, _i16_1d), onp.Array1D[np.float64])
 assert_type(remez(9, _f32_1d, _f32_1d), onp.Array1D[np.float64])
 assert_type(remez(9, _f64_1d, _f64_1d), onp.Array1D[np.float64])
+assert_type(remez(9, xp.linspace(0, 0.5, 4), xp.arange(2.0)), Array)
 
 # minimum_phase
 
@@ -113,3 +118,4 @@ assert_type(minimum_phase(_i16_1d), onp.Array1D[np.float64])
 assert_type(minimum_phase(_f32_1d), onp.Array1D[np.float32])
 assert_type(minimum_phase(_f32_1d, "hilbert"), onp.Array1D[np.float64 | Any])
 assert_type(minimum_phase(_f64_1d), onp.Array1D[np.float64])
+assert_type(minimum_phase(xp.ones(5)), Array)

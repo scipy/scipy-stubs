@@ -6,6 +6,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from .windows._windows import _ToWindow
+from scipy._typing import XPArray
 
 __all__ = ["firls", "firwin", "firwin2", "firwin_2d", "kaiser_atten", "kaiser_beta", "kaiserord", "minimum_phase", "remez"]
 
@@ -59,6 +60,18 @@ def firwin_2d(
 ) -> onp.Array2D[np.float64]: ...
 
 #
+@overload  # array API
+def firwin2[ArrayT: XPArray](
+    numtaps: int,
+    freq: ArrayT,
+    gain: XPArray,
+    *,
+    nfreqs: int | None = None,
+    window: _ToWindow | None = "hamming",
+    antisymmetric: bool = False,
+    fs: onp.ToFloat | None = None,
+) -> ArrayT: ...
+@overload
 def firwin2(
     numtaps: int,
     freq: onp.ToFloat1D,
@@ -71,6 +84,11 @@ def firwin2(
 ) -> onp.Array1D[np.float64]: ...
 
 #
+@overload  # array API
+def firls[ArrayT: XPArray](
+    numtaps: int, bands: ArrayT, desired: XPArray, *, weight: XPArray | None = None, fs: onp.ToFloat | None = None
+) -> ArrayT: ...
+@overload
 def firls(
     numtaps: int,
     bands: onp.ToFloat1D | onp.ToFloat2D,
@@ -81,6 +99,19 @@ def firls(
 ) -> onp.Array1D[np.float64]: ...
 
 #
+@overload  # array API
+def remez[ArrayT: XPArray](
+    numtaps: int,
+    bands: ArrayT,
+    desired: XPArray,
+    *,
+    weight: XPArray | None = None,
+    type: _RemezFilterType = "bandpass",
+    maxiter: int = 25,
+    grid_density: int = 16,
+    fs: onp.ToFloat | None = None,
+) -> ArrayT: ...
+@overload
 def remez(
     numtaps: int,
     bands: onp.ToFloat1D,
@@ -94,6 +125,10 @@ def remez(
 ) -> onp.Array1D[np.float64]: ...
 
 #
+@overload  # array API
+def minimum_phase[ArrayT: XPArray](
+    h: ArrayT, method: _LinearPhaseFIRMethod = "homomorphic", n_fft: int | None = None, *, half: bool = True
+) -> ArrayT: ...
 @overload  # ~f64 | int
 def minimum_phase(
     h: onp.ToJustFloat64_1D | onp.ToInt1D,
