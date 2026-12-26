@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 from optype.test import assert_subtype
 
 from scipy.linalg import (
@@ -71,6 +73,7 @@ assert_type(solve_sylvester(_f64_nd, _f64_nd, _f80_nd), onp.ArrayND[Any])  # pyr
 assert_type(solve_sylvester(_c160_nd, _c160_nd, _c160_nd), onp.ArrayND[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_subtype[onp.ArrayND[np.float64]](solve_sylvester(_any_nd, _any_nd, _any_nd))
+assert_type(solve_sylvester(xp.eye(3), xp.eye(3), xp.eye(3)), Array)
 
 ###
 # solve_continuous_lyapunov
@@ -101,6 +104,7 @@ assert_type(solve_continuous_lyapunov(_f80_nd, _f64_nd), onp.ArrayND[Any])  # py
 assert_type(solve_continuous_lyapunov(_c160_nd, _c160_nd), onp.ArrayND[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_subtype[onp.ArrayND[np.float64]](solve_continuous_lyapunov(_any_nd, _any_nd))
+assert_type(solve_continuous_lyapunov(xp.eye(3), xp.eye(3)), Array)
 
 ###
 # solve_discrete_lyapunov
@@ -121,6 +125,7 @@ assert_type(solve_discrete_lyapunov(_f80_nd, _f64_nd), onp.ArrayND[Any])  # pyri
 assert_type(solve_discrete_lyapunov(_c160_nd, _c160_nd), onp.ArrayND[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_subtype[onp.ArrayND[np.float64]](solve_discrete_lyapunov(_any_nd, _any_nd))
+assert_type(solve_discrete_lyapunov(xp.zeros((3, 3)), xp.eye(3)), Array)
 
 ###
 # solve_continuous_are
@@ -154,6 +159,7 @@ assert_type(solve_continuous_are(_f64_nd, _f64_nd, _f64_nd, _f64_nd, _f64_nd, _f
 assert_type(solve_continuous_are(_f64_nd, _f64_nd, _f64_nd, _f64_nd, s=_f80_nd), onp.ArrayND[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_subtype[onp.ArrayND[np.float64]](solve_continuous_are(_any_nd, _any_nd, _any_nd, _any_nd))
+assert_type(solve_continuous_are(xp.eye(3), xp.eye(3), xp.eye(3), xp.eye(3)), Array)
 
 ###
 # solve_discrete_are
@@ -187,6 +193,7 @@ assert_type(solve_discrete_are(_f64_nd, _f64_nd, _f64_nd, _f64_nd, _f64_nd, _f80
 assert_type(solve_discrete_are(_f64_nd, _f64_nd, _f64_nd, _f64_nd, s=_f80_nd), onp.ArrayND[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_subtype[onp.ArrayND[np.float64]](solve_discrete_are(_any_nd, _any_nd, _any_nd, _any_nd))
+assert_type(solve_discrete_are(xp.eye(3), xp.eye(3), xp.eye(3), xp.eye(3)), Array)
 
 ###
 # solve_lyapunov  (alias for solve_continuous_lyapunov)

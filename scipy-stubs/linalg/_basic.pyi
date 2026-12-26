@@ -11,6 +11,7 @@ import optype.numpy.compat as npc
 
 from ._misc import LinAlgError as LinAlgError, LinAlgWarning as LinAlgWarning
 from .lapack import get_lapack_funcs as get_lapack_funcs
+from scipy._typing import XPArray
 
 __all__ = [
     "det",
@@ -97,6 +98,17 @@ type _JustAnyShape = tuple[Never, Never, Never, Never]
 
 ###
 
+@overload  # array API
+def solve[ArrayT: XPArray](
+    a: ArrayT,
+    b: XPArray,
+    lower: bool = False,
+    overwrite_a: bool = False,
+    overwrite_b: bool = False,
+    check_finite: bool = True,
+    assume_a: _AssumeA | None = None,
+    transposed: bool = False,
+) -> ArrayT: ...
 @overload  # Nd ~float64, ?d +float64  (workaround)
 def solve(
     a: _InputFloat,
@@ -363,6 +375,16 @@ def solve(
 ) -> onp.ArrayND[Any]: ...
 
 #
+@overload  # array API
+def solve_triangular[ArrayT: XPArray](
+    a: ArrayT,
+    b: XPArray,
+    trans: _TransSystem = 0,
+    lower: bool = False,
+    unit_diagonal: bool = False,
+    overwrite_b: bool = False,
+    check_finite: bool = True,
+) -> ArrayT: ...
 @overload  # ?d ~float64, +float64  (workaround)
 def solve_triangular(
     a: onp.ToArrayND[float, _AsF64],
@@ -605,6 +627,15 @@ def solve_triangular(
 ) -> onp.ArrayND[Any]: ...
 
 # NOTE: keep overload structure consistent with `solveh_banded` below
+@overload  # array API
+def solve_banded[ArrayT: XPArray](
+    l_and_u: _Tuple2[_ToIntMaxND],
+    ab: ArrayT,
+    b: XPArray,
+    overwrite_ab: bool = False,
+    overwrite_b: bool = False,
+    check_finite: bool = True,
+) -> ArrayT: ...
 @overload  # ?d ~float64, +float64  (workaround)
 def solve_banded(
     l_and_u: _Tuple2[_ToIntMaxND],
@@ -814,6 +845,10 @@ def solve_banded(
 ) -> onp.ArrayND[Any]: ...
 
 # NOTE: keep overload structure consistent with `solve_banded` above
+@overload  # array API
+def solveh_banded[ArrayT: XPArray](
+    ab: ArrayT, b: XPArray, overwrite_ab: bool = False, overwrite_b: bool = False, lower: bool = False, check_finite: bool = True
+) -> ArrayT: ...
 @overload  # ?d ~float64, +float64  (workaround)
 def solveh_banded(
     ab: onp.ToArrayND[float, _AsF64],
@@ -1032,6 +1067,10 @@ def solveh_banded(
 ) -> onp.ArrayND[Any]: ...
 
 #
+@overload  # array API
+def solve_toeplitz[ArrayT: XPArray](
+    c_or_cr: ArrayT | tuple[ArrayT, XPArray], b: XPArray, check_finite: bool = True
+) -> ArrayT: ...
 @overload  # Nd T@f32, Nd T
 def solve_toeplitz[ScalarT: npc.floating32](
     c_or_cr: _COrCR[onp.ArrayND[ScalarT]], b: onp.ArrayND[ScalarT], check_finite: bool = True
@@ -1080,6 +1119,16 @@ def solve_toeplitz(
 ) -> onp.ArrayND[np.complex128 | Any]: ...
 
 #
+@overload  # array API
+def solve_circulant[ArrayT: XPArray](
+    c: ArrayT,
+    b: XPArray,
+    singular: _Singular = "raise",
+    tol: onp.ToFloat | None = None,
+    caxis: int = -1,
+    baxis: int = 0,
+    outaxis: int = 0,
+) -> ArrayT: ...
 @overload  # 1D ~float64, +float64
 def solve_circulant(
     c: _InputF64Strict1D,
@@ -1302,6 +1351,10 @@ def solve_circulant(
 ) -> onp.ArrayND[Any]: ...
 
 #
+@overload  # array API
+def inv[ArrayT: XPArray](
+    a: ArrayT, overwrite_a: bool = False, check_finite: bool = True, *, assume_a: _AssumeAInv | None = None, lower: bool = False
+) -> ArrayT: ...
 @overload  # 2d bool sequence
 def inv(
     a: Sequence[Sequence[bool]],
@@ -1412,6 +1465,8 @@ def inv(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 
 # NOTE: The order of the overloads has been carefully chosen to avoid triggering a Pyright bug.
+@overload  # array API
+def det[ArrayT: XPArray](a: ArrayT, overwrite_a: bool = False, check_finite: bool = True) -> ArrayT: ...
 @overload  # +float64 2d
 def det(a: onp.ToFloat64Strict2D, overwrite_a: bool = False, check_finite: bool = True) -> np.float64: ...
 @overload  # complex128 | complex64 2d
@@ -1442,6 +1497,27 @@ def det(
 ) -> onp.ArrayND[np.float64 | np.complex128] | Any: ...
 
 #
+@overload  # array API
+def lstsq[ArrayT: XPArray](
+    a: ArrayT,
+    b: XPArray,
+    cond: onp.ToFloat | None = None,
+    overwrite_a: bool = False,
+    overwrite_b: bool = False,
+    check_finite: bool = True,
+    lapack_driver: _LapackDriverDS | None = None,
+) -> tuple[ArrayT, ArrayT, ArrayT, ArrayT]: ...
+@overload  # array API
+def lstsq[ArrayT: XPArray](
+    a: ArrayT,
+    b: XPArray,
+    cond: onp.ToFloat | None = None,
+    overwrite_a: bool = False,
+    overwrite_b: bool = False,
+    check_finite: bool = True,
+    *,
+    lapack_driver: _LapackDriverY,
+) -> tuple[ArrayT, ArrayT, ArrayT, None]: ...
 @overload  # ~f64, +f64 ?d  (workaround)
 def lstsq(
     a: _AsFloat64_ND,
@@ -1863,6 +1939,24 @@ def lstsq(
 ) -> _LstSqResultND[Incomplete, onp.ArrayND[np.float64 | Any] | Any]: ...
 
 # keep structurally in sync with `pinvh` below
+@overload  # array API
+def pinv[ArrayT: XPArray](
+    a: ArrayT,
+    *,
+    atol: onp.ToFloat | None = None,
+    rtol: onp.ToFloat | None = None,
+    return_rank: Literal[False] = False,
+    check_finite: bool = True,
+) -> ArrayT: ...
+@overload  # array API
+def pinv[ArrayT: XPArray](
+    a: ArrayT,
+    *,
+    atol: onp.ToFloat | None = None,
+    rtol: onp.ToFloat | None = None,
+    return_rank: Literal[True],
+    check_finite: bool = True,
+) -> tuple[ArrayT, ArrayT]: ...
 @overload  # Nd ~f64
 def pinv[ShapeT: onp.AtLeast2D[Any] | tuple[Any, ...]](  # the strange upper bound is a pyrefly workaround
     a: onp.ArrayND[npc.floating64 | npc.floating80 | npc.integer32 | npc.integer64, ShapeT],
@@ -2099,6 +2193,25 @@ def pinv(
 ) -> tuple[onp.ArrayND[Any], np.int_ | Any]: ...
 
 # keep structurally in sync with `pinv` above
+@overload  # array API
+def pinvh[ArrayT: XPArray](
+    a: ArrayT,
+    atol: onp.ToFloat | None = None,
+    rtol: onp.ToFloat | None = None,
+    lower: bool = True,
+    return_rank: Literal[False] = False,
+    check_finite: bool = True,
+) -> ArrayT: ...
+@overload  # array API
+def pinvh[ArrayT: XPArray](
+    a: ArrayT,
+    atol: onp.ToFloat | None = None,
+    rtol: onp.ToFloat | None = None,
+    lower: bool = True,
+    *,
+    return_rank: Literal[True],
+    check_finite: bool = True,
+) -> tuple[ArrayT, ArrayT]: ...
 @overload  # Nd ~f64
 def pinvh[ShapeT: onp.AtLeast2D | tuple[Any, ...]](  # the strange upper bound is a pyrefly workaround
     a: onp.ArrayND[npc.floating64 | npc.floating80 | npc.integer32 | npc.integer64, ShapeT],
@@ -2484,6 +2597,10 @@ def matrix_balance(
 ) -> tuple[onp.ArrayND[Any, tuple[int, int] | tuple[Any, ...]], _ScalePermND[Any]]: ...
 
 #
+@overload  # array API
+def matmul_toeplitz[ArrayT: XPArray](
+    c_or_cr: ArrayT | tuple[ArrayT, XPArray], x: XPArray, check_finite: bool = False, workers: int | None = None
+) -> ArrayT: ...
 @overload  # Nd T@f32, Nd T
 def matmul_toeplitz[ScalarT: npc.floating32](
     c_or_cr: _COrCR[onp.ArrayND[ScalarT]], x: onp.ArrayND[ScalarT], check_finite: bool = False, workers: int | None = None

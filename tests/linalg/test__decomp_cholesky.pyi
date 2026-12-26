@@ -2,9 +2,11 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
+from array_api_strict._array_object import Array
 
 from scipy.linalg import cho_factor, cho_solve, cho_solve_banded, cholesky, cholesky_banded
 
@@ -168,6 +170,7 @@ assert_type(cho_solve((_py_f_2d, False), _py_f_2d), onp.ArrayND[np.float64])
 assert_type(cho_solve((_py_f_2d, False), _py_c_2d), onp.ArrayND[np.complex128])
 assert_type(cho_solve((_py_c_2d, False), _py_f_2d), onp.ArrayND[np.complex128])
 assert_type(cho_solve((_py_c_2d, False), _py_c_2d), onp.ArrayND[np.complex128])
+assert_type(cho_solve((xp.eye(3), False), xp.ones(3)), Array)
 
 ###
 # cho_solve_banded (congruent with cho_solve)
@@ -215,3 +218,4 @@ assert_type(cho_solve_banded((_py_f_2d, False), _py_f_2d), onp.ArrayND[np.float6
 assert_type(cho_solve_banded((_py_f_2d, False), _py_c_2d), onp.ArrayND[np.complex128])
 assert_type(cho_solve_banded((_py_c_2d, False), _py_f_2d), onp.ArrayND[np.complex128])
 assert_type(cho_solve_banded((_py_c_2d, False), _py_c_2d), onp.ArrayND[np.complex128])
+assert_type(cho_solve_banded((xp.ones((1, 3)), False), xp.ones(3)), Array)

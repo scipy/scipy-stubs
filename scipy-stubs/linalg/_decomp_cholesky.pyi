@@ -6,6 +6,8 @@ import numpy_typing_compat as nptc
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import XPArray
+
 __all__ = ["cho_factor", "cho_solve", "cho_solve_banded", "cholesky", "cholesky_banded"]
 
 ###
@@ -157,6 +159,10 @@ def cho_factor(
 ) -> tuple[onp.ArrayND[np.float64 | Any], bool]: ...
 
 # keep in sync with `cho_solve_banded` and `lu_solve` in `_decomp_lu`
+@overload  # array API
+def cho_solve[ArrayT: XPArray](
+    c_and_lower: tuple[ArrayT, bool], b: XPArray, overwrite_b: bool = False, check_finite: bool = True
+) -> ArrayT: ...
 @overload  # ?d +f64\+f32, ?d +f64
 def cho_solve(  # type: ignore[overload-overlap]
     c_and_lower: tuple[onp.ToArrayND[float, _as_f64], bool],
@@ -203,6 +209,10 @@ def cho_solve(
 ) -> onp.ArrayND[Any]: ...
 
 # keep in sync with `cho_solve`
+@overload  # array API
+def cho_solve_banded[ArrayT: XPArray](
+    cb_and_lower: tuple[ArrayT, onp.ToBool | XPArray], b: XPArray, overwrite_b: bool = False, check_finite: bool = True
+) -> ArrayT: ...
 @overload  # ?d +f64\+f32, ?d +f64
 def cho_solve_banded(  # type: ignore[overload-overlap]
     cb_and_lower: tuple[onp.ToArrayND[float, _as_f64], onp.ToBool | onp.ToBoolND],

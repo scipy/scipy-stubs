@@ -2,9 +2,11 @@
 
 from typing import Any, Literal, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
+from array_api_strict._array_object import Array
 from optype.test import assert_subtype
 
 from scipy.linalg import (
@@ -168,6 +170,7 @@ assert_type(solve(py_c, py_c_1d), onp.ArrayND[Any])
 
 assert_type(solve(f32_2d, c64_1d), onp.Array1D[np.complex128 | Any])
 assert_type(solve(c64_2d, f32_1d), onp.ArrayND[Any])
+assert_type(solve(xp.eye(3), xp.ones(3)), Array)
 
 ###
 # solve_triangular
@@ -233,6 +236,7 @@ assert_type(solve_triangular(f16_2d, f16_nd), onp.ArrayND[Any])
 
 assert_type(solve_triangular(f32_2d, c64_1d), onp.Array1D[np.complex128 | Any])
 assert_type(solve_triangular(c64_2d, f32_1d), onp.ArrayND[Any])
+assert_type(solve_triangular(xp.eye(3), xp.ones(3)), Array)
 
 ###
 # solve_banded  (equivalent overload structure to `solveh_banded`)
@@ -296,6 +300,7 @@ assert_type(solve_banded((py_i_1d, i32_1d), f64_2d, f64_1d), onp.ArrayND[np.floa
 
 assert_type(solve_banded((1, 2), f32_2d, c64_1d), onp.Array1D[np.complex128 | Any])
 assert_type(solve_banded((1, 2), c64_2d, f32_1d), onp.ArrayND[Any])
+assert_type(solve_banded((0, 0), xp.ones((1, 3)), xp.ones(3)), Array)
 
 ###
 # solve_toeplitz
@@ -357,6 +362,7 @@ assert_type(solve_toeplitz(c64_1d, f32_1d), onp.ArrayND[np.complex128 | Any])
 assert_type(solve_toeplitz(f64_nd, f64_1d), onp.ArrayND[np.float64])
 assert_type(solve_toeplitz(f64_1d, f64_nd), onp.ArrayND[np.float64])
 assert_subtype[onp.Array2D[np.float32]](solve_toeplitz(any_1d, any_2d))
+assert_type(solve_toeplitz((xp.ones(1), xp.ones(1)), xp.ones(1)), Array)
 
 ###
 # solve_circulant
@@ -416,6 +422,7 @@ assert_type(solve_circulant(py_c_2d, py_c_1d), onp.ArrayND[np.complex128])
 
 assert_type(solve_circulant(f32_1d, c64_1d), onp.Array1D[np.complex128 | Any])
 assert_type(solve_circulant(c64_1d, f32_1d), onp.ArrayND[Any])
+assert_type(solve_circulant(xp.asarray([2.0, 1.0]), xp.ones(2)), Array)
 
 ###
 # inv
@@ -460,6 +467,7 @@ assert_subtype[onp.ArrayND[np.float64 | Any]](inv(f_nd))
 assert_subtype[onp.ArrayND[np.float64]](inv(number_nd))
 
 assert_type(inv(f64_2d_list), onp.ArrayND[np.float64 | Any])
+assert_type(inv(xp.eye(3)), Array)
 
 ###
 # det
@@ -486,6 +494,7 @@ assert_type(det(py_c_3d), onp.Array1D[np.complex128])
 
 assert_type(det(f64_4d), onp.ArrayND[np.float64] | Any)
 assert_type(det(c128_4d), onp.ArrayND[np.complex128] | Any)
+assert_type(det(xp.eye(3)), Array)
 
 ###
 # lstsq
@@ -585,6 +594,8 @@ assert_type(
 assert_type(
     lstsq(c128_2d, c128_nd), tuple[onp.ArrayND[Any], onp.ArrayND[Any], np.int64 | Any, onp.ArrayND[np.float64 | Any] | Any]
 )
+assert_type(lstsq(xp.eye(3), xp.ones(3)), tuple[Array, Array, Array, Array])
+assert_type(lstsq(xp.eye(3), xp.ones(3), lapack_driver="gelsy"), tuple[Array, Array, Array, None])
 
 ###
 # solveh_banded
@@ -650,6 +661,7 @@ assert_type(solveh_banded(f16_2d, f16_nd), onp.ArrayND[Any])
 
 assert_type(solveh_banded(f32_2d, c64_1d), onp.Array1D[np.complex128 | Any])
 assert_type(solveh_banded(c64_2d, f32_1d), onp.ArrayND[Any])
+assert_type(solveh_banded(xp.ones((1, 3)), xp.ones(3)), Array)
 
 ###
 # pinv
@@ -722,6 +734,8 @@ assert_type(pinv(f80_nd, return_rank=True), tuple[onp.ArrayND[np.float64], np.in
 assert_type(pinv(c64_nd, return_rank=True), tuple[onp.ArrayND[np.complex64], np.int_ | Any])  # pyrefly:ignore[assert-type]
 assert_type(pinv(c128_nd, return_rank=True), tuple[onp.ArrayND[np.complex128], np.int_ | Any])  # pyrefly:ignore[assert-type]
 assert_type(pinv(c160_nd, return_rank=True), tuple[onp.ArrayND[np.complex128], np.int_ | Any])  # pyrefly:ignore[assert-type]
+assert_type(pinv(xp.eye(3)), Array)
+assert_type(pinv(xp.eye(3), return_rank=True), tuple[Array, Array])
 
 ###
 # pinvh
@@ -794,6 +808,8 @@ assert_type(pinvh(f80_nd, return_rank=True), tuple[onp.ArrayND[np.float64], np.i
 assert_type(pinvh(c64_nd, return_rank=True), tuple[onp.ArrayND[np.complex64], np.int_ | Any])  # pyrefly:ignore[assert-type]
 assert_type(pinvh(c128_nd, return_rank=True), tuple[onp.ArrayND[np.complex128], np.int_ | Any])  # pyrefly:ignore[assert-type]
 assert_type(pinvh(c160_nd, return_rank=True), tuple[onp.ArrayND[np.complex128], np.int_ | Any])  # pyrefly:ignore[assert-type]
+assert_type(pinvh(xp.eye(3)), Array)
+assert_type(pinvh(xp.eye(3), return_rank=True), tuple[Array, Array])
 
 ###
 # matrix_balance
@@ -891,3 +907,4 @@ assert_type(matmul_toeplitz(f32_1d, f64_1d), onp.ArrayND[np.float64 | Any])
 assert_type(matmul_toeplitz(i8_1d, i8_1d), onp.ArrayND[np.float64 | Any])
 assert_type(matmul_toeplitz(i8_1d, c64_1d), onp.ArrayND[np.complex128 | Any])
 assert_subtype[onp.Array2D[np.float32]](matmul_toeplitz(any_1d, any_2d))
+assert_type(matmul_toeplitz((xp.ones(3), xp.ones(3)), xp.ones(3)), Array)
