@@ -3,6 +3,7 @@ from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
+from optype.test import assert_subtype
 
 from scipy.optimize import OptimizeResult, linprog, linprog_verbose_callback
 from scipy.optimize._typing import Bound, MethodLinprog
@@ -29,22 +30,22 @@ assert_type(_res.message, str)
 assert_type(_res.lower.residual, onp.Array1D[np.float64] | Any)
 assert_type(_res.ineqlin.marginals, onp.Array1D[np.float64] | Any)
 
-_0: OptimizeResult[np.float64] = linprog(_c, bounds=None)
-_1: OptimizeResult[np.float64] = linprog(_c, bounds=_bound)
-_2: OptimizeResult[np.float64] = linprog(_c, bounds=_bounds)
-_3: OptimizeResult[np.float64] = linprog(_c, bounds=_f64_1d)
-_4: OptimizeResult[np.float64] = linprog(_c, A_ub=_f64_csr, b_ub=_f64_1d, bounds=_f64_2d)
-_5: OptimizeResult[np.float64] = linprog(_c, A_eq=_f64_csr, b_eq=_f64_1d, bounds=_f64_2d, method="highs-ds")
-_6: OptimizeResult[np.float64] = linprog(_c, A_ub=_f64_csr, b_ub=_f64_1d, bounds=_f64_2d, method="highs-ipm")
-_7: OptimizeResult[np.float64] = linprog(_c, A_eq=_f64_csr, b_eq=_f64_1d, bounds=_f64_2d, method="interior-point")  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-_8: OptimizeResult[np.float64] = linprog(_c, bounds=_f64_2d, method="revised simplex")  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-_9: OptimizeResult[np.float64] = linprog(_c, bounds=_f64_2d, method="simplex")  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-_10: OptimizeResult[np.float64] = linprog(_c, A_ub=_f64_csr, b_ub=_f64_1d, bounds=_f64_2d, method=_method)
-_11: OptimizeResult[np.float64] = linprog(_c, method="highs", options={"mip_rel_gap": 1e-3})
-_12: OptimizeResult[np.float64] = linprog(_c, integrality=_i_1d)
-_15: OptimizeResult[np.float64] = linprog(1.0, A_ub=[[1.0]], b_ub=1.0, A_eq=[[1.0]], b_eq=1.0)
-_16: OptimizeResult[np.float64] = linprog(_c, options=_options)
-_17: OptimizeResult[np.float64] = linprog(_c, method=_method, options=_options)
+assert_subtype[OptimizeResult[np.float64]](linprog(_c, bounds=None))
+assert_subtype[OptimizeResult[np.float64]](linprog(_c, bounds=_bound))
+assert_subtype[OptimizeResult[np.float64]](linprog(_c, bounds=_bounds))
+assert_subtype[OptimizeResult[np.float64]](linprog(_c, bounds=_f64_1d))
+assert_subtype[OptimizeResult[np.float64]](linprog(_c, A_ub=_f64_csr, b_ub=_f64_1d, bounds=_f64_2d))
+assert_subtype[OptimizeResult[np.float64]](linprog(_c, A_eq=_f64_csr, b_eq=_f64_1d, bounds=_f64_2d, method="highs-ds"))
+assert_subtype[OptimizeResult[np.float64]](linprog(_c, A_ub=_f64_csr, b_ub=_f64_1d, bounds=_f64_2d, method="highs-ipm"))
+assert_subtype[OptimizeResult[np.float64]](linprog(_c, A_eq=_f64_csr, b_eq=_f64_1d, bounds=_f64_2d, method="interior-point"))  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_subtype[OptimizeResult[np.float64]](linprog(_c, bounds=_f64_2d, method="revised simplex"))  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_subtype[OptimizeResult[np.float64]](linprog(_c, bounds=_f64_2d, method="simplex"))  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_subtype[OptimizeResult[np.float64]](linprog(_c, A_ub=_f64_csr, b_ub=_f64_1d, bounds=_f64_2d, method=_method))
+assert_subtype[OptimizeResult[np.float64]](linprog(_c, method="highs", options={"mip_rel_gap": 1e-3}))
+assert_subtype[OptimizeResult[np.float64]](linprog(_c, integrality=_i_1d))
+assert_subtype[OptimizeResult[np.float64]](linprog(1.0, A_ub=[[1.0]], b_ub=1.0, A_eq=[[1.0]], b_eq=1.0))
+assert_subtype[OptimizeResult[np.float64]](linprog(_c, options=_options))
+assert_subtype[OptimizeResult[np.float64]](linprog(_c, method=_method, options=_options))
 
 ###
 # linprog_verbose_callback
