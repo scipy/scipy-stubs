@@ -116,9 +116,16 @@ type _WorNInexact = op.JustComplex | op.JustFloat | npc.inexact | onp.ToComplex1
 class BadCoefficients(UserWarning): ...
 
 #
+@overload  # array API
+def findfreqs[ArrayT: XPArray](num: ArrayT, den: XPArray, N: SupportsIndex, kind: L["ba", "zp"] = "ba") -> ArrayT: ...
+@overload
 def findfreqs(num: onp.ToComplex1D, den: onp.ToComplex1D, N: SupportsIndex, kind: L["ba", "zp"] = "ba") -> _Float1D: ...
 
 #
+@overload  # array API
+def freqs[ArrayT: XPArray](
+    b: ArrayT, a: XPArray, worN: onp.ToComplex | XPArray | None = 200, plot: Callable[[Any, Any], object] | None = None
+) -> tuple[ArrayT, ArrayT]: ...
 @overload  # worN: real
 def freqs(
     b: onp.ToComplex1D, a: onp.ToComplex1D, worN: _WorNReal = 200, plot: Callable[[_Float1D, _Complex1D], object] | None = None
@@ -132,12 +139,36 @@ def freqs(
 ) -> tuple[_Complex1D, _Complex1D]: ...
 
 #
+@overload  # array API
+def freqs_zpk[ArrayT: XPArray](
+    z: ArrayT, p: XPArray, k: XPArray | float, worN: onp.ToComplex | XPArray | None = 200
+) -> tuple[ArrayT, ArrayT]: ...
 @overload  # worN: real
 def freqs_zpk(z: _ToComplexMax1D, p: _ToComplexMax1D, k: onp.ToFloat, worN: _WorNReal = 200) -> tuple[_Float1D, _Complex1D]: ...
 @overload  # worN: complex
 def freqs_zpk(z: _ToComplexMax1D, p: _ToComplexMax1D, k: onp.ToFloat, worN: _WorNComplex) -> tuple[_Complex1D, _Complex1D]: ...
 
 #
+@overload  # array API
+def freqz[ArrayT: XPArray](
+    b: ArrayT,
+    a: XPArray | complex = 1,
+    worN: onp.ToComplex | XPArray | None = 512,
+    whole: onp.ToBool = False,
+    plot: Callable[[Any, Any], object] | None = None,
+    fs: onp.ToFloat = 6.283185307179586,
+    include_nyquist: bool = False,
+) -> tuple[ArrayT, ArrayT]: ...
+@overload  # array API
+def freqz[ArrayT: XPArray](
+    b: complex,
+    a: ArrayT,
+    worN: onp.ToComplex | XPArray | None = 512,
+    whole: onp.ToBool = False,
+    plot: Callable[[Any, Any], object] | None = None,
+    fs: onp.ToFloat = 6.283185307179586,
+    include_nyquist: bool = False,
+) -> tuple[ArrayT, ArrayT]: ...
 @overload  # b, a: ~f64 | ~c128 | +integer; worN: int | None
 def freqz(
     b: _AsC128MaxND,
@@ -201,6 +232,15 @@ def freqz(
 ) -> tuple[onp.Array1D[np.float64 | Any], onp.ArrayND[np.complex128 | Any]]: ...
 
 #
+@overload  # array API
+def freqz_zpk[ArrayT: XPArray](
+    z: ArrayT,
+    p: XPArray,
+    k: XPArray | float,
+    worN: onp.ToComplex | XPArray | None = 512,
+    whole: onp.ToBool = False,
+    fs: onp.ToFloat = 6.283185307179586,
+) -> tuple[ArrayT, ArrayT]: ...
 @overload  # worN: real
 def freqz_zpk(
     z: _ToComplexMax1D,
@@ -221,6 +261,19 @@ def freqz_zpk(
 ) -> tuple[_Complex1D, _Complex1D]: ...
 
 #
+@overload  # array API
+def invfreqz[ArrayT: XPArray](
+    H: ArrayT,
+    n_zeros: SupportsIndex,
+    n_poles: SupportsIndex,
+    *,
+    U: XPArray | None = None,
+    w: XPArray | None = None,
+    fs: onp.ToFloat = 6.283185307179586,
+    maxiter: SupportsIndex = 0,
+    tol: float = 1e-8,
+    stabilize: bool = False,
+) -> tuple[ArrayT, ArrayT]: ...
 @overload  # H: +c128; U: +int | ~f64 | ~c128
 def invfreqz(
     H: onp.ToComplex128_1D,
@@ -249,6 +302,13 @@ def invfreqz(
 ) -> tuple[onp.Array1D[np.float64 | Any], _Float1D]: ...
 
 #
+@overload  # array API
+def group_delay[ArrayT: XPArray](
+    system: tuple[ArrayT, XPArray | complex] | tuple[complex, ArrayT],
+    w: onp.ToComplex | XPArray | None = 512,
+    whole: onp.ToBool = False,
+    fs: onp.ToFloat = 6.283185307179586,
+) -> tuple[ArrayT, ArrayT]: ...
 @overload  # w: real
 def group_delay(
     system: tuple[onp.ToComplex | onp.ToComplex1D, onp.ToComplex | onp.ToComplex1D],
@@ -265,6 +325,10 @@ def group_delay(
 ) -> tuple[_Complex1D, _Float1D]: ...
 
 #
+@overload  # array API
+def freqz_sos[ArrayT: XPArray](
+    sos: ArrayT, worN: onp.ToComplex | XPArray | None = 512, whole: onp.ToBool = False, fs: onp.ToFloat = 6.283185307179586
+) -> tuple[ArrayT, ArrayT]: ...
 @overload  # ~f64 | +integer
 def freqz_sos(
     sos: onp.ToArray2D[float, npc.floating64 | npc.integer | np.bool],

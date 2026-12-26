@@ -92,6 +92,7 @@ _bad_coefficients_with_message: UserWarning = BadCoefficients("bad coefficients"
 
 # findfreqs
 assert_type(findfreqs(_f64_1d, _f64_1d, 10), onp.Array1D[np.float64])
+assert_type(findfreqs(xp.ones(3), xp.ones(3), 5), Array)
 
 # freqs
 assert_type(freqs(_f64_1d, _f64_1d), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]])
@@ -100,6 +101,7 @@ assert_type(freqs(_f64_1d, _f64_1d, _f64_1d), tuple[onp.Array1D[np.float64], onp
 assert_type(freqs(_f64_1d, _f64_1d, _c128_1d), tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128]])
 assert_type(freqs(_f64_1d, _f64_1d, 8.0), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]])
 assert_type(freqs(_f64_1d, _f64_1d, 8j), tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128]])
+assert_type(freqs(xp.ones(3), xp.ones(3)), tuple[Array, Array])
 
 # freqs_zpk
 assert_type(freqs_zpk(_f64_1d, _f64_1d, _f64), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]])
@@ -107,6 +109,7 @@ assert_type(freqs_zpk(_f64_1d, _f64_1d, _f64, _f64_1d), tuple[onp.Array1D[np.flo
 assert_type(freqs_zpk(_f64_1d, _f64_1d, _f64, _c128_1d), tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128]])
 assert_type(freqs_zpk(_f64_1d, _f64_1d, _f64, 8.0), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]])
 assert_type(freqs_zpk(_f64, _f64, _f64), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]])
+assert_type(freqs_zpk(xp.ones(2), xp.ones(2), 1.0), tuple[Array, Array])
 
 # freqz
 assert_type(freqz(_f64_1d), tuple[onp.Array1D[np.float64], onp.ArrayND[np.complex128]])
@@ -126,6 +129,8 @@ assert_type(freqz(_f64_1d, worN=8.0), tuple[onp.Array1D[np.float64], onp.ArrayND
 assert_type(freqz(_f64_1d, worN=8j), tuple[onp.Array1D[np.float64], onp.ArrayND[np.complex128]])
 assert_type(freqz(_f64_1d, fs=_i64), tuple[onp.Array1D[np.float64], onp.ArrayND[np.complex128]])
 assert_type(freqz(_f32_1d), tuple[onp.Array1D[np.float64 | Any], onp.ArrayND[np.complex128 | Any]])
+assert_type(freqz(xp.ones(3)), tuple[Array, Array])
+assert_type(freqz(1.0, xp.ones(3)), tuple[Array, Array])
 
 # freqz_zpk
 assert_type(freqz_zpk(_f64_1d, _f64_1d, _f64), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]])
@@ -133,10 +138,12 @@ assert_type(freqz_zpk(_f64_1d, _f64_1d, _f64, _f64_1d), tuple[onp.Array1D[np.flo
 assert_type(freqz_zpk(_f64_1d, _f64_1d, _f64, _c128_1d), tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128]])
 assert_type(freqz_zpk(_f64_1d, _f64_1d, _f64, 8.0), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]])
 assert_type(freqz_zpk(_f64, _f64, _f64), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]])
+assert_type(freqz_zpk(xp.ones(2), xp.ones(2), 1.0), tuple[Array, Array])
 
 # invfreqz
 assert_type(invfreqz(_c128_1d, 3, 3), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
 assert_type(invfreqz(_c64_1d, 3, 3, U=_f32_1d), tuple[onp.Array1D[np.float64 | Any], onp.Array1D[np.float64]])
+assert_type(invfreqz(xp.ones(9, dtype=xp.complex128), 1, 1), tuple[Array, Array])
 
 # group_delay
 assert_type(group_delay((_f64_1d, _f64_1d)), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
@@ -145,6 +152,8 @@ assert_type(group_delay((_f64_1d, _f64_1d), _c128_1d), tuple[onp.Array1D[np.comp
 assert_type(group_delay((_f64_1d, _f64)), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
 assert_type(group_delay((_f64_1d, _f64), _c128_1d), tuple[onp.Array1D[np.complex128], onp.Array1D[np.float64]])
 assert_type(group_delay((_f64_1d, _f64_1d), 8.0), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
+assert_type(group_delay((xp.ones(3), 1.0)), tuple[Array, Array])
+assert_type(group_delay((1.0, xp.ones(3))), tuple[Array, Array])
 
 # freqz_sos
 assert_type(freqz_sos(_f64_2d), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]])
@@ -152,6 +161,7 @@ assert_type(freqz_sos(_f64_2d, _f64_1d), tuple[onp.Array1D[np.float64], onp.Arra
 assert_type(freqz_sos(_f64_2d, _c128_1d), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]])
 assert_type(freqz_sos(_f64_2d, 8.0), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]])
 assert_type(freqz_sos(_c128_2d), tuple[onp.Array1D[np.float64 | Any], onp.Array1D[np.complex128 | Any]])
+assert_type(freqz_sos(xp.ones((1, 6))), tuple[Array, Array])
 
 # sosfreqz
 assert_type(sosfreqz(_f64_2d), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]])

@@ -6,7 +6,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import CanStack
+from scipy._typing import CanStack, XPArray
 
 __all__ = ["CZT", "ZoomFFT", "czt", "czt_points", "zoom_fft"]
 
@@ -128,6 +128,15 @@ def czt_points(
 ) -> Incomplete: ...
 
 #
+@overload  # array API
+def czt[ArrayT: XPArray](
+    x: ArrayT,
+    m: SupportsIndex | None = None,
+    w: onp.ToComplex | None = None,
+    a: onp.ToComplex = 1 + 0j,
+    *,
+    axis: SupportsIndex = -1,
+) -> ArrayT: ...
 @overload
 def czt(
     x: _ToComplex128StrictND,
@@ -184,6 +193,16 @@ def czt(
 ) -> onp.ArrayND[np.complex128 | Any]: ...
 
 #
+@overload  # array API
+def zoom_fft[ArrayT: XPArray](
+    x: ArrayT,
+    fn: onp.ToFloat64 | XPArray,
+    m: SupportsIndex | None = None,
+    *,
+    fs: onp.ToFloat64 = 2,
+    endpoint: bool = False,
+    axis: SupportsIndex = -1,
+) -> ArrayT: ...
 @overload
 def zoom_fft(
     x: _ToComplex128StrictND,

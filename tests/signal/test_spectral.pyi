@@ -2,9 +2,11 @@
 
 from typing import Any, Literal, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
+from array_api_strict._array_object import Array
 
 from scipy.signal import check_COLA, check_NOLA, coherence, csd, istft, lombscargle, periodogram, spectrogram, stft, welch
 
@@ -45,6 +47,7 @@ assert_type(lombscargle(_i64_1d, _i64_1d, _i64_1d), _F64_1D)
 assert_type(lombscargle(_f32_1d, _f32_1d, _f32_1d), _F64_1D)
 assert_type(lombscargle(_f64_1d, _f64_1d, _f64_1d), _F64_1D)
 assert_type(lombscargle(_f64_1d, _f64_1d, _f64_1d, normalize="amplitude"), onp.Array1D[np.complex128])
+assert_type(lombscargle(xp.linspace(0, 1, 3), xp.ones(3), xp.ones(2)), Array)
 
 # periodogram
 
@@ -59,6 +62,7 @@ assert_type(periodogram(_c160_1d), tuple[_F64_1D, _F80_ND])
 assert_type(periodogram(_f64_1d, window=_f64_1d), tuple[_F64_1D, _F64_ND])
 assert_type(periodogram(_f64_1d, _f32, nfft=_i64), tuple[_F64_1D, _F64_ND])
 assert_type(periodogram(_num_1d), tuple[_F64_1D, onp.ArrayND[np.float64 | Any]])
+assert_type(periodogram(xp.ones(9)), tuple[Array, Array])
 
 # welch
 
@@ -75,6 +79,7 @@ assert_type(welch(_f64_1d, window=[1.0, 2.0, 3.0]), tuple[_F64_1D, _F64_ND])
 assert_type(welch(_f64_1d, _f32, nperseg=_i64), tuple[_F64_1D, _F64_ND])
 assert_type(welch(_num_1d), tuple[_F64_1D, onp.ArrayND[np.float64 | Any]])
 assert_type(welch(_f64_1d, detrend=None), tuple[_F64_1D, _F64_ND])
+assert_type(welch(xp.ones(9), nperseg=4), tuple[Array, Array])
 
 # csd
 
@@ -121,6 +126,7 @@ assert_type(check_COLA(_f64_1d, 8, 4), np.bool)
 assert_type(check_NOLA(_f64_1d, 8, 4), np.bool)
 assert_type(check_COLA("hann", 8, _i64), np.bool)
 assert_type(check_NOLA("hann", 8, _i64), np.bool)
+assert_type(check_NOLA(xp.ones(4), 4, 2), Array)
 
 # stft
 
