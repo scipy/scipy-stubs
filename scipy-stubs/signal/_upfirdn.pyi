@@ -5,6 +5,8 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import XPArray
+
 __all__ = ["_output_len", "upfirdn"]
 
 ###
@@ -23,6 +25,16 @@ class _UpFIRDn:  # undocumented
 # some of mypy's false positive `overload-overlap` errors here are only reported with numpy<2.5
 # mypy: disable-error-code=overload-overlap
 
+@overload  # array API
+def upfirdn[ArrayT: XPArray](
+    h: ArrayT,
+    x: XPArray,
+    up: SupportsIndex = 1,
+    down: SupportsIndex = 1,
+    axis: int = -1,
+    mode: _FIRMode = "constant",
+    cval: float = 0,
+) -> ArrayT: ...
 @overload  # ~f64, ~f64
 def upfirdn(
     h: onp.ToJustFloat64_1D | onp.ToInt1D,
