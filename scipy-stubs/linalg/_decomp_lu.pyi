@@ -25,6 +25,8 @@ type _JustAnyShape = tuple[Never, Never, Never, Never]
 
 # NOTE: The ignored mypy `overload-overlap` errors are false positives
 
+@overload  # array API
+def lu_factor[ArrayT: XPArray](a: ArrayT, overwrite_a: bool = False, check_finite: bool = True) -> tuple[ArrayT, ArrayT]: ...
 @overload  # ?d f64
 def lu_factor(  # type: ignore[overload-overlap]
     a: onp.ArrayND[_as_f64, _JustAnyShape], overwrite_a: bool = False, check_finite: bool = True
@@ -165,6 +167,14 @@ def lu_solve(
 ) -> onp.ArrayND[Any]: ...
 
 #
+@overload  # array API
+def lu[ArrayT: XPArray](
+    a: ArrayT, permute_l: Literal[False] = False, overwrite_a: bool = False, check_finite: bool = True, p_indices: bool = False
+) -> tuple[ArrayT, ArrayT, ArrayT]: ...
+@overload  # array API
+def lu[ArrayT: XPArray](
+    a: ArrayT, permute_l: Literal[True], overwrite_a: bool = False, check_finite: bool = True, p_indices: bool = False
+) -> tuple[ArrayT, ArrayT]: ...
 @overload  # nd f64
 def lu(  # type: ignore[overload-overlap]
     a: onp.ToArrayND[float, _as_f64],

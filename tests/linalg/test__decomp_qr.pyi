@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 from optype.test import assert_subtype
 
 from scipy.linalg import qr, qr_multiply, rq
@@ -75,6 +77,12 @@ assert_type(qr(_f16_2d), tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.flo
 assert_type(qr(_f80_2d), tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(qr(_c160_2d), tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(qr(_f80_2d, False, mode="r", pivoting=True), tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.int32]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(qr(xp.eye(3)), tuple[Array, Array])
+assert_type(qr(xp.eye(3), pivoting=True), tuple[Array, Array, Array])
+assert_type(qr(xp.eye(3), mode="r"), tuple[Array])
+assert_type(qr(xp.eye(3), mode="r", pivoting=True), tuple[Array, Array])
+assert_type(qr(xp.eye(3), mode="raw"), tuple[tuple[Array, Array], Array])
+assert_type(qr(xp.eye(3), mode="raw", pivoting=True), tuple[tuple[Array, Array], Array, Array])
 
 ###
 # qr_multiply
@@ -109,6 +117,8 @@ assert_subtype[tuple[onp.ArrayND[np.float64], onp.Array2D[np.float64], onp.Array
 assert_subtype[tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64], onp.ArrayND[np.int32]]](
     qr_multiply(_any_3d, _f64_3d, pivoting=True)
 )
+assert_type(qr_multiply(xp.eye(3), xp.ones(3)), tuple[Array, Array])
+assert_type(qr_multiply(xp.eye(3), xp.ones(3), pivoting=True), tuple[Array, Array, Array])
 
 ###
 # rq
@@ -142,3 +152,5 @@ assert_type(rq(_f16_2d), tuple[onp.Array2D[np.float64 | Any], onp.Array2D[np.flo
 assert_type(rq(_f80_2d), tuple[onp.Array2D[np.float64 | Any], onp.Array2D[np.float64 | Any]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(rq(_c160_2d), tuple[onp.Array2D[np.float64 | Any], onp.Array2D[np.float64 | Any]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(rq(_f80_2d, mode="r"), onp.Array2D[np.float64 | Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(rq(xp.eye(3)), tuple[Array, Array])
+assert_type(rq(xp.eye(3), mode="r"), Array)

@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 from optype.test import assert_subtype
 
 from scipy.linalg import polar
@@ -64,3 +66,4 @@ assert_type(polar(_f64_nd), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float6
 
 assert_subtype[tuple[onp.Array2D[np.float64], onp.Array2D[np.float64]]](polar(_any_2d))
 assert_subtype[tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]](polar(_any_3d))
+assert_type(polar(xp.eye(3)), tuple[Array, Array])

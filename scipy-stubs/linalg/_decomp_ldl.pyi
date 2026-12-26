@@ -7,6 +7,8 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import XPArray
+
 __all__ = ["ldl"]
 
 type _Int1D = onp.Array1D[np.int32]
@@ -18,6 +20,10 @@ type _as_c128 = npc.complexfloating160 | npc.complexfloating128  # ruff: ignore[
 
 ###
 
+@overload  # array API
+def ldl[ArrayT: XPArray](
+    A: ArrayT, lower: onp.ToBool = True, hermitian: bool = True, overwrite_a: bool = False, check_finite: bool = True
+) -> tuple[ArrayT, ArrayT, ArrayT]: ...
 @overload  # 2d: -> float64
 def ldl(
     A: onp.ToArrayStrict2D[float, _as_f64],

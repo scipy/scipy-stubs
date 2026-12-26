@@ -6,6 +6,8 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 import optype.typing as opt
 
+from scipy._typing import XPArray
+
 __all__ = ["cossin"]
 
 ###
@@ -18,6 +20,27 @@ type _JustAnyShape = tuple[Never, Never, Never, Never]
 
 ###
 
+@overload  # array API
+def cossin[ArrayT: XPArray](
+    X: _ToBlocks[ArrayT],
+    p: opt.AnyInt | None = None,
+    q: opt.AnyInt | None = None,
+    separate: Literal[False] = False,
+    swap_sign: bool = False,
+    compute_u: bool = True,
+    compute_vh: bool = True,
+) -> tuple[ArrayT, ArrayT, ArrayT]: ...
+@overload  # array API
+def cossin[ArrayT: XPArray](
+    X: _ToBlocks[ArrayT],
+    p: opt.AnyInt | None = None,
+    q: opt.AnyInt | None = None,
+    *,
+    separate: Literal[True],
+    swap_sign: bool = False,
+    compute_u: bool = True,
+    compute_vh: bool = True,
+) -> tuple[_Tuple2[ArrayT], ArrayT, _Tuple2[ArrayT]]: ...
 @overload  # +f64, ?d
 def cossin(
     X: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],

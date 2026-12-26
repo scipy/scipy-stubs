@@ -6,6 +6,8 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import XPArray
+
 __all__ = ["qr_delete", "qr_insert", "qr_update"]
 
 ###
@@ -16,6 +18,16 @@ type _Which = Literal["row", "col"]
 
 ###
 
+@overload  # array API
+def qr_delete[ArrayT: XPArray](
+    Q: ArrayT,
+    R: XPArray,
+    k: _ToJustIntMaxND,
+    p: onp.ToJustInt = 1,
+    which: _Which = "row",
+    overwrite_qr: bool = False,
+    check_finite: bool = True,
+) -> tuple[ArrayT, ArrayT]: ...
 @overload  # ~f32 | ~c64
 def qr_delete[ScalarT: npc.inexact32](
     Q: onp.ToArrayND[ScalarT, ScalarT],
@@ -58,6 +70,17 @@ def qr_delete(
 ) -> _QR[Any]: ...
 
 #
+@overload  # array API
+def qr_insert[ArrayT: XPArray](
+    Q: ArrayT,
+    R: XPArray,
+    u: XPArray,
+    k: _ToJustIntMaxND,
+    which: _Which = "row",
+    rcond: onp.ToFloat | None = None,
+    overwrite_qru: bool = False,
+    check_finite: bool = True,
+) -> tuple[ArrayT, ArrayT]: ...
 @overload  # ~f32 | ~c64
 def qr_insert[ScalarT: npc.inexact32](
     Q: onp.ToArrayND[ScalarT, ScalarT],
@@ -104,6 +127,10 @@ def qr_insert(
 ) -> _QR[Any]: ...
 
 #
+@overload  # array API
+def qr_update[ArrayT: XPArray](
+    Q: ArrayT, R: XPArray, u: XPArray, v: XPArray, overwrite_qruv: bool = False, check_finite: bool = True
+) -> tuple[ArrayT, ArrayT]: ...
 @overload  # ~f32 | ~c64
 def qr_update[ScalarT: npc.inexact32](
     Q: onp.ToArrayND[ScalarT, ScalarT],

@@ -2,10 +2,12 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
+from array_api_strict._array_object import Array
 
 from scipy.linalg import ldl
 
@@ -69,3 +71,4 @@ assert_type(
 # -> float64 | Any
 assert_type(ldl(f_2d), tuple[onp.Array2D[np.float64 | Any], onp.Array2D[np.float64 | Any], onp.Array1D[np.int32]])
 assert_type(ldl(inexact_3d), tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any], onp.ArrayND[np.int32]])
+assert_type(ldl(xp.eye(3)), tuple[Array, Array, Array])

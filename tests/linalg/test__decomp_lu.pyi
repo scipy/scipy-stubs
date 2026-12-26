@@ -106,6 +106,7 @@ assert_type(lu_factor(_c64_nd), tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.
 assert_type(lu_factor(_c128_nd), tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.int32]])
 assert_type(lu_factor(_c160_nd), tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.int32]])
 assert_type(lu_factor(_f_nd), tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.int32]])
+assert_type(lu_factor(xp.eye(3)), tuple[Array, Array])
 
 ###
 # lu_solve
@@ -181,3 +182,5 @@ assert_type(lu(_f80_nd, permute_l=True, p_indices=True), tuple[onp.ArrayND[np.fl
 assert_type(lu(_c64_nd, permute_l=True, p_indices=True), tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.complex64]])
 assert_type(lu(_c128_nd, permute_l=True, p_indices=True), tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]])
 assert_type(lu(_c160_nd, permute_l=True, p_indices=True), tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]])
+assert_type(lu(xp.eye(3)), tuple[Array, Array, Array])
+assert_type(lu(xp.eye(3), permute_l=True), tuple[Array, Array])

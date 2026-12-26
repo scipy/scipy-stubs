@@ -6,6 +6,8 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import XPArray
+
 __all__ = ["qr", "qr_multiply", "rq"]
 
 type _Tuple2[T] = tuple[T, T]
@@ -33,6 +35,65 @@ type _Inexact = npc.inexact64 | npc.inexact32
 # NOTE: mypy incorrectly sees disjoint dtypes like `np.complex64` and `np.complex128` as overlapping
 # mypy: disable-error-code=overload-overlap
 
+@overload  # array API
+def qr[ArrayT: XPArray](
+    a: ArrayT,
+    overwrite_a: bool = False,
+    lwork: _NoValueType = ...,
+    mode: _ModeFullEcon = "full",
+    pivoting: onp.ToFalse = False,
+    check_finite: bool = True,
+) -> _Tuple2[ArrayT]: ...
+@overload  # array API
+def qr[ArrayT: XPArray](
+    a: ArrayT,
+    overwrite_a: bool = False,
+    lwork: _NoValueType = ...,
+    mode: _ModeFullEcon = "full",
+    *,
+    pivoting: onp.ToTrue,
+    check_finite: bool = True,
+) -> tuple[ArrayT, ArrayT, ArrayT]: ...
+@overload  # array API
+def qr[ArrayT: XPArray](
+    a: ArrayT,
+    overwrite_a: bool = False,
+    lwork: _NoValueType = ...,
+    *,
+    mode: _ModeR,
+    pivoting: onp.ToFalse = False,
+    check_finite: bool = True,
+) -> tuple[ArrayT]: ...
+@overload  # array API
+def qr[ArrayT: XPArray](
+    a: ArrayT,
+    overwrite_a: bool = False,
+    lwork: _NoValueType = ...,
+    *,
+    mode: _ModeR,
+    pivoting: onp.ToTrue,
+    check_finite: bool = True,
+) -> _Tuple2[ArrayT]: ...
+@overload  # array API
+def qr[ArrayT: XPArray](
+    a: ArrayT,
+    overwrite_a: bool = False,
+    lwork: _NoValueType = ...,
+    *,
+    mode: _ModeRaw,
+    pivoting: onp.ToFalse = False,
+    check_finite: bool = True,
+) -> tuple[_Tuple2[ArrayT], ArrayT]: ...
+@overload  # array API
+def qr[ArrayT: XPArray](
+    a: ArrayT,
+    overwrite_a: bool = False,
+    lwork: _NoValueType = ...,
+    *,
+    mode: _ModeRaw,
+    pivoting: onp.ToTrue,
+    check_finite: bool = True,
+) -> tuple[_Tuple2[ArrayT], ArrayT, ArrayT]: ...
 @overload  # +f64, mode: {full, economic}
 def qr(
     a: _AsF64ND,
@@ -395,6 +456,27 @@ def qr(
 ) -> tuple[_Tuple2[onp.ArrayND[np.float64 | Any]], onp.ArrayND[np.float64 | Any], onp.ArrayND[np.int32]]: ...
 
 #
+@overload  # array API
+def qr_multiply[ArrayT: XPArray](
+    a: ArrayT,
+    c: XPArray,
+    mode: _Side = "right",
+    pivoting: onp.ToFalse = False,
+    conjugate: bool = False,
+    overwrite_a: bool = False,
+    overwrite_c: bool = False,
+) -> _Tuple2[ArrayT]: ...
+@overload  # array API
+def qr_multiply[ArrayT: XPArray](
+    a: ArrayT,
+    c: XPArray,
+    mode: _Side = "right",
+    *,
+    pivoting: onp.ToTrue,
+    conjugate: bool = False,
+    overwrite_a: bool = False,
+    overwrite_c: bool = False,
+) -> tuple[ArrayT, ArrayT, ArrayT]: ...
 @overload  # 2d +f64, c: ?d  (workaround)
 def qr_multiply(
     a: _AsF64Strict2D,
@@ -677,6 +759,14 @@ def qr_multiply(
 ) -> tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any], onp.ArrayND[np.int32]]: ...
 
 #
+@overload  # array API
+def rq[ArrayT: XPArray](
+    a: ArrayT, overwrite_a: bool = False, lwork: _NoValueType = ..., mode: _ModeFullEcon = "full", check_finite: bool = True
+) -> _Tuple2[ArrayT]: ...
+@overload  # array API
+def rq[ArrayT: XPArray](
+    a: ArrayT, overwrite_a: bool = False, lwork: _NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
+) -> ArrayT: ...
 @overload  # ?d ~f32 | ~f64 | ~c64 | ~c128, mode: {full, economic}  (workaround)
 def rq[ScalarT: _Inexact](
     a: onp.ArrayND[ScalarT, _JustAnyShape],

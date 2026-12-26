@@ -69,6 +69,7 @@ assert_type(cholesky(_py_f_3d), onp.ArrayND[np.float64])
 assert_type(cholesky(_py_c_2d), onp.Array2D[np.complex128])
 assert_type(cholesky(_py_c_3d), onp.ArrayND[np.complex128])
 assert_type(cholesky(_f64_1d_list), onp.ArrayND[np.float64 | Any])
+assert_type(cholesky(xp.eye(3)), Array)
 
 ###
 # cho_factor (congruent with cholesky)
@@ -96,6 +97,7 @@ assert_type(cho_factor(_py_f_3d), tuple[onp.ArrayND[np.float64], bool])
 assert_type(cho_factor(_py_c_2d), tuple[onp.Array2D[np.complex128], bool])
 assert_type(cho_factor(_py_c_3d), tuple[onp.ArrayND[np.complex128], bool])
 assert_type(cho_factor(_f64_1d_list), tuple[onp.ArrayND[np.float64 | Any], bool])
+assert_type(cho_factor(xp.eye(3)), tuple[Array, bool])
 
 ###
 # cholesky_banded (same signature as cholesky)
@@ -123,6 +125,7 @@ assert_type(cholesky_banded(_py_f_3d), onp.ArrayND[np.float64])
 assert_type(cholesky_banded(_py_c_2d), onp.Array2D[np.complex128])
 assert_type(cholesky_banded(_py_c_3d), onp.ArrayND[np.complex128])
 assert_type(cholesky_banded(_f64_1d_list), onp.ArrayND[np.float64 | Any])
+assert_type(cholesky_banded(xp.ones((1, 3))), Array)
 
 ###
 # cho_solve

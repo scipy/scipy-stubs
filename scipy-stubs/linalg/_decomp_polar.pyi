@@ -7,6 +7,8 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import XPArray
+
 __all__ = ["polar"]
 
 ###
@@ -22,6 +24,8 @@ type _JustAnyShape = tuple[Never, Never, Never, Never]
 
 ###
 
+@overload  # array API
+def polar[ArrayT: XPArray](a: ArrayT, side: _Side = "right") -> _Tuple2[ArrayT]: ...
 @overload  # ?d ~f32 | ~f64 | ~c64 | ~c128  (workaround)
 def polar[ScalarT: npc.inexact64 | npc.inexact32](
     a: onp.ArrayND[ScalarT, _JustAnyShape], side: _Side = "right"
