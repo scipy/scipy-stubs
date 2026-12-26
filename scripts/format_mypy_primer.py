@@ -7,7 +7,7 @@ import sys
 
 TEMPLATE = """
 <details>
-<summary><a href="{url}">{name}</a>: +{added} -{removed}</summary>
+<summary><a href="{url}">{name}</a>: {result}</summary>
 
 ```diff
 {diff}
@@ -22,10 +22,13 @@ def format_project(project: str) -> str:
     header, _, diff = project.partition("\n")
     name, url = header.removesuffix(")").split(" (")
 
-    signs = [line[0] for line in diff.splitlines()]
-    added, removed = signs.count("+"), signs.count("-")
+    if "INTERNAL ERROR" in diff:
+        result = "💥 mypy crashed"
+    else:
+        signs = [line[0] for line in diff.splitlines()]
+        result = f"+{signs.count('+')} -{signs.count('-')}"
 
-    return TEMPLATE.format(name=name, url=url, added=added, removed=removed, diff=diff)
+    return TEMPLATE.format(name=name, url=url, result=result, diff=diff)
 
 
 if __name__ == "__main__":
