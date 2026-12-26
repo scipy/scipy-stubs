@@ -8,6 +8,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._ndbspline import _SolverFunc
+from scipy._typing import XPArray
 
 __all__ = ["RegularGridInterpolator", "interpn"]
 
@@ -113,6 +114,15 @@ class RegularGridInterpolator(Generic[_CT_co]):
         self, /, xi: onp.ToFloatND, method: _Method | None = None, *, nu: onp.ToJustInt1D | None = None
     ) -> onp.ArrayND[_CT_co]: ...
 
+@overload  # array API
+def interpn[ArrayT: XPArray](
+    points: Iterable[ArrayT],
+    values: XPArray,
+    xi: onp.ToFloatND | XPArray | tuple[onp.ToFloat | XPArray, ...],
+    method: _Method = "linear",
+    bounds_error: bool = True,
+    fill_value: onp.ToComplex | None = ...,  # np.nan
+) -> ArrayT: ...
 @overload
 def interpn[InexactT: npc.inexact](  # type: ignore[overload-overlap,unused-ignore]  # mypy with numpy<2.5
     points: _ToPoints,

@@ -1,11 +1,12 @@
 from collections.abc import Callable, Generator
-from typing import Any, Final, Literal, type_check_only
+from typing import Any, Final, Literal, overload, type_check_only
 
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._bsplines import BSpline
+from scipy._typing import XPArray
 
 type _Float = float | np.float32 | np.float64 | np.longdouble
 type _Float64 = float | np.float64
@@ -122,6 +123,20 @@ def root_rati(
 
 # public api
 
+@overload  # array API
+def generate_knots[ArrayT: XPArray](
+    x: ArrayT,
+    y: XPArray,
+    *,
+    w: XPArray | None = None,
+    xb: onp.ToFloat | XPArray | None = None,
+    xe: onp.ToFloat | XPArray | None = None,
+    k: onp.ToJustInt = 3,
+    s: onp.ToFloat = 0,
+    nest: onp.ToJustInt | None = None,
+    bc_type: _BCType | None = None,
+) -> Generator[ArrayT]: ...
+@overload
 def generate_knots(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,

@@ -1,7 +1,9 @@
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.interpolate import RegularGridInterpolator, interpn
 from scipy.sparse.linalg import gcrotmk
@@ -24,6 +26,7 @@ assert_type(interpn((_f64_1d, _f64_1d), _py_c_2d, _f64_1d), onp.ArrayND[np.compl
 assert_type(interpn((_f64_1d,), _f64_1d, _f64_1d, "cubic_legacy"), onp.ArrayND[np.float64])
 assert_type(interpn((_f64_1d, _f64_1d), _py_c_2d, _f64_1d, "splinef2d"), onp.ArrayND[Any])
 assert_type(interpn((_f64_1d,), _f32_1d, _f64_1d, "nearest"), onp.ArrayND[np.float32])
+assert_type(interpn((xp.arange(5.0),), xp.arange(5.0), xp.arange(3.0)), Array)
 
 ###
 # RegularGridInterpolator
