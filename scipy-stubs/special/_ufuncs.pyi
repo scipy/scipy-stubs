@@ -4,7 +4,7 @@
 # mypy: disable-error-code="overload-overlap, override"
 # ty: ignore[incompatible-property-override]
 
-from typing import Any, Literal as L, LiteralString, Unpack, final, overload, override, type_check_only
+from typing import Any, Literal as L, LiteralString, Protocol, Unpack, final, overload, override, type_check_only
 from typing_extensions import TypedDict, deprecated
 
 import numpy as np
@@ -308,6 +308,17 @@ type _ToSubComplex128 = op.JustComplex | np.complex128 | _ToSubFloat64
 type _ToSubComplex128ND = _ToND[np.float64 | _SubFloat64, op.JustComplex | op.JustFloat | op.JustInt]
 
 type _JustND[T: np.generic] = op.Just[onp.ArrayND[T]]
+
+# like `op.Just`, but without arrays, as these have no `is_integer`
+@type_check_only
+class _JustFloating[T](Protocol):
+    @property
+    @override
+    def __class__(self, /) -> type[T]: ...
+    @__class__.setter
+    @override
+    def __class__(self, t: type[T], /) -> None: ...
+    def is_integer(self, /) -> bool: ...
 
 type _ToND[CoT: np.generic, ToT] = onp.CanArrayND[CoT] | onp.SequenceND[onp.CanArrayND[CoT]] | onp.SequenceND[ToT]
 
@@ -1212,11 +1223,7 @@ class _UFunc21fc1[NameT: LiteralString](_UFunc21[NameT]):
     ) -> np.float64: ...
     @overload
     def __call__(
-        self, a: onp.ToFloat64, b: np.complex128, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
-    ) -> np.complex128: ...
-    @overload
-    def __call__(
-        self, a: _SubFloat64 | np.float64, b: np.complex64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
+        self, a: _SubFloat64 | np.float64, b: _Complex, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
     ) -> np.complex128: ...
     @overload
     def __call__(
@@ -1224,6 +1231,14 @@ class _UFunc21fc1[NameT: LiteralString](_UFunc21[NameT]):
     ) -> np.complex128: ...
     @overload
     def __call__[ST: _Complex_D](self, a: _ToFloat32, b: ST, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> ST: ...
+    @overload
+    def __call__[ST: _Float_D](
+        self, a: _JustFloating[ST] | _ToFloat32, b: op.Just[ST], /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
+    ) -> ST: ...
+    @overload
+    def __call__[ST: _Float_D](
+        self, a: ST, b: _JustFloating[ST] | _ToFloat32, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
+    ) -> ST: ...
     @overload
     def __call__[ST: _Float](
         self, a: op.Just[ST] | _JustND[ST] | _ToFloat32, b: _JustND[ST], /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
@@ -1240,14 +1255,6 @@ class _UFunc21fc1[NameT: LiteralString](_UFunc21[NameT]):
     def __call__[ShapeT: tuple[int, ...]](
         self, a: _SubFloat64 | np.float64, b: onp.ArrayND[_Complex, ShapeT], /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
     ) -> onp.ArrayND[np.complex128, ShapeT]: ...
-    @overload
-    def __call__[ST: _Float_D](
-        self, a: op.Just[ST] | _ToFloat32, b: ST, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
-    ) -> ST: ...
-    @overload
-    def __call__[ST: _Float_D](
-        self, a: ST, b: op.Just[ST] | _ToFloat32, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
-    ) -> ST: ...
     @overload
     def __call__(
         self, a: onp.ToFloat64, b: onp.ToFloat64, /, out: _Out1[None] = None, **kw: Unpack[_Kw21fc1]
