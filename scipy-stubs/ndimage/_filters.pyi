@@ -10,6 +10,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from scipy._lib._ccallback import LowLevelCallable
+from scipy._typing import XPArray
 
 __all__ = [
     "convolve",
@@ -43,6 +44,7 @@ type _Mode = Literal["reflect", "constant", "nearest", "mirror", "wrap", "grid-c
 type _Modes = _Mode | Sequence[_Mode]
 type _Ints = onp.ToInt | onp.ToInt1D
 type _AnyOutput = onp.ArrayND[npc.number | np.bool] | onp.AnyDType
+type _AnyDType = np.dtype[Any] | type[Any] | str  # no arrays
 
 # workaround for https://github.com/python/mypy/issues/22723
 type _FilterFunc1D = (
@@ -79,6 +81,20 @@ class _GaussianKwargs(TypedDict, total=False):
 # On numpy<2.1, pyright reports 40 false positive incompatible overload errors here.
 # pyright: reportOverlappingOverload=false
 
+@overload  # array API
+def vectorized_filter[ArrayT: XPArray](
+    input: ArrayT,
+    function: Callable[..., XPArray],
+    *,
+    size: _Ints | None = None,
+    footprint: XPArray | None = None,
+    output: XPArray | None = None,
+    mode: _Mode | Literal["valid"] = "reflect",
+    cval: onp.ToComplex | None = None,
+    origin: onp.ToInt | onp.ToInt1D | None = None,
+    axes: SupportsIndex | Sequence[SupportsIndex] | None = None,
+    batch_memory: onp.ToFloat = 1_073_741_824,
+) -> ArrayT: ...
 @overload
 def vectorized_filter[InputT: np.bool | npc.signedinteger | npc.inexact, OutputT: np.bool | npc.number](
     input: onp.ArrayND[InputT],
@@ -109,6 +125,16 @@ def vectorized_filter(
 ) -> onp.ArrayND[_ScalarT]: ...
 
 # keep roughly in sync with sobel
+@overload  # array API
+def correlate1d[ArrayT: XPArray](
+    input: ArrayT,
+    weights: XPArray,
+    axis: SupportsIndex = -1,
+    output: XPArray | _AnyDType | None = None,
+    mode: _Mode = "reflect",
+    cval: onp.ToComplex = 0.0,
+    origin: onp.ToInt = 0,
+) -> ArrayT: ...
 @overload
 def correlate1d[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
     input: nptc.CanArray[ShapeT, DTypeT],
@@ -171,6 +197,17 @@ def correlate1d(
 ) -> onp.ArrayND[Any]: ...
 
 # keep in sync with correlate1d
+@overload  # array API
+def correlate[ArrayT: XPArray](
+    input: ArrayT,
+    weights: XPArray,
+    output: XPArray | _AnyDType | None = None,
+    mode: _Mode = "reflect",
+    cval: onp.ToComplex = 0.0,
+    origin: _Ints = 0,
+    *,
+    axes: _Ints | None = None,
+) -> ArrayT: ...
 @overload
 def correlate[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
     input: nptc.CanArray[ShapeT, DTypeT],
@@ -239,6 +276,16 @@ def correlate(
 ) -> onp.ArrayND[Any]: ...
 
 # keep in sync with correlate1d
+@overload  # array API
+def convolve1d[ArrayT: XPArray](
+    input: ArrayT,
+    weights: XPArray,
+    axis: SupportsIndex = -1,
+    output: XPArray | _AnyDType | None = None,
+    mode: _Mode = "reflect",
+    cval: onp.ToComplex = 0.0,
+    origin: onp.ToInt = 0,
+) -> ArrayT: ...
 @overload
 def convolve1d[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
     input: nptc.CanArray[ShapeT, DTypeT],
@@ -301,6 +348,17 @@ def convolve1d(
 ) -> onp.ArrayND[Any]: ...
 
 # keep in sync with correlate
+@overload  # array API
+def convolve[ArrayT: XPArray](
+    input: ArrayT,
+    weights: XPArray,
+    output: XPArray | _AnyDType | None = None,
+    mode: _Mode = "reflect",
+    cval: onp.ToComplex = 0.0,
+    origin: _Ints = 0,
+    *,
+    axes: _Ints | None = None,
+) -> ArrayT: ...
 @overload
 def convolve[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
     input: nptc.CanArray[ShapeT, DTypeT],
@@ -369,6 +427,14 @@ def convolve(
 ) -> onp.ArrayND[Any]: ...
 
 # keep in sync with sobel
+@overload  # array API
+def prewitt[ArrayT: XPArray](
+    input: ArrayT,
+    axis: SupportsIndex = -1,
+    output: XPArray | _AnyDType | None = None,
+    mode: _Modes = "reflect",
+    cval: onp.ToComplex = 0.0,
+) -> ArrayT: ...
 @overload
 def prewitt[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
     input: nptc.CanArray[ShapeT, DTypeT],
@@ -419,6 +485,14 @@ def prewitt(
 ) -> onp.ArrayND[Any]: ...
 
 # keep in sync with prewitt
+@overload  # array API
+def sobel[ArrayT: XPArray](
+    input: ArrayT,
+    axis: SupportsIndex = -1,
+    output: XPArray | _AnyDType | None = None,
+    mode: _Modes = "reflect",
+    cval: onp.ToComplex = 0.0,
+) -> ArrayT: ...
 @overload
 def sobel[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
     input: nptc.CanArray[ShapeT, DTypeT],
@@ -469,6 +543,15 @@ def sobel(
 ) -> onp.ArrayND[Any]: ...
 
 #
+@overload  # array API
+def laplace[ArrayT: XPArray](
+    input: ArrayT,
+    output: XPArray | _AnyDType | None = None,
+    mode: _Modes = "reflect",
+    cval: onp.ToComplex = 0.0,
+    *,
+    axes: _Ints | None = None,
+) -> ArrayT: ...
 @overload
 def laplace[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
     input: nptc.CanArray[ShapeT, DTypeT],
@@ -525,6 +608,17 @@ def laplace(
 ) -> onp.ArrayND[Any]: ...
 
 # keep in sync with laplace
+@overload  # array API
+def gaussian_laplace[ArrayT: XPArray](
+    input: ArrayT,
+    sigma: onp.ToFloat | onp.ToFloatND,
+    output: XPArray | _AnyDType | None = None,
+    mode: _Modes = "reflect",
+    cval: onp.ToComplex = 0.0,
+    *,
+    axes: _Ints | None = None,
+    **kwargs: Unpack[_GaussianKwargs],
+) -> ArrayT: ...
 @overload
 def gaussian_laplace[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
     input: nptc.CanArray[ShapeT, DTypeT],
@@ -593,6 +687,18 @@ def gaussian_laplace(
 ) -> onp.ArrayND[Any]: ...
 
 # keep in sync with laplace
+@overload  # array API
+def generic_laplace[ArrayT: XPArray](
+    input: ArrayT,
+    derivative2: _Derivative[Any, Any],
+    output: XPArray | _AnyDType | None = None,
+    mode: _Modes = "reflect",
+    cval: onp.ToComplex = 0.0,
+    extra_arguments: Sequence[object] = (),
+    extra_keywords: dict[str, Any] | None = None,
+    *,
+    axes: _Ints | None = None,
+) -> ArrayT: ...
 @overload
 def generic_laplace[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
     input: nptc.CanArray[ShapeT, DTypeT],
@@ -667,6 +773,17 @@ def generic_laplace(
 ) -> onp.ArrayND[Any]: ...
 
 # keep in sync with gaussian_laplace
+@overload  # array API
+def gaussian_gradient_magnitude[ArrayT: XPArray](
+    input: ArrayT,
+    sigma: onp.ToFloat | onp.ToFloatND,
+    output: XPArray | _AnyDType | None = None,
+    mode: _Modes = "reflect",
+    cval: onp.ToComplex = 0.0,
+    *,
+    axes: _Ints | None = None,
+    **kwargs: Unpack[_GaussianKwargs],
+) -> ArrayT: ...
 @overload
 def gaussian_gradient_magnitude[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
     input: nptc.CanArray[ShapeT, DTypeT],
@@ -735,6 +852,18 @@ def gaussian_gradient_magnitude(
 ) -> onp.ArrayND[Any]: ...
 
 #
+@overload  # array API
+def generic_gradient_magnitude[ArrayT: XPArray](
+    input: ArrayT,
+    derivative: _Derivative[Any, Any],
+    output: XPArray | _AnyDType | None = None,
+    mode: _Modes = "reflect",
+    cval: onp.ToComplex = 0.0,
+    extra_arguments: Sequence[object] = (),
+    extra_keywords: dict[str, Any] | None = None,
+    *,
+    axes: _Ints | None = None,
+) -> ArrayT: ...
 @overload
 def generic_gradient_magnitude[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
     input: nptc.CanArray[ShapeT, DTypeT],
@@ -809,6 +938,19 @@ def generic_gradient_magnitude(
 ) -> onp.ArrayND[Any]: ...
 
 #
+@overload  # array API
+def gaussian_filter1d[ArrayT: XPArray](
+    input: ArrayT,
+    sigma: onp.ToFloat,
+    axis: SupportsIndex = -1,
+    order: onp.ToInt = 0,
+    output: XPArray | _AnyDType | None = None,
+    mode: _Mode = "reflect",
+    cval: onp.ToComplex = 0.0,
+    truncate: onp.ToFloat = 4.0,
+    *,
+    radius: onp.ToInt | None = None,
+) -> ArrayT: ...
 @overload
 def gaussian_filter1d[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
     input: nptc.CanArray[ShapeT, DTypeT],
@@ -889,6 +1031,19 @@ def gaussian_filter1d(
 ) -> onp.ArrayND[Any]: ...
 
 # keep in sync with generic_laplace
+@overload  # array API
+def gaussian_filter[ArrayT: XPArray](
+    input: ArrayT,
+    sigma: onp.ToFloat | onp.ToFloatND,
+    order: _Ints = 0,
+    output: XPArray | _AnyDType | None = None,
+    mode: _Modes = "reflect",
+    cval: onp.ToComplex = 0.0,
+    truncate: onp.ToFloat = 4.0,
+    *,
+    radius: _Ints | None = None,
+    axes: _Ints | None = None,
+) -> ArrayT: ...
 @overload
 def gaussian_filter[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
     input: nptc.CanArray[ShapeT, DTypeT],
@@ -969,6 +1124,19 @@ def gaussian_filter(
 ) -> onp.ArrayND[Any]: ...
 
 #
+@overload  # array API
+def generic_filter1d[ArrayT: XPArray](
+    input: ArrayT,
+    function: _FilterFunc1D | LowLevelCallable[Any, Any],
+    filter_size: SupportsIndex,
+    axis: SupportsIndex = -1,
+    output: XPArray | _AnyDType | None = None,
+    mode: _Mode = "reflect",
+    cval: onp.ToFloat = 0.0,
+    origin: onp.ToInt = 0,
+    extra_arguments: tuple[object, ...] = (),
+    extra_keywords: dict[str, Any] | None = None,
+) -> ArrayT: ...
 @overload
 def generic_filter1d[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.integer | npc.floating]](
     input: nptc.CanArray[ShapeT, DTypeT],
@@ -1036,6 +1204,21 @@ def generic_filter1d(
 ) -> onp.ArrayND[Any]: ...
 
 # keep in sync with generic_filter1d
+@overload  # array API
+def generic_filter[ArrayT: XPArray](
+    input: ArrayT,
+    function: _FilterFuncND | LowLevelCallable[Any, Any],
+    size: _Ints | None = None,
+    footprint: XPArray | None = None,
+    output: XPArray | _AnyDType | None = None,
+    mode: _Mode = "reflect",
+    cval: onp.ToFloat = 0.0,
+    origin: _Ints = 0,
+    extra_arguments: tuple[object, ...] = (),
+    extra_keywords: dict[str, Any] | None = None,
+    *,
+    axes: _Ints | None = None,
+) -> ArrayT: ...
 @overload
 def generic_filter[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.integer | npc.floating]](
     input: nptc.CanArray[ShapeT, DTypeT],
@@ -1113,6 +1296,16 @@ def generic_filter(
 ) -> onp.ArrayND[Any]: ...
 
 #
+@overload  # array API
+def uniform_filter1d[ArrayT: XPArray](
+    input: ArrayT,
+    size: SupportsIndex,
+    axis: SupportsIndex = -1,
+    output: XPArray | _AnyDType | None = None,
+    mode: _Mode = "reflect",
+    cval: onp.ToComplex = 0.0,
+    origin: onp.ToInt = 0,
+) -> ArrayT: ...
 @overload
 def uniform_filter1d[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
     input: nptc.CanArray[ShapeT, DTypeT],
@@ -1175,6 +1368,17 @@ def uniform_filter1d(
 ) -> onp.ArrayND[Any]: ...
 
 # keep roughly in sync with uniform_filter1d
+@overload  # array API
+def uniform_filter[ArrayT: XPArray](
+    input: ArrayT,
+    size: _Ints = 3,
+    output: XPArray | _AnyDType | None = None,
+    mode: _Modes = "reflect",
+    cval: onp.ToComplex = 0.0,
+    origin: _Ints = 0,
+    *,
+    axes: _Ints | None = None,
+) -> ArrayT: ...
 @overload
 def uniform_filter[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
     input: nptc.CanArray[ShapeT, DTypeT],
@@ -1243,6 +1447,16 @@ def uniform_filter(
 ) -> onp.ArrayND[Any]: ...
 
 # keep in sync with uniform_filter1d (minus complex)
+@overload  # array API
+def minimum_filter1d[ArrayT: XPArray](
+    input: ArrayT,
+    size: SupportsIndex,
+    axis: SupportsIndex = -1,
+    output: XPArray | _AnyDType | None = None,
+    mode: _Mode = "reflect",
+    cval: onp.ToFloat = 0.0,
+    origin: onp.ToInt = 0,
+) -> ArrayT: ...
 @overload
 def minimum_filter1d[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.integer | npc.floating]](
     input: nptc.CanArray[ShapeT, DTypeT],
@@ -1295,6 +1509,18 @@ def minimum_filter1d(
 ) -> onp.ArrayND[Any]: ...
 
 # keep in sync with uniform_filter (plus `footprint` and minus complex)
+@overload  # array API
+def minimum_filter[ArrayT: XPArray](
+    input: ArrayT,
+    size: _Ints | None = None,
+    footprint: XPArray | None = None,
+    output: XPArray | _AnyDType | None = None,
+    mode: _Modes = "reflect",
+    cval: onp.ToFloat = 0.0,
+    origin: _Ints = 0,
+    *,
+    axes: _Ints | None = None,
+) -> ArrayT: ...
 @overload
 def minimum_filter[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.integer | npc.floating]](
     input: nptc.CanArray[ShapeT, DTypeT],
@@ -1357,6 +1583,16 @@ def minimum_filter(
 ) -> onp.ArrayND[Any]: ...
 
 # keep in sync with uniform_filter1d (minus complex)
+@overload  # array API
+def maximum_filter1d[ArrayT: XPArray](
+    input: ArrayT,
+    size: SupportsIndex,
+    axis: SupportsIndex = -1,
+    output: XPArray | _AnyDType | None = None,
+    mode: _Mode = "reflect",
+    cval: onp.ToFloat = 0.0,
+    origin: onp.ToInt = 0,
+) -> ArrayT: ...
 @overload
 def maximum_filter1d[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.integer | npc.floating]](
     input: nptc.CanArray[ShapeT, DTypeT],
@@ -1409,6 +1645,18 @@ def maximum_filter1d(
 ) -> onp.ArrayND[Any]: ...
 
 # keep in sync with minimum_filter
+@overload  # array API
+def maximum_filter[ArrayT: XPArray](
+    input: ArrayT,
+    size: _Ints | None = None,
+    footprint: XPArray | None = None,
+    output: XPArray | _AnyDType | None = None,
+    mode: _Modes = "reflect",
+    cval: onp.ToFloat = 0.0,
+    origin: _Ints = 0,
+    *,
+    axes: _Ints | None = None,
+) -> ArrayT: ...
 @overload
 def maximum_filter[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.integer | npc.floating]](
     input: nptc.CanArray[ShapeT, DTypeT],
@@ -1471,6 +1719,18 @@ def maximum_filter(
 ) -> onp.ArrayND[Any]: ...
 
 # keep in sync with maximum_filter
+@overload  # array API
+def median_filter[ArrayT: XPArray](
+    input: ArrayT,
+    size: _Ints | None = None,
+    footprint: XPArray | None = None,
+    output: XPArray | _AnyDType | None = None,
+    mode: _Modes = "reflect",
+    cval: onp.ToFloat = 0.0,
+    origin: _Ints = 0,
+    *,
+    axes: _Ints | None = None,
+) -> ArrayT: ...
 @overload
 def median_filter[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.integer | npc.floating]](
     input: nptc.CanArray[ShapeT, DTypeT],
@@ -1533,6 +1793,19 @@ def median_filter(
 ) -> onp.ArrayND[Any]: ...
 
 # keep in sync with median_filter (plus `rank`)
+@overload  # array API
+def rank_filter[ArrayT: XPArray](
+    input: ArrayT,
+    rank: SupportsIndex,
+    size: _Ints | None = None,
+    footprint: XPArray | None = None,
+    output: XPArray | _AnyDType | None = None,
+    mode: _Modes = "reflect",
+    cval: onp.ToFloat = 0.0,
+    origin: _Ints = 0,
+    *,
+    axes: _Ints | None = None,
+) -> ArrayT: ...
 @overload
 def rank_filter[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.integer | npc.floating]](
     input: nptc.CanArray[ShapeT, DTypeT],
@@ -1600,6 +1873,19 @@ def rank_filter(
 ) -> onp.ArrayND[Any]: ...
 
 # keep in sync with median_filter (plus `percentile` and minus `rank`)
+@overload  # array API
+def percentile_filter[ArrayT: XPArray](
+    input: ArrayT,
+    percentile: onp.ToFloat,
+    size: _Ints | None = None,
+    footprint: XPArray | None = None,
+    output: XPArray | _AnyDType | None = None,
+    mode: _Modes = "reflect",
+    cval: onp.ToFloat = 0.0,
+    origin: _Ints = 0,
+    *,
+    axes: _Ints | None = None,
+) -> ArrayT: ...
 @overload
 def percentile_filter[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.integer | npc.floating]](
     input: nptc.CanArray[ShapeT, DTypeT],
