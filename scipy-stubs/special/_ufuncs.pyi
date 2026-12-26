@@ -305,7 +305,7 @@ type _AsFloat64ND = _ToND[np.float64 | _SubFloat64, op.JustFloat | op.JustInt]
 type _ToFloat64NoF32 = op.JustFloat | np.float64 | onp.ToInt
 
 type _ToSubComplex128 = op.JustComplex | np.complex128 | _ToSubFloat64
-type _ToSubComplex128ND = _ToND[_SubFloat64, op.JustComplex | op.JustFloat | op.JustInt]
+type _ToSubComplex128ND = _ToND[np.float64 | _SubFloat64, op.JustComplex | op.JustFloat | op.JustInt]
 
 type _JustND[T: np.generic] = op.Just[onp.ArrayND[T]]
 
@@ -1153,7 +1153,7 @@ class _UFunc21c1[NameT: LiteralString](_UFunc21[NameT]):
     ) -> np.complex128: ...
     @overload
     def __call__(
-        self, a: _ToSubFloat64ND, b: _ToComplex128_D, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
+        self, a: _AsFloat64ND, b: _ToComplex128_D, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
     ) -> _Complex128ND: ...
     @overload
     def __call__[ShapeT: tuple[int, ...]](
