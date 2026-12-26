@@ -6,6 +6,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import XPArray
 from scipy.stats.qmc import QMCEngine
 
 __all__ = ["cumulative_simpson", "cumulative_trapezoid", "fixed_quad", "newton_cotes", "qmc_quad", "romb", "simpson", "trapezoid"]
@@ -16,6 +17,7 @@ type _Limit = float | npc.integer | onp.Array0D[np.float64 | npc.integer]
 
 # workaround for https://github.com/python/mypy/issues/22723
 type _FixedQuadFunc[T] = Callable[Concatenate[onp.Array1D[np.float64], ...], T] | Callable[[onp.Array1D[np.float64]], T]
+type _XPFunc = Callable[Concatenate[Any, ...], XPArray] | Callable[[Any], XPArray]
 
 # workaround for mypy & pyright's failure to conform to the overload typing specification
 type _JustAnyShape = tuple[Never, Never, Never]
@@ -32,6 +34,10 @@ class QMCQuadResult(NamedTuple):
 # sample-based integration
 
 #
+@overload  # array API
+def trapezoid[ArrayT: XPArray](
+    y: ArrayT, x: XPArray | None = None, dx: onp.ToFloat | XPArray = 1.0, axis: int = -1
+) -> ArrayT: ...
 @overload  # ?d +complex  (mypy & pyright workaround)
 def trapezoid(
     y: onp.ArrayND[npc.number | np.bool, _JustAnyShape], x: onp.ToFloatND | None = None, dx: onp.ToFloat = 1.0, axis: int = -1
@@ -87,6 +93,10 @@ type _ToF32ND = onp.ToArrayND[bool, npc.floating32 | npc.floating16 | npc.intege
 type _ToF64ND = onp.ToArrayND[op.JustFloat | op.JustInt, npc.floating64 | npc.integer32 | npc.integer64]
 
 #
+@overload  # array API
+def simpson[ArrayT: XPArray](
+    y: ArrayT, x: XPArray | None = None, *, dx: onp.ToFloat | XPArray = 1.0, axis: int = -1
+) -> ArrayT: ...
 @overload  # ?d +complex  (workaround)
 def simpson(
     y: onp.ArrayND[npc.number | np.bool, _JustAnyShape], x: onp.ToFloatND | None = None, *, dx: onp.ToFloat = 1.0, axis: int = -1
@@ -171,6 +181,8 @@ def simpson(
 ) -> onp.ArrayND[np.complex128 | Any] | Any: ...
 
 # NOTE: unlike `simpson`, this upcasts sub-64-bits sctypes
+@overload  # array API
+def romb[ArrayT: XPArray](y: ArrayT, dx: onp.ToFloat | XPArray = 1.0, axis: int = -1, show: bool = False) -> ArrayT: ...
 @overload  # ?d +complex  (mypy & pyright workaround)
 def romb(
     y: onp.ArrayND[npc.number | np.bool, _JustAnyShape], dx: onp.ToFloat = 1.0, axis: int = -1, show: bool = False
@@ -215,6 +227,10 @@ def romb(
 # sample-based cumulative integration
 
 # NOTE: unlike `cumulative_simpson`, this preserves dtypes below 64-bits precision when `x` is None or does not promote
+@overload  # array API
+def cumulative_trapezoid[ArrayT: XPArray](
+    y: ArrayT, x: XPArray | None = None, dx: onp.ToFloat | XPArray = 1.0, axis: int = -1, initial: float | None = None
+) -> ArrayT: ...
 @overload  # +int, shape known
 def cumulative_trapezoid[ShapeT: tuple[int, ...]](
     y: onp.ArrayND[npc.integer | np.bool, ShapeT],
@@ -313,6 +329,15 @@ def cumulative_trapezoid(
 ) -> onp.ArrayND[Any, tuple[int] | tuple[Any, ...]]: ...  # union is needed for pyright on `numpy<2.1`
 
 # NOTE: unlike `cumulative_trapezoid`, propagates 64bit sctypes if it matches `x`
+@overload  # array API
+def cumulative_simpson[ArrayT: XPArray](
+    y: ArrayT,
+    *,
+    x: XPArray | None = None,
+    dx: onp.ToFloat | XPArray = 1.0,
+    axis: int = -1,
+    initial: onp.ToFloat | XPArray | None = None,
+) -> ArrayT: ...
 @overload  # +int, shape known
 def cumulative_simpson[ShapeT: tuple[int, ...]](
     y: onp.ArrayND[npc.integer | np.bool, ShapeT],
@@ -434,6 +459,14 @@ def cumulative_simpson(
 # function-based
 
 #
+@overload  # array API
+def fixed_quad[ArrayT: XPArray](
+    func: _XPFunc, a: ArrayT, b: onp.ToFloat | XPArray, args: tuple[object, ...] = (), n: int = 5
+) -> tuple[ArrayT, None]: ...
+@overload  # array API
+def fixed_quad[ArrayT: XPArray](
+    func: _XPFunc, a: onp.ToFloat, b: ArrayT, args: tuple[object, ...] = (), n: int = 5
+) -> tuple[ArrayT, None]: ...
 @overload  # (?d f64) -> ?d f64  (mypy & pyright workaround)
 def fixed_quad(
     func: _FixedQuadFunc[onp.ArrayND[np.float64 | np.float32 | np.float16 | npc.integer | np.bool, _JustAnyShape]],

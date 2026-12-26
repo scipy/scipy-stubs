@@ -8,6 +8,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from scipy._lib._util import _RichResult
+from scipy._typing import XPArray
 
 __all__ = ["nsum"]
 
@@ -78,6 +79,38 @@ class _NSumResultN(_RichResult[onp.ArrayND[np.bool] | onp.ArrayND[np.int32] | on
 ###
 
 #
+@overload  # array API
+def tanhsinh[ArrayT: XPArray](
+    f: _Integrand[Any, XPArray],
+    a: ArrayT,
+    b: onp.ToFloat | XPArray,
+    *,
+    args: tuple[onp.ToScalar | XPArray, ...] = (),
+    kwargs: Mapping[str, onp.ToScalar | XPArray] | None = None,
+    log: bool = False,
+    maxlevel: int | None = None,
+    minlevel: int | None = 2,
+    atol: float | None = None,
+    rtol: float | None = None,
+    preserve_shape: bool = False,
+    callback: _Callback[_TanhSinhResult[ArrayT, ArrayT, ArrayT, ArrayT]] | None = None,
+) -> _TanhSinhResult[ArrayT, ArrayT, ArrayT, ArrayT]: ...
+@overload  # array API
+def tanhsinh[ArrayT: XPArray](
+    f: _Integrand[Any, XPArray],
+    a: onp.ToFloat,
+    b: ArrayT,
+    *,
+    args: tuple[onp.ToScalar | XPArray, ...] = (),
+    kwargs: Mapping[str, onp.ToScalar | XPArray] | None = None,
+    log: bool = False,
+    maxlevel: int | None = None,
+    minlevel: int | None = 2,
+    atol: float | None = None,
+    rtol: float | None = None,
+    preserve_shape: bool = False,
+    callback: _Callback[_TanhSinhResult[ArrayT, ArrayT, ArrayT, ArrayT]] | None = None,
+) -> _TanhSinhResult[ArrayT, ArrayT, ArrayT, ArrayT]: ...
 @overload  # real f, scalar a, scalar b, preserve_shape=False
 def tanhsinh(  # type: ignore[overload-overlap]  # mypy false positive
     f: _IntegrandReal,

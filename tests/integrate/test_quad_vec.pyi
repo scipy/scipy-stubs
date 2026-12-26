@@ -4,6 +4,7 @@ from typing import Any, assert_type
 import numpy as np
 import numpy.typing as npt
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 from optype.test import assert_subtype
 
 from scipy.integrate import quad_vec
@@ -192,3 +193,7 @@ assert_subtype[onp.ArrayND[Any]](quad_vec(_f_any_n, 0.0, 1.0)[0])
 assert_type(quad_vec(_f_f64_1, 0.0, 1.0, workers=_ex.map), tuple[onp.Array1D[np.float64], float])
 assert_type(quad_vec(_f_f64_1, 0.0, 1.0, norm=_norm), tuple[onp.Array1D[np.float64], float])
 assert_subtype[tuple[onp.ArrayND[np.float64], float]](quad_vec(lambda x: x * _f64_nd, 0.0, 1.0))
+
+def _f_xp(x: float) -> Array: ...
+
+assert_type(quad_vec(_f_xp, 0.0, 1.0), tuple[Array, float])

@@ -1,7 +1,9 @@
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 from optype.test import assert_subtype
 
 from scipy.integrate import nsum, tanhsinh
@@ -43,6 +45,8 @@ assert_type(tanhsinh(_integrand_fl, [0.0, 0.5], 1.0, preserve_shape=True).integr
 assert_type(tanhsinh(_integrand_cl, [0.0, 0.5], 1.0, preserve_shape=True).integral, onp.ArrayND[np.complex128])
 
 assert_subtype[np.float64](tanhsinh(lambda x: x, 0.0, 1.0).integral)
+assert_type(tanhsinh(xp.sin, xp.asarray(0.0), 1.0).integral, Array)
+assert_type(tanhsinh(xp.sin, 0.0, xp.asarray(1.0)).integral, Array)
 
 ###
 # nsum (only reals)
