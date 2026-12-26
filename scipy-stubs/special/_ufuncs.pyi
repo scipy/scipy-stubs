@@ -13,7 +13,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import ExitMixin
+from scipy._typing import ExitMixin, XPArray
 
 __all__ = [
     "agm",
@@ -738,6 +738,8 @@ class _UFunc11f[NameT: LiteralString](_UFunc11[NameT]):
     @override
     def types(self, /) -> list[L["f->f", "d->d"]]: ...
     #
+    @overload  # array API
+    def __call__[ArrayT: XPArray](self, x: ArrayT, /) -> ArrayT: ...
     @overload  # scalar, +f64
     def __call__(self, x: _ToSubFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.float64: ...
     @overload  # Nd, +f64
@@ -765,6 +767,8 @@ class _UFunc11g[NameT: LiteralString](_UFunc11[NameT]):
     @override
     def types(self, /) -> list[L["f->f", "d->d", "g->g"]]: ...
     #
+    @overload  # array API
+    def __call__[ArrayT: XPArray](self, x: ArrayT, /) -> ArrayT: ...
     @overload  # scalar, +f64
     def __call__(self, x: _ToSubFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.float64: ...
     @overload  # scalar, +f32
@@ -793,6 +797,8 @@ class _UFunc11dfg[NameT: LiteralString](_UFunc11[NameT]):
     @override
     def types(self, /) -> list[L["d->d", "f->f", "g->g"]]: ...
     #
+    @overload  # array API
+    def __call__[ArrayT: XPArray](self, x: ArrayT, /) -> ArrayT: ...
     @overload  # scalar, +f64
     def __call__(self, x: _ToSubFloat | np.float64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.float64: ...
     @overload  # Nd, +f64
@@ -818,6 +824,8 @@ class _UFunc11c[NameT: LiteralString](_UFunc11[NameT]):
     @override
     def types(self, /) -> list[L["F->F", "D->D"]]: ...
     #
+    @overload  # array API
+    def __call__[ArrayT: XPArray](self, x: ArrayT, /) -> ArrayT: ...
     @overload
     def __call__(self, x: _ToSubComplex128, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.complex128: ...
     @overload
@@ -841,6 +849,8 @@ class _UFunc11fc[NameT: LiteralString](_UFunc11[NameT]):
     @override
     def types(self, /) -> list[L["f->f", "d->d", "F->F", "D->D"]]: ...
     #
+    @overload  # array API
+    def __call__[ArrayT: XPArray](self, x: ArrayT, /) -> ArrayT: ...
     @overload
     def __call__(self, x: _ToSubFloat64, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> np.float64: ...
     @overload

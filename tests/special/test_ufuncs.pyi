@@ -1,8 +1,10 @@
 from typing import Any, Literal as L, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
+from array_api_strict._array_object import Array
 from optype.test import assert_subtype
 
 import scipy.special as sp
@@ -86,7 +88,7 @@ assert_type(sp.cbrt(_f8_nd), _Float64ND)
 # pyrefly: ignore [no-matching-overload]
 sp.cbrt(_c16)  # type:ignore[call-overload]  # pyright: ignore[reportArgumentType, reportCallIssue]
 # pyrefly: ignore [no-matching-overload]
-sp.cbrt(_c16_nd)  # type:ignore[arg-type]  # pyright: ignore[reportArgumentType, reportCallIssue]
+sp.cbrt(_c16_nd)  # type:ignore[type-var]  # pyright: ignore[reportArgumentType, reportCallIssue]
 assert_type(sp.cbrt(False), np.float32)
 assert_type(sp.cbrt([False]), _Float32ND)
 assert_type(sp.cbrt(0), np.float64)
@@ -104,6 +106,7 @@ sp.cbrt([0j])  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly
 assert_type(sp.cbrt.nin, L[1])
 assert_subtype[_Float64ND](sp.cbrt(_any_nd))
 assert_type(sp.cbrt(_f_nd), onp.ArrayND[npc.floating])
+assert_type(sp.cbrt(xp.ones(3)), Array)
 
 # _UFunc11g
 assert_type(sp.expit.ntypes, L[3])
@@ -129,6 +132,7 @@ assert_type(sp.expit([0.0]), _Float64ND)
 # pyrefly: ignore [no-matching-overload]
 sp.expit(_c16)  # type:ignore[call-overload]  # pyright: ignore[reportArgumentType, reportCallIssue]
 assert_subtype[_Float64ND](sp.expit(_any_nd))
+assert_type(sp.expit(xp.ones(3)), Array)
 
 # _UFunc11dfg: `d->d` comes first, so sub-f32 promotes to float64 instead of float32
 assert_type(sp.logit.ntypes, L[3])
@@ -148,12 +152,13 @@ assert_type(sp.logit(_f8_nd), _Float64ND)
 # pyrefly: ignore [no-matching-overload]
 sp.logit(_c16)  # type:ignore[call-overload]  # pyright: ignore[reportArgumentType, reportCallIssue]
 # pyrefly: ignore [no-matching-overload]
-sp.logit(_c16_nd)  # type:ignore[arg-type]  # pyright: ignore[reportArgumentType, reportCallIssue]
+sp.logit(_c16_nd)  # type:ignore[type-var]  # pyright: ignore[reportArgumentType, reportCallIssue]
 assert_type(sp.logit(0), np.float64)
 assert_type(sp.logit([0]), _Float64ND)
 assert_type(sp.logit(0.0), np.float64)
 assert_type(sp.logit([0.0]), _Float64ND)
 assert_type(sp.logit(_f_f8), np.float64)
+assert_type(sp.logit(xp.ones(3)), Array)
 
 # _UFunc11c - TODO: wofz
 assert_type(sp.wofz(_f8), np.complex128)
@@ -162,6 +167,7 @@ assert_type(sp.wofz(_i4_nd), _Complex128ND)
 assert_type(sp.wofz(_f8_nd), _Complex128ND)
 assert_type(sp.wofz(_c16, dtype=np.complex64), np.complex128 | Any)
 assert_type(sp.wofz(_c_c16), np.complex128)
+assert_type(sp.wofz(xp.ones(3)), Array)
 
 # _UFunc11fc - TODO: erf
 assert_type(sp.erf(_i4), np.float64)
@@ -170,6 +176,7 @@ assert_type(sp.erf(_f8, dtype=np.float32), np.float64 | Any)
 assert_type(sp.erf(_c16, dtype=np.complex64), np.complex128 | Any)
 assert_type(sp.erf(_c_c16), np.complex128)
 assert_type(sp.erf(_f8_nd, dtype=complex), onp.ArrayND[np.float64 | Any])
+assert_type(sp.erf(xp.ones(3)), Array)
 
 # _UFunc12 - TODO
 
