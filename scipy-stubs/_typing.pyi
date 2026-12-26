@@ -1,10 +1,13 @@
 # NOTE(scipy-stubs): This private module should not be used outside of scipy-stubs
 
 from collections.abc import Sequence
+from enum import IntEnum
 from types import TracebackType
 from typing import Any, Protocol, SupportsIndex, final, type_check_only
 
-__all__ = "AnyShape", "CanStack", "ExitMixin", "ShapeND"
+from optype.dlpack import CanDLPackDevice
+
+__all__ = "AnyShape", "CanStack", "ExitMixin", "ShapeND", "XPArray"
 
 # helper mixins
 @type_check_only
@@ -22,3 +25,6 @@ type ShapeND = tuple[Any, ...]
 @type_check_only
 class CanStack[ArrayT](Protocol):
     def stack(self, arrays: Any, /) -> ArrayT: ...
+
+# https://data-apis.org/array-api/latest/API_specification/generated/array_api.array.__dlpack_device__.html
+type XPArray = CanDLPackDevice[IntEnum]
