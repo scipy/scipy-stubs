@@ -6,6 +6,8 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 from numpy._typing import _ArrayLike, _DTypeLike
 
+from scipy._typing import XPArray
+
 __all__ = [
     "center_of_mass",
     "extrema",
@@ -56,6 +58,10 @@ type _AsInt64OrND = int | npc.signedinteger | np.bool | onp.ToArrayND[int, npc.s
 # pyright: reportOverlappingOverload=false
 
 #
+@overload  # array API
+def label[ArrayT: XPArray](
+    input: ArrayT, structure: XPArray | None = None, output: np.dtype[Any] | type[Any] | str | None = None
+) -> tuple[ArrayT, int]: ...
 @overload  # output=<array>
 def label(
     input: onp.ToFloat | onp.ToFloatND,
@@ -89,9 +95,12 @@ def label(
 @overload
 def find_objects(input: onp.ToInt, max_label: onp.ToInt = 0) -> list[tuple[()] | None]: ...
 @overload
-def find_objects(input: onp.ToIntND, max_label: onp.ToInt = 0) -> list[tuple[slice[int, int, None], ...] | None]: ...
+def find_objects(input: onp.ToIntND | XPArray, max_label: onp.ToInt = 0) -> list[tuple[slice[int, int, None], ...] | None]: ...
 
 #
+@overload  # array API
+def value_indices[ArrayT: XPArray](arr: ArrayT, *, ignore_value: onp.ToInt | None = None) -> dict[int, tuple[ArrayT, ...]]: ...
+@overload
 def value_indices(
     arr: onp.ToInt | onp.ToIntND, *, ignore_value: onp.ToInt | None = None
 ) -> dict[int | Any, tuple[onp.ArrayND[np.intp], ...]]: ...
@@ -199,6 +208,10 @@ def labeled_comprehension(
 ) -> onp.ArrayND[Any] | Any: ...
 
 #
+@overload  # array API
+def sum_labels[ArrayT: XPArray](
+    input: ArrayT, labels: XPArray | None = None, index: onp.ToInt | XPArray | None = None
+) -> ArrayT: ...
 @overload
 def sum_labels[ScalarT: npc.inexact](
     input: onp.ToArrayND[ScalarT, ScalarT], labels: None = None, index: onp.ToInt | onp.ToIntND | None = None
@@ -247,6 +260,8 @@ def sum_labels(
 sum = sum_labels
 
 #
+@overload  # array API
+def median[ArrayT: XPArray](input: ArrayT, labels: XPArray | None = None, index: onp.ToInt | XPArray | None = None) -> ArrayT: ...
 @overload
 def median[ScalarT: npc.inexact](
     input: onp.ToArrayND[ScalarT, ScalarT], labels: None = None, index: onp.ToInt | onp.ToIntND | None = None
@@ -303,6 +318,8 @@ def median(
 ) -> onp.ArrayND[Any]: ...
 
 # keep in sync with `variance` and `standard_deviation`
+@overload  # array API
+def mean[ArrayT: XPArray](input: ArrayT, labels: XPArray | None = None, index: onp.ToInt | XPArray | None = None) -> ArrayT: ...
 @overload
 def mean[ScalarT: npc.inexact80](
     input: onp.ToArrayND[ScalarT, ScalarT], labels: None = None, index: onp.ToInt | onp.ToIntND | None = None
@@ -333,6 +350,10 @@ def mean(input: onp.ToComplex | onp.ToComplexND, labels: None = None, index: onp
 def mean(input: onp.ToComplex | onp.ToComplexND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToInt | None = None) -> Any: ...
 
 # keep in sync with `mean` and `standard_deviation`
+@overload  # array API
+def variance[ArrayT: XPArray](
+    input: ArrayT, labels: XPArray | None = None, index: onp.ToInt | XPArray | None = None
+) -> ArrayT: ...
 @overload
 def variance[ScalarT: npc.inexact80](
     input: onp.ToArrayND[ScalarT, ScalarT], labels: None = None, index: onp.ToInt | onp.ToIntND | None = None
@@ -367,6 +388,10 @@ def variance(
 ) -> Any: ...
 
 # keep in sync with `mean` and `variance`
+@overload  # array API
+def standard_deviation[ArrayT: XPArray](
+    input: ArrayT, labels: XPArray | None = None, index: onp.ToInt | XPArray | None = None
+) -> ArrayT: ...
 @overload
 def standard_deviation[ScalarT: npc.inexact80](
     input: onp.ToArrayND[ScalarT, ScalarT], labels: None = None, index: onp.ToInt | onp.ToIntND | None = None
@@ -405,6 +430,10 @@ def standard_deviation(
 ) -> Any: ...
 
 # keep in sync with `maximum`
+@overload  # array API
+def minimum[ArrayT: XPArray](
+    input: ArrayT, labels: XPArray | None = None, index: onp.ToInt | XPArray | None = None
+) -> ArrayT: ...
 @overload
 def minimum[ScalarT: npc.number | np.bool](
     input: onp.ToArrayND[ScalarT, ScalarT], labels: onp.ToFloat | onp.ToFloatND | None = None, index: onp.ToInt | None = None
@@ -457,6 +486,10 @@ def minimum(
 ) -> Any: ...
 
 # keep in sync with `minimum`
+@overload  # array API
+def maximum[ArrayT: XPArray](
+    input: ArrayT, labels: XPArray | None = None, index: onp.ToInt | XPArray | None = None
+) -> ArrayT: ...
 @overload
 def maximum[ScalarT: npc.number | np.bool](
     input: onp.ToArrayND[ScalarT, ScalarT], labels: onp.ToFloat | onp.ToFloatND | None = None, index: onp.ToInt | None = None
@@ -509,6 +542,14 @@ def maximum(
 ) -> Any: ...
 
 #
+@overload  # array API
+def extrema[ArrayT: XPArray](
+    input: ArrayT, labels: XPArray | None = None, index: onp.ToInt | None = None
+) -> tuple[ArrayT, ArrayT, tuple[ArrayT, ...], tuple[ArrayT, ...]]: ...
+@overload  # array API
+def extrema[ArrayT: XPArray](
+    input: ArrayT, labels: XPArray, index: XPArray
+) -> tuple[ArrayT, ArrayT, list[tuple[ArrayT, ...]], list[tuple[ArrayT, ...]]]: ...
 @overload
 def extrema(
     input: onp.ToJustFloat64 | onp.ToJustFloat64_ND,
@@ -557,6 +598,12 @@ def extrema(
 ) -> _Extrema0D[Any] | _ExtremaND[Any]: ...
 
 # keep in sync with `maximum_position`
+@overload  # array API
+def minimum_position[ArrayT: XPArray](
+    input: ArrayT, labels: XPArray | None = None, index: onp.ToInt | None = None
+) -> tuple[ArrayT, ...]: ...
+@overload  # array API
+def minimum_position[ArrayT: XPArray](input: ArrayT, labels: XPArray, index: XPArray) -> list[tuple[ArrayT, ...]]: ...
 @overload
 def minimum_position(
     input: onp.ToComplex | onp.ToComplexND, labels: onp.ToFloat | onp.ToFloatND | None = None, index: onp.ToInt | None = None
@@ -573,6 +620,12 @@ def minimum_position(
 ) -> _Idx0D | _IdxND: ...
 
 # keep in sync with `minimum_position`
+@overload  # array API
+def maximum_position[ArrayT: XPArray](
+    input: ArrayT, labels: XPArray | None = None, index: onp.ToInt | None = None
+) -> tuple[ArrayT, ...]: ...
+@overload  # array API
+def maximum_position[ArrayT: XPArray](input: ArrayT, labels: XPArray, index: XPArray) -> list[tuple[ArrayT, ...]]: ...
 @overload
 def maximum_position(
     input: onp.ToComplex | onp.ToComplexND, labels: onp.ToFloat | onp.ToFloatND | None = None, index: onp.ToInt | None = None
@@ -589,6 +642,12 @@ def maximum_position(
 ) -> _Idx0D | _IdxND: ...
 
 #
+@overload  # array API
+def center_of_mass[ArrayT: XPArray](
+    input: ArrayT, labels: XPArray | None = None, index: onp.ToInt | None = None
+) -> tuple[ArrayT, ...]: ...
+@overload  # array API
+def center_of_mass[ArrayT: XPArray](input: ArrayT, labels: XPArray, index: XPArray) -> list[tuple[ArrayT, ...]]: ...
 @overload
 def center_of_mass(
     input: onp.ToComplex | onp.ToComplexND, labels: onp.ToFloat | onp.ToFloatND | None = None, index: onp.ToInt | None = None
@@ -615,6 +674,15 @@ def center_of_mass(
 ) -> _Coord0D | _Coord1D | _CoordND: ...
 
 #
+@overload  # array API
+def histogram[ArrayT: XPArray](
+    input: ArrayT,
+    min: onp.ToFloat,
+    max: onp.ToFloat,
+    bins: onp.ToInt,
+    labels: XPArray | None = None,
+    index: onp.ToInt | None = None,
+) -> ArrayT: ...
 @overload
 def histogram(
     input: onp.ToComplex | onp.ToComplexND,
@@ -644,6 +712,10 @@ def histogram(
 ) -> onp.ArrayND[Any]: ...
 
 #
+@overload  # array API
+def watershed_ift[ArrayT: XPArray](
+    input: ArrayT, markers: XPArray, structure: XPArray | None = None, output: XPArray | None = None
+) -> ArrayT: ...
 @overload  # T
 def watershed_ift[IntT: npc.signedinteger](
     input: _ArrayLike[np.uint8 | np.uint16],

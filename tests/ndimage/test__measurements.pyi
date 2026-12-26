@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.ndimage import (
     center_of_mass,
@@ -76,7 +78,8 @@ assert_type(label(_f64_2d, output=int), tuple[onp.ArrayND[Any], int])
 assert_type(label(_f64_2d, output="int32"), tuple[onp.ArrayND[Any], int])
 
 # complex input raises a TypeError at runtime
-label(_c128_2d, output="int32")  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
+label(_c128_2d, output="int32")  # type: ignore[type-var]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
+assert_type(label(xp.eye(3)), tuple[Array, int])
 
 ###
 # find_objects
@@ -84,12 +87,14 @@ label(_c128_2d, output="int32")  # type: ignore[arg-type]  # pyright: ignore[rep
 assert_type(find_objects(1), list[tuple[()] | None])
 assert_type(find_objects(_i32_2d), list[tuple[slice[int, int, None], ...] | None])
 assert_type(find_objects(_i32_2d, _i32), list[tuple[slice[int, int, None], ...] | None])
+assert_type(find_objects(xp.ones((3, 3), dtype=xp.int64)), list[tuple[slice[int, int, None], ...] | None])
 
 ###
 # value_indices
 
 assert_type(value_indices(_i32_2d), dict[int | Any, tuple[onp.ArrayND[np.intp], ...]])
 assert_type(value_indices(_i32_2d, ignore_value=_i32), dict[int | Any, tuple[onp.ArrayND[np.intp], ...]])
+assert_type(value_indices(xp.ones((3, 3), dtype=xp.int64)), dict[int, tuple[Array, ...]])
 
 ###
 # labeled_comprehension
@@ -244,9 +249,14 @@ assert_type(sum(_f32_2d, None, _intp_1d), np.float32)
 assert_type(median(_f32_2d, None, _intp_1d), np.float32)
 
 # complex or longdouble input with labels and an array index raises a TypeError at runtime
-mean(_c128_2d, _i32_1d, _intp_1d)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
+mean(_c128_2d, _i32_1d, _intp_1d)  # type: ignore[arg-type, type-var]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
 mean(_py_c_1d, [1, 2], [1, 2])  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
-sum(_f80_2d, _i32_1d, _intp_1d)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
+sum(_f80_2d, _i32_1d, _intp_1d)  # type: ignore[arg-type, type-var]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
+assert_type(sum_labels(xp.eye(3)), Array)
+assert_type(median(xp.eye(3)), Array)
+assert_type(mean(xp.eye(3)), Array)
+assert_type(variance(xp.eye(3)), Array)
+assert_type(standard_deviation(xp.eye(3)), Array)
 
 ###
 # minimum / maximum
@@ -263,6 +273,8 @@ assert_type(minimum(_f64_2d), np.float64)
 assert_type(maximum(_f64_2d), np.float64)
 assert_type(minimum(_f64_2d, _i32_1d, _intp_1d), onp.ArrayND[np.float64])
 assert_type(maximum(_f64_2d, _i32_1d, _intp_1d), onp.ArrayND[np.float64])
+assert_type(minimum(xp.eye(3)), Array)
+assert_type(maximum(xp.eye(3)), Array)
 
 ###
 # extrema
@@ -287,6 +299,8 @@ assert_type(
     tuple[np.float32, np.float32, tuple[np.intp, ...], tuple[np.intp, ...]]
     | tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32], list[tuple[np.intp, ...]], list[tuple[np.intp, ...]]],
 )
+assert_type(extrema(xp.eye(3)), tuple[Array, Array, tuple[Array, ...], tuple[Array, ...]])
+assert_type(extrema(xp.eye(3), xp.eye(3), xp.arange(2)), tuple[Array, Array, list[tuple[Array, ...]], list[tuple[Array, ...]]])
 
 ###
 # minimum_position / maximum_position
@@ -298,6 +312,10 @@ assert_type(maximum_position(_f64_2d, _i32_1d, 1), tuple[np.intp, ...])
 assert_type(minimum_position(_f64_2d, _i32_1d, _intp_1d), list[tuple[np.intp, ...]])
 assert_type(maximum_position(_f64_2d, _i32_1d, _intp_1d), list[tuple[np.intp, ...]])
 assert_type(maximum_position(_f64_2d, _i32_1d, [1, 2]), list[tuple[np.intp, ...]])
+assert_type(minimum_position(xp.eye(3)), tuple[Array, ...])
+assert_type(minimum_position(xp.eye(3), xp.eye(3), xp.arange(2)), list[tuple[Array, ...]])
+assert_type(maximum_position(xp.eye(3)), tuple[Array, ...])
+assert_type(maximum_position(xp.eye(3), xp.eye(3), xp.arange(2)), list[tuple[Array, ...]])
 
 ###
 # center_of_mass
@@ -311,6 +329,8 @@ assert_type(center_of_mass(_f64_2d, index=_intp_1d), tuple[np.float64, ...])
 assert_type(center_of_mass(_f64_2d, _i32_1d, [1, 2, 3]), list[tuple[np.float64, ...]])
 assert_type(center_of_mass(_f64_2d, _i32_1d, _intp_1d), list[tuple[np.float64, ...]])
 assert_type(center_of_mass(_f64_2d, _f32_2d, _intp_1d), list[tuple[np.float64, ...]])
+assert_type(center_of_mass(xp.eye(3)), tuple[Array, ...])
+assert_type(center_of_mass(xp.eye(3), xp.eye(3), xp.arange(2)), list[tuple[Array, ...]])
 
 ###
 # histogram
@@ -325,7 +345,8 @@ assert_type(histogram(_f64_2d, _f64_0d, _f64_0d, 10, _i32_1d, _intp_1d), onp.Arr
 assert_type(histogram(_f64_2d, 0, 100, 10, _i32_1d, index=_intp_1d), onp.ArrayND[np.object_])
 
 # array index without labels raises a ValueError at runtime
-histogram(_f64_2d, 0, 100, 10, index=_intp_1d)  # type: ignore[call-overload]  # pyright: ignore[reportArgumentType]  # pyrefly: ignore[bad-argument-type]
+histogram(_f64_2d, 0, 100, 10, index=_intp_1d)  # type: ignore[call-overload]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
+assert_type(histogram(xp.eye(3), 0, 1, 2), Array)
 
 ###
 # watershed_ift
@@ -334,3 +355,4 @@ assert_type(watershed_ift(_u8_2d, _i32_2d), onp.ArrayND[np.int32])
 assert_type(watershed_ift(_u8_2d, _py_i_2d), onp.ArrayND[np.int_])
 assert_type(watershed_ift(_u8_2d, _py_i_2d, output=_i32_2d), onp.Array2D[np.int32])
 assert_type(watershed_ift(_u8_2d, _i32_2d, structure=_f64_2d), onp.ArrayND[np.int32])
+assert_type(watershed_ift(xp.ones((3, 3), dtype=xp.uint8), xp.zeros((3, 3), dtype=xp.int8)), Array)
