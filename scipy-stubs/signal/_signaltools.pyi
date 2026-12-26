@@ -105,7 +105,7 @@ type _ToWindowOrF32 = _ToWindow | onp.ToFloat32_1D
 type _ToResampleWindow = Callable[[onp.Array1D[np.float64]], onp.ToFloat1D] | onp.ToFloat1D | _ToWindow
 
 # workaround for a strange bug in pyright's overlapping overload detection with `numpy<2.1`
-type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
+type _WorkaroundForPyright = tuple[Any, *tuple[Any, ...]] | tuple[Any, ...]
 
 @type_check_only
 class _ConvMeasureDict(TypedDict, closed=True):
