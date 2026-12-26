@@ -33,29 +33,18 @@ _csc_spec3: tuple[onp.Array1D[_ScalarType], onp.Array1D[np.intp], onp.Array1D[np
 
 _csc_sc: csc_array[_ScalarType]
 _csc_b: csc_array[np.bool]
-_csc_i8: csc_array[np.int8]
 _csc_i16: csc_array[np.int16]
-_csc_i32: csc_array[np.int32]
-_csc_i64: csc_array[np.int64]
 _csc_f32: csc_array[np.float32]
 _csc_f64: csc_array[np.float64]
 _csc_c64: csc_array[np.complex64]
 _csc_c128: csc_array[np.complex128]
 
 _b: np.bool
-_i8: np.int8
 _i16: np.int16
-_i32: np.int32
-_i64: np.int64
 _f32: np.float32
-_f64: np.float64
 _c64: np.complex64
-_c128: np.complex128
 
-_b_2d: onp.Array2D[np.bool]
-_i8_2d: onp.Array2D[np.int8]
 _i16_2d: onp.Array2D[np.int16]
-_i32_2d: onp.Array2D[np.int32]
 _i64_2d: onp.Array2D[np.int64]
 _f32_2d: onp.Array2D[np.float32]
 _f64_2d: onp.Array2D[np.float64]

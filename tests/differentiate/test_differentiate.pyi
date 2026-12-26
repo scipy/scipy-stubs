@@ -12,7 +12,6 @@ from scipy.differentiate._differentiate import _DerivativeResult0D, _DerivativeR
 ###
 
 _i32_0d: np.int32
-_i64_0d: np.int64
 _f32_0d: np.float32
 _f64_0d: np.float64
 

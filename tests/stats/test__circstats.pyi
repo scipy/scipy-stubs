@@ -24,7 +24,6 @@ _f32_3d: onp.Array3D[np.float32]
 _f32_nd: onp.ArrayND[np.float32]
 
 _f64: np.float64
-_f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 _f64_3d: onp.Array3D[np.float64]
 _f64_4d: onp.ArrayND[np.float64, tuple[int, int, int, int]]

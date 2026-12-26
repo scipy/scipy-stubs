@@ -96,7 +96,6 @@ assert_type(findfreqs(xp.ones(3), xp.ones(3), 5), Array)
 
 # freqs
 assert_type(freqs(_f64_1d, _f64_1d), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]])
-assert_type(freqs(_f64_1d, _f64_1d), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]])
 assert_type(freqs(_f64_1d, _f64_1d, _f64_1d), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]])
 assert_type(freqs(_f64_1d, _f64_1d, _c128_1d), tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128]])
 assert_type(freqs(_f64_1d, _f64_1d, 8.0), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]])

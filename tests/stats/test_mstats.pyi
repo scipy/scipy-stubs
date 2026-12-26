@@ -105,7 +105,6 @@ _i8_nd: onp.ArrayND[np.int8]
 
 _i64_1d: onp.Array1D[np.int64]
 _i64_2d: onp.Array2D[np.int64]
-_i64_3d: onp.Array3D[np.int64]
 _i64_nd: onp.ArrayND[np.int64]
 
 _f16_1d: onp.Array1D[np.float16]

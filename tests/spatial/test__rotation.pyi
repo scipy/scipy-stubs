@@ -199,34 +199,9 @@ assert_type(_rot_0d.approx_equal(_rot_0d, atol=_f32), np.bool)
 
 # as_* with known shapes
 
-assert_type(_rot_0d.as_quat(), onp.Array1D[np.float64])
-assert_type(_rot_0d.as_matrix(), onp.Array2D[np.float64])
-assert_type(_rot_0d.as_rotvec(), onp.Array1D[np.float64])
-assert_type(_rot_0d.as_mrp(), onp.Array1D[np.float64])
-assert_type(_rot_0d.as_euler("xyz"), onp.Array1D[np.float64])
 assert_type(_rot_0d.as_davenport(_f64_1d, "extrinsic"), onp.Array1D[np.float64])
 
-assert_type(_rot_1d.as_quat(), onp.Array2D[np.float64])
-assert_type(_rot_1d.as_matrix(), onp.Array3D[np.float64])
-assert_type(_rot_1d.as_rotvec(), onp.Array2D[np.float64])
-assert_type(_rot_1d.as_mrp(), onp.Array2D[np.float64])
-assert_type(_rot_1d.as_euler("xyz"), onp.Array2D[np.float64])
 assert_type(_rot_1d.as_davenport(_f64_1d, "extrinsic"), onp.Array2D[np.float64])
-
-# magnitude with known shapes
-
-assert_type(_rot_0d.magnitude(), np.float64)
-assert_type(_rot_1d.magnitude(), onp.Array1D[np.float64])
-assert_type(_rot_2d.magnitude(), onp.Array2D[np.float64])
-
-# apply with known shapes
-
-assert_type(_rot_0d.apply(_f64_1d), onp.Array1D[np.float64])
-assert_type(_rot_1d.apply(_f64_2d), onp.Array2D[np.float64])
-
-# mean with axis
-
-assert_type(_rot_nd.mean(axis=0), Rotation)
 
 # reduce
 

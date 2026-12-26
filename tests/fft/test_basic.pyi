@@ -31,46 +31,36 @@ from scipy.fft import (
 
 _int_1d: list[int]
 _int_2d: list[list[int]]
-_int_3d: list[list[list[int]]]
 
 _float_1d: list[float]
 _float_2d: list[list[float]]
-_float_3d: list[list[list[float]]]
 
 _complex_1d: list[complex]
 _complex_2d: list[list[complex]]
-_complex_3d: list[list[list[complex]]]
 
 _i16_1d: onp.Array1D[np.int16]
 _i16_2d: onp.Array2D[np.int16]
-_i16_3d: onp.Array3D[np.int16]
 
 _f32_1d: onp.Array1D[np.float32]
 _f32_2d: onp.Array2D[np.float32]
-_f32_3d: onp.Array3D[np.float32]
 
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
-_f64_3d: onp.Array3D[np.float64]
 
 _c64_1d: onp.Array1D[np.complex64]
 _c64_2d: onp.Array2D[np.complex64]
-_c64_3d: onp.Array3D[np.complex64]
 
 _c128_1d: onp.Array1D[np.complex128]
 _c128_2d: onp.Array2D[np.complex128]
-_c128_3d: onp.Array3D[np.complex128]
 
 # NOTE: These extended precision types may not exist at runtime, but are used
 # here to work around `[c]longdouble` issues on `numpy<2.2`
 
 _f80_1d: onp.Array1D[np.float128]
 _f80_2d: onp.Array2D[np.float128]
-_f80_3d: onp.Array3D[np.float128]
 
 _c160_1d: onp.Array1D[np.complex256]
 _c160_2d: onp.Array2D[np.complex256]
-_c160_3d: onp.Array3D[np.complex256]
 
 _i64: np.int64
 

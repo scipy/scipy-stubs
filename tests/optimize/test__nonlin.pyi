@@ -58,7 +58,6 @@ assert_type(_ij.dtype, np.dtype[np.float64])
 ###
 # KrylovJacobian
 
-_kj: KrylovJacobian[Any]
 assert_type(KrylovJacobian(), KrylovJacobian[_Inexact])
 assert_type(KrylovJacobian(method=minres), KrylovJacobian[_Inexact])
 

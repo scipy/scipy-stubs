@@ -76,8 +76,6 @@ _lti_c128: lti[np.complex128, np.float64]
 _lti_f32_f64: lti[_F32_64, _F32_64]
 _dlti_f32: dlti[np.float32, np.float32, float]
 _dlti_f64: dlti[np.float64, np.float64, float]
-_dlti_c64: dlti[np.complex64, np.float32, float]
-_dlti_c128: dlti[np.complex128, np.float64, float]
 _ss_cont_f32: StateSpaceContinuous[np.float32, np.float32]
 _ss_cont_f64: StateSpaceContinuous[np.float64, np.float64]
 _ss_cont_c64: StateSpaceContinuous[np.complex64, np.float32]
@@ -121,12 +119,6 @@ _to_ss_cont_c128: tuple[
 ]
 _to_ss_disc_f32: tuple[onp.Array2D[np.float32], onp.Array2D[np.float32], onp.Array2D[np.float32], onp.Array2D[np.float32], float]
 _to_ss_disc_f64: tuple[onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array2D[np.float64], float]
-_to_ss_disc_c64: tuple[
-    onp.Array2D[np.complex64], onp.Array2D[np.complex64], onp.Array2D[np.complex64], onp.Array2D[np.complex64], float
-]
-_to_ss_disc_c128: tuple[
-    onp.Array2D[np.complex128], onp.Array2D[np.complex128], onp.Array2D[np.complex128], onp.Array2D[np.complex128], float
-]
 
 ###
 

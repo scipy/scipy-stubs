@@ -32,7 +32,6 @@ _any_2d: onp.Array2D[Any]
 
 _py_f_2d: list[list[float]]
 _py_i_2d: list[list[int]]
-_py_i_1d: list[int]
 
 ###
 

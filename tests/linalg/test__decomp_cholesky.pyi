@@ -29,10 +29,7 @@ _f64_nd: onp.ArrayND[np.float64]
 _c64_2d: onp.Array2D[np.complex64]
 _c160_2d: onp.Array2D[np.complex256]
 
-_c128_1d: onp.Array1D[np.complex128]
 _c128_2d: onp.Array2D[np.complex128]
-_c128_3d: onp.Array3D[np.complex128]
-_c128_nd: onp.ArrayND[np.complex128]
 
 _number_2d: onp.Array2D[npc.number]
 

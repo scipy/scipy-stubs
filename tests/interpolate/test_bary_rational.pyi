@@ -55,7 +55,7 @@ assert_type(_aaa(1.0), onp.ArrayND[np.float64])
 assert_type(_aaa(1j), onp.ArrayND[np.complex128])
 
 assert_type(_aaa.weights, onp.Array1D[np.float32])
-assert_type(_aaa.support_values, onp.Array1D[np.float32])
+assert_type(_aaa.support_points, onp.Array1D[np.float32])
 assert_type(_aaa.support_values, onp.Array1D[np.float32])
 assert_type(_aaa.residues(), onp.Array1D[np.complex64])
 assert_type(_aaa.poles(), onp.Array1D[np.complex64])

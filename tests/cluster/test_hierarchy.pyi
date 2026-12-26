@@ -156,7 +156,6 @@ assert_type(leaves_list(linkage(xp.ones(3))), Array)
 assert_type(to_tree(_f64_2d), ClusterNode)
 assert_type(to_tree(_f64_2d, False), ClusterNode)
 assert_type(to_tree(_f64_2d, True), tuple[ClusterNode, list[ClusterNode]])
-assert_type(to_tree(_f64_2d, False), ClusterNode)
 assert_type(to_tree(linkage(xp.ones(3))), ClusterNode)
 # cut_tree
 assert_type(cut_tree(_f64_2d), onp.Array2D[np.int64])

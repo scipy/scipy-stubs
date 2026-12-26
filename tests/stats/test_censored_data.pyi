@@ -25,9 +25,6 @@ _c128_1d: onp.Array1D[np.complex128]
 _py_float_2d: list[list[float]]
 _f32_2d: onp.Array2D[np.float32]
 _f64_2d: onp.Array2D[np.float64]
-_py_complex_2d: list[list[complex]]
-_c64_2d: onp.Array2D[np.complex64]
-_c128_2d: onp.Array2D[np.complex128]
 
 ###
 

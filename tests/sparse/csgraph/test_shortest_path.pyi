@@ -19,11 +19,6 @@ _i32: np.int32
 
 ###
 
-# bellman_ford
-
-assert_type(bellman_ford(_csr_arr), onp.Array2D[np.float64])
-assert_type(bellman_ford(_csr_arr, return_predecessors=True), tuple[onp.Array2D[np.float64], onp.Array2D[np.int32]])
-
 # minimum_spanning_tree
 
 assert_type(minimum_spanning_tree(_csr_arr), sparse.csr_array[np.float64, tuple[int, int]])
@@ -73,6 +68,7 @@ assert_type(johnson(_csr_arr, indices=0, return_predecessors=True), tuple[onp.Ar
 # bellman_ford
 
 assert_type(bellman_ford(_csr_arr), onp.Array2D[np.float64])
+assert_type(bellman_ford(_csr_arr, return_predecessors=True), tuple[onp.Array2D[np.float64], onp.Array2D[np.int32]])
 assert_type(bellman_ford(_csr_arr, indices=0), onp.Array1D[np.float64])
 assert_type(bellman_ford(_csr_arr, True, 0), onp.Array1D[np.float64])
 assert_type(bellman_ford(_csr_arr, indices=[0]), onp.Array2D[np.float64])

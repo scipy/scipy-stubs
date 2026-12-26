@@ -22,15 +22,11 @@ _dense_f64_2d: onp.Array2D[np.float64]
 _dense_c64_2d: onp.Array2D[np.complex64]
 _dense_c128_2d: onp.Array2D[np.complex128]
 
-_sparse_i8_1d: coo_array[np.int8, tuple[int]]
 _sparse_i8_2d: coo_array[np.int8, tuple[int, int]]
-_sparse_i8_nd: coo_array[np.int8]
 
 _sparse_i64_2d: coo_array[np.int64, tuple[int, int]]
 
-_sparse_f32_1d: coo_array[np.float32, tuple[int]]
 _sparse_f32_2d: coo_array[np.float32, tuple[int, int]]
-_sparse_f32_nd: coo_array[np.float32]
 _spmatrix_f32: coo_matrix[np.float32]
 
 _sparse_f64_2d: coo_array[np.float64, tuple[int, int]]

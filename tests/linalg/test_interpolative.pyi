@@ -21,8 +21,6 @@ from scipy.sparse.linalg import LinearOperator
 
 ###
 
-_rng: np.random.Generator
-
 _lo_f64: LinearOperator[np.float64]
 _lo_c128: LinearOperator[np.complex128]
 
@@ -35,10 +33,8 @@ _i64_1d: onp.Array1D[np.int64]
 _f32: np.float32
 
 _f64_2d: onp.Array2D[np.float64]
-_f64_nd: onp.ArrayND[np.float64]
 
 _c128_2d: onp.Array2D[np.complex128]
-_c128_nd: onp.ArrayND[np.complex128]
 
 _py_i_1d: list[int]
 _py_f_2d: list[list[float]]

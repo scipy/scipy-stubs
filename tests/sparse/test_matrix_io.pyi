@@ -60,7 +60,6 @@ sparse.save_npz(b"", _coo_arr)  # type: ignore[arg-type]  # pyright: ignore[repo
 assert_type(sparse.save_npz(Path(), _coo_arr), None)
 assert_type(sparse.save_npz(io.BytesIO(), _coo_arr), None)
 assert_type(sparse.save_npz("", _coo_arr, False), None)
-assert_type(sparse.save_npz("", _coo_arr, False), None)
 assert_type(sparse.save_npz("", _coo_arr, True), None)
 assert_type(sparse.save_npz("", _coo_arr, compressed=False), None)
 assert_type(sparse.save_npz("", matrix=_coo_arr, compressed=True), None)

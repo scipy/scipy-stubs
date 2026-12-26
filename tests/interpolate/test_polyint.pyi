@@ -12,7 +12,6 @@ from scipy.interpolate import (
 )
 
 _py_int_1d: list[float]
-_py_int_2d: list[list[float]]
 _py_float_1d: list[float]
 _py_mixed_1d: tuple[int, float, int]
 _py_float_2d: list[list[float]]
@@ -21,7 +20,6 @@ _py_complex_2d: list[list[complex]]
 
 _i64: np.int64
 _i32_1d: onp.Array1D[np.int32]
-_f32_1d: onp.Array1D[np.float32]
 _f32_2d: onp.Array2D[np.float32]
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
