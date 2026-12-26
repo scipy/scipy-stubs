@@ -2,8 +2,6 @@
 
 from typing import assert_type
 
-import numpy as np
-import optype.numpy as onp
 from matplotlib.axes import Axes
 from matplotlib.figure import Figure
 
@@ -11,7 +9,6 @@ from scipy.spatial import ConvexHull, Delaunay, Voronoi, convex_hull_plot_2d, de
 
 ###
 
-_f64_2d: onp.Array2D[np.float64]
 _ax: Axes
 
 ###

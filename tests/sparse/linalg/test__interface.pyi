@@ -14,10 +14,6 @@ from scipy.sparse.linalg._interface import (
     _ScaledLinearOperator,
 )
 
-_type_int: type[int]
-_type_float: type[float]
-_type_complex: type[complex]
-
 _2d: tuple[int, int]
 _3d: tuple[int, int, int]
 _nd: tuple[int, ...]

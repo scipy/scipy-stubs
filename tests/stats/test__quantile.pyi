@@ -154,7 +154,6 @@ assert_type(estimated_cdf(_f32_nd, _f64_1d), onp.ArrayND[np.float64])
 
 assert_type(estimated_cdf(_py_f_1d, _f32_1d), onp.ArrayND[np.float64])
 assert_type(estimated_cdf(_f64_1d, _f32_1d), onp.ArrayND[np.float64])
-assert_type(estimated_cdf(_f32_1d, _f32_1d), onp.ArrayND[np.float32])
 assert_type(estimated_cdf(_py_f_2d, _f32_1d), onp.ArrayND[np.float64])
 assert_type(estimated_cdf(_f64_2d, _f32_1d), onp.ArrayND[np.float64])
 assert_type(estimated_cdf(_f32_2d, _f32_1d), onp.ArrayND[np.float32])

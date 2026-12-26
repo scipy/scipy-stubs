@@ -35,7 +35,6 @@ type _FQ_3D = onp.Array3D[np.float64 | np.longdouble]
 type _FQ_ND = onp.ArrayND[np.float64 | np.longdouble, tuple[int] | tuple[Any, ...]]
 type _F80_1D = onp.Array1D[npc.floating80]
 type _LD_1D = onp.Array1D[np.longdouble]
-type _C64_1D = onp.Array1D[np.complex64]
 type _C64_2D = onp.Array2D[np.complex64]
 type _C128_1D = onp.Array1D[np.complex128]
 type _C128_2D = onp.Array2D[np.complex128]
@@ -51,7 +50,6 @@ _i64_1d: onp.Array1D[np.int64]
 _f16_1d: onp.Array1D[np.float16]
 _f32_1d: onp.Array1D[np.float32]
 _f32_2d: onp.Array2D[np.float32]
-_c64_1d: _C64_1D
 _c64_2d: _C64_2D
 _f64_1d: _F64_1D
 _f80_1d: _F80_1D

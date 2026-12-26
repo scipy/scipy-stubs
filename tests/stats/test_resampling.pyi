@@ -23,8 +23,6 @@ from scipy.stats._resampling import BootstrapResult, MonteCarloTestResult, Permu
 ###
 
 _py_f_1d: list[float]
-_py_f_2d: list[list[float]]
-_py_f_3d: list[list[list[float]]]
 
 _i64_0d: np.int64
 _i64_1d: onp.Array1D[np.int64]

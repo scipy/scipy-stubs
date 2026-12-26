@@ -161,8 +161,6 @@ assert_type(_dok_mat.ndim, Literal[2])
 # .count_nonzero() (defined in `_dok_base`), so no need to check for `dok_matrix`
 assert_type(_dok_vec.count_nonzero(), np.intp)
 assert_type(_dok_arr.count_nonzero(), np.intp)
-assert_type(_dok_vec.count_nonzero(), np.intp)
-assert_type(_dok_arr.count_nonzero(), np.intp)
 # pyrefly: ignore [no-matching-overload]
 _dok_vec.count_nonzero(axis=0)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
 assert_type(_dok_arr.count_nonzero(axis=0), onp.Array1D[np.intp])

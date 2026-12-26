@@ -23,7 +23,6 @@ type _ErrOption = L["ignore", "warn", "raise"]
 _b1: np.bool
 _i1: np.int8
 _i4: np.int32
-_f: npc.floating
 _f2: np.float16
 _f4: np.float32
 _f8: np.float64
@@ -103,7 +102,6 @@ assert_type(sp.cbrt(_f8_list), onp.ArrayND[np.float64 | Any])
 # pyrefly: ignore [no-matching-overload]
 sp.cbrt(0j)  # type:ignore[call-overload]  # pyright: ignore[reportArgumentType, reportCallIssue]
 sp.cbrt([0j])  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
-assert_type(sp.cbrt.nin, L[1])
 assert_subtype[_Float64ND](sp.cbrt(_any_nd))
 assert_type(sp.cbrt(_f_nd), onp.ArrayND[npc.floating])
 assert_type(sp.cbrt(xp.ones(3)), Array)

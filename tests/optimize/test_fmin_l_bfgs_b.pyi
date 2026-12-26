@@ -7,7 +7,6 @@ import optype.numpy.compat as npc
 
 from scipy.optimize import Bounds, fmin_l_bfgs_b
 
-_i64_1d: np.ndarray[tuple[int], np.dtype[np.int64]]
 _f64_1d: np.ndarray[tuple[int], np.dtype[np.float64]]
 _f64_nd: npt.NDArray[np.float64]
 _f_2d: list[list[float]]
