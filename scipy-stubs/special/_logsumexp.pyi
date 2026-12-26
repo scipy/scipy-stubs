@@ -6,7 +6,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import AnyShape
+from scipy._typing import AnyShape, XPArray
 
 __all__ = ["log_softmax", "logsumexp", "softmax"]
 
@@ -16,6 +16,23 @@ type _ToBool_D = onp.ToBool | op.Just[onp.ArrayND[np.bool]] | Sequence[bool] | S
 # Mypy reports four false positive `overload-overlap` only with `numpy<2.1`
 # mypy: disable-error-code="overload-overlap"
 
+@overload  # array API
+def logsumexp[ArrayT: XPArray](
+    a: ArrayT,
+    axis: AnyShape | None = None,
+    b: XPArray | complex | None = None,
+    keepdims: bool = False,
+    return_sign: onp.ToFalse = False,
+) -> ArrayT: ...
+@overload  # array API, return_sign=True
+def logsumexp[ArrayT: XPArray](
+    a: ArrayT,
+    axis: AnyShape | None = None,
+    b: XPArray | complex | None = None,
+    keepdims: bool = False,
+    *,
+    return_sign: onp.ToTrue,
+) -> tuple[ArrayT, ArrayT]: ...
 @overload  # 0d/nd T@float, axis=None (default), keepdims=False (default)
 def logsumexp[FloatingT: npc.floating](
     a: FloatingT | onp.ToArrayND[Never, FloatingT],
@@ -289,6 +306,8 @@ def logsumexp(
 ) -> tuple[onp.ArrayND[np.float64 | Any] | Any, onp.ArrayND[np.complex128 | Any] | Any]: ...
 
 # NOTE: keep in sync with `log_softmax`
+@overload  # array API
+def softmax[ArrayT: XPArray](x: ArrayT, axis: AnyShape | None = None) -> ArrayT: ...
 @overload  # T
 def softmax[InexactOrArrayT: npc.inexact | onp.ArrayND[npc.inexact]](
     x: InexactOrArrayT, axis: AnyShape | None = None
@@ -313,6 +332,8 @@ def softmax(x: onp.ToFloatND, axis: AnyShape | None = None) -> onp.ArrayND[np.fl
 def softmax(x: onp.ToComplexND, axis: AnyShape | None = None) -> onp.ArrayND[np.complex128 | Any]: ...
 
 # NOTE: keep in sync with `softmax`
+@overload  # array API
+def log_softmax[ArrayT: XPArray](x: ArrayT, axis: AnyShape | None = None) -> ArrayT: ...
 @overload  # T
 def log_softmax[InexactOrArrayT: npc.inexact | onp.ArrayND[npc.inexact]](
     x: InexactOrArrayT, axis: AnyShape | None = None

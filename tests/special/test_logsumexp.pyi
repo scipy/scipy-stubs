@@ -1,7 +1,9 @@
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.special import log_softmax, logsumexp, softmax
 
@@ -100,6 +102,10 @@ assert_type(
     tuple[onp.ArrayND[np.float64 | Any] | Any, onp.ArrayND[np.float64 | Any] | Any],
 )
 
+assert_type(logsumexp(xp.ones(3)), Array)
+assert_type(logsumexp(xp.ones(3), axis=0, b=xp.ones(3), keepdims=True), Array)
+assert_type(logsumexp(xp.ones(3), b=2.0, return_sign=True), tuple[Array, Array])
+
 # softmax
 
 assert_type(softmax(py_f_0d), np.float64)
@@ -112,6 +118,8 @@ assert_type(softmax(py_c_1d), onp.ArrayND[np.complex128])
 assert_type(softmax(f16_1d), np.ndarray[tuple[int], np.dtype[np.float16]])
 assert_type(softmax(c64_1d), np.ndarray[tuple[int], np.dtype[np.complex64]])
 
+assert_type(softmax(xp.ones(3)), Array)
+
 # log_softmax
 
 assert_type(log_softmax(py_f_0d), np.float64)
@@ -123,3 +131,5 @@ assert_type(log_softmax(py_f_1d), onp.ArrayND[np.float64])
 assert_type(log_softmax(py_c_1d), onp.ArrayND[np.complex128])
 assert_type(log_softmax(f16_1d), np.ndarray[tuple[int], np.dtype[np.float16]])
 assert_type(log_softmax(c64_1d), np.ndarray[tuple[int], np.dtype[np.complex64]])
+
+assert_type(log_softmax(xp.ones(3)), Array)
