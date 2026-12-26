@@ -41,6 +41,7 @@ _f4_nd: _Float32ND
 _f8_nd: _Float64ND
 _c8_nd: _Complex64ND
 _c16_nd: _Complex128ND
+_f4_1d: onp.Array1D[np.float32]
 _f8_1d: onp.Array1D[np.float64]
 _c8_1d: onp.Array1D[np.complex64]
 _c16_1d: onp.Array1D[np.complex128]
@@ -290,6 +291,9 @@ assert_type(sp.jv(_i4, _f8_nd), _Float64ND)
 assert_type(sp.jv(_i4, _c8), np.complex128)
 assert_type(sp.jv(_i4, _c8_1d), onp.Array1D[np.complex128])
 assert_type(sp.jv(_i4, _c16_1d), onp.Array1D[np.complex128])
+assert_type(sp.jv(0, _f8_1d), onp.Array1D[np.float64])
+assert_type(sp.jv(_f4_1d, 2.0), onp.Array1D[np.float32])
+assert_type(sp.jv(_f8_1d, _f8_nd), _Float64ND)
 assert_type(sp.jv(2.0, _f8, dtype=np.float32), np.float64 | Any)
 assert_type(sp.jv(2.0, _c8, dtype=np.complex64), np.complex128 | Any)
 assert_type(sp.jv(2.0, _c_c16), np.complex128)
