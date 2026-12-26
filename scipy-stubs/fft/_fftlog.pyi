@@ -5,6 +5,8 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import XPArray
+
 __all__ = ["fht", "fhtoffset", "ifht"]
 
 ###
@@ -14,6 +16,10 @@ type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
 
 ###
 
+@overload  # array API
+def fht[ArrayT: XPArray](
+    a: ArrayT, dln: onp.ToFloat, mu: onp.ToFloat, offset: onp.ToFloat = 0.0, bias: onp.ToFloat = 0.0
+) -> ArrayT: ...
 @overload
 def fht[FloatT: np.float32 | np.float64 | npc.floating80, ShapeT: tuple[int, ...]](
     a: onp.ArrayND[FloatT, ShapeT], dln: onp.ToFloat, mu: onp.ToFloat, offset: onp.ToFloat = 0.0, bias: onp.ToFloat = 0.0
@@ -36,6 +42,10 @@ def fht(
 ) -> onp.ArrayND[np.float64 | Any, _WorkaroundForPyright]: ...
 
 #
+@overload  # array API
+def ifht[ArrayT: XPArray](
+    A: ArrayT, dln: onp.ToFloat, mu: onp.ToFloat, offset: onp.ToFloat = 0.0, bias: onp.ToFloat = 0.0
+) -> ArrayT: ...
 @overload
 def ifht[FloatT: np.float32 | np.float64 | npc.floating80, ShapeT: tuple[int, ...]](
     A: onp.ArrayND[FloatT, ShapeT], dln: onp.ToFloat, mu: onp.ToFloat, offset: onp.ToFloat = 0.0, bias: onp.ToFloat = 0.0

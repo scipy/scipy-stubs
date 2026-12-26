@@ -6,7 +6,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import AnyShape, CanStack
+from scipy._typing import AnyShape, CanStack, XPArray
 
 def next_fast_len(target: SupportsIndex, real: bool = False) -> int: ...
 def prev_fast_len(target: SupportsIndex, real: bool = False) -> int: ...
@@ -44,6 +44,8 @@ def rfftfreq[ArrayT](
 def rfftfreq(n: int | npc.integer, d: onp.ToComplex = 1.0, *, xp: ModuleType, device: object | None = None) -> Incomplete: ...
 
 #
+@overload  # array API
+def fftshift[ArrayT: XPArray](x: ArrayT, axes: AnyShape | None = None) -> ArrayT: ...
 @overload
 def fftshift[ScalarT: np.generic, ShapeT: tuple[int, ...]](
     x: onp.ArrayND[ScalarT, ShapeT], axes: AnyShape | None = None
@@ -64,6 +66,8 @@ def fftshift[InexactT: npc.inexact](
 def fftshift(x: onp.ToComplexND, axes: AnyShape | None = None) -> onp.ArrayND[Any]: ...
 
 #
+@overload  # array API
+def ifftshift[ArrayT: XPArray](x: ArrayT, axes: AnyShape | None = None) -> ArrayT: ...
 @overload
 def ifftshift[ScalarT: np.generic, ShapeT: tuple[int, ...]](
     x: onp.ArrayND[ScalarT, ShapeT], axes: AnyShape | None = None

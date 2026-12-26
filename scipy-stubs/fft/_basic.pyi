@@ -7,7 +7,7 @@ import numpy_typing_compat as nptc
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import AnyShape
+from scipy._typing import AnyShape, XPArray
 
 ###
 
@@ -38,6 +38,17 @@ type _ToJustIntOrND = onp.ToJustInt | onp.ToJustIntND
 # 1-D
 
 # keep in sync with `ifft`
+@overload  # array API
+def fft[ArrayT: XPArray](
+    x: ArrayT,
+    n: onp.ToJustInt | None = None,
+    axis: SupportsIndex = -1,
+    norm: _Norm | None = None,
+    overwrite_x: bool = False,
+    workers: None = None,
+    *,
+    plan: Unused | None = None,
+) -> ArrayT: ...
 @overload
 def fft[ShapeT: tuple[int, ...]](
     x: _AsComplex128[ShapeT],
@@ -106,6 +117,17 @@ def fft(
 ) -> onp.ArrayND[np.complex128 | Any]: ...
 
 # keep in sync with `fft`
+@overload  # array API
+def ifft[ArrayT: XPArray](
+    x: ArrayT,
+    n: onp.ToJustInt | None = None,
+    axis: SupportsIndex = -1,
+    norm: _Norm | None = None,
+    overwrite_x: bool = False,
+    workers: None = None,
+    *,
+    plan: Unused | None = None,
+) -> ArrayT: ...
 @overload
 def ifft[ShapeT: tuple[int, ...]](
     x: _AsComplex128[ShapeT],
@@ -174,6 +196,17 @@ def ifft(
 ) -> onp.ArrayND[np.complex128 | Any]: ...
 
 # keep in sync with `ihfft`
+@overload  # array API
+def rfft[ArrayT: XPArray](
+    x: ArrayT,
+    n: onp.ToJustInt | None = None,
+    axis: SupportsIndex = -1,
+    norm: _Norm | None = None,
+    overwrite_x: bool = False,
+    workers: None = None,
+    *,
+    plan: Unused | None = None,
+) -> ArrayT: ...
 @overload
 def rfft[ShapeT: tuple[int, ...]](
     x: _AsFloat64[ShapeT],
@@ -242,6 +275,17 @@ def rfft(
 ) -> onp.ArrayND[np.complex128 | Any]: ...
 
 # keep in sync with `hfft`
+@overload  # array API
+def irfft[ArrayT: XPArray](
+    x: ArrayT,
+    n: onp.ToJustInt | None = None,
+    axis: SupportsIndex = -1,
+    norm: _Norm | None = None,
+    overwrite_x: bool = False,
+    workers: None = None,
+    *,
+    plan: Unused | None = None,
+) -> ArrayT: ...
 @overload
 def irfft[ShapeT: tuple[int, ...]](
     x: _AsComplex128[ShapeT],
@@ -310,6 +354,17 @@ def irfft(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 
 # keep in sync with `irfft`
+@overload  # array API
+def hfft[ArrayT: XPArray](
+    x: ArrayT,
+    n: onp.ToJustInt | None = None,
+    axis: SupportsIndex = -1,
+    norm: _Norm | None = None,
+    overwrite_x: bool = False,
+    workers: None = None,
+    *,
+    plan: Unused | None = None,
+) -> ArrayT: ...
 @overload
 def hfft[ShapeT: tuple[int, ...]](
     x: _AsComplex128[ShapeT],
@@ -379,6 +434,17 @@ def hfft(
 
 #
 # keep in sync with `rfft`
+@overload  # array API
+def ihfft[ArrayT: XPArray](
+    x: ArrayT,
+    n: onp.ToJustInt | None = None,
+    axis: SupportsIndex = -1,
+    norm: _Norm | None = None,
+    overwrite_x: bool = False,
+    workers: None = None,
+    *,
+    plan: Unused | None = None,
+) -> ArrayT: ...
 @overload
 def ihfft[ShapeT: tuple[int, ...]](
     x: _AsFloat64[ShapeT],
@@ -450,6 +516,17 @@ def ihfft(
 # 2-D
 
 # keep in sync with `ifft2`
+@overload  # array API
+def fft2[ArrayT: XPArray](
+    x: ArrayT,
+    s: onp.ToJustInt1D | None = None,
+    axes: AnyShape = (-2, -1),
+    norm: _Norm | None = None,
+    overwrite_x: bool = False,
+    workers: None = None,
+    *,
+    plan: Unused | None = None,
+) -> ArrayT: ...
 @overload
 def fft2[ShapeT: tuple[int, ...]](
     x: _AsComplex128[ShapeT],
@@ -518,6 +595,17 @@ def fft2(
 ) -> onp.ArrayND[np.complex128 | Any]: ...
 
 # keep in sync with `fft2`
+@overload  # array API
+def ifft2[ArrayT: XPArray](
+    x: ArrayT,
+    s: onp.ToJustInt1D | None = None,
+    axes: AnyShape = (-2, -1),
+    norm: _Norm | None = None,
+    overwrite_x: bool = False,
+    workers: None = None,
+    *,
+    plan: Unused | None = None,
+) -> ArrayT: ...
 @overload
 def ifft2[ShapeT: tuple[int, ...]](
     x: _AsComplex128[ShapeT],
@@ -586,6 +674,17 @@ def ifft2(
 ) -> onp.ArrayND[np.complex128 | Any]: ...
 
 # keep in sync with `ihfft2`
+@overload  # array API
+def rfft2[ArrayT: XPArray](
+    x: ArrayT,
+    s: onp.ToJustInt1D | None = None,
+    axes: AnyShape = (-2, -1),
+    norm: _Norm | None = None,
+    overwrite_x: bool = False,
+    workers: None = None,
+    *,
+    plan: Unused | None = None,
+) -> ArrayT: ...
 @overload
 def rfft2[ShapeT: tuple[int, ...]](
     x: _AsFloat64[ShapeT],
@@ -654,6 +753,17 @@ def rfft2(
 ) -> onp.ArrayND[np.complex128 | Any]: ...
 
 # keep in sync with `hfft2`
+@overload  # array API
+def irfft2[ArrayT: XPArray](
+    x: ArrayT,
+    s: onp.ToJustInt1D | None = None,
+    axes: AnyShape = (-2, -1),
+    norm: _Norm | None = None,
+    overwrite_x: bool = False,
+    workers: None = None,
+    *,
+    plan: Unused | None = None,
+) -> ArrayT: ...
 @overload
 def irfft2[ShapeT: tuple[int, ...]](
     x: _AsComplex128[ShapeT],
@@ -722,6 +832,17 @@ def irfft2(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 
 # keep in sync with `irfft2`
+@overload  # array API
+def hfft2[ArrayT: XPArray](
+    x: ArrayT,
+    s: onp.ToJustInt1D | None = None,
+    axes: AnyShape = (-2, -1),
+    norm: _Norm | None = None,
+    overwrite_x: bool = False,
+    workers: None = None,
+    *,
+    plan: Unused | None = None,
+) -> ArrayT: ...
 @overload
 def hfft2[ShapeT: tuple[int, ...]](
     x: _AsComplex128[ShapeT],
@@ -790,6 +911,17 @@ def hfft2(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 
 # keep in sync with `rfft2`
+@overload  # array API
+def ihfft2[ArrayT: XPArray](
+    x: ArrayT,
+    s: onp.ToJustInt1D | None = None,
+    axes: AnyShape = (-2, -1),
+    norm: _Norm | None = None,
+    overwrite_x: bool = False,
+    workers: None = None,
+    *,
+    plan: Unused | None = None,
+) -> ArrayT: ...
 @overload
 def ihfft2[ShapeT: tuple[int, ...]](
     x: _AsFloat64[ShapeT],
@@ -861,6 +993,17 @@ def ihfft2(
 # N-D
 
 # keep in sync with `ifftn`
+@overload  # array API
+def fftn[ArrayT: XPArray](
+    x: ArrayT,
+    s: _ToJustIntOrND | None = None,
+    axes: AnyShape | None = None,
+    norm: _Norm | None = None,
+    overwrite_x: bool = False,
+    workers: None = None,
+    *,
+    plan: Unused | None = None,
+) -> ArrayT: ...
 @overload
 def fftn[ShapeT: tuple[int, ...]](
     x: _AsComplex128[ShapeT],
@@ -918,6 +1061,17 @@ def fftn(
 ) -> onp.ArrayND[np.complex128 | Any]: ...
 
 # keep in sync with `fftn`
+@overload  # array API
+def ifftn[ArrayT: XPArray](
+    x: ArrayT,
+    s: _ToJustIntOrND | None = None,
+    axes: AnyShape | None = None,
+    norm: _Norm | None = None,
+    overwrite_x: bool = False,
+    workers: None = None,
+    *,
+    plan: Unused | None = None,
+) -> ArrayT: ...
 @overload
 def ifftn[ShapeT: tuple[int, ...]](
     x: _AsComplex128[ShapeT],
@@ -975,6 +1129,17 @@ def ifftn(
 ) -> onp.ArrayND[np.complex128 | Any]: ...
 
 # keep in sync with `ihfftn`
+@overload  # array API
+def rfftn[ArrayT: XPArray](
+    x: ArrayT,
+    s: _ToJustIntOrND | None = None,
+    axes: AnyShape | None = None,
+    norm: _Norm | None = None,
+    overwrite_x: bool = False,
+    workers: None = None,
+    *,
+    plan: Unused | None = None,
+) -> ArrayT: ...
 @overload
 def rfftn[ShapeT: tuple[int, ...]](
     x: _AsFloat64[ShapeT],
@@ -1032,6 +1197,17 @@ def rfftn(
 ) -> onp.ArrayND[np.complex128 | Any]: ...
 
 # keep in sync with `hfftn`
+@overload  # array API
+def irfftn[ArrayT: XPArray](
+    x: ArrayT,
+    s: _ToJustIntOrND | None = None,
+    axes: AnyShape | None = None,
+    norm: _Norm | None = None,
+    overwrite_x: bool = False,
+    workers: None = None,
+    *,
+    plan: Unused | None = None,
+) -> ArrayT: ...
 @overload
 def irfftn[ShapeT: tuple[int, ...]](
     x: _AsComplex128[ShapeT],
@@ -1089,6 +1265,17 @@ def irfftn(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 
 # keep in sync with `irfftn`
+@overload  # array API
+def hfftn[ArrayT: XPArray](
+    x: ArrayT,
+    s: _ToJustIntOrND | None = None,
+    axes: AnyShape | None = None,
+    norm: _Norm | None = None,
+    overwrite_x: bool = False,
+    workers: None = None,
+    *,
+    plan: Unused | None = None,
+) -> ArrayT: ...
 @overload
 def hfftn[ShapeT: tuple[int, ...]](
     x: _AsComplex128[ShapeT],
@@ -1146,6 +1333,17 @@ def hfftn(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 
 # keep in sync with `rfftn`
+@overload  # array API
+def ihfftn[ArrayT: XPArray](
+    x: ArrayT,
+    s: _ToJustIntOrND | None = None,
+    axes: AnyShape | None = None,
+    norm: _Norm | None = None,
+    overwrite_x: bool = False,
+    workers: None = None,
+    *,
+    plan: Unused | None = None,
+) -> ArrayT: ...
 @overload
 def ihfftn[ShapeT: tuple[int, ...]](
     x: _AsFloat64[ShapeT],
