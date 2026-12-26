@@ -1,7 +1,9 @@
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 from optype.test import assert_subtype
 
 from scipy.differentiate import derivative, hessian, jacobian
@@ -97,6 +99,7 @@ assert_type(res_der_nd.nit, onp.Array1D[np.int32])
 assert_type(res_der_nd.x, onp.Array1D[np.float64])
 assert_type(res_der_nd.df, onp.Array1D[np.float64])
 assert_type(res_der_nd.error, onp.Array1D[np.float64])
+assert_type(derivative(xp.exp, xp.ones(3)).df, Array)
 
 ###
 # jacobian
@@ -123,6 +126,7 @@ assert_type(_res_jac.error, onp.ArrayND[np.float64, tuple[int, *tuple[Any, ...]]
 assert_type(_res_jac.nit, onp.ArrayND[np.int32, tuple[int, *tuple[Any, ...]]])
 assert_type(_res_jac.nfev, onp.ArrayND[np.int32, tuple[int, *tuple[Any, ...]]])
 assert_type(_res_jac.success, onp.ArrayND[np.bool, tuple[int, *tuple[Any, ...]]])
+assert_type(jacobian(xp.exp, xp.ones(3)).df, Array)
 
 ###
 # hessian
@@ -141,3 +145,4 @@ assert_type(_res_hes.error, onp.ArrayND[np.float64, tuple[int, int, *tuple[Any, 
 assert_type(_res_hes.nfev, onp.ArrayND[np.int64, tuple[int, int, *tuple[Any, ...]]])
 assert_type(_res_hes.success, onp.ArrayND[np.bool, tuple[int, int, *tuple[Any, ...]]])
 assert_type(_res_hes.ddf, onp.ArrayND[np.float64, tuple[int, int, *tuple[Any, ...]]])
+assert_type(hessian(xp.sum, xp.ones(3)).ddf, Array)
