@@ -3,7 +3,7 @@ from typing import Any, assert_type
 import numpy as np
 import optype.numpy as onp
 
-from ._types import csr_arr, csr_mat
+from ._types import _csr_arr, _csr_mat
 from scipy.sparse import dia_array, dia_matrix
 
 ###
@@ -65,7 +65,7 @@ assert_type(dia_array(_py_f_2d, dtype=int), dia_array[Any])
 ###
 # sparse-to-sparse conversion
 
-assert_type(dia_array(csr_arr, dtype=np.float64), dia_array[np.float64])
-assert_type(dia_array(csr_arr, dtype=float), dia_array[Any])
-assert_type(dia_matrix(csr_mat, dtype=np.float64), dia_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
-assert_type(dia_matrix(csr_mat, dtype=float), dia_matrix[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(dia_array(_csr_arr, dtype=np.float64), dia_array[np.float64])
+assert_type(dia_array(_csr_arr, dtype=float), dia_array[Any])
+assert_type(dia_matrix(_csr_mat, dtype=np.float64), dia_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(dia_matrix(_csr_mat, dtype=float), dia_matrix[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]

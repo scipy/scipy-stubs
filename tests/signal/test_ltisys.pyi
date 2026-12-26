@@ -445,14 +445,14 @@ assert_type(_lti_c128.freqresp(), tuple[_VecF64, _VecC128])
 ###
 # place_poles
 
-place_poles_result = place_poles(_f64_2d, _f64_2d, _f64_1d)
-assert_type(place_poles_result, Bunch[np.float64])
-assert_type(place_poles_result.gain_matrix, _MatF64)
-assert_type(place_poles_result.computed_poles, _VecC128)
-assert_type(place_poles_result.requested_poles, _VecF64)
-assert_type(place_poles_result.X, onp.Array2D[np.float64 | np.complex128])
-assert_type(place_poles_result.rtol, float)
-assert_type(place_poles_result.nb_iter, float)
+_place_poles_result = place_poles(_f64_2d, _f64_2d, _f64_1d)
+assert_type(_place_poles_result, Bunch[np.float64])
+assert_type(_place_poles_result.gain_matrix, _MatF64)
+assert_type(_place_poles_result.computed_poles, _VecC128)
+assert_type(_place_poles_result.requested_poles, _VecF64)
+assert_type(_place_poles_result.X, onp.Array2D[np.float64 | np.complex128])
+assert_type(_place_poles_result.rtol, float)
+assert_type(_place_poles_result.nb_iter, float)
 
 assert_type(place_poles(_f64_2d, _f64_2d, _i64_1d), Bunch[np.float64])
 assert_type(place_poles(_f64_2d, _f64_2d, _f32_1d), Bunch[np.float64])

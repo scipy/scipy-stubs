@@ -89,7 +89,7 @@ assert_type(_ndppoly.integrate([(0.0, 1.0)]), onp.ArrayND[np.float64])
 ###
 # interp1d
 
-interp1d_f: interp1d
+_interp1d_f: interp1d
 assert_type(interp1d(_f64_1d, _i64_1d), interp1d[np.float64])
 assert_type(interp1d(_f64_1d, _f32_1d), interp1d[np.float64])
 assert_type(interp1d(_f32_1d, _f32_1d), interp1d[Any])
@@ -102,9 +102,9 @@ assert_type(interp1d(_f64_1d, _c64_1d), interp1d[np.complex128])
 assert_type(interp1d(_f64_1d, _c128_1d), interp1d[np.complex128])
 assert_type(interp1d(_f64_1d, _f64_1d)(0.5), onp.ArrayND[np.float64])
 assert_type(interp1d(_f64_1d, _c128_1d)(0.5), onp.ArrayND[np.complex128])
-assert_type(interp1d_f(0.5), onp.ArrayND[Any])
+assert_type(_interp1d_f(0.5), onp.ArrayND[Any])
 assert_type(interp1d(_f64_1d, _c128_1d, bounds_error=False, fill_value=(1j, 2j)), interp1d[np.complex128])
-interp1d_f.fill_value = 1j
+_interp1d_f.fill_value = 1j
 
 ###
 # lagrange

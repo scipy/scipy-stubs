@@ -11,23 +11,23 @@ from scipy.integrate import cubature
 
 ###
 
-def f(x: npt.NDArray[np.float64]) -> npt.NDArray[np.float64]: ...
+def _f(x: npt.NDArray[np.float64]) -> npt.NDArray[np.float64]: ...
 
 _ex: ThreadPoolExecutor
 
-r = cubature(f, [0], [1])
-assert_type(r.estimate, onp.ArrayND[np.float64] | Any)
-assert_type(r.error, onp.ArrayND[np.float64] | Any)
-assert_type(r.status, Literal["converged", "not_converged"])
-assert_type(r.regions[0].estimate, onp.ArrayND[np.float64] | Any)
-assert_type(r.regions[0].error, onp.ArrayND[np.float64] | Any)
-assert_type(r.regions[0].a, onp.Array1D[np.float64])
-assert_type(r.regions[0].b, onp.Array1D[np.float64])
-assert_type(r.subdivisions, int)
-assert_type(r.atol, float)
-assert_type(r.rtol, float)
+_r = cubature(_f, [0], [1])
+assert_type(_r.estimate, onp.ArrayND[np.float64] | Any)
+assert_type(_r.error, onp.ArrayND[np.float64] | Any)
+assert_type(_r.status, Literal["converged", "not_converged"])
+assert_type(_r.regions[0].estimate, onp.ArrayND[np.float64] | Any)
+assert_type(_r.regions[0].error, onp.ArrayND[np.float64] | Any)
+assert_type(_r.regions[0].a, onp.Array1D[np.float64])
+assert_type(_r.regions[0].b, onp.Array1D[np.float64])
+assert_type(_r.subdivisions, int)
+assert_type(_r.atol, float)
+assert_type(_r.rtol, float)
 
-assert_type(cubature(f, [0], [1], workers=_ex.map).estimate, onp.ArrayND[np.float64] | Any)
+assert_type(cubature(_f, [0], [1], workers=_ex.map).estimate, onp.ArrayND[np.float64] | Any)
 assert_type(cubature(lambda x: x, [0], [1]).estimate, onp.ArrayND[np.float64] | Any)
-assert_type(cubature(f, [0], [1], max_subdivisions=None).subdivisions, int)
+assert_type(cubature(_f, [0], [1], max_subdivisions=None).subdivisions, int)
 assert_type(cubature(lambda x: xp.sum(x, axis=-1), xp.zeros(2), xp.ones(2)).estimate, Array)

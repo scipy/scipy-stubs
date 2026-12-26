@@ -6,7 +6,7 @@
 ################################################################################
 
 # `f16` with `i8` or `float` is `f32`
-stats/test_entropy\.pyi: entropy\((i8|py_f)_.d, f16_0d.*\)
+stats/test_entropy\.pyi: entropy\(_(i8|py_f)_.d, _f16_0d.*\)
 
 ################################################################################
 # INTENTIONAL
@@ -16,7 +16,7 @@ stats/test_entropy\.pyi: entropy\((i8|py_f)_.d, f16_0d.*\)
 linalg/test__misc\.pyi: norm\(\w+_nd, axis=0\)
 
 # `y` of unknown rank is assumed to be 1d; otherwise the output is an object array
-interpolate/test_cubic\.pyi: cs_nd\.solve\(\)
+interpolate/test_cubic\.pyi: _cs_nd\.solve\(\)
 
 # sparse arrays of unknown rank are assumed to be 2d; 1d @ 1d gives a 0-d array
 sparse/test_spbase\.pyi: _csr_arr_nd_f(32|64)( @ |\.dot\()_csr_arr_nd_f64\)?
@@ -25,7 +25,7 @@ sparse/test_spbase\.pyi: _csr_arr_nd_f(32|64)( @ |\.dot\()_csr_arr_nd_f64\)?
 stats/test_mstats\.pyi: tmean\(_(m_)?(f32|c64)_.+\)
 
 # these test that `Any` propagates, but at runtime the `Any` input is `f64`
-linalg/test__basic\.pyi: (solve|matmul)_toeplitz\(any_1d, any_2d\)
+linalg/test__basic\.pyi: (solve|matmul)_toeplitz\(_any_1d, _any_2d\)
 linalg/test__expm_frechet\.pyi: expm_frechet\(_any_2d, _any_2d\)
 linalg/test__special_matrices\.pyi: fiedler\(_any_nd\)
 
@@ -43,7 +43,7 @@ optimize/test__optimize\.pyi: fmin_bfgs\(.+, full_output=True.*\)
 sparse/linalg/test__lobpcg\.pyi: lobpcg\(.+, ret\w+History=True\)
 sparse/linalg/test__lobpcg\.pyi: lobpcg\(_f32_2d, _c64_2d\)
 # singular matrix: complex, depending on the rounding errors
-linalg/test__matfuncs\.pyi: signm\((b1_2d|c160_nd)\)
+linalg/test__matfuncs\.pyi: signm\(_(b1_2d|c160_nd)\)
 # 3 observations: `f64`
 stats/test__morestats\.pyi: shapiro\(_f32_1d.*\)\.statistic
 # invalid parameters: `float`

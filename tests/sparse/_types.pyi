@@ -4,44 +4,44 @@ from scipy import sparse
 
 ###
 
-type ScalarType = np.float32
+type _ScalarType = np.float32
 
 ###
 
-bsr_mat: sparse.bsr_matrix[ScalarType]
-coo_mat: sparse.coo_matrix[ScalarType]
-csc_mat: sparse.csc_matrix[ScalarType]
-csr_mat: sparse.csr_matrix[ScalarType]
-dia_mat: sparse.dia_matrix[ScalarType]
-dok_mat: sparse.dok_matrix[ScalarType]
-lil_mat: sparse.lil_matrix[ScalarType]
-any_mat: (
-    sparse.bsr_matrix[ScalarType]
-    | sparse.coo_matrix[ScalarType]
-    | sparse.csc_matrix[ScalarType]
-    | sparse.csr_matrix[ScalarType]
-    | sparse.dia_matrix[ScalarType]
-    | sparse.dok_matrix[ScalarType]
-    | sparse.lil_matrix[ScalarType]
+_bsr_mat: sparse.bsr_matrix[_ScalarType]
+_coo_mat: sparse.coo_matrix[_ScalarType]
+_csc_mat: sparse.csc_matrix[_ScalarType]
+_csr_mat: sparse.csr_matrix[_ScalarType]
+_dia_mat: sparse.dia_matrix[_ScalarType]
+_dok_mat: sparse.dok_matrix[_ScalarType]
+_lil_mat: sparse.lil_matrix[_ScalarType]
+_any_mat: (
+    sparse.bsr_matrix[_ScalarType]
+    | sparse.coo_matrix[_ScalarType]
+    | sparse.csc_matrix[_ScalarType]
+    | sparse.csr_matrix[_ScalarType]
+    | sparse.dia_matrix[_ScalarType]
+    | sparse.dok_matrix[_ScalarType]
+    | sparse.lil_matrix[_ScalarType]
 )
 
-bsr_arr: sparse.bsr_array[ScalarType]
-coo_arr: sparse.coo_array[ScalarType, tuple[int, int]]
-csc_arr: sparse.csc_array[ScalarType]
-csr_arr: sparse.csr_array[ScalarType, tuple[int, int]]
-dia_arr: sparse.dia_array[ScalarType]
-dok_arr: sparse.dok_array[ScalarType, tuple[int, int]]
-lil_arr: sparse.lil_array[ScalarType]
-any_arr: (
-    sparse.bsr_array[ScalarType]
-    | sparse.coo_array[ScalarType, tuple[int, int]]
-    | sparse.csc_array[ScalarType]
-    | sparse.csr_array[ScalarType, tuple[int, int]]
-    | sparse.dia_array[ScalarType]
-    | sparse.dok_array[ScalarType, tuple[int, int]]
-    | sparse.lil_array[ScalarType]
+_bsr_arr: sparse.bsr_array[_ScalarType]
+_coo_arr: sparse.coo_array[_ScalarType, tuple[int, int]]
+_csc_arr: sparse.csc_array[_ScalarType]
+_csr_arr: sparse.csr_array[_ScalarType, tuple[int, int]]
+_dia_arr: sparse.dia_array[_ScalarType]
+_dok_arr: sparse.dok_array[_ScalarType, tuple[int, int]]
+_lil_arr: sparse.lil_array[_ScalarType]
+_any_arr: (
+    sparse.bsr_array[_ScalarType]
+    | sparse.coo_array[_ScalarType, tuple[int, int]]
+    | sparse.csc_array[_ScalarType]
+    | sparse.csr_array[_ScalarType, tuple[int, int]]
+    | sparse.dia_array[_ScalarType]
+    | sparse.dok_array[_ScalarType, tuple[int, int]]
+    | sparse.lil_array[_ScalarType]
 )
 
-coo_vec: sparse.coo_array[ScalarType, tuple[int]]
-csr_vec: sparse.csr_array[ScalarType, tuple[int]]
-dok_vec: sparse.dok_array[ScalarType, tuple[int]]
+_coo_vec: sparse.coo_array[_ScalarType, tuple[int]]
+_csr_vec: sparse.csr_array[_ScalarType, tuple[int]]
+_dok_vec: sparse.dok_array[_ScalarType, tuple[int]]
