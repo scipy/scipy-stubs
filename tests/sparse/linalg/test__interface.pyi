@@ -76,33 +76,33 @@ assert_type(_op_f64.ndim, int)
 ###
 # LinearOperator.__init__
 
-def mv(v: npt.NDArray[np.float64 | np.complex128]) -> npt.NDArray[np.float64 | np.complex128]: ...
-def mm(V: onp.Array2D[np.float64 | np.complex128]) -> onp.Array2D[np.float64 | np.complex128]: ...
+def _mv(v: npt.NDArray[np.float64 | np.complex128]) -> npt.NDArray[np.float64 | np.complex128]: ...
+def _mm(V: onp.Array2D[np.float64 | np.complex128]) -> onp.Array2D[np.float64 | np.complex128]: ...
 
-assert_type(LinearOperator(_2d, matvec=mv, dtype=np.int16), LinearOperator[np.int16, tuple[int, int]])
-assert_type(LinearOperator(_2d, matvec=mv, dtype=int), LinearOperator[np.int_, tuple[int, int]])
-assert_type(LinearOperator(_2d, matvec=mv, dtype=float), LinearOperator[np.float64, tuple[int, int]])
-assert_type(LinearOperator(_2d, matvec=mv, dtype=complex), LinearOperator[np.complex128, tuple[int, int]])
-assert_type(LinearOperator(_2d, matvec=mv), LinearOperator[np.int8 | Any, tuple[int, int]])
+assert_type(LinearOperator(_2d, matvec=_mv, dtype=np.int16), LinearOperator[np.int16, tuple[int, int]])
+assert_type(LinearOperator(_2d, matvec=_mv, dtype=int), LinearOperator[np.int_, tuple[int, int]])
+assert_type(LinearOperator(_2d, matvec=_mv, dtype=float), LinearOperator[np.float64, tuple[int, int]])
+assert_type(LinearOperator(_2d, matvec=_mv, dtype=complex), LinearOperator[np.complex128, tuple[int, int]])
+assert_type(LinearOperator(_2d, matvec=_mv), LinearOperator[np.int8 | Any, tuple[int, int]])
 
-assert_type(LinearOperator(_3d, matvec=mv, dtype=np.int16), LinearOperator[np.int16, tuple[int, int, int]])
-assert_type(LinearOperator(_3d, matvec=mv, dtype=int), LinearOperator[np.int_, tuple[int, int, int]])
-assert_type(LinearOperator(_3d, matvec=mv, dtype=float), LinearOperator[np.float64, tuple[int, int, int]])
-assert_type(LinearOperator(_3d, matvec=mv, dtype=complex), LinearOperator[np.complex128, tuple[int, int, int]])
-assert_type(LinearOperator(_3d, matvec=mv), LinearOperator[np.int8 | Any, tuple[int, int, int]])
+assert_type(LinearOperator(_3d, matvec=_mv, dtype=np.int16), LinearOperator[np.int16, tuple[int, int, int]])
+assert_type(LinearOperator(_3d, matvec=_mv, dtype=int), LinearOperator[np.int_, tuple[int, int, int]])
+assert_type(LinearOperator(_3d, matvec=_mv, dtype=float), LinearOperator[np.float64, tuple[int, int, int]])
+assert_type(LinearOperator(_3d, matvec=_mv, dtype=complex), LinearOperator[np.complex128, tuple[int, int, int]])
+assert_type(LinearOperator(_3d, matvec=_mv), LinearOperator[np.int8 | Any, tuple[int, int, int]])
 
-assert_type(LinearOperator(_2d, mv, None, None, np.int16), LinearOperator[np.int16, tuple[int, int]])
-assert_type(LinearOperator(_2d, mv, None, None, int), LinearOperator[np.int_, tuple[int, int]])
-assert_type(LinearOperator(_2d, mv, None, None, float), LinearOperator[np.float64, tuple[int, int]])
-assert_type(LinearOperator(_2d, mv, None, None, complex), LinearOperator[np.complex128, tuple[int, int]])
+assert_type(LinearOperator(_2d, _mv, None, None, np.int16), LinearOperator[np.int16, tuple[int, int]])
+assert_type(LinearOperator(_2d, _mv, None, None, int), LinearOperator[np.int_, tuple[int, int]])
+assert_type(LinearOperator(_2d, _mv, None, None, float), LinearOperator[np.float64, tuple[int, int]])
+assert_type(LinearOperator(_2d, _mv, None, None, complex), LinearOperator[np.complex128, tuple[int, int]])
 
-assert_type(LinearOperator(_2d, matmat=mm, dtype=np.int16), LinearOperator[np.int16, tuple[int, int]])
-assert_type(LinearOperator(_2d, matmat=mm), LinearOperator[Any, tuple[int, int]])
+assert_type(LinearOperator(_2d, matmat=_mm, dtype=np.int16), LinearOperator[np.int16, tuple[int, int]])
+assert_type(LinearOperator(_2d, matmat=_mm), LinearOperator[Any, tuple[int, int]])
 
-assert_type(LinearOperator(_nd, mv, dtype=np.float64), LinearOperator[Any])
-assert_type(LinearOperator(_2d_np, mv), LinearOperator[Any])
-assert_type(LinearOperator(_shape_any, mv, dtype=np.float64), LinearOperator[np.float64, Any])
-LinearOperator(_2d, mv, dtype=123)  # type:ignore[call-overload]  # pyright:ignore[reportArgumentType, reportCallIssue]  # pyrefly:ignore[no-matching-overload]
+assert_type(LinearOperator(_nd, _mv, dtype=np.float64), LinearOperator[Any])
+assert_type(LinearOperator(_2d_np, _mv), LinearOperator[Any])
+assert_type(LinearOperator(_shape_any, _mv, dtype=np.float64), LinearOperator[np.float64, Any])
+LinearOperator(_2d, _mv, dtype=123)  # type:ignore[call-overload]  # pyright:ignore[reportArgumentType, reportCallIssue]  # pyrefly:ignore[no-matching-overload]
 
 assert_type(_Diag(3), _Diag)
 assert_type(_Subclass(np.float64, _2d), _Subclass)
