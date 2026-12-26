@@ -20,10 +20,15 @@ jobs:
 
     permissions:
       actions: read # to download the artifacts of the triggering workflow run
-      contents: read # to read the repository metadata
+      contents: read # to check out the script and read the repository metadata
       pull-requests: write # to create and update the mypy_primer results comment
 
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+
       - uses: dawidd6/action-download-artifact@a92c7ae74cf1df8810783758581e485ac3aaa309 # v28
         name: download pr-number
         with:
@@ -67,13 +72,8 @@ jobs:
           echo '## `mypy_primer` results' >> comment.md
           if [ -s "$RUNNER_TEMP/artifacts/mypy_primer.diff" ]; then
             echo "has-changes=true" >> "$GITHUB_OUTPUT"
-            echo '<details>' >> comment.md
-            echo '<summary>⚠️ Changes were detected when running mypy on open source projects</summary>' >> comment.md
-            echo '' >> comment.md
-            echo '```diff' >> comment.md
-            cat "$RUNNER_TEMP/artifacts/mypy_primer.diff" >> comment.md
-            echo '```' >> comment.md
-            echo '</details>' >> comment.md
+            echo '⚠️ Changes were detected when running mypy on open source projects' >> comment.md
+            python3 scripts/format_mypy_primer.py < "$RUNNER_TEMP/artifacts/mypy_primer.diff" >> comment.md
           else
             echo "has-changes=false" >> "$GITHUB_OUTPUT"
             echo '✅ No ecosystem changes detected' >> comment.md
