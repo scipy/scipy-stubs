@@ -51,12 +51,12 @@ _c160_nd: onp.ArrayND[np.complex256]
 ###
 # circmedian
 
-assert_type(circmedian(_f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
-assert_type(circmedian(_f64_1d), np.float64)
+assert_type(circmedian(_f64_nd), np.float64)
+assert_type(circmedian(_i16_2d), np.float64)
+assert_type(circmedian(_f64_nd, axis=(1, 2)), onp.ArrayND[np.float64] | Any)
+assert_type(circmedian(_i16_2d, keepdims=True), onp.ArrayND[np.float64])
+assert_type(circmedian(_f32_2d, axis=0, keepdims=True), onp.ArrayND[np.float32])
 assert_type(circmedian(_f32_1d), np.float32)
-assert_type(circmedian(_f64_2d, axis=None), np.float64)
-assert_type(circmedian(_f32_2d, axis=None), np.float32)
-assert_type(circmedian(_f64_2d), Any)
 assert_type(circmedian(_f32), np.float32)
 assert_type(circmedian(_f64), np.float64)
 assert_type(circmedian(xp.ones(3)), Array)
