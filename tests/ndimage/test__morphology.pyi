@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.ndimage import (
     binary_closing,
@@ -72,6 +74,8 @@ assert_type(iterate_structure(_b_2d, _i32), onp.Array2D[np.bool])
 assert_type(iterate_structure(_b_2d, 2, origin=0), tuple[onp.Array2D[np.bool], list[int]])
 assert_type(iterate_structure(_b_2d, _i32, origin=_i32), tuple[onp.Array2D[np.bool], list[np.int32]])
 assert_type(iterate_structure(_py_f_2d, 2, origin=_i32), tuple[onp.ArrayND[np.bool], list[np.int32]])
+assert_type(iterate_structure(xp.eye(3), 2), Array)
+assert_type(iterate_structure(xp.eye(3), 2, 0), tuple[Array, list[int]])
 
 # generate_binary_structure
 assert_type(generate_binary_structure(-3, 1), onp.Array0D[np.bool])
@@ -98,6 +102,7 @@ assert_type(binary_erosion(_f64_2d, structure=_f64_2d, mask=_f64_2d, output=_f64
 assert_type(binary_erosion(_f64_2d, origin=_i32_1d), onp.Array2D[np.bool])
 assert_type(binary_erosion(_f64_2d, axes=_axes), onp.Array2D[np.bool])
 assert_type(binary_erosion(_f64_2d, border_value=_i32), onp.Array2D[np.bool])
+assert_type(binary_erosion(xp.eye(3)), Array)
 
 # binary_dilation (same as above)
 assert_type(binary_dilation(_py_i_2d), onp.ArrayND[np.bool])
@@ -109,6 +114,7 @@ assert_type(binary_dilation(_py_f_2d, output=_f64_2d), onp.Array2D[np.float64])
 assert_type(binary_dilation(_f64_2d, output=_f64_2d), onp.Array2D[np.float64])
 assert_type(binary_dilation(_f64_2d, structure=_f64_2d, mask=_f64_2d), onp.Array2D[np.bool])
 assert_type(binary_dilation(_f64_2d, structure=_f64_2d, mask=_f64_2d, output=_f64_2d), onp.Array2D[np.float64])
+assert_type(binary_dilation(xp.eye(3)), Array)
 
 # binary_opening (same as above)
 assert_type(binary_opening(_py_i_2d), onp.ArrayND[np.bool])
@@ -119,6 +125,7 @@ assert_type(binary_opening(_py_f_2d, output=_f64_2d), onp.Array2D[np.float64])
 assert_type(binary_opening(_f64_2d, output=_f64_2d), onp.Array2D[np.float64])
 assert_type(binary_opening(_f64_2d, structure=_f64_2d, mask=_f64_2d), onp.ArrayND[np.bool])
 assert_type(binary_opening(_f64_2d, structure=_f64_2d, mask=_f64_2d, output=_f64_2d), onp.Array2D[np.float64])
+assert_type(binary_opening(xp.eye(3)), Array)
 
 # binary_closing (same as above)
 assert_type(binary_closing(_py_i_2d), onp.ArrayND[np.bool])
@@ -129,6 +136,7 @@ assert_type(binary_closing(_py_f_2d, output=_f64_2d), onp.Array2D[np.float64])
 assert_type(binary_closing(_f64_2d, output=_f64_2d), onp.Array2D[np.float64])
 assert_type(binary_closing(_f64_2d, structure=_f64_2d, mask=_f64_2d), onp.ArrayND[np.bool])
 assert_type(binary_closing(_f64_2d, structure=_f64_2d, mask=_f64_2d, output=_f64_2d), onp.Array2D[np.float64])
+assert_type(binary_closing(xp.eye(3)), Array)
 
 # binary_hit_or_miss (same as above)
 assert_type(binary_hit_or_miss(_py_i_2d), onp.ArrayND[np.bool])
@@ -139,6 +147,7 @@ assert_type(binary_hit_or_miss(_py_f_2d, output=_f64_2d), None)
 assert_type(binary_hit_or_miss(_f64_2d, output=_f64_2d), None)
 assert_type(binary_hit_or_miss(_f64_2d, structure1=_f64_2d, structure2=_f64_2d), onp.ArrayND[np.bool])
 assert_type(binary_hit_or_miss(_f64_2d, structure1=_f64_2d, structure2=_f64_2d, output=_f64_2d), None)
+assert_type(binary_hit_or_miss(xp.eye(3)), Array)
 
 # binary_propagation (same as above)
 assert_type(binary_propagation(_py_i_2d), onp.ArrayND[np.bool])
@@ -149,6 +158,7 @@ assert_type(binary_propagation(_py_f_2d, output=_f64_2d), onp.Array2D[np.float64
 assert_type(binary_propagation(_f64_2d, output=_f64_2d), onp.Array2D[np.float64])
 assert_type(binary_propagation(_f64_2d, structure=_f64_2d, mask=_f64_2d), onp.ArrayND[np.bool])
 assert_type(binary_propagation(_f64_2d, structure=_f64_2d, mask=_f64_2d, output=_f64_2d), onp.Array2D[np.float64])
+assert_type(binary_propagation(xp.eye(3)), Array)
 
 # binary_fill_holes (same as above)
 assert_type(binary_fill_holes(_py_i_2d), onp.ArrayND[np.bool])
@@ -160,6 +170,7 @@ assert_type(binary_fill_holes(_py_f_2d, output=_f64_2d), None)
 assert_type(binary_fill_holes(_f64_2d, output=_f64_2d), None)
 assert_type(binary_fill_holes(_f64_2d, structure=_f64_2d), onp.Array2D[np.bool])
 assert_type(binary_fill_holes(_f64_2d, structure=_f64_2d, output=_f64_2d), None)
+assert_type(binary_fill_holes(xp.eye(3)), Array)
 
 # grey_erosion
 assert_type(grey_erosion(_b_1d), onp.Array1D[np.bool])
@@ -179,6 +190,7 @@ assert_type(grey_erosion(_f64_2d, footprint=_f64_2d, structure=_f64_2d), onp.Arr
 assert_type(grey_erosion(_f64_2d, size=3), onp.Array2D[np.float64])
 assert_type(grey_erosion(_f64_2d, size=3, axes=1), onp.Array2D[np.float64])
 assert_type(grey_erosion(_f64_2d, size=3, mode="constant", cval=_i32), onp.Array2D[np.float64])
+assert_type(grey_erosion(xp.eye(3), 2), Array)
 
 # grey_dilation (same as above)
 assert_type(grey_dilation(_b_1d), onp.Array1D[np.bool])
@@ -197,6 +209,7 @@ assert_type(grey_dilation(_py_f_2d, output=_f64_2d), onp.Array2D[np.float64])
 assert_type(grey_dilation(_f64_2d, footprint=_f64_2d, structure=_f64_2d), onp.Array2D[np.float64])
 assert_type(grey_dilation(_f64_2d, size=3), onp.Array2D[np.float64])
 assert_type(grey_dilation(_f64_2d, size=(_i32, _i32)), onp.Array2D[np.float64])
+assert_type(grey_dilation(xp.eye(3), 2), Array)
 
 # grey_opening (same as above)
 assert_type(grey_opening(_b_1d), onp.Array1D[np.bool])
@@ -214,6 +227,7 @@ assert_type(grey_opening(_py_i_2d, output=_f64_2d), onp.Array2D[np.float64])
 assert_type(grey_opening(_py_f_2d, output=_f64_2d), onp.Array2D[np.float64])
 assert_type(grey_opening(_f64_2d, footprint=_f64_2d, structure=_f64_2d), onp.Array2D[np.float64])
 assert_type(grey_opening(_f64_2d, size=3), onp.Array2D[np.float64])
+assert_type(grey_opening(xp.eye(3), 2), Array)
 
 # grey_closing (same as above)
 assert_type(grey_closing(_b_1d), onp.Array1D[np.bool])
@@ -231,6 +245,7 @@ assert_type(grey_closing(_py_i_2d, output=_f64_2d), onp.Array2D[np.float64])
 assert_type(grey_closing(_py_f_2d, output=_f64_2d), onp.Array2D[np.float64])
 assert_type(grey_closing(_f64_2d, footprint=_f64_2d, structure=_f64_2d), onp.Array2D[np.float64])
 assert_type(grey_closing(_f64_2d, size=3), onp.Array2D[np.float64])
+assert_type(grey_closing(xp.eye(3), 2), Array)
 
 # morphological_gradient (same as above)
 assert_type(morphological_gradient(_f64_1d), onp.Array1D[np.float64])
@@ -244,6 +259,7 @@ assert_type(morphological_gradient(_py_i_2d, output=_f64_2d), onp.Array2D[np.flo
 assert_type(morphological_gradient(_py_f_2d, output=_f64_2d), onp.Array2D[np.float64])
 assert_type(morphological_gradient(_f64_2d, footprint=_f64_2d, structure=_f64_2d), onp.Array2D[np.float64])
 assert_type(morphological_gradient(_f64_2d, size=3), onp.Array2D[np.float64])
+assert_type(morphological_gradient(xp.eye(3), 2), Array)
 
 # morphological_laplace (same as above)
 assert_type(morphological_laplace(_f64_1d), onp.Array1D[np.float64])
@@ -257,6 +273,7 @@ assert_type(morphological_laplace(_py_i_2d, output=_f64_2d), onp.Array2D[np.floa
 assert_type(morphological_laplace(_py_f_2d, output=_f64_2d), onp.Array2D[np.float64])
 assert_type(morphological_laplace(_f64_2d, footprint=_f64_2d, structure=_f64_2d), onp.Array2D[np.float64])
 assert_type(morphological_laplace(_f64_2d, size=3), onp.Array2D[np.float64])
+assert_type(morphological_laplace(xp.eye(3), 2), Array)
 
 # white_tophat (same as above)
 assert_type(white_tophat(_b_1d), onp.Array1D[np.bool])
@@ -274,6 +291,7 @@ assert_type(white_tophat(_py_i_2d, output=_f64_2d), onp.Array2D[np.float64])
 assert_type(white_tophat(_py_f_2d, output=_f64_2d), onp.Array2D[np.float64])
 assert_type(white_tophat(_f64_2d, footprint=_f64_2d, structure=_f64_2d), onp.Array2D[np.float64])
 assert_type(white_tophat(_f64_2d, size=3), onp.Array2D[np.float64])
+assert_type(white_tophat(xp.eye(3), 2), Array)
 
 # black_tophat (same as above)
 assert_type(black_tophat(_b_1d), onp.Array1D[np.bool])
@@ -291,6 +309,7 @@ assert_type(black_tophat(_py_i_2d, output=_f64_2d), onp.Array2D[np.float64])
 assert_type(black_tophat(_py_f_2d, output=_f64_2d), onp.Array2D[np.float64])
 assert_type(black_tophat(_f64_2d, footprint=_f64_2d, structure=_f64_2d), onp.Array2D[np.float64])
 assert_type(black_tophat(_f64_2d, size=3), onp.Array2D[np.float64])
+assert_type(black_tophat(xp.eye(3), 2), Array)
 
 # distance_transform_bf
 assert_type(distance_transform_bf(_f64_2d), onp.ArrayND[np.float64])
@@ -309,6 +328,9 @@ assert_type(distance_transform_bf(_f64_2d, return_indices=True, indices=_i32_nd)
 assert_type(distance_transform_bf(_f64_2d, "taxicab", return_indices=True, indices=_i32_nd), onp.ArrayND[np.uint32])
 assert_type(distance_transform_bf(_f64_2d, return_indices=True, indices=_i32_nd, distances=_f64_2d), None)
 assert_type(distance_transform_bf(_f64_2d, return_distances=False, return_indices=True, indices=_i32_nd), None)
+assert_type(distance_transform_bf(xp.eye(3)), Array)
+assert_type(distance_transform_bf(xp.eye(3), return_indices=True), tuple[Array, Array])
+assert_type(distance_transform_bf(xp.eye(3), return_distances=False, return_indices=True), Array)
 
 # distance_transform_cdt
 assert_type(distance_transform_cdt(_f64_2d), onp.Array2D[np.int32])
@@ -323,6 +345,9 @@ assert_type(distance_transform_cdt(_f64_2d, return_distances=0, return_indices=T
 assert_type(distance_transform_cdt(_f64_2d, return_indices=True, indices=_i32_nd), onp.ArrayND[np.int32])
 assert_type(distance_transform_cdt(_f64_2d, return_indices=True, indices=_i32_nd, distances=_i32_2d), None)
 assert_type(distance_transform_cdt(_f64_2d, return_distances=False, return_indices=True, indices=_i32_nd), None)
+assert_type(distance_transform_cdt(xp.eye(3)), Array)
+assert_type(distance_transform_cdt(xp.eye(3), return_indices=True), tuple[Array, Array])
+assert_type(distance_transform_cdt(xp.eye(3), return_distances=False, return_indices=True), Array)
 
 # distance_transform_edt
 assert_type(distance_transform_edt(_f64_2d), onp.Array2D[np.float64])
@@ -337,3 +362,6 @@ assert_type(distance_transform_edt(_f64_2d, return_distances=0, return_indices=T
 assert_type(distance_transform_edt(_f64_2d, return_indices=True, indices=_i32_nd), onp.ArrayND[np.float64])
 assert_type(distance_transform_edt(_f64_2d, return_indices=True, indices=_i32_nd, distances=_f64_2d), None)
 assert_type(distance_transform_edt(_f64_2d, return_distances=False, return_indices=True, indices=_i32_nd), None)
+assert_type(distance_transform_edt(xp.eye(3)), Array)
+assert_type(distance_transform_edt(xp.eye(3), return_indices=True), tuple[Array, Array])
+assert_type(distance_transform_edt(xp.eye(3), return_distances=False, return_indices=True), Array)
