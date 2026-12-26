@@ -35,7 +35,7 @@ class DirectionalStats(Generic[_DirectionT_co, _LengthT_co]):
 
     def __init__(self, /, mean_direction: _DirectionT_co, mean_resultant_length: _LengthT_co) -> None: ...
 
-#
+# NOTE: we assume that explicitly passing `axis` implies that the input is >1d; for 1d input this returns a scalar
 @overload  # array API
 def circmedian[ArrayT: XPArray](
     sample: ArrayT,
@@ -43,65 +43,54 @@ def circmedian[ArrayT: XPArray](
     convention: _CircularConvention = "arc-distance",
     high: onp.ToFloat = 6.283_185_307_179_586,
     low: onp.ToFloat = 0,
-    axis: SupportsIndex | tuple[int, ...] | None = 0,
+    axis: SupportsIndex | tuple[int, ...] | None = None,
     nan_policy: NanPolicy = "propagate",
     keepdims: bool = False,
 ) -> ArrayT: ...
-@overload  # ?d  (workaround)
-def circmedian(
-    sample: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+@overload  # T:f32|f64, axis=None (default)
+def circmedian[FloatT: np.float32 | np.float64](
+    sample: FloatT | onp.ArrayND[FloatT],
     *,
     convention: _CircularConvention = "arc-distance",
     high: onp.ToFloat = 6.283_185_307_179_586,  # 2 * pi
     low: onp.ToFloat = 0,
-    axis: SupportsIndex = 0,
+    axis: None = None,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] = False,
-) -> np.float64 | Any: ...
-@overload  # 0d | 1d ~f64
-def circmedian(
-    sample: float | npc.floating64 | npc.integer | onp.ToArrayStrict1D[float, npc.floating64 | npc.integer | np.bool],
+) -> FloatT: ...
+@overload  # T:f32|f64, keepdims=True
+def circmedian[FloatT: np.float32 | np.float64](
+    sample: onp.ArrayND[FloatT],
     *,
     convention: _CircularConvention = "arc-distance",
     high: onp.ToFloat = 6.283_185_307_179_586,  # 2 * pi
     low: onp.ToFloat = 0,
-    axis: SupportsIndex | None = 0,
+    axis: SupportsIndex | tuple[int, ...] | None = None,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: Literal[True],
+) -> onp.ArrayND[FloatT]: ...
+@overload  # ~f64, axis=None (default)
+def circmedian(
+    sample: _AsF64 | _AsF64_ND,
+    *,
+    convention: _CircularConvention = "arc-distance",
+    high: onp.ToFloat = 6.283_185_307_179_586,  # 2 * pi
+    low: onp.ToFloat = 0,
+    axis: None = None,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] = False,
 ) -> np.float64: ...
-@overload  # 0d | 1d ~f32
-def circmedian(
-    sample: np.float32 | onp.ToJustFloat32Strict1D,
-    *,
-    convention: _CircularConvention = "arc-distance",
-    high: onp.ToFloat = 6.283_185_307_179_586,  # 2 * pi
-    low: onp.ToFloat = 0,
-    axis: SupportsIndex | None = 0,
-    nan_policy: NanPolicy = "propagate",
-    keepdims: Literal[False] = False,
-) -> np.float32: ...
-@overload  # ~f64, axis=None
+@overload  # ~f64, keepdims=True
 def circmedian(
     sample: _AsF64_ND,
     *,
     convention: _CircularConvention = "arc-distance",
     high: onp.ToFloat = 6.283_185_307_179_586,  # 2 * pi
     low: onp.ToFloat = 0,
-    axis: None,
+    axis: SupportsIndex | tuple[int, ...] | None = None,
     nan_policy: NanPolicy = "propagate",
-    keepdims: Literal[False] = False,
-) -> np.float64: ...
-@overload  # ~f32, axis=None
-def circmedian(
-    sample: onp.ToJustFloat32_ND,
-    *,
-    convention: _CircularConvention = "arc-distance",
-    high: onp.ToFloat = 6.283_185_307_179_586,  # 2 * pi
-    low: onp.ToFloat = 0,
-    axis: None,
-    nan_policy: NanPolicy = "propagate",
-    keepdims: Literal[False] = False,
-) -> np.float32: ...
+    keepdims: Literal[True],
+) -> onp.ArrayND[np.float64]: ...
 @overload  # fallback
 def circmedian(
     sample: onp.ToFloatND,
@@ -109,10 +98,10 @@ def circmedian(
     convention: _CircularConvention = "arc-distance",
     high: onp.ToFloat = 6.283_185_307_179_586,  # 2 * pi
     low: onp.ToFloat = 0,
-    axis: SupportsIndex | tuple[int, ...] | None = 0,
+    axis: SupportsIndex | tuple[int, ...] | None = None,
     nan_policy: NanPolicy = "propagate",
     keepdims: bool = False,
-) -> Any: ...
+) -> onp.ArrayND[np.float64] | Any: ...
 
 # NOTE: we assume that explicitly passing `axis` implies that the input is >1d; for 1d input this returns a scalar
 @overload  # array API
