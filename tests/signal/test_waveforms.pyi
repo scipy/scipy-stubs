@@ -48,6 +48,7 @@ assert_type(sawtooth(_i64_2d), onp.Array2D[np.float64])
 assert_type(sawtooth([1, 2]), onp.ArrayND[np.float64, _WA])
 assert_type(sawtooth([1.0, 2.0]), onp.ArrayND[np.float64, _WA])
 assert_type(sawtooth(_f64_1d, _f64_1d), onp.ArrayND[np.float64 | Any, _WA])
+assert_type(sawtooth(xp.ones(3)), Array)
 
 # square
 
@@ -66,6 +67,7 @@ assert_type(square(_i64_2d), onp.Array2D[np.float64])
 assert_type(square([1, 2]), onp.ArrayND[np.float64, _WA])
 assert_type(square([1.0, 2.0]), onp.ArrayND[np.float64, _WA])
 assert_type(square(_f64_1d, _f64_1d), onp.ArrayND[np.float64 | Any, _WA])
+assert_type(square(xp.ones(3)), Array)
 
 # chirp
 
@@ -90,6 +92,7 @@ assert_type(chirp(_c128_2d, 0.0, 1.0, 1.0), onp.Array2D[np.complex128])
 assert_type(chirp(_f64_2d, 0.0, 1.0, 1.0, complex=_bool), onp.Array2D[Any])
 assert_type(chirp([0.0, 1.0], 0.0, 1.0, 1.0, complex=_bool), onp.ArrayND[Any, _WA])
 assert_type(chirp(_f64_1d, 1.0, 1.0, 2.0, method="log"), onp.Array1D[np.float64])
+assert_type(chirp(xp.ones(3), 0.0, 1.0, 1.0), Array)
 
 # sweep_poly
 
@@ -172,3 +175,7 @@ assert_type(
     gausspulse([0.0, 1.0], retquad=True, retenv=True),
     tuple[onp.ArrayND[np.float64, _WA], onp.ArrayND[np.float64, _WA], onp.ArrayND[np.float64, _WA]],
 )
+assert_type(gausspulse(xp.ones(3)), Array)
+assert_type(gausspulse(xp.ones(3), retenv=True), tuple[Array, Array])
+assert_type(gausspulse(xp.ones(3), retquad=True), tuple[Array, Array])
+assert_type(gausspulse(xp.ones(3), retquad=True, retenv=True), tuple[Array, Array, Array])

@@ -4,8 +4,10 @@
 
 from typing import assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.signal import argrelextrema, argrelmax, argrelmin, find_peaks, find_peaks_cwt, peak_prominences, peak_widths
 
@@ -28,26 +30,31 @@ _f64_1d: onp.Array1D[np.float64]
 assert_type(argrelmin(_i64_1d), tuple[onp.Array1D[np.intp], ...])
 assert_type(argrelmin(_f64_1d), tuple[onp.Array1D[np.intp], ...])
 assert_type(argrelmin(_py_f_1d), tuple[onp.Array1D[np.intp], ...])
+assert_type(argrelmin(xp.arange(3)), tuple[Array, ...])
 
 # argrelmax
 
 assert_type(argrelmax(_i64_1d), tuple[onp.Array1D[np.intp], ...])
 assert_type(argrelmax(_f64_1d), tuple[onp.Array1D[np.intp], ...])
 assert_type(argrelmax(_py_f_1d), tuple[onp.Array1D[np.intp], ...])
+assert_type(argrelmax(xp.arange(3)), tuple[Array, ...])
 
 # argrelextrema
 
 def _cmp_i64(a: onp.ArrayND[np.int_], b: onp.ArrayND[np.int_]) -> onp.ArrayND[np.bool]: ...
 def _cmp_f64(a: onp.ArrayND[np.float64], b: onp.ArrayND[np.float64]) -> onp.ArrayND[np.bool]: ...
+def _cmp_xp(a: Array, b: Array) -> Array: ...
 
 assert_type(argrelextrema(_i64_1d, _cmp_i64), tuple[onp.Array1D[np.intp], ...])
 assert_type(argrelextrema(_f64_1d, _cmp_f64), tuple[onp.Array1D[np.intp], ...])
 assert_type(argrelextrema(_py_f_1d, np.greater), tuple[onp.Array1D[np.intp], ...])
+assert_type(argrelextrema(xp.arange(3), _cmp_xp), tuple[Array, ...])
 
 # peak_prominences
 
 assert_type(peak_prominences(_f64_1d, _i64_1d), tuple[onp.Array1D[np.float64], onp.Array1D[np.intp], onp.Array1D[np.intp]])
 assert_type(peak_prominences(_f64_1d, _i64_1d, _f32), tuple[onp.Array1D[np.float64], onp.Array1D[np.intp], onp.Array1D[np.intp]])
+assert_type(peak_prominences(xp.arange(3.0), xp.asarray([1])), tuple[Array, Array, Array])
 
 # peak_widths
 
@@ -59,13 +66,17 @@ assert_type(
     peak_widths(_f64_1d, _i64_1d, _f32, wlen=_f32),
     tuple[onp.Array1D[np.float64], onp.Array1D[np.float64], onp.Array1D[np.float64], onp.Array1D[np.float64]],
 )
+assert_type(peak_widths(xp.arange(3.0), xp.asarray([1])), tuple[Array, Array, Array, Array])
 
 # find_peaks_cwt
 
 assert_type(find_peaks_cwt(_i64_1d, 0.5), onp.Array1D[np.int_])
 assert_type(find_peaks_cwt(_f64_1d, 0.5), onp.Array1D[np.int_])
+assert_type(find_peaks_cwt(xp.ones(9), xp.arange(1, 4)), Array)
 
 # find_peaks
+
+assert_type(find_peaks(xp.ones(9), 0.5), tuple[Array, dict[str, Array]])
 
 # {}
 assert_type(find_peaks(_f64_1d)[0], _Int1D)

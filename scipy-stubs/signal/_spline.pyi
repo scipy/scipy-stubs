@@ -4,12 +4,16 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import XPArray
+
 ###
 
 type _ToF32 = np.float32 | np.float16 | npc.integer16 | npc.integer8 | np.bool
 
 ###
 
+@overload  # array API
+def sepfir2d[ArrayT: XPArray](input: ArrayT, hrow: XPArray, hcol: XPArray) -> ArrayT: ...
 @overload  # f64
 def sepfir2d(
     input: onp.ToArray2D[float, np.float64 | npc.integer64 | npc.integer32], hrow: onp.ToFloat64_1D, hcol: onp.ToFloat64_1D

@@ -6,6 +6,8 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import XPArray
+
 __all__ = ["argrelextrema", "argrelmax", "argrelmin", "find_peaks", "find_peaks_cwt", "peak_prominences", "peak_widths"]
 
 ###
@@ -15,6 +17,7 @@ type _PeakProminences = tuple[onp.Array1D[np.float64], onp.Array1D[np.intp], onp
 type _PeakCondition = (
     onp.ToFloat | onp.ToFloatND | Sequence[onp.ToFloat | onp.ArrayND[npc.floating | npc.integer | np.bool] | None]
 )
+type _PeakConditionXP = onp.ToFloat | XPArray | Sequence[onp.ToFloat | XPArray | None]
 type _FnWavelet = (
     Callable[Concatenate[int, float, ...], onp.ToComplex1D]
     | Callable[Concatenate[np.intp, np.float64, ...], onp.ToComplex1D]
@@ -22,8 +25,19 @@ type _FnWavelet = (
 
 ###
 
+@overload  # array API
+def argrelmin[ArrayT: XPArray](data: ArrayT, axis: int = 0, order: int = 1, mode: _Mode = "clip") -> tuple[ArrayT, ...]: ...
+@overload
 def argrelmin(data: onp.ToComplexND, axis: int = 0, order: int = 1, mode: _Mode = "clip") -> tuple[onp.Array1D[np.intp], ...]: ...
+@overload  # array API
+def argrelmax[ArrayT: XPArray](data: ArrayT, axis: int = 0, order: int = 1, mode: _Mode = "clip") -> tuple[ArrayT, ...]: ...
+@overload
 def argrelmax(data: onp.ToComplexND, axis: int = 0, order: int = 1, mode: _Mode = "clip") -> tuple[onp.Array1D[np.intp], ...]: ...
+@overload  # array API
+def argrelextrema[ArrayT: XPArray](
+    data: ArrayT, comparator: Callable[[Any, Any], XPArray], axis: int = 0, order: int = 1, mode: _Mode = "clip"
+) -> tuple[ArrayT, ...]: ...
+@overload
 def argrelextrema(
     data: onp.ToComplexND,
     comparator: Callable[[onp.ArrayND[Any], onp.ArrayND[Any]], onp.ToBoolND],
@@ -33,7 +47,21 @@ def argrelextrema(
 ) -> tuple[onp.Array1D[np.intp], ...]: ...
 
 #
+@overload  # array API
+def peak_prominences[ArrayT: XPArray](
+    x: ArrayT, peaks: XPArray, wlen: onp.ToFloat | None = None
+) -> tuple[ArrayT, ArrayT, ArrayT]: ...
+@overload
 def peak_prominences(x: onp.ToArray1D, peaks: onp.ToInt1D, wlen: onp.ToFloat | None = None) -> _PeakProminences: ...
+@overload  # array API
+def peak_widths[ArrayT: XPArray](
+    x: ArrayT,
+    peaks: XPArray,
+    rel_height: onp.ToFloat = 0.5,
+    prominence_data: tuple[XPArray, XPArray, XPArray] | None = None,
+    wlen: onp.ToFloat | None = None,
+) -> tuple[ArrayT, ArrayT, ArrayT, ArrayT]: ...
+@overload
 def peak_widths(
     x: onp.ToArray1D,
     peaks: onp.ToInt1D,
@@ -48,6 +76,19 @@ def peak_widths(
 ]: ...
 
 #
+@overload  # array API
+def find_peaks_cwt[ArrayT: XPArray](
+    vector: ArrayT,
+    widths: float | XPArray,
+    wavelet: _FnWavelet | None = None,
+    max_distances: XPArray | None = None,
+    gap_thresh: float | None = None,
+    min_length: int | None = None,
+    min_snr: float = 1,
+    noise_perc: float = 10,
+    window_size: int | None = None,
+) -> ArrayT: ...
+@overload
 def find_peaks_cwt(
     vector: onp.Array1D[npc.floating | npc.integer | np.bool_] | Sequence[float],
     widths: float | onp.ToFloat1D,
@@ -179,6 +220,18 @@ class _PeakProperties_tpws(_PeakBase_t, _PeakBase_pw, _PeakBase_s, closed=True):
 class _PeakProperties_htpws(_PeakBase_h, _PeakBase_t, _PeakBase_pw, _PeakBase_s, closed=True): ...
 
 # 0
+@overload  # array API
+def find_peaks[ArrayT: XPArray](
+    x: ArrayT,
+    height: _PeakConditionXP | None = None,
+    threshold: _PeakConditionXP | None = None,
+    distance: onp.ToFloat | None = None,
+    prominence: _PeakConditionXP | None = None,
+    width: _PeakConditionXP | None = None,
+    wlen: onp.ToFloat | None = None,
+    rel_height: onp.ToFloat = 0.5,
+    plateau_size: _PeakConditionXP | None = None,
+) -> tuple[ArrayT, dict[str, ArrayT]]: ...
 @overload  # {}
 def find_peaks(
     x: onp.ToFloat1D,
