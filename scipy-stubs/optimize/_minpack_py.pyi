@@ -9,6 +9,7 @@ import optype.numpy.compat as npc
 from ._constraints import Bounds
 from ._differentiable_functions import _Workers
 from ._lsq.least_squares import _ToCallback
+from scipy._typing import XPArray
 from scipy.sparse._typing import _Sparse2D
 
 __all__ = ["curve_fit", "fixed_point", "fsolve", "leastsq"]
@@ -289,6 +290,15 @@ def curve_fit[XT](
 ) -> tuple[_Float1D, _Float2D, _InfoDictCurveFit, str, _IERFlag]: ...
 
 #
+@overload  # array API
+def fixed_point[ArrayT: XPArray](
+    func: _Fun[Any, XPArray],
+    x0: ArrayT,
+    args: tuple[object, ...] = (),
+    xtol: onp.ToFloat = 1e-8,
+    maxiter: onp.ToJustInt = 500,
+    method: Literal["del2", "iteration"] = "del2",
+) -> ArrayT: ...
 @overload  # 0-d real, method="del2"  (default)
 def fixed_point(
     func: _Fun[np.float64, onp.ToFloat] | _Fun[float, onp.ToFloat],
