@@ -2467,6 +2467,14 @@ def pinvh(
 type _ScalePerm1D[ScalarT: np.generic] = tuple[onp.Array1D[ScalarT], onp.Array1D[np.int32]]
 type _ScalePermND[ScalarT: np.generic] = tuple[onp.ArrayND[ScalarT], onp.ArrayND[np.int32]]
 
+@overload  # array API
+def matrix_balance[ArrayT: XPArray](
+    A: ArrayT, permute: bool = True, scale: bool = True, separate: Literal[False] = False, overwrite_a: bool = False
+) -> tuple[ArrayT, ArrayT]: ...
+@overload  # array API
+def matrix_balance[ArrayT: XPArray](
+    A: ArrayT, permute: bool = True, scale: bool = True, *, separate: Literal[True], overwrite_a: bool = False
+) -> tuple[ArrayT, tuple[ArrayT, ArrayT]]: ...
 @overload  # >=2d, T
 def matrix_balance[
     ScalarT: npc.inexact64 | npc.inexact32,

@@ -7,6 +7,8 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import XPArray
+
 __all__ = ["ordqz", "qz"]
 
 ###
@@ -34,6 +36,17 @@ type _NoValueType = op.JustObject
 # mypy: disable-error-code=overload-overlap
 
 # NOTE: `sort` will raise `ValueError` if not `None`.
+@overload  # array API
+def qz[ArrayT: XPArray](
+    A: ArrayT,
+    B: XPArray,
+    output: _Output = "real",
+    lwork: _NoValueType = ...,
+    sort: None = None,
+    overwrite_a: bool = False,
+    overwrite_b: bool = False,
+    check_finite: bool = True,
+) -> _Tuple4[ArrayT]: ...
 @overload  # +f64, +f64
 def qz(
     A: _AsF64ND,

@@ -5,6 +5,8 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import XPArray
+
 __all__ = ["diagsvd", "null_space", "orth", "subspace_angles", "svd", "svdvals"]
 
 ###
@@ -26,6 +28,25 @@ type _JustAnyShape = tuple[Never, Never, Never, Never]
 
 ###
 
+@overload  # array API
+def svd[ArrayT: XPArray](
+    a: ArrayT,
+    full_matrices: bool = True,
+    compute_uv: Literal[True] = True,
+    overwrite_a: bool = False,
+    check_finite: bool = True,
+    lapack_driver: _LapackDriver = "gesdd",
+) -> tuple[ArrayT, ArrayT, ArrayT]: ...
+@overload  # array API
+def svd[ArrayT: XPArray](
+    a: ArrayT,
+    full_matrices: bool = True,
+    *,
+    compute_uv: Literal[False],
+    overwrite_a: bool = False,
+    check_finite: bool = True,
+    lapack_driver: _LapackDriver = "gesdd",
+) -> ArrayT: ...
 @overload  # nd float64
 def svd(
     a: onp.ToArrayND[float, npc.floating80 | npc.floating64 | npc.integer64 | npc.integer32],
@@ -103,6 +124,8 @@ def svd(
 ) -> onp.ArrayND[np.float64 | Any]: ...
 
 #
+@overload  # array API
+def svdvals[ArrayT: XPArray](a: ArrayT, overwrite_a: bool = False, check_finite: bool = True) -> ArrayT: ...
 @overload
 def svdvals(  # type: ignore[overload-overlap]
     a: onp.ToArrayND[complex, npc.number64 | npc.inexact80 | npc.integer32], overwrite_a: bool = False, check_finite: bool = True
@@ -117,6 +140,8 @@ def svdvals(
 def svdvals(a: onp.ToComplexND, overwrite_a: bool = False, check_finite: bool = True) -> onp.ArrayND[np.float64 | np.float32]: ...
 
 #
+@overload  # array API
+def diagsvd[ArrayT: XPArray](s: ArrayT, M: SupportsIndex, N: SupportsIndex) -> ArrayT: ...
 @overload
 def diagsvd[ScalarT: npc.number | np.bool](
     s: onp.ToArrayND[ScalarT, ScalarT], M: SupportsIndex, N: SupportsIndex
@@ -129,6 +154,15 @@ def diagsvd(s: onp.SequenceND[op.JustInt], M: SupportsIndex, N: SupportsIndex) -
 def diagsvd(s: onp.SequenceND[op.JustFloat], M: SupportsIndex, N: SupportsIndex) -> onp.ArrayND[np.float64]: ...
 
 #
+@overload  # array API
+def orth[ArrayT: XPArray](
+    A: ArrayT,
+    rcond: onp.ToFloat | None = None,
+    *,
+    overwrite_a: bool = False,
+    check_finite: bool = True,
+    lapack_driver: _LapackDriver = "gesdd",
+) -> ArrayT: ...
 @overload
 def orth(
     A: _ToArrayMax2D[float, npc.floating80 | npc.floating64 | npc.integer64 | npc.integer32],
@@ -167,6 +201,15 @@ def orth(
 ) -> onp.Array2D[np.float64 | Any]: ...
 
 #
+@overload  # array API
+def null_space[ArrayT: XPArray](
+    A: ArrayT,
+    rcond: onp.ToFloat | None = None,
+    *,
+    overwrite_a: bool = False,
+    check_finite: bool = True,
+    lapack_driver: _LapackDriver = "gesdd",
+) -> ArrayT: ...
 @overload
 def null_space(
     A: _ToArrayMax2D[float, npc.floating80 | npc.floating64 | npc.integer64 | npc.integer32],
@@ -205,6 +248,8 @@ def null_space(
 ) -> onp.Array2D[np.float64 | Any]: ...
 
 #
+@overload  # array API
+def subspace_angles[ArrayT: XPArray](A: ArrayT, B: XPArray) -> ArrayT: ...
 @overload  # ?d +f64  (workaround)
 def subspace_angles(  # type: ignore[overload-overlap]  # mypy NBit false positive
     A: onp.ArrayND[npc.number64 | npc.inexact80 | npc.integer32, _JustAnyShape], B: onp.ToComplexND
