@@ -26,7 +26,7 @@ from scipy.linalg.lapack import (
 _py_i_2d: list[list[int]]
 _py_c_2d: list[list[complex]]
 _f32: np.float32
-_b_1d: onp.Array1D[np.bool]
+_bool_1d: onp.Array1D[np.bool]
 _i64_1d: onp.Array1D[np.int64]
 _i64_2d: onp.Array2D[np.int64]
 _c64_2d: onp.Array2D[np.complex64]
@@ -103,11 +103,11 @@ assert_type(
 
 ###
 # dtgsen_lwork
-assert_type(dtgsen_lwork(_b_1d, _f64_2d), tuple[float, int, int])
+assert_type(dtgsen_lwork(_bool_1d, _f64_2d), tuple[float, int, int])
 
 ###
 # dtrsen_lwork
-assert_type(dtrsen_lwork(_b_1d, _f64_2d), tuple[float, int, int])
+assert_type(dtrsen_lwork(_bool_1d, _f64_2d), tuple[float, int, int])
 
 ###
 # zgesv

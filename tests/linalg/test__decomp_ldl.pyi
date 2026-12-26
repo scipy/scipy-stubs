@@ -14,8 +14,8 @@ from scipy.linalg import ldl
 ###
 # Input arrays
 
-_py_int_2d: list[list[int]]
-_py_float_2d: list[list[float]]
+_py_i_2d: list[list[int]]
+_py_f_2d: list[list[float]]
 _py_complex_2d: list[list[op.JustComplex]]
 
 _i16_2d: onp.Array2D[np.int16]
@@ -45,11 +45,11 @@ assert_type(ldl(_f32_2d), tuple[onp.Array2D[np.float32], onp.Array2D[np.float32]
 assert_type(ldl(_f32_3d), tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32], onp.ArrayND[np.int32]])
 
 # -> float64
-assert_type(ldl(_py_float_2d), tuple[onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array1D[np.int32]])
+assert_type(ldl(_py_f_2d), tuple[onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array1D[np.int32]])
 assert_type(ldl(_f64_2d), tuple[onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array1D[np.int32]])
 assert_type(ldl(_f64_2d, lower=0), tuple[onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array1D[np.int32]])
 assert_type(ldl(_f64_3d), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64], onp.ArrayND[np.int32]])
-assert_type(ldl(_py_int_2d), tuple[onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array1D[np.int32]])
+assert_type(ldl(_py_i_2d), tuple[onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array1D[np.int32]])
 assert_type(ldl(_i64_2d), tuple[onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array1D[np.int32]])
 assert_type(ldl(_f80_2d), tuple[onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array1D[np.int32]])
 

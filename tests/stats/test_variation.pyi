@@ -13,9 +13,9 @@ _i64: np.int64
 _f32: np.float32
 _f64: np.float64
 
-_py_float_1d: list[float]
-_py_float_2d: list[list[float]]
-_py_float_3d: list[list[list[float]]]
+_py_f_1d: list[float]
+_py_f_2d: list[list[float]]
+_py_f_3d: list[list[list[float]]]
 
 _bool_1d: onp.Array1D[np.bool]
 _i8_1d: onp.Array1D[np.int8]
@@ -55,7 +55,7 @@ assert_type(variation(_f64), np.float64)
 
 # 1d
 
-assert_type(variation(_py_float_1d), np.float64)
+assert_type(variation(_py_f_1d), np.float64)
 assert_type(variation(_bool_1d), np.float64)
 assert_type(variation(_i8_1d), np.float64)
 assert_type(variation(_f16_1d), np.float16)
@@ -63,7 +63,7 @@ assert_type(variation(_f32_1d), np.float32)
 assert_type(variation(_f64_1d), np.float64)
 assert_type(variation(_f80_1d), np.float128)
 
-assert_type(variation(_py_float_1d, axis=None), np.float64)
+assert_type(variation(_py_f_1d, axis=None), np.float64)
 assert_type(variation(_bool_1d, axis=None), np.float64)
 assert_type(variation(_i8_1d, axis=None), np.float64)
 assert_type(variation(_f16_1d, axis=None), np.float16)
@@ -71,7 +71,7 @@ assert_type(variation(_f32_1d, axis=None), np.float32)
 assert_type(variation(_f64_1d, axis=None), np.float64)
 assert_type(variation(_f80_1d, axis=None), np.float128)
 
-assert_type(variation(_py_float_1d, keepdims=True), onp.ArrayND[np.float64])
+assert_type(variation(_py_f_1d, keepdims=True), onp.ArrayND[np.float64])
 assert_type(variation(_bool_1d, keepdims=True), onp.Array1D[np.float64])
 assert_type(variation(_i8_1d, keepdims=True), onp.Array1D[np.float64])
 assert_type(variation(_f16_1d, keepdims=True), onp.Array1D[np.float16])
@@ -81,7 +81,7 @@ assert_type(variation(_f80_1d, keepdims=True), onp.Array1D[np.float128])
 
 # 2d
 
-assert_type(variation(_py_float_2d), onp.Array1D[np.float64])
+assert_type(variation(_py_f_2d), onp.Array1D[np.float64])
 assert_type(variation(_bool_2d), onp.Array1D[np.float64])
 assert_type(variation(_i8_2d), onp.Array1D[np.float64])
 assert_type(variation(_f16_2d), onp.Array1D[np.float16])
@@ -89,7 +89,7 @@ assert_type(variation(_f32_2d), onp.Array1D[np.float32])
 assert_type(variation(_f64_2d), onp.Array1D[np.float64])
 assert_type(variation(_f80_2d), onp.Array1D[np.float128])
 
-assert_type(variation(_py_float_2d, axis=None), np.float64)
+assert_type(variation(_py_f_2d, axis=None), np.float64)
 assert_type(variation(_bool_2d, axis=None), np.float64)
 assert_type(variation(_i8_2d, axis=None), np.float64)
 assert_type(variation(_f16_2d, axis=None), np.float16)
@@ -97,7 +97,7 @@ assert_type(variation(_f32_2d, axis=None), np.float32)
 assert_type(variation(_f64_2d, axis=None), np.float64)
 assert_type(variation(_f80_2d, axis=None), np.float128)
 
-assert_type(variation(_py_float_2d, keepdims=True), onp.ArrayND[np.float64])
+assert_type(variation(_py_f_2d, keepdims=True), onp.ArrayND[np.float64])
 assert_type(variation(_bool_2d, keepdims=True), onp.Array2D[np.float64])
 assert_type(variation(_i8_2d, keepdims=True), onp.Array2D[np.float64])
 assert_type(variation(_f16_2d, keepdims=True), onp.Array2D[np.float16])
@@ -107,7 +107,7 @@ assert_type(variation(_f80_2d, keepdims=True), onp.Array2D[np.float128])
 
 # 3d
 
-assert_type(variation(_py_float_3d), onp.ArrayND[np.float64])
+assert_type(variation(_py_f_3d), onp.ArrayND[np.float64])
 # NOTE: We cannot overload on ">=2d" arrays until we drop support numpy<2.1 (invariant shape type param).
 assert_type(variation(_bool_3d), onp.ArrayND[np.float64] | Any)
 assert_type(variation(_i8_3d, axis=(1, 2)), onp.ArrayND[np.float64] | Any)
@@ -116,7 +116,7 @@ assert_type(variation(_f32_3d, axis=(1, 2)), onp.ArrayND[np.float32] | Any)
 assert_type(variation(_f64_3d), onp.ArrayND[np.float64] | Any)
 assert_type(variation(_f80_3d), onp.ArrayND[np.float128] | Any)
 
-assert_type(variation(_py_float_3d, axis=None), np.float64)
+assert_type(variation(_py_f_3d, axis=None), np.float64)
 assert_type(variation(_bool_3d, axis=None), np.float64)
 assert_type(variation(_i8_3d, axis=None), np.float64)
 assert_type(variation(_f16_3d, axis=None), np.float16)
@@ -124,7 +124,7 @@ assert_type(variation(_f32_3d, axis=None), np.float32)
 assert_type(variation(_f64_3d, axis=None), np.float64)
 assert_type(variation(_f80_3d, axis=None), np.float128)
 
-assert_type(variation(_py_float_3d, axis=(1, 2), keepdims=True), onp.ArrayND[np.float64])
+assert_type(variation(_py_f_3d, axis=(1, 2), keepdims=True), onp.ArrayND[np.float64])
 assert_type(variation(_bool_3d, keepdims=True), onp.Array3D[np.float64])
 assert_type(variation(_i8_3d, axis=(1, 2), keepdims=True), onp.Array3D[np.float64])
 assert_type(variation(_f16_3d, keepdims=True), onp.Array3D[np.float16])

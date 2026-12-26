@@ -15,8 +15,8 @@ type _VecC128 = onp.Array1D[np.complex128]
 type _MatC128 = onp.Array2D[np.complex128]
 type _ArrC128 = onp.ArrayND[np.complex128]
 
-_list_float: list[float] = ...
-_list_complex: list[complex] = ...
+_py_f_1d: list[float] = ...
+_py_c_1d: list[complex] = ...
 _params: tuple[float, ...] = ...
 
 _vec_f64: _VecF64 = ...
@@ -61,14 +61,14 @@ def _decay_rate(t: float, y: _VecF64, a: float) -> _VecF64: ...
 @type_check_only
 def _decay_yt(y: _VecF64, t: float, a: float) -> _VecF64: ...
 
-assert_type(solve_ivp(_exponential_decay, _list_float, _list_float).t, _VecF64)
-assert_type(solve_ivp(_exponential_decay, _list_float, _list_float).y, _MatF64)
-assert_type(solve_ivp(_exponential_decay, _list_float, _list_float, args=()).y, _MatF64)
-assert_type(solve_ivp(_exponential_decay, _vec_f64, _list_float).y, _MatF64)
-assert_type(solve_ivp(_decay_vec, _list_float, _list_float, vectorized=True).y, _MatF64)
-assert_type(solve_ivp(_exponential_decay, _list_float, _list_float, method=_Euler, num_t_steps=16).y, _MatF64)
-assert_type(solve_ivp(_decay_rate, _list_float, _list_float, events=lambda _t, y, a: y[0] - a, args=(1.0,)).y, _MatF64)
-solve_ivp(_decay_yt, _list_float, _list_float, args=(1.0,))  # type: ignore[arg-type, type-var]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
+assert_type(solve_ivp(_exponential_decay, _py_f_1d, _py_f_1d).t, _VecF64)
+assert_type(solve_ivp(_exponential_decay, _py_f_1d, _py_f_1d).y, _MatF64)
+assert_type(solve_ivp(_exponential_decay, _py_f_1d, _py_f_1d, args=()).y, _MatF64)
+assert_type(solve_ivp(_exponential_decay, _vec_f64, _py_f_1d).y, _MatF64)
+assert_type(solve_ivp(_decay_vec, _py_f_1d, _py_f_1d, vectorized=True).y, _MatF64)
+assert_type(solve_ivp(_exponential_decay, _py_f_1d, _py_f_1d, method=_Euler, num_t_steps=16).y, _MatF64)
+assert_type(solve_ivp(_decay_rate, _py_f_1d, _py_f_1d, events=lambda _t, y, a: y[0] - a, args=(1.0,)).y, _MatF64)
+solve_ivp(_decay_yt, _py_f_1d, _py_f_1d, args=(1.0,))  # type: ignore[arg-type, type-var]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
 
 ###
 
@@ -77,30 +77,30 @@ def _upward_cannon(t: np.float64, y: _VecF64) -> list[float]: ...
 @type_check_only
 def _hit_ground(t: np.float64, y: _VecF64) -> np.float64: ...
 
-assert_type(solve_ivp(_upward_cannon, _list_float, _list_float).y, _MatF64)
-assert_type(solve_ivp(_upward_cannon, _list_float, _list_float, events=_hit_ground).y, _MatF64)
-assert_type(solve_ivp(_upward_cannon, _list_float, _list_float, events=_hit_ground, args=()).y, _MatF64)
-assert_type(solve_ivp(_upward_cannon, _list_float, _list_float, events=_hit_ground, dense_output=True).y, _MatF64)
+assert_type(solve_ivp(_upward_cannon, _py_f_1d, _py_f_1d).y, _MatF64)
+assert_type(solve_ivp(_upward_cannon, _py_f_1d, _py_f_1d, events=_hit_ground).y, _MatF64)
+assert_type(solve_ivp(_upward_cannon, _py_f_1d, _py_f_1d, events=_hit_ground, args=()).y, _MatF64)
+assert_type(solve_ivp(_upward_cannon, _py_f_1d, _py_f_1d, events=_hit_ground, dense_output=True).y, _MatF64)
 
 ###
 
 @type_check_only
 def _lotkavolterra(t: float, z: npt.NDArray[np.float64], a: float, b: float, c: float, d: float) -> _VecF64: ...
 
-assert_type(solve_ivp(_lotkavolterra, _list_float, _list_float, args=(1.5, 1, 3, 1)).y, _MatF64)
-assert_type(solve_ivp(_lotkavolterra, _list_float, _list_float, args=(1.5, 1, 3, 1), dense_output=True).y, _MatF64)
+assert_type(solve_ivp(_lotkavolterra, _py_f_1d, _py_f_1d, args=(1.5, 1, 3, 1)).y, _MatF64)
+assert_type(solve_ivp(_lotkavolterra, _py_f_1d, _py_f_1d, args=(1.5, 1, 3, 1), dense_output=True).y, _MatF64)
 
-assert_type(solve_ivp(_lotkavolterra, _list_float, _list_float, args=_params).y, _MatF64)
-assert_type(solve_ivp(_lotkavolterra, _list_float, _list_float, args=_list_float).y, _MatF64)
+assert_type(solve_ivp(_lotkavolterra, _py_f_1d, _py_f_1d, args=_params).y, _MatF64)
+assert_type(solve_ivp(_lotkavolterra, _py_f_1d, _py_f_1d, args=_py_f_1d).y, _MatF64)
 
-assert_type(solve_ivp(_lotkavolterra, _list_float, _list_float, events=_lv_event, args=(1.5, 1, 3, 1)).y, _MatF64)
-assert_type(solve_ivp(_lotkavolterra, _list_float, _list_float, events=_lv_event, args=_params).y, _MatF64)
-assert_type(solve_ivp(_lv_vec, _list_float, _list_float, events=_lv_event, vectorized=True, args=(1.5, 1, 3, 1)).y, _MatF64)
-assert_type(solve_ivp(_lotkavolterra, _list_float, _list_float, method="Radau", jac=_lv_jac, args=(1.5, 1, 3, 1)).y, _MatF64)
-assert_type(solve_ivp(_exponential_decay, _list_float, _list_float, method="BDF", jac=_i64_2d).y, _MatF64)
-assert_type(solve_ivp(_exponential_decay, _list_float, _list_float, method="LSODA", jac=_decay_jac).y, _MatF64)
-assert_type(solve_ivp(_exponential_decay, _list_float, _list_float, method="BDF", jac=_i64_csc).y, _MatF64)
-assert_type(solve_ivp(_exponential_decay, _list_float, _list_float, method="BDF", jac_sparsity=_i64_csc).y, _MatF64)
+assert_type(solve_ivp(_lotkavolterra, _py_f_1d, _py_f_1d, events=_lv_event, args=(1.5, 1, 3, 1)).y, _MatF64)
+assert_type(solve_ivp(_lotkavolterra, _py_f_1d, _py_f_1d, events=_lv_event, args=_params).y, _MatF64)
+assert_type(solve_ivp(_lv_vec, _py_f_1d, _py_f_1d, events=_lv_event, vectorized=True, args=(1.5, 1, 3, 1)).y, _MatF64)
+assert_type(solve_ivp(_lotkavolterra, _py_f_1d, _py_f_1d, method="Radau", jac=_lv_jac, args=(1.5, 1, 3, 1)).y, _MatF64)
+assert_type(solve_ivp(_exponential_decay, _py_f_1d, _py_f_1d, method="BDF", jac=_i64_2d).y, _MatF64)
+assert_type(solve_ivp(_exponential_decay, _py_f_1d, _py_f_1d, method="LSODA", jac=_decay_jac).y, _MatF64)
+assert_type(solve_ivp(_exponential_decay, _py_f_1d, _py_f_1d, method="BDF", jac=_i64_csc).y, _MatF64)
+assert_type(solve_ivp(_exponential_decay, _py_f_1d, _py_f_1d, method="BDF", jac_sparsity=_i64_csc).y, _MatF64)
 
 ###
 
@@ -109,18 +109,16 @@ def _deriv_vec(t: float, y: onp.ArrayND[np.float64 | np.complex128]) -> onp.Arra
 @type_check_only
 def _deriv_mat(t: float, y: _MatC128) -> _MatC128: ...
 
-assert_type(solve_ivp(_deriv_vec, _list_float, _list_complex).y, _MatC128)
-assert_type(solve_ivp(_deriv_vec, _list_float, _vec_c128).y, _MatC128)
-assert_type(solve_ivp(_deriv_vec, _list_float, _arr_c128).y, _MatC128)
+assert_type(solve_ivp(_deriv_vec, _py_f_1d, _py_c_1d).y, _MatC128)
+assert_type(solve_ivp(_deriv_vec, _py_f_1d, _vec_c128).y, _MatC128)
+assert_type(solve_ivp(_deriv_vec, _py_f_1d, _arr_c128).y, _MatC128)
 
-assert_type(solve_ivp(_deriv_vec, _list_float, _arr_c128, t_eval=_list_float).y, _MatC128)
-assert_type(solve_ivp(_deriv_vec, _list_float, _list_complex, t_eval=_vec_f64).y, _MatC128)
-assert_type(solve_ivp(_deriv_vec, _list_float, _vec_c128, t_eval=_arr_f64).y, _MatC128)
+assert_type(solve_ivp(_deriv_vec, _py_f_1d, _arr_c128, t_eval=_py_f_1d).y, _MatC128)
+assert_type(solve_ivp(_deriv_vec, _py_f_1d, _py_c_1d, t_eval=_vec_f64).y, _MatC128)
+assert_type(solve_ivp(_deriv_vec, _py_f_1d, _vec_c128, t_eval=_arr_f64).y, _MatC128)
 
-assert_type(solve_ivp(_rot, _list_float, _list_complex, events=_rot_event, args=(1.0,)).y, _MatC128)
-assert_type(solve_ivp(_rot, _list_float, _list_complex, events=_rot_event, args=_params).y, _MatC128)
-assert_type(solve_ivp(_deriv_mat, _list_float, _list_complex, vectorized=True).y, _MatC128)
-assert_type(solve_ivp(_rot_vec, _list_float, _list_complex, events=_rot_event, vectorized=True, args=(1.0,)).y, _MatC128)
-assert_type(
-    solve_ivp(_deriv_vec, _list_float, _list_complex, dense_output=True).sol, OdeSolution[DenseOutput[np.complex128]] | Any
-)
+assert_type(solve_ivp(_rot, _py_f_1d, _py_c_1d, events=_rot_event, args=(1.0,)).y, _MatC128)
+assert_type(solve_ivp(_rot, _py_f_1d, _py_c_1d, events=_rot_event, args=_params).y, _MatC128)
+assert_type(solve_ivp(_deriv_mat, _py_f_1d, _py_c_1d, vectorized=True).y, _MatC128)
+assert_type(solve_ivp(_rot_vec, _py_f_1d, _py_c_1d, events=_rot_event, vectorized=True, args=(1.0,)).y, _MatC128)
+assert_type(solve_ivp(_deriv_vec, _py_f_1d, _py_c_1d, dense_output=True).sol, OdeSolution[DenseOutput[np.complex128]] | Any)

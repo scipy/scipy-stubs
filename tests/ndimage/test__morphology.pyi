@@ -32,9 +32,9 @@ from scipy.ndimage import (
 
 ###
 
-_b_1d: onp.Array1D[np.bool]
-_b_2d: onp.Array2D[np.bool]
-_b_nd: onp.ArrayND[np.bool]
+_bool_1d: onp.Array1D[np.bool]
+_bool_2d: onp.Array2D[np.bool]
+_bool_nd: onp.ArrayND[np.bool]
 
 _u32_2d: onp.Array2D[np.uint32]
 _i32_2d: onp.Array2D[np.int32]
@@ -57,22 +57,22 @@ _i32_1d: onp.Array1D[np.int32]
 ###
 
 # iterate_structure
-assert_type(iterate_structure(_b_1d, 1), onp.Array1D[np.bool])
-assert_type(iterate_structure(_b_2d, 1), onp.Array2D[np.bool])
-assert_type(iterate_structure(_b_nd, 1), onp.ArrayND[np.bool])
-assert_type(iterate_structure(_b_1d, 1, origin=0), onp.Array1D[np.bool])
-assert_type(iterate_structure(_b_2d, 1, origin=0), onp.Array2D[np.bool])
-assert_type(iterate_structure(_b_nd, 1, origin=0), onp.ArrayND[np.bool])
-assert_type(iterate_structure(_b_nd, 1, origin=_i32), onp.ArrayND[np.bool])
+assert_type(iterate_structure(_bool_1d, 1), onp.Array1D[np.bool])
+assert_type(iterate_structure(_bool_2d, 1), onp.Array2D[np.bool])
+assert_type(iterate_structure(_bool_nd, 1), onp.ArrayND[np.bool])
+assert_type(iterate_structure(_bool_1d, 1, origin=0), onp.Array1D[np.bool])
+assert_type(iterate_structure(_bool_2d, 1, origin=0), onp.Array2D[np.bool])
+assert_type(iterate_structure(_bool_nd, 1, origin=0), onp.ArrayND[np.bool])
+assert_type(iterate_structure(_bool_nd, 1, origin=_i32), onp.ArrayND[np.bool])
 assert_type(iterate_structure(_f64_2d, 1), onp.Array2D[np.float64])
 assert_type(iterate_structure(_f64_2d, 1, origin=0), onp.Array2D[np.float64])
 assert_type(iterate_structure(_py_f_2d, 1), onp.ArrayND[Any])
 assert_type(iterate_structure(_py_f_2d, 1, origin=0), onp.ArrayND[Any])
 assert_type(iterate_structure(_f64_2d, 2), onp.Array2D[np.bool])
 assert_type(iterate_structure(_py_f_2d, 2), onp.ArrayND[np.bool])
-assert_type(iterate_structure(_b_2d, _i32), onp.Array2D[np.bool])
-assert_type(iterate_structure(_b_2d, 2, origin=0), tuple[onp.Array2D[np.bool], list[int]])
-assert_type(iterate_structure(_b_2d, _i32, origin=_i32), tuple[onp.Array2D[np.bool], list[np.int32]])
+assert_type(iterate_structure(_bool_2d, _i32), onp.Array2D[np.bool])
+assert_type(iterate_structure(_bool_2d, 2, origin=0), tuple[onp.Array2D[np.bool], list[int]])
+assert_type(iterate_structure(_bool_2d, _i32, origin=_i32), tuple[onp.Array2D[np.bool], list[np.int32]])
 assert_type(iterate_structure(_py_f_2d, 2, origin=_i32), tuple[onp.ArrayND[np.bool], list[np.int32]])
 assert_type(iterate_structure(xp.eye(3), 2), Array)
 assert_type(iterate_structure(xp.eye(3), 2, 0), tuple[Array, list[int]])
@@ -173,9 +173,9 @@ assert_type(binary_fill_holes(_f64_2d, structure=_f64_2d, output=_f64_2d), None)
 assert_type(binary_fill_holes(xp.eye(3)), Array)
 
 # grey_erosion
-assert_type(grey_erosion(_b_1d), onp.Array1D[np.bool])
-assert_type(grey_erosion(_b_2d), onp.Array2D[np.bool])
-assert_type(grey_erosion(_b_nd), onp.ArrayND[np.bool])
+assert_type(grey_erosion(_bool_1d), onp.Array1D[np.bool])
+assert_type(grey_erosion(_bool_2d), onp.Array2D[np.bool])
+assert_type(grey_erosion(_bool_nd), onp.ArrayND[np.bool])
 assert_type(grey_erosion(_f64_1d), onp.Array1D[np.float64])
 assert_type(grey_erosion(_f64_2d), onp.Array2D[np.float64])
 assert_type(grey_erosion(_f64_nd), onp.ArrayND[np.float64])
@@ -193,9 +193,9 @@ assert_type(grey_erosion(_f64_2d, size=3, mode="constant", cval=_i32), onp.Array
 assert_type(grey_erosion(xp.eye(3), 2), Array)
 
 # grey_dilation (same as above)
-assert_type(grey_dilation(_b_1d), onp.Array1D[np.bool])
-assert_type(grey_dilation(_b_2d), onp.Array2D[np.bool])
-assert_type(grey_dilation(_b_nd), onp.ArrayND[np.bool])
+assert_type(grey_dilation(_bool_1d), onp.Array1D[np.bool])
+assert_type(grey_dilation(_bool_2d), onp.Array2D[np.bool])
+assert_type(grey_dilation(_bool_nd), onp.ArrayND[np.bool])
 assert_type(grey_dilation(_f64_1d), onp.Array1D[np.float64])
 assert_type(grey_dilation(_f64_2d), onp.Array2D[np.float64])
 assert_type(grey_dilation(_f64_nd), onp.ArrayND[np.float64])
@@ -212,9 +212,9 @@ assert_type(grey_dilation(_f64_2d, size=(_i32, _i32)), onp.Array2D[np.float64])
 assert_type(grey_dilation(xp.eye(3), 2), Array)
 
 # grey_opening (same as above)
-assert_type(grey_opening(_b_1d), onp.Array1D[np.bool])
-assert_type(grey_opening(_b_2d), onp.Array2D[np.bool])
-assert_type(grey_opening(_b_nd), onp.ArrayND[np.bool])
+assert_type(grey_opening(_bool_1d), onp.Array1D[np.bool])
+assert_type(grey_opening(_bool_2d), onp.Array2D[np.bool])
+assert_type(grey_opening(_bool_nd), onp.ArrayND[np.bool])
 assert_type(grey_opening(_f64_1d), onp.Array1D[np.float64])
 assert_type(grey_opening(_f64_2d), onp.Array2D[np.float64])
 assert_type(grey_opening(_f64_nd), onp.ArrayND[np.float64])
@@ -230,9 +230,9 @@ assert_type(grey_opening(_f64_2d, size=3), onp.Array2D[np.float64])
 assert_type(grey_opening(xp.eye(3), 2), Array)
 
 # grey_closing (same as above)
-assert_type(grey_closing(_b_1d), onp.Array1D[np.bool])
-assert_type(grey_closing(_b_2d), onp.Array2D[np.bool])
-assert_type(grey_closing(_b_nd), onp.ArrayND[np.bool])
+assert_type(grey_closing(_bool_1d), onp.Array1D[np.bool])
+assert_type(grey_closing(_bool_2d), onp.Array2D[np.bool])
+assert_type(grey_closing(_bool_nd), onp.ArrayND[np.bool])
 assert_type(grey_closing(_f64_1d), onp.Array1D[np.float64])
 assert_type(grey_closing(_f64_2d), onp.Array2D[np.float64])
 assert_type(grey_closing(_f64_nd), onp.ArrayND[np.float64])
@@ -276,9 +276,9 @@ assert_type(morphological_laplace(_f64_2d, size=3), onp.Array2D[np.float64])
 assert_type(morphological_laplace(xp.eye(3), 2), Array)
 
 # white_tophat (same as above)
-assert_type(white_tophat(_b_1d), onp.Array1D[np.bool])
-assert_type(white_tophat(_b_2d), onp.Array2D[np.bool])
-assert_type(white_tophat(_b_nd), onp.ArrayND[np.bool])
+assert_type(white_tophat(_bool_1d), onp.Array1D[np.bool])
+assert_type(white_tophat(_bool_2d), onp.Array2D[np.bool])
+assert_type(white_tophat(_bool_nd), onp.ArrayND[np.bool])
 assert_type(white_tophat(_f64_1d), onp.Array1D[np.float64])
 assert_type(white_tophat(_f64_2d), onp.Array2D[np.float64])
 assert_type(white_tophat(_f64_nd), onp.ArrayND[np.float64])
@@ -294,9 +294,9 @@ assert_type(white_tophat(_f64_2d, size=3), onp.Array2D[np.float64])
 assert_type(white_tophat(xp.eye(3), 2), Array)
 
 # black_tophat (same as above)
-assert_type(black_tophat(_b_1d), onp.Array1D[np.bool])
-assert_type(black_tophat(_b_2d), onp.Array2D[np.bool])
-assert_type(black_tophat(_b_nd), onp.ArrayND[np.bool])
+assert_type(black_tophat(_bool_1d), onp.Array1D[np.bool])
+assert_type(black_tophat(_bool_2d), onp.Array2D[np.bool])
+assert_type(black_tophat(_bool_nd), onp.ArrayND[np.bool])
 assert_type(black_tophat(_f64_1d), onp.Array1D[np.float64])
 assert_type(black_tophat(_f64_2d), onp.Array2D[np.float64])
 assert_type(black_tophat(_f64_nd), onp.ArrayND[np.float64])

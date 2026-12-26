@@ -9,7 +9,7 @@ from scipy.optimize import Bounds, fmin_l_bfgs_b
 
 _f64_1d: np.ndarray[tuple[int], np.dtype[np.float64]]
 _f64_nd: npt.NDArray[np.float64]
-_f_2d: list[list[float]]
+_py_f_2d: list[list[float]]
 _bounds: Bounds
 
 def _f2(theta: npt.NDArray[np.float64], arg1: npt.NDArray[np.float64], arg2: int) -> float: ...
@@ -55,7 +55,7 @@ fmin_l_bfgs_b(_f0, _f64_1d, fprime=_g0)
 fmin_l_bfgs_b(_f0, _f64_1d, approx_grad=1)
 fmin_l_bfgs_b(_f0_nd, _f64_1d, fprime=_g0)
 fmin_l_bfgs_b(_f0_nd, _f64_1d, approx_grad=True)
-fmin_l_bfgs_b(_f0, _f64_1d, approx_grad=True, bounds=_f_2d)
+fmin_l_bfgs_b(_f0, _f64_1d, approx_grad=True, bounds=_py_f_2d)
 fmin_l_bfgs_b(_f0, _f64_1d, approx_grad=True, bounds=_f64_nd)
 fmin_l_bfgs_b(_f0, _f64_1d, approx_grad=True, bounds=_bounds)
 fmin_l_bfgs_b(_f0, _f64_1d, approx_grad=True, bounds=zip(_f64_1d, _f64_1d, strict=True))

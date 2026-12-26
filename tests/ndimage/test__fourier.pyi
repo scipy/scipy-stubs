@@ -19,9 +19,9 @@ _c128_nd: npt.NDArray[np.complex128]
 
 _i64: np.int64
 
-_int_2d: list[list[int]]
-_float_2d: list[list[float]]
-_complex_2d: list[list[complex]]
+_py_i_2d: list[list[int]]
+_py_f_2d: list[list[float]]
+_py_c_2d: list[list[complex]]
 
 type _OutputArray = onp.Array2D[np.complex64]
 type _OutputArrayND = onp.ArrayND[np.complex64]
@@ -38,9 +38,9 @@ assert_type(fourier_gaussian(_f32_nd, 4), onp.ArrayND[np.float32])
 assert_type(fourier_gaussian(_f64_nd, 4), onp.ArrayND[np.float64])
 assert_type(fourier_gaussian(_c64_nd, 4), onp.ArrayND[np.complex64])
 assert_type(fourier_gaussian(_c128_nd, 4), onp.ArrayND[np.complex128])
-assert_type(fourier_gaussian(_int_2d, 4), onp.ArrayND[np.float64])
-assert_type(fourier_gaussian(_float_2d, 4), onp.ArrayND[np.float64])
-assert_type(fourier_gaussian(_complex_2d, 4), onp.ArrayND[np.complex128])
+assert_type(fourier_gaussian(_py_i_2d, 4), onp.ArrayND[np.float64])
+assert_type(fourier_gaussian(_py_f_2d, 4), onp.ArrayND[np.float64])
+assert_type(fourier_gaussian(_py_c_2d, 4), onp.ArrayND[np.complex128])
 assert_type(fourier_gaussian(_f64_nd, 4, axis=_i64), onp.ArrayND[np.float64])
 
 assert_type(fourier_gaussian(_i8_nd, 4, output=_output_array), _OutputArray)
@@ -49,9 +49,9 @@ assert_type(fourier_gaussian(_f32_nd, 4, output=_output_array), _OutputArray)
 assert_type(fourier_gaussian(_f64_nd, 4, output=_output_array), _OutputArray)
 assert_type(fourier_gaussian(_c64_nd, 4, output=_output_array), _OutputArray)
 assert_type(fourier_gaussian(_c128_nd, 4, output=_output_array), _OutputArray)
-assert_type(fourier_gaussian(_int_2d, 4, output=_output_array), _OutputArray)
-assert_type(fourier_gaussian(_float_2d, 4, output=_output_array), _OutputArray)
-assert_type(fourier_gaussian(_complex_2d, 4, output=_output_array), _OutputArray)
+assert_type(fourier_gaussian(_py_i_2d, 4, output=_output_array), _OutputArray)
+assert_type(fourier_gaussian(_py_f_2d, 4, output=_output_array), _OutputArray)
+assert_type(fourier_gaussian(_py_c_2d, 4, output=_output_array), _OutputArray)
 
 assert_type(fourier_gaussian(_i8_nd, 4, output=_output_sctype), _OutputArrayND)
 fourier_gaussian(_f16_nd, 4, output=_output_sctype)  # type:ignore[type-var] # pyright:ignore[reportArgumentType, reportCallIssue] # pyrefly:ignore[no-matching-overload]
@@ -59,9 +59,9 @@ assert_type(fourier_gaussian(_f32_nd, 4, output=_output_sctype), _OutputArrayND)
 assert_type(fourier_gaussian(_f64_nd, 4, output=_output_sctype), _OutputArrayND)
 assert_type(fourier_gaussian(_c64_nd, 4, output=_output_sctype), _OutputArrayND)
 assert_type(fourier_gaussian(_c128_nd, 4, output=_output_sctype), _OutputArrayND)
-assert_type(fourier_gaussian(_int_2d, 4, output=_output_sctype), _OutputArrayND)
-assert_type(fourier_gaussian(_float_2d, 4, output=_output_sctype), _OutputArrayND)
-assert_type(fourier_gaussian(_complex_2d, 4, output=_output_sctype), _OutputArrayND)
+assert_type(fourier_gaussian(_py_i_2d, 4, output=_output_sctype), _OutputArrayND)
+assert_type(fourier_gaussian(_py_f_2d, 4, output=_output_sctype), _OutputArrayND)
+assert_type(fourier_gaussian(_py_c_2d, 4, output=_output_sctype), _OutputArrayND)
 assert_type(fourier_gaussian(xp.eye(3), 1.0), Array)
 
 ###
@@ -96,9 +96,9 @@ assert_type(fourier_shift(_f32_nd, 4), onp.ArrayND[np.complex128])
 assert_type(fourier_shift(_f64_nd, 4), onp.ArrayND[np.complex128])
 assert_type(fourier_shift(_c64_nd, 4), onp.ArrayND[np.complex64])
 assert_type(fourier_shift(_c128_nd, 4), onp.ArrayND[np.complex128])
-assert_type(fourier_shift(_int_2d, 4), onp.ArrayND[np.complex128])
-assert_type(fourier_shift(_float_2d, 4), onp.ArrayND[np.complex128])
-assert_type(fourier_shift(_complex_2d, 4), onp.ArrayND[np.complex128])
+assert_type(fourier_shift(_py_i_2d, 4), onp.ArrayND[np.complex128])
+assert_type(fourier_shift(_py_f_2d, 4), onp.ArrayND[np.complex128])
+assert_type(fourier_shift(_py_c_2d, 4), onp.ArrayND[np.complex128])
 assert_type(fourier_shift(_f64_nd, 4, axis=_i64), onp.ArrayND[np.complex128])
 
 assert_type(fourier_shift(_i8_nd, 4, output=_output_array), _OutputArray)
@@ -107,9 +107,9 @@ assert_type(fourier_shift(_f32_nd, 4, output=_output_array), _OutputArray)
 assert_type(fourier_shift(_f64_nd, 4, output=_output_array), _OutputArray)
 assert_type(fourier_shift(_c64_nd, 4, output=_output_array), _OutputArray)
 assert_type(fourier_shift(_c128_nd, 4, output=_output_array), _OutputArray)
-assert_type(fourier_shift(_int_2d, 4, output=_output_array), _OutputArray)
-assert_type(fourier_shift(_float_2d, 4, output=_output_array), _OutputArray)
-assert_type(fourier_shift(_complex_2d, 4, output=_output_array), _OutputArray)
+assert_type(fourier_shift(_py_i_2d, 4, output=_output_array), _OutputArray)
+assert_type(fourier_shift(_py_f_2d, 4, output=_output_array), _OutputArray)
+assert_type(fourier_shift(_py_c_2d, 4, output=_output_array), _OutputArray)
 
 assert_type(fourier_shift(_i8_nd, 4, output=_output_sctype), _OutputArrayND)
 fourier_shift(_f16_nd, 4, output=_output_sctype)  # type:ignore[type-var] # pyright:ignore[reportArgumentType, reportCallIssue] # pyrefly:ignore[no-matching-overload]
@@ -117,7 +117,7 @@ assert_type(fourier_shift(_f32_nd, 4, output=_output_sctype), _OutputArrayND)
 assert_type(fourier_shift(_f64_nd, 4, output=_output_sctype), _OutputArrayND)
 assert_type(fourier_shift(_c64_nd, 4, output=_output_sctype), _OutputArrayND)
 assert_type(fourier_shift(_c128_nd, 4, output=_output_sctype), _OutputArrayND)
-assert_type(fourier_shift(_int_2d, 4, output=_output_sctype), _OutputArrayND)
-assert_type(fourier_shift(_float_2d, 4, output=_output_sctype), _OutputArrayND)
-assert_type(fourier_shift(_complex_2d, 4, output=_output_sctype), _OutputArrayND)
+assert_type(fourier_shift(_py_i_2d, 4, output=_output_sctype), _OutputArrayND)
+assert_type(fourier_shift(_py_f_2d, 4, output=_output_sctype), _OutputArrayND)
+assert_type(fourier_shift(_py_c_2d, 4, output=_output_sctype), _OutputArrayND)
 assert_type(fourier_shift(xp.eye(3), 1.0), Array)

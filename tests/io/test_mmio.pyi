@@ -15,8 +15,8 @@ _str_io: io.StringIO
 _str_file: FileLike[str]
 _bytes_reader: SupportsRead[bytes]
 
-_arr_f64_2d: onp.Array2D[np.float64]
-_arr_u64_2d: onp.Array2D[np.uint64]
+_f64_2d: onp.Array2D[np.float64]
+_u64_2d: onp.Array2D[np.uint64]
 _coo_f64_2d: coo_array[np.float64] | coo_matrix[np.float64]
 
 ###
@@ -42,7 +42,7 @@ assert_type(mmread(_bytes_reader, spmatrix=False), coo_array[Any, tuple[int, int
 mmread(_str_file, spmatrix=False)  # type: ignore[call-overload]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
 
 # mmwrite
-assert_type(mmwrite("file_out.mtx", _arr_f64_2d), None)
+assert_type(mmwrite("file_out.mtx", _f64_2d), None)
 assert_type(mmwrite("file_out.mtx", _coo_f64_2d), None)
-assert_type(mmwrite("file_out.mtx", _arr_u64_2d, field="unsigned-integer"), None)
-assert_type(mmwrite("file_out.mtx", _arr_f64_2d, field=mminfo("file.mtx")[4]), None)
+assert_type(mmwrite("file_out.mtx", _u64_2d, field="unsigned-integer"), None)
+assert_type(mmwrite("file_out.mtx", _f64_2d, field=mminfo("file.mtx")[4]), None)

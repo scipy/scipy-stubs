@@ -5,7 +5,7 @@ import optype.numpy as onp
 
 from scipy.optimize import BFGS, SR1, HessianUpdateStrategy
 
-_arr_1d: onp.Array1D[np.float64]
+_f64_1d: onp.Array1D[np.float64]
 _obj: object
 
 ###
@@ -25,8 +25,8 @@ assert_type(BFGS(), BFGS)
 assert_type(BFGS(exception_strategy="skip_update"), BFGS)
 assert_type(BFGS(exception_strategy="damp_update", min_curvature=1e-4), BFGS)
 assert_type(_bfgs.get_matrix(), onp.Array2D[np.float64])
-assert_type(_bfgs.dot(_arr_1d), onp.Array1D[np.float64])
-assert_type(_bfgs @ _arr_1d, onp.Array1D[np.float64])
+assert_type(_bfgs.dot(_f64_1d), onp.Array1D[np.float64])
+assert_type(_bfgs @ _f64_1d, onp.Array1D[np.float64])
 
 ###
 # SR1
@@ -35,4 +35,4 @@ _sr1: SR1
 assert_type(SR1(), SR1)
 assert_type(SR1(min_denominator=1e-10), SR1)
 assert_type(_sr1.get_matrix(), onp.Array2D[np.float64])
-assert_type(_sr1.dot(_arr_1d), onp.Array1D[np.float64])
+assert_type(_sr1.dot(_f64_1d), onp.Array1D[np.float64])

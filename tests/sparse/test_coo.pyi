@@ -31,7 +31,7 @@ _f32_2d: onp.Array2D[np.float32]
 _f64_2d: onp.Array2D[np.float64]
 _c64_2d: onp.Array2D[np.complex64]
 _c128_2d: onp.Array2D[np.complex128]
-_b_2d: onp.Array2D[np.bool]
+_bool_2d: onp.Array2D[np.bool]
 _i_2d: onp.Array2D[np.intp]
 
 ###
@@ -143,7 +143,7 @@ assert_type(_coo_arr[_intp, _intp], _ScalarType)
 assert_type(_coo_3d[_intp], coo_array[_ScalarType])
 assert_type(_coo_3d[_intp, _intp, _intp], _ScalarType)
 assert_type(_coo_vec[_i32_1d], coo_array[_ScalarType, tuple[int]])
-assert_type(_coo_arr[_b_2d], coo_array[_ScalarType])
+assert_type(_coo_arr[_bool_2d], coo_array[_ScalarType])
 assert_type(_coo_arr[_coo_arr > 0], coo_array[_ScalarType])
 assert_type(_coo_arr[:, _i32_1d], coo_array[_ScalarType, tuple[int, int]])
 assert_type(_coo_arr[0, :, None], coo_array[_ScalarType] | Any)

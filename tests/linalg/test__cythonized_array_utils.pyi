@@ -14,7 +14,7 @@ from scipy.linalg import ishermitian, issymmetric
 
 _f32: np.float32
 
-_b1_2d: onp.Array2D[np.bool]
+_bool_2d: onp.Array2D[np.bool]
 _f64_2d: onp.Array2D[np.float64]
 _c128_2d: onp.Array2D[np.complex128]
 _f64_3d: onp.Array3D[np.float64]
@@ -23,7 +23,7 @@ _f64_nd: onp.ArrayND[np.float64]
 ###
 # issymmetric
 
-assert_type(issymmetric(_b1_2d), bool)
+assert_type(issymmetric(_bool_2d), bool)
 assert_type(issymmetric(_f64_2d), bool)
 assert_type(issymmetric(_f64_2d, atol=1e-6), bool)
 assert_type(issymmetric(_f64_2d, rtol=1e-6), bool)
@@ -35,7 +35,7 @@ assert_type(issymmetric(xp.eye(3)), Array)
 ###
 # ishermitian
 
-assert_type(ishermitian(_b1_2d), bool)
+assert_type(ishermitian(_bool_2d), bool)
 assert_type(ishermitian(_c128_2d), bool)
 assert_type(ishermitian(_c128_2d, atol=1e-6), bool)
 assert_type(ishermitian(_c128_2d, rtol=1e-6), bool)

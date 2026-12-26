@@ -17,7 +17,7 @@ _i64_0d: np.int64
 _f32_0d: np.float32
 _f64_0d: np.float64
 
-_py_float_1d: list[float]
+_py_f_1d: list[float]
 _i8_1d: onp.Array1D[np.int8]
 _f16_1d: onp.Array1D[np.float16]
 _f32_1d: onp.Array1D[np.float32]
@@ -25,7 +25,7 @@ _f64_1d: onp.Array1D[np.float64]
 _floating_1d: onp.Array1D[npc.floating]
 _f80_1d: onp.Array1D[np.float128]
 
-_py_float_2d: list[list[float]]
+_py_f_2d: list[list[float]]
 _i8_2d: onp.Array2D[np.int8]
 _f16_2d: onp.Array2D[np.float16]
 _f32_2d: onp.Array2D[np.float32]
@@ -43,7 +43,7 @@ _ax: Axes
 
 # yeojohnson_llf
 
-assert_type(yeojohnson_llf(0.5, _py_float_1d), np.float64)
+assert_type(yeojohnson_llf(0.5, _py_f_1d), np.float64)
 assert_type(yeojohnson_llf(0.5, _i8_1d), np.float64)
 assert_type(yeojohnson_llf(0.5, _f16_1d), np.float16)
 assert_type(yeojohnson_llf(0.5, _f32_1d), np.float32)
@@ -51,31 +51,31 @@ assert_type(yeojohnson_llf(0.5, _f64_1d), np.float64)
 assert_type(yeojohnson_llf(0.5, _floating_1d), npc.floating)
 assert_type(yeojohnson_llf(0.5, _f80_1d), np.float128)
 
-assert_type(yeojohnson_llf(0.5, _py_float_1d, axis=None), np.float64)
+assert_type(yeojohnson_llf(0.5, _py_f_1d, axis=None), np.float64)
 assert_type(yeojohnson_llf(0.5, _i8_1d, axis=None), np.float64)
 assert_type(yeojohnson_llf(0.5, _f16_1d, axis=None), np.float16)
 assert_type(yeojohnson_llf(0.5, _f32_1d, axis=None), np.float32)
 assert_type(yeojohnson_llf(0.5, _f64_1d, axis=None), np.float64)
 
-assert_type(yeojohnson_llf(0.5, _py_float_1d, keepdims=True), onp.ArrayND[np.float64])
+assert_type(yeojohnson_llf(0.5, _py_f_1d, keepdims=True), onp.ArrayND[np.float64])
 assert_type(yeojohnson_llf(0.5, _i8_1d, keepdims=True), onp.ArrayND[np.float64])
 assert_type(yeojohnson_llf(0.5, _f16_1d, keepdims=True), onp.ArrayND[np.float16])
 assert_type(yeojohnson_llf(0.5, _f32_1d, keepdims=True), onp.ArrayND[np.float32])
 assert_type(yeojohnson_llf(0.5, _f64_1d, keepdims=True), onp.ArrayND[np.float64])
 
-assert_type(yeojohnson_llf(0.5, _py_float_2d), onp.Array1D[np.float64])
+assert_type(yeojohnson_llf(0.5, _py_f_2d), onp.Array1D[np.float64])
 assert_type(yeojohnson_llf(0.5, _i8_2d), onp.Array1D[np.float64])
 assert_type(yeojohnson_llf(0.5, _f16_2d), onp.Array1D[np.float16])
 assert_type(yeojohnson_llf(0.5, _f32_2d), onp.Array1D[np.float32])
 assert_type(yeojohnson_llf(0.5, _f64_2d), onp.Array1D[np.float64])
 
-assert_type(yeojohnson_llf(0.5, _py_float_2d, axis=None), np.float64)
+assert_type(yeojohnson_llf(0.5, _py_f_2d, axis=None), np.float64)
 assert_type(yeojohnson_llf(0.5, _i8_2d, axis=None), np.float64)
 assert_type(yeojohnson_llf(0.5, _f16_2d, axis=None), np.float16)
 assert_type(yeojohnson_llf(0.5, _f32_2d, axis=None), np.float32)
 assert_type(yeojohnson_llf(0.5, _f64_2d, axis=None), np.float64)
 
-assert_type(yeojohnson_llf(0.5, _py_float_2d, keepdims=True), onp.ArrayND[np.float64])
+assert_type(yeojohnson_llf(0.5, _py_f_2d, keepdims=True), onp.ArrayND[np.float64])
 assert_type(yeojohnson_llf(0.5, _i8_2d, axis=(0, 1), keepdims=True), onp.ArrayND[np.float64])
 assert_type(yeojohnson_llf(0.5, _f16_2d, keepdims=True), onp.ArrayND[np.float16])
 assert_type(yeojohnson_llf(0.5, _f32_2d, keepdims=True), onp.ArrayND[np.float32])
@@ -103,14 +103,14 @@ assert_type(yeojohnson(_f64_1d, 0.1), onp.Array1D[np.float64])
 assert_type(yeojohnson(_f32_0d, 0.1), onp.Array0D[np.float32])
 assert_type(yeojohnson(_f32_1d, _f64_0d), onp.Array1D[np.float64])
 assert_type(yeojohnson(2.0, 0.1), onp.Array0D[np.float64])
-assert_type(yeojohnson(_py_float_2d, 0.1), onp.ArrayND[np.float64, tuple[int] | tuple[Any, ...]])
+assert_type(yeojohnson(_py_f_2d, 0.1), onp.ArrayND[np.float64, tuple[int] | tuple[Any, ...]])
 
 assert_type(yeojohnson(_f80_1d), tuple[onp.Array1D[np.longdouble], np.longdouble])
 assert_type(yeojohnson(_f80_1d, 0.1), onp.Array1D[np.float128])
 
 # yeojohnson_normmax
 
-assert_type(yeojohnson_normmax(_py_float_1d), np.float64)
+assert_type(yeojohnson_normmax(_py_f_1d), np.float64)
 assert_type(yeojohnson_normmax(_i8_1d), np.float64)
 assert_type(yeojohnson_normmax(_f16_1d), np.float64)
 assert_type(yeojohnson_normmax(_f32_1d), np.float64)

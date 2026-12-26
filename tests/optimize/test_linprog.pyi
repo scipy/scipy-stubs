@@ -13,7 +13,7 @@ _c: list[float]
 
 _bound: Bound
 _bounds: Sequence[Bound]
-_i_1d: list[int]
+_py_i_1d: list[int]
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 _f64_csr: csr_array[np.float64]
@@ -42,7 +42,7 @@ assert_subtype[OptimizeResult[np.float64]](linprog(_c, bounds=_f64_2d, method="r
 assert_subtype[OptimizeResult[np.float64]](linprog(_c, bounds=_f64_2d, method="simplex"))  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_subtype[OptimizeResult[np.float64]](linprog(_c, A_ub=_f64_csr, b_ub=_f64_1d, bounds=_f64_2d, method=_method))
 assert_subtype[OptimizeResult[np.float64]](linprog(_c, method="highs", options={"mip_rel_gap": 1e-3}))
-assert_subtype[OptimizeResult[np.float64]](linprog(_c, integrality=_i_1d))
+assert_subtype[OptimizeResult[np.float64]](linprog(_c, integrality=_py_i_1d))
 assert_subtype[OptimizeResult[np.float64]](linprog(1.0, A_ub=[[1.0]], b_ub=1.0, A_eq=[[1.0]], b_eq=1.0))
 assert_subtype[OptimizeResult[np.float64]](linprog(_c, options=_options))
 assert_subtype[OptimizeResult[np.float64]](linprog(_c, method=_method, options=_options))

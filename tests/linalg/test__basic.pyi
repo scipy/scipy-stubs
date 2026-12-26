@@ -27,7 +27,7 @@ from scipy.linalg import (
 
 ###
 
-_b1_nd: onp.ArrayND[np.bool]
+_bool_nd: onp.ArrayND[np.bool]
 
 _i8_1d: onp.Array1D[np.int8]
 _i8_2d: onp.Array2D[np.int8]
@@ -446,7 +446,7 @@ assert_type(inv(_py_i_3d), onp.Array3D[np.float64])
 assert_type(inv(_py_f_3d), onp.Array3D[np.float64])
 assert_type(inv(_py_c_3d), onp.Array3D[np.complex128])
 
-assert_subtype[onp.ArrayND[np.float32]](inv(_b1_nd))
+assert_subtype[onp.ArrayND[np.float32]](inv(_bool_nd))
 assert_subtype[onp.ArrayND[np.float32]](inv(_i8_nd))
 assert_subtype[onp.ArrayND[np.float32]](inv(_f16_nd))
 assert_subtype[onp.ArrayND[np.float32]](inv(_f32_nd))
