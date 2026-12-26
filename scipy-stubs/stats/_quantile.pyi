@@ -6,6 +6,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._typing import NanPolicy
+from scipy._typing import XPArray
 
 ###
 
@@ -32,6 +33,17 @@ type _JustND = tuple[Never, Never, Never, Never]
 # NOTE: And of course, Pyright reports a different overload error (obvously a false positive) for `estimated_cdf` on `numpy<2.1`
 # pyright: reportOverlappingOverload=false
 
+@overload  # array API
+def quantile[ArrayT: XPArray](
+    x: ArrayT,
+    p: XPArray | op.JustFloat,
+    *,
+    method: _QuantileMethodAll = "linear",
+    axis: int | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool | None = None,
+    weights: XPArray | None = None,
+) -> ArrayT: ...
 @overload  # ?d T, 0d float  (workaround)
 def quantile[FloatT: npc.floating](
     x: onp.ArrayND[FloatT, _JustND],
@@ -199,6 +211,16 @@ def quantile(
 ) -> np.float64 | Any: ...
 
 #
+@overload  # array API
+def estimated_cdf[ArrayT: XPArray](
+    x: ArrayT,
+    y: XPArray | op.JustFloat | op.JustInt,
+    *,
+    method: _QuantileMethod = "linear",
+    axis: int | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool | None = None,
+) -> ArrayT: ...
 @overload  # ?d T, 0d float (workaround)
 def estimated_cdf[FloatT: npc.floating](
     x: onp.ArrayND[FloatT, _JustND],

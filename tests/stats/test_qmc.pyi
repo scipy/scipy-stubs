@@ -2,9 +2,11 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
+from array_api_strict._array_object import Array
 
 from scipy.stats import qmc
 from scipy.stats.qmc import Halton, LatinHypercube, MultinomialQMC, MultivariateNormalQMC, PoissonDisk, QMCEngine, Sobol
@@ -20,6 +22,7 @@ _engine: QMCEngine[np.float64]
 
 qmc.scale(_f64_nd, 0, 1)
 qmc.scale(_f64_2d, 0, 1)
+assert_type(qmc.scale(xp.zeros((3, 2)), 1, 2), Array)
 
 assert_type(qmc.discrepancy(_f64_2d), float)
 assert_type(qmc.discrepancy(_f64_2d, iterative=True, method="MD", workers=2), float)

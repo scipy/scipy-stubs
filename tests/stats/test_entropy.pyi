@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.stats import differential_entropy, entropy
 
@@ -173,6 +175,7 @@ assert_type(entropy(_f64_any), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(entropy(_f32_any), np.float32 | Any)  # pyrefly:ignore[assert-type]
 assert_type(entropy(f64_1d, base=f32_0d), np.float64)
 assert_type(entropy(f32_1d, base=f64_0d), np.float32)
+assert_type(entropy(xp.ones(3)), Array)
 
 ###
 # differential_entropy
@@ -238,3 +241,4 @@ assert_type(differential_entropy(_i8_any), np.float64 | Any)  # pyrefly:ignore[a
 assert_type(differential_entropy(f64_1d, base=f32_0d), np.float64)
 assert_type(differential_entropy(f32_1d, base=f64_0d), np.float32)
 assert_type(differential_entropy(f64_1d, window_length=i8_0d), np.float64)
+assert_type(differential_entropy(xp.ones(3)), Array)

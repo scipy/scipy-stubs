@@ -1,7 +1,9 @@
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.stats import variation
 
@@ -158,3 +160,4 @@ assert_type(variation(_f80_nd, keepdims=True), onp.ArrayND[np.float128])
 
 assert_type(variation(_f64_2d, axis=_i64), onp.ArrayND[np.float64 | Any] | Any)
 assert_type(variation(_f64_2d, ddof=_i64), onp.ArrayND[np.float64 | Any] | Any)
+assert_type(variation(xp.ones(3)), Array)

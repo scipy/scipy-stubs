@@ -3,9 +3,11 @@
 from collections.abc import Callable
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
+from array_api_strict._array_object import Array
 from matplotlib.axes import Axes
 
 from scipy.optimize import OptimizeResult
@@ -88,6 +90,7 @@ assert_type(boxcox_llf(0.5, _f32_nd), np.float32 | Any)  # pyrefly:ignore[assert
 assert_type(boxcox_llf(_i64_0d, _f64_1d), np.float64)
 assert_type(boxcox_llf(_f64_0d, _f64_1d), np.float64)
 assert_type(boxcox_llf(_f64_0d, _f32_1d), np.float64 | Any)
+assert_type(boxcox_llf(1, xp.ones(3)), Array)
 
 # boxcox
 

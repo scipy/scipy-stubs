@@ -24,6 +24,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 import optype.typing as opt
 
+from scipy._typing import XPArray
 from scipy.spatial.distance._distance import _Metric
 
 __all__ = [
@@ -389,6 +390,11 @@ def check_random_state(seed: int | npc.integer | numbers.Integral | None = None)
 def check_random_state[AnyRNG: (np.random.Generator, np.random.RandomState)](seed: AnyRNG) -> AnyRNG: ...
 
 #
+@overload  # array API
+def scale[ArrayT: XPArray](
+    sample: ArrayT, l_bounds: onp.ToFloat | XPArray, u_bounds: onp.ToFloat | XPArray, *, reverse: bool = False
+) -> ArrayT: ...
+@overload
 def scale(
     sample: onp.ToFloat2D, l_bounds: onp.ToFloat1D | onp.ToFloat, u_bounds: onp.ToFloat1D | onp.ToFloat, *, reverse: bool = False
 ) -> onp.Array2D[np.float64]: ...

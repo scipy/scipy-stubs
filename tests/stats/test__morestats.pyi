@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 from matplotlib.axes import Axes
 from optype.test import assert_subtype
 
@@ -274,7 +276,9 @@ assert_type(fligner(_f32_1d, _f32_1d, axis=None).statistic, np.float32)
 assert_type(mood(_f32_1d, _f32_1d, None).statistic, np.float32)
 assert_type(wilcoxon(_f32_1d).statistic, np.float32)
 assert_type(kstat(_f32_1d), np.float32)
+assert_type(kstat(xp.ones(3)), Array)
 assert_type(kstatvar(_f32_1d), np.float32)
+assert_type(kstatvar(xp.ones(3)), Array)
 assert_type(false_discovery_control(_f32_1d), onp.Array1D[np.float32])
 assert_type(median_test(_f32_1d, _f32_1d).median, np.float32)
 
@@ -286,3 +290,4 @@ assert_type(false_discovery_control(_f64_2d, axis=None), onp.ArrayND[np.float64]
 assert_type(false_discovery_control(_f32_1d, axis=None), onp.ArrayND[np.float32])
 assert_type(false_discovery_control(_f64_nd), onp.ArrayND[np.float64])
 assert_type(false_discovery_control(0.05), np.float64)
+assert_type(false_discovery_control(xp.ones(3)), Array)

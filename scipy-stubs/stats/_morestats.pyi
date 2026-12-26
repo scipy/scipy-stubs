@@ -13,6 +13,7 @@ from ._distn_infrastructure import rv_continuous_frozen
 from ._resampling import MonteCarloMethod, PermutationMethod
 from ._stats_py import SignificanceResult
 from ._typing import Alternative, BunchMixin, NanPolicy
+from scipy._typing import XPArray
 from scipy.optimize import OptimizeResult
 
 __all__ = [
@@ -63,6 +64,7 @@ type _AsF64_ND = onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool]
 
 type _JustAnyShape = tuple[Never, Never, Never, Never]  # workaround for https://github.com/microsoft/pyright/issues/10232
 type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]  # workaround for pyright on numpy<2.1
+type _XPOrFloat = XPArray | op.JustFloat | op.JustInt
 type _Tuple2[T] = tuple[T, T]
 type _Tuple3[T] = tuple[T, T, T]
 
@@ -251,6 +253,15 @@ def mvsdist(
 ): ...
 
 # NOTE: we assume that explicitly passing `axis` implies that the input is >1d; for 1d input this returns a scalar
+@overload  # array API
+def kstat[ArrayT: XPArray](
+    data: ArrayT,
+    n: _KStatOrder = 2,
+    *,
+    axis: SupportsIndex | tuple[int, ...] | None = None,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> ArrayT: ...
 @overload  # T:f32|f64, axis=None (default)
 def kstat[FloatT: np.float32 | np.float64](
     data: onp.ArrayND[FloatT],
@@ -298,6 +309,15 @@ def kstat(
 ) -> onp.ArrayND[np.float64] | Any: ...
 
 # NOTE: we assume that explicitly passing `axis` implies that the input is >1d; for 1d input this returns a scalar
+@overload  # array API
+def kstatvar[ArrayT: XPArray](
+    data: ArrayT,
+    n: _KStatOrder = 2,
+    *,
+    axis: SupportsIndex | tuple[int, ...] | None = None,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> ArrayT: ...
 @overload  # T:f32|f64, axis=None (default)
 def kstatvar[FloatT: np.float32 | np.float64](
     data: onp.ArrayND[FloatT],
@@ -479,6 +499,15 @@ def ppcc_plot(
 
 # technically this also supports conplex data, but since boxcox is only for real data, we limit to real here as well
 # NOTE: `?d` input is assumed to be 1d (0d result), and `Nd` to be >2d input or a tuple `axis` (>0d result)
+@overload  # array API
+def boxcox_llf[ArrayT: XPArray](
+    lmb: _XPOrFloat,
+    data: ArrayT,
+    *,
+    axis: int | tuple[int, ...] | None = 0,
+    keepdims: bool = False,
+    nan_policy: NanPolicy = "propagate",
+) -> ArrayT: ...
 @overload
 def boxcox_llf[FloatingT: npc.floating](
     lmb: op.JustFloat | op.JustInt,
@@ -603,6 +632,15 @@ def boxcox_llf(
 
 # keep in sync with `boxcox_llf`
 # NOTE: `?d` input is assumed to be 1d (0d result), and `Nd` to be >2d input or a tuple `axis` (>0d result)
+@overload  # array API
+def yeojohnson_llf[ArrayT: XPArray](
+    lmb: _XPOrFloat,
+    data: ArrayT,
+    *,
+    axis: int | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> ArrayT: ...
 @overload
 def yeojohnson_llf[FloatingT: npc.floating](
     lmb: op.JustFloat | op.JustInt,
@@ -1854,6 +1892,10 @@ def median_test(
 ) -> MedianTestResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any, onp.ArrayND[np.int_] | Any]: ...
 
 #
+@overload  # array API
+def false_discovery_control[ArrayT: XPArray](
+    ps: ArrayT, *, axis: SupportsIndex | None = 0, method: Literal["bh", "by"] = "bh"
+) -> ArrayT: ...
 @overload  # 0d
 def false_discovery_control(
     ps: onp.ToFloat, *, axis: SupportsIndex | None = 0, method: Literal["bh", "by"] = "bh"

@@ -8,14 +8,17 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._typing import NanPolicy
+from scipy._typing import XPArray
 
 __all__ = ["circmean", "circmedian", "circstd", "circvar", "directional_stats"]
 
 ###
 
-_DirectionT_co = TypeVar("_DirectionT_co", bound=onp.ArrayND[npc.inexact], default=onp.ArrayND[np.float64 | Any], covariant=True)
+_DirectionT_co = TypeVar(
+    "_DirectionT_co", bound=onp.ArrayND[npc.inexact] | XPArray, default=onp.ArrayND[np.float64 | Any], covariant=True
+)
 _LengthT_co = TypeVar(
-    "_LengthT_co", bound=npc.floating | onp.ArrayND[npc.floating], default=onp.ArrayND[np.float64 | Any], covariant=True
+    "_LengthT_co", bound=npc.floating | onp.ArrayND[npc.floating] | XPArray, default=onp.ArrayND[np.float64 | Any], covariant=True
 )
 
 type _AsF64 = op.JustFloat | int | npc.integer
@@ -33,6 +36,17 @@ class DirectionalStats(Generic[_DirectionT_co, _LengthT_co]):
     def __init__(self, /, mean_direction: _DirectionT_co, mean_resultant_length: _LengthT_co) -> None: ...
 
 #
+@overload  # array API
+def circmedian[ArrayT: XPArray](
+    sample: ArrayT,
+    *,
+    convention: _CircularConvention = "arc-distance",
+    high: onp.ToFloat = 6.283_185_307_179_586,
+    low: onp.ToFloat = 0,
+    axis: SupportsIndex | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> ArrayT: ...
 @overload  # ?d  (workaround)
 def circmedian(
     sample: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
@@ -101,6 +115,16 @@ def circmedian(
 ) -> Any: ...
 
 # NOTE: we assume that explicitly passing `axis` implies that the input is >1d; for 1d input this returns a scalar
+@overload  # array API
+def circmean[ArrayT: XPArray](
+    samples: ArrayT,
+    high: onp.ToFloat = 6.283_185_307_179_586,
+    low: onp.ToFloat = 0,
+    axis: SupportsIndex | tuple[int, ...] | None = None,
+    nan_policy: NanPolicy = "propagate",
+    *,
+    keepdims: bool = False,
+) -> ArrayT: ...
 @overload  # T:f32|f64, axis=None (default)
 def circmean[FloatT: np.float32 | np.float64](
     samples: FloatT | onp.ArrayND[FloatT],
@@ -153,6 +177,16 @@ def circmean(
 ) -> onp.ArrayND[np.float64] | Any: ...
 
 # NOTE: we assume that explicitly passing `axis` implies that the input is >1d; for 1d input this returns a scalar
+@overload  # array API
+def circvar[ArrayT: XPArray](
+    samples: ArrayT,
+    high: onp.ToFloat = 6.283_185_307_179_586,
+    low: onp.ToFloat = 0,
+    axis: SupportsIndex | tuple[int, ...] | None = None,
+    nan_policy: NanPolicy = "propagate",
+    *,
+    keepdims: bool = False,
+) -> ArrayT: ...
 @overload  # T:f32|f64, axis=None (default)
 def circvar[FloatT: np.float32 | np.float64](
     samples: FloatT | onp.ArrayND[FloatT],
@@ -205,6 +239,17 @@ def circvar(
 ) -> onp.ArrayND[np.float64] | Any: ...
 
 # NOTE: we assume that explicitly passing `axis` implies that the input is >1d; for 1d input this returns a scalar
+@overload  # array API
+def circstd[ArrayT: XPArray](
+    samples: ArrayT,
+    high: onp.ToFloat = 6.283_185_307_179_586,
+    low: onp.ToFloat = 0,
+    axis: SupportsIndex | tuple[int, ...] | None = None,
+    nan_policy: NanPolicy = "propagate",
+    *,
+    normalize: bool = False,
+    keepdims: bool = False,
+) -> ArrayT: ...
 @overload  # T:f32|f64, axis=None (default)
 def circstd[FloatT: np.float32 | np.float64](
     samples: FloatT | onp.ArrayND[FloatT],
@@ -262,6 +307,10 @@ def circstd(
 ) -> onp.ArrayND[np.float64] | Any: ...
 
 # NOTE: `?d` input can be 2d (0d length), but `Nd` input is mostly >3d (>0d length)
+@overload  # array API
+def directional_stats[ArrayT: XPArray](
+    samples: ArrayT, *, axis: SupportsIndex = 0, normalize: bool = True
+) -> DirectionalStats[ArrayT, ArrayT]: ...
 @overload  # ?d +T@floating
 def directional_stats[ScalarT: npc.floating](
     samples: onp.ArrayND[ScalarT, _JustAnyShape] | Sequence[onp.ArrayND[ScalarT, _JustAnyShape]],
