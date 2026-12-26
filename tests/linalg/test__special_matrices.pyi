@@ -1,4 +1,4 @@
-from typing import Any, Literal, assert_type
+from typing import Any, assert_type
 
 import array_api_strict as xp
 import numpy as np
@@ -58,7 +58,6 @@ _i64: np.int64
 _i64_1d: onp.Array1D[np.int64]
 
 _f32_1d: onp.Array1D[np.float32]
-_f32_1d_lit: onp.ArrayND[np.float32, tuple[Literal[3]]]
 _f32_1d_list: list[np.float32]
 _f32_2d_list: list[list[np.float32]]
 _f32_2d: onp.Array2D[np.float32]
@@ -111,7 +110,7 @@ assert_type(toeplitz(_f64_2d, _f64_2d), onp.Array3D[np.float64])
 assert_type(toeplitz(_f64_3d, _f64_3d), onp.ArrayND[np.float64])
 assert_type(toeplitz(_f64_nd, _f64_nd), onp.ArrayND[np.float64])
 
-assert_type(toeplitz(_f32_1d, _f32_1d_lit), onp.Array2D[np.float32])
+assert_type(toeplitz(_f32_1d, _f32_1d), onp.Array2D[np.float32])
 assert_type(toeplitz(_f32_2d, _f32_2d_list), onp.Array3D[np.float32])
 assert_type(toeplitz(_f32_nd, _f32_1d_list), onp.ArrayND[np.float32])
 

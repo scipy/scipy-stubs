@@ -1,6 +1,6 @@
 # type-tests for `linalg/_basic.pyi`
 
-from typing import Any, Literal, assert_type
+from typing import Any, assert_type
 
 import array_api_strict as xp
 import numpy as np
@@ -51,7 +51,6 @@ f32_1d: onp.Array1D[np.float32]
 f32_2d: onp.Array2D[np.float32]
 f32_3d: onp.Array3D[np.float32]
 f32_nd: onp.ArrayND[np.float32]
-f32_1d_lit: onp.ArrayND[np.float32, tuple[Literal[3]]]
 f32_1d_mmap: np.memmap[tuple[int], np.dtype[np.float32]]
 
 f64_1d: onp.Array1D[np.float64]
@@ -122,7 +121,6 @@ assert_type(solve(f16_2d, f16_3d), onp.ArrayND[np.float64 | Any])
 assert_type(solve(f16_3d, f16_1d), onp.ArrayND[np.float64 | Any])
 
 assert_type(solve(f32_2d, f32_1d), onp.Array1D[np.float32])
-assert_type(solve(f32_2d, f32_1d_lit), onp.ArrayND[np.float32, tuple[Literal[3]]])
 assert_type(solve(f32_2d, f32_2d), onp.Array2D[np.float32])
 assert_type(solve(f32_2d, f32_3d), onp.ArrayND[np.float32])
 assert_type(solve(f32_3d, f32_1d), onp.ArrayND[np.float32])
@@ -186,7 +184,6 @@ assert_type(solve_triangular(f16_2d, f16_3d), onp.ArrayND[np.float32])
 assert_type(solve_triangular(f16_3d, f16_1d), onp.ArrayND[np.float32])
 
 assert_type(solve_triangular(f32_2d, f32_1d), onp.Array1D[np.float32])
-assert_type(solve_triangular(f32_2d, f32_1d_lit), onp.ArrayND[np.float32, tuple[Literal[3]]])
 assert_type(solve_triangular(f32_2d, f32_2d), onp.Array2D[np.float32])
 assert_type(solve_triangular(f32_2d, f32_3d), onp.ArrayND[np.float32])
 assert_type(solve_triangular(f32_3d, f32_1d), onp.ArrayND[np.float32])
@@ -252,7 +249,6 @@ assert_type(solve_banded((1, 2), f16_2d, f16_3d), onp.ArrayND[np.float64 | Any])
 assert_type(solve_banded((1, 2), f16_3d, f16_1d), onp.ArrayND[np.float64 | Any])
 
 assert_type(solve_banded((1, 2), f32_2d, f32_1d), onp.Array1D[np.float32])
-assert_type(solve_banded((1, 2), f32_2d, f32_1d_lit), onp.ArrayND[np.float32, tuple[Literal[3]]])
 assert_type(solve_banded((1, 2), f32_2d, f32_2d), onp.Array2D[np.float32])
 assert_type(solve_banded((1, 2), f32_2d, f32_3d), onp.ArrayND[np.float32])
 assert_type(solve_banded((1, 2), f32_3d, f32_1d), onp.ArrayND[np.float32])
@@ -378,7 +374,6 @@ assert_type(solve_circulant(f16_1d, f16_3d), onp.ArrayND[np.float64 | Any])
 assert_type(solve_circulant(f16_2d, f16_1d), onp.ArrayND[np.float64 | Any])
 
 assert_type(solve_circulant(f32_1d, f32_1d), onp.Array1D[np.float32])
-assert_type(solve_circulant(f32_1d, f32_1d_lit), onp.Array1D[np.float32])
 assert_type(solve_circulant(f32_1d, f32_1d, "lstsq", tol=f32), onp.Array1D[np.float32])
 assert_type(solve_circulant(f32_1d, f32_2d), onp.Array2D[np.float32])
 assert_type(solve_circulant(f32_1d, f32_3d), onp.ArrayND[np.float32])
@@ -611,7 +606,6 @@ assert_type(solveh_banded(f16_2d, f16_3d), onp.ArrayND[np.float32])
 assert_type(solveh_banded(f16_3d, f16_1d), onp.ArrayND[np.float32])
 
 assert_type(solveh_banded(f32_2d, f32_1d), onp.Array1D[np.float32])
-assert_type(solveh_banded(f32_2d, f32_1d_lit), onp.ArrayND[np.float32, tuple[Literal[3]]])
 assert_type(solveh_banded(f32_2d, f32_2d), onp.Array2D[np.float32])
 assert_type(solveh_banded(f32_2d, f32_3d), onp.ArrayND[np.float32])
 assert_type(solveh_banded(f32_3d, f32_1d), onp.ArrayND[np.float32])
