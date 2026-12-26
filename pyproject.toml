@@ -97,7 +97,9 @@ stubdefaulter = { git = "https://github.com/JelleZijlstra/stubdefaulter.git", re
 
 [tool.typos]
 files = { extend-exclude = ["*.ignore", "*.pyi", ".mypyignore"] }
-default = { extend-ignore-identifiers-re = ["ND|Nd|_nd|PyBaMM|Theis|ttest|TtestResult|SeQUeNCe|whos"] }
+default = { extend-ignore-identifiers-re = [
+  "ND|Nd|_nd|PyBaMM|Theis|ttest|TtestResult|SeQUeNCe|whos",
+] }
 
 # mypy
 
