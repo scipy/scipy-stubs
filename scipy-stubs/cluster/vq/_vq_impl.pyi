@@ -8,6 +8,8 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import XPArray
+
 __all__ = ["ClusterError", "kmeans", "kmeans2", "py_vq", "vq", "whiten"]
 
 ###
@@ -20,6 +22,8 @@ type _MissingMethod = Literal["warn", "raise"]
 class ClusterError(Exception): ...
 
 #
+@overload  # array API
+def whiten[ArrayT: XPArray](obs: ArrayT, check_finite: bool | None = None) -> ArrayT: ...
 @overload  # ~inexact
 def whiten[InexactT: npc.inexact, ShapeT: tuple[int, ...]](
     obs: onp.ArrayND[InexactT, ShapeT], check_finite: bool | None = None
@@ -30,6 +34,8 @@ def whiten[ShapeT: tuple[int, ...]](
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
 
 #
+@overload  # array API
+def vq[ArrayT: XPArray](obs: ArrayT, code_book: XPArray, check_finite: bool = True) -> tuple[ArrayT, ArrayT]: ...
 @overload  # float64
 def vq(
     obs: onp.ToJustFloat64_2D, code_book: onp.ToFloat64_2D, check_finite: bool = True
@@ -66,6 +72,16 @@ def py_vq(
 ) -> tuple[onp.Array1D[np.intp], onp.Array1D[np.float64 | Any]]: ...
 
 #
+@overload  # array API
+def kmeans[ArrayT: XPArray](
+    obs: ArrayT,
+    k_or_guess: XPArray | onp.ToInt,
+    iter: int = 20,
+    thresh: float = 1e-5,
+    check_finite: bool = True,
+    *,
+    rng: onp.random.ToRNG | None = None,
+) -> tuple[ArrayT, ArrayT]: ...
 @overload  # array
 def kmeans[ScalarT: npc.floating64 | np.float32, ShapeT: tuple[int, ...]](
     obs: onp.ArrayND[ScalarT, ShapeT],
@@ -172,6 +188,18 @@ _valid_miss_meth: Final[dict[str, Callable[[], None]]] = ...  # undocumented
 # mypy: disable-error-code=overload-overlap
 
 #
+@overload  # array API
+def kmeans2[ArrayT: XPArray](
+    data: ArrayT,
+    k: XPArray | onp.ToInt,
+    iter: int = 10,
+    thresh: float = 1e-5,
+    minit: _InitMethod = "random",
+    missing: _MissingMethod = "warn",
+    check_finite: bool = True,
+    *,
+    rng: onp.random.ToRNG | None = None,
+) -> tuple[ArrayT, ArrayT]: ...
 @overload  # array
 def kmeans2[ScalarT: npc.floating64 | np.float32, ShapeT: tuple[int, ...]](
     data: onp.ArrayND[ScalarT, ShapeT],

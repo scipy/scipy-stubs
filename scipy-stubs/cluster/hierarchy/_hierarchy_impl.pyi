@@ -7,6 +7,7 @@ import optype.numpy as onp
 from matplotlib.axes import Axes as _Axes
 
 from scipy._lib._disjoint_set import DisjointSet
+from scipy._typing import XPArray
 from scipy.spatial.distance._distance import _Metric
 
 __all__ = [
@@ -103,21 +104,65 @@ class ClusterNode:
     def pre_order[T](self, /, func: Callable[[ClusterNode], T]) -> list[T]: ...
 
 #
+@overload  # array API
+def linkage[ArrayT: XPArray](
+    y: ArrayT, method: _LinkageMethod = "single", metric: _Metric = "euclidean", optimal_ordering: bool = False
+) -> ArrayT: ...
+@overload
 def linkage(
     y: onp.ToFloat1D | onp.ToFloat2D,
     method: _LinkageMethod = "single",
     metric: _Metric = "euclidean",
     optimal_ordering: bool = False,
 ) -> onp.Array2D[np.float64]: ...
+
+#
+@overload  # array API
+def single[ArrayT: XPArray](y: ArrayT) -> ArrayT: ...
+@overload
 def single(y: onp.ToFloat1D | onp.ToFloat2D) -> onp.Array2D[np.float64]: ...
+
+#
+@overload  # array API
+def complete[ArrayT: XPArray](y: ArrayT) -> ArrayT: ...
+@overload
 def complete(y: onp.ToFloat1D | onp.ToFloat2D) -> onp.Array2D[np.float64]: ...
+
+#
+@overload  # array API
+def average[ArrayT: XPArray](y: ArrayT) -> ArrayT: ...
+@overload
 def average(y: onp.ToFloat1D | onp.ToFloat2D) -> onp.Array2D[np.float64]: ...
+
+#
+@overload  # array API
+def weighted[ArrayT: XPArray](y: ArrayT) -> ArrayT: ...
+@overload
 def weighted(y: onp.ToFloat1D | onp.ToFloat2D) -> onp.Array2D[np.float64]: ...
+
+#
+@overload  # array API
+def centroid[ArrayT: XPArray](y: ArrayT) -> ArrayT: ...
+@overload
 def centroid(y: onp.ToFloat1D | onp.ToFloat2D) -> onp.Array2D[np.float64]: ...
+
+#
+@overload  # array API
+def median[ArrayT: XPArray](y: ArrayT) -> ArrayT: ...
+@overload
 def median(y: onp.ToFloat1D | onp.ToFloat2D) -> onp.Array2D[np.float64]: ...
+
+#
+@overload  # array API
+def ward[ArrayT: XPArray](y: ArrayT) -> ArrayT: ...
+@overload
 def ward(y: onp.ToFloat1D | onp.ToFloat2D) -> onp.Array2D[np.float64]: ...
 
 #
+@overload  # array API
+def cophenet[ArrayT: XPArray](Z: ArrayT, Y: None = None) -> ArrayT: ...
+@overload  # array API, Y: <given>
+def cophenet[ArrayT: XPArray](Z: ArrayT, Y: XPArray) -> tuple[ArrayT, ArrayT]: ...
 @overload  # Y: None  (default)
 def cophenet(Z: onp.ToFloat2D, Y: None = None) -> onp.Array1D[np.float64]: ...
 @overload  # Y: 1d +f64
@@ -130,18 +175,44 @@ def cophenet(Z: onp.ToFloat2D, Y: onp.ToJustComplex128_1D) -> tuple[np.complex12
 def cophenet(Z: onp.ToFloat2D, Y: onp.ToJustCLongDouble1D) -> tuple[np.clongdouble, onp.Array1D[np.float64]]: ...
 
 #
+@overload  # array API
+def from_mlab_linkage[ArrayT: XPArray](Z: ArrayT) -> ArrayT: ...
+@overload
 def from_mlab_linkage(Z: onp.ToFloat2D) -> onp.Array2D[np.float64]: ...
+
+#
+@overload  # array API
+def to_mlab_linkage[ArrayT: XPArray](Z: ArrayT) -> ArrayT: ...
+@overload
 def to_mlab_linkage(Z: onp.ToFloat2D) -> onp.Array2D[np.float64]: ...
 
 #
+@overload  # array API
+def inconsistent[ArrayT: XPArray](Z: ArrayT, d: int = 2) -> ArrayT: ...
+@overload
 def inconsistent(Z: onp.ToFloat2D, d: int = 2) -> onp.Array2D[np.float64]: ...
+
+#
+@overload  # array API
+def maxinconsts[ArrayT: XPArray](Z: ArrayT, R: XPArray) -> ArrayT: ...
+@overload
 def maxinconsts(Z: onp.ToFloat2D, R: onp.ToFloat2D) -> onp.Array1D[np.float64]: ...
+
+#
+@overload  # array API
+def maxdists[ArrayT: XPArray](Z: ArrayT) -> ArrayT: ...
+@overload
 def maxdists(Z: onp.ToFloat2D) -> onp.Array1D[np.float64]: ...
+
+#
+@overload  # array API
+def maxRstat[ArrayT: XPArray](Z: ArrayT, R: XPArray, i: int) -> ArrayT: ...
+@overload
 def maxRstat(Z: onp.ToFloat2D, R: onp.ToFloat2D, i: int) -> onp.Array1D[np.float64]: ...
 
 #
 def dendrogram(
-    Z: onp.ToFloat2D,
+    Z: onp.ToFloat2D | XPArray,
     p: int = 30,
     truncate_mode: _TruncateMode | None = None,
     color_threshold: float | Literal["default"] | None = None,
@@ -166,45 +237,81 @@ def dendrogram(
 def set_link_color_palette(palette: list[str] | tuple[str, ...] | None) -> None: ...
 
 #
+@overload  # array API
+def leaves_list[ArrayT: XPArray](Z: ArrayT) -> ArrayT: ...
+@overload
 def leaves_list(Z: onp.ToFloat2D) -> onp.Array1D[np.int32]: ...
 
 #
 @overload
-def to_tree(Z: onp.ToFloat2D, rd: onp.ToFalse = False) -> ClusterNode: ...
+def to_tree(Z: onp.ToFloat2D | XPArray, rd: onp.ToFalse = False) -> ClusterNode: ...
 @overload
-def to_tree(Z: onp.ToFloat2D, rd: onp.ToTrue) -> tuple[ClusterNode, list[ClusterNode]]: ...
+def to_tree(Z: onp.ToFloat2D | XPArray, rd: onp.ToTrue) -> tuple[ClusterNode, list[ClusterNode]]: ...
 
 #
+@overload  # array API
+def cut_tree[ArrayT: XPArray](
+    Z: ArrayT, n_clusters: onp.ToInt | onp.ToInt1D | None = None, height: onp.ToFloat | onp.ToFloat1D | None = None
+) -> ArrayT: ...
+@overload
 def cut_tree(
     Z: onp.ToFloat2D, n_clusters: onp.ToInt | onp.ToInt1D | None = None, height: onp.ToFloat | onp.ToFloat1D | None = None
 ) -> onp.Array2D[np.int64]: ...
 
 #
+@overload  # array API
+def optimal_leaf_ordering[ArrayT: XPArray](Z: ArrayT, y: XPArray, metric: _Metric = "euclidean") -> ArrayT: ...
+@overload
 def optimal_leaf_ordering(
     Z: onp.ToFloat2D, y: onp.ToFloat1D | onp.ToFloat2D, metric: _Metric = "euclidean"
 ) -> onp.Array2D[np.float64]: ...
 
 # keep in sync with `is_valid_linkage`
 @overload
-def is_valid_im(R: onp.ToArrayND, warning: bool = False, throw: Literal[False] = False, name: str | None = None) -> bool: ...
+def is_valid_im(
+    R: onp.ToArrayND | XPArray, warning: bool = False, throw: Literal[False] = False, name: str | None = None
+) -> bool: ...
 @overload
-def is_valid_im(R: onp.ToJustFloat64_2D, warning: bool = False, *, throw: Literal[True], name: str | None = None) -> bool: ...
+def is_valid_im(
+    R: onp.ToJustFloat64_2D | XPArray, warning: bool = False, *, throw: Literal[True], name: str | None = None
+) -> bool: ...
 
 # keep in sync with `is_valid_im`
 @overload
-def is_valid_linkage(Z: onp.ToArrayND, warning: bool = False, throw: Literal[False] = False, name: str | None = None) -> bool: ...
+def is_valid_linkage(
+    Z: onp.ToArrayND | XPArray, warning: bool = False, throw: Literal[False] = False, name: str | None = None
+) -> bool: ...
 @overload
 def is_valid_linkage(
-    Z: onp.ToJustFloat64_2D, warning: bool = False, *, throw: Literal[True], name: str | None = None
+    Z: onp.ToJustFloat64_2D | XPArray, warning: bool = False, *, throw: Literal[True], name: str | None = None
 ) -> bool: ...
 
 #
+@overload  # array API
+def is_isomorphic[ArrayT: XPArray](T1: ArrayT, T2: XPArray) -> ArrayT: ...
+@overload
 def is_isomorphic(T1: onp.ToArray1D, T2: onp.ToArray1D) -> np.bool: ...
-def is_monotonic(Z: onp.ToJustFloat64_2D) -> np.bool: ...
-def correspond(Z: onp.ToJustFloat64_2D, Y: onp.ToFloat1D) -> bool: ...
-def num_obs_linkage(Z: onp.ToJustFloat64_2D) -> int: ...
 
 #
+@overload  # array API
+def is_monotonic[ArrayT: XPArray](Z: ArrayT) -> ArrayT: ...
+@overload
+def is_monotonic(Z: onp.ToJustFloat64_2D) -> np.bool: ...
+
+#
+def correspond(Z: onp.ToJustFloat64_2D | XPArray, Y: onp.ToFloat1D | XPArray) -> bool: ...
+def num_obs_linkage(Z: onp.ToJustFloat64_2D | XPArray) -> int: ...
+
+#
+@overload  # array API
+def fcluster[ArrayT: XPArray](
+    Z: ArrayT,
+    t: onp.ToFloat,
+    criterion: _ClusterCriterion = "inconsistent",
+    depth: int = 2,
+    R: XPArray | None = None,
+    monocrit: XPArray | None = None,
+) -> ArrayT: ...
 @overload
 def fcluster(
     Z: onp.ToFloat2D,
@@ -225,6 +332,16 @@ def fcluster(
 ) -> onp.Array1D[np.int32]: ...
 
 # keep in sync with `fcluster`
+@overload  # array API
+def fclusterdata[ArrayT: XPArray](
+    X: ArrayT,
+    t: onp.ToFloat,
+    criterion: _ClusterCriterion = "inconsistent",
+    metric: _Metric = "euclidean",
+    depth: int = 2,
+    method: _LinkageMethod = "single",
+    R: XPArray | None = None,
+) -> ArrayT: ...
 @overload
 def fclusterdata(
     X: onp.ToFloat2D,
@@ -247,4 +364,7 @@ def fclusterdata(
 ) -> onp.Array1D[np.int32]: ...
 
 #
+@overload  # array API
+def leaders[ArrayT: XPArray](Z: ArrayT, T: XPArray) -> tuple[ArrayT, ArrayT]: ...
+@overload
 def leaders(Z: onp.ToFloat2D, T: onp.Array1D[np.int32]) -> tuple[onp.Array1D[np.int32], onp.Array1D[np.int32]]: ...
