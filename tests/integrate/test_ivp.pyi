@@ -71,10 +71,10 @@ assert_type(Radau(_f_f64, 0.0, _f64_nd, 10.0).atol, onp.ArrayND[np.float64])
 assert_type(DenseOutput(0, 1), DenseOutput[np.float64 | Any])
 assert_type(DenseOutput[np.float64](0, 1), DenseOutput[np.float64])
 # OdeSolution
-interpolants_f64: list[DenseOutput[np.float64]]
-interpolants_c128: list[DenseOutput[np.complex128]]
-assert_type(OdeSolution([0.0, 1.0], interpolants_f64), OdeSolution[DenseOutput[np.float64]])
-assert_type(OdeSolution([0.0, 1.0], interpolants_c128), OdeSolution[DenseOutput[np.complex128]])
-assert_type(OdeSolution([0.0, 1.0], interpolants_c128)(_f), onp.Array1D[np.complex128])
-assert_type(OdeSolution([0.0, 1.0], interpolants_c128)(_f80), onp.Array1D[np.longdouble])
-assert_type(OdeSolution([0.0, 1.0], interpolants_c128)(_f_list), onp.Array2D[np.complex128])
+_interpolants_f64: list[DenseOutput[np.float64]]
+_interpolants_c128: list[DenseOutput[np.complex128]]
+assert_type(OdeSolution([0.0, 1.0], _interpolants_f64), OdeSolution[DenseOutput[np.float64]])
+assert_type(OdeSolution([0.0, 1.0], _interpolants_c128), OdeSolution[DenseOutput[np.complex128]])
+assert_type(OdeSolution([0.0, 1.0], _interpolants_c128)(_f), onp.Array1D[np.complex128])
+assert_type(OdeSolution([0.0, 1.0], _interpolants_c128)(_f80), onp.Array1D[np.longdouble])
+assert_type(OdeSolution([0.0, 1.0], _interpolants_c128)(_f_list), onp.Array2D[np.complex128])
