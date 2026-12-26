@@ -6,6 +6,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._ltisys import ZerosPolesGainContinuous, ZerosPolesGainDiscrete, dlti, lti
+from scipy._typing import XPArray
 
 __all__ = ["abcd_normalize", "cont2discrete", "ss2tf", "ss2zpk", "tf2ss", "zpk2ss"]
 
@@ -77,6 +78,10 @@ def tf2ss(
 ) -> tuple[onp.Array2D[Any], onp.Array2D[np.float64], onp.Array2D[Any], onp.Array2D[Any]]: ...
 
 #
+@overload  # array API
+def abcd_normalize[ArrayT: XPArray](
+    A: ArrayT, B: XPArray | None = None, C: XPArray | None = None, D: XPArray | None = None
+) -> tuple[ArrayT, ArrayT, ArrayT, ArrayT]: ...
 @overload  # +int | ~f64
 def abcd_normalize(
     A: _AsF64MaxND | None = None, B: _AsF64MaxND | None = None, C: _AsF64MaxND | None = None, D: _AsF64MaxND | None = None

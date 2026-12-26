@@ -8,7 +8,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import CanStack
+from scipy._typing import CanStack, XPArray
 
 __all__ = [
     "BadCoefficients",
@@ -286,6 +286,8 @@ sosfreqz = freqz_sos
 # mypy: disable-error-code=overload-overlap
 
 # for real input the return dtype is either real or complex, depending on the values
+@overload  # array API
+def tf2zpk[ArrayT: XPArray](b: XPArray | complex, a: ArrayT) -> tuple[ArrayT, ArrayT, ArrayT]: ...
 @overload  # ~f64, +f64
 def tf2zpk(
     b: onp.ToJustFloat64_1D | onp.ToInt1D, a: onp.ToFloat64_1D
@@ -310,22 +312,36 @@ def tf2zpk(b: onp.ToComplex64_1D, a: onp.ToJustComplex64_1D) -> _ZPK[np.complex6
 def tf2zpk(b: onp.ToComplex | onp.ToComplex1D, a: onp.ToComplex1D) -> _ZPK[Any, Any, Any]: ...
 
 #
+@overload  # array API
+def tf2sos[ArrayT: XPArray](
+    b: XPArray | float, a: ArrayT, pairing: _Pairing | None = None, *, analog: onp.ToBool = False
+) -> ArrayT: ...
+@overload
 def tf2sos(
     b: _ToFloat | _ToFloat1D, a: _ToFloat1D, pairing: _Pairing | None = None, *, analog: onp.ToBool = False
 ) -> _Float2D: ...
 
 #
+@overload  # array API
+def zpk2tf[ArrayT: XPArray](z: ArrayT, p: XPArray, k: XPArray | complex) -> tuple[ArrayT, ArrayT]: ...
 @overload  # +f64, ~f64
 def zpk2tf(z: onp.ToFloat64 | onp.ToFloat64_1D, p: onp.ToJustFloat64 | onp.ToJustFloat64_1D, k: float) -> _Ba1D[np.float64]: ...
 @overload  # fallback
 def zpk2tf(z: _ToComplexMax1D, p: _ToComplexMax1D, k: onp.ToComplex) -> _Ba1D[np.float64 | Any]: ...
 
 #
+@overload  # array API
+def zpk2sos[ArrayT: XPArray](
+    z: ArrayT, p: XPArray, k: XPArray | float, pairing: _Pairing | None = None, *, analog: onp.ToBool = False
+) -> ArrayT: ...
+@overload
 def zpk2sos(
     z: onp.ToComplex1D, p: onp.ToComplex1D, k: onp.ToFloat, pairing: _Pairing | None = None, *, analog: onp.ToBool = False
 ) -> _Float2D: ...
 
 #
+@overload  # array API
+def normalize[ArrayT: XPArray](b: XPArray | complex, a: ArrayT) -> tuple[ArrayT, ArrayT]: ...
 @overload  # +f64, ~f64
 def normalize(b: onp.ToFloat64 | onp.ToFloat64_ND, a: onp.ToIntND | onp.ToJustFloat64_ND) -> _BaND[np.float64]: ...
 @overload  # +c128, ~c128
@@ -338,6 +354,8 @@ def normalize[ST: (np.float16, np.float32, np.float64, npc.floating80, np.comple
 def normalize(b: onp.ToComplex | onp.ToComplexND, a: onp.ToComplex | onp.ToComplexND) -> _BaND[Any]: ...
 
 #
+@overload  # array API
+def sos2tf[ArrayT: XPArray](sos: ArrayT) -> tuple[ArrayT, ArrayT]: ...
 @overload  # f64
 def sos2tf(sos: onp.ToInt2D | onp.ToJustFloat64_2D) -> tuple[_Float1D, _Float1D]: ...
 @overload  # c128
@@ -348,6 +366,8 @@ def sos2tf[InexactT: npc.inexact](sos: onp.Array2D[InexactT]) -> tuple[onp.Array
 def sos2tf(sos: onp.ToComplex2D) -> tuple[onp.Array1D, onp.Array1D]: ...
 
 # unlike `sos2tf`, `sos2zpk` does not accept `float16` or `[c]longdouble`
+@overload  # array API
+def sos2zpk[ArrayT: XPArray](sos: ArrayT) -> tuple[ArrayT, ArrayT, ArrayT]: ...
 @overload  # f64
 def sos2zpk(sos: onp.ToInt2D | onp.ToJustFloat64_2D) -> _ZPK[np.complex128, np.complex128, np.float64]: ...
 @overload  # c128
@@ -360,6 +380,8 @@ def sos2zpk(sos: onp.ToJustComplex64_2D) -> _ZPK[np.complex128, np.complex128, n
 def sos2zpk(sos: onp.ToJustComplex2D) -> _ZPK[np.complex128, np.complex128, Any]: ...
 
 # upcasts to at least 64-bit inexact
+@overload  # array API
+def lp2lp[ArrayT: XPArray](b: XPArray | complex, a: ArrayT, wo: float | XPArray = 1.0) -> tuple[ArrayT, ArrayT]: ...
 @overload  # +f64, +f64
 def lp2lp(b: onp.ToFloat64 | onp.ToFloat64_ND, a: onp.ToFloat64_1D, wo: float = 1.0) -> tuple[_FloatND, _Float1D]: ...
 @overload  # +c128, ~c128
@@ -392,6 +414,8 @@ def lp2lp(
 ) -> tuple[onp.ArrayND[Any], onp.Array1D[Any]]: ...
 
 # lp2hp
+@overload  # array API
+def lp2hp[ArrayT: XPArray](b: XPArray | complex, a: ArrayT, wo: float | XPArray = 1.0) -> tuple[ArrayT, ArrayT]: ...
 @overload  # ~f64 | +integer, ~f64 | +integer
 def lp2hp(b: float | npc.floating64 | _AsF64_1D, a: _AsF64_1D, wo: float = 1.0) -> tuple[_Float1D, _Float1D]: ...
 @overload  # +c128, ~c128
@@ -420,6 +444,10 @@ def lp2hp(
 ) -> tuple[onp.Array1D[Any], onp.Array1D[Any]]: ...
 
 # keep in sync with `lp2hp` (above)
+@overload  # array API
+def lp2bp[ArrayT: XPArray](
+    b: XPArray | complex, a: ArrayT, wo: float | XPArray = 1.0, bw: float | XPArray = 1.0
+) -> tuple[ArrayT, ArrayT]: ...
 @overload  # ~f64 | +integer, ~f64 | +integer
 def lp2bp(b: float | npc.floating64 | _AsF64_1D, a: _AsF64_1D, wo: float = 1.0, bw: float = 1.0) -> tuple[_Float1D, _Float1D]: ...
 @overload  # +c128, ~c128
@@ -452,6 +480,10 @@ def lp2bp(
 ) -> tuple[onp.Array1D[Any], onp.Array1D[Any]]: ...
 
 # keep in sync with `lp2bp` (above)
+@overload  # array API
+def lp2bs[ArrayT: XPArray](
+    b: XPArray | complex, a: ArrayT, wo: float | XPArray = 1.0, bw: float | XPArray = 1.0
+) -> tuple[ArrayT, ArrayT]: ...
 @overload  # ~f64 | +integer, ~f64 | +integer
 def lp2bs(b: float | npc.floating64 | _AsF64_1D, a: _AsF64_1D, wo: float = 1.0, bw: float = 1.0) -> tuple[_Float1D, _Float1D]: ...
 @overload  # +c128, ~c128
@@ -484,6 +516,10 @@ def lp2bs(
 ) -> tuple[onp.Array1D[Any], onp.Array1D[Any]]: ...
 
 # lp2lp_zpk
+@overload  # array API
+def lp2lp_zpk[ArrayT: XPArray](z: ArrayT, p: XPArray, k: float, wo: float | XPArray = 1.0) -> tuple[ArrayT, ArrayT, float]: ...
+@overload  # array API
+def lp2lp_zpk[ArrayT: XPArray](z: ArrayT, p: XPArray, k: XPArray, wo: float | XPArray = 1.0) -> tuple[ArrayT, ArrayT, ArrayT]: ...
 @overload
 def lp2lp_zpk(z: _AsF64Max1D, p: _AsF64Max1D, k: onp.ToFloat64, wo: float = 1.0) -> _ZPK[np.float64, np.float64, float]: ...
 @overload
@@ -524,6 +560,10 @@ def lp2lp_zpk(
 ) -> _ZPK[np.complex128 | Any, np.complex128 | Any, float]: ...
 
 #
+@overload  # array API
+def lp2hp_zpk[ArrayT: XPArray](
+    z: ArrayT, p: XPArray, k: XPArray | complex, wo: float | XPArray = 1.0
+) -> tuple[ArrayT, ArrayT, ArrayT]: ...
 @overload
 def lp2hp_zpk(z: _AsF64Max1D, p: _AsF64Max1D, k: onp.ToFloat64, wo: float = 1.0) -> _ZPK[np.float64, np.float64, np.float64]: ...
 @overload
@@ -564,11 +604,24 @@ def lp2hp_zpk(
 ) -> _ZPK[np.complex128 | Any, np.complex128 | Any, np.float64 | Any]: ...
 
 # lp2bp_zpk
+@overload  # array API
+def lp2bp_zpk[ArrayT: XPArray](
+    z: ArrayT, p: XPArray, k: float, wo: float | XPArray = 1.0, bw: float | XPArray = 1.0
+) -> tuple[ArrayT, ArrayT, float]: ...
+@overload  # array API
+def lp2bp_zpk[ArrayT: XPArray](
+    z: ArrayT, p: XPArray, k: XPArray, wo: float | XPArray = 1.0, bw: float | XPArray = 1.0
+) -> tuple[ArrayT, ArrayT, ArrayT]: ...
+@overload
 def lp2bp_zpk(
     z: _ToComplexMax1D, p: _ToComplexMax1D, k: onp.ToFloat, wo: float = 1.0, bw: float = 1.0
 ) -> _ZPK[np.complex128, np.complex128, float]: ...
 
 # lp2bs_zpk
+@overload  # array API
+def lp2bs_zpk[ArrayT: XPArray](
+    z: ArrayT, p: XPArray, k: XPArray | complex, wo: float | XPArray = 1.0, bw: float | XPArray = 1.0
+) -> tuple[ArrayT, ArrayT, ArrayT]: ...
 @overload
 def lp2bs_zpk(
     z: _AsF64Max1D | _ToJustC128Max1D, p: _AsF64Max1D | _ToJustC128Max1D, k: onp.ToFloat64, wo: float = 1.0, bw: float = 1.0
@@ -583,6 +636,8 @@ def lp2bs_zpk(
 ) -> _ZPK[np.complex128, np.complex128, np.float64 | Any]: ...
 
 #
+@overload  # array API
+def bilinear[ArrayT: XPArray](b: XPArray | complex, a: ArrayT, fs: onp.ToFloat = 1.0) -> tuple[ArrayT, ArrayT]: ...
 @overload  # +float, +float
 def bilinear(b: onp.ToFloat64 | onp.ToFloat1D, a: onp.ToFloat64 | onp.ToFloat1D, fs: onp.ToFloat = 1.0) -> _Ba1D[np.float64]: ...
 @overload  # +complex, +complex
@@ -591,6 +646,10 @@ def bilinear(
 ) -> tuple[onp.Array1D[np.complex128 | Any], onp.Array1D[np.float64 | Any]]: ...
 
 #
+@overload  # array API
+def bilinear_zpk[ArrayT: XPArray](
+    z: ArrayT, p: XPArray, k: XPArray | complex, fs: onp.ToFloat
+) -> tuple[ArrayT, ArrayT, ArrayT]: ...
 @overload
 def bilinear_zpk(
     z: _AsF64Max1D, p: _AsF64Max1D, k: onp.ToFloat64, fs: onp.ToFloat

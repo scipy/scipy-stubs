@@ -2,8 +2,10 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.signal import abcd_normalize, cont2discrete, dlti, lti, ss2tf, ss2zpk, tf2ss, zpk2ss
 from scipy.signal._ltisys import (
@@ -69,6 +71,7 @@ assert_type(abcd_normalize(_f32, _c64, _f32, _f32), tuple[onp.Array2D[Any], onp.
 assert_type(
     abcd_normalize(_f32_2d, _f64, _f32_2d, _f32_2d), tuple[onp.Array2D[Any], onp.Array2D[Any], onp.Array2D[Any], onp.Array2D[Any]]
 )
+assert_type(abcd_normalize(xp.eye(2), xp.eye(2), xp.eye(2), xp.eye(2)), tuple[Array, Array, Array, Array])
 
 # tf2ss
 
