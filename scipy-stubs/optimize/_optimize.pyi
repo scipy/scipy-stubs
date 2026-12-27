@@ -47,6 +47,7 @@ type _Fn1_1d[_YT] = _Fn1[_Float1D, _YT] | Callable[[_Float1D], _YT]
 # workaround for https://github.com/python/mypy/issues/22723
 type _Fn2[_XT, _PT, _YT] = Callable[Concatenate[_XT, _PT, ...], _YT] | Callable[[_XT, _PT], _YT]
 type _Callback_1d = Callable[[_Float1D], Unused]
+type _DoesMap = Callable[[Callable[[Any], Any], Iterable[Any]], Iterable[Any]]
 
 type _Int1D = onp.Array1D[np.intp]
 type _Float = float | np.float64  # equivalent to `np.float64` in `numpy>=2.2`
@@ -83,10 +84,6 @@ class _DoesFMin(Protocol):
     def __call__(
         self, func: _Fn1[_Float1D, float], x0: Any, /, *, args: _Args
     ) -> onp.ArrayND[npc.floating] | tuple[Any, ...] | OptimizeResult: ...
-
-@type_check_only
-class _DoesMap(Protocol):
-    def __call__[VT, RT](self, func: Callable[[VT], RT], iterable: Iterable[VT], /) -> Iterable[RT]: ...
 
 ###
 

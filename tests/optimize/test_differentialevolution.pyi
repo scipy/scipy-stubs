@@ -1,4 +1,4 @@
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from typing import Any, assert_type
 
 import numpy as np
@@ -19,6 +19,7 @@ def _polish(func: Callable[..., float], x0: onp.Array1D[np.float64], **kwds: obj
 def _cb(intermediate_result: so.OptimizeResult) -> bool: ...
 def _cb_kw(*, intermediate_result: so.OptimizeResult) -> bool: ...
 def _cb_xc(x: onp.Array1D[np.float64], convergence: float) -> bool: ...
+def _mapper(func: Callable[[onp.Array1D[np.float64]], float], iterable: Iterable[onp.Array1D[np.float64]]) -> list[float]: ...
 def _strategy(candidate: int, population: onp.Array2D[np.float64], *, rng: np.random.Generator) -> onp.Array1D[np.float64]: ...
 def _strategy_rs(candidate: int, population: onp.Array2D[np.float64], rng: np.random.RandomState) -> onp.Array1D[np.float64]: ...
 
@@ -50,6 +51,7 @@ assert_type(differential_evolution(_obj, _b, seed=0), OptimizeResult[Any])  # py
 assert_type(differential_evolution(_obj, _b, strategy=_strategy, rng=0), _ResultUnconstrained)
 assert_type(differential_evolution(_obj, _b, strategy=_strategy_rs), _ResultUnconstrained)
 assert_type(differential_evolution(_obj, _b, callback=_cb_kw), _ResultUnconstrained)
+assert_type(differential_evolution(_obj, _b, updating="deferred", workers=_mapper), _ResultUnconstrained)
 
 _res: OptimizeResult
 
