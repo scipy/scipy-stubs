@@ -46,6 +46,7 @@ _py_i_2d: list[list[int]]
 _py_f_1d: list[float]
 
 def _cdf(x: onp.ArrayND[np.float64], /) -> onp.ArrayND[np.float64]: ...
+def _cdf_f32(x: onp.ArrayND[np.float32], /) -> onp.ArrayND[np.float64]: ...
 
 ###
 
@@ -92,6 +93,7 @@ assert_type(cramervonmises(_f64_1d, "norm").pvalue, np.float64)
 assert_type(cramervonmises(_f64_nd, _cdf), CramerVonMisesResult[np.float64 | Any])  # pyrefly:ignore[assert-type]
 assert_type(cramervonmises(xp.ones(3), xp.abs), CramerVonMisesResult[Array])
 assert_type(cramervonmises(_f32_2d, "norm", axis=None), CramerVonMisesResult[np.float64])
+assert_type(cramervonmises(_f32_1d, _cdf_f32), CramerVonMisesResult[np.float64])
 
 # cramervonmises_2samp
 

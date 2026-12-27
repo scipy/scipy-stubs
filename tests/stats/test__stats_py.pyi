@@ -1416,6 +1416,7 @@ assert_type(chisquare(xp.ones(3)), Power_divergenceResult[Array])
 
 def _f_id[T](x: T) -> T: ...
 def _f_args(x: onp.ArrayND[np.float64], loc: float, scale: float) -> onp.Array1D[np.float64]: ...
+def _f_f32(x: onp.ArrayND[np.float32]) -> onp.ArrayND[np.float32]: ...
 
 assert_type(ks_1samp(_f64_1d, _f_id), KstestResult[np.float64, np.int8])
 assert_type(ks_1samp(_f64_1d, _f_args, args=(0.0, 1.0)), KstestResult[np.float64, np.int8])
@@ -1437,6 +1438,7 @@ assert_type(ks_1samp(xp.ones(3), xp.abs), KstestResult[Array, Array])
 assert_type(ks_1samp(_f32_3d, norm.cdf), KstestResult[onp.Array2D[np.float64 | Any], onp.Array2D[np.int8]])
 assert_type(ks_1samp(_f32_2d, norm.cdf, axis=None), KstestResult[np.float64 | Any, np.int8])
 assert_type(ks_1samp(_f32_1d, norm.cdf, keepdims=True), KstestResult[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.int8]])
+assert_type(ks_1samp(_f32_1d, _f_f32), KstestResult[np.float64 | Any, np.int8])
 
 # ks_2samp
 
@@ -1522,6 +1524,7 @@ assert_type(kstest(_f32_3d, _f64_3d), KstestResult[onp.Array2D[np.float64 | Any]
 assert_type(kstest(_f32_1d, _f32_3d), KstestResult[onp.Array2D[np.float64 | Any], onp.Array2D[np.int8]])
 assert_type(kstest(_f64_3d, _f32_3d, keepdims=True), KstestResult[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.int8]])
 assert_type(kstest(_i64_1d, _i64_nd), KstestResult[np.float64 | Any, np.int8 | Any])  # pyrefly:ignore[assert-type]
+assert_type(kstest(_f32_1d, _f_f32), KstestResult[np.float64 | Any, np.int8])
 
 # tiecorrect
 
