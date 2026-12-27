@@ -44,6 +44,8 @@ _i64: np.int64
 _i64_1d: onp.Array1D[np.int64]
 _i64_2d: onp.Array2D[np.int64]
 
+_f32: np.float32
+
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 _f64_nd: onp.ArrayND[np.float64]
@@ -238,6 +240,12 @@ assert_type(_uniform_1d_f64 * 2.0, ShiftedScaledDistribution[Uniform[_1d, np.flo
 
 # __truediv__
 assert_type(_uniform_3d_f64 / 2.0, ShiftedScaledDistribution[Uniform[_3d, np.float64], np.float64, _3d])
+
+# __rtruediv__
+assert_type(1 / _uniform_1d_f64, MonotonicTransformedDistribution[Uniform[_1d, np.float64], _1d])
+assert_type(2 / _uniform_1d_f64, ContinuousDistribution[np.float64, _1d])
+assert_type(_f32 / _uniform_1d_f64, ContinuousDistribution[np.float64 | Any, _1d])
+assert_type(_f64_1d / _uniform_0d_f64, ContinuousDistribution[np.float64 | Any, tuple[Any, ...]])
 
 # __pow__
 assert_type(_uniform_1d_f64**2, MonotonicTransformedDistribution[Uniform[_1d, np.float64], _1d])
