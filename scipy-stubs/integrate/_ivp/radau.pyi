@@ -59,7 +59,7 @@ class Radau(OdeSolver[np.float64]):
     def __init__(
         self,
         /,
-        fun: Callable[[float, onp.Array1D[np.float64]], onp.ToArray1D],
+        fun: Callable[[float, onp.ArrayND[np.float64]], onp.ToArrayND],
         t0: onp.ToFloat,
         y0: onp.ToArray1D,
         t_bound: onp.ToFloat,

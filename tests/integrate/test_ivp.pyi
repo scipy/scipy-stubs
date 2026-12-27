@@ -9,6 +9,7 @@ from scipy.integrate import BDF, DOP853, LSODA, RK23, RK45, DenseOutput, OdeSolu
 ###
 
 def _f_f64(t: float, y: onp.ArrayND[np.float64]) -> onp.ArrayND[np.float64]: ...
+def _f_f64_2d(t: float, y: onp.Array2D[np.float64]) -> onp.Array2D[np.float64]: ...
 def _f_c128(t: float, y: onp.ArrayND[np.complex128]) -> onp.ArrayND[np.complex128]: ...
 def _f_f64_list(t: float, y: onp.ArrayND[np.float64]) -> list[float]: ...
 def _jac_list(t: float, y: onp.ArrayND[np.float64]) -> list[list[float]]: ...
@@ -62,9 +63,11 @@ assert_type(OdeSolver(_f_f64, 0.0, _f64_nd, 10.0, False).dense_output(), DenseOu
 assert_type(LSODA(_f_f64, 0.0, _f64_nd, 10.0), LSODA)
 assert_type(LSODA(_f_f64_list, 0.0, _py_f_1d, 10.0), LSODA)
 assert_type(LSODA(_f_f64_list, 0.0, _py_f_1d, 10.0, jac=_jac_list), LSODA)
+assert_type(LSODA(_f_f64_2d, 0.0, _f64_nd, 10.0, vectorized=True), LSODA)
 # LSODA
 assert_type(Radau(_f_f64, 0.0, _f64_nd, 10.0, atol=_f64_nd), Radau)
 assert_type(Radau(_f_f64, 0.0, _f64_nd, 10.0).atol, onp.ArrayND[np.float64])
+assert_type(Radau(_f_f64_2d, 0.0, _f64_nd, 10.0, vectorized=True), Radau)
 
 ###
 # DenseOutput
