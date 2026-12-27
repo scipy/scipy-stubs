@@ -42,6 +42,15 @@ type _Callback = (
     | Callable[[onp.Array1D[np.float64], float], Unused]
     | Callable[[onp.Array1D[np.float64], np.float64], Unused]
 )
+type _Strategy = (
+    _StrategyFun[np.random.Generator]
+    | _StrategyFun[np.random.RandomState]
+    | Callable[[int, onp.Array2D[np.float64], np.random.Generator], onp.ToFloat1D]
+)
+
+@type_check_only
+class _StrategyFun[RNGT: np.random.Generator | np.random.RandomState](Protocol):
+    def __call__(self, candidate: int, population: onp.Array2D[np.float64], /, *, rng: RNGT) -> onp.ToFloat1D: ...
 
 @type_check_only
 class _DoesMap(Protocol):
@@ -71,7 +80,7 @@ def differential_evolution(
     func: _Fun,
     bounds: onp.ToFloat2D | Bounds,
     args: tuple[object, ...] = (),
-    strategy: _StrategyName | Callable[[int, onp.Array2D[np.float64], np.random.Generator], onp.ToFloat1D] = "best1bin",
+    strategy: _StrategyName | _Strategy = "best1bin",
     maxiter: onp.ToJustInt = 1000,
     popsize: onp.ToJustInt = 15,
     tol: onp.ToFloat = 0.01,
@@ -96,7 +105,7 @@ def differential_evolution(
     func: _Fun,
     bounds: onp.ToFloat2D | Bounds,
     args: tuple[object, ...] = (),
-    strategy: _StrategyName | Callable[[int, onp.Array2D[np.float64], np.random.Generator], onp.ToFloat1D] = "best1bin",
+    strategy: _StrategyName | _Strategy = "best1bin",
     maxiter: onp.ToJustInt = 1000,
     popsize: onp.ToJustInt = 15,
     tol: onp.ToFloat = 0.01,
@@ -121,7 +130,7 @@ def differential_evolution(
     func: _Fun,
     bounds: onp.ToFloat2D | Bounds,
     args: tuple[object, ...] = (),
-    strategy: _StrategyName | Callable[[int, onp.Array2D[np.float64], np.random.Generator], onp.ToFloat1D] = "best1bin",
+    strategy: _StrategyName | _Strategy = "best1bin",
     maxiter: onp.ToJustInt = 1000,
     popsize: onp.ToJustInt = 15,
     tol: onp.ToFloat = 0.01,
@@ -147,7 +156,7 @@ def differential_evolution(
     func: _Fun,
     bounds: onp.ToFloat2D | Bounds,
     args: tuple[object, ...] = (),
-    strategy: _StrategyName | Callable[[int, onp.Array2D[np.float64], np.random.Generator], onp.ToFloat1D] = "best1bin",
+    strategy: _StrategyName | _Strategy = "best1bin",
     maxiter: onp.ToJustInt = 1000,
     popsize: onp.ToJustInt = 15,
     tol: onp.ToFloat = 0.01,
