@@ -16,10 +16,15 @@ _f64_1d: onp.Array1D[np.float64]
 _f80_1d: onp.Array1D[np.float128]
 _f64_2d: onp.Array2D[np.float64]
 _f64_3d: onp.Array3D[np.float64]
+_f64_4d: onp.Array[tuple[int, int, int, int], np.float64]
 _f64_nd: onp.ArrayND[np.float64]
 _c64_1d: onp.Array1D[np.complex64]
 _c128_1d: onp.Array1D[np.complex128]
 _c128_2d: onp.Array2D[np.complex128]
+_c128_3d: onp.Array3D[np.complex128]
+_c128_4d: onp.Array[tuple[int, int, int, int], np.complex128]
+_c128_nd: onp.ArrayND[np.complex128]
+_f64_c128_2d: onp.Array2D[np.float64 | np.complex128]
 _bspline: BSpline[np.float64]
 _bpoly: BPoly[np.float64]
 _bpoly_c: BPoly[np.complex128, tuple[()]]
@@ -56,24 +61,53 @@ _ppoly_c.solve()  # type: ignore[misc]  # pyright: ignore[reportUnknownMemberTyp
 # pyrefly: ignore [no-matching-overload]
 _ppoly_c.roots()  # type: ignore[misc]  # pyright: ignore[reportUnknownMemberType, reportAttributeAccessIssue]
 
+assert_type(PPoly(_c128_3d, _f64_1d), PPoly[np.complex128, tuple[int]])
+assert_type(PPoly(_f64_4d, _f64_1d), PPoly[np.float64])
+assert_type(PPoly(_c128_4d, _f64_1d), PPoly[np.complex128])
+assert_type(PPoly(_c128_nd, _f64_1d), PPoly[np.complex128])
+assert_type(PPoly(_f64_c128_2d, _f64_1d), PPoly[Any])
+
 assert_type(PPoly.from_spline(_bspline), PPoly[np.float64])
 assert_subtype[PPoly[np.float64 | np.complex128]](PPoly.from_bernstein_basis(_bpoly_c))
 assert_type(CubicSpline.from_bernstein_basis(_bpoly), CubicSpline[np.float64])
 
+class _SubPPoly(PPoly[np.float64]): ...
+
+assert_type(_SubPPoly.from_bernstein_basis(_bpoly_c), PPoly[np.complex128, tuple[()]])
+
 ###
 # BPoly
+
+assert_type(BPoly(_f64_2d, _f64_1d), BPoly[np.float64, tuple[()]])
+assert_type(BPoly(_c128_2d, _f64_1d), BPoly[np.complex128, tuple[()]])
+assert_type(BPoly(_f64_3d, _f64_1d), BPoly[np.float64, tuple[int]])
+assert_type(BPoly(_c128_3d, _f64_1d), BPoly[np.complex128, tuple[int]])
+assert_type(BPoly(_f64_4d, _f64_1d), BPoly[np.float64])
+assert_type(BPoly(_c128_4d, _f64_1d), BPoly[np.complex128])
+assert_type(BPoly(_f64_nd, _f64_1d), BPoly[np.float64])
+assert_type(BPoly(_c128_nd, _f64_1d), BPoly[np.complex128])
+assert_type(BPoly(_f64_c128_2d, _f64_1d), BPoly[Any])
 
 assert_type(_bpoly(0.5), onp.ArrayND[np.float64])
 assert_type(_bpoly.derivative(), BPoly[np.float64])
 assert_type(_bpoly.antiderivative(), BPoly[np.float64])
 assert_type(_bpoly.integrate(0.0, 1.0), onp.ArrayND[np.float64])
 assert_type(BPoly.from_derivatives(_f64_1d, _f64_nd), BPoly[np.float64])
+assert_type(BPoly.from_derivatives(_f64_1d, _c128_nd), BPoly[np.complex128])
+assert_type(BPoly.from_derivatives(_f64_1d, _f64_c128_2d), BPoly[Any])
 assert_subtype[BPoly[np.float64 | np.complex128]](BPoly.from_power_basis(_ppoly_c))
+
+class _SubBPoly(BPoly[np.float64]): ...
+
+assert_type(_SubBPoly.from_power_basis(_ppoly_c), BPoly[np.complex128, tuple[()]])
 
 ###
 # NdPPoly
 
 _ndppoly: NdPPoly[np.float64]
+assert_type(NdPPoly(_f64_2d, (_f64_1d,)), NdPPoly[np.float64])
+assert_type(NdPPoly(_c128_2d, (_f64_1d,)), NdPPoly[np.complex128])
+assert_type(NdPPoly(_f64_c128_2d, (_f64_1d,)), NdPPoly[Any])
 assert_type(NdPPoly.construct_fast(_f64_2d, (_f64_1d,)), NdPPoly[np.float64])
 assert_subtype[NdPPoly[np.float64 | np.complex128]](NdPPoly.construct_fast(_c128_2d, (_f64_1d,)))
 assert_type(_ndppoly(0.5), onp.ArrayND[np.float64])
@@ -85,6 +119,10 @@ assert_type(_ndppoly.antiderivative([1]), NdPPoly[np.float64])
 assert_type(_ndppoly.integrate_1d(0.0, 1.0, 0), NdPPoly[np.float64] | Any)
 assert_type(_ndppoly.integrate(((0.0, 1.0),)), onp.ArrayND[np.float64])
 assert_type(_ndppoly.integrate([(0.0, 1.0)]), onp.ArrayND[np.float64])
+
+class _SubNdPPoly(NdPPoly[np.float64]): ...
+
+assert_type(_SubNdPPoly.construct_fast(_c128_2d, (_f64_1d,)), NdPPoly[np.complex128])
 
 ###
 # interp1d

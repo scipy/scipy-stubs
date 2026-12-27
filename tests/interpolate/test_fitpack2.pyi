@@ -20,6 +20,9 @@ _x: onp.Array1D[np.float64]
 _y: onp.Array1D[np.float64]
 _x2d: onp.Array2D[np.float64]
 _f64_nd: onp.ArrayND[np.float64]
+_py_f_1d: list[float]
+_py_f_2d: list[list[float]]
+_py_f_3d: list[list[list[float]]]
 _k: int
 _f32: np.float32
 _i64: np.int64
@@ -32,6 +35,9 @@ assert_type(_us(1.0), onp.Array0D[np.float64])
 assert_type(_us(_x), onp.Array1D[np.float64])
 assert_type(_us(_f64_nd), onp.ArrayND[np.float64])
 assert_type(_us(_x, _i64), onp.Array1D[np.float64])
+assert_type(_us(_py_f_1d), onp.Array1D[np.float64])
+assert_type(_us(_py_f_2d), onp.Array2D[np.float64])
+assert_type(_us(_py_f_3d), onp.Array3D[np.float64])
 assert_type(_us.get_knots(), onp.Array1D[np.float64])
 assert_type(_us.get_coeffs(), onp.Array1D[np.float64])
 assert_type(_us.get_residual(), float)

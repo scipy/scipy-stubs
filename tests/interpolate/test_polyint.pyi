@@ -25,6 +25,7 @@ _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 _c64_2d: onp.Array2D[np.complex64]
 _c128_2d: onp.Array2D[np.complex128]
+_f64_c128_2d: onp.Array2D[np.float64 | np.complex128]
 
 ###
 # KroghInterpolator
@@ -115,6 +116,7 @@ assert_type(krogh_interpolate(_py_f_1d, _f64_2d, _f64_1d, der=_i64, axis=_i64), 
 assert_type(krogh_interpolate(_py_f_1d, _py_c_2d, 0.0), onp.ArrayND[np.complex128])
 assert_type(krogh_interpolate(_py_f_1d, _c64_2d, 0.0, der=[0, 1]), onp.ArrayND[np.complex128])
 assert_type(krogh_interpolate(_py_f_1d, _py_f_1d, _py_f_2d), onp.ArrayND[np.float64])
+assert_type(krogh_interpolate(_py_f_1d, _f64_c128_2d, 0.0), onp.ArrayND[np.float64 | np.complex128])
 
 ###
 # barycentric_interpolate
@@ -124,6 +126,7 @@ assert_type(barycentric_interpolate(_py_f_1d, _f32_2d, _f64_2d, 1, der=1), onp.A
 assert_type(barycentric_interpolate(_py_f_1d, _f64_2d, _f64_1d, _i64, der=_i64), onp.ArrayND[np.float64])
 assert_type(barycentric_interpolate(_py_f_1d, _py_c_2d, 0.0), onp.ArrayND[np.complex128])
 assert_type(barycentric_interpolate(_py_f_1d, _c128_2d, 0.0, rng=0), onp.ArrayND[np.complex128])
+assert_type(barycentric_interpolate(_py_f_1d, _f64_c128_2d, 0.0), onp.ArrayND[np.float64 | np.complex128])
 
 ###
 # approximate_taylor_polynomial

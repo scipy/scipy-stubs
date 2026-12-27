@@ -15,6 +15,7 @@ from scipy.spatial import Delaunay, KDTree
 _pts_2d: onp.Array2D[np.float64]
 _vals_f: onp.Array1D[np.float64]
 _vals_c: onp.Array1D[np.complex128]
+_vals_fc: onp.Array1D[np.float64 | np.complex128]
 _c64_1d: onp.Array1D[np.complex64]
 _xi: onp.Array2D[np.float64]
 _tri: Delaunay
@@ -60,6 +61,7 @@ _ln_c = LinearNDInterpolator(_pts_2d, _vals_c)
 assert_type(_ln_c, LinearNDInterpolator[np.complex128])
 assert_type(_ln_f(_f, _f), onp.ArrayND[np.float64])
 assert_type(_ln_f.tri, Delaunay)
+assert_type(LinearNDInterpolator(_pts_2d, _vals_fc), LinearNDInterpolator[Any])
 
 ###
 # CloughTocher2DInterpolator
@@ -72,6 +74,7 @@ assert_type(_ct_c, CloughTocher2DInterpolator[np.complex128])
 assert_type(_ct_f.tri, Delaunay)
 assert_type(_ct_f.grad, onp.Array3D[np.float64])
 assert_type(_ct_c.grad, onp.Array3D[np.complex128])
+assert_type(CloughTocher2DInterpolator(_pts_2d, _vals_fc), CloughTocher2DInterpolator[Any])
 
 ###
 # griddata
@@ -79,4 +82,5 @@ assert_type(_ct_c.grad, onp.Array3D[np.complex128])
 assert_type(griddata(_pts_2d, _vals_f, (_f, _f)), onp.ArrayND[np.float64])
 assert_type(griddata(_pts_2d, _vals_c, _xi), onp.ArrayND[np.complex128])
 assert_type(griddata(_vals_f, _vals_f, _py_f_1d), onp.ArrayND[np.float64])
+assert_type(griddata(_pts_2d, _vals_fc, _xi), onp.ArrayND[Any])
 assert_type(griddata(xp.arange(5.0), xp.arange(5.0), xp.arange(3.0)), Array)

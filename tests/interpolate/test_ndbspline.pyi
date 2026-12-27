@@ -39,6 +39,8 @@ assert_type(_ndbspl_c128.k, tuple[np.int64, ...])
 assert_type(_ndbspl_c128.t, tuple[onp.Array1D[np.float64], ...])
 assert_type(_ndbspl_c128.c, onp.ArrayND[np.complex128])
 
+assert_type(NdBSpline(_knots, _f64_c128_nd, 3), NdBSpline[Any])
+
 ###
 # make_lsq_ndbspline
 
