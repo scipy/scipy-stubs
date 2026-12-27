@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from typing import Literal, assert_type
 
 import numpy as np
@@ -11,6 +12,8 @@ _f64_1d: np.ndarray[tuple[int], np.dtype[np.float64]]
 _f64_nd: npt.NDArray[np.float64]
 _py_f_2d: list[list[float]]
 _bounds: Bounds
+_f_any: Callable[..., float]
+_g_any: Callable[..., npt.NDArray[np.float64]]
 
 def _f2(theta: npt.NDArray[np.float64], arg1: npt.NDArray[np.float64], arg2: int) -> float: ...
 def _g2(theta: npt.NDArray[np.float64], arg1: npt.NDArray[np.float64], arg2: int) -> onp.Array1D[npc.floating]: ...
@@ -18,6 +21,7 @@ def _f1(theta: npt.NDArray[np.float64], a: float) -> float: ...
 def _g1(theta: npt.NDArray[np.float64], a: float) -> list[float]: ...
 def _fg1(theta: npt.NDArray[np.float64], a: float) -> tuple[float, list[float]]: ...
 def _f0(theta: npt.NDArray[np.float64]) -> float: ...
+def _f0_opt(theta: npt.NDArray[np.float64], a: float = 1.0) -> float: ...
 def _f0_nd(theta: npt.NDArray[np.float64]) -> npt.NDArray[np.float64]: ...
 def _g0(theta: npt.NDArray[np.float64]) -> list[float]: ...
 def _fg0(theta: npt.NDArray[np.float64]) -> tuple[float, list[float]]: ...
@@ -49,8 +53,8 @@ fmin_l_bfgs_b(_fg0_nd, _f64_1d)
 fmin_l_bfgs_b(_fg0, _f64_1d, fprime=_g0)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType, reportCallIssue]
 # pyrefly: ignore [no-matching-overload]
 fmin_l_bfgs_b(_fg0, _f64_1d, (1,))  # type: ignore[call-overload]  # pyright: ignore[reportArgumentType, reportCallIssue]
-# pyrefly: ignore [no-matching-overload]
-fmin_l_bfgs_b(_f0, _f64_1d)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType, reportCallIssue]
+# pyrefly: ignore [bad-argument-type]
+fmin_l_bfgs_b(_f0, _f64_1d)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
 fmin_l_bfgs_b(_f0, _f64_1d, fprime=_g0)
 fmin_l_bfgs_b(_f0, _f64_1d, approx_grad=1)
 fmin_l_bfgs_b(_f0_nd, _f64_1d, fprime=_g0)
@@ -59,3 +63,5 @@ fmin_l_bfgs_b(_f0, _f64_1d, approx_grad=True, bounds=_py_f_2d)
 fmin_l_bfgs_b(_f0, _f64_1d, approx_grad=True, bounds=_f64_nd)
 fmin_l_bfgs_b(_f0, _f64_1d, approx_grad=True, bounds=_bounds)
 fmin_l_bfgs_b(_f0, _f64_1d, approx_grad=True, bounds=zip(_f64_1d, _f64_1d, strict=True))
+assert_type(fmin_l_bfgs_b(_f_any, _f64_1d, _g_any)[0], onp.Array1D[np.float64])
+assert_type(fmin_l_bfgs_b(_f0_opt, _f64_1d, _g0)[0], onp.Array1D[np.float64])
