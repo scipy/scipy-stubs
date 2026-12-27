@@ -123,6 +123,7 @@ assert_type(pdist(_f64_2d, _f_0d), onp.Array1D[np.float64])
 assert_type(pdist(_f64_2d, "seuclidean", w=None), onp.Array1D[np.float64])
 assert_type(pdist(_f64_2d, "mahalanobis", w=None), onp.Array1D[np.float64])
 assert_type(pdist(_f64_2d, "jensenshannon", w=None), onp.Array1D[np.float64])
+assert_type(pdist(_c128_2d, _f), onp.Array1D[np.float64])
 # pyrefly: ignore [no-matching-overload]
 pdist(_f64_2d, "euclidean", p=3)  # type: ignore[call-overload]  # pyright: ignore[reportArgumentType, reportCallIssue]
 # pyrefly: ignore [no-matching-overload]
