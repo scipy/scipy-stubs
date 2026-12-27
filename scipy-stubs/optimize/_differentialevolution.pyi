@@ -38,7 +38,8 @@ type _Fun = (
     | Callable[[onp.ArrayND[np.float64]], onp.ToFloat | onp.ToFloat1D]
 )
 type _Callback = (
-    Callable[[OptimizeResult], Unused]
+    _CallbackResult
+    | Callable[[OptimizeResult], Unused]
     | Callable[[onp.Array1D[np.float64], float], Unused]
     | Callable[[onp.Array1D[np.float64], np.float64], Unused]
 )
@@ -47,6 +48,10 @@ type _Strategy = (
     | _StrategyFun[np.random.RandomState]
     | Callable[[int, onp.Array2D[np.float64], np.random.Generator], onp.ToFloat1D]
 )
+
+@type_check_only
+class _CallbackResult(Protocol):
+    def __call__(self, /, *, intermediate_result: OptimizeResult) -> Unused: ...
 
 @type_check_only
 class _StrategyFun[RNGT: np.random.Generator | np.random.RandomState](Protocol):
