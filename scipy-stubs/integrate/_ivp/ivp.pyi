@@ -1,5 +1,5 @@
 from collections.abc import Callable, Sequence
-from typing import Any, Concatenate, Final, Generic, Literal, Protocol, Unpack, overload, type_check_only
+from typing import Any, Concatenate, Final, Generic, Literal, Unpack, overload, type_check_only
 from typing_extensions import TypeVar, TypedDict
 
 import numpy as np
@@ -54,14 +54,11 @@ type _ToFloatMax1D = onp.ToFloat1D | onp.ToFloat
 type _ToComplexMax1D = onp.ToComplex1D | onp.ToComplex
 
 type _ToJac = onp.ToComplex2D | _Sparse2D[npc.number]
+type _Jac[FloatT: _Float] = Callable[Concatenate[FloatT, onp.Array1D, ...], _ToJac | onp.ToFloat]
 
 type _IVPMethod = Literal["RK23", "RK45", "DOP853", "Radau", "BDF", "LSODA"] | type[OdeSolver]
 
 _Inexact64T_co = TypeVar("_Inexact64T_co", bound=npc.inexact64, default=np.float64 | np.complex128, covariant=True)
-
-@type_check_only
-class _Jac[FloatT: _Float](Protocol):
-    def __call__(self, t: FloatT, y: onp.Array1D, /, *args: Any, **kwargs: Any) -> _ToJac | onp.ToFloat: ...
 
 @type_check_only
 class _SolverOptions(TypedDict, total=False):
