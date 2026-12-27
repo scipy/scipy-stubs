@@ -23,6 +23,7 @@ _py_i_1d: list[int]
 _py_i_2d: list[list[int]]
 
 def _to_f64(a: onp.Array1D[np.float64], /) -> np.float64: ...
+def _to_f64_0d(a: onp.Array1D[np.float64], /) -> onp.Array0D[np.float64]: ...
 def _to_c128(a: onp.Array1D[np.float64], /) -> np.complex128: ...
 def _to_c128_c(a: onp.Array1D[np.complex128], /) -> np.complex128: ...
 
@@ -67,6 +68,7 @@ assert_subtype[onp.ArrayND[npc.inexact]](binned_statistic(_f64_1d, _g_1d, "media
 
 assert_type(binned_statistic(_f64_1d, _f64_1d, range=_py_i_1d).statistic, onp.Array1D[np.float64])
 assert_type(binned_statistic(_f64_1d, _f64_1d, range=_py_i_2d).statistic, onp.Array1D[np.float64])
+assert_type(binned_statistic(_f64_1d, _f64_1d, _to_f64_0d).statistic, onp.Array1D[np.float64])
 
 # binned_statistic_2d
 
@@ -116,6 +118,7 @@ assert_type(binned_statistic_2d(_f64_1d, _f64_1d, _f64_2d, "mean", expand_binnum
 assert_type(
     binned_statistic_2d(_f64_1d, _f64_1d, _f64_2d, _to_c128, expand_binnumbers=True).statistic, onp.Array3D[np.complex128]
 )
+assert_type(binned_statistic_2d(_f64_1d, _f64_1d, _f64_1d, _to_f64_0d).statistic, onp.Array2D[np.float64])
 
 # binned_statistic_dd
 
@@ -155,3 +158,4 @@ assert_type(binned_statistic_dd(_f64_2d, _f64_2d, "count", expand_binnumbers=Tru
 assert_type(binned_statistic_dd(_f64_1d, _c128_1d, "mean", expand_binnumbers=True).statistic, onp.ArrayND[np.complex128])
 assert_type(binned_statistic_dd(_f64_1d, _f64_1d, _to_c128, expand_binnumbers=True).statistic, onp.ArrayND[np.complex128])
 assert_type(binned_statistic_dd(_f64_2d, _f64_2d, _to_c128, expand_binnumbers=True).statistic, onp.ArrayND[np.complex128])
+assert_type(binned_statistic_dd(_f64_2d, _f64_1d, _to_f64_0d).statistic, onp.ArrayND[np.float64])
