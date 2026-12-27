@@ -194,7 +194,7 @@ def _build_array(
         values = np.broadcast_to(np.diag(np.arange(n) + n + 2.0) + 1, shape)
     elif profile.fill == "wave":
         values = 4 + 3 * np.sin(1.7 * values)
-    return values.astype(dtype)
+    return np.array(values, dtype)
 
 
 def _build_sequence(item: TypeForm[object], profile: _Profile) -> list[object]:
