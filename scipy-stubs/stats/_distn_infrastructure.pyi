@@ -62,7 +62,10 @@ type _FloatOr1ND = _Float1ND | Any
 type _ToFloatOrND = onp.ToFloat | onp.ToFloatND
 type _ToRNG = onp.random.ToRNG | types.ModuleType  # `np.random`
 
-type _Expectant = Callable[[float], _ToFloatOrND]
+type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
+type _ToComplex0D = onp.ToComplex | onp.Array0D[npc.number | np.bool]
+
+type _Expectant = Callable[[float], _ToFloat0D]
 
 # there are at most 4 + 2 args
 type _RVArgs[ArgT: _ToFloatOrND] = (
@@ -238,7 +241,7 @@ class rv_frozen(Generic[_RVT_co, _FloatNDT_co]):
     def expect(
         self: rv_frozen[_RVT, float | np.float64],
         /,
-        func: Callable[[float], onp.ToComplex | onp.ToComplexND] | None = None,
+        func: Callable[[float], _ToComplex0D] | None = None,
         lb: onp.ToFloat | None = None,
         ub: onp.ToFloat | None = None,
         conditional: _Bool = False,
@@ -806,7 +809,7 @@ class rv_continuous(_rv_mixin, rv_generic):
     def expect(
         self,
         /,
-        func: Callable[[float], onp.ToComplex | onp.ToComplexND] | None = None,
+        func: Callable[[float], _ToComplex0D] | None = None,
         args: tuple[onp.ToFloat, ...] = (),
         loc: onp.ToFloat = 0,
         scale: onp.ToFloat = 1,
