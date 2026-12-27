@@ -1,10 +1,10 @@
+from _typeshed import Unused
 from collections.abc import Callable, Mapping
 from typing import Any, Concatenate, Final, Literal, final, overload, type_check_only
 from typing_extensions import TypedDict
 
 import numpy as np
 import optype.numpy as onp
-import optype.numpy.compat as npc
 
 from scipy._lib._util import _RichResult
 from scipy._typing import XPArray
@@ -14,15 +14,15 @@ from scipy._typing import XPArray
 type _Tuple2[T] = tuple[T, T]
 type _Tuple3[T] = tuple[T, T, T]
 
+type _ToFloatOrND = onp.ToFloat | onp.ToFloatND
 # workaround for https://github.com/python/mypy/issues/22723
 type _Fun[ShapeT: tuple[int, ...]] = (
-    Callable[[onp.ArrayND[np.float64, ShapeT]], onp.ArrayND[npc.floating]]
-    | Callable[[onp.ArrayND[np.float64, ShapeT]], onp.ArrayND[np.float64]]
+    Callable[[onp.ArrayND[np.float64, ShapeT]], onp.ToFloatND] | Callable[[onp.ArrayND[np.float64, ShapeT]], _ToFloatOrND]
 )
 # workaround for https://github.com/python/mypy/issues/22723
 type _FunArgs[ShapeT: tuple[int, ...]] = (
-    Callable[Concatenate[onp.ArrayND[np.float64, ShapeT], ...], onp.ArrayND[npc.floating]]
-    | Callable[[onp.ArrayND[np.float64, ShapeT]], onp.ArrayND[npc.floating]]
+    Callable[Concatenate[onp.ArrayND[np.float64, ShapeT], ...], _ToFloatOrND]
+    | Callable[[onp.ArrayND[np.float64, ShapeT]], _ToFloatOrND]
 )
 
 type _XPFunc = Callable[Concatenate[Any, ...], XPArray] | Callable[[Any], XPArray]
@@ -95,7 +95,7 @@ def find_root[ArrayT: XPArray](
     kwargs: Mapping[str, object] | None = None,
     tolerances: _Tolerances | None = None,
     maxiter: onp.ToJustInt | None = None,
-    callback: Callable[[_FindResultXP[ArrayT, _Tuple2[ArrayT]]], None] | None = None,
+    callback: Callable[[_FindResultXP[ArrayT, _Tuple2[ArrayT]]], Unused] | None = None,
     preserve_shape: bool = False,
 ) -> _FindResultXP[ArrayT, _Tuple2[ArrayT]]: ...
 @overload
@@ -108,7 +108,7 @@ def find_root[ShapeT: tuple[int, ...]](
     kwargs: None = None,
     tolerances: _Tolerances | None = None,
     maxiter: onp.ToJustInt | None = None,
-    callback: Callable[[_FindRootResult[ShapeT]], None] | None = None,
+    callback: Callable[[_FindRootResult[ShapeT]], Unused] | None = None,
     preserve_shape: Literal[False] = False,
 ) -> _FindRootResult[ShapeT]: ...
 @overload
@@ -121,7 +121,7 @@ def find_root[ShapeT: tuple[int, ...]](
     kwargs: Mapping[str, object] | None = None,
     tolerances: _Tolerances | None = None,
     maxiter: onp.ToJustInt | None = None,
-    callback: Callable[[_FindRootResult[ShapeT]], None] | None = None,
+    callback: Callable[[_FindRootResult[ShapeT]], Unused] | None = None,
     preserve_shape: Literal[False] = False,
 ) -> _FindRootResult[ShapeT]: ...
 @overload
@@ -134,7 +134,7 @@ def find_root[ShapeT: tuple[int, ...]](
     kwargs: Mapping[str, object],
     tolerances: _Tolerances | None = None,
     maxiter: onp.ToJustInt | None = None,
-    callback: Callable[[_FindRootResult[ShapeT]], None] | None = None,
+    callback: Callable[[_FindRootResult[ShapeT]], Unused] | None = None,
     preserve_shape: Literal[False] = False,
 ) -> _FindRootResult[ShapeT]: ...
 @overload
@@ -147,7 +147,7 @@ def find_root(
     kwargs: Mapping[str, object] | None = None,
     tolerances: _Tolerances | None = None,
     maxiter: onp.ToJustInt | None = None,
-    callback: Callable[[_FindRootResult[tuple[Any, ...]]], None] | None = None,
+    callback: Callable[[_FindRootResult[tuple[Any, ...]]], Unused] | None = None,
     preserve_shape: bool,
 ) -> _FindRootResult[tuple[Any, ...]]: ...
 
@@ -162,7 +162,7 @@ def find_minimum[ArrayT: XPArray](
     kwargs: Mapping[str, object] | None = None,
     tolerances: _Tolerances | None = None,
     maxiter: onp.ToJustInt = 100,
-    callback: Callable[[_FindResultXP[ArrayT, _Tuple3[ArrayT]]], None] | None = None,
+    callback: Callable[[_FindResultXP[ArrayT, _Tuple3[ArrayT]]], Unused] | None = None,
     preserve_shape: bool = False,
 ) -> _FindResultXP[ArrayT, _Tuple3[ArrayT]]: ...
 @overload
@@ -175,7 +175,7 @@ def find_minimum[ShapeT: tuple[int, ...]](
     kwargs: None = None,
     tolerances: _Tolerances | None = None,
     maxiter: onp.ToJustInt = 100,
-    callback: Callable[[_FindMinResult[ShapeT]], None] | None = None,
+    callback: Callable[[_FindMinResult[ShapeT]], Unused] | None = None,
     preserve_shape: Literal[False] = False,
 ) -> _FindMinResult[ShapeT]: ...
 @overload
@@ -188,7 +188,7 @@ def find_minimum[ShapeT: tuple[int, ...]](
     kwargs: Mapping[str, object] | None = None,
     tolerances: _Tolerances | None = None,
     maxiter: onp.ToJustInt = 100,
-    callback: Callable[[_FindMinResult[ShapeT]], None] | None = None,
+    callback: Callable[[_FindMinResult[ShapeT]], Unused] | None = None,
     preserve_shape: Literal[False] = False,
 ) -> _FindMinResult[ShapeT]: ...
 @overload
@@ -201,7 +201,7 @@ def find_minimum[ShapeT: tuple[int, ...]](
     kwargs: Mapping[str, object],
     tolerances: _Tolerances | None = None,
     maxiter: onp.ToJustInt = 100,
-    callback: Callable[[_FindMinResult[ShapeT]], None] | None = None,
+    callback: Callable[[_FindMinResult[ShapeT]], Unused] | None = None,
     preserve_shape: Literal[False] = False,
 ) -> _FindMinResult[ShapeT]: ...
 @overload
@@ -214,7 +214,7 @@ def find_minimum(
     kwargs: Mapping[str, object] | None = None,
     tolerances: _Tolerances | None = None,
     maxiter: onp.ToJustInt = 100,
-    callback: Callable[[_FindMinResult[tuple[Any, ...]]], None] | None = None,
+    callback: Callable[[_FindMinResult[tuple[Any, ...]]], Unused] | None = None,
     preserve_shape: bool,
 ) -> _FindMinResult[tuple[Any, ...]]: ...
 
