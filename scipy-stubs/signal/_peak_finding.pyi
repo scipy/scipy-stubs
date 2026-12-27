@@ -19,8 +19,8 @@ type _PeakCondition = (
 )
 type _PeakConditionXP = onp.ToFloat | XPArray | Sequence[onp.ToFloat | XPArray | None]
 type _FnWavelet = (
-    Callable[Concatenate[int, float, ...], onp.ToComplex1D]
-    | Callable[Concatenate[np.intp, np.float64, ...], onp.ToComplex1D]
+    Callable[Concatenate[int, Any, ...], onp.ToComplex1D]
+    | Callable[Concatenate[np.intp, Any, ...], onp.ToComplex1D]
 )  # fmt: skip
 
 ###
