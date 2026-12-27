@@ -318,6 +318,20 @@ class rv_discrete_frozen(rv_frozen[_DRVT_co, _FloatNDT_co], Generic[_DRVT_co, _F
 # NOTE: Because of the limitations of `ParamSpec`, there is no proper way to annotate specific "positional or keyword arguments".
 # Considering the Liskov Substitution Principle, the only remaining option is to annotate `*args, and `**kwargs` as `Any`.
 class rv_generic:
+    # NOTE: The methods that the docs mention for subclasses to override are annotated as attributes, so that any signature is
+    # accepted. Methods with `*args: Any, **kwargs: Any` would be rejected by stubtest, because there's no `**kwargs` at runtime.
+    _argcheck: Callable[..., Any]
+    _get_support: Callable[..., _Tuple2[Any]]
+    _rvs: Callable[..., Any]
+    _logcdf: Callable[..., Any]
+    _sf: Callable[..., Any]
+    _logsf: Callable[..., Any]
+    _ppf: Callable[..., Any]
+    _isf: Callable[..., Any]
+    _stats: Callable[..., Any]
+    _munp: Callable[..., Any]
+
+    #
     @property
     def random_state(self, /) -> onp.random.RNG: ...
     @random_state.setter
@@ -354,30 +368,14 @@ class rv_generic:
     def freeze(self, /, *args: onp.ToFloat, **kwds: onp.ToFloat) -> rv_frozen[Self, np.float64]: ...
     @overload
     def freeze(self, /, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> rv_frozen[rv_generic, Any]: ...
-    #
-    def _stats(self, /, *args: onp.ToFloat, **kwds: object) -> _Tuple4[float | None] | _Tuple4[_FloatND | None]: ...
-    def _munp(self, /, n: onp.ToInt | onp.ToIntND, *args: onp.ToFloat) -> _FloatND: ...
 
     #
     def _argcheck_rvs(
         self, /, *args: onp.ToFloat, size: onp.ToInt | onp.ToIntND | None = None
     ) -> tuple[list[_CoFloatND], _CoFloatND, _CoFloatND, tuple[int, ...] | tuple[np.int_, ...]]: ...
-    def _argcheck(self, /, *args: onp.ToFloat) -> _BoolOrND: ...
-
-    #
-    def _get_support(self, /, *args: onp.ToFloat, **kwargs: onp.ToFloat) -> _Tuple2[_FloatOrND]: ...
     def _support_mask(self, /, x: _CoFloatND, *args: onp.ToFloat) -> _BoolND: ...
     def _open_support_mask(self, /, x: _CoFloatND, *args: onp.ToFloat) -> _BoolOrND: ...
 
-    #
-    def _rvs(self, /, *args: onp.ToFloat, size: AnyShape | None = None, random_state: _ToRNG | None = None) -> _FloatOrND: ...
-
-    #
-    def _logcdf(self, /, x: _FloatNDT, *args: onp.ToFloat) -> _FloatNDT: ...
-    def _sf(self, /, x: _FloatNDT, *args: onp.ToFloat) -> _FloatNDT: ...
-    def _logsf(self, /, x: _FloatNDT, *args: onp.ToFloat) -> _FloatNDT: ...
-    def _ppf(self, /, q: _FloatNDT, *args: onp.ToFloat) -> _FloatNDT: ...
-    def _isf(self, /, q: _FloatNDT, *args: onp.ToFloat) -> _FloatNDT: ...
     #
     @overload
     def rvs(self, /, *args: onp.ToFloat, random_state: _ToRNG | None, discrete: onp.ToTrue, **kwds: onp.ToFloat) -> _Int: ...
@@ -493,6 +491,11 @@ class _rv_mixin:
     shapes: Final[str | Any]  # None without shape parameters
     numargs: int
 
+    # overridable, see `rv_generic`
+    _cdf: Callable[..., Any]
+    _entropy: Callable[..., Any]
+
+    #
     def generic_moment(self, /, n: onp.ToInt | onp.ToIntND, *args: onp.ToFloat) -> _FloatND: ...
 
     #
@@ -502,7 +505,6 @@ class _rv_mixin:
     def _logpxf(self, /, x: _CoFloatND, *args: onp.ToFloat) -> _FloatND: ...
     def _cdf_single(self, /, x: onp.ToFloat, *args: onp.ToFloat) -> float: ...
     def _cdfvec(self, /, x: _FloatNDT, *args: onp.ToFloat) -> _FloatNDT: ...
-    def _cdf(self, /, x: _FloatNDT, *args: onp.ToFloat) -> _FloatNDT: ...
     def _ppfvec(self, /, q: _FloatNDT, *args: onp.ToFloat) -> _FloatNDT: ...
     @overload
     def _unpack_loc_scale(self, /, theta: Sequence[onp.ToFloat]) -> tuple[onp.ToFloat, onp.ToFloat, tuple[onp.ToFloat, ...]]: ...
@@ -515,6 +517,12 @@ class rv_continuous(_rv_mixin, rv_generic):
     moment_type: Final[_MomentType]
     xtol: Final[float]
 
+    # overridable, see `rv_generic`
+    _pdf: Callable[..., Any]
+    _logpdf: Callable[..., Any]
+    _fitstart: Callable[..., tuple[Any, ...]]
+
+    #
     def __init__(
         self,
         /,
@@ -554,10 +562,6 @@ class rv_continuous(_rv_mixin, rv_generic):
     def freeze(
         self, /, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1, **kwds: _ToFloatOrND
     ) -> rv_continuous_frozen[rv_continuous, Any]: ...
-
-    #
-    def _pdf(self, /, x: _FloatNDT, *args: onp.ToFloat) -> _FloatNDT: ...
-    def _logpdf(self, /, x: _FloatNDT, *args: onp.ToFloat) -> _FloatNDT: ...
 
     #
     @overload
@@ -768,11 +772,6 @@ class rv_continuous(_rv_mixin, rv_generic):
     def _moment_error(self, /, theta: list[onp.ToFloat], x: _CoFloatND, data_moments: onp.ToFloat1D) -> float: ...
 
     #
-    def _fitstart(
-        self, /, data: _FloatND, args: tuple[onp.ToFloat, ...] | None = None
-    ) -> tuple[*tuple[float, ...], float, float]: ...
-
-    #
     def _fit_loc_scale_support(self, /, data: _ToFloatOrND, *args: onp.ToFloat) -> _Tuple2[np.int32 | np.int64 | float]: ...
     def fit_loc_scale(self, /, data: _ToFloatOrND, *args: onp.ToFloat) -> _Tuple2[np.float64]: ...
 
@@ -953,6 +952,11 @@ class rv_discrete(_rv_mixin, rv_generic):
     inc: Final[int]
     moment_tol: Final[float]
 
+    # overridable, see `rv_generic`
+    _pmf: Callable[..., Any]
+    _logpmf: Callable[..., Any]
+
+    #
     @overload
     def __new__(
         cls,
@@ -1247,6 +1251,7 @@ class rv_sample(rv_discrete, Generic[_XKT_co, _PKT_co]):
     ) -> None: ...
 
     #
+    @override
     def _entropy(self, /) -> float: ...
     vecentropy: Final = _entropy
 
