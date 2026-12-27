@@ -15,10 +15,10 @@ type _Norm = Literal["backward", "ortho", "forward"]
 
 type _CoInteger = npc.integer | np.bool
 
-type _AsFloat32[ShapeT: tuple[int, ...]] = nptc.CanArray[ShapeT, np.dtype[npc.floating32]]
+type _AsFloat32[ShapeT: tuple[int, ...]] = nptc.CanArray[ShapeT, np.dtype[npc.floating32 | np.float16]]
 type _AsFloat64[ShapeT: tuple[int, ...]] = nptc.CanArray[ShapeT, np.dtype[npc.floating64 | _CoInteger]]
 type _AsFloat80[ShapeT: tuple[int, ...]] = nptc.CanArray[ShapeT, np.dtype[npc.floating80]]
-type _AsComplex64[ShapeT: tuple[int, ...]] = nptc.CanArray[ShapeT, np.dtype[npc.inexact32]]
+type _AsComplex64[ShapeT: tuple[int, ...]] = nptc.CanArray[ShapeT, np.dtype[npc.inexact32 | np.float16]]
 type _AsComplex128[ShapeT: tuple[int, ...]] = nptc.CanArray[ShapeT, np.dtype[npc.inexact64 | _CoInteger]]
 type _AsComplex160[ShapeT: tuple[int, ...]] = nptc.CanArray[ShapeT, np.dtype[npc.inexact80]]
 
