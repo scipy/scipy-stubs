@@ -59,6 +59,10 @@ def _decay_vec(t: np.float64, y: _MatF64) -> _MatF64: ...
 @type_check_only
 def _decay_rate(t: float, y: _VecF64, a: float) -> _VecF64: ...
 @type_check_only
+def _decay_event_f32(t: float, y: _ArrF64) -> np.float32: ...
+@type_check_only
+def _decay_event_0d(t: float, y: _ArrF64, a: float) -> _ArrF64: ...
+@type_check_only
 def _decay_yt(y: _VecF64, t: float, a: float) -> _VecF64: ...
 
 assert_type(solve_ivp(_exponential_decay, _py_f_1d, _py_f_1d).t, _VecF64)
@@ -68,6 +72,8 @@ assert_type(solve_ivp(_exponential_decay, _vec_f64, _py_f_1d).y, _MatF64)
 assert_type(solve_ivp(_decay_vec, _py_f_1d, _py_f_1d, vectorized=True).y, _MatF64)
 assert_type(solve_ivp(_exponential_decay, _py_f_1d, _py_f_1d, method=_Euler, num_t_steps=16).y, _MatF64)
 assert_type(solve_ivp(_decay_rate, _py_f_1d, _py_f_1d, events=lambda _t, y, a: y[0] - a, args=(1.0,)).y, _MatF64)
+assert_type(solve_ivp(_exponential_decay, _py_f_1d, _py_f_1d, events=_decay_event_f32).y, _MatF64)
+assert_type(solve_ivp(_decay_rate, _py_f_1d, _py_f_1d, events=_decay_event_0d, args=(1.0,)).y, _MatF64)
 solve_ivp(_decay_yt, _py_f_1d, _py_f_1d, args=(1.0,))  # type: ignore[arg-type, type-var]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
 
 ###
