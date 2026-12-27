@@ -35,6 +35,11 @@ assert_type(ShortTimeFFT(_f32_1d, 32, 1.0, dual_win=_f64_1d), ShortTimeFFT[np.fl
 assert_type(ShortTimeFFT(_f64_1d, _i64, 1.0), ShortTimeFFT[np.float64, np.float64])
 assert_type(ShortTimeFFT.from_window("hann", 1.0, 64, _i64), ShortTimeFFT[np.float64, np.float64])
 
+assert_type(ShortTimeFFT.from_dual(_f32_1d, 1, 1.0), ShortTimeFFT[np.float32, np.float64])
+assert_type(ShortTimeFFT.from_dual(_f32_1d, 1, 1.0, fft_mode="twosided"), ShortTimeFFT[np.float32, np.complex128])
+assert_type(ShortTimeFFT.from_win_equals_dual(_f32_1d, 1, 1.0), ShortTimeFFT[np.float32, np.float64])
+assert_type(ShortTimeFFT.from_win_equals_dual(_f32_1d, 1, 1.0, fft_mode="twosided"), ShortTimeFFT[np.float32, np.complex128])
+
 ###
 # properties
 

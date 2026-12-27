@@ -91,6 +91,7 @@ assert_type(csd(_c128_1d, _c128_1d), tuple[_F64_1D, _C128_ND])
 assert_type(csd(_c160_1d, _c160_1d), tuple[_F64_1D, _C160_ND])
 assert_type(csd(_f64_1d, _f64_1d, window=_f64_1d), tuple[_F64_1D, _C128_ND])
 assert_type(csd(_f64_1d, _f64_1d, _f32, nperseg=_i64), tuple[_F64_1D, _C128_ND])
+assert_type(csd(_c64_1d, _f64_1d), tuple[onp.Array1D[np.float64], onp.ArrayND[Any]])
 
 # spectrogram
 
@@ -177,3 +178,4 @@ assert_type(coherence(_c160_1d, _c160_1d), tuple[_F64_1D, _F80_ND])
 
 assert_type(coherence(_f64_1d, _f64_1d, window=_f64_1d), tuple[_F64_1D, _F64_ND])
 assert_type(coherence(_f64_1d, _f64_1d, _f32, nperseg=_i64), tuple[_F64_1D, _F64_ND])
+assert_type(coherence(_f64_1d, _f32_1d), tuple[onp.Array1D[np.float64], onp.ArrayND[Any]])

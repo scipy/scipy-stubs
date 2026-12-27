@@ -101,6 +101,7 @@ assert_type(cspline2d(_c128_1d), _C128_1D)
 assert_type(cspline2d(_c128_2d), _C128_2D)
 assert_type(cspline2d(_f32_2d), _F32_2D)
 assert_type(cspline2d(_c64_2d), _C64_2D)
+assert_type(cspline2d(_py_c_2d), onp.Array2D[np.complex128])
 assert_type(cspline2d(xp.ones((64, 64))), Array)
 
 # gauss_spline

@@ -171,6 +171,14 @@ assert_type(
         onp.Array2D[np.complex128 | Any],
     ],
 )
+assert_type(
+    zpk2ss(_f32_1d, _f64_1d, 1),
+    tuple[onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array2D[np.float64]],
+)
+assert_type(
+    zpk2ss(_f32_1d, _f32_1d, 1),
+    tuple[onp.Array2D[np.float64 | Any], onp.Array2D[np.float64], onp.Array2D[np.float64 | Any], onp.Array2D[np.float64 | Any]],
+)
 
 # ss2zpk
 
