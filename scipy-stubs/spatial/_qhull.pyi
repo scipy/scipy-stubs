@@ -9,9 +9,6 @@ __all__ = ["ConvexHull", "Delaunay", "HalfspaceIntersection", "QhullError", "Vor
 
 ###
 
-# on numpy<2.1 pyright reports false positive incompatible overload errors for `lift_points` in `Delaunay`
-# pyright: reportOverlappingOverload=false
-
 # workaround for type-checkers that don't comply to the overload spec
 type _JustAnyShape = tuple[Never, Never, Never, Never]
 type _ToArrayStrictND = onp.ArrayND[npc.floating | npc.integer, _JustAnyShape]
@@ -176,12 +173,9 @@ class Delaunay(_QhullUser):
     ) -> onp.ArrayND[np.float64, ShapeT]: ...
 
     #
-    @overload
     def lift_points[ShapeT: tuple[int, ...]](
         self, /, x: onp.ArrayND[npc.floating | npc.integer | np.bool, ShapeT]
     ) -> onp.ArrayND[np.float64, ShapeT]: ...
-    @overload
-    def lift_points(self, /, x: onp.ToFloatND) -> onp.ArrayND[np.float64]: ...
 
 class ConvexHull(_QhullUser):
     simplices: onp.Array2D[np.int32]
