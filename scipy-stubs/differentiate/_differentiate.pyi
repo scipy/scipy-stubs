@@ -15,8 +15,8 @@ from scipy._typing import XPArray
 # workaround for https://github.com/python/mypy/issues/22723
 type _Function[InT, OutT] = Callable[Concatenate[InT, ...], OutT] | Callable[[InT], OutT]
 type _Function00[FloatT: npc.floating] = _Function[FloatT, onp.ToFloat]
-type _Function11[FloatT: npc.floating] = _Function[onp.Array1D[FloatT], onp.ToFloat1D]
-type _FunctionNN[FloatT: npc.floating] = _Function[onp.ArrayND[FloatT], onp.ToFloatND]
+type _Function11[FloatT: npc.floating] = _Function[onp.Array1D[FloatT], onp.ToFloat | onp.ToFloat1D]
+type _FunctionNN[FloatT: npc.floating] = _Function[onp.ArrayND[FloatT], onp.ToFloat | onp.ToFloatND]
 type _FunctionXP = _Function[Any, XPArray]
 
 type _AsF64ND = onp.ToArrayND[float, np.float64 | npc.integer | np.bool]
@@ -218,10 +218,26 @@ def derivative[FloatT: npc.floating](
     preserve_shape: Literal[False] = False,
     callback: Callable[[_DerivativeResultND[FloatT, tuple[int]]], Unused] | None = None,
 ) -> _DerivativeResultND[FloatT, tuple[int]]: ...
+@overload  # 0d f64, Nd function
+def derivative(
+    f: _FunctionNN[np.float64],
+    x: float | npc.integer | np.bool,
+    *,
+    args: _ToArgsND | onp.ToComplex = (),
+    kwargs: _ToKwargsND | None = None,
+    tolerances: _Tolerances | None = None,
+    maxiter: ConvertibleToInt = 10,
+    order: ConvertibleToInt = 8,
+    initial_step: onp.ToFloat | onp.ToFloatND = 0.5,
+    step_factor: onp.ToFloat = 2.0,
+    step_direction: onp.ToFloat | onp.ToFloatND = 0,
+    preserve_shape: bool = False,
+    callback: Callable[[Any], Unused] | None = None,
+) -> _DerivativeResult0D[np.float64] | Any: ...
 @overload  # Nd f64
 def derivative(
     f: _FunctionNN[np.float64],
-    x: float | npc.integer | np.bool | _AsF64ND,
+    x: _AsF64ND,
     *,
     args: _ToArgsND | onp.ToComplex = (),
     kwargs: _ToKwargsND | None = None,
@@ -234,10 +250,26 @@ def derivative(
     preserve_shape: bool = False,
     callback: Callable[[_DerivativeResultND[np.float64, tuple[Any, ...]]], Unused] | None = None,
 ) -> _DerivativeResultND[np.float64, tuple[Any, ...]]: ...
+@overload  # 0d <known>, Nd function
+def derivative[FloatT: npc.floating](
+    f: _FunctionNN[FloatT],
+    x: FloatT,
+    *,
+    args: _ToArgsND | onp.ToComplex = (),
+    kwargs: _ToKwargsND | None = None,
+    tolerances: _Tolerances | None = None,
+    maxiter: ConvertibleToInt = 10,
+    order: ConvertibleToInt = 8,
+    initial_step: onp.ToFloat | onp.ToFloatND = 0.5,
+    step_factor: onp.ToFloat = 2.0,
+    step_direction: onp.ToFloat | onp.ToFloatND = 0,
+    preserve_shape: bool = False,
+    callback: Callable[[Any], Unused] | None = None,
+) -> _DerivativeResult0D[FloatT] | Any: ...
 @overload  # Nd <known>
 def derivative[FloatT: npc.floating](
     f: _FunctionNN[FloatT],
-    x: FloatT | onp.ToArrayND[FloatT, FloatT],
+    x: onp.ToArrayND[FloatT, FloatT],
     *,
     args: _ToArgsND | onp.ToComplex = (),
     kwargs: _ToKwargsND | None = None,
