@@ -544,7 +544,7 @@ def fminbound(
 ) -> _Float: ...
 @overload  # full_output: True (keyword)
 def fminbound(
-    func: _Fn1_0d[onp.ToFloat],
+    func: _Fn1_0d[_ToFloat0D],
     x1: _ToFloat0D,
     x2: _ToFloat0D,
     args: _Args = (),
@@ -674,7 +674,7 @@ def brent(
 ) -> _Float: ...
 @overload  # full_output: True (positional)
 def brent(
-    func: _Fn1_0d[onp.ToFloat],
+    func: _Fn1_0d[_ToFloat0D],
     args: _Args,
     brack: onp.ToFloat1D | None,
     tol: onp.ToFloat,
@@ -683,7 +683,7 @@ def brent(
 ) -> tuple[_Float, _Float, int, int]: ...
 @overload  # full_output: True (keyword)
 def brent(
-    func: _Fn1_0d[onp.ToFloat],
+    func: _Fn1_0d[_ToFloat0D],
     args: _Args = (),
     brack: onp.ToFloat1D | None = None,
     tol: onp.ToFloat = 1.48e-08,
@@ -704,7 +704,7 @@ def golden(
 ) -> _Float: ...
 @overload  # full_output: True (positional)
 def golden(
-    func: _Fn1_0d[onp.ToFloat],
+    func: _Fn1_0d[_ToFloat0D],
     args: _Args,
     brack: onp.ToFloat1D | None,
     tol: onp.ToFloat,
@@ -713,7 +713,7 @@ def golden(
 ) -> tuple[_Float, _Float, int]: ...
 @overload  # full_output: True (keyword)
 def golden(
-    func: _Fn1_0d[onp.ToFloat],
+    func: _Fn1_0d[_ToFloat0D],
     args: _Args = (),
     brack: onp.ToFloat1D | None = None,
     tol: onp.ToFloat = ...,
@@ -724,7 +724,7 @@ def golden(
 
 #
 def bracket(
-    func: _Fn1_0d[onp.ToFloat],
+    func: _Fn1_0d[_ToFloat0D],
     xa: onp.ToFloat = 0.0,
     xb: onp.ToFloat = 1.0,
     args: _Args = (),

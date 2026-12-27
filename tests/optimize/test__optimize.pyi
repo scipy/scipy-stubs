@@ -61,6 +61,7 @@ def _f_nd(x: _Float1D, /) -> _FloatND: ...
 def _f_f32(x: _Float1D, /) -> np.float32: ...
 def _f0d(x: float, /) -> float: ...
 def _f0d_arr(x: float, /) -> onp.Array0D[np.float64]: ...
+def _f0d_or_nd(x: float, /) -> float | _FloatND: ...
 def _fprime(x: _Float1D, /) -> _Float1D: ...
 def _grad(x: _Float1D, /) -> list[float]: ...
 def _hess(x: _Float1D, /) -> list[list[float]]: ...
@@ -138,6 +139,7 @@ assert_type(check_grad(_f, _grad, [1.0, 2.0], seed=0), _Float)  # pyright:ignore
 assert_type(bracket(_f0d), _BracketInfo)
 assert_type(bracket(_f0d, xa=0.0, xb=1.0), _BracketInfo)
 assert_type(bracket(_f0d, args=()), _BracketInfo)
+assert_type(bracket(_f0d_or_nd), _BracketInfo)
 
 ###
 # brent
@@ -150,6 +152,8 @@ assert_type(brent(_f0d, brack=[0, 1, 2]), _Float)
 assert_type(brent(_f0d, brack=_f64_1d), _Float)
 assert_type(brent(_f0d_arr), _Float)
 assert_type(brent(_f0d, maxiter=_i64), _Float)
+assert_type(brent(_f0d_or_nd, (), None, 1.48e-08, True), tuple[_Float, _Float, int, int])
+assert_type(brent(_f0d_or_nd, full_output=True), tuple[_Float, _Float, int, int])
 
 ###
 # golden
@@ -160,6 +164,8 @@ assert_type(golden(_f0d, full_output=True), tuple[_Float, _Float, int])
 assert_type(golden(_f0d, brack=[0, 2]), _Float)
 assert_type(golden(_f0d, brack=_f64_1d), _Float)
 assert_type(golden(_f0d_arr), _Float)
+assert_type(golden(_f0d_or_nd, (), None, 1e-5, True), tuple[_Float, _Float, int])
+assert_type(golden(_f0d_or_nd, full_output=True), tuple[_Float, _Float, int])
 
 ###
 # fminbound
@@ -168,6 +174,7 @@ assert_type(fminbound(_f0d, 0.0, 1.0), _Float)
 assert_type(fminbound(_f0d, 0.0, _f64_0d), _Float)
 assert_type(fminbound(_f0d, 0.0, 1.0, full_output=True), tuple[_Float, _Float, _WarnFlag, int])
 assert_type(fminbound(_f0d_arr, 0.0, 1.0), _Float)
+assert_type(fminbound(_f0d_or_nd, 0.0, 1.0, full_output=True), tuple[_Float, _Float, _WarnFlag, int])
 
 ###
 # brute
