@@ -37,6 +37,7 @@ _py_c_2d: list[list[complex]]
 _py_c_3d: list[list[list[complex]]]
 
 _bool_2d: onp.Array2D[np.bool_]
+_i8_2d: onp.Array2D[np.int8]
 
 _i32_2d: onp.Array2D[np.int32]
 _u64_2d: onp.Array2D[np.uint64]
@@ -87,6 +88,7 @@ assert_type(expm(_f64_nd), onp.ArrayND[np.float64])
 assert_type(expm(_c64_nd), onp.ArrayND[np.complex64])
 assert_type(expm(_c128_nd), onp.ArrayND[np.complex128])
 assert_type(expm(_py_c_0d), onp.ArrayND[Any, tuple[int, int] | tuple[Any, ...]])
+assert_type(expm(_py_c_3d), onp.Array3D[np.complex128])
 
 assert_type(cosm(_py_f_2d), onp.Array2D[np.float64])
 assert_type(cosm(_py_c_2d), onp.Array2D[np.complex128])
@@ -105,6 +107,7 @@ assert_type(cosm(_f32_nd), onp.ArrayND[np.float32])
 assert_type(cosm(_f64_nd), onp.ArrayND[np.float64])
 assert_type(cosm(_c64_nd), onp.ArrayND[np.complex64])
 assert_type(cosm(_c128_nd), onp.ArrayND[np.complex128])
+assert_type(cosm(_py_c_3d), onp.Array3D[np.complex128])
 
 assert_type(sinm(_py_f_2d), onp.Array2D[np.float64])
 assert_type(sinm(_py_c_2d), onp.Array2D[np.complex128])
@@ -123,6 +126,7 @@ assert_type(sinm(_f32_nd), onp.ArrayND[np.float32])
 assert_type(sinm(_f64_nd), onp.ArrayND[np.float64])
 assert_type(sinm(_c64_nd), onp.ArrayND[np.complex64])
 assert_type(sinm(_c128_nd), onp.ArrayND[np.complex128])
+assert_type(sinm(_py_c_3d), onp.Array3D[np.complex128])
 
 assert_type(tanm(_py_f_2d), onp.Array2D[np.float64])
 assert_type(tanm(_py_c_2d), onp.Array2D[np.complex128])
@@ -141,6 +145,7 @@ assert_type(tanm(_f32_nd), onp.ArrayND[np.float32])
 assert_type(tanm(_f64_nd), onp.ArrayND[np.float64])
 assert_type(tanm(_c64_nd), onp.ArrayND[np.complex64])
 assert_type(tanm(_c128_nd), onp.ArrayND[np.complex128])
+assert_type(tanm(_py_c_3d), onp.Array3D[np.complex128])
 
 assert_type(coshm(_py_f_2d), onp.Array2D[np.float64])
 assert_type(coshm(_py_c_2d), onp.Array2D[np.complex128])
@@ -158,6 +163,7 @@ assert_type(coshm(_f32_nd), onp.ArrayND[np.float32])
 assert_type(coshm(_f64_nd), onp.ArrayND[np.float64])
 assert_type(coshm(_c64_nd), onp.ArrayND[np.complex64])
 assert_type(coshm(_c128_nd), onp.ArrayND[np.complex128])
+assert_type(coshm(_py_c_3d), onp.Array3D[np.complex128])
 
 assert_type(sinhm(_py_f_2d), onp.Array2D[np.float64])
 assert_type(sinhm(_py_c_2d), onp.Array2D[np.complex128])
@@ -175,6 +181,7 @@ assert_type(sinhm(_f32_nd), onp.ArrayND[np.float32])
 assert_type(sinhm(_f64_nd), onp.ArrayND[np.float64])
 assert_type(sinhm(_c64_nd), onp.ArrayND[np.complex64])
 assert_type(sinhm(_c128_nd), onp.ArrayND[np.complex128])
+assert_type(sinhm(_py_c_3d), onp.Array3D[np.complex128])
 
 assert_type(tanhm(_py_f_2d), onp.Array2D[np.float64])
 assert_type(tanhm(_py_c_2d), onp.Array2D[np.complex128])
@@ -192,6 +199,7 @@ assert_type(tanhm(_f32_nd), onp.ArrayND[np.float32])
 assert_type(tanhm(_f64_nd), onp.ArrayND[np.float64])
 assert_type(tanhm(_c64_nd), onp.ArrayND[np.complex64])
 assert_type(tanhm(_c128_nd), onp.ArrayND[np.complex128])
+assert_type(tanhm(_py_c_3d), onp.Array3D[np.complex128])
 assert_type(expm(xp.eye(3)), Array)
 assert_type(cosm(xp.eye(3)), Array)
 assert_type(sinm(xp.eye(3)), Array)
@@ -311,6 +319,8 @@ assert_type(funm(_f64_3d, np.sin, False)[1], np.float64 | Any)
 assert_type(funm(_f32_2d, np.sin, False)[1], np.float32 | Any)
 assert_type(funm(_c128_3d, np.sin, False)[1], np.float64 | Any)
 assert_type(funm(_c64_nd, np.sin, False)[1], np.float32 | Any)
+assert_subtype[onp.Array3D[np.complex128]](funm(_py_c_3d, _func_c128))
+assert_type(funm(_py_c_2d, np.sin, False)[1], np.float64 | Any)
 
 ###
 # khatri_rao
@@ -353,6 +363,12 @@ assert_type(khatri_rao(_bool_2d, _f64_2d), onp.ArrayND[Any])  # pyright:ignore[r
 assert_type(khatri_rao(_f64_2d, _f16_2d), onp.ArrayND[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(khatri_rao(_f80_2d, _f64_2d), onp.ArrayND[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(khatri_rao(_c160_nd, _c128_2d), onp.ArrayND[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(khatri_rao(_i8_2d, _f32_2d), onp.ArrayND[np.float32])
+assert_type(khatri_rao(_f32_2d, _i8_2d), onp.ArrayND[np.float32])
+assert_type(khatri_rao(_f32_2d, _c64_2d), onp.ArrayND[np.complex64])
+assert_type(khatri_rao(_c64_2d, _f32_2d), onp.ArrayND[np.complex64])
+assert_type(khatri_rao(_c128_2d, _c64_2d), onp.ArrayND[np.complex128])
+assert_type(khatri_rao(_f64_2d, _c64_2d), onp.ArrayND[np.complex128 | Any])
 assert_type(khatri_rao(xp.eye(3), xp.eye(3)), Array)
 
 ###

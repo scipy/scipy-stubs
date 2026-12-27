@@ -130,6 +130,8 @@ eigvalsh_tridiagonal(_c128_nd, _c128_nd)  # type: ignore[arg-type, type-var]  # 
 assert_subtype[onp.ArrayND[np.float64]](eigvalsh_tridiagonal(_any_nd, _any_nd))
 assert_subtype[onp.ArrayND[np.float64]](eigvalsh_tridiagonal(_any_nd, _any_nd, "v", _py_f_1d))
 assert_subtype[onp.ArrayND[np.float64]](eigvalsh_tridiagonal(_any_nd, _any_nd, "i", _py_i_1d))
+assert_type(eigvalsh_tridiagonal(_f32_nd, _f64_nd, "v", _py_f_1d), onp.ArrayND[np.float64])
+assert_type(eigvalsh_tridiagonal(_f32_nd, _f64_nd, "i", _py_i_1d), onp.ArrayND[np.float64])
 assert_type(eigvalsh_tridiagonal(xp.ones(3), xp.ones(2)), Array)
 
 ###
@@ -193,6 +195,7 @@ eigh_tridiagonal(_c128_nd, _c128_nd)  # type: ignore[arg-type, type-var]  # pyri
 
 assert_subtype[tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]](eigh_tridiagonal(_any_nd, _any_nd))
 assert_subtype[onp.ArrayND[np.float64]](eigh_tridiagonal(_any_nd, _any_nd, True))
+assert_type(eigh_tridiagonal(_f32_nd, _f64_nd, True), onp.ArrayND[np.float64])
 assert_type(eigh_tridiagonal(xp.ones(3), xp.ones(2)), tuple[Array, Array])
 assert_type(eigh_tridiagonal(xp.ones(3), xp.ones(2), True), Array)
 
@@ -284,6 +287,11 @@ assert_subtype[tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]]](ei
 assert_subtype[onp.ArrayND[np.complex128]](eig(_any_nd, right=False))
 assert_subtype[tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]]](eig(_any_nd, left=True, right=False))
 assert_subtype[tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]]](eig(_any_nd, left=True))
+assert_type(eig(_f64_nd, _c128_nd, right=False), onp.ArrayND[np.complex128])
+assert_type(eig(_f64_nd, _c128_nd, left=True, right=False), tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]])
+assert_type(
+    eig(_f64_nd, _c128_nd, left=True), tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]]
+)
 assert_type(eig(xp.eye(3), right=False), Array)
 assert_type(eig(xp.eye(3)), tuple[Array, Array])
 assert_type(eig(xp.eye(3), left=True, right=False), tuple[Array, Array])
@@ -322,6 +330,7 @@ assert_type(eig_banded(_c160_nd, eigvals_only=True), onp.ArrayND[np.float64])  #
 assert_subtype[tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]](eig_banded(_any_nd))
 assert_subtype[onp.ArrayND[np.float64]](eig_banded(_any_nd, True, True))
 assert_subtype[onp.ArrayND[np.float64]](eig_banded(_any_nd, eigvals_only=True))
+assert_type(eig_banded(_f32_nd, True, True), onp.ArrayND[np.float32])
 assert_type(eig_banded(xp.ones((1, 3))), tuple[Array, Array])
 assert_type(eig_banded(xp.ones((1, 3)), eigvals_only=True), Array)
 

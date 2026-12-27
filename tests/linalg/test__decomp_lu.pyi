@@ -123,6 +123,10 @@ assert_type(lu_solve((_f80_2d, _i32_1d), _f80_1d), onp.ArrayND[np.float64])
 assert_type(lu_solve((_c64_2d, _i32_1d), _c64_1d), onp.ArrayND[np.complex64])
 assert_type(lu_solve((_c128_2d, _i32_1d), _c128_1d), onp.ArrayND[np.complex128])
 assert_type(lu_solve((_c160_2d, _i32_1d), _c160_1d), onp.ArrayND[np.complex128])
+assert_type(lu_solve((_f32_2d, _i32_1d), _f64_1d), onp.ArrayND[np.float64])
+assert_type(lu_solve((_c64_2d, _i32_1d), _c128_1d), onp.ArrayND[np.complex128])
+assert_type(lu_solve((_f32_2d, _i32_1d), _c64_1d), onp.ArrayND[np.complex64])
+assert_type(lu_solve((_f64_2d, _i32_1d), _c64_1d), onp.ArrayND[Any])
 assert_type(lu_solve((xp.eye(3), xp.arange(3)), xp.ones(3)), Array)
 
 ###
