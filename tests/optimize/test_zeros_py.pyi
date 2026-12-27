@@ -103,3 +103,5 @@ assert_type(root_scalar(_f, method="halley", fprime=_f, fprime2=_f, x0=0.5), Roo
 assert_type(root_scalar(_k, method="halley", fprime=True, fprime2=_f, x0=0.5), RootResults[np.float64 | Any])
 assert_type(root_scalar(_k, method="halley", fprime=True, fprime2=True, x0=0.5), RootResults[np.float64 | Any])
 assert_type(root_scalar(_k, method="halley", fprime2=True, x0=0.5), RootResults[np.float64 | Any])
+assert_type(root_scalar(_fc, x0=0.5 + 1j), RootResults[np.complex128 | Any])
+assert_type(root_scalar(_fc, method="newton", fprime=_fc, x0=0.5 + 1j), RootResults[np.complex128 | Any])
