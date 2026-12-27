@@ -154,7 +154,7 @@ type _ComplexLimit = complex | npc.number
 type _ComplexLimits = Sequence[_ComplexLimit | None]
 
 type _MonteCarloOrPermutation = MonteCarloMethod | PermutationMethod
-type _Weigher = Callable[[int], float | _Real0D]
+type _Weigher = Callable[[int], onp.ToFloat | onp.ToFloatND]
 # workaround for https://github.com/python/mypy/issues/22723
 type _ToCDF = (
     Callable[Concatenate[onp.ArrayND[Any], ...], onp.ToFloat | onp.ToFloatND]

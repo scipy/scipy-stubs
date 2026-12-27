@@ -145,6 +145,7 @@ _py_c_3d: list[list[list[complex]]]
 _py_f_3d: list[list[list[float]]]
 
 def _center_f32(x: onp.ArrayND[np.float32], axis: int) -> np.float32: ...
+def _weigher_0d(r: int) -> onp.Array0D[np.float64]: ...
 
 ###
 
@@ -1335,6 +1336,7 @@ assert_type(weightedtau(_f64_nd, _f64_nd, axis=0), _CorrelationResult[np.float64
 assert_type(weightedtau(_f64_nd, _f64_nd, axis=(1, 2), keepdims=True), _CorrelationResult[onp.ArrayND[np.float64]])
 assert_type(weightedtau(_f64_3d, _f64_3d, axis=(1, 2)), _CorrelationResult[np.float64 | Any])
 assert_type(weightedtau(_f64_1d, _f64_1d).correlation, np.float64)
+assert_type(weightedtau(_f64_1d, _f64_1d, weigher=_weigher_0d), _CorrelationResult[np.float64])
 
 # ttest_ind_from_stats
 
