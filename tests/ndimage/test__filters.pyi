@@ -405,6 +405,7 @@ assert_type(generic_filter1d(_f64_2d, _llc, 3), onp.Array2D[np.float64])
 assert_type(generic_filter1d(_i32_2d, _filter1d, 3, output=_f64_2d), onp.ArrayND[np.float64])
 assert_type(generic_filter1d(_f64_2d, lambda iline, oline: None, 3), onp.Array2D[np.float64])
 assert_type(generic_filter1d(_f64_2d, _filter1d, _i64), onp.Array2D[np.float64])
+assert_type(generic_filter1d(_py_i_2d, _filter1d, 3), onp.ArrayND[np.intp])
 assert_type(generic_filter1d(xp.eye(3), _filter1d, 2), Array)
 
 ###
@@ -417,6 +418,7 @@ assert_type(generic_filter(_f64_2d, _filternd, footprint=_f64_2d), onp.Array2D[n
 assert_type(generic_filter(_f64_2d, _llc, size=3), onp.Array2D[np.float64])
 assert_type(generic_filter(_i32_2d, _filternd, size=3, output=_f64_2d), onp.ArrayND[np.float64])
 assert_type(generic_filter(_f64_2d, lambda x: x.max(), size=3), onp.Array2D[np.float64])
+assert_type(generic_filter(_py_i_2d, _filternd, size=3), onp.ArrayND[np.intp])
 assert_type(generic_filter(xp.eye(3), _filternd, 2), Array)
 
 ###

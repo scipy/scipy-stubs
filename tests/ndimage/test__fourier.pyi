@@ -62,6 +62,8 @@ assert_type(fourier_gaussian(_c128_nd, 4, output=_output_sctype), _OutputArrayND
 assert_type(fourier_gaussian(_py_i_2d, 4, output=_output_sctype), _OutputArrayND)
 assert_type(fourier_gaussian(_py_f_2d, 4, output=_output_sctype), _OutputArrayND)
 assert_type(fourier_gaussian(_py_c_2d, 4, output=_output_sctype), _OutputArrayND)
+assert_type(fourier_gaussian(_f64_nd, 4, -1, -1, _output_array), _OutputArray)
+assert_type(fourier_gaussian(_f64_nd, 4, -1, -1, _output_sctype), _OutputArrayND)
 assert_type(fourier_gaussian(xp.eye(3), 1.0), Array)
 
 ###
@@ -73,6 +75,8 @@ assert_type(fourier_uniform(_c64_nd, 4), onp.ArrayND[np.complex64])
 assert_type(fourier_uniform(_c128_nd, 4), onp.ArrayND[np.complex128])
 assert_type(fourier_uniform(_f64_nd, 4, output=_output_array), _OutputArray)
 assert_type(fourier_uniform(_f64_nd, 4, output=_output_sctype), _OutputArrayND)
+assert_type(fourier_uniform(_f64_nd, 4, -1, -1, _output_array), _OutputArray)
+assert_type(fourier_uniform(_f64_nd, 4, -1, -1, _output_sctype), _OutputArrayND)
 assert_type(fourier_uniform(xp.eye(3), 1.0), Array)
 
 ###
@@ -84,6 +88,8 @@ assert_type(fourier_ellipsoid(_c64_nd, 4), onp.ArrayND[np.complex64])
 assert_type(fourier_ellipsoid(_c128_nd, 4), onp.ArrayND[np.complex128])
 assert_type(fourier_ellipsoid(_f64_nd, 4, output=_output_array), _OutputArray)
 assert_type(fourier_ellipsoid(_f64_nd, 4, output=_output_sctype), _OutputArrayND)
+assert_type(fourier_ellipsoid(_f64_nd, 4, -1, -1, _output_array), _OutputArray)
+assert_type(fourier_ellipsoid(_f64_nd, 4, -1, -1, _output_sctype), _OutputArrayND)
 assert_type(fourier_ellipsoid(xp.eye(3), 1.0), Array)
 
 ###
@@ -120,4 +126,6 @@ assert_type(fourier_shift(_c128_nd, 4, output=_output_sctype), _OutputArrayND)
 assert_type(fourier_shift(_py_i_2d, 4, output=_output_sctype), _OutputArrayND)
 assert_type(fourier_shift(_py_f_2d, 4, output=_output_sctype), _OutputArrayND)
 assert_type(fourier_shift(_py_c_2d, 4, output=_output_sctype), _OutputArrayND)
+assert_type(fourier_shift(_f64_nd, 4, -1, -1, _output_array), _OutputArray)
+assert_type(fourier_shift(_f64_nd, 4, -1, -1, _output_sctype), _OutputArrayND)
 assert_type(fourier_shift(xp.eye(3), 1.0), Array)

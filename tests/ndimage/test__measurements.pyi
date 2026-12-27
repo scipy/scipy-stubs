@@ -222,6 +222,8 @@ assert_type(sum(_i32_2d, _i32_1d, _intp_1d), onp.ArrayND[np.float64])
 assert_type(sum(_u8_2d, _i32_1d, _intp_1d), onp.ArrayND[np.float64])
 assert_type(sum_labels(_i32_2d, _i32_1d, _intp_1d), onp.ArrayND[np.float64])
 assert_type(sum_labels(_f32_2d, _i32_1d, _intp_1d), onp.ArrayND[np.float64])
+assert_type(sum_labels(_f64_2d, _i32_1d, 1), np.float64)
+assert_type(sum_labels(_c128_2d, _i32_1d, 1), np.complex128)
 
 # array return (labels with array index); median preserves inexact dtypes
 assert_type(median(_f32_2d, _i32_1d, _intp_1d), onp.ArrayND[np.float32])
@@ -239,14 +241,23 @@ assert_type(mean(_f80_2d, _i32_1d, 1), np.float128)
 assert_type(mean(_f64_2d, _f64_2d, 1), np.float64)
 assert_type(variance(_i32_2d, _i32_1d, 1), np.float64)
 assert_type(standard_deviation(_py_f_1d, [1, 2], 1), np.float64)
+assert_type(standard_deviation(_f80_2d, _i32_1d, 1), np.float128)
+assert_type(standard_deviation(_c64_2d, _i32_1d, 1), np.complex128)
 assert_type(median(_f32_2d, _i32_1d, 1), np.float32)
 
 # scalar return (no labels); index is ignored when labels is None
 assert_type(mean(_f64_2d, index=_intp_1d), np.float64)
 assert_type(variance(_i32_2d, index=_intp_1d), np.float64)
+assert_type(variance(_f80_2d, _i32_1d, 1), np.float128)
 assert_type(sum(_f32_2d, index=_intp_1d), np.float32)
 assert_type(sum(_f32_2d, None, _intp_1d), np.float32)
 assert_type(median(_f32_2d, None, _intp_1d), np.float32)
+assert_type(median(_i32_2d, _i32_1d, 1), np.float64)
+assert_type(median(_py_f_1d, [1, 2], 1), np.float64)
+assert_type(median(_py_f_1d, [1, 2], [1, 2]), onp.ArrayND[np.float64])
+assert_type(median(_py_c_1d), np.complex128)
+assert_type(median(_py_c_1d, [1, 2], 1), np.complex128)
+assert_type(median(_py_c_1d, [1, 2], [1, 2]), onp.ArrayND[np.complex128])
 
 # complex or longdouble input with labels and an array index raises a TypeError at runtime
 mean(_c128_2d, _i32_1d, _intp_1d)  # type: ignore[arg-type, type-var]  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
@@ -272,7 +283,16 @@ assert_type(maximum(_f32_2d, _i32_1d, [1, 2]), onp.ArrayND[np.float32])
 assert_type(minimum(_f64_2d), np.float64)
 assert_type(maximum(_f64_2d), np.float64)
 assert_type(minimum(_f64_2d, _i32_1d, _intp_1d), onp.ArrayND[np.float64])
+assert_type(minimum(_py_i_2d), np.int64)
+assert_type(minimum(_py_i_2d, _i32_1d, [1, 2]), onp.ArrayND[np.int64])
+assert_type(minimum(_py_f_1d), np.float64)
+assert_type(minimum(_py_f_1d, [1, 2], [1, 2]), onp.ArrayND[np.float64])
+assert_type(minimum(_py_c_1d), np.complex128)
+assert_type(minimum(_py_c_1d, [1, 2], [1, 2]), onp.ArrayND[np.complex128])
 assert_type(maximum(_f64_2d, _i32_1d, _intp_1d), onp.ArrayND[np.float64])
+assert_type(maximum(_py_i_2d, _i32_1d, [1, 2]), onp.ArrayND[np.int64])
+assert_type(maximum(_py_f_1d, [1, 2], [1, 2]), onp.ArrayND[np.float64])
+assert_type(maximum(_py_c_1d, [1, 2], [1, 2]), onp.ArrayND[np.complex128])
 assert_type(minimum(xp.eye(3)), Array)
 assert_type(maximum(xp.eye(3)), Array)
 
@@ -298,6 +318,16 @@ assert_type(
     extrema(_f32_2d, index=_intp_1d),
     tuple[np.float32, np.float32, tuple[np.intp, ...], tuple[np.intp, ...]]
     | tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32], list[tuple[np.intp, ...]], list[tuple[np.intp, ...]]],
+)
+assert_type(extrema(_c128_2d), tuple[np.complex128, np.complex128, tuple[np.intp, ...], tuple[np.intp, ...]])
+assert_type(extrema(_py_i_2d), tuple[Any, Any, tuple[np.intp, ...], tuple[np.intp, ...]])
+assert_type(
+    extrema(_c128_2d, _i32_1d, _intp_1d),
+    tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128], list[tuple[np.intp, ...]], list[tuple[np.intp, ...]]],
+)
+assert_type(
+    extrema(_py_i_2d, _i32_1d, _intp_1d),
+    tuple[onp.ArrayND[Any], onp.ArrayND[Any], list[tuple[np.intp, ...]], list[tuple[np.intp, ...]]],
 )
 assert_type(extrema(xp.eye(3)), tuple[Array, Array, tuple[Array, ...], tuple[Array, ...]])
 assert_type(extrema(xp.eye(3), xp.eye(3), xp.arange(2)), tuple[Array, Array, list[tuple[Array, ...]], list[tuple[Array, ...]]])
@@ -329,6 +359,7 @@ assert_type(center_of_mass(_f64_2d, index=_intp_1d), tuple[np.float64, ...])
 assert_type(center_of_mass(_f64_2d, _i32_1d, [1, 2, 3]), list[tuple[np.float64, ...]])
 assert_type(center_of_mass(_f64_2d, _i32_1d, _intp_1d), list[tuple[np.float64, ...]])
 assert_type(center_of_mass(_f64_2d, _f32_2d, _intp_1d), list[tuple[np.float64, ...]])
+assert_type(center_of_mass(_f64_2d, _i32_1d, [[1, 2], [2, 1]]), list[tuple[onp.ArrayND[np.float64], ...]])
 assert_type(center_of_mass(xp.eye(3)), tuple[Array, ...])
 assert_type(center_of_mass(xp.eye(3), xp.eye(3), xp.arange(2)), list[tuple[Array, ...]])
 
