@@ -89,6 +89,8 @@ assert_type(yeojohnson_llf(_i64_0d, _f64_1d), np.float64)
 assert_type(yeojohnson_llf(_f64_0d, _f64_1d), np.float64)
 assert_type(yeojohnson_llf(_f64_0d, _f32_1d), np.float64 | Any)
 assert_type(yeojohnson_llf(1, xp.ones(3)), Array)
+assert_type(yeojohnson_llf(_f64_0d, _f32_2d, axis=None), np.float64 | Any)
+assert_type(yeojohnson_llf(_f64_0d, _f32_1d, keepdims=True), onp.ArrayND[np.float64 | Any])
 
 # yeojohnson
 

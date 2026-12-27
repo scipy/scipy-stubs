@@ -91,6 +91,8 @@ assert_type(boxcox_llf(_i64_0d, _f64_1d), np.float64)
 assert_type(boxcox_llf(_f64_0d, _f64_1d), np.float64)
 assert_type(boxcox_llf(_f64_0d, _f32_1d), np.float64 | Any)
 assert_type(boxcox_llf(1, xp.ones(3)), Array)
+assert_type(boxcox_llf(_f64_0d, _f32_2d, axis=None), np.float64 | Any)
+assert_type(boxcox_llf(_f64_0d, _f32_nd, keepdims=True), onp.ArrayND[np.float64 | Any])
 
 # boxcox
 
@@ -106,6 +108,7 @@ assert_type(boxcox(_f64_2d, 0.5), onp.Array2D[np.float64])
 assert_type(boxcox(_py_f_2d, 0.5), onp.ArrayND[np.float64 | Any, tuple[int] | tuple[Any, ...]])
 assert_type(boxcox(_f32_2d, 0.5), onp.Array2D[np.float32 | Any])
 assert_type(boxcox(_f32_2d, np.float64(0.5)), onp.Array2D[np.float64])
+assert_type(boxcox(_f64_1d, None, 0.05), tuple[onp.Array1D[np.float64], np.float64, tuple[float, float]])
 
 # boxcox_normmax
 
@@ -119,6 +122,7 @@ assert_type(boxcox_normmax(_f32_1d, method="all"), onp.Array1D[np.float64])
 assert_type(boxcox_normmax(_f64_1d, method="all"), onp.Array1D[np.float64])
 assert_type(boxcox_normmax(_f64_1d, optimizer=_custom_optimizer), np.float64)
 assert_type(boxcox_normmax(_f64_1d, optimizer=_optimizer), np.float64)
+assert_type(boxcox_normmax(_f64_1d, None, "all"), onp.Array1D[np.float64])
 
 # boxcox_plot
 

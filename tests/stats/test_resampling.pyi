@@ -22,10 +22,15 @@ from scipy.stats._resampling import BootstrapResult, MonteCarloTestResult, Permu
 
 ###
 
+_py_i_3d: list[list[list[int]]]
 _py_f_1d: list[float]
+_py_f_3d: list[list[list[float]]]
 
 _i64_0d: np.int64
 _i64_1d: onp.Array1D[np.int64]
+_i64_2d: onp.Array2D[np.int64]
+_i64_3d: onp.Array3D[np.int64]
+_i64_nd: onp.ArrayND[np.int64]
 _f16_1d: onp.Array1D[np.float16]
 _f32_1d: onp.Array1D[np.float32]
 _f32_2d: onp.Array2D[np.float32]
@@ -72,6 +77,13 @@ assert_type(
     BootstrapResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64 | Any]],
 )
 assert_type(bootstrap((xp.arange(8.0),), xp.mean), BootstrapResult[Array, Array])
+assert_type(bootstrap(_py_i_3d, np.mean), BootstrapResult[onp.Array1D[np.float64], onp.Array2D[np.float64]])
+assert_type(bootstrap((_i64_3d,), np.mean), BootstrapResult[onp.Array2D[np.float64], onp.Array3D[np.float64]])
+assert_type(
+    bootstrap([_i64_1d, _i64_2d], _statistic_union, axis=-1),
+    BootstrapResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64]],
+)
+assert_type(bootstrap((_i64_nd,), np.mean), BootstrapResult[np.float64 | Any, onp.ArrayND[np.float64]])  # pyrefly:ignore[assert-type]
 
 # permutation_test
 assert_type(permutation_test((_py_f_1d, _py_f_1d), _statistic_1d), PermutationTestResult[np.float64, onp.Array1D[np.float64]])
@@ -101,6 +113,15 @@ assert_type(
     PermutationTestResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64 | Any]],
 )
 assert_type(permutation_test((xp.arange(8.0), xp.arange(8.0)), xp.vecdot), PermutationTestResult[Array, Array])
+assert_type(permutation_test(_py_f_3d, _statistic_1d), PermutationTestResult[onp.Array1D[np.float64], onp.Array2D[np.float64]])
+assert_type(
+    permutation_test((_i64_3d, _i64_3d), _statistic_3d), PermutationTestResult[onp.Array2D[np.float64], onp.Array3D[np.float64]]
+)
+assert_type(
+    permutation_test([_i64_1d, _i64_2d], _statistic_nd, axis=-1),
+    PermutationTestResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64]],
+)
+assert_type(permutation_test((_i64_nd, _i64_nd), _statistic_nd), PermutationTestResult[np.float64 | Any, onp.ArrayND[np.float64]])  # pyrefly:ignore[assert-type]
 
 # monte_carlo_test
 assert_type(
@@ -146,6 +167,15 @@ assert_type(
     MonteCarloTestResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64]],
 )
 assert_type(monte_carlo_test(xp.arange(8.0), _rvs_xp, xp.mean), MonteCarloTestResult[Array, Array])
+assert_type(
+    monte_carlo_test(_i64_2d, np.random.poisson, np.mean), MonteCarloTestResult[onp.Array1D[np.float64], onp.Array2D[np.float64]]
+)
+assert_type(
+    monte_carlo_test(_i64_3d, np.random.poisson, np.mean), MonteCarloTestResult[onp.Array2D[np.float64], onp.Array3D[np.float64]]
+)
+assert_type(  # pyrefly:ignore[assert-type]
+    monte_carlo_test(_i64_nd, np.random.poisson, np.mean), MonteCarloTestResult[np.float64 | Any, onp.ArrayND[np.float64]]
+)
 
 # BootstrapMethod
 assert_type(BootstrapMethod(), BootstrapMethod)

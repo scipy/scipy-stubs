@@ -172,6 +172,20 @@ assert_type(entropy(_f32_any), np.float32 | Any)  # pyrefly:ignore[assert-type]
 assert_type(entropy(_f64_1d, base=_f32_0d), np.float64)
 assert_type(entropy(_f32_1d, base=_f64_0d), np.float32)
 assert_type(entropy(xp.ones(3)), Array)
+assert_type(entropy(_i8_nd, None, None, None), np.float64)
+assert_type(entropy(_f32_3d, _f64_3d, None, None), np.float64)
+assert_type(entropy(_f32_2d, _f64_2d, axis=None), np.float64)
+assert_type(entropy(_f32_1d, _f64_1d), np.float64)
+assert_type(entropy(_f32_2d, _f64_2d), onp.Array1D[np.float64])
+assert_type(entropy(_i8_1d, _i8_2d), onp.Array1D[np.float64])
+assert_type(entropy(_f32_2d, _f64_1d), onp.Array1D[np.float64])
+assert_type(entropy(_f32_3d, _f64_3d), onp.Array2D[np.float64])
+assert_type(entropy(_i8_1d, _i8_3d), onp.Array2D[np.float64])
+assert_type(entropy(_f32_3d, _f64_1d), onp.Array2D[np.float64])
+assert_type(entropy(_f32_nd, _f64_nd, keepdims=True), onp.ArrayND[np.float64])
+assert_type(entropy(_f32_nd, _f64_nd), onp.ArrayND[np.float64] | Any)
+assert_type(entropy(_f32_1d, _f32_2d), onp.Array1D[np.float32])
+assert_type(entropy(_f32_1d, _f32_3d), onp.Array2D[np.float32])
 
 ###
 # differential_entropy

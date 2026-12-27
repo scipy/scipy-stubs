@@ -25,6 +25,10 @@ _i16_1d: onp.Array1D[np.int16]
 _i16_2d: onp.Array2D[np.int16]
 _i16_3d: onp.Array3D[np.int16]
 _i16_nd: onp.ArrayND[np.int16]
+_f16_1d: onp.Array1D[np.float16]
+_f16_2d: onp.Array2D[np.float16]
+_f16_3d: onp.Array3D[np.float16]
+_f16_nd: onp.ArrayND[np.float16]
 
 _f32_1d: onp.Array1D[np.float32]
 _f32_2d: onp.Array2D[np.float32]
@@ -175,3 +179,20 @@ assert_type(mannwhitneyu(_i16_nd, _i16_nd, keepdims=True).pvalue, onp.ArrayND[np
 assert_type(mannwhitneyu(_f32_nd, _f32_nd, keepdims=True).pvalue, onp.ArrayND[np.float32])
 assert_type(mannwhitneyu(_f64_nd, _f64_nd, keepdims=True).pvalue, onp.ArrayND[np.float64])
 assert_type(mannwhitneyu(xp.arange(8.0), xp.arange(8.0)), MannwhitneyuResult[Array, Array])
+assert_type(mannwhitneyu(_f32_1d, _f64_1d).statistic, np.float64)
+assert_type(mannwhitneyu(_f16_1d, _f32_1d).statistic, np.float32)
+assert_type(mannwhitneyu(_f32_2d, _f64_2d).statistic, onp.Array1D[np.float64])
+assert_type(mannwhitneyu(_f16_2d, _f32_2d).statistic, onp.Array1D[np.float32])
+assert_type(mannwhitneyu(_f32_3d, _f64_3d).statistic, onp.Array2D[np.float64])
+assert_type(mannwhitneyu(_f16_3d, _f32_3d).statistic, onp.Array2D[np.float32])
+assert_type(mannwhitneyu(_f32_1d, _f64_2d).statistic, onp.ArrayND[np.float64] | Any)
+assert_type(mannwhitneyu(_f32_2d, _f64_2d, axis=None).statistic, np.float64)
+assert_type(mannwhitneyu(_f32_1d, _f64_1d, keepdims=True).statistic, onp.ArrayND[np.float64])
+assert_type(mannwhitneyu(_f16_1d, _f32_2d).statistic, onp.ArrayND[np.float32] | Any)
+assert_type(mannwhitneyu(_f16_1d, _f32_1d, axis=None).statistic, np.float32)
+assert_type(mannwhitneyu(_f16_2d, _f32_2d, keepdims=True).statistic, onp.ArrayND[np.float32])
+assert_type(mannwhitneyu(_f16_2d, _f16_2d, axis=None).statistic, np.float64 | Any)
+assert_type(mannwhitneyu(_f16_1d, _f16_1d, keepdims=True).statistic, onp.ArrayND[np.float64 | Any])
+assert_type(mannwhitneyu(_f32_nd, _f64_nd).statistic, np.float64 | Any)  # pyrefly:ignore[assert-type]
+# pyright 1.1.412 regression workaround on numpy<2.1
+assert_subtype[np.float32 | Any](mannwhitneyu(_f16_nd, _f32_nd).statistic)

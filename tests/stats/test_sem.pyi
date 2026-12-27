@@ -20,6 +20,8 @@ _bool_2d: onp.Array2D[np.bool]
 
 _i16_1d: onp.Array1D[np.int16]
 _i16_2d: onp.Array2D[np.int16]
+_f16_1d: onp.Array1D[np.float16]
+_f16_2d: onp.Array2D[np.float16]
 
 _f32_1d: onp.Array1D[np.float32]
 _f32_2d: onp.Array2D[np.float32]
@@ -97,3 +99,6 @@ assert_type(sem(_f64_2d, axis=(0, 1), keepdims=True), onp.ArrayND[np.float64])
 assert_type(sem(_c64_2d, keepdims=True), onp.ArrayND[np.float32])
 assert_type(sem(_c128_2d, keepdims=True), onp.ArrayND[np.float64])
 assert_type(sem(xp.ones(3)), Array)
+assert_type(sem(_f16_1d), np.float64 | Any)
+assert_type(sem(_f16_2d), onp.ArrayND[np.float64 | Any])
+assert_type(sem(_f16_2d, axis=None), np.float64 | Any)
