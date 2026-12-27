@@ -70,6 +70,9 @@ _f32_2d: onp.Array2D[np.float32]
 _f64_2d: onp.Array2D[np.float64]
 _f80_2d: onp.Array2D[np.float128]
 _c128_2d: onp.Array2D[np.complex128]
+_py_f_2d: list[list[float]]
+_py_c_2d: list[list[complex]]
+_int: int
 
 ###
 # inv
@@ -150,6 +153,8 @@ assert_type(expm(_f64_2d), onp.Array2D[np.float64])
 assert_type(expm(_c128_2d), onp.Array2D[np.complex128])
 assert_type(expm(_f32_2d), onp.Array2D[np.float32])
 assert_type(expm(_f80_2d), onp.Array2D[Any])
+assert_type(expm(_py_f_2d), onp.Array2D[np.float64])
+assert_type(expm(_py_c_2d), onp.Array2D[np.complex128])
 
 ###
 # matrix_power
@@ -202,3 +207,5 @@ assert_type(matrix_power(_m_lil_f32, 3), csr_matrix[np.float32])
 assert_type(matrix_power(_a_f32, 3), sparray[np.float32])
 assert_type(matrix_power(_m_f32, 3), spmatrix[np.float32])
 assert_type(matrix_power(_a_coo_csc_f32, 3), csr_array[np.float32] | csc_array[np.float32])
+assert_type(matrix_power(_a_csr_f32, _int), csr_array[np.float32] | Any)
+assert_type(matrix_power(_m_csr_f32, _int), csr_matrix[np.float32] | Any)

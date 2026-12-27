@@ -23,12 +23,14 @@ _2d_np: tuple[np.int64, np.int64]
 _c64: np.complex64
 
 _1d_f64: onp.Array1D[np.float64]
+_1d_c128: onp.Array1D[np.complex128]
 _2d_bool: onp.Array2D[np.bool]
 _2d_i64: onp.Array2D[np.int64]
 _2d_f64: onp.Array2D[np.float64]
 _2d_c128: onp.Array2D[np.complex128]
 _2d_any: onp.Array2D[Any]
 _mat_f64: onp.Matrix[np.float64]
+_mat_c128: onp.Matrix[np.complex128]
 
 _3d_i64: onp.Array3D[np.int64]
 _3d_f64: onp.Array3D[np.float64]
@@ -116,6 +118,8 @@ assert_type(_op_i8.matvec(_1d_f64), onp.ArrayND[Any])
 assert_type(_op_i8.matvec(_mat_f64), onp.Matrix[Any])
 assert_type(_op_f64.matvec(_1d_f64), onp.ArrayND[np.float64])
 assert_type(_op_f64.matvec(_mat_f64), onp.Matrix[np.float64])
+assert_type(_op_f64.matvec(_1d_c128), onp.ArrayND[np.complex128])
+assert_type(_op_f64.matvec(_mat_c128), onp.Matrix[np.complex128])
 
 ###
 # LinearOperator.matmat
@@ -123,6 +127,7 @@ assert_type(_op_f64.matvec(_mat_f64), onp.Matrix[np.float64])
 assert_type(_op_i8.matmat(_2d_f64), onp.ArrayND[Any])
 assert_type(_op_i8.matmat(_2d_any), onp.ArrayND[Any])
 assert_type(_op_f64.matmat(_2d_f64), onp.ArrayND[np.float64])
+assert_type(_op_f64.matmat(_2d_c128), onp.ArrayND[np.complex128])
 
 ###
 # LinearOperator.dot
@@ -134,6 +139,9 @@ assert_type(_op_f64.dot(0.5), _ScaledLinearOperator[np.float64, tuple[int, int]]
 assert_type(_op_i8.dot(_2d_f64), onp.ArrayND[Any])
 assert_type(_op_i8.dot(_2d_any), onp.ArrayND[Any])
 assert_type(_op_f64.dot(_2d_f64), onp.ArrayND[np.float64])
+assert_type(_op_f64.dot(_op_c128), _ProductLinearOperator[np.float64, np.complex128, tuple[int, int]])
+assert_type(_op_f64.dot(1j), _ScaledLinearOperator[np.complex128, tuple[int, int]])
+assert_type(_op_f64.dot(_2d_c128), onp.ArrayND[np.complex128])
 
 ###
 # LinearOperator.rdot
@@ -146,6 +154,8 @@ assert_type(_op_f64.rdot(0.5), _ScaledLinearOperator[np.float64, tuple[int, int]
 assert_type(_op_i8.rdot(_2d_f64), onp.ArrayND[Any])
 assert_type(_op_i8.rdot(_2d_any), onp.ArrayND[Any])
 assert_type(_op_f64.rdot(_2d_f64), onp.ArrayND[np.float64])
+assert_type(_op_f64.rdot(1j), _ScaledLinearOperator[np.complex128, tuple[int, int]])
+assert_type(_op_f64.rdot(_2d_c128), onp.ArrayND[np.complex128])
 
 ###
 # LinearOperator.__matmul__
@@ -154,6 +164,8 @@ assert_type(aslinearoperator(_sp_f64) @ _sp_f64, csr_array[Any] | Any)
 assert_type(_op_i8 @ _2d_f64, onp.ArrayND[Any])
 assert_type(_op_i8 @ _2d_any, onp.ArrayND[Any])
 assert_type(_op_f64 @ _2d_f64, onp.ArrayND[np.float64])
+assert_type(_op_f64 @ _op_c128, _ProductLinearOperator[np.float64, np.complex128, tuple[int, int]])
+assert_type(_op_f64 @ _2d_c128, onp.ArrayND[np.complex128])
 
 ###
 # LinearOperator.__rmatmul__
@@ -162,12 +174,14 @@ assert_type(_op_f64.__rmatmul__(_op_c128), _ProductLinearOperator[np.complex128,
 assert_type(_sp_f64 @ aslinearoperator(_sp_f64), csr_array[Any] | Any)
 assert_type(_2d_f64 @ _op_i8, onp.ArrayND[Any])
 assert_type(_2d_f64 @ _op_f64, onp.ArrayND[np.float64])
+assert_type(_2d_c128 @ _op_f64, onp.ArrayND[np.complex128])
 
 ###
 # LinearOperator.__truediv__
 
 assert_type(_op_i8 / 0.5, _ScaledLinearOperator[Any, tuple[int, int]])
 assert_type(_op_f64 / 0.5, _ScaledLinearOperator[np.float64, tuple[int, int]])
+assert_type(_op_f64 / 1j, _ScaledLinearOperator[np.complex128, tuple[int, int]])
 
 ###
 # IdentityOperator

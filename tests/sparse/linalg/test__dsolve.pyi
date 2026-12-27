@@ -56,6 +56,10 @@ _f64_lil: lil_array[np.float64]
 _f64_spbase: _spbase[np.float64, tuple[int, int]]
 
 _drop_rules: list[str]
+_py_f_1d: list[float]
+_py_f_2d: list[list[float]]
+_py_c_1d: list[complex]
+_py_c_2d: list[list[complex]]
 
 # use_solver
 assert_type(use_solver(useUmfpack=False), None)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
@@ -110,6 +114,10 @@ assert_type(spsolve(_f32_mat, _b_f32), onp.Array1D[Any])
 assert_type(spsolve(_f32_mat, _b_f), onp.Array1D[np.float64])
 assert_type(spsolve(_c64_mat, _b_f32), onp.Array1D[Any])
 assert_type(spsolve(_b_sparse, _b_sparse, trans="T", rhs_block_size=2), csc_array[np.float64])
+assert_type(spsolve(_f64_mat, _py_f_1d), onp.Array1D[np.float64])
+assert_type(spsolve(_f64_mat, _py_f_2d), onp.Array2D[np.float64])
+assert_type(spsolve(_c128_mat, _py_c_1d), onp.Array1D[np.complex128])
+assert_type(spsolve(_c128_mat, _py_c_2d), onp.Array2D[np.complex128])
 
 # spsolve_triangular
 assert_type(spsolve_triangular(_f64_mat, _b_f), onp.Array1D[np.float64])
@@ -121,6 +129,10 @@ assert_type(spsolve_triangular(_c128_mat, _b_c_nd), onp.ArrayND[np.complex128])
 assert_type(spsolve_triangular(_f64_mat, _b_c), onp.ArrayND[np.complex128 | Any, tuple[int, *tuple[Any, ...]] | tuple[Any, ...]])
 assert_type(spsolve_triangular(_f32_mat, _b_f32), onp.Array1D[Any])
 assert_type(spsolve_triangular(_f32_mat, _b_f), onp.Array1D[np.float64])
+assert_type(spsolve_triangular(_f64_mat, _py_f_1d), onp.Array1D[np.float64])
+assert_type(spsolve_triangular(_f64_mat, _py_f_2d), onp.Array2D[np.float64])
+assert_type(spsolve_triangular(_c128_mat, _py_c_1d), onp.Array1D[np.complex128])
+assert_type(spsolve_triangular(_c128_mat, _py_c_2d), onp.Array2D[np.complex128])
 
 # splu
 assert_type(splu(_i16_mat), SuperLU[np.float64])

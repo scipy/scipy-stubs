@@ -176,14 +176,17 @@ _dok_vec.get((0, 1))  # type: ignore[arg-type]  # pyright: ignore[reportArgument
 assert_type(_dok_arr.get((0, 0)), _ScalarType | float)
 assert_type(_dok_mat.get((0, 0)), _ScalarType | float)
 assert_type(_dok_vec.get(0), _ScalarType | float)
+assert_type(_dok_vec.get(0, None), _ScalarType | None)
 # pyrefly: ignore [incompatible-overload-argument]
 _dok_arr.get(0)  # type: ignore[call-overload]  # pyright: ignore[reportArgumentType]
 
 # .setdefault()
 assert_type(_dok_vec.setdefault(0, 1.0), _ScalarType | float)
+assert_type(_dok_vec.setdefault(0), _ScalarType | None)
 
 # .pop()
 assert_type(_dok_vec.pop(1), _ScalarType)
+assert_type(_dok_vec.pop(1, None), _ScalarType | None)
 
 # .__delitem__()
 del _dok_vec[1]

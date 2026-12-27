@@ -1,6 +1,6 @@
 # type-tests for `sparse/csgraph/_tools.pyi`
 
-from typing import assert_type
+from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
@@ -26,6 +26,9 @@ _csr_mat_bool: sparse.csr_matrix[np.bool]
 
 _int_graph: onp.Array2D[np.int32]
 _float_graph: onp.Array2D[np.float64]
+_py_i_2d: list[list[int]]
+_py_f_2d: list[list[float]]
+_py_c_2d: list[list[complex]]
 _masked_int_graph: onp.MArray2D[np.int32]
 _masked_float_graph: onp.MArray2D[np.float64]
 _masked_bool_graph: onp.MArray2D[np.bool]
@@ -50,6 +53,9 @@ assert_type(csgraph_from_masked(_masked_bool_graph), sparse.csr_array[np.float64
 
 assert_type(csgraph_masked_from_dense(_int_graph), onp.MArray2D[np.int32])
 assert_type(csgraph_masked_from_dense(_float_graph), onp.MArray2D[np.float64])
+assert_type(csgraph_masked_from_dense(_py_i_2d), onp.MArray2D[np.int_])
+assert_type(csgraph_masked_from_dense(_py_f_2d), onp.MArray2D[np.float64])
+assert_type(csgraph_masked_from_dense(_py_c_2d), onp.MArray2D[Any])
 
 # csgraph_to_dense
 
