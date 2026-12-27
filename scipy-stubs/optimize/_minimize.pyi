@@ -304,24 +304,9 @@ def minimize(
     callback: _CallbackResult | _CallbackVector | _CallbackVectorState | None = None,
     options: _MinimizeOptions | dict[str, Any] | None = None,
 ) -> OptimizeResult[np.float64]: ...
-@overload  # `fun` return scalar, `jac` not truthy
+@overload  # `fun` return scalar or size-1 array, `jac` not truthy
 def minimize[FunT: onp.ToFloat](
-    fun: _Fun1D[FunT],
-    x0: onp.ToFloat | onp.ToFloat1D,
-    args: object = (),
-    method: MethodMimimize | None = None,
-    jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | _FDMethod | onp.ToFalse | None = None,
-    hess: _ToHess | None = None,
-    hessp: _Fun1Dp[onp.ToFloat1D] | None = None,
-    bounds: _ToBounds | None = None,
-    constraints: Constraints | None = (),
-    tol: onp.ToFloat | None = None,
-    callback: _CallbackResult | _CallbackVector | _CallbackVectorState | None = None,
-    options: _MinimizeOptions | dict[str, Any] | None = None,
-) -> OptimizeResult[FunT]: ...
-@overload  # `fun` return size-1 array, `jac` not truthy
-def minimize[FunT: npc.floating | npc.integer](
-    fun: _Fun1D[onp.ArrayND[FunT]],
+    fun: _Fun1D[FunT | _ArrayOf[FunT]],
     x0: onp.ToFloat | onp.ToFloat1D,
     args: object = (),
     method: MethodMimimize | None = None,
