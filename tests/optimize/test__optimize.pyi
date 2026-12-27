@@ -44,8 +44,11 @@ _i8_1d: onp.Array1D[np.int8]
 _f64_0d: onp.Array0D[np.float64]
 _f64_1d: _Float1D
 _f64_2d: _Float2D
+_f64_3d: onp.Array3D[np.float64]
 _f64_nd: _FloatND
 _f32_1d: onp.Array1D[np.float32]
+_py_f_2d: list[list[float]]
+_py_f_3d: list[list[list[float]]]
 _f32_2d: onp.Array2D[np.float32]
 _c64_1d: onp.Array1D[np.complex64]
 _c64_nd: onp.ArrayND[np.complex64, tuple[int, ...]]
@@ -82,6 +85,9 @@ assert_type(rosen(_f32_2d), onp.Array1D[np.float32])
 assert_type(rosen(_f64_nd), Any)
 assert_type(rosen(_c64_nd), onp.ArrayND[np.complex64] | np.complex64)
 assert_type(rosen((_f64_2d, _f64_2d)), onp.ArrayND[np.float64] | Any)
+assert_type(rosen(_f64_3d), onp.Array2D[np.float64])
+assert_type(rosen(_py_f_2d), onp.Array1D[np.float64])
+assert_type(rosen(_py_f_3d), onp.Array2D[np.float64])
 assert_type(minimize(rosen, _x0, jac=rosen_der).fun, np.float64)
 
 ###
@@ -191,6 +197,7 @@ assert_type(brute(_f, _py_f2_n, finish=minimize), _Float1D)
 assert_type(brute(_f, _py_f2_n, finish=_finish), _Float1D)
 assert_type(brute(_f, _py_f2_n, full_output=True), tuple[_Float1D | Any, np.float64, _FloatND, onp.ArrayND[np.float64 | Any]])
 assert_type(brute(_f, _f64_2d, full_output=True), tuple[_Float1D | Any, np.float64, _FloatND, onp.ArrayND[np.float64 | Any]])
+assert_type(brute(_f, _py_f2_2, finish=None), onp.Array1D[np.float64])
 
 ###
 # fmin

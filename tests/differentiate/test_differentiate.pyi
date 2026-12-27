@@ -13,6 +13,7 @@ from scipy.differentiate._differentiate import _DerivativeResult0D, _DerivativeR
 
 _i32_0d: np.int32
 _f32_0d: np.float32
+_f32_1d: onp.Array1D[np.float32]
 _f64_0d: np.float64
 
 _i64_1d: onp.Array1D[np.int64]
@@ -24,6 +25,7 @@ _f32_1d_list: list[np.float32]
 _tolerances: dict[str, float]
 
 def _f_f32_0d(x: np.float32) -> np.float32: ...
+def _f_f32_1d(x: onp.Array1D[np.float32]) -> onp.Array1D[np.float32]: ...
 def _f_f64_0d(x: np.float64) -> np.float64: ...
 def _f_f64_1d(x: onp.Array1D[np.float64]) -> onp.Array1D[np.float64]: ...
 def _f_f64_nd(x: onp.ArrayND[np.float64]) -> onp.ArrayND[np.float64]: ...
@@ -80,6 +82,7 @@ assert_type(
     ),
     _DerivativeResult0D[np.float64],
 )
+assert_type(derivative(_f_f32_1d, _f32_1d), _DerivativeResultND[np.float32, tuple[int]])
 
 _res_der_0d = derivative(_f_f64_0d, 1.0)
 assert_type(_res_der_0d.success, np.bool)

@@ -34,6 +34,7 @@ from scipy.fft import dct, dctn, dst, dstn, idct, idctn, idst, idstn
 
 _i64: np.int64
 _bool_1d: onp.Array1D[np.bool]
+_f16_1d: onp.Array1D[np.float16]
 _f_nd: onp.ArrayND[npc.floating]
 _c64_1d_list: list[onp.Array1D[np.complex64]]
 _py_c_seq: Sequence[complex]
@@ -70,6 +71,7 @@ assert_type(dct(_f_nd), onp.ArrayND[npc.floating])
 assert_subtype[onp.Array1D[np.float64]](dct(_bool_1d))
 assert_type(dct(_f64_1d, n=_i64), onp.Array1D[np.float64])
 assert_type(dct(_f64_1d, workers=_i64), onp.Array1D[np.float64])
+assert_subtype[onp.Array1D[np.float32]](dct(_f16_1d))
 assert_type(dct(xp.ones(3)), Array)
 # idct
 assert_subtype[onp.Array1D[np.float64]](idct(_py_i_1d))
@@ -97,6 +99,7 @@ assert_subtype[onp.ArrayND[np.complex128]](idct(_py_c_seq))
 assert_type(idct(_f_nd), onp.ArrayND[npc.floating])
 assert_subtype[onp.Array1D[np.float64]](idct(_bool_1d))
 assert_type(idct(_f64_1d, n=_i64), onp.Array1D[np.float64])
+assert_subtype[onp.Array1D[np.float32]](idct(_f16_1d))
 assert_type(idct(xp.ones(3)), Array)
 
 # dst
@@ -125,6 +128,7 @@ assert_subtype[onp.ArrayND[np.complex128]](dst(_py_c_seq))
 assert_type(dst(_f_nd), onp.ArrayND[npc.floating])
 assert_subtype[onp.Array1D[np.float64]](dst(_bool_1d))
 assert_type(dst(_f64_1d, n=_i64), onp.Array1D[np.float64])
+assert_subtype[onp.Array1D[np.float32]](dst(_f16_1d))
 assert_type(dst(xp.ones(3)), Array)
 # idst
 assert_subtype[onp.Array1D[np.float64]](idst(_py_i_1d))
@@ -152,6 +156,7 @@ assert_subtype[onp.ArrayND[np.complex128]](idst(_py_c_seq))
 assert_type(idst(_f_nd), onp.ArrayND[npc.floating])
 assert_subtype[onp.Array1D[np.float64]](idst(_bool_1d))
 assert_type(idst(_f64_1d, n=_i64), onp.Array1D[np.float64])
+assert_subtype[onp.Array1D[np.float32]](idst(_f16_1d))
 assert_type(idst(xp.ones(3)), Array)
 
 # dctn
@@ -179,6 +184,7 @@ assert_subtype[onp.ArrayND[np.float64 | Any]](dctn(_c64_1d_list))
 assert_subtype[onp.ArrayND[np.complex128]](dctn(_py_c_seq))
 assert_type(dctn(_f_nd), onp.ArrayND[npc.floating])
 assert_subtype[onp.Array1D[np.float64]](dctn(_bool_1d))
+assert_subtype[onp.Array1D[np.float32]](dctn(_f16_1d))
 assert_type(dctn(xp.ones(3)), Array)
 # idctn
 assert_subtype[onp.Array1D[np.float64]](idctn(_py_i_1d))
@@ -205,6 +211,7 @@ assert_subtype[onp.ArrayND[np.float64 | Any]](idctn(_c64_1d_list))
 assert_subtype[onp.ArrayND[np.complex128]](idctn(_py_c_seq))
 assert_type(idctn(_f_nd), onp.ArrayND[npc.floating])
 assert_subtype[onp.Array1D[np.float64]](idctn(_bool_1d))
+assert_subtype[onp.Array1D[np.float32]](idctn(_f16_1d))
 assert_type(idctn(xp.ones(3)), Array)
 
 # dstn
@@ -232,6 +239,7 @@ assert_subtype[onp.ArrayND[np.float64 | Any]](dstn(_c64_1d_list))
 assert_subtype[onp.ArrayND[np.complex128]](dstn(_py_c_seq))
 assert_type(dstn(_f_nd), onp.ArrayND[npc.floating])
 assert_subtype[onp.Array1D[np.float64]](dstn(_bool_1d))
+assert_subtype[onp.Array1D[np.float32]](dstn(_f16_1d))
 assert_type(dstn(xp.ones(3)), Array)
 # idstn
 assert_subtype[onp.Array1D[np.float64]](idstn(_py_i_1d))
@@ -258,4 +266,5 @@ assert_subtype[onp.ArrayND[np.float64 | Any]](idstn(_c64_1d_list))
 assert_subtype[onp.ArrayND[np.complex128]](idstn(_py_c_seq))
 assert_type(idstn(_f_nd), onp.ArrayND[npc.floating])
 assert_subtype[onp.Array1D[np.float64]](idstn(_bool_1d))
+assert_subtype[onp.Array1D[np.float32]](idstn(_f16_1d))
 assert_type(idstn(xp.ones(3)), Array)

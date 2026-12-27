@@ -78,6 +78,7 @@ assert_type(Rotation.identity(_i64), Rotation[tuple[int]])
 assert_type(Rotation.identity(shape=_1d), Rotation[tuple[int]])
 assert_type(Rotation.identity(shape=_2d), Rotation[tuple[int, int]])
 assert_type(Rotation.identity(shape=_3d), Rotation[tuple[int, int, int]])
+assert_type(Rotation.identity(shape=3), Rotation[tuple[int]])
 
 # random
 
@@ -214,6 +215,8 @@ assert_type(_rot_nd.reduce(left=_rot_nd, return_indices=True), tuple[Rotation, o
 assert_type(_rot_nd.reduce(right=_rot_nd, return_indices=True), tuple[Rotation, None, onp.Array1D[np.intp]])
 assert_type(_rot_nd.reduce(_rot_nd, _rot_nd, True), tuple[Rotation, onp.Array1D[np.intp], onp.Array1D[np.intp]])
 assert_type(_rot_nd.reduce(_rot_nd, _rot_nd, return_indices=True), tuple[Rotation, onp.Array1D[np.intp], onp.Array1D[np.intp]])
+assert_type(_rot_1d.reduce(_rot_1d, None, True), tuple[Rotation[tuple[int]], onp.Array1D[np.intp], None])
+assert_type(_rot_1d.reduce(None, _rot_1d, True), tuple[Rotation[tuple[int]], None, onp.Array1D[np.intp]])
 
 # align_vectors
 

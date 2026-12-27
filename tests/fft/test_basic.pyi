@@ -34,6 +34,7 @@ _py_i_2d: list[list[int]]
 
 _py_f_1d: list[float]
 _py_f_2d: list[list[float]]
+_py_f_3d: list[list[list[float]]]
 
 _py_c_1d: list[complex]
 _py_c_2d: list[list[complex]]
@@ -227,6 +228,7 @@ assert_subtype[onp.Array2D[np.clongdouble]](fft2(_f80_2d))
 assert_subtype[onp.Array2D[np.complex64]](fft2(_c64_2d))
 assert_subtype[onp.Array2D[np.complex128]](fft2(_c128_2d))
 assert_subtype[onp.Array2D[np.clongdouble]](fft2(_c160_2d))
+assert_subtype[onp.ArrayND[np.complex128]](fft2(_py_f_3d))
 assert_type(fft2(xp.ones((3, 3))), Array)
 
 # ifft2 (same as fft2)
@@ -240,6 +242,7 @@ assert_subtype[onp.Array2D[np.clongdouble]](ifft2(_f80_2d))
 assert_subtype[onp.Array2D[np.complex64]](ifft2(_c64_2d))
 assert_subtype[onp.Array2D[np.complex128]](ifft2(_c128_2d))
 assert_subtype[onp.Array2D[np.clongdouble]](ifft2(_c160_2d))
+assert_subtype[onp.ArrayND[np.complex128]](ifft2(_py_f_3d))
 assert_type(ifft2(xp.ones((3, 3))), Array)
 
 # rfft2 (same as ihfft2)
@@ -250,6 +253,7 @@ assert_subtype[onp.Array2D[np.complex128]](rfft2(_i16_2d))
 assert_subtype[onp.Array2D[np.complex64]](rfft2(_f32_2d))
 assert_subtype[onp.Array2D[np.complex128]](rfft2(_f64_2d))
 assert_subtype[onp.Array2D[np.clongdouble]](rfft2(_f80_2d))
+assert_subtype[onp.ArrayND[np.complex128]](rfft2(_py_f_3d))
 rfft2(_c64_2d)  # type:ignore[type-var] # pyright:ignore[reportArgumentType, reportCallIssue] # pyrefly:ignore[no-matching-overload]
 rfft2(_c128_2d)  # type:ignore[type-var] # pyright:ignore[reportArgumentType, reportCallIssue] # pyrefly:ignore[no-matching-overload]
 rfft2(_c160_2d)  # type:ignore[type-var] # pyright:ignore[reportArgumentType, reportCallIssue] # pyrefly:ignore[no-matching-overload]
@@ -266,6 +270,7 @@ assert_subtype[onp.Array2D[np.longdouble]](irfft2(_f80_2d))
 assert_subtype[onp.Array2D[np.float32]](irfft2(_c64_2d))
 assert_subtype[onp.Array2D[np.float64]](irfft2(_c128_2d))
 assert_subtype[onp.Array2D[np.longdouble]](irfft2(_c160_2d))
+assert_subtype[onp.ArrayND[np.float64]](irfft2(_py_f_3d))
 assert_type(irfft2(xp.ones((3, 3))), Array)
 
 # hfft2 (same as irfft2)
@@ -279,6 +284,7 @@ assert_subtype[onp.Array2D[np.longdouble]](hfft2(_f80_2d))
 assert_subtype[onp.Array2D[np.float32]](hfft2(_c64_2d))
 assert_subtype[onp.Array2D[np.float64]](hfft2(_c128_2d))
 assert_subtype[onp.Array2D[np.longdouble]](hfft2(_c160_2d))
+assert_subtype[onp.ArrayND[np.float64]](hfft2(_py_f_3d))
 assert_type(hfft2(xp.ones((3, 3))), Array)
 
 # ihfft2 (same as rfft2)
@@ -289,6 +295,7 @@ assert_subtype[onp.Array2D[np.complex128]](ihfft2(_i16_2d))
 assert_subtype[onp.Array2D[np.complex64]](ihfft2(_f32_2d))
 assert_subtype[onp.Array2D[np.complex128]](ihfft2(_f64_2d))
 assert_subtype[onp.Array2D[np.clongdouble]](ihfft2(_f80_2d))
+assert_subtype[onp.ArrayND[np.complex128]](ihfft2(_py_f_3d))
 ihfft2(_c64_2d)  # type:ignore[type-var] # pyright:ignore[reportArgumentType, reportCallIssue] # pyrefly:ignore[no-matching-overload]
 ihfft2(_c128_2d)  # type:ignore[type-var] # pyright:ignore[reportArgumentType, reportCallIssue] # pyrefly:ignore[no-matching-overload]
 ihfft2(_c160_2d)  # type:ignore[type-var] # pyright:ignore[reportArgumentType, reportCallIssue] # pyrefly:ignore[no-matching-overload]
