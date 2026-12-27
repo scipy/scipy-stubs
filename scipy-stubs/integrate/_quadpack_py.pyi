@@ -16,11 +16,10 @@ _T_co = TypeVar("_T_co", covariant=True)
 _T_f_contra = TypeVar("_T_f_contra", contravariant=True, default=float)
 _BT_co = TypeVar("_BT_co", bound=bool, covariant=True, default=bool)
 
-# NOTE: Technically `integer[Any]` and `bool_` are also allowed, but there's no valid usecase for that.
 type _IntLike = int | npc.integer
 type _FloatLike = float | npc.floating
-type _FloatOrND = _FloatLike | onp.ArrayND[npc.floating]
-type _ComplexOrND = complex | npc.inexact | onp.ArrayND[npc.inexact]
+type _FloatOrND = onp.ToFloat | onp.ArrayND[npc.floating | npc.integer | np.bool]
+type _ComplexOrND = onp.ToComplex | onp.ArrayND[npc.number | np.bool]
 
 # NOTE: Technically allowing `x: float64` here is type-unsafe. But in practice that isn't likely to be a problem at all.
 type _QuadFunc10[_T] = Callable[[float], _T] | Callable[[np.float64], _T] | LowLevelCallable
