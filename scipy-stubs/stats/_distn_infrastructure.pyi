@@ -51,6 +51,7 @@ type _IntND = onp.ArrayND[np.int_]
 type _FloatND = onp.ArrayND[np.float64]
 type _CoFloatND = onp.ArrayND[_CoFloat]
 
+type _BoolOrND = _Bool | _BoolND
 type _IntOrND = _Int | _IntND
 type _FloatOrND = float | np.float64 | _FloatND
 
@@ -353,8 +354,8 @@ class rv_generic:
     def freeze(self, /, *args: onp.ToFloat, **kwds: onp.ToFloat) -> rv_frozen[Self, np.float64]: ...
     @overload
     def freeze(self, /, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> rv_frozen[rv_generic, Any]: ...
-    # NOTE: The methods that subclasses may override are annotated as attributes, so that any signature is accepted. Methods with
-    # `*args: Any, **kwargs: Any` would be rejected by stubtest, because there's no `**kwargs` at runtime.
+    # NOTE: The methods that the docs mention for subclasses to override are annotated as attributes, so that any signature is
+    # accepted. Methods with `*args: Any, **kwargs: Any` would be rejected by stubtest, because there's no `**kwargs` at runtime.
     _stats: Callable[..., Any]
     _munp: Callable[..., Any]
 
@@ -366,8 +367,8 @@ class rv_generic:
 
     #
     _get_support: Callable[..., Any]
-    _support_mask: Callable[..., Any]
-    _open_support_mask: Callable[..., Any]
+    def _support_mask(self, /, x: _CoFloatND, *args: onp.ToFloat) -> _BoolND: ...
+    def _open_support_mask(self, /, x: _CoFloatND, *args: onp.ToFloat) -> _BoolOrND: ...
 
     #
     _rvs: Callable[..., Any]
@@ -503,6 +504,7 @@ class _rv_mixin:
     def _cdf_single(self, /, x: onp.ToFloat, *args: onp.ToFloat) -> float: ...
     def _cdfvec(self, /, x: _FloatNDT, *args: onp.ToFloat) -> _FloatNDT: ...
     _cdf: Callable[..., Any]
+    _entropy: Callable[..., Any]
     def _ppfvec(self, /, q: _FloatNDT, *args: onp.ToFloat) -> _FloatNDT: ...
     @overload
     def _unpack_loc_scale(self, /, theta: Sequence[onp.ToFloat]) -> tuple[onp.ToFloat, onp.ToFloat, tuple[onp.ToFloat, ...]]: ...
@@ -1069,6 +1071,10 @@ class rv_discrete(_rv_mixin, rv_generic):
     ) -> rv_discrete_frozen[rv_discrete, Any]: ...
 
     #
+    _pmf: Callable[..., Any]
+    _logpmf: Callable[..., Any]
+
+    #
     @overload
     def pmf(self, /, k: onp.ToFloat, *args: onp.ToFloat, loc: onp.ToFloat = 0, **kwds: onp.ToFloat) -> np.float64: ...
     @overload
@@ -1245,6 +1251,7 @@ class rv_sample(rv_discrete, Generic[_XKT_co, _PKT_co]):
     ) -> None: ...
 
     #
+    @override
     def _entropy(self, /) -> float: ...
     vecentropy: Final = _entropy
 

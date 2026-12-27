@@ -17,6 +17,8 @@ _shape_any: tuple[Any, ...]
 
 class _GeomGen(rv_discrete):
     @override
+    def _pmf(self, k: onp.ArrayND[np.float64], p: onp.ArrayND[np.float64]) -> onp.ArrayND[np.float64]: ...
+    @override
     def _cdf(self, x: onp.ArrayND[np.float64], p: onp.ArrayND[np.float64]) -> onp.ArrayND[np.float64]: ...
 
 assert_type(_GeomGen(name="geom"), _GeomGen)
