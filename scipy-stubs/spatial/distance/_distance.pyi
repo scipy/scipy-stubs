@@ -85,10 +85,11 @@ type _MetricNameJS = Literal["jensenshannon", "js"]
 
 ###
 
+type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
 # workaround for https://github.com/python/mypy/issues/22723
 type _MetricFunc = (
-    Callable[Concatenate[onp.Array1D, onp.Array1D, ...], onp.ToFloat | onp.ToFloatND | None]
-    | Callable[[onp.Array1D, onp.Array1D], onp.ToFloat | onp.ToFloatND | None]
+    Callable[Concatenate[onp.Array1D, onp.Array1D, ...], _ToFloat0D | None]
+    | Callable[[onp.Array1D, onp.Array1D], _ToFloat0D | None]
 )
 type _Metric = _MetricName | _MetricNameMinkowski | _MetricNameSEuclidean | _MetricNameMahalanobis | _MetricNameJS | _MetricFunc
 
