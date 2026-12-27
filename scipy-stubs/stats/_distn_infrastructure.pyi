@@ -62,10 +62,8 @@ type _FloatOr1ND = _Float1ND | Any
 type _ToFloatOrND = onp.ToFloat | onp.ToFloatND
 type _ToRNG = onp.random.ToRNG | types.ModuleType  # `np.random`
 
-type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
 type _ToComplex0D = onp.ToComplex | onp.Array0D[npc.number | np.bool]
-
-type _Expectant = Callable[[float], _ToFloat0D]
+type _Expectant = Callable[[float], onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]]
 
 # there are at most 4 + 2 args
 type _RVArgs[ArgT: _ToFloatOrND] = (
