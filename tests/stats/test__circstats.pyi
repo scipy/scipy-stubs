@@ -16,6 +16,10 @@ from scipy.stats._circstats import DirectionalStats
 _i16_2d: onp.Array2D[np.int16]
 _i16_3d: onp.Array3D[np.int16]
 _i16_nd: onp.ArrayND[np.int16]
+_i64_1d: onp.Array1D[np.int64]
+_i64_2d: onp.Array2D[np.int64]
+_i64_4d: onp.ArrayND[np.int64, tuple[int, int, int, int]]
+_i64_nd: onp.ArrayND[np.int64]
 
 _f32: np.float32
 _f32_1d: onp.Array1D[np.float32]
@@ -24,7 +28,6 @@ _f32_3d: onp.Array3D[np.float32]
 _f32_nd: onp.ArrayND[np.float32]
 
 _f64: np.float64
-_f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
 _f64_3d: onp.Array3D[np.float64]
 _f64_4d: onp.ArrayND[np.float64, tuple[int, int, int, int]]
@@ -42,6 +45,7 @@ _c64_nd: onp.ArrayND[np.complex64]
 
 _c128_2d: onp.Array2D[np.complex128]
 _c128_3d: onp.Array3D[np.complex128]
+_c128_4d: onp.ArrayND[np.complex128, tuple[int, int, int, int]]
 _c128_nd: onp.ArrayND[np.complex128]
 
 _c160_2d: onp.Array2D[np.complex256]
@@ -72,6 +76,8 @@ assert_type(circmean(_f32_1d), np.float32)
 assert_type(circmean(_f32), np.float32)
 assert_type(circmean(_f64), np.float64)
 assert_type(circmean(xp.ones(3)), Array)
+assert_type(circmean(_i64_1d), np.float64)
+assert_type(circmean(_i64_1d, keepdims=True), onp.ArrayND[np.float64])
 
 ###
 # circvar
@@ -84,6 +90,8 @@ assert_type(circvar(_f32_1d), np.float32)
 assert_type(circvar(_f32), np.float32)
 assert_type(circvar(_f64), np.float64)
 assert_type(circvar(xp.ones(3)), Array)
+assert_type(circvar(_i64_2d), np.float64)
+assert_type(circvar(_i64_nd, keepdims=True), onp.ArrayND[np.float64])
 
 ###
 # circstd
@@ -96,6 +104,8 @@ assert_type(circstd(_f32_1d), np.float32)
 assert_type(circstd(_f32), np.float32)
 assert_type(circstd(_f64), np.float64)
 assert_type(circstd(xp.ones(3)), Array)
+assert_type(circstd(_i64_1d), np.float64)
+assert_type(circstd(_i64_2d, keepdims=True), onp.ArrayND[np.float64])
 
 ###
 # directional_stats
@@ -131,3 +141,5 @@ assert_type(directional_stats(_list_f64_nd), DirectionalStats[onp.ArrayND[np.flo
 # pyrefly:ignore[assert-type]
 assert_type(directional_stats(_c160_nd), DirectionalStats[onp.ArrayND[np.clongdouble], np.longdouble | Any])
 assert_type(directional_stats(xp.ones((3, 2))), DirectionalStats[Array, Array])
+assert_type(directional_stats(_i64_4d), DirectionalStats[onp.ArrayND[np.float64], onp.ArrayND[np.float64] | Any])
+assert_type(directional_stats(_c128_4d), DirectionalStats[onp.ArrayND[np.complex128], onp.ArrayND[np.float64] | Any])

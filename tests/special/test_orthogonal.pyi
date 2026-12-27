@@ -59,6 +59,7 @@ _py_f_2d: list[list[float]]
 
 _py_c_1d: list[complex]
 _py_c_2d: list[list[complex]]
+_py_c_3d: list[list[list[complex]]]
 
 _f32: np.float32
 _f32_1d: onp.Array1D[np.float32]
@@ -115,6 +116,8 @@ assert_type(_orthopoly(_c64), np.complex128)
 assert_type(_orthopoly(_c64_1d), onp.Array1D[np.complex128])
 assert_type(_orthopoly(_c64_2d), onp.Array2D[np.complex128])
 assert_type(_orthopoly(_c64_nd), onp.ArrayND[np.complex128])
+assert_type(_orthopoly([_f32_1d]), onp.ArrayND[np.float64])
+assert_type(_orthopoly(_py_c_3d), onp.ArrayND[np.complex128])
 
 ###
 # roots

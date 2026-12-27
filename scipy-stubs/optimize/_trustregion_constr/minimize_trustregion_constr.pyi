@@ -6,8 +6,7 @@ import optype.numpy as onp
 
 from .canonical_constraint import CanonicalConstraint
 from scipy.optimize._constraints import Bounds, LinearConstraint, NonlinearConstraint, PreparedConstraint
-from scipy.optimize._differentiable_functions import _DoesMap
-from scipy.optimize._optimize import OptimizeResult as _OptimizeResult
+from scipy.optimize._optimize import OptimizeResult as _OptimizeResult, _DoesMap
 from scipy.sparse import sparray, spmatrix
 from scipy.sparse.linalg import LinearOperator
 

@@ -21,9 +21,11 @@ _py_c_2d: list[list[complex]]
 _i64_2d: onp.Array2D[np.int64]
 _f32_2d: onp.Array2D[np.float32]
 _f64_2d: onp.Array2D[np.float64]
+_f64_3d: onp.Array3D[np.float64]
 _f64_nd: onp.ArrayND[np.float64]
 _c64_2d: onp.Array2D[np.complex64]
 _c128_2d: onp.Array2D[np.complex128]
+_c128_3d: onp.Array3D[np.complex128]
 _c128_nd: onp.ArrayND[np.complex128]
 
 _blocks: list[onp.Array2D[np.float64]]
@@ -74,5 +76,21 @@ assert_subtype[
         tuple[onp.ArrayND[_C128ish], onp.ArrayND[_C128ish]],
     ]
 ](cossin(_c128_nd, separate=True))
+assert_type(cossin(_f64_3d), tuple[onp.ArrayND[_F64ish], onp.ArrayND[_F64ish], onp.ArrayND[_F64ish]])
+assert_type(
+    cossin(_f64_3d, separate=True),
+    tuple[
+        tuple[onp.ArrayND[_F64ish], onp.ArrayND[_F64ish]], onp.ArrayND[_F64ish], tuple[onp.ArrayND[_F64ish], onp.ArrayND[_F64ish]]
+    ],
+)
+assert_type(cossin(_c128_3d), tuple[onp.ArrayND[_C128ish], onp.ArrayND[_F64ish], onp.ArrayND[_C128ish]])
+assert_type(
+    cossin(_c128_3d, separate=True),
+    tuple[
+        tuple[onp.ArrayND[_C128ish], onp.ArrayND[_C128ish]],
+        onp.ArrayND[_F64ish],
+        tuple[onp.ArrayND[_C128ish], onp.ArrayND[_C128ish]],
+    ],
+)
 assert_type(cossin(xp.eye(4), 2, 2), tuple[Array, Array, Array])
 assert_type(cossin(xp.eye(4), 2, 2, separate=True), tuple[tuple[Array, Array], Array, tuple[Array, Array]])

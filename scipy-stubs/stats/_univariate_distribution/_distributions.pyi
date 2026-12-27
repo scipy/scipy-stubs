@@ -430,7 +430,7 @@ class Binomial(DiscreteDistribution[np.float64, _ShapeT_co], Generic[_ShapeT_co]
     @overload  # n, p: >=1-d
     def __init__(self: Binomial[onp.AtLeast1D[Any]], /, *, n: _ToFloat_ND, p: _ToFloat_ND, **kw: Unpack[_DistOpts]) -> None: ...
 
-class VonMises(
+class VonMises(  # zuban: ignore[misc]
     ContinuousDistribution[_FloatT_co, _ShapeT_co], CircularDistribution[_FloatT_co, _ShapeT_co], Generic[_ShapeT_co, _FloatT_co]
 ):
     _mu_domain: ClassVar[_RealInterval] = ...

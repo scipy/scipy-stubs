@@ -128,14 +128,17 @@ def freqs[ArrayT: XPArray](
 ) -> tuple[ArrayT, ArrayT]: ...
 @overload  # worN: real
 def freqs(
-    b: onp.ToComplex1D, a: onp.ToComplex1D, worN: _WorNReal = 200, plot: Callable[[_Float1D, _Complex1D], object] | None = None
+    b: onp.ToComplex1D,
+    a: onp.ToComplex1D,
+    worN: _WorNReal = 200,
+    plot: Callable[[onp.Array1D[Any], onp.Array1D[Any]], object] | None = None,
 ) -> tuple[_Float1D, _Complex1D]: ...
 @overload  # worN: complex
 def freqs(
     b: onp.ToComplex1D,
     a: onp.ToComplex1D,
     worN: _WorNComplex,
-    plot: Callable[[_Float1D, _Complex1D], object] | Callable[[_Complex1D, _Complex1D], object] | None = None,
+    plot: Callable[[onp.Array1D[Any], onp.Array1D[Any]], object] | None = None,
 ) -> tuple[_Complex1D, _Complex1D]: ...
 
 #
@@ -226,7 +229,7 @@ def freqz(
     a: onp.ToComplex | onp.ToComplexND = 1,
     worN: onp.ToComplex | onp.ToComplex1D | None = 512,
     whole: onp.ToBool = False,
-    plot: Callable[[onp.Array1D[np.float64 | Any], onp.ArrayND[np.complex128 | Any]], object] | None = None,
+    plot: Callable[[onp.Array1D[Any], onp.ArrayND[Any]], object] | None = None,
     fs: float = 6.283185307179586,
     include_nyquist: bool = False,
 ) -> tuple[onp.Array1D[np.float64 | Any], onp.ArrayND[np.complex128 | Any]]: ...
@@ -600,28 +603,28 @@ def lp2lp_zpk(
 ) -> _ZPK[np.complex128, np.complex128, float]: ...
 @overload
 def lp2lp_zpk(
-    z: _ToJustF32Max1D, p: _ToJustF32Max1D, k: onp.ToFloat32, wo: float = 1.0
-) -> _ZPK[np.float32, np.float32, float]: ...
+    z: _ToJustF32Max1D, p: _ToJustF32Max1D, k: onp.ToJustFloat32, wo: float = 1.0
+) -> _ZPK[np.float32, np.float32, np.float32]: ...
 @overload
 def lp2lp_zpk(
-    z: _ToJustC64Max1D, p: _ToJustF32Max1D, k: onp.ToFloat32, wo: float = 1.0
-) -> _ZPK[np.complex64, np.float32, float]: ...
+    z: _ToJustC64Max1D, p: _ToJustF32Max1D, k: onp.ToJustFloat32, wo: float = 1.0
+) -> _ZPK[np.complex64, np.float32, np.float32]: ...
 @overload
 def lp2lp_zpk(
-    z: _ToJustF32Max1D, p: _ToJustC64Max1D, k: onp.ToFloat32, wo: float = 1.0
-) -> _ZPK[np.float32, np.complex64, float]: ...
+    z: _ToJustF32Max1D, p: _ToJustC64Max1D, k: onp.ToJustFloat32, wo: float = 1.0
+) -> _ZPK[np.float32, np.complex64, np.float32]: ...
 @overload
 def lp2lp_zpk(
-    z: _ToJustC64Max1D, p: _ToJustC64Max1D, k: onp.ToFloat32, wo: float = 1.0
-) -> _ZPK[np.complex64, np.complex64, float]: ...
+    z: _ToJustC64Max1D, p: _ToJustC64Max1D, k: onp.ToJustFloat32, wo: float = 1.0
+) -> _ZPK[np.complex64, np.complex64, np.float32]: ...
 @overload
 def lp2lp_zpk(
     z: _ToFloatMax1D, p: _ToFloatMax1D, k: onp.ToFloat, wo: float = 1.0
-) -> _ZPK[np.float64 | Any, np.float64 | Any, float]: ...
+) -> _ZPK[np.float64 | Any, np.float64 | Any, float | Any]: ...
 @overload
 def lp2lp_zpk(
     z: _ToComplexMax1D, p: _ToComplexMax1D, k: onp.ToFloat, wo: float = 1.0
-) -> _ZPK[np.complex128 | Any, np.complex128 | Any, float]: ...
+) -> _ZPK[np.complex128 | Any, np.complex128 | Any, float | Any]: ...
 
 #
 @overload  # array API
@@ -677,8 +680,12 @@ def lp2bp_zpk[ArrayT: XPArray](
     z: ArrayT, p: XPArray, k: XPArray, wo: float | XPArray = 1.0, bw: float | XPArray = 1.0
 ) -> tuple[ArrayT, ArrayT, ArrayT]: ...
 @overload
+def lp2bp_zpk[FloatT: npc.floating](
+    z: _ToComplexMax1D, p: _ToComplexMax1D, k: FloatT, wo: float = 1.0, bw: float = 1.0
+) -> _ZPK[np.complex128, np.complex128, FloatT]: ...
+@overload
 def lp2bp_zpk(
-    z: _ToComplexMax1D, p: _ToComplexMax1D, k: onp.ToFloat, wo: float = 1.0, bw: float = 1.0
+    z: _ToComplexMax1D, p: _ToComplexMax1D, k: float | npc.integer | np.bool, wo: float = 1.0, bw: float = 1.0
 ) -> _ZPK[np.complex128, np.complex128, float]: ...
 
 # lp2bs_zpk

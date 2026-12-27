@@ -1,4 +1,4 @@
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from typing import Any, Literal, assert_type
 
 import numpy as np
@@ -44,8 +44,11 @@ _i8_1d: onp.Array1D[np.int8]
 _f64_0d: onp.Array0D[np.float64]
 _f64_1d: _Float1D
 _f64_2d: _Float2D
+_f64_3d: onp.Array3D[np.float64]
 _f64_nd: _FloatND
 _f32_1d: onp.Array1D[np.float32]
+_py_f_2d: list[list[float]]
+_py_f_3d: list[list[list[float]]]
 _f32_2d: onp.Array2D[np.float32]
 _c64_1d: onp.Array1D[np.complex64]
 _c64_nd: onp.ArrayND[np.complex64, tuple[int, ...]]
@@ -58,6 +61,7 @@ def _f_nd(x: _Float1D, /) -> _FloatND: ...
 def _f_f32(x: _Float1D, /) -> np.float32: ...
 def _f0d(x: float, /) -> float: ...
 def _f0d_arr(x: float, /) -> onp.Array0D[np.float64]: ...
+def _f0d_or_nd(x: float, /) -> float | _FloatND: ...
 def _fprime(x: _Float1D, /) -> _Float1D: ...
 def _grad(x: _Float1D, /) -> list[float]: ...
 def _hess(x: _Float1D, /) -> list[list[float]]: ...
@@ -82,6 +86,9 @@ assert_type(rosen(_f32_2d), onp.Array1D[np.float32])
 assert_type(rosen(_f64_nd), Any)
 assert_type(rosen(_c64_nd), onp.ArrayND[np.complex64] | np.complex64)
 assert_type(rosen((_f64_2d, _f64_2d)), onp.ArrayND[np.float64] | Any)
+assert_type(rosen(_f64_3d), onp.Array2D[np.float64])
+assert_type(rosen(_py_f_2d), onp.Array1D[np.float64])
+assert_type(rosen(_py_f_3d), onp.Array2D[np.float64])
 assert_type(minimize(rosen, _x0, jac=rosen_der).fun, np.float64)
 
 ###
@@ -132,6 +139,7 @@ assert_type(check_grad(_f, _grad, [1.0, 2.0], seed=0), _Float)  # pyright:ignore
 assert_type(bracket(_f0d), _BracketInfo)
 assert_type(bracket(_f0d, xa=0.0, xb=1.0), _BracketInfo)
 assert_type(bracket(_f0d, args=()), _BracketInfo)
+assert_type(bracket(_f0d_or_nd), _BracketInfo)
 
 ###
 # brent
@@ -144,6 +152,8 @@ assert_type(brent(_f0d, brack=[0, 1, 2]), _Float)
 assert_type(brent(_f0d, brack=_f64_1d), _Float)
 assert_type(brent(_f0d_arr), _Float)
 assert_type(brent(_f0d, maxiter=_i64), _Float)
+assert_type(brent(_f0d_or_nd, (), None, 1.48e-08, True), tuple[_Float, _Float, int, int])
+assert_type(brent(_f0d_or_nd, full_output=True), tuple[_Float, _Float, int, int])
 
 ###
 # golden
@@ -154,6 +164,8 @@ assert_type(golden(_f0d, full_output=True), tuple[_Float, _Float, int])
 assert_type(golden(_f0d, brack=[0, 2]), _Float)
 assert_type(golden(_f0d, brack=_f64_1d), _Float)
 assert_type(golden(_f0d_arr), _Float)
+assert_type(golden(_f0d_or_nd, (), None, 1e-5, True), tuple[_Float, _Float, int])
+assert_type(golden(_f0d_or_nd, full_output=True), tuple[_Float, _Float, int])
 
 ###
 # fminbound
@@ -162,6 +174,7 @@ assert_type(fminbound(_f0d, 0.0, 1.0), _Float)
 assert_type(fminbound(_f0d, 0.0, _f64_0d), _Float)
 assert_type(fminbound(_f0d, 0.0, 1.0, full_output=True), tuple[_Float, _Float, _WarnFlag, int])
 assert_type(fminbound(_f0d_arr, 0.0, 1.0), _Float)
+assert_type(fminbound(_f0d_or_nd, 0.0, 1.0, full_output=True), tuple[_Float, _Float, _WarnFlag, int])
 
 ###
 # brute
@@ -172,6 +185,8 @@ _py_f2_3: tuple[tuple[float, float], tuple[float, float], tuple[float, float]]
 _py_f2_n: list[tuple[float, float]]
 
 def _finish(func: Callable[..., float], x0: _Float1D, args: tuple[object, ...] = ()) -> tuple[_Float1D, float, int]: ...
+def _finish_0d(func: Callable[..., float], x0: float, args: tuple[object, ...] = ()) -> tuple[_Float1D, float, int]: ...
+def _mapper(func: Callable[[_Float1D], float], iterable: Iterable[_Float1D]) -> list[float]: ...
 
 assert_type(brute(_f, _py_f2_1), _Float1D)
 assert_type(brute(_f, _py_f2_2), _Float1D)
@@ -191,6 +206,9 @@ assert_type(brute(_f, _py_f2_n, finish=minimize), _Float1D)
 assert_type(brute(_f, _py_f2_n, finish=_finish), _Float1D)
 assert_type(brute(_f, _py_f2_n, full_output=True), tuple[_Float1D | Any, np.float64, _FloatND, onp.ArrayND[np.float64 | Any]])
 assert_type(brute(_f, _f64_2d, full_output=True), tuple[_Float1D | Any, np.float64, _FloatND, onp.ArrayND[np.float64 | Any]])
+assert_type(brute(_f, _py_f2_2, finish=None), onp.Array1D[np.float64])
+assert_type(brute(_f, _py_f2_1, finish=_finish_0d), _Float1D)
+assert_type(brute(_f, _py_f2_2, workers=_mapper), _Float1D)
 
 ###
 # fmin

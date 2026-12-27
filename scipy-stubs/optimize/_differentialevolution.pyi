@@ -1,5 +1,5 @@
 from _typeshed import Unused
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Callable, Sequence
 from typing import Any, Concatenate, Generic, Literal, Protocol, overload, type_check_only
 from typing_extensions import TypeVar, deprecated
 
@@ -7,7 +7,7 @@ import numpy as np
 import optype.numpy as onp
 
 from ._constraints import Bounds, LinearConstraint, NonlinearConstraint
-from ._optimize import OptimizeResult as _OptimizeResult
+from ._optimize import OptimizeResult as _OptimizeResult, _DoesMap
 
 __all__ = ["differential_evolution"]
 
@@ -38,14 +38,24 @@ type _Fun = (
     | Callable[[onp.ArrayND[np.float64]], onp.ToFloat | onp.ToFloat1D]
 )
 type _Callback = (
-    Callable[[OptimizeResult], Unused]
+    _CallbackResult
+    | Callable[[OptimizeResult], Unused]
     | Callable[[onp.Array1D[np.float64], float], Unused]
     | Callable[[onp.Array1D[np.float64], np.float64], Unused]
 )
+type _Strategy = (
+    _StrategyFun[np.random.Generator]
+    | _StrategyFun[np.random.RandomState]
+    | Callable[[int, onp.Array2D[np.float64], np.random.Generator], onp.ToFloat1D]
+)
 
 @type_check_only
-class _DoesMap(Protocol):
-    def __call__[VT, RT](self, func: Callable[[VT], RT], iterable: Iterable[VT], /) -> Iterable[RT]: ...
+class _CallbackResult(Protocol):
+    def __call__(self, /, *, intermediate_result: OptimizeResult) -> Unused: ...
+
+@type_check_only
+class _StrategyFun[RNGT: np.random.Generator | np.random.RandomState](Protocol):
+    def __call__(self, candidate: int, population: onp.Array2D[np.float64], /, *, rng: RNGT) -> onp.ToFloat1D: ...
 
 ###
 
@@ -71,7 +81,7 @@ def differential_evolution(
     func: _Fun,
     bounds: onp.ToFloat2D | Bounds,
     args: tuple[object, ...] = (),
-    strategy: _StrategyName | Callable[[int, onp.Array2D[np.float64], np.random.Generator], onp.ToFloat1D] = "best1bin",
+    strategy: _StrategyName | _Strategy = "best1bin",
     maxiter: onp.ToJustInt = 1000,
     popsize: onp.ToJustInt = 15,
     tol: onp.ToFloat = 0.01,
@@ -96,7 +106,7 @@ def differential_evolution(
     func: _Fun,
     bounds: onp.ToFloat2D | Bounds,
     args: tuple[object, ...] = (),
-    strategy: _StrategyName | Callable[[int, onp.Array2D[np.float64], np.random.Generator], onp.ToFloat1D] = "best1bin",
+    strategy: _StrategyName | _Strategy = "best1bin",
     maxiter: onp.ToJustInt = 1000,
     popsize: onp.ToJustInt = 15,
     tol: onp.ToFloat = 0.01,
@@ -121,7 +131,7 @@ def differential_evolution(
     func: _Fun,
     bounds: onp.ToFloat2D | Bounds,
     args: tuple[object, ...] = (),
-    strategy: _StrategyName | Callable[[int, onp.Array2D[np.float64], np.random.Generator], onp.ToFloat1D] = "best1bin",
+    strategy: _StrategyName | _Strategy = "best1bin",
     maxiter: onp.ToJustInt = 1000,
     popsize: onp.ToJustInt = 15,
     tol: onp.ToFloat = 0.01,
@@ -147,7 +157,7 @@ def differential_evolution(
     func: _Fun,
     bounds: onp.ToFloat2D | Bounds,
     args: tuple[object, ...] = (),
-    strategy: _StrategyName | Callable[[int, onp.Array2D[np.float64], np.random.Generator], onp.ToFloat1D] = "best1bin",
+    strategy: _StrategyName | _Strategy = "best1bin",
     maxiter: onp.ToJustInt = 1000,
     popsize: onp.ToJustInt = 15,
     tol: onp.ToFloat = 0.01,

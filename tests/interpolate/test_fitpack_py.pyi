@@ -36,101 +36,101 @@ type _TCKND = tuple[_Float1D, _FloatND, int]
 type _OutTCK2 = list[Any]
 type _OutTCKU1 = tuple[list[Any], _Float1D]
 
-tck_1d: _TCK1D
-tck_2d: _TCK2D
-tck_a2d: tuple[_Float1D, _Float2D, int]
-tck_and: _TCKND
-tck_nd: list[_Float1D | list[_Float1D] | int]
-tck_any: tuple[Any, Any, Any]
+_tck_1d: _TCK1D
+_tck_2d: _TCK2D
+_tck_a2d: tuple[_Float1D, _Float2D, int]
+_tck_and: _TCKND
+_tck_nd: list[_Float1D | list[_Float1D] | int]
+_tck_any: tuple[Any, Any, Any]
 tck_prep, _ = splprep(_f64_2d)
-bspl: BSpline[np.float64]
-bspl_c: BSpline[np.complex128]
+_bspl: BSpline[np.float64]
+_bspl_c: BSpline[np.complex128]
 
 ###
 # splev
 
-assert_type(splev(2.5, bspl), _FloatND)
-assert_type(splev(_f64_1d, bspl), _FloatND)
-assert_type(splev(_f64_1d, bspl_c), onp.ArrayND[np.complex128])
-assert_type(splev(2.5, tck_1d), _FloatND)
-assert_type(splev(2.5, tck_1d, _i64), _FloatND)
-assert_type(splev(_f64_1d, tck_1d), _FloatND)
-assert_type(splev(2.5, tck_2d), list[_FloatND])
-assert_type(splev(_f64_1d, tck_2d), list[_FloatND])
+assert_type(splev(2.5, _bspl), _FloatND)
+assert_type(splev(_f64_1d, _bspl), _FloatND)
+assert_type(splev(_f64_1d, _bspl_c), onp.ArrayND[np.complex128])
+assert_type(splev(2.5, _tck_1d), _FloatND)
+assert_type(splev(2.5, _tck_1d, _i64), _FloatND)
+assert_type(splev(_f64_1d, _tck_1d), _FloatND)
+assert_type(splev(2.5, _tck_2d), list[_FloatND])
+assert_type(splev(_f64_1d, _tck_2d), list[_FloatND])
 assert_type(splev(_f64_1d, tck_prep), list[_FloatND])
-assert_type(splev(_f64_1d, tck_nd), _FloatND | Any)
+assert_type(splev(_f64_1d, _tck_nd), _FloatND | Any)
 assert_type(splev(_f64_1d, [_f64_1d, _f64_1d, 3]), _FloatND | Any)
-assert_type(splev(_f64_1d, tck_any), Any)
+assert_type(splev(_f64_1d, _tck_any), Any)
 
 ###
 # splint
 
-assert_type(splint(0.0, 1.0, bspl), onp.Array0D[np.float64])
-assert_type(splint(0.0, 1.0, bspl, full_output=False), onp.Array0D[np.float64])
-assert_type(splint(0.0, 1.0, tck_1d), float)
-assert_type(splint(0.0, 1.0, tck_1d, full_output=True), tuple[float, None])
-assert_type(splint(0.0, 1.0, tck_2d), list[float])
-assert_type(splint(0.0, 1.0, tck_2d, full_output=True), list[float])
+assert_type(splint(0.0, 1.0, _bspl), onp.Array0D[np.float64])
+assert_type(splint(0.0, 1.0, _bspl, full_output=False), onp.Array0D[np.float64])
+assert_type(splint(0.0, 1.0, _tck_1d), float)
+assert_type(splint(0.0, 1.0, _tck_1d, full_output=True), tuple[float, None])
+assert_type(splint(0.0, 1.0, _tck_2d), list[float])
+assert_type(splint(0.0, 1.0, _tck_2d, full_output=True), list[float])
 assert_type(splint(0.0, 1.0, tck_prep), list[float])
-assert_type(splint(0.0, 1.0, tck_nd), float | list[float])
-assert_type(splint(0.0, 1.0, tck_nd, full_output=True), tuple[float, None] | list[float])
-assert_type(splint(0.0, 1.0, tck_any), Any)
+assert_type(splint(0.0, 1.0, _tck_nd), float | list[float])
+assert_type(splint(0.0, 1.0, _tck_nd, full_output=True), tuple[float, None] | list[float])
+assert_type(splint(0.0, 1.0, _tck_any), Any)
 
 ###
 # sproot
 
-assert_type(sproot(bspl), _Float1D)
-assert_type(sproot(tck_1d), _Float1D)
-assert_type(sproot(tck_1d, _i64), _Float1D)
-assert_type(sproot(tck_2d), list[_Float1D])
+assert_type(sproot(_bspl), _Float1D)
+assert_type(sproot(_tck_1d), _Float1D)
+assert_type(sproot(_tck_1d, _i64), _Float1D)
+assert_type(sproot(_tck_2d), list[_Float1D])
 assert_type(sproot(tck_prep), list[_Float1D])
-assert_type(sproot(tck_nd), _Float1D | list[_Float1D])
-assert_type(sproot(tck_any), Any)
+assert_type(sproot(_tck_nd), _Float1D | list[_Float1D])
+assert_type(sproot(_tck_any), Any)
 
 ###
 # spalde
 
-assert_type(spalde(0.5, tck_1d), _Float1D)
-assert_type(spalde(0.5, tck_2d), list[_Float1D])
-assert_type(spalde(_f64_1d, tck_1d), list[_Float1D])
-assert_type(spalde(_f64_1d, tck_2d), list[list[_Float1D]])
-assert_type(spalde(_f64_2d, tck_1d), list[list[_Float1D]])
-assert_type(spalde(_f64_2d, tck_2d), list[list[list[_Float1D]]])
+assert_type(spalde(0.5, _tck_1d), _Float1D)
+assert_type(spalde(0.5, _tck_2d), list[_Float1D])
+assert_type(spalde(_f64_1d, _tck_1d), list[_Float1D])
+assert_type(spalde(_f64_1d, _tck_2d), list[list[_Float1D]])
+assert_type(spalde(_f64_2d, _tck_1d), list[list[_Float1D]])
+assert_type(spalde(_f64_2d, _tck_2d), list[list[list[_Float1D]]])
 assert_type(spalde(0.5, tck_prep), list[_Float1D])
 assert_type(spalde(_f64_1d, tck_prep), list[list[_Float1D]])
 assert_type(spalde(_f64_2d, tck_prep), list[list[list[_Float1D]]])
-assert_type(spalde(0.5, tck_nd), _Float1D | list[_Float1D])
-assert_type(spalde(_f64_1d, tck_nd), list[_Float1D] | list[list[_Float1D]])
-assert_type(spalde(_f64_2d, tck_nd), list[list[_Float1D]] | list[list[list[_Float1D]]])
-assert_type(spalde(0.5, tck_any), Any)
+assert_type(spalde(0.5, _tck_nd), _Float1D | list[_Float1D])
+assert_type(spalde(_f64_1d, _tck_nd), list[_Float1D] | list[list[_Float1D]])
+assert_type(spalde(_f64_2d, _tck_nd), list[list[_Float1D]] | list[list[list[_Float1D]]])
+assert_type(spalde(0.5, _tck_any), Any)
 
 ###
 # insert
 
-assert_type(insert(0.5, bspl), BSpline[np.float64])
-assert_type(insert(0.5, tck_1d), _TCK1D)
-assert_type(insert(0.5, tck_1d, _i64), _TCK1D)
-assert_type(insert(0.5, tck_2d), _TCK2D)
+assert_type(insert(0.5, _bspl), BSpline[np.float64])
+assert_type(insert(0.5, _tck_1d), _TCK1D)
+assert_type(insert(0.5, _tck_1d, _i64), _TCK1D)
+assert_type(insert(0.5, _tck_2d), _TCK2D)
 assert_type(insert(0.5, tck_prep), _TCK2D)
-assert_type(insert(0.5, tck_nd), _TCK1D | _TCK2D)
-assert_type(insert(0.5, tck_any), Any)
+assert_type(insert(0.5, _tck_nd), _TCK1D | _TCK2D)
+assert_type(insert(0.5, _tck_any), Any)
 
 ###
 # splder / splantider
 
-assert_type(splder(bspl), BSpline[np.float64])
-assert_type(splder(bspl_c), BSpline[np.complex128])
-assert_type(splder(tck_1d), _TCK1D)
-assert_type(splder(tck_1d, _i64), _TCK1D)
-assert_type(splder(tck_a2d), _TCKND)
-assert_subtype[_TCKND](splder(tck_and))
+assert_type(splder(_bspl), BSpline[np.float64])
+assert_type(splder(_bspl_c), BSpline[np.complex128])
+assert_type(splder(_tck_1d), _TCK1D)
+assert_type(splder(_tck_1d, _i64), _TCK1D)
+assert_type(splder(_tck_a2d), _TCKND)
+assert_subtype[_TCKND](splder(_tck_and))
 
-assert_type(splantider(bspl), BSpline[np.float64])
-assert_type(splantider(bspl_c), BSpline[np.complex128])
-assert_type(splantider(tck_1d), _TCK1D)
-assert_type(splantider(tck_1d, _i64), _TCK1D)
-assert_type(splantider(tck_a2d), _TCKND)
-assert_subtype[_TCKND](splantider(tck_and))
+assert_type(splantider(_bspl), BSpline[np.float64])
+assert_type(splantider(_bspl_c), BSpline[np.complex128])
+assert_type(splantider(_tck_1d), _TCK1D)
+assert_type(splantider(_tck_1d, _i64), _TCK1D)
+assert_type(splantider(_tck_a2d), _TCKND)
+assert_subtype[_TCKND](splantider(_tck_and))
 
 ###
 # splrep
@@ -156,8 +156,8 @@ assert_type(bisplrep(_f64_1d, _f64_1d, _f64_1d, full_output=True), tuple[_OutTCK
 ###
 # bisplev
 
-assert_type(bisplev(2.5, 2.5, tck_1d), np.float64)
-assert_type(bisplev(2.5, 2.5, tck_1d, _i64, _i64), np.float64)
-assert_type(bisplev(2.5, _f64_1d, tck_1d), _Float1D)
-assert_type(bisplev(_f64_1d, 2.5, tck_1d), _Float2D)
-assert_type(bisplev(_f64_1d, _f64_1d, tck_1d), _Float2D)
+assert_type(bisplev(2.5, 2.5, _tck_1d), np.float64)
+assert_type(bisplev(2.5, 2.5, _tck_1d, _i64, _i64), np.float64)
+assert_type(bisplev(2.5, _f64_1d, _tck_1d), _Float1D)
+assert_type(bisplev(_f64_1d, 2.5, _tck_1d), _Float2D)
+assert_type(bisplev(_f64_1d, _f64_1d, _tck_1d), _Float2D)

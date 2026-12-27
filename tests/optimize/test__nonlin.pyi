@@ -2,6 +2,7 @@ from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
+from optype.test import assert_subtype
 
 from scipy.optimize import (
     BroydenFirst,
@@ -26,6 +27,7 @@ def _F(x: onp.ArrayND[np.float64]) -> float: ...
 def _F_nd(x: onp.ArrayND[np.float64]) -> onp.ArrayND[np.float64]: ...
 def _F_f32(x: onp.ArrayND[np.float32]) -> onp.ArrayND[np.float32]: ...
 def _norm(x: onp.Array1D[np.float64]) -> float: ...
+def _norm_f32(x: onp.Array1D[np.float32]) -> np.float32: ...
 def _callback(x: onp.Array1D[np.float64], f: onp.Array1D[np.float64]) -> None: ...
 
 _f32_1d: onp.Array1D[np.float32]
@@ -37,7 +39,7 @@ _M_sparse: csr_array[np.float64, tuple[int, int]]
 
 _exc: NoConvergence
 assert_type(_exc, NoConvergence)
-_: Exception = _exc
+assert_subtype[Exception](_exc)
 
 ###
 # BroydenFirst
@@ -58,7 +60,6 @@ assert_type(_ij.dtype, np.dtype[np.float64])
 ###
 # KrylovJacobian
 
-_kj: KrylovJacobian[Any]
 assert_type(KrylovJacobian(), KrylovJacobian[_Inexact])
 assert_type(KrylovJacobian(method=minres), KrylovJacobian[_Inexact])
 
@@ -82,3 +83,4 @@ assert_type(newton_krylov(_F_nd, [1.0, 2.0], inner_M=_M_sparse), _Float64ND)
 assert_type(newton_krylov(_F_nd, [1.0, 2.0], method=minres), _Float64ND)
 assert_type(newton_krylov(_F_nd, [1.0, 2.0], method="gmres", inner_atol=1e-8), _Float64ND)
 assert_type(newton_krylov(_F_nd, [1.0, 2.0], verbose=1), _Float64ND)
+assert_type(newton_krylov(_F_f32, _f32_1d, tol_norm=_norm_f32), _Float64ND)

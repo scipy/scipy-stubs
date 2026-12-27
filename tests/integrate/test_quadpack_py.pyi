@@ -5,10 +5,10 @@ import numpy as np
 import optype.numpy as onp
 
 from scipy.integrate import dblquad, nquad, quad, tplquad
-from scipy.integrate._quadpack_py import _QuadExplain, _QuadOutputNC
+from scipy.integrate._quadpack_py import _QuadComplexFullOutput, _QuadExplain, _QuadOutputNC
 from scipy.integrate._typing import QuadInfoDict, QuadOpts
 
-TRUE: Literal[True] = True
+_TRUE: Literal[True] = True
 
 ###
 # quad
@@ -17,59 +17,59 @@ TRUE: Literal[True] = True
 assert_type(quad(np.exp, 0, 1), tuple[float, float])
 
 # (float) -> float
-f0_float_float: Callable[[float], float]
-assert_type(quad(f0_float_float, 0, 1), tuple[float, float])
+_f0_float_float: Callable[[float], float]
+assert_type(quad(_f0_float_float, 0, 1), tuple[float, float])
 
 # (float) -> np.float64
-f0_float_f8: Callable[[float], np.float64]
-assert_type(quad(f0_float_f8, 0, 1), tuple[float, float])
+_f0_float_f8: Callable[[float], np.float64]
+assert_type(quad(_f0_float_f8, 0, 1), tuple[float, float])
 
 # (np.float64) -> float
-f0_f8_float: Callable[[np.float64], float]
-assert_type(quad(f0_f8_float, 0, 1), tuple[float, float])
+_f0_f8_float: Callable[[np.float64], float]
+assert_type(quad(_f0_f8_float, 0, 1), tuple[float, float])
 
 # (float, str) -> float
-f1_float_float: Callable[[float, str], float]
-assert_type(quad(f1_float_float, 0, 1, args=("",)), tuple[float, float])
+_f1_float_str: Callable[[float, str], float]
+assert_type(quad(_f1_float_str, 0, 1, args=("",)), tuple[float, float])
 
 # (float, float) -> float, scalar args
 _f1_float_float: Callable[[float, float], float]
 assert_type(quad(_f1_float_float, 0, 1, 0.4), tuple[float, float])
 
 # (float, str, str) -> float
-f2_float_float: Callable[[float, str, str], float]
-assert_type(quad(f2_float_float, 0, 1, args=("", "")), tuple[float, float])
+_f2_float_float: Callable[[float, str, str], float]
+assert_type(quad(_f2_float_float, 0, 1, args=("", "")), tuple[float, float])
 
 # (float) -> float, full output
 # NOTE: this test fails (only) in mypy due to some mypy bug
 assert_type(
-    quad(f0_float_float, 0, 1, full_output=TRUE),
+    quad(_f0_float_float, 0, 1, full_output=_TRUE),
     tuple[float, float, QuadInfoDict]
     | tuple[float, float, QuadInfoDict, str]
     | tuple[float, float, QuadInfoDict, str, _QuadExplain],
 )
 
 # (float) -> ndarray
-f0_float_f8nd: Callable[[float], onp.ArrayND[np.float64]]
-assert_type(quad(f0_float_f8nd, 0, 1), tuple[float, float])
+_f0_float_f8nd: Callable[[float], onp.ArrayND[np.float64]]
+assert_type(quad(_f0_float_f8nd, 0, 1), tuple[float, float])
 assert_type(
-    quad(f0_float_f8nd, 0, 1, full_output=TRUE),
+    quad(_f0_float_f8nd, 0, 1, full_output=_TRUE),
     tuple[float, float, QuadInfoDict]
     | tuple[float, float, QuadInfoDict, str]
     | tuple[float, float, QuadInfoDict, str, _QuadExplain],
 )
 assert_type(
-    quad(f0_float_f8nd, 0, 1, (), TRUE),
+    quad(_f0_float_f8nd, 0, 1, (), _TRUE),
     tuple[float, float, QuadInfoDict]
     | tuple[float, float, QuadInfoDict, str]
     | tuple[float, float, QuadInfoDict, str, _QuadExplain],
 )
 
 # (float, str) -> ndarray
-f1_float_f8nd: Callable[[float, str], onp.ArrayND[np.float64]]
-assert_type(quad(f1_float_f8nd, 0, 1, args=("",)), tuple[float, float])
+_f1_float_f8nd: Callable[[float, str], onp.ArrayND[np.float64]]
+assert_type(quad(_f1_float_f8nd, 0, 1, args=("",)), tuple[float, float])
 assert_type(
-    quad(f1_float_f8nd, 0, 1, args=("",), full_output=TRUE),
+    quad(_f1_float_f8nd, 0, 1, args=("",), full_output=_TRUE),
     tuple[float, float, QuadInfoDict]
     | tuple[float, float, QuadInfoDict, str]
     | tuple[float, float, QuadInfoDict, str, _QuadExplain],
@@ -77,20 +77,22 @@ assert_type(
 
 # (float) -> complex
 # NOTE: this test fails (only) in mypy due to some mypy bug
-z0_float_complex: Callable[[float], complex]
-assert_type(quad(z0_float_complex, 0, 1, complex_func=TRUE), tuple[complex, complex])
+_z0_float_complex: Callable[[float], complex]
+assert_type(quad(_z0_float_complex, 0, 1, complex_func=_TRUE), tuple[complex, complex])
 
 # (float, float) -> complex, scalar args
 _z1_float_complex: Callable[[float, float], complex]
-assert_type(quad(_z1_float_complex, 0, 1, args=0.4, complex_func=TRUE), tuple[complex, complex])
+assert_type(quad(_z1_float_complex, 0, 1, args=0.4, complex_func=_TRUE), tuple[complex, complex])
 
 # (float) -> complex ndarray
 _z0_float_c16nd: Callable[[float], onp.ArrayND[np.complex128]]
-assert_type(quad(_z0_float_c16nd, 0, 1, complex_func=TRUE), tuple[complex, complex])
+assert_type(quad(_z0_float_c16nd, 0, 1, complex_func=_TRUE), tuple[complex, complex])
 
 # (float, str) -> complex ndarray
 _z1_float_c16nd: Callable[[float, str], onp.ArrayND[np.complex128]]
-assert_type(quad(_z1_float_c16nd, 0, 1, args=("",), complex_func=TRUE), tuple[complex, complex])
+assert_type(quad(_z1_float_c16nd, 0, 1, args=("",), complex_func=_TRUE), tuple[complex, complex])
+assert_type(quad(_z0_float_complex, 0, 1, full_output=True, complex_func=True), tuple[complex, complex, _QuadComplexFullOutput])
+assert_type(quad(_z1_float_complex, 0, 1, (1.0,), True, complex_func=True), tuple[complex, complex, _QuadComplexFullOutput])
 
 ###
 # dblquad

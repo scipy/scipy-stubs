@@ -10,6 +10,7 @@ from scipy.stats._covariance import CovViaCholesky, CovViaDiagonal, CovViaEigend
 
 ###
 
+_py_f_2d: list[list[float]]
 _i64_1d: onp.Array1D[np.int64]
 _f32_1d: onp.Array1D[np.float32]
 _f64_1d: onp.Array1D[np.float64]
@@ -36,6 +37,8 @@ assert_type(_cov.shape, tuple[int, int])
 
 assert_type(_cov.whiten(_f64_1d), onp.Array1D[np.float64])
 assert_type(_cov.whiten(_f64_2d), onp.Array2D[np.float64])
+assert_type(_cov.whiten(_py_f_2d), onp.ArrayND[np.float64, tuple[int] | tuple[Any, ...]])
 
 assert_type(_cov.colorize(_f64_1d), onp.Array1D[np.float64])
 assert_type(_cov.colorize(_f64_2d), onp.Array2D[np.float64])
+assert_type(_cov.colorize(_py_f_2d), onp.ArrayND[np.float64, tuple[int] | tuple[Any, ...]])

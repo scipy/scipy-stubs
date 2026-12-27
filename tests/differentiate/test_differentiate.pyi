@@ -12,8 +12,8 @@ from scipy.differentiate._differentiate import _DerivativeResult0D, _DerivativeR
 ###
 
 _i32_0d: np.int32
-_i64_0d: np.int64
 _f32_0d: np.float32
+_f32_1d: onp.Array1D[np.float32]
 _f64_0d: np.float64
 
 _i64_1d: onp.Array1D[np.int64]
@@ -25,6 +25,7 @@ _f32_1d_list: list[np.float32]
 _tolerances: dict[str, float]
 
 def _f_f32_0d(x: np.float32) -> np.float32: ...
+def _f_f32_1d(x: onp.Array1D[np.float32]) -> onp.Array1D[np.float32]: ...
 def _f_f64_0d(x: np.float64) -> np.float64: ...
 def _f_f64_1d(x: onp.Array1D[np.float64]) -> onp.Array1D[np.float64]: ...
 def _f_f64_nd(x: onp.ArrayND[np.float64]) -> onp.ArrayND[np.float64]: ...
@@ -81,24 +82,25 @@ assert_type(
     ),
     _DerivativeResult0D[np.float64],
 )
+assert_type(derivative(_f_f32_1d, _f32_1d), _DerivativeResultND[np.float32, tuple[int]])
 
-res_der_0d = derivative(_f_f64_0d, 1.0)
-assert_type(res_der_0d.success, np.bool)
-assert_type(res_der_0d.status, np.int32)
-assert_type(res_der_0d.nfev, np.int32)
-assert_type(res_der_0d.nit, np.int32)
-assert_type(res_der_0d.x, np.float64)
-assert_type(res_der_0d.df, np.float64)
-assert_type(res_der_0d.error, np.float64)
+_res_der_0d = derivative(_f_f64_0d, 1.0)
+assert_type(_res_der_0d.success, np.bool)
+assert_type(_res_der_0d.status, np.int32)
+assert_type(_res_der_0d.nfev, np.int32)
+assert_type(_res_der_0d.nit, np.int32)
+assert_type(_res_der_0d.x, np.float64)
+assert_type(_res_der_0d.df, np.float64)
+assert_type(_res_der_0d.error, np.float64)
 
-res_der_nd = derivative(_f_f64_1d, _f64_1d)
-assert_type(res_der_nd.success, onp.Array1D[np.bool])
-assert_type(res_der_nd.status, onp.Array1D[np.int32])
-assert_type(res_der_nd.nfev, onp.Array1D[np.int32])
-assert_type(res_der_nd.nit, onp.Array1D[np.int32])
-assert_type(res_der_nd.x, onp.Array1D[np.float64])
-assert_type(res_der_nd.df, onp.Array1D[np.float64])
-assert_type(res_der_nd.error, onp.Array1D[np.float64])
+_res_der_nd = derivative(_f_f64_1d, _f64_1d)
+assert_type(_res_der_nd.success, onp.Array1D[np.bool])
+assert_type(_res_der_nd.status, onp.Array1D[np.int32])
+assert_type(_res_der_nd.nfev, onp.Array1D[np.int32])
+assert_type(_res_der_nd.nit, onp.Array1D[np.int32])
+assert_type(_res_der_nd.x, onp.Array1D[np.float64])
+assert_type(_res_der_nd.df, onp.Array1D[np.float64])
+assert_type(_res_der_nd.error, onp.Array1D[np.float64])
 assert_type(derivative(xp.exp, xp.ones(3)).df, Array)
 
 ###

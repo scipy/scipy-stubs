@@ -94,6 +94,8 @@ assert_type(ttest_1samp(_py_i_3d, 0).df, onp.Array2D[np.int_])
 assert_type(ttest_1samp(_i8_nd, 0).df, np.int_ | Any)  # pyrefly:ignore[assert-type]
 assert_type(ttest_1samp(_f32_nd, _f64_0d).df, np.int_ | Any)  # pyrefly:ignore[assert-type]
 assert_type(ttest_1samp(xp.arange(8.0), 0), TtestResult[Array, Array])
+assert_type(ttest_1samp(_f32_nd, _f64_nd, axis=None).statistic, np.float64 | Any)
+assert_type(ttest_1samp(_f32_1d, _f64_0d, keepdims=True).statistic, onp.ArrayND[np.float64 | Any])
 
 # ttest_ind
 
@@ -134,6 +136,12 @@ assert_type(ttest_ind(_f16_nd, _f16_nd).statistic, np.float64 | Any)  # pyrefly:
 assert_type(ttest_ind(_f32_nd, _f32_nd).statistic, np.float32 | Any)  # pyrefly:ignore[assert-type]
 assert_type(ttest_ind(_f64_nd, _f64_nd).statistic, np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(ttest_ind(xp.arange(8.0), xp.arange(8.0)), TtestResult[Array, Array])
+assert_type(ttest_ind(_f64_nd, _f64_nd, axis=None).statistic, np.float64)
+assert_type(ttest_ind(_f64_nd, _f64_nd, keepdims=True).statistic, onp.ArrayND[np.float64])
+assert_type(ttest_ind(_f32_nd, _f32_nd, axis=None).statistic, np.float32)
+assert_type(ttest_ind(_f32_nd, _f32_nd, keepdims=True).statistic, onp.ArrayND[np.float32])
+assert_type(ttest_ind(_f32_nd, _f64_nd, axis=None).statistic, np.float64 | Any)
+assert_type(ttest_ind(_f32_nd, _f64_nd, keepdims=True).statistic, onp.ArrayND[np.float64 | Any])
 
 # ttest_rel
 
@@ -166,3 +174,10 @@ assert_type(ttest_rel(_py_i_3d, _py_i_3d).df, onp.Array2D[np.int_])
 assert_type(ttest_rel(_i8_nd, _i8_nd).df, np.int_ | Any)  # pyrefly:ignore[assert-type]
 assert_type(ttest_rel(_f16_nd, _f16_nd).df, np.int_ | Any)  # pyrefly:ignore[assert-type]
 assert_type(ttest_rel(xp.arange(8.0), xp.ones(8)), TtestResult[Array, Array])
+assert_type(ttest_rel(_f64_nd, _f64_nd, axis=None).statistic, np.float64)
+assert_type(ttest_rel(_f64_nd, _f64_nd, keepdims=True).statistic, onp.ArrayND[np.float64])
+assert_type(ttest_rel(_f32_nd, _f32_nd, axis=None).statistic, np.float32)
+assert_type(ttest_rel(_f32_nd, _f32_nd, keepdims=True).statistic, onp.ArrayND[np.float32])
+assert_type(ttest_rel(_f32_nd, _f64_nd, axis=None).statistic, np.float64 | Any)
+assert_type(ttest_rel(_f32_nd, _f64_nd, keepdims=True).statistic, onp.ArrayND[np.float64 | Any])
+assert_type(ttest_rel(_f32_nd, _f32_nd).statistic, np.float32 | Any)  # pyrefly:ignore[assert-type]

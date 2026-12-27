@@ -9,23 +9,26 @@ from scipy.sparse import csr_array
 # based on the example from
 # https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.BSpline.html
 
-k: int
+_k: int
 _i64: np.int64
-t: list[int]
-c: list[int]
-spl = BSpline(t, c, k)
-assert_type(spl, BSpline[np.float64])
-assert_type(spl(2.5), onp.ArrayND[np.float64])
-assert_type(spl(2.5, _i64), onp.ArrayND[np.float64])
-assert_type(spl.derivative(_i64), BSpline[np.float64])
-assert_type(spl.antiderivative(_i64), BSpline[np.float64])
-assert_type(BSpline.basis_element(t), BSpline[np.float64])
-assert_type(BSpline.design_matrix(2.5, t, k), csr_array[np.float64, tuple[int, int]])
+_t: list[int]
+_c: list[int]
+_spl = BSpline(_t, _c, _k)
+assert_type(_spl, BSpline[np.float64])
+assert_type(_spl(2.5), onp.ArrayND[np.float64])
+assert_type(_spl(2.5, _i64), onp.ArrayND[np.float64])
+assert_type(_spl.derivative(_i64), BSpline[np.float64])
+assert_type(_spl.antiderivative(_i64), BSpline[np.float64])
+assert_type(BSpline.basis_element(_t), BSpline[np.float64])
+assert_type(BSpline.design_matrix(2.5, _t, _k), csr_array[np.float64, tuple[int, int]])
 
-c_complex: list[complex]
-spl_complex = BSpline(t, c_complex, k)
-assert_type(spl_complex, BSpline[np.complex128])
-assert_type(spl_complex(2.5), onp.ArrayND[np.complex128])
+_c_f64_c128: onp.Array1D[np.float64 | np.complex128]
+assert_type(BSpline(_t, _c_f64_c128, _k), BSpline[Any])
+
+_c_complex: list[complex]
+_spl_complex = BSpline(_t, _c_complex, _k)
+assert_type(_spl_complex, BSpline[np.complex128])
+assert_type(_spl_complex(2.5), onp.ArrayND[np.complex128])
 
 ###
 # make_interp_spline
@@ -42,6 +45,7 @@ assert_type(make_interp_spline(_f64_1d, _c128_1d), BSpline[np.complex128])
 assert_type(make_interp_spline(_f64_1d, _f64_1d, bc_type=(_deriv, "natural")), BSpline[np.float64])
 assert_type(make_interp_spline(_f64_1d, _f64_1d, bc_type=(_deriv_i64, "natural")), BSpline[np.float64])
 assert_type(make_interp_spline(_f64_1d, _c128_1d, bc_type=(_deriv, "natural")), BSpline[np.complex128])
+assert_type(make_interp_spline(_f64_1d, _f64_c128_1d), BSpline[Any])
 
 ###
 # BSpline.{from_power_basis,construct_fast}
@@ -56,7 +60,9 @@ assert_type(BSpline.construct_fast(_f64_1d, _c128_1d, 3), BSpline[np.complex128]
 class _SubBSpline(BSpline[np.float64]): ...
 
 assert_type(_SubBSpline.from_power_basis(CubicSpline(_f64_1d, _f64_1d)), _SubBSpline)
+assert_type(_SubBSpline.from_power_basis(CubicSpline(_f64_1d, _c128_1d)), BSpline[np.complex128])
 assert_type(_SubBSpline.construct_fast(_f64_1d, _f64_1d, 3), _SubBSpline)
+assert_type(_SubBSpline.construct_fast(_f64_1d, _c128_1d, 3), BSpline[np.complex128])
 
 ###
 # make_lsq_spline

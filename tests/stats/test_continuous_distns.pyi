@@ -126,11 +126,12 @@ from scipy.stats import (
 
 _f32: np.float32
 _i64_1d: onp.Array1D[np.int64]
+_f64_2d: onp.Array2D[np.float64]
+_f64_3d: onp.Array3D[np.float64]
 _f64_nd: onp.ArrayND[np.float64]
 _py_f_1d: list[float]
 
 _n: int
-_shape_nd: tuple[int, ...]
 _np_shape: tuple[np.intp, np.intp]
 _shape_any: tuple[Any, ...]
 
@@ -176,7 +177,6 @@ assert_subtype[rv_continuous](gausshyper)
 assert_subtype[rv_continuous](genexpon)
 assert_subtype[rv_continuous](genextreme)
 assert_subtype[rv_continuous](gengamma)
-assert_subtype[rv_continuous](gengamma)
 assert_subtype[rv_continuous](genhalflogistic)
 assert_subtype[rv_continuous](genhyperbolic)
 assert_subtype[rv_continuous](geninvgauss)
@@ -199,9 +199,6 @@ assert_subtype[rv_continuous](irwinhall)
 assert_subtype[rv_continuous](jf_skew_t)
 assert_subtype[rv_continuous](johnsonsb)
 assert_subtype[rv_continuous](johnsonsu)
-assert_subtype[rv_continuous](kappa4)
-assert_subtype[rv_continuous](kappa4)
-assert_subtype[rv_continuous](kappa4)
 assert_subtype[rv_continuous](kappa4)
 assert_subtype[rv_continuous](kappa3)
 assert_subtype[rv_continuous](ksone)
@@ -230,8 +227,6 @@ assert_subtype[rv_continuous](norm)
 assert_subtype[rv_continuous](norminvgauss)
 assert_subtype[rv_continuous](pareto)
 assert_subtype[rv_continuous](pearson3)
-assert_subtype[rv_continuous](pearson3)
-assert_subtype[rv_continuous](powerlaw)
 assert_subtype[rv_continuous](powerlaw)
 assert_subtype[rv_continuous](powerlognorm)
 assert_subtype[rv_continuous](powernorm)
@@ -250,9 +245,6 @@ assert_subtype[rv_continuous](trapezoid)
 assert_subtype[rv_continuous](triang)
 assert_subtype[rv_continuous](truncexpon)
 assert_subtype[rv_continuous](truncnorm)
-assert_subtype[rv_continuous](truncnorm)
-assert_subtype[rv_continuous](truncpareto)
-assert_subtype[rv_continuous](truncpareto)
 assert_subtype[rv_continuous](truncpareto)
 assert_subtype[rv_continuous](truncweibull_min)
 assert_subtype[rv_continuous](tukeylambda)
@@ -336,6 +328,7 @@ assert_type(norm.cdf(0.5), np.float64)
 assert_type(gamma.cdf(0.5, _f64_nd), onp.ArrayND[np.float64, tuple[int] | tuple[Any, ...]] | Any)
 assert_type(norm.cdf(0.5, _f64_nd), onp.ArrayND[np.float64, tuple[int] | tuple[Any, ...]] | Any)
 assert_type(norm.pdf(0.5, _f64_nd), onp.ArrayND[np.float64])
+assert_subtype[onp.Array2D[np.float64]](gamma.cdf(_f64_2d, 2.0))
 
 # .mean (same as .median, .var, .std, .entropy)
 
@@ -367,6 +360,9 @@ assert_type(
         onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any
     ],
 )
+assert_type(gamma.stats(2.0, moments="m"), np.float64)
+assert_type(gamma.stats(2.0, moments="mvs"), tuple[np.float64, np.float64, np.float64])
+assert_type(gamma.stats(2.0, moments="mvsk"), tuple[np.float64, np.float64, np.float64, np.float64])
 
 # .interval
 
@@ -390,6 +386,8 @@ assert_type(gamma.shapes, str | Any)
 # .nnlf
 
 assert_type(gamma.nnlf(_py_f_1d, _py_f_1d), np.float64 | Any)
+assert_type(gamma.nnlf([2.0, 0.0, 1.0], _f64_2d), onp.Array1D[np.float64])
+assert_type(gamma.nnlf([2.0, 0.0, 1.0], _f64_3d), onp.Array2D[np.float64])
 
 # .numargs
 
@@ -398,3 +396,20 @@ assert_type(gamma.numargs, int)
 # .fit_loc_scale
 
 assert_type(gamma.fit_loc_scale(_f64_nd, 2.0), tuple[np.float64, np.float64])
+
+###
+# frozen
+
+_frozen = gamma(2.0)
+
+# .cdf (same as .pdf, .logpdf, .logcdf, .sf, .logsf, .ppf, .isf)
+
+assert_type(_frozen.cdf(0.5), np.float64)
+assert_type(_frozen.cdf(_py_f_1d), onp.ArrayND[np.float64])
+
+# .stats
+
+assert_type(_frozen.stats("m"), np.float64)
+assert_type(_frozen.stats(), tuple[np.float64, np.float64])
+assert_type(_frozen.stats("mvs"), tuple[np.float64, np.float64, np.float64])
+assert_type(_frozen.stats("mvsk"), tuple[np.float64, np.float64, np.float64, np.float64])

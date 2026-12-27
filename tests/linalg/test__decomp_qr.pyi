@@ -24,6 +24,7 @@ _f64_3d: onp.Array3D[np.float64]
 _f64_nd: onp.ArrayND[np.float64]
 _f80_2d: onp.Array2D[np.float128]
 _c64_2d: onp.Array2D[np.complex64]
+_c64_3d: onp.Array3D[np.complex64]
 _c128_1d: onp.Array1D[np.complex128]
 _c128_2d: onp.Array2D[np.complex128]
 _c128_3d: onp.Array3D[np.complex128]
@@ -77,6 +78,25 @@ assert_type(qr(_f16_2d), tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.flo
 assert_type(qr(_f80_2d), tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(qr(_c160_2d), tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(qr(_f80_2d, False, mode="r", pivoting=True), tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.int32]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(qr(_f32_2d, pivoting=True), tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32], onp.ArrayND[np.int32]])
+assert_type(qr(_f32_2d, False, mode="r"), tuple[onp.ArrayND[np.float32]])
+assert_type(qr(_f32_2d, False, mode="r", pivoting=True), tuple[onp.ArrayND[np.float32], onp.ArrayND[np.int32]])
+assert_type(
+    qr(_f32_2d, False, mode="raw"), tuple[tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32]], onp.ArrayND[np.float32]]
+)
+assert_type(
+    qr(_f32_2d, False, mode="raw", pivoting=True),
+    tuple[tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32]], onp.ArrayND[np.float32], onp.ArrayND[np.int32]],
+)
+assert_type(qr(_c64_2d, False, mode="r"), tuple[onp.ArrayND[np.complex64]])
+assert_type(qr(_c64_2d, False, mode="r", pivoting=True), tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.int32]])
+assert_type(
+    qr(_c64_2d, False, mode="raw"), tuple[tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.complex64]], onp.ArrayND[np.complex64]]
+)
+assert_type(
+    qr(_c64_2d, False, mode="raw", pivoting=True),
+    tuple[tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.complex64]], onp.ArrayND[np.complex64], onp.ArrayND[np.int32]],
+)
 assert_type(qr(xp.eye(3)), tuple[Array, Array])
 assert_type(qr(xp.eye(3), pivoting=True), tuple[Array, Array, Array])
 assert_type(qr(xp.eye(3), mode="r"), tuple[Array])
@@ -117,6 +137,36 @@ assert_subtype[tuple[onp.ArrayND[np.float64], onp.Array2D[np.float64], onp.Array
 assert_subtype[tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64], onp.ArrayND[np.int32]]](
     qr_multiply(_any_3d, _f64_3d, pivoting=True)
 )
+assert_type(qr_multiply(_f32_2d, _f32_2d), tuple[onp.Array2D[np.float32], onp.Array2D[np.float32]])
+assert_type(qr_multiply(_c64_3d, _c64_3d), tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.complex64]])
+assert_type(
+    qr_multiply(_f32_2d, _f32_2d, pivoting=True), tuple[onp.ArrayND[np.float32], onp.Array2D[np.float32], onp.Array1D[np.int32]]
+)
+assert_type(
+    qr_multiply(_f32_3d, _f32_3d, pivoting=True), tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32], onp.ArrayND[np.int32]]
+)
+assert_type(
+    qr_multiply(_c64_2d, _c64_2d, pivoting=True),
+    tuple[onp.ArrayND[np.complex64], onp.Array2D[np.complex64], onp.Array1D[np.int32]],
+)
+assert_type(
+    qr_multiply(_c64_3d, _c64_3d, pivoting=True),
+    tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.complex64], onp.ArrayND[np.int32]],
+)
+assert_type(
+    qr_multiply(_c128_2d, _c128_2d, pivoting=True),
+    tuple[onp.ArrayND[np.complex128], onp.Array2D[np.complex128], onp.Array1D[np.int32]],
+)
+assert_type(qr_multiply(_f32_2d, _c64_2d), tuple[onp.ArrayND[np.float64 | Any], onp.Array2D[np.float64 | Any]])
+assert_type(qr_multiply(_f32_3d, _c64_3d), tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any]])
+assert_type(
+    qr_multiply(_f32_2d, _c64_2d, pivoting=True),
+    tuple[onp.ArrayND[np.float64 | Any], onp.Array2D[np.float64 | Any], onp.Array1D[np.int32]],
+)
+assert_type(
+    qr_multiply(_f32_3d, _c64_3d, pivoting=True),
+    tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any], onp.ArrayND[np.int32]],
+)
 assert_type(qr_multiply(xp.eye(3), xp.ones(3)), tuple[Array, Array])
 assert_type(qr_multiply(xp.eye(3), xp.ones(3), pivoting=True), tuple[Array, Array, Array])
 
@@ -152,5 +202,8 @@ assert_type(rq(_f16_2d), tuple[onp.Array2D[np.float64 | Any], onp.Array2D[np.flo
 assert_type(rq(_f80_2d), tuple[onp.Array2D[np.float64 | Any], onp.Array2D[np.float64 | Any]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(rq(_c160_2d), tuple[onp.Array2D[np.float64 | Any], onp.Array2D[np.float64 | Any]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(rq(_f80_2d, mode="r"), onp.Array2D[np.float64 | Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
+assert_type(rq(_c64_3d), tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.complex64]])
+assert_type(rq(_f32_3d, mode="r"), onp.ArrayND[np.float32])
+assert_type(rq(_c64_3d, mode="r"), onp.ArrayND[np.complex64])
 assert_type(rq(xp.eye(3)), tuple[Array, Array])
 assert_type(rq(xp.eye(3), mode="r"), Array)

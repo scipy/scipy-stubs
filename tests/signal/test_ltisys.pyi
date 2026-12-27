@@ -76,8 +76,6 @@ _lti_c128: lti[np.complex128, np.float64]
 _lti_f32_f64: lti[_F32_64, _F32_64]
 _dlti_f32: dlti[np.float32, np.float32, float]
 _dlti_f64: dlti[np.float64, np.float64, float]
-_dlti_c64: dlti[np.complex64, np.float32, float]
-_dlti_c128: dlti[np.complex128, np.float64, float]
 _ss_cont_f32: StateSpaceContinuous[np.float32, np.float32]
 _ss_cont_f64: StateSpaceContinuous[np.float64, np.float64]
 _ss_cont_c64: StateSpaceContinuous[np.complex64, np.float32]
@@ -121,12 +119,6 @@ _to_ss_cont_c128: tuple[
 ]
 _to_ss_disc_f32: tuple[onp.Array2D[np.float32], onp.Array2D[np.float32], onp.Array2D[np.float32], onp.Array2D[np.float32], float]
 _to_ss_disc_f64: tuple[onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array2D[np.float64], float]
-_to_ss_disc_c64: tuple[
-    onp.Array2D[np.complex64], onp.Array2D[np.complex64], onp.Array2D[np.complex64], onp.Array2D[np.complex64], float
-]
-_to_ss_disc_c128: tuple[
-    onp.Array2D[np.complex128], onp.Array2D[np.complex128], onp.Array2D[np.complex128], onp.Array2D[np.complex128], float
-]
 
 ###
 
@@ -217,6 +209,7 @@ assert_type(_ss_cont_f64.to_tf(), TransferFunctionContinuous[np.float64])
 assert_type(_ss_cont_f64.to_zpk(), ZerosPolesGainContinuous[np.float64 | Any, np.float64 | Any])
 assert_type(_ss_cont_f64.to_zpk().poles, _VecF64ish)
 assert_type(_ss_disc_f64.to_tf(), TransferFunctionDiscrete[np.float64, float])
+assert_type(_zpk_cont_f64.to_tf(), TransferFunctionContinuous[np.float64])
 assert_type(_ss_disc_f64.to_zpk(), ZerosPolesGainDiscrete[np.float64 | Any, np.float64 | Any, float])
 assert_type(_ss_cont_f64 * 2, StateSpaceContinuous[np.float64, np.float64])
 assert_type(2 - _ss_cont_f64, StateSpaceContinuous[np.float64, np.float64])
@@ -445,14 +438,19 @@ assert_type(_lti_c128.freqresp(), tuple[_VecF64, _VecC128])
 ###
 # place_poles
 
-place_poles_result = place_poles(_f64_2d, _f64_2d, _f64_1d)
-assert_type(place_poles_result, Bunch[np.float64])
-assert_type(place_poles_result.gain_matrix, _MatF64)
-assert_type(place_poles_result.computed_poles, _VecC128)
-assert_type(place_poles_result.requested_poles, _VecF64)
-assert_type(place_poles_result.X, onp.Array2D[np.float64 | np.complex128])
-assert_type(place_poles_result.rtol, float)
-assert_type(place_poles_result.nb_iter, float)
+_place_poles_result = place_poles(_f64_2d, _f64_2d, _f64_1d)
+assert_type(_place_poles_result, Bunch[np.float64])
+assert_type(_place_poles_result.gain_matrix, _MatF64)
+assert_type(_place_poles_result.computed_poles, _VecC128)
+assert_type(_place_poles_result.requested_poles, _VecF64)
+assert_type(_place_poles_result.X, onp.Array2D[np.float64 | np.complex128])
+assert_type(_place_poles_result.rtol, float)
+assert_type(_place_poles_result.nb_iter, float)
+assert_type(2 + _ss_cont_f64, StateSpaceContinuous[np.float64, np.float64])
+assert_type(1j + _ss_cont_f64, StateSpaceContinuous[np.float64, np.float64] | Any)
+assert_type(_ss_cont_f64 + 2, StateSpaceContinuous[np.float64, np.float64])
+assert_type(_ss_cont_f64 - 2, StateSpaceContinuous[np.float64, np.float64])
+assert_type(2 * _ss_cont_f64, StateSpaceContinuous[np.float64, np.float64])
 
 assert_type(place_poles(_f64_2d, _f64_2d, _i64_1d), Bunch[np.float64])
 assert_type(place_poles(_f64_2d, _f64_2d, _f32_1d), Bunch[np.float64])

@@ -11,6 +11,8 @@ from scipy.linalg import diagsvd, null_space, orth, subspace_angles, svd, svdval
 
 ###
 
+_py_b_1d: list[bool]
+_py_i_1d: list[int]
 _py_f_1d: list[float]
 _py_i_2d: list[list[int]]
 _py_f_2d: list[list[float]]
@@ -104,9 +106,9 @@ assert_type(svdvals(xp.eye(3)), Array)
 assert_type(diagsvd(_f64_nd, 3, 4), onp.ArrayND[np.float64])
 assert_type(diagsvd(_f32_nd, 3, 4), onp.ArrayND[np.float32])
 assert_type(diagsvd(_c128_nd, 3, 4), onp.ArrayND[np.complex128])
-assert_type(diagsvd([True, False], 2, 3), onp.ArrayND[np.bool])  # type: ignore[assert-type]  # mypy bug
-assert_type(diagsvd([1, 2], 2, 3), onp.ArrayND[np.intp])  # type: ignore[assert-type]  # mypy bug
-assert_type(diagsvd([1.0, 2.0], 2, 3), onp.ArrayND[np.float64])  # type: ignore[assert-type]  # mypy bug
+assert_type(diagsvd(_py_b_1d, 2, 3), onp.ArrayND[np.bool])
+assert_type(diagsvd(_py_i_1d, 2, 3), onp.ArrayND[np.int_])
+assert_type(diagsvd(_py_f_1d, 2, 3), onp.ArrayND[np.float64])
 assert_type(diagsvd(xp.ones(3), 3, 3), Array)
 
 # orth

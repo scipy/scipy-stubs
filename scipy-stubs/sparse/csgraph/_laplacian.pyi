@@ -32,7 +32,7 @@ from scipy.sparse.linalg import LinearOperator
 type _Numeric = npc.number | np.bool
 
 type _ToGraph[ScalarT: _Numeric] = onp.CanArrayND[ScalarT] | _spbase[ScalarT, tuple[int, int]]
-type _ToAnyGraph = onp.ToComplex2D | _spbase[_Numeric, tuple[int, int]] | sparray[_Numeric] | spmatrix[_Numeric]
+type _ToAnyGraph = _ToGraph[_Numeric] | sparray[_Numeric] | spmatrix[_Numeric]
 
 type _SpArray[ScalarT: _Numeric] = (
     bsr_array[ScalarT] | coo_array[ScalarT] | csc_array[ScalarT] | csr_array[ScalarT] | dok_array[ScalarT] | lil_array[ScalarT]

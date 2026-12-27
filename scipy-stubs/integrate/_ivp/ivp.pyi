@@ -1,5 +1,5 @@
 from collections.abc import Callable, Sequence
-from typing import Any, Concatenate, Final, Generic, Literal, Protocol, Unpack, overload, type_check_only
+from typing import Any, Concatenate, Final, Generic, Literal, Unpack, overload, type_check_only
 from typing_extensions import TypeVar, TypedDict
 
 import numpy as np
@@ -21,8 +21,8 @@ type _FuncSol[Inexact64T: npc.inexact64] = (
     | Callable[[float], onp.ArrayND[Inexact64T]]
 )  # fmt: skip
 type _FuncEvent[Inexact64T: npc.inexact64, *Ts] = (
-    Callable[[np.float64, onp.ArrayND[Inexact64T], *Ts], _Float]
-    | Callable[[float, onp.ArrayND[Inexact64T], *Ts], _Float]
+    Callable[[np.float64, onp.ArrayND[Inexact64T], *Ts], _ToFloat0D]
+    | Callable[[float, onp.ArrayND[Inexact64T], *Ts], _ToFloat0D]
 )  # fmt: skip
 type _Events[Inexact64T: npc.inexact64, *Ts] = (
     Sequence[_FuncEvent[Inexact64T, *Ts]]
@@ -35,8 +35,8 @@ type _FuncArgs[FloatT: _Float, Inexact64T: npc.inexact64, OutT] = (
     | Callable[Concatenate[FloatT, onp.Array2D[Inexact64T], ...], OutT]
 )  # fmt: skip
 type _FuncEventArgs[Inexact64T: npc.inexact64] = (
-    Callable[Concatenate[np.float64, onp.ArrayND[Inexact64T], ...], _Float]
-    | Callable[Concatenate[float, onp.ArrayND[Inexact64T], ...], _Float]
+    Callable[Concatenate[np.float64, onp.ArrayND[Inexact64T], ...], _ToFloat0D]
+    | Callable[Concatenate[float, onp.ArrayND[Inexact64T], ...], _ToFloat0D]
 )  # fmt: skip
 type _EventsArgs[Inexact64T: npc.inexact64] = (
     Sequence[_FuncEventArgs[Inexact64T]]
@@ -49,18 +49,16 @@ type _Float2D = onp.Array2D[np.float64]
 type _Complex1D = onp.Array1D[np.complex128]
 type _Complex2D = onp.Array2D[np.complex128]
 
+type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
 type _ToFloatMax1D = onp.ToFloat1D | onp.ToFloat
 type _ToComplexMax1D = onp.ToComplex1D | onp.ToComplex
 
 type _ToJac = onp.ToComplex2D | _Sparse2D[npc.number]
+type _Jac[FloatT: _Float] = Callable[Concatenate[FloatT, onp.Array1D, ...], _ToJac | onp.ToFloat]
 
 type _IVPMethod = Literal["RK23", "RK45", "DOP853", "Radau", "BDF", "LSODA"] | type[OdeSolver]
 
 _Inexact64T_co = TypeVar("_Inexact64T_co", bound=npc.inexact64, default=np.float64 | np.complex128, covariant=True)
-
-@type_check_only
-class _Jac[FloatT: _Float](Protocol):
-    def __call__(self, t: FloatT, y: onp.Array1D, /, *args: Any, **kwargs: Any) -> _ToJac | onp.ToFloat: ...
 
 @type_check_only
 class _SolverOptions(TypedDict, total=False):

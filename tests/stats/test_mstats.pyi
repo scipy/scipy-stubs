@@ -94,7 +94,7 @@ _py_c_1d: list[complex]
 _py_c_2d: list[list[complex]]
 _py_f_opt: float | None
 
-_b_nd: onp.ArrayND[np.bool]
+_bool_nd: onp.ArrayND[np.bool]
 
 _m8_1d: onp.Array1D[np.timedelta64]
 
@@ -105,7 +105,6 @@ _i8_nd: onp.ArrayND[np.int8]
 
 _i64_1d: onp.Array1D[np.int64]
 _i64_2d: onp.Array2D[np.int64]
-_i64_3d: onp.Array3D[np.int64]
 _i64_nd: onp.ArrayND[np.int64]
 
 _f16_1d: onp.Array1D[np.float16]
@@ -688,7 +687,7 @@ assert_type(describe(_f64_2d).nobs, onp.Array1D[np.int_] | Any)
 assert_type(describe(_f64_nd).nobs, onp.ArrayND[np.int_] | Any)  # pyrefly:ignore[assert-type]
 assert_type(describe(_m_f32_nd).mean, onp.MArray[np.float32] | Any)  # pyrefly:ignore[assert-type]
 assert_type(describe(_i8_2d).minmax[0], onp.MArray1D[np.int8])
-assert_type(describe(_b_nd).kurtosis, onp.MArray[np.float64] | Any)  # pyrefly:ignore[assert-type]
+assert_type(describe(_bool_nd).kurtosis, onp.MArray[np.float64] | Any)  # pyrefly:ignore[assert-type]
 
 # skewtest
 assert_type(skewtest(_f32_3d, axis=None).statistic, np.float64)

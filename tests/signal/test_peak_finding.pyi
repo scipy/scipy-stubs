@@ -44,6 +44,8 @@ assert_type(argrelmax(xp.arange(3)), tuple[Array, ...])
 def _cmp_i64(a: onp.ArrayND[np.int_], b: onp.ArrayND[np.int_]) -> onp.ArrayND[np.bool]: ...
 def _cmp_f64(a: onp.ArrayND[np.float64], b: onp.ArrayND[np.float64]) -> onp.ArrayND[np.bool]: ...
 def _cmp_xp(a: Array, b: Array) -> Array: ...
+def _wavelet_i64(points: int, a: np.int64) -> onp.Array1D[np.float64]: ...
+def _wavelet_f64(points: int, a: np.float64) -> onp.Array1D[np.float64]: ...
 
 assert_type(argrelextrema(_i64_1d, _cmp_i64), tuple[onp.Array1D[np.intp], ...])
 assert_type(argrelextrema(_f64_1d, _cmp_f64), tuple[onp.Array1D[np.intp], ...])
@@ -72,6 +74,8 @@ assert_type(peak_widths(xp.arange(3.0), xp.asarray([1])), tuple[Array, Array, Ar
 
 assert_type(find_peaks_cwt(_i64_1d, 0.5), onp.Array1D[np.int_])
 assert_type(find_peaks_cwt(_f64_1d, 0.5), onp.Array1D[np.int_])
+assert_type(find_peaks_cwt(_f64_1d, _i64_1d, _wavelet_i64), onp.Array1D[np.int_])
+assert_type(find_peaks_cwt(_f64_1d, _f64_1d, _wavelet_f64), onp.Array1D[np.int_])
 assert_type(find_peaks_cwt(xp.ones(9), xp.arange(1, 4)), Array)
 
 # find_peaks

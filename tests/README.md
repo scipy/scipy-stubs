@@ -68,6 +68,19 @@ In the same way, pyright requires that the ignored error is actually reported be
 is configured with [`reportUnnecessaryTypeIgnoreComment = true`][bpr-rules] and
 [`enableTypeIgnoreComments = false`][bpr-rules].
 
+### Helper variables
+
+Input values are declared at the top of the file. Their names start with an underscore, so that IDEs won't
+suggest them for auto-import, and describe the type:
+
+```pyi
+_f64: np.float64
+_f64_1d: onp.Array1D[np.float64]
+_f64_nd: onp.ArrayND[np.float64]
+_py_f_1d: list[float]
+_py_f_2d: list[list[float]]
+```
+
 ### At runtime
 
 The `assert_type` calls only show that the type-checkers agree with the stubs. To also compare the

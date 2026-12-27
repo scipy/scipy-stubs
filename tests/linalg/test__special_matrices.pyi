@@ -45,7 +45,7 @@ _py_c_2d: list[list[complex]]
 _py_c_3d: list[list[list[complex]]]
 _py_c_1d_tuple: tuple[float, complex, float]
 
-_b1_1d: onp.Array1D[np.bool]
+_bool_1d: onp.Array1D[np.bool]
 
 _u8_1d: onp.Array1D[np.uint8]
 _u8_2d: onp.Array2D[np.uint8]
@@ -328,7 +328,7 @@ assert_type(block_diag(_u8_1d, _f64_1d), onp.Array2D[np.float64])
 assert_type(block_diag(_f64_1d, _c128_1d), onp.Array2D[np.complex128])
 assert_type(block_diag(_u8_1d, _f32_1d), onp.Array2D[np.float64 | Any])
 assert_type(block_diag(_i64_1d, _u64_1d), onp.Array2D[np.float64 | Any])
-assert_type(block_diag(_b1_1d, 1), onp.Array2D[np.float64 | Any])
+assert_type(block_diag(_bool_1d, 1), onp.Array2D[np.float64 | Any])
 assert_type(block_diag(xp.eye(3), xp.ones(3)), Array)
 
 # dft
@@ -366,7 +366,7 @@ assert_type(hankel(_f32_1d, _f32_1d), onp.Array2D[np.float32])
 assert_type(hankel(_u8_1d, _f32_1d), onp.Array2D[Any])
 assert_type(hankel(_i64_1d, _u64_1d), onp.Array2D[Any])
 assert_type(hankel(_u64_1d, _i64_1d), onp.Array2D[Any])
-assert_type(hankel(_b1_1d, [1, 0, 1]), onp.Array2D[np.int_])
+assert_type(hankel(_bool_1d, [1, 0, 1]), onp.Array2D[np.int_])
 assert_type(hankel(_f32_1d, _py_f_1d), onp.Array2D[np.float64])
 assert_type(hankel(_py_i_2d), onp.ArrayND[np.int_])
 assert_type(hankel(_py_i_3d), onp.ArrayND[np.int_])
@@ -377,6 +377,7 @@ assert_type(hankel(_f32_2d), onp.ArrayND[np.float32])
 assert_type(hankel(_u8_2d, _f32_2d), onp.ArrayND[Any])
 assert_type(hankel(_py_i_2d, _py_f_2d), onp.ArrayND[Any])
 assert_subtype[onp.Array2D[np.float64]](hankel(_any_1d))
+assert_type(hankel(_f64_1d, _c128_1d), onp.Array2D[np.complex128])
 assert_type(hankel(xp.ones(3)), Array)
 
 # helmert

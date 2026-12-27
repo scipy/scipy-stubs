@@ -40,6 +40,7 @@ assert_type(find_root(_f_1d, (-1.0, 1.0), maxiter=_maxiter).x, _F64Or1D)
 assert_type(find_root(_f_2d, (-1.0, _f64_1d), preserve_shape=True).x, _F64OrND)
 assert_type(find_root(lambda x: x, (-1.0, 1.0), preserve_shape=True).x, _F64OrND)
 assert_type(find_root(xp.cos, (xp.asarray(0.0), xp.asarray(3.0))).x, Array)
+_res_find_root = find_root(lambda x: x**3 - x - 1, (0.0, 3.0))  # pyright: ignore[reportUnknownVariableType]
 
 # find_minimum
 assert_type(find_minimum(_f_1d, (-1.0, 0.0, 1.0)).success, _BOr1D)
@@ -58,6 +59,7 @@ assert_type(find_minimum(_f_1d, bracket_minimum(_f_1d, 0.0).bracket).x, _F64Or1D
 assert_type(find_minimum(_f_2d, (-1.0, 0.0, _f64_1d), preserve_shape=True).x, _F64OrND)
 assert_type(find_minimum(lambda x: x**2, (-1.0, 0.0, 1.0), preserve_shape=True).x, _F64OrND)
 assert_type(find_minimum(xp.sin, (xp.asarray(3.0), xp.asarray(4.0), xp.asarray(6.0))).bracket, tuple[Array, Array, Array])
+_res_find_min = find_minimum(lambda x: x**2 - 3 * x, (0.0, 1.0, 3.0))  # pyright: ignore[reportUnknownVariableType]
 
 # bracket_root
 assert_type(bracket_root(_f_1d, -1.0).success, _BOr1D)
@@ -72,6 +74,7 @@ assert_type(bracket_root(_g_1d, -1.0, args=0.5).bracket, tuple[_F64Or1D, _F64Or1
 assert_type(bracket_root(_f_2d, _f64_1d, preserve_shape=True).bracket, tuple[_F64OrND, _F64OrND])
 assert_type(bracket_root(lambda x: x, -1.0, preserve_shape=True).bracket, tuple[_F64OrND, _F64OrND])
 assert_type(bracket_root(xp.sin, xp.asarray(1.0)).bracket, tuple[Array, Array])
+_res_bracket_root = bracket_root(lambda x: x**3 - x - 1, 0.0)  # pyright: ignore[reportUnknownVariableType]
 
 # bracket_minimum
 assert_type(bracket_minimum(_f_1d, 0.0).success, _BOr1D)
@@ -86,3 +89,4 @@ assert_type(bracket_minimum(_g_1d, 0.0, args=0.5).bracket, tuple[_F64Or1D, _F64O
 assert_type(bracket_minimum(_f_2d, _f64_1d, preserve_shape=True).bracket, tuple[_F64OrND, _F64OrND, _F64OrND])
 assert_type(bracket_minimum(lambda x: x**2, 0.0, preserve_shape=True).bracket, tuple[_F64OrND, _F64OrND, _F64OrND])
 assert_type(bracket_minimum(xp.sin, xp.asarray(4.0)).bracket, tuple[Array, Array, Array])
+_res_bracket_min = bracket_minimum(lambda x: x**2 - 3 * x, 0.0)  # pyright: ignore[reportUnknownVariableType]

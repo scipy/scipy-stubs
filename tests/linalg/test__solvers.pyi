@@ -73,6 +73,8 @@ assert_type(solve_sylvester(_f64_nd, _f64_nd, _f80_nd), onp.ArrayND[Any])  # pyr
 assert_type(solve_sylvester(_c160_nd, _c160_nd, _c160_nd), onp.ArrayND[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 assert_subtype[onp.ArrayND[np.float64]](solve_sylvester(_any_nd, _any_nd, _any_nd))
+assert_type(solve_sylvester(_f32_nd, _c64_nd, _f64_nd), onp.ArrayND[np.complex128])
+assert_type(solve_sylvester(_f32_nd, _f64_nd, _c64_nd), onp.ArrayND[np.complex128])
 assert_type(solve_sylvester(xp.eye(3), xp.eye(3), xp.eye(3)), Array)
 
 ###

@@ -10,7 +10,7 @@ class LSODA(OdeSolver[np.float64]):
     def __init__(
         self,
         /,
-        fun: Callable[[float, onp.Array1D[np.float64]], onp.ToFloatND],
+        fun: Callable[[float, onp.ArrayND[np.float64]], onp.ToFloatND],
         t0: float,
         y0: onp.ToFloatND,
         t_bound: float,

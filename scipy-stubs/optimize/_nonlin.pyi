@@ -37,7 +37,14 @@ type _KrylovSolver = Callable[..., tuple[_InexactND, int]]
 type _KrylovMethod = Literal["lgmres", "gmres", "bicgstab", "cgs", "minres", "tfqmr"] | _KrylovSolver
 type _ReductionMethod = Literal["restart", "simple", "svd"] | tuple[Literal["svd"], int]
 type _LineSearch = Literal["armijo", "wolfe"]
-type _TolNorm = Callable[[onp.Array1D[np.float64]], onp.ToFloat] | Callable[[onp.Array1D[np.complex128]], onp.ToFloat]
+
+type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
+type _TolNorm = (
+    Callable[[onp.Array1D[np.float64]], _ToFloat0D]
+    | Callable[[onp.Array1D[np.float32]], _ToFloat0D]
+    | Callable[[onp.Array1D[np.complex128]], _ToFloat0D]
+    | Callable[[onp.Array1D[np.complex64]], _ToFloat0D]
+)  # fmt: skip
 
 type _Callback = (
     Callable[[onp.Array1D[np.float64], onp.Array1D[np.float64]], Unused]

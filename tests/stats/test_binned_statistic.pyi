@@ -106,6 +106,16 @@ assert_type(binned_statistic_2d(_f64_1d, _f64_1d, _f64_nd).statistic, onp.ArrayN
 assert_subtype[onp.ArrayND[npc.inexact]](binned_statistic_2d(_f64_1d, _f64_1d, _g_1d, "median").statistic)
 
 assert_type(binned_statistic_2d(_f64_1d, _f64_1d, _f64_1d, range=_py_i_2d).statistic, onp.Array2D[np.float64])
+assert_type(binned_statistic_2d(_f64_1d, _f64_1d, _f64_1d, "count", expand_binnumbers=True).statistic, onp.Array2D[np.float64])
+assert_type(binned_statistic_2d(_f64_1d, _f64_1d, _c128_1d, "mean", expand_binnumbers=True).statistic, onp.Array2D[np.complex128])
+assert_type(
+    binned_statistic_2d(_f64_1d, _f64_1d, _f64_1d, _to_c128, expand_binnumbers=True).statistic, onp.Array2D[np.complex128]
+)
+assert_type(binned_statistic_2d(_f64_1d, _f64_1d, _f64_2d, "count", expand_binnumbers=True).statistic, onp.Array3D[np.float64])
+assert_type(binned_statistic_2d(_f64_1d, _f64_1d, _f64_2d, "mean", expand_binnumbers=True).statistic, onp.Array3D[np.float64])
+assert_type(
+    binned_statistic_2d(_f64_1d, _f64_1d, _f64_2d, _to_c128, expand_binnumbers=True).statistic, onp.Array3D[np.complex128]
+)
 
 # binned_statistic_dd
 
@@ -140,3 +150,8 @@ _dd_result = binned_statistic_dd(_f64_2d, _f64_1d)
 assert_type(binned_statistic_dd(_f64_2d, _c128_1d, binned_statistic_result=_dd_result).statistic, onp.ArrayND[np.complex128])
 
 assert_type(binned_statistic_dd(_f64_2d, _f64_1d, range=_py_i_2d).statistic, onp.ArrayND[np.float64])
+assert_type(binned_statistic_dd(_f64_1d, _f64_1d, "count", expand_binnumbers=True).statistic, onp.ArrayND[np.float64])
+assert_type(binned_statistic_dd(_f64_2d, _f64_2d, "count", expand_binnumbers=True).statistic, onp.ArrayND[np.float64])
+assert_type(binned_statistic_dd(_f64_1d, _c128_1d, "mean", expand_binnumbers=True).statistic, onp.ArrayND[np.complex128])
+assert_type(binned_statistic_dd(_f64_1d, _f64_1d, _to_c128, expand_binnumbers=True).statistic, onp.ArrayND[np.complex128])
+assert_type(binned_statistic_dd(_f64_2d, _f64_2d, _to_c128, expand_binnumbers=True).statistic, onp.ArrayND[np.complex128])

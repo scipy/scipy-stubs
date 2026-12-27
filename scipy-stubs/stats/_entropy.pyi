@@ -14,6 +14,8 @@ __all__ = ["differential_entropy", "entropy"]
 
 type _AsF32 = np.float16 | np.float32
 type _AsF64 = np.float64 | npc.integer | np.bool
+type _AsF64NoI16 = np.float64 | npc.integer64 | npc.integer32
+type _ToInt16 = npc.integer16 | npc.integer8 | np.bool
 type _ToPyFloat = op.JustFloat | int
 
 type _DifferentialMethod = Literal["vasicek", "van es", "ebrahimi", "correa", "auto"]
@@ -29,10 +31,10 @@ type _ToArrayMax3D[ScalarT: npc.number | np.bool, PyScalarT] = (
     onp.ToArrayStrict3D[PyScalarT, ScalarT] | _ToArrayMax2D[ScalarT, PyScalarT]
 )
 
-type _ToF64MaxND = onp.ToArrayND[float, _AsF64] | _AsF64
-type _ToF64Max1D = onp.ToArrayStrict1D[float, _AsF64] | _AsF64
-type _ToF64Max2D = onp.ToArrayStrict2D[float, _AsF64] | _ToF64Max1D
-type _ToF64Max3D = onp.ToArrayStrict3D[float, _AsF64] | _ToF64Max2D
+type _ToF64MaxND = onp.ToArrayND[float, _AsF64NoI16] | _AsF64NoI16
+type _ToF64Max1D = onp.ToArrayStrict1D[float, _AsF64NoI16] | _AsF64NoI16
+type _ToF64Max2D = onp.ToArrayStrict2D[float, _AsF64NoI16] | _ToF64Max1D
+type _ToF64Max3D = onp.ToArrayStrict3D[float, _AsF64NoI16] | _ToF64Max2D
 
 ###
 
@@ -63,13 +65,23 @@ def entropy(
 @overload  # ?d float32 | float16  (workaround)
 def entropy(
     pk: onp.ArrayND[_AsF32, _JustAnyShape],
-    qk: _ToArrayMaxND[_AsF32, np.float32] | None = None,
+    qk: _ToArrayMaxND[_AsF32 | _ToInt16, np.float32] | None = None,
     base: onp.ToFloat | None = None,
     axis: int = 0,
     *,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] = False,
 ) -> np.float32 | Any: ...
+@overload  # Nd int16 | int8 | bool, Nd float32 | float16 -> 0d float32 | Nd float32
+def entropy(
+    pk: onp.ArrayND[_ToInt16],
+    qk: _ToArrayMaxND[_AsF32, np.float32],
+    base: onp.ToFloat | None = None,
+    axis: int | tuple[int, ...] | None = 0,
+    *,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> onp.ArrayND[np.float32] | Any: ...
 @overload  # nd float64 | int, axis=None (positional) -> 0d float64
 def entropy(
     pk: _ToArrayMaxND[_AsF64, float],
@@ -143,7 +155,7 @@ def entropy(
 @overload
 def entropy(
     pk: onp.ToFloat64Strict2D | onp.ToFloat64Strict1D | onp.ToFloat64,
-    qk: onp.ToArrayStrict2D[float, _AsF64],
+    qk: onp.ToArrayStrict2D[float, _AsF64NoI16],
     base: onp.ToFloat | None = None,
     axis: int = 0,
     *,
@@ -183,7 +195,7 @@ def entropy(
 @overload
 def entropy(
     pk: onp.ToFloat64Strict3D | onp.ToFloat64Strict2D | onp.ToFloat64Strict1D | onp.ToFloat64,
-    qk: onp.ToArrayStrict3D[float, _AsF64],
+    qk: onp.ToArrayStrict3D[float, _AsF64NoI16],
     base: onp.ToFloat | None = None,
     axis: int = 0,
     *,
@@ -253,7 +265,7 @@ def entropy(
 @overload  # Nd float32 | float16, axis=None (positional) -> 0d float32
 def entropy(
     pk: _ToArrayMaxND[_AsF32, np.float32],
-    qk: _ToArrayMaxND[_AsF32, np.float32] | _ToPyFloat | None,
+    qk: _ToArrayMaxND[_AsF32 | _ToInt16, np.float32] | _ToPyFloat | None,
     base: onp.ToFloat | None,
     axis: None,
     *,
@@ -263,7 +275,7 @@ def entropy(
 @overload  # Nd float32 | float16, axis=None (keyword) -> 0d float32
 def entropy(
     pk: _ToArrayMaxND[_AsF32, np.float32],
-    qk: _ToArrayMaxND[_AsF32, np.float32] | _ToPyFloat | None = None,
+    qk: _ToArrayMaxND[_AsF32 | _ToInt16, np.float32] | _ToPyFloat | None = None,
     base: onp.ToFloat | None = None,
     *,
     axis: None,
@@ -273,7 +285,7 @@ def entropy(
 @overload  # 1d float32 | float16 -> 0d float32
 def entropy(
     pk: _ToArrayMax1D[_AsF32, np.float32],
-    qk: _ToArrayMax1D[_AsF32, np.float32] | _ToPyFloat | None = None,
+    qk: _ToArrayMax1D[_AsF32 | _ToInt16, np.float32] | _ToPyFloat | None = None,
     base: onp.ToFloat | None = None,
     axis: int = 0,
     *,
@@ -283,7 +295,7 @@ def entropy(
 @overload  # 2d float32 | float16 -> 1d float32
 def entropy(
     pk: onp.ToArrayStrict2D[np.float32, _AsF32],
-    qk: _ToArrayMax2D[_AsF32, np.float32] | _ToPyFloat | None = None,
+    qk: _ToArrayMax2D[_AsF32 | _ToInt16, np.float32] | _ToPyFloat | None = None,
     base: onp.ToFloat | None = None,
     axis: int = 0,
     *,
@@ -293,7 +305,7 @@ def entropy(
 @overload
 def entropy(
     pk: _ToArrayMax2D[_AsF32, np.float32],
-    qk: onp.ToArrayStrict2D[np.float32, _AsF32],
+    qk: onp.ToArrayStrict2D[np.float32, _AsF32 | _ToInt16],
     base: onp.ToFloat | None = None,
     axis: int = 0,
     *,
@@ -303,7 +315,7 @@ def entropy(
 @overload  # 3d float32 | float16 -> 2d float32
 def entropy(
     pk: onp.ToArrayStrict3D[np.float32, _AsF32],
-    qk: _ToArrayMax3D[_AsF32, np.float32] | _ToPyFloat | None = None,
+    qk: _ToArrayMax3D[_AsF32 | _ToInt16, np.float32] | _ToPyFloat | None = None,
     base: onp.ToFloat | None = None,
     axis: int = 0,
     *,
@@ -313,7 +325,7 @@ def entropy(
 @overload
 def entropy(
     pk: _ToArrayMax3D[_AsF32, np.float32],
-    qk: onp.ToArrayStrict3D[np.float32, _AsF32],
+    qk: onp.ToArrayStrict3D[np.float32, _AsF32 | _ToInt16],
     base: onp.ToFloat | None = None,
     axis: int = 0,
     *,
@@ -323,7 +335,7 @@ def entropy(
 @overload  # Nd float32 | float16, keepdims=True -> Nd float32
 def entropy(
     pk: _ToArrayMaxND[_AsF32, np.float32],
-    qk: _ToArrayMaxND[_AsF32, np.float32] | _ToPyFloat | None = None,
+    qk: _ToArrayMaxND[_AsF32 | _ToInt16, np.float32] | _ToPyFloat | None = None,
     base: onp.ToFloat | None = None,
     axis: int | tuple[int, ...] = 0,
     *,
@@ -333,7 +345,7 @@ def entropy(
 @overload  # Nd float32 | float16 -> 0d float32 | Nd float32
 def entropy(
     pk: _ToArrayMaxND[_AsF32, np.float32],
-    qk: _ToArrayMaxND[_AsF32, np.float32] | _ToPyFloat | None = None,
+    qk: _ToArrayMaxND[_AsF32 | _ToInt16, np.float32] | _ToPyFloat | None = None,
     base: onp.ToFloat | None = None,
     axis: int | tuple[int, ...] = 0,
     *,

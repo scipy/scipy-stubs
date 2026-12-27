@@ -1,6 +1,6 @@
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Callable, Sequence
 from types import ModuleType
-from typing import Any, Concatenate, Final, Generic, Literal, Protocol, overload, type_check_only
+from typing import Any, Concatenate, Final, Generic, Literal, overload
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -8,6 +8,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._hessian_update_strategy import HessianUpdateStrategy
+from ._optimize import _DoesMap
 from scipy.sparse import csr_array, sparray, spmatrix
 from scipy.sparse.linalg import LinearOperator
 
@@ -32,10 +33,6 @@ type _FDBounds = onp.ToFloat1D | onp.ToFloat2D  # len-2 array-like of scalar- or
 type _ToGradFun[FloatT: npc.floating] = _VectorFun[FloatT] | _FDMethod
 type _ToJacFun[FloatT: npc.floating] = _JacFun[FloatT] | _FDMethod
 type _ToHessFun[FloatT: npc.floating] = _HessFun[FloatT] | _FDMethod | HessianUpdateStrategy
-
-@type_check_only
-class _DoesMap(Protocol):
-    def __call__[VT, RT](self, func: Callable[[VT], RT], iterable: Iterable[VT], /) -> Iterable[RT]: ...
 
 type _Workers = int | _DoesMap
 

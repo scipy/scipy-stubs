@@ -6,20 +6,20 @@ import numpy as np
 import optype.numpy as onp
 
 from ._types import (
-    bsr_arr,
-    bsr_mat,
-    coo_arr,
-    coo_mat,
-    csc_arr,
-    csc_mat,
-    csr_arr,
-    csr_mat,
-    dia_arr,
-    dia_mat,
-    dok_arr,
-    dok_mat,
-    lil_arr,
-    lil_mat,
+    _bsr_arr,
+    _bsr_mat,
+    _coo_arr,
+    _coo_mat,
+    _csc_arr,
+    _csc_mat,
+    _csr_arr,
+    _csr_mat,
+    _dia_arr,
+    _dia_mat,
+    _dok_arr,
+    _dok_mat,
+    _lil_arr,
+    _lil_mat,
 )
 from scipy import sparse
 
@@ -35,36 +35,35 @@ _npz_mat: _NpzMatrix
 ###
 # save_npz
 
-assert_type(sparse.save_npz("", bsr_mat), None)
-assert_type(sparse.save_npz("", coo_mat), None)
-assert_type(sparse.save_npz("", csc_mat), None)
-assert_type(sparse.save_npz("", csr_mat), None)
-assert_type(sparse.save_npz("", dia_mat), None)
+assert_type(sparse.save_npz("", _bsr_mat), None)
+assert_type(sparse.save_npz("", _coo_mat), None)
+assert_type(sparse.save_npz("", _csc_mat), None)
+assert_type(sparse.save_npz("", _csr_mat), None)
+assert_type(sparse.save_npz("", _dia_mat), None)
 # pyrefly: ignore [bad-argument-type]
-sparse.save_npz("", dok_mat)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
+sparse.save_npz("", _dok_mat)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
 # pyrefly: ignore [bad-argument-type]
-sparse.save_npz("", lil_mat)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
+sparse.save_npz("", _lil_mat)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
 
-assert_type(sparse.save_npz("", bsr_arr), None)
-assert_type(sparse.save_npz("", coo_arr), None)
-assert_type(sparse.save_npz("", csc_arr), None)
-assert_type(sparse.save_npz("", csr_arr), None)
-assert_type(sparse.save_npz("", dia_arr), None)
+assert_type(sparse.save_npz("", _bsr_arr), None)
+assert_type(sparse.save_npz("", _coo_arr), None)
+assert_type(sparse.save_npz("", _csc_arr), None)
+assert_type(sparse.save_npz("", _csr_arr), None)
+assert_type(sparse.save_npz("", _dia_arr), None)
 # pyrefly: ignore [bad-argument-type]
-sparse.save_npz("", dok_arr)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
+sparse.save_npz("", _dok_arr)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
 # pyrefly: ignore [bad-argument-type]
-sparse.save_npz("", lil_arr)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
+sparse.save_npz("", _lil_arr)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
 
 # pyrefly: ignore [bad-argument-type]
-sparse.save_npz(b"", coo_arr)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
-assert_type(sparse.save_npz(Path(), coo_arr), None)
-assert_type(sparse.save_npz(io.BytesIO(), coo_arr), None)
-assert_type(sparse.save_npz("", coo_arr, False), None)
-assert_type(sparse.save_npz("", coo_arr, False), None)
-assert_type(sparse.save_npz("", coo_arr, True), None)
-assert_type(sparse.save_npz("", coo_arr, compressed=False), None)
-assert_type(sparse.save_npz("", matrix=coo_arr, compressed=True), None)
-assert_type(sparse.save_npz(file="", matrix=coo_arr, compressed=True), None)
+sparse.save_npz(b"", _coo_arr)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
+assert_type(sparse.save_npz(Path(), _coo_arr), None)
+assert_type(sparse.save_npz(io.BytesIO(), _coo_arr), None)
+assert_type(sparse.save_npz("", _coo_arr, False), None)
+assert_type(sparse.save_npz("", _coo_arr, True), None)
+assert_type(sparse.save_npz("", _coo_arr, compressed=False), None)
+assert_type(sparse.save_npz("", matrix=_coo_arr, compressed=True), None)
+assert_type(sparse.save_npz(file="", matrix=_coo_arr, compressed=True), None)
 
 ###
 # load_npz

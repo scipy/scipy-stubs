@@ -9,21 +9,21 @@ from scipy.fft import fftfreq, fftshift, ifftshift, next_fast_len, prev_fast_len
 
 ###
 
-_list_int: list[int] = ...
-_list_bool: list[bool] = ...
-_list_float: list[float] = ...
-_list_complex: list[complex] = ...
+_py_i_1d: list[int] = ...
+_py_b_1d: list[bool] = ...
+_py_f_1d: list[float] = ...
+_py_c_1d: list[complex] = ...
 
 _i64: np.int64
 _f32: np.float32
 
-_arr_i64: onp.ArrayND[np.int64]
-_arr_bool: onp.ArrayND[np.bool]
-_arr_f16: onp.ArrayND[np.float16]
-_arr_f32: onp.ArrayND[np.float32]
-_arr_f64: onp.ArrayND[np.float64]
-_arr_c64: onp.ArrayND[np.complex64]
-_arr_c128: onp.ArrayND[np.complex128]
+_i64_nd: onp.ArrayND[np.int64]
+_bool_nd: onp.ArrayND[np.bool]
+_f16_nd: onp.ArrayND[np.float16]
+_f32_nd: onp.ArrayND[np.float32]
+_f64_nd: onp.ArrayND[np.float64]
+_c64_nd: onp.ArrayND[np.complex64]
+_c128_nd: onp.ArrayND[np.complex128]
 _arr_f32_2d: np.ndarray[tuple[int, int], np.dtype[np.float32]]
 _arr_c64_3d: np.ndarray[tuple[int, int, int], np.dtype[np.complex64]]
 
@@ -52,32 +52,32 @@ assert_type(rfftfreq(8, 1j), onp.Array1D[np.complex128])
 assert_type(rfftfreq(_i64, _f32, xp=xp), Array)
 
 # fftshift (same as ifftshift)
-assert_type(fftshift(_list_bool), onp.ArrayND[np.bool])
-assert_type(fftshift(_list_int), onp.ArrayND[np.int64])
-assert_type(fftshift(_list_float), onp.ArrayND[np.float64])
-assert_type(fftshift(_list_complex), onp.ArrayND[np.complex128])
-assert_type(fftshift(_arr_bool), onp.ArrayND[np.bool])
-assert_type(fftshift(_arr_i64), onp.ArrayND[np.int64])
-assert_type(fftshift(_arr_f16), onp.ArrayND[np.float16])
-assert_type(fftshift(_arr_f32), onp.ArrayND[np.float32])
-assert_type(fftshift(_arr_f64), onp.ArrayND[np.float64])
-assert_type(fftshift(_arr_c64), onp.ArrayND[np.complex64])
-assert_type(fftshift(_arr_c128), onp.ArrayND[np.complex128])
+assert_type(fftshift(_py_b_1d), onp.ArrayND[np.bool])
+assert_type(fftshift(_py_i_1d), onp.ArrayND[np.int64])
+assert_type(fftshift(_py_f_1d), onp.ArrayND[np.float64])
+assert_type(fftshift(_py_c_1d), onp.ArrayND[np.complex128])
+assert_type(fftshift(_bool_nd), onp.ArrayND[np.bool])
+assert_type(fftshift(_i64_nd), onp.ArrayND[np.int64])
+assert_type(fftshift(_f16_nd), onp.ArrayND[np.float16])
+assert_type(fftshift(_f32_nd), onp.ArrayND[np.float32])
+assert_type(fftshift(_f64_nd), onp.ArrayND[np.float64])
+assert_type(fftshift(_c64_nd), onp.ArrayND[np.complex64])
+assert_type(fftshift(_c128_nd), onp.ArrayND[np.complex128])
 assert_type(fftshift(_arr_f32_2d), np.ndarray[tuple[int, int], np.dtype[np.float32]])
 assert_type(fftshift(_arr_c64_3d), np.ndarray[tuple[int, int, int], np.dtype[np.complex64]])
 assert_type(fftshift(xp.ones(3)), Array)
 # ifftshift (same as fftshift)
-assert_type(ifftshift(_list_bool), onp.ArrayND[np.bool])
-assert_type(ifftshift(_list_int), onp.ArrayND[np.int64])
-assert_type(ifftshift(_list_float), onp.ArrayND[np.float64])
-assert_type(ifftshift(_list_complex), onp.ArrayND[np.complex128])
-assert_type(ifftshift(_arr_bool), onp.ArrayND[np.bool])
-assert_type(ifftshift(_arr_i64), onp.ArrayND[np.int64])
-assert_type(ifftshift(_arr_f16), onp.ArrayND[np.float16])
-assert_type(ifftshift(_arr_f32), onp.ArrayND[np.float32])
-assert_type(ifftshift(_arr_f64), onp.ArrayND[np.float64])
-assert_type(ifftshift(_arr_c64), onp.ArrayND[np.complex64])
-assert_type(ifftshift(_arr_c128), onp.ArrayND[np.complex128])
+assert_type(ifftshift(_py_b_1d), onp.ArrayND[np.bool])
+assert_type(ifftshift(_py_i_1d), onp.ArrayND[np.int64])
+assert_type(ifftshift(_py_f_1d), onp.ArrayND[np.float64])
+assert_type(ifftshift(_py_c_1d), onp.ArrayND[np.complex128])
+assert_type(ifftshift(_bool_nd), onp.ArrayND[np.bool])
+assert_type(ifftshift(_i64_nd), onp.ArrayND[np.int64])
+assert_type(ifftshift(_f16_nd), onp.ArrayND[np.float16])
+assert_type(ifftshift(_f32_nd), onp.ArrayND[np.float32])
+assert_type(ifftshift(_f64_nd), onp.ArrayND[np.float64])
+assert_type(ifftshift(_c64_nd), onp.ArrayND[np.complex64])
+assert_type(ifftshift(_c128_nd), onp.ArrayND[np.complex128])
 assert_type(ifftshift(_arr_f32_2d), np.ndarray[tuple[int, int], np.dtype[np.float32]])
 assert_type(ifftshift(_arr_c64_3d), np.ndarray[tuple[int, int, int], np.dtype[np.complex64]])
 assert_type(ifftshift(xp.ones(3)), Array)
