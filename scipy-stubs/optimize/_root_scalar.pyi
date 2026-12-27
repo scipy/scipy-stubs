@@ -25,6 +25,9 @@ type _Fun1 = _Fun[_ToFloat0D]
 type _Fun2 = _Fun[_ToFloat2]
 type _Fun3 = _Fun[_ToFloat3]
 
+type _ToComplex0D = onp.ToComplex | onp.Array0D[npc.number | np.bool]
+type _FunComplex[_RT] = Callable[Concatenate[complex, ...], _RT] | Callable[Concatenate[np.complex128, ...], _RT]
+
 ###
 
 ROOT_SCALAR_METHODS: Final[list[MethodRootScalar]] = ...
@@ -168,6 +171,22 @@ def root_scalar(
     maxiter: onp.ToJustInt | None = None,
     options: Mapping[str, object] | None = None,
 ) -> RootResults[np.float64 | Any]: ...
+@overload  # secant | newton | halley  (complex)
+def root_scalar(
+    f: _FunComplex[_ToComplex0D | tuple[_ToComplex0D, _ToComplex0D] | tuple[_ToComplex0D, _ToComplex0D, _ToComplex0D]],
+    args: object = (),
+    method: Literal["secant", "newton", "halley"] | None = None,
+    bracket: None = None,
+    fprime: _FunComplex[_ToComplex0D] | onp.ToBool | None = None,
+    fprime2: _FunComplex[_ToComplex0D] | onp.ToBool | None = None,
+    *,
+    x0: onp.ToJustComplex,
+    x1: onp.ToComplex | None = None,
+    xtol: onp.ToFloat | None = None,
+    rtol: onp.ToFloat | None = None,
+    maxiter: onp.ToJustInt | None = None,
+    options: Mapping[str, object] | None = None,
+) -> RootResults[np.complex128 | Any]: ...
 
 #
 def _root_scalar_brentq_doc() -> None: ...  # undocumented
