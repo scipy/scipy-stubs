@@ -1,7 +1,7 @@
 from _typeshed import Unused
 from collections.abc import Callable
-from typing import Any, Final, Literal, Self, Unpack, overload, type_check_only
-from typing_extensions import TypeVarTuple, TypedDict
+from typing import Any, Concatenate, Final, Literal, Self, overload, type_check_only
+from typing_extensions import TypedDict
 
 import numpy as np
 import optype.numpy as onp
@@ -11,9 +11,8 @@ from scipy.sparse.linalg import LinearOperator
 
 __all__ = ["LbfgsInvHessProduct", "fmin_l_bfgs_b"]
 
-_Ts = TypeVarTuple("_Ts", default=Unpack[tuple[()]])
-
-type _Fn[T, *Ts] = Callable[[onp.Array1D[np.float64], *Ts], T]
+# workaround for https://github.com/python/mypy/issues/22723
+type _Fn[T] = Callable[Concatenate[onp.Array1D[np.float64], ...], T] | Callable[[onp.Array1D[np.float64]], T]
 
 type _FMinResult = tuple[onp.Array1D[np.float64], float, _InfoDict]
 
@@ -45,12 +44,12 @@ class LbfgsInvHessProduct(LinearOperator[np.float64, tuple[int, int]]):
     #
     def todense(self, /) -> onp.Array2D[np.float64]: ...
 
-@overload  # no args, no fprime, no approx_grad
+@overload  # no fprime, no approx_grad
 def fmin_l_bfgs_b(
     func: _Fn[_ToFloatAnd1D],
     x0: _ToFloatOr1D,
     fprime: None = None,
-    args: tuple[()] = (),
+    args: tuple[object, ...] | list[Any] = (),
     approx_grad: onp.ToFalse = 0,
     bounds: _ToBounds | None = None,
     m: int = 10,
@@ -60,33 +59,15 @@ def fmin_l_bfgs_b(
     # *,
     maxfun: int = 15_000,
     maxiter: int = 15_000,
-    callback: _Fn[Unused] | None = None,
-    maxls: int = 20,
-) -> _FMinResult: ...
-@overload  # args, no fprime, no approx_grad
-def fmin_l_bfgs_b(
-    func: _Fn[_ToFloatAnd1D, *_Ts],
-    x0: _ToFloatOr1D,
-    fprime: None = None,
-    args: tuple[*_Ts] | list[Any] = ...,  # stubdefaulter: ignore[missing-default]
-    approx_grad: onp.ToFalse = 0,
-    bounds: _ToBounds | None = None,
-    m: int = 10,
-    factr: float = 1e7,
-    pgtol: float = 1e-5,
-    epsilon: float = 1e-8,
-    # *,
-    maxfun: int = 15_000,
-    maxiter: int = 15_000,
-    callback: _Fn[Unused] | None = None,
+    callback: Callable[[onp.Array1D[np.float64]], Unused] | None = None,
     maxls: int = 20,
 ) -> _FMinResult: ...
 @overload  # fprime, no approx_grad
 def fmin_l_bfgs_b(
-    func: _Fn[_ToFloatOr1D, *_Ts],
+    func: _Fn[_ToFloatOr1D],
     x0: _ToFloatOr1D,
-    fprime: _Fn[onp.ToFloat1D, *_Ts],
-    args: tuple[*_Ts] | list[Any] = ...,  # stubdefaulter: ignore[missing-default]
+    fprime: _Fn[onp.ToFloat1D],
+    args: tuple[object, ...] | list[Any] = (),
     approx_grad: onp.ToFalse = 0,
     bounds: _ToBounds | None = None,
     m: int = 10,
@@ -96,15 +77,15 @@ def fmin_l_bfgs_b(
     # *,
     maxfun: int = 15_000,
     maxiter: int = 15_000,
-    callback: _Fn[Unused] | None = None,
+    callback: Callable[[onp.Array1D[np.float64]], Unused] | None = None,
     maxls: int = 20,
 ) -> _FMinResult: ...
 @overload  # no fprime, approx_grad (keyword)
 def fmin_l_bfgs_b(
-    func: _Fn[_ToFloatOr1D, *_Ts] | _Fn[_ToFloatAnd1D, *_Ts],
+    func: _Fn[_ToFloatOr1D] | _Fn[_ToFloatAnd1D],
     x0: _ToFloatOr1D,
     fprime: None = None,
-    args: tuple[*_Ts] | list[Any] = ...,  # stubdefaulter: ignore[missing-default]
+    args: tuple[object, ...] | list[Any] = (),
     *,
     approx_grad: onp.ToBool,
     bounds: _ToBounds | None = None,
@@ -114,6 +95,6 @@ def fmin_l_bfgs_b(
     epsilon: float = 1e-8,
     maxfun: int = 15_000,
     maxiter: int = 15_000,
-    callback: _Fn[Unused] | None = None,
+    callback: Callable[[onp.Array1D[np.float64]], Unused] | None = None,
     maxls: int = 20,
 ) -> _FMinResult: ...
