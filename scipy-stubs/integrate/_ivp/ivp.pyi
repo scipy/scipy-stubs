@@ -21,8 +21,8 @@ type _FuncSol[Inexact64T: npc.inexact64] = (
     | Callable[[float], onp.ArrayND[Inexact64T]]
 )  # fmt: skip
 type _FuncEvent[Inexact64T: npc.inexact64, *Ts] = (
-    Callable[[np.float64, onp.ArrayND[Inexact64T], *Ts], _Float]
-    | Callable[[float, onp.ArrayND[Inexact64T], *Ts], _Float]
+    Callable[[np.float64, onp.ArrayND[Inexact64T], *Ts], _ToFloat0D]
+    | Callable[[float, onp.ArrayND[Inexact64T], *Ts], _ToFloat0D]
 )  # fmt: skip
 type _Events[Inexact64T: npc.inexact64, *Ts] = (
     Sequence[_FuncEvent[Inexact64T, *Ts]]
@@ -35,8 +35,8 @@ type _FuncArgs[FloatT: _Float, Inexact64T: npc.inexact64, OutT] = (
     | Callable[Concatenate[FloatT, onp.Array2D[Inexact64T], ...], OutT]
 )  # fmt: skip
 type _FuncEventArgs[Inexact64T: npc.inexact64] = (
-    Callable[Concatenate[np.float64, onp.ArrayND[Inexact64T], ...], _Float]
-    | Callable[Concatenate[float, onp.ArrayND[Inexact64T], ...], _Float]
+    Callable[Concatenate[np.float64, onp.ArrayND[Inexact64T], ...], _ToFloat0D]
+    | Callable[Concatenate[float, onp.ArrayND[Inexact64T], ...], _ToFloat0D]
 )  # fmt: skip
 type _EventsArgs[Inexact64T: npc.inexact64] = (
     Sequence[_FuncEventArgs[Inexact64T]]
@@ -49,6 +49,7 @@ type _Float2D = onp.Array2D[np.float64]
 type _Complex1D = onp.Array1D[np.complex128]
 type _Complex2D = onp.Array2D[np.complex128]
 
+type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
 type _ToFloatMax1D = onp.ToFloat1D | onp.ToFloat
 type _ToComplexMax1D = onp.ToComplex1D | onp.ToComplex
 
