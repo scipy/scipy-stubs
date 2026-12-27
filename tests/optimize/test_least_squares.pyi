@@ -37,10 +37,12 @@ assert_type(least_squares(_f_f64_0d, 0.0, method="lm").active_mask, onp.Array1D[
 # callable `loss`
 
 def _rho(z: onp.Array1D[np.float64]) -> onp.Array2D[np.float64]: ...
+def _rho_seq(z: onp.Array1D[np.float64]) -> list[onp.Array1D[np.float64]]: ...
 
 assert_type(least_squares(_f_f64_0d, 0.0, loss=_rho).x, onp.Array1D[np.float64])
 assert_type(least_squares(_f_f64_0d, 0.0, method="dogbox", loss=_rho).x, onp.Array1D[np.float64])
 assert_type(least_squares(_f_f64_0d, 0.0, "2-point", (0, 1), "dogbox", loss=_rho).x, onp.Array1D[np.float64])
+least_squares(_f_f64_0d, 0.0, loss=_rho_seq)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType] # pyrefly: ignore[no-matching-overload]
 
 ###
 # callable `jac`
