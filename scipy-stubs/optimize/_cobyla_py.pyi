@@ -9,18 +9,16 @@ __all__ = ["fmin_cobyla"]
 
 ###
 
-type _Constraint = Callable[[onp.Array1D[np.float64]], onp.ToFloat | onp.ToFloat1D]
+type _Fun = Callable[Concatenate[onp.Array1D[np.float64], ...], onp.ToFloat | onp.ToFloat1D]
+# workaround for https://github.com/python/mypy/issues/22723
+type _Fun1 = _Fun | Callable[[onp.Array1D[np.float64]], onp.ToFloat | onp.ToFloat1D]
 
 ###
 
 def fmin_cobyla(
-    func: (
-        Callable[Concatenate[onp.Array1D[np.float64], ...], onp.ToFloat | onp.ToFloat1D]
-        # workaround for https://github.com/python/mypy/issues/22723
-        | Callable[[onp.Array1D[np.float64]], onp.ToFloat | onp.ToFloat1D]
-    ),
+    func: _Fun1,
     x0: onp.ToFloat1D,
-    cons: _Constraint | Sequence[_Constraint],
+    cons: _Fun1 | Sequence[_Fun],
     args: tuple[object, ...] = (),
     consargs: tuple[object, ...] | None = None,
     rhobeg: onp.ToFloat = 1.0,
