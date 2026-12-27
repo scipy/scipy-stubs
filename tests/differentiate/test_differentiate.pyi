@@ -46,7 +46,7 @@ assert_type(derivative(_f_f64_0d, _i32_0d), _DerivativeResult0D[np.float64])
 assert_type(derivative(_f_f32_0d, _f32_0d), _DerivativeResult0D[np.float32])
 
 assert_type(derivative(_f_f64_1d, _f64_1d), _DerivativeResultND[np.float64, tuple[int]])
-assert_type(derivative(_f_f64_nd, 1.0, initial_step=_f64_2d), _DerivativeResult0D[np.float64] | Any)
+assert_type(derivative(_f_f64_nd, 1.0, initial_step=_f64_2d), _DerivativeResultND[np.float64, tuple[Any, ...]] | Any)
 assert_type(
     derivative(_f_f64_1d, _f64_1d, initial_step=_f64_1d, step_direction=_i64_1d), _DerivativeResultND[np.float64, tuple[int]]
 )
@@ -105,9 +105,9 @@ assert_type(_res_der_nd.x, onp.Array1D[np.float64])
 assert_type(_res_der_nd.df, onp.Array1D[np.float64])
 assert_type(_res_der_nd.error, onp.Array1D[np.float64])
 assert_type(derivative(xp.exp, xp.ones(3)).df, Array)
-assert_type(derivative(_f_f64_0d_or_nd, 1.0), _DerivativeResult0D[np.float64] | Any)
+assert_type(derivative(_f_f64_0d_or_nd, 1.0), _DerivativeResult0D[np.float64])
 assert_type(derivative(_f_f64_0d_or_1d, _f64_1d), _DerivativeResultND[np.float64, tuple[int]])
-assert_type(derivative(_f_f32_nd, _f32_0d), _DerivativeResult0D[np.float32] | Any)
+assert_type(derivative(_f_f32_nd, _f32_0d), _DerivativeResult0D[np.float32])
 
 ###
 # jacobian

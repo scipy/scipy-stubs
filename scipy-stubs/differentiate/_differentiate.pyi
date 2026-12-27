@@ -223,17 +223,17 @@ def derivative(
     f: _FunctionNN[np.float64],
     x: float | npc.integer | np.bool,
     *,
-    args: _ToArgsND | onp.ToComplex = (),
-    kwargs: _ToKwargsND | None = None,
+    args: tuple[onp.ToScalar, ...] | onp.ToComplex = (),
+    kwargs: Mapping[str, onp.ToScalar] | None = None,
     tolerances: _Tolerances | None = None,
     maxiter: ConvertibleToInt = 10,
     order: ConvertibleToInt = 8,
-    initial_step: onp.ToFloat | onp.ToFloatND = 0.5,
+    initial_step: onp.ToFloat = 0.5,
     step_factor: onp.ToFloat = 2.0,
-    step_direction: onp.ToFloat | onp.ToFloatND = 0,
-    preserve_shape: bool = False,
-    callback: Callable[[Any], Unused] | None = None,
-) -> _DerivativeResult0D[np.float64] | Any: ...
+    step_direction: onp.ToFloat = 0,
+    preserve_shape: Literal[False] = False,
+    callback: Callable[[_DerivativeResult0D[np.float64]], Unused] | None = None,
+) -> _DerivativeResult0D[np.float64]: ...
 @overload  # Nd f64
 def derivative(
     f: _FunctionNN[np.float64],
@@ -255,17 +255,17 @@ def derivative[FloatT: npc.floating](
     f: _FunctionNN[FloatT],
     x: FloatT,
     *,
-    args: _ToArgsND | onp.ToComplex = (),
-    kwargs: _ToKwargsND | None = None,
+    args: tuple[onp.ToScalar, ...] | onp.ToComplex = (),
+    kwargs: Mapping[str, onp.ToScalar] | None = None,
     tolerances: _Tolerances | None = None,
     maxiter: ConvertibleToInt = 10,
     order: ConvertibleToInt = 8,
-    initial_step: onp.ToFloat | onp.ToFloatND = 0.5,
+    initial_step: onp.ToFloat = 0.5,
     step_factor: onp.ToFloat = 2.0,
-    step_direction: onp.ToFloat | onp.ToFloatND = 0,
-    preserve_shape: bool = False,
-    callback: Callable[[Any], Unused] | None = None,
-) -> _DerivativeResult0D[FloatT] | Any: ...
+    step_direction: onp.ToFloat = 0,
+    preserve_shape: Literal[False] = False,
+    callback: Callable[[_DerivativeResult0D[FloatT]], Unused] | None = None,
+) -> _DerivativeResult0D[FloatT]: ...
 @overload  # Nd <known>
 def derivative[FloatT: npc.floating](
     f: _FunctionNN[FloatT],
@@ -282,6 +282,22 @@ def derivative[FloatT: npc.floating](
     preserve_shape: bool = False,
     callback: Callable[[_DerivativeResultND[FloatT, tuple[Any, ...]]], Unused] | None = None,
 ) -> _DerivativeResultND[FloatT, tuple[Any, ...]]: ...
+@overload  # 0d, fallback
+def derivative[FloatT: npc.floating](
+    f: _FunctionNN[FloatT],
+    x: FloatT | float | npc.integer | np.bool,
+    *,
+    args: _ToArgsND | onp.ToComplex = (),
+    kwargs: _ToKwargsND | None = None,
+    tolerances: _Tolerances | None = None,
+    maxiter: ConvertibleToInt = 10,
+    order: ConvertibleToInt = 8,
+    initial_step: onp.ToFloat | onp.ToFloatND = 0.5,
+    step_factor: onp.ToFloat = 2.0,
+    step_direction: onp.ToFloat | onp.ToFloatND = 0,
+    preserve_shape: bool = False,
+    callback: Callable[[Any], Unused] | None = None,
+) -> _DerivativeResultND[FloatT, tuple[Any, ...]] | Any: ...
 
 #
 @overload  # array API
