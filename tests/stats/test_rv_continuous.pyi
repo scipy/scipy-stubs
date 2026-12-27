@@ -1,4 +1,4 @@
-from typing import Any, assert_type
+from typing import Any, assert_type, override
 
 import numpy as np
 import optype.numpy as onp
@@ -14,10 +14,17 @@ _shape_nd: tuple[int, ...]
 
 def _f2c(x: float, /) -> complex: ...
 
+class _ExponGen(rv_continuous):
+    @override
+    def _pdf(self, x: onp.ArrayND[np.float64], a: onp.ArrayND[np.float64]) -> onp.ArrayND[np.float64]: ...
+    @override
+    def _fitstart(self, data: onp.ArrayND[np.float64]) -> tuple[float, ...]: ...
+
 ###
 
 _mydist = rv_continuous(name="mydist")
 assert_type(rv_continuous(a=_i64, b=_f32, xtol=_f32), rv_continuous)
+assert_type(_ExponGen(name="expon"), _ExponGen)
 
 ###
 # rvs

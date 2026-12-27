@@ -1,4 +1,4 @@
-from typing import Any, assert_type
+from typing import Any, assert_type, override
 
 import numpy as np
 import optype.numpy as onp
@@ -14,6 +14,12 @@ _f64_1d: onp.Array1D[np.float64]
 _py_f_1d: tuple[float, ...]
 _n: int
 _shape_any: tuple[Any, ...]
+
+class _GeomGen(rv_discrete):
+    @override
+    def _cdf(self, x: onp.ArrayND[np.float64], p: onp.ArrayND[np.float64]) -> onp.ArrayND[np.float64]: ...
+
+assert_type(_GeomGen(name="geom"), _GeomGen)
 
 # mypy fails because it (still) doesn't support `__new__` returning something that isn't `Self` (if there's an `__init__`)
 assert_type(rv_discrete(values=(_i64_1d, _py_f_1d)), rv_sample[np.int64])  # type: ignore[assert-type]
