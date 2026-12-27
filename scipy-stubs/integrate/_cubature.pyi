@@ -79,8 +79,9 @@ def cubature[ArrayT: XPArray, VT, RT](
 @overload
 def cubature[VT, RT](
     f: (
-        Callable[Concatenate[onp.Array2D[np.float64], ...], onp.ToFloatND]
-        | Callable[[onp.Array2D[np.float64]], onp.ToFloatND]  # workaround for https://github.com/python/mypy/issues/22723
+        # workaround for https://github.com/python/mypy/issues/22723
+        Callable[Concatenate[onp.Array2D[np.float64], ...], onp.ToFloat | onp.ToFloatND]
+        | Callable[[onp.Array2D[np.float64]], onp.ToFloat | onp.ToFloatND]
     ),
     a: onp.ToFloat1D,
     b: onp.ToFloat1D,

@@ -18,9 +18,9 @@ type _Callback[ResultT] = Callable[[ResultT], Unused]
 
 # workaround for https://github.com/python/mypy/issues/22723
 type _Integrand[InT, OutT] = Callable[Concatenate[InT, ...], OutT] | Callable[[InT], OutT]
-type _IntegrandReal = _Integrand[onp.ArrayND[np.float64], onp.ToFloatND]
-type _IntegrandComplex = _Integrand[onp.ArrayND[np.float64] | onp.ArrayND[np.complex128], onp.ToComplexND]
-type _Summand = _Integrand[onp.ArrayND[np.float64], onp.ArrayND[npc.floating]]
+type _IntegrandReal = _Integrand[onp.ArrayND[np.float64], onp.ToFloat | onp.ToFloatND]
+type _IntegrandComplex = _Integrand[onp.ArrayND[np.float64] | onp.ArrayND[np.complex128], onp.ToComplex | onp.ToComplexND]
+type _Summand = _Integrand[onp.ArrayND[np.float64], onp.ToFloat | onp.ArrayND[npc.floating | npc.integer | np.bool]]
 
 _ResultT_co = TypeVar("_ResultT_co", covariant=True)
 _SuccessT_co = TypeVar("_SuccessT_co", covariant=True)

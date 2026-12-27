@@ -313,6 +313,8 @@ def _f_c160_n(x: npt.NDArray[np.float64]) -> onp.ArrayND[npc.complexfloating160]
 def _f_m64_n(x: npt.NDArray[np.float64]) -> onp.ArrayND[np.timedelta64]: ...
 def _f_obj_n(x: npt.NDArray[np.float64]) -> onp.ArrayND[np.object_]: ...
 def _f_f64_0n(x: npt.NDArray[np.float64]) -> np.float64 | npt.NDArray[np.float64]: ...
+def _f_py_0n(x: npt.NDArray[np.float64]) -> float | npt.NDArray[np.float64]: ...
+def _f_py_c_0n(x: npt.NDArray[np.float64]) -> complex | npt.NDArray[np.complex128]: ...
 
 # https://github.com/facebook/pyrefly/issues/3974
 assert_type(fixed_quad(_f_f16_1, 0.0, 1.0), tuple[np.float64, None])  # pyrefly:ignore[assert-type]
@@ -346,6 +348,8 @@ assert_type(fixed_quad(_f_f64_1, _f64_arr_0d, _f64_arr_0d), tuple[np.float64, No
 assert_type(fixed_quad(_f_f64_3, 0, 1), tuple[onp.ArrayND[np.float64] | Any, None])
 assert_type(fixed_quad(_f_c128_3, 0, 1), tuple[onp.ArrayND[np.complex128] | Any, None])
 assert_type(fixed_quad(_f_f80_3, 0, 1), tuple[onp.ArrayND[npc.floating80] | Any, None])
+assert_type(fixed_quad(_f_py_0n, 0, 1), tuple[onp.ArrayND[np.float64] | Any, None])
+assert_type(fixed_quad(_f_py_c_0n, 0, 1), tuple[onp.ArrayND[np.complex128] | Any, None])
 assert_type(fixed_quad(xp.sin, xp.asarray(0.0), 1.0), tuple[Array, None])
 assert_type(fixed_quad(xp.sin, 0.0, xp.asarray(1.0)), tuple[Array, None])
 

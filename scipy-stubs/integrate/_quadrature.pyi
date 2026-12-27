@@ -488,7 +488,7 @@ def fixed_quad(
 ) -> tuple[onp.Array1D[np.float64], None]: ...
 @overload  # (1d f64) -> Nd f64
 def fixed_quad(
-    func: _FixedQuadFunc[onp.ToFloat64_ND], a: _Limit, b: _Limit, args: tuple[object, ...] = (), n: int = 5
+    func: _FixedQuadFunc[onp.ToFloat64 | onp.ToFloat64_ND], a: _Limit, b: _Limit, args: tuple[object, ...] = (), n: int = 5
 ) -> tuple[onp.ArrayND[np.float64] | Any, None]: ...
 @overload  # (1d f64) -> ?d ~c64 | ~c128
 def fixed_quad(
@@ -516,7 +516,7 @@ def fixed_quad(
 ) -> tuple[onp.Array1D[np.complex128], None]: ...
 @overload  # (1d f64) -> Nd ~c64 | ~c128
 def fixed_quad(
-    func: _FixedQuadFunc[onp.ToArrayND[op.JustComplex, np.complex64 | np.complex128]],
+    func: _FixedQuadFunc[onp.ToJustComplex128 | onp.ToArrayND[op.JustComplex, np.complex64 | np.complex128]],
     a: _Limit,
     b: _Limit,
     args: tuple[object, ...] = (),

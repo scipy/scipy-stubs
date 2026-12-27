@@ -12,6 +12,7 @@ from scipy.integrate import cubature
 ###
 
 def _f(x: npt.NDArray[np.float64]) -> npt.NDArray[np.float64]: ...
+def _f_0nd(x: float | npt.NDArray[np.float64]) -> float | npt.NDArray[np.float64]: ...
 
 _ex: ThreadPoolExecutor
 
@@ -30,4 +31,5 @@ assert_type(_r.rtol, float)
 assert_type(cubature(_f, [0], [1], workers=_ex.map).estimate, onp.ArrayND[np.float64] | Any)
 assert_type(cubature(lambda x: x, [0], [1]).estimate, onp.ArrayND[np.float64] | Any)
 assert_type(cubature(_f, [0], [1], max_subdivisions=None).subdivisions, int)
+assert_type(cubature(_f_0nd, [0], [1]).estimate, onp.ArrayND[np.float64] | Any)
 assert_type(cubature(lambda x: xp.sum(x, axis=-1), xp.zeros(2), xp.ones(2)).estimate, Array)
