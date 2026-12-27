@@ -73,6 +73,7 @@ assert_type(epps_singleton_2samp(_f64_1d, _f64_nd), Epps_Singleton_2sampResult[n
 assert_type(epps_singleton_2samp(_f32_nd, _f32_nd), Epps_Singleton_2sampResult[np.float32 | Any])  # pyrefly:ignore[assert-type]
 assert_type(epps_singleton_2samp(_f32_1d, _f32_nd), Epps_Singleton_2sampResult[np.float32 | Any])  # pyrefly:ignore[assert-type]
 assert_type(epps_singleton_2samp(xp.arange(8.0), xp.arange(8.0)), Epps_Singleton_2sampResult[Array])
+assert_type(epps_singleton_2samp(_f64_2d, _f64_2d, axis=None), Epps_Singleton_2sampResult[np.float64])
 
 # cramervonmises
 
@@ -90,6 +91,7 @@ assert_type(cramervonmises(_f64_1d, "norm").pvalue, np.float64)
 
 assert_type(cramervonmises(_f64_nd, _cdf), CramerVonMisesResult[np.float64 | Any])  # pyrefly:ignore[assert-type]
 assert_type(cramervonmises(xp.ones(3), xp.abs), CramerVonMisesResult[Array])
+assert_type(cramervonmises(_f32_2d, "norm", axis=None), CramerVonMisesResult[np.float64])
 
 # cramervonmises_2samp
 
@@ -113,6 +115,7 @@ assert_type(cramervonmises_2samp(_f64_1d, _f64_nd), CramerVonMisesResult[np.floa
 assert_type(cramervonmises_2samp(_f32_nd, _f32_nd), CramerVonMisesResult[np.float32 | Any])  # pyrefly:ignore[assert-type]
 assert_type(cramervonmises_2samp(_f32_1d, _f32_nd), CramerVonMisesResult[np.float32 | Any])  # pyrefly:ignore[assert-type]
 assert_type(cramervonmises_2samp(xp.arange(8.0), xp.arange(8.0)), CramerVonMisesResult[Array])
+assert_type(cramervonmises_2samp(_i64_2d, _i64_2d, axis=None), CramerVonMisesResult[np.float64])
 
 # poisson_means_test
 

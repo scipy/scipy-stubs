@@ -79,4 +79,6 @@ assert_type(linregress(_f32_2d, _f64_2d, keepdims=True).slope, onp.ArrayND[np.fl
 
 _slope, _intercept, _rvalue, _pvalue, _stderr = linregress(_f64_1d, _f64_1d)
 assert_type(linregress(xp.arange(8.0), xp.arange(8.0)), LinregressResult[Array])
+assert_type(linregress(_py_i_1d, _py_i_1d, keepdims=True).slope, onp.ArrayND[np.float64])
+assert_type(linregress(_py_i_1d, _py_i_1d, axis=None).slope, np.float64)
 assert_type(_stderr, np.float64)

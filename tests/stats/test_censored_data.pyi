@@ -32,6 +32,14 @@ _f64_2d: onp.Array2D[np.float64]
 assert_type(
     CensoredData(_py_f_1d, right=_py_f_1d, interval=_py_f_2d), CensoredData[np.float64, np.float64, np.float64, np.float64]
 )
+assert_type(
+    CensoredData(_c128_1d, left=_f64_1d, right=_f64_1d, interval=_f64_2d),
+    CensoredData[np.complex128, np.float64, np.float64, np.float64],
+)
+assert_type(CensoredData(_f64_1d) - 1.0, CensoredData[np.float64, np.float64, np.float64, np.float64])
+assert_type(CensoredData(_f64_1d) - 1j, CensoredData[np.complex128, np.complex128, np.complex128, np.complex128])
+assert_type(CensoredData(_f64_1d) / 2.0, CensoredData[np.float64, np.float64, np.float64, np.float64])
+assert_type(CensoredData(_f64_1d) / 2j, CensoredData[np.complex128, np.complex128, np.complex128, np.complex128])
 
 # left_censored
 assert_type(CensoredData.left_censored(_py_f_1d, _py_b_1d), _LeftCensored[np.float64])
