@@ -788,7 +788,9 @@ def approx_fprime(
 @overload  # f: ?d  (workaround)
 def approx_fprime(
     xk: onp.ToFloat1D,
-    f: _Fn1_1d[onp.ArrayND[npc.floating64 | npc.floating32 | npc.floating16 | npc.integer | np.bool, _JustAnyShape]],
+    f: _Fn1_1d[
+        onp.ToFloat64 | onp.ArrayND[npc.floating64 | npc.floating32 | npc.floating16 | npc.integer | np.bool, _JustAnyShape]
+    ],
     epsilon: onp.ToFloat | onp.ToFloat1D = ...,
     *args: object,
 ) -> onp.ArrayND[np.float64]: ...
