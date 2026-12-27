@@ -59,6 +59,8 @@ _f64_0d_or_2d: float | onp.Array2D[np.float64]
 
 _any_nd: onp.ArrayND[Any]
 
+_uniform_0d_f32: Uniform[_0d, np.float32]
+_uniform_1d_f32: Uniform[_1d, np.float32]
 _uniform_0d_f64: Uniform[_0d, np.float64]
 _uniform_1d_f64: Uniform[_1d, np.float64]
 _uniform_2d_f64: Uniform[_2d, np.float64]
@@ -228,6 +230,7 @@ assert_type(_uniform_1d_f64.logcdf(0.2, _f64_nd), onp.ArrayND[np.complex128 | An
 assert_type(-_uniform_0d_f64, ShiftedScaledDistribution[Uniform[_0d, np.float64], np.float64, _0d])
 assert_type(-_uniform_1d_f64, ShiftedScaledDistribution[Uniform[_1d, np.float64], np.float64, _1d])
 assert_type(-_uniform_2d_f64, ShiftedScaledDistribution[Uniform[_2d, np.float64], np.float64, _2d])
+assert_type(-_uniform_1d_f32, ShiftedScaledDistribution[Uniform[_1d, np.float32], np.float32, _1d])
 
 # __add__
 assert_type(_uniform_1d_f64 + 1.0, ShiftedScaledDistribution[Uniform[_1d, np.float64], np.float64, _1d])
@@ -238,6 +241,8 @@ assert_type(_uniform_1d_f64 + _py_f_1d, ShiftedScaledDistribution[Uniform[_1d, n
 assert_type(_uniform_1d_f64 + _f64_2d, ShiftedScaledDistribution[Uniform[_1d, np.float64], np.float64, _2d])
 assert_type(_uniform_2d_f64 + _f64_3d, ShiftedScaledDistribution[Uniform[_2d, np.float64], np.float64, _3d])
 assert_type(_uniform_2d_f64 + _f64_4d, ShiftedScaledDistribution[Uniform[_2d, np.float64], np.float64, tuple[Any, ...]])
+assert_type(_uniform_1d_f32 + 1.0, ShiftedScaledDistribution[Uniform[_1d, np.float32], np.float32, _1d])
+assert_type((_uniform_0d_f32 + 1.0).mean(), np.float32)
 
 # loc
 assert_type((_uniform_0d_f64 + _f64_1d).loc, onp.Array1D[np.float64])
@@ -245,16 +250,20 @@ assert_type((_uniform_0d_f64 + _f64_nd).loc, Any)
 
 # __sub__ (same as __add__)
 assert_type(_uniform_2d_f64 - 1.0, ShiftedScaledDistribution[Uniform[_2d, np.float64], np.float64, _2d])
+assert_type(_uniform_1d_f32 - 1.0, ShiftedScaledDistribution[Uniform[_1d, np.float32], np.float32, _1d])
 
 # __mul__ (same as __add__)
 assert_type(_uniform_1d_f64 * 2.0, ShiftedScaledDistribution[Uniform[_1d, np.float64], np.float64, _1d])
+assert_type(_uniform_1d_f32 * 2.0, ShiftedScaledDistribution[Uniform[_1d, np.float32], np.float32, _1d])
 
 # __truediv__ (same as __add__)
 assert_type(_uniform_3d_f64 / 2.0, ShiftedScaledDistribution[Uniform[_3d, np.float64], np.float64, _3d])
+assert_type(_uniform_1d_f32 / 2.0, ShiftedScaledDistribution[Uniform[_1d, np.float32], np.float32, _1d])
 
 # __rtruediv__
 assert_type(1 / _uniform_1d_f64, MonotonicTransformedDistribution[Uniform[_1d, np.float64], _1d])
 assert_type(2 / _uniform_1d_f64, ContinuousDistribution[np.float64, _1d])
+assert_type(2 / _uniform_1d_f32, ContinuousDistribution[np.float32, _1d])
 assert_type(_f32 / _uniform_1d_f64, ContinuousDistribution[np.float64 | Any, _1d])
 assert_type(_f64_1d / _uniform_0d_f64, ContinuousDistribution[np.float64 | Any, tuple[Any, ...]])
 
@@ -317,6 +326,7 @@ assert_type(abs(_uniform_2d_f64), FoldedDistribution[Uniform[_2d, np.float64], n
 assert_type(abs(_uniform_3d_f64), FoldedDistribution[Uniform[_3d, np.float64], np.float64, _3d])
 assert_type(abs(_uniform_1nd_f64), FoldedDistribution[Uniform[_1nd, np.float64], np.float64, _1nd])
 assert_type(abs(_uniform_nd_f64), FoldedDistribution[Uniform[tuple[Any, ...], np.float64], np.float64, tuple[Any, ...]])
+assert_type(abs(_uniform_1d_f32), FoldedDistribution[Uniform[_1d, np.float32], np.float32, _1d])
 
 # Mixture
 assert_type(Mixture([_uniform_0d_f64, _uniform_0d_f64]), Mixture[np.float64])
