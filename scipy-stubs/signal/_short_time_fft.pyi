@@ -27,11 +27,7 @@ type _FFTMode = Literal[_FFTMode1, _FFTMode2]
 type _ScaleTo = Literal["magnitude", "psd"]
 type _Scaling = Literal[_ScaleTo, "unitary"]
 
-type _Detr = (
-    Literal["linear", "constant"]
-    | Callable[[onp.ArrayND[np.float64]], onp.ToComplexND]
-    | Callable[[onp.ArrayND[np.complex128]], onp.ToComplexND]
-)
+type _Detr = Literal["linear", "constant"] | Callable[[onp.ArrayND[Any]], onp.ToComplexND]
 
 # workaround for non-overload-spec-compliant type-checkers
 type _JustAnyShape = tuple[Never, Never, Never, Never]
