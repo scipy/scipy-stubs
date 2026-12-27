@@ -12,8 +12,8 @@ from ._zeros_py import RootResults
 __all__ = ["root_scalar"]
 
 type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
-type _ToFloat2 = tuple[onp.ToFloat, onp.ToFloat]
-type _ToFloat3 = tuple[onp.ToFloat, onp.ToFloat, onp.ToFloat]
+type _ToFloat2 = tuple[_ToFloat0D, _ToFloat0D]
+type _ToFloat3 = tuple[_ToFloat0D, _ToFloat0D, _ToFloat0D]
 
 _RT2_co = TypeVar("_RT2_co", bound=_ToFloat2 | _ToFloat3, default=_ToFloat2 | _ToFloat3, covariant=True)
 
