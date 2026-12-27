@@ -339,7 +339,7 @@ def fixed_point[OutT: onp.ToComplex](
 ) -> OutT: ...
 @overload  # 1-d real
 def fixed_point(
-    func: _Fun[_Float1D, onp.ToFloat1D],
+    func: _Fun[_Float1D, onp.Array1D[npc.floating | npc.integer]],
     x0: onp.ToFloatStrict1D,
     args: tuple[object, ...] = (),
     xtol: onp.ToFloat = 1e-8,
@@ -348,7 +348,7 @@ def fixed_point(
 ) -> _Float1D: ...
 @overload  # 1-d complex
 def fixed_point(
-    func: _Fun[onp.Array1D[np.complex128], onp.ToComplex1D],
+    func: _Fun[onp.Array1D[np.complex128], onp.Array1D[npc.number]],
     x0: onp.ToJustComplexStrict1D,
     args: tuple[object, ...] = (),
     xtol: onp.ToFloat = 1e-8,
@@ -357,7 +357,7 @@ def fixed_point(
 ) -> onp.Array1D[np.complex128]: ...
 @overload  # 2-d real
 def fixed_point(
-    func: _Fun[_Float2D, onp.ToFloat2D],
+    func: _Fun[_Float2D, onp.Array2D[npc.floating | npc.integer]],
     x0: onp.ToFloatStrict2D,
     args: tuple[object, ...] = (),
     xtol: onp.ToFloat = 1e-8,
@@ -366,7 +366,7 @@ def fixed_point(
 ) -> _Float2D: ...
 @overload  # 2-d complex
 def fixed_point(
-    func: _Fun[onp.Array2D[np.complex128], onp.ToComplex2D],
+    func: _Fun[onp.Array2D[np.complex128], onp.Array2D[npc.number]],
     x0: onp.ToJustComplexStrict2D,
     args: tuple[object, ...] = (),
     xtol: onp.ToFloat = 1e-8,
@@ -375,7 +375,7 @@ def fixed_point(
 ) -> onp.Array2D[np.complex128]: ...
 @overload  # 3-d real
 def fixed_point(
-    func: _Fun[onp.Array3D[np.float64], onp.ToFloat3D],
+    func: _Fun[onp.Array3D[np.float64], onp.Array3D[npc.floating | npc.integer]],
     x0: onp.ToFloatStrict3D,
     args: tuple[object, ...] = (),
     xtol: onp.ToFloat = 1e-8,
@@ -384,7 +384,7 @@ def fixed_point(
 ) -> onp.Array3D[np.float64]: ...
 @overload  # 3-d complex
 def fixed_point(
-    func: _Fun[onp.Array3D[np.complex128], onp.ToComplex3D],
+    func: _Fun[onp.Array3D[np.complex128], onp.Array3D[npc.number]],
     x0: onp.ToJustComplexStrict3D,
     args: tuple[object, ...] = (),
     xtol: onp.ToFloat = 1e-8,
@@ -393,7 +393,7 @@ def fixed_point(
 ) -> onp.Array3D[np.complex128]: ...
 @overload  # N-d real
 def fixed_point(
-    func: _Fun[onp.ArrayND[np.float64], onp.ToFloatND],
+    func: _Fun[onp.ArrayND[np.float64], onp.ArrayND[npc.floating | npc.integer]],
     x0: onp.ToFloatND,
     args: tuple[object, ...] = (),
     xtol: onp.ToFloat = 1e-8,
@@ -402,7 +402,7 @@ def fixed_point(
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # N-d complex
 def fixed_point(
-    func: _Fun[onp.ArrayND[np.complex128], onp.ToComplexND],
+    func: _Fun[onp.ArrayND[np.complex128], onp.ArrayND[npc.number]],
     x0: onp.ToJustComplexND,
     args: tuple[object, ...] = (),
     xtol: onp.ToFloat = 1e-8,
