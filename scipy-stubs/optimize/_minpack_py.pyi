@@ -19,6 +19,9 @@ __all__ = ["curve_fit", "fixed_point", "fsolve", "leastsq"]
 # workaround for https://github.com/python/mypy/issues/22723
 type _Fun[XT, FT] = Callable[Concatenate[XT, ...], FT] | Callable[[XT], FT]
 
+type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
+type _ToComplex0D = onp.ToComplex | onp.Array0D[npc.number | np.bool]
+
 type _Float1D = onp.Array1D[np.float64]
 type _Float2D = onp.Array2D[np.float64]
 
@@ -301,7 +304,7 @@ def fixed_point[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # 0-d real, method="del2"  (default)
 def fixed_point(
-    func: _Fun[np.float64, onp.ToFloat] | _Fun[float, onp.ToFloat],
+    func: _Fun[np.float64, _ToFloat0D] | _Fun[float, _ToFloat0D],
     x0: onp.ToFloat,
     args: tuple[object, ...] = (),
     xtol: onp.ToFloat = 1e-8,
@@ -309,7 +312,7 @@ def fixed_point(
     method: Literal["del2"] = "del2",
 ) -> onp.Array0D[np.float64]: ...
 @overload  # 0-d real, method="iteration"
-def fixed_point[OutT: onp.ToFloat](
+def fixed_point[OutT: _ToFloat0D](
     func: _Fun[np.float64, OutT] | _Fun[float, OutT],
     x0: onp.ToFloat,
     args: tuple[object, ...] = (),
@@ -320,7 +323,7 @@ def fixed_point[OutT: onp.ToFloat](
 ) -> OutT: ...
 @overload  # 0-d complex, method="del2"  (default)
 def fixed_point(
-    func: _Fun[np.complex128, onp.ToComplex] | _Fun[complex, onp.ToComplex],
+    func: _Fun[np.complex128, _ToComplex0D] | _Fun[complex, _ToComplex0D],
     x0: onp.ToJustComplex,
     args: tuple[object, ...] = (),
     xtol: onp.ToFloat = 1e-8,
@@ -328,7 +331,7 @@ def fixed_point(
     method: Literal["del2"] = "del2",
 ) -> onp.Array0D[np.complex128]: ...
 @overload  # 0-d complex, method="iteration"
-def fixed_point[OutT: onp.ToComplex](
+def fixed_point[OutT: _ToComplex0D](
     func: _Fun[np.complex128, OutT] | _Fun[complex, OutT],
     x0: onp.ToJustComplex,
     args: tuple[object, ...] = (),

@@ -20,7 +20,8 @@ type _ToF64 = npc.floating64 | npc.floating32 | npc.floating16 | npc.integer | n
 
 type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
 type _Fun0D = Callable[Concatenate[float, ...], _ToFloat0D] | Callable[Concatenate[np.float64, ...], _ToFloat0D]
-type _FunComplex0D = Callable[Concatenate[complex, ...], onp.ToComplex] | Callable[Concatenate[np.complex128, ...], onp.ToComplex]
+type _ToComplex0D = onp.ToComplex | onp.Array0D[npc.number | np.bool]
+type _FunComplex0D = Callable[Concatenate[complex, ...], _ToComplex0D] | Callable[Concatenate[np.complex128, ...], _ToComplex0D]
 # workaround for https://github.com/python/mypy/issues/22723
 type _FunND[ShapeT: tuple[int, ...]] = (
     Callable[Concatenate[onp.Array[ShapeT, np.float64], ...], onp.ToFloatND]
