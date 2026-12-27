@@ -83,7 +83,7 @@ class _MinimizeMethodFun[ResultT: _OptimizeResult[Any]](Protocol):
 @type_check_only
 class _MinimizeScalarMethodFun(Protocol[_MinimizeScalarResultT_co]):
     def __call__(
-        self, fun: _Fun0D[onp.ToFloat], /, *, args: tuple[object, ...], bracket: onp.ToFloat1D, bounds: onp.ToFloat1D
+        self, fun: Callable[Concatenate[float, ...], float], /, *, args: tuple[Any, ...], bracket: Any, bounds: Any
     ) -> _MinimizeScalarResultT_co: ...
 
 @type_check_only

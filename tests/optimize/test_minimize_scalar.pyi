@@ -13,6 +13,9 @@ def _f_args(x: float, a: float, /) -> float: ...
 def _custmin(
     fun: Callable[..., object], args: tuple[object, ...] = (), bracket: object = None, bounds: object = None
 ) -> OptimizeResult: ...
+def _custmin_float(
+    fun: Callable[..., float], bracket: tuple[float, float] | None, args: tuple[float, ...] = (), **options: object
+) -> OptimizeResult: ...
 
 _bracket: None
 _bounds: tuple[float, float]
@@ -53,4 +56,5 @@ _res = minimize_scalar(_f_nd, bounds=_bounds)
 
 assert_type(minimize_scalar(_f, _bracket, _bounds, (), _custmin), OptimizeResult)
 assert_type(minimize_scalar(_f, bracket=_f64_1d, method=_custmin), OptimizeResult)
+assert_type(minimize_scalar(_f, bracket=_bounds, method=_custmin_float), OptimizeResult)
 _res = minimize_scalar(_f, options=_options)
