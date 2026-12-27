@@ -17,7 +17,7 @@ type _Fn[T] = Callable[Concatenate[onp.Array1D[np.float64], ...], T] | Callable[
 type _FMinResult = tuple[onp.Array1D[np.float64], float, _InfoDict]
 
 type _ToFloatOr1D = onp.ToFloat | onp.ToFloat1D
-type _ToFloatAnd1D = tuple[_ToFloatOr1D, onp.ToFloat1D]
+type _ToFloatAnd1D = tuple[_ToFloatOr1D, _ToFloatOr1D]
 
 @type_check_only
 class _InfoDict(TypedDict, closed=True):
@@ -66,7 +66,7 @@ def fmin_l_bfgs_b(
 def fmin_l_bfgs_b(
     func: _Fn[_ToFloatOr1D],
     x0: _ToFloatOr1D,
-    fprime: _Fn[onp.ToFloat1D],
+    fprime: _Fn[_ToFloatOr1D],
     args: tuple[object, ...] | list[Any] = (),
     approx_grad: onp.ToFalse = 0,
     bounds: _ToBounds | None = None,

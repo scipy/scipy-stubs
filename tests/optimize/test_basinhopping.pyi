@@ -60,3 +60,4 @@ assert_type(basinhopping(_fn_f64_1d_jac, _f64_1d, minimizer_kwargs=_kwargs_jac).
 assert_type(basinhopping(_fn_f64_1d_vec, _f64_1d).x, onp.Array1D[np.float64])
 assert_type(basinhopping(_fn_f64_1d_vec_jac, _f64_1d, minimizer_kwargs={"jac": True}).x, onp.Array1D[np.float64])
 assert_type(basinhopping(_fn_f64_1d, _f64_1d, _i64, interval=_i64, niter_success=_i64).x, onp.Array1D[np.float64])
+assert_type(basinhopping(_fn_f64_1d, _f64_1d, minimizer_kwargs={"jac": _fn_f64_1d}).x, onp.Array1D[np.float64])

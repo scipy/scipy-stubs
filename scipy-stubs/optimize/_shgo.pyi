@@ -42,7 +42,7 @@ class _SHGOOptionsBase(TypedDict, total=False):
 
 @type_check_only
 class _SHGOOptions(_SHGOOptionsBase):
-    jac: NotRequired[_Fun1D[onp.ToFloat1D] | bool]  # gradient
+    jac: NotRequired[_Fun1D[onp.ToFloat | onp.ToFloat1D] | bool]  # gradient
 
 @type_check_only
 class _SHGOOptionsJac(_SHGOOptionsBase):

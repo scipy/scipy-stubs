@@ -131,6 +131,7 @@ assert_type(approx_fprime([1.0, 2.0], _f_nd), _FloatND)
 
 assert_type(check_grad(_f, _grad, [1.0, 2.0]), _Float)
 assert_type(check_grad(_f_vec, _hess, _x0), _Float)
+assert_type(check_grad(_f, _f, [1.0]), _Float)
 assert_type(check_grad(_f, _grad, [1.0, 2.0], seed=0), _Float)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 ###
