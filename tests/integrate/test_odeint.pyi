@@ -17,6 +17,8 @@ def _pend_ty(t: float, y: npt.NDArray[np.floating[Any]], b: float, c: float) -> 
 @type_check_only
 def _f_0d(y: npt.NDArray[np.float64], t: float) -> float: ...
 @type_check_only
+def _f_0d_f32(y: npt.NDArray[np.float64], t: float) -> np.float32: ...
+@type_check_only
 def _jac_1d(y: npt.NDArray[np.float64], t: float) -> list[float]: ...
 
 _y0: list[float] = ...
@@ -61,3 +63,4 @@ odeint(_pend_ty, _y0, _t, args=(_b, _c))  # type: ignore[arg-type]  # pyright: i
 assert_type(odeint(_f_0d, 1.0, _t, Dfun=_f_0d), _MatF64)
 assert_type(odeint(_f_0d, 1.0, _t, Dfun=_jac_1d), _MatF64)
 assert_type(odeint(_f_0d, _f32, _t), _MatF64)
+assert_type(odeint(_f_0d_f32, 1.0, _t, Dfun=_f_0d_f32), _MatF64)
