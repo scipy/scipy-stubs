@@ -48,6 +48,7 @@ assert_type(AAA(_c160_1d, _c160_1d), AAA[npc.complexfloating160])
 assert_type(AAA(_i64_1d, _c64_1d), AAA[Any])
 assert_type(AAA(_f64_1d, _c64_1d), AAA[Any])
 assert_type(AAA(_f64_1d, _f64_1d, return_best=True), AAA[np.float64])
+assert_type(AAA(_f64_1d, _c128_1d), AAA[np.complex128])
 
 assert_type(_aaa(1), onp.ArrayND[np.float64])
 assert_type(_aaa([1]), onp.ArrayND[np.float64])
@@ -110,6 +111,8 @@ assert_type(FloaterHormannInterpolator(_f64_1d, _f64_nd)(_f64_1d), onp.ArrayND[n
 assert_type(_fhi(1), onp.ArrayND[np.float64])
 assert_type(_fhi(1.0), onp.ArrayND[np.float64])
 assert_type(_fhi(1j), onp.ArrayND[np.complex128])
+assert_type(FloaterHormannInterpolator(_f16_1d, _f16_1d)(1.0), onp.ArrayND[np.float64 | Any])
+assert_type(FloaterHormannInterpolator(_f16_1d, _f16_1d)(1j), onp.ArrayND[np.complex128 | Any])
 
 assert_type(_fhi.residues(), onp.Array2D[np.complex64])
 assert_type(_fhi.poles(), onp.Array1D[np.complex64])

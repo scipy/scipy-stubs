@@ -20,6 +20,8 @@ _l1d_f: list[float]
 _l1d_c: list[complex]
 _l2d_f: list[list[float]]
 _l2d_c: list[list[complex]]
+_l3d_f: list[list[list[float]]]
+_l3d_c: list[list[list[complex]]]
 _llc: LowLevelCallable
 
 _rbf_f1 = RBFInterpolator(_y2d, _d1d_f)
@@ -50,6 +52,8 @@ assert_type(RBFInterpolator(_y2d, _l1d_f), RBFInterpolator[np.float64, tuple[int
 assert_type(RBFInterpolator(_y2d, _l1d_c), RBFInterpolator[np.complex128, tuple[int]])
 assert_type(RBFInterpolator(_y2d, _l2d_f), RBFInterpolator[np.float64, tuple[int, int]])
 assert_type(RBFInterpolator(_y2d, _l2d_c), RBFInterpolator[np.complex128, tuple[int, int]])
+assert_type(RBFInterpolator(_y2d, _l3d_f), RBFInterpolator[np.float64, tuple[int, int, int]])
+assert_type(RBFInterpolator(_y2d, _l3d_c), RBFInterpolator[np.complex128, tuple[int, int, int]])
 
 assert_type(RBFInterpolator(_y2d, _d1d_f, kernel="matern1_2", epsilon=1.0), RBFInterpolator[np.float64, tuple[int]])
 assert_type(RBFInterpolator(_y2d, _d1d_f, kernel=_llc, epsilon=1.0, degree=0), RBFInterpolator[np.float64, tuple[int]])

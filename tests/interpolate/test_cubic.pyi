@@ -15,7 +15,12 @@ _x_1d: onp.Array1D[np.float64]
 _y_1d: onp.Array1D[np.float64]
 _y_1d_c: onp.Array1D[np.complex128]
 _y_2d: onp.Array2D[np.float64]
+_y_2d_c: onp.Array2D[np.complex128]
+_y_3d: onp.Array3D[np.float64]
+_y_3d_c: onp.Array3D[np.complex128]
 _y_nd: onp.ArrayND[np.float64]
+_y_nd_c: onp.ArrayND[np.complex128]
+_y_1d_fc: onp.Array1D[np.float64 | np.complex128]
 
 ###
 # CubicHermiteSpline
@@ -32,6 +37,12 @@ assert_type(_chs_2d, CubicHermiteSpline[np.float64, tuple[int]])
 _chs_nd = CubicHermiteSpline(_x_1d, _y_nd, _y_nd)
 assert_type(_chs_nd, CubicHermiteSpline[np.float64])
 
+assert_type(CubicHermiteSpline(_x_1d, _y_2d_c, _y_2d_c), CubicHermiteSpline[np.complex128, tuple[int]])
+assert_type(CubicHermiteSpline(_x_1d, _y_3d, _y_3d), CubicHermiteSpline[np.float64])
+assert_type(CubicHermiteSpline(_x_1d, _y_3d_c, _y_3d_c), CubicHermiteSpline[np.complex128])
+assert_type(CubicHermiteSpline(_x_1d, _y_nd_c, _y_nd_c), CubicHermiteSpline[np.complex128])
+assert_type(CubicHermiteSpline(_x_1d, _y_1d_fc, _y_1d_fc), CubicHermiteSpline[Any])
+
 ###
 # PchipInterpolator
 
@@ -42,6 +53,8 @@ _pchip_2d = PchipInterpolator(_x_1d, _y_2d)
 assert_type(_pchip_2d, PchipInterpolator[tuple[int]])
 
 assert_type(PchipInterpolator(_x_1d, _y_1d, extrapolate="periodic"), PchipInterpolator[tuple[()]])
+assert_type(PchipInterpolator(_x_1d, _y_3d), PchipInterpolator)
+assert_type(PchipInterpolator(_x_1d, _y_nd), PchipInterpolator)
 
 ###
 # Akima1DInterpolator
@@ -53,6 +66,9 @@ _akima_makima = Akima1DInterpolator(_x_1d, _y_1d, method="makima")
 assert_type(_akima_makima, Akima1DInterpolator[tuple[()]])
 
 assert_type(Akima1DInterpolator(_x_1d, _y_1d, extrapolate="periodic"), Akima1DInterpolator[tuple[()]])
+assert_type(Akima1DInterpolator(_x_1d, _y_2d), Akima1DInterpolator[tuple[int]])
+assert_type(Akima1DInterpolator(_x_1d, _y_3d), Akima1DInterpolator)
+assert_type(Akima1DInterpolator(_x_1d, _y_nd), Akima1DInterpolator)
 
 ###
 # CubicSpline
@@ -89,10 +105,16 @@ assert_type(_cs_bc_c, CubicSpline[Any])
 _cs_bc_c_2d = CubicSpline(_x_1d, _y_2d, bc_type=("natural", (1, [0, 1j])))
 assert_type(_cs_bc_c_2d, CubicSpline[Any])
 
+assert_type(CubicSpline(_x_1d, _y_2d_c), CubicSpline[np.complex128, tuple[int]])
+assert_type(CubicSpline(_x_1d, _y_3d), CubicSpline[np.float64])
+assert_type(CubicSpline(_x_1d, _y_3d_c), CubicSpline[np.complex128])
+assert_type(CubicSpline(_x_1d, _y_nd_c), CubicSpline[np.complex128])
+
 ###
 # pchip_interpolate
 
 assert_type(pchip_interpolate(_x_1d, _y_1d, 0.5), onp.ArrayND[np.float64])
 assert_type(pchip_interpolate(_x_1d, _y_1d, _x_1d), onp.ArrayND[np.float64])
+assert_type(pchip_interpolate(_x_1d, _y_1d, 0.5, der=[0, 1]), list[onp.ArrayND[np.float64]])
 assert_type(pchip_interpolate(xp.arange(5.0), xp.arange(5.0), 0.5), Array)
 assert_type(pchip_interpolate(xp.arange(5.0), xp.arange(5.0), 0.5, der=[0, 1]), list[Array])
