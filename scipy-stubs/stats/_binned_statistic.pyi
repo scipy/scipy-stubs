@@ -19,8 +19,8 @@ type _StatFunc[ScalarT: npc.inexact, ToT] = Callable[[onp.Array1D[ScalarT]], ToT
 
 type _JustAnyShape = tuple[Never, Never, Never, Never]  # workaround for https://github.com/microsoft/pyright/issues/10232
 
-type _ToFloatOrND = onp.ToFloat | onp.ToFloatND
-type _ToComplexOrND = onp.ToComplex | onp.ToComplexND
+type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
+type _ToComplex0D = onp.ToComplex | onp.Array0D[npc.number | np.bool]
 
 type _AsF64 = npc.floating64 | npc.floating32 | npc.floating16 | npc.integer | np.bool
 type _AsC128 = npc.complexfloating128 | npc.complexfloating64
@@ -69,7 +69,7 @@ def binned_statistic(
 def binned_statistic(
     x: onp.ToFloat1D,
     values: onp.ArrayND[_AsF64, _JustAnyShape],
-    statistic: _StatisticPromoted | _StatFunc[np.float64, _ToFloatOrND] = "mean",
+    statistic: _StatisticPromoted | _StatFunc[np.float64, _ToFloat0D] = "mean",
     bins: _ToBins = 10,
     range: _ToRange = None,
 ) -> BinnedStatisticResult[np.float64]: ...
@@ -77,7 +77,7 @@ def binned_statistic(
 def binned_statistic(
     x: onp.ToFloat1D,
     values: onp.ArrayND[_AsC128, _JustAnyShape],
-    statistic: _StatisticPromoted | _StatFunc[np.complex128, _ToComplexOrND] = "mean",
+    statistic: _StatisticPromoted | _StatFunc[np.complex128, _ToComplex0D] = "mean",
     bins: _ToBins = 10,
     range: _ToRange = None,
 ) -> BinnedStatisticResult[np.complex128]: ...
@@ -101,7 +101,7 @@ def binned_statistic(
 def binned_statistic(
     x: onp.ToFloat1D,
     values: onp.ToArrayStrict1D[float, _AsF64],
-    statistic: _StatisticPromoted | _StatFunc[np.float64, _ToFloatOrND] = "mean",
+    statistic: _StatisticPromoted | _StatFunc[np.float64, _ToFloat0D] = "mean",
     bins: _ToBins = 10,
     range: _ToRange = None,
 ) -> BinnedStatisticResult[np.float64, tuple[int]]: ...
@@ -109,7 +109,7 @@ def binned_statistic(
 def binned_statistic(
     x: onp.ToFloat1D,
     values: onp.ToArrayStrict1D[op.JustComplex, _AsC128],
-    statistic: _StatisticPromoted | _StatFunc[np.complex128, _ToComplexOrND] = "mean",
+    statistic: _StatisticPromoted | _StatFunc[np.complex128, _ToComplex0D] = "mean",
     bins: _ToBins = 10,
     range: _ToRange = None,
 ) -> BinnedStatisticResult[np.complex128, tuple[int]]: ...
@@ -133,7 +133,7 @@ def binned_statistic(
 def binned_statistic(
     x: onp.ToFloat1D,
     values: onp.ToArrayStrict2D[float, _AsF64],
-    statistic: _StatisticPromoted | _StatFunc[np.float64, _ToFloatOrND] = "mean",
+    statistic: _StatisticPromoted | _StatFunc[np.float64, _ToFloat0D] = "mean",
     bins: _ToBins = 10,
     range: _ToRange = None,
 ) -> BinnedStatisticResult[np.float64, tuple[int, int]]: ...
@@ -141,7 +141,7 @@ def binned_statistic(
 def binned_statistic(
     x: onp.ToFloat1D,
     values: onp.ToArrayStrict2D[op.JustComplex, _AsC128],
-    statistic: _StatisticPromoted | _StatFunc[np.complex128, _ToComplexOrND] = "mean",
+    statistic: _StatisticPromoted | _StatFunc[np.complex128, _ToComplex0D] = "mean",
     bins: _ToBins = 10,
     range: _ToRange = None,
 ) -> BinnedStatisticResult[np.complex128, tuple[int, int]]: ...
@@ -157,7 +157,7 @@ def binned_statistic(
 def binned_statistic(
     x: onp.ToFloat1D,
     values: onp.ToComplexND | None,
-    statistic: _Statistic | _StatFunc[Any, _ToComplexOrND] = "mean",
+    statistic: _Statistic | _StatFunc[Any, _ToComplex0D] = "mean",
     bins: _ToBins = 10,
     range: _ToRange = None,
 ) -> BinnedStatisticResult: ...
@@ -189,7 +189,7 @@ def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
     values: onp.ArrayND[_AsF64, _JustAnyShape],
-    statistic: _StatisticPromoted | _StatFunc[np.float64, _ToFloatOrND] = "mean",
+    statistic: _StatisticPromoted | _StatFunc[np.float64, _ToFloat0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
     expand_binnumbers: Literal[False] = False,
@@ -199,7 +199,7 @@ def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
     values: onp.ArrayND[_AsF64, _JustAnyShape],
-    statistic: _StatisticPromoted | _StatFunc[np.float64, _ToFloatOrND] = "mean",
+    statistic: _StatisticPromoted | _StatFunc[np.float64, _ToFloat0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
     *,
@@ -210,7 +210,7 @@ def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
     values: onp.ArrayND[_AsC128, _JustAnyShape],
-    statistic: _StatisticPromoted | _StatFunc[np.complex128, _ToComplexOrND] = "mean",
+    statistic: _StatisticPromoted | _StatFunc[np.complex128, _ToComplex0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
     expand_binnumbers: Literal[False] = False,
@@ -220,7 +220,7 @@ def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
     values: onp.ArrayND[_AsC128, _JustAnyShape],
-    statistic: _StatisticPromoted | _StatFunc[np.complex128, _ToComplexOrND] = "mean",
+    statistic: _StatisticPromoted | _StatFunc[np.complex128, _ToComplex0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
     *,
@@ -273,7 +273,7 @@ def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
     values: onp.ToArrayStrict1D[float, _AsF64],
-    statistic: _StatisticPromoted | _StatFunc[np.float64, _ToFloatOrND] = "mean",
+    statistic: _StatisticPromoted | _StatFunc[np.float64, _ToFloat0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
     expand_binnumbers: Literal[False] = False,
@@ -283,7 +283,7 @@ def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
     values: onp.ToArrayStrict1D[float, _AsF64],
-    statistic: _StatisticPromoted | _StatFunc[np.float64, _ToFloatOrND] = "mean",
+    statistic: _StatisticPromoted | _StatFunc[np.float64, _ToFloat0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
     *,
@@ -294,7 +294,7 @@ def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
     values: onp.ToArrayStrict1D[op.JustComplex, _AsC128],
-    statistic: _StatisticPromoted | _StatFunc[np.complex128, _ToComplexOrND] = "mean",
+    statistic: _StatisticPromoted | _StatFunc[np.complex128, _ToComplex0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
     expand_binnumbers: Literal[False] = False,
@@ -304,7 +304,7 @@ def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
     values: onp.ToArrayStrict1D[op.JustComplex, _AsC128],
-    statistic: _StatisticPromoted | _StatFunc[np.complex128, _ToComplexOrND] = "mean",
+    statistic: _StatisticPromoted | _StatFunc[np.complex128, _ToComplex0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
     *,
@@ -357,7 +357,7 @@ def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
     values: onp.ToArrayStrict2D[float, _AsF64],
-    statistic: _StatisticPromoted | _StatFunc[np.float64, _ToFloatOrND] = "mean",
+    statistic: _StatisticPromoted | _StatFunc[np.float64, _ToFloat0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
     expand_binnumbers: Literal[False] = False,
@@ -367,7 +367,7 @@ def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
     values: onp.ToArrayStrict2D[float, _AsF64],
-    statistic: _StatisticPromoted | _StatFunc[np.float64, _ToFloatOrND] = "mean",
+    statistic: _StatisticPromoted | _StatFunc[np.float64, _ToFloat0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
     *,
@@ -378,7 +378,7 @@ def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
     values: onp.ToArrayStrict2D[op.JustComplex, _AsC128],
-    statistic: _StatisticPromoted | _StatFunc[np.complex128, _ToComplexOrND] = "mean",
+    statistic: _StatisticPromoted | _StatFunc[np.complex128, _ToComplex0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
     expand_binnumbers: Literal[False] = False,
@@ -388,7 +388,7 @@ def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
     values: onp.ToArrayStrict2D[op.JustComplex, _AsC128],
-    statistic: _StatisticPromoted | _StatFunc[np.complex128, _ToComplexOrND] = "mean",
+    statistic: _StatisticPromoted | _StatFunc[np.complex128, _ToComplex0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
     *,
@@ -420,7 +420,7 @@ def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
     values: onp.ToComplexND | None,
-    statistic: _Statistic | _StatFunc[Any, _ToComplexOrND] = "mean",
+    statistic: _Statistic | _StatFunc[Any, _ToComplex0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
     expand_binnumbers: Literal[False] = False,
@@ -430,7 +430,7 @@ def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
     values: onp.ToComplexND | None,
-    statistic: _Statistic | _StatFunc[Any, _ToComplexOrND] = "mean",
+    statistic: _Statistic | _StatFunc[Any, _ToComplex0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
     *,
@@ -443,7 +443,7 @@ def binned_statistic_2d(
 def binned_statistic_dd(
     sample: onp.ArrayND[npc.floating | npc.integer, _JustAnyShape],
     values: onp.ToComplexND | None,
-    statistic: _Statistic | _StatFunc[Any, _ToComplexOrND] = "mean",
+    statistic: _Statistic | _StatFunc[Any, _ToComplex0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
     *,
@@ -486,7 +486,7 @@ def binned_statistic_dd(
 def binned_statistic_dd(
     sample: _ToSample,
     values: onp.ToArrayND[float, _AsF64],
-    statistic: _StatisticPromoted | _StatFunc[np.float64, _ToFloatOrND] = "mean",
+    statistic: _StatisticPromoted | _StatFunc[np.float64, _ToFloat0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
     expand_binnumbers: Literal[False] = False,
@@ -496,7 +496,7 @@ def binned_statistic_dd(
 def binned_statistic_dd(
     sample: onp.ToFloatStrict1D,
     values: onp.ToArrayND[float, _AsF64],
-    statistic: _StatisticPromoted | _StatFunc[np.float64, _ToFloatOrND] = "mean",
+    statistic: _StatisticPromoted | _StatFunc[np.float64, _ToFloat0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
     *,
@@ -507,7 +507,7 @@ def binned_statistic_dd(
 def binned_statistic_dd(
     sample: onp.ToFloatStrict2D,
     values: onp.ToArrayND[float, _AsF64],
-    statistic: _StatisticPromoted | _StatFunc[np.float64, _ToFloatOrND] = "mean",
+    statistic: _StatisticPromoted | _StatFunc[np.float64, _ToFloat0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
     *,
@@ -518,7 +518,7 @@ def binned_statistic_dd(
 def binned_statistic_dd(
     sample: _ToSample,
     values: onp.ToArrayND[op.JustComplex, _AsC128],
-    statistic: _StatisticPromoted | _StatFunc[np.complex128, _ToComplexOrND] = "mean",
+    statistic: _StatisticPromoted | _StatFunc[np.complex128, _ToComplex0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
     expand_binnumbers: Literal[False] = False,
@@ -528,7 +528,7 @@ def binned_statistic_dd(
 def binned_statistic_dd(
     sample: onp.ToFloatStrict1D,
     values: onp.ToArrayND[op.JustComplex, _AsC128],
-    statistic: _StatisticPromoted | _StatFunc[np.complex128, _ToComplexOrND] = "mean",
+    statistic: _StatisticPromoted | _StatFunc[np.complex128, _ToComplex0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
     *,
@@ -539,7 +539,7 @@ def binned_statistic_dd(
 def binned_statistic_dd(
     sample: onp.ToFloatStrict2D,
     values: onp.ToArrayND[op.JustComplex, _AsC128],
-    statistic: _StatisticPromoted | _StatFunc[np.complex128, _ToComplexOrND] = "mean",
+    statistic: _StatisticPromoted | _StatFunc[np.complex128, _ToComplex0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
     *,
@@ -582,7 +582,7 @@ def binned_statistic_dd(
 def binned_statistic_dd(
     sample: _ToSample,
     values: onp.ToComplexND | None,
-    statistic: _Statistic | _StatFunc[Any, _ToComplexOrND] = "mean",
+    statistic: _Statistic | _StatFunc[Any, _ToComplex0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
     expand_binnumbers: Literal[False] = False,
@@ -592,7 +592,7 @@ def binned_statistic_dd(
 def binned_statistic_dd(
     sample: _ToSample,
     values: onp.ToComplexND | None,
-    statistic: _Statistic | _StatFunc[Any, _ToComplexOrND] = "mean",
+    statistic: _Statistic | _StatFunc[Any, _ToComplex0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
     *,
