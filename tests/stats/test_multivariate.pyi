@@ -223,6 +223,7 @@ assert_type(matrix_normal(_f_2d).pdf(_f_nd), np.float64 | Any)
 assert_type(matrix_normal.rvs().dtype, np.dtype[np.float64])
 assert_type(matrix_normal().rvs().dtype, np.dtype[np.float64])
 assert_type(matrix_normal(_f_2d).rvs(size=_i64), onp.Array[tuple[int, int, *tuple[Any, ...]], np.float64])
+assert_type(matrix_normal.rvs(_f_2d, size=3), onp.Array[tuple[int, int, *tuple[Any, ...]], np.float64])
 assert_type(matrix_normal(_f_2d).dims, tuple[int, int])
 assert_type(matrix_normal(_f_2d).mean, onp.Array2D[np.float64])
 assert_type(matrix_normal(_f_2d).rowcov, onp.Array2D[np.float64])
@@ -244,6 +245,9 @@ assert_type(dirichlet([1, 2]).rvs(size=2), onp.Array2D[np.float64])
 assert_type(dirichlet([1, 2]).rvs(size=(2, 3)), onp.Array3D[np.float64])
 assert_type(dirichlet.rvs([1, 2], size=_shape_nd), onp.Array[tuple[int, *tuple[Any, ...]], np.float64])
 assert_type(dirichlet([1, 2]).rvs(size=_shape_nd), onp.Array[tuple[int, *tuple[Any, ...]], np.float64])
+assert_type(dirichlet.rvs([1, 2], size=(2, 3)), onp.Array3D[np.float64])
+assert_type(dirichlet.rvs([1, 2], size=(2, 3, 4)), onp.Array[tuple[int, int, int, *tuple[Any, ...]], np.float64])
+assert_type(dirichlet([1, 2]).rvs(size=(2, 3, 4)), onp.Array[tuple[int, int, int, *tuple[Any, ...]], np.float64])
 
 # wishart
 
@@ -264,6 +268,14 @@ assert_type(wishart(3, 1).mean(), np.float64)
 assert_type(wishart(3, _f_2d).mean(), onp.Array2D[np.float64])
 assert_type(wishart(scale=_f_2d).mode(), onp.Array2D[np.float64] | None)
 assert_type(wishart(1, _f_2d).df, float | Any)
+assert_type(wishart.mode(5, 1), np.float64 | None)
+assert_type(wishart.mode(5, _f_2d), onp.Array2D[np.float64] | None)
+assert_type(wishart.mean(5, 1), np.float64)
+assert_type(wishart.mean(5, _f_2d), onp.Array2D[np.float64])
+assert_type(wishart.var(5, 1), np.float64)
+assert_type(wishart.var(5, _f_2d), onp.Array2D[np.float64])
+assert_type(wishart.rvs(5, 1, size=(2, 3)), onp.Array[tuple[int, int, *tuple[Any, ...]], np.float64])
+assert_type(wishart(5, 1).rvs(size=(2, 3)), onp.Array[tuple[int, int, *tuple[Any, ...]], np.float64])
 
 # invwishart
 
@@ -285,6 +297,13 @@ assert_type(invwishart(1, _f_2d).df, float | Any)
 assert_type(invwishart(1, _f_2d).scale, onp.Array2D[np.float64])
 assert_type(invwishart(1, _f_2d).C, onp.Array2D[np.float64])
 assert_type(invwishart(1, _f_2d).log_det_scale, np.float64)
+assert_type(invwishart.mode(5, 1), np.float64)
+assert_type(invwishart.mode(5, _f_2d), onp.Array2D[np.float64])
+assert_type(invwishart.mean(5, 1), np.float64 | None)
+assert_type(invwishart.mean(5, _f_2d), onp.Array2D[np.float64] | None)
+assert_type(invwishart.var(5, 1), np.float64 | None)
+assert_type(invwishart.var(5, _f_2d), onp.Array2D[np.float64] | None)
+assert_type(invwishart(5, 1).rvs(size=(2, 3)), onp.Array[tuple[int, int, *tuple[Any, ...]], np.float64])
 
 # multinomial
 
@@ -813,6 +832,7 @@ assert_type(random_table.rvs([1, 2], [2, 1], size=_shape_nd), onp.Array[tuple[in
 assert_type(random_table([1, 2], [2, 1]).rvs(size=(2,)), onp.Array3D[np.int_])
 assert_type(random_table([1, 2], [2, 1]).rvs(size=_i64), onp.Array3D[np.int_])
 assert_type(random_table([1, 2], [2, 1]).rvs(size=_shape_nd), onp.Array[tuple[int, int, int, *tuple[Any, ...]], np.int_])
+assert_type(random_table.rvs([1, 2], [2, 1], size=2), onp.Array3D[np.int_])
 
 # dirichlet_multinomial
 
@@ -908,6 +928,8 @@ assert_type(matrix_t(_f_2d, df=1).dims, tuple[int, int])
 assert_type(matrix_t(_f_2d, df=_i64).df, float | Any)
 assert_type(matrix_t(_f_2d, df=1).row_spread, onp.Array2D[np.float64])
 assert_type(matrix_t(_f_2d, df=1).col_spread, onp.Array2D[np.float64])
+assert_type(matrix_t.rvs(df=1, size=3), onp.Array[tuple[int, int, *tuple[Any, ...]], np.float64])
+assert_type(matrix_t(df=1).rvs(size=3), onp.Array[tuple[int, int, *tuple[Any, ...]], np.float64])
 
 # vonmises_fisher
 
@@ -1023,6 +1045,7 @@ assert_type(normal_inverse_gamma(mu=_f_3d).mean(), tuple[onp.Array3D[np.float64]
 assert_type(normal_inverse_gamma(_f_1d).var(), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
 assert_type(normal_inverse_gamma(_f_2d).var(), tuple[onp.Array2D[np.float64], onp.Array2D[np.float64]])
 assert_type(normal_inverse_gamma(_f_3d).var(), tuple[onp.Array3D[np.float64], onp.Array3D[np.float64]])
+assert_type(normal_inverse_gamma().var(), tuple[np.float64, np.float64])
 
 assert_type(normal_inverse_gamma.logpdf(1.0, 1.0), np.float64)
 assert_type(normal_inverse_gamma.logpdf(_f64_nd, 1.0), onp.ArrayND[np.float64] | Any)
