@@ -18,6 +18,8 @@ _f64_2d: onp.Array2D[np.float64]
 
 _engine: QMCEngine[np.float64]
 
+def _metric_0d(u: onp.Array1D[np.float64], v: onp.Array1D[np.float64]) -> onp.Array0D[np.float64]: ...
+
 ###
 
 qmc.scale(_f64_nd, 0, 1)
@@ -30,6 +32,7 @@ assert_type(qmc.discrepancy(_f64_2d, iterative=True, method="MD", workers=2), fl
 assert_type(qmc.geometric_discrepancy(_f64_2d), np.float64)
 assert_type(qmc.geometric_discrepancy(_i64_2d), np.float64)
 assert_type(qmc.geometric_discrepancy(_f64_2d, method="mst", metric="cityblock"), np.float64)
+assert_type(qmc.geometric_discrepancy(_f64_2d, metric=_metric_0d), np.float64)
 
 assert_type(qmc.update_discrepancy(_f64_2d[0], _f64_2d, 0.5), float)
 assert_type(qmc.update_discrepancy(_i64_1d, _i64_2d, 0.5), float)

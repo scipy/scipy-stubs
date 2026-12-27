@@ -61,6 +61,8 @@ _c128_1d: onp.Array1D[np.complex128]
 _c128_2d: onp.Array2D[np.complex128]
 _c160_1d: onp.Array1D[npc.complexfloating160]
 
+def _metric_0d(u: onp.Array1D[np.float64], v: onp.Array1D[np.float64]) -> onp.Array0D[np.float64]: ...
+
 ###
 
 # fcluster
@@ -73,6 +75,7 @@ assert_type(fclusterdata(_f64_2d, 1.5), onp.Array1D[np.int32])
 assert_type(fclusterdata(_f64_2d, t=1.5), onp.Array1D[np.int32])
 assert_type(fclusterdata(_f64_2d, 1.5, "inconsistent", R=_py_f_2d), onp.Array1D[np.int32])
 assert_type(fclusterdata(xp.ones((3, 2)), 1.5), Array)
+assert_type(fclusterdata(_f64_2d, 1.5, metric=_metric_0d), onp.Array1D[np.int32])
 # leaders
 assert_type(leaders(_f64_2d, _i32_1d), tuple[onp.Array1D[np.int32], onp.Array1D[np.int32]])
 assert_type(leaders(linkage(xp.ones(3)), fcluster(linkage(xp.ones(3)), 1.5)), tuple[Array, Array])
@@ -83,6 +86,7 @@ assert_type(leaders(linkage(xp.ones(3)), fcluster(linkage(xp.ones(3)), 1.5)), tu
 assert_type(linkage(_f64_1d), onp.Array2D[np.float64])
 assert_type(linkage(_f64_2d), onp.Array2D[np.float64])
 assert_type(linkage(xp.ones(3)), Array)
+assert_type(linkage(_f64_2d, metric=_metric_0d), onp.Array2D[np.float64])
 # linkage aliases
 assert_type(single(_f64_2d), onp.Array2D[np.float64])
 assert_type(complete(_f64_2d), onp.Array2D[np.float64])
@@ -168,6 +172,7 @@ assert_type(cut_tree(linkage(xp.ones(3))), Array)
 # optimal_leaf_order
 assert_type(optimal_leaf_ordering(_f64_2d, _py_f_2d), onp.Array2D[np.float64])
 assert_type(optimal_leaf_ordering(linkage(xp.ones(3)), xp.ones(3)), Array)
+assert_type(optimal_leaf_ordering(_f64_2d, _py_f_2d, _metric_0d), onp.Array2D[np.float64])
 
 ###
 

@@ -72,6 +72,7 @@ _py_s_2d: list[list[str]]
 ###
 
 def _f(u: Unused, v: Unused) -> float: ...
+def _f_0d(u: Unused, v: Unused) -> onp.Array0D[np.float64]: ...
 def _f_f32(u: onp.Array1D[np.float32], v: onp.Array1D[np.float32], gamma: float) -> float: ...
 
 # cdist
@@ -90,6 +91,7 @@ assert_type(cdist(_f64_2d, _f64_2d, metric=_f), onp.Array2D[np.float64])
 assert_type(cdist(_f64_2d, _f64_2d, lambda u, v: abs(u - v).max()), onp.Array2D[np.float64])
 assert_type(cdist(_f32_2d, _f32_2d, _f_f32, gamma=0.5), onp.Array2D[np.float64])
 assert_type(cdist(_obj_2d, _obj_2d, _f), onp.Array2D[np.float64])
+assert_type(cdist(_f64_2d, _f64_2d, _f_0d), onp.Array2D[np.float64])
 assert_type(cdist(_f64_2d, _f64_2d, "seuclidean", w=None), onp.Array2D[np.float64])
 assert_type(cdist(_f64_2d, _f64_2d, "mahalanobis", w=None), onp.Array2D[np.float64])
 assert_type(cdist(_f64_2d, _f64_2d, "jensenshannon", w=None), onp.Array2D[np.float64])
@@ -117,6 +119,7 @@ assert_type(pdist(_f64_2d, "jensenshannon"), onp.Array1D[np.float64])
 assert_type(pdist(_f64_2d, metric=_f), onp.Array1D[np.float64])
 assert_type(pdist(_f64_2d, lambda u, v: abs(u - v).max()), onp.Array1D[np.float64])
 assert_type(pdist(_f32_2d, _f_f32, gamma=0.5), onp.Array1D[np.float64])
+assert_type(pdist(_f64_2d, _f_0d), onp.Array1D[np.float64])
 assert_type(pdist(_f64_2d, "seuclidean", w=None), onp.Array1D[np.float64])
 assert_type(pdist(_f64_2d, "mahalanobis", w=None), onp.Array1D[np.float64])
 assert_type(pdist(_f64_2d, "jensenshannon", w=None), onp.Array1D[np.float64])
