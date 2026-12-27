@@ -10,10 +10,15 @@ from scipy.integrate import nsum, tanhsinh
 
 def _integrand_f(x: onp.ArrayND[np.float64]) -> onp.ArrayND[np.float64]: ...
 def _integrand_c(x: onp.ArrayND[np.float64 | np.complex128]) -> onp.ArrayND[np.complex128]: ...
+def _integrand_f32(x: onp.ArrayND[np.float32]) -> onp.ArrayND[np.float32]: ...
+def _integrand_f16_c64(x: onp.ArrayND[np.float16]) -> onp.ArrayND[np.complex64]: ...
 def _integrand_fp(x: onp.ArrayND[np.float64], p: onp.ArrayND[np.int64]) -> onp.ArrayND[np.float64]: ...
 def _integrand_fl(x: onp.ArrayND[np.float64]) -> list[onp.ArrayND[np.float64]]: ...
 def _integrand_cl(x: onp.ArrayND[np.float64 | np.complex128]) -> list[onp.ArrayND[np.complex128]]: ...
 
+_f16: np.float16
+_f32: np.float32
+_f32_1d: onp.Array1D[np.float32]
 _i64_1d: onp.Array1D[np.int64]
 _tolerances: dict[str, float]
 
@@ -22,6 +27,10 @@ _tolerances: dict[str, float]
 
 assert_type(tanhsinh(_integrand_f, 0.0, 1.0).integral, np.float64)
 assert_type(tanhsinh(_integrand_c, 0.0, 1.0).integral, np.complex128)
+
+assert_type(tanhsinh(_integrand_f32, _f32, 1.0).integral, np.float32)
+assert_type(tanhsinh(_integrand_f16_c64, _f16, 1.0).integral, np.complex64)
+assert_type(tanhsinh(_integrand_f32, _f32_1d, 1.0).integral, onp.ArrayND[np.float32] | Any)
 
 assert_type(tanhsinh(_integrand_f, 0.0, 1.0, preserve_shape=True).integral, onp.ArrayND[np.float64] | Any)
 assert_type(tanhsinh(_integrand_c, 0.0, 1.0, preserve_shape=True).integral, onp.ArrayND[np.complex128] | Any)
