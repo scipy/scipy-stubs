@@ -52,7 +52,8 @@ type _QuadFuncN = (
 type _GHFunc = onp.ToFloat | Callable[[float], _FloatOrND] | Callable[[np.float64], _FloatOrND]
 type _QRFunc = onp.ToFloat | Callable[[float, float], _FloatOrND] | Callable[[np.float64, np.float64], _FloatOrND]
 
-type _ToOpts = QuadOpts | dict[str, Any] | Callable[..., QuadOpts | dict[str, Any]]
+type _QuadOpts = QuadOpts | dict[str, Any]
+type _ToOpts = _QuadOpts | Callable[..., _QuadOpts]
 
 @type_check_only
 class _QuadOutput1C_1(TypedDict, closed=True):
@@ -392,7 +393,7 @@ def nquad(
     func: _QuadFuncN,
     ranges: _SizedIterable[_QuadRange | Callable[..., _QuadRange]],
     args: Iterable[object] | None = None,
-    opts: _ToOpts | Iterable[_ToOpts] | None = None,
+    opts: _QuadOpts | Iterable[_ToOpts] | None = None,
     full_output: onp.ToFalse = False,
 ) -> tuple[float, float]: ...
 @overload
@@ -400,7 +401,7 @@ def nquad(
     func: _QuadFuncN,
     ranges: _SizedIterable[_QuadRange | Callable[..., _QuadRange]],
     args: Iterable[object] | None,
-    opts: _ToOpts | Iterable[_ToOpts] | None,
+    opts: _QuadOpts | Iterable[_ToOpts] | None,
     full_output: onp.ToTrue,
 ) -> tuple[float, float, _QuadOutputNC]: ...
 @overload
@@ -408,7 +409,7 @@ def nquad(
     func: _QuadFuncN,
     ranges: _SizedIterable[_QuadRange | Callable[..., _QuadRange]],
     args: Iterable[object] | None = None,
-    opts: _ToOpts | Iterable[_ToOpts] | None = None,
+    opts: _QuadOpts | Iterable[_ToOpts] | None = None,
     *,
     full_output: onp.ToTrue,
 ) -> tuple[float, float, _QuadOutputNC]: ...
