@@ -13,6 +13,8 @@ _f64_nd: onp.ArrayND[np.float64]
 _shape_nd: tuple[int, ...]
 
 def _f2c(x: float, /) -> complex: ...
+def _f2f_0d(x: float, /) -> onp.Array0D[np.float64]: ...
+def _f2c_0d(x: float, /) -> onp.Array0D[np.complex128]: ...
 
 class _ExponGen(rv_continuous):
     @override
@@ -59,3 +61,5 @@ assert_type(_mydist.rvs(s=_f64_nd), onp.ArrayND[np.float64])
 assert_type(_mydist.expect(), np.float64)
 assert_type(_mydist.expect(limlst=100, maxp1=100), np.float64)
 assert_type(_mydist.expect(_f2c, complex_func=True), np.complex128)
+assert_type(_mydist.expect(_f2f_0d), np.float64)
+assert_type(_mydist.expect(_f2c_0d, complex_func=True), np.complex128)
