@@ -18,6 +18,7 @@ type _Function = (
         "linear", "cubic", "quintic",
         "thin_plate", "thin-plate",
     ]
+    | Callable[[onp.Array2D[np.float64]], onp.ArrayND[npc.floating | npc.integer]]
     | Callable[[Rbf, onp.Array2D[np.float64]], onp.ArrayND[npc.floating | npc.integer]]
     | Callable[[Rbf, float], onp.ToFloat]
 )  # fmt: skip
