@@ -230,7 +230,7 @@ def pdist(
 ) -> onp.Array1D[np.float64]: ...
 @overload  # custom metric
 def pdist(
-    X: onp.ToFloat2D, metric: _MetricFunc, *, out: onp.Array1D[np.float64] | None = None, **kwargs: object
+    X: onp.ToComplex2D, metric: _MetricFunc, *, out: onp.Array1D[np.float64] | None = None, **kwargs: object
 ) -> onp.Array1D[np.float64]: ...
 
 #
