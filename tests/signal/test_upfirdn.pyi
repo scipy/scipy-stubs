@@ -1,6 +1,6 @@
 # type-tests for `signal/_upfirdn.pyi`
 
-from typing import assert_type
+from typing import Any, assert_type
 
 import array_api_strict as xp
 import numpy as np
@@ -29,4 +29,7 @@ assert_type(upfirdn(_c64_1d, _c64_1d), onp.ArrayND[np.complex64])
 assert_type(upfirdn(_c128_1d, _c128_1d), onp.ArrayND[np.complex128])
 assert_type(upfirdn(_f64_1d, _f64_1d, mode="smooth"), onp.ArrayND[np.float64])
 assert_type(upfirdn(_f64_1d, _f64_1d, _i64, _i64), onp.ArrayND[np.float64])
+assert_type(upfirdn(_c128_1d, _f64_1d), onp.ArrayND[np.complex128])
+assert_type(upfirdn(_c64_1d, _f32_1d), onp.ArrayND[np.complex64])
+assert_type(upfirdn(_f64_1d, _c64_1d), onp.ArrayND[Any])
 assert_type(upfirdn(xp.ones(3), xp.ones(3)), Array)

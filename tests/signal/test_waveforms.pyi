@@ -14,6 +14,7 @@ _shape_2d: tuple[int, int]
 
 _f32_0d: np.float32
 _c128_0d: np.complex128
+_py_c_1d: list[complex]
 _i64_1d: onp.Array1D[np.int64]
 _i64_2d: onp.Array2D[np.int64]
 _f16_1d: onp.Array1D[np.float16]
@@ -92,6 +93,7 @@ assert_type(chirp(_c128_2d, 0.0, 1.0, 1.0), onp.Array2D[np.complex128])
 assert_type(chirp(_f64_2d, 0.0, 1.0, 1.0, complex=_bool), onp.Array2D[Any])
 assert_type(chirp([0.0, 1.0], 0.0, 1.0, 1.0, complex=_bool), onp.ArrayND[Any, _WA])
 assert_type(chirp(_f64_1d, 1.0, 1.0, 2.0, method="log"), onp.Array1D[np.float64])
+assert_type(chirp(_py_c_1d, 0.0, 1.0, 1.0), onp.ArrayND[np.complex128])
 assert_type(chirp(xp.ones(3), 0.0, 1.0, 1.0), Array)
 
 # sweep_poly

@@ -258,6 +258,9 @@ assert_type(lp2lp(_c64_1d, _c64_1d), tuple[onp.ArrayND[np.complex128], onp.Array
 assert_type(lp2lp(_c128_1d, _c128_1d), tuple[onp.ArrayND[np.complex128], onp.Array1D[np.complex128]])
 assert_type(lp2lp(_c160_1d, _c160_1d), tuple[onp.ArrayND[np.clongdouble], onp.Array1D[np.clongdouble]])
 assert_type(lp2lp(_c128, _c128_1d), tuple[onp.ArrayND[Any], onp.Array1D[Any]])
+assert_type(lp2lp(_c128_1d, _f64_1d), tuple[onp.ArrayND[np.complex128], onp.Array1D[np.complex128]])
+assert_type(lp2lp(_f80_1d, _f64_1d), tuple[onp.ArrayND[np.longdouble], onp.Array1D[np.longdouble]])
+assert_type(lp2lp(_c160_1d, _f64_1d), tuple[onp.ArrayND[np.clongdouble], onp.Array1D[np.clongdouble]])
 assert_type(lp2lp(xp.ones(3), xp.ones(3)), tuple[Array, Array])
 
 # lp2hp
@@ -265,6 +268,12 @@ assert_type(lp2hp(_f64, _f64_1d), tuple[onp.Array1D[np.float64], onp.Array1D[np.
 assert_type(lp2hp(_c128, _c128_1d), tuple[onp.Array1D[Any], onp.Array1D[Any]])
 assert_type(lp2hp(_f32_1d, _f32_1d), tuple[onp.Array1D[Any], onp.Array1D[Any]])
 assert_type(lp2hp(_c64_1d, _c64_1d), tuple[onp.Array1D[Any], onp.Array1D[Any]])
+assert_type(lp2hp(_f64_1d, _c128_1d), tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128]])
+assert_type(lp2hp(_c128_1d, _f64_1d), tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128]])
+assert_type(lp2hp(_f64_1d, _f80_1d), tuple[onp.Array1D[np.longdouble], onp.Array1D[np.longdouble]])
+assert_type(lp2hp(_f80_1d, _f64_1d), tuple[onp.Array1D[np.longdouble], onp.Array1D[np.longdouble]])
+assert_type(lp2hp(_f64_1d, _c160_1d), tuple[onp.Array1D[np.clongdouble], onp.Array1D[np.clongdouble]])
+assert_type(lp2hp(_c160_1d, _f64_1d), tuple[onp.Array1D[np.clongdouble], onp.Array1D[np.clongdouble]])
 assert_type(lp2hp(xp.ones(3), xp.ones(3)), tuple[Array, Array])
 
 # lp2bp
@@ -272,6 +281,12 @@ assert_type(lp2bp(_f64, _f64_1d), tuple[onp.Array1D[np.float64], onp.Array1D[np.
 assert_type(lp2bp(_c128, _c128_1d), tuple[onp.Array1D[Any], onp.Array1D[Any]])
 assert_type(lp2bp(_f32_1d, _f32_1d), tuple[onp.Array1D[Any], onp.Array1D[Any]])
 assert_type(lp2bp(_c64_1d, _c64_1d), tuple[onp.Array1D[Any], onp.Array1D[Any]])
+assert_type(lp2bp(_f64_1d, _c128_1d), tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128]])
+assert_type(lp2bp(_c128_1d, _f64_1d), tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128]])
+assert_type(lp2bp(_f64_1d, _f80_1d), tuple[onp.Array1D[np.longdouble], onp.Array1D[np.longdouble]])
+assert_type(lp2bp(_f80_1d, _f64_1d), tuple[onp.Array1D[np.longdouble], onp.Array1D[np.longdouble]])
+assert_type(lp2bp(_f64_1d, _c160_1d), tuple[onp.Array1D[np.clongdouble], onp.Array1D[np.clongdouble]])
+assert_type(lp2bp(_c160_1d, _f64_1d), tuple[onp.Array1D[np.clongdouble], onp.Array1D[np.clongdouble]])
 assert_type(lp2bp(xp.ones(3), xp.ones(3)), tuple[Array, Array])
 
 # lp2bs
@@ -279,6 +294,12 @@ assert_type(lp2bs(_f64, _f64_1d), tuple[onp.Array1D[np.float64], onp.Array1D[np.
 assert_type(lp2bs(_c128, _c128_1d), tuple[onp.Array1D[Any], onp.Array1D[Any]])
 assert_type(lp2bs(_f32_1d, _f32_1d), tuple[onp.Array1D[Any], onp.Array1D[Any]])
 assert_type(lp2bs(_c64_1d, _c64_1d), tuple[onp.Array1D[Any], onp.Array1D[Any]])
+assert_type(lp2bs(_f64_1d, _c128_1d), tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128]])
+assert_type(lp2bs(_c128_1d, _f64_1d), tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128]])
+assert_type(lp2bs(_f64_1d, _f80_1d), tuple[onp.Array1D[np.longdouble], onp.Array1D[np.longdouble]])
+assert_type(lp2bs(_f80_1d, _f64_1d), tuple[onp.Array1D[np.longdouble], onp.Array1D[np.longdouble]])
+assert_type(lp2bs(_f64_1d, _c160_1d), tuple[onp.Array1D[np.clongdouble], onp.Array1D[np.clongdouble]])
+assert_type(lp2bs(_c160_1d, _f64_1d), tuple[onp.Array1D[np.clongdouble], onp.Array1D[np.clongdouble]])
 assert_type(lp2bs(xp.ones(3), xp.ones(3)), tuple[Array, Array])
 
 # lp2lp_zpk
@@ -308,6 +329,8 @@ assert_type(
 )
 assert_type(lp2hp_zpk(_f64, _f64, 1.0), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64], np.float64])
 assert_type(lp2hp_zpk(_f32, _f32, _f32), tuple[onp.Array1D[np.float64], onp.Array1D[np.float32], np.float32])
+assert_type(lp2hp_zpk(_c64_1d, _f32_1d, _f32), tuple[onp.Array1D[np.complex128], onp.Array1D[np.float32], np.float32])
+assert_type(lp2hp_zpk(_c64_1d, _c64_1d, _f32), tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex64], np.float32])
 assert_type(lp2hp_zpk(xp.ones(2), xp.ones(2), 1.0), tuple[Array, Array, Array])
 
 # lp2bp_zpk
@@ -355,6 +378,8 @@ assert_type(
     tuple[onp.Array1D[np.complex128 | Any], onp.Array1D[np.complex128 | Any], np.float64 | Any],
 )
 assert_type(bilinear_zpk(_f64, _f64, 1.0, 1.0), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64], np.float64])
+assert_type(bilinear_zpk(_f32_1d, _c64_1d, _f32, 1.0), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex64], np.float32])
+assert_type(bilinear_zpk(_c64_1d, _f32_1d, _f32, 1.0), tuple[onp.Array1D[np.complex128], onp.Array1D[np.float32], np.float32])
 assert_type(bilinear_zpk(xp.ones(2), xp.ones(2), 1.0, 1.0), tuple[Array, Array, Array])
 
 # iirdesign
@@ -429,6 +454,13 @@ assert_type(
     iirfilter(8, 0.1, btype="low", ftype="bessel_mag", output="zpk"),
     tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128], np.float64],
 )
+assert_type(
+    iirfilter(8, [0.1, 0.2], analog=True, output="zpk"), tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128], float]
+)
+assert_type(
+    iirfilter(8, 0.1, 1, 40, btype="low", analog=True, ftype="ellip", output="zpk"),
+    tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128], float],
+)
 
 # butter
 assert_type(butter(8, 0.1), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
@@ -445,6 +477,10 @@ assert_type(
 assert_type(butter(8, 0.1, output="sos"), onp.Array2D[np.float64])
 assert_type(butter(8, 0.1, analog=True, output="zpk"), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128], float])
 assert_type(butter(8, _f32, fs=_i64), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
+assert_type(
+    butter(8, [0.1, 0.2], btype="pass", analog=True, output="zpk"),
+    tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128], float],
+)
 
 # cheby1
 assert_type(cheby1(8, 3, 0.1), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
@@ -483,6 +519,13 @@ assert_type(bessel(3, 10, output="ba"), tuple[onp.Array1D[np.float64], onp.Array
 assert_type(bessel(3, 10, output="zpk"), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128], np.float64])
 assert_type(bessel(3, 10, output="sos"), onp.Array2D[np.float64])
 assert_type(bessel(3, 10, analog=True, output="zpk"), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128], float])
+assert_type(
+    bessel(3, [0.1, 0.2], btype="pass", analog=True, output="zpk"),
+    tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128], float],
+)
+assert_type(
+    bessel(3, [0.1, 0.2], btype="pass", output="zpk"), tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128], np.float64]
+)
 
 # band_stop_obj
 assert_type(band_stop_obj(2, 1, _f64_1d, _f64_1d, 3, 30, "butter"), np.float64)
