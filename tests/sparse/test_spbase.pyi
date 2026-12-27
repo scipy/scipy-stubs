@@ -12,6 +12,7 @@ from ._types import (
     _ScalarType,
     _any_arr,
     _any_mat,
+    _bsr_arr,
     _coo_arr,
     _coo_mat,
     _coo_vec,
@@ -19,6 +20,8 @@ from ._types import (
     _csc_mat,
     _csr_arr,
     _csr_mat,
+    _csr_vec,
+    _dia_arr,
     _dia_mat,
     _dok_arr,
     _dok_mat,
@@ -33,6 +36,7 @@ _f64_2d: np.ndarray[tuple[int, int], np.dtype[np.float64]]
 
 _shape_2d: tuple[int, int]
 _dense_2d: np.ndarray[tuple[int, int], np.dtype[_ScalarType]]
+_f32: np.float32
 
 _b_1d: np.ndarray[tuple[int], np.dtype[np.bool]]
 _i8_1d: np.ndarray[tuple[int], np.dtype[np.int8]]
@@ -178,6 +182,15 @@ assert_type(_any_arr.todia(), sparse.dia_array[_ScalarType])
 assert_type(_any_arr.todok(), sparse.dok_array[_ScalarType, tuple[int, int]])
 assert_type(_any_arr.tolil(), sparse.lil_array[_ScalarType])
 assert_type(_any_arr.toarray(), np.ndarray[tuple[int, int], np.dtype[_ScalarType]])
+assert_type(_csr_arr.toarray(None, _dense_2d), onp.Array2D[_ScalarType])
+assert_type(_csr_arr.toarray(out=_dense_2d), onp.Array2D[_ScalarType])
+
+assert_type(_csr_arr.todense(), onp.Array2D[_ScalarType])
+assert_type(_csr_arr.todense(None, _dense_2d), onp.Array2D[_ScalarType])
+assert_type(_csr_arr.todense(out=_dense_2d), onp.Array2D[_ScalarType])
+assert_type(_csr_mat.todense(), onp.Matrix[_ScalarType])
+assert_type(_csr_mat.todense(None, _dense_2d), onp.Matrix[_ScalarType])
+assert_type(_csr_mat.todense(out=_dense_2d), onp.Matrix[_ScalarType])
 
 ###
 # arithmetic operations
@@ -670,6 +683,10 @@ assert_type(_csr_arr_1d_i8.sum(0), np.int_)
 assert_type(_csr_arr_1d_f64.sum(0), np.float64)
 assert_type(_coo_arr_3d_f64.sum(0), onp.ArrayND[np.float64])
 assert_type(_csr_arr_f64.sum((0, 1)), onp.ArrayND[np.float64] | Any)
+assert_type(_csr_arr_f64.sum(0, out=_f64_1d), onp.Array1D[np.float64])
+assert_type(_csr_arr_f32.sum(dtype=np.float64), np.float64)
+assert_type(_csr_mat_f32.sum(0, dtype=_dtype_str), onp.Matrix[Any])
+assert_type(_csr_arr_f32.sum(dtype=_dtype_str), Any)
 
 assert_type(_csr_mat_f64.mean(), np.float64)
 assert_type(_csr_mat_i8.mean(0), onp.Matrix[np.float64])
@@ -678,6 +695,10 @@ assert_type(_csr_arr_1d_i8.mean(0), np.float64)
 assert_type(_csr_arr_1d_f64.mean(0), np.float64)
 assert_type(_coo_arr_3d_f64.mean(0), onp.ArrayND[np.float64])
 assert_type(_csr_arr_f64.mean((0, 1)), onp.ArrayND[np.float64] | Any)
+assert_type(_csr_arr_f64.mean(0, out=_f64_1d), onp.Array1D[np.float64])
+assert_type(_csr_arr_f32.mean(dtype=np.float64), np.float64)
+assert_type(_csr_mat_f32.mean(0, dtype=_dtype_str), onp.Matrix[Any])
+assert_type(_csr_arr_f32.mean(dtype=_dtype_str), Any)
 
 ###
 # real (same as imag and __abs__)
@@ -696,6 +717,10 @@ assert_type(next(iter(_csr_arr)), sparse.csr_array[_ScalarType, tuple[int]])
 assert_type(next(iter(_csr_arr_1d_f64)), np.float64)
 assert_type(next(iter(_coo_arr_1d_f64)), np.float64)
 assert_type(next(iter(_csr_mat)), sparse.csr_matrix[_ScalarType])
+assert_type(next(iter(_csc_arr)), sparse.csr_array[_ScalarType, tuple[int]])
+assert_type(next(iter(_dok_arr)), sparse.coo_array[_ScalarType, tuple[int]])
+assert_type(next(iter(_lil_arr)), sparse.coo_array[_ScalarType, tuple[int]])
+assert_type(next(iter(_csc_mat)), sparse.csr_matrix[_ScalarType])
 assert_type(list(_csr_arr), list[sparse.csr_array[_ScalarType, tuple[int]]])
 assert_type(list(_coo_arr), list[sparse.coo_array[_ScalarType, tuple[int]]])
 assert_type(list(_coo_vec), list[_ScalarType])
@@ -748,6 +773,8 @@ class _GetH[ST: npc.number]:
 # nonzero
 
 assert_type(_coo_arr_3d_f64.nonzero(), tuple[onp.Array1D[np.int64 | Any], ...])
+assert_type(_csr_arr.nonzero(), tuple[onp.Array1D[np.int32], onp.Array1D[np.int32]])
+assert_type(_csr_vec.nonzero(), tuple[onp.Array1D[np.int32]])
 
 ###
 # diagonal, setdiag
@@ -783,6 +810,13 @@ assert_type(_csr_arr_f64.astype(_dtype_str), sparse.csr_array[Any, tuple[int, in
 assert_type(_csr_arr_i64.astype(float), sparse.csr_array[np.float64, tuple[int, int]])
 assert_type(_csr_arr_i64.astype(_dtype_any), sparse.csr_array[Any, tuple[int, int]])
 assert_type(_csr_sub.astype(np.float64), _CSRSub)
+assert_type(_bsr_arr.astype(np.float64), sparse.bsr_array[np.float64])
+assert_type(_coo_arr.astype(np.float64), sparse.coo_array[np.float64, tuple[int, int]])
+assert_type(_csc_arr.astype(np.float64), sparse.csc_array[np.float64])
+assert_type(_csr_arr.astype(np.float64), sparse.csr_array[np.float64, tuple[int, int]])
+assert_type(_dia_arr.astype(np.float64), sparse.dia_array[np.float64])
+assert_type(_dok_arr.astype(np.float64), sparse.dok_array[np.float64, tuple[int, int]])
+assert_type(_lil_arr.astype(np.float64), sparse.lil_array[np.float64])
 
 ###
 # asformat
@@ -790,6 +824,13 @@ assert_type(_csr_sub.astype(np.float64), _CSRSub)
 assert_type(_csr_arr_f64.asformat(None), sparse.csr_array[np.float64, tuple[int, int]])
 assert_type(_csr_arr_f64.asformat("array"), onp.Array2D[np.float64])
 assert_type(_csr_mat_f64.asformat("dense"), onp.Matrix[np.float64])
+assert_type(_csr_arr.asformat("bsr"), sparse.bsr_array[_ScalarType])
+assert_type(_csr_arr.asformat("coo"), sparse.coo_array[_ScalarType, tuple[int, int]])
+assert_type(_csr_arr.asformat("csc"), sparse.csc_array[_ScalarType])
+assert_type(_csr_arr.asformat("csr"), sparse.csr_array[_ScalarType, tuple[int, int]])
+assert_type(_csr_arr.asformat("dia"), sparse.dia_array[_ScalarType])
+assert_type(_csr_arr.asformat("dok"), sparse.dok_array[_ScalarType, tuple[int, int]])
+assert_type(_csr_arr.asformat("lil"), sparse.lil_array[_ScalarType])
 
 ###
 # asfptype

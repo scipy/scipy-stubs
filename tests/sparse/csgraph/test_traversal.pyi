@@ -29,6 +29,7 @@ _i32: np.int32
 
 assert_type(breadth_first_order(_csr_arr, 0, return_predecessors=True), tuple[onp.Array1D[np.int32], onp.Array1D[np.int32]])
 assert_type(breadth_first_order(_csr_arr, 0, True, False), onp.Array1D[np.int32])
+assert_type(breadth_first_order(_csr_arr, 0, return_predecessors=False), onp.Array1D[np.int32])
 assert_type(breadth_first_order(_csr_arr, 0), tuple[onp.Array1D[np.int32], onp.Array1D[np.int32]])
 assert_type(breadth_first_order(_csr_mat_bool, 0), tuple[onp.Array1D[np.int32], onp.Array1D[np.int32]])
 assert_type(breadth_first_order(_csr_arr, _i32), tuple[onp.Array1D[np.int32], onp.Array1D[np.int32]])
@@ -45,6 +46,7 @@ assert_type(breadth_first_tree(_csr_arr, _i32), sparse.csr_array[np.float64, tup
 
 assert_type(depth_first_order(_csr_arr, 0, return_predecessors=True), tuple[onp.Array1D[np.int32], onp.Array1D[np.int32]])
 assert_type(depth_first_order(_csr_arr, 0, True, False), onp.Array1D[np.int32])
+assert_type(depth_first_order(_csr_arr, 0, return_predecessors=False), onp.Array1D[np.int32])
 assert_type(depth_first_order(_csr_arr, 0), tuple[onp.Array1D[np.int32], onp.Array1D[np.int32]])
 assert_type(depth_first_order(_csr_mat_bool, 0), tuple[onp.Array1D[np.int32], onp.Array1D[np.int32]])
 assert_type(depth_first_order(_csr_arr, _i32), tuple[onp.Array1D[np.int32], onp.Array1D[np.int32]])
@@ -63,3 +65,4 @@ assert_type(connected_components(_csr_arr), tuple[int, onp.Array1D[np.int32]])
 assert_type(connected_components(_csr_arr, directed=False), tuple[int, onp.Array1D[np.int32]])
 assert_type(connected_components(_csr_arr_bool, directed=False), tuple[int, onp.Array1D[np.int32]])
 assert_type(connected_components(_csr_mat, False, "weak", False), int)
+assert_type(connected_components(_csr_arr, return_labels=False), int)

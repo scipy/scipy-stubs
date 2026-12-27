@@ -25,6 +25,7 @@ _range: range
 _coo_3d: coo_array[_ScalarType, tuple[int, int, int]]
 _coo_i64: coo_array[np.int64, tuple[int, int]]
 _coo_f64: coo_array[np.float64, tuple[int, int]]
+_coo_bool: coo_array[np.bool, tuple[int, int]]
 _coo_c128: coo_array[np.complex128, tuple[int, int]]
 _i32_1d: onp.Array1D[np.int32]
 _f32_2d: onp.Array2D[np.float32]
@@ -116,14 +117,19 @@ _coo_vec.count_nonzero(axis=0)  # type: ignore[arg-type]  # pyright: ignore[repo
 assert_type(_coo_arr.max(axis=0), coo_array[_ScalarType, tuple[int]])
 assert_type(_coo_3d.max(axis=0), coo_array[_ScalarType] | Any)
 assert_type(_coo_3d.max(axis=(0, 1)), coo_array[_ScalarType] | Any)
+assert_type(_coo_arr.max(), _ScalarType)
+assert_type(_coo_vec.max(axis=0), _ScalarType)
 
 # argmax (same as argmin)
 assert_type(_coo_arr.argmax(axis=0), onp.Array1D[np.intp])
 assert_type(_coo_3d.argmax(axis=0), onp.ArrayND[np.intp] | Any)
+assert_type(_coo_arr.argmax(), int)
+assert_type(_coo_vec.argmax(axis=0), int)
 
 # tensordot
 assert_type(_coo_arr.tensordot(_coo_arr, axes=1), coo_array[_ScalarType] | Any)
 assert_type(_coo_arr.tensordot(_coo_f64, axes=1), coo_array[np.float64] | Any)
+assert_type(_coo_arr.tensordot(_coo_bool, axes=1), coo_array[_ScalarType] | Any)
 assert_type(_coo_f64.tensordot(_f32_2d, axes=1), onp.ArrayND[np.float64] | Any)
 assert_type(_coo_c128.tensordot(_c64_2d, axes=1), onp.ArrayND[np.complex128] | Any)
 assert_type(_coo_arr.tensordot(_f64_2d, axes=1), onp.ArrayND[np.float64] | Any)
