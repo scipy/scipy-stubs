@@ -9,6 +9,8 @@ from scipy.integrate import complex_ode, ode
 _f64_1d: onp.Array1D[np.float64]
 
 def _f_f64(t: float, y: onp.Array1D[np.float64]) -> list[float]: ...
+def _f_f32(t: float, y: onp.Array1D[np.float64]) -> np.float32: ...
+def _f_c64(t: float, y: onp.Array1D[np.complex128]) -> np.complex64: ...
 def _solout(t: float, y: onp.Array1D[np.float64]) -> int: ...
 
 ###
@@ -30,6 +32,7 @@ assert_type(_r1.integrate(_t), onp.Array1D[np.complex128])
 assert_type(_r1.set_initial_value(_y0, _f32).integrate(_f32), onp.Array1D[np.complex128])
 assert_type(ode(_f_f64).set_integrator("lsoda", rtol=_f64_1d, atol=_f64_1d), ode[np.float64, *tuple[()]])
 ode(_f_f64).set_integrator("dopri5").set_solout(_solout)
+assert_type(ode(_f_f32, _f_f32), ode[np.float64, *tuple[()]])
 
 # complex_ode
 
@@ -39,3 +42,4 @@ _r2.set_initial_value(_y0, _t0).set_f_params(2.0).set_jac_params(2.0)
 assert_type(_r2.t, float)
 assert_type(_r2.integrate(_t), onp.Array1D[np.complex128])
 assert_type(_r2.set_initial_value(_y0, _f32).integrate(_f32), onp.Array1D[np.complex128])
+assert_type(complex_ode(_f_c64), complex_ode[*tuple[()]])

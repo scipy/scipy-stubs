@@ -41,8 +41,8 @@ class _IntegratorParams(TypedDict, total=False):
 ###
 
 class ode(Generic[_InexactT_co, *_Ts]):
-    f: Callable[[float, onp.Array1D[_InexactT_co], *_Ts], complex | onp.ToComplex1D]
-    jac: Callable[[float, onp.Array1D[_InexactT_co], *_Ts], complex | onp.ToComplex2D] | None
+    f: Callable[[float, onp.Array1D[_InexactT_co], *_Ts], onp.ToComplex | onp.ToComplex1D]
+    jac: Callable[[float, onp.Array1D[_InexactT_co], *_Ts], onp.ToComplex | onp.ToComplex2D] | None
     f_params: tuple[*_Ts]
     jac_params: tuple[*_Ts]
     stiff: Literal[0, 1]
@@ -55,8 +55,8 @@ class ode(Generic[_InexactT_co, *_Ts]):
     def __init__(
         self,
         /,
-        f: Callable[[float, onp.Array1D[_InexactT_co], *_Ts], complex | onp.ToComplex1D],
-        jac: Callable[[float, onp.Array1D[_InexactT_co], *_Ts], complex | onp.ToComplex2D] | None = None,
+        f: Callable[[float, onp.Array1D[_InexactT_co], *_Ts], onp.ToComplex | onp.ToComplex1D],
+        jac: Callable[[float, onp.Array1D[_InexactT_co], *_Ts], onp.ToComplex | onp.ToComplex2D] | None = None,
     ) -> None: ...
 
     #
@@ -92,7 +92,7 @@ class ode(Generic[_InexactT_co, *_Ts]):
     def set_solout(self, /, solout: Callable[[float, onp.Array1D[_InexactT_co]], int | None]) -> None: ...
 
 class complex_ode(ode[np.complex128, *_Ts], Generic[*_Ts]):
-    cf: Callable[[float, onp.Array1D[np.complex128], *_Ts], complex | onp.ToComplex1D]
+    cf: Callable[[float, onp.Array1D[np.complex128], *_Ts], onp.ToComplex | onp.ToComplex1D]
     cjac: Callable[[float, onp.Array1D[np.complex128], *_Ts], complex | onp.ToComplex2D] | None
     tmp_derivative: onp.Array1D[np.float64]
 
