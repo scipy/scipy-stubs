@@ -377,6 +377,7 @@ assert_type(hankel(_f32_2d), onp.ArrayND[np.float32])
 assert_type(hankel(_u8_2d, _f32_2d), onp.ArrayND[Any])
 assert_type(hankel(_py_i_2d, _py_f_2d), onp.ArrayND[Any])
 assert_subtype[onp.Array2D[np.float64]](hankel(_any_1d))
+assert_type(hankel(_f64_1d, _c128_1d), onp.Array2D[np.complex128])
 assert_type(hankel(xp.ones(3)), Array)
 
 # helmert

@@ -111,3 +111,4 @@ assert_subtype[_Tuple2C3[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]]
 assert_subtype[_Tuple2C3[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]]](ordqz(_any_2d, _any_2d, output="complex"))
 
 assert_type(ordqz(_f64_2d, _f64_2d, _sort), _Tuple2C3[onp.ArrayND[np.float64], onp.ArrayND[np.complex128]])
+assert_type(ordqz(_f64_2d, _c128_2d, output="complex"), _Tuple2C3[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]])

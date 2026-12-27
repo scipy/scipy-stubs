@@ -168,6 +168,14 @@ assert_type(solve(_py_c, _py_c_1d), onp.ArrayND[Any])
 
 assert_type(solve(_f32_2d, _c64_1d), onp.Array1D[np.complex128 | Any])
 assert_type(solve(_c64_2d, _f32_1d), onp.ArrayND[Any])
+assert_type(solve(_f32_2d, _f64_1d), onp.Array1D[np.float64])
+assert_type(solve(_f32_2d, _f64_2d), onp.Array2D[np.float64])
+assert_type(solve(_f32_3d, _f64_3d), onp.ArrayND[np.float64])
+assert_type(solve(_c64_2d, _c128_1d), onp.Array1D[np.complex128])
+assert_type(solve(_c64_2d, _c128_2d), onp.Array2D[np.complex128])
+assert_type(solve(_c64_3d, _c128_3d), onp.ArrayND[np.complex128])
+assert_type(solve(_f64_2d, _c64_2d), onp.Array2D[np.complex128 | Any])
+assert_type(solve(_f64_3d, _c64_3d), onp.ArrayND[np.complex128 | Any])
 assert_type(solve(xp.eye(3), xp.ones(3)), Array)
 
 ###
@@ -233,6 +241,11 @@ assert_type(solve_triangular(_f16_2d, _f16_nd), onp.ArrayND[Any])
 
 assert_type(solve_triangular(_f32_2d, _c64_1d), onp.Array1D[np.complex128 | Any])
 assert_type(solve_triangular(_c64_2d, _f32_1d), onp.ArrayND[Any])
+assert_type(solve_triangular(_c64_2d, _c128_1d), onp.Array1D[np.complex128])
+assert_type(solve_triangular(_c64_2d, _c128_2d), onp.Array2D[np.complex128])
+assert_type(solve_triangular(_c64_3d, _c128_3d), onp.ArrayND[np.complex128])
+assert_type(solve_triangular(_f64_2d, _c64_2d), onp.Array2D[np.complex128 | Any])
+assert_type(solve_triangular(_f64_3d, _c64_3d), onp.ArrayND[np.complex128 | Any])
 assert_type(solve_triangular(xp.eye(3), xp.ones(3)), Array)
 
 ###
@@ -296,6 +309,14 @@ assert_type(solve_banded((_py_i_1d, _i32_1d), _f64_2d, _f64_1d), onp.ArrayND[np.
 
 assert_type(solve_banded((1, 2), _f32_2d, _c64_1d), onp.Array1D[np.complex128 | Any])
 assert_type(solve_banded((1, 2), _c64_2d, _f32_1d), onp.ArrayND[Any])
+assert_type(solve_banded((1, 2), _f32_2d, _f64_1d), onp.Array1D[np.float64])
+assert_type(solve_banded((1, 2), _f32_2d, _f64_2d), onp.Array2D[np.float64])
+assert_type(solve_banded((1, 2), _f32_3d, _f64_3d), onp.ArrayND[np.float64])
+assert_type(solve_banded((1, 2), _c64_2d, _c128_1d), onp.Array1D[np.complex128])
+assert_type(solve_banded((1, 2), _c64_2d, _c128_2d), onp.Array2D[np.complex128])
+assert_type(solve_banded((1, 2), _c64_3d, _c128_3d), onp.ArrayND[np.complex128])
+assert_type(solve_banded((1, 2), _f64_2d, _c64_2d), onp.Array2D[np.complex128 | Any])
+assert_type(solve_banded((1, 2), _f64_3d, _c64_3d), onp.ArrayND[np.complex128 | Any])
 assert_type(solve_banded((0, 0), xp.ones((1, 3)), xp.ones(3)), Array)
 
 ###
@@ -417,6 +438,12 @@ assert_type(solve_circulant(_py_c_2d, _py_c_1d), onp.ArrayND[np.complex128])
 
 assert_type(solve_circulant(_f32_1d, _c64_1d), onp.Array1D[np.complex128 | Any])
 assert_type(solve_circulant(_c64_1d, _f32_1d), onp.ArrayND[Any])
+assert_type(solve_circulant(_f32_1d, _f64_1d), onp.Array1D[np.float64])
+assert_type(solve_circulant(_f32_1d, _f64_2d), onp.Array2D[np.float64])
+assert_type(solve_circulant(_f32_1d, _f64_3d), onp.ArrayND[np.float64])
+assert_type(solve_circulant(_c64_1d, _c128_1d), onp.Array1D[np.complex128])
+assert_type(solve_circulant(_c64_1d, _c128_2d), onp.Array2D[np.complex128])
+assert_type(solve_circulant(_c64_1d, _c128_3d), onp.ArrayND[np.complex128])
 assert_type(solve_circulant(xp.asarray([2.0, 1.0]), xp.ones(2)), Array)
 
 ###
@@ -606,6 +633,67 @@ assert_type(
 assert_type(
     lstsq(_c128_2d, _c128_nd), tuple[onp.ArrayND[Any], onp.ArrayND[Any], np.int64 | Any, onp.ArrayND[np.float64 | Any] | Any]
 )
+assert_type(lstsq(_f32_2d, _f64_1d), tuple[onp.Array1D[np.float64], onp.ArrayND[np.float64], np.int64, onp.Array1D[np.float64]])
+assert_type(
+    lstsq(_f32_2d, _f64_1d, lapack_driver="gelsy"), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64], np.int64, None]
+)
+assert_type(lstsq(_f32_2d, _f64_2d), tuple[onp.Array2D[np.float64], onp.Array1D[np.float64], np.int64, onp.Array1D[np.float64]])
+assert_type(
+    lstsq(_f32_2d, _f64_2d, lapack_driver="gelsy"), tuple[onp.Array2D[np.float64], onp.Array1D[np.float64], np.int64, None]
+)
+assert_type(
+    lstsq(_f32_2d, _f64_3d), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64], np.int64 | Any, onp.ArrayND[np.float64]]
+)
+assert_type(
+    lstsq(_f32_2d, _f64_3d, lapack_driver="gelsy"), tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64], np.int64 | Any, None]
+)
+assert_type(
+    lstsq(_f32_2d, _f32_2d, lapack_driver="gelsy"), tuple[onp.Array2D[np.float32], onp.Array1D[np.float32], np.int64, None]
+)
+assert_type(
+    lstsq(_f32_2d, _f32_3d), tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32], np.int64 | Any, onp.ArrayND[np.float32]]
+)
+assert_type(
+    lstsq(_f32_2d, _f32_3d, lapack_driver="gelsy"), tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32], np.int64 | Any, None]
+)
+assert_type(
+    lstsq(_c128_2d, _c128_2d, lapack_driver="gelsy"),
+    tuple[onp.Array2D[np.complex128], onp.Array1D[np.complex128], np.int64, None],
+)
+assert_type(
+    lstsq(_c128_2d, _c128_3d, lapack_driver="gelsy"),
+    tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128], np.int64 | Any, None],
+)
+assert_type(
+    lstsq(_c64_2d, _c128_1d, lapack_driver="gelsy"), tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128], np.int64, None]
+)
+assert_type(
+    lstsq(_c64_2d, _c128_2d), tuple[onp.Array2D[np.complex128], onp.Array1D[np.complex128], np.int64, onp.Array1D[np.float64]]
+)
+assert_type(
+    lstsq(_c64_2d, _c128_2d, lapack_driver="gelsy"), tuple[onp.Array2D[np.complex128], onp.Array1D[np.complex128], np.int64, None]
+)
+assert_type(
+    lstsq(_c64_2d, _c128_3d),
+    tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128], np.int64 | Any, onp.ArrayND[np.float64]],
+)
+assert_type(
+    lstsq(_c64_2d, _c128_3d, lapack_driver="gelsy"),
+    tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128], np.int64 | Any, None],
+)
+assert_type(
+    lstsq(_c64_2d, _c64_2d, lapack_driver="gelsy"), tuple[onp.Array2D[np.complex64], onp.Array1D[np.complex64], np.int64, None]
+)
+assert_type(
+    lstsq(_c64_2d, _c64_3d), tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.complex64], np.int64 | Any, onp.ArrayND[np.float32]]
+)
+assert_type(
+    lstsq(_c64_2d, _c64_3d, lapack_driver="gelsy"),
+    tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.complex64], np.int64 | Any, None],
+)
+assert_type(
+    lstsq(_c64_2d, _f64_2d), tuple[onp.ArrayND[Any], onp.ArrayND[Any], np.int64 | Any, onp.ArrayND[np.float64 | Any] | Any]
+)
 assert_type(lstsq(xp.eye(3), xp.ones(3)), tuple[Array, Array, Array, Array])
 assert_type(lstsq(xp.eye(3), xp.ones(3), lapack_driver="gelsy"), tuple[Array, Array, Array, None])
 
@@ -672,6 +760,11 @@ assert_type(solveh_banded(_f16_2d, _f16_nd), onp.ArrayND[Any])
 
 assert_type(solveh_banded(_f32_2d, _c64_1d), onp.Array1D[np.complex128 | Any])
 assert_type(solveh_banded(_c64_2d, _f32_1d), onp.ArrayND[Any])
+assert_type(solveh_banded(_c64_2d, _c128_1d), onp.Array1D[np.complex128])
+assert_type(solveh_banded(_c64_2d, _c128_2d), onp.Array2D[np.complex128])
+assert_type(solveh_banded(_c64_3d, _c128_3d), onp.ArrayND[np.complex128])
+assert_type(solveh_banded(_f64_2d, _c64_2d), onp.Array2D[np.complex128 | Any])
+assert_type(solveh_banded(_f64_3d, _c64_3d), onp.ArrayND[np.complex128 | Any])
 assert_type(solveh_banded(xp.ones((1, 3)), xp.ones(3)), Array)
 
 ###
