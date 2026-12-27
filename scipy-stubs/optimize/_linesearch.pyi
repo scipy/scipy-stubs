@@ -3,6 +3,7 @@ from typing import Concatenate
 
 import numpy as np
 import optype.numpy as onp
+import optype.numpy.compat as npc
 
 __all__ = [
     "LineSearchWarning",
@@ -17,6 +18,7 @@ __all__ = [
 
 type _Float = float | np.float64
 type _Float1D = onp.Array1D[np.float64]
+type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
 
 # workaround for https://github.com/python/mypy/issues/22723
 type _Fun1D[RT] = Callable[Concatenate[_Float1D, ...], RT] | Callable[[_Float1D], RT]
@@ -26,7 +28,7 @@ type _Fun1D[RT] = Callable[Concatenate[_Float1D, ...], RT] | Callable[[_Float1D]
 class LineSearchWarning(RuntimeWarning): ...
 
 def line_search_wolfe1(
-    f: _Fun1D[onp.ToFloat],
+    f: _Fun1D[_ToFloat0D],
     fprime: _Fun1D[onp.ToFloat1D],
     xk: onp.ToFloat1D,
     pk: onp.ToFloat1D,
@@ -43,7 +45,7 @@ def line_search_wolfe1(
 
 # NOTE: exported as `scipy.optimize.line_search`
 def line_search_wolfe2(
-    f: _Fun1D[onp.ToFloat],
+    f: _Fun1D[_ToFloat0D],
     myfprime: _Fun1D[onp.ToFloat1D],
     xk: onp.ToFloat1D,
     pk: onp.ToFloat1D,
@@ -60,7 +62,7 @@ def line_search_wolfe2(
 
 #
 def line_search_armijo(
-    f: _Fun1D[onp.ToFloat],
+    f: _Fun1D[_ToFloat0D],
     xk: onp.ToFloat1D,
     pk: onp.ToFloat1D,
     gfk: onp.ToFloat1D,
