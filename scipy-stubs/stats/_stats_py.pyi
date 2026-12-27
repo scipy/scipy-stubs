@@ -157,8 +157,8 @@ type _MonteCarloOrPermutation = MonteCarloMethod | PermutationMethod
 type _Weigher = Callable[[int], float | _Real0D]
 # workaround for https://github.com/python/mypy/issues/22723
 type _ToCDF = (
-    Callable[Concatenate[onp.ArrayND[np.float64], ...], onp.ToFloat | onp.ToFloatND]
-    | Callable[[onp.ArrayND[np.float64]], onp.ToFloat | onp.ToFloatND]
+    Callable[Concatenate[onp.ArrayND[Any], ...], onp.ToFloat | onp.ToFloatND]
+    | Callable[[onp.ArrayND[Any]], onp.ToFloat | onp.ToFloatND]
 )
 
 type _ToXPCDF = Callable[Concatenate[Any, ...], XPArray] | Callable[[Any], XPArray]

@@ -36,8 +36,8 @@ type _AsF32StrictND = onp.ArrayND[np.float32, _JustAnyShape]
 # workaround for https://github.com/python/mypy/issues/22723
 type _ToCDF = (
     str
-    | Callable[Concatenate[onp.ArrayND[np.float64], ...], onp.ToFloat | onp.ToFloatND]
-    | Callable[[onp.ArrayND[np.float64]], onp.ToFloat | onp.ToFloatND]
+    | Callable[Concatenate[onp.ArrayND[Any], ...], onp.ToFloat | onp.ToFloatND]
+    | Callable[[onp.ArrayND[Any]], onp.ToFloat | onp.ToFloatND]
 )
 type _ToXPCDF = Callable[Concatenate[Any, ...], XPArray] | Callable[[Any], XPArray]
 type _ToCDFArgs = tuple[onp.ToFloat, ...]
