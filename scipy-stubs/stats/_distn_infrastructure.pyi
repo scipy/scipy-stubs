@@ -353,7 +353,8 @@ class rv_generic:
     def freeze(self, /, *args: onp.ToFloat, **kwds: onp.ToFloat) -> rv_frozen[Self, np.float64]: ...
     @overload
     def freeze(self, /, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> rv_frozen[rv_generic, Any]: ...
-    #
+    # NOTE: The methods that subclasses may override are annotated as attributes, so that any signature is accepted. Methods with
+    # `*args: Any, **kwargs: Any` would be rejected by stubtest, because there's no `**kwargs` at runtime.
     _stats: Callable[..., Any]
     _munp: Callable[..., Any]
 
