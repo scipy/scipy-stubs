@@ -81,7 +81,7 @@ _JacT_co = TypeVar("_JacT_co", bound=onp.Array1D[npc.floating] | onp.Array2D[npc
 @type_check_only
 class _DoesFMin(Protocol):
     def __call__(
-        self, func: _Fn1[_Float1D, float], x0: _Float1D, /, *, args: _Args
+        self, func: _Fn1[_Float1D, float], x0: Any, /, *, args: _Args
     ) -> onp.ArrayND[npc.floating] | tuple[Any, ...] | OptimizeResult: ...
 
 @type_check_only
