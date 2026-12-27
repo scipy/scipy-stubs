@@ -52,13 +52,13 @@ class _csr_base(_cs_matrix[_ScalarT_co, _ShapeT_co], Generic[_ScalarT_co, _Shape
     @overload
     def count_nonzero(self, /, axis: None = None) -> np.intp: ...
     @overload
-    def count_nonzero(self: _csr_base[Any, _NeitherD], /, axis: SupportsIndex) -> onp.Array1D[np.intp] | Any: ...
+    def count_nonzero(self: _csr_base[Any, _NeitherD], /, axis: SupportsIndex) -> onp.Array1D[np.intp | Any] | Any: ...
     @overload
     def count_nonzero(self: csr_array[Any, tuple[int]], /, axis: SupportsIndex) -> np.intp: ...  # type: ignore[misc]
     @overload
-    def count_nonzero(self: _csr_base[Any, tuple[int, int]], /, axis: SupportsIndex) -> onp.Array1D[np.intp]: ...
+    def count_nonzero(self: _csr_base[Any, tuple[int, int]], /, axis: SupportsIndex) -> onp.Array1D[np.intp | Any]: ...
     @overload
-    def count_nonzero(self: csr_array[Any, Any], /, axis: SupportsIndex) -> onp.Array1D[np.intp] | Any: ...  # type: ignore[misc]
+    def count_nonzero(self: csr_array[Any, Any], /, axis: SupportsIndex) -> onp.Array1D[np.intp | Any] | Any: ...  # type: ignore[misc]
 
 class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT_co], Generic[_ScalarT_co, _ShapeT_co]):
     # NOTE: These four methods do not exist at runtime.

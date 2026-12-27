@@ -336,6 +336,10 @@ _csc_sc[_py_i_1d, _py_i_1d] = 1.0
 _csc_sc[_py_i_1d, _py_i_1d] = _arr_2d
 _csc_sc[:, :] = _csc_f64
 
+# .count_nonzero()
+assert_type(csc_array(_csr_arr).count_nonzero(), np.intp)
+assert_type(csc_array(_csr_arr).count_nonzero(axis=0), onp.Array1D[np.intp | Any])
+
 # .getnnz() (only matrix)
 assert_type(_csc_mat.getnnz(), int)
 assert_type(_csc_mat.getnnz(0), onp.Array1D[np.int32 | Any])

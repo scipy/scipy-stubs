@@ -179,6 +179,7 @@ assert_type(_bsr_mat.data, onp.Array3D[_ScalarType])
 # .count_nonzero()
 assert_type(_bsr_arr.count_nonzero(), np.intp)
 assert_type(_bsr_mat.count_nonzero(), np.intp)
+assert_type(_bsr_arr.count_nonzero(axis=0), onp.Array1D[np.intp | Any])
 
 # T / transpose (BSR stays BSR)
 assert_type(_bsr_arr.T, bsr_array[_ScalarType])
