@@ -32,8 +32,20 @@ class _ContRV:
 class _DiscrRV:
     def pmf(self, k: int, /) -> float: ...
 
+@type_check_only
+class _ContRV0D:
+    def pdf(self, x: float, /) -> onp.Array0D[np.float64]: ...
+    def dpdf(self, x: float, /) -> onp.Array0D[np.float64]: ...
+    def cdf(self, x: float, /) -> onp.Array0D[np.float64]: ...
+
+@type_check_only
+class _DiscrRV0D:
+    def pmf(self, k: int, /) -> onp.Array0D[np.float64]: ...
+
 _cont: _ContRV
+_cont_0d: _ContRV0D
 _discr: _DiscrRV
+_discr_0d: _DiscrRV0D
 
 _i64_0d: np.int64
 
@@ -90,6 +102,7 @@ assert_type(TransformedDensityRejection(_cont, mode=0.0, center=0.0, domain=(-5.
 assert_type(TransformedDensityRejection(_cont, c=0.0, construction_points=50, use_dars=False), TransformedDensityRejection)
 assert_type(TransformedDensityRejection(_cont, max_squeeze_hat_ratio=0.95, random_state=0), TransformedDensityRejection)
 assert_type(TransformedDensityRejection(_cont, domain=[0, 1]), TransformedDensityRejection)
+assert_type(TransformedDensityRejection(_cont_0d), TransformedDensityRejection)
 
 assert_type(_tdr.hat_area, float)
 assert_type(_tdr.squeeze_hat_ratio, float)
@@ -107,6 +120,7 @@ _sru = SimpleRatioUniforms(_cont, mode=0.0, domain=(-5.0, 5.0))
 assert_type(_sru, SimpleRatioUniforms)
 assert_type(SimpleRatioUniforms(_cont, pdf_area=2.0, cdf_at_mode=0.5, random_state=0), SimpleRatioUniforms)
 assert_type(SimpleRatioUniforms(_cont, mode=0.0, domain=[0, 1]), SimpleRatioUniforms)
+assert_type(SimpleRatioUniforms(_cont_0d, mode=0.0), SimpleRatioUniforms)
 
 assert_type(_sru.rvs(), float)
 assert_type(_sru.rvs(3), onp.ArrayND[np.float64])
@@ -119,6 +133,7 @@ assert_type(_pinv, NumericalInversePolynomial)
 assert_type(NumericalInversePolynomial(_cont, mode=0.0, center=0.0, domain=(-5.0, 5.0)), NumericalInversePolynomial)
 assert_type(NumericalInversePolynomial(_cont, order=3, u_resolution=1e-8, random_state=0), NumericalInversePolynomial)
 assert_type(NumericalInversePolynomial(_cont, domain=[0, 1]), NumericalInversePolynomial)
+assert_type(NumericalInversePolynomial(_cont_0d), NumericalInversePolynomial)
 
 assert_type(_pinv.intervals, int)
 assert_type(_pinv.ppf(0.5), np.float64)
@@ -144,6 +159,7 @@ assert_type(NumericalInverseHermite(_cont, domain=(-5.0, 5.0), order=1), Numeric
 assert_type(NumericalInverseHermite(_cont, u_resolution=1e-8, construction_points=_f64_1d), NumericalInverseHermite)
 assert_type(NumericalInverseHermite(_cont, random_state=0), NumericalInverseHermite)
 assert_type(NumericalInverseHermite(_cont, domain=[0, 1]), NumericalInverseHermite)
+assert_type(NumericalInverseHermite(_cont_0d), NumericalInverseHermite)
 
 assert_type(_hinv.intervals, int)
 assert_type(_hinv.midpoint_error, float)
@@ -165,6 +181,7 @@ assert_type(_dau, DiscreteAliasUrn)
 assert_type(DiscreteAliasUrn(_discr, domain=(0.0, 3.0)), DiscreteAliasUrn)
 assert_type(DiscreteAliasUrn(_py_f_1d, urn_factor=2.0, random_state=0), DiscreteAliasUrn)
 assert_type(DiscreteAliasUrn(_discr, domain=[0, 3]), DiscreteAliasUrn)
+assert_type(DiscreteAliasUrn(_discr_0d, domain=[0, 3]), DiscreteAliasUrn)
 
 assert_type(_dau.rvs(), int)
 assert_type(_dau.rvs(3), onp.ArrayND[np.int32])
@@ -178,6 +195,7 @@ assert_type(_dgt, DiscreteGuideTable)
 assert_type(DiscreteGuideTable(_discr, domain=(0.0, 3.0)), DiscreteGuideTable)
 assert_type(DiscreteGuideTable(_py_f_1d, guide_factor=1.5, random_state=0), DiscreteGuideTable)
 assert_type(DiscreteGuideTable(_discr, domain=[0, 3]), DiscreteGuideTable)
+assert_type(DiscreteGuideTable(_discr_0d, domain=[0, 3]), DiscreteGuideTable)
 
 assert_type(_dgt.ppf(0.5), np.float64)
 assert_type(_dgt.ppf([0.25, 0.75]), onp.ArrayND[np.float64])

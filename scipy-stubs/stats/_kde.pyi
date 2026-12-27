@@ -16,7 +16,7 @@ type _ToFloatMax2D = _ToFloatMax1D | onp.ToFloat2D
 
 type _ToF64 = np.float64 | np.float32 | np.float16 | npc.integer | np.bool
 
-type _BWMethod = Literal["scott", "silverman"] | onp.ToFloat | Callable[[gaussian_kde], onp.ToFloat]
+type _BWMethod = Literal["scott", "silverman"] | onp.ToFloat | Callable[[gaussian_kde], onp.ToFloat | onp.Array0D[_ToF64]]
 
 _ScalarT_co = TypeVar("_ScalarT_co", bound=npc.number | np.bool, default=np.float64, covariant=True)
 
