@@ -4,6 +4,7 @@ from typing import Any, Concatenate, Final, Generic, Literal, TypedDict, overloa
 from typing_extensions import TypeVar
 
 import numpy as np
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -119,6 +120,38 @@ def tanhsinh[ArrayT: XPArray](
     preserve_shape: bool = False,
     callback: _Callback[_TanhSinhResult[ArrayT, ArrayT, ArrayT, ArrayT]] | None = None,
 ) -> _TanhSinhResult[ArrayT, ArrayT, ArrayT, ArrayT]: ...
+@overload  # f16 | f32 scalar a, scalar b, preserve_shape=False
+def tanhsinh[FloatT: npc.floating16 | npc.floating32, InexactT: npc.inexact](
+    f: _Integrand[onp.ArrayND[FloatT], onp.ArrayND[InexactT]],
+    a: FloatT,
+    b: FloatT | op.JustFloat | int,
+    *,
+    args: tuple[onp.ToScalar, ...] = (),
+    kwargs: Mapping[str, onp.ToScalar] | None = None,
+    log: bool = False,
+    maxlevel: int | None = None,
+    minlevel: int | None = 2,
+    atol: float | None = None,
+    rtol: float | None = None,
+    preserve_shape: Literal[False] = False,
+    callback: _Callback[_TanhSinhResult0[InexactT]] | None = None,
+) -> _TanhSinhResult0[InexactT]: ...
+@overload  # f16 | f32 a, fallback
+def tanhsinh[FloatT: npc.floating16 | npc.floating32, InexactT: npc.inexact](
+    f: _Integrand[onp.ArrayND[FloatT], onp.ArrayND[InexactT]],
+    a: FloatT | onp.ArrayND[FloatT],
+    b: FloatT | op.JustFloat | int | onp.ArrayND[FloatT],
+    *,
+    args: _ArgsND = (),
+    kwargs: _KwargsND | None = None,
+    log: bool = False,
+    maxlevel: int | None = None,
+    minlevel: int | None = 2,
+    atol: float | None = None,
+    rtol: float | None = None,
+    preserve_shape: bool = False,
+    callback: _Callback[_TanhSinhResultN_[InexactT]] | None = None,
+) -> _TanhSinhResultN_[InexactT]: ...
 @overload  # real f, scalar a, scalar b, preserve_shape=False
 def tanhsinh(  # type: ignore[overload-overlap]  # mypy false positive
     f: _IntegrandReal,
