@@ -1,3 +1,4 @@
+from collections.abc import Callable, Iterable
 from typing import Any, assert_type
 
 import numpy as np
@@ -83,3 +84,12 @@ assert_type(least_squares(_f_f64_nd, _f64_nd, bounds=_lb_ub).x, onp.Array1D[np.f
 assert_type(least_squares(_f_f64_nd, _f64_nd, bounds=_f64_2d).x, onp.Array1D[np.float64])
 
 assert_type(least_squares(lambda x: x, _f64_nd, jac=lambda _: _f64_2d).x, onp.Array1D[np.float64])
+
+###
+# callable `workers`
+
+def _mapper(
+    func: Callable[[onp.Array1D[np.float64]], onp.Array1D[np.float64]], iterable: Iterable[onp.Array1D[np.float64]]
+) -> list[onp.Array1D[np.float64]]: ...
+
+assert_type(least_squares(_f_f64_nd, _f64_nd, workers=_mapper).x, onp.Array1D[np.float64])

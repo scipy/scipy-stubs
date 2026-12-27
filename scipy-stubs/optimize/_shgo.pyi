@@ -1,12 +1,12 @@
 from _typeshed import Unused
-from collections.abc import Callable, Iterable, Sequence
-from typing import Any, Concatenate, Literal, NotRequired, Protocol, Required, TypedDict, overload, type_check_only
+from collections.abc import Callable, Sequence
+from typing import Any, Concatenate, Literal, NotRequired, Required, TypedDict, overload, type_check_only
 
 import numpy as np
 import optype.numpy as onp
 
 from ._constraints import Bounds
-from ._optimize import OptimizeResult as _OptimizeResult
+from ._optimize import OptimizeResult as _OptimizeResult, _DoesMap
 from ._typing import Constraints, MinimizerKwargsJacSHGO, MinimizerKwargsSHGO
 
 __all__ = ["shgo"]
@@ -47,10 +47,6 @@ class _SHGOOptions(_SHGOOptionsBase):
 @type_check_only
 class _SHGOOptionsJac(_SHGOOptionsBase):
     jac: Required[Literal[True]]
-
-@type_check_only
-class _DoesMap(Protocol):
-    def __call__[VT, RT](self, func: Callable[[VT], RT], iterable: Iterable[VT], /) -> Iterable[RT]: ...
 
 ###
 

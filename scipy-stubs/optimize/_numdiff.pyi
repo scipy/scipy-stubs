@@ -4,7 +4,7 @@ from typing import Concatenate, Literal, TypedDict, overload, type_check_only
 import numpy as np
 import optype.numpy as onp
 
-from ._differentiable_functions import _DoesMap
+from ._optimize import _DoesMap
 from scipy.sparse import csr_array, sparray, spmatrix
 from scipy.sparse.linalg import LinearOperator
 
