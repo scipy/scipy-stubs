@@ -321,7 +321,7 @@ class rv_generic:
     # NOTE: The methods that the docs mention for subclasses to override are annotated as attributes, so that any signature is
     # accepted. Methods with `*args: Any, **kwargs: Any` would be rejected by stubtest, because there's no `**kwargs` at runtime.
     _argcheck: Callable[..., Any]
-    _get_support: Callable[..., Any]
+    _get_support: Callable[..., _Tuple2[Any]]
     _rvs: Callable[..., Any]
     _logcdf: Callable[..., Any]
     _sf: Callable[..., Any]
@@ -520,7 +520,7 @@ class rv_continuous(_rv_mixin, rv_generic):
     # overridable, see `rv_generic`
     _pdf: Callable[..., Any]
     _logpdf: Callable[..., Any]
-    _fitstart: Callable[..., Any]
+    _fitstart: Callable[..., tuple[Any, ...]]
 
     #
     def __init__(
