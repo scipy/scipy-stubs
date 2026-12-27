@@ -113,7 +113,7 @@ class _MinimizerKwargsBase(TypedDict, total=False):
         | HessianUpdateStrategy
         | None
     )
-    hessp: Callable[Concatenate[_Float1D, _Float1D, ...], onp.ToFloat1D] | None
+    hessp: Callable[Concatenate[_Float1D, _Float1D, ...], onp.ToFloat | onp.ToFloat1D] | None
     bounds: Bounds | None
     constraints: Constraints | None
     tol: onp.ToFloat | None
@@ -123,7 +123,7 @@ class _MinimizerKwargsBase(TypedDict, total=False):
 class MinimizerKwargs(_MinimizerKwargsBase):
     method: NotRequired[MethodMimimize | _MinimizeMethodFun[Any] | None]
     options: NotRequired[_MinimizeOptions | None]
-    jac: NotRequired[Callable[Concatenate[_Float1D, ...], onp.ToFloat1D] | _FDMethod | Literal[False] | None]
+    jac: NotRequired[Callable[Concatenate[_Float1D, ...], onp.ToFloat | onp.ToFloat1D] | _FDMethod | Literal[False] | None]
 
 @type_check_only
 class MinimizerKwargsJac(_MinimizerKwargsBase):
@@ -135,7 +135,7 @@ class MinimizerKwargsJac(_MinimizerKwargsBase):
 class MinimizerKwargsSHGO(_MinimizerKwargsBase):
     method: NotRequired[MethodMimimize]
     options: NotRequired[_MinimizeOptions]
-    jac: NotRequired[Callable[Concatenate[_Float1D, ...], onp.ToFloat1D] | _FDMethod | Literal[False] | None]
+    jac: NotRequired[Callable[Concatenate[_Float1D, ...], onp.ToFloat | onp.ToFloat1D] | _FDMethod | Literal[False] | None]
 
 @type_check_only
 class MinimizerKwargsJacSHGO(_MinimizerKwargsBase):

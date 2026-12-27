@@ -804,7 +804,7 @@ def approx_fprime(
 @overload
 def check_grad(
     func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
-    grad: _Fn1_1d[onp.ToFloatND],
+    grad: _Fn1_1d[onp.ToFloat | onp.ToFloatND],
     x0: onp.ToFloat | onp.ToFloat1D,
     *args: object,
     epsilon: onp.ToFloat = ...,
@@ -815,7 +815,7 @@ def check_grad(
 @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
 def check_grad(
     func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
-    grad: _Fn1_1d[onp.ToFloatND],
+    grad: _Fn1_1d[onp.ToFloat | onp.ToFloatND],
     x0: onp.ToFloat | onp.ToFloat1D,
     *args: object,
     epsilon: onp.ToFloat = ...,
