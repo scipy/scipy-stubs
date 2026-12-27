@@ -5,7 +5,7 @@ import numpy as np
 import optype.numpy as onp
 
 from scipy.integrate import dblquad, nquad, quad, tplquad
-from scipy.integrate._quadpack_py import _QuadExplain, _QuadOutputNC
+from scipy.integrate._quadpack_py import _QuadComplexFullOutput, _QuadExplain, _QuadOutputNC
 from scipy.integrate._typing import QuadInfoDict, QuadOpts
 
 _TRUE: Literal[True] = True
@@ -91,6 +91,8 @@ assert_type(quad(_z0_float_c16nd, 0, 1, complex_func=_TRUE), tuple[complex, comp
 # (float, str) -> complex ndarray
 _z1_float_c16nd: Callable[[float, str], onp.ArrayND[np.complex128]]
 assert_type(quad(_z1_float_c16nd, 0, 1, args=("",), complex_func=_TRUE), tuple[complex, complex])
+assert_type(quad(_z0_float_complex, 0, 1, full_output=True, complex_func=True), tuple[complex, complex, _QuadComplexFullOutput])
+assert_type(quad(_z1_float_complex, 0, 1, (1.0,), True, complex_func=True), tuple[complex, complex, _QuadComplexFullOutput])
 
 ###
 # dblquad

@@ -155,6 +155,8 @@ assert_type(_tree.query_ball_point(_f64_1d, r=1.0), list[int])
 assert_type(_tree.query_ball_point(_f64_1d, r=1.0, return_length=True), np.intp)
 assert_type(_tree.query_ball_point(_f64_2d, r=_f64_1d), onp.ArrayND[np.object_])
 assert_type(_tree.query_ball_point(_f64_2d, r=_f64_1d, return_length=True), onp.Array1D[np.intp])
+assert_type(_ctree.query_ball_point(_f64_3d, 1.0), onp.ArrayND[np.object_] | Any)
+assert_type(_ctree.query_ball_point(_f64_3d, 1.0, return_length=True), onp.ArrayND[np.intp] | Any)
 
 # KDTree.query_ball_tree
 

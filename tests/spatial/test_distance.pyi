@@ -288,6 +288,9 @@ assert_type(jensenshannon(_f32_1d, _f32_1d), np.float32)
 assert_type(jensenshannon(_f32_2d, _f32_2d, axis=0), onp.Array1D[np.float32])
 assert_type(jensenshannon(_f32_2d, _f32_2d, axis=0, keepdims=True), onp.Array2D[np.float32])
 assert_type(jensenshannon(_f64_1d, _f64_1d, _f32), np.float64)
+assert_type(jensenshannon(_f64_1d, _f64_1d, keepdims=True), onp.Array1D[np.float64])
+assert_type(jensenshannon(_f64_2d, _f64_2d, axis=0, keepdims=True), onp.Array2D[np.float64])
+assert_type(jensenshannon(_f64_3d, _f64_3d), onp.ArrayND[np.float64] | Any)
 assert_type(jensenshannon(xp.ones((3, 2)), xp.ones((3, 2)), axis=0), Array)
 
 # num_obs_dm

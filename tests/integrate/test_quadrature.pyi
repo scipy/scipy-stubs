@@ -22,29 +22,37 @@ _f64_arr_0d: onp.Array0D[np.float64]
 
 _py_f_1d: list[float]
 _py_f_2d: list[list[float]]
+_py_f_3d: list[list[list[float]]]
 
 _py_c_1d: list[complex]
 _py_c_2d: list[list[complex]]
+_py_c_3d: list[list[list[complex]]]
 
 _i8_1d: onp.Array1D[np.int8]
 _i64_1d: onp.Array1D[np.int64]
 _i64_2d: onp.Array2D[np.int64]
+_i64_3d: onp.Array3D[np.int64]
 _i64_nd: onp.ArrayND[np.int64]
 _i64_2d_list: list[onp.Array2D[np.int64]]
 
 _f16_1d: onp.Array1D[np.float16]
 _f32_1d: onp.Array1D[np.float32]
 _f32_2d: onp.Array2D[np.float32]
+_f32_3d: onp.Array3D[np.float32]
 _f32_nd: onp.ArrayND[np.float32]
 
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
+_f64_3d: onp.Array3D[np.float64]
 _f64_nd: onp.ArrayND[np.float64]
 
 _f80_1d: onp.Array1D[npc.floating80]
+_f80_2d: onp.Array2D[npc.floating80]
+_f80_3d: onp.Array3D[npc.floating80]
 
 _c64_1d: onp.Array1D[np.complex64]
 _c64_2d: onp.Array2D[np.complex64]
+_c64_3d: onp.Array3D[np.complex64]
 _c64_nd: onp.ArrayND[np.complex64]
 
 _c128_1d: onp.Array1D[np.complex128]
@@ -82,6 +90,9 @@ assert_type(trapezoid(_c128_nd), Any)
 
 assert_type(trapezoid(_f32_1d, dx=_f32_0d), np.float32)
 assert_type(trapezoid(_f64_2d, dx=_i64_0d), onp.Array1D[np.float64])
+assert_type(trapezoid(_f64_3d), onp.ArrayND[np.float64] | Any)
+assert_type(trapezoid(_i64_3d), onp.ArrayND[np.float64] | Any)
+assert_type(trapezoid(_py_c_3d), onp.ArrayND[np.complex128] | Any)
 assert_type(trapezoid(xp.arange(5.0), xp.arange(5.0)), Array)
 
 ###
@@ -129,6 +140,12 @@ assert_type(simpson(_f32_1d, dx=_f32_0d), np.float32)
 assert_type(simpson(_f32_1d, dx=_f64_0d), onp.ArrayND[np.float64 | Any] | Any)
 assert_type(simpson(_f64_1d, dx=_f32_0d), np.float64)
 assert_type(simpson(_c64_2d, dx=_i64_0d), onp.ArrayND[np.complex128 | Any] | Any)
+assert_type(simpson(_f64_3d), onp.ArrayND[np.float64] | Any)
+assert_type(simpson(_f32_3d), onp.ArrayND[np.float32] | Any)
+assert_type(simpson(_f32_3d, _f64_3d), onp.ArrayND[np.float64] | Any)
+assert_type(simpson(_c64_3d, _f64_3d), onp.ArrayND[np.complex128] | Any)
+assert_type(simpson(_i64_3d), onp.ArrayND[np.float64] | Any)
+assert_type(simpson(_py_c_3d), onp.ArrayND[np.complex128] | Any)
 assert_type(simpson(xp.arange(5.0)), Array)
 
 ###
@@ -163,6 +180,11 @@ assert_type(romb(_c128_2d), onp.Array1D[np.complex128])
 assert_type(romb(_c128_nd), Any)
 
 assert_type(romb(_f64_1d, dx=_f32_0d), np.float64)
+assert_type(romb(_f80_1d), npc.floating80)
+assert_type(romb(_f80_2d), onp.Array1D[npc.floating80])
+assert_type(romb(_f64_3d), onp.ArrayND[np.float64] | Any)
+assert_type(romb(_py_c_3d), onp.ArrayND[np.complex128] | Any)
+assert_type(romb(_f80_3d), onp.ArrayND[npc.floating80] | Any)
 assert_type(romb(xp.arange(5.0)), Array)
 
 ###
@@ -207,6 +229,7 @@ assert_type(cumulative_trapezoid(_f32_1d, _f64_1d, dx=_i64_0d), onp.Array1D[np.f
 assert_type(cumulative_trapezoid(_f64_1d, dx=_i64_0d), onp.Array1D[np.float64])
 
 assert_type(cumulative_trapezoid(_f64_2d, initial=_f_0d), onp.Array2D[np.float64])
+assert_type(cumulative_trapezoid(_py_c_3d), onp.ArrayND[np.complex128])
 assert_type(cumulative_trapezoid(xp.arange(5.0), initial=0), Array)
 
 ###
@@ -252,6 +275,8 @@ assert_type(cumulative_simpson(_f64_2d, dx=_f64_2d), onp.Array2D[np.float64])
 assert_type(cumulative_simpson(_c64_2d, dx=_f64_2d), onp.Array2D[np.complex128])
 
 assert_type(cumulative_simpson(_f64_1d, initial=_f32_0d), onp.Array1D[np.float64])
+assert_type(cumulative_simpson(_py_f_3d), onp.ArrayND[np.float64])
+assert_type(cumulative_simpson(_py_c_3d), onp.ArrayND[np.complex128])
 assert_type(cumulative_simpson(xp.arange(5.0), initial=xp.asarray(0.0)), Array)
 
 ###
@@ -274,6 +299,9 @@ def _f_c64_2(x: npt.NDArray[np.float64]) -> onp.Array2D[np.complex64]: ...
 def _f_c128_2(x: npt.NDArray[np.float64]) -> onp.Array2D[np.complex128]: ...
 def _f_c160_2(x: npt.NDArray[np.float64]) -> onp.Array2D[npc.complexfloating160]: ...
 def _f_m64_2(x: npt.NDArray[np.float64]) -> onp.Array2D[np.timedelta64]: ...
+def _f_f64_3(x: npt.NDArray[np.float64]) -> onp.Array3D[np.float64]: ...
+def _f_f80_3(x: npt.NDArray[np.float64]) -> onp.Array3D[npc.floating80]: ...
+def _f_c128_3(x: npt.NDArray[np.float64]) -> onp.Array3D[np.complex128]: ...
 def _f_b1_n(x: npt.NDArray[np.float64]) -> onp.ArrayND[np.bool]: ...
 def _f_f16_n(x: npt.NDArray[np.float64]) -> onp.ArrayND[np.float16]: ...
 def _f_f32_n(x: npt.NDArray[np.float64]) -> onp.ArrayND[np.float32]: ...
@@ -315,6 +343,9 @@ assert_type(fixed_quad(_f_obj_n, 0.0, 1.0), tuple[Any, None])
 assert_subtype[tuple[np.float64, None]](fixed_quad(lambda x: x, 0.0, 1.0))
 assert_type(fixed_quad(_f_f64_1, 0, _i64_0d), tuple[np.float64, None])  # pyrefly:ignore[assert-type]
 assert_type(fixed_quad(_f_f64_1, _f64_arr_0d, _f64_arr_0d), tuple[np.float64, None])  # pyrefly:ignore[assert-type]
+assert_type(fixed_quad(_f_f64_3, 0, 1), tuple[onp.ArrayND[np.float64] | Any, None])
+assert_type(fixed_quad(_f_c128_3, 0, 1), tuple[onp.ArrayND[np.complex128] | Any, None])
+assert_type(fixed_quad(_f_f80_3, 0, 1), tuple[onp.ArrayND[npc.floating80] | Any, None])
 assert_type(fixed_quad(xp.sin, xp.asarray(0.0), 1.0), tuple[Array, None])
 assert_type(fixed_quad(xp.sin, 0.0, xp.asarray(1.0)), tuple[Array, None])
 
