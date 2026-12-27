@@ -17,6 +17,8 @@ _shape_any: tuple[Any, ...]
 _frozen: d.rv_frozen
 
 def _f2c(x: float, /) -> complex: ...
+def _f2f_0d(x: float, /) -> onp.Array0D[np.float64]: ...
+def _f2c_0d(x: float, /) -> onp.Array0D[np.complex128]: ...
 
 ###
 # `rv_continuous_frozen`
@@ -64,6 +66,8 @@ assert_type(d.uniform(0).expect(), _Float)
 assert_type(d.uniform(0.5, 2).expect(), _Float)
 assert_type(d.uniform().expect(limlst=100, maxp1=100), _Float)
 assert_type(d.uniform().expect(_f2c, complex_func=True), np.complex128)
+assert_type(d.uniform().expect(_f2f_0d), _Float)
+assert_type(d.uniform().expect(_f2c_0d, complex_func=True), np.complex128)
 ###
 
 ###
