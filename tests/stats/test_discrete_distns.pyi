@@ -32,6 +32,7 @@ from scipy.stats import (
 
 _py_i_1d: list[int]
 _py_f_1d: list[float]
+_i64_2d: onp.Array2D[np.int64]
 _shape_any: tuple[Any, ...]
 
 def _f64_1d_to_f(x: onp.Array1D[np.float64], /) -> float: ...
@@ -78,6 +79,7 @@ assert_type(poisson.rvs(_py_f_1d), onp.ArrayND[np.int64] | Any)
 assert_type(binom.pmf(_py_i_1d, 10, 0.3), onp.ArrayND[np.float64, tuple[int] | tuple[Any, ...]])
 assert_type(binom.pmf(3, 10, 0.3), np.float64)
 assert_type(binom.pmf(3, _py_i_1d, 0.3), onp.ArrayND[np.float64, tuple[int] | tuple[Any, ...]] | Any)
+assert_type(binom.pmf(_i64_2d, 10, 0.3), onp.Array2D[np.float64])
 
 # .numargs
 
@@ -97,3 +99,8 @@ assert_type(_frozen.expect(_f64_1d_to_f), np.float64)
 assert_type(poisson.expect(lambda _: 1, args=(2,), lb=3), np.float64)
 assert_type(poisson.expect(_f64_1d_to_f, args=(2,)), np.float64)
 assert_type(poisson_binom.expect(lambda k: k, args=(_py_f_1d,)), np.float64)
+
+# frozen .pmf (same as .logpmf)
+
+assert_type(_frozen.pmf(3), np.float64)
+assert_type(_frozen.pmf(_py_i_1d), onp.ArrayND[np.float64])

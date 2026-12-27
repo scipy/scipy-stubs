@@ -40,14 +40,19 @@ type _1nd = tuple[int, *tuple[Any, ...]]  # ruff: ignore[snake-case-type-alias]
 
 ###
 
+_py_f_1d: list[float]
+
 _i64: np.int64
 _i64_1d: onp.Array1D[np.int64]
 _i64_2d: onp.Array2D[np.int64]
 
 _f32: np.float32
+_f32_1d: onp.Array1D[np.float32]
 
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
+_f64_3d: onp.Array3D[np.float64]
+_f64_4d: onp.Array4D[np.float64]
 _f64_nd: onp.ArrayND[np.float64]
 _f64_1nd: onp.ArrayND[np.float64, _1nd]
 _f64_0d_or_2d: float | onp.Array2D[np.float64]
@@ -227,18 +232,24 @@ assert_type(-_uniform_2d_f64, ShiftedScaledDistribution[Uniform[_2d, np.float64]
 # __add__
 assert_type(_uniform_1d_f64 + 1.0, ShiftedScaledDistribution[Uniform[_1d, np.float64], np.float64, _1d])
 assert_type(_uniform_0d_f64 + _f64_1d, ShiftedScaledDistribution[Uniform[_0d, np.float64], np.float64, _1d])
+assert_type(_uniform_0d_f64 + _f32, ShiftedScaledDistribution[Uniform[_0d, np.float64], np.float64 | Any, _0d])
+assert_type(_uniform_0d_f64 + _f32_1d, ShiftedScaledDistribution[Uniform[_0d, np.float64], np.float64 | Any, _1d])
+assert_type(_uniform_1d_f64 + _py_f_1d, ShiftedScaledDistribution[Uniform[_1d, np.float64], np.float64, _1d])
+assert_type(_uniform_1d_f64 + _f64_2d, ShiftedScaledDistribution[Uniform[_1d, np.float64], np.float64, _2d])
+assert_type(_uniform_2d_f64 + _f64_3d, ShiftedScaledDistribution[Uniform[_2d, np.float64], np.float64, _3d])
+assert_type(_uniform_2d_f64 + _f64_4d, ShiftedScaledDistribution[Uniform[_2d, np.float64], np.float64, tuple[Any, ...]])
 
 # loc
 assert_type((_uniform_0d_f64 + _f64_1d).loc, onp.Array1D[np.float64])
 assert_type((_uniform_0d_f64 + _f64_nd).loc, Any)
 
-# __sub__
+# __sub__ (same as __add__)
 assert_type(_uniform_2d_f64 - 1.0, ShiftedScaledDistribution[Uniform[_2d, np.float64], np.float64, _2d])
 
-# __mul__
+# __mul__ (same as __add__)
 assert_type(_uniform_1d_f64 * 2.0, ShiftedScaledDistribution[Uniform[_1d, np.float64], np.float64, _1d])
 
-# __truediv__
+# __truediv__ (same as __add__)
 assert_type(_uniform_3d_f64 / 2.0, ShiftedScaledDistribution[Uniform[_3d, np.float64], np.float64, _3d])
 
 # __rtruediv__
@@ -267,6 +278,7 @@ assert_type(truncate(_uniform_0d_f64, 0, _f64_1d), TruncatedDistribution[Uniform
 assert_type(truncate(_uniform_0d_f64, 0, _f64_1d).mean(), onp.ArrayND[np.float64, _1nd] | Any)
 assert_type(truncate(_uniform_nd_f64, 0, 1).mean(), Any)
 assert_type(truncate(Uniform(a=_f64_nd, b=1), 0, 1).mean(), Any)
+assert_type(truncate(_uniform_3d_f64), TruncatedDistribution[Uniform[_3d, np.float64], _3d])
 
 # order_statistic
 assert_type(order_statistic(_uniform_0d_f64, r=0, n=1), OrderStatisticDistribution[Uniform[_0d, np.float64], _0d])
@@ -279,6 +291,7 @@ assert_type(order_statistic(_uniform_0d_f64, r=_i64_1d, n=1), OrderStatisticDist
 assert_type(order_statistic(_uniform_0d_f64, r=_i64_1d, n=1).mean(), onp.ArrayND[np.float64, _1nd] | Any)
 assert_type(order_statistic(_uniform_nd_f64, r=0, n=1).mean(), Any)
 assert_type(order_statistic(Uniform(a=_f64_nd, b=1), r=0, n=1).mean(), Any)
+assert_type(order_statistic(_uniform_3d_f64, r=0, n=1), OrderStatisticDistribution[Uniform[_3d, np.float64], _3d])
 
 # exp
 assert_type(exp(_uniform_0d_f64), MonotonicTransformedDistribution[Uniform[_0d, np.float64], _0d])
