@@ -1254,6 +1254,10 @@ class UnivariateDistribution(_BaseDistribution[_XT_co, _ShapeT0_co], Generic[_XT
     #
     @overload
     def __rtruediv__(  # type: ignore[misc,unused-ignore]  # mypy false positive on `numpy<2.2`
+        self, other: L[1], /
+    ) -> MonotonicTransformedDistribution[Self, _ShapeT0_co]: ...
+    @overload
+    def __rtruediv__(  # type: ignore[misc,unused-ignore]  # mypy false positive on `numpy<2.2`
         self, other: float | np.float64 | npc.integer | np.bool, /
     ) -> _CDist[_ShapeT0_co]: ...
     @overload
