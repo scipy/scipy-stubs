@@ -15,6 +15,7 @@ type _Fun[RT] = Callable[Concatenate[onp.Array1D[np.float64], ...], RT] | Callab
 type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
 type _Fun1D = _Fun[onp.ToFloat1D]
 type _FunCon = _Fun[onp.ToFloat | onp.ToFloat1D]
+type _FunConItem = Callable[Concatenate[onp.Array1D[np.float64], ...], onp.ToFloat | onp.ToFloat1D]
 type _FunConJac = _Fun[onp.ToFloat1D | onp.ToFloat2D]
 
 type _ExitMode = Literal[-1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
@@ -55,9 +56,9 @@ def approx_jacobian(x: onp.ToFloat1D, func: _FunCon, epsilon: onp.ToFloat, *args
 def fmin_slsqp(
     func: _FunCon,
     x0: onp.ToFloat1D,
-    eqcons: Sequence[_FunCon] = (),
+    eqcons: Sequence[_FunConItem] = (),
     f_eqcons: _FunCon | None = None,
-    ieqcons: Sequence[_FunCon] = (),
+    ieqcons: Sequence[_FunConItem] = (),
     f_ieqcons: _FunCon | None = None,
     bounds: Sequence[Sequence[_ToFloat0D | None]] | onp.ToFloat2D = (),
     fprime: _Fun1D | None = None,
@@ -76,9 +77,9 @@ def fmin_slsqp(
 def fmin_slsqp(
     func: _FunCon,
     x0: onp.ToFloat1D,
-    eqcons: Sequence[_FunCon] = (),
+    eqcons: Sequence[_FunConItem] = (),
     f_eqcons: _FunCon | None = None,
-    ieqcons: Sequence[_FunCon] = (),
+    ieqcons: Sequence[_FunConItem] = (),
     f_ieqcons: _FunCon | None = None,
     bounds: Sequence[Sequence[_ToFloat0D | None]] | onp.ToFloat2D = (),
     fprime: _Fun1D | None = None,
