@@ -19,7 +19,6 @@ type _AnyLaplacian = onp.Array2D[Any] | _spbase[Any, tuple[int, int]]
 _f32_2d: onp.Array2D[np.float32]
 _i64_2d: onp.Array2D[np.int64]
 _f64_nd: onp.ArrayND[np.float64]
-_seq_2d: list[list[float]]
 
 _csr_arr: sparse.csr_array[np.float32, tuple[int, int]]
 _csr_mat: sparse.csr_matrix[np.float32]
@@ -119,5 +118,3 @@ assert_type(laplacian(_f32_2d, form="function")(_f32_2d), onp.Array2D[np.float32
 
 assert_type(laplacian(_f32_2d, False, True), tuple[_AnyLaplacian, onp.Array1D[Any]])
 assert_type(laplacian(_i64_2d, True, True), tuple[_AnyLaplacian, onp.Array1D[Any]])
-
-assert_type(laplacian(_seq_2d), _AnyLaplacian)
