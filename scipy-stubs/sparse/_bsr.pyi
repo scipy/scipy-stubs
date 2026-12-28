@@ -13,7 +13,7 @@ from ._compressed import _cs_matrix
 from ._coo import coo_array, coo_matrix
 from ._data import _minmax_mixin
 from ._matrix import spmatrix
-from ._typing import _ToShape2D, _ToShapeND
+from ._typing import _ToIndices, _ToShape2D, _ToShapeND
 
 __all__ = ["bsr_array", "bsr_matrix", "isspmatrix_bsr"]
 
@@ -26,17 +26,17 @@ type _ToArray[ScalarT: npc.number | np.bool] = (
 type _ToMatrix[ScalarT: npc.number | np.bool] = _ToArray[ScalarT] | Sequence[ScalarT]
 
 type _ToData2[ScalarT: npc.number | np.bool, IndexT] = tuple[
-    onp.ArrayND[ScalarT], onp.ArrayND[npc.integer] | tuple[onp.ToJustInt1D, onp.ToJustInt1D] | list[IndexT]
+    onp.ArrayND[ScalarT], onp.ArrayND[npc.integer | npc.floating] | tuple[_ToIndices, _ToIndices] | list[IndexT]
 ]
-type _ToData3[ScalarT: npc.number | np.bool] = tuple[onp.ArrayND[ScalarT], onp.ArrayND[npc.integer], onp.ArrayND[npc.integer]]
+type _ToData3[ScalarT: npc.number | np.bool] = tuple[onp.ArrayND[ScalarT], _ToIndices, _ToIndices]
 type _ToData[ScalarT: npc.number | np.bool, IndexT] = _ToData2[ScalarT, IndexT] | _ToData3[ScalarT]
 
 type _ToAnyBSR = (
     tuple[SupportsIndex, ...]
     | onp.ToComplex2D
     | _spbase
-    | tuple[onp.ToComplex1D, onp.ToJustInt2D]
-    | tuple[onp.ToComplex3D, onp.ToJustInt1D, onp.ToJustInt1D]
+    | tuple[onp.ToComplex1D, onp.ToJustInt2D | tuple[_ToIndices, _ToIndices]]
+    | tuple[onp.ToComplex3D, _ToIndices, _ToIndices]
 )
 
 _ScalarT_co = TypeVar("_ScalarT_co", bound=npc.number | np.bool, default=Any, covariant=True)
@@ -121,7 +121,7 @@ class bsr_array(_bsr_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
 
     # NOTE: keep in sync with `bsr_matrix.__init__` (which also accepts 1d sequences)
     @overload  # matrix-like (known dtype), dtype: None
-    def __init__[IndexT: onp.ToJustInt1D](
+    def __init__[IndexT: _ToIndices](
         self,
         /,
         arg1: _ToArray[_ScalarT_co] | _ToData[_ScalarT_co, IndexT],
@@ -263,7 +263,7 @@ class bsr_matrix(_bsr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     # NOTE: keep in sync with `bsr_array.__init__`
     @overload  # matrix-like (known dtype), dtype: None
     @deprecated("Will be removed in SciPy 2.2.0 or later. Use `bsr_array` instead.")
-    def __init__[IndexT: onp.ToJustInt1D](
+    def __init__[IndexT: _ToIndices](
         self,
         /,
         arg1: _ToMatrix[_ScalarT_co] | _ToData[_ScalarT_co, IndexT],

@@ -12,7 +12,7 @@ from ._base import _spbase, sparray
 from ._compressed import _cs_matrix
 from ._csc import csc_array, csc_matrix
 from ._matrix import spmatrix
-from ._typing import _ToShape1D, _ToShape2D, _ToShapeND
+from ._typing import _ToIndices, _ToShape1D, _ToShape2D, _ToShapeND
 
 __all__ = ["csr_array", "csr_matrix", "isspmatrix_csr"]
 
@@ -27,8 +27,8 @@ type _ToMatrixPy[T] = list[T] | list[list[T]]
 type _ToMatrix[ST: _Scalar] = _spbase[ST] | onp.CanArrayND[ST] | list[onp.ArrayND[ST]] | _ToMatrixPy[ST]
 
 type _ToData[T, IndexT] = (
-    tuple[T, tuple[onp.ToJustInt1D, onp.ToJustInt1D] | list[IndexT] | onp.ArrayND[npc.integer]]  # (data, (row_ind, col_ind))
-    | tuple[T, onp.ToJustInt1D, onp.ToJustInt1D]  # (data, indices, indptr)
+    tuple[T, tuple[_ToIndices, _ToIndices] | list[IndexT] | onp.ArrayND[npc.integer | npc.floating]]  # (data, (row_ind, col_ind))
+    | tuple[T, _ToIndices, _ToIndices]  # (data, indices, indptr)
 )
 
 _ScalarT_co = TypeVar("_ScalarT_co", bound=_Scalar, default=Any, covariant=True)
@@ -139,7 +139,7 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # (data, ij) | (data, indices, indptr) (know dtype)
-    def __init__[ST: _Scalar, IndexT: onp.ToJustInt1D](
+    def __init__[ST: _Scalar, IndexT: _ToIndices](
         self: csr_array[ST, tuple[int, int]],
         /,
         arg1: _ToData[onp.ToArray1D[ST, ST], IndexT],
@@ -183,7 +183,7 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like | 2-d ~float64, dtype: float64-like | None
-    def __init__[IndexT: onp.ToJustInt1D](
+    def __init__[IndexT: _ToIndices](
         self: csr_array[np.float64, tuple[int, int]],
         /,
         arg1: (
@@ -198,7 +198,7 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like, dtype: bool-like
-    def __init__[IndexT: onp.ToJustInt1D](
+    def __init__[IndexT: _ToIndices](
         self: csr_array[np.bool, tuple[int, int]],
         /,
         arg1: _ToShape2D | _ToData[onp.ToArray1D[_Scalar, _Scalar], IndexT],
@@ -220,7 +220,7 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like, dtype: complex128-like
-    def __init__[IndexT: onp.ToJustInt1D](
+    def __init__[IndexT: _ToIndices](
         self: csr_array[np.complex128, tuple[int, int]],
         /,
         arg1: _ToShape2D | _ToData[onp.ToArray1D[_Scalar, _Scalar], IndexT],
@@ -231,7 +231,7 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like | 2-D, dtype: <known>
-    def __init__[ST: _Scalar, IndexT: onp.ToJustInt1D](
+    def __init__[ST: _Scalar, IndexT: _ToIndices](
         self: csr_array[ST, tuple[int, int]],
         /,
         arg1: _ToShape2D | onp.ToComplexStrict2D | _spbase[_Scalar, tuple[int, int]] | _ToData[onp.ToComplex1D, IndexT],
@@ -242,7 +242,7 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d array-like bool, dtype: bool-like | None
-    def __init__[IndexT: onp.ToJustInt1D](
+    def __init__[IndexT: _ToIndices](
         self: csr_array[np.bool, tuple[int, int]],
         /,
         arg1: onp.ToJustBoolStrict2D | _ToData[list[bool], IndexT],
@@ -253,7 +253,7 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like | 2-d ~int, dtype: int-like | None
-    def __init__[IndexT: onp.ToJustInt1D](
+    def __init__[IndexT: _ToIndices](
         self: csr_array[np.int64, tuple[int, int]],
         /,
         arg1: (
@@ -291,7 +291,7 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # (data, ij) | (data, indices, indptr) ~float, dtype: float64-like | None
-    def __init__[IndexT: onp.ToJustInt1D](
+    def __init__[IndexT: _ToIndices](
         self: csr_array[np.float64, tuple[int, int]],
         /,
         arg1: _ToData[list[float], IndexT],
@@ -324,7 +324,7 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d array-like ~complex, dtype: complex128-like | None
-    def __init__[IndexT: onp.ToJustInt1D](
+    def __init__[IndexT: _ToIndices](
         self: csr_array[np.complex128, tuple[int, int]],
         /,
         arg1: onp.ToArray2D[complex, npc.complexfloating128] | _ToData[list[complex], IndexT],
@@ -357,7 +357,7 @@ class csr_array(_csr_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # shape: known
-    def __init__[IndexT: onp.ToJustInt1D](
+    def __init__[IndexT: _ToIndices](
         self,
         /,
         arg1: (
@@ -432,7 +432,7 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     ) -> None: ...
     @overload  # matrix-like (known dtype)
     @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
-    def __init__[ST: _Scalar, IndexT: onp.ToJustInt1D](
+    def __init__[ST: _Scalar, IndexT: _ToIndices](
         self: csr_matrix[ST],  # this self annotation works around a mypy bug
         /,
         arg1: _ToData[onp.ToArray1D[ST, ST], IndexT],
@@ -444,7 +444,7 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     ) -> None: ...
     @overload  # 2-d shape-like
     @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
-    def __init__[IndexT: onp.ToJustInt1D](
+    def __init__[IndexT: _ToIndices](
         self: csr_matrix[np.float64],
         /,
         arg1: _ToShape2D | _ToData[onp.ToArray1D[_Scalar, _Scalar], IndexT],
@@ -456,7 +456,7 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     ) -> None: ...
     @overload  # 2-d shape-like, dtype: bool-like
     @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
-    def __init__[IndexT: onp.ToJustInt1D](
+    def __init__[IndexT: _ToIndices](
         self: csr_matrix[np.bool],
         /,
         arg1: _ToShape2D | _ToData[onp.ToArray1D[_Scalar, _Scalar], IndexT],
@@ -468,7 +468,7 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     ) -> None: ...
     @overload  # 2-d shape-like | 2-D, dtype: <known> (keyword)
     @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
-    def __init__[IndexT: onp.ToJustInt1D](
+    def __init__[IndexT: _ToIndices](
         self,
         /,
         arg1: onp.ToComplex1D | onp.ToComplex2D | _spbase | _ToShape2D | _ToData[onp.ToArray1D[_Scalar, _Scalar], IndexT],
@@ -480,7 +480,7 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     ) -> None: ...
     @overload  # 2-D, dtype: <known> (positional)
     @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
-    def __init__[IndexT: onp.ToJustInt1D](
+    def __init__[IndexT: _ToIndices](
         self,
         /,
         arg1: onp.ToComplex1D | onp.ToComplex2D | _spbase | _ToData[onp.ToArray1D[_Scalar, _Scalar], IndexT],
@@ -492,7 +492,7 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     ) -> None: ...
     @overload  # 2-d array-like bool, dtype: bool-like | None
     @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
-    def __init__[IndexT: onp.ToJustInt1D](
+    def __init__[IndexT: _ToIndices](
         self: csr_matrix[np.bool],
         /,
         arg1: list[bool] | onp.ToJustBoolStrict2D | _ToData[list[bool], IndexT],
@@ -504,7 +504,7 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     ) -> None: ...
     @overload  # 2-d array-like ~int, dtype: int-like | None
     @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
-    def __init__[IndexT: onp.ToJustInt1D](
+    def __init__[IndexT: _ToIndices](
         self: csr_matrix[np.int64],
         /,
         arg1: list[int] | onp.ToJustInt64Strict2D | _ToData[list[int], IndexT],
@@ -516,7 +516,7 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     ) -> None: ...
     @overload  # 2-d array-like ~float, dtype: float64-like | None
     @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
-    def __init__[IndexT: onp.ToJustInt1D](
+    def __init__[IndexT: _ToIndices](
         self: csr_matrix[np.float64],
         /,
         arg1: list[float] | onp.ToJustFloat64Strict2D | _ToData[list[float], IndexT],
@@ -528,7 +528,7 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     ) -> None: ...
     @overload  # 2-d array-like ~complex, dtype: complex128-like | None
     @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
-    def __init__[IndexT: onp.ToJustInt1D](
+    def __init__[IndexT: _ToIndices](
         self: csr_matrix[np.complex128],
         /,
         arg1: list[complex] | onp.ToJustComplex128Strict2D | _ToData[list[complex], IndexT],
@@ -540,7 +540,7 @@ class csr_matrix(_csr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     ) -> None: ...
     @overload  # dtype: <unknown>
     @deprecated("Will be removed in SciPy 2.2.0 or later. Use `csr_array` instead.")
-    def __init__[IndexT: onp.ToJustInt1D](
+    def __init__[IndexT: _ToIndices](
         self,
         /,
         arg1: onp.ToComplex2D | tuple[SupportsIndex, ...] | _spbase | _ToData[onp.ToComplex1D, IndexT],

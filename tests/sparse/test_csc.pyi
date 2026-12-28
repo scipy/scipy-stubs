@@ -24,6 +24,7 @@ _py_c_1d: list[complex]
 
 _bool_1d: onp.Array1D[np.bool]
 _i64_1d: onp.Array1D[np.int64]
+_f64_1d: onp.Array1D[np.float64]
 
 _sc_1d: onp.Array1D[_ScalarType]
 _sc_2d: onp.Array2D[_ScalarType]
@@ -147,11 +148,14 @@ assert_type(csc_array(_csc_spec2, dtype=float), csc_array[np.float64])
 assert_type(csc_array(_csc_spec2, dtype=complex), csc_array[np.complex128])
 assert_subtype[csc_array[_ScalarType]](csc_array((_sc_1d, [_py_i_1d, _py_i_1d])))
 assert_type(csc_array((_i64_1d, _i64_2d)), csc_array[np.int64])
+assert_type(csc_array((_i64_1d, (_i64_1d, _f64_1d)), shape=_shape_2d), csc_array[np.int64])
+assert_type(csc_array((_i64_1d, _f64_2d), shape=_shape_2d), csc_array[np.int64])
 
 # csc_array((data, indices, indptr), [shape=(M, N)])
 assert_type(csc_array(_csc_spec3), csc_array[_ScalarType])
 assert_type(csc_array(_csc_spec3, _shape_2d), csc_array[_ScalarType])
 assert_type(csc_array(_csc_spec3, shape=_shape_2d), csc_array[_ScalarType])
+assert_type(csc_array((_i64_1d, _i64_1d, _f64_1d)), csc_array[np.int64])
 
 assert_type(csc_array(_csc_spec3, dtype=_dtype), csc_array[_ScalarType])
 assert_type(csc_array(_csc_spec3, dtype=bool), csc_array[np.bool])

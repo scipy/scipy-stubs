@@ -10,7 +10,7 @@ import optype.numpy.compat as npc
 
 from ._base import _spbase, sparray
 
-__all__ = "_CanAsAny", "_CanStack", "_CanStackAs", "_Format", "_Sparse2D", "_ToShape1D", "_ToShape2D", "_ToShapeND"
+__all__ = "_CanAsAny", "_CanStack", "_CanStackAs", "_Format", "_Sparse2D", "_ToIndices", "_ToShape1D", "_ToShape2D", "_ToShapeND"
 
 ###
 
@@ -19,6 +19,8 @@ type _Sparse2D[_ScalarT: npc.number | np.bool] = _spbase[_ScalarT, tuple[int, in
 type _ToShape1D = tuple[SupportsIndex]  # ndim == 1
 type _ToShape2D = tuple[SupportsIndex, SupportsIndex]  # ndim == 2
 type _ToShapeND = Sequence[SupportsIndex] | onp.ToJustInt1D
+
+type _ToIndices = onp.ToJustInt1D | onp.CanArrayND[npc.floating]  # floats will be cast to integers
 
 type _Format = Literal["bsr", "coo", "csc", "csr", "dia", "dok", "lil"]
 

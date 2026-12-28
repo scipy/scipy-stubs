@@ -127,6 +127,9 @@ assert_type(bsr_matrix(_bsr_spec2, _shape_nd), bsr_matrix[_ScalarType])  # pyrig
 assert_type(bsr_array(_bsr_spec2, dtype=np.float64), bsr_array[np.float64])
 assert_type(bsr_matrix(_bsr_spec2, dtype=np.float64), bsr_matrix[np.float64])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(bsr_array((_f32_1d, [_i64_1d, _i64_1d])), bsr_array[np.float32])
+assert_type(bsr_array((_f32_1d, (_f32_1d, _f32_1d)), _shape2), bsr_array[np.float32])
+assert_type(bsr_array((_f32_1d, [_f32_1d, _f32_1d]), _shape2), bsr_array[np.float32])
+assert_type(bsr_array((_f32_1d, (_f32_1d, _f32_1d)), _shape2, dtype=np.float64), bsr_array[np.float64])
 assert_type(bsr_matrix((_f32_1d, [_i64_1d, _i64_1d])), bsr_matrix[np.float32])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 assert_type(bsr_array((_py_i_1d, (_py_i_1d, _py_i_1d))), bsr_array[Any])
 assert_type(bsr_matrix((_py_i_1d, (_py_i_1d, _py_i_1d))), bsr_matrix[Any])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
