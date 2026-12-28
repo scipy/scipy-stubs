@@ -1700,10 +1700,16 @@ def decimate(
 # complex periods are always cast to float64, and therefore not supported here
 @overload  # array API
 def vectorstrength[ArrayT: XPArray](events: ArrayT, period: float | XPArray) -> _Tuple2[ArrayT]: ...
-@overload  # 0d
+@overload  # 0d ~f64
 def vectorstrength(events: _ToFloatMax1D, period: float | npc.integer) -> _Tuple2[np.float64]: ...
-@overload  # 1d
-def vectorstrength(events: _ToFloatMax1D, period: onp.ToFloat1D) -> _Tuple2[onp.Array1D[np.float64]]: ...
+@overload  # 1d ~f64
+def vectorstrength(
+    events: _ToFloatMax1D, period: onp.ToArray1D[float, npc.floating64 | npc.integer | np.bool]
+) -> _Tuple2[onp.Array1D[np.float64]]: ...
+@overload  # 0d, fallback
+def vectorstrength(events: _ToFloatMax1D, period: onp.ToFloat) -> _Tuple2[np.float64 | Any]: ...
+@overload  # 1d, fallback
+def vectorstrength(events: _ToFloatMax1D, period: onp.ToFloat1D) -> _Tuple2[onp.Array1D[np.float64 | Any]]: ...
 
 #
 @overload  # array API
