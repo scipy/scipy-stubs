@@ -21,6 +21,7 @@ _i64_2d: onp.Array2D[np.int64]
 _i64_4d: onp.ArrayND[np.int64, tuple[int, int, int, int]]
 _i64_nd: onp.ArrayND[np.int64]
 
+_f16: np.float16
 _f32: np.float32
 _f32_1d: onp.Array1D[np.float32]
 _f32_2d: onp.Array2D[np.float32]
@@ -64,6 +65,10 @@ assert_type(circmedian(_f32_1d), np.float32)
 assert_type(circmedian(_f32), np.float32)
 assert_type(circmedian(_f64), np.float64)
 assert_type(circmedian(xp.ones(3)), Array)
+assert_type(circmedian(_f16), np.float64 | Any)
+assert_type(circmedian(_f32_1d, high=_f64), np.float64 | Any)
+assert_type(circmedian(_f32, keepdims=True), onp.ArrayND[np.float32])
+assert_type(circmedian(1.0, keepdims=True), onp.ArrayND[np.float64])
 
 ###
 # circmean
@@ -78,6 +83,10 @@ assert_type(circmean(_f64), np.float64)
 assert_type(circmean(xp.ones(3)), Array)
 assert_type(circmean(_i64_1d), np.float64)
 assert_type(circmean(_i64_1d, keepdims=True), onp.ArrayND[np.float64])
+assert_type(circmean(_f16), np.float64 | Any)
+assert_type(circmean(_f32_1d, high=_f64), np.float64 | Any)
+assert_type(circmean(_f32, keepdims=True), onp.ArrayND[np.float32])
+assert_type(circmean(1.0, keepdims=True), onp.ArrayND[np.float64])
 
 ###
 # circvar
@@ -92,6 +101,10 @@ assert_type(circvar(_f64), np.float64)
 assert_type(circvar(xp.ones(3)), Array)
 assert_type(circvar(_i64_2d), np.float64)
 assert_type(circvar(_i64_nd, keepdims=True), onp.ArrayND[np.float64])
+assert_type(circvar(_f16), np.float64 | Any)
+assert_type(circvar(_f32_1d, high=_f64), np.float64 | Any)
+assert_type(circvar(_f32, keepdims=True), onp.ArrayND[np.float32])
+assert_type(circvar(1.0, keepdims=True), onp.ArrayND[np.float64])
 
 ###
 # circstd
@@ -106,6 +119,10 @@ assert_type(circstd(_f64), np.float64)
 assert_type(circstd(xp.ones(3)), Array)
 assert_type(circstd(_i64_1d), np.float64)
 assert_type(circstd(_i64_2d, keepdims=True), onp.ArrayND[np.float64])
+assert_type(circstd(_f16), np.float64 | Any)
+assert_type(circstd(_f32_1d, high=_f64), np.float64 | Any)
+assert_type(circstd(_f32, keepdims=True), onp.ArrayND[np.float32])
+assert_type(circstd(1.0, keepdims=True), onp.ArrayND[np.float64])
 
 ###
 # directional_stats
