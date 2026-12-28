@@ -43,7 +43,8 @@ type _Array1ND[ScalarT: np.generic] = onp.Array[tuple[int, *tuple[Any, ...]], Sc
 type _Array2ND[ScalarT: np.generic] = onp.Array[tuple[int, int, *tuple[Any, ...]], ScalarT]
 type _Array3ND[ScalarT: np.generic] = onp.Array[tuple[int, int, int, *tuple[Any, ...]], ScalarT]
 
-type _AsCov = Covariance[npc.floating | npc.integer] | onp.ToFloat2D
+type _RealCovariance = Covariance[npc.floating | npc.integer]
+type _AsCov = _RealCovariance | onp.ToFloat2D
 type _ToCov = _AsCov | onp.ToFloat | onp.ToFloat1D
 
 type _ToIntStrict1D = onp.ToArrayStrict1D[int, npc.integer]
@@ -135,7 +136,7 @@ class multivariate_normal_gen(multi_rv_generic):
         self,
         /,
         mean: onp.ToFloat1D,
-        cov: _ToCov = 1,
+        cov: _ToFloatMax2D = 1,
         allow_singular: bool = False,
         seed: onp.random.ToRNG | None = None,
         *,
@@ -148,7 +149,7 @@ class multivariate_normal_gen(multi_rv_generic):
         self,
         /,
         mean: onp.ToFloat | onp.ToFloat1D | None,
-        cov: _AsCov,
+        cov: onp.ToFloat2D,
         allow_singular: bool = False,
         seed: onp.random.ToRNG | None = None,
         *,
@@ -162,13 +163,39 @@ class multivariate_normal_gen(multi_rv_generic):
         /,
         mean: None = None,
         *,
-        cov: _AsCov,
+        cov: onp.ToFloat2D,
         allow_singular: bool = False,
         seed: onp.random.ToRNG | None = None,
         maxpts: int | None = None,
         abseps: float = 1e-5,
         releps: float = 1e-5,
     ) -> multivariate_normal_frozen[tuple[int]]: ...
+    @overload  # ?d, Covariance  (positional)
+    def __call__(
+        self,
+        /,
+        mean: onp.ToFloat | onp.ToFloat1D | None,
+        cov: _RealCovariance,
+        allow_singular: bool = False,
+        seed: onp.random.ToRNG | None = None,
+        *,
+        maxpts: int | None = None,
+        abseps: float = 1e-5,
+        releps: float = 1e-5,
+    ) -> multivariate_normal_frozen[tuple[int, int]]: ...
+    @overload  # ?d, Covariance  (keyword)
+    def __call__(
+        self,
+        /,
+        mean: None = None,
+        *,
+        cov: _RealCovariance,
+        allow_singular: bool = False,
+        seed: onp.random.ToRNG | None = None,
+        maxpts: int | None = None,
+        abseps: float = 1e-5,
+        releps: float = 1e-5,
+    ) -> multivariate_normal_frozen[tuple[int, int]]: ...
 
     #
     @overload  # 0d
@@ -674,6 +701,7 @@ class multivariate_normal_gen(multi_rv_generic):
     ) -> multivariate_normal_frozen[tuple[int]]: ...
 
 #
+# `_ShapeT_co` is the shape-type of `rvs()`: 0d, 1d, or 2d if `cov` is a `Covariance`
 class multivariate_normal_frozen(multi_rv_frozen[multivariate_normal_gen], Generic[_ShapeT_co]):
     # pyrefly: ignore [bad-override]
     __class_getitem__: ClassVar[None] = None  # type:ignore[assignment] # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-attribute-override]
@@ -707,7 +735,7 @@ class multivariate_normal_frozen(multi_rv_frozen[multivariate_normal_gen], Gener
         self: multivariate_normal_frozen[tuple[int]],
         /,
         mean: onp.ToFloat1D,
-        cov: _ToCov = 1,
+        cov: _ToFloatMax2D = 1,
         allow_singular: bool = False,
         seed: onp.random.ToRNG | None = None,
         maxpts: int | None = None,
@@ -719,7 +747,7 @@ class multivariate_normal_frozen(multi_rv_frozen[multivariate_normal_gen], Gener
         self: multivariate_normal_frozen[tuple[int]],
         /,
         mean: onp.ToFloat | None,
-        cov: _AsCov,
+        cov: onp.ToFloat2D,
         allow_singular: bool = False,
         seed: onp.random.ToRNG | None = None,
         maxpts: int | None = None,
@@ -732,7 +760,32 @@ class multivariate_normal_frozen(multi_rv_frozen[multivariate_normal_gen], Gener
         /,
         mean: None = None,
         *,
-        cov: _AsCov,
+        cov: onp.ToFloat2D,
+        allow_singular: bool = False,
+        seed: onp.random.ToRNG | None = None,
+        maxpts: int | None = None,
+        abseps: float = 1e-5,
+        releps: float = 1e-5,
+    ) -> None: ...
+    @overload  # ?d, Covariance  (positional)
+    def __init__(
+        self: multivariate_normal_frozen[tuple[int, int]],
+        /,
+        mean: onp.ToFloat | onp.ToFloat1D | None,
+        cov: _RealCovariance,
+        allow_singular: bool = False,
+        seed: onp.random.ToRNG | None = None,
+        maxpts: int | None = None,
+        abseps: float = 1e-5,
+        releps: float = 1e-5,
+    ) -> None: ...
+    @overload  # ?d, Covariance  (keyword)
+    def __init__(
+        self: multivariate_normal_frozen[tuple[int, int]],
+        /,
+        mean: None = None,
+        *,
+        cov: _RealCovariance,
         allow_singular: bool = False,
         seed: onp.random.ToRNG | None = None,
         maxpts: int | None = None,
@@ -753,8 +806,8 @@ class multivariate_normal_frozen(multi_rv_frozen[multivariate_normal_gen], Gener
     def logpdf(self: multivariate_normal_frozen[tuple[()]], /, x: onp.ToFloatStrict1D) -> onp.Array1D[np.float64]: ...
     @overload  # ?d, ?d  (workaround)
     def logpdf(self, /, x: _ToFloatJustND) -> onp.ArrayND[np.float64] | Any: ...
-    @overload  # 1d, 1d
-    def logpdf(self: multivariate_normal_frozen[tuple[int]], /, x: onp.ToFloatStrict1D) -> np.float64: ...
+    @overload  # >0d, 1d
+    def logpdf(self: multivariate_normal_frozen[onp.AtLeast1D], /, x: onp.ToFloatStrict1D) -> np.float64: ...
     @overload  # ?d, 2d
     def logpdf(self, /, x: onp.ToFloatStrict2D) -> onp.Array1D[np.float64]: ...
     @overload  # ?d, 3d
@@ -775,8 +828,8 @@ class multivariate_normal_frozen(multi_rv_frozen[multivariate_normal_gen], Gener
     def pdf(self: multivariate_normal_frozen[tuple[()]], /, x: onp.ToFloatStrict1D) -> onp.Array1D[np.float64]: ...
     @overload  # ?d, ?d  (workaround)
     def pdf(self, /, x: _ToFloatJustND) -> onp.ArrayND[np.float64] | Any: ...
-    @overload  # 1d, 1d
-    def pdf(self: multivariate_normal_frozen[tuple[int]], /, x: onp.ToFloatStrict1D) -> np.float64: ...
+    @overload  # >0d, 1d
+    def pdf(self: multivariate_normal_frozen[onp.AtLeast1D], /, x: onp.ToFloatStrict1D) -> np.float64: ...
     @overload  # ?d, 2d
     def pdf(self, /, x: onp.ToFloatStrict2D) -> onp.Array1D[np.float64]: ...
     @overload  # ?d, 3d
@@ -829,9 +882,9 @@ class multivariate_normal_frozen(multi_rv_frozen[multivariate_normal_gen], Gener
     def logcdf(
         self, /, x: _ToFloatJustND, *, lower_limit: onp.ToFloat | onp.ToFloatND | None = None, rng: onp.random.ToRNG | None = None
     ) -> onp.ArrayND[np.float64] | Any: ...
-    @overload  # 1d, 1d
+    @overload  # >0d, 1d
     def logcdf(
-        self: multivariate_normal_frozen[tuple[int]],
+        self: multivariate_normal_frozen[onp.AtLeast1D],
         /,
         x: onp.ToFloatStrict1D,
         *,
@@ -906,9 +959,9 @@ class multivariate_normal_frozen(multi_rv_frozen[multivariate_normal_gen], Gener
     def cdf(
         self, /, x: _ToFloatJustND, *, lower_limit: onp.ToFloat | onp.ToFloatND | None = None, rng: onp.random.ToRNG | None = None
     ) -> onp.ArrayND[np.float64] | Any: ...
-    @overload  # 1d, 1d
+    @overload  # >0d, 1d
     def cdf(
-        self: multivariate_normal_frozen[tuple[int]],
+        self: multivariate_normal_frozen[onp.AtLeast1D],
         /,
         x: onp.ToFloatStrict1D,
         *,
@@ -969,9 +1022,13 @@ class multivariate_normal_frozen(multi_rv_frozen[multivariate_normal_gen], Gener
         size: Literal[1] | tuple[()] | None = 1,
         random_state: onp.random.ToRNG | None = None,
     ) -> onp.Array1D[np.float64]: ...
-    @overload  # 1d, 1d
+    @overload  # 2d, 0d
     def rvs(
-        self: multivariate_normal_frozen[tuple[int]], /, size: _ToSize1D, random_state: onp.random.ToRNG | None = None
+        self: multivariate_normal_frozen[tuple[int, int]], /, size: Literal[1] = 1, random_state: onp.random.ToRNG | None = None
+    ) -> onp.Array2D[np.float64]: ...
+    @overload  # >0d, 1d
+    def rvs(
+        self: multivariate_normal_frozen[onp.AtLeast1D], /, size: _ToSize1D, random_state: onp.random.ToRNG | None = None
     ) -> onp.Array2D[np.float64]: ...
     @overload  # ?d, 0d  (fallback)
     def rvs(
@@ -986,9 +1043,13 @@ class multivariate_normal_frozen(multi_rv_frozen[multivariate_normal_gen], Gener
     def entropy(self, /) -> np.float64: ...
 
     #
-    @overload  # 0d
+    @overload  # ?d, 0d
     def marginal(self, dimensions: int | npc.integer) -> multivariate_normal_frozen[tuple[()]]: ...
-    @overload  # 1d
+    @overload  # 2d, 1d
+    def marginal(
+        self: multivariate_normal_frozen[tuple[int, int]], dimensions: _ToInt1D
+    ) -> multivariate_normal_frozen[tuple[int]]: ...
+    @overload  # ?d, 1d
     def marginal(self, dimensions: _ToInt1D) -> multivariate_normal_frozen[_ShapeT_co]: ...
 
 class matrix_normal_gen(multi_rv_generic):
