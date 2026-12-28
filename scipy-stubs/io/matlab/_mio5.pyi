@@ -7,7 +7,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._miobase import MatFileReader
-from scipy._typing import AnyShape
+from scipy._typing import ToShape
 from scipy.io._typing import ByteOrder
 from scipy.sparse import sparray, spmatrix
 
@@ -68,7 +68,7 @@ class VarWriter5:
     def write_smalldata_element(self, /, arr: onp.Array, mdtype: int, byte_count: int) -> None: ...
     def write_regular_element(self, /, arr: onp.Array, mdtype: int, byte_count: int) -> None: ...
     def write_header(
-        self, /, shape: AnyShape, mclass: int, is_complex: bool = False, is_logical: bool = False, nzmax: int = 0
+        self, /, shape: ToShape, mclass: int, is_complex: bool = False, is_logical: bool = False, nzmax: int = 0
     ) -> None: ...
     def update_matrix_tag(self, /, start_pos: int) -> None: ...
     def write_top(self, /, arr: onp.ToArrayND, name: str, is_global: bool) -> None: ...

@@ -8,7 +8,7 @@ import optype.numpy as onp
 
 from ._distn_infrastructure import rv_frozen
 from .qmc import QMCEngine
-from scipy._typing import AnyShape
+from scipy._typing import ToShape
 
 __all__ = ["FastGeneratorInversion", "RatioUniforms"]
 
@@ -46,7 +46,7 @@ class RatioUniforms:
     @overload  # Nd
     def rvs[ShapeT: tuple[int, *tuple[int, ...]]](self, /, size: ShapeT) -> onp.ArrayND[np.float64, ShapeT]: ...
     @overload  # ?d
-    def rvs(self, /, size: AnyShape) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
+    def rvs(self, /, size: ToShape) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
 
 class FastGeneratorInversion:
     def __init__(
@@ -81,7 +81,7 @@ class FastGeneratorInversion:
     @overload
     def rvs(self, /, size: None = None) -> np.float64: ...
     @overload
-    def rvs(self, /, size: AnyShape) -> onp.ArrayND[np.float64]: ...
+    def rvs(self, /, size: ToShape) -> onp.ArrayND[np.float64]: ...
 
     #
     @overload
@@ -91,7 +91,7 @@ class FastGeneratorInversion:
         self, /, size: None = None, d: int | None = None, qmc_engine: QMCEngine | None = None
     ) -> onp.Array1D[np.float64] | Any: ...
     @overload
-    def qrvs(self, /, size: AnyShape, d: int | None = None, qmc_engine: QMCEngine | None = None) -> onp.ArrayND[np.float64]: ...
+    def qrvs(self, /, size: ToShape, d: int | None = None, qmc_engine: QMCEngine | None = None) -> onp.ArrayND[np.float64]: ...
 
     #
     @overload

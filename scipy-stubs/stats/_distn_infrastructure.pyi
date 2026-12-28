@@ -24,7 +24,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._censored_data import CensoredData
-from scipy._typing import AnyShape
+from scipy._typing import ToShape
 from scipy.integrate._typing import QuadOpts as _QuadOpts
 
 ###
@@ -200,7 +200,7 @@ class rv_frozen(Generic[_RVT_co, _FloatNDT_co]):
     @overload
     def rvs(self, /, size: tuple[()] | None = None, random_state: _ToRNG | None = None) -> _FloatNDT_co: ...
     @overload
-    def rvs(self, /, size: AnyShape | None = None, random_state: _ToRNG | None = None) -> _FloatND | Any: ...
+    def rvs(self, /, size: ToShape | None = None, random_state: _ToRNG | None = None) -> _FloatND | Any: ...
 
     #
     def median(self, /) -> _FloatNDT_co: ...
@@ -299,7 +299,7 @@ class rv_discrete_frozen(rv_frozen[_DRVT_co, _FloatNDT_co], Generic[_DRVT_co, _F
         random_state: _ToRNG | None = None,
     ) -> int: ...
     @overload
-    def rvs(self, /, size: AnyShape | None = None, random_state: _ToRNG | None = None) -> onp.ArrayND[np.int64] | Any: ...
+    def rvs(self, /, size: ToShape | None = None, random_state: _ToRNG | None = None) -> onp.ArrayND[np.int64] | Any: ...
 
     #
     @override
@@ -944,7 +944,7 @@ class rv_continuous(_rv_mixin, rv_generic):
         *args: onp.ToFloat | onp.ToFloatND,
         loc: onp.ToFloat | onp.ToFloatND = 0,
         scale: onp.ToFloat | onp.ToFloatND = 1,
-        size: AnyShape | None = None,
+        size: ToShape | None = None,
         random_state: _ToRNG | None = None,
         **kwds: onp.ToFloat | onp.ToFloatND,
     ) -> _FloatND | Any: ...
@@ -1224,7 +1224,7 @@ class rv_discrete(_rv_mixin, rv_generic):
         /,
         *args: _ToFloatOrND,
         loc: _ToFloatOrND = 0,
-        size: AnyShape | None = None,
+        size: ToShape | None = None,
         random_state: _ToRNG | None = None,
         **kwds: _ToFloatOrND,
     ) -> onp.ArrayND[np.int64] | Any: ...
@@ -1308,7 +1308,7 @@ class rv_sample(rv_discrete, Generic[_XKT_co, _PKT_co]):
         /,
         *args: _ToFloatOrND,
         loc: _ToFloatOrND = 0,
-        size: AnyShape | None = None,
+        size: ToShape | None = None,
         random_state: _ToRNG | None = None,
         **kwds: _ToFloatOrND,
     ) -> onp.ArrayND[_XKT_co] | Any: ...
@@ -1577,12 +1577,12 @@ class _rv_continuous_0(rv_continuous):
         /,
         loc: onp.ToFloatND,
         scale: onp.ToFloat | onp.ToFloatND = 1,
-        size: AnyShape | None = None,
+        size: ToShape | None = None,
         random_state: _ToRNG | None = None,
     ) -> onp.ArrayND[np.float64]: ...
     @overload  # scale: Nd
     def rvs(
-        self, /, loc: onp.ToFloat = 0, *, scale: onp.ToFloatND, size: AnyShape | None = None, random_state: _ToRNG | None = None
+        self, /, loc: onp.ToFloat = 0, *, scale: onp.ToFloatND, size: ToShape | None = None, random_state: _ToRNG | None = None
     ) -> onp.ArrayND[np.float64]: ...
     @overload  # size: <unknown>
     def rvs(
@@ -1590,7 +1590,7 @@ class _rv_continuous_0(rv_continuous):
         /,
         loc: onp.ToFloat | onp.ToFloatND = 0,
         scale: onp.ToFloat | onp.ToFloatND = 1,
-        size: AnyShape | None = None,
+        size: ToShape | None = None,
         random_state: _ToRNG | None = None,
     ) -> onp.ArrayND[np.float64] | Any: ...
 

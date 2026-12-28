@@ -9,7 +9,7 @@ import numpy_typing_compat as nptc
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import AnyShape, XPArray
+from scipy._typing import ToShape, XPArray
 
 ###
 
@@ -522,7 +522,7 @@ def ihfft(
 def fft2[ArrayT: XPArray](
     x: ArrayT,
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: None = None,
@@ -533,7 +533,7 @@ def fft2[ArrayT: XPArray](
 def fft2[ShapeT: tuple[int, ...]](
     x: _AsComplex128[ShapeT],
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -544,7 +544,7 @@ def fft2[ShapeT: tuple[int, ...]](
 def fft2[ShapeT: tuple[int, ...]](
     x: _AsComplex64[ShapeT],
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -555,7 +555,7 @@ def fft2[ShapeT: tuple[int, ...]](
 def fft2[ShapeT: tuple[int, ...]](
     x: _AsComplex160[ShapeT],
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -566,7 +566,7 @@ def fft2[ShapeT: tuple[int, ...]](
 def fft2(
     x: Sequence[Sequence[complex]],
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -577,7 +577,7 @@ def fft2(
 def fft2(
     x: _ToComplex128_ND,
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -588,7 +588,7 @@ def fft2(
 def fft2(
     x: onp.ToComplexND,
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -601,7 +601,7 @@ def fft2(
 def ifft2[ArrayT: XPArray](
     x: ArrayT,
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: None = None,
@@ -612,7 +612,7 @@ def ifft2[ArrayT: XPArray](
 def ifft2[ShapeT: tuple[int, ...]](
     x: _AsComplex128[ShapeT],
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -623,7 +623,7 @@ def ifft2[ShapeT: tuple[int, ...]](
 def ifft2[ShapeT: tuple[int, ...]](
     x: _AsComplex64[ShapeT],
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -634,7 +634,7 @@ def ifft2[ShapeT: tuple[int, ...]](
 def ifft2[ShapeT: tuple[int, ...]](
     x: _AsComplex160[ShapeT],
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -645,7 +645,7 @@ def ifft2[ShapeT: tuple[int, ...]](
 def ifft2(
     x: Sequence[Sequence[complex]],
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -656,7 +656,7 @@ def ifft2(
 def ifft2(
     x: _ToComplex128_ND,
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -667,7 +667,7 @@ def ifft2(
 def ifft2(
     x: onp.ToComplexND,
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -680,7 +680,7 @@ def ifft2(
 def rfft2[ArrayT: XPArray](
     x: ArrayT,
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: None = None,
@@ -691,7 +691,7 @@ def rfft2[ArrayT: XPArray](
 def rfft2[ShapeT: tuple[int, ...]](
     x: _AsFloat64[ShapeT],
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -702,7 +702,7 @@ def rfft2[ShapeT: tuple[int, ...]](
 def rfft2[ShapeT: tuple[int, ...]](
     x: _AsFloat32[ShapeT],
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -713,7 +713,7 @@ def rfft2[ShapeT: tuple[int, ...]](
 def rfft2[ShapeT: tuple[int, ...]](
     x: _AsFloat80[ShapeT],
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -724,7 +724,7 @@ def rfft2[ShapeT: tuple[int, ...]](
 def rfft2(
     x: Sequence[Sequence[float]],
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -735,7 +735,7 @@ def rfft2(
 def rfft2(
     x: _ToFloat64_ND,
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -746,7 +746,7 @@ def rfft2(
 def rfft2(
     x: onp.ToFloatND,
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -759,7 +759,7 @@ def rfft2(
 def irfft2[ArrayT: XPArray](
     x: ArrayT,
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: None = None,
@@ -770,7 +770,7 @@ def irfft2[ArrayT: XPArray](
 def irfft2[ShapeT: tuple[int, ...]](
     x: _AsComplex128[ShapeT],
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -781,7 +781,7 @@ def irfft2[ShapeT: tuple[int, ...]](
 def irfft2[ShapeT: tuple[int, ...]](
     x: _AsComplex64[ShapeT],
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -792,7 +792,7 @@ def irfft2[ShapeT: tuple[int, ...]](
 def irfft2[ShapeT: tuple[int, ...]](
     x: _AsComplex160[ShapeT],
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -803,7 +803,7 @@ def irfft2[ShapeT: tuple[int, ...]](
 def irfft2(
     x: Sequence[Sequence[complex]],
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -814,7 +814,7 @@ def irfft2(
 def irfft2(
     x: _ToComplex128_ND,
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -825,7 +825,7 @@ def irfft2(
 def irfft2(
     x: onp.ToComplexND,
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -838,7 +838,7 @@ def irfft2(
 def hfft2[ArrayT: XPArray](
     x: ArrayT,
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: None = None,
@@ -849,7 +849,7 @@ def hfft2[ArrayT: XPArray](
 def hfft2[ShapeT: tuple[int, ...]](
     x: _AsComplex128[ShapeT],
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -860,7 +860,7 @@ def hfft2[ShapeT: tuple[int, ...]](
 def hfft2[ShapeT: tuple[int, ...]](
     x: _AsComplex64[ShapeT],
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -871,7 +871,7 @@ def hfft2[ShapeT: tuple[int, ...]](
 def hfft2[ShapeT: tuple[int, ...]](
     x: _AsComplex160[ShapeT],
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -882,7 +882,7 @@ def hfft2[ShapeT: tuple[int, ...]](
 def hfft2(
     x: Sequence[Sequence[complex]],
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -893,7 +893,7 @@ def hfft2(
 def hfft2(
     x: _ToComplex128_ND,
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -904,7 +904,7 @@ def hfft2(
 def hfft2(
     x: onp.ToComplexND,
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -917,7 +917,7 @@ def hfft2(
 def ihfft2[ArrayT: XPArray](
     x: ArrayT,
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: None = None,
@@ -928,7 +928,7 @@ def ihfft2[ArrayT: XPArray](
 def ihfft2[ShapeT: tuple[int, ...]](
     x: _AsFloat64[ShapeT],
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -939,7 +939,7 @@ def ihfft2[ShapeT: tuple[int, ...]](
 def ihfft2[ShapeT: tuple[int, ...]](
     x: _AsFloat32[ShapeT],
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -950,7 +950,7 @@ def ihfft2[ShapeT: tuple[int, ...]](
 def ihfft2[ShapeT: tuple[int, ...]](
     x: _AsFloat80[ShapeT],
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -961,7 +961,7 @@ def ihfft2[ShapeT: tuple[int, ...]](
 def ihfft2(
     x: Sequence[Sequence[float]],
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -972,7 +972,7 @@ def ihfft2(
 def ihfft2(
     x: _ToFloat64_ND,
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -983,7 +983,7 @@ def ihfft2(
 def ihfft2(
     x: onp.ToFloatND,
     s: onp.ToJustInt1D | None = None,
-    axes: AnyShape = (-2, -1),
+    axes: ToShape = (-2, -1),
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -999,7 +999,7 @@ def ihfft2(
 def fftn[ArrayT: XPArray](
     x: ArrayT,
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: None = None,
@@ -1010,7 +1010,7 @@ def fftn[ArrayT: XPArray](
 def fftn[ShapeT: tuple[int, ...]](
     x: _AsComplex128[ShapeT],
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -1021,7 +1021,7 @@ def fftn[ShapeT: tuple[int, ...]](
 def fftn[ShapeT: tuple[int, ...]](
     x: _AsComplex64[ShapeT],
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -1032,7 +1032,7 @@ def fftn[ShapeT: tuple[int, ...]](
 def fftn[ShapeT: tuple[int, ...]](
     x: _AsComplex160[ShapeT],
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -1043,7 +1043,7 @@ def fftn[ShapeT: tuple[int, ...]](
 def fftn(
     x: _ToComplex128_ND,
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -1054,7 +1054,7 @@ def fftn(
 def fftn(
     x: onp.ToComplexND,
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -1067,7 +1067,7 @@ def fftn(
 def ifftn[ArrayT: XPArray](
     x: ArrayT,
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: None = None,
@@ -1078,7 +1078,7 @@ def ifftn[ArrayT: XPArray](
 def ifftn[ShapeT: tuple[int, ...]](
     x: _AsComplex128[ShapeT],
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -1089,7 +1089,7 @@ def ifftn[ShapeT: tuple[int, ...]](
 def ifftn[ShapeT: tuple[int, ...]](
     x: _AsComplex64[ShapeT],
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -1100,7 +1100,7 @@ def ifftn[ShapeT: tuple[int, ...]](
 def ifftn[ShapeT: tuple[int, ...]](
     x: _AsComplex160[ShapeT],
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -1111,7 +1111,7 @@ def ifftn[ShapeT: tuple[int, ...]](
 def ifftn(
     x: _ToComplex128_ND,
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -1122,7 +1122,7 @@ def ifftn(
 def ifftn(
     x: onp.ToComplexND,
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -1135,7 +1135,7 @@ def ifftn(
 def rfftn[ArrayT: XPArray](
     x: ArrayT,
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: None = None,
@@ -1146,7 +1146,7 @@ def rfftn[ArrayT: XPArray](
 def rfftn[ShapeT: tuple[int, ...]](
     x: _AsFloat64[ShapeT],
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -1157,7 +1157,7 @@ def rfftn[ShapeT: tuple[int, ...]](
 def rfftn[ShapeT: tuple[int, ...]](
     x: _AsFloat32[ShapeT],
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -1168,7 +1168,7 @@ def rfftn[ShapeT: tuple[int, ...]](
 def rfftn[ShapeT: tuple[int, ...]](
     x: _AsFloat80[ShapeT],
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -1179,7 +1179,7 @@ def rfftn[ShapeT: tuple[int, ...]](
 def rfftn(
     x: _ToFloat64_ND,
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -1190,7 +1190,7 @@ def rfftn(
 def rfftn(
     x: onp.ToFloatND,
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -1203,7 +1203,7 @@ def rfftn(
 def irfftn[ArrayT: XPArray](
     x: ArrayT,
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: None = None,
@@ -1214,7 +1214,7 @@ def irfftn[ArrayT: XPArray](
 def irfftn[ShapeT: tuple[int, ...]](
     x: _AsComplex128[ShapeT],
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -1225,7 +1225,7 @@ def irfftn[ShapeT: tuple[int, ...]](
 def irfftn[ShapeT: tuple[int, ...]](
     x: _AsComplex64[ShapeT],
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -1236,7 +1236,7 @@ def irfftn[ShapeT: tuple[int, ...]](
 def irfftn[ShapeT: tuple[int, ...]](
     x: _AsComplex160[ShapeT],
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -1247,7 +1247,7 @@ def irfftn[ShapeT: tuple[int, ...]](
 def irfftn(
     x: _ToComplex128_ND,
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -1258,7 +1258,7 @@ def irfftn(
 def irfftn(
     x: onp.ToComplexND,
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -1271,7 +1271,7 @@ def irfftn(
 def hfftn[ArrayT: XPArray](
     x: ArrayT,
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: None = None,
@@ -1282,7 +1282,7 @@ def hfftn[ArrayT: XPArray](
 def hfftn[ShapeT: tuple[int, ...]](
     x: _AsComplex128[ShapeT],
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -1293,7 +1293,7 @@ def hfftn[ShapeT: tuple[int, ...]](
 def hfftn[ShapeT: tuple[int, ...]](
     x: _AsComplex64[ShapeT],
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -1304,7 +1304,7 @@ def hfftn[ShapeT: tuple[int, ...]](
 def hfftn[ShapeT: tuple[int, ...]](
     x: _AsComplex160[ShapeT],
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -1315,7 +1315,7 @@ def hfftn[ShapeT: tuple[int, ...]](
 def hfftn(
     x: _ToComplex128_ND,
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -1326,7 +1326,7 @@ def hfftn(
 def hfftn(
     x: onp.ToComplexND,
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -1339,7 +1339,7 @@ def hfftn(
 def ihfftn[ArrayT: XPArray](
     x: ArrayT,
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: None = None,
@@ -1350,7 +1350,7 @@ def ihfftn[ArrayT: XPArray](
 def ihfftn[ShapeT: tuple[int, ...]](
     x: _AsFloat64[ShapeT],
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -1361,7 +1361,7 @@ def ihfftn[ShapeT: tuple[int, ...]](
 def ihfftn[ShapeT: tuple[int, ...]](
     x: _AsFloat32[ShapeT],
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -1372,7 +1372,7 @@ def ihfftn[ShapeT: tuple[int, ...]](
 def ihfftn[ShapeT: tuple[int, ...]](
     x: _AsFloat80[ShapeT],
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -1383,7 +1383,7 @@ def ihfftn[ShapeT: tuple[int, ...]](
 def ihfftn(
     x: _ToFloat64_ND,
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
@@ -1394,7 +1394,7 @@ def ihfftn(
 def ihfftn(
     x: onp.ToFloatND,
     s: _ToJustIntOrND | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     norm: _Norm | None = None,
     overwrite_x: bool = False,
     workers: SupportsIndex | None = None,
