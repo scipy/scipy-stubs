@@ -48,7 +48,6 @@ type _MethodF64 = Literal["Nelder-Mead", "nelder-mead", "COBYQA", "cobyqa"]
 
 type _Ignored = object
 
-_ArrayT = TypeVar("_ArrayT", bound=onp.Array1D[npc.floating] | onp.Array2D[npc.floating], default=Never)
 _MinimizeScalarResultT_co = TypeVar("_MinimizeScalarResultT_co", bound=_OptimizeResult[Any], covariant=True)
 _FunT_co = TypeVar("_FunT_co", bound=onp.ToFloat, default=float, covariant=True)
 
@@ -387,27 +386,47 @@ def minimize[ResultT: _OptimizeResult[Any]](
 #
 @overload  # method="brent" or method="golden"
 def minimize_scalar(
-    fun: _Fun0D[_ToFloat0D | _ArrayT],
+    fun: _Fun0D[_ToFloat0D],
     bracket: onp.ToFloat1D | None = None,
     bounds: None = None,
     args: object = (),
     method: Literal["Brent", "brent", "Golden", "golden"] | None = None,  # default: "brent"
     tol: onp.ToFloat | None = None,
     options: _MinimizeScalarOptionsBracketed | dict[str, Any] | None = None,
-) -> _MinimizeScalarResult[_ArrayT]: ...
+) -> _MinimizeScalarResult[Never]: ...
+@overload  # size-1 array, method="brent" or method="golden"
+def minimize_scalar[ArrayT: onp.Array1D[npc.floating] | onp.Array2D[npc.floating]](
+    fun: _Fun0D[_ToFloat0D | ArrayT],
+    bracket: onp.ToFloat1D | None = None,
+    bounds: None = None,
+    args: object = (),
+    method: Literal["Brent", "brent", "Golden", "golden"] | None = None,  # default: "brent"
+    tol: onp.ToFloat | None = None,
+    options: _MinimizeScalarOptionsBracketed | dict[str, Any] | None = None,
+) -> _MinimizeScalarResult[ArrayT]: ...
 @overload  # bound=<given>  (positional)
 def minimize_scalar(
-    fun: _Fun0D[_ToFloat0D | _ArrayT],
+    fun: _Fun0D[_ToFloat0D],
     bracket: _Ignored | None,
     bounds: onp.ToFloat1D | Sequence[_ToFloat0D],
     args: object = (),
     method: Literal["Bounded", "bounded"] | None = None,
     tol: onp.ToFloat | None = None,
     options: _MinimizeScalarOptionsBounded | dict[str, Any] | None = None,
-) -> _MinimizeScalarResult[_ArrayT]: ...
+) -> _MinimizeScalarResult[Never]: ...
+@overload  # size-1 array, bound=<given>  (positional)
+def minimize_scalar[ArrayT: onp.Array1D[npc.floating] | onp.Array2D[npc.floating]](
+    fun: _Fun0D[_ToFloat0D | ArrayT],
+    bracket: _Ignored | None,
+    bounds: onp.ToFloat1D | Sequence[_ToFloat0D],
+    args: object = (),
+    method: Literal["Bounded", "bounded"] | None = None,
+    tol: onp.ToFloat | None = None,
+    options: _MinimizeScalarOptionsBounded | dict[str, Any] | None = None,
+) -> _MinimizeScalarResult[ArrayT]: ...
 @overload  # bound=<given>  (keyword)
 def minimize_scalar(
-    fun: _Fun0D[_ToFloat0D | _ArrayT],
+    fun: _Fun0D[_ToFloat0D],
     bracket: _Ignored | None = None,
     *,
     bounds: onp.ToFloat1D | Sequence[_ToFloat0D],
@@ -415,7 +434,18 @@ def minimize_scalar(
     method: Literal["Bounded", "bounded"] | None = None,
     tol: onp.ToFloat | None = None,
     options: _MinimizeScalarOptionsBounded | dict[str, Any] | None = None,
-) -> _MinimizeScalarResult[_ArrayT]: ...
+) -> _MinimizeScalarResult[Never]: ...
+@overload  # size-1 array, bound=<given>  (keyword)
+def minimize_scalar[ArrayT: onp.Array1D[npc.floating] | onp.Array2D[npc.floating]](
+    fun: _Fun0D[_ToFloat0D | ArrayT],
+    bracket: _Ignored | None = None,
+    *,
+    bounds: onp.ToFloat1D | Sequence[_ToFloat0D],
+    args: object = (),
+    method: Literal["Bounded", "bounded"] | None = None,
+    tol: onp.ToFloat | None = None,
+    options: _MinimizeScalarOptionsBounded | dict[str, Any] | None = None,
+) -> _MinimizeScalarResult[ArrayT]: ...
 @overload  # method=<custom>  (positional)
 def minimize_scalar[ResultT: _OptimizeResult[Any]](
     fun: _Fun0D[_ToFloat0D],
