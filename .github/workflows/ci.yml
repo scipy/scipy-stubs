@@ -124,7 +124,9 @@ jobs:
       - name: pyrefly check
         run: pyrefly check --output-format=github scipy-stubs scripts
 
+      # zuban is too slow with NumPy 2.6
       - name: zuban check
+        if: matrix.np != '2.6'
         run: zuban check scipy-stubs scripts
 
       - name: mypy
