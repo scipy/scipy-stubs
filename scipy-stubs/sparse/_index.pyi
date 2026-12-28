@@ -105,7 +105,9 @@ class IndexMixin(Generic[_ScalarT_co, _ShapeT_co]):
     @overload
     def __getitem__[OutT](self: _CanInnerIndex[OutT, _2D], ixs: _ToIndex2Of2, /) -> OutT: ...
     @overload
-    def __getitem__(self, ixs: tuple[_AsInt | _ToSlice | onp.ToInt1D | onp.ToJustInt2D | None, ...], /) -> Any: ...
+    def __getitem__(
+        self, ixs: tuple[_AsInt | _ToSlice | onp.ToInt1D | onp.ToJustInt2D | None, ...] | onp.ArrayND[np.bool], /
+    ) -> Any: ...
 
     #
     @overload
