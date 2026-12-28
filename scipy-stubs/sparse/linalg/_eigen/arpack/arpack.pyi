@@ -212,7 +212,7 @@ def eigsh(
     rng: onp.random.ToRNG | None = None,
 ) -> tuple[onp.Array1D[np.float64], onp.Array2D[np.float64 | np.complex128]]: ...
 @overload  # T@(f32 | c64), returns_eigenvectors: truthy (default)
-def eigsh[InexactT: npc.floating32 | npc.complexfloating64](
+def eigsh[InexactT: np.float32 | np.complex64](
     A: onp.ToArray2D[InexactT, InexactT] | _MatOp[InexactT],
     k: onp.ToInt = 6,
     M: _ToMatComplex | None = None,
