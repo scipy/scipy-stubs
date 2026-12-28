@@ -7,7 +7,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 import scipy.stats as stats
-from scipy._typing import AnyShape
+from scipy._typing import ToShape
 
 __all__ = ["DiscreteAliasUrn", "NumericalInversePolynomial", "TransformedDensityRejection", "UNURANError"]
 
@@ -62,7 +62,7 @@ class Method(Generic[_ScalarT_co]):
     @overload
     def rvs(self: Method[np.float64], /, size: None = None, random_state: onp.random.ToRNG | None = None) -> float: ...
     @overload
-    def rvs(self, /, size: AnyShape, random_state: onp.random.ToRNG | None = None) -> onp.ArrayND[_ScalarT_co]: ...
+    def rvs(self, /, size: ToShape, random_state: onp.random.ToRNG | None = None) -> onp.ArrayND[_ScalarT_co]: ...
 
     #
     def set_random_state(self, /, random_state: onp.random.ToRNG | None = None) -> None: ...
@@ -144,7 +144,7 @@ class NumericalInversePolynomial(_PPFMethodMixin, Method[np.float64]):
     ) -> onp.Array1D[np.float64] | Any: ...
     @overload
     def qrvs(
-        self, /, size: AnyShape, d: int | None = None, qmc_engine: stats.qmc.QMCEngine | None = None
+        self, /, size: ToShape, d: int | None = None, qmc_engine: stats.qmc.QMCEngine | None = None
     ) -> onp.ArrayND[np.float64]: ...
 
 @disjoint_base
@@ -178,7 +178,7 @@ class NumericalInverseHermite(_PPFMethodMixin, Method[np.float64]):
     ) -> onp.Array1D[np.float64] | Any: ...
     @overload
     def qrvs(
-        self, /, size: AnyShape, d: int | None = None, qmc_engine: stats.qmc.QMCEngine | None = None
+        self, /, size: ToShape, d: int | None = None, qmc_engine: stats.qmc.QMCEngine | None = None
     ) -> onp.ArrayND[np.float64]: ...
 
 @disjoint_base

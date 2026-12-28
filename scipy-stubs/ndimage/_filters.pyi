@@ -10,7 +10,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from scipy._lib._ccallback import LowLevelCallable
-from scipy._typing import AnyShape, XPArray
+from scipy._typing import ToShape, XPArray
 
 __all__ = [
     "convolve",
@@ -92,7 +92,7 @@ def vectorized_filter[ArrayT: XPArray](
     mode: _Mode | Literal["valid"] = "reflect",
     cval: onp.ToComplex | None = None,
     origin: onp.ToInt | onp.ToInt1D | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     batch_memory: onp.ToFloat = 1_073_741_824,
 ) -> ArrayT: ...
 @overload
@@ -106,7 +106,7 @@ def vectorized_filter[InputT: np.bool | npc.signedinteger | npc.inexact, OutputT
     mode: _Mode | Literal["valid"] = "reflect",
     cval: onp.ToComplex | None = None,
     origin: onp.ToInt | onp.ToInt1D | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     batch_memory: onp.ToFloat = 1_073_741_824,
 ) -> onp.ArrayND[OutputT]: ...
 @overload
@@ -120,7 +120,7 @@ def vectorized_filter(
     mode: _Mode | Literal["valid"] = "reflect",
     cval: onp.ToComplex | None = None,
     origin: onp.ToInt | onp.ToInt1D | None = None,
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
     batch_memory: onp.ToFloat = 1_073_741_824,
 ) -> onp.ArrayND[_ScalarT]: ...
 

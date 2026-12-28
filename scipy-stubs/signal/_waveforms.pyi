@@ -8,7 +8,7 @@ import numpy.typing as npt
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import AnyShape, CanStack, XPArray
+from scipy._typing import CanStack, ToShape, XPArray
 
 __all__ = ["chirp", "gausspulse", "sawtooth", "square", "sweep_poly", "unit_impulse"]
 
@@ -279,7 +279,7 @@ def unit_impulse[ShapeT: tuple[int, ...]](
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # shape: nd, dtype is not given
 def unit_impulse(
-    shape: AnyShape,
+    shape: ToShape,
     idx: _ToIdx | None = None,
     dtype: onp.AnyFloat64DType | None = None,
     *,
@@ -296,11 +296,11 @@ def unit_impulse[ScalarT: np.generic, ShapeT: tuple[int, ...]](
 ) -> onp.ArrayND[ScalarT, ShapeT]: ...
 @overload  # shape: nd, dtype is given
 def unit_impulse[ScalarT: np.generic](
-    shape: AnyShape, idx: _ToIdx | None, dtype: onp.ToDType[ScalarT], *, xp: None = None, device: Literal["cpu"] | None = None
+    shape: ToShape, idx: _ToIdx | None, dtype: onp.ToDType[ScalarT], *, xp: None = None, device: Literal["cpu"] | None = None
 ) -> onp.ArrayND[ScalarT, _WorkaroundForPyright]: ...
 @overload  # fallback
 def unit_impulse(
-    shape: onp.ToInt | AnyShape,
+    shape: onp.ToInt | ToShape,
     idx: _ToIdx | None = None,
     dtype: npt.DTypeLike | None = None,
     *,
@@ -309,7 +309,7 @@ def unit_impulse(
 ) -> onp.ArrayND[Any, Any]: ...
 @overload  # xp: CanStack
 def unit_impulse[ArrayT](
-    shape: onp.ToInt | AnyShape,
+    shape: onp.ToInt | ToShape,
     idx: _ToIdx | None = None,
     dtype: object | None = None,
     *,
@@ -318,7 +318,7 @@ def unit_impulse[ArrayT](
 ) -> ArrayT: ...
 @overload  # xp: ModuleType
 def unit_impulse(
-    shape: onp.ToInt | AnyShape,
+    shape: onp.ToInt | ToShape,
     idx: _ToIdx | None = None,
     dtype: object | None = None,
     *,

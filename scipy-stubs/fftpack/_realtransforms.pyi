@@ -4,7 +4,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import AnyShape
+from scipy._typing import ToShape
 from scipy.fft._typing import DCTType
 
 __all__ = ["dct", "dctn", "dst", "dstn", "idct", "idctn", "idst", "idstn"]
@@ -25,8 +25,8 @@ type _FloatND = onp.ArrayND[np.float32 | np.float64 | np.longdouble, _Workaround
 def dctn[ShapeT: tuple[int, ...]](
     x: onp.CanArrayND[npc.integer, ShapeT],
     type: DCTType = 2,
-    shape: AnyShape | None = None,
-    axes: AnyShape | None = None,
+    shape: ToShape | None = None,
+    axes: ToShape | None = None,
     norm: _NormKind = None,
     overwrite_x: bool = False,
 ) -> onp.Array[ShapeT, np.float64]: ...
@@ -34,8 +34,8 @@ def dctn[ShapeT: tuple[int, ...]](
 def dctn[ShapeT: tuple[int, ...]](
     x: onp.CanArrayND[np.float16, ShapeT],
     type: DCTType = 2,
-    shape: AnyShape | None = None,
-    axes: AnyShape | None = None,
+    shape: ToShape | None = None,
+    axes: ToShape | None = None,
     norm: _NormKind = None,
     overwrite_x: bool = False,
 ) -> onp.Array[ShapeT, np.float32]: ...
@@ -43,8 +43,8 @@ def dctn[ShapeT: tuple[int, ...]](
 def dctn[ShapeT: tuple[int, ...], DTypeT: np.dtype[_Inexact]](
     x: onp.CanArray[ShapeT, DTypeT],
     type: DCTType = 2,
-    shape: AnyShape | None = None,
-    axes: AnyShape | None = None,
+    shape: ToShape | None = None,
+    axes: ToShape | None = None,
     norm: _NormKind = None,
     overwrite_x: bool = False,
 ) -> np.ndarray[ShapeT, DTypeT]: ...
@@ -52,8 +52,8 @@ def dctn[ShapeT: tuple[int, ...], DTypeT: np.dtype[_Inexact]](
 def dctn(
     x: onp.SequenceND[float],
     type: DCTType = 2,
-    shape: AnyShape | None = None,
-    axes: AnyShape | None = None,
+    shape: ToShape | None = None,
+    axes: ToShape | None = None,
     norm: _NormKind = None,
     overwrite_x: bool = False,
 ) -> onp.ArrayND[np.float64]: ...
@@ -61,8 +61,8 @@ def dctn(
 def dctn(
     x: onp.SequenceND[list[complex]] | list[complex],
     type: DCTType = 2,
-    shape: AnyShape | None = None,
-    axes: AnyShape | None = None,
+    shape: ToShape | None = None,
+    axes: ToShape | None = None,
     norm: _NormKind = None,
     overwrite_x: bool = False,
 ) -> onp.ArrayND[np.complex128]: ...
@@ -70,8 +70,8 @@ def dctn(
 def dctn(
     x: onp.ToFloatND,
     type: DCTType = 2,
-    shape: AnyShape | None = None,
-    axes: AnyShape | None = None,
+    shape: ToShape | None = None,
+    axes: ToShape | None = None,
     norm: _NormKind = None,
     overwrite_x: bool = False,
 ) -> _FloatND: ...
@@ -81,8 +81,8 @@ def dctn(
 def idctn[ShapeT: tuple[int, ...]](
     x: onp.CanArrayND[npc.integer, ShapeT],
     type: DCTType = 2,
-    shape: AnyShape | None = None,
-    axes: AnyShape | None = None,
+    shape: ToShape | None = None,
+    axes: ToShape | None = None,
     norm: _NormKind = None,
     overwrite_x: bool = False,
 ) -> onp.Array[ShapeT, np.float64]: ...
@@ -90,8 +90,8 @@ def idctn[ShapeT: tuple[int, ...]](
 def idctn[ShapeT: tuple[int, ...]](
     x: onp.CanArrayND[np.float16, ShapeT],
     type: DCTType = 2,
-    shape: AnyShape | None = None,
-    axes: AnyShape | None = None,
+    shape: ToShape | None = None,
+    axes: ToShape | None = None,
     norm: _NormKind = None,
     overwrite_x: bool = False,
 ) -> onp.Array[ShapeT, np.float32]: ...
@@ -99,8 +99,8 @@ def idctn[ShapeT: tuple[int, ...]](
 def idctn[ShapeT: tuple[int, ...], DTypeT: np.dtype[_Inexact]](
     x: onp.CanArray[ShapeT, DTypeT],
     type: DCTType = 2,
-    shape: AnyShape | None = None,
-    axes: AnyShape | None = None,
+    shape: ToShape | None = None,
+    axes: ToShape | None = None,
     norm: _NormKind = None,
     overwrite_x: bool = False,
 ) -> np.ndarray[ShapeT, DTypeT]: ...
@@ -108,8 +108,8 @@ def idctn[ShapeT: tuple[int, ...], DTypeT: np.dtype[_Inexact]](
 def idctn(
     x: onp.SequenceND[float],
     type: DCTType = 2,
-    shape: AnyShape | None = None,
-    axes: AnyShape | None = None,
+    shape: ToShape | None = None,
+    axes: ToShape | None = None,
     norm: _NormKind = None,
     overwrite_x: bool = False,
 ) -> onp.ArrayND[np.float64]: ...
@@ -117,8 +117,8 @@ def idctn(
 def idctn(
     x: onp.SequenceND[list[complex]] | list[complex],
     type: DCTType = 2,
-    shape: AnyShape | None = None,
-    axes: AnyShape | None = None,
+    shape: ToShape | None = None,
+    axes: ToShape | None = None,
     norm: _NormKind = None,
     overwrite_x: bool = False,
 ) -> onp.ArrayND[np.complex128]: ...
@@ -126,8 +126,8 @@ def idctn(
 def idctn(
     x: onp.ToFloatND,
     type: DCTType = 2,
-    shape: AnyShape | None = None,
-    axes: AnyShape | None = None,
+    shape: ToShape | None = None,
+    axes: ToShape | None = None,
     norm: _NormKind = None,
     overwrite_x: bool = False,
 ) -> _FloatND: ...
@@ -137,8 +137,8 @@ def idctn(
 def dstn[ShapeT: tuple[int, ...]](
     x: onp.CanArrayND[npc.integer, ShapeT],
     type: DCTType = 2,
-    shape: AnyShape | None = None,
-    axes: AnyShape | None = None,
+    shape: ToShape | None = None,
+    axes: ToShape | None = None,
     norm: _NormKind = None,
     overwrite_x: bool = False,
 ) -> onp.Array[ShapeT, np.float64]: ...
@@ -146,8 +146,8 @@ def dstn[ShapeT: tuple[int, ...]](
 def dstn[ShapeT: tuple[int, ...]](
     x: onp.CanArrayND[np.float16, ShapeT],
     type: DCTType = 2,
-    shape: AnyShape | None = None,
-    axes: AnyShape | None = None,
+    shape: ToShape | None = None,
+    axes: ToShape | None = None,
     norm: _NormKind = None,
     overwrite_x: bool = False,
 ) -> onp.Array[ShapeT, np.float32]: ...
@@ -155,8 +155,8 @@ def dstn[ShapeT: tuple[int, ...]](
 def dstn[ShapeT: tuple[int, ...], DTypeT: np.dtype[_Inexact]](
     x: onp.CanArray[ShapeT, DTypeT],
     type: DCTType = 2,
-    shape: AnyShape | None = None,
-    axes: AnyShape | None = None,
+    shape: ToShape | None = None,
+    axes: ToShape | None = None,
     norm: _NormKind = None,
     overwrite_x: bool = False,
 ) -> np.ndarray[ShapeT, DTypeT]: ...
@@ -164,8 +164,8 @@ def dstn[ShapeT: tuple[int, ...], DTypeT: np.dtype[_Inexact]](
 def dstn(
     x: onp.SequenceND[float],
     type: DCTType = 2,
-    shape: AnyShape | None = None,
-    axes: AnyShape | None = None,
+    shape: ToShape | None = None,
+    axes: ToShape | None = None,
     norm: _NormKind = None,
     overwrite_x: bool = False,
 ) -> onp.ArrayND[np.float64]: ...
@@ -173,8 +173,8 @@ def dstn(
 def dstn(
     x: onp.SequenceND[list[complex]] | list[complex],
     type: DCTType = 2,
-    shape: AnyShape | None = None,
-    axes: AnyShape | None = None,
+    shape: ToShape | None = None,
+    axes: ToShape | None = None,
     norm: _NormKind = None,
     overwrite_x: bool = False,
 ) -> onp.ArrayND[np.complex128]: ...
@@ -182,8 +182,8 @@ def dstn(
 def dstn(
     x: onp.ToFloatND,
     type: DCTType = 2,
-    shape: AnyShape | None = None,
-    axes: AnyShape | None = None,
+    shape: ToShape | None = None,
+    axes: ToShape | None = None,
     norm: _NormKind = None,
     overwrite_x: bool = False,
 ) -> _FloatND: ...
@@ -193,8 +193,8 @@ def dstn(
 def idstn[ShapeT: tuple[int, ...]](
     x: onp.CanArrayND[npc.integer, ShapeT],
     type: DCTType = 2,
-    shape: AnyShape | None = None,
-    axes: AnyShape | None = None,
+    shape: ToShape | None = None,
+    axes: ToShape | None = None,
     norm: _NormKind = None,
     overwrite_x: bool = False,
 ) -> onp.Array[ShapeT, np.float64]: ...
@@ -202,8 +202,8 @@ def idstn[ShapeT: tuple[int, ...]](
 def idstn[ShapeT: tuple[int, ...]](
     x: onp.CanArrayND[np.float16, ShapeT],
     type: DCTType = 2,
-    shape: AnyShape | None = None,
-    axes: AnyShape | None = None,
+    shape: ToShape | None = None,
+    axes: ToShape | None = None,
     norm: _NormKind = None,
     overwrite_x: bool = False,
 ) -> onp.Array[ShapeT, np.float32]: ...
@@ -211,8 +211,8 @@ def idstn[ShapeT: tuple[int, ...]](
 def idstn[ShapeT: tuple[int, ...], DTypeT: np.dtype[_Inexact]](
     x: onp.CanArray[ShapeT, DTypeT],
     type: DCTType = 2,
-    shape: AnyShape | None = None,
-    axes: AnyShape | None = None,
+    shape: ToShape | None = None,
+    axes: ToShape | None = None,
     norm: _NormKind = None,
     overwrite_x: bool = False,
 ) -> np.ndarray[ShapeT, DTypeT]: ...
@@ -220,8 +220,8 @@ def idstn[ShapeT: tuple[int, ...], DTypeT: np.dtype[_Inexact]](
 def idstn(
     x: onp.SequenceND[float],
     type: DCTType = 2,
-    shape: AnyShape | None = None,
-    axes: AnyShape | None = None,
+    shape: ToShape | None = None,
+    axes: ToShape | None = None,
     norm: _NormKind = None,
     overwrite_x: bool = False,
 ) -> onp.ArrayND[np.float64]: ...
@@ -229,8 +229,8 @@ def idstn(
 def idstn(
     x: onp.SequenceND[list[complex]] | list[complex],
     type: DCTType = 2,
-    shape: AnyShape | None = None,
-    axes: AnyShape | None = None,
+    shape: ToShape | None = None,
+    axes: ToShape | None = None,
     norm: _NormKind = None,
     overwrite_x: bool = False,
 ) -> onp.ArrayND[np.complex128]: ...
@@ -238,8 +238,8 @@ def idstn(
 def idstn(
     x: onp.ToFloatND,
     type: DCTType = 2,
-    shape: AnyShape | None = None,
-    axes: AnyShape | None = None,
+    shape: ToShape | None = None,
+    axes: ToShape | None = None,
     norm: _NormKind = None,
     overwrite_x: bool = False,
 ) -> _FloatND: ...

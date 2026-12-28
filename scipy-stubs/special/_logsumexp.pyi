@@ -6,7 +6,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import AnyShape, XPArray
+from scipy._typing import ToShape, XPArray
 
 __all__ = ["log_softmax", "logsumexp", "softmax"]
 
@@ -19,19 +19,14 @@ type _ToBool_D = onp.ToBool | op.Just[onp.ArrayND[np.bool]] | Sequence[bool] | S
 @overload  # array API
 def logsumexp[ArrayT: XPArray](
     a: ArrayT,
-    axis: AnyShape | None = None,
+    axis: ToShape | None = None,
     b: XPArray | complex | None = None,
     keepdims: bool = False,
     return_sign: onp.ToFalse = False,
 ) -> ArrayT: ...
 @overload  # array API, return_sign=True
 def logsumexp[ArrayT: XPArray](
-    a: ArrayT,
-    axis: AnyShape | None = None,
-    b: XPArray | complex | None = None,
-    keepdims: bool = False,
-    *,
-    return_sign: onp.ToTrue,
+    a: ArrayT, axis: ToShape | None = None, b: XPArray | complex | None = None, keepdims: bool = False, *, return_sign: onp.ToTrue
 ) -> tuple[ArrayT, ArrayT]: ...
 @overload  # 0d/nd T@float, axis=None (default), keepdims=False (default)
 def logsumexp[FloatingT: npc.floating](
@@ -68,7 +63,7 @@ def logsumexp(
 @overload  # 0d/nd T@float, keepdims=True
 def logsumexp[FloatingT: npc.floating](
     a: FloatingT | onp.ToArrayND[Never, FloatingT],
-    axis: AnyShape | None = None,
+    axis: ToShape | None = None,
     b: op.Just[FloatingT] | op.Just[onp.ArrayND[FloatingT]] | op.Just[float] | int | None = None,
     *,
     keepdims: onp.ToTrue,
@@ -77,7 +72,7 @@ def logsumexp[FloatingT: npc.floating](
 @overload  # 0d/nd T@complex, keepdims=True
 def logsumexp[ComplexT: npc.complexfloating](
     a: ComplexT | onp.ToArrayND[Never, ComplexT],
-    axis: AnyShape | None = None,
+    axis: ToShape | None = None,
     b: op.Just[ComplexT] | op.Just[onp.ArrayND[ComplexT]] | op.JustComplex | op.Just[float] | int | None = None,
     *,
     keepdims: onp.ToTrue,
@@ -86,7 +81,7 @@ def logsumexp[ComplexT: npc.complexfloating](
 @overload  # 0d/nd +float, keepdims=True
 def logsumexp(
     a: onp.ToInt | onp.ToIntND | onp.ToJustFloat64 | onp.ToJustFloat64_ND,
-    axis: AnyShape | None = None,
+    axis: ToShape | None = None,
     b: onp.ToFloat64 | onp.ToFloat64_ND | None = None,
     *,
     keepdims: onp.ToTrue,
@@ -95,7 +90,7 @@ def logsumexp(
 @overload  # 0d/nd ~complex, keepdims=True
 def logsumexp(
     a: onp.ToJustComplex128 | onp.ToJustComplex128_ND,
-    axis: AnyShape | None = None,
+    axis: ToShape | None = None,
     b: onp.ToComplex128 | onp.ToComplex128_ND | None = None,
     *,
     keepdims: onp.ToTrue,
@@ -104,7 +99,7 @@ def logsumexp(
 @overload  # 0d/nd T@float, axis=<given>
 def logsumexp[FloatingT: npc.floating](
     a: FloatingT | onp.ToArrayND[Never, FloatingT],
-    axis: AnyShape,
+    axis: ToShape,
     b: op.Just[FloatingT] | op.Just[onp.ArrayND[FloatingT]] | op.Just[float] | int | None = None,
     *,
     keepdims: onp.ToFalse = False,
@@ -113,7 +108,7 @@ def logsumexp[FloatingT: npc.floating](
 @overload  # 0d/nd T@complex, axis=<given>
 def logsumexp[ComplexT: npc.complexfloating](
     a: ComplexT | onp.ToArrayND[Never, ComplexT],
-    axis: AnyShape,
+    axis: ToShape,
     b: op.Just[ComplexT] | op.Just[onp.ArrayND[ComplexT]] | op.JustComplex | op.Just[float] | int | None = None,
     *,
     keepdims: onp.ToFalse = False,
@@ -122,7 +117,7 @@ def logsumexp[ComplexT: npc.complexfloating](
 @overload  # 0d/nd +float, axis=<given>
 def logsumexp(
     a: onp.ToInt | onp.ToIntND | onp.ToJustFloat64 | onp.ToJustFloat64_ND,
-    axis: AnyShape,
+    axis: ToShape,
     b: onp.ToFloat64 | onp.ToFloat64_ND | None = None,
     keepdims: onp.ToFalse = False,
     return_sign: onp.ToFalse = False,
@@ -130,7 +125,7 @@ def logsumexp(
 @overload  # 0d/nd ~complex, axis=<given>
 def logsumexp(
     a: onp.ToJustComplex128 | onp.ToJustComplex128_ND,
-    axis: AnyShape,
+    axis: ToShape,
     b: onp.ToComplex128 | onp.ToComplex128_ND | None = None,
     keepdims: onp.ToFalse = False,
     return_sign: onp.ToFalse = False,
@@ -138,7 +133,7 @@ def logsumexp(
 @overload  # float fallback, return_sign=False
 def logsumexp(
     a: onp.ToFloat | onp.ToFloatND,
-    axis: AnyShape | None = None,
+    axis: ToShape | None = None,
     b: onp.ToFloat | onp.ToFloatND | None = None,
     keepdims: bool = False,
     return_sign: onp.ToFalse = False,
@@ -146,7 +141,7 @@ def logsumexp(
 @overload  # complex fallback, return_sign=False
 def logsumexp(
     a: onp.ToComplex | onp.ToComplexND,
-    axis: AnyShape | None = None,
+    axis: ToShape | None = None,
     b: onp.ToComplex | onp.ToComplexND | None = None,
     keepdims: bool = False,
     return_sign: onp.ToFalse = False,
@@ -199,7 +194,7 @@ def logsumexp(
 @overload  # 0d/nd T@floatinv, keepdims=True, return_sign=True
 def logsumexp[FloatingT: npc.floating](
     a: FloatingT | onp.ToArrayND[Never, FloatingT],
-    axis: AnyShape | None = None,
+    axis: ToShape | None = None,
     b: op.Just[FloatingT] | op.Just[onp.ArrayND[FloatingT]] | op.Just[float] | int | _ToBool_D | None = None,
     *,
     keepdims: onp.ToTrue,
@@ -208,7 +203,7 @@ def logsumexp[FloatingT: npc.floating](
 @overload  # 0d/nd +float, keepdims=True, return_sign=True
 def logsumexp(
     a: onp.ToInt | onp.ToIntND | onp.ToJustFloat64 | onp.ToJustFloat64_ND,
-    axis: AnyShape | None = None,
+    axis: ToShape | None = None,
     b: onp.ToFloat64 | onp.ToFloat64_ND | None = None,
     *,
     keepdims: onp.ToTrue,
@@ -217,7 +212,7 @@ def logsumexp(
 @overload  # 0d/nd ~complex, keepdims=True, return_sign=True
 def logsumexp(
     a: onp.ToJustComplex128 | onp.ToJustComplex128_ND,
-    axis: AnyShape | None = None,
+    axis: ToShape | None = None,
     b: onp.ToComplex128 | onp.ToComplex128_ND | None = None,
     *,
     keepdims: onp.ToTrue,
@@ -226,7 +221,7 @@ def logsumexp(
 @overload  # 0d/nd ~c64, keepdims=True, return_sign=True
 def logsumexp(
     a: onp.ToJustComplex64 | onp.ToJustComplex64_ND,
-    axis: AnyShape | None = None,
+    axis: ToShape | None = None,
     b: onp.ToComplex | onp.ToComplexND | None = None,
     *,
     keepdims: onp.ToTrue,
@@ -235,7 +230,7 @@ def logsumexp(
 @overload  # 0d/nd ~c160, keepdims=True, return_sign=True
 def logsumexp(
     a: onp.ToJustCLongDouble | onp.ToJustCLongDoubleND,
-    axis: AnyShape | None = None,
+    axis: ToShape | None = None,
     b: onp.ToComplex | onp.ToComplexND | None = None,
     *,
     keepdims: onp.ToTrue,
@@ -244,7 +239,7 @@ def logsumexp(
 @overload  # 0d/nd T@floatinv, axis=<given>, return_sign=True
 def logsumexp[FloatingT: npc.floating](
     a: FloatingT | onp.ToArrayND[Never, FloatingT],
-    axis: AnyShape,
+    axis: ToShape,
     b: op.Just[FloatingT] | op.Just[onp.ArrayND[FloatingT]] | op.Just[float] | int | _ToBool_D | None = None,
     keepdims: onp.ToFalse = False,
     *,
@@ -253,7 +248,7 @@ def logsumexp[FloatingT: npc.floating](
 @overload  # 0d/nd +float, axis=<given>, return_sign=True
 def logsumexp(
     a: onp.ToInt | onp.ToIntND | onp.ToJustFloat64 | onp.ToJustFloat64_ND,
-    axis: AnyShape,
+    axis: ToShape,
     b: onp.ToFloat64 | onp.ToFloat64_ND | None = None,
     keepdims: onp.ToFalse = False,
     *,
@@ -262,7 +257,7 @@ def logsumexp(
 @overload  # 0d/nd ~complex, axis=<given>, return_sign=True
 def logsumexp(
     a: onp.ToJustComplex128 | onp.ToJustComplex128_ND,
-    axis: AnyShape,
+    axis: ToShape,
     b: onp.ToComplex128 | onp.ToComplex128_ND | None = None,
     keepdims: onp.ToFalse = False,
     *,
@@ -271,7 +266,7 @@ def logsumexp(
 @overload  # 0d/nd ~c64, axis=<given>, return_sign=True
 def logsumexp(
     a: onp.ToJustComplex64 | onp.ToJustComplex64_ND,
-    axis: AnyShape,
+    axis: ToShape,
     b: onp.ToComplex | onp.ToComplexND | None = None,
     keepdims: onp.ToFalse = False,
     *,
@@ -280,7 +275,7 @@ def logsumexp(
 @overload  # 0d/nd ~c160, axis=<given>, return_sign=True
 def logsumexp(
     a: onp.ToJustCLongDouble | onp.ToJustCLongDoubleND,
-    axis: AnyShape,
+    axis: ToShape,
     b: onp.ToComplex | onp.ToComplexND | None = None,
     keepdims: onp.ToFalse = False,
     *,
@@ -289,7 +284,7 @@ def logsumexp(
 @overload  # float fallback, return_sign=True
 def logsumexp(
     a: onp.ToFloat | onp.ToFloatND,
-    axis: AnyShape | None = None,
+    axis: ToShape | None = None,
     b: onp.ToFloat | onp.ToFloatND | None = None,
     keepdims: bool = False,
     *,
@@ -298,7 +293,7 @@ def logsumexp(
 @overload  # complex fallback, return_sign=True
 def logsumexp(
     a: onp.ToComplex | onp.ToComplexND,
-    axis: AnyShape | None = None,
+    axis: ToShape | None = None,
     b: onp.ToComplex | onp.ToComplexND | None = None,
     keepdims: bool = False,
     *,
@@ -307,54 +302,54 @@ def logsumexp(
 
 # NOTE: keep in sync with `log_softmax`
 @overload  # array API
-def softmax[ArrayT: XPArray](x: ArrayT, axis: AnyShape | None = None) -> ArrayT: ...
+def softmax[ArrayT: XPArray](x: ArrayT, axis: ToShape | None = None) -> ArrayT: ...
 @overload  # T
 def softmax[InexactOrArrayT: npc.inexact | onp.ArrayND[npc.inexact]](
-    x: InexactOrArrayT, axis: AnyShape | None = None
+    x: InexactOrArrayT, axis: ToShape | None = None
 ) -> InexactOrArrayT: ...
 @overload  # 0d +float64
-def softmax(x: onp.ToInt | onp.ToJustFloat64, axis: AnyShape | None = None) -> np.float64: ...
+def softmax(x: onp.ToInt | onp.ToJustFloat64, axis: ToShape | None = None) -> np.float64: ...
 @overload  # 0d ~complex128
-def softmax(x: onp.ToJustComplex128, axis: AnyShape | None = None) -> np.complex128: ...
+def softmax(x: onp.ToJustComplex128, axis: ToShape | None = None) -> np.complex128: ...
 @overload  # nd T@inexact
-def softmax[InexactT: npc.inexact](x: onp.ToArrayND[Never, InexactT], axis: AnyShape | None = None) -> onp.ArrayND[InexactT]: ...
+def softmax[InexactT: npc.inexact](x: onp.ToArrayND[Never, InexactT], axis: ToShape | None = None) -> onp.ArrayND[InexactT]: ...
 @overload  # nd +float64
-def softmax(x: onp.ToIntND | onp.ToJustFloat64_ND, axis: AnyShape | None = None) -> onp.ArrayND[np.float64]: ...
+def softmax(x: onp.ToIntND | onp.ToJustFloat64_ND, axis: ToShape | None = None) -> onp.ArrayND[np.float64]: ...
 @overload  # nd ~complex128
-def softmax(x: onp.ToJustComplex128_ND, axis: AnyShape | None = None) -> onp.ArrayND[np.complex128]: ...
+def softmax(x: onp.ToJustComplex128_ND, axis: ToShape | None = None) -> onp.ArrayND[np.complex128]: ...
 @overload  # 0d float fallback
-def softmax(x: onp.ToFloat, axis: AnyShape | None = None) -> np.float64 | Any: ...
+def softmax(x: onp.ToFloat, axis: ToShape | None = None) -> np.float64 | Any: ...
 @overload  # 0d complex fallback
-def softmax(x: onp.ToComplex, axis: AnyShape | None = None) -> np.complex128 | Any: ...
+def softmax(x: onp.ToComplex, axis: ToShape | None = None) -> np.complex128 | Any: ...
 @overload  # nd float fallback
-def softmax(x: onp.ToFloatND, axis: AnyShape | None = None) -> onp.ArrayND[np.float64 | Any]: ...
+def softmax(x: onp.ToFloatND, axis: ToShape | None = None) -> onp.ArrayND[np.float64 | Any]: ...
 @overload  # nd complex fallback
-def softmax(x: onp.ToComplexND, axis: AnyShape | None = None) -> onp.ArrayND[np.complex128 | Any]: ...
+def softmax(x: onp.ToComplexND, axis: ToShape | None = None) -> onp.ArrayND[np.complex128 | Any]: ...
 
 # NOTE: keep in sync with `softmax`
 @overload  # array API
-def log_softmax[ArrayT: XPArray](x: ArrayT, axis: AnyShape | None = None) -> ArrayT: ...
+def log_softmax[ArrayT: XPArray](x: ArrayT, axis: ToShape | None = None) -> ArrayT: ...
 @overload  # T
 def log_softmax[InexactOrArrayT: npc.inexact | onp.ArrayND[npc.inexact]](
-    x: InexactOrArrayT, axis: AnyShape | None = None
+    x: InexactOrArrayT, axis: ToShape | None = None
 ) -> InexactOrArrayT: ...
 @overload  # 0d +float64
-def log_softmax(x: onp.ToInt | onp.ToJustFloat64, axis: AnyShape | None = None) -> np.float64: ...
+def log_softmax(x: onp.ToInt | onp.ToJustFloat64, axis: ToShape | None = None) -> np.float64: ...
 @overload  # 0d ~complex128
-def log_softmax(x: onp.ToJustComplex128, axis: AnyShape | None = None) -> np.complex128: ...
+def log_softmax(x: onp.ToJustComplex128, axis: ToShape | None = None) -> np.complex128: ...
 @overload  # nd T@inexact
 def log_softmax[InexactT: npc.inexact](
-    x: onp.ToArrayND[Never, InexactT], axis: AnyShape | None = None
+    x: onp.ToArrayND[Never, InexactT], axis: ToShape | None = None
 ) -> onp.ArrayND[InexactT]: ...
 @overload  # nd +float64
-def log_softmax(x: onp.ToIntND | onp.ToJustFloat64_ND, axis: AnyShape | None = None) -> onp.ArrayND[np.float64]: ...
+def log_softmax(x: onp.ToIntND | onp.ToJustFloat64_ND, axis: ToShape | None = None) -> onp.ArrayND[np.float64]: ...
 @overload  # nd ~complex128
-def log_softmax(x: onp.ToJustComplex128_ND, axis: AnyShape | None = None) -> onp.ArrayND[np.complex128]: ...
+def log_softmax(x: onp.ToJustComplex128_ND, axis: ToShape | None = None) -> onp.ArrayND[np.complex128]: ...
 @overload  # 0d float fallback
-def log_softmax(x: onp.ToFloat, axis: AnyShape | None = None) -> np.float64 | Any: ...
+def log_softmax(x: onp.ToFloat, axis: ToShape | None = None) -> np.float64 | Any: ...
 @overload  # 0d complex fallback
-def log_softmax(x: onp.ToComplex, axis: AnyShape | None = None) -> np.complex128 | Any: ...
+def log_softmax(x: onp.ToComplex, axis: ToShape | None = None) -> np.complex128 | Any: ...
 @overload  # nd float fallback
-def log_softmax(x: onp.ToFloatND, axis: AnyShape | None = None) -> onp.ArrayND[np.float64 | Any]: ...
+def log_softmax(x: onp.ToFloatND, axis: ToShape | None = None) -> onp.ArrayND[np.float64 | Any]: ...
 @overload  # nd complex fallback
-def log_softmax(x: onp.ToComplexND, axis: AnyShape | None = None) -> onp.ArrayND[np.complex128 | Any]: ...
+def log_softmax(x: onp.ToComplexND, axis: ToShape | None = None) -> onp.ArrayND[np.complex128 | Any]: ...

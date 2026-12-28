@@ -4,7 +4,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import AnyShape
+from scipy._typing import ToShape
 
 __all__ = ["fft", "fft2", "fftn", "ifft", "ifft2", "ifftn", "irfft", "rfft"]
 
@@ -59,39 +59,39 @@ def irfft(
 # NOTE: keep in sync with `ifftn`
 @overload  # +c128
 def fftn(
-    x: _AsC128ND, shape: AnyShape | None = None, axes: AnyShape | None = None, overwrite_x: bool = False
+    x: _AsC128ND, shape: ToShape | None = None, axes: ToShape | None = None, overwrite_x: bool = False
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # fallback
 def fftn(
-    x: onp.ToComplexND, shape: AnyShape | None = None, axes: AnyShape | None = None, overwrite_x: bool = False
+    x: onp.ToComplexND, shape: ToShape | None = None, axes: ToShape | None = None, overwrite_x: bool = False
 ) -> onp.ArrayND[np.complex128 | Any]: ...
 
 # NOTE: keep in sync with `fftn`
 @overload  # +c128
 def ifftn(
-    x: _AsC128ND, shape: AnyShape | None = None, axes: AnyShape | None = None, overwrite_x: bool = False
+    x: _AsC128ND, shape: ToShape | None = None, axes: ToShape | None = None, overwrite_x: bool = False
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # fallback
 def ifftn(
-    x: onp.ToComplexND, shape: AnyShape | None = None, axes: AnyShape | None = None, overwrite_x: bool = False
+    x: onp.ToComplexND, shape: ToShape | None = None, axes: ToShape | None = None, overwrite_x: bool = False
 ) -> onp.ArrayND[np.complex128 | Any]: ...
 
 # NOTE: keep in sync with `ifft2`
 @overload  # +c128
 def fft2(
-    x: _AsC128ND, shape: AnyShape | None = None, axes: _Axes = (-2, -1), overwrite_x: bool = False
+    x: _AsC128ND, shape: ToShape | None = None, axes: _Axes = (-2, -1), overwrite_x: bool = False
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # fallback
 def fft2(
-    x: onp.ToComplexND, shape: AnyShape | None = None, axes: _Axes = (-2, -1), overwrite_x: bool = False
+    x: onp.ToComplexND, shape: ToShape | None = None, axes: _Axes = (-2, -1), overwrite_x: bool = False
 ) -> onp.ArrayND[np.complex128 | Any]: ...
 
 # NOTE: keep in sync with `fft2`
 @overload  # +c128
 def ifft2(
-    x: _AsC128ND, shape: AnyShape | None = None, axes: _Axes = (-2, -1), overwrite_x: bool = False
+    x: _AsC128ND, shape: ToShape | None = None, axes: _Axes = (-2, -1), overwrite_x: bool = False
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # fallback
 def ifft2(
-    x: onp.ToComplexND, shape: AnyShape | None = None, axes: _Axes = (-2, -1), overwrite_x: bool = False
+    x: onp.ToComplexND, shape: ToShape | None = None, axes: _Axes = (-2, -1), overwrite_x: bool = False
 ) -> onp.ArrayND[np.complex128 | Any]: ...

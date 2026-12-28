@@ -15,7 +15,7 @@ import optype.numpy.compat as npc
 
 from ._ltisys import dlti
 from .windows._windows import _ToWindow
-from scipy._typing import AnyShape, XPArray
+from scipy._typing import ToShape, XPArray
 
 __all__ = [
     "choose_conv_method",
@@ -420,7 +420,7 @@ def correlate2d(
 # NOTE: keep in sync with `oaconvolve`
 @overload  # array API
 def fftconvolve[ArrayT: XPArray](
-    in1: ArrayT, in2: XPArray, mode: onp.ConvolveMode = "full", axes: AnyShape | None = None
+    in1: ArrayT, in2: XPArray, mode: onp.ConvolveMode = "full", axes: ToShape | None = None
 ) -> ArrayT: ...
 @overload  # ?d, Nd float64 | integer | bool, float64 | integer | bool  (workaround)
 def fftconvolve(
@@ -463,42 +463,36 @@ def fftconvolve[ScalarT: np.float32 | np.float64 | npc.floating80 | npc.complexf
 ) -> onp.ArrayND[ScalarT, AnyShapeT]: ...
 @overload  # ~float64, +float64
 def fftconvolve(
-    in1: onp.ToArrayND[float, npc.floating64],
-    in2: onp.ToFloat64_ND,
-    mode: onp.ConvolveMode = "full",
-    axes: AnyShape | None = None,
+    in1: onp.ToArrayND[float, npc.floating64], in2: onp.ToFloat64_ND, mode: onp.ConvolveMode = "full", axes: ToShape | None = None
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # +float64, ~float64
 def fftconvolve(
-    in1: onp.ToFloat64_ND,
-    in2: onp.ToArrayND[float, npc.floating64],
-    mode: onp.ConvolveMode = "full",
-    axes: AnyShape | None = None,
+    in1: onp.ToFloat64_ND, in2: onp.ToArrayND[float, npc.floating64], mode: onp.ConvolveMode = "full", axes: ToShape | None = None
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # ~complex128, +complex128
 def fftconvolve(
-    in1: onp.ToJustComplex128_ND, in2: onp.ToComplex128_ND, mode: onp.ConvolveMode = "full", axes: AnyShape | None = None
+    in1: onp.ToJustComplex128_ND, in2: onp.ToComplex128_ND, mode: onp.ConvolveMode = "full", axes: ToShape | None = None
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # ~complex128, +complex128
 def fftconvolve(
-    in1: onp.ToComplex128_ND, in2: onp.ToJustComplex128_ND, mode: onp.ConvolveMode = "full", axes: AnyShape | None = None
+    in1: onp.ToComplex128_ND, in2: onp.ToJustComplex128_ND, mode: onp.ConvolveMode = "full", axes: ToShape | None = None
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # Nd, Nd
 def fftconvolve(
     in1: onp.ArrayND[npc.number | np.bool],
     in2: onp.ArrayND[npc.number | np.bool],
     mode: onp.ConvolveMode = "full",
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
 ) -> onp.ArrayND[Any]: ...
 @overload  # fallback
 def fftconvolve(
-    in1: onp.ToComplexND, in2: onp.ToComplexND, mode: onp.ConvolveMode = "full", axes: AnyShape | None = None
+    in1: onp.ToComplexND, in2: onp.ToComplexND, mode: onp.ConvolveMode = "full", axes: ToShape | None = None
 ) -> onp.ArrayND[Any, _WorkaroundForPyright]: ...
 
 # NOTE: keep in sync with `fftconvolve`
 @overload  # array API
 def oaconvolve[ArrayT: XPArray](
-    in1: ArrayT, in2: XPArray, mode: onp.ConvolveMode = "full", axes: AnyShape | None = None
+    in1: ArrayT, in2: XPArray, mode: onp.ConvolveMode = "full", axes: ToShape | None = None
 ) -> ArrayT: ...
 @overload  # ?d, Nd float64 | integer | bool, float64 | integer | bool  (workaround)
 def oaconvolve(
@@ -541,36 +535,30 @@ def oaconvolve[ScalarT: np.float32 | np.float64 | npc.floating80 | npc.complexfl
 ) -> onp.ArrayND[ScalarT, AnyShapeT]: ...
 @overload  # ~float64, +float64
 def oaconvolve(
-    in1: onp.ToArrayND[float, npc.floating64],
-    in2: onp.ToFloat64_ND,
-    mode: onp.ConvolveMode = "full",
-    axes: AnyShape | None = None,
+    in1: onp.ToArrayND[float, npc.floating64], in2: onp.ToFloat64_ND, mode: onp.ConvolveMode = "full", axes: ToShape | None = None
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # +float64, ~float64
 def oaconvolve(
-    in1: onp.ToFloat64_ND,
-    in2: onp.ToArrayND[float, npc.floating64],
-    mode: onp.ConvolveMode = "full",
-    axes: AnyShape | None = None,
+    in1: onp.ToFloat64_ND, in2: onp.ToArrayND[float, npc.floating64], mode: onp.ConvolveMode = "full", axes: ToShape | None = None
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # ~complex128, +complex128
 def oaconvolve(
-    in1: onp.ToJustComplex128_ND, in2: onp.ToComplex128_ND, mode: onp.ConvolveMode = "full", axes: AnyShape | None = None
+    in1: onp.ToJustComplex128_ND, in2: onp.ToComplex128_ND, mode: onp.ConvolveMode = "full", axes: ToShape | None = None
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # ~complex128, +complex128
 def oaconvolve(
-    in1: onp.ToComplex128_ND, in2: onp.ToJustComplex128_ND, mode: onp.ConvolveMode = "full", axes: AnyShape | None = None
+    in1: onp.ToComplex128_ND, in2: onp.ToJustComplex128_ND, mode: onp.ConvolveMode = "full", axes: ToShape | None = None
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # Nd, Nd
 def oaconvolve(
     in1: onp.ArrayND[npc.number | np.bool],
     in2: onp.ArrayND[npc.number | np.bool],
     mode: onp.ConvolveMode = "full",
-    axes: AnyShape | None = None,
+    axes: ToShape | None = None,
 ) -> onp.ArrayND[Any]: ...
 @overload  # fallback
 def oaconvolve(
-    in1: onp.ToComplexND, in2: onp.ToComplexND, mode: onp.ConvolveMode = "full", axes: AnyShape | None = None
+    in1: onp.ToComplexND, in2: onp.ToComplexND, mode: onp.ConvolveMode = "full", axes: ToShape | None = None
 ) -> onp.ArrayND[Any, _WorkaroundForPyright]: ...
 
 #
