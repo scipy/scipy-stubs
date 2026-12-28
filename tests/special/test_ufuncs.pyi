@@ -85,7 +85,7 @@ assert_type(sp.cbrt(_f32_nd), _Float32ND)
 assert_type(sp.cbrt(_f64), np.float64)
 assert_type(sp.cbrt(_f64_nd), _Float64ND)
 # pyrefly: ignore [no-matching-overload]
-sp.cbrt(_c128)  # type:ignore[call-overload]  # pyright: ignore[reportArgumentType, reportCallIssue]
+sp.cbrt(_c128)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType, reportCallIssue]
 # pyrefly: ignore [no-matching-overload]
 sp.cbrt(_c128_nd)  # type:ignore[type-var]  # pyright: ignore[reportArgumentType, reportCallIssue]
 assert_type(sp.cbrt(False), np.float32)
@@ -100,7 +100,7 @@ assert_type(sp.cbrt(_f64, dtype=None), np.float64 | Any)
 assert_type(sp.cbrt(_f64_nd, where=_bool), _Float64ND)
 assert_type(sp.cbrt(_f64_list), onp.ArrayND[np.float64 | Any])
 # pyrefly: ignore [no-matching-overload]
-sp.cbrt(0j)  # type:ignore[call-overload]  # pyright: ignore[reportArgumentType, reportCallIssue]
+sp.cbrt(0j)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType, reportCallIssue]
 sp.cbrt([0j])  # pyright: ignore[reportArgumentType, reportCallIssue]  # pyrefly: ignore[no-matching-overload]
 assert_subtype[_Float64ND](sp.cbrt(_any_nd))
 assert_type(sp.cbrt(_f_nd), onp.ArrayND[npc.floating])
@@ -129,7 +129,7 @@ assert_type(sp.expit([0]), _Float64ND)
 assert_type(sp.expit(0.0), np.float64)
 assert_type(sp.expit([0.0]), _Float64ND)
 # pyrefly: ignore [no-matching-overload]
-sp.expit(_c128)  # type:ignore[call-overload]  # pyright: ignore[reportArgumentType, reportCallIssue]
+sp.expit(_c128)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType, reportCallIssue]
 assert_subtype[_Float64ND](sp.expit(_any_nd))
 assert_type(sp.expit(xp.ones(3)), Array)
 assert_type(sp.expit(_f64, dtype=np.float32), np.float64 | Any)
@@ -152,7 +152,7 @@ assert_type(sp.logit(_f32_nd), _Float32ND)
 assert_type(sp.logit(_f64), np.float64)
 assert_type(sp.logit(_f64_nd), _Float64ND)
 # pyrefly: ignore [no-matching-overload]
-sp.logit(_c128)  # type:ignore[call-overload]  # pyright: ignore[reportArgumentType, reportCallIssue]
+sp.logit(_c128)  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType, reportCallIssue]
 # pyrefly: ignore [no-matching-overload]
 sp.logit(_c128_nd)  # type:ignore[type-var]  # pyright: ignore[reportArgumentType, reportCallIssue]
 assert_type(sp.logit(0), np.float64)
