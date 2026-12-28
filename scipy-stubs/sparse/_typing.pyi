@@ -20,7 +20,7 @@ type _ToShape1D = tuple[SupportsIndex]  # ndim == 1
 type _ToShape2D = tuple[SupportsIndex, SupportsIndex]  # ndim == 2
 type _ToShapeND = Sequence[SupportsIndex] | onp.ToJustInt1D
 
-type _ToIndices = onp.ToJustInt1D | onp.CanArrayND[npc.floating]  # floats will be cast to integers
+type _ToIndices = onp.ToJustInt1D | onp.CanArrayND[npc.integer | npc.floating]  # floats will be cast to integers
 
 type _Format = Literal["bsr", "coo", "csc", "csr", "dia", "dok", "lil"]
 
