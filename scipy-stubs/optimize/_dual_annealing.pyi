@@ -5,9 +5,10 @@ from typing_extensions import TypeVar, deprecated
 
 import numpy as np
 import optype.numpy as onp
+import optype.numpy.compat as npc
 
 from ._constraints import Bounds
-from ._typing import MinimizerKwargs, MinimizerKwargsJac
+from ._typing import MinimizerKwargs
 from scipy.optimize import OptimizeResult as _OptimizeResult
 
 __all__ = ["dual_annealing"]
@@ -51,14 +52,13 @@ def dual_annealing[FunT: onp.ToFloat](
     callback: _CallbackFun[float] | _CallbackFun[np.float64] | None = None,
     x0: onp.ToFloat1D | None = None,
 ) -> OptimizeResult[FunT]: ...
-@overload  # minimizer_kwargs={"jac": True, ...}
-def dual_annealing[FunT: onp.ToFloat](
-    func: _Fun1D[tuple[FunT, onp.ToFloat1D]],
+@overload  # func returns an array
+def dual_annealing(
+    func: _Fun1D[onp.ToFloat | onp.ArrayND[npc.floating | npc.integer]],
     bounds: _ToBounds,
     args: tuple[object, ...] = (),
     maxiter: onp.ToJustInt = 1_000,
-    *,
-    minimizer_kwargs: MinimizerKwargsJac | dict[str, Any],
+    minimizer_kwargs: MinimizerKwargs | dict[str, Any] | None = None,
     initial_temp: onp.ToFloat = 5_230.0,
     restart_temp_ratio: onp.ToFloat = 2e-5,
     visit: onp.ToFloat = 2.62,
@@ -68,15 +68,15 @@ def dual_annealing[FunT: onp.ToFloat](
     no_local_search: bool = False,
     callback: _CallbackFun[float] | _CallbackFun[np.float64] | None = None,
     x0: onp.ToFloat1D | None = None,
-) -> OptimizeResult[FunT]: ...
+) -> OptimizeResult[np.float64 | Any]: ...
 @overload  # seed=<given>
 @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
 def dual_annealing[FunT: onp.ToFloat](
-    func: _Fun1D[FunT | tuple[FunT, onp.ToFloat1D]],
+    func: _Fun1D[FunT],
     bounds: _ToBounds,
     args: tuple[object, ...] = (),
     maxiter: onp.ToJustInt = 1_000,
-    minimizer_kwargs: MinimizerKwargs | MinimizerKwargsJac | dict[str, Any] | None = None,
+    minimizer_kwargs: MinimizerKwargs | dict[str, Any] | None = None,
     initial_temp: onp.ToFloat = 5_230.0,
     restart_temp_ratio: onp.ToFloat = 2e-5,
     visit: onp.ToFloat = 2.62,
