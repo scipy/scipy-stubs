@@ -186,17 +186,37 @@ def griddata[ArrayT: XPArray](
     rescale: bool = False,
     simplex_tolerance: float = 1.0,
 ) -> ArrayT: ...
-@overload
+@overload  # ~f64 | +integer
 def griddata(
     points: onp.ToFloat1D | onp.ToFloat2D,
-    values: onp.ToFloat1D,
+    values: onp.ToArray1D[float, np.float64 | npc.integer | np.bool],
     xi: _ToXi,
     method: _Method = "linear",
     fill_value: onp.ToFloat = ...,  # np.nan
     rescale: bool = False,
     simplex_tolerance: float = 1.0,
 ) -> onp.ArrayND[np.float64]: ...
-@overload
+@overload  # +floating, method="linear" or method="cubic"
+def griddata(
+    points: onp.ToFloat1D | onp.ToFloat2D,
+    values: onp.ToFloat1D,
+    xi: _ToXi,
+    method: Literal["linear", "cubic"] = "linear",
+    fill_value: onp.ToFloat = ...,  # np.nan
+    rescale: bool = False,
+    simplex_tolerance: float = 1.0,
+) -> onp.ArrayND[np.float64]: ...
+@overload  # +floating, method="nearest"
+def griddata(
+    points: onp.ToFloat1D | onp.ToFloat2D,
+    values: onp.ToFloat1D,
+    xi: _ToXi,
+    method: Literal["nearest"],
+    fill_value: onp.ToFloat = ...,  # np.nan
+    rescale: bool = False,
+    simplex_tolerance: float = 1.0,
+) -> onp.ArrayND[np.float64 | Any]: ...
+@overload  # ~complex
 def griddata(
     points: onp.ToFloat1D | onp.ToFloat2D,
     values: onp.ToJustComplex1D,
@@ -206,7 +226,7 @@ def griddata(
     rescale: bool = False,
     simplex_tolerance: float = 1.0,
 ) -> onp.ArrayND[np.complex128]: ...
-@overload
+@overload  # +complex
 def griddata(
     points: onp.ToFloat1D | onp.ToFloat2D,
     values: onp.ToComplex1D,
