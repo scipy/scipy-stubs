@@ -1,3 +1,5 @@
+# NOTE: mypy incorrectly sees disjoint dtypes as overlapping
+# mypy: disable-error-code=overload-overlap
 import sys
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
@@ -1336,8 +1338,6 @@ def pmean(
     nan_policy: NanPolicy = "propagate",
     keepdims: bool = False,
 ) -> Any: ...
-
-# NOTE: The three mypy `overload-overlap` errors are false positive
 @overload  # array API
 def mode[ArrayT: XPArray](
     a: ArrayT, axis: int | tuple[int, ...] | None = 0, nan_policy: NanPolicy = "propagate", keepdims: bool = False
@@ -1359,7 +1359,7 @@ def mode(
     keepdims: L[True],
 ) -> ModeResult[onp.ArrayND[np.int_], onp.ArrayND[np.intp]]: ...
 @overload  # int >1d, axis: int (default)
-def mode(  # type: ignore[overload-overlap]
+def mode(
     a: Sequence[onp.SequenceND[int]], axis: int = 0, nan_policy: NanPolicy = "propagate", keepdims: bool = False
 ) -> ModeResult[onp.ArrayND[np.int_], onp.ArrayND[np.intp]]: ...
 @overload  # float {0,1}d, keepdims=False (default)
@@ -1385,11 +1385,11 @@ def mode(
     keepdims: L[True],
 ) -> ModeResult[onp.ArrayND[np.float64], onp.ArrayND[np.intp]]: ...
 @overload  # float >1d, axis: int (default)
-def mode(  # type: ignore[overload-overlap]
+def mode(
     a: Sequence[onp.SequenceND[op.Just[float]]], axis: int = 0, nan_policy: NanPolicy = "propagate", keepdims: bool = False
 ) -> ModeResult[onp.ArrayND[np.float64], onp.ArrayND[np.intp]]: ...
 @overload  # T@number ?d, keepdims=False (default)  (workaround)
-def mode[ST: npc.number](  # type: ignore[overload-overlap,unused-ignore]
+def mode[ST: npc.number](
     a: onp.ArrayND[ST, _JustAnyShape], axis: int = 0, nan_policy: NanPolicy = "propagate", keepdims: L[False] = False
 ) -> ModeResult[ST | Any, np.intp | Any]: ...
 @overload  # T@number {0,1}d, keepdims=False (default)
@@ -3751,7 +3751,7 @@ def sem(
     keepdims: L[False] = False,
 ) -> np.float64 | Any: ...
 @overload  # ?d ~inexact32  (workaround)
-def sem(  # type: ignore[overload-overlap,unused-ignore]
+def sem(
     a: onp.ArrayND[npc.inexact32, _JustAnyShape],
     axis: L[0, -1] = 0,
     ddof: int = 1,
@@ -3769,7 +3769,7 @@ def sem(
     keepdims: L[False] = False,
 ) -> np.float64: ...
 @overload  # >1d ~inexact64 | +integer, axis: int (default)
-def sem(  # type: ignore[overload-overlap]
+def sem(
     a: onp.CanArray[onp.AtLeast2D, np.dtype[npc.inexact64 | npc.integer | np.bool]] | Sequence[onp.SequenceND[complex]],
     axis: int = 0,
     ddof: int = 1,
@@ -3975,7 +3975,7 @@ def zmap[ArrayT: XPArray](
     scores: _XPOrFloat, compare: ArrayT, axis: int | None = 0, ddof: int = 0, nan_policy: NanPolicy = "propagate"
 ) -> ArrayT: ...
 @overload  # +integer, known shape
-def zmap[ShapeT: tuple[int, ...]](  # type: ignore[overload-overlap]
+def zmap[ShapeT: tuple[int, ...]](
     scores: nptc.CanArray[ShapeT, np.dtype[npc.floating64 | npc.integer | np.bool]],
     compare: nptc.CanArray[ShapeT, np.dtype[npc.floating64 | npc.integer | np.bool]],
     axis: int | None = 0,
@@ -5483,7 +5483,7 @@ def ttest_1samp(
     keepdims: L[False] = False,
 ) -> TtestResult[onp.Array2D[np.float64 | Any], onp.Array2D[np.int_]]: ...
 @overload  # nd ~f64, axis=None
-def ttest_1samp(  # type: ignore[overload-overlap]
+def ttest_1samp(
     a: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     popmean: _AsFloat64OrND,
     axis: None,
@@ -5493,7 +5493,7 @@ def ttest_1samp(  # type: ignore[overload-overlap]
     keepdims: L[False] = False,
 ) -> TtestResult[np.float64, np.int_]: ...
 @overload  # nd ~f64, keepdims=True
-def ttest_1samp(  # type: ignore[overload-overlap]
+def ttest_1samp(
     a: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     popmean: _AsFloat64OrND,
     axis: int | tuple[int, ...] | None = 0,
@@ -5845,7 +5845,7 @@ def ttest_ind(
     keepdims: L[False] = False,
 ) -> TtestResult[onp.Array2D[np.float64 | Any]]: ...
 @overload  # nd ~f64, axis=None
-def ttest_ind(  # type: ignore[overload-overlap]
+def ttest_ind(
     a: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     b: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     *,
@@ -5858,7 +5858,7 @@ def ttest_ind(  # type: ignore[overload-overlap]
     keepdims: L[False] = False,
 ) -> TtestResult[np.float64]: ...
 @overload  # nd ~f64, keepdims=True
-def ttest_ind(  # type: ignore[overload-overlap]
+def ttest_ind(
     a: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     b: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     *,
@@ -6058,7 +6058,7 @@ def ttest_rel(
     keepdims: L[False] = False,
 ) -> TtestResult[onp.Array2D[np.float64 | Any], onp.Array2D[np.int_]]: ...
 @overload  # nd ~f64, axis=None
-def ttest_rel(  # type: ignore[overload-overlap]
+def ttest_rel(
     a: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     b: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     axis: None,
@@ -6068,7 +6068,7 @@ def ttest_rel(  # type: ignore[overload-overlap]
     keepdims: L[False] = False,
 ) -> TtestResult[np.float64, np.int_]: ...
 @overload  # nd ~f64, keepdims=True
-def ttest_rel(  # type: ignore[overload-overlap]
+def ttest_rel(
     a: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     b: onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool],
     axis: int | tuple[int, ...] | None = 0,
@@ -8908,7 +8908,7 @@ def lmoment(
     nan_policy: NanPolicy = "propagate",
 ) -> onp.Array2D[np.float32]: ...
 @overload  # nd f64, order: 1d, axis=None
-def lmoment(  # type: ignore[overload-overlap]  # mypy false positive
+def lmoment(
     sample: _AsFloat64_ND,
     order: onp.ToInt1D | None = None,
     *,

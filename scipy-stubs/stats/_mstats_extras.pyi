@@ -1,3 +1,5 @@
+# NOTE: mypy incorrectly sees disjoint dtypes as overlapping on numpy>=2.6
+# mypy: disable-error-code=overload-overlap
 from typing import Any, Never, SupportsIndex, overload
 from typing_extensions import deprecated
 

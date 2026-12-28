@@ -1,3 +1,5 @@
+# NOTE: mypy incorrectly sees disjoint dtypes as overlapping
+# mypy: disable-error-code=overload-overlap
 from collections.abc import Callable
 from typing import Any, Final, Generic, Literal, overload
 from typing_extensions import TypeVar
@@ -38,7 +40,7 @@ class OdeSolution(Generic[_InterpT_co]):
 
     #
     @overload
-    def __call__[InexactT: npc.inexact](  # type: ignore[overload-overlap]  # mypy NBit false positive (`longdouble`)
+    def __call__[InexactT: npc.inexact](
         self: OdeSolution[DenseOutput[InexactT]], /, t: onp.ToFloat64
     ) -> onp.Array1D[InexactT]: ...
     @overload

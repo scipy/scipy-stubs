@@ -1,3 +1,5 @@
+# NOTE: mypy incorrectly sees disjoint dtypes as overlapping on numpy>=2.6
+# mypy: disable-error-code=overload-overlap
 from collections.abc import Sequence
 from typing import Any, Generic, Literal, Never, SupportsIndex, final, overload
 from typing_extensions import TypeVar
