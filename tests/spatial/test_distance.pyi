@@ -44,8 +44,10 @@ _i64: np.int64
 _f32: np.float32
 
 _bool_1d: onp.Array1D[np.bool]
+_f16_1d: onp.Array1D[np.float16]
 _f32_1d: onp.Array1D[np.float32]
 _f64_1d: onp.Array1D[np.float64]
+_f80_1d: onp.Array1D[np.float128]
 _c128_1d: onp.Array1D[np.complex128]
 
 _bool_2d: onp.Array2D[np.bool]
@@ -351,7 +353,9 @@ assert_type(euclidean(xp.ones(3), xp.ones(3)), Array)
 # sqeuclidean
 assert_type(sqeuclidean(_f64_nd, _f64_1d), np.float64 | Any)  # pyrefly:ignore[assert-type]
 assert_type(sqeuclidean(_f64_1d, _f64_nd), np.float64 | Any)  # pyrefly:ignore[assert-type]
+assert_type(sqeuclidean(_f16_1d, _f16_1d), np.float16)
 assert_type(sqeuclidean(_f32_1d, _f32_1d), np.float32)
+assert_type(sqeuclidean(_f80_1d, _f80_1d), np.float128)
 assert_type(sqeuclidean(_f64_1d, _f64_1d), np.float64)
 assert_type(sqeuclidean(_c128_1d, _f64_1d), np.complex128 | Any)
 assert_type(sqeuclidean(_f64_2d, _f64_1d), onp.ArrayND[np.float64] | Any)
