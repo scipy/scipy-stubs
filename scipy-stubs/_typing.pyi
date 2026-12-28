@@ -6,6 +6,7 @@ from types import TracebackType
 from typing import Any, Protocol, SupportsIndex, final, type_check_only
 
 import optype.numpy as onp
+import optype.numpy.compat as npc
 from optype.dlpack import CanDLPackDevice
 
 __all__ = "AnyShape", "CanStack", "ExitMixin", "ShapeND", "XPArray"
@@ -16,7 +17,7 @@ class ExitMixin:
     @final
     def __exit__(self, /, type: type[BaseException] | None, value: BaseException | None, tb: TracebackType | None) -> None: ...
 
-type AnyShape = SupportsIndex | Sequence[SupportsIndex] | onp.ToJustInt1D
+type AnyShape = SupportsIndex | Sequence[SupportsIndex] | onp.Array1D[npc.integer]
 
 # Using an alias keeps mypy 2.5 from treating overloaded self types as ambiguous.
 type ShapeND = tuple[Any, ...]

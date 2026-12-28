@@ -1,5 +1,5 @@
 import types
-from collections.abc import Callable, Sequence
+from collections.abc import Callable
 from typing import Any, Concatenate, Generic, Self, SupportsIndex, overload, override
 from typing_extensions import TypeVar
 
@@ -7,6 +7,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import AnyShape
 from scipy.sparse import csr_array
 
 __all__ = ["NdBSpline", "make_lsq_ndbspline"]
@@ -16,7 +17,6 @@ __all__ = ["NdBSpline", "make_lsq_ndbspline"]
 _CT_co = TypeVar("_CT_co", bound=npc.inexact64, default=np.float64, covariant=True)
 
 type _ToKnots = tuple[onp.ToFloat1D, ...]
-type _ToDegrees = SupportsIndex | Sequence[SupportsIndex] | onp.ToJustInt1D
 
 type _DesignMatrix = csr_array[np.float64, tuple[int, int]]
 type _SolverFunc[ScalarT: np.generic] = Callable[
@@ -42,20 +42,20 @@ class NdBSpline(Generic[_CT_co]):
     @classmethod
     def __class_getitem__(cls, arg: type | object, /) -> types.GenericAlias: ...
     @classmethod
-    def design_matrix(cls, xvals: onp.ToFloat2D, t: _ToKnots, k: _ToDegrees, extrapolate: bool = True) -> _DesignMatrix: ...
+    def design_matrix(cls, xvals: onp.ToFloat2D, t: _ToKnots, k: AnyShape, extrapolate: bool = True) -> _DesignMatrix: ...
 
     #
     @overload
     def __init__(
-        self: NdBSpline[np.float64], /, t: _ToKnots, c: onp.ToFloatND, k: _ToDegrees, *, extrapolate: bool | None = None
+        self: NdBSpline[np.float64], /, t: _ToKnots, c: onp.ToFloatND, k: AnyShape, *, extrapolate: bool | None = None
     ) -> None: ...
     @overload
     def __init__(
-        self: NdBSpline[np.complex128], /, t: _ToKnots, c: onp.ToJustComplexND, k: _ToDegrees, *, extrapolate: bool | None = None
+        self: NdBSpline[np.complex128], /, t: _ToKnots, c: onp.ToJustComplexND, k: AnyShape, *, extrapolate: bool | None = None
     ) -> None: ...
     @overload
     def __init__(
-        self: NdBSpline[Any], /, t: _ToKnots, c: onp.ToComplexND, k: _ToDegrees, *, extrapolate: bool | None = None
+        self: NdBSpline[Any], /, t: _ToKnots, c: onp.ToComplexND, k: AnyShape, *, extrapolate: bool | None = None
     ) -> None: ...
 
     #
@@ -114,7 +114,7 @@ def make_lsq_ndbspline(
 def make_ndbspl(
     points: _ToKnots,
     values: onp.ToFloatND,
-    k: _ToDegrees = 3,
+    k: AnyShape = 3,
     *,
     solver: _SolverFunc[npc.number] | None = None,
     **solver_args: object,
@@ -123,7 +123,7 @@ def make_ndbspl(
 def make_ndbspl(
     points: _ToKnots,
     values: onp.ToJustComplexND,
-    k: _ToDegrees = 3,
+    k: AnyShape = 3,
     *,
     solver: _SolverFunc[npc.number] | None = None,
     **solver_args: object,
@@ -132,7 +132,7 @@ def make_ndbspl(
 def make_ndbspl(
     points: _ToKnots,
     values: onp.ToComplexND,
-    k: _ToDegrees = 3,
+    k: AnyShape = 3,
     *,
     solver: _SolverFunc[npc.number] | None = None,
     **solver_args: object,
