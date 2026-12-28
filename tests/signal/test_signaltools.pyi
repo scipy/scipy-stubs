@@ -771,6 +771,10 @@ assert_type(decimate(_c128_1d, 2, ftype=_dlti), onp.ArrayND[np.complex128])
 assert_type(vectorstrength(_f64_1d, 1.0), tuple[np.float64, np.float64])
 assert_type(vectorstrength(_f32, _i64), tuple[np.float64, np.float64])
 assert_type(vectorstrength(_f64_1d, _f64_1d), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
+assert_type(vectorstrength(_f64_1d, _f32), tuple[np.float64 | Any, np.float64 | Any])
+assert_type(vectorstrength(_f64_1d, _f32_1d), tuple[onp.Array1D[np.float64 | Any], onp.Array1D[np.float64 | Any]])
+assert_type(vectorstrength(_f64_1d, [1, 2.5]), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
+assert_type(vectorstrength(_f64_1d, _i64_1d), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
 assert_type(vectorstrength(xp.ones(3), 1.0), tuple[Array, Array])
 
 # envelope
