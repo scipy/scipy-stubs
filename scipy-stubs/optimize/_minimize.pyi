@@ -1,6 +1,6 @@
 import builtins
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from typing import Any, Concatenate, Final, Generic, Literal, LiteralString, Protocol, TypedDict, overload, type_check_only
+from typing import Any, Concatenate, Final, Generic, Literal, LiteralString, Never, Protocol, TypedDict, overload, type_check_only
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -33,7 +33,6 @@ type _Fun1Dp[RT] = Callable[Concatenate[_Float1D, _Float1D, ...], RT] | Callable
 type _ToFloatOrArray = onp.ToFloat | onp.ArrayND[npc.floating | npc.integer]
 type _ToJac[T] = tuple[T | _ArrayOf[T], *tuple[onp.ToFloat | onp.ToFloat1D, ...]]
 type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
-type _ToFloatSize1 = _ToFloat0D | onp.ArrayND[npc.floating]
 
 type _RealND = onp.CanArrayND[npc.floating | npc.integer | np.bool]
 type _ToBounds = Iterable[Iterable[onp.ToFloat | None] | _RealND] | _RealND | Bounds
@@ -49,6 +48,7 @@ type _MethodF64 = Literal["Nelder-Mead", "nelder-mead", "COBYQA", "cobyqa"]
 
 type _Ignored = object
 
+_ArrayT = TypeVar("_ArrayT", bound=onp.Array1D[npc.floating] | onp.Array2D[npc.floating], default=Never)
 _MinimizeScalarResultT_co = TypeVar("_MinimizeScalarResultT_co", bound=_OptimizeResult[Any], covariant=True)
 _FunT_co = TypeVar("_FunT_co", bound=onp.ToFloat, default=float, covariant=True)
 
@@ -181,13 +181,13 @@ class _MinimizeScalarOptionsBounded(_MinimizeScalarOptionsCommon, TypedDict, tot
     xatol: _Floating
 
 @type_check_only
-class _MinimizeScalarResultBase(_OptimizeResult):
-    # size-1 arrays if the objective function returns one
-    x: np.float64 | Any
-    fun: np.float64 | Any
+class _MinimizeScalarResultBase[T](_OptimizeResult):
+    # `T` is the size-1 array type that the objective function returns, or `Never` if it returns a scalar
+    x: np.float64 | T
+    fun: np.float64 | T
 
 @type_check_only
-class _MinimizeScalarResult(_MinimizeScalarResultBase):
+class _MinimizeScalarResult[T](_MinimizeScalarResultBase[T]):
     success: bool
     message: LiteralString
     nit: int
@@ -387,27 +387,27 @@ def minimize[ResultT: _OptimizeResult[Any]](
 #
 @overload  # method="brent" or method="golden"
 def minimize_scalar(
-    fun: _Fun0D[_ToFloatSize1],
+    fun: _Fun0D[_ToFloat0D | _ArrayT],
     bracket: onp.ToFloat1D | None = None,
     bounds: None = None,
     args: object = (),
     method: Literal["Brent", "brent", "Golden", "golden"] | None = None,  # default: "brent"
     tol: onp.ToFloat | None = None,
     options: _MinimizeScalarOptionsBracketed | dict[str, Any] | None = None,
-) -> _MinimizeScalarResult: ...
+) -> _MinimizeScalarResult[_ArrayT]: ...
 @overload  # bound=<given>  (positional)
 def minimize_scalar(
-    fun: _Fun0D[_ToFloatSize1],
+    fun: _Fun0D[_ToFloat0D | _ArrayT],
     bracket: _Ignored | None,
     bounds: onp.ToFloat1D | Sequence[_ToFloat0D],
     args: object = (),
     method: Literal["Bounded", "bounded"] | None = None,
     tol: onp.ToFloat | None = None,
     options: _MinimizeScalarOptionsBounded | dict[str, Any] | None = None,
-) -> _MinimizeScalarResult: ...
+) -> _MinimizeScalarResult[_ArrayT]: ...
 @overload  # bound=<given>  (keyword)
 def minimize_scalar(
-    fun: _Fun0D[_ToFloatSize1],
+    fun: _Fun0D[_ToFloat0D | _ArrayT],
     bracket: _Ignored | None = None,
     *,
     bounds: onp.ToFloat1D | Sequence[_ToFloat0D],
@@ -415,7 +415,7 @@ def minimize_scalar(
     method: Literal["Bounded", "bounded"] | None = None,
     tol: onp.ToFloat | None = None,
     options: _MinimizeScalarOptionsBounded | dict[str, Any] | None = None,
-) -> _MinimizeScalarResult: ...
+) -> _MinimizeScalarResult[_ArrayT]: ...
 @overload  # method=<custom>  (positional)
 def minimize_scalar[ResultT: _OptimizeResult[Any]](
     fun: _Fun0D[_ToFloat0D],

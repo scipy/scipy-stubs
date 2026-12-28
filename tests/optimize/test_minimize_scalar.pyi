@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from typing import Any, assert_type
+from typing import assert_type
 
 import numpy as np
 import numpy.polynomial as npp
@@ -50,8 +50,7 @@ _res = minimize_scalar(_f, options={"disp": True})
 
 # https://github.com/scipy/scipy-stubs/issues/465
 _p = npp.Polynomial([3, -2, 1, 1, 0.2])
-_res_poly = minimize_scalar(_p)
-assert_type(_res.success, bool)
+assert_type(minimize_scalar(_p).success, bool)
 
 _res = minimize_scalar(_f_nd)
 _res = minimize_scalar(_f_nd, bounds=_bounds)
@@ -61,6 +60,7 @@ assert_type(minimize_scalar(_f, bracket=_f64_1d, method=_custmin), OptimizeResul
 assert_type(minimize_scalar(_f, bracket=_bounds, method=_custmin_float), OptimizeResult)
 _res = minimize_scalar(_f, options=_options)
 
-assert_type(minimize_scalar(_f_1d).x, np.float64 | Any)
-assert_type(minimize_scalar(_f_0d_1d, bounds=_bounds).fun, np.float64 | Any)
-assert_type(minimize_scalar(_f_1d, _bracket, _bounds).x, np.float64 | Any)
+assert_type(minimize_scalar(_f).x, np.float64)
+assert_type(minimize_scalar(_f, bounds=_bounds).fun, np.float64)
+assert_type(minimize_scalar(_f_1d).x, np.float64 | onp.Array1D[np.float64])
+assert_type(minimize_scalar(_f_0d_1d).fun, np.float64 | onp.Array1D[np.float64])
