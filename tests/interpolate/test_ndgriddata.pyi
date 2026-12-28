@@ -16,6 +16,7 @@ _pts_2d: onp.Array2D[np.float64]
 _vals_f: onp.Array1D[np.float64]
 _vals_c: onp.Array1D[np.complex128]
 _vals_fc: onp.Array1D[np.float64 | np.complex128]
+_f32_1d: onp.Array1D[np.float32]
 _c64_1d: onp.Array1D[np.complex64]
 _xi: onp.Array2D[np.float64]
 _tri: Delaunay
@@ -84,3 +85,5 @@ assert_type(griddata(_pts_2d, _vals_c, _xi), onp.ArrayND[np.complex128])
 assert_type(griddata(_vals_f, _vals_f, _py_f_1d), onp.ArrayND[np.float64])
 assert_type(griddata(_pts_2d, _vals_fc, _xi), onp.ArrayND[Any])
 assert_type(griddata(xp.arange(5.0), xp.arange(5.0), xp.arange(3.0)), Array)
+assert_type(griddata(_vals_f, _f32_1d, _vals_f, "nearest"), onp.ArrayND[np.float64 | Any])
+assert_type(griddata(_vals_f, _f32_1d, _vals_f), onp.ArrayND[np.float64])

@@ -186,6 +186,16 @@ def griddata[ArrayT: XPArray](
     rescale: bool = False,
     simplex_tolerance: float = 1.0,
 ) -> ArrayT: ...
+@overload  # ~f16 | ~f32 | ~f80, method="nearest"  (keeps the dtype if `points` is 1d)
+def griddata(
+    points: onp.ToFloat1D | onp.ToFloat2D,
+    values: onp.ToJustFloat16_1D | onp.ToJustFloat32_1D | onp.ToJustLongDouble1D,
+    xi: _ToXi,
+    method: Literal["nearest"],
+    fill_value: onp.ToFloat = ...,  # np.nan
+    rescale: bool = False,
+    simplex_tolerance: float = 1.0,
+) -> onp.ArrayND[np.float64 | Any]: ...
 @overload
 def griddata(
     points: onp.ToFloat1D | onp.ToFloat2D,
