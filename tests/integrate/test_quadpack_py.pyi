@@ -166,3 +166,4 @@ assert_type(nquad(_f2_nd_0, [(0, 1), (0, 1)]), tuple[float, float])
 assert_type(nquad(_f2_nd_0, [(0, 1), (0, 1)], None, None, True), tuple[float, float, _QuadOutputNC])
 assert_type(nquad(_f2_nd_0, [(0, 1), (0, 1)], full_output=True), tuple[float, float, _QuadOutputNC])
 assert_type(nquad(_f2_i64, [(0, 1), (0, 1)]), tuple[float, float])
+nquad(_f2_0, [(0, 1), (0, 1)], opts=_opts_dict)  # type: ignore[call-overload]  # pyright: ignore[reportArgumentType]  # pyrefly: ignore[no-matching-overload]
