@@ -16,7 +16,7 @@ __all__ = ["NdBSpline", "make_lsq_ndbspline"]
 _CT_co = TypeVar("_CT_co", bound=npc.inexact64, default=np.float64, covariant=True)
 
 type _ToKnots = tuple[onp.ToFloat1D, ...]
-type _ToDegrees = SupportsIndex | Sequence[SupportsIndex]
+type _ToDegrees = SupportsIndex | Sequence[SupportsIndex] | onp.ToJustInt1D
 
 type _DesignMatrix = csr_array[np.float64, tuple[int, int]]
 type _SolverFunc[ScalarT: np.generic] = Callable[

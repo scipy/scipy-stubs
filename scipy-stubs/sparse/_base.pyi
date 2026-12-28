@@ -33,7 +33,7 @@ from ._dia import dia_array, dia_matrix
 from ._dok import dok_array, dok_matrix
 from ._lil import lil_array, lil_matrix
 from ._matrix import spmatrix as spmatrix
-from ._typing import _CanAsAny, _Format
+from ._typing import _CanAsAny, _Format, _ToShapeND
 from scipy._lib._sparse import SparseABC, issparse
 
 __all__ = ["SparseEfficiencyWarning", "SparseWarning", "issparse", "isspmatrix", "sparray"]
@@ -1282,15 +1282,15 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     ) -> coo_array[ST, tuple[int, int, int, *tuple[Any, ...]]]: ...
     @overload  # sparray, ?d
     def reshape[ST: _Scalar](
-        self: sparray[ST], /, *shape: SupportsIndex | Sequence[SupportsIndex], order: L["C", "F"] = "C", copy: bool = False
+        self: sparray[ST], /, *shape: SupportsIndex | _ToShapeND, order: L["C", "F"] = "C", copy: bool = False
     ) -> coo_array[ST]: ...
     @overload  # spmatrix
     def reshape[ST: _Scalar](
-        self: spmatrix[ST], /, *shape: SupportsIndex | Sequence[SupportsIndex], order: L["C", "F"] = "C", copy: bool = False
+        self: spmatrix[ST], /, *shape: SupportsIndex | _ToShapeND, order: L["C", "F"] = "C", copy: bool = False
     ) -> coo_matrix[ST]: ...
     @overload  # fallback
     def reshape[ST: _Scalar](
-        self: _spbase[ST], /, *shape: SupportsIndex | Sequence[SupportsIndex], order: L["C", "F"] = "C", copy: bool = False
+        self: _spbase[ST], /, *shape: SupportsIndex | _ToShapeND, order: L["C", "F"] = "C", copy: bool = False
     ) -> _spbase[ST]: ...
 
     #

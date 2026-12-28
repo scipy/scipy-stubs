@@ -83,7 +83,7 @@ type _ToFloatJustND = onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAny
 type _ToSize1D = onp.ToJustInt | tuple[SupportsIndex]
 type _ToSize2D = tuple[SupportsIndex, SupportsIndex]
 type _ToSize3ND = tuple[SupportsIndex, SupportsIndex, SupportsIndex, *tuple[SupportsIndex, ...]]
-type _ToSizeND = SupportsIndex | Sequence[SupportsIndex]
+type _ToSizeND = SupportsIndex | Sequence[SupportsIndex] | onp.ToJustInt1D
 
 # workaround for a strange bug in pyright's overlapping overload detection with `numpy<2.1`
 type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]

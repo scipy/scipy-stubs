@@ -17,6 +17,7 @@ _py_c_1d: list[complex] = ...
 _i64: np.int64
 _f32: np.float32
 
+_i64_1d: onp.Array1D[np.int64]
 _i64_nd: onp.ArrayND[np.int64]
 _bool_nd: onp.ArrayND[np.bool]
 _f16_nd: onp.ArrayND[np.float16]
@@ -66,6 +67,7 @@ assert_type(fftshift(_c128_nd), onp.ArrayND[np.complex128])
 assert_type(fftshift(_arr_f32_2d), np.ndarray[tuple[int, int], np.dtype[np.float32]])
 assert_type(fftshift(_arr_c64_3d), np.ndarray[tuple[int, int, int], np.dtype[np.complex64]])
 assert_type(fftshift(xp.ones(3)), Array)
+assert_type(fftshift(_f64_nd, axes=_i64_1d), onp.ArrayND[np.float64])
 # ifftshift (same as fftshift)
 assert_type(ifftshift(_py_b_1d), onp.ArrayND[np.bool])
 assert_type(ifftshift(_py_i_1d), onp.ArrayND[np.int64])
