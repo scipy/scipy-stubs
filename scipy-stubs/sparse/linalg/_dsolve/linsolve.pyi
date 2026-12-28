@@ -1,3 +1,5 @@
+# NOTE: mypy incorrectly sees disjoint dtypes as overlapping on numpy<2.6
+# mypy: disable-error-code=overload-overlap
 from collections.abc import Mapping, Sequence
 from typing import Any, Literal, Protocol, overload, type_check_only
 from typing_extensions import TypeVar, deprecated
@@ -83,9 +85,9 @@ def use_solver(*, useUmfpack: bool = True, assumeSortedIndices: bool = False) ->
 
 # NOTE: the mypy ignores work around a mypy bug in overload overlap checking
 @overload
-def factorized(A: _ToF64Mat, use_umfpack: bool = True) -> _SuperLU_solve[_AsF64, np.float64]: ...  # type: ignore[overload-overlap]
+def factorized(A: _ToF64Mat, use_umfpack: bool = True) -> _SuperLU_solve[_AsF64, np.float64]: ...
 @overload
-def factorized(A: _ToC128Mat, use_umfpack: bool = True) -> _SuperLU_solve[_AsC128, np.complex128]: ...  # type: ignore[overload-overlap]
+def factorized(A: _ToC128Mat, use_umfpack: bool = True) -> _SuperLU_solve[_AsC128, np.complex128]: ...
 @overload
 def factorized(A: _ToF32Mat | _Sparse2D[np.bool], use_umfpack: bool = True) -> _SuperLU_solve[_AsF32, np.float32]: ...
 @overload
@@ -203,7 +205,7 @@ def spsolve(
     rhs_block_size: int = 10,
 ) -> coo_array[Any, tuple[int]]: ...
 @overload  # 2d +c64, 1d or 2d +c64
-def spsolve[ShapeT: tuple[int, ...]](  # type: ignore[overload-overlap,unused-ignore]  # mypy false positive with numpy<2.1
+def spsolve[ShapeT: tuple[int, ...]](
     A: _Sparse2D[_ToC64] | nptc.CanArray[tuple[Any, ...], np.dtype[_ToC64]],
     b: onp.ArrayND[_ToC64, ShapeT],
     permc_spec: _PermcSpec | None = None,
@@ -213,7 +215,7 @@ def spsolve[ShapeT: tuple[int, ...]](  # type: ignore[overload-overlap,unused-ig
     rhs_block_size: int = 10,
 ) -> onp.ArrayND[Any, ShapeT]: ...
 @overload  # 2d float, 1d or 2d float
-def spsolve[ShapeT: tuple[int, ...]](  # type: ignore[overload-overlap,unused-ignore]  # mypy false positive with numpy<2.1
+def spsolve[ShapeT: tuple[int, ...]](
     A: _ToFloatMat,
     b: onp.ArrayND[_ToFloat, ShapeT],
     permc_spec: _PermcSpec | None = None,
@@ -243,7 +245,7 @@ def spsolve(
     rhs_block_size: int = 10,
 ) -> onp.Array2D[np.float64]: ...
 @overload  # 2d complex, 1d or 2d complex
-def spsolve[ShapeT: tuple[int, ...]](  # type: ignore[overload-overlap,unused-ignore]  # mypy false positive with numpy<2.1
+def spsolve[ShapeT: tuple[int, ...]](
     A: _ToComplexMat,
     b: onp.ArrayND[npc.number | np.bool, ShapeT],
     permc_spec: _PermcSpec | None = None,
@@ -285,7 +287,7 @@ def spsolve(
 
 #
 @overload  # 2d +c64, 1d or 2d +c64
-def spsolve_triangular[ShapeT: tuple[int, ...]](  # type: ignore[overload-overlap,unused-ignore]  # mypy false positive with numpy<2.1
+def spsolve_triangular[ShapeT: tuple[int, ...]](
     A: _Sparse2D[_ToC64] | nptc.CanArray[tuple[Any, ...], np.dtype[_ToC64]],
     b: onp.ArrayND[_ToC64, ShapeT],
     lower: bool = True,
@@ -294,7 +296,7 @@ def spsolve_triangular[ShapeT: tuple[int, ...]](  # type: ignore[overload-overla
     unit_diagonal: bool = False,
 ) -> onp.ArrayND[Any, ShapeT]: ...
 @overload  # 2d float, 1d or 2d float
-def spsolve_triangular[ShapeT: tuple[int, ...]](  # type: ignore[overload-overlap,unused-ignore]  # mypy false positive with numpy<2.1
+def spsolve_triangular[ShapeT: tuple[int, ...]](
     A: _ToFloatMat,
     b: onp.ArrayND[_ToFloat, ShapeT],
     lower: bool = True,
@@ -321,7 +323,7 @@ def spsolve_triangular(
     unit_diagonal: bool = False,
 ) -> onp.Array2D[np.float64]: ...
 @overload  # 2d complex, 1d or 2d complex
-def spsolve_triangular[ShapeT: tuple[int, ...]](  # type: ignore[overload-overlap,unused-ignore]  # mypy false positive with numpy<2.1
+def spsolve_triangular[ShapeT: tuple[int, ...]](
     A: _ToComplexMat,
     b: onp.ArrayND[npc.number | np.bool, ShapeT],
     lower: bool = True,
@@ -360,7 +362,7 @@ def spsolve_triangular(
 # NOTE: keep in sync with `spilu`
 # NOTE: the mypy ignores work around a mypy bug in overload overlap checking
 @overload  # float64
-def splu(  # type: ignore[overload-overlap]
+def splu(
     A: _ToF64Mat,
     permc_spec: _PermcSpec | None = None,
     diag_pivot_thresh: onp.ToFloat | None = None,
@@ -369,7 +371,7 @@ def splu(  # type: ignore[overload-overlap]
     options: Mapping[str, object] | None = None,
 ) -> SuperLU[np.float64]: ...
 @overload  # complex128
-def splu(  # type: ignore[overload-overlap]
+def splu(
     A: _ToC128Mat,
     permc_spec: _PermcSpec | None = None,
     diag_pivot_thresh: onp.ToFloat | None = None,
@@ -425,7 +427,7 @@ def splu(
 
 # NOTE: keep in sync with `splu`
 @overload  # float64
-def spilu(  # type: ignore[overload-overlap]
+def spilu(
     A: _ToF64Mat,
     drop_tol: onp.ToFloat | None = None,
     fill_factor: onp.ToFloat | None = None,
@@ -437,7 +439,7 @@ def spilu(  # type: ignore[overload-overlap]
     options: Mapping[str, object] | None = None,
 ) -> SuperLU[np.float64]: ...
 @overload  # complex128
-def spilu(  # type: ignore[overload-overlap]
+def spilu(
     A: _ToC128Mat,
     drop_tol: onp.ToFloat | None = None,
     fill_factor: onp.ToFloat | None = None,

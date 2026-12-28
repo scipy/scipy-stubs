@@ -1,3 +1,5 @@
+# NOTE: mypy incorrectly sees disjoint dtypes as overlapping on numpy>=2.6
+# mypy: disable-error-code=overload-overlap
 from dataclasses import dataclass
 from typing import Any, Generic, Literal, Protocol, Self, overload, type_check_only
 from typing_extensions import TypeVar
