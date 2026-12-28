@@ -94,6 +94,11 @@ assert_type(quad(_z1_float_c16nd, 0, 1, args=("",), complex_func=_TRUE), tuple[c
 assert_type(quad(_z0_float_complex, 0, 1, full_output=True, complex_func=True), tuple[complex, complex, _QuadComplexFullOutput])
 assert_type(quad(_z1_float_complex, 0, 1, (1.0,), True, complex_func=True), tuple[complex, complex, _QuadComplexFullOutput])
 
+# (float) -> np.int64
+_f0_float_i64: Callable[[float], np.int64]
+assert_type(quad(_f0_float_i64, 0, 1), tuple[float, float])
+assert_type(quad(_f0_float_i64, 0, 1, complex_func=_TRUE), tuple[complex, complex])
+
 ###
 # dblquad
 
@@ -101,6 +106,7 @@ def _f2_0(x: float, y: float) -> float: ...
 def _f2_1(x: float, y: float, arg1: int) -> float: ...
 def _f2_nd_0(x: float, y: float) -> onp.ArrayND[np.float64]: ...
 def _f2_nd_1(x: float, y: float, arg1: int) -> onp.ArrayND[np.float64]: ...
+def _f2_i64(x: float, y: float) -> np.int64: ...
 def _g_nd(x: float) -> onp.ArrayND[np.float64]: ...
 
 _args: list[int]
@@ -113,12 +119,14 @@ assert_type(dblquad(_f2_nd_0, 0, 1, 0, 1), tuple[float, float])
 assert_type(dblquad(_f2_nd_1, 0, 1, 0, 1, args=(1,)), tuple[float, float])
 assert_type(dblquad(_f2_0, 0, 1, 0, _g_nd), tuple[float, float])
 assert_type(dblquad(_f2_0, 0, 1, 0, _i64), tuple[float, float])
+assert_type(dblquad(_f2_i64, 0, 1, 0, _f0_float_i64), tuple[float, float])
 
 ###
 # tplquad
 
 def _f3_0(x: float, y: float, z: float) -> float: ...
 def _f3_1(x: float, y: float, z: float, arg1: int) -> float: ...
+def _f3_bool(x: float, y: float, z: float) -> np.bool: ...
 def _f3_nd_0(x: float, y: float, z: float) -> onp.ArrayND[np.float64]: ...
 def _f3_nd_1(x: float, y: float, z: float, arg1: int) -> onp.ArrayND[np.float64]: ...
 
@@ -127,6 +135,7 @@ assert_type(tplquad(_f3_1, 0, 1, 0, 1, 0, 1, args=(1,)), tuple[float, float])
 assert_type(tplquad(_f3_nd_0, 0, 1, 0, 1, 0, 1), tuple[float, float])
 assert_type(tplquad(_f3_nd_1, 0, 1, 0, 1, 0, 1, args=(1,)), tuple[float, float])
 assert_type(tplquad(_f3_0, 0, 1, 0, 1, 0, _f2_nd_0), tuple[float, float])
+assert_type(tplquad(_f3_bool, 0, 1, 0, 1, 0, _f2_i64), tuple[float, float])
 
 ###
 # nquad
@@ -156,3 +165,4 @@ assert_type(nquad(_f2_0, [(0, 1), (0, 1)], opts=[_opts_dict, _opts]), tuple[floa
 assert_type(nquad(_f2_nd_0, [(0, 1), (0, 1)]), tuple[float, float])
 assert_type(nquad(_f2_nd_0, [(0, 1), (0, 1)], None, None, True), tuple[float, float, _QuadOutputNC])
 assert_type(nquad(_f2_nd_0, [(0, 1), (0, 1)], full_output=True), tuple[float, float, _QuadOutputNC])
+assert_type(nquad(_f2_i64, [(0, 1), (0, 1)]), tuple[float, float])
