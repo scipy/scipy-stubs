@@ -62,6 +62,8 @@ from scipy.signal import (
 
 ###
 
+_py_f_2d: list[list[float]]
+
 _i64: np.int64
 _f32: np.float32
 _f64: np.float64
@@ -79,6 +81,7 @@ _c160_1d: onp.Array1D[npc.complexfloating160]
 _i64_2d: onp.Array2D[np.int64]
 _f32_2d: onp.Array2D[np.float32]
 _f64_2d: onp.Array2D[np.float64]
+_f64_nd: onp.ArrayND[np.float64]
 _c64_2d: onp.Array2D[np.complex64]
 _c128_2d: onp.Array2D[np.complex128]
 
@@ -215,6 +218,9 @@ assert_type(zpk2tf(_c128_1d, _c128_1d, 1j), tuple[onp.Array1D[np.float64 | Any],
 assert_type(zpk2tf(_f64, _f64, 1.0), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
 assert_type(zpk2tf(_f64_1d, _i64_1d, 1.0), tuple[onp.Array1D[np.float64 | Any], onp.Array1D[np.float64 | Any]])
 assert_type(zpk2tf(_f32_1d, _f32_1d, _f32), tuple[onp.Array1D[np.float64 | Any], onp.Array1D[np.float64 | Any]])
+assert_type(zpk2tf(_f64_2d, _f64_1d, 1.0), tuple[onp.ArrayND[np.float64 | Any], onp.Array1D[np.float64 | Any]])
+assert_type(zpk2tf(_py_f_2d, _f64_1d, 1.0), tuple[onp.ArrayND[np.float64 | Any], onp.Array1D[np.float64 | Any]])
+assert_type(zpk2tf(_f64_nd, _f64_1d, 1.0), tuple[onp.ArrayND[np.float64 | Any], onp.Array1D[np.float64 | Any]])
 assert_type(zpk2tf(xp.ones(2), xp.ones(2), 1.0), tuple[Array, Array])
 
 # zpk2sos
