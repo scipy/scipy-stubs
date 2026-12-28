@@ -21,7 +21,7 @@ _LengthT_co = TypeVar(
     "_LengthT_co", bound=npc.floating | onp.ArrayND[npc.floating] | XPArray, default=onp.ArrayND[np.float64 | Any], covariant=True
 )
 
-type _AsF64 = op.JustFloat | int | npc.integer
+type _AsF64 = op.Just[float] | int | npc.integer
 type _AsF64_ND = onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool]
 type _PyFloatOr[T] = op.Just[float] | int | op.Just[T]
 type _CircularConvention = Literal["arc-distance", "bisecting", "geometric"]
