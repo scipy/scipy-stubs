@@ -94,7 +94,7 @@ jobs:
       fail-fast: false
       matrix:
         py: ["3.12"]
-        np: ["2.0", "2.1", "2.2", "2.3", "2.4", "2.5"]
+        np: ["2.0", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6"]
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -139,13 +139,13 @@ jobs:
   typetest:
     name: typetest (${{ matrix.py }}, ${{ matrix.np }})
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
 
     strategy:
       fail-fast: false
       matrix:
         py: ["3.12", "3.13", "3.14"]
-        np: ["2.0", "2.1", "2.2", "2.3", "2.4", "2.5"]
+        np: ["2.0", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6"]
         exclude:
           - py: "3.13"
             np: "2.0"
