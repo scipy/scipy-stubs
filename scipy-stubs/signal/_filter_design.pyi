@@ -1,7 +1,7 @@
 from _typeshed import Incomplete, Unused
 from collections.abc import Callable, Sequence
 from types import ModuleType
-from typing import Any, Literal as L, SupportsIndex, overload
+from typing import Any, Literal as L, Never, SupportsIndex, overload
 
 import numpy as np
 import optype as op
@@ -68,6 +68,9 @@ type _Float2D = onp.Array2D[np.float64]
 type _FloatND = onp.ArrayND[np.float64]
 type _Complex1D = onp.Array1D[np.complex128]
 type _ComplexND = onp.ArrayND[np.complex128]
+
+# workaround for https://github.com/microsoft/pyright/issues/10232
+type _JustAnyShape = tuple[Never, Never, Never, Never]
 
 type _Order = L[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
 
@@ -405,10 +408,18 @@ def tf2sos(
 #
 @overload  # array API
 def zpk2tf[ArrayT: XPArray](z: ArrayT, p: XPArray, k: XPArray | complex) -> tuple[ArrayT, ArrayT]: ...
-@overload  # +f64, ~f64
-def zpk2tf(z: onp.ToFloat64 | onp.ToFloat64_1D, p: onp.ToJustFloat64 | onp.ToJustFloat64_1D, k: float) -> _Ba1D[np.float64]: ...
-@overload  # fallback
-def zpk2tf(z: _ToComplexMax1D, p: _ToComplexMax1D, k: onp.ToComplex) -> _Ba1D[np.float64 | Any]: ...
+@overload  # ?d  (workaround)
+def zpk2tf(
+    z: onp.ArrayND[npc.number | np.bool, _JustAnyShape], p: _ToComplexMax1D, k: onp.ToComplex
+) -> _BaND[np.float64 | Any]: ...
+@overload  # <=1d +f64, ~f64
+def zpk2tf(
+    z: onp.ToFloat64 | onp.ToFloat64Strict1D, p: onp.ToJustFloat64 | onp.ToJustFloat64_1D, k: float
+) -> _Ba1D[np.float64]: ...
+@overload  # <=1d
+def zpk2tf(z: onp.ToComplex | onp.ToComplexStrict1D, p: _ToComplexMax1D, k: onp.ToComplex) -> _Ba1D[np.float64 | Any]: ...
+@overload  # 2d
+def zpk2tf(z: onp.ToComplex2D, p: _ToComplexMax1D, k: onp.ToComplex) -> _BaND[np.float64 | Any]: ...
 
 #
 @overload  # array API
