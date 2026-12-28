@@ -90,8 +90,8 @@ class Bounds(_Constraint[_ShapeT_co, _NumberT_co], Generic[_ShapeT_co, _NumberT_
     def __init__(
         self: Bounds[tuple[int], np.float64],
         /,
-        lb: op.Just[float] | list[float] = ...,  # = np.inf
-        ub: float | Sequence[float] = ...,  # = -np.inf
+        lb: op.Just[float] | list[float] = ...,  # = -np.inf
+        ub: float | Sequence[float] = ...,  # = np.inf
         keep_feasible: bool | onp.ToBoolStrict1D = False,
     ) -> None: ...
     @overload
@@ -107,7 +107,7 @@ class Bounds(_Constraint[_ShapeT_co, _NumberT_co], Generic[_ShapeT_co, _NumberT_
         self: Bounds[_AnyShape, np.float64],
         /,
         lb: onp.SequenceND[list[float]],
-        ub: float | onp.SequenceND[float] = ...,  # = -np.inf
+        ub: float | onp.SequenceND[float] = ...,  # = np.inf
         keep_feasible: bool | onp.ToBoolStrict1D = False,
     ) -> None: ...
     @overload
