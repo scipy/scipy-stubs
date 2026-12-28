@@ -119,6 +119,9 @@ _to_ss_cont_c128: tuple[
 ]
 _to_ss_disc_f32: tuple[onp.Array2D[np.float32], onp.Array2D[np.float32], onp.Array2D[np.float32], onp.Array2D[np.float32], float]
 _to_ss_disc_f64: tuple[onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array2D[np.float64], float]
+_to_ss_disc_c128: tuple[
+    onp.Array2D[np.complex128], onp.Array2D[np.float64], onp.Array2D[np.float64], onp.Array2D[np.float64], float
+]
 
 ###
 
@@ -548,6 +551,7 @@ assert_type(dbode(_to_zpk_disc_f64), tuple[_VecF64ish, _VecF64ish, _VecF64ish])
 assert_type(dbode(_to_ss_disc_f64), tuple[_VecF64ish, _VecF64ish, _VecF64ish])
 # c128
 assert_type(dbode(_to_tf_disc_c128), tuple[_VecF64ish, _VecF64ish, _VecF64ish])
+assert_type(dbode(_to_ss_disc_c128), tuple[_VecF64ish, _VecF64ish, _VecF64ish])
 
 # dlti.bode method
 assert_type(_dlti_f32.bode(), tuple[_VecF64, _VecF64, _VecF64])
@@ -569,6 +573,7 @@ assert_type(dfreqresp((_f64_1d, _f64_1d, [5], 0.1)), tuple[_VecF64ish, _VecC128i
 assert_type(dfreqresp(_to_ss_disc_f64), tuple[_VecF64ish, _VecC128ish])
 # c128
 assert_type(dfreqresp(_to_tf_disc_c128), tuple[_VecF64ish, _VecC128ish])
+assert_type(dfreqresp(_to_ss_disc_c128), tuple[_VecF64ish, _VecC128ish])
 
 # dlti.freqresp method
 assert_type(_dlti_f32.freqresp(), tuple[_VecF64, _VecC128])
