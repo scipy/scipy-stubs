@@ -33,6 +33,7 @@ type _Fun1Dp[RT] = Callable[Concatenate[_Float1D, _Float1D, ...], RT] | Callable
 type _ToFloatOrArray = onp.ToFloat | onp.ArrayND[npc.floating | npc.integer]
 type _ToJac[T] = tuple[T | _ArrayOf[T], *tuple[onp.ToFloat | onp.ToFloat1D, ...]]
 type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
+type _ToFloatSize1 = _ToFloat0D | onp.ArrayND[npc.floating]
 
 type _RealND = onp.CanArrayND[npc.floating | npc.integer | np.bool]
 type _ToBounds = Iterable[Iterable[onp.ToFloat | None] | _RealND] | _RealND | Bounds
@@ -181,8 +182,9 @@ class _MinimizeScalarOptionsBounded(_MinimizeScalarOptionsCommon, TypedDict, tot
 
 @type_check_only
 class _MinimizeScalarResultBase(_OptimizeResult):
-    x: np.float64
-    fun: np.float64
+    # size-1 arrays if the objective function returns one
+    x: np.float64 | Any
+    fun: np.float64 | Any
 
 @type_check_only
 class _MinimizeScalarResult(_MinimizeScalarResultBase):
@@ -385,7 +387,7 @@ def minimize[ResultT: _OptimizeResult[Any]](
 #
 @overload  # method="brent" or method="golden"
 def minimize_scalar(
-    fun: _Fun0D[_ToFloat0D],
+    fun: _Fun0D[_ToFloatSize1],
     bracket: onp.ToFloat1D | None = None,
     bounds: None = None,
     args: object = (),
@@ -395,7 +397,7 @@ def minimize_scalar(
 ) -> _MinimizeScalarResult: ...
 @overload  # bound=<given>  (positional)
 def minimize_scalar(
-    fun: _Fun0D[_ToFloat0D],
+    fun: _Fun0D[_ToFloatSize1],
     bracket: _Ignored | None,
     bounds: onp.ToFloat1D | Sequence[_ToFloat0D],
     args: object = (),
@@ -405,7 +407,7 @@ def minimize_scalar(
 ) -> _MinimizeScalarResult: ...
 @overload  # bound=<given>  (keyword)
 def minimize_scalar(
-    fun: _Fun0D[_ToFloat0D],
+    fun: _Fun0D[_ToFloatSize1],
     bracket: _Ignored | None = None,
     *,
     bounds: onp.ToFloat1D | Sequence[_ToFloat0D],

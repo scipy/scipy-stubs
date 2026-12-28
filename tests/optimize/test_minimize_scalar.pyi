@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from typing import assert_type
+from typing import Any, assert_type
 
 import numpy as np
 import numpy.polynomial as npp
@@ -9,6 +9,8 @@ from scipy.optimize import OptimizeResult, minimize_scalar
 
 def _f_nd(x: float, /) -> onp.ArrayND[np.float64]: ...
 def _f(x: float, /) -> float: ...
+def _f_1d(x: float, /) -> onp.Array1D[np.float64]: ...
+def _f_0d_1d(x: float, /) -> float | onp.Array1D[np.float64]: ...
 def _f_args(x: float, a: float, /) -> float: ...
 def _custmin(
     fun: Callable[..., object], args: tuple[object, ...] = (), bracket: object = None, bounds: object = None
@@ -58,3 +60,7 @@ assert_type(minimize_scalar(_f, _bracket, _bounds, (), _custmin), OptimizeResult
 assert_type(minimize_scalar(_f, bracket=_f64_1d, method=_custmin), OptimizeResult)
 assert_type(minimize_scalar(_f, bracket=_bounds, method=_custmin_float), OptimizeResult)
 _res = minimize_scalar(_f, options=_options)
+
+assert_type(minimize_scalar(_f_1d).x, np.float64 | Any)
+assert_type(minimize_scalar(_f_0d_1d, bounds=_bounds).fun, np.float64 | Any)
+assert_type(minimize_scalar(_f_1d, _bracket, _bounds).x, np.float64 | Any)
