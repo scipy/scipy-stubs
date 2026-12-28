@@ -23,7 +23,7 @@ _LengthT_co = TypeVar(
 
 type _AsF64 = op.JustFloat | int | npc.integer
 type _AsF64_ND = onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool]
-type _PyFloatOr[T] = op.JustFloat | int | op.Just[T]
+type _PyFloatOr[T] = op.Just[float] | int | op.Just[T]
 type _CircularConvention = Literal["arc-distance", "bisecting", "geometric"]
 type _JustAnyShape = tuple[Never, Never, Never, Never]  # workaround for https://github.com/microsoft/pyright/issues/10232
 
@@ -53,7 +53,7 @@ def circmedian[FloatT: np.float32 | np.float64](
     sample: FloatT | onp.ArrayND[FloatT],
     *,
     convention: _CircularConvention = "arc-distance",
-    high: _PyFloatOr[FloatT] = ...,  # 2 * pi
+    high: _PyFloatOr[FloatT] = 6.283_185_307_179_586,  # 2 * pi
     low: _PyFloatOr[FloatT] = 0,
     axis: None = None,
     nan_policy: NanPolicy = "propagate",
@@ -64,7 +64,7 @@ def circmedian[FloatT: np.float32 | np.float64](
     sample: FloatT | onp.ArrayND[FloatT],
     *,
     convention: _CircularConvention = "arc-distance",
-    high: _PyFloatOr[FloatT] = ...,  # 2 * pi
+    high: _PyFloatOr[FloatT] = 6.283_185_307_179_586,  # 2 * pi
     low: _PyFloatOr[FloatT] = 0,
     axis: SupportsIndex | tuple[int, ...] | None = None,
     nan_policy: NanPolicy = "propagate",
@@ -129,7 +129,7 @@ def circmean[ArrayT: XPArray](
 @overload  # T:f32|f64, axis=None (default)
 def circmean[FloatT: np.float32 | np.float64](
     samples: FloatT | onp.ArrayND[FloatT],
-    high: _PyFloatOr[FloatT] = ...,  # 2 * pi
+    high: _PyFloatOr[FloatT] = 6.283_185_307_179_586,  # 2 * pi
     low: _PyFloatOr[FloatT] = 0,
     axis: None = None,
     nan_policy: NanPolicy = "propagate",
@@ -139,7 +139,7 @@ def circmean[FloatT: np.float32 | np.float64](
 @overload  # T:f32|f64, keepdims=True
 def circmean[FloatT: np.float32 | np.float64](
     samples: FloatT | onp.ArrayND[FloatT],
-    high: _PyFloatOr[FloatT] = ...,  # 2 * pi
+    high: _PyFloatOr[FloatT] = 6.283_185_307_179_586,  # 2 * pi
     low: _PyFloatOr[FloatT] = 0,
     axis: SupportsIndex | tuple[int, ...] | None = None,
     nan_policy: NanPolicy = "propagate",
@@ -201,7 +201,7 @@ def circvar[ArrayT: XPArray](
 @overload  # T:f32|f64, axis=None (default)
 def circvar[FloatT: np.float32 | np.float64](
     samples: FloatT | onp.ArrayND[FloatT],
-    high: _PyFloatOr[FloatT] = ...,  # 2 * pi
+    high: _PyFloatOr[FloatT] = 6.283_185_307_179_586,  # 2 * pi
     low: _PyFloatOr[FloatT] = 0,
     axis: None = None,
     nan_policy: NanPolicy = "propagate",
@@ -211,7 +211,7 @@ def circvar[FloatT: np.float32 | np.float64](
 @overload  # T:f32|f64, keepdims=True
 def circvar[FloatT: np.float32 | np.float64](
     samples: FloatT | onp.ArrayND[FloatT],
-    high: _PyFloatOr[FloatT] = ...,  # 2 * pi
+    high: _PyFloatOr[FloatT] = 6.283_185_307_179_586,  # 2 * pi
     low: _PyFloatOr[FloatT] = 0,
     axis: SupportsIndex | tuple[int, ...] | None = None,
     nan_policy: NanPolicy = "propagate",
@@ -274,7 +274,7 @@ def circstd[ArrayT: XPArray](
 @overload  # T:f32|f64, axis=None (default)
 def circstd[FloatT: np.float32 | np.float64](
     samples: FloatT | onp.ArrayND[FloatT],
-    high: _PyFloatOr[FloatT] = ...,  # 2 * pi
+    high: _PyFloatOr[FloatT] = 6.283_185_307_179_586,  # 2 * pi
     low: _PyFloatOr[FloatT] = 0,
     axis: None = None,
     nan_policy: NanPolicy = "propagate",
@@ -285,7 +285,7 @@ def circstd[FloatT: np.float32 | np.float64](
 @overload  # T:f32|f64, keepdims=True
 def circstd[FloatT: np.float32 | np.float64](
     samples: FloatT | onp.ArrayND[FloatT],
-    high: _PyFloatOr[FloatT] = ...,  # 2 * pi
+    high: _PyFloatOr[FloatT] = 6.283_185_307_179_586,  # 2 * pi
     low: _PyFloatOr[FloatT] = 0,
     axis: SupportsIndex | tuple[int, ...] | None = None,
     nan_policy: NanPolicy = "propagate",
