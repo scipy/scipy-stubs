@@ -25,7 +25,7 @@ type _MatOp[ScalarT: _ToComplex] = _spbase[ScalarT] | LinearOperator[ScalarT]
 type _ToMatF64 = onp.ToFloat64_2D | _MatOp[_ToF64]
 type _ToMatC128 = onp.ToComplex128_2D | _MatOp[npc.inexact64 | npc.inexact32 | np.float16 | _ToInt]
 type _AsMatF32 = onp.ToJustFloat32_2D | _spbase[npc.floating32]
-type _AsMatF64 = onp.ToArray2D[op.JustFloat | op.JustInt, _AsF64] | _MatOp[_AsF64]
+type _AsMatF64 = onp.ToArray2D[op.Just[float] | op.JustInt, _AsF64] | _MatOp[_AsF64]
 type _AsMatC128 = onp.ToJustComplex128_2D | _MatOp[npc.complexfloating128]
 
 _InexactT = TypeVar("_InexactT", bound=npc.inexact, default=Any)

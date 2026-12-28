@@ -118,7 +118,7 @@ class _coo_base(_data_matrix[_ScalarT_co, _ShapeT_co], _minmax_mixin[_ScalarT_co
     ) -> onp.ArrayND[_ScalarT_co] | Any: ...
     @overload  # sparse +f64, dense ~f64
     def tensordot(
-        self: _spbase[_ToFloat64], /, other: _ToDense[op.JustFloat, npc.floating64], axes: _Axes = 2
+        self: _spbase[_ToFloat64], /, other: _ToDense[op.Just[float], npc.floating64], axes: _Axes = 2
     ) -> onp.ArrayND[np.float64] | Any: ...
     @overload  # sparse +c128, dense ~c128
     def tensordot(

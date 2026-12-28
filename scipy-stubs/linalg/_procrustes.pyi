@@ -12,7 +12,7 @@ __all__ = ["orthogonal_procrustes"]
 ###
 
 type _ToF32ND = onp.ToFloat32_ND | onp.ToBoolND
-type _AsF64ND = onp.ToArrayND[op.JustFloat | op.JustInt, npc.integer32 | npc.integer64 | npc.floating64 | npc.floating80]
+type _AsF64ND = onp.ToArrayND[op.Just[float] | op.JustInt, npc.integer32 | npc.integer64 | npc.floating64 | npc.floating80]
 type _AsC128ND = onp.ToJustComplex128_ND | onp.ToJustCLongDoubleND
 
 ###

@@ -66,7 +66,7 @@ type _AsF64_ND = onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool]
 
 type _JustAnyShape = tuple[Never, Never, Never, Never]  # workaround for https://github.com/microsoft/pyright/issues/10232
 type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]  # workaround for pyright on numpy<2.1
-type _XPOrFloat = XPArray | op.JustFloat | op.JustInt
+type _XPOrFloat = XPArray | op.Just[float] | op.JustInt
 type _Tuple2[T] = tuple[T, T]
 type _Tuple3[T] = tuple[T, T, T]
 
@@ -512,7 +512,7 @@ def boxcox_llf[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload
 def boxcox_llf[FloatingT: npc.floating](
-    lmb: op.JustFloat | int,
+    lmb: op.Just[float] | int,
     data: onp.ArrayND[FloatingT, _JustAnyShape],
     *,
     axis: int = 0,
@@ -521,7 +521,7 @@ def boxcox_llf[FloatingT: npc.floating](
 ) -> FloatingT | Any: ...
 @overload
 def boxcox_llf[FloatingT: npc.floating](
-    lmb: op.JustFloat | int,
+    lmb: op.Just[float] | int,
     data: onp.ToArrayStrict1D[FloatingT, FloatingT],
     *,
     axis: int | None = 0,
@@ -530,7 +530,7 @@ def boxcox_llf[FloatingT: npc.floating](
 ) -> FloatingT: ...
 @overload
 def boxcox_llf[FloatingT: npc.floating](
-    lmb: op.JustFloat | int,
+    lmb: op.Just[float] | int,
     data: onp.ToArrayStrict2D[FloatingT, FloatingT],
     *,
     axis: int = 0,
@@ -539,7 +539,7 @@ def boxcox_llf[FloatingT: npc.floating](
 ) -> onp.Array1D[FloatingT]: ...
 @overload
 def boxcox_llf[FloatingT: npc.floating](
-    lmb: op.JustFloat | int,
+    lmb: op.Just[float] | int,
     data: onp.ToArrayND[FloatingT, FloatingT],
     *,
     axis: None,
@@ -548,7 +548,7 @@ def boxcox_llf[FloatingT: npc.floating](
 ) -> FloatingT: ...
 @overload
 def boxcox_llf[FloatingT: npc.floating](
-    lmb: op.JustFloat | int,
+    lmb: op.Just[float] | int,
     data: onp.ToArrayND[FloatingT, FloatingT],
     *,
     axis: int | tuple[int, ...] | None = 0,
@@ -645,7 +645,7 @@ def yeojohnson_llf[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload
 def yeojohnson_llf[FloatingT: npc.floating](
-    lmb: op.JustFloat | int,
+    lmb: op.Just[float] | int,
     data: onp.ArrayND[FloatingT, _JustAnyShape],
     *,
     axis: int = 0,
@@ -654,7 +654,7 @@ def yeojohnson_llf[FloatingT: npc.floating](
 ) -> FloatingT | Any: ...
 @overload
 def yeojohnson_llf[FloatingT: npc.floating](
-    lmb: op.JustFloat | int,
+    lmb: op.Just[float] | int,
     data: onp.ToArrayStrict1D[FloatingT, FloatingT],
     *,
     axis: int | None = 0,
@@ -663,7 +663,7 @@ def yeojohnson_llf[FloatingT: npc.floating](
 ) -> FloatingT: ...
 @overload
 def yeojohnson_llf[FloatingT: npc.floating](
-    lmb: op.JustFloat | int,
+    lmb: op.Just[float] | int,
     data: onp.ToArrayStrict2D[FloatingT, FloatingT],
     *,
     axis: int = 0,
@@ -672,7 +672,7 @@ def yeojohnson_llf[FloatingT: npc.floating](
 ) -> onp.Array1D[FloatingT]: ...
 @overload
 def yeojohnson_llf[FloatingT: npc.floating](
-    lmb: op.JustFloat | int,
+    lmb: op.Just[float] | int,
     data: onp.ToArrayND[FloatingT, FloatingT],
     *,
     axis: None,
@@ -681,7 +681,7 @@ def yeojohnson_llf[FloatingT: npc.floating](
 ) -> FloatingT: ...
 @overload
 def yeojohnson_llf[FloatingT: npc.floating](
-    lmb: op.JustFloat | int,
+    lmb: op.Just[float] | int,
     data: onp.ToArrayND[FloatingT, FloatingT],
     *,
     axis: int | tuple[int, ...] | None = 0,

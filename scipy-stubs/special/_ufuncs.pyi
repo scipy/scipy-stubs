@@ -290,22 +290,22 @@ type _CoFloat64 = np.float64 | np.float32 | np.float16 | _CoInt  # coercible to 
 type _CoComplex128 = np.complex128 | np.complex64 | _CoFloat64  # coercible to complex128
 
 type _SubFloat = np.float16 | _CoInt  # anything "below" float32 | float64 that isn't float32 | float64
-type _ToSubFloat = op.JustFloat | int | _SubFloat  # does not overlap with float32 | float64
-type _ToSubFloatND = _ToND[_SubFloat, op.JustFloat | int]
+type _ToSubFloat = op.Just[float] | int | _SubFloat  # does not overlap with float32 | float64
+type _ToSubFloatND = _ToND[_SubFloat, op.Just[float] | int]
 
 # `_SubFloat` split by the loop it selects: `f->f` accepts everything that's safely castable to float32, and the wider
 # integers force `d->d`. Note that `bool` picks the `f->f` loop, but `int` does not (it's coerced to `intp` first).
 type _SubFloat32 = np.float16 | npc.integer16 | npc.integer8 | np.bool  # -> float32
 type _SubFloat64 = npc.integer32 | npc.integer64  # -> float64
 type _ToSubFloat32 = bool | _SubFloat32
-type _ToSubFloat64 = op.JustFloat | op.JustInt | np.float64 | _SubFloat64
+type _ToSubFloat64 = op.Just[float] | op.JustInt | np.float64 | _SubFloat64
 type _ToSubFloat32ND = _ToND[_SubFloat32, bool]
-type _ToSubFloat64ND = _ToND[_SubFloat64, op.JustFloat | op.JustInt]
-type _AsFloat64ND = _ToND[np.float64 | _SubFloat64, op.JustFloat | op.JustInt]
-type _ToFloat64NoF32 = op.JustFloat | np.float64 | onp.ToInt
+type _ToSubFloat64ND = _ToND[_SubFloat64, op.Just[float] | op.JustInt]
+type _AsFloat64ND = _ToND[np.float64 | _SubFloat64, op.Just[float] | op.JustInt]
+type _ToFloat64NoF32 = op.Just[float] | np.float64 | onp.ToInt
 
 type _ToSubComplex128 = op.JustComplex | np.complex128 | _ToSubFloat64
-type _ToSubComplex128ND = _ToND[np.float64 | _SubFloat64, op.JustComplex | op.JustFloat | op.JustInt]
+type _ToSubComplex128ND = _ToND[np.float64 | _SubFloat64, op.JustComplex | op.Just[float] | op.JustInt]
 
 type _JustND[T: np.generic] = op.Just[onp.ArrayND[T]]
 
@@ -320,11 +320,11 @@ class _JustFloating[T](Protocol):
     def __class__(self, t: type[T], /) -> None: ...
     def is_integer(self, /) -> bool: ...
 
-type _XPOrFloat[T: XPArray] = T | op.JustFloat | op.JustInt
+type _XPOrFloat[T: XPArray] = T | op.Just[float] | op.JustInt
 
 type _ToND[CoT: np.generic, ToT] = onp.CanArrayND[CoT] | onp.SequenceND[onp.CanArrayND[CoT]] | onp.SequenceND[ToT]
 
-type _ToFloat32 = op.JustFloat | int | np.float32 | _SubFloat32
+type _ToFloat32 = op.Just[float] | int | np.float32 | _SubFloat32
 type _ToFloat64OrND = onp.ToFloat64 | onp.ToFloat64_ND
 
 type _ToComplex128 = complex | _CoComplex128
@@ -1509,7 +1509,7 @@ class _UFunc22f[NameT: LiteralString](_UFunc22[NameT]):
     @overload
     def __call__(
         self,
-        v: _ToND[_SubFloat64 | np.float64, op.JustFloat | op.JustInt],
+        v: _ToND[_SubFloat64 | np.float64, op.Just[float] | op.JustInt],
         x: _ToFloat64OrND,
         /,
         out: _None2 = ...,
@@ -1519,7 +1519,7 @@ class _UFunc22f[NameT: LiteralString](_UFunc22[NameT]):
     def __call__(
         self,
         v: _ToFloat64OrND,
-        x: _ToND[_SubFloat64 | np.float64, op.JustFloat | op.JustInt],
+        x: _ToND[_SubFloat64 | np.float64, op.Just[float] | op.JustInt],
         /,
         out: _None2 = ...,
         **kw: Unpack[_KwBase],

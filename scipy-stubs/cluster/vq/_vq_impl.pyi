@@ -114,7 +114,7 @@ def kmeans(
 ) -> tuple[onp.Array1D[np.float32], np.float32]: ...
 @overload  # 1d floating
 def kmeans(
-    obs: onp.ToArrayStrict1D[op.JustFloat, npc.floating64 | np.float32],
+    obs: onp.ToArrayStrict1D[op.Just[float], npc.floating64 | np.float32],
     k_or_guess: onp.ToInt | onp.ToFloat1D,
     iter: int = 20,
     thresh: float = 1e-5,
@@ -144,7 +144,7 @@ def kmeans(
 ) -> tuple[onp.Array2D[np.float32], np.float32]: ...
 @overload  # 2d floating
 def kmeans(
-    obs: onp.ToArrayStrict2D[op.JustFloat, npc.floating64 | np.float32],
+    obs: onp.ToArrayStrict2D[op.Just[float], npc.floating64 | np.float32],
     k_or_guess: onp.ToInt | onp.ToFloat2D,
     iter: int = 20,
     thresh: float = 1e-5,
@@ -238,7 +238,7 @@ def kmeans2(
 ) -> tuple[onp.Array1D[np.float32], onp.Array1D[np.int32]]: ...
 @overload  # 1d floating
 def kmeans2(
-    data: onp.ToArrayStrict1D[op.JustFloat, npc.floating64 | np.float32],
+    data: onp.ToArrayStrict1D[op.Just[float], npc.floating64 | np.float32],
     k: onp.ToInt | onp.ToFloat1D,
     iter: int = 10,
     thresh: float = 1e-5,
@@ -274,7 +274,7 @@ def kmeans2(
 ) -> tuple[onp.Array2D[np.float32], onp.Array1D[np.int32]]: ...
 @overload  # 2d floating
 def kmeans2(
-    data: onp.ToArrayStrict2D[op.JustFloat, npc.floating64 | np.float32],
+    data: onp.ToArrayStrict2D[op.Just[float], npc.floating64 | np.float32],
     k: onp.ToInt | onp.ToFloat2D,
     iter: int = 10,
     thresh: float = 1e-5,

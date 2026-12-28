@@ -124,7 +124,7 @@ def tanhsinh[ArrayT: XPArray](
 def tanhsinh[FloatT: npc.floating16 | npc.floating32, InexactT: npc.inexact](
     f: _Integrand[onp.ArrayND[FloatT], onp.ArrayND[InexactT]],
     a: FloatT,
-    b: FloatT | op.JustFloat | int,
+    b: FloatT | op.Just[float] | int,
     *,
     args: tuple[onp.ToScalar, ...] = (),
     kwargs: Mapping[str, onp.ToScalar] | None = None,
@@ -140,7 +140,7 @@ def tanhsinh[FloatT: npc.floating16 | npc.floating32, InexactT: npc.inexact](
 def tanhsinh[FloatT: npc.floating16 | npc.floating32, InexactT: npc.inexact](
     f: _Integrand[onp.ArrayND[FloatT], onp.ArrayND[InexactT]],
     a: FloatT | onp.ArrayND[FloatT],
-    b: FloatT | op.JustFloat | int | onp.ArrayND[FloatT],
+    b: FloatT | op.Just[float] | int | onp.ArrayND[FloatT],
     *,
     args: _ArgsND = (),
     kwargs: _KwargsND | None = None,

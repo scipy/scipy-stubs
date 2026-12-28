@@ -832,7 +832,7 @@ def morphological_gradient(
 ) -> onp.ArrayND[np.float64]: ...
 @overload
 def morphological_gradient(
-    input: onp.ToArrayND[op.JustFloat | op.JustInt, npc.floating | npc.integer],
+    input: onp.ToArrayND[op.Just[float] | op.JustInt, npc.floating | npc.integer],
     size: _Ints | None = None,
     footprint: onp.ToFloatND | None = None,
     structure: onp.ToFloatND | None = None,
@@ -912,7 +912,7 @@ def morphological_laplace(
 ) -> onp.ArrayND[np.float64]: ...
 @overload
 def morphological_laplace(
-    input: onp.ToArrayND[op.JustFloat | op.JustInt, npc.floating | npc.integer],
+    input: onp.ToArrayND[op.Just[float] | op.JustInt, npc.floating | npc.integer],
     size: _Ints | None = None,
     footprint: onp.ToFloatND | None = None,
     structure: onp.ToFloatND | None = None,
