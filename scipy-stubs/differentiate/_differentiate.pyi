@@ -17,7 +17,10 @@ type _Function[InT, OutT] = Callable[Concatenate[InT, ...], OutT] | Callable[[In
 type _Function00[FloatT: npc.floating] = _Function[FloatT, onp.ToFloat]
 type _Function11[FloatT: npc.floating] = _Function[onp.Array1D[FloatT], onp.ToFloat | onp.ToFloat1D]
 type _FunctionNN[FloatT: npc.floating] = _Function[onp.ArrayND[FloatT], onp.ToFloat | onp.ToFloatND]
+type _Function2N[FloatT: npc.floating] = Callable[[onp.ArrayND[FloatT, _Shape2N]], onp.ToFloat | onp.ToFloatND]
 type _FunctionXP = _Function[Any, XPArray]
+
+type _Shape2N = tuple[int, int, *tuple[Any, ...]]
 
 type _AsF64ND = onp.ToArrayND[float, np.float64 | npc.integer | np.bool]
 
@@ -314,7 +317,7 @@ def jacobian[ArrayT: XPArray](
 ) -> _JacobianResultXP[ArrayT]: ...
 @overload  # f64
 def jacobian(
-    f: Callable[[onp.ArrayND[np.float64]], onp.ToFloat | onp.ToFloatND],
+    f: _Function2N[np.float64],
     x: _AsF64ND,
     *,
     tolerances: _Tolerances | None = None,
@@ -326,7 +329,7 @@ def jacobian(
 ) -> _JacobianResult[np.float64, tuple[int, *tuple[Any, ...]]]: ...
 @overload  # <known>
 def jacobian[FloatT: npc.floating](
-    f: Callable[[onp.ArrayND[FloatT]], onp.ToFloat | onp.ToFloatND],
+    f: _Function2N[FloatT],
     x: onp.ToArrayND[FloatT, FloatT],
     *,
     tolerances: _Tolerances | None = None,
@@ -349,9 +352,53 @@ def hessian[ArrayT: XPArray](
     initial_step: onp.ToFloat | onp.ToFloatND | XPArray = 0.5,
     step_factor: onp.ToFloat = 2.0,
 ) -> _HessianResultXP[ArrayT]: ...
-@overload  # f64
+@overload  # ?d f64
 def hessian(
-    f: Callable[[onp.ArrayND[np.float64]], onp.ToFloat | onp.ToFloatND],
+    f: _Function2N[np.float64],
+    x: onp.ArrayND[np.float64 | npc.integer | np.bool, _JustAnyShape],
+    *,
+    tolerances: _Tolerances | None = None,
+    maxiter: ConvertibleToInt = 10,
+    order: ConvertibleToInt = 8,
+    initial_step: onp.ToFloat | onp.ToFloatND = 0.5,
+    step_factor: onp.ToFloat = 2.0,
+) -> _HessianResult[np.float64, _Shape2N]: ...
+@overload  # ?d <known>
+def hessian[FloatT: npc.floating](
+    f: _Function2N[FloatT],
+    x: onp.ArrayND[FloatT, _JustAnyShape],
+    *,
+    tolerances: _Tolerances | None = None,
+    maxiter: ConvertibleToInt = 10,
+    order: ConvertibleToInt = 8,
+    initial_step: onp.ToFloat | onp.ToFloatND = 0.5,
+    step_factor: onp.ToFloat = 2.0,
+) -> _HessianResult[FloatT, _Shape2N]: ...
+@overload  # 1d f64
+def hessian(
+    f: _Function2N[np.float64],
+    x: onp.ToArrayStrict1D[float, np.float64 | npc.integer | np.bool],
+    *,
+    tolerances: _Tolerances | None = None,
+    maxiter: ConvertibleToInt = 10,
+    order: ConvertibleToInt = 8,
+    initial_step: onp.ToFloat | onp.ToFloatND = 0.5,
+    step_factor: onp.ToFloat = 2.0,
+) -> _HessianResult[np.float64, tuple[int, int]]: ...
+@overload  # 1d <known>
+def hessian[FloatT: npc.floating](
+    f: _Function2N[FloatT],
+    x: onp.ToArrayStrict1D[FloatT, FloatT],
+    *,
+    tolerances: _Tolerances | None = None,
+    maxiter: ConvertibleToInt = 10,
+    order: ConvertibleToInt = 8,
+    initial_step: onp.ToFloat | onp.ToFloatND = 0.5,
+    step_factor: onp.ToFloat = 2.0,
+) -> _HessianResult[FloatT, tuple[int, int]]: ...
+@overload  # Nd f64
+def hessian(
+    f: _Function2N[np.float64],
     x: _AsF64ND,
     *,
     tolerances: _Tolerances | None = None,
@@ -359,10 +406,10 @@ def hessian(
     order: ConvertibleToInt = 8,
     initial_step: onp.ToFloat | onp.ToFloatND = 0.5,
     step_factor: onp.ToFloat = 2.0,
-) -> _HessianResult[np.float64, tuple[int, int, *tuple[Any, ...]]]: ...
-@overload  # <known>
+) -> _HessianResult[np.float64, _Shape2N]: ...
+@overload  # Nd <known>
 def hessian[FloatT: npc.floating](
-    f: Callable[[onp.ArrayND[FloatT]], onp.ToFloat | onp.ToFloatND],
+    f: _Function2N[FloatT],
     x: onp.ToArrayND[FloatT, FloatT],
     *,
     tolerances: _Tolerances | None = None,
@@ -370,4 +417,4 @@ def hessian[FloatT: npc.floating](
     order: ConvertibleToInt = 8,
     initial_step: onp.ToFloat | onp.ToFloatND = 0.5,
     step_factor: onp.ToFloat = 2.0,
-) -> _HessianResult[FloatT, tuple[int, int, *tuple[Any, ...]]]: ...
+) -> _HessianResult[FloatT, _Shape2N]: ...
