@@ -328,7 +328,7 @@ class moyal_gen(_rv_continuous_0): ...
 class norm_gen(_rv_continuous_0):
     @override  # type:ignore[override]
     @overload  # ~f16|~f32|~f80, floc=None, fscale=None  (default)
-    def fit[T: np.float16 | np.float32 | np.longdouble](  # pyrefly:ignore[bad-override]
+    def fit[T: np.float16 | np.float32 | npc.floating80](  # pyrefly:ignore[bad-override]
         self,
         /,
         data: onp.CanArrayND[T],
@@ -340,7 +340,7 @@ class norm_gen(_rv_continuous_0):
         **kwds: onp.ToFloat64,
     ) -> tuple[T, T]: ...
     @overload  # ~f16|~f32|~f80, floc=<given>
-    def fit[T: np.float16 | np.float32 | np.longdouble, LocT: op.Just[float] | int](
+    def fit[T: np.float16 | np.float32 | npc.floating80, LocT: op.Just[float] | int](
         self,
         /,
         data: onp.CanArrayND[T],
@@ -352,7 +352,7 @@ class norm_gen(_rv_continuous_0):
         **kwds: onp.ToFloat64,
     ) -> tuple[LocT, T]: ...
     @overload  # ~f16|~f32|~f80, fscale=<given>
-    def fit[T: np.float16 | np.float32 | np.longdouble, ScaleT: onp.ToFloat64](
+    def fit[T: np.float16 | np.float32 | npc.floating80, ScaleT: onp.ToFloat64](
         self,
         /,
         data: onp.CanArrayND[T],
