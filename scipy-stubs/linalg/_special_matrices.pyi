@@ -309,6 +309,10 @@ def leslie(f: onp.ToComplexND, s: onp.ToComplexND) -> onp.ArrayND[Any]: ...
 #
 @overload  # array API
 def block_diag[ArrayT: XPArray](arr0: ArrayT, /, *arrs: XPArray | op.Just[float] | op.JustInt) -> ArrayT: ...
+@overload  # >2d T, Nd T
+def block_diag[ScalarT: np.generic](
+    arr0: onp.Array3D[ScalarT] | onp.Array[onp.AtLeast3D, ScalarT], /, *arrs: op.Just[ScalarT] | op.Just[onp.ArrayND[ScalarT]]
+) -> onp.ArrayND[ScalarT]: ...
 @overload
 def block_diag(
     arr0: onp.ToJustFloat64 | onp.ToJustFloat64_1D | onp.ToJustFloat64_2D = ...,
@@ -353,6 +357,8 @@ def block_diag(
 ) -> _Complex2D: ...
 @overload
 def block_diag(*arrs: onp.ToComplex | onp.ToComplex1D | onp.ToComplex2D) -> onp.Array2D[np.float64 | Any]: ...
+@overload  # fallback
+def block_diag(*arrs: onp.ToComplex | onp.ToComplexND) -> onp.ArrayND[np.float64 | Any]: ...
 
 #
 @overload

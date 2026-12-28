@@ -329,6 +329,11 @@ assert_type(block_diag(_f64_1d, _c128_1d), onp.Array2D[np.complex128])
 assert_type(block_diag(_u8_1d, _f32_1d), onp.Array2D[np.float64 | Any])
 assert_type(block_diag(_i64_1d, _u64_1d), onp.Array2D[np.float64 | Any])
 assert_type(block_diag(_bool_1d, 1), onp.Array2D[np.float64 | Any])
+assert_type(block_diag(_u8_3d, _u8_2d), onp.ArrayND[np.uint8])
+assert_type(block_diag(_f64_3d), onp.ArrayND[np.float64])
+assert_type(block_diag(_py_f_3d, _py_f_2d), onp.ArrayND[np.float64 | Any])
+assert_type(block_diag(_f64_nd, _f64_nd), onp.ArrayND[np.float64])
+assert_type(block_diag(_f32_nd, _f64_nd), onp.Array2D[np.float64])
 assert_type(block_diag(xp.eye(3), xp.ones(3)), Array)
 
 # dft
