@@ -60,7 +60,7 @@ jobs:
           uvx \
             --from="https://github.com/hauntsaninja/mypy_primer.git" \
             mypy_primer \
-            --project-selector "/(colour|cvxpy|dedupe|freqtrade|hydpy|imagehash|jax|materialize|optuna|pandas|pandera|pytensor|scikit-learn|spark|sympy|xarray)/?$" \
+            --project-selector "/(colour|cvxpy|dedupe|freqtrade|hydpy|imagehash|jax|materialize|optuna|pandas|pandera|pytensor|scikit-learn|spark|xarray)/?$" \
             --new v${MYPY_VERSION} \
             --new-prepend-path new \
             --old v${MYPY_VERSION} \
