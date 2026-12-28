@@ -1,7 +1,8 @@
 from collections.abc import Sequence
-from typing import Any, ClassVar, Final, LiteralString, overload, override
+from typing import Any, ClassVar, Final, Literal, LiteralString, overload, override
 
 import numpy as np
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
@@ -326,8 +327,44 @@ class moyal_gen(_rv_continuous_0): ...
 
 class norm_gen(_rv_continuous_0):
     @override  # type:ignore[override]
-    @overload  # floc=None, fscale=None  (default)
-    def fit(  # pyrefly:ignore[bad-override]
+    @overload  # ~f16|~f32|~f80, floc=None, fscale=None  (default)
+    def fit[T: np.float16 | np.float32 | np.longdouble](  # pyrefly:ignore[bad-override]
+        self,
+        /,
+        data: onp.CanArrayND[T],
+        *,
+        floc: None = None,
+        fscale: None = None,
+        optimizer: _FitOptimizer[Any, Any] | None = ...,
+        method: Literal["MLE", "mle"] = "MLE",
+        **kwds: onp.ToFloat64,
+    ) -> tuple[T, T]: ...
+    @overload  # ~f16|~f32|~f80, floc=<given>
+    def fit[T: np.float16 | np.float32 | np.longdouble, LocT: op.Just[float] | int](
+        self,
+        /,
+        data: onp.CanArrayND[T],
+        *,
+        floc: LocT,
+        fscale: None = None,
+        optimizer: _FitOptimizer[Any, Any] | None = ...,
+        method: Literal["MLE", "mle"] = "MLE",
+        **kwds: onp.ToFloat64,
+    ) -> tuple[LocT, T]: ...
+    @overload  # ~f16|~f32|~f80, fscale=<given>
+    def fit[T: np.float16 | np.float32 | np.longdouble, ScaleT: onp.ToFloat64](
+        self,
+        /,
+        data: onp.CanArrayND[T],
+        *,
+        floc: None = None,
+        fscale: ScaleT,
+        optimizer: _FitOptimizer[Any, Any] | None = ...,
+        method: Literal["MLE", "mle"] = "MLE",
+        **kwds: onp.ToFloat64,
+    ) -> tuple[T, ScaleT]: ...
+    @overload  # +f64, floc=None, fscale=None  (default)
+    def fit(
         self,
         /,
         data: onp.ToFloat64_ND | CensoredData[np.float64],
@@ -338,7 +375,7 @@ class norm_gen(_rv_continuous_0):
         method: _FitMethod = "MLE",
         **kwds: onp.ToFloat64,
     ) -> tuple[np.float64, np.float64]: ...
-    @overload  # floc=<given>
+    @overload  # +f64, floc=<given>
     def fit[LocT: onp.ToFloat64](
         self,
         /,
@@ -350,7 +387,7 @@ class norm_gen(_rv_continuous_0):
         method: _FitMethod = "MLE",
         **kwds: onp.ToFloat64,
     ) -> tuple[LocT, np.float64]: ...
-    @overload  # fscale=<given>
+    @overload  # +f64, fscale=<given>
     def fit[ScaleT: onp.ToFloat64](  # pyright:ignore[reportIncompatibleMethodOverride] # ty:ignore[incompatible-method-override]
         self,
         /,

@@ -125,10 +125,14 @@ from scipy.stats import (
 ###
 
 _f32: np.float32
+_f64: np.float64
 _i64_1d: onp.Array1D[np.int64]
 _f64_2d: onp.Array2D[np.float64]
 _f64_3d: onp.Array3D[np.float64]
+_f16_nd: onp.ArrayND[np.float16]
+_f32_nd: onp.ArrayND[np.float32]
 _f64_nd: onp.ArrayND[np.float64]
+_f80_nd: onp.ArrayND[np.float128]
 _py_f_1d: list[float]
 
 _n: int
@@ -304,6 +308,14 @@ assert_type(norm.rvs(scale=_f64_nd, size=(_n, _n)), onp.Array2D[np.float64])
 
 # .fit
 
+assert_type(norm.fit(_f16_nd), tuple[np.float16, np.float16])
+assert_type(norm.fit(_f32_nd), tuple[np.float32, np.float32])
+assert_type(norm.fit(_f80_nd), tuple[np.float128, np.float128])
+assert_type(norm.fit(_f32_nd, floc=0), tuple[int, np.float32])
+assert_type(norm.fit(_f32_nd, floc=0.0), tuple[float, np.float32])
+assert_type(norm.fit(_f32_nd, floc=_f64), tuple[np.float64, np.float64])
+assert_type(norm.fit(_f32_nd, fscale=1), tuple[np.float32, int])
+assert_type(norm.fit(_f32_nd, method="MM"), tuple[np.float64, np.float64])
 assert_type(norm.fit(_f64_nd), tuple[np.float64, np.float64])
 assert_type(norm.fit(_f64_nd, floc=0), tuple[int, np.float64])
 assert_type(norm.fit(_f64_nd, floc=0.0), tuple[float, np.float64])
