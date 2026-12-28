@@ -443,7 +443,7 @@ def quad_vec(
 ) -> tuple[float, float, _Bunch[np.float64, tuple[int]]]: ...
 @overload  # Nd +float64
 def quad_vec(
-    f: _Fun[onp.ArrayND[np.float64 | npc.integer | np.bool] | op.JustFloat],
+    f: _Fun[onp.ArrayND[np.float64 | npc.integer | np.bool] | op.Just[float]],
     a: onp.ToFloat,
     b: onp.ToFloat,
     epsabs: float = 1e-200,
@@ -460,7 +460,7 @@ def quad_vec(
 ) -> tuple[onp.ArrayND[np.float64] | Any, float]: ...
 @overload  # Nd +float64, full_output=True
 def quad_vec(
-    f: _Fun[onp.ArrayND[np.float64 | npc.integer | np.bool] | op.JustFloat],
+    f: _Fun[onp.ArrayND[np.float64 | npc.integer | np.bool] | op.Just[float]],
     a: onp.ToFloat,
     b: onp.ToFloat,
     epsabs: float = 1e-200,

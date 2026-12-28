@@ -56,7 +56,7 @@ def interp_decomp(
 ) -> tuple[onp.Array1D[np.int64], onp.Array2D[np.float64]]: ...
 @overload  # f64, ~float
 def interp_decomp(
-    A: _ToLinOp[npc.floating64], eps_or_k: op.JustFloat | npc.floating, rand: bool = True, rng: onp.random.ToRNG | None = None
+    A: _ToLinOp[npc.floating64], eps_or_k: op.Just[float] | npc.floating, rand: bool = True, rng: onp.random.ToRNG | None = None
 ) -> tuple[int, onp.Array1D[np.int64], onp.Array2D[np.float64]]: ...
 @overload  # c128, ~int
 def interp_decomp(
@@ -68,7 +68,7 @@ def interp_decomp(
 @overload  # c128, ~float
 def interp_decomp(
     A: _ToLinOp[npc.complexfloating128],
-    eps_or_k: op.JustFloat | npc.floating,
+    eps_or_k: op.Just[float] | npc.floating,
     rand: bool = True,
     rng: onp.random.ToRNG | None = None,
 ) -> tuple[int, onp.Array1D[np.int64], onp.Array2D[np.complex128]]: ...

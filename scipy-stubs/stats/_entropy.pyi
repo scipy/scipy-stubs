@@ -16,7 +16,7 @@ type _AsF32 = np.float16 | np.float32
 type _AsF64 = np.float64 | npc.integer | np.bool
 type _AsF64NoI16 = np.float64 | npc.integer64 | npc.integer32
 type _ToInt16 = npc.integer16 | npc.integer8 | np.bool
-type _ToPyFloat = op.JustFloat | int
+type _ToPyFloat = op.Just[float] | int
 
 type _DifferentialMethod = Literal["vasicek", "van es", "ebrahimi", "correa", "auto"]
 

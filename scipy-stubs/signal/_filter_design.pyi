@@ -109,7 +109,7 @@ type _Norm = L["phase", "delay", "mag"]
 
 type _WorNReal = onp.ToFloat | onp.ToFloat1D | None
 type _WorNComplex = onp.ToJustComplex | onp.ToJustComplex1D
-type _WorNInexact = op.JustComplex | op.JustFloat | npc.inexact | onp.ToComplex1D
+type _WorNInexact = op.JustComplex | op.Just[float] | npc.inexact | onp.ToComplex1D
 
 ###
 

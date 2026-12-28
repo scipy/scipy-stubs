@@ -79,7 +79,7 @@ type _ToComplexOrND = onp.ToComplex | onp.ToComplexND
 type _ToJustComplexOrND = onp.ToJustComplex | onp.ToJustComplexND
 
 type _AsF64 = np.float64 | npc.integer64 | npc.integer32
-type _ToF32 = onp.ToFloat32 | op.JustFloat | int
+type _ToF32 = onp.ToFloat32 | op.Just[float] | int
 
 type _Extend0 = L["zero"]
 type _ExtendC = L["complex"]
@@ -438,7 +438,7 @@ def zeta(x: npc.integer16 | npc.integer8, q: onp.ToFloat32 | int | None = None, 
 @overload  # ~bool
 def zeta(x: np.bool, q: onp.ToFloat32 | None = None, out: None = None) -> np.float32: ...
 @overload  # +f64, ~f32
-def zeta(x: op.JustFloat | int, q: npc.floating32 | npc.floating16, out: None = None) -> np.float32: ...
+def zeta(x: op.Just[float] | int, q: npc.floating32 | npc.floating16, out: None = None) -> np.float32: ...
 @overload  # +int, +f32
 def zeta(x: int, q: npc.integer16 | npc.integer8, out: None = None) -> np.float32: ...
 @overload  # ~f64

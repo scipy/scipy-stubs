@@ -37,7 +37,7 @@ class BinomTestResult(Generic[_NumT_co, _StatT_co]):
 
 @overload  # array API
 def binomtest[ArrayT: XPArray](
-    k: ArrayT, n: XPArray | op.JustFloat | op.JustInt, p: float | XPArray = 0.5, alternative: Alternative = "two-sided"
+    k: ArrayT, n: XPArray | op.Just[float] | op.JustInt, p: float | XPArray = 0.5, alternative: Alternative = "two-sided"
 ) -> BinomTestResult[ArrayT | Any, ArrayT]: ...
 @overload
 def binomtest(

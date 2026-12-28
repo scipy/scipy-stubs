@@ -105,7 +105,7 @@ class dia_array(_dia_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     def __init__(
         self: dia_array[np.float64],
         /,
-        arg1: tuple[SupportsIndex, ...] | Sequence[Sequence[op.JustFloat]],
+        arg1: tuple[SupportsIndex, ...] | Sequence[Sequence[op.Just[float]]],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyFloat64DType | None = None,
         copy: bool = False,
@@ -246,7 +246,7 @@ class dia_matrix(_dia_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     def __init__(
         self: dia_matrix[np.float64],
         /,
-        arg1: _ToShape2D | _ToMatrixPy[op.JustFloat],
+        arg1: _ToShape2D | _ToMatrixPy[op.Just[float]],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyFloat64DType | None = None,
         copy: bool = False,

@@ -36,7 +36,7 @@ type _JustND = tuple[Never, Never, Never, Never]
 @overload  # array API
 def quantile[ArrayT: XPArray](
     x: ArrayT,
-    p: XPArray | op.JustFloat,
+    p: XPArray | op.Just[float],
     *,
     method: _QuantileMethodAll = "linear",
     axis: int | None = 0,
@@ -47,7 +47,7 @@ def quantile[ArrayT: XPArray](
 @overload  # ?d T, 0d float  (workaround)
 def quantile[FloatT: npc.floating](
     x: onp.ArrayND[FloatT, _JustND],
-    p: op.JustFloat,
+    p: op.Just[float],
     *,
     method: _QuantileMethodAll = "linear",
     axis: int = 0,
@@ -69,7 +69,7 @@ def quantile(
 @overload  # 1d T, 0d float
 def quantile[FloatT: npc.floating](
     x: onp.ToArrayStrict1D[FloatT, FloatT],
-    p: op.JustFloat,
+    p: op.Just[float],
     *,
     method: _QuantileMethodAll = "linear",
     axis: int = 0,
@@ -91,7 +91,7 @@ def quantile(
 @overload  # 2d T, 0d float
 def quantile[FloatT: npc.floating](
     x: onp.ToArrayStrict2D[FloatT, FloatT],
-    p: op.JustFloat,
+    p: op.Just[float],
     *,
     method: _QuantileMethodAll = "linear",
     axis: int = 0,
@@ -113,7 +113,7 @@ def quantile(
 @overload  # 3d T, 0d float
 def quantile[FloatT: npc.floating](
     x: onp.ToArrayStrict3D[FloatT, FloatT],
-    p: op.JustFloat,
+    p: op.Just[float],
     *,
     method: _QuantileMethodAll = "linear",
     axis: int = 0,
@@ -146,7 +146,7 @@ def quantile(
 @overload  # axis=None, ?d T, 0d float
 def quantile[FloatT: npc.floating](
     x: onp.ToArrayND[FloatT, FloatT],
-    p: op.JustFloat,
+    p: op.Just[float],
     *,
     method: _QuantileMethodAll = "linear",
     axis: None,
@@ -168,7 +168,7 @@ def quantile(
 @overload  # keepdims=True, ?d T, 0d float
 def quantile[FloatT: npc.floating, ShapeT: tuple[int, ...]](
     x: onp.ArrayND[FloatT, ShapeT],
-    p: op.JustFloat,
+    p: op.Just[float],
     *,
     method: _QuantileMethodAll = "linear",
     axis: int | None = 0,
@@ -214,7 +214,7 @@ def quantile(
 @overload  # array API
 def estimated_cdf[ArrayT: XPArray](
     x: ArrayT,
-    y: XPArray | op.JustFloat | op.JustInt,
+    y: XPArray | op.Just[float] | op.JustInt,
     *,
     method: _QuantileMethod = "linear",
     axis: int | None = 0,

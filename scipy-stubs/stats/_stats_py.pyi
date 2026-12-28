@@ -119,7 +119,7 @@ type _Real0D = npc.integer | npc.floating
 
 type _ScalarOrND[SCT: np.generic] = SCT | onp.ArrayND[SCT]
 
-type _XPOrFloat = XPArray | op.JustFloat | op.JustInt
+type _XPOrFloat = XPArray | op.Just[float] | op.JustInt
 
 type _InterpolationMethod = L[
     "linear",
@@ -180,7 +180,7 @@ type _ToFloat64StrictND = onp.ArrayND[npc.floating64 | npc.floating32 | npc.floa
 type _AsFloat64StrictND = onp.ArrayND[npc.floating64 | npc.integer, _JustAnyShape]
 type _AsFloat32StrictND = onp.ArrayND[np.float32, _JustAnyShape]
 
-type _JustMaxND[ScalarT: np.generic] = op.Just[onp.ArrayND[ScalarT]] | op.Just[ScalarT] | op.JustFloat | int
+type _JustMaxND[ScalarT: np.generic] = op.Just[onp.ArrayND[ScalarT]] | op.Just[ScalarT] | op.Just[float] | int
 type _ToGenericND[ScalarT: np.generic] = onp.ArrayND[ScalarT] | Sequence[onp.ArrayND[ScalarT] | ScalarT]
 type _ToFloatOrND = onp.ToFloat | onp.ToFloatND
 type _JustScalar[ScalarT: np.generic] = op.Just[ScalarT] | op.Just[float] | op.Just[int]
@@ -1364,18 +1364,21 @@ def mode(  # type: ignore[overload-overlap]
 ) -> ModeResult[onp.ArrayND[np.int_], onp.ArrayND[np.intp]]: ...
 @overload  # float {0,1}d, keepdims=False (default)
 def mode(
-    a: op.JustFloat | Sequence[op.JustFloat],
+    a: op.Just[float] | Sequence[op.Just[float]],
     axis: int | None = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
 ) -> ModeResult[np.float64, np.intp]: ...
 @overload  # float ?d, axis=None, keepdims=False (default)
 def mode(
-    a: op.JustFloat | onp.SequenceND[op.JustFloat], axis: None, nan_policy: NanPolicy = "propagate", keepdims: L[False] = False
+    a: op.Just[float] | onp.SequenceND[op.Just[float]],
+    axis: None,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: L[False] = False,
 ) -> ModeResult[np.float64, np.intp]: ...
 @overload  # float ?d, keepdims=True (keyword)
 def mode(
-    a: op.JustFloat | onp.SequenceND[op.JustFloat],
+    a: op.Just[float] | onp.SequenceND[op.Just[float]],
     axis: int | tuple[int, ...] | None = 0,
     nan_policy: NanPolicy = "propagate",
     *,
@@ -1383,7 +1386,7 @@ def mode(
 ) -> ModeResult[onp.ArrayND[np.float64], onp.ArrayND[np.intp]]: ...
 @overload  # float >1d, axis: int (default)
 def mode(  # type: ignore[overload-overlap]
-    a: Sequence[onp.SequenceND[op.JustFloat]], axis: int = 0, nan_policy: NanPolicy = "propagate", keepdims: bool = False
+    a: Sequence[onp.SequenceND[op.Just[float]]], axis: int = 0, nan_policy: NanPolicy = "propagate", keepdims: bool = False
 ) -> ModeResult[onp.ArrayND[np.float64], onp.ArrayND[np.intp]]: ...
 @overload  # T@number ?d, keepdims=False (default)  (workaround)
 def mode[ST: npc.number](  # type: ignore[overload-overlap,unused-ignore]
@@ -1883,7 +1886,7 @@ def tmin(
 ) -> np.int_: ...
 @overload  # {0,1}d +f64
 def tmin(
-    a: op.JustFloat | onp.ToJustFloat64Strict1D | list[float],
+    a: op.Just[float] | onp.ToJustFloat64Strict1D | list[float],
     lowerlimit: _RealLimit | None = None,
     axis: int | None = 0,
     inclusive: bool = True,
@@ -2126,7 +2129,7 @@ def tmax(
 ) -> np.int_: ...
 @overload  # {0,1}d +f64
 def tmax(
-    a: op.JustFloat | onp.ToJustFloat64Strict1D | list[float],
+    a: op.Just[float] | onp.ToJustFloat64Strict1D | list[float],
     upperlimit: _RealLimit | None = None,
     axis: int | None = 0,
     inclusive: bool = True,
@@ -2406,7 +2409,7 @@ def moment[FloatT: npc.floating](
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     *,
-    center: op.JustFloat | int | op.Just[FloatT] | None = None,
+    center: op.Just[float] | int | op.Just[FloatT] | None = None,
     keepdims: L[False] = False,
 ) -> FloatT | Any: ...
 @overload  # 1d ~f64, order: 0d
@@ -2426,7 +2429,7 @@ def moment[FloatT: npc.floating](
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     *,
-    center: op.JustFloat | int | op.Just[FloatT] | None = None,
+    center: op.Just[float] | int | op.Just[FloatT] | None = None,
     keepdims: L[False] = False,
 ) -> FloatT: ...
 @overload  # 2d ~f64, order: 0d
@@ -2446,7 +2449,7 @@ def moment[FloatT: npc.floating](
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     *,
-    center: op.JustFloat | int | op.Just[FloatT] | None = None,
+    center: op.Just[float] | int | op.Just[FloatT] | None = None,
     keepdims: L[False] = False,
 ) -> onp.Array1D[FloatT]: ...
 @overload  # 3d ~f64, order: 0d
@@ -2466,7 +2469,7 @@ def moment[FloatT: npc.floating](
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     *,
-    center: op.JustFloat | int | op.Just[FloatT] | None = None,
+    center: op.Just[float] | int | op.Just[FloatT] | None = None,
     keepdims: L[False] = False,
 ) -> onp.Array2D[FloatT]: ...
 @overload  # nd ~f64, order: 0d
@@ -2526,7 +2529,7 @@ def moment[FloatT: npc.floating](
     axis: int | tuple[int, ...] = 0,
     nan_policy: NanPolicy = "propagate",
     *,
-    center: op.JustFloat | int | op.Just[FloatT] | None = None,
+    center: op.Just[float] | int | op.Just[FloatT] | None = None,
     keepdims: L[False] = False,
 ) -> onp.ArrayND[FloatT] | Any: ...
 @overload  # nd ~T: floating, order: 0d, axis=None  (positional)
@@ -2536,7 +2539,7 @@ def moment[FloatT: npc.floating](
     axis: None,
     nan_policy: NanPolicy = "propagate",
     *,
-    center: op.JustFloat | int | op.Just[FloatT] | None = None,
+    center: op.Just[float] | int | op.Just[FloatT] | None = None,
     keepdims: L[False] = False,
 ) -> FloatT: ...
 @overload  # nd ~T: floating, order: 0d, axis=None  (keyword)
@@ -2546,7 +2549,7 @@ def moment[FloatT: npc.floating](
     *,
     axis: None,
     nan_policy: NanPolicy = "propagate",
-    center: op.JustFloat | int | op.Just[FloatT] | None = None,
+    center: op.Just[float] | int | op.Just[FloatT] | None = None,
     keepdims: L[False] = False,
 ) -> FloatT: ...
 @overload  # nd ~f32, order: nd
@@ -2576,7 +2579,7 @@ def moment[FloatT: npc.floating](
     axis: int | tuple[int, ...] | None = 0,
     nan_policy: NanPolicy = "propagate",
     *,
-    center: op.JustFloat | int | op.Just[FloatT] | None = None,
+    center: op.Just[float] | int | op.Just[FloatT] | None = None,
     keepdims: L[True],
 ) -> onp.ArrayND[FloatT]: ...
 @overload  # 1d +floating, order: 0d
@@ -4270,8 +4273,8 @@ def sigmaclip[IntT: npc.integer](
 @overload
 def sigmaclip[FloatT: npc.floating](
     a: onp.ArrayND[FloatT],
-    low: op.JustFloat | int = ...,  # 4.0
-    high: op.JustFloat | int = ...,  # 4.0
+    low: op.Just[float] | int = 4.0,
+    high: op.Just[float] | int = 4.0,
     *,
     nan_policy: NanPolicy = "propagate",
 ) -> SigmaclipResult[FloatT, FloatT]: ...
@@ -6151,7 +6154,7 @@ def power_divergence(
 @overload  # ?d ~f32  (workaround)
 def power_divergence(
     f_obs: _AsFloat32StrictND,
-    f_exp: op.JustFloat | int | onp.ToJustFloat32_ND | None = None,
+    f_exp: op.Just[float] | int | onp.ToJustFloat32_ND | None = None,
     ddof: int = 0,
     axis: int = 0,
     lambda_: PowerDivergenceStatistic | float | None = None,
@@ -6173,7 +6176,7 @@ def power_divergence(
 @overload  # 1d ~f32
 def power_divergence(
     f_obs: onp.ToJustFloat32Strict1D,
-    f_exp: op.JustFloat | int | onp.ToJustFloat32Strict1D | None = None,
+    f_exp: op.Just[float] | int | onp.ToJustFloat32Strict1D | None = None,
     ddof: int = 0,
     axis: int | None = 0,
     lambda_: PowerDivergenceStatistic | float | None = None,
@@ -6228,7 +6231,7 @@ def power_divergence(
 @overload  # ?d ~f32, axis=None (keyword)
 def power_divergence(
     f_obs: onp.ToJustFloat32_ND,
-    f_exp: op.JustFloat | int | onp.ToJustFloat32_ND | None = None,
+    f_exp: op.Just[float] | int | onp.ToJustFloat32_ND | None = None,
     ddof: int = 0,
     *,
     axis: None,
@@ -6239,7 +6242,7 @@ def power_divergence(
 @overload  # ?d ~f32, keepdims=True
 def power_divergence(
     f_obs: onp.ToJustFloat32_ND,
-    f_exp: op.JustFloat | int | onp.ToJustFloat32_ND | None = None,
+    f_exp: op.Just[float] | int | onp.ToJustFloat32_ND | None = None,
     ddof: int = 0,
     axis: int | tuple[int, ...] | None = 0,
     lambda_: PowerDivergenceStatistic | float | None = None,
@@ -6307,7 +6310,7 @@ def chisquare(
 @overload  # ?d ~f32  (workaround)
 def chisquare(
     f_obs: _AsFloat32StrictND,
-    f_exp: op.JustFloat | int | onp.ToJustFloat32_ND | None = None,
+    f_exp: op.Just[float] | int | onp.ToJustFloat32_ND | None = None,
     ddof: int = 0,
     axis: int = 0,
     *,
@@ -6329,7 +6332,7 @@ def chisquare(
 @overload  # 1d ~f32
 def chisquare(
     f_obs: onp.ToJustFloat32Strict1D,
-    f_exp: op.JustFloat | int | onp.ToJustFloat32Strict1D | None = None,
+    f_exp: op.Just[float] | int | onp.ToJustFloat32Strict1D | None = None,
     ddof: int = 0,
     axis: int | None = 0,
     *,
@@ -6384,7 +6387,7 @@ def chisquare(
 @overload  # ?d ~f32, axis=None (keyword)
 def chisquare(
     f_obs: onp.ToJustFloat32_ND,
-    f_exp: op.JustFloat | int | onp.ToJustFloat32_ND | None = None,
+    f_exp: op.Just[float] | int | onp.ToJustFloat32_ND | None = None,
     ddof: int = 0,
     *,
     axis: None,
@@ -6395,7 +6398,7 @@ def chisquare(
 @overload  # ?d ~f32, keepdims=True
 def chisquare(
     f_obs: onp.ToJustFloat32_ND,
-    f_exp: op.JustFloat | int | onp.ToJustFloat32_ND | None = None,
+    f_exp: op.Just[float] | int | onp.ToJustFloat32_ND | None = None,
     ddof: int = 0,
     axis: int | tuple[int, ...] | None = 0,
     *,
