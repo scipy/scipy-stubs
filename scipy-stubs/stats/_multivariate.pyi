@@ -2,7 +2,6 @@
 # mypy: disable-error-code=overload-overlap
 
 import types
-from collections.abc import Sequence
 from typing import Any, ClassVar, Final, Generic, Literal, Never, SupportsIndex, overload, override, type_check_only
 from typing_extensions import TypeVar
 
