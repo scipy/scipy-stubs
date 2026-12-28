@@ -10,7 +10,7 @@ from scipy.io._typing import FileName
 __all__ = ["FortranEOFError", "FortranFile", "FortranFormattingError"]
 
 # excludes `np.void`, because a dtype with a subarray adds dimensions to the output
-type _NonVoid = np.bool | np.number | np.character | np.datetime64 | np.timedelta64
+type _NonVoid = np.bool | npc.number | np.character | np.datetime64 | np.timedelta64
 
 ###
 
