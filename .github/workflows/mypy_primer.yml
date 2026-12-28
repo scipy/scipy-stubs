@@ -66,7 +66,7 @@ jobs:
             --old v${MYPY_VERSION} \
             --old-prepend-path old \
             --output concise \
-            --additional-flags="--hide-error-context --python-version=3.12" \
+            --additional-flags="--hide-error-context --check-untyped-defs --python-version=3.12" \
             --debug > mypy_primer.diff || [ $? -eq 1 ]
 
           # Remove ANSI color codes before uploading
