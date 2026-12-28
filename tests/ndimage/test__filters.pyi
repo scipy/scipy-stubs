@@ -430,6 +430,7 @@ assert_type(vectorized_filter(_f64_2d, _vf_func_nd, size=3, output=_f32_2d), onp
 assert_type(vectorized_filter(_f64_nd, _vf_func_nd, size=3, axes=1), onp.ArrayND[np.float64])
 assert_type(vectorized_filter(_c128_1d, _vf_func_c128, size=3, mode="constant", cval=1j), onp.ArrayND[np.complex128])
 assert_type(vectorized_filter(_f64_2d, _vf_func_nd, size=[3, 3]), onp.ArrayND[np.float64])
+assert_type(vectorized_filter(_f64_2d, _vf_func_nd, size=3, axes=_i64_1d), onp.ArrayND[np.float64])
 assert_type(vectorized_filter(_f64_2d, _vf_func_nd, footprint=[[True, False], [False, True]]), onp.ArrayND[np.float64])
 assert_subtype[onp.ArrayND[np.float32]](vectorized_filter(_f32_2d, np.mean, size=3))
 assert_type(vectorized_filter(_u8_2d, np.sum, size=3), onp.ArrayND[Any])

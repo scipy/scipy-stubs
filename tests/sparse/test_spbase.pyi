@@ -797,8 +797,10 @@ assert_type(_csr_arr.reshape(_shape_3d), sparse.coo_array[_ScalarType, tuple[int
 assert_type(_csr_arr.reshape(_shape_nd), sparse.coo_array[_ScalarType])
 assert_type(_csr_arr.reshape(_shape_list), sparse.coo_array[_ScalarType])
 assert_type(_csr_mat.reshape(3, 2), sparse.coo_matrix[_ScalarType])
+assert_type(_csr_mat.reshape(_i64_1d), sparse.coo_matrix[_ScalarType])
 assert_type(_lil_arr.reshape(3, 2), sparse.lil_array[_ScalarType])
 assert_type(_lil_arr.reshape(_shape_list), sparse.lil_array[_ScalarType])
+assert_type(_lil_arr.reshape(_i64_1d), sparse.lil_array[_ScalarType])
 assert_type(_lil_mat.reshape(3, 2), sparse.lil_matrix[_ScalarType])
 
 ###
