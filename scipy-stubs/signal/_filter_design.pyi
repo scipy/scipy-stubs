@@ -1,4 +1,4 @@
-from _typeshed import Incomplete
+from _typeshed import Incomplete, Unused
 from collections.abc import Callable, Sequence
 from types import ModuleType
 from typing import Any, Literal as L, SupportsIndex, overload
@@ -124,35 +124,35 @@ def findfreqs(num: onp.ToComplex1D, den: onp.ToComplex1D, N: SupportsIndex, kind
 #
 @overload  # array API
 def freqs[ArrayT: XPArray](
-    b: ArrayT, a: XPArray, worN: onp.ToComplex | XPArray | None = 200, plot: Callable[[Any, Any], object] | None = None
+    b: ArrayT, a: XPArray, worN: onp.ToComplex | XPArray | None = 200, plot: Callable[[Any, Any], Unused] | None = None
 ) -> tuple[ArrayT, ArrayT]: ...
 @overload  # ~f64 | ~c128, +c160, worN: real
 def freqs(
     b: _AsF64_1D | onp.ToJustComplex128_1D,
     a: onp.ToComplex1D,
     worN: _WorNReal = 200,
-    plot: Callable[[onp.Array1D[Any], onp.Array1D[Any]], object] | None = None,
+    plot: Callable[[onp.Array1D[Any], onp.Array1D[Any]], Unused] | None = None,
 ) -> tuple[_Float1D, _Complex1D]: ...
 @overload  # ~f32 | ~c64, ~f32 | ~c64, worN: int | ~f32
 def freqs(
     b: onp.ToArray1D[npc.inexact32, npc.inexact32],
     a: onp.ToArray1D[npc.inexact32, npc.inexact32],
     worN: onp.ToJustInt | onp.ToJustFloat32 | onp.ToJustFloat32_1D | None = 200,
-    plot: Callable[[onp.Array1D[Any], onp.Array1D[Any]], object] | None = None,
+    plot: Callable[[onp.Array1D[Any], onp.Array1D[Any]], Unused] | None = None,
 ) -> tuple[onp.Array1D[np.float32], onp.Array1D[np.complex64]]: ...
 @overload  # worN: real, fallback
 def freqs(
     b: onp.ToComplex1D,
     a: onp.ToComplex1D,
     worN: _WorNReal = 200,
-    plot: Callable[[onp.Array1D[Any], onp.Array1D[Any]], object] | None = None,
+    plot: Callable[[onp.Array1D[Any], onp.Array1D[Any]], Unused] | None = None,
 ) -> tuple[onp.Array1D[np.float64 | Any], onp.Array1D[np.complex128 | Any]]: ...
 @overload  # worN: complex
 def freqs(
     b: onp.ToComplex1D,
     a: onp.ToComplex1D,
     worN: _WorNComplex,
-    plot: Callable[[onp.Array1D[Any], onp.Array1D[Any]], object] | None = None,
+    plot: Callable[[onp.Array1D[Any], onp.Array1D[Any]], Unused] | None = None,
 ) -> tuple[_Complex1D, _Complex1D]: ...
 
 #
@@ -172,7 +172,7 @@ def freqz[ArrayT: XPArray](
     a: XPArray | complex = 1,
     worN: onp.ToComplex | XPArray | None = 512,
     whole: onp.ToBool = False,
-    plot: Callable[[Any, Any], object] | None = None,
+    plot: Callable[[Any, Any], Unused] | None = None,
     fs: onp.ToFloat = 6.283185307179586,
     include_nyquist: bool = False,
 ) -> tuple[ArrayT, ArrayT]: ...
@@ -182,7 +182,7 @@ def freqz[ArrayT: XPArray](
     a: ArrayT,
     worN: onp.ToComplex | XPArray | None = 512,
     whole: onp.ToBool = False,
-    plot: Callable[[Any, Any], object] | None = None,
+    plot: Callable[[Any, Any], Unused] | None = None,
     fs: onp.ToFloat = 6.283185307179586,
     include_nyquist: bool = False,
 ) -> tuple[ArrayT, ArrayT]: ...
@@ -192,7 +192,7 @@ def freqz(
     a: _AsC128MaxND = 1,
     worN: onp.ToInt | None = 512,
     whole: onp.ToBool = False,
-    plot: Callable[[_Float1D, _ComplexND], object] | None = None,
+    plot: Callable[[_Float1D, _ComplexND], Unused] | None = None,
     fs: onp.ToFloat = 6.283185307179586,
     include_nyquist: bool = False,
 ) -> tuple[_Float1D, _ComplexND]: ...
@@ -202,7 +202,7 @@ def freqz(
     a: _AsF64MaxND = 1,
     worN: onp.ToComplex | onp.ToComplex1D | None = 512,
     whole: onp.ToBool = False,
-    plot: Callable[[_Float1D, _ComplexND], object] | None = None,
+    plot: Callable[[_Float1D, _ComplexND], Unused] | None = None,
     fs: onp.ToFloat = 6.283185307179586,
     include_nyquist: bool = False,
 ) -> tuple[_Float1D, _ComplexND]: ...
@@ -213,7 +213,7 @@ def freqz(
     *,
     worN: _WorNInexact,
     whole: onp.ToBool = False,
-    plot: Callable[[_Complex1D, _ComplexND], object] | None = None,
+    plot: Callable[[_Complex1D, _ComplexND], Unused] | None = None,
     fs: onp.ToFloat = 6.283185307179586,
     include_nyquist: bool = False,
 ) -> tuple[_Complex1D, _ComplexND]: ...
@@ -223,7 +223,7 @@ def freqz(
     a: _ToC128MaxND,
     worN: _WorNInexact,
     whole: onp.ToBool = False,
-    plot: Callable[[_Complex1D, _ComplexND], object] | None = None,
+    plot: Callable[[_Complex1D, _ComplexND], Unused] | None = None,
     fs: onp.ToFloat = 6.283185307179586,
     include_nyquist: bool = False,
 ) -> tuple[_Complex1D, _ComplexND]: ...
@@ -233,7 +233,7 @@ def freqz(
     a: _ToJustC128MaxND,
     worN: _WorNInexact,
     whole: onp.ToBool = False,
-    plot: Callable[[_Complex1D, _ComplexND], object] | None = None,
+    plot: Callable[[_Complex1D, _ComplexND], Unused] | None = None,
     fs: onp.ToFloat = 6.283185307179586,
     include_nyquist: bool = False,
 ) -> tuple[_Complex1D, _ComplexND]: ...
@@ -243,7 +243,7 @@ def freqz(
     a: onp.ToComplex | onp.ToComplexND = 1,
     worN: onp.ToComplex | onp.ToComplex1D | None = 512,
     whole: onp.ToBool = False,
-    plot: Callable[[onp.Array1D[Any], onp.ArrayND[Any]], object] | None = None,
+    plot: Callable[[onp.Array1D[Any], onp.ArrayND[Any]], Unused] | None = None,
     fs: float = 6.283185307179586,
     include_nyquist: bool = False,
 ) -> tuple[onp.Array1D[np.float64 | Any], onp.ArrayND[np.complex128 | Any]]: ...
