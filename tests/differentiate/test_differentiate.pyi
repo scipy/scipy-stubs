@@ -19,6 +19,8 @@ _f64_0d: np.float64
 _i64_1d: onp.Array1D[np.int64]
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
+_f64_nd: onp.ArrayND[np.float64]
+_f32_nd: onp.ArrayND[np.float32]
 
 _py_f_1d: list[float]
 _f32_1d_list: list[np.float32]
@@ -27,6 +29,7 @@ _tolerances: dict[str, float]
 def _f_f32_0d(x: np.float32) -> np.float32: ...
 def _f_f32_1d(x: onp.Array1D[np.float32]) -> onp.Array1D[np.float32]: ...
 def _f_f32_nd(x: onp.ArrayND[np.float32]) -> onp.ArrayND[np.float32]: ...
+def _f_f32_nd_0d(x: onp.ArrayND[np.float32]) -> np.float32: ...
 def _f_f64_0d(x: np.float64) -> np.float64: ...
 def _f_f64_1d(x: onp.Array1D[np.float64]) -> onp.Array1D[np.float64]: ...
 def _f_f64_nd(x: onp.ArrayND[np.float64]) -> onp.ArrayND[np.float64]: ...
@@ -59,9 +62,7 @@ assert_type(derivative(np.exp, _i64_1d), _DerivativeResultND[np.float64, tuple[i
 assert_type(derivative(np.exp, _py_f_1d), _DerivativeResultND[np.float64, tuple[int]])
 assert_type(derivative(np.exp, _f32_1d_list), _DerivativeResultND[np.float32, tuple[Any, ...]])
 assert_type(jacobian(np.exp, _f32_1d_list), _JacobianResult[np.float32, tuple[int, *tuple[Any, ...]]])
-assert_type(hessian(np.exp, _f32_1d_list), _HessianResult[np.float32, tuple[int, int, *tuple[Any, ...]]])
 assert_type(jacobian(np.exp, _f64_1d), _JacobianResult[np.float64, tuple[int, *tuple[Any, ...]]])
-assert_type(hessian(np.exp, _f64_1d), _HessianResult[np.float64, tuple[int, int, *tuple[Any, ...]]])
 
 assert_type(derivative(_f_f64_0d_arg, 1.0, args=(2.0,)), _DerivativeResult0D[np.float64])
 assert_type(derivative(_f_f64_0d_arg, 1.0, args=2.0), _DerivativeResult0D[np.float64])
@@ -139,18 +140,23 @@ assert_type(jacobian(xp.exp, xp.ones(3)).df, Array)
 ###
 # hessian
 
-assert_type(hessian(_f_f64_nd_0d, _f64_1d), _HessianResult[np.float64, tuple[int, int, *tuple[Any, ...]]])
+assert_type(hessian(_f_f64_nd_0d, _f64_1d), _HessianResult[np.float64, tuple[int, int]])
 assert_type(
     hessian(_f_f64_nd_0d, _f64_1d, tolerances={"atol": 0.1}, maxiter=25, order=10, initial_step=0.05, step_factor=2.5),
-    _HessianResult[np.float64, tuple[int, int, *tuple[Any, ...]]],
+    _HessianResult[np.float64, tuple[int, int]],
 )
 assert_type(hessian(_f_f64_nd_0d, _f64_2d, initial_step=_f64_1d), _HessianResult[np.float64, tuple[int, int, *tuple[Any, ...]]])
-assert_type(hessian(_f_f64_nd_0d, _f64_1d, tolerances=_tolerances), _HessianResult[np.float64, tuple[int, int, *tuple[Any, ...]]])
+assert_type(hessian(_f_f64_nd_0d, _f64_1d, tolerances=_tolerances), _HessianResult[np.float64, tuple[int, int]])
+assert_type(hessian(_f_f64_nd_0d, _py_f_1d), _HessianResult[np.float64, tuple[int, int]])
+assert_type(hessian(_f_f32_nd_0d, _f32_1d), _HessianResult[np.float32, tuple[int, int]])
+assert_type(hessian(_f_f32_nd_0d, _f32_1d_list), _HessianResult[np.float32, tuple[int, int]])
+assert_type(hessian(_f_f64_nd_0d, _f64_nd), _HessianResult[np.float64, tuple[int, int, *tuple[Any, ...]]])
+assert_type(hessian(_f_f32_nd_0d, _f32_nd), _HessianResult[np.float32, tuple[int, int, *tuple[Any, ...]]])
 
 _res_hes = hessian(_f_f64_nd_0d, _f64_1d)
-assert_type(_res_hes.status, onp.ArrayND[np.int32, tuple[int, int, *tuple[Any, ...]]])
-assert_type(_res_hes.error, onp.ArrayND[np.float64, tuple[int, int, *tuple[Any, ...]]])
-assert_type(_res_hes.nfev, onp.ArrayND[np.int64, tuple[int, int, *tuple[Any, ...]]])
-assert_type(_res_hes.success, onp.ArrayND[np.bool, tuple[int, int, *tuple[Any, ...]]])
-assert_type(_res_hes.ddf, onp.ArrayND[np.float64, tuple[int, int, *tuple[Any, ...]]])
+assert_type(_res_hes.status, onp.Array2D[np.int32])
+assert_type(_res_hes.error, onp.Array2D[np.float64])
+assert_type(_res_hes.nfev, onp.Array2D[np.int64])
+assert_type(_res_hes.success, onp.Array2D[np.bool])
+assert_type(_res_hes.ddf, onp.Array2D[np.float64])
 assert_type(hessian(lambda x: xp.sum(x**2, axis=0), xp.ones(3)).ddf, Array)
