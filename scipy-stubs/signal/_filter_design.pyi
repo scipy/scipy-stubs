@@ -126,13 +126,27 @@ def findfreqs(num: onp.ToComplex1D, den: onp.ToComplex1D, N: SupportsIndex, kind
 def freqs[ArrayT: XPArray](
     b: ArrayT, a: XPArray, worN: onp.ToComplex | XPArray | None = 200, plot: Callable[[Any, Any], object] | None = None
 ) -> tuple[ArrayT, ArrayT]: ...
-@overload  # worN: real
+@overload  # ~f64 | ~c128, +c160, worN: real
+def freqs(
+    b: _AsF64_1D | onp.ToJustComplex128_1D,
+    a: onp.ToComplex1D,
+    worN: _WorNReal = 200,
+    plot: Callable[[onp.Array1D[Any], onp.Array1D[Any]], object] | None = None,
+) -> tuple[_Float1D, _Complex1D]: ...
+@overload  # ~f32 | ~c64, ~f32 | ~c64, worN: int | ~f32
+def freqs(
+    b: onp.ToArray1D[npc.inexact32, npc.inexact32],
+    a: onp.ToArray1D[npc.inexact32, npc.inexact32],
+    worN: onp.ToJustInt | onp.ToJustFloat32 | onp.ToJustFloat32_1D | None = 200,
+    plot: Callable[[onp.Array1D[Any], onp.Array1D[Any]], object] | None = None,
+) -> tuple[onp.Array1D[np.float32], onp.Array1D[np.complex64]]: ...
+@overload  # worN: real, fallback
 def freqs(
     b: onp.ToComplex1D,
     a: onp.ToComplex1D,
     worN: _WorNReal = 200,
     plot: Callable[[onp.Array1D[Any], onp.Array1D[Any]], object] | None = None,
-) -> tuple[_Float1D, _Complex1D]: ...
+) -> tuple[onp.Array1D[np.float64 | Any], onp.Array1D[np.complex128 | Any]]: ...
 @overload  # worN: complex
 def freqs(
     b: onp.ToComplex1D,
