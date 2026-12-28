@@ -105,6 +105,8 @@ assert_type(freqs(_f64_1d, _f64_1d, 8.0), tuple[onp.Array1D[np.float64], onp.Arr
 assert_type(freqs(_f64_1d, _f64_1d, 8j), tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128]])
 freqs(_f32_1d, _f32_1d, plot=_plot_f32)
 assert_type(freqs(xp.ones(3), xp.ones(3)), tuple[Array, Array])
+assert_type(freqs(_f32_1d, _f32_1d), tuple[onp.Array1D[np.float32], onp.Array1D[np.complex64]])
+assert_type(freqs(_f32_1d, _f64_1d), tuple[onp.Array1D[np.float64 | Any], onp.Array1D[np.complex128 | Any]])
 
 # freqs_zpk
 assert_type(freqs_zpk(_f64_1d, _f64_1d, _f64), tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]])
