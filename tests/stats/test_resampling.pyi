@@ -1,5 +1,6 @@
 # type-tests for `stats/_resampling.pyi`
 
+from functools import partial
 from typing import Any, assert_type
 
 import array_api_strict as xp
@@ -45,6 +46,7 @@ def _statistic_3d(x: onp.Array3D[np.float64], y: onp.Array3D[np.float64]) -> onp
 def _statistic_nd(x: onp.ArrayND[np.float64], y: onp.ArrayND[np.float64]) -> onp.ArrayND[np.float64]: ...
 def _statistic_union(x: onp.ArrayND[np.float64], y: onp.ArrayND[np.float64]) -> np.float64 | onp.ArrayND[np.float64]: ...
 def _rvs_union(size: tuple[int, ...]) -> np.float64 | onp.ArrayND[np.float64]: ...
+def _rvs_bool(size: tuple[int, ...]) -> onp.ArrayND[np.bool]: ...
 def _rvs_xp(size: tuple[int, ...]) -> Array: ...
 def _rvs_loc(size: tuple[int, ...], loc: float) -> onp.ArrayND[np.float64]: ...
 
@@ -205,3 +207,5 @@ assert_type(power(jarque_bera, _rvs_union, 10), PowerResult[onp.ArrayND[np.float
 assert_type(power(jarque_bera, _rvs_loc, 10, kwargs={"loc": 0.5}), PowerResult[onp.ArrayND[np.float64] | Any])
 assert_type(power(jarque_bera, _rvs_xp, 10), PowerResult[onp.ArrayND[np.float64] | Any])
 assert_type(power(jarque_bera, _rvs_xp, xp.asarray([10, 20])), PowerResult[Array])
+assert_type(power(jarque_bera, partial(np.random.normal, 0.0, 1.0), 10), PowerResult[onp.ArrayND[np.float64] | Any])
+assert_type(power(jarque_bera, _rvs_bool, 10), PowerResult[onp.ArrayND[np.float64] | Any])

@@ -21,7 +21,7 @@ type _PermutationType = Literal["independent", "samples", "pairings"]
 
 type _Statistic = Callable[..., onp.ToFloat | onp.ToFloatND]
 type _XPCallable = Callable[..., XPArray]
-type _PowerRVS = Callable[..., npc.floating | npc.integer | onp.ArrayND[npc.floating | npc.integer] | XPArray]
+type _PowerRVS = Callable[..., onp.ToFloat | onp.ToFloatND | XPArray]
 
 type _JustAnyShape = tuple[Never, Never, Never, Never]
 type _ToFloatArray2ND = onp.ArrayND[npc.floating | npc.integer | np.bool, tuple[int, int, *tuple[Any, ...]]]
