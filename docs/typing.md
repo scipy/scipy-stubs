@@ -80,9 +80,7 @@ from scipy import optimize
 
 
 def cheapest_diet(
-    price: npt.Array1D[np.float64],
-    nutrients: npt.Array2D[np.float64],
-    required: npt.Array1D[np.float64],
+    price: npt.Array1D[np.float64], nutrients: npt.Array2D[np.float64], required: npt.Array1D[np.float64]
 ) -> npt.Array1D[np.float64]:
     res = optimize.linprog(price, A_ub=-nutrients, b_ub=-required)
     if res.x is None:
@@ -178,10 +176,7 @@ import numpy.typing as npt
 from scipy.interpolate import CubicSpline
 
 
-def smooth_path(
-    times: npt.Array1D[np.float64],
-    waypoints: npt.Array2D[np.float64],
-) -> CubicSpline[np.float64, tuple[int]]:
+def smooth_path(times: npt.Array1D[np.float64], waypoints: npt.Array2D[np.float64]) -> CubicSpline[np.float64, tuple[int]]:
     return CubicSpline(times, waypoints, bc_type="clamped")
 
 
