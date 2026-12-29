@@ -203,3 +203,12 @@ jobs:
         run: >
           uv run --group=runtime
           pytest --quiet --tb=short --numprocesses=auto --dist=worksteal scripts/runtime_typetest.py
+
+      - name: runtime typetest (PyTorch)
+        env:
+          ARRAY_API: torch
+          OMP_NUM_THREADS: 1
+          OPENBLAS_NUM_THREADS: 1
+        run: >
+          uv run --group=torch
+          pytest --quiet --tb=short --numprocesses=auto --dist=worksteal scripts/runtime_typetest.py::test_runtime
