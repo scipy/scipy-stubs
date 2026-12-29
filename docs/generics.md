@@ -10,6 +10,7 @@ The `scipy` column shows the first SciPy version in which the class is also
 
 In the type parameters, `f64`, `c128`, and `ld` stand for `np.float64`, `np.complex128`, and `np.longdouble`, the other
 names are abstract NumPy scalar types, and `(int, ...)` is a shape: a tuple of integers.
+`Array` is an [array API](array-api.md) type such as `torch.Tensor`, and `None` stands for NumPy there.
 Rows in *italics* are older signatures.
 
 ## `scipy.cluster.hierarchy`
@@ -142,10 +143,13 @@ Here, `Z` and `P` don't accept half and extended precision.
 
 ## `scipy.spatial.transform`
 
-| generic type                                                                                                                        | `scipy-stubs` | `scipy`  |
-| ----------------------------------------------------------------------------------------------------------------------------------- | ------------- | -------- |
-| [`Rotation[S: (int, ...)]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.Rotation.html)             | `>=1.17.1.1`  | `>=1.18` |
-| [`RigidTransform[S: (int, ...)]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.RigidTransform.html) | `>=1.17.1.1`  | `>=1.18` |
+| generic type                                                                                                                                                 | `scipy-stubs` | `scipy`  |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------- | -------- |
+| *[`Rotation[S: (int, ...)]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.Rotation.html)*                                    | `>=1.17.1.1`  | `>=1.18` |
+| [`Rotation[S: (int, ...), A: Array or None = None]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.Rotation.html)             | `>=2.0.0.0`   | `>=1.18` |
+| *[`RigidTransform[S: (int, ...)]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.RigidTransform.html)*                        | `>=1.17.1.1`  | `>=1.18` |
+| [`RigidTransform[S: (int, ...), A: Array or None = None]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.RigidTransform.html) | `>=2.0.0.0`   | `>=1.18` |
+| [`Slerp[A: Array or None = None]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.Slerp.html)                                  | `>=2.0.0.0`   |          |
 
 ## `scipy.stats`
 
