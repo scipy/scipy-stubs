@@ -103,6 +103,7 @@ assert_type(qr(xp.eye(3), mode="r"), tuple[Array])
 assert_type(qr(xp.eye(3), mode="r", pivoting=True), tuple[Array, Array])
 assert_type(qr(xp.eye(3), mode="raw"), tuple[tuple[Array, Array], Array])
 assert_type(qr(xp.eye(3), mode="raw", pivoting=True), tuple[tuple[Array, Array], Array, Array])
+assert_type(qr(_f64_2d, lwork=None), tuple[Any, ...])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 ###
 # qr_multiply
@@ -207,3 +208,4 @@ assert_type(rq(_f32_3d, mode="r"), onp.ArrayND[np.float32])
 assert_type(rq(_c64_3d, mode="r"), onp.ArrayND[np.complex64])
 assert_type(rq(xp.eye(3)), tuple[Array, Array])
 assert_type(rq(xp.eye(3), mode="r"), Array)
+assert_type(rq(_f64_2d, lwork=None), Any)  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]

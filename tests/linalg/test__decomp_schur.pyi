@@ -138,6 +138,7 @@ assert_type(schur(_py_f_2d, output="c"), _Res2_ND[np.complex128])
 assert_type(schur(_py_c_2d), _Res2_ND[np.complex128])
 assert_type(schur(xp.eye(3)), tuple[Array, Array])
 assert_type(schur(xp.eye(3), sort="lhp"), tuple[Array, Array, Array])
+assert_type(schur(_f64_2d, lwork=None), tuple[Any, ...])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 ###
 # rsf2csf

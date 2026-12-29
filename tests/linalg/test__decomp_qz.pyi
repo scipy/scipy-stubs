@@ -72,6 +72,7 @@ assert_type(qz(_f80_2d, _f80_2d, "complex"), _Tuple4[onp.ArrayND[np.float64 | An
 assert_subtype[_Tuple4[onp.ArrayND[np.float64]]](qz(_any_2d, _any_2d))
 assert_subtype[_Tuple4[onp.ArrayND[np.complex128]]](qz(_any_2d, _any_2d, "complex"))
 assert_type(qz(xp.eye(3), xp.eye(3)), _Tuple4[Array])
+assert_type(qz(_f64_2d, _f64_2d, lwork=None), _Tuple4[onp.ArrayND[np.float64 | Any]])  # pyright:ignore[reportDeprecated] # pyrefly:ignore[deprecated]
 
 ###
 # ordqz

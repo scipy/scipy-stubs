@@ -225,6 +225,19 @@ def qz(
     overwrite_b: bool = False,
     check_finite: bool = True,
 ) -> _Tuple4[onp.ArrayND[np.complex128 | Any]]: ...
+@overload  # lwork=<given>
+@deprecated("The `lwork` keyword is deprecated and will be removed in SciPy 2.2.0.")
+def qz(
+    A: onp.ToComplexND,
+    B: onp.ToComplexND,
+    output: _Output = "real",
+    *,
+    lwork: int | None,
+    sort: None = None,
+    overwrite_a: bool = False,
+    overwrite_b: bool = False,
+    check_finite: bool = True,
+) -> _Tuple4[onp.ArrayND[np.float64 | Any]]: ...
 
 #
 @overload  # +f64, +f64
