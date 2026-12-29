@@ -284,11 +284,8 @@ assert_type(Slerp(xp.arange(4.0), _rot_xp)(xp.ones(2)), Rotation[tuple[Any, ...]
 
 # properties
 
-assert_type(_slerp.times, onp.Array1D[np.float64])
-assert_type(Slerp(xp.arange(4.0), _rot_xp).times, Array)
-assert_type(_slerp.timedelta, onp.Array1D[np.float64])
-assert_type(Slerp(xp.arange(4.0), _rot_xp).timedelta, Array)
+assert_type(_slerp.times, onp.Array1D[np.float64] | Any)
+assert_type(_slerp.timedelta, onp.Array1D[np.float64] | Any)
 assert_type(_slerp.rotations, Rotation[tuple[int]])
 assert_type(Slerp(xp.arange(4.0), _rot_xp).rotations, Rotation[tuple[int], Array])
-assert_type(_slerp.rotvecs, onp.Array2D[np.float64])
-assert_type(Slerp(xp.arange(4.0), _rot_xp).rotvecs, Array)
+assert_type(_slerp.rotvecs, onp.Array2D[np.float64] | Any)

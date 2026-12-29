@@ -1,6 +1,6 @@
 from collections.abc import Iterator, Sequence
 from types import EllipsisType, GenericAlias, ModuleType
-from typing import Any, Final, Generic, Literal as L, Never, Self, SupportsIndex, overload, override, type_check_only
+from typing import Any, Final, Generic, Literal as L, Never, Self, SupportsIndex, overload, override
 from typing_extensions import TypeVar, deprecated
 
 import numpy as np
@@ -611,19 +611,11 @@ class Rotation(Generic[_ShapeT_co, _ArrayT_co]):
         return_sensitivity: L[True],
     ) -> tuple[Rotation[tuple[()]], np.float64, onp.Array2D[np.float64]]: ...
 
-# emulates an overloaded read-only attribute
-@type_check_only
-class _SlerpArray[NumPyT]:
-    @overload
-    def __get__(self, obj: Slerp, tp: type | None = None, /) -> NumPyT: ...
-    @overload  # array API
-    def __get__[ArrayT: XPArray](self, obj: Slerp[ArrayT], tp: type | None = None, /) -> ArrayT: ...
-
 class Slerp(Generic[_ArrayT_co]):
-    times: _SlerpArray[onp.Array1D[np.float64]]
-    timedelta: _SlerpArray[onp.Array1D[np.float64]]
+    times: Final[onp.Array1D[np.float64] | Any]
+    timedelta: Final[onp.Array1D[np.float64] | Any]
     rotations: Rotation[tuple[int], _ArrayT_co]
-    rotvecs: _SlerpArray[onp.Array2D[np.float64]]
+    rotvecs: Final[onp.Array2D[np.float64] | Any]
 
     def __init__(self, /, times: onp.ToFloat1D | XPArray, rotations: Rotation[tuple[int], _ArrayT_co]) -> None: ...
 
