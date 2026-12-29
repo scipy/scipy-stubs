@@ -454,6 +454,17 @@ def qr(
     pivoting: onp.ToTrue,
     check_finite: bool = True,
 ) -> tuple[_Tuple2[onp.ArrayND[np.float64 | Any]], onp.ArrayND[np.float64 | Any], onp.ArrayND[np.int32]]: ...
+@overload  # lwork=<given>
+@deprecated("The `lwork` keyword is deprecated and will be removed in SciPy 2.1.0.")
+def qr(
+    a: onp.ToComplexND,
+    overwrite_a: bool = False,
+    *,
+    lwork: int | None,
+    mode: _ModeFullEcon | _ModeR | _ModeRaw = "full",
+    pivoting: bool = False,
+    check_finite: bool = True,
+) -> tuple[Any, ...]: ...
 
 #
 @overload  # array API
@@ -944,3 +955,13 @@ def rq(
 def rq(
     a: onp.ToComplexND, overwrite_a: bool = False, lwork: _NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
 ) -> onp.ArrayND[np.float64 | Any]: ...
+@overload  # lwork=<given>
+@deprecated("The `lwork` keyword is deprecated and will be removed in SciPy 2.2.0.")
+def rq(
+    a: onp.ToComplexND,
+    overwrite_a: bool = False,
+    *,
+    lwork: int | None,
+    mode: _ModeFullEcon | _ModeR = "full",
+    check_finite: bool = True,
+) -> Any: ...

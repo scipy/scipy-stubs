@@ -1,5 +1,6 @@
 from collections.abc import Callable
 from typing import Any, Literal, Never, overload
+from typing_extensions import deprecated
 
 import numpy as np
 import optype as op
@@ -487,6 +488,17 @@ def schur(
     sort: _Sort,
     check_finite: bool = True,
 ) -> _Tuple2iAny[onp.ArrayND[np.float64 | Any]]: ...
+@overload  # lwork=<given>
+@deprecated("The `lwork` keyword is deprecated and will be removed in SciPy 2.2.0.")
+def schur(
+    a: onp.ToComplexND,
+    output: _Output = "real",
+    *,
+    lwork: int | None,
+    overwrite_a: bool = False,
+    sort: _Sort | None = None,
+    check_finite: bool = True,
+) -> tuple[Any, ...]: ...
 
 # will raise for dtypes that don't have character code in `ilfdFD`
 @overload  # array API
