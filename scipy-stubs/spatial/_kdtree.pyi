@@ -25,6 +25,8 @@ class Rectangle(Generic[_FloatT_co]):
     mins: onp.Array1D[_FloatT_co]
     m: Final[int]
 
+    @overload  # ~f64, _  (workaround)
+    def __init__(self: Rectangle[np.float64], /, maxes: onp.ToJustFloat64_1D, mins: onp.ToFloat1D) -> None: ...
     @overload  # ~f32, ~f32
     def __init__(self: Rectangle[np.float32], /, maxes: onp.ToJustFloat32_1D, mins: onp.ToJustFloat32_1D) -> None: ...
     @overload  # fallback

@@ -274,6 +274,10 @@ def correlation(
 def correlation(
     u: onp.ToFloatND, v: _ToFloatStrictND, w: onp.ToFloatND | None = None, centered: bool = True
 ) -> np.float64 | Any: ...
+@overload  # 1d ~f64, 1d  (workaround)
+def correlation(
+    u: onp.ToJustFloat64Strict1D, v: onp.ToFloatStrict1D, w: onp.ToFloatStrict1D | None = None, centered: bool = True
+) -> np.float64: ...
 @overload  # 1d ~f32, 1d ~f32
 def correlation(
     u: onp.ToJustFloat32Strict1D, v: onp.ToJustFloat32Strict1D, w: None = None, centered: bool = True
@@ -294,6 +298,8 @@ def cosine[ArrayT: XPArray](u: ArrayT, v: XPArray, w: XPArray | None = None) -> 
 def cosine(u: _ToFloatStrictND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
 @overload  # nd, ?d  (workaround)
 def cosine(u: onp.ToFloatND, v: _ToFloatStrictND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
+@overload  # 1d ~f64, 1d  (workaround)
+def cosine(u: onp.ToJustFloat64Strict1D, v: onp.ToFloatStrict1D, w: onp.ToFloatStrict1D | None = None) -> np.float64: ...
 @overload  # 1d ~f32, 1d ~f32
 def cosine(u: onp.ToJustFloat32Strict1D, v: onp.ToJustFloat32Strict1D, w: None = None) -> np.float32: ...
 @overload  # 1d, 1d
@@ -308,6 +314,8 @@ def mahalanobis[ArrayT: XPArray](u: ArrayT, v: XPArray, VI: XPArray) -> ArrayT: 
 def mahalanobis(u: _ToFloatStrictND, v: onp.ToFloatND, VI: onp.ToFloatND) -> np.float64 | Any: ...
 @overload  # nd, ?d  (workaround)
 def mahalanobis(u: onp.ToFloatND, v: _ToFloatStrictND, VI: onp.ToFloatND) -> np.float64 | Any: ...
+@overload  # 1d ~f64, 1d  (workaround)
+def mahalanobis(u: onp.ToJustFloat64Strict1D, v: onp.ToFloatStrict1D, VI: onp.ToFloatStrict2D) -> np.float64: ...
 @overload  # 1d ~f32, 1d ~f32
 def mahalanobis(u: onp.ToJustFloat32Strict1D, v: onp.ToJustFloat32Strict1D, VI: onp.ToJustFloat32Strict2D) -> np.float32: ...
 @overload  # 1d, 1d
@@ -322,6 +330,8 @@ def sokalsneath[ArrayT: XPArray](u: ArrayT, v: XPArray, w: XPArray | None = None
 def sokalsneath(u: _ToFloatStrictND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
 @overload  # nd, ?d  (workaround)
 def sokalsneath(u: onp.ToFloatND, v: _ToFloatStrictND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
+@overload  # 1d ~f64, 1d  (workaround)
+def sokalsneath(u: onp.ToJustFloat64Strict1D, v: onp.ToFloatStrict1D, w: onp.ToFloatStrict1D | None = None) -> np.float64: ...
 @overload  # 1d ~f32, 1d ~f32
 def sokalsneath(
     u: onp.ToJustFloat32Strict1D, v: onp.ToJustFloat32Strict1D, w: onp.ToJustFloat32Strict1D | None = None
@@ -372,6 +382,15 @@ def jensenshannon[ShapeT: tuple[int, ...]](
     axis: int = 0,
     keepdims: Literal[True],
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
+@overload  # 1d ~f64, 1d, keepdims=False  (workaround)
+def jensenshannon(
+    p: onp.ToJustFloat64Strict1D,
+    q: onp.ToFloatStrict1D,
+    base: onp.ToFloat | None = None,
+    *,
+    axis: int = 0,
+    keepdims: Literal[False] = False,
+) -> np.float64: ...
 @overload  # 1d ~f32, keepdims=False
 def jensenshannon(
     p: onp.ToJustFloat32Strict1D,
@@ -393,6 +412,15 @@ def jensenshannon(
 @overload  # 1d, keepdims=True
 def jensenshannon(
     p: onp.ToFloatStrict1D, q: onp.ToFloatStrict1D, base: onp.ToFloat | None = None, *, axis: int = 0, keepdims: Literal[True]
+) -> onp.Array1D[np.float64]: ...
+@overload  # 2d ~f64, 2d, keepdims=False  (workaround)
+def jensenshannon(
+    p: onp.ToJustFloat64Strict2D,
+    q: onp.ToFloatStrict2D,
+    base: onp.ToFloat | None = None,
+    *,
+    axis: int,
+    keepdims: Literal[False] = False,
 ) -> onp.Array1D[np.float64]: ...
 @overload  # 2d ~f32, keepdims=False
 def jensenshannon(
@@ -466,6 +494,10 @@ def chebyshev[ArrayT: XPArray](u: ArrayT, v: XPArray, w: XPArray | None = None) 
 def chebyshev(u: _ToComplexStrictND, v: onp.ToComplexND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
 @overload  # nd, ?d  (workaround)
 def chebyshev(u: onp.ToComplexND, v: _ToComplexStrictND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
+@overload  # 1d ~f64 | ~c128, 1d  (workaround)
+def chebyshev(
+    u: onp.ToJustFloat64Strict1D | onp.ToJustComplex128Strict1D, v: onp.ToComplexStrict1D, w: onp.ToFloatStrict1D | None = None
+) -> np.float64: ...
 @overload  # 1d ~f32 | ~c64, 1d ~f32 | ~c64
 def chebyshev(
     u: onp.ToJustFloat32Strict1D | onp.ToJustComplex64Strict1D,
@@ -484,6 +516,8 @@ def cityblock[ArrayT: XPArray](u: ArrayT, v: XPArray, w: XPArray | None = None) 
 def cityblock(u: _ToFloatStrictND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
 @overload  # nd, ?d  (workaround)
 def cityblock(u: onp.ToFloatND, v: _ToFloatStrictND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
+@overload  # 1d ~f64, 1d  (workaround)
+def cityblock(u: onp.ToJustFloat64Strict1D, v: onp.ToFloatStrict1D, w: onp.ToFloatStrict1D | None = None) -> np.float64: ...
 @overload  # 1d ~f32, 1d ~f32
 def cityblock(u: onp.ToJustFloat32Strict1D, v: onp.ToJustFloat32Strict1D, w: None = None) -> np.float32: ...
 @overload  # 1d, 1d
@@ -498,6 +532,8 @@ def dice[ArrayT: XPArray](u: ArrayT, v: XPArray, w: XPArray | None = None) -> Ar
 def dice(u: _ToFloatStrictND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
 @overload  # nd, ?d  (workaround)
 def dice(u: onp.ToFloatND, v: _ToFloatStrictND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
+@overload  # 1d ~f64, 1d  (workaround)
+def dice(u: onp.ToJustFloat64Strict1D, v: onp.ToFloatStrict1D, w: onp.ToFloatStrict1D | None = None) -> np.float64: ...
 @overload  # 1d ~f32, 1d ~f32
 def dice(
     u: onp.ToJustFloat32Strict1D, v: onp.ToJustFloat32Strict1D, w: onp.ToJustFloat32Strict1D | None = None
@@ -533,6 +569,8 @@ def jaccard[ArrayT: XPArray](u: ArrayT, v: XPArray, w: XPArray | None = None) ->
 def jaccard(u: _ToFloatStrictND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
 @overload  # nd, ?d  (workaround)
 def jaccard(u: onp.ToFloatND, v: _ToFloatStrictND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
+@overload  # 1d ~f64, 1d  (workaround)
+def jaccard(u: onp.ToJustFloat64Strict1D, v: onp.ToFloatStrict1D, w: onp.ToFloatStrict1D | None = None) -> np.float64: ...
 @overload  # 1d ~f32, 1d ~f32
 def jaccard(
     u: onp.ToJustFloat32Strict1D, v: onp.ToJustFloat32Strict1D, w: onp.ToJustFloat32Strict1D | None = None
@@ -549,6 +587,8 @@ def rogerstanimoto[ArrayT: XPArray](u: ArrayT, v: XPArray, w: XPArray | None = N
 def rogerstanimoto(u: _ToFloatStrictND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
 @overload  # nd, ?d  (workaround)
 def rogerstanimoto(u: onp.ToFloatND, v: _ToFloatStrictND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
+@overload  # 1d ~f64, 1d  (workaround)
+def rogerstanimoto(u: onp.ToJustFloat64Strict1D, v: onp.ToFloatStrict1D, w: onp.ToFloatStrict1D | None = None) -> np.float64: ...
 @overload  # 1d ~f32, 1d ~f32
 def rogerstanimoto(
     u: onp.ToJustFloat32Strict1D, v: onp.ToJustFloat32Strict1D, w: onp.ToJustFloat32Strict1D | None = None
@@ -565,6 +605,8 @@ def russellrao[ArrayT: XPArray](u: ArrayT, v: XPArray, w: XPArray | None = None)
 def russellrao(u: _ToFloatStrictND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
 @overload  # nd, ?d  (workaround)
 def russellrao(u: onp.ToFloatND, v: _ToFloatStrictND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
+@overload  # 1d ~f64, 1d  (workaround)
+def russellrao(u: onp.ToJustFloat64Strict1D, v: onp.ToFloatStrict1D, w: onp.ToFloatStrict1D | None = None) -> np.float64: ...
 @overload  # 1d ~f32, 1d ~f32
 def russellrao(
     u: onp.ToJustFloat32Strict1D, v: onp.ToJustFloat32Strict1D, w: onp.ToJustFloat32Strict1D | None = None
@@ -593,6 +635,8 @@ def yule[ArrayT: XPArray](u: ArrayT, v: XPArray, w: XPArray | None = None) -> Ar
 def yule(u: _ToFloatStrictND, v: onp.ToFloatND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
 @overload  # nd, ?d  (workaround)
 def yule(u: onp.ToFloatND, v: _ToFloatStrictND, w: onp.ToFloatND | None = None) -> np.float64 | Any: ...
+@overload  # 1d ~f64, 1d  (workaround)
+def yule(u: onp.ToJustFloat64Strict1D, v: onp.ToFloatStrict1D, w: onp.ToFloatStrict1D | None = None) -> np.float64: ...
 @overload  # 1d ~f32, 1d ~f32
 def yule(
     u: onp.ToJustFloat32Strict1D, v: onp.ToJustFloat32Strict1D, w: onp.ToJustFloat32Strict1D | None = None
