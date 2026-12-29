@@ -245,6 +245,7 @@ from ._ufuncs import (
     yve,
     zetac,
 )
+from scipy._typing import XPArray
 
 __all__ = [
     "agm",
@@ -498,6 +499,8 @@ __all__ = [
 type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
 
 #
+@overload  # array API
+def sinc[ArrayT: XPArray](x: ArrayT) -> ArrayT: ...
 @overload
 def sinc[InexactT: npc.inexact](x: InexactT) -> InexactT: ...
 @overload
