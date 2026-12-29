@@ -1,0 +1,41 @@
+# Array API
+
+Many SciPy functions
+[accept arrays from other libraries](https://docs.scipy.org/doc/scipy/dev/api-dev/array_api.html), such as PyTorch
+tensors, and return the same kind of array.
+`scipy-stubs` supports this for most of those functions.
+Before SciPy 2.0, you also have to set the environment variable `SCIPY_ARRAY_API=1` before importing SciPy.
+
+```python
+import torch
+from scipy import signal
+
+
+def envelope(x: torch.Tensor) -> torch.Tensor:
+    return signal.hilbert(x).abs()
+```
+
+## Supported libraries
+
+| library                                                      | result for array input                                         |
+| ------------------------------------------------------------ | -------------------------------------------------------------- |
+| [NumPy](https://numpy.org/)                                  | NumPy array, with its dtype and often its number of dimensions |
+| [PyTorch](https://pytorch.org/)                              | `torch.Tensor`                                                 |
+| [array-api-strict](https://data-apis.org/array-api-strict/)  | its `Array` type                                               |
+| [CuPy](https://cupy.dev/)                                    | `Any`, because CuPy has no type annotations                    |
+| [JAX](https://docs.jax.dev/), [Dask](https://docs.dask.org/) | not supported: an error, or incorrectly a NumPy array          |
+
+Other libraries work if their array type has a `__dlpack_device__` method that is annotated to return a
+`tuple[IntEnum, int]`.
+JAX will be supported once [jax-ml/jax#43804](https://github.com/jax-ml/jax/pull/43804) is released.
+
+SciPy doesn't support every library in every function.
+The stubs don't know about this, so check the notes in the SciPy documentation of the function.
+
+## Limitations
+
+- Only the type of the array is known, not its dtype, number of dimensions, or device.
+- Classes, such as `CubicSpline`, `Rotation`, and `LinearOperator`, are only annotated for NumPy.
+  The same goes for some functions, such as `signal.butter` and `signal.firwin`.
+- Mixing libraries, as in `linalg.solve(tensor, ndarray)`, raises an error at runtime, but isn't reported by type
+  checkers.

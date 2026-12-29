@@ -1,0 +1,68 @@
+[project]
+site_name = "scipy-stubs"
+site_url = "https://scipy.github.io/scipy-stubs/"
+site_description = "The official type stubs for SciPy"
+repo_url = "https://github.com/scipy/scipy-stubs"
+repo_name = "scipy/scipy-stubs"
+copyright = "© The SciPy community."
+extra_css = ["scipy.css"]
+strict = true
+nav = [
+  { "Getting started" = "getting-started.md" },
+  { "Typing guide" = "typing.md" },
+  { "Reference" = [
+    { "Generic types" = "generics.md" },
+    { "Type checkers" = "checkers.md" },
+    { "Array API" = "array-api.md" },
+  ] },
+  { "About" = [
+    { "FAQ" = "faq.md" },
+    { "Used by" = "used-by.md" },
+  ] },
+  { "Release notes" = "https://github.com/scipy/scipy-stubs/releases" },
+  { "SciPy docs" = "https://docs.scipy.org/doc/scipy/" },
+]
+
+[project.theme]
+# from https://github.com/scipy/scipy (BSD-3-Clause, Copyright (c) 2003 SciPy Developers)
+logo = "logo.svg"
+favicon = "logo.svg"
+font = false
+icon.repo = "fontawesome/brands/github"
+features = [
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "navigation.top",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+primary = "custom"
+accent = "custom"
+toggle = { icon = "lucide/sun-moon", name = "Switch to light mode" }
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "custom"
+accent = "custom"
+toggle = { icon = "lucide/sun", name = "Switch to dark mode" }
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "custom"
+accent = "custom"
+toggle = { icon = "lucide/moon", name = "Switch to system preference" }
+
+[project.markdown_extensions]
+attr_list = {}
+md_in_html = {}
+toc.permalink = true
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.superfences = {}
+
+[project.plugins.gh-admonitions]

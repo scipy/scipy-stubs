@@ -116,9 +116,14 @@ pyright: OK ✔ in 17.06 seconds
 
 ## Documentation
 
-All [documentation] lives in the `README.md`. Please read it carefully before proposing
-any changes. Ensure that the markdown is formatted correctly with
-[dprint][dprint] by running:
+The documentation lives in the `docs/` directory, and is built with
+[Zensical](https://zensical.org/). To preview it, run:
+
+```shell
+uv run --only-group=docs zensical serve
+```
+
+Ensure that the markdown is formatted correctly with [dprint][dprint] by running:
 
 ```shell
 uv run dprint fmt
