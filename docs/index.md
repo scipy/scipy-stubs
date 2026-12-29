@@ -7,6 +7,9 @@ hide: [navigation, toc]
 The official type stubs for [SciPy](https://scipy.org/).
 They tell type checkers and IDEs what SciPy functions accept and return, including array shapes and dtypes.
 
+This site only covers the types.
+To learn how to use SciPy itself, see the [SciPy documentation](https://docs.scipy.org/doc/scipy/).
+
 ```bash
 uv add --dev scipy-stubs
 ```
