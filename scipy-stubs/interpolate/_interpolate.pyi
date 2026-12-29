@@ -179,13 +179,13 @@ class _PPolyBase(Generic[_CT_co, _ShapeT_co, _ArrayT_co]):
     @property
     def c[CT](self: _HasSplineArrays[Any, CT], /) -> CT: ...
     @c.setter
-    def c(self, c: onp.ToArrayND[complex, npc.inexact64] | XPArray, /) -> None: ...
+    def c(self, c: onp.ToComplexND | XPArray, /) -> None: ...
 
     #
     @property
     def x[XT](self: _HasSplineArrays[XT, Any], /) -> XT: ...
     @x.setter
-    def x(self, x: onp.ToArray1D[float, npc.floating64] | XPArray, /) -> None: ...
+    def x(self, x: onp.ToFloat1D | XPArray, /) -> None: ...
 
     #
     @classmethod
@@ -522,7 +522,7 @@ class BPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_
         cls,
         xi: ArrayT,
         yi: XPArray | list[ArrayT] | tuple[ArrayT, ...],
-        orders: onp.ToInt | onp.ToInt1D | None = None,
+        orders: onp.ToInt | onp.ToInt1D | XPArray | None = None,
         extrapolate: _Extrapolate | None = None,
     ) -> BPoly[Any, ShapeND, ArrayT]: ...
     @overload

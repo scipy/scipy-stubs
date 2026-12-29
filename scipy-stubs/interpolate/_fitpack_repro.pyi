@@ -164,7 +164,7 @@ def make_splrep[ArrayT: XPArray](
     t: None = None,
     nest: onp.ToJustInt | None = None,
     bc_type: _BCType | None = None,
-) -> BSpline[np.float64, ArrayT]: ...
+) -> BSpline[Any, ArrayT]: ...
 @overload
 def make_splrep(
     x: onp.ToFloat1D,
@@ -194,7 +194,7 @@ def make_splprep[ArrayT: XPArray](
     t: None = None,
     nest: onp.ToJustInt | None = None,
     bc_type: _BCType | None = None,
-) -> tuple[BSpline[np.float64, ArrayT], ArrayT]: ...
+) -> tuple[BSpline[Any, ArrayT], ArrayT]: ...
 @overload
 def make_splprep(
     x: onp.ToFloat2D,

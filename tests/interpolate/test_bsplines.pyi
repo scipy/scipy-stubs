@@ -46,6 +46,7 @@ assert_type(_spl_xp.derivative(), BSpline[Any, Array])
 assert_type(_spl_xp.integrate(4.0, 5.0), Array)
 assert_type(_spl_xp.insert_knot(4.5), BSpline[Any, Array])
 assert_type(BSpline.basis_element(xp.arange(5.0)), BSpline[np.float64, Array])
+assert_type(BSpline.design_matrix(xp.arange(3.0, 6.0), xp.arange(12.0), 3), csr_array[np.float64, tuple[int, int]])
 
 ###
 # make_interp_spline

@@ -54,13 +54,13 @@ class BSpline(Generic[_CT_co, _ArrayT_co]):
     @property
     def t[TT](self: _HasSplineArrays[TT, Any], /) -> TT: ...
     @t.setter
-    def t(self, t: onp.ToArray1D[float, npc.floating64] | XPArray, /) -> None: ...
+    def t(self, t: onp.Array1D[np.float64] | XPArray, /) -> None: ...
 
     #
     @property
     def c[CT](self: _HasSplineArrays[Any, CT], /) -> CT: ...
     @c.setter
-    def c(self, c: onp.ToArrayND[complex, npc.inexact64] | XPArray, /) -> None: ...
+    def c(self, c: onp.Array[tuple[int, *tuple[Any, ...]], _CT_co] | XPArray, /) -> None: ...  # ty: ignore[invalid-generic-class]
 
     #
     @property
@@ -186,13 +186,15 @@ class BSpline(Generic[_CT_co, _ArrayT_co]):
     ) -> BSpline[CT]: ...
 
     #
+    @overload
     @classmethod
     def design_matrix(
-        cls,
-        x: onp.ToFloat | onp.ToFloat1D | XPArray,
-        t: onp.ToFloat1D | XPArray,
-        k: SupportsIndex,
-        extrapolate: _Extrapolate = False,
+        cls, x: onp.ToFloat | onp.ToFloat1D, t: onp.ToFloat1D, k: SupportsIndex, extrapolate: _Extrapolate = False
+    ) -> csr_array[np.float64, tuple[int, int]]: ...
+    @overload  # array API
+    @classmethod
+    def design_matrix(
+        cls, x: onp.ToFloat | XPArray, t: XPArray, k: SupportsIndex, extrapolate: _Extrapolate = False
     ) -> csr_array[np.float64, tuple[int, int]]: ...
 
 #
