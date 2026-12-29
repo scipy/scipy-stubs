@@ -221,6 +221,8 @@ def _build_scipy(tp: TypeForm[object], cls: type, profile: _Profile) -> object:
         ndim = _build_ndim(shape, profile._replace(ndim=2))
         return cls(_build_array(ndim, _build_dtype(dtype), profile))
     if issubclass(cls, (Rotation, RigidTransform)):
+        if args[1:]:
+            return Rotation.from_quat(importlib.import_module(_ARRAY_API).eye(4))
         shape = (profile.size,) * (_build_ndim(args[0], profile) if args else 1)
         return cls.identity(shape=shape)
     raise _UnsupportedError(cls)
@@ -399,7 +401,9 @@ def _find_assertions() -> Iterator[tuple[str, _Assertion]]:
                     ast.Call(ast.Subscript(ast.Name("assert_subtype"), tp), [expr])
                 ):
                     assertion = _Assertion(path, ast.unparse(expr), ast.unparse(tp))
-                    if _ARRAY_API == _STRICT or re.search(r"\bxp\b", assertion.expr):
+                    if _ARRAY_API == _STRICT or re.search(
+                        r"(\b|_)xp\b", assertion.expr
+                    ):
                         yield f"{name}:{node.lineno}", assertion
                 case _:
                     pass
