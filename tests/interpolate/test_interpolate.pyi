@@ -2,11 +2,13 @@
 
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 from optype.test import assert_subtype
 
-from scipy.interpolate import BPoly, BSpline, CubicSpline, NdPPoly, PPoly, interp1d, lagrange  # pyrefly:ignore[deprecated]
+from scipy.interpolate import BPoly, BSpline, CubicSpline, NdPPoly, PPoly, interp1d, lagrange, make_interp_spline  # pyrefly:ignore[deprecated]
 
 ###
 
@@ -28,6 +30,8 @@ _f64_c128_2d: onp.Array2D[np.float64 | np.complex128]
 _bspline: BSpline[np.float64]
 _bpoly: BPoly[np.float64]
 _bpoly_c: BPoly[np.complex128, tuple[()]]
+_ppoly_0d_xp: PPoly[np.float64, tuple[()], Array]
+_bpoly_0d_xp: BPoly[np.float64, tuple[()], Array]
 
 ###
 # PPoly
@@ -75,6 +79,21 @@ class _SubPPoly(PPoly[np.float64]): ...
 
 assert_type(_SubPPoly.from_bernstein_basis(_bpoly_c), PPoly[np.complex128, tuple[()]])
 
+assert_type(PPoly(xp.ones((3, 7)), xp.arange(8.0)), PPoly[Any, tuple[Any, ...], Array])
+assert_type(PPoly.construct_fast(xp.ones((3, 7)), xp.arange(8.0)), PPoly[Any, tuple[Any, ...], Array])
+assert_type(PPoly.from_spline(make_interp_spline(xp.arange(8.0), xp.arange(8.0))), PPoly[np.float64, tuple[Any, ...], Array])
+assert_type(PPoly.from_spline((xp.arange(12.0), xp.ones(8), 3)), PPoly[np.float64, tuple[Any, ...], Array])
+assert_type(PPoly.from_bernstein_basis(_bpoly_0d_xp), PPoly[np.float64, tuple[()], Array])
+assert_type(_ppoly_0d_xp.c, Array)
+assert_type(_ppoly_0d_xp.x, Array)
+assert_type(_ppoly_0d_xp(0.5), Array)
+assert_type(_ppoly_0d_xp.derivative(), PPoly[np.float64, tuple[()], Array])
+assert_type(_ppoly_0d_xp.integrate(0.0, 1.0), Array)
+assert_type(_ppoly_0d_xp.solve(), Array)
+assert_type(_ppoly_0d_xp.roots(), Array)
+_ppoly_0d_xp.c = _ppoly_0d_xp.c * 2.0
+_ppoly_0d_xp.extend(xp.ones((4, 2)), xp.asarray([8.0, 9.0]))
+
 ###
 # BPoly
 
@@ -100,6 +119,13 @@ assert_subtype[BPoly[np.float64 | np.complex128]](BPoly.from_power_basis(_ppoly_
 class _SubBPoly(BPoly[np.float64]): ...
 
 assert_type(_SubBPoly.from_power_basis(_ppoly_c), BPoly[np.complex128, tuple[()]])
+
+assert_type(BPoly(xp.ones((3, 7)), xp.arange(8.0)), BPoly[Any, tuple[Any, ...], Array])
+assert_type(BPoly.from_derivatives(xp.arange(8.0), xp.ones((8, 2))), BPoly[Any, tuple[Any, ...], Array])
+assert_type(BPoly.from_power_basis(_ppoly_0d_xp), BPoly[np.float64, tuple[()], Array])
+assert_type(_bpoly_0d_xp.c, Array)
+assert_type(_bpoly_0d_xp(0.5), Array)
+assert_type(_bpoly_0d_xp.integrate(0.0, 1.0), Array)
 
 ###
 # NdPPoly

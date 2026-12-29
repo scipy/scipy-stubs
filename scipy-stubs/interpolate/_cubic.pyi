@@ -27,6 +27,7 @@ type _ToFloatBCType = _CubicBCType[
     onp.ToFloat | onp.ToFloat1D | onp.ToFloat2D | onp.ToFloat3D | onp.ArrayND[npc.floating | npc.integer | np.bool]
 ]
 type _ToComplexBCType = _CubicBCType[onp.ToComplex | onp.ToComplexND]
+type _ToXPBCType = _CubicBCType[onp.ToComplex | onp.ToComplexND | XPArray]
 
 type _PreparedInput[CT: npc.inexact64, AxisT: _ToAxis] = tuple[
     onp.Array1D[np.float64],  # x
@@ -41,10 +42,22 @@ type _JustAnyShape = tuple[Never, Never, Never]
 
 _CT_co = TypeVar("_CT_co", bound=npc.inexact64, default=np.float64, covariant=True)
 _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, ...], default=ShapeND, covariant=True)
+# `None` means NumPy; the bound is `Any` for the same reason as in `scipy.spatial.transform._rotation`
+_ArrayT_co = TypeVar("_ArrayT_co", bound=Any, default=None, covariant=True)
 
 ###
 
-class CubicHermiteSpline(PPoly[_CT_co, _ShapeT_co], Generic[_CT_co, _ShapeT_co]):
+class CubicHermiteSpline(PPoly[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_co, _ArrayT_co]):
+    @overload  # array API
+    def __init__[ArrayT: XPArray](
+        self: CubicHermiteSpline[Any, ShapeND, ArrayT],
+        /,
+        x: ArrayT,
+        y: XPArray,
+        dydx: XPArray,
+        axis: _ToAxis = 0,
+        extrapolate: _Extrapolate | None = None,
+    ) -> None: ...
     @overload  # ?d real
     def __init__(
         self: CubicHermiteSpline[np.float64],
@@ -136,7 +149,16 @@ class CubicHermiteSpline(PPoly[_CT_co, _ShapeT_co], Generic[_CT_co, _ShapeT_co])
         extrapolate: _Extrapolate | None = None,
     ) -> None: ...
 
-class PchipInterpolator(CubicHermiteSpline[np.float64, _ShapeT_co], Generic[_ShapeT_co]):
+class PchipInterpolator(CubicHermiteSpline[np.float64, _ShapeT_co, _ArrayT_co], Generic[_ShapeT_co, _ArrayT_co]):
+    @overload  # array API
+    def __init__[ArrayT: XPArray](
+        self: PchipInterpolator[ShapeND, ArrayT],
+        /,
+        x: ArrayT,
+        y: XPArray,
+        axis: _ToAxis = 0,
+        extrapolate: _Extrapolate | None = None,
+    ) -> None: ...
     @overload  # ?d
     def __init__(
         self,
@@ -174,7 +196,18 @@ class PchipInterpolator(CubicHermiteSpline[np.float64, _ShapeT_co], Generic[_Sha
         extrapolate: _Extrapolate | None = None,
     ) -> None: ...
 
-class Akima1DInterpolator(CubicHermiteSpline[np.float64, _ShapeT_co], Generic[_ShapeT_co]):
+class Akima1DInterpolator(CubicHermiteSpline[np.float64, _ShapeT_co, _ArrayT_co], Generic[_ShapeT_co, _ArrayT_co]):
+    @overload  # array API
+    def __init__[ArrayT: XPArray](
+        self: Akima1DInterpolator[ShapeND, ArrayT],
+        /,
+        x: ArrayT,
+        y: XPArray,
+        axis: _ToAxis = 0,
+        *,
+        method: _Akima1DMethod = "akima",
+        extrapolate: _Extrapolate | None = None,
+    ) -> None: ...
     @overload  # ?d
     def __init__(
         self,
@@ -233,7 +266,17 @@ class Akima1DInterpolator(CubicHermiteSpline[np.float64, _ShapeT_co], Generic[_S
     # pyrefly: ignore [bad-override]
     def from_bernstein_basis(cls, bp: Never, extrapolate: None = None) -> Never: ...  # type: ignore[override]  # pyright: ignore[reportIncompatibleMethodOverride]  # ty: ignore[incompatible-method-override]
 
-class CubicSpline(CubicHermiteSpline[_CT_co, _ShapeT_co], Generic[_CT_co, _ShapeT_co]):
+class CubicSpline(CubicHermiteSpline[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_co, _ArrayT_co]):
+    @overload  # array API
+    def __init__[ArrayT: XPArray](
+        self: CubicSpline[Any, ShapeND, ArrayT],
+        /,
+        x: ArrayT,
+        y: XPArray,
+        axis: _ToAxis = 0,
+        bc_type: _ToXPBCType = "not-a-knot",
+        extrapolate: _Extrapolate | None = None,
+    ) -> None: ...
     @overload  # ?d real
     def __init__(
         self: CubicSpline[np.float64],
