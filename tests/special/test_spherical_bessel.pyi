@@ -1,7 +1,9 @@
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 from optype.test import assert_subtype
 
 from scipy.special import spherical_in, spherical_jn, spherical_kn, spherical_yn
@@ -50,6 +52,8 @@ assert_type(spherical_jn(_n_scalar, _z_i64), np.float64)
 assert_type(spherical_jn(_n_scalar, _z_i32_arr), _FloatND)
 assert_type(spherical_jn(_n_scalar, [1.0, 2.0]), _FloatND)
 assert_type(spherical_jn(_n_scalar, _py_c_1d), onp.ArrayND[np.complex128 | Any])
+assert_type(spherical_jn(1, xp.ones(3)), Array)
+assert_type(spherical_jn(xp.arange(3), 1.0), Array)
 
 # spherical_yn
 assert_type(spherical_yn(_n_scalar, _z_float), np.float64)
@@ -65,6 +69,8 @@ assert_type(spherical_yn(_n_scalar, _z_f32_can), onp.ArrayND[np.float32])
 assert_type(spherical_yn(_n_arr, _z_f32), onp.ArrayND[np.float32])
 assert_type(spherical_yn(_n_scalar, [1.0, 2.0]), _FloatND)
 assert_type(spherical_yn(_n_scalar, _py_c_1d), onp.ArrayND[np.complex128 | Any])
+assert_type(spherical_yn(1, xp.ones(3)), Array)
+assert_type(spherical_yn(xp.arange(3), 1.0), Array)
 
 # spherical_in
 assert_type(spherical_in(_n_scalar, _z_float), np.float64)
@@ -80,6 +86,8 @@ assert_type(spherical_in(_n_scalar, _z_f32_can), onp.ArrayND[np.float32])
 assert_type(spherical_in(_n_arr, _z_f32), onp.ArrayND[np.float32])
 assert_type(spherical_in(_n_scalar, [1.0, 2.0]), _FloatND)
 assert_type(spherical_in(_n_scalar, _py_c_1d), onp.ArrayND[np.complex128 | Any])
+assert_type(spherical_in(1, xp.ones(3)), Array)
+assert_type(spherical_in(xp.arange(3), 1.0), Array)
 
 # spherical_kn
 assert_type(spherical_kn(_n_scalar, _z_float), np.float64)
@@ -95,3 +103,5 @@ assert_type(spherical_kn(_n_scalar, _z_f32_can), onp.ArrayND[np.float32])
 assert_type(spherical_kn(_n_arr, _z_f32), onp.ArrayND[np.float32])
 assert_type(spherical_kn(_n_scalar, [1.0, 2.0]), _FloatND)
 assert_type(spherical_kn(_n_scalar, _py_c_1d), onp.ArrayND[np.complex128 | Any])
+assert_type(spherical_kn(1, xp.ones(3)), Array)
+assert_type(spherical_kn(xp.arange(3), 1.0), Array)

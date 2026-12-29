@@ -1,8 +1,12 @@
 from typing import Any, overload
 
 import numpy as np
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
+
+from ._basic import _JustComplex
+from scipy._typing import XPArray
 
 ###
 
@@ -25,6 +29,10 @@ type _ComplexND = onp.ArrayND[np.complex128 | Any]
 # pyright: reportOverlappingOverload=false
 
 #
+@overload  # array API
+def spherical_jn[ArrayT: XPArray](n: XPArray | op.JustInt, z: ArrayT, derivative: bool = False) -> ArrayT: ...
+@overload  # array API
+def spherical_jn[ArrayT: XPArray](n: ArrayT, z: _JustComplex, derivative: bool = False) -> ArrayT: ...
 @overload  # (int, T) -> T
 def spherical_jn[ScalarT: _Inexact](n: onp.ToInt, z: ScalarT, derivative: bool = False) -> ScalarT: ...
 @overload  # (int, T[:, ...]) -> T[:, ...]
@@ -53,6 +61,10 @@ def spherical_jn(n: onp.ToInt, z: onp.ToComplexND, derivative: bool = False) -> 
 def spherical_jn(n: onp.ToIntND, z: onp.ToComplex | onp.ToComplexND, derivative: bool = False) -> _ComplexND: ...
 
 #
+@overload  # array API
+def spherical_yn[ArrayT: XPArray](n: XPArray | op.JustInt, z: ArrayT, derivative: bool = False) -> ArrayT: ...
+@overload  # array API
+def spherical_yn[ArrayT: XPArray](n: ArrayT, z: _JustComplex, derivative: bool = False) -> ArrayT: ...
 @overload  # (int, T) -> T
 def spherical_yn[ScalarT: _Inexact](n: onp.ToInt, z: ScalarT, derivative: bool = False) -> ScalarT: ...
 @overload  # (int, T[:, ...]) -> T[:, ...]
@@ -81,6 +93,10 @@ def spherical_yn(n: onp.ToInt, z: onp.ToComplexND, derivative: bool = False) -> 
 def spherical_yn(n: onp.ToIntND, z: onp.ToComplex | onp.ToComplexND, derivative: bool = False) -> _ComplexND: ...
 
 #
+@overload  # array API
+def spherical_in[ArrayT: XPArray](n: XPArray | op.JustInt, z: ArrayT, derivative: bool = False) -> ArrayT: ...
+@overload  # array API
+def spherical_in[ArrayT: XPArray](n: ArrayT, z: _JustComplex, derivative: bool = False) -> ArrayT: ...
 @overload  # (int, T) -> T
 def spherical_in[ScalarT: _Inexact](n: onp.ToInt, z: ScalarT, derivative: bool = False) -> ScalarT: ...
 @overload  # (int, T[:, ...]) -> T[:, ...]
@@ -109,6 +125,10 @@ def spherical_in(n: onp.ToInt, z: onp.ToComplexND, derivative: bool = False) -> 
 def spherical_in(n: onp.ToIntND, z: onp.ToComplex | onp.ToComplexND, derivative: bool = False) -> _ComplexND: ...
 
 #
+@overload  # array API
+def spherical_kn[ArrayT: XPArray](n: XPArray | op.JustInt, z: ArrayT, derivative: bool = False) -> ArrayT: ...
+@overload  # array API
+def spherical_kn[ArrayT: XPArray](n: ArrayT, z: _JustComplex, derivative: bool = False) -> ArrayT: ...
 @overload  # (int, T) -> T
 def spherical_kn[ScalarT: _Inexact](n: onp.ToInt, z: ScalarT, derivative: bool = False) -> ScalarT: ...
 @overload  # (int, T[:, ...]) -> T[:, ...]

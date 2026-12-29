@@ -1,7 +1,9 @@
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 from optype.test import assert_subtype
 
 from scipy.special import (
@@ -91,12 +93,15 @@ assert_type(sinc(_f32_1d), onp.Array1D[np.float32])
 assert_type(sinc(_i64_nd), onp.ArrayND[np.float64])
 assert_type(sinc(_c128_nd), onp.ArrayND[np.complex128])
 assert_type(sinc(_py_c_1d), onp.ArrayND[np.complex128])
+assert_type(sinc(xp.ones(3)), Array)
 
 # diric
 assert_type(diric(1.0, 3), onp.Array0D[np.float64])
 assert_type(diric(1.0, np.uint8(3)), onp.Array0D[np.float64])
 assert_type(diric(1.0, _i64_nd), onp.ArrayND[np.float64])
 assert_type(diric(_f64_nd, 3), onp.ArrayND[np.float64])
+assert_type(diric(xp.ones(3), 3), Array)
+assert_type(diric(1.0, xp.ones(3)), Array)
 
 # jnjnp_zeros
 assert_type(jnjnp_zeros(2), tuple[onp.Array1D[np.float64], onp.Array1D[np.int32], onp.Array1D[np.int32], onp.Array1D[np.int32]])
@@ -139,6 +144,9 @@ assert_type(jvp(1.0, _c128_nd), onp.ArrayND[np.complex128])
 assert_type(jvp(_f64_nd, 1j), onp.ArrayND[np.complex128])
 assert_type(jvp(1.0, _f64_c128), np.float64 | np.complex128)
 assert_type(jvp(_f64_nd, _f64_c128), onp.ArrayND[np.float64 | np.complex128])
+assert_type(jvp(2, xp.ones(3)), Array)
+assert_type(jvp(xp.ones(3), 2.0), Array)
+assert_type(jvp(xp.ones(3), 1j), Array)
 
 # yvp
 assert_type(yvp(1.0, 1.0), np.float64)
@@ -149,6 +157,8 @@ assert_type(yvp(1.0, _c128_nd), onp.ArrayND[np.complex128])
 assert_type(yvp(_f64_nd, 1j), onp.ArrayND[np.complex128])
 assert_type(yvp(1.0, _f64_c128), np.float64 | np.complex128)
 assert_type(yvp(_f64_nd, _f64_c128), onp.ArrayND[np.float64 | np.complex128])
+assert_type(yvp(2, xp.ones(3)), Array)
+assert_type(yvp(xp.ones(3), 2.0), Array)
 
 # kvp
 assert_type(kvp(1.0, 1.0), np.float64)
@@ -159,6 +169,8 @@ assert_type(kvp(1.0, _c128_nd), onp.ArrayND[np.complex128])
 assert_type(kvp(_f64_nd, 1j), onp.ArrayND[np.complex128])
 assert_type(kvp(1.0, _f64_c128), np.float64 | np.complex128)
 assert_type(kvp(_f64_nd, _f64_c128), onp.ArrayND[np.float64 | np.complex128])
+assert_type(kvp(2, xp.ones(3)), Array)
+assert_type(kvp(xp.ones(3), 2.0), Array)
 
 # ivp
 assert_type(ivp(1.0, 1.0), np.float64)
@@ -169,18 +181,24 @@ assert_type(ivp(1.0, _c128_nd), onp.ArrayND[np.complex128])
 assert_type(ivp(_f64_nd, 1j), onp.ArrayND[np.complex128])
 assert_type(ivp(1.0, _f64_c128), np.float64 | np.complex128)
 assert_type(ivp(_f64_nd, _f64_c128), onp.ArrayND[np.float64 | np.complex128])
+assert_type(ivp(2, xp.ones(3)), Array)
+assert_type(ivp(xp.ones(3), 2.0), Array)
 
 # h1vp
 assert_type(h1vp(1.0, 1.0), np.complex128)
 assert_type(h1vp(1.0, 1j), np.complex128)
 assert_type(h1vp(1.0, _c128_nd), onp.ArrayND[np.complex128])
 assert_type(h1vp(_f64_nd, 1j), onp.ArrayND[np.complex128])
+assert_type(h1vp(2, xp.ones(3)), Array)
+assert_type(h1vp(xp.ones(3), 2.0), Array)
 
 # h2vp
 assert_type(h2vp(1.0, 1.0), np.complex128)
 assert_type(h2vp(1.0, 1j), np.complex128)
 assert_type(h2vp(1.0, _c128_nd), onp.ArrayND[np.complex128])
 assert_type(h2vp(_f64_nd, 1j), onp.ArrayND[np.complex128])
+assert_type(h2vp(2, xp.ones(3)), Array)
+assert_type(h2vp(xp.ones(3), 2.0), Array)
 
 # riccati_jn
 assert_type(riccati_jn(1, 1.0), tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]])
@@ -214,6 +232,7 @@ assert_type(assoc_laguerre(_c128_nd, 3), onp.ArrayND[np.complex128])
 assert_type(assoc_laguerre(_f64_c128, 2, 1.0), np.float64 | np.complex128)
 assert_type(assoc_laguerre(_f64_c128, 2, _f64_nd), onp.ArrayND[np.float64 | np.complex128])
 assert_type(assoc_laguerre(_f64_c128, _i64_nd, 1.0), onp.ArrayND[np.float64 | np.complex128])
+assert_type(assoc_laguerre(xp.ones(3), 3), Array)
 
 # polygamma
 assert_type(polygamma(1, 1.0), onp.Array0D[np.float64])
@@ -221,6 +240,7 @@ assert_type(polygamma(1, _f64_nd), onp.ArrayND[np.float64])
 assert_type(polygamma(_i64_nd, 1.0), onp.ArrayND[np.float64])
 assert_subtype[onp.ArrayND[np.float64]](polygamma(1, _any))
 assert_type(polygamma(1, _f_or_f64_nd), onp.ArrayND[np.float64])
+assert_type(polygamma(1, xp.ones(3)), Array)
 
 # mathieu_even_coef
 assert_type(mathieu_even_coef(1, 1.0), onp.Array1D[np.float64])
@@ -406,6 +426,8 @@ assert_type(zeta(_c128_nd, np.float64(2)), onp.ArrayND[np.complex128])
 assert_type(zeta(1.0, np.int8(2)), np.float64 | Any)
 assert_type(zeta(_bool_nd), onp.ArrayND[np.float64 | Any])
 assert_type(zeta(1.0, _f32_1d), onp.ArrayND[np.float64 | Any])
+assert_type(zeta(2.0, xp.ones(3)), Array)
+assert_type(zeta(xp.ones(3)), Array)
 
 # softplus
 assert_type(softplus(1), np.float64)
@@ -437,3 +459,4 @@ assert_type(softplus(_py_f_1d), onp.Array1D[np.float64])
 assert_type(softplus(_py_f_2d), onp.Array2D[np.float64])
 assert_type(softplus(_py_f_3d), onp.Array3D[np.float64])
 assert_type(softplus(_py_f_1d, dtype=np.float32), onp.ArrayND[np.float32])
+assert_type(softplus(xp.ones(3)), Array)

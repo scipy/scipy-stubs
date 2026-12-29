@@ -1,7 +1,9 @@
 from typing import Any, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 
 from scipy.special import (
     assoc_legendre_p,
@@ -55,6 +57,7 @@ assert_type(legendre_p(1, 1.0, diff_n=_i64), onp.Array1D[np.float64])
 assert_type(legendre_p(3, _f32_1d), onp.ArrayND[np.float32, onp.AtLeast2D[Any]])
 assert_type(legendre_p(_i64_1d, 1.0), _Float2_D)
 assert_type(legendre_p(_i64_1d, _f32_1d), onp.ArrayND[np.float32, onp.AtLeast2D[Any]])
+assert_type(legendre_p(1, xp.ones(3)), Array)
 
 # legendre_p_all
 assert_type(legendre_p_all(_i64, 1.0), onp.Array2D[np.float64])
@@ -68,6 +71,7 @@ assert_type(legendre_p_all(3, _f64_2d), _Float3_D)
 assert_type(legendre_p_all(3, 1j), _Complex2D)
 assert_type(legendre_p_all(3, _c128_1d), _Complex3_D)
 assert_type(legendre_p_all(3, _f32_1d), onp.ArrayND[np.float32, onp.AtLeast3D[Any]])
+assert_type(legendre_p_all(3, xp.ones(3)), Array)
 
 # assoc_legendre_p
 assert_type(assoc_legendre_p(3, 2, 1.0), _Float1_D)
@@ -80,6 +84,7 @@ assert_type(assoc_legendre_p(3, 2, 1.0, branch_cut=3, norm=True, diff_n=1), _Flo
 assert_type(assoc_legendre_p(3, 2, _f64_1d, branch_cut=_i64_1d, diff_n=2), _Float1_D)
 assert_type(assoc_legendre_p(3, 2, 1.0, diff_n=_i64), _Float1_D)
 assert_type(assoc_legendre_p(3, 2, 1j), _Complex1_D)
+assert_type(assoc_legendre_p(3, 2, xp.ones(3)), Array)
 
 # assoc_legendre_p_all
 assert_type(assoc_legendre_p_all(_i64, _i64, 1.0), onp.Array3D[np.float64])
@@ -91,6 +96,7 @@ assert_type(assoc_legendre_p_all(3, 2, 1.0, diff_n=_i64), onp.Array3D[np.float64
 assert_type(assoc_legendre_p_all(3, 2, 1j), onp.Array3D[np.complex128])
 assert_type(assoc_legendre_p_all(3, 2, _c128_1d), _Complex3_D)
 assert_type(assoc_legendre_p_all(3, 2, _f32_1d), onp.ArrayND[np.float32, onp.AtLeast3D[Any]])
+assert_type(assoc_legendre_p_all(3, 2, xp.ones(3)), Array)
 
 # sph_legendre_p
 assert_type(sph_legendre_p(3, 2, 1.0), onp.Array1D[np.float64])
@@ -102,6 +108,7 @@ assert_type(sph_legendre_p(3, 2, 1.0, diff_n=2), onp.Array1D[np.float64])
 assert_type(sph_legendre_p(3, 2, 1.0, diff_n=_i64), onp.Array1D[np.float64])
 assert_type(sph_legendre_p(3, _i64_1d, 1.0), _Float2_D)
 assert_type(sph_legendre_p(_i64_1d, 2, 1.0), _Float2_D)
+assert_type(sph_legendre_p(3, 2, xp.ones(3)), Array)
 
 # sph_legendre_p_all
 assert_type(sph_legendre_p_all(_i64, _i64, 1.0), onp.Array3D[np.float64])
@@ -111,6 +118,7 @@ assert_type(sph_legendre_p_all(3, 2, 1.0, diff_n=True), onp.Array3D[np.float64])
 assert_type(sph_legendre_p_all(3, 2, 1.0, diff_n=2), onp.Array3D[np.float64])
 assert_type(sph_legendre_p_all(3, 2, 1.0, diff_n=_i64), onp.Array3D[np.float64])
 assert_type(sph_legendre_p_all(3, 2, _f32_1d), onp.ArrayND[np.float32, onp.AtLeast3D[Any]])
+assert_type(sph_legendre_p_all(3, 2, xp.ones(3)), Array)
 
 # sph_harm_y
 assert_type(sph_harm_y(3, 2, 1.0, 2.0), _Complex0D)
@@ -159,6 +167,9 @@ assert_type(
 assert_type(sph_harm_y(3, 2, 1.0, np.float32(2.0)), onp.ArrayND[Any])
 assert_type(sph_harm_y(3, 2, 1.0, np.float32(2.0), diff_n=1), tuple[onp.ArrayND[Any], onp.ArrayND[Any]])
 assert_type(sph_harm_y(3, 2, 1.0, np.float32(2.0), diff_n=2), tuple[onp.ArrayND[Any], onp.ArrayND[Any], onp.ArrayND[Any]])
+assert_type(sph_harm_y(3, 2, 1.0, xp.ones(3)), Array)
+assert_type(sph_harm_y(3, 2, 1.0, xp.ones(3), diff_n=1), tuple[Array, Array])
+assert_type(sph_harm_y(3, 2, 1.0, xp.ones(3), diff_n=2), tuple[Array, Array, Array])
 
 # sph_harm_y_all
 assert_type(sph_harm_y_all(_i64, _i64, 1.0, 2.0), _Complex2D)
@@ -190,3 +201,6 @@ assert_type(sph_harm_y_all(3, 2, _f32_1d, np.float32(2.0), diff_n=2), tuple[_Com
 assert_type(sph_harm_y_all(3, 2, 1.0, np.float32(2.0)), onp.ArrayND[Any])
 assert_type(sph_harm_y_all(3, 2, 1.0, np.float32(2.0), diff_n=1), tuple[onp.ArrayND[Any], onp.ArrayND[Any]])
 assert_type(sph_harm_y_all(3, 2, 1.0, np.float32(2.0), diff_n=2), tuple[onp.ArrayND[Any], onp.ArrayND[Any], onp.ArrayND[Any]])
+assert_type(sph_harm_y_all(3, 2, xp.ones(3), 2.0), Array)
+assert_type(sph_harm_y_all(3, 2, xp.ones(3), 2.0, diff_n=1), tuple[Array, Array])
+assert_type(sph_harm_y_all(3, 2, xp.ones(3), 2.0, diff_n=2), tuple[Array, Array, Array])

@@ -1,11 +1,25 @@
 from typing import Literal, overload
 
 import numpy as np
+import optype as op
 import optype.numpy as onp
+
+from ._ufuncs import _XPOrFloat
+from scipy._typing import XPArray
 
 __all__ = ["ellip_harm", "ellip_harm_2", "ellip_normal"]
 
 #
+@overload  # array API
+def ellip_harm[ArrayT: XPArray](
+    h2: _XPOrFloat[XPArray],
+    k2: _XPOrFloat[XPArray],
+    n: _XPOrFloat[XPArray],
+    p: _XPOrFloat[XPArray],
+    s: ArrayT,
+    signm: Literal[-1, 1] = 1,
+    signn: Literal[-1, 1] = 1,
+) -> ArrayT: ...
 @overload  # 0d
 def ellip_harm(
     h2: onp.ToFloat,
@@ -68,6 +82,10 @@ def ellip_harm(
 ) -> onp.ArrayND[np.float64]: ...
 
 #
+@overload  # array API
+def ellip_harm_2[ArrayT: XPArray](
+    h2: _XPOrFloat[XPArray], k2: _XPOrFloat[XPArray], n: _XPOrFloat[XPArray], p: _XPOrFloat[XPArray], s: ArrayT
+) -> ArrayT: ...
 @overload  # 0d
 def ellip_harm_2(h2: onp.ToFloat, k2: onp.ToFloat, n: onp.ToFloat, p: onp.ToFloat, s: onp.ToFloat) -> onp.Array0D[np.float64]: ...
 @overload  # Nd
@@ -80,6 +98,14 @@ def ellip_harm_2(
 ) -> onp.ArrayND[np.float64]: ...
 
 #
+@overload  # array API
+def ellip_normal[ArrayT: XPArray](
+    h2: ArrayT, k2: _XPOrFloat[XPArray], n: _XPOrFloat[XPArray], p: _XPOrFloat[XPArray]
+) -> ArrayT: ...
+@overload  # array API
+def ellip_normal[ArrayT: XPArray](
+    h2: op.Just[float] | op.JustInt, k2: _XPOrFloat[XPArray], n: _XPOrFloat[XPArray], p: ArrayT
+) -> ArrayT: ...
 @overload  # 0d
 def ellip_normal(h2: onp.ToFloat, k2: onp.ToFloat, n: onp.ToFloat, p: onp.ToFloat) -> onp.Array0D[np.float64]: ...
 @overload  # Nd

@@ -2,8 +2,11 @@ from typing import Any, Final, Literal as L, Never, SupportsIndex, TypedDict, Un
 
 import numpy as np
 import numpy.typing as npt
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
+
+from scipy._typing import XPArray
 
 __all__ = ["multigammaln", "poisson_binom_cdf"]
 
@@ -27,6 +30,8 @@ class _KwPoissonBinomCDF(_KwBase, TypedDict, total=False):
     dtype: onp.AnyFloat64DType | None
     signature: L["if->f", "lf->f", "ld->d"] | tuple[onp.AnyDType | None, onp.AnyDType | None, onp.AnyDType | None]
 
+@overload  # array API
+def multigammaln[ArrayT: XPArray](a: ArrayT, d: XPArray | op.JustInt) -> ArrayT: ...
 @overload
 def multigammaln(a: onp.ToFloat, d: onp.ToInt | onp.Array0D[npc.integer]) -> np.float64: ...
 @overload
@@ -61,6 +66,8 @@ class _PoissonBinomCDF:
         reduction: bool = False,
     ) -> tuple[np.dtype[Any], ...]: ...
     #
+    @overload  # array API
+    def __call__[ArrayT: XPArray](self, k: XPArray | op.JustInt, p: ArrayT, /, out: None = None, *, axis: int = -1) -> ArrayT: ...
     @overload  # k 0d, p ?d  (workaround)
     def __call__(
         self,
