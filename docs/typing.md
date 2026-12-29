@@ -3,7 +3,7 @@
 This page shows how to annotate your own code that uses SciPy.
 For arrays, dtypes, and shapes, see NumPy's [static typing guide](https://numpy.org/devdocs/user/basics.typing.html).
 
-The examples need Python 3.12 and NumPy 2.6, and pass `mypy --strict` and basedpyright.
+The examples need Python 3.12 and NumPy 2.6.
 
 ## Sparse arrays
 
@@ -169,7 +169,7 @@ them.
 
 Annotate the right-hand side like any other function.
 Pass its extra parameters as `args`.
-Mypy and basedpyright report an error if you forget them:
+Type checkers report an error if you forget them:
 
 ```python
 import numpy as np
