@@ -27,7 +27,8 @@ You can also run `mypy`, `pyright` or another type checker on your code to see t
 
 ## Is this vibe-coded?
 
-No.
+No. Most of `scipy-stubs` was written by hand.
+AI tools help with some of the changes, which are reviewed and tested like any other.
 
 ## Why is scipy-stubs a separate package?
 
