@@ -1,13 +1,13 @@
 import types
 from collections.abc import Sequence
-from typing import Any, Final, Generic, Literal, Never, Self, SupportsIndex, overload, override
+from typing import Any, Final, Generic, Literal, Never, Self, SupportsIndex, overload, override, type_check_only
 from typing_extensions import TypeVar, deprecated
 
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._bsplines import BSpline, _SplineArray
+from ._bsplines import BSpline, _HasSplineArrays
 from ._polyint import _Interpolator1D
 from scipy._typing import ShapeND, XPArray
 
@@ -168,8 +168,24 @@ class _PPolyBase(Generic[_CT_co, _ShapeT_co, _ArrayT_co]):
     extrapolate: Final[_Extrapolate]
     axis: Final[int]
 
-    c: _SplineArray[_Array2ND[_CT_co], onp.ToArrayND[complex, npc.inexact64]]
-    x: _SplineArray[onp.Array1D[np.float64], onp.ToArray1D[float, npc.floating64]]
+    # NOTE: This method does not exist at runtime.
+    @type_check_only
+    @overload
+    def __assoc_spline_arrays__(self: _PPolyBase[Any, Any], /) -> tuple[onp.Array1D[np.float64], _Array2ND[_CT_co]]: ...
+    @overload  # array API
+    def __assoc_spline_arrays__(self: _PPolyBase[Any, Any, XPArray], /) -> tuple[_ArrayT_co, _ArrayT_co]: ...
+
+    #
+    @property
+    def c[CT](self: _HasSplineArrays[Any, CT], /) -> CT: ...
+    @c.setter
+    def c(self, c: onp.ToArrayND[complex, npc.inexact64] | XPArray, /) -> None: ...
+
+    #
+    @property
+    def x[XT](self: _HasSplineArrays[XT, Any], /) -> XT: ...
+    @x.setter
+    def x(self, x: onp.ToArray1D[float, npc.floating64] | XPArray, /) -> None: ...
 
     #
     @classmethod

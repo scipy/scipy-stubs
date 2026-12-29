@@ -1,13 +1,12 @@
 import types
-from collections.abc import Callable, Iterable
-from typing import Any, Generic, Literal, Self, SupportsIndex, overload, override, type_check_only
+from collections.abc import Iterable
+from typing import Any, Generic, Literal, Protocol, Self, SupportsIndex, final, overload, override, type_check_only
 from typing_extensions import TypeVar
 
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._interpolate import _PPolyBase
 from scipy._typing import XPArray
 from scipy.interpolate import CubicSpline
 from scipy.sparse import csr_array
@@ -30,37 +29,41 @@ type _ToClampValues[ToArrayT] = tuple[_ToClampValue[ToArrayT], _ToClampValue[ToA
 
 ###
 
-# emulates an overloaded attribute; also used in `._interpolate`
+@final
 @type_check_only
-class _SplineArray[NumPyT, ToNumPyT]:
-    @overload
-    def __get__(self, obj: BSpline[Any] | _PPolyBase[Any, Any], tp: type | None = None, /) -> NumPyT: ...
-    @overload  # array API
-    def __get__[ArrayT: XPArray](
-        self, obj: BSpline[Any, ArrayT] | _PPolyBase[Any, Any, ArrayT], tp: type | None = None, /
-    ) -> ArrayT: ...
-    def __set__(self, obj: object, value: ToNumPyT | XPArray, /) -> None: ...
-
-# emulates an overloaded `@property`
-@type_check_only
-class _TCKProperty:
-    def __init__(self, fget: Callable[[BSpline[Any, Any]], object], /) -> None: ...
-    @overload
-    def __get__[CT: npc.inexact64](
-        self, obj: BSpline[CT], tp: type | None = None, /
-    ) -> tuple[onp.Array1D[np.float64], onp.Array[onp.AtLeast1D[Any], CT], int]: ...
-    @overload  # array API
-    def __get__[ArrayT: XPArray](self, obj: BSpline[Any, ArrayT], tp: type | None = None, /) -> tuple[ArrayT, ArrayT, int]: ...
+class _HasSplineArrays[XT, CT](Protocol):  # also used in `._interpolate`
+    @type_check_only
+    def __assoc_spline_arrays__(self, /) -> tuple[XT, CT]: ...
 
 class BSpline(Generic[_CT_co, _ArrayT_co]):
-    t: _SplineArray[onp.Array1D[np.float64], onp.ToArray1D[float, npc.floating64]]
-    c: _SplineArray[onp.Array[onp.AtLeast1D[Any], _CT_co], onp.ToArrayND[complex, npc.inexact64]]
     k: int
     axis: int
     extrapolate: _Extrapolate
 
-    @_TCKProperty
-    def tck(self, /) -> object: ...
+    # NOTE: This method does not exist at runtime.
+    @type_check_only
+    @overload
+    def __assoc_spline_arrays__(
+        self: BSpline[Any], /
+    ) -> tuple[onp.Array1D[np.float64], onp.Array[onp.AtLeast1D[Any], _CT_co]]: ...
+    @overload  # array API
+    def __assoc_spline_arrays__(self: BSpline[Any, XPArray], /) -> tuple[_ArrayT_co, _ArrayT_co]: ...
+
+    #
+    @property
+    def t[TT](self: _HasSplineArrays[TT, Any], /) -> TT: ...
+    @t.setter
+    def t(self, t: onp.ToArray1D[float, npc.floating64] | XPArray, /) -> None: ...
+
+    #
+    @property
+    def c[CT](self: _HasSplineArrays[Any, CT], /) -> CT: ...
+    @c.setter
+    def c(self, c: onp.ToArrayND[complex, npc.inexact64] | XPArray, /) -> None: ...
+
+    #
+    @property
+    def tck[TT, CT](self: _HasSplineArrays[TT, CT], /) -> tuple[TT, CT, int]: ...
 
     #
     @classmethod
