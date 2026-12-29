@@ -16,6 +16,7 @@ import ast
 import collections.abc
 import contextlib
 import functools
+import importlib
 import os
 import re
 import resource
@@ -39,6 +40,10 @@ from scipy.spatial.transform import RigidTransform, Rotation
 _TESTS: Final = Path(__file__).resolve().parent.parent / "tests"
 _IGNOREFILE: Final = Path(__file__).with_suffix(".ignore")
 _EXCLUDED: Final = "datasets/", "io/"  # these download or write files
+
+# `ARRAY_API=torch` only runs the array API type-tests, with PyTorch tensors
+_STRICT: Final = "array_api_strict"
+_ARRAY_API: Final = os.environ.get("ARRAY_API", _STRICT)
 
 _MEMORY_LIMIT: Final = 5 * 1024**3  # bytes, per process
 _TIMEOUT: Final = 2  # seconds of CPU time, per call
@@ -340,6 +345,12 @@ def _load(path: Path, profile: _Profile) -> dict[str, object]:
         match node:
             case ast.Expr():
                 continue
+            case ast.Import([ast.alias("array_api_strict", str(name))]):
+                namespace[name] = importlib.import_module(_ARRAY_API)
+                continue
+            case ast.ImportFrom("array_api_strict._array_object", [ast.alias(name)]):
+                namespace[name] = type(importlib.import_module(_ARRAY_API).ones(1))
+                continue
             case ast.ImportFrom(module=str(module), level=1):
                 namespace |= _load(path.with_name(f"{module}.pyi"), profile)
                 continue
@@ -388,7 +399,8 @@ def _find_assertions() -> Iterator[tuple[str, _Assertion]]:
                     ast.Call(ast.Subscript(ast.Name("assert_subtype"), tp), [expr])
                 ):
                     assertion = _Assertion(path, ast.unparse(expr), ast.unparse(tp))
-                    yield f"{name}:{node.lineno}", assertion
+                    if _ARRAY_API == _STRICT or re.search(r"\bxp\b", assertion.expr):
+                        yield f"{name}:{node.lineno}", assertion
                 case _:
                     pass
 

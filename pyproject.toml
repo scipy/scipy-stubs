@@ -86,6 +86,10 @@ runtime = [
   "beartype==0.23.1",
   "pytest-xdist==3.9.0",
 ]
+torch = [
+  { include-group = "runtime" },
+  "torch==2.16.0",
+]
 dev = [
   { include-group = "lint" },
   { include-group = "type" },
@@ -94,6 +98,12 @@ dev = [
 [tool.uv.sources]
 # the required stubdefaulter features not released yet (>0.1.0)
 stubdefaulter = { git = "https://github.com/JelleZijlstra/stubdefaulter.git", rev = "866ecca" }
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [tool.typos]
 files = { extend-exclude = ["*.ignore", "*.pyi", ".mypyignore"] }
