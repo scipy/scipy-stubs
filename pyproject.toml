@@ -62,7 +62,7 @@ extras = ["scipy-stubs[scipy]"]
 ci = ["packaging>=26.4"]
 lint = [
   { include-group = "extras" },
-  "dprint-py==0.67.1.0",
+  "dprint-py==0.67.2.0",
   "ruff==0.17.8",
   "sp-repo-review[cli]==2026.8.14",
 ]
