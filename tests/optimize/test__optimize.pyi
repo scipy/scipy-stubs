@@ -76,6 +76,9 @@ def _callback(x: _Float1D, /) -> bool: ...
 
 assert_type(OptimizeResult(x=_f64_1d, fun=0.0, success=True), OptimizeResult)
 
+_optimize_result: OptimizeResult
+_optimize_result.custom = 1
+
 ###
 # rosen
 
