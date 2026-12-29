@@ -35,31 +35,38 @@ Rows in *italics* are older signatures.
 
 ## `scipy.interpolate`
 
-| generic type                                                                                                                                                      | `scipy-stubs` | `scipy`    |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- | ---------- |
-| [`AAA[T: inexact]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.AAA.html)                                                              | `>=1.15.0.0`  | `>=1.17`   |
-| [`Akima1DInterpolator[S: (int, ...)]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.Akima1DInterpolator.html)                           | `>=1.18.0.1`  | `>=1.18.1` |
-| [`BarycentricInterpolator[T: f64 or c128]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.BarycentricInterpolator.html)                  | `>=1.16.0.1`  | `>=1.17`   |
-| *[`BPoly[T: f64 or c128]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.BPoly.html)*                                                    | `>=1.14.1.4`  | `>=1.17`   |
-| [`BPoly[T: f64 or c128, S: (int, ...)]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.BPoly.html)                                       | `>=1.18.0.1`  | `>=1.17`   |
-| [`BSpline[T: f64 or c128]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.BSpline.html)                                                  | `>=1.14.1.6`  | `>=1.17`   |
-| [`CloughTocher2DInterpolator[T: f64 or c128]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.CloughTocher2DInterpolator.html)            | `>=1.14.1.6`  | `>=1.17`   |
-| *[`CubicHermiteSpline[T: f64 or c128]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.CubicHermiteSpline.html)*                          | `>=1.14.1.4`  | `>=1.17`   |
-| [`CubicHermiteSpline[T: f64 or c128, S: (int, ...)]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.CubicHermiteSpline.html)             | `>=1.18.0.1`  | `>=1.17`   |
-| *[`CubicSpline[T: f64 or c128]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.CubicSpline.html)*                                        | `>=1.14.1.4`  | `>=1.17`   |
-| [`CubicSpline[T: f64 or c128, S: (int, ...)]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.CubicSpline.html)                           | `>=1.18.0.1`  | `>=1.17`   |
-| [`FloaterHormannInterpolator[T: inexact, S: (int, ...)]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.FloaterHormannInterpolator.html) | `>=1.15.0.0`  | `>=1.17`   |
-| [`interp1d[T: f64 or c128]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.interp1d.html)                                                | `>=1.18.1.0`  | `>=1.17`   |
-| [`KroghInterpolator[T: f64 or c128, X: real]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.KroghInterpolator.html)                     | `>=1.16.0.1`  | `>=1.17`   |
-| [`LinearNDInterpolator[T: f64 or c128]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.LinearNDInterpolator.html)                        | `>=1.15.0.0`  | `>=1.17`   |
-| [`NdBSpline[T: f64 or c128]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.NdBSpline.html)                                              | `>=1.15.2.1`  | `>=1.17`   |
-| [`NdPPoly[T: f64 or c128]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.NdPPoly.html)                                                  | `>=1.14.1.4`  | `>=1.18.1` |
-| [`NearestNDInterpolator[T: f64 or c128]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.NearestNDInterpolator.html)                      | `>=1.14.1.6`  | `>=1.17`   |
-| [`PchipInterpolator[S: (int, ...)]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.PchipInterpolator.html)                               | `>=1.18.0.1`  | `>=1.18.1` |
-| *[`PPoly[T: f64 or c128]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.PPoly.html)*                                                    | `>=1.14.1.4`  | `>=1.17`   |
-| [`PPoly[T: f64 or c128, S: (int, ...)]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.PPoly.html)                                       | `>=1.18.0.1`  | `>=1.17`   |
-| [`RBFInterpolator[T: f64 or c128, S: (int, ...)]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.RBFInterpolator.html)                   | `>=1.16.0.1`  | `>=1.17`   |
-| [`RegularGridInterpolator[T: f64 or c128]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.RegularGridInterpolator.html)                  | `>=1.14.1.6`  | `>=1.17`   |
+| generic type                                                                                                                                                                   | `scipy-stubs` | `scipy`    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------- | ---------- |
+| [`AAA[T: inexact]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.AAA.html)                                                                           | `>=1.15.0.0`  | `>=1.17`   |
+| *[`Akima1DInterpolator[S: (int, ...)]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.Akima1DInterpolator.html)*                                      | `>=1.18.0.1`  | `>=1.18.1` |
+| [`Akima1DInterpolator[S: (int, ...), A: Array or None = None]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.Akima1DInterpolator.html)               | `>=2.0.0.0`   | `>=1.18.1` |
+| [`BarycentricInterpolator[T: f64 or c128]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.BarycentricInterpolator.html)                               | `>=1.16.0.1`  | `>=1.17`   |
+| *[`BPoly[T: f64 or c128]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.BPoly.html)*                                                                 | `>=1.14.1.4`  | `>=1.17`   |
+| *[`BPoly[T: f64 or c128, S: (int, ...)]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.BPoly.html)*                                                  | `>=1.18.0.1`  | `>=1.17`   |
+| [`BPoly[T: f64 or c128, S: (int, ...), A: Array or None = None]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.BPoly.html)                           | `>=2.0.0.0`   | `>=1.17`   |
+| *[`BSpline[T: f64 or c128]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.BSpline.html)*                                                             | `>=1.14.1.6`  | `>=1.17`   |
+| [`BSpline[T: f64 or c128, A: Array or None = None]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.BSpline.html)                                      | `>=2.0.0.0`   | `>=1.17`   |
+| [`CloughTocher2DInterpolator[T: f64 or c128]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.CloughTocher2DInterpolator.html)                         | `>=1.14.1.6`  | `>=1.17`   |
+| *[`CubicHermiteSpline[T: f64 or c128]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.CubicHermiteSpline.html)*                                       | `>=1.14.1.4`  | `>=1.17`   |
+| *[`CubicHermiteSpline[T: f64 or c128, S: (int, ...)]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.CubicHermiteSpline.html)*                        | `>=1.18.0.1`  | `>=1.17`   |
+| [`CubicHermiteSpline[T: f64 or c128, S: (int, ...), A: Array or None = None]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.CubicHermiteSpline.html) | `>=2.0.0.0`   | `>=1.17`   |
+| *[`CubicSpline[T: f64 or c128]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.CubicSpline.html)*                                                     | `>=1.14.1.4`  | `>=1.17`   |
+| *[`CubicSpline[T: f64 or c128, S: (int, ...)]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.CubicSpline.html)*                                      | `>=1.18.0.1`  | `>=1.17`   |
+| [`CubicSpline[T: f64 or c128, S: (int, ...), A: Array or None = None]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.CubicSpline.html)               | `>=2.0.0.0`   | `>=1.17`   |
+| [`FloaterHormannInterpolator[T: inexact, S: (int, ...)]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.FloaterHormannInterpolator.html)              | `>=1.15.0.0`  | `>=1.17`   |
+| [`interp1d[T: f64 or c128]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.interp1d.html)                                                             | `>=1.18.1.0`  | `>=1.17`   |
+| [`KroghInterpolator[T: f64 or c128, X: real]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.KroghInterpolator.html)                                  | `>=1.16.0.1`  | `>=1.17`   |
+| [`LinearNDInterpolator[T: f64 or c128]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.LinearNDInterpolator.html)                                     | `>=1.15.0.0`  | `>=1.17`   |
+| [`NdBSpline[T: f64 or c128]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.NdBSpline.html)                                                           | `>=1.15.2.1`  | `>=1.17`   |
+| [`NdPPoly[T: f64 or c128]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.NdPPoly.html)                                                               | `>=1.14.1.4`  | `>=1.18.1` |
+| [`NearestNDInterpolator[T: f64 or c128]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.NearestNDInterpolator.html)                                   | `>=1.14.1.6`  | `>=1.17`   |
+| *[`PchipInterpolator[S: (int, ...)]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.PchipInterpolator.html)*                                          | `>=1.18.0.1`  | `>=1.18.1` |
+| [`PchipInterpolator[S: (int, ...), A: Array or None = None]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.PchipInterpolator.html)                   | `>=2.0.0.0`   | `>=1.18.1` |
+| *[`PPoly[T: f64 or c128]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.PPoly.html)*                                                                 | `>=1.14.1.4`  | `>=1.17`   |
+| *[`PPoly[T: f64 or c128, S: (int, ...)]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.PPoly.html)*                                                  | `>=1.18.0.1`  | `>=1.17`   |
+| [`PPoly[T: f64 or c128, S: (int, ...), A: Array or None = None]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.PPoly.html)                           | `>=2.0.0.0`   | `>=1.17`   |
+| [`RBFInterpolator[T: f64 or c128, S: (int, ...)]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.RBFInterpolator.html)                                | `>=1.16.0.1`  | `>=1.17`   |
+| [`RegularGridInterpolator[T: f64 or c128]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.RegularGridInterpolator.html)                               | `>=1.14.1.6`  | `>=1.17`   |
 
 In SciPy 1.18.0, `BPoly`, `PPoly`, `CubicSpline`, and `CubicHermiteSpline` aren't subscriptable at runtime.
 

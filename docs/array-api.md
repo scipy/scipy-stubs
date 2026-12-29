@@ -35,9 +35,10 @@ The stubs don't know about this, so check the notes in the SciPy documentation o
 ## Limitations
 
 - Only the type of the array is known, not its dtype, number of dimensions, or device.
-- `Rotation`, `RigidTransform`, and `Slerp` annotations mean NumPy by default.
+- Annotations of classes with an [array type parameter](generics.md), such as `Rotation` and `CubicSpline`, mean NumPy by
+  default.
   For PyTorch, write `Rotation[Any, torch.Tensor]`, and for any library `Rotation[Any, Any]`.
-- Most other classes, such as `CubicSpline` and `LinearOperator`, are only annotated for NumPy.
-  The same goes for some functions, such as `interpolate.make_interp_spline`.
+- Most other classes, such as `LinearOperator` and `RegularGridInterpolator`, are only annotated for NumPy.
+  The same goes for some functions, such as `optimize.rosen`.
 - Mixing libraries, as in `linalg.solve(tensor, ndarray)`, raises an error at runtime, but isn't reported by type
   checkers.
