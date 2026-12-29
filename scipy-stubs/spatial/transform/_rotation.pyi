@@ -23,7 +23,8 @@ type _JustAnyShape = tuple[Never, Never, Never, Never]
 type _ToFloatStrictND = onp.ArrayND[npc.floating | npc.integer, _JustAnyShape]
 
 _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, ...], default=ShapeND, covariant=True)
-# `None` means NumPy; the bound is `Any` because basedpyright narrows `isinstance(_, Rotation)` to the bound
+# `None` means NumPy; the bound is `Any` because basedpyright narrows `isinstance(_, Rotation)` to the bound, see
+# https://docs.basedpyright.com/latest/benefits-over-pyright/improved-generic-narrowing/#narrowing-of-covariant-generics
 _ArrayT_co = TypeVar("_ArrayT_co", bound=Any, default=None, covariant=True)
 
 ###
