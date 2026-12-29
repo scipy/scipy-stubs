@@ -85,7 +85,7 @@
   border: 0;
 }
 
-.md-typeset table:not([class]) code { white-space: nowrap; }
+.md-typeset table:not([class]) :is(th, td:not(:first-child)) code { white-space: nowrap; }
 .md-typeset table:not([class]) :is(thead, tbody tr:nth-child(2n)) { background-color: var(--md-code-bg-color); }
 
 .md-typeset .admonition { font-size: inherit; }
