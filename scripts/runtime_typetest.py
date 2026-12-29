@@ -222,7 +222,10 @@ def _build_scipy(tp: TypeForm[object], cls: type, profile: _Profile) -> object:
         return cls(_build_array(ndim, _build_dtype(dtype), profile))
     if issubclass(cls, (Rotation, RigidTransform)):
         if args[1:]:
-            return Rotation.from_quat(importlib.import_module(_ARRAY_API).eye(4))
+            rotation = Rotation.from_quat(importlib.import_module(_ARRAY_API).eye(4))
+            if issubclass(cls, RigidTransform):
+                return RigidTransform.from_rotation(rotation)
+            return rotation
         shape = (profile.size,) * (_build_ndim(args[0], profile) if args else 1)
         return cls.identity(shape=shape)
     raise _UnsupportedError(cls)
