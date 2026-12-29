@@ -25,6 +25,10 @@ even without explicit type annotations in your code.
 You should see improved autocompletion in your IDE and more precise type information.
 You can also run `mypy`, `pyright` or another type checker on your code to see type checking in action.
 
+## Is this vibe-coded?
+
+No.
+
 ## Why is scipy-stubs a separate package?
 
 Here are some of the key reasons why `scipy-stubs` is maintained as a separate package rather than being integrated into SciPy itself.
