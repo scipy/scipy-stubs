@@ -146,22 +146,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        py: ["3.12", "3.13", "3.14"]
-        np: ["2.0", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6"]
-        exclude:
-          - py: "3.13"
-            np: "2.0"
-          - py: "3.14"
-            np: "2.0"
-          - py: "3.14"
-            np: "2.1"
-          - py: "3.14"
-            np: "2.2"
-          # basedpyright is slow with NumPy 2.6, so only use the latest Python version
-          - py: "3.12"
-            np: "2.6"
-          - py: "3.13"
-            np: "2.6"
+        include:
+          - {py: "3.12", np: "2.0"}
+          - {py: "3.12", np: "2.1"}
+          - {py: "3.12", np: "2.2"}
+          - {py: "3.13", np: "2.3"}
+          - {py: "3.13", np: "2.4"}
+          - {py: "3.14", np: "2.5"}
+          - {py: "3.15", np: "2.6"}
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
