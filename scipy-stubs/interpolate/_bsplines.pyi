@@ -24,8 +24,9 @@ type _BCType = Literal["not-a-knot", "natural", "clamped", "periodic"]
 type _ToBCSide = Literal["clamped", "natural"] | Iterable[tuple[SupportsIndex, onp.ToComplex | onp.ToComplexND | XPArray]] | None
 type _ToBCType = tuple[_ToBCSide, _ToBCSide] | _BCType
 type _LSQMethod = Literal["qr", "norm-eq"]
-type _ToClampValue[ToArrayT] = onp.ToFloat | ToArrayT | None
-type _ToClampValues[ToArrayT] = tuple[_ToClampValue[ToArrayT], _ToClampValue[ToArrayT]] | list[_ToClampValue[ToArrayT]]
+type _ToClampValue = onp.ToFloat | onp.ToFloatND | None
+type _ToClampValues = tuple[_ToClampValue, _ToClampValue] | list[_ToClampValue]
+type _ToXPClampValue = onp.ToFloat | XPArray | None
 
 ###
 
@@ -248,7 +249,7 @@ def make_lsq_spline[ArrayT: XPArray](
     check_finite: bool = True,
     *,
     method: _LSQMethod = "qr",
-    clamp_values: _ToClampValues[XPArray] | None = None,
+    clamp_values: tuple[_ToXPClampValue, _ToXPClampValue] | list[_ToXPClampValue] | None = None,
     bc_type: Literal["periodic"] | None = None,
 ) -> BSpline[Any, ArrayT]: ...
 @overload
@@ -262,7 +263,7 @@ def make_lsq_spline(
     check_finite: bool = True,
     *,
     method: _LSQMethod = "qr",
-    clamp_values: _ToClampValues[onp.ToFloatND] | None = None,
+    clamp_values: _ToClampValues | None = None,
     bc_type: Literal["periodic"] | None = None,
 ) -> BSpline[np.float64]: ...
 @overload
@@ -276,7 +277,7 @@ def make_lsq_spline(
     check_finite: bool = True,
     *,
     method: _LSQMethod = "qr",
-    clamp_values: _ToClampValues[onp.ToFloatND] | None = None,
+    clamp_values: _ToClampValues | None = None,
     bc_type: Literal["periodic"] | None = None,
 ) -> BSpline[np.complex128]: ...
 @overload
@@ -290,7 +291,7 @@ def make_lsq_spline(
     check_finite: bool = True,
     *,
     method: _LSQMethod = "qr",
-    clamp_values: _ToClampValues[onp.ToFloatND] | None = None,
+    clamp_values: _ToClampValues | None = None,
     bc_type: Literal["periodic"] | None = None,
 ) -> BSpline[Any]: ...
 
