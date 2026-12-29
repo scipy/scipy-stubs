@@ -173,11 +173,6 @@ class BSpline(Generic[_CT_co, _ArrayT_co]):
     def from_power_basis[CT: npc.inexact64](cls, pp: CubicSpline[CT], bc_type: _BCType = "not-a-knot") -> BSpline[CT]: ...
 
     #
-    @overload  # array API
-    @classmethod
-    def construct_fast[ArrayT: XPArray](
-        cls, t: ArrayT, c: XPArray, k: int, extrapolate: _Extrapolate = True, axis: int = 0
-    ) -> BSpline[Any, ArrayT]: ...
     @overload
     @classmethod
     def construct_fast(
@@ -188,6 +183,11 @@ class BSpline(Generic[_CT_co, _ArrayT_co]):
     def construct_fast[CT: npc.inexact64](
         cls, t: onp.ArrayND[np.float64], c: onp.ArrayND[CT], k: int, extrapolate: _Extrapolate = True, axis: int = 0
     ) -> BSpline[CT]: ...
+    @overload  # array API
+    @classmethod
+    def construct_fast[ArrayT: XPArray](
+        cls, t: ArrayT, c: XPArray, k: int, extrapolate: _Extrapolate = True, axis: int = 0
+    ) -> BSpline[Any, ArrayT]: ...
 
     #
     @overload
