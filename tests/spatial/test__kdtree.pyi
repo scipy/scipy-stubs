@@ -4,6 +4,7 @@ from typing import Any, assert_type
 
 import numpy as np
 import optype.numpy as onp
+from optype.test import assert_subtype
 
 from scipy.sparse import coo_array, coo_matrix, dok_array, dok_matrix
 from scipy.spatial import KDTree, Rectangle, cKDTree, distance_matrix, minkowski_distance, minkowski_distance_p  # pyrefly:ignore[deprecated]
@@ -13,6 +14,7 @@ from scipy.spatial import KDTree, Rectangle, cKDTree, distance_matrix, minkowski
 _i64: np.int64
 _f32: np.float32
 
+_any_1d: onp.Array1D[Any]
 _f32_1d: onp.Array1D[np.float32]
 _f64_1d: onp.Array1D[np.float64]
 _f64_2d: onp.Array2D[np.float64]
@@ -114,6 +116,8 @@ assert_type(_rect_f32, Rectangle[np.float32])
 assert_type(_rect_f32.maxes, onp.Array1D[np.float32])
 assert_type(_rect_f32.mins, onp.Array1D[np.float32])
 assert_type(_rect_f32.volume(), np.float32)
+
+assert_subtype[Rectangle[np.float64]](Rectangle(_any_1d, _any_1d))
 assert_type(_rect.min_distance_rectangle(_rect_f32), np.float64)
 
 ###
