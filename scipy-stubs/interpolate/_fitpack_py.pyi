@@ -39,7 +39,7 @@ type _ToTCKArray[ShapeT: tuple[int, ...]] = tuple[
 def splev(x: onp.ToFloat | onp.ToFloatND, tck: _ToTCKAny, der: onp.ToInt = 0, ext: _Ext = 0) -> Any: ...
 @overload  # tck: BSpline
 def splev[CT: npc.inexact64](
-    x: onp.ToFloat | onp.ToFloatND, tck: BSpline[CT], der: onp.ToInt = 0, ext: _Ext = 0
+    x: onp.ToFloat | onp.ToFloatND, tck: BSpline[CT], der: onp.ToInt = 0, ext: Literal[0] = 0
 ) -> onp.ArrayND[CT]: ...
 @overload  # tck: BSpline, array API
 def splev[ArrayT: XPArray](
