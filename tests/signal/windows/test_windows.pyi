@@ -155,6 +155,7 @@ assert_type(tukey(64, alpha=0.25, xp=xp), Array)
 
 # general_cosine
 assert_type(general_cosine(64, np.ones(3)), onp.Array1D[np.float64])
+assert_type(general_cosine(64, xp.ones(3)), Array)
 
 # exponential
 assert_type(exponential(64), onp.Array1D[np.float64])

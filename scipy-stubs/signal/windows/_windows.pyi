@@ -5,7 +5,7 @@ from typing import Literal, overload
 import numpy as np
 import optype.numpy as onp
 
-from scipy._typing import CanStack
+from scipy._typing import CanStack, XPArray
 
 __all__ = [
     "barthann",
@@ -268,6 +268,9 @@ def tukey(
 ) -> Incomplete: ...
 
 #
+@overload  # array API
+def general_cosine[ArrayT: XPArray](M: onp.ToJustInt, a: ArrayT, sym: bool = True) -> ArrayT: ...
+@overload
 def general_cosine(M: onp.ToJustInt, a: onp.ToFloat1D, sym: bool = True) -> _Float64_1D: ...
 
 #
