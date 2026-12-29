@@ -1,13 +1,13 @@
 from collections.abc import Iterator, Sequence
 from types import EllipsisType, GenericAlias, ModuleType
-from typing import Any, Final, Generic, Literal as L, Never, Self, SupportsIndex, overload, override
+from typing import Any, Final, Generic, Literal as L, Never, Self, SupportsIndex, overload, override, type_check_only
 from typing_extensions import TypeVar, deprecated
 
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import ShapeND
+from scipy._typing import ShapeND, XPArray
 
 ###
 
@@ -23,6 +23,8 @@ type _JustAnyShape = tuple[Never, Never, Never, Never]
 type _ToFloatStrictND = onp.ArrayND[npc.floating | npc.integer, _JustAnyShape]
 
 _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, ...], default=ShapeND, covariant=True)
+# `None` means NumPy; the bound is `Any` because basedpyright narrows `isinstance(_, Rotation)` to the bound
+_ArrayT_co = TypeVar("_ArrayT_co", bound=Any, default=None, covariant=True)
 
 ###
 
@@ -32,7 +34,7 @@ rotation_extra_note: Final[str] = ...  # undocumented
 # either `._rotation_cy` or `._rotation_xp`
 def select_backend(xp: ModuleType, cython_compatible: bool) -> ModuleType: ...  # undocumented
 
-class Rotation(Generic[_ShapeT_co]):
+class Rotation(Generic[_ShapeT_co, _ArrayT_co]):
     @classmethod
     def __class_getitem__(cls, t: object | type, /) -> GenericAlias: ...
 
@@ -43,6 +45,10 @@ class Rotation(Generic[_ShapeT_co]):
     def shape(self, /) -> _ShapeT_co: ...
 
     #
+    @overload  # array API
+    def __init__[ArrayT: XPArray](
+        self: Rotation[ShapeND, ArrayT], /, quat: ArrayT, normalize: bool = True, copy: bool = True, scalar_first: bool = False
+    ) -> None: ...
     @overload
     def __init__(
         self, /, quat: _ToFloatStrictND, normalize: bool = True, copy: bool = True, scalar_first: bool = False
@@ -79,50 +85,62 @@ class Rotation(Generic[_ShapeT_co]):
 
     #
     @overload  # ?d  (workaround)
-    def __getitem__(self: Rotation[_JustAnyShape], key: int | npc.integer, /) -> Rotation: ...
+    def __getitem__(self: Rotation[_JustAnyShape, Any], key: int | npc.integer, /) -> Rotation[ShapeND, _ArrayT_co]: ...
     @overload
-    def __getitem__(self: Rotation[tuple[int]], key: int | npc.integer, /) -> Rotation[tuple[()]]: ...
+    def __getitem__(self: Rotation[tuple[int], Any], key: int | npc.integer, /) -> Rotation[tuple[()], _ArrayT_co]: ...
     @overload
-    def __getitem__(self, key: SupportsIndex | onp.SequenceND[SupportsIndex] | onp.ToIntND | slice | None, /) -> Rotation: ...
+    def __getitem__(
+        self, key: SupportsIndex | onp.SequenceND[SupportsIndex] | onp.ToIntND | XPArray | slice | None, /
+    ) -> Rotation[ShapeND, _ArrayT_co]: ...
 
     #
-    def __setitem__(self, indexer: SupportsIndex | onp.ToIntND | slice | EllipsisType | None, value: Rotation, /) -> None: ...
+    def __setitem__(
+        self, indexer: SupportsIndex | onp.ToIntND | XPArray | slice | EllipsisType | None, value: Rotation[Any, Any], /
+    ) -> None: ...
 
     #
     @overload  # ?d  (workaround)
-    def __iter__(self: Rotation[_JustAnyShape]) -> Iterator[Rotation]: ...
+    def __iter__(self: Rotation[_JustAnyShape, Any]) -> Iterator[Rotation[ShapeND, _ArrayT_co]]: ...
     @overload
-    def __iter__(self: Rotation[tuple[int]]) -> Iterator[Rotation[tuple[()]]]: ...
+    def __iter__(self: Rotation[tuple[int], Any]) -> Iterator[Rotation[tuple[()], _ArrayT_co]]: ...
     @overload
-    def __iter__(self) -> Iterator[Rotation]: ...
+    def __iter__(self) -> Iterator[Rotation[ShapeND, _ArrayT_co]]: ...
 
     #
     @overload  # Nd, ?d  (workaround)
-    def __mul__(self, other: Rotation[_JustAnyShape], /) -> Rotation: ...
+    def __mul__(self, other: Rotation[_JustAnyShape, _ArrayT_co | None], /) -> Rotation[ShapeND, _ArrayT_co]: ...
     @overload
-    def __mul__(self, other: Rotation[tuple[()]], /) -> Rotation[_ShapeT_co]: ...
+    def __mul__(self, other: Rotation[tuple[()], _ArrayT_co | None], /) -> Rotation[_ShapeT_co, _ArrayT_co]: ...
     @overload  # ?d, Nd  (workaround)
-    def __mul__(self: Rotation[_JustAnyShape], other: Rotation[tuple[int, ...]], /) -> Rotation: ...
+    def __mul__(
+        self: Rotation[_JustAnyShape, Any], other: Rotation[tuple[int, ...], _ArrayT_co | None], /
+    ) -> Rotation[ShapeND, _ArrayT_co]: ...
     @overload
-    def __mul__[ShapeT: tuple[int, ...]](self: Rotation[tuple[()]], other: Rotation[ShapeT], /) -> Rotation[ShapeT]: ...
+    def __mul__[ShapeT: tuple[int, ...]](
+        self: Rotation[tuple[()], Any], other: Rotation[ShapeT, _ArrayT_co | None], /
+    ) -> Rotation[ShapeT, _ArrayT_co]: ...
     @overload
-    def __mul__(self: Rotation[tuple[int]], other: Rotation[tuple[int]], /) -> Rotation[tuple[int]]: ...
+    def __mul__(
+        self: Rotation[tuple[int], Any], other: Rotation[tuple[int], _ArrayT_co | None], /
+    ) -> Rotation[tuple[int], _ArrayT_co]: ...
     @overload
-    def __mul__(self, other: Rotation[tuple[int, ...]], /) -> Rotation: ...
+    def __mul__(self, other: Rotation[tuple[int, ...], _ArrayT_co | None], /) -> Rotation[ShapeND, _ArrayT_co]: ...
 
     #
     def __pow__(
-        self, n: onp.ToFloat | onp.ArrayND[npc.floating | npc.integer], /, modulus: None = None
-    ) -> Rotation[_ShapeT_co]: ...
+        self, n: onp.ToFloat | onp.ArrayND[npc.floating | npc.integer] | XPArray, /, modulus: None = None
+    ) -> Rotation[_ShapeT_co, _ArrayT_co]: ...
 
     #
     def inv(self, /) -> Self: ...
 
     #
     @overload
-    def mean(self, /, weights: onp.ToFloatND | None = None, axis: None = None) -> Rotation[tuple[()]]: ...
+    def mean(self, /, weights: onp.ToFloatND | XPArray | None = None, axis: None = None) -> Rotation[tuple[()], _ArrayT_co]: ...
     @overload
-    def mean(self, /, weights: onp.ToFloatND | None = None, axis: int | tuple[int, ...] = ...) -> Rotation: ...
+    def mean(
+        self, /, weights: onp.ToFloatND | XPArray | None = None, axis: int | tuple[int, ...] = ...
+    ) -> Rotation[ShapeND, _ArrayT_co]: ...
 
     #
     @overload
@@ -132,7 +150,9 @@ class Rotation(Generic[_ShapeT_co]):
     @overload
     def as_matrix(self: Rotation[tuple[int]], /) -> onp.Array3D[np.float64]: ...
     @overload
-    def as_matrix(self, /) -> onp.ArrayND[np.float64]: ...
+    def as_matrix(self: Rotation[Any], /) -> onp.ArrayND[np.float64]: ...
+    @overload  # array API
+    def as_matrix(self: Rotation[Any, XPArray], /) -> _ArrayT_co: ...
 
     #
     @overload
@@ -142,7 +162,9 @@ class Rotation(Generic[_ShapeT_co]):
     @overload
     def as_mrp(self: Rotation[tuple[int]], /) -> onp.Array2D[np.float64]: ...
     @overload
-    def as_mrp(self, /) -> onp.ArrayND[np.float64]: ...
+    def as_mrp(self: Rotation[Any], /) -> onp.ArrayND[np.float64]: ...
+    @overload  # array API
+    def as_mrp(self: Rotation[Any, XPArray], /) -> _ArrayT_co: ...
 
     #
     @overload
@@ -152,7 +174,9 @@ class Rotation(Generic[_ShapeT_co]):
     @overload
     def as_rotvec(self: Rotation[tuple[int]], /, degrees: bool = False) -> onp.Array2D[np.float64]: ...
     @overload
-    def as_rotvec(self, /, degrees: bool = False) -> onp.ArrayND[np.float64]: ...
+    def as_rotvec(self: Rotation[Any], /, degrees: bool = False) -> onp.ArrayND[np.float64]: ...
+    @overload  # array API
+    def as_rotvec(self: Rotation[Any, XPArray], /, degrees: bool = False) -> _ArrayT_co: ...
 
     #
     @overload
@@ -169,8 +193,12 @@ class Rotation(Generic[_ShapeT_co]):
     ) -> onp.Array2D[np.float64]: ...
     @overload
     def as_euler(
-        self, /, seq: _RotAxisSeq, degrees: bool = False, *, suppress_warnings: bool = False
+        self: Rotation[Any], /, seq: _RotAxisSeq, degrees: bool = False, *, suppress_warnings: bool = False
     ) -> onp.ArrayND[np.float64]: ...
+    @overload  # array API
+    def as_euler(
+        self: Rotation[Any, XPArray], /, seq: _RotAxisSeq, degrees: bool = False, *, suppress_warnings: bool = False
+    ) -> _ArrayT_co: ...
 
     #
     @overload
@@ -186,7 +214,9 @@ class Rotation(Generic[_ShapeT_co]):
         self: Rotation[tuple[int]], /, canonical: bool = False, *, scalar_first: bool = False
     ) -> onp.Array2D[np.float64]: ...
     @overload
-    def as_quat(self, /, canonical: bool = False, *, scalar_first: bool = False) -> onp.ArrayND[np.float64]: ...
+    def as_quat(self: Rotation[Any], /, canonical: bool = False, *, scalar_first: bool = False) -> onp.ArrayND[np.float64]: ...
+    @overload  # array API
+    def as_quat(self: Rotation[Any, XPArray], /, canonical: bool = False, *, scalar_first: bool = False) -> _ArrayT_co: ...
 
     #
     @overload
@@ -221,8 +251,18 @@ class Rotation(Generic[_ShapeT_co]):
     ) -> onp.Array2D[np.float64]: ...
     @overload
     def as_davenport(
-        self, /, axes: onp.ToFloatND, order: _RotOrder, degrees: bool = False, *, suppress_warnings: bool = False
+        self: Rotation[Any], /, axes: onp.ToFloatND, order: _RotOrder, degrees: bool = False, *, suppress_warnings: bool = False
     ) -> onp.ArrayND[np.float64]: ...
+    @overload  # array API
+    def as_davenport(
+        self: Rotation[Any, XPArray],
+        /,
+        axes: onp.ToFloatND | XPArray,
+        order: _RotOrder,
+        degrees: bool = False,
+        *,
+        suppress_warnings: bool = False,
+    ) -> _ArrayT_co: ...
 
     #
     @overload
@@ -234,13 +274,15 @@ class Rotation(Generic[_ShapeT_co]):
     @overload
     def magnitude(self: Rotation[tuple[int, int]], /) -> onp.Array2D[np.float64]: ...
     @overload
-    def magnitude(self, /) -> onp.ArrayND[np.float64] | Any: ...
+    def magnitude(self: Rotation[Any], /) -> onp.ArrayND[np.float64] | Any: ...
+    @overload  # array API
+    def magnitude(self: Rotation[Any, XPArray], /) -> _ArrayT_co: ...
 
     #
     @overload
     def apply(self: Rotation[_JustAnyShape], /, vectors: onp.ToFloatND, inverse: bool = False) -> onp.ArrayND[np.float64]: ...
     @overload
-    def apply(self, /, vectors: _ToFloatStrictND, inverse: bool = False) -> onp.ArrayND[np.float64]: ...
+    def apply(self: Rotation[Any], /, vectors: _ToFloatStrictND, inverse: bool = False) -> onp.ArrayND[np.float64]: ...
     @overload
     def apply(self: Rotation[tuple[()]], /, vectors: onp.ToFloatStrict1D, inverse: bool = False) -> onp.Array1D[np.float64]: ...
     @overload
@@ -248,7 +290,9 @@ class Rotation(Generic[_ShapeT_co]):
         self: Rotation[tuple[()] | tuple[int]], /, vectors: onp.ToFloatStrict2D, inverse: bool = False
     ) -> onp.Array2D[np.float64]: ...
     @overload
-    def apply(self, /, vectors: onp.ToFloatND, inverse: bool = False) -> onp.ArrayND[np.float64]: ...
+    def apply(self: Rotation[Any], /, vectors: onp.ToFloatND, inverse: bool = False) -> onp.ArrayND[np.float64]: ...
+    @overload  # array API
+    def apply(self: Rotation[Any, XPArray], /, vectors: onp.ToFloatND | XPArray, inverse: bool = False) -> _ArrayT_co: ...
 
     # returns `np.bool` if both are single since 1.18.0
     @overload  # ?d, 0d|?d  (workaround)
@@ -275,11 +319,23 @@ class Rotation(Generic[_ShapeT_co]):
     def approx_equal(
         self, /, other: Rotation[tuple[int, *tuple[int, ...]]], atol: onp.ToFloat | None = None, degrees: bool = False
     ) -> onp.ArrayND[np.bool]: ...
+    @overload  # array API
+    def approx_equal(
+        self: Rotation[Any, XPArray],
+        /,
+        other: Rotation[Any, _ArrayT_co],
+        atol: onp.ToFloat | XPArray | None = None,
+        degrees: bool = False,
+    ) -> _ArrayT_co: ...
 
     #
     @overload  # return_indices: False
     def reduce(
-        self, /, left: Rotation | None = None, right: Rotation | None = None, return_indices: L[False] = False
+        self,
+        /,
+        left: Rotation[Any, _ArrayT_co] | None = None,
+        right: Rotation[Any, _ArrayT_co] | None = None,
+        return_indices: L[False] = False,
     ) -> Self: ...
     @overload  # left, right
     def reduce(
@@ -301,8 +357,27 @@ class Rotation(Generic[_ShapeT_co]):
     def reduce(self, /, left: None, right: None, return_indices: L[True]) -> tuple[Self, None, None]: ...
     @overload  # neither (keyword)
     def reduce(self, /, left: None = None, right: None = None, *, return_indices: L[True]) -> tuple[Self, None, None]: ...
+    @overload  # array API: left, right
+    def reduce(
+        self: Rotation[Any, XPArray],
+        /,
+        left: Rotation[Any, _ArrayT_co],
+        right: Rotation[Any, _ArrayT_co],
+        return_indices: L[True],
+    ) -> tuple[Rotation[_ShapeT_co, _ArrayT_co], _ArrayT_co, _ArrayT_co]: ...
+    @overload  # array API: left
+    def reduce(
+        self: Rotation[Any, XPArray], /, left: Rotation[Any, _ArrayT_co], right: None = None, *, return_indices: L[True]
+    ) -> tuple[Rotation[_ShapeT_co, _ArrayT_co], _ArrayT_co, None]: ...
+    @overload  # array API: right
+    def reduce(
+        self: Rotation[Any, XPArray], /, left: None = None, *, right: Rotation[Any, _ArrayT_co], return_indices: L[True]
+    ) -> tuple[Rotation[_ShapeT_co, _ArrayT_co], None, _ArrayT_co]: ...
 
     #
+    @overload  # array API
+    @staticmethod
+    def from_matrix[ArrayT: XPArray](matrix: ArrayT, *, assume_valid: bool = False) -> Rotation[ShapeND, ArrayT]: ...
     @overload
     @staticmethod
     def from_matrix(matrix: _ToFloatStrictND, *, assume_valid: bool = False) -> Rotation: ...
@@ -317,6 +392,9 @@ class Rotation(Generic[_ShapeT_co]):
     def from_matrix(matrix: onp.ToFloatND, *, assume_valid: bool = False) -> Rotation: ...
 
     #
+    @overload  # array API
+    @staticmethod
+    def from_mrp[ArrayT: XPArray](mrp: ArrayT) -> Rotation[ShapeND, ArrayT]: ...
     @overload
     @staticmethod
     def from_mrp(mrp: _ToFloatStrictND) -> Rotation: ...
@@ -331,6 +409,9 @@ class Rotation(Generic[_ShapeT_co]):
     def from_mrp(mrp: onp.ToFloatND) -> Rotation: ...
 
     #
+    @overload  # array API
+    @staticmethod
+    def from_quat[ArrayT: XPArray](quat: ArrayT, *, scalar_first: bool = False) -> Rotation[ShapeND, ArrayT]: ...
     @overload
     @staticmethod
     def from_quat(quat: _ToFloatStrictND, *, scalar_first: bool = False) -> Rotation: ...
@@ -345,6 +426,9 @@ class Rotation(Generic[_ShapeT_co]):
     def from_quat(quat: onp.ToFloatND, *, scalar_first: bool = False) -> Rotation: ...
 
     #
+    @overload  # array API
+    @staticmethod
+    def from_rotvec[ArrayT: XPArray](rotvec: ArrayT, degrees: bool = False) -> Rotation[ShapeND, ArrayT]: ...
     @overload
     @staticmethod
     def from_rotvec(rotvec: _ToFloatStrictND, degrees: bool = False) -> Rotation: ...
@@ -359,6 +443,9 @@ class Rotation(Generic[_ShapeT_co]):
     def from_rotvec(rotvec: onp.ToFloatND, degrees: bool = False) -> Rotation: ...
 
     #
+    @overload  # array API
+    @staticmethod
+    def from_euler[ArrayT: XPArray](seq: str, angles: ArrayT, degrees: bool = False) -> Rotation[ShapeND, ArrayT]: ...
     @overload
     @staticmethod
     def from_euler(seq: str, angles: onp.ToFloat, degrees: bool = False) -> Rotation[tuple[()]]: ...
@@ -379,6 +466,11 @@ class Rotation(Generic[_ShapeT_co]):
     def from_euler(seq: str, angles: onp.ToFloatND, degrees: bool = False) -> Rotation: ...
 
     #
+    @overload  # array API
+    @staticmethod
+    def from_davenport[ArrayT: XPArray](
+        axes: ArrayT, order: _RotOrder, angles: onp.ToFloat | onp.ToFloatND | XPArray, degrees: bool = False
+    ) -> Rotation[ShapeND, ArrayT]: ...
     @overload
     @staticmethod
     def from_davenport(axes: onp.ToFloatND, order: _RotOrder, angles: _ToFloatStrictND, degrees: bool = False) -> Rotation: ...
@@ -416,7 +508,7 @@ class Rotation(Generic[_ShapeT_co]):
     #
     @overload
     @staticmethod
-    def concatenate[RotationT: Rotation](rotations: RotationT) -> RotationT: ...
+    def concatenate[RotationT: Rotation[Any, Any]](rotations: RotationT) -> RotationT: ...
     @overload
     @staticmethod
     def concatenate(rotations: Sequence[Rotation[_JustAnyShape]]) -> Rotation: ...
@@ -426,6 +518,9 @@ class Rotation(Generic[_ShapeT_co]):
     @overload
     @staticmethod
     def concatenate(rotations: Sequence[Rotation[tuple[int, ...]]]) -> Rotation: ...
+    @overload  # array API
+    @staticmethod
+    def concatenate[ArrayT: XPArray](rotations: Sequence[Rotation[Any, ArrayT]]) -> Rotation[ShapeND, ArrayT]: ...
 
     #
     @classmethod
@@ -465,6 +560,31 @@ class Rotation(Generic[_ShapeT_co]):
     ) -> Rotation: ...
 
     #
+    @overload  # array API
+    @staticmethod
+    def align_vectors[ArrayT: XPArray](
+        a: ArrayT,
+        b: onp.ToFloat1D | onp.ToFloat2D | XPArray,
+        weights: onp.ToFloat1D | XPArray | None = None,
+        return_sensitivity: L[False] = False,
+    ) -> tuple[Rotation[tuple[()], ArrayT], ArrayT]: ...
+    @overload  # array API
+    @staticmethod
+    def align_vectors[ArrayT: XPArray](
+        a: ArrayT,
+        b: onp.ToFloat1D | onp.ToFloat2D | XPArray,
+        weights: onp.ToFloat1D | XPArray | None = None,
+        *,
+        return_sensitivity: L[True],
+    ) -> tuple[Rotation[tuple[()], ArrayT], ArrayT, ArrayT]: ...
+    @overload  # array API
+    @staticmethod
+    def align_vectors[ArrayT: XPArray](
+        a: ArrayT,
+        b: onp.ToFloat1D | onp.ToFloat2D | XPArray,
+        weights: onp.ToFloat1D | XPArray | None,
+        return_sensitivity: L[True],
+    ) -> tuple[Rotation[tuple[()], ArrayT], ArrayT, ArrayT]: ...
     @overload
     @staticmethod
     def align_vectors(
@@ -491,16 +611,26 @@ class Rotation(Generic[_ShapeT_co]):
         return_sensitivity: L[True],
     ) -> tuple[Rotation[tuple[()]], np.float64, onp.Array2D[np.float64]]: ...
 
-class Slerp:
-    times: Final[onp.Array1D[np.float64]]
-    timedelta: Final[onp.Array1D[np.float64]]
-    rotations: Final[Rotation[tuple[int]]]
-    rotvecs: Final[onp.Array2D[np.float64]]
+# emulates an overloaded read-only attribute
+@type_check_only
+class _SlerpArray[NumPyT]:
+    @overload
+    def __get__(self, obj: Slerp, tp: type | None = None, /) -> NumPyT: ...
+    @overload  # array API
+    def __get__[ArrayT: XPArray](self, obj: Slerp[ArrayT], tp: type | None = None, /) -> ArrayT: ...
 
-    def __init__(self, /, times: onp.ToFloat1D, rotations: Rotation[tuple[int]]) -> None: ...
+class Slerp(Generic[_ArrayT_co]):
+    times: _SlerpArray[onp.Array1D[np.float64]]
+    timedelta: _SlerpArray[onp.Array1D[np.float64]]
+    rotations: Rotation[tuple[int], _ArrayT_co]
+    rotvecs: _SlerpArray[onp.Array2D[np.float64]]
+
+    def __init__(self, /, times: onp.ToFloat1D | XPArray, rotations: Rotation[tuple[int], _ArrayT_co]) -> None: ...
 
     #
+    @overload  # array API
+    def __call__(self, /, times: XPArray) -> Rotation[ShapeND, _ArrayT_co]: ...
     @overload
-    def __call__(self, /, times: onp.ToFloat) -> Rotation[tuple[()]]: ...
+    def __call__(self, /, times: onp.ToFloat) -> Rotation[tuple[()], _ArrayT_co]: ...
     @overload
-    def __call__(self, /, times: onp.ToFloat1D) -> Rotation[tuple[int]]: ...
+    def __call__(self, /, times: onp.ToFloat1D) -> Rotation[tuple[int], _ArrayT_co]: ...

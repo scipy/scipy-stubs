@@ -281,10 +281,12 @@ See the `scipy` columns below for which classes are subscriptable at runtime.
 
 ### `scipy.spatial.transform`
 
-| generic type                    | `scipy-stubs` | `scipy`  |                                                                                                          |
-| ------------------------------- | ------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| `Rotation[S: (int, ...)]`       | `>=1.17.1.1`  | `>=1.18` | [docs](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.Rotation.html)       |
-| `RigidTransform[S: (int, ...)]` | `>=1.17.1.1`  | `>=1.18` | [docs](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.RigidTransform.html) |
+| generic type                                       | `scipy-stubs` | `scipy`  |                                                                                                          |
+| -------------------------------------------------- | ------------- | -------- | -------------------------------------------------------------------------------------------------------- |
+| *`Rotation[S: (int, ...)]`*                        | `>=1.17.1.1`  | `>=1.18` | [docs](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.Rotation.html)       |
+| `Rotation[S: (int, ...), A: Array \| None = None]` | `>=2.0.0.0`   | `>=1.18` | [docs](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.Rotation.html)       |
+| `RigidTransform[S: (int, ...)]`                    | `>=1.17.1.1`  | `>=1.18` | [docs](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.RigidTransform.html) |
+| `Slerp[A: Array \| None = None]`                   | `>=2.0.0.0`   |          | [docs](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.Slerp.html)          |
 
 ### `scipy.stats`
 
