@@ -36,7 +36,6 @@ _f64_2d: np.ndarray[tuple[int, int], np.dtype[np.float64]]
 
 _shape_2d: tuple[int, int]
 _dense_2d: np.ndarray[tuple[int, int], np.dtype[_ScalarType]]
-_f32: np.float32
 
 _b_1d: np.ndarray[tuple[int], np.dtype[np.bool]]
 _i8_1d: np.ndarray[tuple[int], np.dtype[np.int8]]
