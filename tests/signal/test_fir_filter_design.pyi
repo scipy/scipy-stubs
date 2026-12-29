@@ -47,6 +47,7 @@ assert_type(firwin(1, _i16_1d), onp.Array1D[np.float64])
 assert_type(firwin(1, _f32_1d), onp.Array1D[np.float64])
 assert_type(firwin(1, _f64_1d), onp.Array1D[np.float64])
 assert_type(firwin(1, _f32, fs=_i64), onp.Array1D[np.float64])
+assert_type(firwin(5, xp.asarray(0.5)), Array)
 
 # firwin_2d
 

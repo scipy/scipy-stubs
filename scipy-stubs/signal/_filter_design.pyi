@@ -811,6 +811,41 @@ def bilinear_zpk(
 ) -> _ZPK[np.complex128 | Any, np.complex128 | Any, np.float64 | Any]: ...
 
 #
+@overload  # array API, output="ba" (default)
+def iirdesign[ArrayT: XPArray](
+    wp: ArrayT,
+    ws: XPArray | float,
+    gpass: float,
+    gstop: float,
+    analog: onp.ToBool = False,
+    ftype: _FType0 = "ellip",
+    output: L["ba"] = "ba",
+    fs: onp.ToFloat | None = None,
+) -> tuple[ArrayT, ArrayT]: ...
+@overload  # array API, output="zpk"
+def iirdesign[ArrayT: XPArray](
+    wp: ArrayT,
+    ws: XPArray | float,
+    gpass: float,
+    gstop: float,
+    analog: onp.ToBool = False,
+    ftype: _FType0 = "ellip",
+    *,
+    output: L["zpk"],
+    fs: onp.ToFloat | None = None,
+) -> tuple[ArrayT, ArrayT, ArrayT | Any]: ...
+@overload  # array API, output="sos"
+def iirdesign[ArrayT: XPArray](
+    wp: ArrayT,
+    ws: XPArray | float,
+    gpass: float,
+    gstop: float,
+    analog: onp.ToBool = False,
+    ftype: _FType0 = "ellip",
+    *,
+    output: L["sos"],
+    fs: onp.ToFloat | None = None,
+) -> ArrayT: ...
 @overload  # output="ba" (default)
 def iirdesign(
     wp: float | onp.ToFloat1D,
@@ -872,6 +907,44 @@ def iirdesign(
 ) -> _Float2D: ...
 
 #
+@overload  # array API, output="ba" (default)
+def iirfilter[ArrayT: XPArray](
+    N: int,
+    Wn: ArrayT,
+    rp: float | None = None,
+    rs: float | None = None,
+    btype: _BType = "bandpass",
+    analog: onp.ToBool = False,
+    ftype: _FType = "butter",
+    output: L["ba"] = "ba",
+    fs: onp.ToFloat | None = None,
+) -> tuple[ArrayT, ArrayT]: ...
+@overload  # array API, output="zpk"
+def iirfilter[ArrayT: XPArray](
+    N: int,
+    Wn: ArrayT,
+    rp: float | None = None,
+    rs: float | None = None,
+    btype: _BType = "bandpass",
+    analog: onp.ToBool = False,
+    ftype: _FType = "butter",
+    *,
+    output: L["zpk"],
+    fs: onp.ToFloat | None = None,
+) -> tuple[ArrayT, ArrayT, ArrayT | Any]: ...
+@overload  # array API, output="sos"
+def iirfilter[ArrayT: XPArray](
+    N: int,
+    Wn: ArrayT,
+    rp: float | None = None,
+    rs: float | None = None,
+    btype: _BType = "bandpass",
+    analog: onp.ToBool = False,
+    ftype: _FType = "butter",
+    *,
+    output: L["sos"],
+    fs: onp.ToFloat | None = None,
+) -> ArrayT: ...
 @overload  # output="ba" (default)
 def iirfilter(
     N: int,
@@ -990,6 +1063,23 @@ def iirfilter(
 ) -> _Float2D: ...
 
 #
+@overload  # array API, output="ba" (default)
+def butter[ArrayT: XPArray](
+    N: int,
+    Wn: ArrayT,
+    btype: _BType = "lowpass",
+    analog: onp.ToBool = False,
+    output: L["ba"] = "ba",
+    fs: onp.ToFloat | None = None,
+) -> tuple[ArrayT, ArrayT]: ...
+@overload  # array API, output="zpk"
+def butter[ArrayT: XPArray](
+    N: int, Wn: ArrayT, btype: _BType = "lowpass", analog: onp.ToBool = False, *, output: L["zpk"], fs: onp.ToFloat | None = None
+) -> tuple[ArrayT, ArrayT, ArrayT | Any]: ...
+@overload  # array API, output="sos"
+def butter[ArrayT: XPArray](
+    N: int, Wn: ArrayT, btype: _BType = "lowpass", analog: onp.ToBool = False, *, output: L["sos"], fs: onp.ToFloat | None = None
+) -> ArrayT: ...
 @overload  # output="ba" (default)
 def butter(
     N: int,
@@ -1045,6 +1135,38 @@ def butter(
 ) -> _Float2D: ...
 
 #
+@overload  # array API, output="ba" (default)
+def cheby1[ArrayT: XPArray](
+    N: int,
+    rp: float,
+    Wn: ArrayT,
+    btype: _BType = "lowpass",
+    analog: onp.ToBool = False,
+    output: L["ba"] = "ba",
+    fs: onp.ToFloat | None = None,
+) -> tuple[ArrayT, ArrayT]: ...
+@overload  # array API, output="zpk"
+def cheby1[ArrayT: XPArray](
+    N: int,
+    rp: float,
+    Wn: ArrayT,
+    btype: _BType = "lowpass",
+    analog: onp.ToBool = False,
+    *,
+    output: L["zpk"],
+    fs: onp.ToFloat | None = None,
+) -> tuple[ArrayT, ArrayT, ArrayT]: ...
+@overload  # array API, output="sos"
+def cheby1[ArrayT: XPArray](
+    N: int,
+    rp: float,
+    Wn: ArrayT,
+    btype: _BType = "lowpass",
+    analog: onp.ToBool = False,
+    *,
+    output: L["sos"],
+    fs: onp.ToFloat | None = None,
+) -> ArrayT: ...
 @overload  # output="ba" (default)
 def cheby1(
     N: int,
@@ -1090,6 +1212,38 @@ def cheby1(
 ) -> _Float2D: ...
 
 #
+@overload  # array API, output="ba" (default)
+def cheby2[ArrayT: XPArray](
+    N: int,
+    rs: float,
+    Wn: ArrayT,
+    btype: _BType = "lowpass",
+    analog: onp.ToBool = False,
+    output: L["ba"] = "ba",
+    fs: onp.ToFloat | None = None,
+) -> tuple[ArrayT, ArrayT]: ...
+@overload  # array API, output="zpk"
+def cheby2[ArrayT: XPArray](
+    N: int,
+    rs: float,
+    Wn: ArrayT,
+    btype: _BType = "lowpass",
+    analog: onp.ToBool = False,
+    *,
+    output: L["zpk"],
+    fs: onp.ToFloat | None = None,
+) -> tuple[ArrayT, ArrayT, ArrayT]: ...
+@overload  # array API, output="sos"
+def cheby2[ArrayT: XPArray](
+    N: int,
+    rs: float,
+    Wn: ArrayT,
+    btype: _BType = "lowpass",
+    analog: onp.ToBool = False,
+    *,
+    output: L["sos"],
+    fs: onp.ToFloat | None = None,
+) -> ArrayT: ...
 @overload  # output="ba" (default)
 def cheby2(
     N: int,
@@ -1124,6 +1278,41 @@ def cheby2(
 ) -> _Float2D: ...
 
 #
+@overload  # array API, output="ba" (default)
+def ellip[ArrayT: XPArray](
+    N: int,
+    rp: float,
+    rs: float,
+    Wn: ArrayT,
+    btype: _BType = "lowpass",
+    analog: onp.ToBool = False,
+    output: L["ba"] = "ba",
+    fs: onp.ToFloat | None = None,
+) -> tuple[ArrayT, ArrayT]: ...
+@overload  # array API, output="zpk"
+def ellip[ArrayT: XPArray](
+    N: int,
+    rp: float,
+    rs: float,
+    Wn: ArrayT,
+    btype: _BType = "lowpass",
+    analog: onp.ToBool = False,
+    *,
+    output: L["zpk"],
+    fs: onp.ToFloat | None = None,
+) -> tuple[ArrayT, ArrayT, ArrayT | Any]: ...
+@overload  # array API, output="sos"
+def ellip[ArrayT: XPArray](
+    N: int,
+    rp: float,
+    rs: float,
+    Wn: ArrayT,
+    btype: _BType = "lowpass",
+    analog: onp.ToBool = False,
+    *,
+    output: L["sos"],
+    fs: onp.ToFloat | None = None,
+) -> ArrayT: ...
 @overload  # output="ba" (default)
 def ellip(
     N: int,
@@ -1173,6 +1362,38 @@ def ellip(
 ) -> _Float2D: ...
 
 #
+@overload  # array API, output="ba" (default)
+def bessel[ArrayT: XPArray](
+    N: int,
+    Wn: ArrayT,
+    btype: _BType = "lowpass",
+    analog: onp.ToBool = False,
+    output: L["ba"] = "ba",
+    norm: _Norm = "phase",
+    fs: onp.ToFloat | None = None,
+) -> tuple[ArrayT, ArrayT]: ...
+@overload  # array API, output="zpk"
+def bessel[ArrayT: XPArray](
+    N: int,
+    Wn: ArrayT,
+    btype: _BType = "lowpass",
+    analog: onp.ToBool = False,
+    *,
+    output: L["zpk"],
+    norm: _Norm = "phase",
+    fs: onp.ToFloat | None = None,
+) -> tuple[ArrayT, ArrayT, ArrayT | Any]: ...
+@overload  # array API, output="sos"
+def bessel[ArrayT: XPArray](
+    N: int,
+    Wn: ArrayT,
+    btype: _BType = "lowpass",
+    analog: onp.ToBool = False,
+    *,
+    output: L["sos"],
+    norm: _Norm = "phase",
+    fs: onp.ToFloat | None = None,
+) -> ArrayT: ...
 @overload  # output="ba" (default)
 def bessel(
     N: int,
@@ -1262,6 +1483,10 @@ def band_stop_obj(
 ) -> np.longdouble | Any: ...
 
 #
+@overload  # array API
+def buttord[ArrayT: XPArray](
+    wp: ArrayT, ws: XPArray | float, gpass: float, gstop: float, analog: onp.ToBool = False, fs: onp.ToFloat | None = None
+) -> tuple[int, ArrayT]: ...
 @overload
 def buttord(
     wp: float, ws: float | onp.ToFloat64_ND, gpass: float, gstop: float, analog: onp.ToBool = False, fs: onp.ToFloat | None = None
@@ -1281,6 +1506,10 @@ def buttord(  # N-d longdouble gets downcast to float64 for some reason
 ) -> tuple[int, onp.Array1D[np.float64]]: ...
 
 #
+@overload  # array API
+def cheb1ord[ArrayT: XPArray](
+    wp: ArrayT, ws: XPArray | float, gpass: float, gstop: float, analog: onp.ToBool = False, fs: onp.ToFloat | None = None
+) -> tuple[int, ArrayT]: ...
 @overload
 def cheb1ord(
     wp: float, ws: float | onp.ToFloat64_1D, gpass: float, gstop: float, analog: onp.ToBool = False, fs: onp.ToFloat | None = None
@@ -1300,6 +1529,10 @@ def cheb1ord(
 ) -> tuple[int, onp.Array1D[np.float64]]: ...
 
 #
+@overload  # array API
+def cheb2ord[ArrayT: XPArray](
+    wp: ArrayT, ws: XPArray | float, gpass: float, gstop: float, analog: onp.ToBool = False, fs: onp.ToFloat | None = None
+) -> tuple[int, ArrayT]: ...
 @overload
 def cheb2ord(
     wp: float, ws: float | onp.ToFloat64_1D, gpass: float, gstop: float, analog: onp.ToBool = False, fs: onp.ToFloat | None = None
@@ -1319,6 +1552,10 @@ def cheb2ord(
 ) -> tuple[int, onp.Array1D[np.float64]]: ...
 
 # unlike the order `*ord` functions, `ellipord` does not support `longdouble` input
+@overload  # array API
+def ellipord[ArrayT: XPArray](
+    wp: ArrayT, ws: XPArray | float, gpass: float, gstop: float, analog: onp.ToBool = False, fs: onp.ToFloat | None = None
+) -> tuple[int, ArrayT]: ...
 @overload
 def ellipord(
     wp: float, ws: float | onp.ToFloat64_1D, gpass: float, gstop: float, analog: onp.ToBool = False, fs: onp.ToFloat | None = None

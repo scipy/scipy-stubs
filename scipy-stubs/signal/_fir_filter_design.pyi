@@ -24,6 +24,18 @@ def kaiser_atten[InexactT: float | npc.inexact](numtaps: int, width: InexactT) -
 def kaiserord(ripple: float, width: float) -> tuple[int, float]: ...
 
 #
+@overload  # array API
+def firwin[ArrayT: XPArray](
+    numtaps: int,
+    cutoff: ArrayT,
+    *,
+    width: float | None = None,
+    window: _ToWindow = "hamming",
+    pass_zero: _IIRFilterType | bool = True,
+    scale: bool = True,
+    fs: onp.ToFloat | None = None,
+) -> ArrayT: ...
+@overload
 def firwin(
     numtaps: int,
     cutoff: onp.ToFloat | onp.ToFloat1D,
