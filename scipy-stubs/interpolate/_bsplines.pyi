@@ -45,7 +45,7 @@ class BSpline(Generic[_CT_co, _ArrayT_co]):
     @type_check_only
     @overload
     def __assoc_spline_arrays__(
-        self: BSpline[Any], /
+        self: BSpline[Any, None], /
     ) -> tuple[onp.Array1D[np.float64], onp.Array[tuple[int, *tuple[Any, ...]], _CT_co]]: ...
     @overload  # array API
     def __assoc_spline_arrays__(self: BSpline[Any, XPArray], /) -> tuple[_ArrayT_co, _ArrayT_co]: ...
