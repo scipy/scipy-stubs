@@ -10,6 +10,7 @@ strict = true
 nav = [
   { "Getting started" = "getting-started.md" },
   { "Typing guide" = "typing.md" },
+  { "Upgrading to 2.0" = "upgrading.md" },
   { "Reference" = [
     { "Generic types" = "generics.md" },
     { "Type checkers" = "checkers.md" },

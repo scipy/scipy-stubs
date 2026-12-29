@@ -34,6 +34,8 @@ linalg.inv([1.0, 2.0])  # error: not a matrix
 
 - **[Getting started](getting-started.md)**: install with uv or Pixi, and check that your type checker finds the stubs.
 - **[Typing guide](typing.md)**: annotate your own code that uses SciPy, with examples.
+- **[Upgrading to 2.0](upgrading.md)**: what your type checker reports after upgrading from 1.18, and what to write
+  instead.
 - **[Type checkers](checkers.md)**: which type checkers are supported, and their known limitations.
 - **[Generic types](generics.md)**: the generic classes, and whether they are subscriptable at runtime.
 
