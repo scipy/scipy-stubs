@@ -36,6 +36,6 @@ The stubs don't know about this, so check the notes in the SciPy documentation o
 
 - Only the type of the array is known, not its dtype, number of dimensions, or device.
 - Classes, such as `CubicSpline`, `Rotation`, and `LinearOperator`, are only annotated for NumPy.
-  The same goes for some functions, such as `signal.butter` and `signal.firwin`.
+  The same goes for some functions, such as `interpolate.make_interp_spline`.
 - Mixing libraries, as in `linalg.solve(tensor, ndarray)`, raises an error at runtime, but isn't reported by type
   checkers.
