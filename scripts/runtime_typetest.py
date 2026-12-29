@@ -35,6 +35,7 @@ import pytest
 from optype.test import assert_subtype
 
 from scipy import sparse, special
+from scipy.interpolate import BPoly, PPoly
 from scipy.spatial.transform import RigidTransform, Rotation
 
 _TESTS: Final = Path(__file__).resolve().parent.parent / "tests"
@@ -228,6 +229,12 @@ def _build_scipy(tp: TypeForm[object], cls: type, profile: _Profile) -> object:
             return rotation
         shape = (profile.size,) * (_build_ndim(args[0], profile) if args else 1)
         return cls.identity(shape=shape)
+    if issubclass(cls, (BPoly, PPoly)):
+        xp = importlib.import_module(_ARRAY_API)
+        if args[-1:] == (type(xp.ones(1)),):
+            c, x = xp.ones((4, 7), dtype=xp.float64), xp.arange(8, dtype=xp.float64)
+            # `BPoly.construct_fast` uses the wrong basis: https://github.com/scipy/scipy/issues/27425
+            return cls(c, x) if cls is BPoly else cls.construct_fast(c, x)
     raise _UnsupportedError(cls)
 
 

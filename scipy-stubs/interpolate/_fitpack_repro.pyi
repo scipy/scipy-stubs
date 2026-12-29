@@ -151,6 +151,21 @@ def generate_knots(
 ) -> Generator[onp.Array1D[np.float64]]: ...
 
 #
+@overload  # array API  (`t` is only supported for NumPy)
+def make_splrep[ArrayT: XPArray](
+    x: ArrayT,
+    y: XPArray,
+    *,
+    w: XPArray | None = None,
+    xb: onp.ToFloat | XPArray | None = None,
+    xe: onp.ToFloat | XPArray | None = None,
+    k: onp.ToJustInt = 3,
+    s: onp.ToFloat = 0,
+    t: None = None,
+    nest: onp.ToJustInt | None = None,
+    bc_type: _BCType | None = None,
+) -> BSpline[Any, ArrayT]: ...
+@overload
 def make_splrep(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
@@ -166,6 +181,21 @@ def make_splrep(
 ) -> BSpline: ...
 
 #
+@overload  # array API  (`t` is only supported for NumPy)
+def make_splprep[ArrayT: XPArray](
+    x: list[ArrayT],
+    *,
+    w: XPArray | None = None,
+    u: XPArray | None = None,
+    ub: onp.ToFloat | XPArray | None = None,
+    ue: onp.ToFloat | XPArray | None = None,
+    k: onp.ToJustInt = 3,
+    s: onp.ToFloat = 0,
+    t: None = None,
+    nest: onp.ToJustInt | None = None,
+    bc_type: _BCType | None = None,
+) -> tuple[BSpline[Any, ArrayT], ArrayT]: ...
+@overload
 def make_splprep(
     x: onp.ToFloat2D,
     *,

@@ -2,8 +2,10 @@
 
 from typing import Any, LiteralString, assert_type
 
+import array_api_strict as xp
 import numpy as np
 import optype.numpy as onp
+from array_api_strict._array_object import Array
 from optype.test import assert_subtype
 
 from scipy.interpolate import (
@@ -11,6 +13,7 @@ from scipy.interpolate import (
     bisplev,
     bisplrep,
     insert,
+    make_interp_spline,
     spalde,
     splantider,
     splder,
@@ -45,6 +48,7 @@ _tck_any: tuple[Any, Any, Any]
 tck_prep, _ = splprep(_f64_2d)
 _bspl: BSpline[np.float64]
 _bspl_c: BSpline[np.complex128]
+_bspl_xp = make_interp_spline(xp.arange(8.0), xp.arange(8.0))
 
 ###
 # splev
@@ -61,6 +65,7 @@ assert_type(splev(_f64_1d, tck_prep), list[_FloatND])
 assert_type(splev(_f64_1d, _tck_nd), _FloatND | Any)
 assert_type(splev(_f64_1d, [_f64_1d, _f64_1d, 3]), _FloatND | Any)
 assert_type(splev(_f64_1d, _tck_any), Any)
+assert_type(splev(2.5, _bspl_xp), Array)
 
 ###
 # splint
@@ -75,6 +80,7 @@ assert_type(splint(0.0, 1.0, tck_prep), list[float])
 assert_type(splint(0.0, 1.0, _tck_nd), float | list[float])
 assert_type(splint(0.0, 1.0, _tck_nd, full_output=True), tuple[float, None] | list[float])
 assert_type(splint(0.0, 1.0, _tck_any), Any)
+assert_type(splint(0.0, 1.0, _bspl_xp), Array)
 
 ###
 # sproot
@@ -120,6 +126,7 @@ assert_type(insert(0.5, _tck_any), Any)
 
 assert_type(splder(_bspl), BSpline[np.float64])
 assert_type(splder(_bspl_c), BSpline[np.complex128])
+assert_type(splder(_bspl_xp), BSpline[Any, Array])
 assert_type(splder(_tck_1d), _TCK1D)
 assert_type(splder(_tck_1d, _i64), _TCK1D)
 assert_type(splder(_tck_a2d), _TCKND)
@@ -127,6 +134,7 @@ assert_subtype[_TCKND](splder(_tck_and))
 
 assert_type(splantider(_bspl), BSpline[np.float64])
 assert_type(splantider(_bspl_c), BSpline[np.complex128])
+assert_type(splantider(_bspl_xp), BSpline[Any, Array])
 assert_type(splantider(_tck_1d), _TCK1D)
 assert_type(splantider(_tck_1d, _i64), _TCK1D)
 assert_type(splantider(_tck_a2d), _TCKND)
