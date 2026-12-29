@@ -115,7 +115,11 @@ class BSpline(Generic[_CT_co, _ArrayT_co]):
     # NOTE: Complex `x` will unsafely be cast to `float64`, even if the coefficients are complex
     @overload
     def __call__(
-        self: BSpline[Any], /, x: onp.ToComplex | onp.ToComplexND, nu: SupportsIndex = 0, extrapolate: _Extrapolate | None = None
+        self: BSpline[Any, None],
+        /,
+        x: onp.ToComplex | onp.ToComplexND,
+        nu: SupportsIndex = 0,
+        extrapolate: _Extrapolate | None = None,
     ) -> onp.ArrayND[_CT_co]: ...
     @overload  # array API
     def __call__(
@@ -141,7 +145,7 @@ class BSpline(Generic[_CT_co, _ArrayT_co]):
     # NOTE: `integrate` will raise a (cryptic) `ValueError` for complex coefficients
     @overload
     def integrate(
-        self: BSpline[np.float64], /, a: onp.ToFloat, b: onp.ToFloat, extrapolate: _Extrapolate | None = None
+        self: BSpline[np.float64, None], /, a: onp.ToFloat, b: onp.ToFloat, extrapolate: _Extrapolate | None = None
     ) -> onp.ArrayND[np.float64]: ...
     @overload  # array API
     def integrate(

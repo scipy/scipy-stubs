@@ -228,11 +228,11 @@ class _PPolyBase(Generic[_CT_co, _ShapeT_co, _ArrayT_co]):
     #
     @overload
     def __call__(
-        self: _PPolyBase[Any, Any], /, x: onp.ToFloat, nu: _ToAxis = 0, extrapolate: _Extrapolate | None = None
+        self: _PPolyBase[Any, Any, None], /, x: onp.ToFloat, nu: _ToAxis = 0, extrapolate: _Extrapolate | None = None
     ) -> onp.Array[_ShapeT_co, _CT_co]: ...
     @overload
     def __call__(
-        self: _PPolyBase[Any, Any], /, x: onp.ToFloatND, nu: _ToAxis = 0, extrapolate: _Extrapolate | None = None
+        self: _PPolyBase[Any, Any, None], /, x: onp.ToFloatND, nu: _ToAxis = 0, extrapolate: _Extrapolate | None = None
     ) -> onp.ArrayND[_CT_co]: ...
     @overload  # array API
     def __call__(
@@ -373,7 +373,7 @@ class PPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_
     #
     @overload
     def integrate[CT: npc.inexact64, ShapeT: tuple[int, ...]](
-        self: PPoly[CT, ShapeT], /, a: onp.ToFloat, b: onp.ToFloat, extrapolate: _Extrapolate | None = None
+        self: PPoly[CT, ShapeT, None], /, a: onp.ToFloat, b: onp.ToFloat, extrapolate: _Extrapolate | None = None
     ) -> onp.ArrayND[CT, ShapeT]: ...
     @overload  # array API
     def integrate(
@@ -387,7 +387,7 @@ class PPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_
     # NOTE: `solve` and `roots` raise a `ValueError` for complex-valued coefficients
     @overload
     def solve(
-        self: PPoly[np.float64, tuple[()]],
+        self: PPoly[np.float64, tuple[()], None],
         /,
         y: onp.ToFloat = 0,
         discontinuity: bool = True,
@@ -395,7 +395,7 @@ class PPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_
     ) -> onp.Array1D[np.float64]: ...
     @overload
     def solve[ShapeT: onp.AtLeast1D](
-        self: PPoly[np.float64, ShapeT],
+        self: PPoly[np.float64, ShapeT, None],
         /,
         y: onp.ToFloat = 0,
         discontinuity: bool = True,
@@ -412,11 +412,11 @@ class PPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_
     #
     @overload
     def roots(
-        self: PPoly[np.float64, tuple[()]], /, discontinuity: bool = True, extrapolate: _Extrapolate | None = None
+        self: PPoly[np.float64, tuple[()], None], /, discontinuity: bool = True, extrapolate: _Extrapolate | None = None
     ) -> onp.Array1D[np.float64]: ...
     @overload
     def roots[ShapeT: onp.AtLeast1D](
-        self: PPoly[np.float64, ShapeT], /, discontinuity: bool = True, extrapolate: _Extrapolate | None = None
+        self: PPoly[np.float64, ShapeT, None], /, discontinuity: bool = True, extrapolate: _Extrapolate | None = None
     ) -> onp.ArrayND[np.object_, ShapeT]: ...
     @overload  # array API  (raises if not 0d)
     def roots(
@@ -560,7 +560,7 @@ class BPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_
     #
     @overload
     def integrate[CT: npc.inexact64, ShapeT: tuple[int, ...]](
-        self: BPoly[CT, ShapeT], /, a: onp.ToFloat, b: onp.ToFloat, extrapolate: _Extrapolate | None = None
+        self: BPoly[CT, ShapeT, None], /, a: onp.ToFloat, b: onp.ToFloat, extrapolate: _Extrapolate | None = None
     ) -> onp.ArrayND[CT, ShapeT]: ...
     @overload  # array API
     def integrate(
