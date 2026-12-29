@@ -30,13 +30,19 @@ import numpy.typing as npt
 from scipy import sparse
 
 
-def transition_matrix(links: list[tuple[int, int]], n: int) -> sparse.csr_array[np.float64]:
+def transition_matrix(
+    links: list[tuple[int, int]], n: int
+) -> sparse.csr_array[np.float64]:
     source, target = np.array(links).T
-    counts = sparse.coo_array((np.ones(len(links)), (target, source)), shape=(n, n))
+    counts = sparse.coo_array(
+        (np.ones(len(links)), (target, source)), shape=(n, n)
+    )
     return (counts / counts.sum(axis=0)).tocsr()
 
 
-def pagerank(p: sparse.csr_array[np.float64], damping: float = 0.85) -> npt.Array1D[np.float64]:
+def pagerank(
+    p: sparse.csr_array[np.float64], damping: float = 0.85
+) -> npt.Array1D[np.float64]:
     n, _ = p.shape
     rank = np.full(n, 1 / n)
     for _ in range(100):
@@ -59,7 +65,9 @@ import numpy as np
 from scipy import sparse
 
 
-def normalize_rows[T: np.floating](a: sparse.csr_array[T]) -> sparse.csr_array[T]:
+def normalize_rows[T: np.floating](
+    a: sparse.csr_array[T],
+) -> sparse.csr_array[T]:
     out = a.copy()
     out.data /= np.repeat(a.sum(axis=1), np.diff(a.indptr))
     return out
@@ -80,7 +88,9 @@ from scipy import optimize
 
 
 def cheapest_diet(
-    price: npt.Array1D[np.float64], nutrients: npt.Array2D[np.float64], required: npt.Array1D[np.float64]
+    price: npt.Array1D[np.float64],
+    nutrients: npt.Array2D[np.float64],
+    required: npt.Array1D[np.float64],
 ) -> npt.Array1D[np.float64]:
     res = optimize.linprog(price, A_ub=-nutrients, b_ub=-required)
     if res.x is None:
@@ -105,15 +115,21 @@ from scipy import ndimage
 from scipy.sparse.linalg import LinearOperator, lsmr
 
 
-def blur(shape: tuple[int, int], sigma: float) -> LinearOperator[np.float64]:
+def blur(
+    shape: tuple[int, int], sigma: float
+) -> LinearOperator[np.float64]:
     def matvec(x: npt.Array1D[np.float64]) -> npt.Array1D[np.float64]:
         return ndimage.gaussian_filter(x.reshape(shape), sigma).ravel()
 
     size = shape[0] * shape[1]
-    return LinearOperator((size, size), matvec=matvec, rmatvec=matvec, dtype=np.float64)
+    return LinearOperator(
+        (size, size), matvec=matvec, rmatvec=matvec, dtype=np.float64
+    )
 
 
-def deblur(image: npt.Array2D[np.float64], sigma: float) -> npt.Array2D[np.float64]:
+def deblur(
+    image: npt.Array2D[np.float64], sigma: float
+) -> npt.Array2D[np.float64]:
     x = lsmr(blur(image.shape, sigma), image.ravel(), damp=0.1)[0]
     return x.reshape(image.shape)
 ```
@@ -130,8 +146,13 @@ from scipy import stats
 from scipy.stats.distributions import rv_frozen
 
 
-def expected_shortfall(loss: rv_frozen[stats.rv_continuous, np.float64], level: float = 0.95) -> float:
-    return loss.expect(lambda x: x, lb=loss.ppf(level), conditional=True)
+def expected_shortfall(
+    loss: rv_frozen[stats.rv_continuous, np.float64],
+    level: float = 0.95,
+) -> float:
+    return loss.expect(
+        lambda x: x, lb=loss.ppf(level), conditional=True
+    )
 
 
 expected_shortfall(stats.norm(0, 1))  # 2.06
@@ -156,7 +177,9 @@ import numpy.typing as npt
 from scipy.integrate import solve_ivp
 
 
-def pendulum(t: float, y: npt.Array1D[np.float64], damping: float) -> npt.Array1D[np.float64]:
+def pendulum(
+    t: float, y: npt.Array1D[np.float64], damping: float
+) -> npt.Array1D[np.float64]:
     angle, velocity = y
     return np.array([velocity, -np.sin(angle) - damping * velocity])
 
@@ -176,11 +199,16 @@ import numpy.typing as npt
 from scipy.interpolate import CubicSpline
 
 
-def smooth_path(times: npt.Array1D[np.float64], waypoints: npt.Array2D[np.float64]) -> CubicSpline[np.float64, tuple[int]]:
+def smooth_path(
+    times: npt.Array1D[np.float64], waypoints: npt.Array2D[np.float64]
+) -> CubicSpline[np.float64, tuple[int]]:
     return CubicSpline(times, waypoints, bc_type="clamped")
 
 
-path = smooth_path(np.array([0.0, 1.0, 3.0]), np.array([[0.0, 0.0], [1.0, 2.0], [4.0, 2.0]]))
+path = smooth_path(
+    np.array([0.0, 1.0, 3.0]),
+    np.array([[0.0, 0.0], [1.0, 2.0], [4.0, 2.0]]),
+)
 velocity = path.derivative()
 reveal_type(velocity(1.5))  # ndarray[tuple[int], dtype[float64]]
 ```

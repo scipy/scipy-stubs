@@ -30,7 +30,7 @@ from scipy import linalg
 
 
 def f(a: npt.Array2D[np.float64], compute_uv: bool) -> None:
-    linalg.svd(a, compute_uv=compute_uv)  # mypy error: No overload variant matches
+    linalg.svd(a, compute_uv=compute_uv)  # mypy: no overload matches
 ```
 
 Use `if compute_uv:` with a separate `compute_uv=True` and `compute_uv=False` call.
