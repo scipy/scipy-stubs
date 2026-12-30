@@ -156,7 +156,7 @@ Here, `Z` and `P` don't accept half and extended precision.
 | [`Rotation[S: (int, ...), A: Array or None = None]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.Rotation.html)             | `>=2.0.0.0`   | `>=1.18` |
 | *[`RigidTransform[S: (int, ...)]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.RigidTransform.html)*                        | `>=1.17.1.1`  | `>=1.18` |
 | [`RigidTransform[S: (int, ...), A: Array or None = None]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.RigidTransform.html) | `>=2.0.0.0`   | `>=1.18` |
-| [`Slerp[A: Array or None = None]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.Slerp.html)                                  | `>=2.0.0.0`   |          |
+| [`Slerp[A: Array or None = None]`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.Slerp.html)                                  | `>=2.0.0.0`   | `>=2.0`  |
 
 ## `scipy.stats`
 
