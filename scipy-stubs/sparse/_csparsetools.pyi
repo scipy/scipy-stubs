@@ -5,10 +5,11 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from ._typing import _Scalar
+
 ###
 
 type _Index = int | np.intp
-type _Scalar = npc.number | np.bool
 
 _FusedScalarT = TypeVar(
     "_FusedScalarT",

@@ -22,11 +22,11 @@ import optype.numpy.compat as npc
 from ._base import _spbase, sparray
 from ._coo import coo_array
 from ._matrix import spmatrix
+from ._typing import _Scalar
 from scipy._typing import IntLike, JustAnyShape
 
 ###
 
-type _Scalar = npc.number | np.bool
 type _ToNumber = SupportsIndex | SupportsInt | SupportsFloat | SupportsComplex | str | Buffer
 
 type _1D = tuple[int]  # ruff: ignore[snake-case-type-alias]

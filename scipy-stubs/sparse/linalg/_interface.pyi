@@ -13,12 +13,11 @@ import optype.numpy.compat as npc
 from scipy._typing import to_floating
 from scipy.sparse import csr_array
 from scipy.sparse._base import _spbase
+from scipy.sparse._typing import _Scalar
 
 __all__ = ["LinearOperator", "aslinearoperator"]
 
 ###
-
-type _Scalar = npc.number | np.bool
 
 type _Shape = tuple[int, int, *tuple[int, ...]]
 type _AnyShape = tuple[int, int, *tuple[Any, ...]]

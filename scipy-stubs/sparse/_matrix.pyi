@@ -18,11 +18,9 @@ from ._data import _CanAsFloat32
 from ._dia import dia_matrix
 from ._dok import dok_matrix
 from ._lil import lil_matrix
-from ._typing import _CanAsAny, _Format
+from ._typing import _CanAsAny, _Format, _Scalar
 
 ###
-
-type _Scalar = npc.number | np.bool
 
 type _StackedSparseMatrix[ST: _Scalar] = coo_matrix[ST] | csc_matrix[ST] | csr_matrix[ST]
 

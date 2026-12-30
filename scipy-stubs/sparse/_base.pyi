@@ -33,7 +33,7 @@ from ._dia import dia_array, dia_matrix
 from ._dok import dok_array, dok_matrix
 from ._lil import lil_array, lil_matrix
 from ._matrix import spmatrix as spmatrix
-from ._typing import _CanAsAny, _Format, _ToShapeND
+from ._typing import _CanAsAny, _Format, _Scalar, _ToShapeND
 from scipy._lib._sparse import SparseABC, issparse
 from scipy._typing import to_float64, to_floating, to_integer
 
@@ -50,7 +50,6 @@ type _ToInt16 = npc.integer16 | npc.integer8 | np.bool
 type _ToInt32 = npc.integer32 | _ToInt16
 type _ToInt64 = np.int64 | _ToInt32
 type _ToComplex128 = np.complex128 | np.complex64 | to_float64
-type _Scalar = npc.number | np.bool
 
 type _Integer32Min = npc.integer64 | npc.integer32
 type _Inexact64Min = npc.inexact64 | npc.inexact80

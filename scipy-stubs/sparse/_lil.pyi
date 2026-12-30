@@ -12,13 +12,11 @@ from ._coo import coo_array, coo_matrix
 from ._csr import csr_array, csr_matrix
 from ._index import IndexMixin
 from ._matrix import spmatrix
-from ._typing import _ToShape2D, _ToShapeND
+from ._typing import _Scalar, _ToShape2D, _ToShapeND
 
 __all__ = ["isspmatrix_lil", "lil_array", "lil_matrix"]
 
 ###
-
-type _Scalar = npc.number | np.bool
 
 type _ToMatrixPy[T] = list[T] | list[list[T]]  # intentionally invariant
 type _ToMatrix[ST: _Scalar] = _spbase[ST] | onp.CanArrayND[ST] | Sequence[onp.CanArrayND[ST]] | _ToMatrixPy[ST]

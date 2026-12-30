@@ -11,13 +11,11 @@ from ._base import sparray
 from ._compressed import _cs_matrix
 from ._csr import _csr_base, csr_array, csr_matrix
 from ._matrix import spmatrix
-from ._typing import _Sparse2D, _ToIndices, _ToShape2D, _ToShapeND
+from ._typing import _Scalar, _Sparse2D, _ToIndices, _ToShape2D, _ToShapeND
 
 __all__ = ["csc_array", "csc_matrix", "isspmatrix_csc"]
 
 ###
-
-type _Scalar = npc.number | np.bool
 
 # `(data, (row_ind, col_ind))` or `(data, indices, indptr)`
 type _RawCSC[T, IndexT] = (

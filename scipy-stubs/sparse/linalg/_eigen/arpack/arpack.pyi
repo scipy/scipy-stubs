@@ -7,21 +7,21 @@ import optype.numpy.compat as npc
 
 from scipy._typing import to_floating
 from scipy.sparse import sparray, spmatrix
+from scipy.sparse._typing import _Scalar
 from scipy.sparse.linalg import LinearOperator
 
 __all__ = ["ArpackError", "ArpackNoConvergence", "eigs", "eigsh"]
 
 ###
 
-type _Numeric = npc.number | np.bool
 type _ToF64 = npc.floating64 | npc.floating16 | npc.integer | np.bool
 type _ToC64 = _ToF64 | npc.complexfloating128
 
-type _MatOp[SCT: _Numeric] = spmatrix[SCT] | sparray[SCT, tuple[int, int]] | LinearOperator[SCT]
+type _MatOp[SCT: _Scalar] = spmatrix[SCT] | sparray[SCT, tuple[int, int]] | LinearOperator[SCT]
 
 type _ToMatFloat = onp.ToFloat2D | _MatOp[to_floating]
 type _ToMatF64 = onp.ToArray2D[float, _ToF64] | _MatOp[_ToF64]
-type _ToMatComplex = onp.ToComplex2D | _MatOp[_Numeric]
+type _ToMatComplex = onp.ToComplex2D | _MatOp[_Scalar]
 type _ToMatC128 = onp.ToArray2D[complex, _ToC64] | _MatOp[_ToC64]
 
 type _AsMatC128 = onp.ToJustComplex128_2D | _MatOp[npc.complexfloating128]

@@ -6,18 +6,15 @@ import numpy as np
 import numpy.typing as npt
 import optype as op
 import optype.numpy as onp
-import optype.numpy.compat as npc
 
 from ._base import _spbase, sparray
 from ._coo import coo_array, coo_matrix
 from ._csr import csr_array, csr_matrix
 from ._data import _data_matrix
 from ._matrix import spmatrix
-from ._typing import _ToShape2D, _ToShapeND
+from ._typing import _Scalar, _ToShape2D, _ToShapeND
 
 __all__ = ["dia_array", "dia_matrix", "isspmatrix_dia"]
-
-type _Scalar = npc.number | np.bool
 
 type _ToMatrixPy[T] = Sequence[T] | Sequence[Sequence[T]]
 type _ToArray[ST: _Scalar] = _spbase[ST] | onp.CanArrayND[ST] | Sequence[onp.CanArrayND[ST]] | Sequence[Sequence[ST]]

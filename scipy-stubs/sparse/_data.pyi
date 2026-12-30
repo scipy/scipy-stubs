@@ -10,10 +10,10 @@ from ._base import _CanAsFloat64, _CanDTypeAsAny, _spbase, sparray
 from ._coo import coo_array, coo_matrix
 from ._matrix import spmatrix
 from ._sputils import _ScalarLike
+from ._typing import _Scalar
 
 __all__: list[str] = []
 
-type _Scalar = npc.number | np.bool
 type _AtLeast3D = tuple[int, int, int, *tuple[int, ...]]
 
 _ScalarT_co = TypeVar("_ScalarT_co", bound=_Scalar, default=Any, covariant=True)

@@ -12,7 +12,7 @@ from ._base import _spbase, sparray
 from ._compressed import _cs_matrix
 from ._csc import csc_array, csc_matrix
 from ._matrix import spmatrix
-from ._typing import _ToIndices, _ToShape1D, _ToShape2D, _ToShapeND
+from ._typing import _Scalar, _ToIndices, _ToShape1D, _ToShape2D, _ToShapeND
 
 __all__ = ["csr_array", "csr_matrix", "isspmatrix_csr"]
 
@@ -20,8 +20,6 @@ __all__ = ["csr_array", "csr_matrix", "isspmatrix_csr"]
 
 # workaround for the typing-spec non-conformance regarding overload behavior of mypy and pyright
 type _NeitherD = tuple[Never] | tuple[Never, Never]
-
-type _Scalar = npc.number | np.bool
 
 type _ToMatrixPy[T] = list[T] | list[list[T]]
 type _ToMatrix[ST: _Scalar] = _spbase[ST] | onp.CanArrayND[ST] | list[onp.ArrayND[ST]] | _ToMatrixPy[ST]
