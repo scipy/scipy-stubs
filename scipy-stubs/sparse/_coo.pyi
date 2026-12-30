@@ -11,13 +11,13 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from ._base import _CanPromote, _Complex128Min, _Float64Min, _ToComplex128, _ToFloat64, _ToInt64, _spbase, sparray
+from ._base import _CanPromote, _Complex128Min, _Float64Min, _ToComplex128, _ToInt64, _spbase, sparray
 from ._csr import csr_array, csr_matrix
 from ._data import _data_matrix, _minmax_mixin
 from ._index import _ToSlice
 from ._matrix import spmatrix
 from ._typing import _ToIndices, _ToShape1D, _ToShape2D, _ToShapeND
-from scipy._typing import IntLike, JustAnyShape, ShapeND
+from scipy._typing import CoFloat64, IntLike, JustAnyShape, ShapeND
 
 __all__ = ["coo_array", "coo_matrix", "isspmatrix_coo"]
 
@@ -108,7 +108,7 @@ class _coo_base(_data_matrix[_ScalarT_co, _ShapeT_co], _minmax_mixin[_ScalarT_co
     def tensordot(self, /, other: _spbase, axes: _Axes = 2) -> coo_array[Any] | Any: ...
     @overload  # sparse T@(f64 | f80), dense +f64
     def tensordot(
-        self: _spbase[_Float64Min], /, other: _ToDense[float, _ToFloat64], axes: _Axes = 2
+        self: _spbase[_Float64Min], /, other: _ToDense[float, CoFloat64], axes: _Axes = 2
     ) -> onp.ArrayND[_ScalarT_co] | Any: ...
     @overload  # sparse T@(c128 | c160), dense +c128
     def tensordot(
@@ -116,7 +116,7 @@ class _coo_base(_data_matrix[_ScalarT_co, _ShapeT_co], _minmax_mixin[_ScalarT_co
     ) -> onp.ArrayND[_ScalarT_co] | Any: ...
     @overload  # sparse +f64, dense ~f64
     def tensordot(
-        self: _spbase[_ToFloat64], /, other: _ToDense[op.Just[float], npc.floating64], axes: _Axes = 2
+        self: _spbase[CoFloat64], /, other: _ToDense[op.Just[float], npc.floating64], axes: _Axes = 2
     ) -> onp.ArrayND[np.float64] | Any: ...
     @overload  # sparse +c128, dense ~c128
     def tensordot(

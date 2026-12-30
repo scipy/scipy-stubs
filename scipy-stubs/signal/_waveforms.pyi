@@ -8,13 +8,11 @@ import numpy.typing as npt
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import CanStack, PyrightShapeND, ToFloatMaxND, ToShape, Tuple2, Tuple3, XPArray
+from scipy._typing import CanStack, CoFloat, PyrightShapeND, ToFloatMaxND, ToShape, Tuple2, Tuple3, XPArray
 
 __all__ = ["chirp", "gausspulse", "sawtooth", "square", "sweep_poly", "unit_impulse"]
 
 ###
-
-type _ToFloat = npc.floating | npc.integer | np.bool
 
 type _ToIdx = SupportsIndex | Iterable[SupportsIndex] | Literal["mid"]
 type _ChirpMethod = Literal["linear", "lin", "li", "quadratic", "quad", "q", "logarithmic", "log", "lo", "hyperbolic", "hyp"]
@@ -242,7 +240,7 @@ def chirp(
 def sweep_poly(t: onp.ToFloat, poly: onp.ToFloatND | np.poly1d, phi: onp.ToFloat = 0) -> np.float64: ...
 @overload  # Nd
 def sweep_poly[ShapeT: tuple[int, ...]](
-    t: onp.ArrayND[_ToFloat, ShapeT], poly: onp.ToFloatND | np.poly1d, phi: onp.ToFloat = 0
+    t: onp.ArrayND[CoFloat, ShapeT], poly: onp.ToFloatND | np.poly1d, phi: onp.ToFloat = 0
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # nd
 def sweep_poly(

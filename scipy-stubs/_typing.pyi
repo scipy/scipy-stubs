@@ -15,6 +15,9 @@ __all__ = [
     "AsF64IntND",
     "AsF64ND",
     "CanStack",
+    "CoFloat",
+    "CoFloat64",
+    "CoInt",
     "Complex1D",
     "Complex2D",
     "ComplexND",
@@ -109,3 +112,8 @@ type PyrightShapeND = tuple[int] | tuple[Any, ...]
 
 type AsF64ND = onp.ToArrayND[float, npc.floating64 | npc.integer64 | npc.integer32]
 type AsF64IntND = onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool]
+
+# NumPy scalar types that can be safely cast to the type in the name
+type CoInt = npc.integer | np.bool
+type CoFloat64 = npc.floating64 | npc.floating32 | npc.floating16 | CoInt
+type CoFloat = npc.floating | CoInt

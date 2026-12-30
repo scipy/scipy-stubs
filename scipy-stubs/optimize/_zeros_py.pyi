@@ -7,7 +7,7 @@ import optype.numpy.compat as npc
 
 from ._optimize import OptimizeResult
 from ._typing import MethodRootScalar
-from scipy._typing import Fn1, ToComplex0D, ToFloat0D
+from scipy._typing import CoFloat64, Fn1, ToComplex0D, ToFloat0D
 
 __all__ = ["RootResults", "bisect", "brenth", "brentq", "newton", "ridder", "toms748"]
 
@@ -17,7 +17,6 @@ type _Flag = Literal["converged", "sign error", "convergence error", "value erro
 type _FlagKey = Literal[0, -1, -2, -3, -4, 1]
 
 type _Float = float | np.float64
-type _ToF64 = npc.floating64 | npc.floating32 | npc.floating16 | npc.integer | np.bool
 
 type _Fun0D = Callable[Concatenate[float, ...], ToFloat0D] | Callable[Concatenate[np.float64, ...], ToFloat0D]
 type _FunComplex0D = Callable[Concatenate[complex, ...], ToComplex0D] | Callable[Concatenate[np.complex128, ...], ToComplex0D]
@@ -173,13 +172,13 @@ def newton(
 @overload
 def newton[ShapeT: tuple[int, ...]](
     func: _FunND[ShapeT],
-    x0: onp.Array[ShapeT, _ToF64],
+    x0: onp.Array[ShapeT, CoFloat64],
     fprime: _FunND[ShapeT] | None = None,
     args: Sequence[object] = (),
     tol: onp.ToFloat = 1.48e-08,
     maxiter: onp.ToJustInt = 50,
     fprime2: _FunND[ShapeT] | None = None,
-    x1: onp.Array[ShapeT, _ToF64] | None = None,
+    x1: onp.Array[ShapeT, CoFloat64] | None = None,
     rtol: onp.ToFloat = 0.0,
     full_output: onp.ToFalse = False,
     disp: bool = True,
@@ -187,13 +186,13 @@ def newton[ShapeT: tuple[int, ...]](
 @overload
 def newton[ShapeT: tuple[int, ...]](
     func: _FunND[ShapeT],
-    x0: onp.Array[ShapeT, _ToF64],
+    x0: onp.Array[ShapeT, CoFloat64],
     fprime: _FunND[ShapeT] | None = None,
     args: Sequence[object] = (),
     tol: onp.ToFloat = 1.48e-08,
     maxiter: onp.ToJustInt = 50,
     fprime2: _FunND[ShapeT] | None = None,
-    x1: onp.Array[ShapeT, _ToF64] | None = None,
+    x1: onp.Array[ShapeT, CoFloat64] | None = None,
     rtol: onp.ToFloat = 0.0,
     *,
     full_output: onp.ToTrue,

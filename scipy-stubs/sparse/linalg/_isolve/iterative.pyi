@@ -8,6 +8,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import CoInt
 from scipy.sparse._base import _spbase
 from scipy.sparse.linalg import LinearOperator
 
@@ -15,11 +16,10 @@ __all__ = ["bicg", "bicgstab", "cg", "cgs", "gmres", "qmr"]
 
 ###
 
-type _ToInt = npc.integer | np.bool
-type _ToFloat = np.float64 | np.float32 | _ToInt
-type _ToComplex = npc.inexact64 | npc.inexact32 | _ToInt
+type _ToFloat = np.float64 | np.float32 | CoInt
+type _ToComplex = npc.inexact64 | npc.inexact32 | CoInt
 
-type _AsF64_1D = onp.ToArray1D[float, _ToInt | np.float16 | np.float64 | npc.floating80]
+type _AsF64_1D = onp.ToArray1D[float, CoInt | np.float16 | np.float64 | npc.floating80]
 
 type _ToLinearOperator[_ScalarT: npc.number | np.bool] = onp.CanArrayND[_ScalarT] | _spbase[_ScalarT] | LinearOperator[_ScalarT]
 
@@ -43,7 +43,7 @@ def bicg(
 ) -> tuple[onp.Array1D[np.float64], int]: ...
 @overload  # f64 | c128 | int, real
 def bicg(
-    A: _ToLinearOperator[_Inexact64T | _ToInt],
+    A: _ToLinearOperator[_Inexact64T | CoInt],
     b: onp.ToFloat1D,
     x0: onp.ToComplex1D | None = None,
     *,
@@ -55,7 +55,7 @@ def bicg(
 ) -> tuple[onp.Array1D[_Inexact64T], int]: ...
 @overload  # f64 | c128 | int, complex
 def bicg(
-    A: _ToLinearOperator[npc.inexact64 | _ToInt],
+    A: _ToLinearOperator[npc.inexact64 | CoInt],
     b: onp.ToJustComplex1D,
     x0: onp.ToComplex1D | None = None,
     *,
@@ -105,7 +105,7 @@ def bicgstab(
 ) -> tuple[onp.Array1D[np.float64], int]: ...
 @overload  # f64 | c128 | int, real
 def bicgstab(
-    A: _ToLinearOperator[_Inexact64T | _ToInt],
+    A: _ToLinearOperator[_Inexact64T | CoInt],
     b: onp.ToFloat1D,
     x0: onp.ToComplex1D | None = None,
     *,
@@ -117,7 +117,7 @@ def bicgstab(
 ) -> tuple[onp.Array1D[_Inexact64T], int]: ...
 @overload  # f64 | c128 | int, complex
 def bicgstab(
-    A: _ToLinearOperator[npc.inexact64 | _ToInt],
+    A: _ToLinearOperator[npc.inexact64 | CoInt],
     b: onp.ToJustComplex1D,
     x0: onp.ToComplex1D | None = None,
     *,
@@ -167,7 +167,7 @@ def cg(
 ) -> tuple[onp.Array1D[np.float64], int]: ...
 @overload  # f64 | c128 | int, real
 def cg(
-    A: _ToLinearOperator[_Inexact64T | _ToInt],
+    A: _ToLinearOperator[_Inexact64T | CoInt],
     b: onp.ToFloat1D,
     x0: onp.ToComplex1D | None = None,
     *,
@@ -179,7 +179,7 @@ def cg(
 ) -> tuple[onp.Array1D[_Inexact64T], int]: ...
 @overload  # f64 | c128 | int, complex
 def cg(
-    A: _ToLinearOperator[npc.inexact64 | _ToInt],
+    A: _ToLinearOperator[npc.inexact64 | CoInt],
     b: onp.ToJustComplex1D,
     x0: onp.ToComplex1D | None = None,
     *,
@@ -229,7 +229,7 @@ def cgs(
 ) -> tuple[onp.Array1D[np.float64], int]: ...
 @overload  # f64 | c128 | int, real
 def cgs(
-    A: _ToLinearOperator[_Inexact64T | _ToInt],
+    A: _ToLinearOperator[_Inexact64T | CoInt],
     b: onp.ToFloat1D,
     x0: onp.ToComplex1D | None = None,
     *,
@@ -241,7 +241,7 @@ def cgs(
 ) -> tuple[onp.Array1D[_Inexact64T], int]: ...
 @overload  # f64 | c128 | int, complex
 def cgs(
-    A: _ToLinearOperator[npc.inexact64 | _ToInt],
+    A: _ToLinearOperator[npc.inexact64 | CoInt],
     b: onp.ToJustComplex1D,
     x0: onp.ToComplex1D | None = None,
     *,
@@ -307,7 +307,7 @@ def gmres(
 ) -> tuple[onp.Array1D[np.float64], int]: ...
 @overload  # f64 | c128 | int, real, callback_type: {"pr_norm", "legacy"} | None = ...
 def gmres(
-    A: _ToLinearOperator[_Inexact64T | _ToInt],
+    A: _ToLinearOperator[_Inexact64T | CoInt],
     b: onp.ToFloat1D,
     x0: onp.ToComplex1D | None = None,
     *,
@@ -321,7 +321,7 @@ def gmres(
 ) -> tuple[onp.Array1D[_Inexact64T], int]: ...
 @overload  # f64 | c128 | int, real, callback_type: {"x"}
 def gmres(
-    A: _ToLinearOperator[_Inexact64T | _ToInt],
+    A: _ToLinearOperator[_Inexact64T | CoInt],
     b: onp.ToFloat1D,
     x0: onp.ToComplex1D | None = None,
     *,
@@ -335,7 +335,7 @@ def gmres(
 ) -> tuple[onp.Array1D[_Inexact64T], int]: ...
 @overload  # f64 | c128 | int, complex, callback_type: {"pr_norm", "legacy"} | None = ...
 def gmres(
-    A: _ToLinearOperator[npc.inexact64 | _ToInt],
+    A: _ToLinearOperator[npc.inexact64 | CoInt],
     b: onp.ToJustComplex1D,
     x0: onp.ToComplex1D | None = None,
     *,
@@ -349,7 +349,7 @@ def gmres(
 ) -> tuple[onp.Array1D[np.complex128], int]: ...
 @overload  # f64 | c128 | int, complex, callback_type: {"x"}
 def gmres(
-    A: _ToLinearOperator[npc.inexact64 | _ToInt],
+    A: _ToLinearOperator[npc.inexact64 | CoInt],
     b: onp.ToJustComplex1D,
     x0: onp.ToComplex1D | None = None,
     *,
@@ -434,7 +434,7 @@ def qmr(
 ) -> tuple[onp.Array1D[np.float64], int]: ...
 @overload  # f64 | c128 | int, real
 def qmr(
-    A: _ToLinearOperator[_Inexact64T | _ToInt],
+    A: _ToLinearOperator[_Inexact64T | CoInt],
     b: onp.ToFloat1D,
     x0: onp.ToComplex1D | None = None,
     *,
@@ -447,7 +447,7 @@ def qmr(
 ) -> tuple[onp.Array1D[_Inexact64T], int]: ...
 @overload  # f64 | c128 | int, complex
 def qmr(
-    A: _ToLinearOperator[npc.inexact64 | _ToInt],
+    A: _ToLinearOperator[npc.inexact64 | CoInt],
     b: onp.ToJustComplex1D,
     x0: onp.ToComplex1D | None = None,
     *,

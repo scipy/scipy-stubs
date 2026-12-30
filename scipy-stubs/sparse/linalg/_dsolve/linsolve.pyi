@@ -10,6 +10,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._superlu import SuperLU
+from scipy._typing import CoFloat
 from scipy.sparse import coo_array, csc_array, csc_matrix, sparray, spmatrix
 from scipy.sparse._base import SparseEfficiencyWarning, _spbase
 from scipy.sparse._bsr import _bsr_base
@@ -54,8 +55,7 @@ type _ToInexactMat = _Sparse2D[Any] | onp.ToComplex128_2D
 type _ToInexactMatStrict = _Sparse2D[Any] | onp.ToComplex128Strict2D
 
 type _F64 = npc.floating64 | npc.integer64 | npc.integer32
-type _ToFloat = npc.floating | npc.integer | np.bool
-type _ToFloatSparse2D = _spbase[_ToFloat, tuple[int, int]]
+type _ToFloatSparse2D = _spbase[CoFloat, tuple[int, int]]
 type _ToInexactSparse2D = _spbase[Any, tuple[int, int]]
 
 type _AsF32 = npc.integer8 | npc.number16 | np.int32 | np.float16 | np.float32
@@ -176,7 +176,7 @@ def spsolve(
 @overload  # 2d ~f64, 1d float sparse
 def spsolve(
     A: _Sparse2D[_F64] | onp.ToArray2D[float, _F64],
-    b: _spbase[_ToFloat, tuple[int]],
+    b: _spbase[CoFloat, tuple[int]],
     permc_spec: _PermcSpec | None = None,
     use_umfpack: bool = True,
     *,
@@ -216,7 +216,7 @@ def spsolve[ShapeT: tuple[int, ...]](
 @overload  # 2d float, 1d or 2d float
 def spsolve[ShapeT: tuple[int, ...]](
     A: _ToFloatMat,
-    b: onp.ArrayND[_ToFloat, ShapeT],
+    b: onp.ArrayND[CoFloat, ShapeT],
     permc_spec: _PermcSpec | None = None,
     use_umfpack: bool = True,
     *,
@@ -297,7 +297,7 @@ def spsolve_triangular[ShapeT: tuple[int, ...]](
 @overload  # 2d float, 1d or 2d float
 def spsolve_triangular[ShapeT: tuple[int, ...]](
     A: _ToFloatMat,
-    b: onp.ArrayND[_ToFloat, ShapeT],
+    b: onp.ArrayND[CoFloat, ShapeT],
     lower: bool = True,
     overwrite_A: bool = False,
     overwrite_b: bool = False,

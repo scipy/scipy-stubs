@@ -24,7 +24,7 @@ import optype.numpy.compat as npc
 from ._stats_mstats_common import SiegelslopesResult, TheilslopesResult
 from ._stats_py import KstestResult, LinregressResult, PearsonRResult, _CorrelationResult
 from ._typing import Alternative, BunchMixin, NanPolicy
-from scipy._typing import JustAnyShape, PyrightShapeND
+from scipy._typing import CoFloat64, JustAnyShape, PyrightShapeND
 
 __all__ = [
     "argstoarray",
@@ -95,7 +95,6 @@ type _ListND[T] = onp.SequenceND[list[T]] | list[T]
 
 type _ToJustF64 = np.float64 | np.float32 | np.float16
 type _ToJustC128 = np.complex128 | np.complex64
-type _ToF64 = _ToJustF64 | npc.integer | np.bool
 type _AsF64 = np.float64 | npc.integer | np.bool
 
 type _ToLimits = onp.ToJustFloat64 | onp.ToFloat1D | tuple[onp.ToFloat | None, onp.ToFloat | None] | None
@@ -2053,7 +2052,7 @@ def moment[InexactT: npc.inexact80](a: onp.ToArrayND[InexactT, InexactT], moment
 @overload  # ?d ~f64, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.moment` instead.")
 def moment(
-    a: onp.ArrayND[_ToF64, JustAnyShape], moment: onp.ToInt = 1, axis: SupportsIndex = 0
+    a: onp.ArrayND[CoFloat64, JustAnyShape], moment: onp.ToInt = 1, axis: SupportsIndex = 0
 ) -> onp.MArray[np.float64] | Any: ...
 @overload  # ?d ~c128, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.moment` instead.")
@@ -2220,7 +2219,7 @@ def skew[InexactT: npc.inexact80](
 ) -> onp.MArray0D[InexactT]: ...
 @overload  # ?d ~f64, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.skew` instead.")
-def skew(a: onp.ArrayND[_ToF64, JustAnyShape], axis: SupportsIndex = 0, bias: bool = True) -> onp.MArray[np.float64] | Any: ...
+def skew(a: onp.ArrayND[CoFloat64, JustAnyShape], axis: SupportsIndex = 0, bias: bool = True) -> onp.MArray[np.float64] | Any: ...
 @overload  # ?d ~c128, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.skew` instead.")
 def skew(
@@ -2301,7 +2300,7 @@ def kurtosis[InexactT: npc.inexact80](
 @overload  # ?d ~f64, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.kurtosis` instead.")
 def kurtosis(
-    a: onp.ArrayND[_ToF64, JustAnyShape], axis: SupportsIndex = 0, fisher: bool = True, bias: bool = True
+    a: onp.ArrayND[CoFloat64, JustAnyShape], axis: SupportsIndex = 0, fisher: bool = True, bias: bool = True
 ) -> onp.MArray[np.float64] | Any: ...
 @overload  # ?d ~c128, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.kurtosis` instead.")
@@ -2741,7 +2740,7 @@ def mquantiles[FloatT: npc.floating80](
 @overload  # ?d ~f64, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.quantile` instead.")
 def mquantiles(
-    a: onp.ArrayND[_ToF64, JustAnyShape],
+    a: onp.ArrayND[CoFloat64, JustAnyShape],
     prob: onp.ToFloat | onp.ToFloatND = (0.25, 0.5, 0.75),
     alphap: onp.ToFloat = 0.4,
     betap: onp.ToFloat = 0.4,
@@ -2819,7 +2818,7 @@ def mquantiles(
 @overload  # ?d ~f64
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.quantile` instead.")
 def scoreatpercentile(
-    data: onp.ArrayND[_ToF64, JustAnyShape],
+    data: onp.ArrayND[CoFloat64, JustAnyShape],
     per: onp.ToFloat,
     limit: tuple[onp.ToFloat, onp.ToFloat] | tuple[()] = (),
     alphap: onp.ToFloat = 0.4,

@@ -6,11 +6,9 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._typing import NanPolicy
-from scipy._typing import JustAnyShape, XPArray
+from scipy._typing import CoInt, JustAnyShape, XPArray
 
 ###
-
-type _co_integer = npc.integer | np.bool  # ruff: ignore[snake-case-type-alias]
 
 ###
 
@@ -32,7 +30,7 @@ def variation[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # ?d +int: inexact
 def variation(
-    a: onp.ArrayND[_co_integer, JustAnyShape],
+    a: onp.ArrayND[CoInt, JustAnyShape],
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     ddof: int = 0,
@@ -41,7 +39,7 @@ def variation(
 ) -> onp.ArrayND[np.float64] | Any: ...
 @overload  # 0d | 1d +float64
 def variation(
-    a: float | npc.floating64 | npc.integer | onp.ToArrayStrict1D[float, _co_integer],
+    a: float | npc.floating64 | npc.integer | onp.ToArrayStrict1D[float, CoInt],
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     ddof: int = 0,
@@ -50,7 +48,7 @@ def variation(
 ) -> np.float64: ...
 @overload  # 2d +float64
 def variation(
-    a: onp.ToArrayStrict2D[float, _co_integer],
+    a: onp.ToArrayStrict2D[float, CoInt],
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     ddof: int = 0,
@@ -68,7 +66,7 @@ def variation(
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # nd +float64
 def variation(
-    a: onp.ToArrayND[float, _co_integer],
+    a: onp.ToArrayND[float, CoInt],
     axis: int | tuple[int, ...] = 0,
     nan_policy: NanPolicy = "propagate",
     ddof: int = 0,
@@ -77,7 +75,7 @@ def variation(
 ) -> onp.ArrayND[np.float64] | Any: ...
 @overload  # nd +float64, axis=None
 def variation(
-    a: onp.ToArrayND[float, _co_integer],
+    a: onp.ToArrayND[float, CoInt],
     axis: None,
     nan_policy: NanPolicy = "propagate",
     ddof: int = 0,
@@ -86,7 +84,7 @@ def variation(
 ) -> np.float64: ...
 @overload  # T:nd +float64, keepdims=True
 def variation[ShapeT: tuple[int, ...]](
-    a: onp.ArrayND[_co_integer, ShapeT],
+    a: onp.ArrayND[CoInt, ShapeT],
     axis: int | tuple[int, ...] | None = 0,
     nan_policy: NanPolicy = "propagate",
     ddof: int = 0,
@@ -95,7 +93,7 @@ def variation[ShapeT: tuple[int, ...]](
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # nd +float64, keepdims=True
 def variation(
-    a: onp.ToArrayND[float, _co_integer],
+    a: onp.ToArrayND[float, CoInt],
     axis: int | tuple[int, ...] | None = 0,
     nan_policy: NanPolicy = "propagate",
     ddof: int = 0,

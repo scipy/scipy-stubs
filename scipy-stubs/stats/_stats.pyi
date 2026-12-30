@@ -8,6 +8,8 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import CoFloat
+
 ###
 
 # matches the `ctypedef fused ordered`
@@ -16,11 +18,8 @@ type _Ordered = np.int32 | np.int64 | np.float32 | np.float64
 # matches the `ctypedef fused real`
 type _Real = np.float32 | np.float64 | npc.floating80
 
-# castable to `_Real`
-type _AsReal = npc.floating | npc.integer | np.bool
-
 # castable to a real distance matrix
-type _Dist2D = onp.Array2D[_AsReal]
+type _Dist2D = onp.Array2D[CoFloat]
 
 # the (presumed) type of the `global_corr` parameters
 type _GlobalCorr = Literal["mgc", "mantel", "biased", "rank"]
@@ -83,7 +82,7 @@ def _transform_distance_matrix(
 
 #
 def _local_covariance(
-    distx: _Dist2D, disty: _Dist2D, rank_distx: onp.ArrayND[_AsReal], rank_disty: onp.ArrayND[_AsReal]
+    distx: _Dist2D, disty: _Dist2D, rank_distx: onp.ArrayND[CoFloat], rank_disty: onp.ArrayND[CoFloat]
 ) -> onp.Array2D[np.float64]: ...  # undocumented
 def _local_correlations(
     distx: _Dist2D, disty: _Dist2D, global_corr: _GlobalCorr = "mgc"
@@ -100,28 +99,28 @@ def genhyperbolic_logpdf(x: float, p: float, a: float, b: float) -> float: ...  
 # keep in sync with `gaussian_kernel_estimate_log`
 @overload
 def gaussian_kernel_estimate(
-    points: onp.Array2D[_AsReal],
+    points: onp.Array2D[CoFloat],
     values: onp.Array2D[_Real],
-    xi: onp.Array2D[_AsReal],
-    cho_cov: onp.Array2D[_AsReal],
+    xi: onp.Array2D[CoFloat],
+    cho_cov: onp.Array2D[CoFloat],
     dtype: onp.AnyFloat32DType,
     _: _Real | float = 0,
 ) -> onp.Array2D[np.float32]: ...
 @overload
 def gaussian_kernel_estimate(
-    points: onp.Array2D[_AsReal],
+    points: onp.Array2D[CoFloat],
     values: onp.Array2D[_Real],
-    xi: onp.Array2D[_AsReal],
-    cho_cov: onp.Array2D[_AsReal],
+    xi: onp.Array2D[CoFloat],
+    cho_cov: onp.Array2D[CoFloat],
     dtype: onp.AnyFloat64DType | None,
     _: _Real | float = 0,
 ) -> onp.Array2D[np.float64]: ...
 @overload
 def gaussian_kernel_estimate(
-    points: onp.Array2D[_AsReal],
+    points: onp.Array2D[CoFloat],
     values: onp.Array2D[_Real],
-    xi: onp.Array2D[_AsReal],
-    cho_cov: onp.Array2D[_AsReal],
+    xi: onp.Array2D[CoFloat],
+    cho_cov: onp.Array2D[CoFloat],
     dtype: onp.AnyLongDoubleDType,
     _: _Real | float = 0,
 ) -> onp.Array2D[np.longdouble]: ...  # undocumented
@@ -129,28 +128,28 @@ def gaussian_kernel_estimate(
 # keep in sync with `gaussian_kernel_estimate`
 @overload
 def gaussian_kernel_estimate_log(
-    points: onp.Array2D[_AsReal],
+    points: onp.Array2D[CoFloat],
     values: onp.Array2D[_Real],
-    xi: onp.Array2D[_AsReal],
-    cho_cov: onp.Array2D[_AsReal],
+    xi: onp.Array2D[CoFloat],
+    cho_cov: onp.Array2D[CoFloat],
     dtype: onp.AnyFloat32DType,
     _: _Real | float = 0,
 ) -> onp.Array2D[np.float32]: ...
 @overload
 def gaussian_kernel_estimate_log(
-    points: onp.Array2D[_AsReal],
+    points: onp.Array2D[CoFloat],
     values: onp.Array2D[_Real],
-    xi: onp.Array2D[_AsReal],
-    cho_cov: onp.Array2D[_AsReal],
+    xi: onp.Array2D[CoFloat],
+    cho_cov: onp.Array2D[CoFloat],
     dtype: onp.AnyFloat64DType | None,
     _: _Real | float = 0,
 ) -> onp.Array2D[np.float64]: ...
 @overload
 def gaussian_kernel_estimate_log(
-    points: onp.Array2D[_AsReal],
+    points: onp.Array2D[CoFloat],
     values: onp.Array2D[_Real],
-    xi: onp.Array2D[_AsReal],
-    cho_cov: onp.Array2D[_AsReal],
+    xi: onp.Array2D[CoFloat],
+    cho_cov: onp.Array2D[CoFloat],
     dtype: onp.AnyLongDoubleDType,
     _: _Real | float = 0,
 ) -> onp.Array2D[np.longdouble]: ...  # undocumented
