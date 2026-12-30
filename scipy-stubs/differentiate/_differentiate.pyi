@@ -8,7 +8,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from scipy._lib._util import _RichResult
-from scipy._typing import Fn1, JustAnyShape, XPArray
+from scipy._typing import AsF64IntND, Fn1, JustAnyShape, XPArray
 
 ###
 
@@ -19,8 +19,6 @@ type _Function2N[FloatT: npc.floating] = Callable[[onp.ArrayND[FloatT, _Shape2N]
 type _FunctionXP = Fn1[Any, XPArray]
 
 type _Shape2N = tuple[int, int, *tuple[Any, ...]]
-
-type _AsF64ND = onp.ToArrayND[float, np.float64 | npc.integer | np.bool]
 
 type _ToArgsND = tuple[onp.ToScalar | onp.ToArrayND, ...]
 type _ToKwargsND = Mapping[str, onp.ToScalar | onp.ToArrayND]
@@ -235,7 +233,7 @@ def derivative(
 @overload  # Nd f64
 def derivative(
     f: _FunctionNN[np.float64],
-    x: _AsF64ND,
+    x: AsF64IntND,
     *,
     args: _ToArgsND | onp.ToComplex = (),
     kwargs: _ToKwargsND | None = None,
@@ -313,7 +311,7 @@ def jacobian[ArrayT: XPArray](
 @overload  # f64
 def jacobian(
     f: _Function2N[np.float64],
-    x: _AsF64ND,
+    x: AsF64IntND,
     *,
     tolerances: _Tolerances | None = None,
     maxiter: ConvertibleToInt = 10,
@@ -394,7 +392,7 @@ def hessian[FloatT: npc.floating](
 @overload  # Nd f64
 def hessian(
     f: _Function2N[np.float64],
-    x: _AsF64ND,
+    x: AsF64IntND,
     *,
     tolerances: _Tolerances | None = None,
     maxiter: ConvertibleToInt = 10,

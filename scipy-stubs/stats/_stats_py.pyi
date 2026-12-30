@@ -15,7 +15,7 @@ import optype.numpy.compat as npc
 
 from ._resampling import BootstrapMethod, MonteCarloMethod, PermutationMethod, ResamplingMethod
 from ._typing import Alternative, BunchMixin, NanPolicy, PowerDivergenceStatistic
-from scipy._typing import Fn1, JustAnyShape, PyrightShapeND, ToFloatMaxND, XPArray
+from scipy._typing import AsF64ND, Fn1, JustAnyShape, PyrightShapeND, ToFloatMaxND, XPArray
 
 __all__ = [
     "alexandergovern",
@@ -167,7 +167,6 @@ type _AsFloat64_3D = onp.ToArrayStrict3D[float, npc.floating64 | npc.integer]
 type _AsFloat64_ND = onp.ToArrayND[float, npc.floating64 | npc.integer]
 type _F64I32I64 = npc.floating64 | npc.integer32 | npc.integer64
 type _F64I32I64_1D = onp.ToArrayStrict1D[float, _F64I32I64]
-type _F64I32I64_ND = onp.ToArrayND[float, _F64I32I64]
 type _AsFloat32_1D = onp.ToArrayStrict1D[np.float32, np.float32 | np.float16]
 type _AsFloat32_2D = onp.ToArrayStrict2D[np.float32, np.float32 | np.float16]
 type _AsFloat32_ND = onp.ToArrayND[Never, np.float32 | np.float16]
@@ -4880,7 +4879,7 @@ def pearsonr(
 ) -> PearsonRResult[np.float64 | Any, np.float64 | Any]: ...
 @overload  # ?d ~float64, +floating, axis=None
 def pearsonr(
-    x: _F64I32I64_ND,
+    x: AsF64ND,
     y: onp.ToFloatND,
     *,
     axis: None,
@@ -4890,7 +4889,7 @@ def pearsonr(
 @overload  # ?d +floating, ~float64, axis=None
 def pearsonr(
     x: onp.ToFloatND,
-    y: _F64I32I64_ND,
+    y: AsF64ND,
     *,
     axis: None,
     alternative: Alternative = "two-sided",
@@ -5152,7 +5151,7 @@ def kendalltau[ArrayT: XPArray](
 ) -> _CorrelationResult[ArrayT]: ...
 @overload  # nd ~f64, nd +f64, axis=None  (default)
 def kendalltau(
-    x: _F64I32I64_ND,
+    x: AsF64ND,
     y: onp.ToFloat64_ND,
     *,
     axis: None = None,
@@ -5165,7 +5164,7 @@ def kendalltau(
 @overload  # nd +f64, nd ~f64, axis=None  (default)
 def kendalltau(
     x: onp.ToFloat64_ND,
-    y: _F64I32I64_ND,
+    y: AsF64ND,
     *,
     axis: None = None,
     keepdims: L[False] = False,

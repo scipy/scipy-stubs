@@ -10,7 +10,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._typing import NanPolicy
-from scipy._typing import JustAnyShape, XPArray
+from scipy._typing import AsF64IntND, JustAnyShape, XPArray
 
 __all__ = ["circmean", "circmedian", "circstd", "circvar", "directional_stats"]
 
@@ -24,7 +24,6 @@ _LengthT_co = TypeVar(
 )
 
 type _AsF64 = op.Just[float] | int | npc.integer
-type _AsF64_ND = onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool]
 type _PyFloatOr[T] = op.Just[float] | int | op.Just[T]
 type _CircularConvention = Literal["arc-distance", "bisecting", "geometric"]
 
@@ -73,7 +72,7 @@ def circmedian[FloatT: np.float32 | np.float64](
 ) -> onp.ArrayND[FloatT]: ...
 @overload  # ~f64, axis=None (default)
 def circmedian(
-    sample: _AsF64 | _AsF64_ND,
+    sample: _AsF64 | AsF64IntND,
     *,
     convention: _CircularConvention = "arc-distance",
     high: onp.ToFloat = 6.283_185_307_179_586,  # 2 * pi
@@ -84,7 +83,7 @@ def circmedian(
 ) -> np.float64: ...
 @overload  # ~f64, keepdims=True
 def circmedian(
-    sample: _AsF64 | _AsF64_ND,
+    sample: _AsF64 | AsF64IntND,
     *,
     convention: _CircularConvention = "arc-distance",
     high: onp.ToFloat = 6.283_185_307_179_586,  # 2 * pi
@@ -149,7 +148,7 @@ def circmean[FloatT: np.float32 | np.float64](
 ) -> onp.ArrayND[FloatT]: ...
 @overload  # ~f64, axis=None (default)
 def circmean(
-    samples: _AsF64 | _AsF64_ND,
+    samples: _AsF64 | AsF64IntND,
     high: onp.ToFloat = 6.283_185_307_179_586,  # 2 * pi
     low: onp.ToFloat = 0,
     axis: None = None,
@@ -159,7 +158,7 @@ def circmean(
 ) -> np.float64: ...
 @overload  # ~f64, keepdims=True
 def circmean(
-    samples: _AsF64 | _AsF64_ND,
+    samples: _AsF64 | AsF64IntND,
     high: onp.ToFloat = 6.283_185_307_179_586,  # 2 * pi
     low: onp.ToFloat = 0,
     axis: SupportsIndex | tuple[int, ...] | None = None,
@@ -221,7 +220,7 @@ def circvar[FloatT: np.float32 | np.float64](
 ) -> onp.ArrayND[FloatT]: ...
 @overload  # ~f64, axis=None (default)
 def circvar(
-    samples: _AsF64 | _AsF64_ND,
+    samples: _AsF64 | AsF64IntND,
     high: onp.ToFloat = 6.283_185_307_179_586,  # 2 * pi
     low: onp.ToFloat = 0,
     axis: None = None,
@@ -231,7 +230,7 @@ def circvar(
 ) -> np.float64: ...
 @overload  # ~f64, keepdims=True
 def circvar(
-    samples: _AsF64 | _AsF64_ND,
+    samples: _AsF64 | AsF64IntND,
     high: onp.ToFloat = 6.283_185_307_179_586,  # 2 * pi
     low: onp.ToFloat = 0,
     axis: SupportsIndex | tuple[int, ...] | None = None,
@@ -296,7 +295,7 @@ def circstd[FloatT: np.float32 | np.float64](
 ) -> onp.ArrayND[FloatT]: ...
 @overload  # ~f64, axis=None (default)
 def circstd(
-    samples: _AsF64 | _AsF64_ND,
+    samples: _AsF64 | AsF64IntND,
     high: onp.ToFloat = 6.283_185_307_179_586,  # 2 * pi
     low: onp.ToFloat = 0,
     axis: None = None,
@@ -307,7 +306,7 @@ def circstd(
 ) -> np.float64: ...
 @overload  # ~f64, keepdims=True
 def circstd(
-    samples: _AsF64 | _AsF64_ND,
+    samples: _AsF64 | AsF64IntND,
     high: onp.ToFloat = 6.283_185_307_179_586,  # 2 * pi
     low: onp.ToFloat = 0,
     axis: SupportsIndex | tuple[int, ...] | None = None,

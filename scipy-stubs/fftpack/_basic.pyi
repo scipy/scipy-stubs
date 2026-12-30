@@ -4,13 +4,12 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import ToShape
+from scipy._typing import AsF64IntND, ToShape
 
 __all__ = ["fft", "fft2", "fftn", "ifft", "ifft2", "ifftn", "irfft", "rfft"]
 
 ###
 
-type _AsF64ND = onp.ToArrayND[float, np.float64 | npc.integer | np.bool]
 type _AsC128ND = onp.ToArrayND[complex, npc.inexact64 | npc.integer | np.bool]
 
 type _Axis = SupportsIndex
@@ -40,7 +39,9 @@ def ifft(
 
 # NOTE: keep in sync with `irfft`
 @overload  # +f64
-def rfft(x: _AsF64ND, n: onp.ToJustInt | None = None, axis: _Axis = -1, overwrite_x: bool = False) -> onp.ArrayND[np.float64]: ...
+def rfft(
+    x: AsF64IntND, n: onp.ToJustInt | None = None, axis: _Axis = -1, overwrite_x: bool = False
+) -> onp.ArrayND[np.float64]: ...
 @overload  # fallback
 def rfft(
     x: onp.ToFloatND, n: onp.ToJustInt | None = None, axis: _Axis = -1, overwrite_x: bool = False
@@ -49,7 +50,7 @@ def rfft(
 # NOTE: keep in sync with `rfft`
 @overload  # +f64
 def irfft(
-    x: _AsF64ND, n: onp.ToJustInt | None = None, axis: _Axis = -1, overwrite_x: bool = False
+    x: AsF64IntND, n: onp.ToJustInt | None = None, axis: _Axis = -1, overwrite_x: bool = False
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # fallback
 def irfft(

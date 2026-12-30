@@ -11,7 +11,7 @@ import optype.numpy.compat as npc
 
 from ._misc import LinAlgError as LinAlgError, LinAlgWarning as LinAlgWarning
 from .lapack import get_lapack_funcs as get_lapack_funcs
-from scipy._typing import JustAnyShape, ToIntMaxND, Tuple2, XPArray
+from scipy._typing import AsF64IntND, JustAnyShape, ToIntMaxND, Tuple2, XPArray
 
 __all__ = [
     "det",
@@ -40,7 +40,6 @@ type _InputFloat = onp.ToArrayND[float, np.float64 | npc.floating80 | npc.intege
 type _InputFloatStrict1D = onp.ToArrayStrict1D[float, np.float64 | npc.floating80 | npc.integer | np.bool]
 type _InputFloatStrict2D = onp.ToArrayStrict2D[float, np.float64 | npc.floating80 | npc.integer | np.bool]
 
-type _InputF64 = onp.ToArrayND[float, np.float64 | npc.integer | np.bool]
 type _InputF64Strict1D = onp.ToArrayStrict1D[float, np.float64 | npc.integer | np.bool]
 type _InputF64Strict2D = onp.ToArrayStrict2D[float, np.float64 | npc.integer | np.bool]
 
@@ -1147,7 +1146,7 @@ def solve_circulant(
 ) -> onp.Array2D[np.float64]: ...
 @overload  # Nd ~float64, +float64
 def solve_circulant(
-    c: _InputF64,
+    c: AsF64IntND,
     b: onp.ToFloat64_ND,
     singular: _Singular = "raise",
     tol: onp.ToFloat | None = None,
@@ -1178,7 +1177,7 @@ def solve_circulant(
 @overload  # Nd +float64, ~float64
 def solve_circulant(
     c: onp.ToFloatND,
-    b: _InputF64,
+    b: AsF64IntND,
     singular: _Singular = "raise",
     tol: onp.ToFloat | None = None,
     caxis: int = -1,

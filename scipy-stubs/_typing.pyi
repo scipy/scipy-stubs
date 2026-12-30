@@ -12,6 +12,8 @@ import optype.numpy.compat as npc
 from optype.dlpack import CanDLPackDevice
 
 __all__ = [
+    "AsF64IntND",
+    "AsF64ND",
     "CanStack",
     "Complex1D",
     "Complex2D",
@@ -104,3 +106,6 @@ type ComplexND = onp.ArrayND[np.complex128]
 
 # workaround for a strange bug in pyright's overlapping overload detection with `numpy<2.1`
 type PyrightShapeND = tuple[int] | tuple[Any, ...]
+
+type AsF64ND = onp.ToArrayND[float, npc.floating64 | npc.integer64 | npc.integer32]
+type AsF64IntND = onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool]
