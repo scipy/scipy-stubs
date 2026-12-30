@@ -2,18 +2,16 @@ from typing import IO, Any, Final, Literal, LiteralString, Protocol, Self, overl
 from typing_extensions import deprecated
 
 import numpy as np
-import optype as op
 import optype.numpy.compat as npc
 import optype.typing as opt
 
+from scipy._typing import NoValueType
 from scipy.io._typing import FileLike, FileName
 from scipy.sparse import csc_array, csc_matrix, sparray, spmatrix
 
 __all__ = ["hb_read", "hb_write"]
 
 ###
-
-type _NoValueType = op.JustObject
 
 type _TextFile = FileName | IO[str]
 
@@ -129,7 +127,7 @@ def _write_data(m: sparray | spmatrix, fid: IO[str], header: HBInfo) -> None: ..
 #
 @overload
 @deprecated("The default value for `spmatrix` is changing to False in v2.1.")
-def hb_read(path_or_open_file: _TextFile, *, spmatrix: _NoValueType = ...) -> csc_matrix[Any]: ...
+def hb_read(path_or_open_file: _TextFile, *, spmatrix: NoValueType = ...) -> csc_matrix[Any]: ...
 @overload
 @deprecated("The value `spmatrix=True` will no longer be supported in v2.2.")
 def hb_read(path_or_open_file: _TextFile, *, spmatrix: Literal[True]) -> csc_matrix[Any]: ...

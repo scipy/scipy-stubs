@@ -1,11 +1,11 @@
 from typing import Any, ClassVar, Literal, TypedDict, Unpack, overload, type_check_only
 from typing_extensions import deprecated
 
-import optype as op
 import optype.numpy as onp
 
 from ._fast_matrix_market import mminfo, mmread, mmwrite
 from ._typing import FileLike
+from scipy._typing import NoValueType
 from scipy.sparse import coo_array, coo_matrix, sparray, spmatrix
 
 __all__ = ["MMFile", "mminfo", "mmread", "mmwrite"]
@@ -16,8 +16,6 @@ type _Format = Literal["coordinate", "array"]
 type _Field = Literal["real", "complex", "pattern", "integer", "unsigned-integer"]
 type _Symmetry = Literal["general", "symmetric", "skew-symmetric", "hermitian"]
 type _Info = tuple[int, int, int, _Format, _Field, _Symmetry]
-
-type _NoValueType = op.JustObject
 
 @type_check_only
 class _MMFileKwargs(TypedDict, total=False):
@@ -73,7 +71,7 @@ class MMFile:
     # dtype is either intp, uint64, float64, or complex128, depending on the field
     @overload
     @deprecated("The default value for `spmatrix` is changing to False in v2.1.")
-    def read(self, /, source: FileLike[bytes], *, spmatrix: _NoValueType = ...) -> coo_matrix[Any] | Any: ...
+    def read(self, /, source: FileLike[bytes], *, spmatrix: NoValueType = ...) -> coo_matrix[Any] | Any: ...
     @overload
     @deprecated("The value `spmatrix=True` will no longer be supported in v2.2.")
     def read(self, /, source: FileLike[bytes], *, spmatrix: Literal[True]) -> coo_matrix[Any] | Any: ...

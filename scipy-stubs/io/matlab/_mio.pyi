@@ -2,14 +2,12 @@ from collections.abc import Iterable, Mapping
 from typing import Any, Literal, TypedDict, Unpack, overload, type_check_only
 from typing_extensions import deprecated
 
-import optype as op
-
 from ._miobase import MatFileReader
+from scipy._typing import NoValueType
 from scipy.io._typing import ByteOrder, FileLike
 
 __all__ = ["loadmat", "savemat", "whosmat"]
 
-type _NoValueType = op.JustObject
 type _DataClass = Literal[
     "int8",
     "int16",
@@ -59,7 +57,7 @@ def loadmat(
     mdict: Mapping[str, object] | None = None,
     appendmat: bool = True,
     *,
-    spmatrix: _NoValueType = ...,
+    spmatrix: NoValueType = ...,
     **kwargs: Unpack[_ReaderKwargs],
 ) -> dict[str, Any]: ...
 @overload

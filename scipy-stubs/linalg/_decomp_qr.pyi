@@ -2,11 +2,10 @@ from typing import Any, Literal, Never, overload
 from typing_extensions import deprecated
 
 import numpy as np
-import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import JustAnyShape, Tuple2, XPArray
+from scipy._typing import JustAnyShape, NoValueType, Tuple2, XPArray
 
 __all__ = ["qr", "qr_multiply", "rq"]
 
@@ -22,8 +21,6 @@ type _ModeFullEcon = Literal["full", "economic"]
 type _ModeR = Literal["r"]
 type _ModeRaw = Literal["raw"]
 
-type _NoValueType = op.JustObject
-
 type _Inexact = npc.inexact64 | npc.inexact32
 
 ###
@@ -35,7 +32,7 @@ type _Inexact = npc.inexact64 | npc.inexact32
 def qr[ArrayT: XPArray](
     a: ArrayT,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     mode: _ModeFullEcon = "full",
     pivoting: onp.ToFalse = False,
     check_finite: bool = True,
@@ -44,7 +41,7 @@ def qr[ArrayT: XPArray](
 def qr[ArrayT: XPArray](
     a: ArrayT,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     mode: _ModeFullEcon = "full",
     *,
     pivoting: onp.ToTrue,
@@ -54,7 +51,7 @@ def qr[ArrayT: XPArray](
 def qr[ArrayT: XPArray](
     a: ArrayT,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeR,
     pivoting: onp.ToFalse = False,
@@ -64,7 +61,7 @@ def qr[ArrayT: XPArray](
 def qr[ArrayT: XPArray](
     a: ArrayT,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeR,
     pivoting: onp.ToTrue,
@@ -74,7 +71,7 @@ def qr[ArrayT: XPArray](
 def qr[ArrayT: XPArray](
     a: ArrayT,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeRaw,
     pivoting: onp.ToFalse = False,
@@ -84,7 +81,7 @@ def qr[ArrayT: XPArray](
 def qr[ArrayT: XPArray](
     a: ArrayT,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeRaw,
     pivoting: onp.ToTrue,
@@ -94,7 +91,7 @@ def qr[ArrayT: XPArray](
 def qr(
     a: _AsF64ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     mode: _ModeFullEcon = "full",
     pivoting: onp.ToFalse = False,
     check_finite: bool = True,
@@ -103,7 +100,7 @@ def qr(
 def qr(
     a: _AsF64ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     mode: _ModeFullEcon = "full",
     *,
     pivoting: onp.ToTrue,
@@ -113,7 +110,7 @@ def qr(
 def qr(
     a: _AsF64ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeR,
     pivoting: onp.ToFalse = False,
@@ -123,7 +120,7 @@ def qr(
 def qr(
     a: _AsF64ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeR,
     pivoting: onp.ToTrue,
@@ -133,7 +130,7 @@ def qr(
 def qr(
     a: _AsF64ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeRaw,
     pivoting: onp.ToFalse = False,
@@ -143,7 +140,7 @@ def qr(
 def qr(
     a: _AsF64ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeRaw,
     pivoting: onp.ToTrue,
@@ -153,7 +150,7 @@ def qr(
 def qr(
     a: _AsF32ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     mode: _ModeFullEcon = "full",
     pivoting: onp.ToFalse = False,
     check_finite: bool = True,
@@ -162,7 +159,7 @@ def qr(
 def qr(
     a: _AsF32ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     mode: _ModeFullEcon = "full",
     *,
     pivoting: onp.ToTrue,
@@ -172,7 +169,7 @@ def qr(
 def qr(
     a: _AsF32ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeR,
     pivoting: onp.ToFalse = False,
@@ -182,7 +179,7 @@ def qr(
 def qr(
     a: _AsF32ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeR,
     pivoting: onp.ToTrue,
@@ -192,7 +189,7 @@ def qr(
 def qr(
     a: _AsF32ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeRaw,
     pivoting: onp.ToFalse = False,
@@ -202,7 +199,7 @@ def qr(
 def qr(
     a: _AsF32ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeRaw,
     pivoting: onp.ToTrue,
@@ -212,7 +209,7 @@ def qr(
 def qr(
     a: onp.ToJustComplex64_ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     mode: _ModeFullEcon = "full",
     pivoting: onp.ToFalse = False,
     check_finite: bool = True,
@@ -221,7 +218,7 @@ def qr(
 def qr(
     a: onp.ToJustComplex64_ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     mode: _ModeFullEcon = "full",
     *,
     pivoting: onp.ToTrue,
@@ -231,7 +228,7 @@ def qr(
 def qr(
     a: onp.ToJustComplex64_ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeR,
     pivoting: onp.ToFalse = False,
@@ -241,7 +238,7 @@ def qr(
 def qr(
     a: onp.ToJustComplex64_ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeR,
     pivoting: onp.ToTrue,
@@ -251,7 +248,7 @@ def qr(
 def qr(
     a: onp.ToJustComplex64_ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeRaw,
     pivoting: onp.ToFalse = False,
@@ -261,7 +258,7 @@ def qr(
 def qr(
     a: onp.ToJustComplex64_ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeRaw,
     pivoting: onp.ToTrue,
@@ -271,7 +268,7 @@ def qr(
 def qr(
     a: onp.ToJustComplex128_ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     mode: _ModeFullEcon = "full",
     pivoting: onp.ToFalse = False,
     check_finite: bool = True,
@@ -280,7 +277,7 @@ def qr(
 def qr(
     a: onp.ToJustComplex128_ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     mode: _ModeFullEcon = "full",
     *,
     pivoting: onp.ToTrue,
@@ -290,7 +287,7 @@ def qr(
 def qr(
     a: onp.ToJustComplex128_ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeR,
     pivoting: onp.ToFalse = False,
@@ -300,7 +297,7 @@ def qr(
 def qr(
     a: onp.ToJustComplex128_ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeR,
     pivoting: onp.ToTrue,
@@ -310,7 +307,7 @@ def qr(
 def qr(
     a: onp.ToJustComplex128_ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeRaw,
     pivoting: onp.ToFalse = False,
@@ -320,7 +317,7 @@ def qr(
 def qr(
     a: onp.ToJustComplex128_ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeRaw,
     pivoting: onp.ToTrue,
@@ -331,7 +328,7 @@ def qr(
 def qr(
     a: _AsF16ND | _AsC80ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     mode: _ModeFullEcon = "full",
     pivoting: onp.ToFalse = False,
     check_finite: bool = True,
@@ -341,7 +338,7 @@ def qr(
 def qr(
     a: _AsF16ND | _AsC80ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     mode: _ModeFullEcon = "full",
     *,
     pivoting: onp.ToTrue,
@@ -352,7 +349,7 @@ def qr(
 def qr(
     a: _AsF16ND | _AsC80ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeR,
     pivoting: onp.ToFalse = False,
@@ -363,7 +360,7 @@ def qr(
 def qr(
     a: _AsF16ND | _AsC80ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeR,
     pivoting: onp.ToTrue,
@@ -374,7 +371,7 @@ def qr(
 def qr(
     a: _AsF16ND | _AsC80ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeRaw,
     pivoting: onp.ToFalse = False,
@@ -385,7 +382,7 @@ def qr(
 def qr(
     a: _AsF16ND | _AsC80ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeRaw,
     pivoting: onp.ToTrue,
@@ -395,7 +392,7 @@ def qr(
 def qr(
     a: onp.ToComplexND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     mode: _ModeFullEcon = "full",
     pivoting: onp.ToFalse = False,
     check_finite: bool = True,
@@ -404,7 +401,7 @@ def qr(
 def qr(
     a: onp.ToComplexND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     mode: _ModeFullEcon = "full",
     *,
     pivoting: onp.ToTrue,
@@ -414,7 +411,7 @@ def qr(
 def qr(
     a: onp.ToComplexND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeR,
     pivoting: onp.ToFalse = False,
@@ -424,7 +421,7 @@ def qr(
 def qr(
     a: onp.ToComplexND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeR,
     pivoting: onp.ToTrue,
@@ -434,7 +431,7 @@ def qr(
 def qr(
     a: onp.ToComplexND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeRaw,
     pivoting: onp.ToFalse = False,
@@ -444,7 +441,7 @@ def qr(
 def qr(
     a: onp.ToComplexND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeRaw,
     pivoting: onp.ToTrue,
@@ -768,17 +765,17 @@ def qr_multiply(
 #
 @overload  # array API
 def rq[ArrayT: XPArray](
-    a: ArrayT, overwrite_a: bool = False, lwork: _NoValueType = ..., mode: _ModeFullEcon = "full", check_finite: bool = True
+    a: ArrayT, overwrite_a: bool = False, lwork: NoValueType = ..., mode: _ModeFullEcon = "full", check_finite: bool = True
 ) -> Tuple2[ArrayT]: ...
 @overload  # array API
 def rq[ArrayT: XPArray](
-    a: ArrayT, overwrite_a: bool = False, lwork: _NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
+    a: ArrayT, overwrite_a: bool = False, lwork: NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
 ) -> ArrayT: ...
 @overload  # ?d ~f32 | ~f64 | ~c64 | ~c128, mode: {full, economic}  (workaround)
 def rq[ScalarT: _Inexact](
     a: onp.ArrayND[ScalarT, JustAnyShape],
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
 ) -> Tuple2[onp.ArrayND[ScalarT]]: ...
@@ -786,61 +783,61 @@ def rq[ScalarT: _Inexact](
 def rq(
     a: _AsF64Strict2D,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
 ) -> Tuple2[onp.Array2D[np.float64]]: ...
 @overload  # Nd +f64, mode: {full, economic}
 def rq(
-    a: _AsF64ND, overwrite_a: bool = False, lwork: _NoValueType = ..., mode: _ModeFullEcon = "full", check_finite: bool = True
+    a: _AsF64ND, overwrite_a: bool = False, lwork: NoValueType = ..., mode: _ModeFullEcon = "full", check_finite: bool = True
 ) -> Tuple2[onp.ArrayND[np.float64]]: ...
 @overload  # ?d ~f32 | ~f64 | ~c64 | ~c128, mode: r  (workaround)
 def rq[ScalarT: _Inexact](
     a: onp.ArrayND[ScalarT, JustAnyShape],
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeR,
     check_finite: bool = True,
 ) -> onp.ArrayND[ScalarT]: ...
 @overload  # 2d +f64, mode: r
 def rq(
-    a: _AsF64Strict2D, overwrite_a: bool = False, lwork: _NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
+    a: _AsF64Strict2D, overwrite_a: bool = False, lwork: NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
 ) -> onp.Array2D[np.float64]: ...
 @overload  # Nd +f64, mode: r
 def rq(
-    a: _AsF64ND, overwrite_a: bool = False, lwork: _NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
+    a: _AsF64ND, overwrite_a: bool = False, lwork: NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # 2d +f32, mode: {full, economic}
 def rq(
     a: onp.ToArrayStrict2D[Never, npc.floating32 | npc.integer16 | npc.integer8],
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
 ) -> Tuple2[onp.Array2D[np.float32]]: ...
 @overload  # Nd +f32, mode: {full, economic}
 def rq(
-    a: _AsF32ND, overwrite_a: bool = False, lwork: _NoValueType = ..., mode: _ModeFullEcon = "full", check_finite: bool = True
+    a: _AsF32ND, overwrite_a: bool = False, lwork: NoValueType = ..., mode: _ModeFullEcon = "full", check_finite: bool = True
 ) -> Tuple2[onp.ArrayND[np.float32]]: ...
 @overload  # 2d +f32, mode: r
 def rq(
     a: onp.ToArrayStrict2D[Never, npc.floating32 | npc.integer16 | npc.integer8],
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeR,
     check_finite: bool = True,
 ) -> onp.Array2D[np.float32]: ...
 @overload  # Nd +f32, mode: r
 def rq(
-    a: _AsF32ND, overwrite_a: bool = False, lwork: _NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
+    a: _AsF32ND, overwrite_a: bool = False, lwork: NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
 ) -> onp.ArrayND[np.float32]: ...
 @overload  # 2d ~c64, mode: {full, economic}
 def rq(
     a: onp.ToJustComplex64Strict2D,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
 ) -> Tuple2[onp.Array2D[np.complex64]]: ...
@@ -848,7 +845,7 @@ def rq(
 def rq(
     a: onp.ToJustComplex64_ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
 ) -> Tuple2[onp.ArrayND[np.complex64]]: ...
@@ -856,20 +853,20 @@ def rq(
 def rq(
     a: onp.ToJustComplex64Strict2D,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeR,
     check_finite: bool = True,
 ) -> onp.Array2D[np.complex64]: ...
 @overload  # Nd ~c64, mode: r
 def rq(
-    a: onp.ToJustComplex64_ND, overwrite_a: bool = False, lwork: _NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
+    a: onp.ToJustComplex64_ND, overwrite_a: bool = False, lwork: NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
 ) -> onp.ArrayND[np.complex64]: ...
 @overload  # 2d ~c128, mode: {full, economic}
 def rq(
     a: onp.ToJustComplex128Strict2D,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
 ) -> Tuple2[onp.Array2D[np.complex128]]: ...
@@ -877,7 +874,7 @@ def rq(
 def rq(
     a: onp.ToJustComplex128_ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
 ) -> Tuple2[onp.ArrayND[np.complex128]]: ...
@@ -885,21 +882,21 @@ def rq(
 def rq(
     a: onp.ToJustComplex128Strict2D,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeR,
     check_finite: bool = True,
 ) -> onp.Array2D[np.complex128]: ...
 @overload  # Nd ~c128, mode: r
 def rq(
-    a: onp.ToJustComplex128_ND, overwrite_a: bool = False, lwork: _NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
+    a: onp.ToJustComplex128_ND, overwrite_a: bool = False, lwork: NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # 2d ~bool | ~f16 | ~f80 | ~c160, mode: {full, economic}
 @deprecated("bool, float16, and longdouble input will no longer be supported in SciPy 2.1")
 def rq(
     a: onp.ToArrayStrict2D[Never, np.bool | np.float16 | npc.inexact80],
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
 ) -> Tuple2[onp.Array2D[np.float64 | Any]]: ...
@@ -908,7 +905,7 @@ def rq(
 def rq(
     a: _AsF16ND | _AsC80ND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
 ) -> Tuple2[onp.ArrayND[np.float64 | Any]]: ...
@@ -917,7 +914,7 @@ def rq(
 def rq(
     a: onp.ToArrayStrict2D[Never, np.bool | np.float16 | npc.inexact80],
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     *,
     mode: _ModeR,
     check_finite: bool = True,
@@ -925,13 +922,13 @@ def rq(
 @overload  # Nd ~bool | ~f16 | ~f80 | ~c160, mode: r
 @deprecated("bool, float16, and longdouble input will no longer be supported in SciPy 2.1")
 def rq(
-    a: _AsF16ND | _AsC80ND, overwrite_a: bool = False, lwork: _NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
+    a: _AsF16ND | _AsC80ND, overwrite_a: bool = False, lwork: NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
 ) -> onp.ArrayND[np.float64 | Any]: ...
 @overload  # 2d catch-all, mode: {full, economic}
 def rq(
     a: onp.ToComplexStrict2D,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
 ) -> Tuple2[onp.Array2D[np.float64 | Any]]: ...
@@ -939,17 +936,17 @@ def rq(
 def rq(
     a: onp.ToComplexND,
     overwrite_a: bool = False,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
 ) -> Tuple2[onp.ArrayND[np.float64 | Any]]: ...
 @overload  # 2d catch-all, mode: r
 def rq(
-    a: onp.ToComplexStrict2D, overwrite_a: bool = False, lwork: _NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
+    a: onp.ToComplexStrict2D, overwrite_a: bool = False, lwork: NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
 ) -> onp.Array2D[np.float64 | Any]: ...
 @overload  # Nd catch-all, mode: r
 def rq(
-    a: onp.ToComplexND, overwrite_a: bool = False, lwork: _NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
+    a: onp.ToComplexND, overwrite_a: bool = False, lwork: NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
 ) -> onp.ArrayND[np.float64 | Any]: ...
 @overload  # lwork=<given>
 @deprecated("The `lwork` keyword is deprecated and will be removed in SciPy 2.2.0.")

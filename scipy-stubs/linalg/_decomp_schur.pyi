@@ -7,7 +7,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import JustAnyShape, Tuple2, XPArray
+from scipy._typing import JustAnyShape, NoValueType, Tuple2, XPArray
 
 __all__ = ["rsf2csf", "schur"]
 
@@ -22,8 +22,6 @@ type _OutputComplex = Literal["complex", "c"]
 type _Output = Literal[_OutputReal, _OutputComplex]
 
 type _Sort = Literal["lhp", "rhp", "iuc", "ouc"] | Callable[[float, float], onp.ToBool] | Callable[[complex], onp.ToBool]
-
-type _NoValueType = op.JustObject
 
 type _as_f32 = np.float32 | np.float16 | np.bool  # ruff: ignore[snake-case-type-alias]
 type _as_f64 = npc.floating64 | npc.floating80 | npc.integer  # ruff: ignore[snake-case-type-alias]
@@ -44,7 +42,7 @@ type _as_inexact64 = npc.floating64 | npc.complexfloating128 | npc.integer  # ru
 def schur[ArrayT: XPArray](
     a: ArrayT,
     output: _Output = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
@@ -53,7 +51,7 @@ def schur[ArrayT: XPArray](
 def schur[ArrayT: XPArray](
     a: ArrayT,
     output: _Output = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,
@@ -63,7 +61,7 @@ def schur[ArrayT: XPArray](
 def schur[Shape2T: tuple[int, int, *tuple[int, ...]]](
     a: onp.ArrayND[_as_f64, Shape2T],
     output: _OutputReal = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
@@ -72,7 +70,7 @@ def schur[Shape2T: tuple[int, int, *tuple[int, ...]]](
 def schur(
     a: onp.ArrayND[_as_f64, JustAnyShape],
     output: _OutputReal = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,
@@ -82,7 +80,7 @@ def schur(
 def schur(
     a: onp.Array2D[_as_f64],
     output: _OutputReal = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,
@@ -92,7 +90,7 @@ def schur(
 def schur[ShapeT: onp.AtLeast3D](
     a: onp.ArrayND[_as_f64, ShapeT],
     output: _OutputReal = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,
@@ -102,7 +100,7 @@ def schur[ShapeT: onp.AtLeast3D](
 def schur[Shape2T: tuple[int, int, *tuple[int, ...]]](
     a: onp.ArrayND[_as_inexact64, Shape2T],
     output: _OutputComplex,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
@@ -111,7 +109,7 @@ def schur[Shape2T: tuple[int, int, *tuple[int, ...]]](
 def schur(
     a: onp.ArrayND[_as_inexact64, JustAnyShape],
     output: _OutputComplex,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,
@@ -121,7 +119,7 @@ def schur(
 def schur(
     a: onp.Array2D[_as_inexact64],
     output: _OutputComplex,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,
@@ -131,7 +129,7 @@ def schur(
 def schur[ShapeT: onp.AtLeast3D](
     a: onp.ArrayND[_as_inexact64, ShapeT],
     output: _OutputComplex,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,
@@ -141,7 +139,7 @@ def schur[ShapeT: onp.AtLeast3D](
 def schur[Shape2T: tuple[int, int, *tuple[int, ...]]](
     a: onp.ArrayND[_as_f32, Shape2T],
     output: _OutputReal = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
@@ -150,7 +148,7 @@ def schur[Shape2T: tuple[int, int, *tuple[int, ...]]](
 def schur(
     a: onp.ArrayND[_as_f32, JustAnyShape],
     output: _OutputReal = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,
@@ -160,7 +158,7 @@ def schur(
 def schur(
     a: onp.Array2D[_as_f32],
     output: _OutputReal = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,
@@ -170,7 +168,7 @@ def schur(
 def schur[ShapeT: onp.AtLeast3D](
     a: onp.ArrayND[_as_f32, ShapeT],
     output: _OutputReal = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,
@@ -180,7 +178,7 @@ def schur[ShapeT: onp.AtLeast3D](
 def schur[Shape2T: tuple[int, int, *tuple[int, ...]]](
     a: onp.ArrayND[_as_f32_inexact80, Shape2T],
     output: _OutputComplex,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
@@ -189,7 +187,7 @@ def schur[Shape2T: tuple[int, int, *tuple[int, ...]]](
 def schur(
     a: onp.ArrayND[_as_f32_inexact80, JustAnyShape],
     output: _OutputComplex,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,
@@ -199,7 +197,7 @@ def schur(
 def schur(
     a: onp.Array2D[_as_f32_inexact80],
     output: _OutputComplex,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,
@@ -209,7 +207,7 @@ def schur(
 def schur[ShapeT: onp.AtLeast3D](
     a: onp.ArrayND[_as_f32_inexact80, ShapeT],
     output: _OutputComplex,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,
@@ -219,7 +217,7 @@ def schur[ShapeT: onp.AtLeast3D](
 def schur[Shape2T: tuple[int, int, *tuple[int, ...]]](
     a: onp.ArrayND[npc.complexfloating128, Shape2T],
     output: _Output = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
@@ -228,7 +226,7 @@ def schur[Shape2T: tuple[int, int, *tuple[int, ...]]](
 def schur(
     a: onp.ArrayND[npc.complexfloating128, JustAnyShape],
     output: _Output = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,
@@ -238,7 +236,7 @@ def schur(
 def schur(
     a: onp.Array2D[npc.complexfloating128],
     output: _Output = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,
@@ -248,7 +246,7 @@ def schur(
 def schur[ShapeT: onp.AtLeast3D](
     a: onp.ArrayND[npc.complexfloating128, ShapeT],
     output: _Output = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,
@@ -258,7 +256,7 @@ def schur[ShapeT: onp.AtLeast3D](
 def schur[Shape2T: tuple[int, int, *tuple[int, ...]]](
     a: onp.ArrayND[np.complex64, Shape2T],
     output: _Output = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
@@ -267,7 +265,7 @@ def schur[Shape2T: tuple[int, int, *tuple[int, ...]]](
 def schur(
     a: onp.ArrayND[np.complex64, JustAnyShape],
     output: _Output = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,
@@ -277,7 +275,7 @@ def schur(
 def schur(
     a: onp.Array2D[np.complex64],
     output: _Output = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,
@@ -287,7 +285,7 @@ def schur(
 def schur[ShapeT: onp.AtLeast3D](
     a: onp.ArrayND[np.complex64, ShapeT],
     output: _Output = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,
@@ -297,7 +295,7 @@ def schur[ShapeT: onp.AtLeast3D](
 def schur[Shape2T: tuple[int, int, *tuple[int, ...]]](
     a: onp.ArrayND[_as_c128, Shape2T],
     output: _OutputReal = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
@@ -306,7 +304,7 @@ def schur[Shape2T: tuple[int, int, *tuple[int, ...]]](
 def schur(
     a: onp.ArrayND[_as_c128, JustAnyShape],
     output: _OutputReal = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,
@@ -316,7 +314,7 @@ def schur(
 def schur(
     a: onp.Array2D[_as_c128],
     output: _OutputReal = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,
@@ -326,7 +324,7 @@ def schur(
 def schur[ShapeT: onp.AtLeast3D](
     a: onp.ArrayND[_as_c128, ShapeT],
     output: _OutputReal = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,
@@ -336,7 +334,7 @@ def schur[ShapeT: onp.AtLeast3D](
 def schur(
     a: onp.ToArrayND[float, _as_f64],
     output: _OutputReal = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
@@ -345,7 +343,7 @@ def schur(
 def schur(
     a: onp.ToArrayND[float, _as_f64],
     output: _OutputReal = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,
@@ -355,7 +353,7 @@ def schur(
 def schur(
     a: onp.ToArrayND[float, _as_inexact64],
     output: _OutputComplex,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
@@ -364,7 +362,7 @@ def schur(
 def schur(
     a: onp.ToArrayND[float, _as_inexact64],
     output: _OutputComplex,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,
@@ -374,7 +372,7 @@ def schur(
 def schur(
     a: onp.ToArrayND[np.float32, _as_f32],
     output: _OutputReal = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
@@ -383,7 +381,7 @@ def schur(
 def schur(
     a: onp.ToArrayND[np.float32, _as_f32],
     output: _OutputReal = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,
@@ -393,7 +391,7 @@ def schur(
 def schur(
     a: onp.ToArrayND[np.float32, _as_f32_inexact80],
     output: _OutputComplex,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
@@ -402,7 +400,7 @@ def schur(
 def schur(
     a: onp.ToArrayND[np.float32, _as_f32_inexact80],
     output: _OutputComplex,
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,
@@ -412,7 +410,7 @@ def schur(
 def schur(
     a: onp.ToArrayND[op.JustComplex, npc.complexfloating128],
     output: _Output = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
@@ -421,7 +419,7 @@ def schur(
 def schur(
     a: onp.ToArrayND[op.JustComplex, npc.complexfloating128],
     output: _Output = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,
@@ -431,7 +429,7 @@ def schur(
 def schur(
     a: onp.ToJustComplex64_ND,
     output: _Output = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
@@ -440,7 +438,7 @@ def schur(
 def schur(
     a: onp.ToJustComplex64_ND,
     output: _Output = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,
@@ -450,7 +448,7 @@ def schur(
 def schur(
     a: onp.ToArrayND[op.JustComplex, _as_c128],
     output: _OutputReal = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
@@ -459,7 +457,7 @@ def schur(
 def schur(
     a: onp.ToArrayND[op.JustComplex, _as_c128],
     output: _OutputReal = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,
@@ -469,7 +467,7 @@ def schur(
 def schur(
     a: onp.ToComplexND,
     output: _Output = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
@@ -478,7 +476,7 @@ def schur(
 def schur(
     a: onp.ToComplexND,
     output: _Output = "real",
-    lwork: _NoValueType = ...,
+    lwork: NoValueType = ...,
     overwrite_a: bool = False,
     *,
     sort: _Sort,

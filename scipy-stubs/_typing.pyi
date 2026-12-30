@@ -6,6 +6,7 @@ from types import TracebackType
 from typing import Any, Never, Protocol, SupportsIndex, final, type_check_only
 
 import numpy as np
+import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 from optype.dlpack import CanDLPackDevice
@@ -14,6 +15,7 @@ __all__ = [
     "CanStack",
     "ExitMixin",
     "JustAnyShape",
+    "NoValueType",
     "ShapeND",
     "ToComplex0D",
     "ToComplexMax1D",
@@ -70,3 +72,5 @@ type Tuple4[T] = tuple[T, T, T, T]
 
 type ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
 type ToComplex0D = onp.ToComplex | onp.Array0D[npc.number | np.bool]
+
+type NoValueType = op.JustObject
