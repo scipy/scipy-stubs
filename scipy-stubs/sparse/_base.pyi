@@ -33,7 +33,7 @@ from ._dia import dia_array, dia_matrix
 from ._dok import dok_array, dok_matrix
 from ._lil import lil_array, lil_matrix
 from ._matrix import spmatrix as spmatrix
-from ._typing import _1D, _2D, _AtLeast3D, _CanAsAny, _Format, _NeitherD, _ToShapeND
+from ._typing import _1D, _2D, _AtLeast3D, _CanAsAny, _Format, _NeitherD, _ToShapeND, _ToSparseSeq
 from scipy._lib._sparse import SparseABC, issparse
 from scipy._typing import to_float64, to_floating, to_integer, to_number
 
@@ -53,7 +53,6 @@ type _Float64Min = np.float64 | npc.floating80
 type _Complex128Min = np.complex128 | npc.complexfloating160
 type _AsFloat64 = np.float64 | _Integer32Min
 
-type _ToSparseSeq[T] = Sequence[Sequence[T]] | Sequence[T]
 type _ToSparseArray[ST: to_number] = onp.CanArrayND[ST] | _ToSparseSeq[ST]
 
 type _SpMatrixOut[ST: to_number] = bsr_matrix[ST] | csc_matrix[ST] | csr_matrix[ST]

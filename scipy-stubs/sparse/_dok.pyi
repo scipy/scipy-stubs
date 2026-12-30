@@ -29,15 +29,14 @@ from ._coo import coo_array, coo_matrix
 from ._csr import csr_array, csr_matrix
 from ._index import IndexMixin
 from ._matrix import spmatrix
-from ._typing import _1D, _2D, _NeitherD, _ToShape1D, _ToShape2D, _ToShapeND
+from ._typing import _1D, _2D, _NeitherD, _ToShape1D, _ToShape2D, _ToShapeND, _ToSparseSeq
 from scipy._typing import ShapeND, to_number
 
 __all__ = ["dok_array", "dok_matrix", "isspmatrix_dok"]
 
 ###
 
-type _ToMatrix[ST: to_number] = _spbase[ST] | onp.CanArrayND[ST] | Sequence[onp.CanArrayND[ST]] | _ToMatrixPy[ST]
-type _ToMatrixPy[T] = Sequence[T] | Sequence[Sequence[T]]
+type _ToMatrix[ST: to_number] = _spbase[ST] | onp.CanArrayND[ST] | Sequence[onp.CanArrayND[ST]] | _ToSparseSeq[ST]
 
 type _ToKey1D = onp.ToJustInt | tuple[onp.ToJustInt]
 type _ToKey2D = tuple[onp.ToJustInt, onp.ToJustInt]
