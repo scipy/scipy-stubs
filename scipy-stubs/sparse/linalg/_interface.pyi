@@ -10,7 +10,7 @@ import numpy_typing_compat as nptc
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import CoFloat
+from scipy._typing import to_floating
 from scipy.sparse import csr_array
 from scipy.sparse._base import _spbase
 
@@ -286,7 +286,7 @@ class LinearOperator(Generic[_SCT_co, _ShapeT_co]):
 
     #
     @overload  # float matrix
-    def matvec(self: LinearOperator[npc.inexact64], /, x: onp.Matrix[CoFloat]) -> onp.Matrix[_SCT_co]: ...
+    def matvec(self: LinearOperator[npc.inexact64], /, x: onp.Matrix[to_floating]) -> onp.Matrix[_SCT_co]: ...
     @overload  # complex matrix
     def matvec(self: LinearOperator[npc.inexact64], /, x: onp.Matrix[np.complex128]) -> onp.Matrix[np.complex128]: ...
     @overload  # unknown matrix

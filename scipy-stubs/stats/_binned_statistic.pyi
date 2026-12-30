@@ -7,7 +7,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import CoFloat64, JustAnyShape, ToComplex0D, ToFloat0D
+from scipy._typing import JustAnyShape, ToComplex0D, ToFloat0D, to_float64
 
 __all__ = ["binned_statistic", "binned_statistic_2d", "binned_statistic_dd"]
 
@@ -56,7 +56,7 @@ class BinnedStatisticddResult(NamedTuple, Generic[_InexactT_co, _Shape1Or2T_co])
 @overload  # ?d, count|std
 def binned_statistic(
     x: onp.ToFloat1D,
-    values: onp.ArrayND[CoFloat64 | _AsC128, JustAnyShape],
+    values: onp.ArrayND[to_float64 | _AsC128, JustAnyShape],
     statistic: _StatisticF64,
     bins: _ToBins = 10,
     range: _ToRange = None,
@@ -64,7 +64,7 @@ def binned_statistic(
 @overload  # ?d real
 def binned_statistic(
     x: onp.ToFloat1D,
-    values: onp.ArrayND[CoFloat64, JustAnyShape],
+    values: onp.ArrayND[to_float64, JustAnyShape],
     statistic: _StatisticPromoted | _StatFunc[np.float64, ToFloat0D] = "mean",
     bins: _ToBins = 10,
     range: _ToRange = None,
@@ -80,7 +80,7 @@ def binned_statistic(
 @overload  # ?d real, ~complex statistic
 def binned_statistic(
     x: onp.ToFloat1D,
-    values: onp.ArrayND[CoFloat64, JustAnyShape],
+    values: onp.ArrayND[to_float64, JustAnyShape],
     statistic: _StatFunc[np.float64, onp.ToJustComplex],
     bins: _ToBins = 10,
     range: _ToRange = None,
@@ -88,7 +88,7 @@ def binned_statistic(
 @overload  # 1d, count|std
 def binned_statistic(
     x: onp.ToFloat1D,
-    values: onp.ToArrayStrict1D[complex, CoFloat64 | _AsC128] | None,
+    values: onp.ToArrayStrict1D[complex, to_float64 | _AsC128] | None,
     statistic: _StatisticF64,
     bins: _ToBins = 10,
     range: _ToRange = None,
@@ -96,7 +96,7 @@ def binned_statistic(
 @overload  # 1d real
 def binned_statistic(
     x: onp.ToFloat1D,
-    values: onp.ToArrayStrict1D[float, CoFloat64],
+    values: onp.ToArrayStrict1D[float, to_float64],
     statistic: _StatisticPromoted | _StatFunc[np.float64, ToFloat0D] = "mean",
     bins: _ToBins = 10,
     range: _ToRange = None,
@@ -112,7 +112,7 @@ def binned_statistic(
 @overload  # 1d real, ~complex statistic
 def binned_statistic(
     x: onp.ToFloat1D,
-    values: onp.ToArrayStrict1D[float, CoFloat64],
+    values: onp.ToArrayStrict1D[float, to_float64],
     statistic: _StatFunc[np.float64, onp.ToJustComplex],
     bins: _ToBins = 10,
     range: _ToRange = None,
@@ -120,7 +120,7 @@ def binned_statistic(
 @overload  # 2d, count|std
 def binned_statistic(
     x: onp.ToFloat1D,
-    values: onp.ToArrayStrict2D[complex, CoFloat64 | _AsC128],
+    values: onp.ToArrayStrict2D[complex, to_float64 | _AsC128],
     statistic: _StatisticF64,
     bins: _ToBins = 10,
     range: _ToRange = None,
@@ -128,7 +128,7 @@ def binned_statistic(
 @overload  # 2d real
 def binned_statistic(
     x: onp.ToFloat1D,
-    values: onp.ToArrayStrict2D[float, CoFloat64],
+    values: onp.ToArrayStrict2D[float, to_float64],
     statistic: _StatisticPromoted | _StatFunc[np.float64, ToFloat0D] = "mean",
     bins: _ToBins = 10,
     range: _ToRange = None,
@@ -144,7 +144,7 @@ def binned_statistic(
 @overload  # 2d real, ~complex statistic
 def binned_statistic(
     x: onp.ToFloat1D,
-    values: onp.ToArrayStrict2D[float, CoFloat64],
+    values: onp.ToArrayStrict2D[float, to_float64],
     statistic: _StatFunc[np.float64, onp.ToJustComplex],
     bins: _ToBins = 10,
     range: _ToRange = None,
@@ -163,7 +163,7 @@ def binned_statistic(
 def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
-    values: onp.ArrayND[CoFloat64 | _AsC128, JustAnyShape],
+    values: onp.ArrayND[to_float64 | _AsC128, JustAnyShape],
     statistic: _StatisticF64,
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -173,7 +173,7 @@ def binned_statistic_2d(
 def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
-    values: onp.ArrayND[CoFloat64 | _AsC128, JustAnyShape],
+    values: onp.ArrayND[to_float64 | _AsC128, JustAnyShape],
     statistic: _StatisticF64,
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -184,7 +184,7 @@ def binned_statistic_2d(
 def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
-    values: onp.ArrayND[CoFloat64, JustAnyShape],
+    values: onp.ArrayND[to_float64, JustAnyShape],
     statistic: _StatisticPromoted | _StatFunc[np.float64, ToFloat0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -194,7 +194,7 @@ def binned_statistic_2d(
 def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
-    values: onp.ArrayND[CoFloat64, JustAnyShape],
+    values: onp.ArrayND[to_float64, JustAnyShape],
     statistic: _StatisticPromoted | _StatFunc[np.float64, ToFloat0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -226,7 +226,7 @@ def binned_statistic_2d(
 def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
-    values: onp.ArrayND[CoFloat64, JustAnyShape],
+    values: onp.ArrayND[to_float64, JustAnyShape],
     statistic: _StatFunc[np.float64, onp.ToJustComplex],
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -236,7 +236,7 @@ def binned_statistic_2d(
 def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
-    values: onp.ArrayND[CoFloat64, JustAnyShape],
+    values: onp.ArrayND[to_float64, JustAnyShape],
     statistic: _StatFunc[np.float64, onp.ToJustComplex],
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -247,7 +247,7 @@ def binned_statistic_2d(
 def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
-    values: onp.ToArrayStrict1D[complex, CoFloat64 | _AsC128] | None,
+    values: onp.ToArrayStrict1D[complex, to_float64 | _AsC128] | None,
     statistic: _StatisticF64,
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -257,7 +257,7 @@ def binned_statistic_2d(
 def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
-    values: onp.ToArrayStrict1D[complex, CoFloat64 | _AsC128] | None,
+    values: onp.ToArrayStrict1D[complex, to_float64 | _AsC128] | None,
     statistic: _StatisticF64,
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -268,7 +268,7 @@ def binned_statistic_2d(
 def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
-    values: onp.ToArrayStrict1D[float, CoFloat64],
+    values: onp.ToArrayStrict1D[float, to_float64],
     statistic: _StatisticPromoted | _StatFunc[np.float64, ToFloat0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -278,7 +278,7 @@ def binned_statistic_2d(
 def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
-    values: onp.ToArrayStrict1D[float, CoFloat64],
+    values: onp.ToArrayStrict1D[float, to_float64],
     statistic: _StatisticPromoted | _StatFunc[np.float64, ToFloat0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -310,7 +310,7 @@ def binned_statistic_2d(
 def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
-    values: onp.ToArrayStrict1D[float, CoFloat64],
+    values: onp.ToArrayStrict1D[float, to_float64],
     statistic: _StatFunc[np.float64, onp.ToJustComplex],
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -320,7 +320,7 @@ def binned_statistic_2d(
 def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
-    values: onp.ToArrayStrict1D[float, CoFloat64],
+    values: onp.ToArrayStrict1D[float, to_float64],
     statistic: _StatFunc[np.float64, onp.ToJustComplex],
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -331,7 +331,7 @@ def binned_statistic_2d(
 def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
-    values: onp.ToArrayStrict2D[complex, CoFloat64 | _AsC128],
+    values: onp.ToArrayStrict2D[complex, to_float64 | _AsC128],
     statistic: _StatisticF64,
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -341,7 +341,7 @@ def binned_statistic_2d(
 def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
-    values: onp.ToArrayStrict2D[complex, CoFloat64 | _AsC128],
+    values: onp.ToArrayStrict2D[complex, to_float64 | _AsC128],
     statistic: _StatisticF64,
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -352,7 +352,7 @@ def binned_statistic_2d(
 def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
-    values: onp.ToArrayStrict2D[float, CoFloat64],
+    values: onp.ToArrayStrict2D[float, to_float64],
     statistic: _StatisticPromoted | _StatFunc[np.float64, ToFloat0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -362,7 +362,7 @@ def binned_statistic_2d(
 def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
-    values: onp.ToArrayStrict2D[float, CoFloat64],
+    values: onp.ToArrayStrict2D[float, to_float64],
     statistic: _StatisticPromoted | _StatFunc[np.float64, ToFloat0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -394,7 +394,7 @@ def binned_statistic_2d(
 def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
-    values: onp.ToArrayStrict2D[float, CoFloat64],
+    values: onp.ToArrayStrict2D[float, to_float64],
     statistic: _StatFunc[np.float64, onp.ToJustComplex],
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -404,7 +404,7 @@ def binned_statistic_2d(
 def binned_statistic_2d(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
-    values: onp.ToArrayStrict2D[float, CoFloat64],
+    values: onp.ToArrayStrict2D[float, to_float64],
     statistic: _StatFunc[np.float64, onp.ToJustComplex],
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -449,7 +449,7 @@ def binned_statistic_dd(
 @overload  # count|std
 def binned_statistic_dd(
     sample: _ToSample,
-    values: onp.ToArrayND[complex, CoFloat64 | _AsC128] | None,
+    values: onp.ToArrayND[complex, to_float64 | _AsC128] | None,
     statistic: _StatisticF64,
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -459,7 +459,7 @@ def binned_statistic_dd(
 @overload  # count|std, expanded (keyword), 1d sample
 def binned_statistic_dd(
     sample: onp.ToFloatStrict1D,
-    values: onp.ToArrayND[complex, CoFloat64 | _AsC128] | None,
+    values: onp.ToArrayND[complex, to_float64 | _AsC128] | None,
     statistic: _StatisticF64,
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -470,7 +470,7 @@ def binned_statistic_dd(
 @overload  # count|std, expanded (keyword)  (assumes D > 1)
 def binned_statistic_dd(
     sample: onp.ToFloatStrict2D,
-    values: onp.ToArrayND[complex, CoFloat64 | _AsC128] | None,
+    values: onp.ToArrayND[complex, to_float64 | _AsC128] | None,
     statistic: _StatisticF64,
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -481,7 +481,7 @@ def binned_statistic_dd(
 @overload  # real
 def binned_statistic_dd(
     sample: _ToSample,
-    values: onp.ToArrayND[float, CoFloat64],
+    values: onp.ToArrayND[float, to_float64],
     statistic: _StatisticPromoted | _StatFunc[np.float64, ToFloat0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -491,7 +491,7 @@ def binned_statistic_dd(
 @overload  # real, expanded (keyword), 1d sample
 def binned_statistic_dd(
     sample: onp.ToFloatStrict1D,
-    values: onp.ToArrayND[float, CoFloat64],
+    values: onp.ToArrayND[float, to_float64],
     statistic: _StatisticPromoted | _StatFunc[np.float64, ToFloat0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -502,7 +502,7 @@ def binned_statistic_dd(
 @overload  # real, expanded (keyword)  (assumes D > 1)
 def binned_statistic_dd(
     sample: onp.ToFloatStrict2D,
-    values: onp.ToArrayND[float, CoFloat64],
+    values: onp.ToArrayND[float, to_float64],
     statistic: _StatisticPromoted | _StatFunc[np.float64, ToFloat0D] = "mean",
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -545,7 +545,7 @@ def binned_statistic_dd(
 @overload  # real, ~complex statistic
 def binned_statistic_dd(
     sample: _ToSample,
-    values: onp.ToArrayND[float, CoFloat64],
+    values: onp.ToArrayND[float, to_float64],
     statistic: _StatFunc[np.float64, onp.ToJustComplex],
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -555,7 +555,7 @@ def binned_statistic_dd(
 @overload  # real, ~complex statistic, expanded (keyword), 1d sample
 def binned_statistic_dd(
     sample: onp.ToFloatStrict1D,
-    values: onp.ToArrayND[float, CoFloat64],
+    values: onp.ToArrayND[float, to_float64],
     statistic: _StatFunc[np.float64, onp.ToJustComplex],
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,
@@ -566,7 +566,7 @@ def binned_statistic_dd(
 @overload  # real, ~complex statistic, expanded (keyword)  (assumes D > 1)
 def binned_statistic_dd(
     sample: onp.ToFloatStrict2D,
-    values: onp.ToArrayND[float, CoFloat64],
+    values: onp.ToArrayND[float, to_float64],
     statistic: _StatFunc[np.float64, onp.ToJustComplex],
     bins: _ToBinsND = 10,
     range: _ToRangeND = None,

@@ -10,18 +10,18 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._typing import NormalizationMode
-from scipy._typing import AsF64IntND, CoInt, ToJustIntMaxND, ToShape, XPArray
+from scipy._typing import AsF64IntND, ToJustIntMaxND, ToShape, XPArray, to_integer
 
 ###
 
 type _AsFloat32[ShapeT: tuple[int, ...]] = nptc.CanArray[ShapeT, np.dtype[npc.floating32 | np.float16]]
-type _AsFloat64[ShapeT: tuple[int, ...]] = nptc.CanArray[ShapeT, np.dtype[npc.floating64 | CoInt]]
+type _AsFloat64[ShapeT: tuple[int, ...]] = nptc.CanArray[ShapeT, np.dtype[npc.floating64 | to_integer]]
 type _AsFloat80[ShapeT: tuple[int, ...]] = nptc.CanArray[ShapeT, np.dtype[npc.floating80]]
 type _AsComplex64[ShapeT: tuple[int, ...]] = nptc.CanArray[ShapeT, np.dtype[npc.inexact32 | np.float16]]
-type _AsComplex128[ShapeT: tuple[int, ...]] = nptc.CanArray[ShapeT, np.dtype[npc.inexact64 | CoInt]]
+type _AsComplex128[ShapeT: tuple[int, ...]] = nptc.CanArray[ShapeT, np.dtype[npc.inexact64 | to_integer]]
 type _AsComplex160[ShapeT: tuple[int, ...]] = nptc.CanArray[ShapeT, np.dtype[npc.inexact80]]
 
-type _ToComplex128_ND = onp.ToArrayND[complex, npc.inexact64 | CoInt]
+type _ToComplex128_ND = onp.ToArrayND[complex, npc.inexact64 | to_integer]
 
 # NOTE: The order of overloads has been carefully chosen to avoid triggering a pyright bug.
 

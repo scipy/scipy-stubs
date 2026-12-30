@@ -13,7 +13,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import CoFloat64, CoInt, ExitMixin, ToIntMaxND, Tuple2, Tuple4, XPArray
+from scipy._typing import ExitMixin, ToIntMaxND, Tuple2, Tuple4, XPArray, to_float64, to_integer
 
 __all__ = [
     "agm",
@@ -284,9 +284,9 @@ type _Double_D = npc.inexact64 | onp.ArrayND[npc.inexact64]
 type _Inexact = _Float | _Complex
 type _Inexact_D = _Inexact | onp.ArrayND[_Inexact]
 
-type _CoComplex128 = np.complex128 | np.complex64 | CoFloat64  # coercible to complex128
+type _CoComplex128 = np.complex128 | np.complex64 | to_float64  # coercible to complex128
 
-type _SubFloat = np.float16 | CoInt  # anything "below" float32 | float64 that isn't float32 | float64
+type _SubFloat = np.float16 | to_integer  # anything "below" float32 | float64 that isn't float32 | float64
 type _ToSubFloat = op.Just[float] | int | _SubFloat  # does not overlap with float32 | float64
 type _ToSubFloatND = _ToND[_SubFloat, op.Just[float] | int]
 

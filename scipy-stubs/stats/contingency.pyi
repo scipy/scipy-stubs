@@ -9,7 +9,7 @@ from ._odds_ratio import odds_ratio
 from ._relative_risk import relative_risk
 from ._resampling import ResamplingMethod
 from ._typing import BunchMixin, PowerDivergenceStatistic
-from scipy._typing import CoFloat, XPArray
+from scipy._typing import XPArray, to_floating
 
 __all__ = ["association", "chi2_contingency", "crosstab", "expected_freq", "margins", "odds_ratio", "relative_risk"]
 
@@ -68,7 +68,7 @@ def expected_freq(observed: onp.ToFloatND) -> onp.ArrayND[np.float64]: ...
 #
 @overload
 def chi2_contingency[ShapeT: tuple[int, ...]](
-    observed: onp.ArrayND[CoFloat, ShapeT],
+    observed: onp.ArrayND[to_floating, ShapeT],
     correction: bool = True,
     lambda_: PowerDivergenceStatistic | float | None = None,
     *,

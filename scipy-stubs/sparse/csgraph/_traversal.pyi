@@ -3,7 +3,7 @@ from typing import Final, Literal, overload
 import numpy as np
 import optype.numpy as onp
 
-from scipy._typing import CoFloat, Tuple2
+from scipy._typing import Tuple2, to_floating
 from scipy.sparse import csr_array, csr_matrix, sparray, spmatrix
 from scipy.sparse._base import _spbase
 
@@ -11,7 +11,7 @@ from scipy.sparse._base import _spbase
 
 type _Int1D = onp.Array1D[np.int32]
 
-type _ToGraph = onp.ToFloat2D | _spbase[CoFloat, tuple[int, int]]
+type _ToGraph = onp.ToFloat2D | _spbase[to_floating, tuple[int, int]]
 
 ###
 
@@ -33,18 +33,18 @@ def connected_components(
 
 #
 @overload
-def breadth_first_tree(csgraph: spmatrix[CoFloat], i_start: onp.ToInt, directed: bool = True) -> csr_matrix[np.float64]: ...
+def breadth_first_tree(csgraph: spmatrix[to_floating], i_start: onp.ToInt, directed: bool = True) -> csr_matrix[np.float64]: ...
 @overload
 def breadth_first_tree(
-    csgraph: onp.ToFloat2D | sparray[CoFloat, tuple[int, int]], i_start: onp.ToInt, directed: bool = True
+    csgraph: onp.ToFloat2D | sparray[to_floating, tuple[int, int]], i_start: onp.ToInt, directed: bool = True
 ) -> csr_array[np.float64, tuple[int, int]]: ...
 
 #
 @overload
-def depth_first_tree(csgraph: spmatrix[CoFloat], i_start: onp.ToInt, directed: bool = True) -> csr_matrix[np.float64]: ...
+def depth_first_tree(csgraph: spmatrix[to_floating], i_start: onp.ToInt, directed: bool = True) -> csr_matrix[np.float64]: ...
 @overload
 def depth_first_tree(
-    csgraph: onp.ToFloat2D | sparray[CoFloat, tuple[int, int]], i_start: onp.ToInt, directed: bool = True
+    csgraph: onp.ToFloat2D | sparray[to_floating, tuple[int, int]], i_start: onp.ToInt, directed: bool = True
 ) -> csr_array[np.float64, tuple[int, int]]: ...
 
 #

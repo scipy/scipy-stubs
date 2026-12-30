@@ -5,19 +5,19 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import CoFloat
+from scipy._typing import to_floating
 from scipy.sparse import csc_array, csc_matrix, csr_array, csr_matrix, lil_array, lil_matrix, sparray, spmatrix
 from scipy.sparse._base import _spbase
 
 ###
 
-type _SparseGraph[RealT: CoFloat] = (
+type _SparseGraph[RealT: to_floating] = (
     csr_array[RealT] | csr_matrix[RealT]
     | csc_array[RealT] | csc_matrix[RealT]
     | lil_array[RealT] | lil_matrix[RealT]
 )  # fmt: skip
 
-type _ToGraph = onp.ToFloat2D | _spbase[CoFloat, tuple[int, int]]
+type _ToGraph = onp.ToFloat2D | _spbase[to_floating, tuple[int, int]]
 
 ###
 
@@ -25,7 +25,7 @@ DTYPE: Final[type[np.float64]] = ...
 ITYPE: Final[type[np.int32]] = ...
 
 #
-def csgraph_from_masked(graph: onp.MArray2D[CoFloat]) -> csr_array[np.float64, tuple[int, int]]: ...
+def csgraph_from_masked(graph: onp.MArray2D[to_floating]) -> csr_array[np.float64, tuple[int, int]]: ...
 
 #
 @overload
@@ -51,19 +51,19 @@ def csgraph_from_dense(
 ) -> csr_array[np.float64, tuple[int, int]]: ...
 
 #
-def csgraph_to_dense(csgraph: _SparseGraph[CoFloat], null_value: float | None = 0) -> onp.Array2D[np.float64]: ...
+def csgraph_to_dense(csgraph: _SparseGraph[to_floating], null_value: float | None = 0) -> onp.Array2D[np.float64]: ...
 
 #
-def csgraph_to_masked(csgraph: _SparseGraph[CoFloat]) -> onp.MArray2D[np.float64]: ...
+def csgraph_to_masked(csgraph: _SparseGraph[to_floating]) -> onp.MArray2D[np.float64]: ...
 
 #
 @overload
 def reconstruct_path(
-    csgraph: spmatrix[CoFloat], predecessors: onp.ToFloatND, directed: bool = True
+    csgraph: spmatrix[to_floating], predecessors: onp.ToFloatND, directed: bool = True
 ) -> csr_matrix[np.float64]: ...
 @overload
 def reconstruct_path(
-    csgraph: onp.ToFloat2D | sparray[CoFloat, tuple[int, int]], predecessors: onp.ToFloatND, directed: bool = True
+    csgraph: onp.ToFloat2D | sparray[to_floating, tuple[int, int]], predecessors: onp.ToFloatND, directed: bool = True
 ) -> csr_array[np.float64, tuple[int, int]]: ...
 
 #

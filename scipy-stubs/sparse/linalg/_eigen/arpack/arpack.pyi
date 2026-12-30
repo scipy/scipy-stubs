@@ -5,7 +5,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import CoFloat
+from scipy._typing import to_floating
 from scipy.sparse import sparray, spmatrix
 from scipy.sparse.linalg import LinearOperator
 
@@ -19,7 +19,7 @@ type _ToC64 = _ToF64 | npc.complexfloating128
 
 type _MatOp[SCT: _Numeric] = spmatrix[SCT] | sparray[SCT, tuple[int, int]] | LinearOperator[SCT]
 
-type _ToMatFloat = onp.ToFloat2D | _MatOp[CoFloat]
+type _ToMatFloat = onp.ToFloat2D | _MatOp[to_floating]
 type _ToMatF64 = onp.ToArray2D[float, _ToF64] | _MatOp[_ToF64]
 type _ToMatComplex = onp.ToComplex2D | _MatOp[_Numeric]
 type _ToMatC128 = onp.ToArray2D[complex, _ToC64] | _MatOp[_ToC64]

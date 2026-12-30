@@ -8,7 +8,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import CoInt
+from scipy._typing import to_integer
 from scipy.sparse._base import _spbase
 from scipy.sparse.linalg import LinearOperator
 
@@ -32,14 +32,14 @@ _Inexact64T = TypeVar("_Inexact64T", bound=npc.inexact64, default=np.float64)
 
 @overload  # f64 | c128 | int, real
 def gcrotmk(
-    A: _ToLinearOperator[_Inexact64T | CoInt],
+    A: _ToLinearOperator[_Inexact64T | to_integer],
     b: onp.ToFloat1D,
     x0: onp.ToComplex1D | None = None,
     *,
     rtol: onp.ToFloat = 1e-5,
     atol: onp.ToFloat = 0.0,
     maxiter: onp.ToInt = 1_000,
-    M: _ToLinearOperator[_Inexact | CoInt] | None = None,
+    M: _ToLinearOperator[_Inexact | to_integer] | None = None,
     callback: _Callback[_Inexact64T] | None = None,
     m: onp.ToInt = 20,
     k: onp.ToInt | None = None,
@@ -49,14 +49,14 @@ def gcrotmk(
 ) -> tuple[onp.Array1D[_Inexact64T], int]: ...
 @overload  # f64 | c128 | int, complex
 def gcrotmk(
-    A: _ToLinearOperator[npc.inexact64 | CoInt],
+    A: _ToLinearOperator[npc.inexact64 | to_integer],
     b: onp.ToJustComplex1D,
     x0: onp.ToComplex1D | None = None,
     *,
     rtol: onp.ToFloat = 1e-5,
     atol: onp.ToFloat = 0.0,
     maxiter: onp.ToInt = 1_000,
-    M: _ToLinearOperator[_Inexact | CoInt] | None = None,
+    M: _ToLinearOperator[_Inexact | to_integer] | None = None,
     callback: _Callback[np.complex128] | None = None,
     m: onp.ToInt = 20,
     k: onp.ToInt | None = None,
@@ -73,7 +73,7 @@ def gcrotmk[Inexact32T: npc.inexact32](
     rtol: onp.ToFloat = 1e-5,
     atol: onp.ToFloat = 0.0,
     maxiter: onp.ToInt = 1_000,
-    M: _ToLinearOperator[_Inexact | CoInt] | None = None,
+    M: _ToLinearOperator[_Inexact | to_integer] | None = None,
     callback: _Callback[Inexact32T] | None = None,
     m: onp.ToInt = 20,
     k: onp.ToInt | None = None,
@@ -83,14 +83,14 @@ def gcrotmk[Inexact32T: npc.inexact32](
 ) -> tuple[onp.Array1D[Inexact32T], int]: ...
 @overload  # fallback
 def gcrotmk(
-    A: _ToLinearOperator[_Inexact | CoInt],
+    A: _ToLinearOperator[_Inexact | to_integer],
     b: onp.ToComplex1D,
     x0: onp.ToComplex1D | None = None,
     *,
     rtol: onp.ToFloat = 1e-5,
     atol: onp.ToFloat = 0.0,
     maxiter: onp.ToInt = 1_000,
-    M: _ToLinearOperator[_Inexact | CoInt] | None = None,
+    M: _ToLinearOperator[_Inexact | to_integer] | None = None,
     callback: _Callback[Any] | None = None,
     m: onp.ToInt = 20,
     k: onp.ToInt | None = None,

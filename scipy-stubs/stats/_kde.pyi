@@ -9,13 +9,13 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import CoFloat64, ToFloatMax1D, ToFloatMax2D
+from scipy._typing import ToFloatMax1D, ToFloatMax2D, to_float64
 
 __all__ = ["gaussian_kde"]
 
 ###
 
-type _BWMethod = Literal["scott", "silverman"] | onp.ToFloat | Callable[[gaussian_kde], onp.ToFloat | onp.Array0D[CoFloat64]]
+type _BWMethod = Literal["scott", "silverman"] | onp.ToFloat | Callable[[gaussian_kde], onp.ToFloat | onp.Array0D[to_float64]]
 
 _ScalarT_co = TypeVar("_ScalarT_co", bound=npc.number | np.bool, default=np.float64, covariant=True)
 
@@ -83,7 +83,7 @@ class gaussian_kde(Generic[_ScalarT_co]):
 
     #
     @overload  # +f64
-    def __call__(self: gaussian_kde[CoFloat64], /, points: ToFloatMax2D) -> onp.Array1D[np.float64]: ...
+    def __call__(self: gaussian_kde[to_float64], /, points: ToFloatMax2D) -> onp.Array1D[np.float64]: ...
     @overload  # ~f80
     def __call__(self: gaussian_kde[npc.floating80], /, points: ToFloatMax2D) -> onp.Array1D[np.longdouble]: ...
     @overload
@@ -91,7 +91,7 @@ class gaussian_kde(Generic[_ScalarT_co]):
 
     #
     @overload  # +f64
-    def evaluate(self: gaussian_kde[CoFloat64], /, points: ToFloatMax2D) -> onp.Array1D[np.float64]: ...
+    def evaluate(self: gaussian_kde[to_float64], /, points: ToFloatMax2D) -> onp.Array1D[np.float64]: ...
     @overload  # ~f80
     def evaluate(self: gaussian_kde[npc.floating80], /, points: ToFloatMax2D) -> onp.Array1D[np.longdouble]: ...
     @overload
@@ -99,7 +99,7 @@ class gaussian_kde(Generic[_ScalarT_co]):
 
     #
     @overload  # +f64
-    def pdf(self: gaussian_kde[CoFloat64], /, x: ToFloatMax2D) -> onp.Array1D[np.float64]: ...
+    def pdf(self: gaussian_kde[to_float64], /, x: ToFloatMax2D) -> onp.Array1D[np.float64]: ...
     @overload  # ~f80
     def pdf(self: gaussian_kde[npc.floating80], /, x: ToFloatMax2D) -> onp.Array1D[np.longdouble]: ...
     @overload
@@ -107,7 +107,7 @@ class gaussian_kde(Generic[_ScalarT_co]):
 
     #
     @overload  # +f64
-    def logpdf(self: gaussian_kde[CoFloat64], /, x: ToFloatMax2D) -> onp.Array1D[np.float64]: ...
+    def logpdf(self: gaussian_kde[to_float64], /, x: ToFloatMax2D) -> onp.Array1D[np.float64]: ...
     @overload  # ~f80
     def logpdf(self: gaussian_kde[npc.floating80], /, x: ToFloatMax2D) -> onp.Array1D[np.longdouble]: ...
     @overload
