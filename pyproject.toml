@@ -73,7 +73,7 @@ type = [
   "array-api-strict==2.6.1", # needed for the array API type-tests
   "pytest==9.2.0", # needed for `_lib._array_api.make_xp_pytest_*`
   "matplotlib==3.11.2", # needed for `spatial._plotutils` and `stats._fit.FitResult.plot`
-  "basedpyright==1.40.2",
+  "basedpyright==1.40.3",
   "basedpython==0.0.8",
   "mypy[faster-cache]==2.5.0",
   "pyrefly==1.5.3",
