@@ -5,14 +5,12 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from ._typing import as_c128, as_f64
 from scipy._typing import JustAnyShape, XPArray
 
 __all__ = ["lu", "lu_factor", "lu_solve"]
 
 ###
-
-type _as_f64 = npc.floating64 | npc.floating80 | npc.integer64 | npc.integer32  # ruff: ignore[snake-case-type-alias]
-type _as_c128 = npc.complexfloating160 | npc.complexfloating128  # ruff: ignore[snake-case-type-alias]
 
 type _PivND = onp.ToArrayND[int, npc.integer]
 type _Trans = Literal[0, 1, 2]
@@ -25,7 +23,7 @@ type _Trans = Literal[0, 1, 2]
 def lu_factor[ArrayT: XPArray](a: ArrayT, overwrite_a: bool = False, check_finite: bool = True) -> tuple[ArrayT, ArrayT]: ...
 @overload  # ?d f64
 def lu_factor(  # type: ignore[overload-overlap]
-    a: onp.ArrayND[_as_f64, JustAnyShape], overwrite_a: bool = False, check_finite: bool = True
+    a: onp.ArrayND[as_f64, JustAnyShape], overwrite_a: bool = False, check_finite: bool = True
 ) -> tuple[onp.ArrayND[np.float64], onp.ArrayND[np.int32]]: ...
 @overload  # ?d f32
 def lu_factor(
@@ -33,7 +31,7 @@ def lu_factor(
 ) -> tuple[onp.ArrayND[np.float32], onp.ArrayND[np.int32]]: ...
 @overload  # ?d c128
 def lu_factor(
-    a: onp.ArrayND[_as_c128, JustAnyShape], overwrite_a: bool = False, check_finite: bool = True
+    a: onp.ArrayND[as_c128, JustAnyShape], overwrite_a: bool = False, check_finite: bool = True
 ) -> tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.int32]]: ...
 @overload  # ?d c64
 def lu_factor(
@@ -41,7 +39,7 @@ def lu_factor(
 ) -> tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.int32]]: ...
 @overload  # 2d f64
 def lu_factor(  # type: ignore[overload-overlap]
-    a: onp.ToArrayStrict2D[float, _as_f64], overwrite_a: bool = False, check_finite: bool = True
+    a: onp.ToArrayStrict2D[float, as_f64], overwrite_a: bool = False, check_finite: bool = True
 ) -> tuple[onp.Array2D[np.float64], onp.Array1D[np.int32]]: ...
 @overload  # 2d f32
 def lu_factor(
@@ -49,7 +47,7 @@ def lu_factor(
 ) -> tuple[onp.Array2D[np.float32], onp.Array1D[np.int32]]: ...
 @overload  # 2d c128
 def lu_factor(
-    a: onp.ToArrayStrict2D[op.JustComplex, _as_c128], overwrite_a: bool = False, check_finite: bool = True
+    a: onp.ToArrayStrict2D[op.JustComplex, as_c128], overwrite_a: bool = False, check_finite: bool = True
 ) -> tuple[onp.Array2D[np.complex128], onp.Array1D[np.int32]]: ...
 @overload  # 2d c64
 def lu_factor(
@@ -57,7 +55,7 @@ def lu_factor(
 ) -> tuple[onp.Array2D[np.complex64], onp.Array1D[np.int32]]: ...
 @overload  # 3d f64
 def lu_factor(  # type: ignore[overload-overlap]
-    a: onp.ToArrayStrict3D[float, _as_f64], overwrite_a: bool = False, check_finite: bool = True
+    a: onp.ToArrayStrict3D[float, as_f64], overwrite_a: bool = False, check_finite: bool = True
 ) -> tuple[onp.Array3D[np.float64], onp.Array2D[np.int32]]: ...
 @overload  # 3d f32
 def lu_factor(
@@ -65,7 +63,7 @@ def lu_factor(
 ) -> tuple[onp.Array3D[np.float32], onp.Array2D[np.int32]]: ...
 @overload  # 3d c128
 def lu_factor(
-    a: onp.ToArrayStrict3D[op.JustComplex, _as_c128], overwrite_a: bool = False, check_finite: bool = True
+    a: onp.ToArrayStrict3D[op.JustComplex, as_c128], overwrite_a: bool = False, check_finite: bool = True
 ) -> tuple[onp.Array3D[np.complex128], onp.Array2D[np.int32]]: ...
 @overload  # 3d c64
 def lu_factor(
@@ -73,7 +71,7 @@ def lu_factor(
 ) -> tuple[onp.Array3D[np.complex64], onp.Array2D[np.int32]]: ...
 @overload  # nd f64
 def lu_factor(  # type: ignore[overload-overlap]
-    a: onp.ToArrayND[float, _as_f64], overwrite_a: bool = False, check_finite: bool = True
+    a: onp.ToArrayND[float, as_f64], overwrite_a: bool = False, check_finite: bool = True
 ) -> tuple[onp.ArrayND[np.float64], onp.ArrayND[np.int32]]: ...
 @overload  # nd f32
 def lu_factor(
@@ -81,7 +79,7 @@ def lu_factor(
 ) -> tuple[onp.ArrayND[np.float32], onp.ArrayND[np.int32]]: ...
 @overload  # nd c128
 def lu_factor(
-    a: onp.ToArrayND[op.JustComplex, _as_c128], overwrite_a: bool = False, check_finite: bool = True
+    a: onp.ToArrayND[op.JustComplex, as_c128], overwrite_a: bool = False, check_finite: bool = True
 ) -> tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.int32]]: ...
 @overload  # nd c64
 def lu_factor(
@@ -99,7 +97,7 @@ def lu_solve[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # nd +f64\+f32, ?d +f64
 def lu_solve(  # type: ignore[overload-overlap]
-    lu_and_piv: tuple[onp.ToArrayND[float, _as_f64], _PivND],
+    lu_and_piv: tuple[onp.ToArrayND[float, as_f64], _PivND],
     b: onp.ToFloatND,
     trans: _Trans = 0,
     overwrite_b: bool = False,
@@ -108,7 +106,7 @@ def lu_solve(  # type: ignore[overload-overlap]
 @overload  # nd +f64, ?d +f64\+f32
 def lu_solve(  # type: ignore[overload-overlap]
     lu_and_piv: tuple[onp.ToFloatND, _PivND],
-    b: onp.ToArrayND[float, _as_f64],
+    b: onp.ToArrayND[float, as_f64],
     trans: _Trans = 0,
     overwrite_b: bool = False,
     check_finite: bool = True,
@@ -123,7 +121,7 @@ def lu_solve(
 ) -> onp.ArrayND[np.float32]: ...
 @overload  # nd ~c128|c160, ?d +c128
 def lu_solve(
-    lu_and_piv: tuple[onp.ToArrayND[op.JustComplex, _as_c128], _PivND],
+    lu_and_piv: tuple[onp.ToArrayND[op.JustComplex, as_c128], _PivND],
     b: onp.ToComplexND,
     trans: _Trans = 0,
     overwrite_b: bool = False,
@@ -132,7 +130,7 @@ def lu_solve(
 @overload  # nd +c128, ?d ~c128|c160
 def lu_solve(
     lu_and_piv: tuple[onp.ToComplexND, _PivND],
-    b: onp.ToArrayND[op.JustComplex, _as_c128],
+    b: onp.ToArrayND[op.JustComplex, as_c128],
     trans: _Trans = 0,
     overwrite_b: bool = False,
     check_finite: bool = True,
@@ -173,7 +171,7 @@ def lu[ArrayT: XPArray](
 ) -> tuple[ArrayT, ArrayT]: ...
 @overload  # nd f64
 def lu(  # type: ignore[overload-overlap]
-    a: onp.ToArrayND[float, _as_f64],
+    a: onp.ToArrayND[float, as_f64],
     permute_l: Literal[False] = False,
     overwrite_a: bool = False,
     check_finite: bool = True,
@@ -181,7 +179,7 @@ def lu(  # type: ignore[overload-overlap]
 ) -> tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64], onp.ArrayND[np.float64]]: ...
 @overload  # nd f64, p_indices=True
 def lu(  # type: ignore[overload-overlap]
-    a: onp.ToArrayND[float, _as_f64],
+    a: onp.ToArrayND[float, as_f64],
     permute_l: Literal[False] = False,
     overwrite_a: bool = False,
     check_finite: bool = True,
@@ -190,7 +188,7 @@ def lu(  # type: ignore[overload-overlap]
 ) -> tuple[onp.ArrayND[np.int32], onp.ArrayND[np.float64], onp.ArrayND[np.float64]]: ...
 @overload  # nd f64, permute_l=True
 def lu(  # type: ignore[overload-overlap]
-    a: onp.ToArrayND[float, _as_f64],
+    a: onp.ToArrayND[float, as_f64],
     permute_l: Literal[True],
     overwrite_a: bool = False,
     check_finite: bool = True,
@@ -223,7 +221,7 @@ def lu(
 ) -> tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32]]: ...
 @overload  # nd c128
 def lu(
-    a: onp.ToArrayND[op.JustComplex, _as_c128],
+    a: onp.ToArrayND[op.JustComplex, as_c128],
     permute_l: Literal[False] = False,
     overwrite_a: bool = False,
     check_finite: bool = True,
@@ -231,7 +229,7 @@ def lu(
 ) -> tuple[onp.ArrayND[np.float64], onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]]: ...
 @overload  # nd c128, p_indices=True
 def lu(
-    a: onp.ToArrayND[op.JustComplex, _as_c128],
+    a: onp.ToArrayND[op.JustComplex, as_c128],
     permute_l: Literal[False] = False,
     overwrite_a: bool = False,
     check_finite: bool = True,
@@ -240,7 +238,7 @@ def lu(
 ) -> tuple[onp.ArrayND[np.int32], onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]]: ...
 @overload  # nd c128, permute_l=True
 def lu(
-    a: onp.ToArrayND[op.JustComplex, _as_c128],
+    a: onp.ToArrayND[op.JustComplex, as_c128],
     permute_l: Literal[True],
     overwrite_a: bool = False,
     check_finite: bool = True,
