@@ -19,6 +19,7 @@ from ._core import (
 )
 from ._util import _IntegerInterval, _RealInterval, _RealParameter
 from scipy._typing import JustAnyShape, ToFloatMaxND
+from scipy.stats._typing import ToFloatStrictMax1D, ToFloatStrictMax2D, ToFloatStrictMax3D
 
 __all__ = ["Binomial", "Logistic", "Normal", "Uniform", "VonMises"]
 
@@ -28,10 +29,6 @@ type _0D = tuple[()]  # ruff: ignore[snake-case-type-alias]
 type _1D = tuple[int]  # ruff: ignore[snake-case-type-alias]
 type _2D = tuple[int, int]  # ruff: ignore[snake-case-type-alias]
 type _3D = tuple[int, int, int]  # ruff: ignore[snake-case-type-alias]
-
-type _ToFloat_1D = onp.ToFloatStrict1D | onp.ToFloat
-type _ToFloat_2D = onp.ToFloatStrict2D | _ToFloat_1D
-type _ToFloat_3D = onp.ToFloatStrict3D | _ToFloat_2D
 
 _FloatT_co = TypeVar("_FloatT_co", bound=npc.floating, default=npc.floating, covariant=True)
 _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, ...], default=tuple[Any, ...], covariant=True)
@@ -112,27 +109,27 @@ class Normal(ContinuousDistribution[_FloatT_co, _ShapeT_co], Generic[_ShapeT_co,
     ) -> Normal[ShapeT, FloatT]: ...
     @overload  # mu: 1-d
     def __new__(
-        cls, /, *, mu: onp.ToFloatStrict1D, sigma: _ToFloat_1D = 1.0, **kw: Unpack[_DistOpts]
+        cls, /, *, mu: onp.ToFloatStrict1D, sigma: ToFloatStrictMax1D = 1.0, **kw: Unpack[_DistOpts]
     ) -> Normal[_1D, np.float64 | Any]: ...
     @overload  # sigma: 1-d
     def __new__(
-        cls, /, *, mu: _ToFloat_1D = 0.0, sigma: onp.ToFloatStrict1D, **kw: Unpack[_DistOpts]
+        cls, /, *, mu: ToFloatStrictMax1D = 0.0, sigma: onp.ToFloatStrict1D, **kw: Unpack[_DistOpts]
     ) -> Normal[_1D, np.float64 | Any]: ...
     @overload  # mu: 2-d
     def __new__(
-        cls, /, *, mu: onp.ToFloatStrict2D, sigma: _ToFloat_2D = 1.0, **kw: Unpack[_DistOpts]
+        cls, /, *, mu: onp.ToFloatStrict2D, sigma: ToFloatStrictMax2D = 1.0, **kw: Unpack[_DistOpts]
     ) -> Normal[_2D, np.float64 | Any]: ...
     @overload  # sigma: 2-d
     def __new__(
-        cls, /, *, mu: _ToFloat_2D = 0.0, sigma: onp.ToFloatStrict2D, **kw: Unpack[_DistOpts]
+        cls, /, *, mu: ToFloatStrictMax2D = 0.0, sigma: onp.ToFloatStrict2D, **kw: Unpack[_DistOpts]
     ) -> Normal[_2D, np.float64 | Any]: ...
     @overload  # mu: 3-d
     def __new__(
-        cls, /, *, mu: onp.ToFloatStrict3D, sigma: _ToFloat_3D = 1.0, **kw: Unpack[_DistOpts]
+        cls, /, *, mu: onp.ToFloatStrict3D, sigma: ToFloatStrictMax3D = 1.0, **kw: Unpack[_DistOpts]
     ) -> Normal[_3D, np.float64 | Any]: ...
     @overload  # sigma: 3-d
     def __new__(
-        cls, /, *, mu: _ToFloat_3D = 0.0, sigma: onp.ToFloatStrict3D, **kw: Unpack[_DistOpts]
+        cls, /, *, mu: ToFloatStrictMax3D = 0.0, sigma: onp.ToFloatStrict3D, **kw: Unpack[_DistOpts]
     ) -> Normal[_3D, np.float64 | Any]: ...
     @overload  # mu: >=1-d
     def __new__(
@@ -218,27 +215,57 @@ class Normal(ContinuousDistribution[_FloatT_co, _ShapeT_co], Generic[_ShapeT_co,
     ) -> None: ...
     @overload  # mu: 1-d
     def __init__(
-        self: Normal[_1D, np.float64 | Any], /, *, mu: onp.ToFloatStrict1D, sigma: _ToFloat_1D = 1.0, **kw: Unpack[_DistOpts]
+        self: Normal[_1D, np.float64 | Any],
+        /,
+        *,
+        mu: onp.ToFloatStrict1D,
+        sigma: ToFloatStrictMax1D = 1.0,
+        **kw: Unpack[_DistOpts],
     ) -> None: ...
     @overload  # sigma: 1-d
     def __init__(
-        self: Normal[_1D, np.float64 | Any], /, *, mu: _ToFloat_1D = 0.0, sigma: onp.ToFloatStrict1D, **kw: Unpack[_DistOpts]
+        self: Normal[_1D, np.float64 | Any],
+        /,
+        *,
+        mu: ToFloatStrictMax1D = 0.0,
+        sigma: onp.ToFloatStrict1D,
+        **kw: Unpack[_DistOpts],
     ) -> None: ...
     @overload  # mu: 2-d
     def __init__(
-        self: Normal[_2D, np.float64 | Any], /, *, mu: onp.ToFloatStrict2D, sigma: _ToFloat_2D = 1.0, **kw: Unpack[_DistOpts]
+        self: Normal[_2D, np.float64 | Any],
+        /,
+        *,
+        mu: onp.ToFloatStrict2D,
+        sigma: ToFloatStrictMax2D = 1.0,
+        **kw: Unpack[_DistOpts],
     ) -> None: ...
     @overload  # sigma: 2-d
     def __init__(
-        self: Normal[_2D, np.float64 | Any], /, *, mu: _ToFloat_2D = 0.0, sigma: onp.ToFloatStrict2D, **kw: Unpack[_DistOpts]
+        self: Normal[_2D, np.float64 | Any],
+        /,
+        *,
+        mu: ToFloatStrictMax2D = 0.0,
+        sigma: onp.ToFloatStrict2D,
+        **kw: Unpack[_DistOpts],
     ) -> None: ...
     @overload  # mu: 3-d
     def __init__(
-        self: Normal[_3D, np.float64 | Any], /, *, mu: onp.ToFloatStrict3D, sigma: _ToFloat_3D = 1.0, **kw: Unpack[_DistOpts]
+        self: Normal[_3D, np.float64 | Any],
+        /,
+        *,
+        mu: onp.ToFloatStrict3D,
+        sigma: ToFloatStrictMax3D = 1.0,
+        **kw: Unpack[_DistOpts],
     ) -> None: ...
     @overload  # sigma: 3-d
     def __init__(
-        self: Normal[_3D, np.float64 | Any], /, *, mu: _ToFloat_3D = 0.0, sigma: onp.ToFloatStrict3D, **kw: Unpack[_DistOpts]
+        self: Normal[_3D, np.float64 | Any],
+        /,
+        *,
+        mu: ToFloatStrictMax3D = 0.0,
+        sigma: onp.ToFloatStrict3D,
+        **kw: Unpack[_DistOpts],
     ) -> None: ...
     @overload  # mu: >=1-d
     def __init__(
@@ -347,27 +374,27 @@ class Uniform(ContinuousDistribution[_FloatT_co, _ShapeT_co], Generic[_ShapeT_co
     ) -> None: ...
     @overload  # a: 1-d
     def __init__(
-        self: Uniform[_1D, np.float64 | Any], /, *, a: onp.ToFloatStrict1D, b: _ToFloat_1D, **kw: Unpack[_DistOpts]
+        self: Uniform[_1D, np.float64 | Any], /, *, a: onp.ToFloatStrict1D, b: ToFloatStrictMax1D, **kw: Unpack[_DistOpts]
     ) -> None: ...
     @overload  # b: 1-d
     def __init__(
-        self: Uniform[_1D, np.float64 | Any], /, *, a: _ToFloat_1D, b: onp.ToFloatStrict1D, **kw: Unpack[_DistOpts]
+        self: Uniform[_1D, np.float64 | Any], /, *, a: ToFloatStrictMax1D, b: onp.ToFloatStrict1D, **kw: Unpack[_DistOpts]
     ) -> None: ...
     @overload  # a: 2-d
     def __init__(
-        self: Uniform[_2D, np.float64 | Any], /, *, a: onp.ToFloatStrict2D, b: _ToFloat_2D, **kw: Unpack[_DistOpts]
+        self: Uniform[_2D, np.float64 | Any], /, *, a: onp.ToFloatStrict2D, b: ToFloatStrictMax2D, **kw: Unpack[_DistOpts]
     ) -> None: ...
     @overload  # b: 2-d
     def __init__(
-        self: Uniform[_2D, np.float64 | Any], /, *, a: _ToFloat_2D, b: onp.ToFloatStrict2D, **kw: Unpack[_DistOpts]
+        self: Uniform[_2D, np.float64 | Any], /, *, a: ToFloatStrictMax2D, b: onp.ToFloatStrict2D, **kw: Unpack[_DistOpts]
     ) -> None: ...
     @overload  # a: 3-d
     def __init__(
-        self: Uniform[_3D, np.float64 | Any], /, *, a: onp.ToFloatStrict3D, b: _ToFloat_3D, **kw: Unpack[_DistOpts]
+        self: Uniform[_3D, np.float64 | Any], /, *, a: onp.ToFloatStrict3D, b: ToFloatStrictMax3D, **kw: Unpack[_DistOpts]
     ) -> None: ...
     @overload  # b: 3-d
     def __init__(
-        self: Uniform[_3D, np.float64 | Any], /, *, a: _ToFloat_3D, b: onp.ToFloatStrict3D, **kw: Unpack[_DistOpts]
+        self: Uniform[_3D, np.float64 | Any], /, *, a: ToFloatStrictMax3D, b: onp.ToFloatStrict3D, **kw: Unpack[_DistOpts]
     ) -> None: ...
     @overload  # a, b: >=1-d
     def __init__(
@@ -415,17 +442,17 @@ class Binomial(DiscreteDistribution[np.float64, _ShapeT_co], Generic[_ShapeT_co]
         **kw: Unpack[_DistOpts],
     ) -> None: ...
     @overload  # a: 1-d
-    def __init__(self: Binomial[_1D], /, *, n: onp.ToFloatStrict1D, p: _ToFloat_1D, **kw: Unpack[_DistOpts]) -> None: ...
+    def __init__(self: Binomial[_1D], /, *, n: onp.ToFloatStrict1D, p: ToFloatStrictMax1D, **kw: Unpack[_DistOpts]) -> None: ...
     @overload  # b: 1-d
-    def __init__(self: Binomial[_1D], /, *, n: _ToFloat_1D, p: onp.ToFloatStrict1D, **kw: Unpack[_DistOpts]) -> None: ...
+    def __init__(self: Binomial[_1D], /, *, n: ToFloatStrictMax1D, p: onp.ToFloatStrict1D, **kw: Unpack[_DistOpts]) -> None: ...
     @overload  # a: 2-d
-    def __init__(self: Binomial[_2D], /, *, n: onp.ToFloatStrict2D, p: _ToFloat_2D, **kw: Unpack[_DistOpts]) -> None: ...
+    def __init__(self: Binomial[_2D], /, *, n: onp.ToFloatStrict2D, p: ToFloatStrictMax2D, **kw: Unpack[_DistOpts]) -> None: ...
     @overload  # b: 2-d
-    def __init__(self: Binomial[_2D], /, *, n: _ToFloat_2D, p: onp.ToFloatStrict2D, **kw: Unpack[_DistOpts]) -> None: ...
+    def __init__(self: Binomial[_2D], /, *, n: ToFloatStrictMax2D, p: onp.ToFloatStrict2D, **kw: Unpack[_DistOpts]) -> None: ...
     @overload  # a: 3-d
-    def __init__(self: Binomial[_3D], /, *, n: onp.ToFloatStrict3D, p: _ToFloat_3D, **kw: Unpack[_DistOpts]) -> None: ...
+    def __init__(self: Binomial[_3D], /, *, n: onp.ToFloatStrict3D, p: ToFloatStrictMax3D, **kw: Unpack[_DistOpts]) -> None: ...
     @overload  # b: 3-d
-    def __init__(self: Binomial[_3D], /, *, n: _ToFloat_3D, p: onp.ToFloatStrict3D, **kw: Unpack[_DistOpts]) -> None: ...
+    def __init__(self: Binomial[_3D], /, *, n: ToFloatStrictMax3D, p: onp.ToFloatStrict3D, **kw: Unpack[_DistOpts]) -> None: ...
     @overload  # n, p: >=1-d
     def __init__(self: Binomial[onp.AtLeast1D[Any]], /, *, n: ToFloatMaxND, p: ToFloatMaxND, **kw: Unpack[_DistOpts]) -> None: ...
 
@@ -493,27 +520,27 @@ class VonMises(  # zuban: ignore[misc]
     ) -> None: ...
     @overload  # mu: 1-d
     def __init__(
-        self: VonMises[_1D, np.float64 | Any], /, *, mu: onp.ToFloatStrict1D, kappa: _ToFloat_1D, **kw: Unpack[_DistOpts]
+        self: VonMises[_1D, np.float64 | Any], /, *, mu: onp.ToFloatStrict1D, kappa: ToFloatStrictMax1D, **kw: Unpack[_DistOpts]
     ) -> None: ...
     @overload  # kappa: 1-d
     def __init__(
-        self: VonMises[_1D, np.float64 | Any], /, *, mu: _ToFloat_1D, kappa: onp.ToFloatStrict1D, **kw: Unpack[_DistOpts]
+        self: VonMises[_1D, np.float64 | Any], /, *, mu: ToFloatStrictMax1D, kappa: onp.ToFloatStrict1D, **kw: Unpack[_DistOpts]
     ) -> None: ...
     @overload  # mu: 2-d
     def __init__(
-        self: VonMises[_2D, np.float64 | Any], /, *, mu: onp.ToFloatStrict2D, kappa: _ToFloat_2D, **kw: Unpack[_DistOpts]
+        self: VonMises[_2D, np.float64 | Any], /, *, mu: onp.ToFloatStrict2D, kappa: ToFloatStrictMax2D, **kw: Unpack[_DistOpts]
     ) -> None: ...
     @overload  # kappa: 2-d
     def __init__(
-        self: VonMises[_2D, np.float64 | Any], /, *, mu: _ToFloat_2D, kappa: onp.ToFloatStrict2D, **kw: Unpack[_DistOpts]
+        self: VonMises[_2D, np.float64 | Any], /, *, mu: ToFloatStrictMax2D, kappa: onp.ToFloatStrict2D, **kw: Unpack[_DistOpts]
     ) -> None: ...
     @overload  # mu: 3-d
     def __init__(
-        self: VonMises[_3D, np.float64 | Any], /, *, mu: onp.ToFloatStrict3D, kappa: _ToFloat_3D, **kw: Unpack[_DistOpts]
+        self: VonMises[_3D, np.float64 | Any], /, *, mu: onp.ToFloatStrict3D, kappa: ToFloatStrictMax3D, **kw: Unpack[_DistOpts]
     ) -> None: ...
     @overload  # kappa: 3-d
     def __init__(
-        self: VonMises[_3D, np.float64 | Any], /, *, mu: _ToFloat_3D, kappa: onp.ToFloatStrict3D, **kw: Unpack[_DistOpts]
+        self: VonMises[_3D, np.float64 | Any], /, *, mu: ToFloatStrictMax3D, kappa: onp.ToFloatStrict3D, **kw: Unpack[_DistOpts]
     ) -> None: ...
     @overload  # mu, kappa: >=1-d
     def __init__(

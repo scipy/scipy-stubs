@@ -23,15 +23,13 @@ from ._core import (
     _PXFMethod,
     _ParamField,
     _SMomentMethod,
-    _ToFloatMax1D,
-    _ToFloatMax2D,
-    _ToFloatMax3D,
     _ValidationPolicy,
 )
 from ._docs import _LMomentMethod
 from ._util import _IntegerInterval, _RealInterval, _RealParameter
 from scipy._typing import ToFloatMaxND, ToJustIntMaxND
 from scipy.stats._distn_infrastructure import rv_continuous, rv_discrete
+from scipy.stats._typing import ToFloatStrictMax1D, ToFloatStrictMax2D, ToFloatStrictMax3D
 
 __all__ = ["Mixture", "abs", "exp", "log", "make_distribution", "order_statistic", "truncate"]
 
@@ -116,8 +114,8 @@ class TruncatedDistribution(TransformedDistribution[_DistT_co, np.float64, _Shap
         X: DistT1,
         /,
         *args: Never,
-        lb: _ToFloatMax1D = ...,
-        ub: _ToFloatMax1D = ...,
+        lb: ToFloatStrictMax1D = ...,
+        ub: ToFloatStrictMax1D = ...,
         **kwargs: Unpack[_DistOpts],
     ) -> None: ...
     @overload
@@ -126,8 +124,8 @@ class TruncatedDistribution(TransformedDistribution[_DistT_co, np.float64, _Shap
         X: DistT2,
         /,
         *args: Never,
-        lb: _ToFloatMax2D = ...,
-        ub: _ToFloatMax2D = ...,
+        lb: ToFloatStrictMax2D = ...,
+        ub: ToFloatStrictMax2D = ...,
         **kwargs: Unpack[_DistOpts],
     ) -> None: ...
     @overload
@@ -136,8 +134,8 @@ class TruncatedDistribution(TransformedDistribution[_DistT_co, np.float64, _Shap
         X: DistT3,
         /,
         *args: Never,
-        lb: _ToFloatMax3D = ...,
-        ub: _ToFloatMax3D = ...,
+        lb: ToFloatStrictMax3D = ...,
+        ub: ToFloatStrictMax3D = ...,
         **kwargs: Unpack[_DistOpts],
     ) -> None: ...
     @overload
@@ -222,11 +220,17 @@ def truncate[DistT: _Dist[_JustAtLeast1D]](
 @overload
 def truncate[DistT0: _Dist[_0D]](X: DistT0, lb: onp.ToFloat = ..., ub: onp.ToFloat = ...) -> _TruncDist[DistT0, _0D]: ...
 @overload
-def truncate[DistT1: _Dist[_1D]](X: DistT1, lb: _ToFloatMax1D = ..., ub: _ToFloatMax1D = ...) -> _TruncDist[DistT1, _1D]: ...
+def truncate[DistT1: _Dist[_1D]](
+    X: DistT1, lb: ToFloatStrictMax1D = ..., ub: ToFloatStrictMax1D = ...
+) -> _TruncDist[DistT1, _1D]: ...
 @overload
-def truncate[DistT2: _Dist[_2D]](X: DistT2, lb: _ToFloatMax2D = ..., ub: _ToFloatMax2D = ...) -> _TruncDist[DistT2, _2D]: ...
+def truncate[DistT2: _Dist[_2D]](
+    X: DistT2, lb: ToFloatStrictMax2D = ..., ub: ToFloatStrictMax2D = ...
+) -> _TruncDist[DistT2, _2D]: ...
 @overload
-def truncate[DistT3: _Dist[_3D]](X: DistT3, lb: _ToFloatMax3D = ..., ub: _ToFloatMax3D = ...) -> _TruncDist[DistT3, _3D]: ...
+def truncate[DistT3: _Dist[_3D]](
+    X: DistT3, lb: ToFloatStrictMax3D = ..., ub: ToFloatStrictMax3D = ...
+) -> _TruncDist[DistT3, _3D]: ...
 @overload
 def truncate[DistT: _Dist[tuple[int, ...]]](
     X: DistT, lb: ToFloatMaxND = ..., ub: ToFloatMaxND = ...
