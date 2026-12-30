@@ -1,11 +1,10 @@
 from collections.abc import Callable, Iterable
 from typing import Concatenate, Final, Literal, Protocol, TypedDict, type_check_only
 
-import numpy as np
 import optype.numpy as onp
 
 from .canonical_constraint import CanonicalConstraint
-from scipy._typing import Float1D, Float2D, FloatND
+from scipy._typing import Float0D, Float1D, Float2D, FloatND
 from scipy.optimize._constraints import Bounds, LinearConstraint, NonlinearConstraint, PreparedConstraint
 from scipy.optimize._optimize import OptimizeResult as _OptimizeResult, _DoesMap
 from scipy.sparse import sparray, spmatrix
@@ -15,7 +14,6 @@ from scipy.sparse.linalg import LinearOperator
 
 type _StopCond = Literal[0, 1, 2, 3, 4]
 
-type _Float = float | np.float64
 type _Sparse = spmatrix | sparray
 type _Matrix = Float2D | _Sparse
 
@@ -31,7 +29,7 @@ class _CGInfo(TypedDict):
 
 @type_check_only
 class _Objective(Protocol):
-    f: _Float
+    f: Float0D
     g: Float1D
     nfev: int
     njev: int
@@ -43,9 +41,9 @@ TERMINATION_MESSAGES: dict[Literal[0, 1, 2, 3], str]  # undocumented
 
 class OptimizeResult(_OptimizeResult):
     x: Float1D
-    optimality: _Float
-    const_violation: _Float
-    fun: _Float
+    optimality: Float0D
+    const_violation: Float0D
+    fun: Float0D
     grad: Float1D
     lagrangian_grad: Float1D
     nit: int
@@ -54,17 +52,17 @@ class OptimizeResult(_OptimizeResult):
     nhev: int
     cg_niter: int
     method: Literal["equality_constrained_sqp", "tr_interior_point"]
-    constr: list[_Float]
+    constr: list[Float0D]
     jac: list[_Matrix]
     v: list[FloatND]
     constr_nfev: list[int]
     constr_njev: list[int]
     constr_nhev: list[int]
-    tr_radius: _Float
-    constr_penalty: _Float
-    barrier_tolerance: _Float
-    barrier_parameter: _Float
-    execution_time: _Float
+    tr_radius: Float0D
+    constr_penalty: Float0D
+    barrier_tolerance: Float0D
+    barrier_parameter: Float0D
+    execution_time: Float0D
     message: str
     status: Literal[0, 1, 2, 3]
     cg_stop_cond: _StopCond
@@ -94,8 +92,8 @@ def update_state_sqp(
     objective: _Objective,
     prepared_constraints: Iterable[CanonicalConstraint | PreparedConstraint],
     start_time: float,
-    tr_radius: _Float,
-    constr_penalty: _Float,
+    tr_radius: Float0D,
+    constr_penalty: Float0D,
     cg_info: _CGInfo,
 ) -> OptimizeResult: ...
 
@@ -107,16 +105,16 @@ def update_state_ip(
     objective: _Objective,
     prepared_constraints: Iterable[CanonicalConstraint | PreparedConstraint],
     start_time: float,
-    tr_radius: _Float,
-    constr_penalty: _Float,
+    tr_radius: Float0D,
+    constr_penalty: Float0D,
     cg_info: _CGInfo,
-    barrier_parameter: _Float,
-    barrier_tolerance: _Float,
+    barrier_parameter: Float0D,
+    barrier_tolerance: Float0D,
 ) -> OptimizeResult: ...
 
 #
 def _minimize_trustregion_constr(
-    fun: Callable[Concatenate[Float1D, ...], _Float],
+    fun: Callable[Concatenate[Float1D, ...], Float0D],
     x0: onp.ToFloat1D,
     args: tuple[object, ...],
     grad: Callable[Concatenate[Float1D, ...], onp.ToFloat1D] | None,

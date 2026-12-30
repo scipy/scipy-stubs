@@ -1,9 +1,8 @@
 from collections.abc import Callable
 
-import numpy as np
 import optype.numpy as onp
 
-from scipy._typing import Float1D, Fn1, ToFloat0D
+from scipy._typing import Float0D, Float1D, Fn1, ToFloat0D
 
 __all__ = [
     "LineSearchWarning",
@@ -15,8 +14,6 @@ __all__ = [
 ]
 
 ###
-
-type _Float = float | np.float64
 
 type _Fun1D[RT] = Fn1[Float1D, RT]
 
@@ -38,7 +35,7 @@ def line_search_wolfe1(
     amax: onp.ToJustInt = 50,
     amin: onp.ToFloat = 1e-08,
     xtol: onp.ToFloat = 1e-14,
-) -> tuple[_Float | None, int, int, _Float | None, _Float, Float1D]: ...
+) -> tuple[Float0D | None, int, int, Float0D | None, Float0D, Float1D]: ...
 
 # NOTE: exported as `scipy.optimize.line_search`
 def line_search_wolfe2(
@@ -55,7 +52,7 @@ def line_search_wolfe2(
     amax: onp.ToFloat | None = None,
     extra_condition: Callable[[float, Float1D, float, Float1D], onp.ToBool] | None = None,
     maxiter: onp.ToJustInt = 10,
-) -> tuple[_Float | None, int, int, _Float | None, _Float, Float1D | None]: ...
+) -> tuple[Float0D | None, int, int, Float0D | None, Float0D, Float1D | None]: ...
 
 #
 def line_search_armijo(
@@ -67,7 +64,7 @@ def line_search_armijo(
     args: tuple[object, ...] = (),
     c1: onp.ToFloat = 1e-4,
     alpha0: onp.ToFloat = 1,
-) -> tuple[_Float | None, int, _Float]: ...
+) -> tuple[Float0D | None, int, Float0D]: ...
 
 #
 def scalar_search_wolfe1(
@@ -81,7 +78,7 @@ def scalar_search_wolfe1(
     amax: onp.ToJustInt = 50,
     amin: onp.ToFloat = 1e-08,
     xtol: onp.ToFloat = 1e-14,
-) -> tuple[_Float | None, _Float, _Float]: ...
+) -> tuple[Float0D | None, Float0D, Float0D]: ...
 
 #
 def scalar_search_wolfe2(
@@ -95,7 +92,7 @@ def scalar_search_wolfe2(
     amax: onp.ToFloat | None = None,
     extra_condition: Callable[[float, float], onp.ToBool] | None = None,
     maxiter: onp.ToJustInt = 10,
-) -> tuple[_Float | None, _Float, _Float, _Float | None]: ...
+) -> tuple[Float0D | None, Float0D, Float0D, Float0D | None]: ...
 
 # undocumented
 def scalar_search_armijo(
@@ -105,4 +102,4 @@ def scalar_search_armijo(
     c1: onp.ToFloat = 1e-4,
     alpha0: onp.ToFloat = 1,
     amin: onp.ToJustInt = 0,
-) -> tuple[_Float | None, _Float]: ...
+) -> tuple[Float0D | None, Float0D]: ...

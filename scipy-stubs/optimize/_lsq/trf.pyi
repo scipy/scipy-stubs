@@ -5,7 +5,7 @@ from typing import Any, Literal
 import numpy as np
 import optype.numpy as onp
 
-from scipy._typing import FloatND
+from scipy._typing import Float0D, FloatND
 from scipy.optimize import OptimizeResult as _OptimizeResult
 from scipy.optimize._typing import TRSolver
 from scipy.sparse import sparray, spmatrix
@@ -13,12 +13,11 @@ from scipy.sparse.linalg import LinearOperator
 
 ###
 
-type _ValueFloat = float | np.float64
 type _MatrixFloat = onp.ArrayND[np.float64] | sparray | spmatrix | LinearOperator
 
-type _FunObj = Callable[[onp.Array1D[np.float64], _ValueFloat], _MatrixFloat]
-type _FunJac = Callable[[onp.Array1D[np.float64], _ValueFloat], _MatrixFloat]
-type _FunLoss = Callable[[_ValueFloat], _ValueFloat]
+type _FunObj = Callable[[onp.Array1D[np.float64], Float0D], _MatrixFloat]
+type _FunJac = Callable[[onp.Array1D[np.float64], Float0D], _MatrixFloat]
+type _FunLoss = Callable[[Float0D], Float0D]
 type _FunCallback = Callable[[OptimizeResult], Unused]
 
 ###
@@ -26,15 +25,15 @@ type _FunCallback = Callable[[OptimizeResult], Unused]
 class OptimizeResult(_OptimizeResult):
     x: FloatND
     jac: _MatrixFloat
-    cost: _ValueFloat
-    f0: _ValueFloat
+    cost: Float0D
+    f0: Float0D
     J0: _MatrixFloat
-    ftol: _ValueFloat
-    xtol: _ValueFloat
-    gtol: _ValueFloat
+    ftol: Float0D
+    xtol: Float0D
+    gtol: Float0D
     max_nfev: int
-    x_scale: _ValueFloat | FloatND
-    loss_function: _ValueFloat | FloatND
+    x_scale: Float0D | FloatND
+    loss_function: Float0D | FloatND
     tr_solver: TRSolver | None
     tr_options: Mapping[str, Any]
 
@@ -43,15 +42,15 @@ def trf(
     fun: _FunObj,
     jac: _FunJac,
     x0: FloatND,
-    f0: _ValueFloat,
+    f0: Float0D,
     J0: _MatrixFloat,
     lb: FloatND,
     ub: FloatND,
-    ftol: _ValueFloat,
-    xtol: _ValueFloat,
-    gtol: _ValueFloat,
+    ftol: Float0D,
+    xtol: Float0D,
+    gtol: Float0D,
     max_nfev: int,
-    x_scale: Literal["jac"] | _ValueFloat | FloatND,
+    x_scale: Literal["jac"] | Float0D | FloatND,
     loss_function: _FunLoss,
     tr_solver: TRSolver | None,
     tr_options: Mapping[str, object],
@@ -64,15 +63,15 @@ def trf_bounds(
     fun: _FunObj,
     jac: _FunJac,
     x0: FloatND,
-    f0: _ValueFloat,
+    f0: Float0D,
     J0: _MatrixFloat,
     lb: FloatND,
     ub: FloatND,
-    ftol: _ValueFloat,
-    xtol: _ValueFloat,
-    gtol: _ValueFloat,
+    ftol: Float0D,
+    xtol: Float0D,
+    gtol: Float0D,
     max_nfev: int,
-    x_scale: Literal["jac"] | _ValueFloat | FloatND,
+    x_scale: Literal["jac"] | Float0D | FloatND,
     loss_function: _FunLoss,
     tr_solver: TRSolver | None,
     tr_options: Mapping[str, object],
@@ -85,13 +84,13 @@ def trf_no_bounds(
     fun: _FunObj,
     jac: _FunJac,
     x0: FloatND,
-    f0: _ValueFloat,
+    f0: Float0D,
     J0: _MatrixFloat,
-    ftol: _ValueFloat,
-    xtol: _ValueFloat,
-    gtol: _ValueFloat,
+    ftol: Float0D,
+    xtol: Float0D,
+    gtol: Float0D,
     max_nfev: int,
-    x_scale: Literal["jac"] | _ValueFloat | FloatND,
+    x_scale: Literal["jac"] | Float0D | FloatND,
     loss_function: _FunLoss,
     tr_solver: TRSolver | None,
     tr_options: Mapping[str, object],
@@ -108,8 +107,8 @@ def select_step(
     p: FloatND,
     p_h: FloatND,
     d: FloatND,
-    Delta: _ValueFloat,
+    Delta: Float0D,
     lb: FloatND,
     ub: FloatND,
-    theta: _ValueFloat,
-) -> tuple[FloatND, FloatND, _ValueFloat]: ...
+    theta: Float0D,
+) -> tuple[FloatND, FloatND, Float0D]: ...

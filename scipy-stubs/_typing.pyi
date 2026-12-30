@@ -19,6 +19,7 @@ __all__ = [
     "Complex2D",
     "ComplexND",
     "ExitMixin",
+    "Float0D",
     "Float1D",
     "Float2D",
     "Float3D",
@@ -100,6 +101,7 @@ type Fn2[In1T, In2T, OutT] = Callable[Concatenate[In1T, In2T, ...], OutT] | Call
 type IntLike = int | npc.integer
 type FloatLike = float | npc.floating
 
+type Float0D = float | np.float64  # equivalent to `np.float64` in `numpy>=2.2`
 type Float1D = onp.Array1D[np.float64]
 type Float2D = onp.Array2D[np.float64]
 type Float3D = onp.Array3D[np.float64]
