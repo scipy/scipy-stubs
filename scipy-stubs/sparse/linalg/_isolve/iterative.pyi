@@ -9,8 +9,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from scipy._typing import to_integer
-from scipy.sparse._base import _spbase
-from scipy.sparse.linalg import LinearOperator
+from scipy.sparse._typing import _ToLinearOperator
 
 __all__ = ["bicg", "bicgstab", "cg", "cgs", "gmres", "qmr"]
 
@@ -20,8 +19,6 @@ type _ToFloat = np.float64 | np.float32 | to_integer
 type _ToComplex = npc.inexact64 | npc.inexact32 | to_integer
 
 type _AsF64_1D = onp.ToArray1D[float, to_integer | np.float16 | np.float64 | npc.floating80]
-
-type _ToLinearOperator[_ScalarT: npc.number | np.bool] = onp.CanArrayND[_ScalarT] | _spbase[_ScalarT] | LinearOperator[_ScalarT]
 
 type _Callback = Callable[[onp.Array1D[Any]], Unused]
 

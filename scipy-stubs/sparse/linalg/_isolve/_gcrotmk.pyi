@@ -9,18 +9,13 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from scipy._typing import to_integer
-from scipy.sparse._base import _spbase
-from scipy.sparse.linalg import LinearOperator
+from scipy.sparse._typing import _ToLinearOperator
 
 __all__ = ["gcrotmk"]
 
 ###
 
 type _Inexact = npc.inexact64 | npc.inexact32
-
-type _ToLinearOperator[_NumericT: npc.number | np.bool] = (
-    onp.CanArrayND[_NumericT] | _spbase[_NumericT] | LinearOperator[_NumericT]
-)
 
 type _Callback[_NumericT: npc.number | np.bool] = Callable[[onp.Array1D[_NumericT]], Unused]
 

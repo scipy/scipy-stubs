@@ -8,6 +8,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._base import _spbase, sparray
+from .linalg import LinearOperator
 from scipy._typing import to_number
 
 __all__ = (
@@ -22,6 +23,7 @@ __all__ = (
     "_SeqMax2D",
     "_Sparse2D",
     "_ToIndices",
+    "_ToLinearOperator",
     "_ToShape1D",
     "_ToShape2D",
     "_ToShapeND",
@@ -31,6 +33,8 @@ __all__ = (
 
 type _SeqMax2D[T] = Sequence[T] | Sequence[Sequence[T]]
 type _Sparse2D[_ScalarT: to_number] = _spbase[_ScalarT, tuple[int, int]] | sparray[_ScalarT]
+
+type _ToLinearOperator[ScalarT: to_number] = onp.CanArrayND[ScalarT] | _spbase[ScalarT] | LinearOperator[ScalarT]
 
 type _1D = tuple[int]  # ruff: ignore[snake-case-type-alias]
 type _2D = tuple[int, int]  # ruff: ignore[snake-case-type-alias]
