@@ -20,12 +20,14 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import to_number
+
 ###
 
 type _i = int | np.int32 | np.int64  # ruff: ignore[snake-case-type-alias]
 type _l = int | np.int64  # ruff: ignore[snake-case-type-alias]
 type _I = onp.ArrayND[np.int32 | np.int64]
-type _T = onp.ArrayND[npc.number | np.bool]
+type _T = onp.ArrayND[to_number]
 type _V = Sequence[_i]
 type _W = Sequence[complex | npc.number | np.bool]
 

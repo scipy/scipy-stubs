@@ -24,7 +24,7 @@ import optype.numpy.compat as npc
 from ._stats_mstats_common import SiegelslopesResult, TheilslopesResult
 from ._stats_py import KstestResult, LinregressResult, PearsonRResult, _CorrelationResult
 from ._typing import Alternative, BunchMixin, NanPolicy
-from scipy._typing import JustAnyShape, PyrightShapeND, ToFloatJustND, to_float64
+from scipy._typing import JustAnyShape, PyrightShapeND, ToFloatJustND, to_float64, to_number
 
 __all__ = [
     "argstoarray",
@@ -105,7 +105,7 @@ type _ToInclusive = tuple[op.CanBool, op.CanBool]
 type _SeqToFloat = Sequence[onp.ToFloat | None]
 type _SeqToComplex = Sequence[onp.ToComplex | None]
 
-type _ToComplexJustND = onp.ArrayND[npc.number | np.bool, JustAnyShape]
+type _ToComplexJustND = onp.ArrayND[to_number, JustAnyShape]
 type _ToComplex128JustND = onp.ArrayND[npc.inexact64 | npc.inexact32 | np.float16 | npc.integer | np.bool, JustAnyShape]
 
 type _KendallTauMethod = Literal["auto", "asymptotic", "exact"]
@@ -124,13 +124,13 @@ type _KstestResult0 = KstestResult[np.float64, np.int8]
 type _KstestResult1 = KstestResult[onp.Array1D[np.float64], onp.Array1D[np.int8]]
 type _KstestResultAny = KstestResult[np.float64 | Any, np.int8 | Any]
 
-type _Describe0D[MinMaxT: npc.number | np.bool, MeanT: npc.inexact, VarT: npc.inexact, SkewT: npc.inexact] = DescribeResult[
+type _Describe0D[MinMaxT: to_number, MeanT: npc.inexact, VarT: npc.inexact, SkewT: npc.inexact] = DescribeResult[
     tuple[()], MinMaxT, MeanT, VarT, SkewT, SkewT
 ]
-type _Describe1D[MinMaxT: npc.number | np.bool, MeanT: npc.inexact, VarT: npc.inexact, SkewT: npc.inexact] = DescribeResult[
+type _Describe1D[MinMaxT: to_number, MeanT: npc.inexact, VarT: npc.inexact, SkewT: npc.inexact] = DescribeResult[
     tuple[int], MinMaxT, onp.MArray1D[MeanT], onp.MArray1D[VarT], SkewT, onp.MArray1D[SkewT]
 ]  # fmt: skip
-type _DescribeND[MinMaxT: npc.number | np.bool, MeanT: npc.inexact, VarT: npc.inexact, SkewT: npc.inexact] = DescribeResult[
+type _DescribeND[MinMaxT: to_number, MeanT: npc.inexact, VarT: npc.inexact, SkewT: npc.inexact] = DescribeResult[
     tuple[Any, ...], MinMaxT, onp.MArray[MeanT] | Any, onp.MArray[VarT] | Any, SkewT, onp.MArray[SkewT] | Any
 ]  # fmt: skip
 
@@ -145,7 +145,7 @@ _NDT_fc_co = TypeVar(
 )  # fmt: skip
 
 _ShapeT_co = TypeVar("_ShapeT_co", covariant=True, bound=tuple[int, ...], default=tuple[Any, ...])
-_MinMaxT_co = TypeVar("_MinMaxT_co", covariant=True, bound=npc.number | np.bool, default=Any)
+_MinMaxT_co = TypeVar("_MinMaxT_co", covariant=True, bound=to_number, default=Any)
 _MeanT_co = TypeVar("_MeanT_co", covariant=True, bound=_MArrayOrND[npc.inexact], default=_MArrayOrND[Any])
 _VarT_co = TypeVar("_VarT_co", covariant=True, bound=_MArrayOrND[npc.inexact], default=_MArrayOrND[Any])
 _SkewT_co = TypeVar("_SkewT_co", covariant=True, bound=npc.inexact, default=Any)
@@ -898,12 +898,12 @@ def trima(
 ) -> onp.MArray[np.complex128]: ...
 @overload  # ?d T@+number
 @deprecated("Will be removed in SciPy 2.4.0.")
-def trima[ShapeT: tuple[int, ...], ScalarT: npc.number | np.bool](
+def trima[ShapeT: tuple[int, ...], ScalarT: to_number](
     a: onp.ArrayND[ScalarT, ShapeT], limits: _SeqToComplex | None = None, inclusive: _ToInclusive = (True, True)
 ) -> onp.MArray[ScalarT, ShapeT]: ...
 @overload  # Nd T@+number
 @deprecated("Will be removed in SciPy 2.4.0.")
-def trima[ScalarT: npc.number | np.bool](
+def trima[ScalarT: to_number](
     a: onp.ToArrayND[ScalarT, ScalarT], limits: _SeqToComplex | None = None, inclusive: _ToInclusive = (True, True)
 ) -> onp.MArray[ScalarT, PyrightShapeND]: ...
 
@@ -965,7 +965,7 @@ def trimr(
 ) -> onp.MArray[np.complex128]: ...
 @overload  # ?d T@+number
 @deprecated("Will be removed in SciPy 2.4.0.")
-def trimr[ShapeT: tuple[int, ...], ScalarT: npc.number | np.bool](
+def trimr[ShapeT: tuple[int, ...], ScalarT: to_number](
     a: onp.ArrayND[ScalarT, ShapeT],
     limits: _SeqToComplex | None = None,
     inclusive: _ToInclusive = (True, True),
@@ -973,7 +973,7 @@ def trimr[ShapeT: tuple[int, ...], ScalarT: npc.number | np.bool](
 ) -> onp.MArray[ScalarT, ShapeT]: ...
 @overload  # Nd T@+number
 @deprecated("Will be removed in SciPy 2.4.0.")
-def trimr[ScalarT: npc.number | np.bool](
+def trimr[ScalarT: to_number](
     a: onp.ToArrayND[ScalarT, ScalarT],
     limits: _SeqToComplex | None = None,
     inclusive: _ToInclusive = (True, True),
@@ -1055,7 +1055,7 @@ def trim(
 ) -> onp.MArray[np.complex128]: ...
 @overload  # ?d T@+number
 @deprecated("Will be removed in SciPy 2.4.0.")
-def trim[ShapeT: tuple[int, ...], ScalarT: npc.number | np.bool](
+def trim[ShapeT: tuple[int, ...], ScalarT: to_number](
     a: onp.ArrayND[ScalarT, ShapeT],
     limits: _SeqToComplex | None = None,
     inclusive: tuple[bool, bool] = (True, True),
@@ -1064,7 +1064,7 @@ def trim[ShapeT: tuple[int, ...], ScalarT: npc.number | np.bool](
 ) -> onp.MArray[ScalarT, ShapeT]: ...
 @overload  # Nd T@+number
 @deprecated("Will be removed in SciPy 2.4.0.")
-def trim[ScalarT: npc.number | np.bool](
+def trim[ScalarT: to_number](
     a: onp.ToArrayND[ScalarT, ScalarT],
     limits: _SeqToComplex | None = None,
     inclusive: tuple[bool, bool] = (True, True),
@@ -1139,7 +1139,7 @@ def trimboth(
 ) -> onp.MArray[np.complex128]: ...
 @overload  # ?d T@+number
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.trimboth` instead.")
-def trimboth[ShapeT: tuple[int, ...], ScalarT: npc.number | np.bool](
+def trimboth[ShapeT: tuple[int, ...], ScalarT: to_number](
     data: onp.ArrayND[ScalarT, ShapeT],
     proportiontocut: float | npc.floating = 0.2,
     inclusive: tuple[bool, bool] = (True, True),
@@ -1147,7 +1147,7 @@ def trimboth[ShapeT: tuple[int, ...], ScalarT: npc.number | np.bool](
 ) -> onp.MArray[ScalarT, ShapeT]: ...
 @overload  # Nd T@+number
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.trimboth` instead.")
-def trimboth[ScalarT: npc.number | np.bool](
+def trimboth[ScalarT: to_number](
     data: onp.ToArrayND[ScalarT, ScalarT],
     proportiontocut: float | npc.floating = 0.2,
     inclusive: tuple[bool, bool] = (True, True),
@@ -1229,7 +1229,7 @@ def trimtail(
 ) -> onp.MArray[np.complex128]: ...
 @overload  # Nd T@+number
 @deprecated("Will be removed in SciPy 2.4.0.")
-def trimtail[ShapeT: tuple[int, ...], ScalarT: npc.number | np.bool](
+def trimtail[ShapeT: tuple[int, ...], ScalarT: to_number](
     data: onp.ArrayND[ScalarT, ShapeT],
     proportiontocut: float | npc.floating = 0.2,
     tail: Literal["left", "right"] = "left",
@@ -1238,7 +1238,7 @@ def trimtail[ShapeT: tuple[int, ...], ScalarT: npc.number | np.bool](
 ) -> onp.MArray[ScalarT, ShapeT]: ...
 @overload  # ?d T@+number
 @deprecated("Will be removed in SciPy 2.4.0.")
-def trimtail[ScalarT: npc.number | np.bool](
+def trimtail[ScalarT: to_number](
     data: onp.ToArrayND[ScalarT, ScalarT],
     proportiontocut: float | npc.floating = 0.2,
     tail: Literal["left", "right"] = "left",
@@ -1845,7 +1845,7 @@ def tmean[InexactT: npc.inexact80 | np.float16](
 @overload  # limits=None (default), requires a mask
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tvar` instead.")
 def tvar(
-    a: onp.MArray[npc.number | np.bool],
+    a: onp.MArray[to_number],
     limits: None = None,
     inclusive: tuple[bool, bool] = (True, True),
     axis: SupportsIndex | None = 0,
@@ -1854,7 +1854,7 @@ def tvar(
 @overload  # limits=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tvar` instead.")
 def tvar(
-    a: onp.ArrayND[npc.number | np.bool],
+    a: onp.ArrayND[to_number],
     limits: _SeqToFloat,
     inclusive: tuple[bool, bool] = (True, True),
     axis: SupportsIndex | None = 0,
@@ -1884,12 +1884,12 @@ def tmin(
 ) -> onp.MArray[np.complex128]: ...
 @overload  # ?d T@+number, axis=None
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmin` instead.")
-def tmin[ScalarT: npc.number | np.bool](
+def tmin[ScalarT: to_number](
     a: onp.ToArrayND[ScalarT, ScalarT], lowerlimit: onp.ToComplex | None = None, *, axis: None, inclusive: bool = True
 ) -> onp.MArray0D[ScalarT]: ...
 @overload  # ?d T@+number, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmin` instead.")
-def tmin[ScalarT: npc.number | np.bool](
+def tmin[ScalarT: to_number](
     a: onp.ArrayND[ScalarT, JustAnyShape],
     lowerlimit: onp.ToComplex | None = None,
     axis: SupportsIndex = 0,
@@ -1897,7 +1897,7 @@ def tmin[ScalarT: npc.number | np.bool](
 ) -> onp.MArray[ScalarT] | Any: ...
 @overload  # 1d T@+number, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmin` instead.")
-def tmin[ScalarT: npc.number | np.bool](
+def tmin[ScalarT: to_number](
     a: onp.ToArrayStrict1D[ScalarT, ScalarT],
     lowerlimit: onp.ToComplex | None = None,
     axis: SupportsIndex = 0,
@@ -1905,7 +1905,7 @@ def tmin[ScalarT: npc.number | np.bool](
 ) -> onp.MArray0D[ScalarT]: ...
 @overload  # 2d T@+number, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmin` instead.")
-def tmin[ScalarT: npc.number | np.bool](
+def tmin[ScalarT: to_number](
     a: onp.ToArrayStrict2D[ScalarT, ScalarT],
     lowerlimit: onp.ToComplex | None = None,
     axis: SupportsIndex = 0,
@@ -1913,7 +1913,7 @@ def tmin[ScalarT: npc.number | np.bool](
 ) -> onp.MArray1D[ScalarT]: ...
 @overload  # Nd T@+number
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmin` instead.")
-def tmin[ScalarT: npc.number | np.bool](
+def tmin[ScalarT: to_number](
     a: onp.ToArrayND[ScalarT, ScalarT],
     lowerlimit: onp.ToComplex | None = None,
     axis: SupportsIndex | None = 0,
@@ -1943,12 +1943,12 @@ def tmax(
 ) -> onp.MArray[np.complex128]: ...
 @overload  # ?d T@+number, axis=None
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmax` instead.")
-def tmax[ScalarT: npc.number | np.bool](
+def tmax[ScalarT: to_number](
     a: onp.ToArrayND[ScalarT, ScalarT], upperlimit: onp.ToComplex | None = None, *, axis: None, inclusive: bool = True
 ) -> onp.MArray0D[ScalarT]: ...
 @overload  # ?d T@+number, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmax` instead.")
-def tmax[ScalarT: npc.number | np.bool](
+def tmax[ScalarT: to_number](
     a: onp.ArrayND[ScalarT, JustAnyShape],
     upperlimit: onp.ToComplex | None = None,
     axis: SupportsIndex = 0,
@@ -1956,7 +1956,7 @@ def tmax[ScalarT: npc.number | np.bool](
 ) -> onp.MArray[ScalarT] | Any: ...
 @overload  # 1d T@+number, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmax` instead.")
-def tmax[ScalarT: npc.number | np.bool](
+def tmax[ScalarT: to_number](
     a: onp.ToArrayStrict1D[ScalarT, ScalarT],
     upperlimit: onp.ToComplex | None = None,
     axis: SupportsIndex = 0,
@@ -1964,7 +1964,7 @@ def tmax[ScalarT: npc.number | np.bool](
 ) -> onp.MArray0D[ScalarT]: ...
 @overload  # 2d T@+number, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmax` instead.")
-def tmax[ScalarT: npc.number | np.bool](
+def tmax[ScalarT: to_number](
     a: onp.ToArrayStrict2D[ScalarT, ScalarT],
     upperlimit: onp.ToComplex | None = None,
     axis: SupportsIndex = 0,
@@ -1972,7 +1972,7 @@ def tmax[ScalarT: npc.number | np.bool](
 ) -> onp.MArray1D[ScalarT]: ...
 @overload  # Nd T@+number
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmax` instead.")
-def tmax[ScalarT: npc.number | np.bool](
+def tmax[ScalarT: to_number](
     a: onp.ToArrayND[ScalarT, ScalarT],
     upperlimit: onp.ToComplex | None = None,
     axis: SupportsIndex | None = 0,
@@ -2010,7 +2010,7 @@ def tsem(
 
 # NOTE: rejects array-likes: the `nan_policy` check requires `a.shape`
 @deprecated("Will be removed in SciPy 2.4.0.")
-def winsorize[ShapeT: tuple[int, ...], ScalarT: npc.number | np.bool](
+def winsorize[ShapeT: tuple[int, ...], ScalarT: to_number](
     a: onp.ArrayND[ScalarT, ShapeT],
     limits: onp.ToJustFloat64 | tuple[onp.ToFloat | None, onp.ToFloat | None] | onp.ToFloat1D | None = None,
     inclusive: tuple[bool, bool] = (True, True),

@@ -5,19 +5,15 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._interface import LinearOperator
-from scipy._typing import to_float64
+from scipy._typing import to_float64, to_number
 from scipy.sparse._base import _spbase
 
 __all__ = ["expm_multiply"]
 
 ###
 
-type _ToLinearOperator[ScalarT: npc.number | np.bool] = (
-    LinearOperator[ScalarT] | _spbase[ScalarT, tuple[int, int]] | onp.ArrayND[ScalarT]
-)
-type _SparseOrDense[ScalarT: npc.number | np.bool, ShapeT: tuple[Any, ...]] = (
-    _spbase[ScalarT, ShapeT] | onp.ArrayND[ScalarT, ShapeT]
-)
+type _ToLinearOperator[ScalarT: to_number] = LinearOperator[ScalarT] | _spbase[ScalarT, tuple[int, int]] | onp.ArrayND[ScalarT]
+type _SparseOrDense[ScalarT: to_number, ShapeT: tuple[Any, ...]] = _spbase[ScalarT, ShapeT] | onp.ArrayND[ScalarT, ShapeT]
 
 type _AsFloat64 = np.float64 | npc.integer | np.bool
 type _ToComplex128 = np.complex128 | np.complex64 | to_float64
@@ -39,8 +35,8 @@ def expm_multiply(
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # start: <given>, fallback
 def expm_multiply(
-    A: _ToLinearOperator[npc.number | np.bool],
-    B: _SparseOrDense[npc.number | np.bool, tuple[Any, ...]],
+    A: _ToLinearOperator[to_number],
+    B: _SparseOrDense[to_number, tuple[Any, ...]],
     start: onp.ToFloat,
     stop: onp.ToFloat,
     num: SupportsIndex | None = None,
@@ -99,8 +95,8 @@ def expm_multiply(
 ) -> _spbase[np.complex128, tuple[int, int]]: ...
 @overload  # ~sparse, fallback
 def expm_multiply(
-    A: _ToLinearOperator[npc.number | np.bool],
-    B: _spbase[npc.number | np.bool, tuple[int, int]],
+    A: _ToLinearOperator[to_number],
+    B: _spbase[to_number, tuple[int, int]],
     start: None = None,
     stop: None = None,
     num: None = None,
@@ -159,8 +155,8 @@ def expm_multiply[ShapeT: tuple[int, ...]](
 ) -> onp.ArrayND[np.complex128, ShapeT]: ...
 @overload  # ~dense, fallback
 def expm_multiply[ShapeT: tuple[int, ...]](
-    A: _ToLinearOperator[npc.number | np.bool],
-    B: onp.ArrayND[npc.number | np.bool, ShapeT],
+    A: _ToLinearOperator[to_number],
+    B: onp.ArrayND[to_number, ShapeT],
     start: None = None,
     stop: None = None,
     num: None = None,

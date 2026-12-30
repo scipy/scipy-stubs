@@ -7,7 +7,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import to_float64, to_floating, to_integer
+from scipy._typing import to_float64, to_floating, to_integer, to_number
 from scipy.sparse._base import _spbase
 from scipy.sparse.linalg import LinearOperator
 
@@ -15,10 +15,9 @@ __all__ = ["lobpcg"]
 
 ###
 
-type _ToComplex = npc.number | np.bool
 type _AsF64 = npc.floating64 | npc.integer64 | npc.integer32
 
-type _MatOp[ScalarT: _ToComplex] = _spbase[ScalarT] | LinearOperator[ScalarT]
+type _MatOp[ScalarT: to_number] = _spbase[ScalarT] | LinearOperator[ScalarT]
 
 type _ToMatF64 = onp.ToFloat64_2D | _MatOp[to_float64]
 type _ToMatC128 = onp.ToComplex128_2D | _MatOp[npc.inexact64 | npc.inexact32 | np.float16 | to_integer]
@@ -29,7 +28,7 @@ type _AsMatC128 = onp.ToJustComplex128_2D | _MatOp[npc.complexfloating128]
 _InexactT = TypeVar("_InexactT", bound=npc.inexact, default=Any)
 _ToMat = TypeAliasType(
     "_ToMat",
-    onp.ToComplex2D | _MatOp[_ToComplex] | Callable[[onp.Array2D[_InexactT]], onp.ArrayND[_ToComplex]],
+    onp.ToComplex2D | _MatOp[to_number] | Callable[[onp.Array2D[_InexactT]], onp.ArrayND[to_number]],
     type_params=(_InexactT,),
 )
 
@@ -123,7 +122,7 @@ def lobpcg(
     X: onp.ArrayND[npc.inexact64],
     B: _ToMatC128 | None = None,
     M: _ToMatC128 | None = None,
-    Y: onp.ArrayND[_ToComplex] | None = None,
+    Y: onp.ArrayND[to_number] | None = None,
     tol: onp.ToFloat | None = None,
     maxiter: onp.ToInt | None = None,
     largest: bool = True,
@@ -138,7 +137,7 @@ def lobpcg[InexactT: npc.inexact64](
     X: onp.ArrayND[InexactT],
     B: _ToMatC128 | None = None,
     M: _ToMatC128 | None = None,
-    Y: onp.ArrayND[_ToComplex] | None = None,
+    Y: onp.ArrayND[to_number] | None = None,
     tol: onp.ToFloat | None = None,
     maxiter: onp.ToInt | None = None,
     largest: bool = True,
@@ -154,7 +153,7 @@ def lobpcg[ScalarT: npc.inexact64](
     X: onp.ArrayND[ScalarT],
     B: _ToMatC128 | None = None,
     M: _ToMatC128 | None = None,
-    Y: onp.ArrayND[_ToComplex] | None = None,
+    Y: onp.ArrayND[to_number] | None = None,
     tol: onp.ToFloat | None = None,
     maxiter: onp.ToInt | None = None,
     largest: bool = True,
@@ -170,7 +169,7 @@ def lobpcg[InexactT: npc.inexact64](
     X: onp.ArrayND[InexactT],
     B: _ToMatC128 | None = None,
     M: _ToMatC128 | None = None,
-    Y: onp.ArrayND[_ToComplex] | None = None,
+    Y: onp.ArrayND[to_number] | None = None,
     tol: onp.ToFloat | None = None,
     maxiter: onp.ToInt | None = None,
     largest: bool = True,
@@ -249,7 +248,7 @@ def lobpcg(
     X: onp.ArrayND[npc.inexact],
     B: _ToMat | None = None,
     M: _ToMat | None = None,
-    Y: onp.ArrayND[_ToComplex] | None = None,
+    Y: onp.ArrayND[to_number] | None = None,
     tol: onp.ToFloat | None = None,
     maxiter: onp.ToInt | None = None,
     largest: bool = True,
@@ -264,7 +263,7 @@ def lobpcg[InexactT: npc.inexact](
     X: onp.ArrayND[InexactT],
     B: _ToMat[InexactT] | None = None,
     M: _ToMat[InexactT] | None = None,
-    Y: onp.ArrayND[_ToComplex] | None = None,
+    Y: onp.ArrayND[to_number] | None = None,
     tol: onp.ToFloat | None = None,
     maxiter: onp.ToInt | None = None,
     largest: bool = True,
@@ -280,7 +279,7 @@ def lobpcg[InexactT: npc.inexact](
     X: onp.ArrayND[InexactT],
     B: _ToMat[InexactT] | None = None,
     M: _ToMat[InexactT] | None = None,
-    Y: onp.ArrayND[_ToComplex] | None = None,
+    Y: onp.ArrayND[to_number] | None = None,
     tol: onp.ToFloat | None = None,
     maxiter: onp.ToInt | None = None,
     largest: bool = True,
@@ -296,7 +295,7 @@ def lobpcg[InexactT: npc.inexact](
     X: onp.ArrayND[InexactT],
     B: _ToMat[InexactT] | None = None,
     M: _ToMat[InexactT] | None = None,
-    Y: onp.ArrayND[_ToComplex] | None = None,
+    Y: onp.ArrayND[to_number] | None = None,
     tol: onp.ToFloat | None = None,
     maxiter: onp.ToInt | None = None,
     largest: bool = True,

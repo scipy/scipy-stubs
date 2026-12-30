@@ -19,6 +19,7 @@ from scipy._typing import (
     ToComplexMax1D,
     ToFloatMax1D,
     XPArray,
+    to_number,
 )
 
 __all__ = [
@@ -432,9 +433,7 @@ def tf2sos(
 @overload  # array API
 def zpk2tf[ArrayT: XPArray](z: ArrayT, p: XPArray, k: XPArray | complex) -> tuple[ArrayT, ArrayT]: ...
 @overload  # ?d  (workaround)
-def zpk2tf(
-    z: onp.ArrayND[npc.number | np.bool, JustAnyShape], p: ToComplexMax1D, k: onp.ToComplex
-) -> _BaND[np.float64 | Any]: ...
+def zpk2tf(z: onp.ArrayND[to_number, JustAnyShape], p: ToComplexMax1D, k: onp.ToComplex) -> _BaND[np.float64 | Any]: ...
 @overload  # <=1d +f64, ~f64
 def zpk2tf(
     z: onp.ToFloat64 | onp.ToFloat64Strict1D, p: onp.ToJustFloat64 | onp.ToJustFloat64_1D, k: float

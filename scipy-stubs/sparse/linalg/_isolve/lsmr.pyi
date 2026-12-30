@@ -4,7 +4,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import to_floating
+from scipy._typing import to_floating, to_number
 from scipy.sparse._typing import _ToLinearOperator
 
 __all__ = ["lsmr"]
@@ -39,7 +39,7 @@ def lsmr(
 ) -> _Result[np.float64]: ...
 @overload
 def lsmr(
-    A: _ToLinearOperator[npc.number | np.bool],
+    A: _ToLinearOperator[to_number],
     b: onp.ToJustComplex | onp.ToJustComplex1D,
     damp: onp.ToFloat = 0.0,
     atol: onp.ToFloat = 1e-6,

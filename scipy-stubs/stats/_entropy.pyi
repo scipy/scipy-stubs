@@ -6,7 +6,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._typing import NanPolicy
-from scipy._typing import JustAnyShape, XPArray
+from scipy._typing import JustAnyShape, XPArray, to_number
 
 __all__ = ["differential_entropy", "entropy"]
 
@@ -20,14 +20,10 @@ type _ToPyFloat = op.Just[float] | int
 
 type _DifferentialMethod = Literal["vasicek", "van es", "ebrahimi", "correa", "auto"]
 
-type _ToArrayMaxND[ScalarT: npc.number | np.bool, PyScalarT] = onp.ToArrayND[PyScalarT, ScalarT] | PyScalarT | ScalarT
-type _ToArrayMax1D[ScalarT: npc.number | np.bool, PyScalarT] = onp.ToArrayStrict1D[PyScalarT, ScalarT] | PyScalarT | ScalarT
-type _ToArrayMax2D[ScalarT: npc.number | np.bool, PyScalarT] = (
-    onp.ToArrayStrict2D[PyScalarT, ScalarT] | _ToArrayMax1D[ScalarT, PyScalarT]
-)
-type _ToArrayMax3D[ScalarT: npc.number | np.bool, PyScalarT] = (
-    onp.ToArrayStrict3D[PyScalarT, ScalarT] | _ToArrayMax2D[ScalarT, PyScalarT]
-)
+type _ToArrayMaxND[ScalarT: to_number, PyScalarT] = onp.ToArrayND[PyScalarT, ScalarT] | PyScalarT | ScalarT
+type _ToArrayMax1D[ScalarT: to_number, PyScalarT] = onp.ToArrayStrict1D[PyScalarT, ScalarT] | PyScalarT | ScalarT
+type _ToArrayMax2D[ScalarT: to_number, PyScalarT] = onp.ToArrayStrict2D[PyScalarT, ScalarT] | _ToArrayMax1D[ScalarT, PyScalarT]
+type _ToArrayMax3D[ScalarT: to_number, PyScalarT] = onp.ToArrayStrict3D[PyScalarT, ScalarT] | _ToArrayMax2D[ScalarT, PyScalarT]
 
 type _ToF64MaxND = onp.ToArrayND[float, _AsF64NoI16] | _AsF64NoI16
 type _ToF64Max1D = onp.ToArrayStrict1D[float, _AsF64NoI16] | _AsF64NoI16

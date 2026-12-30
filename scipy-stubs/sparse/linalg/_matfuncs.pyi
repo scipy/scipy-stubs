@@ -7,6 +7,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._interface import LinearOperator
+from scipy._typing import to_number
 from scipy.sparse import (
     bsr_array,
     bsr_matrix,
@@ -33,9 +34,9 @@ __all__ = ["expm", "inv", "matrix_power"]
 
 type _Structure = Literal["upper_triangular"]
 
-type _ToCSRArray[ST: npc.number | np.bool] = coo_array[ST] | csr_array[ST] | dok_array[ST] | lil_array[ST]
-type _ToCSRMatrix[ST: npc.number | np.bool] = coo_matrix[ST] | csr_matrix[ST] | dok_matrix[ST] | lil_matrix[ST]
-type _ToSelf[ST: npc.number | np.bool] = (
+type _ToCSRArray[ST: to_number] = coo_array[ST] | csr_array[ST] | dok_array[ST] | lil_array[ST]
+type _ToCSRMatrix[ST: to_number] = coo_matrix[ST] | csr_matrix[ST] | dok_matrix[ST] | lil_matrix[ST]
+type _ToSelf[ST: to_number] = (
     bsr_array[ST]
     | bsr_matrix[ST]
     | csc_array[ST]
@@ -50,7 +51,7 @@ type _ToSelf[ST: npc.number | np.bool] = (
 type _SubF64 = npc.integer64 | npc.integer32
 type _SubF32 = npc.integer16 | npc.integer8 | np.bool
 
-_SCT_co = TypeVar("_SCT_co", bound=npc.number | np.bool, default=Any, covariant=True)
+_SCT_co = TypeVar("_SCT_co", bound=to_number, default=Any, covariant=True)
 
 ###
 
@@ -102,16 +103,16 @@ def expm(A: onp.ToComplex2D) -> onp.Array2D[Any]: ...
 
 #
 @overload
-def matrix_power[ScalarT: npc.number | np.bool](A: _spbase[ScalarT], power: Literal[0]) -> dia_array[ScalarT]: ...
+def matrix_power[ScalarT: to_number](A: _spbase[ScalarT], power: Literal[0]) -> dia_array[ScalarT]: ...
 @overload
-def matrix_power[SparseT: _spbase[npc.number | np.bool]](A: SparseT, power: Literal[1]) -> SparseT: ...  # type:ignore[overload-overlap]
+def matrix_power[SparseT: _spbase[to_number]](A: SparseT, power: Literal[1]) -> SparseT: ...  # type:ignore[overload-overlap]
 @overload
-def matrix_power[ScalarT: npc.number | np.bool](A: _ToCSRArray[ScalarT], power: Literal[2, 3, 4, 5]) -> csr_array[ScalarT]: ...
+def matrix_power[ScalarT: to_number](A: _ToCSRArray[ScalarT], power: Literal[2, 3, 4, 5]) -> csr_array[ScalarT]: ...
 @overload
-def matrix_power[ScalarT: npc.number | np.bool](A: _ToCSRArray[ScalarT], power: SupportsIndex) -> csr_array[ScalarT] | Any: ...
+def matrix_power[ScalarT: to_number](A: _ToCSRArray[ScalarT], power: SupportsIndex) -> csr_array[ScalarT] | Any: ...
 @overload
-def matrix_power[ScalarT: npc.number | np.bool](A: _ToCSRMatrix[ScalarT], power: Literal[2, 3, 4, 5]) -> csr_matrix[ScalarT]: ...
+def matrix_power[ScalarT: to_number](A: _ToCSRMatrix[ScalarT], power: Literal[2, 3, 4, 5]) -> csr_matrix[ScalarT]: ...
 @overload
-def matrix_power[ScalarT: npc.number | np.bool](A: _ToCSRMatrix[ScalarT], power: SupportsIndex) -> csr_matrix[ScalarT] | Any: ...
+def matrix_power[ScalarT: to_number](A: _ToCSRMatrix[ScalarT], power: SupportsIndex) -> csr_matrix[ScalarT] | Any: ...
 @overload
-def matrix_power[SparseT: _ToSelf[npc.number | np.bool]](A: SparseT, power: SupportsIndex) -> SparseT: ...
+def matrix_power[SparseT: _ToSelf[to_number]](A: SparseT, power: SupportsIndex) -> SparseT: ...

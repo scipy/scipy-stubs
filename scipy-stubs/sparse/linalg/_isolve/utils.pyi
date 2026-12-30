@@ -3,8 +3,8 @@ from typing import Final, Literal
 
 import numpy as np
 import optype.numpy as onp
-import optype.numpy.compat as npc
 
+from scipy._typing import to_number
 from scipy.sparse._base import _spbase
 from scipy.sparse.linalg import LinearOperator
 
@@ -13,7 +13,7 @@ __all__: list[str] = []
 ###
 
 type _Char = Literal["f", "d", "F", "D"]
-type _ToLinearOperator = onp.CanArrayND[npc.number | np.bool] | _spbase | LinearOperator
+type _ToLinearOperator = onp.CanArrayND[to_number] | _spbase | LinearOperator
 type _Inexact = np.float32 | np.float64 | np.complex64 | np.complex128
 
 ###

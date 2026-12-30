@@ -4,14 +4,14 @@ from typing_extensions import TypeVar
 import numpy as np
 import numpy.typing as npt
 import optype.numpy as onp
-import optype.numpy.compat as npc
 
 from ._data import _data_matrix, _minmax_mixin
 from ._index import IndexMixin
+from scipy._typing import to_number
 
 __all__: list[str] = []
 
-_ScalarT_co = TypeVar("_ScalarT_co", bound=npc.number | np.bool, default=Any, covariant=True)
+_ScalarT_co = TypeVar("_ScalarT_co", bound=to_number, default=Any, covariant=True)
 _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, *tuple[int, ...]], default=tuple[Any, ...], covariant=True)
 
 ###

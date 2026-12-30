@@ -7,6 +7,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from scipy._lib._ccallback import LowLevelCallable
+from scipy._typing import to_number
 
 __all__ = ["RBFInterpolator"]
 
@@ -77,7 +78,7 @@ class RBFInterpolator(Generic[_Inexact64T_co, _ShapeT_co]):
         self: RBFInterpolator[Any, ShapeT],
         /,
         y: onp.ToFloat2D,
-        d: onp.ArrayND[npc.number | np.bool, ShapeT],
+        d: onp.ArrayND[to_number, ShapeT],
         neighbors: onp.ToJustInt | None = None,
         smoothing: onp.ToFloat | onp.ToFloat1D = 0.0,
         kernel: _Kernel = "thin_plate_spline",

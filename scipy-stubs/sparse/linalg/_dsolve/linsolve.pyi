@@ -10,7 +10,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._superlu import SuperLU
-from scipy._typing import to_floating
+from scipy._typing import to_floating, to_number
 from scipy.sparse import coo_array, csc_array, csc_matrix, sparray, spmatrix
 from scipy.sparse._base import SparseEfficiencyWarning, _spbase
 from scipy.sparse._bsr import _bsr_base
@@ -246,7 +246,7 @@ def spsolve(
 @overload  # 2d complex, 1d or 2d complex
 def spsolve[ShapeT: tuple[int, ...]](
     A: _ToComplexMat,
-    b: onp.ArrayND[npc.number | np.bool, ShapeT],
+    b: onp.ArrayND[to_number, ShapeT],
     permc_spec: _PermcSpec | None = None,
     use_umfpack: bool = True,
     *,
@@ -324,7 +324,7 @@ def spsolve_triangular(
 @overload  # 2d complex, 1d or 2d complex
 def spsolve_triangular[ShapeT: tuple[int, ...]](
     A: _ToComplexMat,
-    b: onp.ArrayND[npc.number | np.bool, ShapeT],
+    b: onp.ArrayND[to_number, ShapeT],
     lower: bool = True,
     overwrite_A: bool = False,
     overwrite_b: bool = False,

@@ -15,7 +15,7 @@ import optype.numpy.compat as npc
 
 from ._resampling import BootstrapMethod, MonteCarloMethod, PermutationMethod, ResamplingMethod
 from ._typing import Alternative, BunchMixin, NanPolicy, PowerDivergenceStatistic
-from scipy._typing import AsF64ND, Fn1, JustAnyShape, PyrightShapeND, ToFloatJustND, ToFloatMaxND, XPArray
+from scipy._typing import AsF64ND, Fn1, JustAnyShape, PyrightShapeND, ToFloatJustND, ToFloatMaxND, XPArray, to_number
 
 __all__ = [
     "alexandergovern",
@@ -668,7 +668,7 @@ def gmean(
 ) -> np.float64: ...
 @overload  # ?d, dtype=<known>
 def gmean[InexactT: npc.inexact](
-    a: onp.ArrayND[npc.number | np.bool, JustAnyShape],
+    a: onp.ArrayND[to_number, JustAnyShape],
     axis: int = 0,
     *,
     dtype: onp.ToDType[InexactT],
@@ -951,7 +951,7 @@ def hmean(
 ) -> np.float64: ...
 @overload  # ?d, dtype=<known>
 def hmean[InexactT: npc.inexact](
-    a: onp.ArrayND[npc.number | np.bool, JustAnyShape],
+    a: onp.ArrayND[to_number, JustAnyShape],
     axis: int = 0,
     *,
     dtype: onp.ToDType[InexactT],
@@ -1255,7 +1255,7 @@ def pmean(
 ) -> np.float64: ...
 @overload  # ?d, dtype=<known>
 def pmean[InexactT: npc.inexact](
-    a: onp.ArrayND[npc.number | np.bool, JustAnyShape],
+    a: onp.ArrayND[to_number, JustAnyShape],
     p: float,
     *,
     axis: int = 0,
@@ -1947,7 +1947,7 @@ def tmin(
     keepdims: L[False] = False,
 ) -> onp.Array1D[np.complex128]: ...
 @overload  # Nd T@+number
-def tmin[ScalarT: npc.number | np.bool](
+def tmin[ScalarT: to_number](
     a: _ToGenericND[ScalarT],
     lowerlimit: _ComplexLimit | None = None,
     axis: int | tuple[int, ...] = 0,
@@ -1967,7 +1967,7 @@ def tmin(
     keepdims: L[False] = False,
 ) -> onp.ArrayND[np.float64 | Any] | Any: ...
 @overload  # ?d T@+number, axis=None
-def tmin[ScalarT: npc.number | np.bool](
+def tmin[ScalarT: to_number](
     a: _ToGenericND[ScalarT],
     lowerlimit: _ComplexLimit | None = None,
     *,
@@ -2190,7 +2190,7 @@ def tmax(
     keepdims: L[False] = False,
 ) -> onp.Array1D[np.complex128]: ...
 @overload  # Nd T@+number
-def tmax[ScalarT: npc.number | np.bool](
+def tmax[ScalarT: to_number](
     a: _ToGenericND[ScalarT],
     upperlimit: _ComplexLimit | None = None,
     axis: int | tuple[int, ...] = 0,
@@ -2210,7 +2210,7 @@ def tmax(
     keepdims: L[False] = False,
 ) -> onp.ArrayND[np.float64 | Any] | Any: ...
 @overload  # ?d T@+number, axis=None
-def tmax[ScalarT: npc.number | np.bool](
+def tmax[ScalarT: to_number](
     a: _ToGenericND[ScalarT],
     upperlimit: _ComplexLimit | None = None,
     *,
@@ -3984,8 +3984,8 @@ def zmap[ShapeT: tuple[int, ...], InexactT: npc.inexact](
 ) -> onp.ArrayND[InexactT, ShapeT]: ...
 @overload  # ?d, nd  (workaround)
 def zmap(
-    scores: onp.ArrayND[npc.number | np.bool, JustAnyShape],
-    compare: onp.ArrayND[npc.number | np.bool],
+    scores: onp.ArrayND[to_number, JustAnyShape],
+    compare: onp.ArrayND[to_number],
     axis: int | None = 0,
     ddof: int = 0,
     nan_policy: NanPolicy = "propagate",
@@ -5186,8 +5186,8 @@ def kendalltau(
 ) -> _CorrelationResult[np.float64 | Any]: ...
 @overload  # ?d, axis: int
 def kendalltau(
-    x: onp.ArrayND[npc.number | np.bool, JustAnyShape],
-    y: onp.ArrayND[npc.number | np.bool, JustAnyShape],
+    x: onp.ArrayND[to_number, JustAnyShape],
+    y: onp.ArrayND[to_number, JustAnyShape],
     *,
     axis: int,
     keepdims: L[False] = False,
@@ -8383,11 +8383,7 @@ def rankdata[ShapeT: tuple[int, ...]](
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # shape: T, axis: int
 def rankdata[ShapeT: tuple[int, ...]](
-    a: onp.ArrayND[npc.number | np.bool, ShapeT],
-    method: _RankMethod = "average",
-    *,
-    axis: int = 0,
-    nan_policy: NanPolicy = "propagate",
+    a: onp.ArrayND[to_number, ShapeT], method: _RankMethod = "average", *, axis: int = 0, nan_policy: NanPolicy = "propagate"
 ) -> onp.ArrayND[np.float64 | Any, ShapeT]: ...
 @overload  # shape: 1d, axis: int
 def rankdata(

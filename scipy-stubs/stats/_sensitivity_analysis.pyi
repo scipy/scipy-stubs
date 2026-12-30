@@ -8,7 +8,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._resampling import BootstrapResult
-from scipy._typing import JustAnyShape
+from scipy._typing import JustAnyShape, to_number
 
 __all__ = ["sobol_indices"]
 
@@ -72,7 +72,7 @@ def saltelli_2010(
 @overload  # (2d f64) -> ?d +complex  (mypy & pyright workaround)
 def sobol_indices(
     *,
-    func: _SobolFunc[onp.ArrayND[npc.number | np.bool, JustAnyShape]],
+    func: _SobolFunc[onp.ArrayND[to_number, JustAnyShape]],
     n: onp.ToJustInt,
     dists: Sequence[_HasPPF] | None = None,
     method: _ToSobolMethod = "saltelli_2010",
