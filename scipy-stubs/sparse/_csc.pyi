@@ -12,19 +12,18 @@ from ._compressed import _cs_matrix
 from ._csr import _csr_base, csr_array, csr_matrix
 from ._matrix import spmatrix
 from ._typing import _Sparse2D, _ToIndices, _ToShape2D, _ToShapeND
+from scipy._typing import to_number
 
 __all__ = ["csc_array", "csc_matrix", "isspmatrix_csc"]
 
 ###
-
-type _Scalar = npc.number | np.bool
 
 # `(data, (row_ind, col_ind))` or `(data, indices, indptr)`
 type _RawCSC[T, IndexT] = (
     tuple[T, tuple[_ToIndices, _ToIndices] | list[IndexT] | onp.ArrayND[npc.integer | npc.floating]]
     | tuple[T, _ToIndices, _ToIndices]
 )
-type _ToCSC[ST: _Scalar, IndexT] = (
+type _ToCSC[ST: to_number, IndexT] = (
     _Sparse2D[ST]
     | onp.CanArrayND[ST]
     | _RawCSC[onp.CanArrayND[ST] | Sequence[ST], IndexT]
@@ -32,14 +31,14 @@ type _ToCSC[ST: _Scalar, IndexT] = (
     | list[onp.ArrayND[ST]]
 )
 type _ToAnyCSC[IndexT] = (
-    tuple[SupportsIndex, ...] | _Sparse2D[_Scalar] | onp.ToArray2D[complex, _Scalar] | _RawCSC[onp.ToComplex1D, IndexT]
+    tuple[SupportsIndex, ...] | _Sparse2D[to_number] | onp.ToArray2D[complex, to_number] | _RawCSC[onp.ToComplex1D, IndexT]
 )
 type _ToBoolCSC[IndexT] = Sequence[Sequence[bool]] | _RawCSC[Sequence[bool], IndexT]
 type _ToIntCSC[IndexT] = Sequence[Sequence[int]] | _RawCSC[Sequence[int], IndexT]
 type _ToFloatCSC[IndexT] = Sequence[Sequence[float]] | _RawCSC[Sequence[float], IndexT] | _ToShape2D
 type _ToComplexCSC[IndexT] = Sequence[Sequence[complex]] | _RawCSC[Sequence[complex], IndexT]
 
-_ScalarT_co = TypeVar("_ScalarT_co", bound=_Scalar, default=Any, covariant=True)
+_ScalarT_co = TypeVar("_ScalarT_co", bound=to_number, default=Any, covariant=True)
 
 ###
 
@@ -74,7 +73,7 @@ class csc_array(_csc_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     def __assoc_stacked__(self, /) -> csc_array[_ScalarT_co]: ...
     @override
     @type_check_only
-    def __assoc_stacked_as__[ST: _Scalar](self, sctype: ST, /) -> csc_array[ST]: ...
+    def __assoc_stacked_as__[ST: to_number](self, sctype: ST, /) -> csc_array[ST]: ...
     @override
     @type_check_only
     def __assoc_cs__(self, /) -> Self: ...
@@ -291,7 +290,7 @@ class csc_matrix(_csc_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     def __assoc_stacked__(self, /) -> csc_matrix[_ScalarT_co]: ...
     @override
     @type_check_only
-    def __assoc_stacked_as__[ST: _Scalar](self, sctype: ST, /) -> csc_matrix[ST]: ...
+    def __assoc_stacked_as__[ST: to_number](self, sctype: ST, /) -> csc_matrix[ST]: ...
     @override
     @type_check_only
     def __assoc_cs__(self, /) -> Self: ...

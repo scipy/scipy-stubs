@@ -5,10 +5,11 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import to_number
+
 ###
 
 type _Index = int | np.intp
-type _Scalar = npc.number | np.bool
 
 _FusedScalarT = TypeVar(
     "_FusedScalarT",
@@ -41,7 +42,7 @@ def lil_insert(
     M: _Index, N: _Index, rows: list[list[_FusedScalarT]], datas: list[list[_FusedScalarT]], i: int, j: int, x: _FusedScalarT
 ) -> None: ...
 def lil_get_lengths(input: list[list[_FusedScalarT]], output: onp.Array1D[npc.integer]) -> None: ...
-def lil_flatten_to_array(input: onp.Array1D[np.object_ | np.float64], output: onp.Array1D[_Scalar]) -> None: ...
+def lil_flatten_to_array(input: onp.Array1D[np.object_ | np.float64], output: onp.Array1D[to_number]) -> None: ...
 def lil_fancy_get(
     M: _Index,
     N: _Index,
@@ -59,7 +60,7 @@ def lil_fancy_set(
     data: list[list[_FusedScalarT]],
     i_idx: onp.Array1D[np.intp],
     j_idx: onp.Array1D[np.intp],
-    values: onp.Array2D[_Scalar],
+    values: onp.Array2D[to_number],
 ) -> None: ...
 def lil_get_row_ranges(
     M: _Index,

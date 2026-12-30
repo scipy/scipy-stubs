@@ -19,14 +19,13 @@ from ._dia import dia_matrix
 from ._dok import dok_matrix
 from ._lil import lil_matrix
 from ._typing import _CanAsAny, _Format
+from scipy._typing import to_number
 
 ###
 
-type _Scalar = npc.number | np.bool
+type _StackedSparseMatrix[ST: to_number] = coo_matrix[ST] | csc_matrix[ST] | csr_matrix[ST]
 
-type _StackedSparseMatrix[ST: _Scalar] = coo_matrix[ST] | csc_matrix[ST] | csr_matrix[ST]
-
-_ScalarT_co = TypeVar("_ScalarT_co", bound=_Scalar, default=Any, covariant=True)
+_ScalarT_co = TypeVar("_ScalarT_co", bound=to_number, default=Any, covariant=True)
 
 ###
 
@@ -38,7 +37,7 @@ class spmatrix(_spbase[_ScalarT_co, tuple[int, int]], Generic[_ScalarT_co]):
     def __assoc_stacked__(self, /) -> _StackedSparseMatrix[_ScalarT_co]: ...
     @override
     @type_check_only
-    def __assoc_stacked_as__[ST: _Scalar](self, sctype: ST, /) -> _StackedSparseMatrix[ST]: ...
+    def __assoc_stacked_as__[ST: to_number](self, sctype: ST, /) -> _StackedSparseMatrix[ST]: ...
     @override
     @type_check_only
     def __assoc_cs_as_any__(self, /) -> spmatrix[Any]: ...

@@ -13,18 +13,17 @@ from ._csr import csr_array, csr_matrix
 from ._index import IndexMixin
 from ._matrix import spmatrix
 from ._typing import _ToShape2D, _ToShapeND
+from scipy._typing import to_number
 
 __all__ = ["isspmatrix_lil", "lil_array", "lil_matrix"]
 
 ###
 
-type _Scalar = npc.number | np.bool
-
 type _ToMatrixPy[T] = list[T] | list[list[T]]  # intentionally invariant
-type _ToMatrix[ST: _Scalar] = _spbase[ST] | onp.CanArrayND[ST] | Sequence[onp.CanArrayND[ST]] | _ToMatrixPy[ST]
+type _ToMatrix[ST: to_number] = _spbase[ST] | onp.CanArrayND[ST] | Sequence[onp.CanArrayND[ST]] | _ToMatrixPy[ST]
 type _ToAnyLIL = tuple[SupportsIndex, ...] | _ToMatrix[Any]
 
-_ScalarT_co = TypeVar("_ScalarT_co", bound=_Scalar, default=Any, covariant=True)
+_ScalarT_co = TypeVar("_ScalarT_co", bound=to_number, default=Any, covariant=True)
 
 ###
 
@@ -105,7 +104,7 @@ class lil_array(_lil_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     def __assoc_stacked__(self, /) -> coo_array[_ScalarT_co, tuple[int, int]]: ...
     @override
     @type_check_only
-    def __assoc_stacked_as__[ST: _Scalar](self, sctype: ST, /) -> coo_array[ST, tuple[int, int]]: ...
+    def __assoc_stacked_as__[ST: to_number](self, sctype: ST, /) -> coo_array[ST, tuple[int, int]]: ...
     @override
     @type_check_only
     def __assoc_cs__(self, /) -> csr_array[_ScalarT_co]: ...
@@ -335,7 +334,7 @@ class lil_matrix(_lil_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     def __assoc_stacked__(self, /) -> coo_matrix[_ScalarT_co]: ...
     @override
     @type_check_only
-    def __assoc_stacked_as__[ST: _Scalar](self, sctype: ST, /) -> coo_matrix[ST]: ...
+    def __assoc_stacked_as__[ST: to_number](self, sctype: ST, /) -> coo_matrix[ST]: ...
     @override
     @type_check_only
     def __assoc_cs__(self, /) -> csr_matrix[_ScalarT_co]: ...

@@ -10,15 +10,13 @@ import numpy_typing_compat as nptc
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import to_floating
+from scipy._typing import to_floating, to_number
 from scipy.sparse import csr_array
 from scipy.sparse._base import _spbase
 
 __all__ = ["LinearOperator", "aslinearoperator"]
 
 ###
-
-type _Scalar = npc.number | np.bool
 
 type _Shape = tuple[int, int, *tuple[int, ...]]
 type _AnyShape = tuple[int, int, *tuple[Any, ...]]
@@ -102,7 +100,7 @@ class LinearOperator(Generic[_SCT_co, _ShapeT_co]):
         xp: None = None,
     ) -> None: ...
     @overload  # dtype known (positional)
-    def __init__[SCT: _Scalar, ShapeT: _Shape](
+    def __init__[SCT: to_number, ShapeT: _Shape](
         self: LinearOperator[SCT, ShapeT],
         /,
         shape: ShapeT,
@@ -114,7 +112,7 @@ class LinearOperator(Generic[_SCT_co, _ShapeT_co]):
         xp: ModuleType | None = None,
     ) -> None: ...
     @overload  # dtype known (keyword)
-    def __init__[SCT: _Scalar, ShapeT: _Shape](
+    def __init__[SCT: to_number, ShapeT: _Shape](
         self: LinearOperator[SCT, ShapeT],
         /,
         shape: ShapeT,
@@ -227,7 +225,7 @@ class LinearOperator(Generic[_SCT_co, _ShapeT_co]):
         xp: ModuleType,
     ) -> None: ...
     @overload  # dtype known, no matvec
-    def __init__[SCT: _Scalar, ShapeT: _Shape](
+    def __init__[SCT: to_number, ShapeT: _Shape](
         self: LinearOperator[SCT, ShapeT],
         /,
         shape: ShapeT,
@@ -290,7 +288,7 @@ class LinearOperator(Generic[_SCT_co, _ShapeT_co]):
     @overload  # complex matrix
     def matvec(self: LinearOperator[npc.inexact64], /, x: onp.Matrix[np.complex128]) -> onp.Matrix[np.complex128]: ...
     @overload  # unknown matrix
-    def matvec(self, /, x: onp.Matrix[_Scalar]) -> onp.Matrix[Any]: ...
+    def matvec(self, /, x: onp.Matrix[to_number]) -> onp.Matrix[Any]: ...
     @overload  # float array
     def matvec(self: LinearOperator[npc.inexact64], /, x: onp.ToFloatND) -> onp.ArrayND[_SCT_co]: ...
     @overload  # complex array
@@ -310,7 +308,7 @@ class LinearOperator(Generic[_SCT_co, _ShapeT_co]):
 
     #
     @overload
-    def dot[SCT: _Scalar, ShapeT: _Shape](
+    def dot[SCT: to_number, ShapeT: _Shape](
         self, /, x: LinearOperator[SCT, ShapeT]
     ) -> _ProductLinearOperator[_SCT_co, SCT, ShapeT]: ...
     @overload
@@ -331,7 +329,7 @@ class LinearOperator(Generic[_SCT_co, _ShapeT_co]):
 
     # keep in sync with `dot`
     @overload
-    def rdot[SCT: _Scalar, ShapeT: _Shape](
+    def rdot[SCT: to_number, ShapeT: _Shape](
         self, /, x: LinearOperator[SCT, ShapeT]
     ) -> _ProductLinearOperator[SCT, _SCT_co, ShapeT]: ...
     @overload
@@ -352,7 +350,7 @@ class LinearOperator(Generic[_SCT_co, _ShapeT_co]):
 
     #
     @overload
-    def __matmul__[SCT: _Scalar, ShapeT: _Shape](
+    def __matmul__[SCT: to_number, ShapeT: _Shape](
         self, /, x: LinearOperator[SCT, ShapeT]
     ) -> _ProductLinearOperator[_SCT_co, SCT, ShapeT]: ...
     @overload
@@ -367,7 +365,7 @@ class LinearOperator(Generic[_SCT_co, _ShapeT_co]):
 
     # TODO(@jorenham): shape-typing
     @overload
-    def __rmatmul__[SCT: _Scalar, ShapeT: _Shape](
+    def __rmatmul__[SCT: to_number, ShapeT: _Shape](
         self, /, x: LinearOperator[SCT, ShapeT]
     ) -> _ProductLinearOperator[SCT, _SCT_co, ShapeT]: ...
     @overload
@@ -391,7 +389,7 @@ class LinearOperator(Generic[_SCT_co, _ShapeT_co]):
 
     #
     def __neg__(self, /) -> _ScaledLinearOperator[_SCT_co, _ShapeT_co]: ...
-    def __add__[SCT: _Scalar](self, x: LinearOperator[SCT], /) -> _SumLinearOperator[_SCT_co, SCT, _ShapeT_co]: ...
+    def __add__[SCT: to_number](self, x: LinearOperator[SCT], /) -> _SumLinearOperator[_SCT_co, SCT, _ShapeT_co]: ...
     __sub__ = __add__
     def __pow__(self, p: onp.ToInt, /) -> _PowerLinearOperator[_SCT_co, _ShapeT_co]: ...
 
@@ -762,11 +760,11 @@ class IdentityOperator(LinearOperator[_SCT_co, _ShapeT_co], Generic[_SCT_co, _Sh
 @overload
 def aslinearoperator[LinearOperatorT: LinearOperator[Any, Any]](A: LinearOperatorT) -> LinearOperatorT: ...
 @overload
-def aslinearoperator[ScalarT: _Scalar, ShapeT: _Shape](
+def aslinearoperator[ScalarT: to_number, ShapeT: _Shape](
     A: nptc.CanArray[ShapeT, np.dtype[ScalarT]] | _spbase[ScalarT, ShapeT],
 ) -> MatrixLinearOperator[ScalarT, ShapeT]: ...
 @overload
-def aslinearoperator[ScalarT: _Scalar, ShapeT: _Shape](
+def aslinearoperator[ScalarT: to_number, ShapeT: _Shape](
     A: _HasShapeAndDTypeAndMatVec[ScalarT, ShapeT] | _HasShapeAndDTypeAndMatMat[ScalarT, ShapeT],
 ) -> _CustomLinearOperator[ScalarT, ShapeT]: ...
 @overload

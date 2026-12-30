@@ -10,13 +10,13 @@ from ._base import _CanAsFloat64, _CanDTypeAsAny, _spbase, sparray
 from ._coo import coo_array, coo_matrix
 from ._matrix import spmatrix
 from ._sputils import _ScalarLike
+from scipy._typing import to_number
 
 __all__: list[str] = []
 
-type _Scalar = npc.number | np.bool
 type _AtLeast3D = tuple[int, int, int, *tuple[int, ...]]
 
-_ScalarT_co = TypeVar("_ScalarT_co", bound=_Scalar, default=Any, covariant=True)
+_ScalarT_co = TypeVar("_ScalarT_co", bound=to_number, default=Any, covariant=True)
 _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, *tuple[int, ...]], default=tuple[Any, ...], covariant=True)
 
 @final
@@ -66,11 +66,11 @@ class _data_matrix(_spbase[_ScalarT_co, _ShapeT_co], Generic[_ScalarT_co, _Shape
         self, /, arg1: _spbase[_ScalarT_co, _ShapeT_co] | onp.CanArrayND[_ScalarT_co, _ShapeT_co], *, maxprint: int | None = None
     ) -> None: ...
     @overload
-    def __init__[ST: _Scalar](
+    def __init__[ST: to_number](
         self: _data_matrix[ST, tuple[int]], /, arg1: Sequence[ST], *, maxprint: int | None = None
     ) -> None: ...
     @overload
-    def __init__[ST: _Scalar](
+    def __init__[ST: to_number](
         self: _data_matrix[ST, tuple[int, int]],
         /,
         arg1: Sequence[onp.CanArrayND[ST] | Sequence[ST]],
@@ -123,7 +123,7 @@ class _minmax_mixin(Generic[_ScalarT_co, _ShapeT_co]):
     @overload  # axis: None = ..., out: None = ...
     def max(self, /, axis: None = None, out: None = None, *, explicit: bool = False) -> _ScalarT_co: ...
     @overload  # ?d|>2d sparray, axis: int | tuple, out: None = ...  (workaround)
-    def max[ST: _Scalar](  # type: ignore[misc]
+    def max[ST: to_number](  # type: ignore[misc]
         self: sparray[ST, _AtLeast3D],  # zuban: ignore[misc]
         /,
         axis: onp.ToInt | tuple[SupportsIndex, ...],
@@ -132,11 +132,11 @@ class _minmax_mixin(Generic[_ScalarT_co, _ShapeT_co]):
         explicit: bool = False,
     ) -> coo_array[ST] | Any: ...
     @overload  # 1-d, axis: int, out: None = ...
-    def max[ST: _Scalar](
+    def max[ST: to_number](
         self: _minmax_mixin[ST, tuple[int]], /, axis: onp.ToInt | None = None, out: None = None, *, explicit: bool = False
     ) -> ST: ...
     @overload  # sparray, axis: int, out: None = ...
-    def max[ST: _Scalar](  # type: ignore[misc]
+    def max[ST: to_number](  # type: ignore[misc]
         self: sparray[ST],  # zuban: ignore[misc]
         /,
         axis: onp.ToInt,
@@ -145,7 +145,7 @@ class _minmax_mixin(Generic[_ScalarT_co, _ShapeT_co]):
         explicit: bool = False,
     ) -> coo_array[ST, tuple[int]]: ...
     @overload  # spmatrix, axis: int, out: None = ...
-    def max[ST: _Scalar](  # type: ignore[misc]
+    def max[ST: to_number](  # type: ignore[misc]
         self: spmatrix[ST],  # zuban: ignore[misc]
         /,
         axis: onp.ToInt,
@@ -157,7 +157,7 @@ class _minmax_mixin(Generic[_ScalarT_co, _ShapeT_co]):
     @overload  # axis: None = ..., out: None = ...
     def nanmax(self, /, axis: None = None, out: None = None, *, explicit: bool = False) -> _ScalarT_co: ...
     @overload  # ?d|>2d sparray, axis: int | tuple, out: None = ...  (workaround)
-    def nanmax[ST: _Scalar](  # type: ignore[misc]
+    def nanmax[ST: to_number](  # type: ignore[misc]
         self: sparray[ST, _AtLeast3D],  # zuban: ignore[misc]
         /,
         axis: onp.ToInt | tuple[SupportsIndex, ...],
@@ -166,11 +166,11 @@ class _minmax_mixin(Generic[_ScalarT_co, _ShapeT_co]):
         explicit: bool = False,
     ) -> coo_array[ST] | Any: ...
     @overload  # 1-d, axis: int, out: None = ...
-    def nanmax[ST: _Scalar](
+    def nanmax[ST: to_number](
         self: _minmax_mixin[ST, tuple[int]], /, axis: onp.ToInt | None = None, out: None = None, *, explicit: bool = False
     ) -> ST: ...
     @overload  # sparray, axis: int, out: None = ...
-    def nanmax[ST: _Scalar](  # type: ignore[misc]
+    def nanmax[ST: to_number](  # type: ignore[misc]
         self: sparray[ST],  # zuban: ignore[misc]
         /,
         axis: onp.ToInt,
@@ -179,7 +179,7 @@ class _minmax_mixin(Generic[_ScalarT_co, _ShapeT_co]):
         explicit: bool = False,
     ) -> coo_array[ST, tuple[int]]: ...
     @overload  # spmatrix, axis: int, out: None = ...
-    def nanmax[ST: _Scalar](  # type: ignore[misc]
+    def nanmax[ST: to_number](  # type: ignore[misc]
         self: spmatrix[ST],  # zuban: ignore[misc]
         /,
         axis: onp.ToInt,
@@ -191,7 +191,7 @@ class _minmax_mixin(Generic[_ScalarT_co, _ShapeT_co]):
     @overload  # axis: None = ..., out: None = ...
     def min(self, /, axis: None = None, out: None = None, *, explicit: bool = False) -> _ScalarT_co: ...
     @overload  # ?d|>2d sparray, axis: int | tuple, out: None = ...  (workaround)
-    def min[ST: _Scalar](  # type: ignore[misc]
+    def min[ST: to_number](  # type: ignore[misc]
         self: sparray[ST, _AtLeast3D],  # zuban: ignore[misc]
         /,
         axis: onp.ToInt | tuple[SupportsIndex, ...],
@@ -200,11 +200,11 @@ class _minmax_mixin(Generic[_ScalarT_co, _ShapeT_co]):
         explicit: bool = False,
     ) -> coo_array[ST] | Any: ...
     @overload  # 1-d, axis: int, out: None = ...
-    def min[ST: _Scalar](
+    def min[ST: to_number](
         self: _minmax_mixin[ST, tuple[int]], /, axis: onp.ToInt | None = None, out: None = None, *, explicit: bool = False
     ) -> ST: ...
     @overload  # sparray, axis: int, out: None = ...
-    def min[ST: _Scalar](  # type: ignore[misc]
+    def min[ST: to_number](  # type: ignore[misc]
         self: sparray[ST],  # zuban: ignore[misc]
         /,
         axis: onp.ToInt,
@@ -213,7 +213,7 @@ class _minmax_mixin(Generic[_ScalarT_co, _ShapeT_co]):
         explicit: bool = False,
     ) -> coo_array[ST, tuple[int]]: ...
     @overload  # spmatrix, axis: int, out: None = ...
-    def min[ST: _Scalar](  # type: ignore[misc]
+    def min[ST: to_number](  # type: ignore[misc]
         self: spmatrix[ST],  # zuban: ignore[misc]
         /,
         axis: onp.ToInt,
@@ -225,7 +225,7 @@ class _minmax_mixin(Generic[_ScalarT_co, _ShapeT_co]):
     @overload  # axis: None = ..., out: None = ...
     def nanmin(self, /, axis: None = None, out: None = None, *, explicit: bool = False) -> _ScalarT_co: ...
     @overload  # ?d|>2d sparray, axis: int | tuple, out: None = ...  (workaround)
-    def nanmin[ST: _Scalar](  # type: ignore[misc]
+    def nanmin[ST: to_number](  # type: ignore[misc]
         self: sparray[ST, _AtLeast3D],  # zuban: ignore[misc]
         /,
         axis: onp.ToInt | tuple[SupportsIndex, ...],
@@ -234,11 +234,11 @@ class _minmax_mixin(Generic[_ScalarT_co, _ShapeT_co]):
         explicit: bool = False,
     ) -> coo_array[ST] | Any: ...
     @overload  # 1-d, axis: int, out: None = ...
-    def nanmin[ST: _Scalar](
+    def nanmin[ST: to_number](
         self: _minmax_mixin[ST, tuple[int]], /, axis: onp.ToInt | None = None, out: None = None, *, explicit: bool = False
     ) -> ST: ...
     @overload  # sparray, axis: int, out: None = ...
-    def nanmin[ST: _Scalar](  # type: ignore[misc]
+    def nanmin[ST: to_number](  # type: ignore[misc]
         self: sparray[ST],  # zuban: ignore[misc]
         /,
         axis: onp.ToInt,
@@ -247,7 +247,7 @@ class _minmax_mixin(Generic[_ScalarT_co, _ShapeT_co]):
         explicit: bool = False,
     ) -> coo_array[ST, tuple[int]]: ...
     @overload  # spmatrix, axis: int, out: None = ...
-    def nanmin[ST: _Scalar](  # type: ignore[misc]
+    def nanmin[ST: to_number](  # type: ignore[misc]
         self: spmatrix[ST],  # zuban: ignore[misc]
         /,
         axis: onp.ToInt,
