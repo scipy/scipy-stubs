@@ -6,13 +6,14 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import ToFloat0D
+
 __all__ = ["approx_jacobian", "fmin_slsqp"]
 
 ###
 
 # workaround for https://github.com/python/mypy/issues/22723
 type _Fun[RT] = Callable[Concatenate[onp.Array1D[np.float64], ...], RT] | Callable[[onp.Array1D[np.float64]], RT]
-type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
 type _FunCon = _Fun[onp.ToFloat | onp.ToFloat1D]
 type _FunConItem = Callable[Concatenate[onp.Array1D[np.float64], ...], onp.ToFloat | onp.ToFloat1D]
 type _FunConJac = _Fun[onp.ToFloat | onp.ToFloat1D | onp.ToFloat2D]
@@ -59,7 +60,7 @@ def fmin_slsqp(
     f_eqcons: _FunCon | None = None,
     ieqcons: Sequence[_FunConItem] = (),
     f_ieqcons: _FunCon | None = None,
-    bounds: Sequence[Sequence[_ToFloat0D | None]] | onp.ToFloat2D = (),
+    bounds: Sequence[Sequence[ToFloat0D | None]] | onp.ToFloat2D = (),
     fprime: _FunCon | None = None,
     fprime_eqcons: _FunConJac | None = None,
     fprime_ieqcons: _FunConJac | None = None,
@@ -80,7 +81,7 @@ def fmin_slsqp(
     f_eqcons: _FunCon | None = None,
     ieqcons: Sequence[_FunConItem] = (),
     f_ieqcons: _FunCon | None = None,
-    bounds: Sequence[Sequence[_ToFloat0D | None]] | onp.ToFloat2D = (),
+    bounds: Sequence[Sequence[ToFloat0D | None]] | onp.ToFloat2D = (),
     fprime: _FunCon | None = None,
     fprime_eqcons: _FunConJac | None = None,
     fprime_ieqcons: _FunConJac | None = None,

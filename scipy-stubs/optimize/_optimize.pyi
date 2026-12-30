@@ -12,7 +12,7 @@ import optype.numpy.compat as npc
 from ._linesearch import line_search_wolfe2 as line_search
 from ._typing import MethodAll, Solver
 from scipy._lib._util import _RichResult
-from scipy._typing import JustAnyShape
+from scipy._typing import JustAnyShape, ToFloat0D
 from scipy.sparse._base import _spbase
 from scipy.sparse.linalg import LinearOperator
 
@@ -54,7 +54,6 @@ type _Int1D = onp.Array1D[np.intp]
 type _Float = float | np.float64  # equivalent to `np.float64` in `numpy>=2.2`
 type _Float1D = onp.Array1D[np.float64]
 type _Float2D = onp.Array2D[np.float64]
-type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
 type _ToFloatingND = onp.ArrayND[npc.floating | npc.integer | np.bool]
 type _ToHess = onp.ToFloat | onp.ToFloatND | _spbase[Any, tuple[int, int]] | LinearOperator[Any, tuple[int, int]]
 type _ToNumber1D = onp.Array1D[npc.number | np.bool]
@@ -528,9 +527,9 @@ def fmin_powell(
 #
 @overload  # full_output: False = ...
 def fminbound(
-    func: _Fn1_0d[_ToFloat0D],
-    x1: _ToFloat0D,
-    x2: _ToFloat0D,
+    func: _Fn1_0d[ToFloat0D],
+    x1: ToFloat0D,
+    x2: ToFloat0D,
     args: _Args = (),
     xtol: onp.ToFloat = 1e-05,
     maxfun: onp.ToJustInt = 500,
@@ -539,9 +538,9 @@ def fminbound(
 ) -> _Float: ...
 @overload  # full_output: True (keyword)
 def fminbound(
-    func: _Fn1_0d[_ToFloat0D],
-    x1: _ToFloat0D,
-    x2: _ToFloat0D,
+    func: _Fn1_0d[ToFloat0D],
+    x1: ToFloat0D,
+    x2: ToFloat0D,
     args: _Args = (),
     xtol: onp.ToFloat = 1e-05,
     maxfun: onp.ToJustInt = 500,
@@ -660,7 +659,7 @@ def brute(
 #
 @overload  # full_output: False = ...
 def brent(
-    func: _Fn1_0d[_ToFloat0D],
+    func: _Fn1_0d[ToFloat0D],
     args: _Args = (),
     brack: onp.ToFloat1D | None = None,
     tol: onp.ToFloat = 1.48e-08,
@@ -669,7 +668,7 @@ def brent(
 ) -> _Float: ...
 @overload  # full_output: True (positional)
 def brent(
-    func: _Fn1_0d[_ToFloat0D],
+    func: _Fn1_0d[ToFloat0D],
     args: _Args,
     brack: onp.ToFloat1D | None,
     tol: onp.ToFloat,
@@ -678,7 +677,7 @@ def brent(
 ) -> tuple[_Float, _Float, int, int]: ...
 @overload  # full_output: True (keyword)
 def brent(
-    func: _Fn1_0d[_ToFloat0D],
+    func: _Fn1_0d[ToFloat0D],
     args: _Args = (),
     brack: onp.ToFloat1D | None = None,
     tol: onp.ToFloat = 1.48e-08,
@@ -690,7 +689,7 @@ def brent(
 #
 @overload  # full_output: False = ...
 def golden(
-    func: _Fn1_0d[_ToFloat0D],
+    func: _Fn1_0d[ToFloat0D],
     args: _Args = (),
     brack: onp.ToFloat1D | None = None,
     tol: onp.ToFloat = ...,
@@ -699,7 +698,7 @@ def golden(
 ) -> _Float: ...
 @overload  # full_output: True (positional)
 def golden(
-    func: _Fn1_0d[_ToFloat0D],
+    func: _Fn1_0d[ToFloat0D],
     args: _Args,
     brack: onp.ToFloat1D | None,
     tol: onp.ToFloat,
@@ -708,7 +707,7 @@ def golden(
 ) -> tuple[_Float, _Float, int]: ...
 @overload  # full_output: True (keyword)
 def golden(
-    func: _Fn1_0d[_ToFloat0D],
+    func: _Fn1_0d[ToFloat0D],
     args: _Args = (),
     brack: onp.ToFloat1D | None = None,
     tol: onp.ToFloat = ...,
@@ -719,7 +718,7 @@ def golden(
 
 #
 def bracket(
-    func: _Fn1_0d[_ToFloat0D],
+    func: _Fn1_0d[ToFloat0D],
     xa: onp.ToFloat = 0.0,
     xb: onp.ToFloat = 1.0,
     args: _Args = (),

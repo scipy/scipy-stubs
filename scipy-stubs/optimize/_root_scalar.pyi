@@ -4,28 +4,26 @@ from typing_extensions import TypeVar
 
 import numpy as np
 import optype.numpy as onp
-import optype.numpy.compat as npc
 
 from ._typing import MethodRootScalar
 from ._zeros_py import RootResults
+from scipy._typing import ToComplex0D, ToFloat0D
 
 __all__ = ["root_scalar"]
 
-type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
-type _ToFloat2 = tuple[_ToFloat0D, _ToFloat0D]
-type _ToFloat3 = tuple[_ToFloat0D, _ToFloat0D, _ToFloat0D]
+type _ToFloat2 = tuple[ToFloat0D, ToFloat0D]
+type _ToFloat3 = tuple[ToFloat0D, ToFloat0D, ToFloat0D]
 
 _RT2_co = TypeVar("_RT2_co", bound=_ToFloat2 | _ToFloat3, default=_ToFloat2 | _ToFloat3, covariant=True)
 
-type _Fun[_RT: _ToFloat0D | _ToFloat2 | _ToFloat3] = (
+type _Fun[_RT: ToFloat0D | _ToFloat2 | _ToFloat3] = (
     Callable[Concatenate[float, ...], _RT] |
     Callable[Concatenate[np.float64, ...], _RT]
 )  # fmt: skip
-type _Fun1 = _Fun[_ToFloat0D]
+type _Fun1 = _Fun[ToFloat0D]
 type _Fun2 = _Fun[_ToFloat2]
 type _Fun3 = _Fun[_ToFloat3]
 
-type _ToComplex0D = onp.ToComplex | onp.Array0D[npc.number | np.bool]
 type _FunComplex[_RT] = Callable[Concatenate[complex, ...], _RT] | Callable[Concatenate[np.complex128, ...], _RT]
 
 ###
@@ -49,11 +47,11 @@ def root_scalar(
     f: _Fun1,
     args: object,
     method: Literal["bisect", "brentq", "brenth", "ridder", "toms748"] | None,
-    bracket: onp.ToFloat1D | Sequence[_ToFloat0D],
+    bracket: onp.ToFloat1D | Sequence[ToFloat0D],
     fprime: _Fun1 | onp.ToFalse | None = None,
     fprime2: _Fun1 | onp.ToFalse | None = None,
-    x0: _ToFloat0D | None = None,
-    x1: _ToFloat0D | None = None,
+    x0: ToFloat0D | None = None,
+    x1: ToFloat0D | None = None,
     xtol: onp.ToFloat | None = None,
     rtol: onp.ToFloat | None = None,
     maxiter: onp.ToJustInt | None = None,
@@ -65,11 +63,11 @@ def root_scalar(
     args: object = (),
     method: Literal["bisect", "brentq", "brenth", "ridder", "toms748"] | None = None,
     *,
-    bracket: onp.ToFloat1D | Sequence[_ToFloat0D],
+    bracket: onp.ToFloat1D | Sequence[ToFloat0D],
     fprime: _Fun1 | onp.ToFalse | None = None,
     fprime2: _Fun1 | onp.ToFalse | None = None,
-    x0: _ToFloat0D | None = None,
-    x1: _ToFloat0D | None = None,
+    x0: ToFloat0D | None = None,
+    x1: ToFloat0D | None = None,
     xtol: onp.ToFloat | None = None,
     rtol: onp.ToFloat | None = None,
     maxiter: onp.ToJustInt | None = None,
@@ -84,8 +82,8 @@ def root_scalar(
     fprime: onp.ToFalse | None = None,
     fprime2: onp.ToFalse | None = None,
     *,
-    x0: _ToFloat0D,
-    x1: _ToFloat0D | None = None,
+    x0: ToFloat0D,
+    x1: ToFloat0D | None = None,
     xtol: onp.ToFloat | None = None,
     rtol: onp.ToFloat | None = None,
     maxiter: onp.ToJustInt | None = None,
@@ -100,7 +98,7 @@ def root_scalar(
     fprime: _Fun1 | onp.ToFalse | None = None,
     fprime2: onp.ToFalse | None = None,
     *,
-    x0: _ToFloat0D,
+    x0: ToFloat0D,
     x1: None = None,
     xtol: onp.ToFloat | None = None,
     rtol: onp.ToFloat | None = None,
@@ -116,7 +114,7 @@ def root_scalar(
     *,
     fprime: onp.ToTrue,
     fprime2: onp.ToFalse | None = None,
-    x0: _ToFloat0D,
+    x0: ToFloat0D,
     x1: None = None,
     xtol: onp.ToFloat | None = None,
     rtol: onp.ToFloat | None = None,
@@ -132,7 +130,7 @@ def root_scalar(
     *,
     fprime: _Fun1,
     fprime2: _Fun1,
-    x0: _ToFloat0D,
+    x0: ToFloat0D,
     x1: None = None,
     xtol: onp.ToFloat | None = None,
     rtol: onp.ToFloat | None = None,
@@ -148,7 +146,7 @@ def root_scalar(
     *,
     fprime: onp.ToTrue,
     fprime2: _Fun1,
-    x0: _ToFloat0D,
+    x0: ToFloat0D,
     x1: None = None,
     xtol: onp.ToFloat | None = None,
     rtol: onp.ToFloat | None = None,
@@ -164,7 +162,7 @@ def root_scalar(
     *,
     fprime: onp.ToTrue | None = None,
     fprime2: onp.ToTrue,
-    x0: _ToFloat0D,
+    x0: ToFloat0D,
     x1: None = None,
     xtol: onp.ToFloat | None = None,
     rtol: onp.ToFloat | None = None,
@@ -173,12 +171,12 @@ def root_scalar(
 ) -> RootResults[np.float64 | Any]: ...
 @overload  # secant | newton | halley  (complex)
 def root_scalar(
-    f: _FunComplex[_ToComplex0D | tuple[_ToComplex0D, _ToComplex0D] | tuple[_ToComplex0D, _ToComplex0D, _ToComplex0D]],
+    f: _FunComplex[ToComplex0D | tuple[ToComplex0D, ToComplex0D] | tuple[ToComplex0D, ToComplex0D, ToComplex0D]],
     args: object = (),
     method: Literal["secant", "newton", "halley"] | None = None,
     bracket: None = None,
-    fprime: _FunComplex[_ToComplex0D] | onp.ToBool | None = None,
-    fprime2: _FunComplex[_ToComplex0D] | onp.ToBool | None = None,
+    fprime: _FunComplex[ToComplex0D] | onp.ToBool | None = None,
+    fprime2: _FunComplex[ToComplex0D] | onp.ToBool | None = None,
     *,
     x0: onp.ToJustComplex,
     x1: onp.ToComplex | None = None,

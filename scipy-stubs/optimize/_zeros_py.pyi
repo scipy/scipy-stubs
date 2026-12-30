@@ -7,6 +7,7 @@ import optype.numpy.compat as npc
 
 from ._optimize import OptimizeResult
 from ._typing import MethodRootScalar
+from scipy._typing import ToComplex0D, ToFloat0D
 
 __all__ = ["RootResults", "bisect", "brenth", "brentq", "newton", "ridder", "toms748"]
 
@@ -18,10 +19,8 @@ type _FlagKey = Literal[0, -1, -2, -3, -4, 1]
 type _Float = float | np.float64
 type _ToF64 = npc.floating64 | npc.floating32 | npc.floating16 | npc.integer | np.bool
 
-type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
-type _Fun0D = Callable[Concatenate[float, ...], _ToFloat0D] | Callable[Concatenate[np.float64, ...], _ToFloat0D]
-type _ToComplex0D = onp.ToComplex | onp.Array0D[npc.number | np.bool]
-type _FunComplex0D = Callable[Concatenate[complex, ...], _ToComplex0D] | Callable[Concatenate[np.complex128, ...], _ToComplex0D]
+type _Fun0D = Callable[Concatenate[float, ...], ToFloat0D] | Callable[Concatenate[np.float64, ...], ToFloat0D]
+type _FunComplex0D = Callable[Concatenate[complex, ...], ToComplex0D] | Callable[Concatenate[np.complex128, ...], ToComplex0D]
 # workaround for https://github.com/python/mypy/issues/22723
 type _FunND[ShapeT: tuple[int, ...]] = (
     Callable[Concatenate[onp.Array[ShapeT, np.float64], ...], onp.ToFloatND]
@@ -270,8 +269,8 @@ def newton(
 @overload
 def bisect(
     f: _Fun0D,
-    a: _ToFloat0D,
-    b: _ToFloat0D,
+    a: ToFloat0D,
+    b: ToFloat0D,
     args: object = (),
     xtol: onp.ToFloat = 2e-12,
     rtol: onp.ToFloat = ...,
@@ -282,8 +281,8 @@ def bisect(
 @overload
 def bisect(
     f: _Fun0D,
-    a: _ToFloat0D,
-    b: _ToFloat0D,
+    a: ToFloat0D,
+    b: ToFloat0D,
     args: object = (),
     xtol: onp.ToFloat = 2e-12,
     rtol: onp.ToFloat = ...,
@@ -297,8 +296,8 @@ def bisect(
 @overload
 def ridder(
     f: _Fun0D,
-    a: _ToFloat0D,
-    b: _ToFloat0D,
+    a: ToFloat0D,
+    b: ToFloat0D,
     args: object = (),
     xtol: onp.ToFloat = 2e-12,
     rtol: onp.ToFloat = ...,
@@ -309,8 +308,8 @@ def ridder(
 @overload
 def ridder(
     f: _Fun0D,
-    a: _ToFloat0D,
-    b: _ToFloat0D,
+    a: ToFloat0D,
+    b: ToFloat0D,
     args: object = (),
     xtol: onp.ToFloat = 2e-12,
     rtol: onp.ToFloat = ...,
@@ -324,8 +323,8 @@ def ridder(
 @overload
 def brentq(
     f: _Fun0D,
-    a: _ToFloat0D,
-    b: _ToFloat0D,
+    a: ToFloat0D,
+    b: ToFloat0D,
     args: object = (),
     xtol: onp.ToFloat = 2e-12,
     rtol: onp.ToFloat = ...,
@@ -336,8 +335,8 @@ def brentq(
 @overload
 def brentq(
     f: _Fun0D,
-    a: _ToFloat0D,
-    b: _ToFloat0D,
+    a: ToFloat0D,
+    b: ToFloat0D,
     args: object = (),
     xtol: onp.ToFloat = 2e-12,
     rtol: onp.ToFloat = ...,
@@ -351,8 +350,8 @@ def brentq(
 @overload
 def brenth(
     f: _Fun0D,
-    a: _ToFloat0D,
-    b: _ToFloat0D,
+    a: ToFloat0D,
+    b: ToFloat0D,
     args: object = (),
     xtol: onp.ToFloat = 2e-12,
     rtol: onp.ToFloat = ...,
@@ -363,8 +362,8 @@ def brenth(
 @overload
 def brenth(
     f: _Fun0D,
-    a: _ToFloat0D,
-    b: _ToFloat0D,
+    a: ToFloat0D,
+    b: ToFloat0D,
     args: object = (),
     xtol: onp.ToFloat = 2e-12,
     rtol: onp.ToFloat = ...,

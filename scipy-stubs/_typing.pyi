@@ -5,6 +5,7 @@ from enum import IntEnum
 from types import TracebackType
 from typing import Any, Never, Protocol, SupportsIndex, final, type_check_only
 
+import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 from optype.dlpack import CanDLPackDevice
@@ -14,9 +15,11 @@ __all__ = [
     "ExitMixin",
     "JustAnyShape",
     "ShapeND",
+    "ToComplex0D",
     "ToComplexMax1D",
     "ToComplexMax2D",
     "ToComplexMaxND",
+    "ToFloat0D",
     "ToFloatMax1D",
     "ToFloatMax2D",
     "ToFloatMaxND",
@@ -64,3 +67,6 @@ type ToComplexMaxND = onp.ToComplex | onp.ToComplexND
 type Tuple2[T] = tuple[T, T]
 type Tuple3[T] = tuple[T, T, T]
 type Tuple4[T] = tuple[T, T, T, T]
+
+type ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
+type ToComplex0D = onp.ToComplex | onp.Array0D[npc.number | np.bool]
