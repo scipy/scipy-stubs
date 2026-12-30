@@ -1,12 +1,13 @@
 from _typeshed import Unused
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from typing import Any, Concatenate, Final, Generic, Literal, Protocol, SupportsIndex, overload, type_check_only
+from typing import Any, Final, Generic, Literal, Protocol, SupportsIndex, overload, type_check_only
 from typing_extensions import TypeVar
 
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import Fn1
 from scipy.optimize import Bounds, OptimizeResult as _OptimizeResult
 from scipy.optimize._differentiable_functions import _Workers
 from scipy.optimize._typing import FDMethod
@@ -21,8 +22,7 @@ type _Float1ND = onp.Array[onp.AtLeast1D[Any], np.float64]
 type _LeastSquaresMethod = Literal["trf", "dogbox", "lm"]
 
 type _ToJac2D = onp.ToFloat2D | _spbase
-# workaround for https://github.com/python/mypy/issues/22723
-type _Fun1D[RT] = Callable[Concatenate[_Float1D, ...], RT] | Callable[[_Float1D], RT]
+type _Fun1D[RT] = Fn1[_Float1D, RT]
 type _JacFunction = _Fun1D[onp.ToFloat | onp.ToFloat1D | _ToJac2D | LinearOperator]
 type _ToJac = _JacFunction | FDMethod
 

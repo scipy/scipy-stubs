@@ -1,6 +1,6 @@
 from _typeshed import Unused
 from collections.abc import Callable
-from typing import Any, Concatenate, Generic, Literal, overload
+from typing import Any, Generic, Literal, overload
 from typing_extensions import TypeVar, deprecated
 
 import numpy as np
@@ -9,6 +9,7 @@ import optype.numpy.compat as npc
 
 from ._constraints import Bounds
 from ._typing import MinimizerKwargs
+from scipy._typing import Fn1
 from scipy.optimize import OptimizeResult as _OptimizeResult
 
 __all__ = ["dual_annealing"]
@@ -17,8 +18,7 @@ __all__ = ["dual_annealing"]
 
 _FunT_co = TypeVar("_FunT_co", bound=onp.ToFloat, default=float, covariant=True)
 
-# workaround for https://github.com/python/mypy/issues/22723
-type _Fun1D[RT] = Callable[Concatenate[onp.Array1D[np.float64], ...], RT] | Callable[[onp.Array1D[np.float64]], RT]
+type _Fun1D[RT] = Fn1[onp.Array1D[np.float64], RT]
 type _ToBounds = Bounds | tuple[onp.ToFloat1D, onp.ToFloat1D] | onp.ToFloat2D
 type _CallbackFun[FloatT: float | np.float64] = Callable[[onp.Array1D[np.float64], FloatT, Literal[0, 1, 2]], Unused]
 

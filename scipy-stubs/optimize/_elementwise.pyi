@@ -1,13 +1,13 @@
 from _typeshed import Unused
 from collections.abc import Callable, Mapping
-from typing import Any, Concatenate, Final, Literal, final, overload, type_check_only
+from typing import Any, Final, Literal, final, overload, type_check_only
 from typing_extensions import TypedDict
 
 import numpy as np
 import optype.numpy as onp
 
 from scipy._lib._util import _RichResult
-from scipy._typing import ToFloatMaxND, Tuple2, Tuple3, XPArray
+from scipy._typing import Fn1, ToFloatMaxND, Tuple2, Tuple3, XPArray
 
 ###
 
@@ -15,13 +15,9 @@ from scipy._typing import ToFloatMaxND, Tuple2, Tuple3, XPArray
 type _Fun[ShapeT: tuple[int, ...]] = (
     Callable[[onp.ArrayND[np.float64, ShapeT]], onp.ToFloatND] | Callable[[onp.ArrayND[np.float64, ShapeT]], ToFloatMaxND]
 )
-# workaround for https://github.com/python/mypy/issues/22723
-type _FunArgs[ShapeT: tuple[int, ...]] = (
-    Callable[Concatenate[onp.ArrayND[np.float64, ShapeT], ...], ToFloatMaxND]
-    | Callable[[onp.ArrayND[np.float64, ShapeT]], ToFloatMaxND]
-)
+type _FunArgs[ShapeT: tuple[int, ...]] = Fn1[onp.ArrayND[np.float64, ShapeT], ToFloatMaxND]
 
-type _XPFunc = Callable[Concatenate[Any, ...], XPArray] | Callable[[Any], XPArray]
+type _XPFunc = Fn1[Any, XPArray]
 
 type _F64OrND[ShapeT: tuple[int, ...]] = np.float64 | onp.ArrayND[np.float64, ShapeT] | Any
 

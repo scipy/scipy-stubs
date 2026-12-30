@@ -1,5 +1,5 @@
-from collections.abc import Callable, Sequence
-from typing import Any, Concatenate, Literal, overload
+from collections.abc import Sequence
+from typing import Any, Literal, overload
 from typing_extensions import deprecated
 
 import numpy as np
@@ -7,7 +7,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import JustAnyShape, ToFloat0D, XPArray
+from scipy._typing import Fn2, JustAnyShape, ToFloat0D, XPArray
 
 __all__ = [
     "braycurtis",
@@ -85,11 +85,7 @@ type _MetricNameJS = Literal["jensenshannon", "js"]
 
 ###
 
-# workaround for https://github.com/python/mypy/issues/22723
-type _MetricFunc = (
-    Callable[Concatenate[onp.Array1D, onp.Array1D, ...], ToFloat0D | None]
-    | Callable[[onp.Array1D, onp.Array1D], ToFloat0D | None]
-)
+type _MetricFunc = Fn2[onp.Array1D, onp.Array1D, ToFloat0D | None]
 type _Metric = _MetricName | _MetricNameMinkowski | _MetricNameSEuclidean | _MetricNameMahalanobis | _MetricNameJS | _MetricFunc
 
 type _Force = Literal["NO", "No", "no", "TOMATRIX", "ToMatrix", "tomatrix", "TOVECTOR", "ToVector", "tovector"]

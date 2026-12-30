@@ -1,5 +1,5 @@
-from collections.abc import Callable, Mapping, Sequence
-from typing import Any, Concatenate, Literal, NotRequired, Unpack, final, overload, type_check_only
+from collections.abc import Mapping, Sequence
+from typing import Any, Literal, NotRequired, Unpack, final, overload, type_check_only
 from typing_extensions import TypedDict
 
 import numpy as np
@@ -10,23 +10,20 @@ from ._constraints import Bounds
 from ._differentiable_functions import _Workers
 from ._lsq.least_squares import _ToCallback
 from ._typing import FDMethod
-from scipy._typing import ToComplex0D, ToFloat0D, XPArray
+from scipy._typing import Fn1, ToComplex0D, ToFloat0D, XPArray
 from scipy.sparse._typing import _Sparse2D
 
 __all__ = ["curve_fit", "fixed_point", "fsolve", "leastsq"]
 
 ###
 
-# workaround for https://github.com/python/mypy/issues/22723
-type _Fun[XT, FT] = Callable[Concatenate[XT, ...], FT] | Callable[[XT], FT]
-
 type _Float1D = onp.Array1D[np.float64]
 type _Float2D = onp.Array2D[np.float64]
 
-type _Fun1D = _Fun[_Float1D, onp.ToFloat | onp.ToFloat1D]
-type _Fun2D = _Fun[_Float2D, onp.ToFloat1D]
-type _Jac1D = _Fun[_Float1D, onp.ToFloat2D]
-type _Jac2D = _Fun[_Float2D, onp.ToFloat2D]
+type _Fun1D = Fn1[_Float1D, onp.ToFloat | onp.ToFloat1D]
+type _Fun2D = Fn1[_Float2D, onp.ToFloat1D]
+type _Jac1D = Fn1[_Float1D, onp.ToFloat2D]
+type _Jac2D = Fn1[_Float2D, onp.ToFloat2D]
 
 type _FloatBounds = Sequence[float | onp.ToFloat1D] | onp.ToFloat1D | onp.ToFloat2D
 
@@ -52,7 +49,7 @@ class _KwargsCurveFit(TypedDict, total=False):
     # least_squares
     x_scale: onp.ToFloat | onp.ToFloatND | Literal["jac"] | None
     f_scale: onp.ToFloat
-    loss: _Fun[_Float1D, onp.ToFloat2D] | Literal["linear", "soft_l1", "huber", "cauchy", "arctan"]
+    loss: Fn1[_Float1D, onp.ToFloat2D] | Literal["linear", "soft_l1", "huber", "cauchy", "arctan"]
     diff_step: onp.ToFloat | onp.ToFloat1D | None
     tr_solver: Literal["exact", "lsmr"] | None
     tr_options: Mapping[str, object] | None
@@ -256,7 +253,7 @@ def curve_fit(
 ) -> tuple[_Float1D, _Float2D, _InfoDictCurveFit, str, _IERFlag]: ...
 @overload  # any other `x`, full-output=False
 def curve_fit[XT](
-    f: _Fun1D | _Fun2D | _Fun[XT, onp.ToFloat | onp.ToFloat1D],
+    f: _Fun1D | _Fun2D | Fn1[XT, onp.ToFloat | onp.ToFloat1D],
     xdata: onp.ToFloat1D | onp.ToFloat2D | XT,
     ydata: onp.ToFloat | onp.ToFloat1D,
     p0: onp.ToFloat | onp.ToFloat1D | None = None,
@@ -265,7 +262,7 @@ def curve_fit[XT](
     check_finite: bool | None = None,
     bounds: _FloatBounds | Bounds = ...,  # = (-np.inf, np.inf)
     method: _CurveFitMethod | None = None,
-    jac: _Jac1D | _Jac2D | _Fun[XT, onp.ToFloat2D] | FDMethod | None = None,
+    jac: _Jac1D | _Jac2D | Fn1[XT, onp.ToFloat2D] | FDMethod | None = None,
     *,
     full_output: onp.ToFalse = False,
     nan_policy: _NanPolicy | None = None,
@@ -273,7 +270,7 @@ def curve_fit[XT](
 ) -> tuple[_Float1D, _Float2D]: ...
 @overload  # any other `x`, full-output=True
 def curve_fit[XT](
-    f: _Fun1D | _Fun2D | _Fun[XT, onp.ToFloat | onp.ToFloat1D],
+    f: _Fun1D | _Fun2D | Fn1[XT, onp.ToFloat | onp.ToFloat1D],
     xdata: onp.ToFloat1D | onp.ToFloat2D | XT,
     ydata: onp.ToFloat | onp.ToFloat1D,
     p0: onp.ToFloat | onp.ToFloat1D | None = None,
@@ -282,7 +279,7 @@ def curve_fit[XT](
     check_finite: bool | None = None,
     bounds: _FloatBounds | Bounds = ...,  # = (-np.inf, np.inf)
     method: _CurveFitMethod | None = None,
-    jac: _Jac1D | _Jac2D | _Fun[XT, onp.ToFloat2D] | FDMethod | None = None,
+    jac: _Jac1D | _Jac2D | Fn1[XT, onp.ToFloat2D] | FDMethod | None = None,
     *,
     full_output: onp.ToTrue,
     nan_policy: _NanPolicy | None = None,
@@ -292,7 +289,7 @@ def curve_fit[XT](
 #
 @overload  # array API
 def fixed_point[ArrayT: XPArray](
-    func: _Fun[Any, XPArray],
+    func: Fn1[Any, XPArray],
     x0: ArrayT,
     args: tuple[object, ...] = (),
     xtol: onp.ToFloat = 1e-8,
@@ -301,7 +298,7 @@ def fixed_point[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # 0-d real, method="del2"  (default)
 def fixed_point(
-    func: _Fun[np.float64, ToFloat0D] | _Fun[float, ToFloat0D],
+    func: Fn1[np.float64, ToFloat0D] | Fn1[float, ToFloat0D],
     x0: onp.ToFloat,
     args: tuple[object, ...] = (),
     xtol: onp.ToFloat = 1e-8,
@@ -310,7 +307,7 @@ def fixed_point(
 ) -> onp.Array0D[np.float64]: ...
 @overload  # 0-d real, method="iteration"
 def fixed_point[OutT: ToFloat0D](
-    func: _Fun[np.float64, OutT] | _Fun[float, OutT],
+    func: Fn1[np.float64, OutT] | Fn1[float, OutT],
     x0: onp.ToFloat,
     args: tuple[object, ...] = (),
     xtol: onp.ToFloat = 1e-8,
@@ -320,7 +317,7 @@ def fixed_point[OutT: ToFloat0D](
 ) -> OutT: ...
 @overload  # 0-d complex, method="del2"  (default)
 def fixed_point(
-    func: _Fun[np.complex128, ToComplex0D] | _Fun[complex, ToComplex0D],
+    func: Fn1[np.complex128, ToComplex0D] | Fn1[complex, ToComplex0D],
     x0: onp.ToJustComplex,
     args: tuple[object, ...] = (),
     xtol: onp.ToFloat = 1e-8,
@@ -329,7 +326,7 @@ def fixed_point(
 ) -> onp.Array0D[np.complex128]: ...
 @overload  # 0-d complex, method="iteration"
 def fixed_point[OutT: ToComplex0D](
-    func: _Fun[np.complex128, OutT] | _Fun[complex, OutT],
+    func: Fn1[np.complex128, OutT] | Fn1[complex, OutT],
     x0: onp.ToJustComplex,
     args: tuple[object, ...] = (),
     xtol: onp.ToFloat = 1e-8,
@@ -339,7 +336,7 @@ def fixed_point[OutT: ToComplex0D](
 ) -> OutT: ...
 @overload  # 1-d real
 def fixed_point(
-    func: _Fun[_Float1D, onp.Array1D[npc.floating | npc.integer]],
+    func: Fn1[_Float1D, onp.Array1D[npc.floating | npc.integer]],
     x0: onp.ToFloatStrict1D,
     args: tuple[object, ...] = (),
     xtol: onp.ToFloat = 1e-8,
@@ -348,7 +345,7 @@ def fixed_point(
 ) -> _Float1D: ...
 @overload  # 1-d complex
 def fixed_point(
-    func: _Fun[onp.Array1D[np.complex128], onp.Array1D[npc.number]],
+    func: Fn1[onp.Array1D[np.complex128], onp.Array1D[npc.number]],
     x0: onp.ToJustComplexStrict1D,
     args: tuple[object, ...] = (),
     xtol: onp.ToFloat = 1e-8,
@@ -357,7 +354,7 @@ def fixed_point(
 ) -> onp.Array1D[np.complex128]: ...
 @overload  # 2-d real
 def fixed_point(
-    func: _Fun[_Float2D, onp.Array2D[npc.floating | npc.integer]],
+    func: Fn1[_Float2D, onp.Array2D[npc.floating | npc.integer]],
     x0: onp.ToFloatStrict2D,
     args: tuple[object, ...] = (),
     xtol: onp.ToFloat = 1e-8,
@@ -366,7 +363,7 @@ def fixed_point(
 ) -> _Float2D: ...
 @overload  # 2-d complex
 def fixed_point(
-    func: _Fun[onp.Array2D[np.complex128], onp.Array2D[npc.number]],
+    func: Fn1[onp.Array2D[np.complex128], onp.Array2D[npc.number]],
     x0: onp.ToJustComplexStrict2D,
     args: tuple[object, ...] = (),
     xtol: onp.ToFloat = 1e-8,
@@ -375,7 +372,7 @@ def fixed_point(
 ) -> onp.Array2D[np.complex128]: ...
 @overload  # 3-d real
 def fixed_point(
-    func: _Fun[onp.Array3D[np.float64], onp.Array3D[npc.floating | npc.integer]],
+    func: Fn1[onp.Array3D[np.float64], onp.Array3D[npc.floating | npc.integer]],
     x0: onp.ToFloatStrict3D,
     args: tuple[object, ...] = (),
     xtol: onp.ToFloat = 1e-8,
@@ -384,7 +381,7 @@ def fixed_point(
 ) -> onp.Array3D[np.float64]: ...
 @overload  # 3-d complex
 def fixed_point(
-    func: _Fun[onp.Array3D[np.complex128], onp.Array3D[npc.number]],
+    func: Fn1[onp.Array3D[np.complex128], onp.Array3D[npc.number]],
     x0: onp.ToJustComplexStrict3D,
     args: tuple[object, ...] = (),
     xtol: onp.ToFloat = 1e-8,
@@ -393,7 +390,7 @@ def fixed_point(
 ) -> onp.Array3D[np.complex128]: ...
 @overload  # N-d real
 def fixed_point(
-    func: _Fun[onp.ArrayND[np.float64], onp.ArrayND[npc.floating | npc.integer]],
+    func: Fn1[onp.ArrayND[np.float64], onp.ArrayND[npc.floating | npc.integer]],
     x0: onp.ToFloatND,
     args: tuple[object, ...] = (),
     xtol: onp.ToFloat = 1e-8,
@@ -402,7 +399,7 @@ def fixed_point(
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # N-d complex
 def fixed_point(
-    func: _Fun[onp.ArrayND[np.complex128], onp.ArrayND[npc.number]],
+    func: Fn1[onp.ArrayND[np.complex128], onp.ArrayND[npc.number]],
     x0: onp.ToJustComplexND,
     args: tuple[object, ...] = (),
     xtol: onp.ToFloat = 1e-8,

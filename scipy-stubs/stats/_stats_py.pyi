@@ -4,7 +4,7 @@ import sys
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from types import ModuleType
-from typing import Any, Concatenate, Generic, Literal as L, NamedTuple, Never, Protocol, Self, overload, type_check_only
+from typing import Any, Generic, Literal as L, NamedTuple, Never, Protocol, Self, overload, type_check_only
 from typing_extensions import TypeVar, deprecated
 
 import numpy as np
@@ -15,7 +15,7 @@ import optype.numpy.compat as npc
 
 from ._resampling import BootstrapMethod, MonteCarloMethod, PermutationMethod, ResamplingMethod
 from ._typing import Alternative, BunchMixin, NanPolicy, PowerDivergenceStatistic
-from scipy._typing import JustAnyShape, ToFloatMaxND, XPArray
+from scipy._typing import Fn1, JustAnyShape, ToFloatMaxND, XPArray
 
 __all__ = [
     "alexandergovern",
@@ -157,13 +157,9 @@ type _ComplexLimits = Sequence[_ComplexLimit | None]
 
 type _MonteCarloOrPermutation = MonteCarloMethod | PermutationMethod
 type _Weigher = Callable[[int], onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]]
-# workaround for https://github.com/python/mypy/issues/22723
-type _ToCDF = (
-    Callable[Concatenate[onp.ArrayND[Any], ...], onp.ToFloat | onp.ToFloatND]
-    | Callable[[onp.ArrayND[Any]], onp.ToFloat | onp.ToFloatND]
-)
+type _ToCDF = Fn1[onp.ArrayND[Any], onp.ToFloat | onp.ToFloatND]
 
-type _ToXPCDF = Callable[Concatenate[Any, ...], XPArray] | Callable[[Any], XPArray]
+type _ToXPCDF = Fn1[Any, XPArray]
 
 type _AsFloat64_1D = onp.ToArrayStrict1D[float, npc.floating64 | npc.integer]
 type _AsFloat64_2D = onp.ToArrayStrict2D[float, npc.floating64 | npc.integer]

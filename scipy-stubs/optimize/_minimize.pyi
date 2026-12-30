@@ -12,7 +12,7 @@ from ._constraints import Bounds, standardize_bounds as standardize_bounds
 from ._hessian_update_strategy import HessianUpdateStrategy
 from ._optimize import OptimizeResult as _OptimizeResult, _DoesMap
 from ._typing import Constraint, Constraints, FDMethod, MethodMimimize, MethodMinimizeScalar
-from scipy._typing import ToFloat0D
+from scipy._typing import Fn1, Fn2, ToFloat0D
 from scipy.sparse._base import _spbase
 from scipy.sparse.linalg import LinearOperator
 
@@ -26,10 +26,8 @@ type _Float2D = onp.Array2D[np.float64]
 
 # NOTE: `ABCPolyBase` is required to work around https://github.com/scipy/scipy-stubs/issues/465
 type _Fun0D[RT] = Callable[Concatenate[float, ...], RT] | Callable[Concatenate[np.float64, ...], RT] | ABCPolyBase
-# workaround for https://github.com/python/mypy/issues/22723
-type _Fun1D[RT] = Callable[Concatenate[_Float1D, ...], RT] | Callable[[_Float1D], RT]
-# workaround for https://github.com/python/mypy/issues/22723
-type _Fun1Dp[RT] = Callable[Concatenate[_Float1D, _Float1D, ...], RT] | Callable[[_Float1D, _Float1D], RT]
+type _Fun1D[RT] = Fn1[_Float1D, RT]
+type _Fun1Dp[RT] = Fn2[_Float1D, _Float1D, RT]
 
 type _ToFloatOrArray = onp.ToFloat | onp.ArrayND[npc.floating | npc.integer]
 type _ToJac[T] = tuple[T | _ArrayOf[T], *tuple[onp.ToFloat | onp.ToFloat1D, ...]]

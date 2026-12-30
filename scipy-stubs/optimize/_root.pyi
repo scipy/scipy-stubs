@@ -1,6 +1,6 @@
 from _typeshed import Unused
 from collections.abc import Callable, Mapping
-from typing import Any, Concatenate, Generic, Literal, TypedDict, overload, type_check_only
+from typing import Any, Generic, Literal, TypedDict, overload, type_check_only
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -9,7 +9,7 @@ import optype.numpy.compat as npc
 
 from ._nonlin import InverseJacobian
 from ._optimize import OptimizeResult as _OptimizeResult
-from scipy._typing import ToComplexMaxND, ToFloatMaxND
+from scipy._typing import Fn1, ToComplexMaxND, ToFloatMaxND
 from scipy.sparse._base import _spbase
 from scipy.sparse.linalg import LinearOperator
 
@@ -111,8 +111,6 @@ class _RootOptionsDFSane(TypedDict, total=False):
 type _MethodNonlin = Literal["broyden1", "broyden2", "anderson", "linearmixing", "diagbroyden", "excitingmixing", "krylov"]
 type _Method = Literal["hybr", "lm", "df-sane", _MethodNonlin]
 
-# workaround for https://github.com/python/mypy/issues/22723
-type _Fun[XT, RT] = Callable[Concatenate[XT, ...], RT] | Callable[[XT], RT]
 type _CallbackFn[ScalarT: npc.inexact] = Callable[[onp.Array1D[ScalarT], onp.Array1D[ScalarT]], Unused]
 
 ###
@@ -134,18 +132,18 @@ class OptimizeResult(_OptimizeResult, Generic[_ScalarT_co, _ShapeT_co]):
 
 @overload  # hybr | lm
 def root(
-    fun: _Fun[onp.Array1D[np.float64], ToFloatMaxND],
+    fun: Fn1[onp.Array1D[np.float64], ToFloatMaxND],
     x0: ToFloatMaxND,
     args: object = (),
     method: Literal["hybr", "lm"] = "hybr",
-    jac: _Fun[onp.Array1D[np.float64], onp.ToFloat2D] | Literal[False] | None = None,
+    jac: Fn1[onp.Array1D[np.float64], onp.ToFloat2D] | Literal[False] | None = None,
     tol: onp.ToFloat | None = None,
     callback: _CallbackFn[np.float64] | None = None,
     options: _RootOptionsHybr | _RootOptionsLM | dict[str, Any] | None = None,
 ) -> OptimizeResult[np.float64, tuple[int]]: ...
 @overload  # hybr | lm, jac=True
 def root(
-    fun: _Fun[onp.Array1D[np.float64], tuple[ToFloatMaxND, ToFloatMaxND]],
+    fun: Fn1[onp.Array1D[np.float64], tuple[ToFloatMaxND, ToFloatMaxND]],
     x0: ToFloatMaxND,
     args: object = (),
     method: Literal["hybr", "lm"] = "hybr",
@@ -157,7 +155,7 @@ def root(
 ) -> OptimizeResult[np.float64, tuple[int]]: ...
 @overload  # df-sane, complex
 def root[ScalarT: npc.inexact, ShapeT: tuple[int, ...]](
-    fun: _Fun[onp.ArrayND[ScalarT, ShapeT], ToComplexMaxND],
+    fun: Fn1[onp.ArrayND[ScalarT, ShapeT], ToComplexMaxND],
     x0: ToComplexMaxND,
     args: object = (),
     *,
@@ -169,19 +167,19 @@ def root[ScalarT: npc.inexact, ShapeT: tuple[int, ...]](
 ) -> OptimizeResult[ScalarT, ShapeT]: ...
 @overload  # broyden1 | broyden2 | anderson | linearmixing | diagbroyden | excitingmixing | krylov
 def root[ScalarT: npc.inexact, ShapeT: tuple[int, ...]](
-    fun: _Fun[onp.ArrayND[ScalarT, ShapeT], ToComplexMaxND],
+    fun: Fn1[onp.ArrayND[ScalarT, ShapeT], ToComplexMaxND],
     x0: ToComplexMaxND,
     args: object = (),
     *,
     method: _MethodNonlin,
-    jac: _Fun[onp.ArrayND[ScalarT, ShapeT], ToComplexMaxND] | Literal[False] | None = None,
+    jac: Fn1[onp.ArrayND[ScalarT, ShapeT], ToComplexMaxND] | Literal[False] | None = None,
     tol: onp.ToFloat | None = None,
     callback: _CallbackFn[ScalarT] | None = None,
     options: _RootOptionsNonlin[_JacOptionsNonlin] | dict[str, Any] | None = None,
 ) -> OptimizeResult[ScalarT, ShapeT]: ...
 @overload  # broyden1 | broyden2 | anderson | linearmixing | diagbroyden | excitingmixing | krylov, jac=True
 def root[ScalarT: npc.inexact, ShapeT: tuple[int, ...]](
-    fun: _Fun[onp.ArrayND[ScalarT, ShapeT], tuple[ToComplexMaxND, ToComplexMaxND]],
+    fun: Fn1[onp.ArrayND[ScalarT, ShapeT], tuple[ToComplexMaxND, ToComplexMaxND]],
     x0: ToComplexMaxND,
     args: object = (),
     *,

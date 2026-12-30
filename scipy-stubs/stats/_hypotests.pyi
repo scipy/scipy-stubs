@@ -1,6 +1,5 @@
-from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Any, Concatenate, Final, Generic, Literal, NamedTuple, overload, type_check_only
+from typing import Any, Final, Generic, Literal, NamedTuple, overload, type_check_only
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -11,7 +10,7 @@ import optype.numpy.compat as npc
 from ._common import ConfidenceInterval
 from ._stats_py import SignificanceResult
 from ._typing import Alternative, NanPolicy
-from scipy._typing import JustAnyShape, XPArray
+from scipy._typing import Fn1, JustAnyShape, XPArray
 
 __all__ = [
     "barnard_exact",
@@ -31,13 +30,8 @@ type _AsF64Strict1D = onp.ToArrayStrict1D[float, npc.floating64 | npc.integer | 
 type _AsF64StrictND = onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape]
 type _AsF32StrictND = onp.ArrayND[np.float32, JustAnyShape]
 
-# workaround for https://github.com/python/mypy/issues/22723
-type _ToCDF = (
-    str
-    | Callable[Concatenate[onp.ArrayND[Any], ...], onp.ToFloat | onp.ToFloatND]
-    | Callable[[onp.ArrayND[Any]], onp.ToFloat | onp.ToFloatND]
-)
-type _ToXPCDF = Callable[Concatenate[Any, ...], XPArray] | Callable[[Any], XPArray]
+type _ToCDF = str | Fn1[onp.ArrayND[Any], onp.ToFloat | onp.ToFloatND]
+type _ToXPCDF = Fn1[Any, XPArray]
 type _ToCDFArgs = tuple[onp.ToFloat, ...]
 
 type _CV2Method = Literal["auto", "asymptotic", "exact"]
