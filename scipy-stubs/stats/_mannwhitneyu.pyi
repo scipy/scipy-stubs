@@ -7,7 +7,7 @@ import optype.numpy.compat as npc
 
 from ._resampling import PermutationMethod
 from ._typing import Alternative, NanPolicy
-from scipy._typing import JustAnyShape, ShapeND, XPArray
+from scipy._typing import JustAnyShape, ShapeND, XPArray, to_float64, to_integer
 
 ###
 
@@ -17,10 +17,7 @@ _StatisticT_co = TypeVar(
 )
 _PValueT_co = TypeVar("_PValueT_co", bound=npc.floating | onp.ArrayND[npc.floating, Any] | XPArray, default=Any, covariant=True)
 
-type _ToInteger = npc.integer | np.bool
-type _ToFloat64 = npc.floating64 | npc.floating32 | npc.floating16 | _ToInteger
-
-type _AsFloat64 = npc.floating64 | _ToInteger
+type _AsFloat64 = npc.floating64 | to_integer
 
 type _MannwhitneyuResult0D[FloatT: npc.floating] = MannwhitneyuResult[FloatT, FloatT]
 type _MannwhitneyuResultND[FloatT: npc.floating, ShapeT: tuple[int, ...]] = MannwhitneyuResult[
@@ -69,7 +66,7 @@ def mannwhitneyu[ArrayT: XPArray](
 @overload  # ?d ~f64, +f64
 def mannwhitneyu(
     x: onp.ArrayND[_AsFloat64, JustAnyShape],
-    y: onp.ArrayND[_ToFloat64, JustAnyShape],
+    y: onp.ArrayND[to_float64, JustAnyShape],
     use_continuity: bool = True,
     alternative: Alternative = "two-sided",
     axis: int = 0,
@@ -80,7 +77,7 @@ def mannwhitneyu(
 ) -> _MannwhitneyuResult0D[np.float64 | Any]: ...
 @overload  # ?d +f64, ~f64
 def mannwhitneyu(
-    x: onp.ArrayND[_ToFloat64, JustAnyShape],
+    x: onp.ArrayND[to_float64, JustAnyShape],
     y: onp.ArrayND[_AsFloat64, JustAnyShape],
     use_continuity: bool = True,
     alternative: Alternative = "two-sided",
@@ -117,7 +114,7 @@ def mannwhitneyu(
 @overload  # 1d ~f64, +f64
 def mannwhitneyu(
     x: onp.ToArrayStrict1D[float, _AsFloat64],
-    y: onp.ToArrayStrict1D[float, _ToFloat64],
+    y: onp.ToArrayStrict1D[float, to_float64],
     use_continuity: bool = True,
     alternative: Alternative = "two-sided",
     axis: int = 0,
@@ -128,7 +125,7 @@ def mannwhitneyu(
 ) -> _MannwhitneyuResult0D[np.float64]: ...
 @overload  # 1d +f64, ~f64
 def mannwhitneyu(
-    x: onp.ToArrayStrict1D[float, _ToFloat64],
+    x: onp.ToArrayStrict1D[float, to_float64],
     y: onp.ToArrayStrict1D[float, _AsFloat64],
     use_continuity: bool = True,
     alternative: Alternative = "two-sided",
@@ -165,7 +162,7 @@ def mannwhitneyu(
 @overload  # 2d ~f64, +f64
 def mannwhitneyu(
     x: onp.ToArrayStrict2D[float, _AsFloat64],
-    y: onp.ToArrayStrict2D[float, _ToFloat64],
+    y: onp.ToArrayStrict2D[float, to_float64],
     use_continuity: bool = True,
     alternative: Alternative = "two-sided",
     axis: int = 0,
@@ -176,7 +173,7 @@ def mannwhitneyu(
 ) -> _MannwhitneyuResultND[np.float64, tuple[int]]: ...
 @overload  # 2d +f64, ~f64
 def mannwhitneyu(
-    x: onp.ToArrayStrict2D[float, _ToFloat64],
+    x: onp.ToArrayStrict2D[float, to_float64],
     y: onp.ToArrayStrict2D[float, _AsFloat64],
     use_continuity: bool = True,
     alternative: Alternative = "two-sided",
@@ -213,7 +210,7 @@ def mannwhitneyu(
 @overload  # 3d ~f64, +f64
 def mannwhitneyu(
     x: onp.ToArrayStrict3D[float, _AsFloat64],
-    y: onp.ToArrayStrict3D[float, _ToFloat64],
+    y: onp.ToArrayStrict3D[float, to_float64],
     use_continuity: bool = True,
     alternative: Alternative = "two-sided",
     axis: int = 0,
@@ -224,7 +221,7 @@ def mannwhitneyu(
 ) -> _MannwhitneyuResultND[np.float64, tuple[int, int]]: ...
 @overload  # 3d +f64, ~f64
 def mannwhitneyu(
-    x: onp.ToArrayStrict3D[float, _ToFloat64],
+    x: onp.ToArrayStrict3D[float, to_float64],
     y: onp.ToArrayStrict3D[float, _AsFloat64],
     use_continuity: bool = True,
     alternative: Alternative = "two-sided",
@@ -261,7 +258,7 @@ def mannwhitneyu(
 @overload  # Nd ~f64, +f64
 def mannwhitneyu(
     x: onp.ToArrayND[float, _AsFloat64],
-    y: onp.ToArrayND[float, _ToFloat64],
+    y: onp.ToArrayND[float, to_float64],
     use_continuity: bool = True,
     alternative: Alternative = "two-sided",
     axis: int | tuple[int, ...] = 0,
@@ -272,7 +269,7 @@ def mannwhitneyu(
 ) -> MannwhitneyuResult[onp.ArrayND[np.float64] | Any, onp.ArrayND[np.float64] | Any]: ...
 @overload  # Nd +f64, ~f64
 def mannwhitneyu(
-    x: onp.ToArrayND[float, _ToFloat64],
+    x: onp.ToArrayND[float, to_float64],
     y: onp.ToArrayND[float, _AsFloat64],
     use_continuity: bool = True,
     alternative: Alternative = "two-sided",
@@ -285,7 +282,7 @@ def mannwhitneyu(
 @overload  # Nd ~f64, +f64, axis=None
 def mannwhitneyu(
     x: onp.ToArrayND[float, _AsFloat64],
-    y: onp.ToArrayND[float, _ToFloat64],
+    y: onp.ToArrayND[float, to_float64],
     use_continuity: bool = True,
     alternative: Alternative = "two-sided",
     *,
@@ -296,7 +293,7 @@ def mannwhitneyu(
 ) -> _MannwhitneyuResult0D[np.float64]: ...
 @overload  # Nd +f64, ~f64, axis=None
 def mannwhitneyu(
-    x: onp.ToArrayND[float, _ToFloat64],
+    x: onp.ToArrayND[float, to_float64],
     y: onp.ToArrayND[float, _AsFloat64],
     use_continuity: bool = True,
     alternative: Alternative = "two-sided",
@@ -309,7 +306,7 @@ def mannwhitneyu(
 @overload  # Nd ~f64, +f64, keepdims=True
 def mannwhitneyu(
     x: onp.ToArrayND[float, _AsFloat64],
-    y: onp.ToArrayND[float, _ToFloat64],
+    y: onp.ToArrayND[float, to_float64],
     use_continuity: bool = True,
     alternative: Alternative = "two-sided",
     axis: int | tuple[int, ...] | None = 0,
@@ -320,7 +317,7 @@ def mannwhitneyu(
 ) -> _MannwhitneyuResultND[np.float64, ShapeND]: ...
 @overload  # Nd +f64, ~f64, keepdims=True
 def mannwhitneyu(
-    x: onp.ToArrayND[float, _ToFloat64],
+    x: onp.ToArrayND[float, to_float64],
     y: onp.ToArrayND[float, _AsFloat64],
     use_continuity: bool = True,
     alternative: Alternative = "two-sided",

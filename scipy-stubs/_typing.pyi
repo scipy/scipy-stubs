@@ -46,6 +46,9 @@ __all__ = [
     "Tuple3",
     "Tuple4",
     "XPArray",
+    "to_float64",
+    "to_floating",
+    "to_integer",
 ]
 
 # helper mixins
@@ -109,3 +112,8 @@ type PyrightShapeND = tuple[int] | tuple[Any, ...]
 
 type AsF64ND = onp.ToArrayND[float, npc.floating64 | npc.integer64 | npc.integer32]
 type AsF64IntND = onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool]
+
+# NumPy scalar types that can be safely cast to the type in the name
+type to_integer = npc.integer | np.bool  # ruff: ignore[snake-case-type-alias]
+type to_float64 = npc.floating64 | npc.floating32 | npc.floating16 | to_integer  # ruff: ignore[snake-case-type-alias]
+type to_floating = npc.floating | to_integer  # ruff: ignore[snake-case-type-alias]

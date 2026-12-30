@@ -4,6 +4,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import to_floating
 from scipy.sparse._base import _spbase
 from scipy.sparse.linalg import LinearOperator
 
@@ -11,7 +12,6 @@ __all__ = ["lsqr"]
 
 ###
 
-type _Real = np.bool | npc.integer | npc.floating
 type _ToMatrix[ScalarT: npc.number | np.bool] = onp.CanArrayND[ScalarT] | _spbase[ScalarT] | LinearOperator[ScalarT]
 
 type _IStop = Literal[0, 1, 2, 3, 4, 5, 6, 7]
@@ -32,7 +32,7 @@ type _Result[ScalarT: npc.inexact64, VarT: np.float64] = tuple[
 
 @overload
 def lsqr(
-    A: _ToMatrix[_Real],
+    A: _ToMatrix[to_floating],
     b: onp.ToFloat | onp.ToFloat1D,
     damp: onp.ToFloat = 0.0,
     atol: onp.ToFloat = 1e-6,

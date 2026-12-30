@@ -5,6 +5,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._interface import LinearOperator
+from scipy._typing import to_float64
 from scipy.sparse._base import _spbase
 
 __all__ = ["expm_multiply"]
@@ -19,8 +20,7 @@ type _SparseOrDense[ScalarT: npc.number | np.bool, ShapeT: tuple[Any, ...]] = (
 )
 
 type _AsFloat64 = np.float64 | npc.integer | np.bool
-type _ToFloat64 = _AsFloat64 | np.float32 | np.float16
-type _ToComplex128 = np.complex128 | np.complex64 | _ToFloat64
+type _ToComplex128 = np.complex128 | np.complex64 | to_float64
 
 ###
 
@@ -29,8 +29,8 @@ type _ToComplex128 = np.complex128 | np.complex64 | _ToFloat64
 
 @overload  # start: <given>, +f64
 def expm_multiply(
-    A: _ToLinearOperator[_ToFloat64],
-    B: _SparseOrDense[_ToFloat64, tuple[Any, ...]],
+    A: _ToLinearOperator[to_float64],
+    B: _SparseOrDense[to_float64, tuple[Any, ...]],
     start: onp.ToFloat,
     stop: onp.ToFloat,
     num: SupportsIndex | None = None,
@@ -50,7 +50,7 @@ def expm_multiply(
 @overload  # ~sparse, +f64, +f64
 def expm_multiply(
     A: _ToLinearOperator[_AsFloat64],
-    B: _spbase[_ToFloat64, tuple[int, int]],
+    B: _spbase[to_float64, tuple[int, int]],
     start: None = None,
     stop: None = None,
     num: None = None,
@@ -110,7 +110,7 @@ def expm_multiply(
 @overload  # ~dense, +f64, +f64
 def expm_multiply[ShapeT: tuple[int, ...]](
     A: _ToLinearOperator[_AsFloat64],
-    B: onp.ArrayND[_ToFloat64, ShapeT],
+    B: onp.ArrayND[to_float64, ShapeT],
     start: None = None,
     stop: None = None,
     num: None = None,
