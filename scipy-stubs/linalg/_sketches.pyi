@@ -4,6 +4,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import IntLike
 from scipy.sparse import bsr_array, bsr_matrix, csc_array, csc_matrix, csr_array, csr_matrix
 from scipy.sparse._base import _spbase
 
@@ -11,18 +12,16 @@ __all__ = ["clarkson_woodruff_transform"]
 
 ###
 
-type _ToInt = int | npc.integer
-
 ###
 
 @overload
 def clarkson_woodruff_transform[SparseT: bsr_array | bsr_matrix | csc_array | csc_matrix | csr_array | csr_matrix](
-    input_matrix: SparseT, sketch_size: _ToInt, rng: onp.random.ToRNG | None = None, *, seed: onp.random.ToRNG | None = None
+    input_matrix: SparseT, sketch_size: IntLike, rng: onp.random.ToRNG | None = None, *, seed: onp.random.ToRNG | None = None
 ) -> SparseT: ...
 @overload
 def clarkson_woodruff_transform[ScalarT: npc.number | np.bool](
     input_matrix: _spbase[ScalarT],
-    sketch_size: _ToInt,
+    sketch_size: IntLike,
     rng: onp.random.ToRNG | None = None,
     *,
     seed: onp.random.ToRNG | None = None,
@@ -30,7 +29,7 @@ def clarkson_woodruff_transform[ScalarT: npc.number | np.bool](
 @overload
 def clarkson_woodruff_transform[ScalarT: npc.number | np.bool](
     input_matrix: onp.CanArrayND[ScalarT],
-    sketch_size: _ToInt,
+    sketch_size: IntLike,
     rng: onp.random.ToRNG | None = None,
     *,
     seed: onp.random.ToRNG | None = None,

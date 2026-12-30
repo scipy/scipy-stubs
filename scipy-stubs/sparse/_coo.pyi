@@ -17,14 +17,13 @@ from ._data import _data_matrix, _minmax_mixin
 from ._index import _ToSlice
 from ._matrix import spmatrix
 from ._typing import _ToIndices, _ToShape1D, _ToShape2D, _ToShapeND
-from scipy._typing import JustAnyShape, ShapeND
+from scipy._typing import IntLike, JustAnyShape, ShapeND
 
 __all__ = ["coo_array", "coo_matrix", "isspmatrix_coo"]
 
 ###
 
 type _Scalar = npc.number | np.bool
-type _AsInt = int | npc.integer
 type _AtLeast3D = tuple[int, int, int, *tuple[int, ...]]
 
 type _ToData1D[ST: _Scalar] = tuple[onp.ArrayND[ST], tuple[_ToIndices]]
@@ -42,7 +41,7 @@ type _ToShapeMin3D = tuple[SupportsIndex, SupportsIndex, SupportsIndex, *tuple[S
 
 type _IndexMask = _spbase[np.bool] | onp.ArrayND[np.bool]
 type _IndexSlice = _ToSlice | onp.ToJustInt1D | onp.ToJustBool1D | onp.ArrayND[npc.integer] | _IndexMask
-type _IndexAny = _AsInt | _IndexSlice | onp.ToJustInt2D | None
+type _IndexAny = IntLike | _IndexSlice | onp.ToJustInt2D | None
 type _IndexSlice1D = _ToSlice | onp.ToJustIntStrict1D | onp.ToJustBoolStrict1D | _spbase[np.bool, tuple[int]]
 
 _ScalarT_co = TypeVar("_ScalarT_co", bound=_Scalar, default=Any, covariant=True)
@@ -134,35 +133,35 @@ class _coo_base(_data_matrix[_ScalarT_co, _ShapeT_co], _minmax_mixin[_ScalarT_co
 
     #
     @overload  # ?d  (workaround)
-    def __getitem__[ST: _Scalar](self: _coo_base[ST, JustAnyShape], key: _AsInt, /) -> coo_array[ST] | Any: ...
+    def __getitem__[ST: _Scalar](self: _coo_base[ST, JustAnyShape], key: IntLike, /) -> coo_array[ST] | Any: ...
     @overload
     def __getitem__[IndexT: int | npc.integer | np.bool](
         self, key: _ToSlice | range | list[IndexT] | onp.ArrayND[npc.integer] | tuple[()], /
     ) -> Self: ...
     @overload
-    def __getitem__[ST: _Scalar](self: _coo_base[ST, tuple[int]], key: _AsInt, /) -> ST: ...
+    def __getitem__[ST: _Scalar](self: _coo_base[ST, tuple[int]], key: IntLike, /) -> ST: ...
     @overload
     def __getitem__[ST: _Scalar](self: _coo_base[ST, tuple[int]], key: None, /) -> coo_array[ST, tuple[int, int]]: ...
     @overload
     def __getitem__[ST: _Scalar](self: _coo_base[ST], key: _IndexMask | None, /) -> coo_array[ST]: ...
     @overload
     def __getitem__[ST: _Scalar](
-        self: _coo_base[ST, tuple[int, int]], key: _AsInt | tuple[_AsInt, _IndexSlice] | tuple[_IndexSlice, _AsInt], /
+        self: _coo_base[ST, tuple[int, int]], key: IntLike | tuple[IntLike, _IndexSlice] | tuple[_IndexSlice, IntLike], /
     ) -> coo_array[ST, tuple[int]]: ...
     @overload
-    def __getitem__[ST: _Scalar](self: _coo_base[ST, tuple[int, int]], key: tuple[_AsInt, _AsInt], /) -> ST: ...
+    def __getitem__[ST: _Scalar](self: _coo_base[ST, tuple[int, int]], key: tuple[IntLike, IntLike], /) -> ST: ...
     @overload
-    def __getitem__[ST: _Scalar](self: _coo_base[ST, tuple[int, int, int]], key: tuple[_AsInt, _AsInt, _AsInt], /) -> ST: ...
+    def __getitem__[ST: _Scalar](self: _coo_base[ST, tuple[int, int, int]], key: tuple[IntLike, IntLike, IntLike], /) -> ST: ...
     @overload
     def __getitem__[ST: _Scalar](
         self: _coo_base[ST, tuple[int, int, int, *tuple[int, ...]]],
         key: (
-            _AsInt
-            | tuple[_AsInt]
-            | tuple[_AsInt, _AsInt]
+            IntLike
+            | tuple[IntLike]
+            | tuple[IntLike, IntLike]
             | tuple[_IndexSlice | None, *tuple[_IndexAny, ...]]
-            | tuple[_AsInt, _IndexSlice | None, *tuple[_IndexAny, ...]]
-            | tuple[_AsInt, _AsInt, _IndexSlice | None, *tuple[_IndexAny, ...]]
+            | tuple[IntLike, _IndexSlice | None, *tuple[_IndexAny, ...]]
+            | tuple[IntLike, IntLike, _IndexSlice | None, *tuple[_IndexAny, ...]]
         ),
         /,
     ) -> coo_array[ST]: ...

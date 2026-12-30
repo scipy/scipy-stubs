@@ -14,8 +14,10 @@ from optype.dlpack import CanDLPackDevice
 __all__ = [
     "CanStack",
     "ExitMixin",
+    "FloatLike",
     "Fn1",
     "Fn2",
+    "IntLike",
     "JustAnyShape",
     "NoValueType",
     "ShapeND",
@@ -80,3 +82,6 @@ type NoValueType = op.JustObject
 # workaround for https://github.com/python/mypy/issues/22723
 type Fn1[InT, OutT] = Callable[Concatenate[InT, ...], OutT] | Callable[[InT], OutT]
 type Fn2[In1T, In2T, OutT] = Callable[Concatenate[In1T, In2T, ...], OutT] | Callable[[In1T, In2T], OutT]
+
+type IntLike = int | npc.integer
+type FloatLike = float | npc.floating

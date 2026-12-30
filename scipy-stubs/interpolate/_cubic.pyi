@@ -9,13 +9,11 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._interpolate import PPoly
-from scipy._typing import JustAnyShape, ShapeND, Tuple2, XPArray
+from scipy._typing import IntLike, JustAnyShape, ShapeND, Tuple2, XPArray
 
 __all__ = ["Akima1DInterpolator", "CubicHermiteSpline", "CubicSpline", "PchipInterpolator", "pchip_interpolate"]
 
 ###
-
-type _ToAxis = int | npc.integer
 
 type _Akima1DMethod = Literal["akima", "makima"]
 type _Extrapolate = Literal["periodic"] | bool
@@ -28,7 +26,7 @@ type _ToFloatBCType = _CubicBCType[
 type _ToComplexBCType = _CubicBCType[onp.ToComplex | onp.ToComplexND]
 type _ToXPBCType = _CubicBCType[onp.ToComplex | onp.ToComplexND | XPArray]
 
-type _PreparedInput[CT: npc.inexact64, AxisT: _ToAxis] = tuple[
+type _PreparedInput[CT: npc.inexact64, AxisT: IntLike] = tuple[
     onp.Array1D[np.float64],  # x
     onp.Array1D[np.float64],  # dx
     onp.ArrayND[CT],  # y
@@ -51,7 +49,7 @@ class CubicHermiteSpline(PPoly[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, 
         x: ArrayT,
         y: XPArray,
         dydx: XPArray,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         extrapolate: _Extrapolate | None = None,
     ) -> None: ...
     @overload  # ?d real
@@ -61,7 +59,7 @@ class CubicHermiteSpline(PPoly[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, 
         x: onp.ToFloat1D,
         y: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
         dydx: onp.ToFloatND,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         extrapolate: _Extrapolate | None = None,
     ) -> None: ...
     @overload  # ?d complex
@@ -71,7 +69,7 @@ class CubicHermiteSpline(PPoly[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, 
         x: onp.ToFloat1D,
         y: onp.ArrayND[npc.complexfloating, JustAnyShape],
         dydx: onp.ToComplexND,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         extrapolate: _Extrapolate | None = None,
     ) -> None: ...
     @overload  # 0d real
@@ -81,7 +79,7 @@ class CubicHermiteSpline(PPoly[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, 
         x: onp.ToFloat1D,
         y: onp.ToFloatStrict1D,
         dydx: onp.ToFloat1D,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         extrapolate: _Extrapolate | None = None,
     ) -> None: ...
     @overload  # 0d complex
@@ -91,7 +89,7 @@ class CubicHermiteSpline(PPoly[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, 
         x: onp.ToFloat1D,
         y: onp.ToJustComplexStrict1D,
         dydx: onp.ToComplex1D,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         extrapolate: _Extrapolate | None = None,
     ) -> None: ...
     @overload  # 1d real
@@ -101,7 +99,7 @@ class CubicHermiteSpline(PPoly[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, 
         x: onp.ToFloat1D,
         y: onp.ToFloatStrict2D,
         dydx: onp.ToFloat2D,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         extrapolate: _Extrapolate | None = None,
     ) -> None: ...
     @overload  # 1d complex
@@ -111,7 +109,7 @@ class CubicHermiteSpline(PPoly[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, 
         x: onp.ToFloat1D,
         y: onp.ToJustComplexStrict2D,
         dydx: onp.ToComplex2D,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         extrapolate: _Extrapolate | None = None,
     ) -> None: ...
     @overload  # Nd real
@@ -121,7 +119,7 @@ class CubicHermiteSpline(PPoly[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, 
         x: onp.ToFloat1D,
         y: onp.ToFloatND,
         dydx: onp.ToFloatND,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         extrapolate: _Extrapolate | None = None,
     ) -> None: ...
     @overload  # Nd complex
@@ -131,7 +129,7 @@ class CubicHermiteSpline(PPoly[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, 
         x: onp.ToFloat1D,
         y: onp.ToJustComplexND,
         dydx: onp.ToComplexND,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         extrapolate: _Extrapolate | None = None,
     ) -> None: ...
     @overload  # fallback
@@ -141,7 +139,7 @@ class CubicHermiteSpline(PPoly[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, 
         x: onp.ToFloat1D,
         y: onp.ToComplexND,
         dydx: onp.ToComplexND,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         extrapolate: _Extrapolate | None = None,
     ) -> None: ...
 
@@ -152,7 +150,7 @@ class PchipInterpolator(CubicHermiteSpline[np.float64, _ShapeT_co, _ArrayT_co], 
         /,
         x: ArrayT,
         y: XPArray,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         extrapolate: _Extrapolate | None = None,
     ) -> None: ...
     @overload  # ?d
@@ -161,7 +159,7 @@ class PchipInterpolator(CubicHermiteSpline[np.float64, _ShapeT_co, _ArrayT_co], 
         /,
         x: onp.ToFloat1D,
         y: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         extrapolate: _Extrapolate | None = None,
     ) -> None: ...
     @overload  # 0d
@@ -170,7 +168,7 @@ class PchipInterpolator(CubicHermiteSpline[np.float64, _ShapeT_co, _ArrayT_co], 
         /,
         x: onp.ToFloat1D,
         y: onp.ToFloatStrict1D,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         extrapolate: _Extrapolate | None = None,
     ) -> None: ...
     @overload  # 1d
@@ -179,7 +177,7 @@ class PchipInterpolator(CubicHermiteSpline[np.float64, _ShapeT_co, _ArrayT_co], 
         /,
         x: onp.ToFloat1D,
         y: onp.ToFloatStrict2D,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         extrapolate: _Extrapolate | None = None,
     ) -> None: ...
     @overload  # Nd
@@ -188,7 +186,7 @@ class PchipInterpolator(CubicHermiteSpline[np.float64, _ShapeT_co, _ArrayT_co], 
         /,
         x: onp.ToFloat1D,
         y: onp.ToFloatND,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         extrapolate: _Extrapolate | None = None,
     ) -> None: ...
 
@@ -199,7 +197,7 @@ class Akima1DInterpolator(CubicHermiteSpline[np.float64, _ShapeT_co, _ArrayT_co]
         /,
         x: ArrayT,
         y: XPArray,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         *,
         method: _Akima1DMethod = "akima",
         extrapolate: _Extrapolate | None = None,
@@ -210,7 +208,7 @@ class Akima1DInterpolator(CubicHermiteSpline[np.float64, _ShapeT_co, _ArrayT_co]
         /,
         x: onp.ToFloat1D,
         y: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         *,
         method: _Akima1DMethod = "akima",
         extrapolate: _Extrapolate | None = None,
@@ -221,7 +219,7 @@ class Akima1DInterpolator(CubicHermiteSpline[np.float64, _ShapeT_co, _ArrayT_co]
         /,
         x: onp.ToFloat1D,
         y: onp.ToFloatStrict1D,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         *,
         method: _Akima1DMethod = "akima",
         extrapolate: _Extrapolate | None = None,
@@ -232,7 +230,7 @@ class Akima1DInterpolator(CubicHermiteSpline[np.float64, _ShapeT_co, _ArrayT_co]
         /,
         x: onp.ToFloat1D,
         y: onp.ToFloatStrict2D,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         *,
         method: _Akima1DMethod = "akima",
         extrapolate: _Extrapolate | None = None,
@@ -243,7 +241,7 @@ class Akima1DInterpolator(CubicHermiteSpline[np.float64, _ShapeT_co, _ArrayT_co]
         /,
         x: onp.ToFloat1D,
         y: onp.ToFloatND,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         *,
         method: _Akima1DMethod = "akima",
         extrapolate: _Extrapolate | None = None,
@@ -269,7 +267,7 @@ class CubicSpline(CubicHermiteSpline[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_C
         /,
         x: ArrayT,
         y: XPArray,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         bc_type: _ToXPBCType = "not-a-knot",
         extrapolate: _Extrapolate | None = None,
     ) -> None: ...
@@ -279,7 +277,7 @@ class CubicSpline(CubicHermiteSpline[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_C
         /,
         x: onp.ToFloat1D,
         y: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         bc_type: _ToFloatBCType = "not-a-knot",
         extrapolate: _Extrapolate | None = None,
     ) -> None: ...
@@ -289,7 +287,7 @@ class CubicSpline(CubicHermiteSpline[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_C
         /,
         x: onp.ToFloat1D,
         y: onp.ArrayND[npc.complexfloating, JustAnyShape],
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         bc_type: _ToComplexBCType = "not-a-knot",
         extrapolate: _Extrapolate | None = None,
     ) -> None: ...
@@ -299,7 +297,7 @@ class CubicSpline(CubicHermiteSpline[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_C
         /,
         x: onp.ToFloat1D,
         y: onp.ToFloatStrict1D,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         bc_type: _ToFloatBCType = "not-a-knot",
         extrapolate: _Extrapolate | None = None,
     ) -> None: ...
@@ -309,7 +307,7 @@ class CubicSpline(CubicHermiteSpline[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_C
         /,
         x: onp.ToFloat1D,
         y: onp.ToJustComplexStrict1D,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         bc_type: _ToComplexBCType = "not-a-knot",
         extrapolate: _Extrapolate | None = None,
     ) -> None: ...
@@ -319,7 +317,7 @@ class CubicSpline(CubicHermiteSpline[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_C
         /,
         x: onp.ToFloat1D,
         y: onp.ToFloatStrict2D,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         bc_type: _ToFloatBCType = "not-a-knot",
         extrapolate: _Extrapolate | None = None,
     ) -> None: ...
@@ -329,7 +327,7 @@ class CubicSpline(CubicHermiteSpline[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_C
         /,
         x: onp.ToFloat1D,
         y: onp.ToJustComplexStrict2D,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         bc_type: _ToComplexBCType = "not-a-knot",
         extrapolate: _Extrapolate | None = None,
     ) -> None: ...
@@ -339,7 +337,7 @@ class CubicSpline(CubicHermiteSpline[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_C
         /,
         x: onp.ToFloat1D,
         y: onp.ToFloatND,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         bc_type: _ToFloatBCType = "not-a-knot",
         extrapolate: _Extrapolate | None = None,
     ) -> None: ...
@@ -349,7 +347,7 @@ class CubicSpline(CubicHermiteSpline[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_C
         /,
         x: onp.ToFloat1D,
         y: onp.ToJustComplexND,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         bc_type: _ToComplexBCType = "not-a-knot",
         extrapolate: _Extrapolate | None = None,
     ) -> None: ...
@@ -359,42 +357,42 @@ class CubicSpline(CubicHermiteSpline[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_C
         /,
         x: onp.ToFloat1D,
         y: onp.ToComplexND,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
         bc_type: _ToComplexBCType = "not-a-knot",
         extrapolate: _Extrapolate | None = None,
     ) -> None: ...
 
 @overload  # array API
 def pchip_interpolate[ArrayT: XPArray](
-    xi: ArrayT, yi: XPArray, x: onp.ToFloat | onp.ToFloatND | XPArray, der: int | npc.integer = 0, axis: _ToAxis = 0
+    xi: ArrayT, yi: XPArray, x: onp.ToFloat | onp.ToFloatND | XPArray, der: int | npc.integer = 0, axis: IntLike = 0
 ) -> ArrayT: ...
 @overload  # array API, der: Iterable[int]
 def pchip_interpolate[ArrayT: XPArray](
-    xi: ArrayT, yi: XPArray, x: onp.ToFloat | onp.ToFloatND | XPArray, der: Iterable[int | npc.integer], axis: _ToAxis = 0
+    xi: ArrayT, yi: XPArray, x: onp.ToFloat | onp.ToFloatND | XPArray, der: Iterable[int | npc.integer], axis: IntLike = 0
 ) -> list[ArrayT]: ...
 @overload  # der: int
 def pchip_interpolate(
-    xi: onp.ToFloat1D, yi: onp.ToFloatND, x: onp.ToFloat | onp.ToFloatND, der: int | npc.integer = 0, axis: _ToAxis = 0
+    xi: onp.ToFloat1D, yi: onp.ToFloatND, x: onp.ToFloat | onp.ToFloatND, der: int | npc.integer = 0, axis: IntLike = 0
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # der: Iterable[int]
 def pchip_interpolate(
-    xi: onp.ToFloat1D, yi: onp.ToFloatND, x: onp.ToFloat | onp.ToFloatND, der: Iterable[int | npc.integer], axis: _ToAxis = 0
+    xi: onp.ToFloat1D, yi: onp.ToFloatND, x: onp.ToFloat | onp.ToFloatND, der: Iterable[int | npc.integer], axis: IntLike = 0
 ) -> list[onp.ArrayND[np.float64]]: ...
 
 # undocumented
 @overload
-def prepare_input[AxisT: _ToAxis](
+def prepare_input[AxisT: IntLike](
     x: onp.ToFloat1D, y: onp.ToFloatND, axis: AxisT, dydx: onp.ToFloatND | None = None, xp: None = None
 ) -> _PreparedInput[np.float64, AxisT]: ...
 @overload
-def prepare_input[AxisT: _ToAxis](
+def prepare_input[AxisT: IntLike](
     x: onp.ToFloat1D, y: onp.ToJustComplexND, axis: AxisT, dydx: onp.ToComplexND | None = None, xp: None = None
 ) -> _PreparedInput[np.complex128, AxisT]: ...
 @overload
-def prepare_input[AxisT: _ToAxis](
+def prepare_input[AxisT: IntLike](
     x: onp.ToFloat1D, y: onp.ToComplexND, axis: AxisT, dydx: onp.ToComplexND | None = None, xp: None = None
 ) -> _PreparedInput[Any, AxisT]: ...
 @overload
-def prepare_input[AxisT: _ToAxis](
+def prepare_input[AxisT: IntLike](
     x: onp.ToFloat1D, y: onp.ToComplexND, axis: AxisT, dydx: onp.ToComplexND | None = None, *, xp: ModuleType
 ) -> tuple[Incomplete, Incomplete, Incomplete, AxisT, Incomplete]: ...

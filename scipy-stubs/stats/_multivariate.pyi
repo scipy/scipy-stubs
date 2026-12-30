@@ -10,7 +10,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._covariance import _PSD, Covariance
-from scipy._typing import JustAnyShape, ShapeND, ToFloatMax2D, ToFloatMaxND, ToJustIntMaxND, ToShape
+from scipy._typing import FloatLike, JustAnyShape, ShapeND, ToFloatMax2D, ToFloatMaxND, ToJustIntMaxND, ToShape
 
 __all__ = [
     "dirichlet",
@@ -34,8 +34,6 @@ __all__ = [
 ]
 
 ###
-
-type _ToJustFloat = float | npc.floating
 
 type _Array1ND[ScalarT: np.generic] = onp.Array[tuple[int, *tuple[Any, ...]], ScalarT]
 type _Array2ND[ScalarT: np.generic] = onp.Array[tuple[int, int, *tuple[Any, ...]], ScalarT]
@@ -1835,12 +1833,7 @@ class uniform_direction_frozen(multi_rv_frozen[uniform_direction_gen]):
 
 class random_correlation_gen(multi_rv_generic):
     def __call__(
-        self,
-        /,
-        eigs: onp.ToFloat1D,
-        seed: onp.random.ToRNG | None = None,
-        tol: _ToJustFloat = 1e-13,
-        diag_tol: _ToJustFloat = 1e-7,
+        self, /, eigs: onp.ToFloat1D, seed: onp.random.ToRNG | None = None, tol: FloatLike = 1e-13, diag_tol: FloatLike = 1e-7
     ) -> random_correlation_frozen: ...
 
     #
@@ -1849,8 +1842,8 @@ class random_correlation_gen(multi_rv_generic):
         /,
         eigs: onp.ToFloat1D,
         random_state: onp.random.ToRNG | None = None,
-        tol: _ToJustFloat = 1e-13,
-        diag_tol: _ToJustFloat = 1e-7,
+        tol: FloatLike = 1e-13,
+        diag_tol: FloatLike = 1e-7,
     ) -> onp.Array2D[np.float64]: ...
 
 class random_correlation_frozen(multi_rv_frozen[random_correlation_gen]):
@@ -1862,12 +1855,7 @@ class random_correlation_frozen(multi_rv_frozen[random_correlation_gen]):
     diag_tol: Final[float]
 
     def __init__(
-        self,
-        /,
-        eigs: onp.ToFloat1D,
-        seed: onp.random.ToRNG | None = None,
-        tol: _ToJustFloat = 1e-13,
-        diag_tol: _ToJustFloat = 1e-7,
+        self, /, eigs: onp.ToFloat1D, seed: onp.random.ToRNG | None = None, tol: FloatLike = 1e-13, diag_tol: FloatLike = 1e-7
     ) -> None: ...
 
     #

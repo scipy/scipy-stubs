@@ -9,7 +9,7 @@ import optype.numpy.compat as npc
 
 from ._bsplines import BSpline, _HasSplineArrays
 from ._polyint import _Interpolator1D
-from scipy._typing import JustAnyShape, ShapeND, XPArray
+from scipy._typing import IntLike, JustAnyShape, ShapeND, XPArray
 
 __all__ = ["BPoly", "NdPPoly", "PPoly", "interp1d", "lagrange"]
 
@@ -21,7 +21,6 @@ _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, ...], default=ShapeND, covar
 # `None` means NumPy; the bound is `Any` for the same reason as in `scipy.spatial.transform._rotation`
 _ArrayT_co = TypeVar("_ArrayT_co", bound=Any, default=None, covariant=True)
 
-type _ToAxis = int | npc.integer
 type _Extrapolate = Literal["periodic"] | bool
 
 type _Interp1dKind = Literal["linear", "nearest", "nearest-up", "zero", "slinear", "quadratic", "cubic", "previous", "next"]
@@ -55,7 +54,7 @@ class interp1d(_Interpolator1D[Any], Generic[_YT_co]):  # legacy
         x: onp.ToFloat1D,
         y: onp.ToArrayND[float, npc.integer | np.bool],
         kind: _Interp1dKind | int = "linear",
-        axis: _ToAxis = -1,
+        axis: IntLike = -1,
         copy: bool = True,
         bounds_error: bool | None = None,
         fill_value: _Interp1dFillValue | Literal["extrapolate"] = ...,  # np.nan
@@ -68,7 +67,7 @@ class interp1d(_Interpolator1D[Any], Generic[_YT_co]):  # legacy
         x: onp.ToFloat1D,
         y: onp.ToArrayND[InexactT, InexactT],
         kind: Literal["nearest", "nearest-up", "previous", "next"],
-        axis: _ToAxis = -1,
+        axis: IntLike = -1,
         copy: bool = True,
         bounds_error: bool | None = None,
         fill_value: _Interp1dFillValue | Literal["extrapolate"] = ...,  # np.nan
@@ -81,7 +80,7 @@ class interp1d(_Interpolator1D[Any], Generic[_YT_co]):  # legacy
         x: onp.ToFloat1D,
         y: onp.ToArrayND[InexactT, InexactT],
         kind: _Interp1dKind | int = "linear",
-        axis: _ToAxis = -1,
+        axis: IntLike = -1,
         copy: bool = True,
         bounds_error: bool | None = None,
         fill_value: _Interp1dFillValue | Literal["extrapolate"] = ...,  # np.nan
@@ -94,7 +93,7 @@ class interp1d(_Interpolator1D[Any], Generic[_YT_co]):  # legacy
         x: onp.ToFloat1D,
         y: onp.ToArrayND[InexactT, InexactT],
         kind: Literal["linear"] = "linear",
-        axis: _ToAxis = -1,
+        axis: IntLike = -1,
         copy: bool = True,
         bounds_error: bool | None = None,
         fill_value: _Interp1dFillValue | Literal["extrapolate"] = ...,  # np.nan
@@ -107,7 +106,7 @@ class interp1d(_Interpolator1D[Any], Generic[_YT_co]):  # legacy
         x: onp.ToJustFloat32_1D | onp.ToJustFloat16_1D,
         y: onp.ToJustComplex64_ND | onp.ToJustFloat32_ND | onp.ToJustFloat16_ND,
         kind: Literal["linear"] = "linear",
-        axis: _ToAxis = -1,
+        axis: IntLike = -1,
         copy: bool = True,
         bounds_error: bool | None = None,
         fill_value: _Interp1dFillValue | Literal["extrapolate"] = ...,  # np.nan
@@ -120,7 +119,7 @@ class interp1d(_Interpolator1D[Any], Generic[_YT_co]):  # legacy
         x: onp.ToFloat1D,
         y: onp.ToJustFloat32_ND | onp.ToJustFloat16_ND,
         kind: _Interp1dKindPoly | int = "linear",
-        axis: _ToAxis = -1,
+        axis: IntLike = -1,
         copy: bool = True,
         bounds_error: bool | None = None,
         fill_value: _Interp1dFillValue | Literal["extrapolate"] = ...,  # np.nan
@@ -133,7 +132,7 @@ class interp1d(_Interpolator1D[Any], Generic[_YT_co]):  # legacy
         x: onp.ToFloat1D,
         y: onp.ToJustComplexND,
         kind: _Interp1dKind | int = "linear",
-        axis: _ToAxis = -1,
+        axis: IntLike = -1,
         copy: bool = True,
         bounds_error: bool | None = None,
         fill_value: _Interp1dFillValue | Literal["extrapolate"] = ...,  # np.nan
@@ -146,7 +145,7 @@ class interp1d(_Interpolator1D[Any], Generic[_YT_co]):  # legacy
         x: onp.ToFloat1D,
         y: onp.ToComplexND,
         kind: _Interp1dKind | int = "linear",
-        axis: _ToAxis = -1,
+        axis: IntLike = -1,
         copy: bool = True,
         bounds_error: bool | None = None,
         fill_value: _Interp1dFillValue | Literal["extrapolate"] = ...,  # np.nan
@@ -195,7 +194,7 @@ class _PPolyBase(Generic[_CT_co, _ShapeT_co, _ArrayT_co]):
         c: onp.ToComplexND,  # at least 2d
         x: onp.ToFloat1D,
         extrapolate: _Extrapolate | None = None,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
     ) -> Self: ...
 
     #
@@ -206,7 +205,7 @@ class _PPolyBase(Generic[_CT_co, _ShapeT_co, _ArrayT_co]):
         c: onp.ToFloatND,
         x: onp.ToFloat1D,
         extrapolate: _Extrapolate | None = None,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
     ) -> None: ...
     @overload
     def __init__(
@@ -215,28 +214,28 @@ class _PPolyBase(Generic[_CT_co, _ShapeT_co, _ArrayT_co]):
         c: onp.ToJustComplexND,
         x: onp.ToFloat1D,
         extrapolate: _Extrapolate | None = None,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
     ) -> None: ...
     @overload
     def __init__(
-        self: _PPolyBase[Any], /, c: onp.ToComplexND, x: onp.ToFloat1D, extrapolate: _Extrapolate | None = None, axis: _ToAxis = 0
+        self: _PPolyBase[Any], /, c: onp.ToComplexND, x: onp.ToFloat1D, extrapolate: _Extrapolate | None = None, axis: IntLike = 0
     ) -> None: ...
 
     #
     @overload
     def __call__(
-        self: _PPolyBase[Any, Any, None], /, x: onp.ToFloat, nu: _ToAxis = 0, extrapolate: _Extrapolate | None = None
+        self: _PPolyBase[Any, Any, None], /, x: onp.ToFloat, nu: IntLike = 0, extrapolate: _Extrapolate | None = None
     ) -> onp.Array[_ShapeT_co, _CT_co]: ...
     @overload
     def __call__(
-        self: _PPolyBase[Any, Any, None], /, x: onp.ToFloatND, nu: _ToAxis = 0, extrapolate: _Extrapolate | None = None
+        self: _PPolyBase[Any, Any, None], /, x: onp.ToFloatND, nu: IntLike = 0, extrapolate: _Extrapolate | None = None
     ) -> onp.ArrayND[_CT_co]: ...
     @overload  # array API
     def __call__(
         self: _PPolyBase[Any, Any, XPArray],
         /,
         x: onp.ToFloat | onp.ToFloatND | XPArray,
-        nu: _ToAxis = 0,
+        nu: IntLike = 0,
         extrapolate: _Extrapolate | None = None,
     ) -> _ArrayT_co: ...
 
@@ -251,7 +250,7 @@ class _PPolyBase(Generic[_CT_co, _ShapeT_co, _ArrayT_co]):
 class PPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_co, _ArrayT_co]):
     @overload  # array API
     def __init__[ArrayT: XPArray](
-        self: PPoly[Any, ShapeND, ArrayT], /, c: ArrayT, x: XPArray, extrapolate: _Extrapolate | None = None, axis: _ToAxis = 0
+        self: PPoly[Any, ShapeND, ArrayT], /, c: ArrayT, x: XPArray, extrapolate: _Extrapolate | None = None, axis: IntLike = 0
     ) -> None: ...
     @overload  # ?d real
     def __init__(
@@ -260,7 +259,7 @@ class PPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_
         c: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
         x: onp.ToFloat1D,
         extrapolate: _Extrapolate | None = None,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
     ) -> None: ...
     @overload  # ?d complex
     def __init__(
@@ -269,7 +268,7 @@ class PPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_
         c: onp.ArrayND[npc.complexfloating, JustAnyShape],
         x: onp.ToFloat1D,
         extrapolate: _Extrapolate | None = None,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
     ) -> None: ...
     @overload  # 0d real
     def __init__(
@@ -278,7 +277,7 @@ class PPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_
         c: onp.ToFloatStrict2D,
         x: onp.ToFloat1D,
         extrapolate: _Extrapolate | None = None,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
     ) -> None: ...
     @overload  # 0d complex
     def __init__(
@@ -287,7 +286,7 @@ class PPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_
         c: onp.ToJustComplexStrict2D,
         x: onp.ToFloat1D,
         extrapolate: _Extrapolate | None = None,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
     ) -> None: ...
     @overload  # 1d real
     def __init__(
@@ -296,7 +295,7 @@ class PPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_
         c: onp.ToFloatStrict3D,
         x: onp.ToFloat1D,
         extrapolate: _Extrapolate | None = None,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
     ) -> None: ...
     @overload  # 1d complex
     def __init__(
@@ -305,11 +304,11 @@ class PPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_
         c: onp.ToJustComplexStrict3D,
         x: onp.ToFloat1D,
         extrapolate: _Extrapolate | None = None,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
     ) -> None: ...
     @overload  # Nd real
     def __init__(
-        self: PPoly[np.float64], /, c: onp.ToFloatND, x: onp.ToFloat1D, extrapolate: _Extrapolate | None = None, axis: _ToAxis = 0
+        self: PPoly[np.float64], /, c: onp.ToFloatND, x: onp.ToFloat1D, extrapolate: _Extrapolate | None = None, axis: IntLike = 0
     ) -> None: ...
     @overload  # Nd complex
     def __init__(
@@ -318,11 +317,11 @@ class PPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_
         c: onp.ToJustComplexND,
         x: onp.ToFloat1D,
         extrapolate: _Extrapolate | None = None,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
     ) -> None: ...
     @overload  # fallback
     def __init__(
-        self: PPoly[Any], /, c: onp.ToComplexND, x: onp.ToFloat1D, extrapolate: _Extrapolate | None = None, axis: _ToAxis = 0
+        self: PPoly[Any], /, c: onp.ToComplexND, x: onp.ToFloat1D, extrapolate: _Extrapolate | None = None, axis: IntLike = 0
     ) -> None: ...
 
     #
@@ -335,12 +334,12 @@ class PPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_
     @classmethod
     @override
     def construct_fast[ArrayT: XPArray](
-        cls, c: ArrayT, x: XPArray, extrapolate: _Extrapolate | None = None, axis: _ToAxis = 0
+        cls, c: ArrayT, x: XPArray, extrapolate: _Extrapolate | None = None, axis: IntLike = 0
     ) -> PPoly[Any, ShapeND, ArrayT]: ...
     @overload
     @classmethod
     def construct_fast(
-        cls, c: onp.ToComplexND, x: onp.ToFloat1D, extrapolate: _Extrapolate | None = None, axis: _ToAxis = 0
+        cls, c: onp.ToComplexND, x: onp.ToFloat1D, extrapolate: _Extrapolate | None = None, axis: IntLike = 0
     ) -> Self: ...
 
     #
@@ -364,8 +363,8 @@ class PPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_
     ) -> PPoly[CT, ShapeT, ArrayT]: ...
 
     #
-    def derivative(self, /, nu: _ToAxis = 1) -> Self: ...
-    def antiderivative(self, /, nu: _ToAxis = 1) -> Self: ...
+    def derivative(self, /, nu: IntLike = 1) -> Self: ...
+    def antiderivative(self, /, nu: IntLike = 1) -> Self: ...
 
     #
     @overload
@@ -423,7 +422,7 @@ class PPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_
 class BPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_co, _ArrayT_co]):
     @overload  # array API
     def __init__[ArrayT: XPArray](
-        self: BPoly[Any, ShapeND, ArrayT], /, c: ArrayT, x: XPArray, extrapolate: _Extrapolate | None = None, axis: _ToAxis = 0
+        self: BPoly[Any, ShapeND, ArrayT], /, c: ArrayT, x: XPArray, extrapolate: _Extrapolate | None = None, axis: IntLike = 0
     ) -> None: ...
     @overload  # ?d real
     def __init__(
@@ -432,7 +431,7 @@ class BPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_
         c: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
         x: onp.ToFloat1D,
         extrapolate: _Extrapolate | None = None,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
     ) -> None: ...
     @overload  # ?d complex
     def __init__(
@@ -441,7 +440,7 @@ class BPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_
         c: onp.ArrayND[npc.complexfloating, JustAnyShape],
         x: onp.ToFloat1D,
         extrapolate: _Extrapolate | None = None,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
     ) -> None: ...
     @overload  # 0d real
     def __init__(
@@ -450,7 +449,7 @@ class BPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_
         c: onp.ToFloatStrict2D,
         x: onp.ToFloat1D,
         extrapolate: _Extrapolate | None = None,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
     ) -> None: ...
     @overload  # 0d complex
     def __init__(
@@ -459,7 +458,7 @@ class BPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_
         c: onp.ToJustComplexStrict2D,
         x: onp.ToFloat1D,
         extrapolate: _Extrapolate | None = None,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
     ) -> None: ...
     @overload  # 1d real
     def __init__(
@@ -468,7 +467,7 @@ class BPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_
         c: onp.ToFloatStrict3D,
         x: onp.ToFloat1D,
         extrapolate: _Extrapolate | None = None,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
     ) -> None: ...
     @overload  # 1d complex
     def __init__(
@@ -477,11 +476,11 @@ class BPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_
         c: onp.ToJustComplexStrict3D,
         x: onp.ToFloat1D,
         extrapolate: _Extrapolate | None = None,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
     ) -> None: ...
     @overload  # Nd real
     def __init__(
-        self: BPoly[np.float64], /, c: onp.ToFloatND, x: onp.ToFloat1D, extrapolate: _Extrapolate | None = None, axis: _ToAxis = 0
+        self: BPoly[np.float64], /, c: onp.ToFloatND, x: onp.ToFloat1D, extrapolate: _Extrapolate | None = None, axis: IntLike = 0
     ) -> None: ...
     @overload  # Nd complex
     def __init__(
@@ -490,11 +489,11 @@ class BPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_
         c: onp.ToJustComplexND,
         x: onp.ToFloat1D,
         extrapolate: _Extrapolate | None = None,
-        axis: _ToAxis = 0,
+        axis: IntLike = 0,
     ) -> None: ...
     @overload  # fallback
     def __init__(
-        self: BPoly[Any], /, c: onp.ToComplexND, x: onp.ToFloat1D, extrapolate: _Extrapolate | None = None, axis: _ToAxis = 0
+        self: BPoly[Any], /, c: onp.ToComplexND, x: onp.ToFloat1D, extrapolate: _Extrapolate | None = None, axis: IntLike = 0
     ) -> None: ...
 
     #
@@ -551,8 +550,8 @@ class BPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_
     ) -> BPoly[Any]: ...
 
     #
-    def derivative(self, /, nu: _ToAxis = 1) -> Self: ...
-    def antiderivative(self, /, nu: _ToAxis = 1) -> Self: ...
+    def derivative(self, /, nu: IntLike = 1) -> Self: ...
+    def antiderivative(self, /, nu: IntLike = 1) -> Self: ...
 
     #
     @overload

@@ -9,6 +9,7 @@ import optype.numpy.compat as npc
 
 from ._typing import QuadInfoDict, QuadOpts, QuadWeights
 from scipy._lib._ccallback import LowLevelCallable
+from scipy._typing import FloatLike, IntLike
 
 __all__ = ["IntegrationWarning", "dblquad", "nquad", "quad", "tplquad"]
 
@@ -16,8 +17,6 @@ _T_co = TypeVar("_T_co", covariant=True)
 _T_f_contra = TypeVar("_T_f_contra", contravariant=True, default=float)
 _BT_co = TypeVar("_BT_co", bound=bool, covariant=True, default=bool)
 
-type _IntLike = int | npc.integer
-type _FloatLike = float | npc.floating
 type _FloatOrND = onp.ToFloat | onp.ArrayND[npc.floating | npc.integer | np.bool]
 type _ComplexOrND = onp.ToComplex | onp.ArrayND[npc.number | np.bool]
 
@@ -127,15 +126,15 @@ def quad(
     b: onp.ToFloat,
     args: tuple[()] = (),
     full_output: onp.ToFalse = 0,
-    epsabs: _FloatLike = 1.49e-08,
-    epsrel: _FloatLike = 1.49e-08,
-    limit: _IntLike = 50,
+    epsabs: FloatLike = 1.49e-08,
+    epsrel: FloatLike = 1.49e-08,
+    limit: IntLike = 50,
     points: onp.ToFloat1D | None = None,
     weight: QuadWeights | None = None,
-    wvar: _FloatLike | tuple[_FloatLike, _FloatLike] | None = None,
-    wopts: tuple[_IntLike, onp.ArrayND[np.float32 | np.float64]] | None = None,
-    maxp1: _IntLike = 50,
-    limlst: _IntLike = 50,
+    wvar: FloatLike | tuple[FloatLike, FloatLike] | None = None,
+    wopts: tuple[IntLike, onp.ArrayND[np.float32 | np.float64]] | None = None,
+    maxp1: IntLike = 50,
+    limlst: IntLike = 50,
     complex_func: onp.ToFalse = False,
 ) -> tuple[float, float]: ...
 @overload
@@ -145,15 +144,15 @@ def quad(
     b: onp.ToFloat,
     args: object,
     full_output: onp.ToFalse = 0,
-    epsabs: _FloatLike = 1.49e-08,
-    epsrel: _FloatLike = 1.49e-08,
-    limit: _IntLike = 50,
+    epsabs: FloatLike = 1.49e-08,
+    epsrel: FloatLike = 1.49e-08,
+    limit: IntLike = 50,
     points: onp.ToFloat1D | None = None,
     weight: QuadWeights | None = None,
-    wvar: _FloatLike | tuple[_FloatLike, _FloatLike] | None = None,
-    wopts: tuple[_IntLike, onp.ArrayND[np.float32 | np.float64]] | None = None,
-    maxp1: _IntLike = 50,
-    limlst: _IntLike = 50,
+    wvar: FloatLike | tuple[FloatLike, FloatLike] | None = None,
+    wopts: tuple[IntLike, onp.ArrayND[np.float32 | np.float64]] | None = None,
+    maxp1: IntLike = 50,
+    limlst: IntLike = 50,
     complex_func: onp.ToFalse = False,
 ) -> tuple[float, float]: ...
 @overload
@@ -164,15 +163,15 @@ def quad(
     args: tuple[()] = (),
     *,
     full_output: onp.ToTrue,
-    epsabs: _FloatLike = 1.49e-08,
-    epsrel: _FloatLike = 1.49e-08,
-    limit: _IntLike = 50,
+    epsabs: FloatLike = 1.49e-08,
+    epsrel: FloatLike = 1.49e-08,
+    limit: IntLike = 50,
     points: onp.ToFloat1D | None = None,
     weight: QuadWeights | None = None,
-    wvar: _FloatLike | tuple[_FloatLike, _FloatLike] | None = None,
-    wopts: tuple[_IntLike, onp.ArrayND[np.float32 | np.float64]] | None = None,
-    maxp1: _IntLike = 50,
-    limlst: _IntLike = 50,
+    wvar: FloatLike | tuple[FloatLike, FloatLike] | None = None,
+    wopts: tuple[IntLike, onp.ArrayND[np.float32 | np.float64]] | None = None,
+    maxp1: IntLike = 50,
+    limlst: IntLike = 50,
     complex_func: onp.ToFalse = False,
 ) -> (
     tuple[float, float, QuadInfoDict]
@@ -186,15 +185,15 @@ def quad(
     b: onp.ToFloat,
     args: object,
     full_output: onp.ToTrue,
-    epsabs: _FloatLike = 1.49e-08,
-    epsrel: _FloatLike = 1.49e-08,
-    limit: _IntLike = 50,
+    epsabs: FloatLike = 1.49e-08,
+    epsrel: FloatLike = 1.49e-08,
+    limit: IntLike = 50,
     points: onp.ToFloat1D | None = None,
     weight: QuadWeights | None = None,
-    wvar: _FloatLike | tuple[_FloatLike, _FloatLike] | None = None,
-    wopts: tuple[_IntLike, onp.ArrayND[np.float32 | np.float64]] | None = None,
-    maxp1: _IntLike = 50,
-    limlst: _IntLike = 50,
+    wvar: FloatLike | tuple[FloatLike, FloatLike] | None = None,
+    wopts: tuple[IntLike, onp.ArrayND[np.float32 | np.float64]] | None = None,
+    maxp1: IntLike = 50,
+    limlst: IntLike = 50,
     complex_func: onp.ToFalse = False,
 ) -> (
     tuple[float, float, QuadInfoDict]
@@ -208,15 +207,15 @@ def quad(
     b: onp.ToComplex,
     args: tuple[()],
     full_output: onp.ToFalse,
-    epsabs: _FloatLike,
-    epsrel: _FloatLike,
-    limit: _IntLike,
+    epsabs: FloatLike,
+    epsrel: FloatLike,
+    limit: IntLike,
     points: onp.ToComplex1D | None,
     weight: QuadWeights | None,
-    wvar: _FloatLike | tuple[_FloatLike, _FloatLike] | None,
-    wopts: tuple[_IntLike, onp.ArrayND[np.float32 | np.float64]] | None,
-    maxp1: _IntLike,
-    limlst: _IntLike,
+    wvar: FloatLike | tuple[FloatLike, FloatLike] | None,
+    wopts: tuple[IntLike, onp.ArrayND[np.float32 | np.float64]] | None,
+    maxp1: IntLike,
+    limlst: IntLike,
     complex_func: onp.ToTrue,
 ) -> tuple[complex, complex]: ...
 @overload
@@ -226,15 +225,15 @@ def quad(
     b: onp.ToComplex,
     args: tuple[()] = (),
     full_output: onp.ToFalse = 0,
-    epsabs: _FloatLike = 1.49e-08,
-    epsrel: _FloatLike = 1.49e-08,
-    limit: _IntLike = 50,
+    epsabs: FloatLike = 1.49e-08,
+    epsrel: FloatLike = 1.49e-08,
+    limit: IntLike = 50,
     points: onp.ToComplex1D | None = None,
     weight: QuadWeights | None = None,
-    wvar: _FloatLike | tuple[_FloatLike, _FloatLike] | None = None,
-    wopts: tuple[_IntLike, onp.ArrayND[np.float32 | np.float64]] | None = None,
-    maxp1: _IntLike = 50,
-    limlst: _IntLike = 50,
+    wvar: FloatLike | tuple[FloatLike, FloatLike] | None = None,
+    wopts: tuple[IntLike, onp.ArrayND[np.float32 | np.float64]] | None = None,
+    maxp1: IntLike = 50,
+    limlst: IntLike = 50,
     *,
     complex_func: onp.ToTrue,
 ) -> tuple[complex, complex]: ...
@@ -246,15 +245,15 @@ def quad(
     args: tuple[()] = (),
     *,
     full_output: onp.ToTrue,
-    epsabs: _FloatLike = 1.49e-08,
-    epsrel: _FloatLike = 1.49e-08,
-    limit: _IntLike = 50,
+    epsabs: FloatLike = 1.49e-08,
+    epsrel: FloatLike = 1.49e-08,
+    limit: IntLike = 50,
     points: onp.ToComplex1D | None = None,
     weight: QuadWeights | None = None,
-    wvar: _FloatLike | tuple[_FloatLike, _FloatLike] | None = None,
-    wopts: tuple[_IntLike, onp.ArrayND[np.float32 | np.float64]] | None = None,
-    maxp1: _IntLike = 50,
-    limlst: _IntLike = 50,
+    wvar: FloatLike | tuple[FloatLike, FloatLike] | None = None,
+    wopts: tuple[IntLike, onp.ArrayND[np.float32 | np.float64]] | None = None,
+    maxp1: IntLike = 50,
+    limlst: IntLike = 50,
     complex_func: onp.ToTrue,
 ) -> tuple[complex, complex, _QuadComplexFullOutput]: ...
 @overload
@@ -264,15 +263,15 @@ def quad(
     b: onp.ToComplex,
     args: object,
     full_output: onp.ToFalse,
-    epsabs: _FloatLike,
-    epsrel: _FloatLike,
-    limit: _IntLike,
+    epsabs: FloatLike,
+    epsrel: FloatLike,
+    limit: IntLike,
     points: onp.ToComplex1D | None,
     weight: QuadWeights | None,
-    wvar: _FloatLike | tuple[_FloatLike, _FloatLike] | None,
-    wopts: tuple[_IntLike, onp.ArrayND[np.float32 | np.float64]] | None,
-    maxp1: _IntLike,
-    limlst: _IntLike,
+    wvar: FloatLike | tuple[FloatLike, FloatLike] | None,
+    wopts: tuple[IntLike, onp.ArrayND[np.float32 | np.float64]] | None,
+    maxp1: IntLike,
+    limlst: IntLike,
     complex_func: onp.ToTrue,
 ) -> tuple[complex, complex]: ...
 @overload
@@ -282,15 +281,15 @@ def quad(
     b: onp.ToComplex,
     args: object,
     full_output: onp.ToFalse = 0,
-    epsabs: _FloatLike = 1.49e-08,
-    epsrel: _FloatLike = 1.49e-08,
-    limit: _IntLike = 50,
+    epsabs: FloatLike = 1.49e-08,
+    epsrel: FloatLike = 1.49e-08,
+    limit: IntLike = 50,
     points: onp.ToComplex1D | None = None,
     weight: QuadWeights | None = None,
-    wvar: _FloatLike | tuple[_FloatLike, _FloatLike] | None = None,
-    wopts: tuple[_IntLike, onp.ArrayND[np.float32 | np.float64]] | None = None,
-    maxp1: _IntLike = 50,
-    limlst: _IntLike = 50,
+    wvar: FloatLike | tuple[FloatLike, FloatLike] | None = None,
+    wopts: tuple[IntLike, onp.ArrayND[np.float32 | np.float64]] | None = None,
+    maxp1: IntLike = 50,
+    limlst: IntLike = 50,
     *,
     complex_func: onp.ToTrue,
 ) -> tuple[complex, complex]: ...
@@ -301,15 +300,15 @@ def quad(
     b: onp.ToComplex,
     args: object,
     full_output: onp.ToTrue,
-    epsabs: _FloatLike,
-    epsrel: _FloatLike,
-    limit: _IntLike,
+    epsabs: FloatLike,
+    epsrel: FloatLike,
+    limit: IntLike,
     points: onp.ToComplex1D | None,
     weight: QuadWeights | None,
-    wvar: _FloatLike | tuple[_FloatLike, _FloatLike] | None,
-    wopts: tuple[_IntLike, onp.ArrayND[np.float32 | np.float64]] | None,
-    maxp1: _IntLike,
-    limlst: _IntLike,
+    wvar: FloatLike | tuple[FloatLike, FloatLike] | None,
+    wopts: tuple[IntLike, onp.ArrayND[np.float32 | np.float64]] | None,
+    maxp1: IntLike,
+    limlst: IntLike,
     complex_func: onp.ToTrue,
 ) -> tuple[complex, complex, _QuadComplexFullOutput]: ...
 @overload
@@ -319,15 +318,15 @@ def quad(
     b: onp.ToComplex,
     args: object,
     full_output: onp.ToTrue,
-    epsabs: _FloatLike = 1.49e-08,
-    epsrel: _FloatLike = 1.49e-08,
-    limit: _IntLike = 50,
+    epsabs: FloatLike = 1.49e-08,
+    epsrel: FloatLike = 1.49e-08,
+    limit: IntLike = 50,
     points: onp.ToComplex1D | None = None,
     weight: QuadWeights | None = None,
-    wvar: _FloatLike | tuple[_FloatLike, _FloatLike] | None = None,
-    wopts: tuple[_IntLike, onp.ArrayND[np.float32 | np.float64]] | None = None,
-    maxp1: _IntLike = 50,
-    limlst: _IntLike = 50,
+    wvar: FloatLike | tuple[FloatLike, FloatLike] | None = None,
+    wopts: tuple[IntLike, onp.ArrayND[np.float32 | np.float64]] | None = None,
+    maxp1: IntLike = 50,
+    limlst: IntLike = 50,
     *,
     complex_func: onp.ToTrue,
 ) -> tuple[complex, complex, _QuadComplexFullOutput]: ...
@@ -342,8 +341,8 @@ def dblquad(
     gfun: _GHFunc,
     hfun: _GHFunc,
     args: tuple[()] = (),
-    epsabs: _FloatLike = 1.49e-08,
-    epsrel: _FloatLike = 1.49e-08,
+    epsabs: FloatLike = 1.49e-08,
+    epsrel: FloatLike = 1.49e-08,
 ) -> tuple[float, float]: ...
 @overload
 def dblquad(
@@ -353,8 +352,8 @@ def dblquad(
     gfun: _GHFunc,
     hfun: _GHFunc,
     args: Iterable[object],
-    epsabs: _FloatLike = 1.49e-08,
-    epsrel: _FloatLike = 1.49e-08,
+    epsabs: FloatLike = 1.49e-08,
+    epsrel: FloatLike = 1.49e-08,
 ) -> tuple[float, float]: ...
 
 # 3-dimensional quadrature
@@ -369,8 +368,8 @@ def tplquad(
     qfun: _QRFunc,
     rfun: _QRFunc,
     args: tuple[()] = (),
-    epsabs: _FloatLike = 1.49e-08,
-    epsrel: _FloatLike = 1.49e-08,
+    epsabs: FloatLike = 1.49e-08,
+    epsrel: FloatLike = 1.49e-08,
 ) -> tuple[float, float]: ...
 @overload
 def tplquad(
@@ -382,8 +381,8 @@ def tplquad(
     qfun: _QRFunc,
     rfun: _QRFunc,
     args: tuple[object, ...],
-    epsabs: _FloatLike = 1.49e-08,
-    epsrel: _FloatLike = 1.49e-08,
+    epsabs: FloatLike = 1.49e-08,
+    epsrel: FloatLike = 1.49e-08,
 ) -> tuple[float, float]: ...
 
 # N-dimensional quadrature
