@@ -11,7 +11,7 @@ __all__ = ["ConvexHull", "Delaunay", "HalfspaceIntersection", "QhullError", "Vor
 
 ###
 
-type _ToArrayStrictND = onp.ArrayND[npc.floating | npc.integer, JustAnyShape]
+type _ToArrayJustND = onp.ArrayND[npc.floating | npc.integer, JustAnyShape]
 
 @type_check_only
 class DelaunayInfo_t(Protocol):
@@ -148,7 +148,7 @@ class Delaunay(_QhullUser):
     #
     @overload
     def find_simplex(
-        self, /, xi: _ToArrayStrictND, bruteforce: bool = False, tol: onp.ToFloat | None = None
+        self, /, xi: _ToArrayJustND, bruteforce: bool = False, tol: onp.ToFloat | None = None
     ) -> onp.ArrayND[np.int32]: ...
     @overload
     def find_simplex(
@@ -244,7 +244,7 @@ class HalfspaceIntersection(_QhullUser):
 
 @overload
 @deprecated("`tsearch` is deprecated in favor of `Delaunay.find_simplex` and will be removed in SciPy 2.2.0.")
-def tsearch(tri: Delaunay, xi: _ToArrayStrictND) -> onp.ArrayND[np.int32]: ...
+def tsearch(tri: Delaunay, xi: _ToArrayJustND) -> onp.ArrayND[np.int32]: ...
 @overload
 @deprecated("`tsearch` is deprecated in favor of `Delaunay.find_simplex` and will be removed in SciPy 2.2.0.")
 def tsearch(tri: Delaunay, xi: onp.ToFloatStrict1D) -> onp.Array0D[np.int32]: ...

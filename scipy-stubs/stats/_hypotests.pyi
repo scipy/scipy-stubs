@@ -26,8 +26,8 @@ __all__ = [
 ###
 
 type _AsF64Strict1D = onp.ToArrayStrict1D[float, npc.floating64 | npc.integer | np.bool]
-type _AsF64StrictND = onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape]
-type _AsF32StrictND = onp.ArrayND[np.float32, JustAnyShape]
+type _AsF64JustND = onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape]
+type _AsF32JustND = onp.ArrayND[np.float32, JustAnyShape]
 
 type _ToCDF = str | Fn1[onp.ArrayND[Any], onp.ToFloat | onp.ToFloatND]
 type _ToXPCDF = Fn1[Any, XPArray]
@@ -104,8 +104,8 @@ def epps_singleton_2samp[ArrayT: XPArray](
 ) -> Epps_Singleton_2sampResult[ArrayT]: ...
 @overload  # ?d +f64, ?d|1d +f64  (workaround)
 def epps_singleton_2samp(
-    x: _AsF64StrictND,
-    y: _AsF64StrictND | _AsF64Strict1D,
+    x: _AsF64JustND,
+    y: _AsF64JustND | _AsF64Strict1D,
     t: onp.ToFloatND = (0.4, 0.8),
     *,
     axis: int = 0,
@@ -114,8 +114,8 @@ def epps_singleton_2samp(
 ) -> Epps_Singleton_2sampResult[np.float64 | Any]: ...
 @overload  # ?d|1d +f64, ?d +f64  (workaround)
 def epps_singleton_2samp(
-    x: _AsF64StrictND | _AsF64Strict1D,
-    y: _AsF64StrictND,
+    x: _AsF64JustND | _AsF64Strict1D,
+    y: _AsF64JustND,
     t: onp.ToFloatND = (0.4, 0.8),
     *,
     axis: int = 0,
@@ -124,8 +124,8 @@ def epps_singleton_2samp(
 ) -> Epps_Singleton_2sampResult[np.float64 | Any]: ...
 @overload  # ?d ~f32, ?d|1d ~f32  (workaround)
 def epps_singleton_2samp(
-    x: _AsF32StrictND,
-    y: _AsF32StrictND | onp.ToJustFloat32Strict1D,
+    x: _AsF32JustND,
+    y: _AsF32JustND | onp.ToJustFloat32Strict1D,
     t: onp.ToFloatND = (0.4, 0.8),
     *,
     axis: int = 0,
@@ -134,8 +134,8 @@ def epps_singleton_2samp(
 ) -> Epps_Singleton_2sampResult[np.float32 | Any]: ...
 @overload  # ?d|1d ~f32, ?d ~f32  (workaround)
 def epps_singleton_2samp(
-    x: _AsF32StrictND | onp.ToJustFloat32Strict1D,
-    y: _AsF32StrictND,
+    x: _AsF32JustND | onp.ToJustFloat32Strict1D,
+    y: _AsF32JustND,
     t: onp.ToFloatND = (0.4, 0.8),
     *,
     axis: int = 0,
@@ -276,8 +276,8 @@ def cramervonmises_2samp[ArrayT: XPArray](
 ) -> CramerVonMisesResult[ArrayT]: ...
 @overload  # ?d +f64, ?d|1d +f64  (workaround)
 def cramervonmises_2samp(
-    x: _AsF64StrictND,
-    y: _AsF64StrictND | _AsF64Strict1D,
+    x: _AsF64JustND,
+    y: _AsF64JustND | _AsF64Strict1D,
     method: _CV2Method = "auto",
     *,
     axis: int = 0,
@@ -286,8 +286,8 @@ def cramervonmises_2samp(
 ) -> CramerVonMisesResult[np.float64 | Any]: ...
 @overload  # ?d|1d +f64, ?d +f64  (workaround)
 def cramervonmises_2samp(
-    x: _AsF64StrictND | _AsF64Strict1D,
-    y: _AsF64StrictND,
+    x: _AsF64JustND | _AsF64Strict1D,
+    y: _AsF64JustND,
     method: _CV2Method = "auto",
     *,
     axis: int = 0,
@@ -296,8 +296,8 @@ def cramervonmises_2samp(
 ) -> CramerVonMisesResult[np.float64 | Any]: ...
 @overload  # ?d ~f32, ?d|1d ~f32  (workaround)
 def cramervonmises_2samp(
-    x: _AsF32StrictND,
-    y: _AsF32StrictND | onp.ToJustFloat32Strict1D,
+    x: _AsF32JustND,
+    y: _AsF32JustND | onp.ToJustFloat32Strict1D,
     method: _CV2Method = "auto",
     *,
     axis: int = 0,
@@ -306,8 +306,8 @@ def cramervonmises_2samp(
 ) -> CramerVonMisesResult[np.float32 | Any]: ...
 @overload  # ?d|1d ~f32, ?d ~f32  (workaround)
 def cramervonmises_2samp(
-    x: _AsF32StrictND | onp.ToJustFloat32Strict1D,
-    y: _AsF32StrictND,
+    x: _AsF32JustND | onp.ToJustFloat32Strict1D,
+    y: _AsF32JustND,
     method: _CV2Method = "auto",
     *,
     axis: int = 0,

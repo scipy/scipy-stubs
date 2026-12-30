@@ -171,9 +171,9 @@ type _AsFloat32_1D = onp.ToArrayStrict1D[np.float32, np.float32 | np.float16]
 type _AsFloat32_2D = onp.ToArrayStrict2D[np.float32, np.float32 | np.float16]
 type _AsFloat32_ND = onp.ToArrayND[Never, np.float32 | np.float16]
 
-type _ToFloat64StrictND = onp.ArrayND[npc.floating64 | npc.floating32 | npc.floating16 | npc.integer | np.bool, JustAnyShape]
-type _AsFloat64StrictND = onp.ArrayND[npc.floating64 | npc.integer, JustAnyShape]
-type _AsFloat32StrictND = onp.ArrayND[np.float32, JustAnyShape]
+type _ToFloat64JustND = onp.ArrayND[npc.floating64 | npc.floating32 | npc.floating16 | npc.integer | np.bool, JustAnyShape]
+type _AsFloat64JustND = onp.ArrayND[npc.floating64 | npc.integer, JustAnyShape]
+type _AsFloat32JustND = onp.ArrayND[np.float32, JustAnyShape]
 
 type _JustMaxND[ScalarT: np.generic] = op.Just[onp.ArrayND[ScalarT]] | op.Just[ScalarT] | op.Just[float] | int
 type _ToGenericND[ScalarT: np.generic] = onp.ArrayND[ScalarT] | Sequence[onp.ArrayND[ScalarT] | ScalarT]
@@ -4434,10 +4434,10 @@ def f_oneway[ArrayT: XPArray](
 ) -> F_onewayResult[ArrayT]: ...
 @overload  # ?d +f64, ?d|1d +f64
 def f_oneway(
-    sample1: _AsFloat64StrictND,
-    sample2: _AsFloat64StrictND | _AsFloat64_1D,
+    sample1: _AsFloat64JustND,
+    sample2: _AsFloat64JustND | _AsFloat64_1D,
     /,
-    *samples: _AsFloat64StrictND | _AsFloat64_1D,
+    *samples: _AsFloat64JustND | _AsFloat64_1D,
     equal_var: bool = True,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
@@ -4445,10 +4445,10 @@ def f_oneway(
 ) -> F_onewayResult[np.float64 | Any]: ...
 @overload  # ?d|1d +f64, ?d +f64
 def f_oneway(
-    sample1: _AsFloat64StrictND | _AsFloat64_1D,
-    sample2: _AsFloat64StrictND,
+    sample1: _AsFloat64JustND | _AsFloat64_1D,
+    sample2: _AsFloat64JustND,
     /,
-    *samples: _AsFloat64StrictND | _AsFloat64_1D,
+    *samples: _AsFloat64JustND | _AsFloat64_1D,
     equal_var: bool = True,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
@@ -4456,10 +4456,10 @@ def f_oneway(
 ) -> F_onewayResult[np.float64 | Any]: ...
 @overload  # ?d f32, ?d f32
 def f_oneway(
-    sample1: _AsFloat32StrictND,
-    sample2: _AsFloat32StrictND | onp.ToJustFloat32Strict1D,
+    sample1: _AsFloat32JustND,
+    sample2: _AsFloat32JustND | onp.ToJustFloat32Strict1D,
     /,
-    *samples: _AsFloat32StrictND | onp.ToJustFloat32Strict1D,
+    *samples: _AsFloat32JustND | onp.ToJustFloat32Strict1D,
     equal_var: bool = True,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
@@ -4489,10 +4489,10 @@ def f_oneway(
 ) -> F_onewayResult[np.float32]: ...
 @overload  # ?d +f64, 2d|3d +f64
 def f_oneway(
-    sample1: _AsFloat64StrictND,
+    sample1: _AsFloat64JustND,
     sample2: _AsFloat64_2D | _AsFloat64_3D,
     /,
-    *samples: _AsFloat64StrictND | _AsFloat64_1D,
+    *samples: _AsFloat64JustND | _AsFloat64_1D,
     equal_var: bool = True,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
@@ -4501,9 +4501,9 @@ def f_oneway(
 @overload  # 2d|3d +f64, ?d  +f64
 def f_oneway(
     sample1: _AsFloat64_2D | _AsFloat64_3D,
-    sample2: _AsFloat64StrictND,
+    sample2: _AsFloat64JustND,
     /,
-    *samples: _AsFloat64StrictND | _AsFloat64_1D,
+    *samples: _AsFloat64JustND | _AsFloat64_1D,
     equal_var: bool = True,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
@@ -4511,10 +4511,10 @@ def f_oneway(
 ) -> F_onewayResult[onp.ArrayND[np.float64]]: ...
 @overload  # ?d ~f32, 2d|3d ~f32
 def f_oneway(
-    sample1: _AsFloat32StrictND,
+    sample1: _AsFloat32JustND,
     sample2: onp.ToJustFloat32Strict2D | onp.ToJustFloat32Strict3D,
     /,
-    *samples: _AsFloat32StrictND | onp.ToJustFloat32Strict1D,
+    *samples: _AsFloat32JustND | onp.ToJustFloat32Strict1D,
     equal_var: bool = True,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
@@ -4687,8 +4687,8 @@ def alexandergovern(
 ) -> AlexanderGovernResult[np.float64]: ...
 @overload  # ?d ~f64 | +integer
 def alexandergovern(
-    sample1: _AsFloat64StrictND,
-    sample2: _AsFloat64StrictND,
+    sample1: _AsFloat64JustND,
+    sample2: _AsFloat64JustND,
     /,
     *samples: _AsFloat64_ND,
     axis: int = 0,
@@ -4737,8 +4737,8 @@ def alexandergovern(
 ) -> AlexanderGovernResult[np.float32]: ...
 @overload  # ?d ~f32
 def alexandergovern(
-    sample1: _AsFloat32StrictND,
-    sample2: _AsFloat32StrictND,
+    sample1: _AsFloat32JustND,
+    sample2: _AsFloat32JustND,
     /,
     *samples: onp.ToJustFloat32_ND,
     axis: int = 0,
@@ -6134,7 +6134,7 @@ def power_divergence[ArrayT: XPArray](
 ) -> Power_divergenceResult[ArrayT]: ...
 @overload  # ?d +f64  (workaround)
 def power_divergence(
-    f_obs: _AsFloat64StrictND,
+    f_obs: _AsFloat64JustND,
     f_exp: float | _AsFloat64_ND | None = None,
     ddof: onp.ToInt = 0,
     axis: int = 0,
@@ -6145,7 +6145,7 @@ def power_divergence(
 ) -> Power_divergenceResult[np.float64 | Any]: ...
 @overload  # ?d ~f32  (workaround)
 def power_divergence(
-    f_obs: _AsFloat32StrictND,
+    f_obs: _AsFloat32JustND,
     f_exp: op.Just[float] | int | onp.ToJustFloat32_ND | None = None,
     ddof: int = 0,
     axis: int = 0,
@@ -6290,7 +6290,7 @@ def chisquare[ArrayT: XPArray](
 ) -> Power_divergenceResult[ArrayT]: ...
 @overload  # ?d +f64  (workaround)
 def chisquare(
-    f_obs: _AsFloat64StrictND,
+    f_obs: _AsFloat64JustND,
     f_exp: float | _AsFloat64_ND | None = None,
     ddof: onp.ToInt = 0,
     axis: int = 0,
@@ -6301,7 +6301,7 @@ def chisquare(
 ) -> Power_divergenceResult[np.float64 | Any]: ...
 @overload  # ?d ~f32  (workaround)
 def chisquare(
-    f_obs: _AsFloat32StrictND,
+    f_obs: _AsFloat32JustND,
     f_exp: op.Just[float] | int | onp.ToJustFloat32_ND | None = None,
     ddof: int = 0,
     axis: int = 0,
@@ -6447,7 +6447,7 @@ def ks_1samp[ArrayT: XPArray](
 ) -> KstestResult[ArrayT, ArrayT]: ...
 @overload  # ?d
 def ks_1samp(
-    x: _ToFloat64StrictND,
+    x: _ToFloat64JustND,
     cdf: _ToCDF,
     args: Sequence[object] = (),
     alternative: Alternative = "two-sided",
@@ -6604,8 +6604,8 @@ def ks_2samp[ArrayT: XPArray](
 ) -> KstestResult[ArrayT, ArrayT]: ...
 @overload  # ?d +f64, ?d|1d +f64
 def ks_2samp(
-    data1: _AsFloat64StrictND,
-    data2: _AsFloat64StrictND | _AsFloat64_1D,
+    data1: _AsFloat64JustND,
+    data2: _AsFloat64JustND | _AsFloat64_1D,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
     *,
@@ -6615,8 +6615,8 @@ def ks_2samp(
 ) -> KstestResult[np.float64 | Any, np.int8 | Any]: ...
 @overload  # ?d ~f32, ?d|1d ~f32
 def ks_2samp(
-    data1: _AsFloat32StrictND,
-    data2: _AsFloat32StrictND | onp.ToJustFloat32Strict1D,
+    data1: _AsFloat32JustND,
+    data2: _AsFloat32JustND | onp.ToJustFloat32Strict1D,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
     *,
@@ -6626,8 +6626,8 @@ def ks_2samp(
 ) -> KstestResult[np.float32 | Any, np.int8 | Any]: ...
 @overload  # ?d|1d +f64, ?d +f64
 def ks_2samp(
-    data1: _AsFloat64StrictND | _AsFloat64_1D,
-    data2: _AsFloat64StrictND,
+    data1: _AsFloat64JustND | _AsFloat64_1D,
+    data2: _AsFloat64JustND,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
     *,
@@ -6637,7 +6637,7 @@ def ks_2samp(
 ) -> KstestResult[np.float64 | Any, np.int8 | Any]: ...
 @overload  # ?d +f64, 2d|3d +f64
 def ks_2samp(
-    data1: _AsFloat64StrictND,
+    data1: _AsFloat64JustND,
     data2: _AsFloat64_2D | _AsFloat64_3D,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
@@ -6648,7 +6648,7 @@ def ks_2samp(
 ) -> _KstestResultN: ...
 @overload  # ?d ~f32, 2d|3d ~f32
 def ks_2samp(
-    data1: _AsFloat32StrictND,
+    data1: _AsFloat32JustND,
     data2: onp.ToJustFloat32Strict2D | onp.ToJustFloat32Strict3D,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
@@ -6660,7 +6660,7 @@ def ks_2samp(
 @overload  # 2d|3d +f64, ?d +f64
 def ks_2samp(
     data1: _AsFloat64_2D | _AsFloat64_3D,
-    data2: _AsFloat64StrictND,
+    data2: _AsFloat64JustND,
     alternative: Alternative = "two-sided",
     method: _KS2TestMethod = "auto",
     *,
@@ -6839,7 +6839,7 @@ def kstest[ArrayT: XPArray](
 ) -> KstestResult[ArrayT, ArrayT]: ...
 @overload  # 1-sample, ?d
 def kstest(
-    rvs: _ToFloat64StrictND,
+    rvs: _ToFloat64JustND,
     cdf: str | _ToCDF,
     args: Sequence[object] = (),
     N: int = 20,
@@ -7319,8 +7319,8 @@ def tiecorrect(rankvals: onp.ToFloatND) -> float: ...
 #
 @overload  # ?d, ?d|1d
 def ranksums(
-    x: _ToFloat64StrictND,
-    y: _ToFloat64StrictND | onp.ToFloat64Strict1D,
+    x: _ToFloat64JustND,
+    y: _ToFloat64JustND | onp.ToFloat64Strict1D,
     alternative: Alternative = "two-sided",
     *,
     axis: int = 0,
@@ -7329,8 +7329,8 @@ def ranksums(
 ) -> RanksumsResult[np.float64 | Any]: ...
 @overload  # ?d|1d, ?d
 def ranksums(
-    x: _ToFloat64StrictND | onp.ToFloat64Strict1D,
-    y: _ToFloat64StrictND,
+    x: _ToFloat64JustND | onp.ToFloat64Strict1D,
+    y: _ToFloat64JustND,
     alternative: Alternative = "two-sided",
     *,
     axis: int = 0,
@@ -7339,7 +7339,7 @@ def ranksums(
 ) -> RanksumsResult[np.float64 | Any]: ...
 @overload  # ?d, 2d|3d
 def ranksums(
-    x: _ToFloat64StrictND,
+    x: _ToFloat64JustND,
     y: onp.ToFloat64Strict2D | onp.ToFloat64Strict3D,
     alternative: Alternative = "two-sided",
     *,
@@ -7350,7 +7350,7 @@ def ranksums(
 @overload  # 2d|3d, ?d
 def ranksums(
     x: onp.ToFloat64Strict2D | onp.ToFloat64Strict3D,
-    y: _ToFloat64StrictND,
+    y: _ToFloat64JustND,
     alternative: Alternative = "two-sided",
     *,
     axis: int = 0,
@@ -7451,30 +7451,30 @@ def kruskal[ArrayT: XPArray](
 ) -> KruskalResult[ArrayT]: ...
 @overload  # ?d +f64, ?d|1d +f64
 def kruskal(
-    sample1: _AsFloat64StrictND,
-    sample2: _AsFloat64StrictND | _AsFloat64_1D,
+    sample1: _AsFloat64JustND,
+    sample2: _AsFloat64JustND | _AsFloat64_1D,
     /,
-    *samples: _AsFloat64StrictND | _AsFloat64_1D,
+    *samples: _AsFloat64JustND | _AsFloat64_1D,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
 ) -> KruskalResult[np.float64 | Any]: ...
 @overload  # ?d|1d +f64, ?d +f64
 def kruskal(
-    sample1: _AsFloat64StrictND | _AsFloat64_1D,
-    sample2: _AsFloat64StrictND,
+    sample1: _AsFloat64JustND | _AsFloat64_1D,
+    sample2: _AsFloat64JustND,
     /,
-    *samples: _AsFloat64StrictND | _AsFloat64_1D,
+    *samples: _AsFloat64JustND | _AsFloat64_1D,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
 ) -> KruskalResult[np.float64 | Any]: ...
 @overload  # ?d ~f32, ?d|1d ~f32
 def kruskal(
-    sample1: _AsFloat32StrictND,
-    sample2: _AsFloat32StrictND | onp.ToJustFloat32Strict1D,
+    sample1: _AsFloat32JustND,
+    sample2: _AsFloat32JustND | onp.ToJustFloat32Strict1D,
     /,
-    *samples: _AsFloat32StrictND | onp.ToJustFloat32Strict1D,
+    *samples: _AsFloat32JustND | onp.ToJustFloat32Strict1D,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
@@ -7501,10 +7501,10 @@ def kruskal(
 ) -> KruskalResult[np.float32]: ...
 @overload  # ?d +f64, 2d|3d +f64
 def kruskal(
-    sample1: _AsFloat64StrictND,
+    sample1: _AsFloat64JustND,
     sample2: _AsFloat64_2D | _AsFloat64_3D,
     /,
-    *samples: _AsFloat64StrictND | _AsFloat64_1D,
+    *samples: _AsFloat64JustND | _AsFloat64_1D,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
@@ -7512,19 +7512,19 @@ def kruskal(
 @overload  # 2d|3d +f64, ?d +f64
 def kruskal(
     sample1: _AsFloat64_2D | _AsFloat64_3D,
-    sample2: _AsFloat64StrictND,
+    sample2: _AsFloat64JustND,
     /,
-    *samples: _AsFloat64StrictND | _AsFloat64_1D,
+    *samples: _AsFloat64JustND | _AsFloat64_1D,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
 ) -> KruskalResult[onp.ArrayND[np.float64]]: ...
 @overload  # ?d ~f32, 2d|3d ~f32
 def kruskal(
-    sample1: _AsFloat32StrictND,
+    sample1: _AsFloat32JustND,
     sample2: onp.ToJustFloat32Strict2D | onp.ToJustFloat32Strict3D,
     /,
-    *samples: _AsFloat32StrictND | onp.ToJustFloat32Strict1D,
+    *samples: _AsFloat32JustND | onp.ToJustFloat32Strict1D,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
@@ -7685,9 +7685,9 @@ def friedmanchisquare(
 ) -> FriedmanchisquareResult[np.float64]: ...
 @overload  # ?d ~f64 | +integer
 def friedmanchisquare(
-    sample1: _AsFloat64StrictND,
-    sample2: _AsFloat64StrictND,
-    sample3: _AsFloat64StrictND,
+    sample1: _AsFloat64JustND,
+    sample2: _AsFloat64JustND,
+    sample3: _AsFloat64JustND,
     /,
     *samples: _AsFloat64_ND,
     axis: int = 0,
@@ -7751,9 +7751,9 @@ def friedmanchisquare(
 ) -> FriedmanchisquareResult[np.float32]: ...
 @overload  # ?d ~f32
 def friedmanchisquare(
-    sample1: _AsFloat32StrictND,
-    sample2: _AsFloat32StrictND,
-    sample3: _AsFloat32StrictND,
+    sample1: _AsFloat32JustND,
+    sample2: _AsFloat32JustND,
+    sample3: _AsFloat32JustND,
     /,
     *samples: onp.ToJustFloat32_ND,
     axis: int = 0,
@@ -7885,8 +7885,8 @@ def brunnermunzel[ArrayT: XPArray](
 ) -> BrunnerMunzelResult[ArrayT]: ...
 @overload  # ?d +f64, ?d|1d +f64
 def brunnermunzel(
-    x: _AsFloat64StrictND,
-    y: _AsFloat64StrictND | _AsFloat64_1D,
+    x: _AsFloat64JustND,
+    y: _AsFloat64JustND | _AsFloat64_1D,
     alternative: Alternative = "two-sided",
     distribution: L["t", "normal"] = "t",
     nan_policy: NanPolicy = "propagate",
@@ -7896,8 +7896,8 @@ def brunnermunzel(
 ) -> BrunnerMunzelResult[np.float64 | Any]: ...
 @overload  # ?d|1d +f64, ?d +f64
 def brunnermunzel(
-    x: _AsFloat64StrictND | _AsFloat64_1D,
-    y: _AsFloat64StrictND,
+    x: _AsFloat64JustND | _AsFloat64_1D,
+    y: _AsFloat64JustND,
     alternative: Alternative = "two-sided",
     distribution: L["t", "normal"] = "t",
     nan_policy: NanPolicy = "propagate",
@@ -7907,8 +7907,8 @@ def brunnermunzel(
 ) -> BrunnerMunzelResult[np.float64 | Any]: ...
 @overload  # ?d ~f32, ?d|1d ~f32
 def brunnermunzel(
-    x: _AsFloat32StrictND,
-    y: _AsFloat32StrictND | onp.ToJustFloat32Strict1D,
+    x: _AsFloat32JustND,
+    y: _AsFloat32JustND | onp.ToJustFloat32Strict1D,
     alternative: Alternative = "two-sided",
     distribution: L["t", "normal"] = "t",
     nan_policy: NanPolicy = "propagate",
@@ -7940,7 +7940,7 @@ def brunnermunzel(
 ) -> BrunnerMunzelResult[np.float32]: ...
 @overload  # ?d +f64, 2d|3d +f64
 def brunnermunzel(
-    x: _AsFloat64StrictND,
+    x: _AsFloat64JustND,
     y: _AsFloat64_2D | _AsFloat64_3D,
     alternative: Alternative = "two-sided",
     distribution: L["t", "normal"] = "t",
@@ -7952,7 +7952,7 @@ def brunnermunzel(
 @overload  # 2d|3d +f64, ?d +f64
 def brunnermunzel(
     x: _AsFloat64_2D | _AsFloat64_3D,
-    y: _AsFloat64StrictND,
+    y: _AsFloat64JustND,
     alternative: Alternative = "two-sided",
     distribution: L["t", "normal"] = "t",
     nan_policy: NanPolicy = "propagate",
@@ -7962,7 +7962,7 @@ def brunnermunzel(
 ) -> BrunnerMunzelResult[onp.ArrayND[np.float64]]: ...
 @overload  # ?d ~f32, 2d|3d ~f32
 def brunnermunzel(
-    x: _AsFloat32StrictND,
+    x: _AsFloat32JustND,
     y: onp.ToJustFloat32Strict2D | onp.ToJustFloat32Strict3D,
     alternative: Alternative = "two-sided",
     distribution: L["t", "normal"] = "t",
