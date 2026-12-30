@@ -12,7 +12,7 @@ from ._coo import coo_array, coo_matrix
 from ._csr import csr_array, csr_matrix
 from ._data import _data_matrix
 from ._matrix import spmatrix
-from ._typing import _ToShape2D, _ToShapeND, _ToSparseSeq
+from ._typing import _SeqMax2D, _ToShape2D, _ToShapeND
 from scipy._typing import to_number
 
 __all__ = ["dia_array", "dia_matrix", "isspmatrix_dia"]
@@ -243,7 +243,7 @@ class dia_matrix(_dia_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     def __init__(
         self: dia_matrix[np.float64],
         /,
-        arg1: _ToShape2D | _ToSparseSeq[op.Just[float]],
+        arg1: _ToShape2D | _SeqMax2D[op.Just[float]],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyFloat64DType | None = None,
         copy: bool = False,
@@ -279,7 +279,7 @@ class dia_matrix(_dia_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     def __init__(
         self: dia_matrix[np.bool],
         /,
-        arg1: _ToSparseSeq[bool],
+        arg1: _SeqMax2D[bool],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyBoolDType | None = None,
         copy: bool = False,
@@ -291,7 +291,7 @@ class dia_matrix(_dia_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     def __init__(
         self: dia_matrix[np.int_],
         /,
-        arg1: _ToSparseSeq[op.JustInt],
+        arg1: _SeqMax2D[op.JustInt],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyIntDType | None = None,
         copy: bool = False,
@@ -303,7 +303,7 @@ class dia_matrix(_dia_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     def __init__(
         self: dia_matrix[np.complex128],
         /,
-        arg1: _ToShape2D | _ToSparseSeq[op.JustComplex],
+        arg1: _ToShape2D | _SeqMax2D[op.JustComplex],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyComplex128DType | None = None,
         copy: bool = False,
