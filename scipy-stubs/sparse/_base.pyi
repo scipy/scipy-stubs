@@ -33,17 +33,13 @@ from ._dia import dia_array, dia_matrix
 from ._dok import dok_array, dok_matrix
 from ._lil import lil_array, lil_matrix
 from ._matrix import spmatrix as spmatrix
-from ._typing import _CanAsAny, _Format, _ToShapeND
+from ._typing import _1D, _2D, _AtLeast3D, _CanAsAny, _Format, _NeitherD, _ToShapeND
 from scipy._lib._sparse import SparseABC, issparse
 from scipy._typing import to_float64, to_floating, to_integer, to_number
 
 __all__ = ["SparseEfficiencyWarning", "SparseWarning", "issparse", "isspmatrix", "sparray"]
 
 ###
-
-type _1D = tuple[int]  # ruff: ignore[snake-case-type-alias]
-type _2D = tuple[int, int]  # ruff: ignore[snake-case-type-alias]
-type _AtLeast3D = tuple[int, int, int, *tuple[int, ...]]
 
 type _ToInt8 = np.int8 | np.bool
 type _ToInt16 = npc.integer16 | npc.integer8 | np.bool
@@ -76,7 +72,6 @@ type _ToCSRArray[ST: to_number, ShapeT: tuple[Any, ...]] = (
 )
 type _ToCSRMatrix[ST: to_number] = coo_matrix[ST] | csr_matrix[ST] | dia_matrix[ST] | dok_matrix[ST] | lil_matrix[ST]
 
-type _NeitherD = tuple[Never] | tuple[Never, Never]
 type _NonCSCArray2D[ST: to_number] = bsr_array[ST] | _ToCSRArray[ST, _2D]
 type _NonCSCMatrix[ST: to_number] = bsr_matrix[ST] | _ToCSRMatrix[ST]
 

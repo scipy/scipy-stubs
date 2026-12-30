@@ -10,11 +10,10 @@ from ._base import _CanAsFloat64, _CanDTypeAsAny, _spbase, sparray
 from ._coo import coo_array, coo_matrix
 from ._matrix import spmatrix
 from ._sputils import _ScalarLike
+from ._typing import _AtLeast3D
 from scipy._typing import to_number
 
 __all__: list[str] = []
-
-type _AtLeast3D = tuple[int, int, int, *tuple[int, ...]]
 
 _ScalarT_co = TypeVar("_ScalarT_co", bound=to_number, default=Any, covariant=True)
 _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, *tuple[int, ...]], default=tuple[Any, ...], covariant=True)

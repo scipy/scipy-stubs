@@ -1,7 +1,7 @@
 # NOTE(scipy-stubs): This module only exists `if typing.TYPE_CHECKING: ...`, and has no stable API.
 
 from collections.abc import Sequence
-from typing import Literal, Protocol, SupportsIndex, final, type_check_only
+from typing import Literal, Never, Protocol, SupportsIndex, final, type_check_only
 from typing_extensions import TypeVar
 
 import optype.numpy as onp
@@ -11,10 +11,14 @@ from ._base import _spbase, sparray
 from scipy._typing import to_number
 
 __all__ = (
+    "_1D",
+    "_2D",
+    "_AtLeast3D",
     "_CanAsAny",
     "_CanStack",
     "_CanStackAs",
     "_Format",
+    "_NeitherD",
     "_Sparse2D",
     "_ToIndices",
     "_ToShape1D",
@@ -25,6 +29,13 @@ __all__ = (
 ###
 
 type _Sparse2D[_ScalarT: to_number] = _spbase[_ScalarT, tuple[int, int]] | sparray[_ScalarT]
+
+type _1D = tuple[int]  # ruff: ignore[snake-case-type-alias]
+type _2D = tuple[int, int]  # ruff: ignore[snake-case-type-alias]
+type _AtLeast3D = tuple[int, int, int, *tuple[int, ...]]
+
+# workaround for the typing-spec non-conformance regarding overload behavior of mypy and pyright
+type _NeitherD = tuple[Never] | tuple[Never, Never]
 
 type _ToShape1D = tuple[SupportsIndex]  # ndim == 1
 type _ToShape2D = tuple[SupportsIndex, SupportsIndex]  # ndim == 2

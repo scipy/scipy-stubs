@@ -16,14 +16,12 @@ from ._csr import csr_array, csr_matrix
 from ._data import _data_matrix, _minmax_mixin
 from ._index import _ToSlice
 from ._matrix import spmatrix
-from ._typing import _ToIndices, _ToShape1D, _ToShape2D, _ToShapeND
+from ._typing import _AtLeast3D, _ToIndices, _ToShape1D, _ToShape2D, _ToShapeND
 from scipy._typing import IntLike, JustAnyShape, ShapeND, to_float64, to_number
 
 __all__ = ["coo_array", "coo_matrix", "isspmatrix_coo"]
 
 ###
-
-type _AtLeast3D = tuple[int, int, int, *tuple[int, ...]]
 
 type _ToData1D[ST: to_number] = tuple[onp.ArrayND[ST], tuple[_ToIndices]]
 type _ToData2D[ST: to_number, IndexT] = tuple[onp.ArrayND[ST], tuple[_ToIndices, _ToIndices] | list[IndexT]]

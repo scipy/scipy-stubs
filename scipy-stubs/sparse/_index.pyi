@@ -22,14 +22,12 @@ import optype.numpy.compat as npc
 from ._base import _spbase, sparray
 from ._coo import coo_array
 from ._matrix import spmatrix
+from ._typing import _1D, _2D
 from scipy._typing import IntLike, JustAnyShape, to_number
 
 ###
 
 type _ToNumber = SupportsIndex | SupportsInt | SupportsFloat | SupportsComplex | str | Buffer
-
-type _1D = tuple[int]  # ruff: ignore[snake-case-type-alias]
-type _2D = tuple[int, int]  # ruff: ignore[snake-case-type-alias]
 
 # 1d simple index
 type _ToIndex1 = IntLike | tuple[IntLike]
