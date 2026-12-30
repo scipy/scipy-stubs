@@ -2,22 +2,21 @@ from collections.abc import Callable, Generator, Sequence
 from typing import Concatenate, Final, Generic, Protocol, SupportsIndex, type_check_only
 from typing_extensions import TypeVar
 
-import numpy as np
 import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._vertex import VertexBase, VertexCacheBase
+from scipy._typing import Float1D
 from scipy.optimize._typing import Constraints
 
 ###
 
 type _Floats = onp.ToFloat
-type _Float1D = onp.Array1D[np.float64]
 type _FloatingND = onp.ArrayND[npc.floating | npc.integer]
 
-type _Fun0D = Callable[Concatenate[_Float1D, ...], onp.ToFloat]
-type _Fun1D = Callable[Concatenate[_Float1D, ...], onp.ToFloat1D]
+type _Fun0D = Callable[Concatenate[Float1D, ...], onp.ToFloat]
+type _Fun1D = Callable[Concatenate[Float1D, ...], onp.ToFloat1D]
 
 type _Location = _FloatingND | Sequence[float]
 type _Bounds = _FloatingND | Sequence[tuple[onp.ToFloat, onp.ToFloat]]

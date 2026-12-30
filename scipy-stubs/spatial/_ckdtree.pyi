@@ -6,7 +6,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import JustAnyShape
+from scipy._typing import Float1D, Float2D, JustAnyShape
 from scipy.sparse import coo_array, coo_matrix, dok_array, dok_matrix
 
 __all__ = ["cKDTree"]
@@ -15,12 +15,10 @@ __all__ = ["cKDTree"]
 
 type _Weights = onp.ToFloatND | tuple[onp.ToFloatND, onp.ToFloatND | None] | tuple[onp.ToFloatND | None, onp.ToFloatND]
 type _Indices = onp.Array1D[np.intp]
-type _Float1D = onp.Array1D[np.float64]
-type _Float2D = onp.Array2D[np.float64]
 
 _NodeT_co = TypeVar("_NodeT_co", bound=_KDTreeNode | None, default=_KDTreeNode | None, covariant=True)
-_BoxSizeT_co = TypeVar("_BoxSizeT_co", bound=_Float1D | None, default=_Float1D | None, covariant=True)
-_BoxSizeDataT_co = TypeVar("_BoxSizeDataT_co", bound=_Float1D | None, default=_Float1D | None, covariant=True)
+_BoxSizeT_co = TypeVar("_BoxSizeT_co", bound=Float1D | None, default=Float1D | None, covariant=True)
+_BoxSizeDataT_co = TypeVar("_BoxSizeDataT_co", bound=Float1D | None, default=Float1D | None, covariant=True)
 
 @type_check_only
 class _CythonMixin:
@@ -39,7 +37,7 @@ class _KDTreeNode(Protocol):
     @property
     def children(self, /) -> int: ...
     @property
-    def data_points(self, /) -> _Float2D: ...
+    def data_points(self, /) -> Float2D: ...
     @property
     def indices(self, /) -> _Indices: ...
     @property
@@ -65,7 +63,7 @@ class cKDTreeNode(_CythonMixin, _KDTreeNode, Generic[_NodeT_co]):
 @disjoint_base
 class cKDTree(_CythonMixin, Generic[_BoxSizeT_co, _BoxSizeDataT_co]):
     @property
-    def data(self, /) -> _Float2D: ...
+    def data(self, /) -> Float2D: ...
     @property
     def leafsize(self, /) -> int: ...
     @property
@@ -73,9 +71,9 @@ class cKDTree(_CythonMixin, Generic[_BoxSizeT_co, _BoxSizeDataT_co]):
     @property
     def n(self, /) -> int: ...
     @property
-    def maxes(self, /) -> _Float1D: ...
+    def maxes(self, /) -> Float1D: ...
     @property
-    def mins(self, /) -> _Float1D: ...
+    def mins(self, /) -> Float1D: ...
     @property
     def tree(self, /) -> cKDTreeNode: ...
     @property
@@ -100,7 +98,7 @@ class cKDTree(_CythonMixin, Generic[_BoxSizeT_co, _BoxSizeDataT_co]):
     ) -> None: ...
     @overload
     def __init__(
-        self: cKDTree[_Float1D, _Float1D],
+        self: cKDTree[Float1D, Float1D],
         /,
         data: onp.ToFloat2D,
         leafsize: onp.ToInt = 16,

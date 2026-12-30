@@ -13,8 +13,15 @@ from optype.dlpack import CanDLPackDevice
 
 __all__ = [
     "CanStack",
+    "Complex1D",
+    "Complex2D",
+    "ComplexND",
     "ExitMixin",
+    "Float1D",
+    "Float2D",
+    "Float3D",
     "FloatLike",
+    "FloatND",
     "Fn1",
     "Fn2",
     "IntLike",
@@ -85,3 +92,11 @@ type Fn2[In1T, In2T, OutT] = Callable[Concatenate[In1T, In2T, ...], OutT] | Call
 
 type IntLike = int | npc.integer
 type FloatLike = float | npc.floating
+
+type Float1D = onp.Array1D[np.float64]
+type Float2D = onp.Array2D[np.float64]
+type Float3D = onp.Array3D[np.float64]
+type FloatND = onp.ArrayND[np.float64]
+type Complex1D = onp.Array1D[np.complex128]
+type Complex2D = onp.Array2D[np.complex128]
+type ComplexND = onp.ArrayND[np.complex128]

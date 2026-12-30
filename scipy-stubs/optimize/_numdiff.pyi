@@ -6,7 +6,7 @@ import optype.numpy as onp
 
 from ._optimize import _DoesMap
 from ._typing import FDMethod
-from scipy._typing import ToFloatMax1D
+from scipy._typing import Float1D, ToFloatMax1D
 from scipy.sparse import csr_array, sparray, spmatrix
 from scipy.sparse.linalg import LinearOperator
 
@@ -14,15 +14,13 @@ from scipy.sparse.linalg import LinearOperator
 
 type _ToSparse = spmatrix | sparray
 
-type _Float1D = onp.Array1D[np.float64]
-
 type _ToFloatMatrix = onp.ToFloat2D | _ToSparse
 
 type _ToIntMatrix = onp.ToInt2D | _ToSparse
 type _Sparsity = _ToIntMatrix | tuple[_ToIntMatrix, onp.ToFloat1D]
 
-type _Fun = Callable[Concatenate[_Float1D, ...], ToFloatMax1D]
-type _Jac = Callable[Concatenate[_Float1D, ...], onp.ToFloat1D | _ToFloatMatrix]
+type _Fun = Callable[Concatenate[Float1D, ...], ToFloatMax1D]
+type _Jac = Callable[Concatenate[Float1D, ...], onp.ToFloat1D | _ToFloatMatrix]
 
 @type_check_only
 class _InfoDict(TypedDict):
@@ -48,7 +46,7 @@ def approx_derivative(
     kwargs: Mapping[str, object] | None = None,
     full_output: onp.ToFalse = False,
     workers: int | _DoesMap | None = None,
-) -> _Float1D | onp.Array2D[np.float64]: ...
+) -> Float1D | onp.Array2D[np.float64]: ...
 @overload  # sparsity: <given>, as_linear_operator: False (default), full_output: False (default)
 def approx_derivative(
     fun: _Fun,
@@ -99,7 +97,7 @@ def approx_derivative(
     *,
     full_output: onp.ToTrue,
     workers: int | _DoesMap | None = None,
-) -> tuple[_Float1D | onp.Array2D[np.float64], _InfoDict]: ...
+) -> tuple[Float1D | onp.Array2D[np.float64], _InfoDict]: ...
 @overload  # sparsity: <given>, as_linear_operator: False (default), full_output: True
 def approx_derivative(
     fun: _Fun,

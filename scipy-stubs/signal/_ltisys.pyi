@@ -7,7 +7,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._lti_conversion import _DiscretizeMethod
-from scipy._typing import ToComplexMax1D, ToComplexMax2D, ToFloatMax1D, ToFloatMax2D, Tuple3, Tuple4
+from scipy._typing import Float1D, Float2D, ToComplexMax1D, ToComplexMax2D, ToFloatMax1D, ToFloatMax2D, Tuple3, Tuple4
 
 __all__ = [
     "StateSpace",
@@ -45,11 +45,6 @@ type _ToFloatMaxND = float | npc.floating | npc.integer | onp.ArrayND[npc.floati
 type _ToComplexMaxND = complex | npc.number | onp.ArrayND[npc.number]
 
 type _Array12D[ScalarT: np.generic] = onp.ArrayND[ScalarT, tuple[int] | tuple[int, int]]
-
-type _Float1D = onp.Array1D[_Float]
-type _Float64_1D = onp.Array1D[np.float64]
-type _Float64_2D = onp.Array2D[np.float64]
-type _Complex1D = onp.Array1D[_Complex]
 
 type _ToComplex12D = onp.ToComplex1D | onp.ToComplex2D
 type _ToC128Max1D = onp.ToComplex128 | onp.ToComplex128_1D
@@ -278,7 +273,7 @@ class dlti(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Generic[_ZerosT
     #
     def output(
         self, /, u: ToFloatMax2D | None, t: onp.ToFloat1D | None, x0: ToFloatMax1D | None = None
-    ) -> tuple[_Float64_1D, _Float64_2D] | tuple[_Float64_1D, _Float64_2D, _Float64_2D]: ...
+    ) -> tuple[Float1D, Float2D] | tuple[Float1D, Float2D, Float2D]: ...
     def impulse(
         self, /, x0: ToFloatMax1D | None = None, t: onp.ToFloat1D | None = None, n: int | None = None
     ) -> tuple[onp.Array1D[np.float64], tuple[onp.Array2D[np.float64], ...]]: ...
@@ -431,7 +426,7 @@ class TransferFunctionDiscrete(
     @override
     def output(
         self, /, u: ToFloatMax2D | None, t: onp.ToFloat1D | None, x0: ToFloatMax1D | None = None
-    ) -> tuple[_Float64_1D, _Float64_2D]: ...
+    ) -> tuple[Float1D, Float2D]: ...
 
     #
     @override
@@ -650,7 +645,7 @@ class ZerosPolesGainDiscrete(
     @override
     def output(
         self, /, u: ToFloatMax2D | None, t: onp.ToFloat1D | None, x0: ToFloatMax1D | None = None
-    ) -> tuple[_Float64_1D, _Float64_2D]: ...
+    ) -> tuple[Float1D, Float2D]: ...
 
     #
     @overload  # ~integer
@@ -930,7 +925,7 @@ class StateSpaceDiscrete(
     @override
     def output(
         self, /, u: ToFloatMax2D | None, t: onp.ToFloat1D | None, x0: ToFloatMax1D | None = None
-    ) -> tuple[_Float64_1D, _Float64_2D, _Float64_2D]: ...
+    ) -> tuple[Float1D, Float2D, Float2D]: ...
 
     #
     @override
@@ -943,7 +938,7 @@ class StateSpaceDiscrete(
 # NOTE: Only used as return type of `place_poles`.
 @final
 class Bunch(Generic[_RequestedPolesT_co]):
-    gain_matrix: _Float64_2D
+    gain_matrix: Float2D
     computed_poles: onp.Array1D[np.complex128]
     requested_poles: onp.Array1D[_RequestedPolesT_co]
     X: onp.Array2D[np.float64 | np.complex128]  # float64 iff `B` is square and full-rank
@@ -1092,7 +1087,7 @@ def bode(
     n: int = 100,
 ) -> tuple[onp.Array1D[np.float64 | Any], onp.Array1D[np.float64], onp.Array1D[np.float64]]: ...
 @overload
-def bode(system: lti | _ToLTIInexact, w: onp.ToFloat1D | None = None, n: int = 100) -> Tuple3[_Float1D]: ...
+def bode(system: lti | _ToLTIInexact, w: onp.ToFloat1D | None = None, n: int = 100) -> Tuple3[onp.Array1D[_Float]]: ...
 
 #
 @overload
@@ -1107,7 +1102,9 @@ def freqresp(
     n: int = 10_000,
 ) -> tuple[onp.Array1D[np.float64 | Any], onp.Array1D[np.complex128]]: ...
 @overload
-def freqresp(system: lti | _ToLTIInexact, w: onp.ToFloat1D | None = None, n: int = 10_000) -> tuple[_Float1D, _Complex1D]: ...
+def freqresp(
+    system: lti | _ToLTIInexact, w: onp.ToFloat1D | None = None, n: int = 10_000
+) -> tuple[onp.Array1D[_Float], onp.Array1D[_Complex]]: ...
 
 #
 
@@ -1115,18 +1112,18 @@ def freqresp(system: lti | _ToLTIInexact, w: onp.ToFloat1D | None = None, n: int
 @overload
 def dlsim(
     system: StateSpaceDiscrete | _ToSSDisc, u: ToFloatMax2D | None, t: onp.ToFloat1D | None = None, x0: ToFloatMax1D | None = None
-) -> tuple[_Float64_1D, _Float64_2D, _Float64_2D]: ...
+) -> tuple[Float1D, Float2D, Float2D]: ...
 @overload
 def dlsim(
     system: TransferFunctionDiscrete | ZerosPolesGainDiscrete | _ToTFDisc | _ToZPKDisc,
     u: ToFloatMax2D | None,
     t: onp.ToFloat1D | None = None,
     x0: ToFloatMax1D | None = None,
-) -> tuple[_Float64_1D, _Float64_2D]: ...
+) -> tuple[Float1D, Float2D]: ...
 @overload
 def dlsim(
     system: dlti, u: ToFloatMax2D | None, t: onp.ToFloat1D | None = None, x0: ToFloatMax1D | None = None
-) -> tuple[_Float64_1D, _Float64_2D, *tuple[Any, ...]]: ...
+) -> tuple[Float1D, Float2D, *tuple[Any, ...]]: ...
 
 #
 def dimpulse(

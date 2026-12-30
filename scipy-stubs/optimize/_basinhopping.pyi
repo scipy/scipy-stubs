@@ -9,24 +9,23 @@ import optype.numpy as onp
 from ._minimize import OptimizeResult as _MinimizeResult
 from ._optimize import OptimizeResult as _OptimizeResult
 from ._typing import MinimizerKwargs, MinimizerKwargsJac
-from scipy._typing import Fn1
+from scipy._typing import Float1D, Fn1
 
 __all__ = ["basinhopping"]
 
 ###
 
 type _Float = float | np.float64
-type _Float1D = onp.Array1D[np.float64]
 
-type _Fun1D[RT] = Fn1[_Float1D, RT]
-type _CallbackFun[FloatT: onp.ToFloat | onp.ToFloatND] = Callable[[_Float1D, FloatT, bool], Unused]
+type _Fun1D[RT] = Fn1[Float1D, RT]
+type _CallbackFun[FloatT: onp.ToFloat | onp.ToFloatND] = Callable[[Float1D, FloatT, bool], Unused]
 
 _FT_contra = TypeVar("_FT_contra", bound=onp.ToFloat | onp.ToFloatND, contravariant=True)
 
 @type_check_only
 class _AcceptTestFun(Protocol[_FT_contra]):
     def __call__(
-        self, /, *, f_new: _FT_contra, x_new: _Float1D, f_old: _FT_contra, x_old: _Float1D
+        self, /, *, f_new: _FT_contra, x_new: Float1D, f_old: _FT_contra, x_old: Float1D
     ) -> onp.ToBool | Literal["force accept"]: ...
 
 @type_check_only
@@ -34,7 +33,7 @@ class _BasinhoppingResult(_OptimizeResult):
     minimization_failures: int
     lowest_optimization_result: _MinimizeResult
 
-    x: _Float1D
+    x: Float1D
     fun: _Float
 
     message: list[str]
@@ -55,7 +54,7 @@ def basinhopping(
     T: onp.ToFloat = 1.0,
     stepsize: onp.ToFloat = 0.5,
     minimizer_kwargs: MinimizerKwargs | dict[str, Any] | None = None,
-    take_step: Callable[[_Float1D], onp.ToFloat | onp.ToFloat1D] | None = None,
+    take_step: Callable[[Float1D], onp.ToFloat | onp.ToFloat1D] | None = None,
     accept_test: _AcceptTestFun[float] | _AcceptTestFun[np.float64] | None = None,
     callback: _CallbackFun[float] | _CallbackFun[np.float64] | None = None,
     interval: onp.ToJustInt = 50,
@@ -75,7 +74,7 @@ def basinhopping(
     stepsize: onp.ToFloat = 0.5,
     *,
     minimizer_kwargs: MinimizerKwargsJac | dict[str, Any],
-    take_step: Callable[[_Float1D], onp.ToFloat | onp.ToFloat1D] | None = None,
+    take_step: Callable[[Float1D], onp.ToFloat | onp.ToFloat1D] | None = None,
     accept_test: _AcceptTestFun[float] | _AcceptTestFun[np.float64] | None = None,
     callback: _CallbackFun[float] | _CallbackFun[np.float64] | None = None,
     interval: onp.ToJustInt = 50,
@@ -94,7 +93,7 @@ def basinhopping(
     T: onp.ToFloat = 1.0,
     stepsize: onp.ToFloat = 0.5,
     minimizer_kwargs: MinimizerKwargs | MinimizerKwargsJac | dict[str, Any] | None = None,
-    take_step: Callable[[_Float1D], onp.ToFloat | onp.ToFloat1D] | None = None,
+    take_step: Callable[[Float1D], onp.ToFloat | onp.ToFloat1D] | None = None,
     accept_test: _AcceptTestFun[float] | _AcceptTestFun[np.float64] | None = None,
     callback: _CallbackFun[float] | _CallbackFun[np.float64] | None = None,
     interval: onp.ToJustInt = 50,

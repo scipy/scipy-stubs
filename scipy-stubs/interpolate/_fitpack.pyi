@@ -5,7 +5,7 @@ from typing import Any, Literal as L, final
 import numpy as np
 import optype.numpy as onp
 
-type _Float1D = onp.Array1D[np.float64]
+from scipy._typing import Float1D
 
 ###
 
@@ -22,7 +22,7 @@ def bispeu(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
     /,
-) -> tuple[_Float1D, int]: ...
+) -> tuple[Float1D, int]: ...
 
 #
 def bispev(
@@ -34,7 +34,7 @@ def bispev(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
     /,
-) -> tuple[_Float1D, int]: ...
+) -> tuple[Float1D, int]: ...
 
 #
 def splev(
@@ -44,7 +44,7 @@ def splev(
     x: onp.ToFloat1D,
     e: L[0, 1, 2, 3] = 0,
     /,
-) -> tuple[_Float1D, int]: ...
+) -> tuple[Float1D, int]: ...
 
 #
 def splder(
@@ -55,7 +55,7 @@ def splder(
     nu: int = 1,  # 0 <= nu <= k < len(c)
     e: L[0, 1, 2, 3] = 0,
     /,
-) -> tuple[_Float1D, int]: ...
+) -> tuple[Float1D, int]: ...
 
 #
 def splint(
@@ -65,7 +65,7 @@ def splint(
     a: onp.ToFloat | onp.ToFloatND,
     b: onp.ToFloat | onp.ToFloatND,
     /,
-) -> tuple[float, _Float1D]: ...
+) -> tuple[float, Float1D]: ...
 
 #
 def sproot(
@@ -73,7 +73,7 @@ def sproot(
     c: onp.ToFloat1D,  # len(c) >= len(t) - 4
     mest: int = -1,  # mest = 3 * (len(t) - 7)
     /,
-) -> tuple[_Float1D, int, int]: ...
+) -> tuple[Float1D, int, int]: ...
 
 #
 def spalde(
@@ -82,7 +82,7 @@ def spalde(
     k1: int,
     x: onp.ToFloat | onp.ToFloatND,
     /,
-) -> tuple[_Float1D, int]: ...
+) -> tuple[Float1D, int]: ...
 
 #
 def fpchec(x: onp.ToFloat1D, t: onp.ToFloat1D, k: int, /) -> int: ...
@@ -111,7 +111,7 @@ def pardtc(
     nux: L[0, 1, 2, 3, 4],  # 0 <= nux < kx
     nuy: L[0, 1, 2, 3, 4],  # 0 <= nux < ky
     /,
-) -> tuple[_Float1D, int]: ...
+) -> tuple[Float1D, int]: ...
 
 #
 def pardeu(
@@ -125,7 +125,7 @@ def pardeu(
     x: onp.ToFloat1D,
     y: onp.ToFloat1D,
     /,
-) -> tuple[_Float1D, int]: ...
+) -> tuple[Float1D, int]: ...
 
 #
 def dblint(
@@ -156,7 +156,7 @@ def curfit(
     wrk: onp.ToFloat1D,
     iwrk: onp.ToInt1D,
     /,
-) -> tuple[int, _Float1D, _Float1D, float, int]: ...
+) -> tuple[int, Float1D, Float1D, float, int]: ...
 
 #
 def percur(
@@ -171,7 +171,7 @@ def percur(
     wrk: onp.ToFloat1D,
     iwrk: onp.ToInt1D,
     /,
-) -> tuple[int, _Float1D, _Float1D, float, int]: ...
+) -> tuple[int, Float1D, Float1D, float, int]: ...
 
 #
 def surfit_lsq(
@@ -193,7 +193,7 @@ def surfit_lsq(
     tx: onp.Array1D[np.float64],
     ty: onp.Array1D[np.float64],
     /,
-) -> tuple[_Float1D, float, int]: ...
+) -> tuple[Float1D, float, int]: ...
 
 #
 def surfit_smth(
@@ -213,7 +213,7 @@ def surfit_smth(
     nmax: int,
     eps: float,
     /,
-) -> tuple[int, _Float1D, int, _Float1D, _Float1D, float, int]: ...
+) -> tuple[int, Float1D, int, Float1D, Float1D, float, int]: ...
 
 #
 def surfit(
@@ -235,7 +235,7 @@ def surfit(
     eps: float,
     wrk: onp.ToFloat1D,
     /,
-) -> tuple[int, _Float1D, int, _Float1D, _Float1D, float, int, _Float1D]: ...
+) -> tuple[int, Float1D, int, Float1D, Float1D, float, int, Float1D]: ...
 
 #
 def regrid(
@@ -256,7 +256,7 @@ def regrid(
     wrk: onp.ToFloat1D,
     iwrk: onp.ToInt1D,
     /,
-) -> tuple[int, _Float1D, int, _Float1D, _Float1D, float, int]: ...
+) -> tuple[int, Float1D, int, Float1D, Float1D, float, int]: ...
 
 #
 def sphere(
@@ -268,14 +268,14 @@ def sphere(
     s: float,
     ntest: int,
     npest: int,
-    tt: _Float1D | None,
-    tp: _Float1D | None,
+    tt: Float1D | None,
+    tp: Float1D | None,
     eps: float,
     wrk1: onp.ToFloat1D,
     wrk2: onp.ToFloat1D,
     iwrk: onp.ToInt1D,
     /,
-) -> tuple[int, _Float1D, int, _Float1D, _Float1D, float, int]: ...
+) -> tuple[int, Float1D, int, Float1D, Float1D, float, int]: ...
 
 #
 def spgrid(
@@ -290,7 +290,7 @@ def spgrid(
     nuest: int,
     nvest: int,
     /,
-) -> tuple[int, _Float1D, int, _Float1D, _Float1D, float, int]: ...
+) -> tuple[int, Float1D, int, Float1D, Float1D, float, int]: ...
 
 #
 def parcur(
@@ -309,7 +309,7 @@ def parcur(
     iwrk: onp.ToInt1D,
     per: int,
     /,
-) -> tuple[_Float1D, _Float1D, dict[str, Any]]: ...
+) -> tuple[Float1D, Float1D, dict[str, Any]]: ...
 
 #
-def insert(iopt: int, t: onp.ToFloat1D, c: onp.ToFloat1D, k: int, x: float, nest: int, /) -> tuple[_Float1D, _Float1D, int]: ...
+def insert(iopt: int, t: onp.ToFloat1D, c: onp.ToFloat1D, k: int, x: float, nest: int, /) -> tuple[Float1D, Float1D, int]: ...

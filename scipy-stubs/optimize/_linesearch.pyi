@@ -3,7 +3,7 @@ from collections.abc import Callable
 import numpy as np
 import optype.numpy as onp
 
-from scipy._typing import Fn1, ToFloat0D
+from scipy._typing import Float1D, Fn1, ToFloat0D
 
 __all__ = [
     "LineSearchWarning",
@@ -17,9 +17,8 @@ __all__ = [
 ###
 
 type _Float = float | np.float64
-type _Float1D = onp.Array1D[np.float64]
 
-type _Fun1D[RT] = Fn1[_Float1D, RT]
+type _Fun1D[RT] = Fn1[Float1D, RT]
 
 ###
 
@@ -39,7 +38,7 @@ def line_search_wolfe1(
     amax: onp.ToJustInt = 50,
     amin: onp.ToFloat = 1e-08,
     xtol: onp.ToFloat = 1e-14,
-) -> tuple[_Float | None, int, int, _Float | None, _Float, _Float1D]: ...
+) -> tuple[_Float | None, int, int, _Float | None, _Float, Float1D]: ...
 
 # NOTE: exported as `scipy.optimize.line_search`
 def line_search_wolfe2(
@@ -54,9 +53,9 @@ def line_search_wolfe2(
     c1: onp.ToFloat = 1e-4,
     c2: onp.ToFloat = 0.9,
     amax: onp.ToFloat | None = None,
-    extra_condition: Callable[[float, _Float1D, float, _Float1D], onp.ToBool] | None = None,
+    extra_condition: Callable[[float, Float1D, float, Float1D], onp.ToBool] | None = None,
     maxiter: onp.ToJustInt = 10,
-) -> tuple[_Float | None, int, int, _Float | None, _Float, _Float1D | None]: ...
+) -> tuple[_Float | None, int, int, _Float | None, _Float, Float1D | None]: ...
 
 #
 def line_search_armijo(

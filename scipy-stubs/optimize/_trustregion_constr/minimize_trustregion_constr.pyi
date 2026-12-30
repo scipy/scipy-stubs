@@ -5,6 +5,7 @@ import numpy as np
 import optype.numpy as onp
 
 from .canonical_constraint import CanonicalConstraint
+from scipy._typing import Float1D, Float2D, FloatND
 from scipy.optimize._constraints import Bounds, LinearConstraint, NonlinearConstraint, PreparedConstraint
 from scipy.optimize._optimize import OptimizeResult as _OptimizeResult, _DoesMap
 from scipy.sparse import sparray, spmatrix
@@ -15,15 +16,12 @@ from scipy.sparse.linalg import LinearOperator
 type _StopCond = Literal[0, 1, 2, 3, 4]
 
 type _Float = float | np.float64
-type _Float1D = onp.Array1D[np.float64]
-type _Float2D = onp.Array2D[np.float64]
-type _FloatND = onp.ArrayND[np.float64]
 type _Sparse = spmatrix | sparray
-type _Matrix = _Float2D | _Sparse
+type _Matrix = Float2D | _Sparse
 
-type _HessPFunc = Callable[Concatenate[_Float1D, _Float1D, ...], _Float1D]
-type _ObjectiveHessFunc = Callable[[_Float1D], _Matrix]
-type _ConstraintsHessFunc = Callable[[_Float1D, _Float1D, _Float1D], _Matrix]
+type _HessPFunc = Callable[Concatenate[Float1D, Float1D, ...], Float1D]
+type _ObjectiveHessFunc = Callable[[Float1D], _Matrix]
+type _ConstraintsHessFunc = Callable[[Float1D, Float1D, Float1D], _Matrix]
 
 @type_check_only
 class _CGInfo(TypedDict):
@@ -34,7 +32,7 @@ class _CGInfo(TypedDict):
 @type_check_only
 class _Objective(Protocol):
     f: _Float
-    g: _Float1D
+    g: Float1D
     nfev: int
     njev: int
     nhev: int
@@ -44,12 +42,12 @@ class _Objective(Protocol):
 TERMINATION_MESSAGES: dict[Literal[0, 1, 2, 3], str]  # undocumented
 
 class OptimizeResult(_OptimizeResult):
-    x: _Float1D
+    x: Float1D
     optimality: _Float
     const_violation: _Float
     fun: _Float
-    grad: _Float1D
-    lagrangian_grad: _Float1D
+    grad: Float1D
+    lagrangian_grad: Float1D
     nit: int
     nfev: int
     njev: int
@@ -58,7 +56,7 @@ class OptimizeResult(_OptimizeResult):
     method: Literal["equality_constrained_sqp", "tr_interior_point"]
     constr: list[_Float]
     jac: list[_Matrix]
-    v: list[_FloatND]
+    v: list[FloatND]
     constr_nfev: list[int]
     constr_njev: list[int]
     constr_nhev: list[int]
@@ -77,7 +75,7 @@ class HessianLinearOperator:
     hessp: Final[_HessPFunc]
 
     def __init__(self, /, hessp: _HessPFunc, n: int) -> None: ...
-    def __call__(self, /, x: _Float1D, *args: object) -> LinearOperator: ...
+    def __call__(self, /, x: Float1D, *args: object) -> LinearOperator: ...
 
 # undocumented
 class LagrangianHessian:
@@ -86,12 +84,12 @@ class LagrangianHessian:
     constraints_hess: Final[_ConstraintsHessFunc]
 
     def __init__(self, /, n: int, objective_hess: _ObjectiveHessFunc, constraints_hess: _ConstraintsHessFunc) -> None: ...
-    def __call__(self, /, x: _Float1D, v_eq: _Float1D, v_ineq: _Float1D | None = None) -> LinearOperator: ...
+    def __call__(self, /, x: Float1D, v_eq: Float1D, v_ineq: Float1D | None = None) -> LinearOperator: ...
 
 # undocumented
 def update_state_sqp(
     state: OptimizeResult,
-    x: _Float1D,
+    x: Float1D,
     last_iteration_failed: bool,
     objective: _Objective,
     prepared_constraints: Iterable[CanonicalConstraint | PreparedConstraint],
@@ -104,7 +102,7 @@ def update_state_sqp(
 # undocumented
 def update_state_ip(
     state: OptimizeResult,
-    x: _Float1D,
+    x: Float1D,
     last_iteration_failed: bool,
     objective: _Objective,
     prepared_constraints: Iterable[CanonicalConstraint | PreparedConstraint],
@@ -118,11 +116,11 @@ def update_state_ip(
 
 #
 def _minimize_trustregion_constr(
-    fun: Callable[Concatenate[_Float1D, ...], _Float],
+    fun: Callable[Concatenate[Float1D, ...], _Float],
     x0: onp.ToFloat1D,
     args: tuple[object, ...],
-    grad: Callable[Concatenate[_Float1D, ...], onp.ToFloat1D] | None,
-    hess: Callable[Concatenate[_Float1D, ...], onp.ToFloat2D | _Sparse | LinearOperator] | None,
+    grad: Callable[Concatenate[Float1D, ...], onp.ToFloat1D] | None,
+    hess: Callable[Concatenate[Float1D, ...], onp.ToFloat2D | _Sparse | LinearOperator] | None,
     hessp: _HessPFunc | None,
     bounds: Bounds | None,
     constraints: LinearConstraint | NonlinearConstraint | None,

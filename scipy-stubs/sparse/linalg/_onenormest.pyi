@@ -4,13 +4,13 @@ import numpy as np
 import optype.numpy as onp
 
 from ._interface import LinearOperator
+from scipy._typing import Float1D
 from scipy.sparse._base import _spbase
 
 __all__ = ["onenormest"]
 
 ###
 
-type _Float1D = onp.Array1D[np.float64]
 type _ToMatrix = onp.ToComplex2D | LinearOperator | _spbase
 
 #
@@ -30,16 +30,16 @@ def onenormest(
 @overload  # compute_v: truthy  (positional), compute_w: falsy
 def onenormest(
     A: _ToMatrix, t: onp.ToInt, itmax: onp.ToInt, compute_v: onp.ToTrue, compute_w: onp.ToFalse = False
-) -> tuple[np.float64, _Float1D]: ...
+) -> tuple[np.float64, Float1D]: ...
 @overload  # compute_v: truthy  (keyword), compute_w: falsy
 def onenormest(
     A: _ToMatrix, t: onp.ToInt = 2, itmax: onp.ToInt = 5, *, compute_v: onp.ToTrue, compute_w: onp.ToFalse = False
-) -> tuple[np.float64, _Float1D]: ...
+) -> tuple[np.float64, Float1D]: ...
 @overload  # compute_v: truthy  (positional), compute_w: truthy
 def onenormest(
     A: _ToMatrix, t: onp.ToInt, itmax: onp.ToInt, compute_v: onp.ToTrue, compute_w: onp.ToTrue
-) -> tuple[np.float64, _Float1D, onp.Array1D[np.float64 | Any]]: ...
+) -> tuple[np.float64, Float1D, onp.Array1D[np.float64 | Any]]: ...
 @overload  # compute_v: truthy  (keyword), compute_w: truthy
 def onenormest(
     A: _ToMatrix, t: onp.ToInt = 2, itmax: onp.ToInt = 5, *, compute_v: onp.ToTrue, compute_w: onp.ToTrue
-) -> tuple[np.float64, _Float1D, onp.Array1D[np.float64 | Any]]: ...
+) -> tuple[np.float64, Float1D, onp.Array1D[np.float64 | Any]]: ...

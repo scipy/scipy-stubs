@@ -7,18 +7,15 @@ import optype.numpy.compat as npc
 
 from ._signaltools import _ToWindowOrArray, _TrendType
 from .windows._windows import _ToWindow
-from scipy._typing import XPArray
+from scipy._typing import ComplexND, Float1D, FloatND, XPArray
 
 __all__ = ["check_COLA", "check_NOLA", "coherence", "csd", "istft", "lombscargle", "periodogram", "spectrogram", "stft", "welch"]
 
 ###
 
-type _float64_1d = onp.Array1D[np.float64]  # ruff: ignore[snake-case-type-alias]
 type _float32_nd = onp.ArrayND[np.float32]  # ruff: ignore[snake-case-type-alias]
-type _float64_nd = onp.ArrayND[np.float64]  # ruff: ignore[snake-case-type-alias]
 type _float80_nd = onp.ArrayND[np.float96 | np.float128]  # ruff: ignore[snake-case-type-alias]
 type _complex64_nd = onp.ArrayND[np.complex64]  # ruff: ignore[snake-case-type-alias]
-type _complex128_nd = onp.ArrayND[np.complex128]  # ruff: ignore[snake-case-type-alias]
 type _complex160_nd = onp.ArrayND[np.complex192 | np.complex256]  # ruff: ignore[snake-case-type-alias]
 
 type _ToInexact32ND = onp.ToArrayND[npc.inexact32, npc.inexact32 | npc.floating16 | npc.integer16 | npc.integer8 | np.bool]
@@ -53,7 +50,7 @@ def lombscargle(
     normalize: Literal["power", "normalize"] | bool = False,
     weights: onp.ToFloat1D | None = None,
     floating_mean: bool = False,
-) -> _float64_1d: ...
+) -> Float1D: ...
 @overload  # normalize="amplitude"
 def lombscargle(
     x: onp.ToFloat1D,
@@ -90,7 +87,7 @@ def periodogram(
     return_onesided: bool = True,
     scaling: _Scaling = "density",
     axis: int = -1,
-) -> tuple[_float64_1d, _float64_nd]: ...
+) -> tuple[Float1D, FloatND]: ...
 @overload  # f32
 def periodogram(
     x: _ToInexact32ND,
@@ -101,7 +98,7 @@ def periodogram(
     return_onesided: bool = True,
     scaling: _Scaling = "density",
     axis: int = -1,
-) -> tuple[_float64_1d, _float32_nd]: ...
+) -> tuple[Float1D, _float32_nd]: ...
 @overload  # f80
 def periodogram(
     x: _ToInexact80ND,
@@ -112,7 +109,7 @@ def periodogram(
     return_onesided: bool = True,
     scaling: _Scaling = "density",
     axis: int = -1,
-) -> tuple[_float64_1d, _float80_nd]: ...
+) -> tuple[Float1D, _float80_nd]: ...
 @overload  # fallback
 def periodogram(
     x: onp.ToComplexND,
@@ -123,7 +120,7 @@ def periodogram(
     return_onesided: bool = True,
     scaling: _Scaling = "density",
     axis: int = -1,
-) -> tuple[_float64_1d, onp.ArrayND[np.float64 | Any]]: ...
+) -> tuple[Float1D, onp.ArrayND[np.float64 | Any]]: ...
 
 #
 @overload  # array API
@@ -153,7 +150,7 @@ def welch(
     scaling: _Scaling = "density",
     axis: int = -1,
     average: _Average = "mean",
-) -> tuple[_float64_1d, _float64_nd]: ...
+) -> tuple[Float1D, FloatND]: ...
 @overload  # f64
 def welch(
     x: _ToInexact32ND,
@@ -167,7 +164,7 @@ def welch(
     scaling: _Scaling = "density",
     axis: int = -1,
     average: _Average = "mean",
-) -> tuple[_float64_1d, _float32_nd]: ...
+) -> tuple[Float1D, _float32_nd]: ...
 @overload  # f64
 def welch(
     x: _ToInexact80ND,
@@ -181,7 +178,7 @@ def welch(
     scaling: _Scaling = "density",
     axis: int = -1,
     average: _Average = "mean",
-) -> tuple[_float64_1d, _float80_nd]: ...
+) -> tuple[Float1D, _float80_nd]: ...
 @overload  # fallback
 def welch(
     x: onp.ToComplexND,
@@ -195,7 +192,7 @@ def welch(
     scaling: _Scaling = "density",
     axis: int = -1,
     average: _Average = "mean",
-) -> tuple[_float64_1d, onp.ArrayND[np.float64 | Any]]: ...
+) -> tuple[Float1D, onp.ArrayND[np.float64 | Any]]: ...
 
 # NOTE: We assume that `x is not y` always holds here.
 # See https://github.com/scipy/scipy/issues/24285 for details.
@@ -213,7 +210,7 @@ def csd(
     scaling: _Scaling = "density",
     axis: int = -1,
     average: _Average = "mean",
-) -> tuple[_float64_1d, _complex128_nd]: ...
+) -> tuple[Float1D, ComplexND]: ...
 @overload  # c64
 def csd(
     x: _ToInexact32ND,
@@ -228,7 +225,7 @@ def csd(
     scaling: _Scaling = "density",
     axis: int = -1,
     average: _Average = "mean",
-) -> tuple[_float64_1d, _complex64_nd]: ...
+) -> tuple[Float1D, _complex64_nd]: ...
 @overload  # c160
 def csd(
     x: _ToInexact80ND,
@@ -243,7 +240,7 @@ def csd(
     scaling: _Scaling = "density",
     axis: int = -1,
     average: _Average = "mean",
-) -> tuple[_float64_1d, _complex160_nd]: ...
+) -> tuple[Float1D, _complex160_nd]: ...
 @overload  # fallback
 def csd(
     x: onp.ToComplexND,
@@ -258,7 +255,7 @@ def csd(
     scaling: _Scaling = "density",
     axis: int = -1,
     average: _Average = "mean",
-) -> tuple[_float64_1d, onp.Array]: ...
+) -> tuple[Float1D, onp.Array]: ...
 
 # NOTE: Even though it is theoretically possible to pass `mode` as positional argument, it's unlikely to be done in practice,
 # and would significantly complicate the overloads. Thus, we only support passing `mode` as keyword argument here (if "complex").
@@ -275,7 +272,7 @@ def spectrogram(
     scaling: _Scaling = "density",
     axis: int = -1,
     mode: Literal["psd", "magnitude", "angle", "phase"] = "psd",
-) -> tuple[_float64_1d, _float64_1d, _float64_nd]: ...
+) -> tuple[Float1D, Float1D, FloatND]: ...
 @overload  # c128, mode == "complex"
 def spectrogram(
     x: _ToInexact64ND,
@@ -290,7 +287,7 @@ def spectrogram(
     axis: int = -1,
     *,
     mode: Literal["complex"],
-) -> tuple[_float64_1d, _float64_1d, _complex128_nd]: ...
+) -> tuple[Float1D, Float1D, ComplexND]: ...
 @overload  # f32, mode != "complex"
 def spectrogram(
     x: _ToInexact32ND,
@@ -304,7 +301,7 @@ def spectrogram(
     scaling: _Scaling = "density",
     axis: int = -1,
     mode: Literal["psd", "magnitude", "angle", "phase"] = "psd",
-) -> tuple[_float64_1d, _float64_1d, _float32_nd]: ...
+) -> tuple[Float1D, Float1D, _float32_nd]: ...
 @overload  # c64, mode == "complex"
 def spectrogram(
     x: _ToInexact32ND,
@@ -319,7 +316,7 @@ def spectrogram(
     axis: int = -1,
     *,
     mode: Literal["complex"],
-) -> tuple[_float64_1d, _float64_1d, _complex64_nd]: ...
+) -> tuple[Float1D, Float1D, _complex64_nd]: ...
 @overload  # f80, mode != "complex"
 def spectrogram(
     x: _ToInexact80ND,
@@ -333,7 +330,7 @@ def spectrogram(
     scaling: _Scaling = "density",
     axis: int = -1,
     mode: Literal["psd", "magnitude", "angle", "phase"] = "psd",
-) -> tuple[_float64_1d, _float64_1d, _float80_nd]: ...
+) -> tuple[Float1D, Float1D, _float80_nd]: ...
 @overload  # c80, mode == "complex"
 def spectrogram(
     x: _ToInexact80ND,
@@ -348,7 +345,7 @@ def spectrogram(
     axis: int = -1,
     *,
     mode: Literal["complex"],
-) -> tuple[_float64_1d, _float64_1d, _complex160_nd]: ...
+) -> tuple[Float1D, Float1D, _complex160_nd]: ...
 @overload  # fallback
 def spectrogram(
     x: onp.ToComplexND,
@@ -362,7 +359,7 @@ def spectrogram(
     scaling: _Scaling = "density",
     axis: int = -1,
     mode: str = "psd",
-) -> tuple[_float64_1d, _float64_1d, onp.Array]: ...
+) -> tuple[Float1D, Float1D, onp.Array]: ...
 
 #
 def check_COLA(window: _ToWindowOrArray, nperseg: SupportsIndex, noverlap: SupportsIndex, tol: float = 1e-10) -> np.bool: ...
@@ -388,7 +385,7 @@ def stft(
     padded: bool = True,
     axis: int = -1,
     scaling: _LegacyScaling = "spectrum",
-) -> tuple[_float64_1d, _float64_1d, _complex128_nd]: ...
+) -> tuple[Float1D, Float1D, ComplexND]: ...
 @overload  # c64
 def stft(
     x: _ToInexact32ND,
@@ -403,7 +400,7 @@ def stft(
     padded: bool = True,
     axis: int = -1,
     scaling: _LegacyScaling = "spectrum",
-) -> tuple[_float64_1d, _float64_1d, _complex64_nd]: ...
+) -> tuple[Float1D, Float1D, _complex64_nd]: ...
 @overload  # c160
 def stft(
     x: _ToInexact80ND,
@@ -418,7 +415,7 @@ def stft(
     padded: bool = True,
     axis: int = -1,
     scaling: _LegacyScaling = "spectrum",
-) -> tuple[_float64_1d, _float64_1d, _complex160_nd]: ...
+) -> tuple[Float1D, Float1D, _complex160_nd]: ...
 @overload  # fallback
 def stft(
     x: onp.ToComplexND,
@@ -433,7 +430,7 @@ def stft(
     padded: bool = True,
     axis: int = -1,
     scaling: _LegacyScaling = "spectrum",
-) -> tuple[_float64_1d, _float64_1d, onp.Array]: ...
+) -> tuple[Float1D, Float1D, onp.Array]: ...
 
 # NOTE: Even though it is theoretically possible to pass `input_onesided` positionally, it's unlikely to be done in practice
 # and would significantly complicate the overloads. Thus, we only support passing it as keyword argument here (if `False`).
@@ -450,7 +447,7 @@ def istft(
     time_axis: int = -1,
     freq_axis: int = -2,
     scaling: _LegacyScaling = "spectrum",
-) -> tuple[_float64_1d, _float64_nd]: ...
+) -> tuple[Float1D, FloatND]: ...
 @overload  # c128, input_onesided=False
 def istft(
     Zxx: onp.ToArrayND[complex, npc.inexact64 | npc.integer | np.bool],
@@ -465,7 +462,7 @@ def istft(
     time_axis: int = -1,
     freq_axis: int = -2,
     scaling: _LegacyScaling = "spectrum",
-) -> tuple[_float64_1d, _complex128_nd]: ...
+) -> tuple[Float1D, ComplexND]: ...
 @overload  # f32, input_onesided=True (default)
 def istft(
     Zxx: onp.ToArrayND[npc.inexact32, npc.inexact32 | npc.floating16],
@@ -479,7 +476,7 @@ def istft(
     time_axis: int = -1,
     freq_axis: int = -2,
     scaling: _LegacyScaling = "spectrum",
-) -> tuple[_float64_1d, _float32_nd]: ...
+) -> tuple[Float1D, _float32_nd]: ...
 @overload  # c64, input_onesided=False
 def istft(
     Zxx: onp.ToArrayND[npc.inexact32, npc.inexact32 | npc.floating16],
@@ -494,7 +491,7 @@ def istft(
     time_axis: int = -1,
     freq_axis: int = -2,
     scaling: _LegacyScaling = "spectrum",
-) -> tuple[_float64_1d, _complex64_nd]: ...
+) -> tuple[Float1D, _complex64_nd]: ...
 @overload  # f80, input_onesided=True (default)
 def istft(
     Zxx: _ToInexact80ND,
@@ -508,7 +505,7 @@ def istft(
     time_axis: int = -1,
     freq_axis: int = -2,
     scaling: _LegacyScaling = "spectrum",
-) -> tuple[_float64_1d, _float80_nd]: ...
+) -> tuple[Float1D, _float80_nd]: ...
 @overload  # c160, input_onesided=False
 def istft(
     Zxx: _ToInexact80ND,
@@ -523,7 +520,7 @@ def istft(
     time_axis: int = -1,
     freq_axis: int = -2,
     scaling: _LegacyScaling = "spectrum",
-) -> tuple[_float64_1d, _complex160_nd]: ...
+) -> tuple[Float1D, _complex160_nd]: ...
 @overload  # fallback
 def istft(
     Zxx: onp.ToComplexND,
@@ -538,7 +535,7 @@ def istft(
     time_axis: int = -1,
     freq_axis: int = -2,
     scaling: _LegacyScaling = "spectrum",
-) -> tuple[_float64_1d, onp.Array]: ...
+) -> tuple[Float1D, onp.Array]: ...
 
 #
 @overload  # f64
@@ -552,7 +549,7 @@ def coherence(
     nfft: SupportsIndex | None = None,
     detrend: _Detrend = "constant",
     axis: int = -1,
-) -> tuple[_float64_1d, _float64_nd]: ...
+) -> tuple[Float1D, FloatND]: ...
 @overload  # f32
 def coherence(
     x: _ToInexact32ND,
@@ -564,7 +561,7 @@ def coherence(
     nfft: SupportsIndex | None = None,
     detrend: _Detrend = "constant",
     axis: int = -1,
-) -> tuple[_float64_1d, _float32_nd]: ...
+) -> tuple[Float1D, _float32_nd]: ...
 @overload  # f80
 def coherence(
     x: _ToInexact80ND,
@@ -576,7 +573,7 @@ def coherence(
     nfft: SupportsIndex | None = None,
     detrend: _Detrend = "constant",
     axis: int = -1,
-) -> tuple[_float64_1d, _float80_nd]: ...
+) -> tuple[Float1D, _float80_nd]: ...
 @overload  # fallback
 def coherence(
     x: onp.ToComplexND,
@@ -588,4 +585,4 @@ def coherence(
     nfft: SupportsIndex | None = None,
     detrend: _Detrend = "constant",
     axis: int = -1,
-) -> tuple[_float64_1d, onp.Array]: ...
+) -> tuple[Float1D, onp.Array]: ...

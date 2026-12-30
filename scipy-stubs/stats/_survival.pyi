@@ -11,6 +11,7 @@ import optype.numpy.compat as npc
 from ._censored_data import CensoredData
 from ._common import ConfidenceInterval
 from ._typing import Alternative
+from scipy._typing import Float1D
 
 __all__ = ["ecdf", "logrank"]
 
@@ -20,7 +21,6 @@ type _EDFKind = Literal["cdf", "sf"]
 type _CIMethod = Literal["linear", "log-log"]
 
 type _Int1D = onp.Array1D[np.int_]
-type _Float1D = onp.Array1D[np.float64]
 
 _QuantileT_co = TypeVar("_QuantileT_co", bound=np.float64 | npc.floating80, default=np.float64, covariant=True)
 _LineT = TypeVar("_LineT")
@@ -29,7 +29,7 @@ type _SampleData = onp.ToFloat1D | CensoredData[np.float64]
 
 @type_check_only
 class _CanStep(Protocol[_LineT]):
-    def step(self, x: _Float1D, y: _Float1D, /, *args: Any, **kwargs: Any) -> list[_LineT]: ...
+    def step(self, x: Float1D, y: Float1D, /, *args: Any, **kwargs: Any) -> list[_LineT]: ...
 
 ###
 
@@ -37,13 +37,13 @@ class _CanStep(Protocol[_LineT]):
 class EmpiricalDistributionFunction(Generic[_QuantileT_co]):
     # NOTE: the order of attributes matters
     quantiles: onp.Array1D[_QuantileT_co]
-    probabilities: _Float1D
+    probabilities: Float1D
     _n: _Int1D
     _d: _Int1D
-    _sf: _Float1D
+    _sf: Float1D
     _kind: _EDFKind
 
-    def __init__(self, /, q: onp.Array1D[_QuantileT_co], p: _Float1D, n: _Int1D, d: _Int1D, kind: _EDFKind) -> None: ...
+    def __init__(self, /, q: onp.Array1D[_QuantileT_co], p: Float1D, n: _Int1D, d: _Int1D, kind: _EDFKind) -> None: ...
     def evaluate(self, /, x: onp.ToFloat | onp.ToFloatND) -> onp.ArrayND[np.float64]: ...
     @overload
     def plot(self, /, ax: None = None, **kwds: object) -> list[Any]: ...
@@ -58,7 +58,7 @@ class ECDFResult(Generic[_QuantileT_co]):
     cdf: EmpiricalDistributionFunction[_QuantileT_co]
     sf: EmpiricalDistributionFunction[_QuantileT_co]
 
-    def __init__(self, /, q: onp.Array1D[_QuantileT_co], cdf: _Float1D, sf: _Float1D, n: _Int1D, d: _Int1D) -> None: ...
+    def __init__(self, /, q: onp.Array1D[_QuantileT_co], cdf: Float1D, sf: Float1D, n: _Int1D, d: _Int1D) -> None: ...
 
 @dataclass
 class LogRankResult:

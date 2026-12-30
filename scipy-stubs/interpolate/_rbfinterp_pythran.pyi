@@ -4,11 +4,11 @@ from typing_extensions import CapsuleType
 import numpy as np
 import optype.numpy as onp
 
+from scipy._typing import Float1D, Float2D
+
 ###
 
 type _Int2D = onp.Array2D[np.int64]
-type _Float1D = onp.Array1D[np.float64]
-type _Float2D = onp.Array2D[np.float64]
 
 ###
 
@@ -26,10 +26,10 @@ matern1_2: Final[CapsuleType] = ...
 matern3_2: Final[CapsuleType] = ...
 matern5_2: Final[CapsuleType] = ...
 
-def _polynomial_matrix(x: _Float2D, powers: _Int2D, /) -> _Float2D: ...
+def _polynomial_matrix(x: Float2D, powers: _Int2D, /) -> Float2D: ...
 def _build_system_with_kernel(
-    y: _Float2D, d: _Float2D, smoothing: _Float1D, kernel_func: CapsuleType, epsilon: float, powers: _Int2D, /
-) -> tuple[_Float2D, _Float2D, _Float1D, _Float1D]: ...
+    y: Float2D, d: Float2D, smoothing: Float1D, kernel_func: CapsuleType, epsilon: float, powers: _Int2D, /
+) -> tuple[Float2D, Float2D, Float1D, Float1D]: ...
 def _build_evaluation_coefficients_with_kernel(
-    x: _Float2D, y: _Float2D, kernel_func: CapsuleType, epsilon: float, powers: _Int2D, shift: _Float1D, scale: _Float1D
-) -> _Float2D: ...
+    x: Float2D, y: Float2D, kernel_func: CapsuleType, epsilon: float, powers: _Int2D, shift: Float1D, scale: Float1D
+) -> Float2D: ...

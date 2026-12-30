@@ -5,7 +5,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import JustAnyShape
+from scipy._typing import Float1D, FloatND, JustAnyShape
 
 __all__ = [
     "BivariateSpline",
@@ -19,9 +19,6 @@ __all__ = [
     "SmoothSphereBivariateSpline",
     "UnivariateSpline",
 ]
-
-type _Float1D = onp.Array1D[np.float64]
-type _FloatND = onp.ArrayND[np.float64]
 
 type _ExtInt = Literal[0, 1, 2, 3]
 type _ExtStr = Literal["extrapolate", "zeros", "raise", "const"]
@@ -68,14 +65,14 @@ class UnivariateSpline:
     def __call__(self, /, x: onp.ToFloatND, nu: onp.ToInt = 0, ext: _Ext | None = None) -> onp.ArrayND[np.float64]: ...
 
     #
-    def get_knots(self, /) -> _Float1D: ...
-    def get_coeffs(self, /) -> _Float1D: ...
+    def get_knots(self, /) -> Float1D: ...
+    def get_coeffs(self, /) -> Float1D: ...
     def get_residual(self, /) -> float: ...
     def set_smoothing_factor(self, /, s: onp.ToFloat) -> None: ...
 
     #
-    def roots(self, /) -> _Float1D: ...  # requires `self.k == 3`
-    def derivatives(self, /, x: onp.ToFloat) -> _Float1D: ...
+    def roots(self, /) -> Float1D: ...  # requires `self.k == 3`
+    def derivatives(self, /, x: onp.ToFloat) -> Float1D: ...
     def derivative(self, /, n: onp.ToInt = 1) -> UnivariateSpline: ...
     def antiderivative(self, /, n: onp.ToInt = 1) -> UnivariateSpline: ...
     def integral(self, /, a: onp.ToFloat, b: onp.ToFloat) -> float: ...
@@ -91,7 +88,7 @@ class UnivariateSpline:
         s: onp.ToFloat | None,
         ext: _Ext,
         check_finite: bool,
-    ) -> tuple[_Float1D, _Float1D, _Float1D, _Float1D, _ExtInt]: ...
+    ) -> tuple[Float1D, Float1D, Float1D, Float1D, _ExtInt]: ...
 
 class InterpolatedUnivariateSpline(UnivariateSpline):
     def __init__(
@@ -175,14 +172,14 @@ class _BivariateSplineBase:  # undocumented
 
     #
     def get_residual(self, /) -> float: ...
-    def get_knots(self, /) -> tuple[_Float1D, _Float1D]: ...
-    def get_coeffs(self, /) -> _Float1D: ...
+    def get_knots(self, /) -> tuple[Float1D, Float1D]: ...
+    def get_coeffs(self, /) -> Float1D: ...
     def partial_derivative(self, /, dx: onp.ToInt, dy: onp.ToInt) -> _DerivedBivariateSpline: ...
 
 class BivariateSpline(_BivariateSplineBase):
     def ev(
         self, /, xi: onp.ToFloat | onp.ToFloatND, yi: onp.ToFloat | onp.ToFloatND, dx: onp.ToInt = 0, dy: onp.ToInt = 0
-    ) -> _FloatND: ...
+    ) -> FloatND: ...
     def integral(self, /, xa: onp.ToFloat, xb: onp.ToFloat, ya: onp.ToFloat, yb: onp.ToFloat) -> float: ...
 
 class _DerivedBivariateSpline(_BivariateSplineBase):  # undocumented
@@ -193,7 +190,7 @@ class _DerivedBivariateSpline(_BivariateSplineBase):  # undocumented
 
 class SmoothBivariateSpline(BivariateSpline):
     fp: Final[float]
-    tck: tuple[_Float1D, _Float1D, _Float1D]
+    tck: tuple[Float1D, Float1D, Float1D]
     degrees: tuple[int, int]
 
     def __init__(
@@ -212,7 +209,7 @@ class SmoothBivariateSpline(BivariateSpline):
 
 class LSQBivariateSpline(BivariateSpline):
     fp: Final[float]
-    tck: tuple[_Float1D, _Float1D, _Float1D]
+    tck: tuple[Float1D, Float1D, Float1D]
     degrees: tuple[int, int]
 
     def __init__(
@@ -232,7 +229,7 @@ class LSQBivariateSpline(BivariateSpline):
 
 class RectBivariateSpline(BivariateSpline):
     fp: Final[float]
-    tck: tuple[_Float1D, _Float1D, _Float1D]
+    tck: tuple[Float1D, Float1D, Float1D]
     degrees: tuple[int, int]
 
     def __init__(
@@ -258,14 +255,14 @@ class SphereBivariateSpline(_BivariateSplineBase):
         dtheta: onp.ToInt = 0,
         dphi: onp.ToInt = 0,
         grid: bool = True,
-    ) -> _FloatND: ...
+    ) -> FloatND: ...
     def ev(
         self, /, theta: onp.ToFloat | onp.ToFloatND, phi: onp.ToFloat | onp.ToFloatND, dtheta: onp.ToInt = 0, dphi: onp.ToInt = 0
-    ) -> _FloatND: ...
+    ) -> FloatND: ...
 
 class SmoothSphereBivariateSpline(SphereBivariateSpline):
     fp: Final[float]
-    tck: tuple[_Float1D, _Float1D, _Float1D]
+    tck: tuple[Float1D, Float1D, Float1D]
     degrees: tuple[int, int]
 
     def __init__(
@@ -281,7 +278,7 @@ class SmoothSphereBivariateSpline(SphereBivariateSpline):
 
 class LSQSphereBivariateSpline(SphereBivariateSpline):
     fp: Final[float]
-    tck: tuple[_Float1D, _Float1D, _Float1D]
+    tck: tuple[Float1D, Float1D, Float1D]
     degrees: tuple[int, int]
 
     def __init__(
@@ -298,7 +295,7 @@ class LSQSphereBivariateSpline(SphereBivariateSpline):
 
 class RectSphereBivariateSpline(SphereBivariateSpline):
     fp: Final[float]
-    tck: tuple[_Float1D, _Float1D, _Float1D]
+    tck: tuple[Float1D, Float1D, Float1D]
     degrees: tuple[int, int]
     v0: np.float64
 

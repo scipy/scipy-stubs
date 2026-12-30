@@ -12,7 +12,7 @@ from ._constraints import Bounds, standardize_bounds as standardize_bounds
 from ._hessian_update_strategy import HessianUpdateStrategy
 from ._optimize import OptimizeResult as _OptimizeResult, _DoesMap
 from ._typing import Constraint, Constraints, FDMethod, MethodMimimize, MethodMinimizeScalar
-from scipy._typing import FloatLike, Fn1, Fn2, ToFloat0D
+from scipy._typing import Float1D, Float2D, FloatLike, Fn1, Fn2, ToFloat0D
 from scipy.sparse._base import _spbase
 from scipy.sparse.linalg import LinearOperator
 
@@ -20,13 +20,10 @@ __all__ = ["minimize", "minimize_scalar"]
 
 ###
 
-type _Float1D = onp.Array1D[np.float64]
-type _Float2D = onp.Array2D[np.float64]
-
 # NOTE: `ABCPolyBase` is required to work around https://github.com/scipy/scipy-stubs/issues/465
 type _Fun0D[RT] = Callable[Concatenate[float, ...], RT] | Callable[Concatenate[np.float64, ...], RT] | ABCPolyBase
-type _Fun1D[RT] = Fn1[_Float1D, RT]
-type _Fun1Dp[RT] = Fn2[_Float1D, _Float1D, RT]
+type _Fun1D[RT] = Fn1[Float1D, RT]
+type _Fun1Dp[RT] = Fn2[Float1D, Float1D, RT]
 
 type _ToFloatOrArray = onp.ToFloat | onp.ArrayND[npc.floating | npc.integer]
 type _ToJac[T] = tuple[T | _ArrayOf[T], *tuple[onp.ToFloat | onp.ToFloat1D, ...]]
@@ -64,17 +61,15 @@ class _CallbackResult(Protocol):
 
 @type_check_only
 class _CallbackVector(Protocol):
-    def __call__(self, xk: _Float1D, /) -> object: ...
+    def __call__(self, xk: Float1D, /) -> object: ...
 
 @type_check_only
 class _CallbackVectorState(Protocol):
-    def __call__(self, xk: _Float1D, state: OptimizeResult[Any], /) -> object: ...
+    def __call__(self, xk: Float1D, state: OptimizeResult[Any], /) -> object: ...
 
 @type_check_only
 class _MinimizeMethodFun[ResultT: _OptimizeResult[Any]](Protocol):
-    def __call__(
-        self, fun: Callable[Concatenate[_Float1D, ...], float], x0: _Float1D, /, *, args: tuple[Any, ...]
-    ) -> ResultT: ...
+    def __call__(self, fun: Callable[Concatenate[Float1D, ...], float], x0: Float1D, /, *, args: tuple[Any, ...]) -> ResultT: ...
 
 @type_check_only
 class _MinimizeScalarMethodFun(Protocol[_MinimizeScalarResultT_co]):
@@ -94,7 +89,7 @@ class _MinimizeOptions(TypedDict, total=False):
     maxfev: int | None
     # TNC
     maxCGit: int
-    offset: FloatLike | _Float1D | None
+    offset: FloatLike | Float1D | None
     stepmx: FloatLike
     accuracy: FloatLike
     minfev: FloatLike
@@ -158,7 +153,7 @@ class _MinimizeOptions(TypedDict, total=False):
     # trust-krylov
     inexact: bool
     # TNC (1d array), COBYQA (bool)
-    scale: Sequence[FloatLike] | _Float1D | bool | None
+    scale: Sequence[FloatLike] | Float1D | bool | None
     # trust-exact
     subproblem_maxiter: float
 
@@ -200,27 +195,27 @@ class OptimizeResult(_OptimizeResult, Generic[_FunT_co]):
     success: bool
     status: int
     message: LiteralString
-    x: _Float1D
+    x: Float1D
     nit: int
     maxcv: float  # requires `bounds`
     fun: _FunT_co
     nfev: int
-    jac: _Float1D | Any  # is a list when method="trust-constr"
+    jac: Float1D | Any  # is a list when method="trust-constr"
     njev: int  # requires `jac`
-    hess: _Float2D  # requires `hess` or `hessp`
-    hess_inv: _Float2D | Any  # requires `hess` or `hessp`, depends on solver
+    hess: Float2D  # requires `hess` or `hessp`
+    hess_inv: Float2D | Any  # requires `hess` or `hessp`, depends on solver
     nhev: int  # requires `hess` or `hessp`
     allvecs: list[onp.Array1D[np.float64 | Any]]  # requires `options={"return_all": True}`
-    final_simplex: tuple[_Float2D, _Float1D]  # requires method="Nelder-Mead"
-    direc: _Float2D  # requires method="Powell"
-    multipliers: _Float1D  # requires method="SLSQP"
+    final_simplex: tuple[Float2D, Float1D]  # requires method="Nelder-Mead"
+    direc: Float2D  # requires method="Powell"
+    multipliers: Float1D  # requires method="SLSQP"
 
     # requires method="trust-constr"
     method: Literal["equality_constrained_sqp", "tr_interior_point"]
-    grad: _Float1D
-    lagrangian_grad: _Float1D
-    constr: list[_Float1D]
-    v: list[_Float1D]
+    grad: Float1D
+    lagrangian_grad: Float1D
+    constr: list[Float1D]
+    v: list[Float1D]
     constr_nfev: list[int]
     constr_njev: list[int]
     constr_nhev: list[int]
