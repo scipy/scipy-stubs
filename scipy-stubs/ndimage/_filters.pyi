@@ -10,7 +10,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from scipy._lib._ccallback import LowLevelCallable
-from scipy._typing import ToShape, XPArray
+from scipy._typing import Fn1, Fn2, ToShape, XPArray
 
 __all__ = [
     "convolve",
@@ -46,16 +46,8 @@ type _Ints = onp.ToInt | onp.ToInt1D
 type _AnyOutput = onp.ArrayND[npc.number | np.bool] | onp.AnyDType
 type _AnyDType = np.dtype[Any] | type[Any] | str  # no arrays
 
-# workaround for https://github.com/python/mypy/issues/22723
-type _FilterFunc1D = (
-    Callable[Concatenate[onp.Array1D[np.float64], onp.Array1D[np.float64], ...], Unused]
-    | Callable[[onp.Array1D[np.float64], onp.Array1D[np.float64]], Unused]
-)
-# workaround for https://github.com/python/mypy/issues/22723
-type _FilterFuncND = (
-    Callable[Concatenate[onp.Array1D[np.float64], ...], onp.ToComplex | onp.ToComplexND]
-    | Callable[[onp.Array1D[np.float64]], onp.ToComplex | onp.ToComplexND]
-)
+type _FilterFunc1D = Fn2[onp.Array1D[np.float64], onp.Array1D[np.float64], Unused]
+type _FilterFuncND = Fn1[onp.Array1D[np.float64], onp.ToComplex | onp.ToComplexND]
 # workaround for https://github.com/python/mypy/issues/22723
 type _Derivative[DTypeT: np.dtype[np.bool | npc.number], _ScalarT: np.bool | npc.number] = (
     Callable[

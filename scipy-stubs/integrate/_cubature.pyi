@@ -3,13 +3,13 @@ __all__ = ["cubature"]
 import dataclasses
 from collections.abc import Callable, Iterable, Sequence
 from types import ModuleType
-from typing import Any, Concatenate, Generic, Literal, overload, type_check_only
+from typing import Any, Generic, Literal, overload, type_check_only
 from typing_extensions import TypeVar
 
 import numpy as np
 import optype.numpy as onp
 
-from scipy._typing import XPArray
+from scipy._typing import Fn1, XPArray
 
 ###
 
@@ -64,7 +64,7 @@ class _CubatureResultXP[ArrayT: XPArray]:
 
 @overload  # array API
 def cubature[ArrayT: XPArray, VT, RT](
-    f: Callable[Concatenate[Any, ...], XPArray] | Callable[[Any], XPArray],
+    f: Fn1[Any, XPArray],
     a: ArrayT,
     b: XPArray,
     *,
@@ -78,11 +78,7 @@ def cubature[ArrayT: XPArray, VT, RT](
 ) -> _CubatureResultXP[ArrayT]: ...
 @overload
 def cubature[VT, RT](
-    f: (
-        # workaround for https://github.com/python/mypy/issues/22723
-        Callable[Concatenate[onp.Array2D[np.float64], ...], onp.ToFloat | onp.ToFloatND]
-        | Callable[[onp.Array2D[np.float64]], onp.ToFloat | onp.ToFloatND]
-    ),
+    f: Fn1[onp.Array2D[np.float64], onp.ToFloat | onp.ToFloatND],
     a: onp.ToFloat1D,
     b: onp.ToFloat1D,
     *,

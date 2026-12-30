@@ -10,6 +10,7 @@ import optype.numpy as onp
 from ._constraints import Bounds as _Bounds, LinearConstraint, NonlinearConstraint
 from ._hessian_update_strategy import HessianUpdateStrategy
 from ._minimize import _CallbackResult, _CallbackVector, _CallbackVectorState, _MinimizeMethodFun, _MinimizeOptions
+from scipy._typing import Fn1
 from scipy.sparse._base import _spbase
 from scipy.sparse.linalg import LinearOperator
 
@@ -44,10 +45,7 @@ type Bounds = Sequence[Bound] | onp.ToFloat2D | _Bounds
 @type_check_only
 class _ConstraintDict(TypedDict):
     type: Literal["eq", "ineq"]
-    fun: (
-        Callable[Concatenate[_Float1D, ...], onp.ToFloat | onp.ToFloat1D]
-        | Callable[[_Float1D], onp.ToFloat | onp.ToFloat1D]  # workaround for https://github.com/python/mypy/issues/22723
-    )
+    fun: Fn1[_Float1D, onp.ToFloat | onp.ToFloat1D]
     jac: NotRequired[Callable[Concatenate[_Float1D, ...], onp.ToFloat1D | onp.ToFloat2D]]
     args: NotRequired[_Args]
 

@@ -1,9 +1,9 @@
 # NOTE(scipy-stubs): This private module should not be used outside of scipy-stubs
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from enum import IntEnum
 from types import TracebackType
-from typing import Any, Never, Protocol, SupportsIndex, final, type_check_only
+from typing import Any, Concatenate, Never, Protocol, SupportsIndex, final, type_check_only
 
 import numpy as np
 import optype as op
@@ -14,6 +14,8 @@ from optype.dlpack import CanDLPackDevice
 __all__ = [
     "CanStack",
     "ExitMixin",
+    "Fn1",
+    "Fn2",
     "JustAnyShape",
     "NoValueType",
     "ShapeND",
@@ -74,3 +76,7 @@ type ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
 type ToComplex0D = onp.ToComplex | onp.Array0D[npc.number | np.bool]
 
 type NoValueType = op.JustObject
+
+# workaround for https://github.com/python/mypy/issues/22723
+type Fn1[InT, OutT] = Callable[Concatenate[InT, ...], OutT] | Callable[[InT], OutT]
+type Fn2[In1T, In2T, OutT] = Callable[Concatenate[In1T, In2T, ...], OutT] | Callable[[In1T, In2T], OutT]

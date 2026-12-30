@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from typing import Any, Concatenate, Generic, NamedTuple, overload
+from typing import Any, Generic, NamedTuple, overload
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -7,7 +7,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import JustAnyShape, XPArray
+from scipy._typing import Fn1, JustAnyShape, XPArray
 from scipy.stats.qmc import QMCEngine
 
 __all__ = ["cumulative_simpson", "cumulative_trapezoid", "fixed_quad", "newton_cotes", "qmc_quad", "romb", "simpson", "trapezoid"]
@@ -16,9 +16,8 @@ __all__ = ["cumulative_simpson", "cumulative_trapezoid", "fixed_quad", "newton_c
 
 type _Limit = float | npc.integer | onp.Array0D[np.float64 | npc.integer]
 
-# workaround for https://github.com/python/mypy/issues/22723
-type _FixedQuadFunc[T] = Callable[Concatenate[onp.Array1D[np.float64], ...], T] | Callable[[onp.Array1D[np.float64]], T]
-type _XPFunc = Callable[Concatenate[Any, ...], XPArray] | Callable[[Any], XPArray]
+type _FixedQuadFunc[T] = Fn1[onp.Array1D[np.float64], T]
+type _XPFunc = Fn1[Any, XPArray]
 
 _FloatOrArrayT_co = TypeVar("_FloatOrArrayT_co", bound=np.float64 | XPArray, default=np.float64, covariant=True)
 

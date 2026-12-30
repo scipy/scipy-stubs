@@ -1,6 +1,6 @@
 from _typeshed import ConvertibleToInt, Unused
 from collections.abc import Callable, Mapping
-from typing import Any, Concatenate, Literal, overload, type_check_only
+from typing import Any, Literal, overload, type_check_only
 from typing_extensions import TypedDict
 
 import numpy as np
@@ -8,17 +8,15 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from scipy._lib._util import _RichResult
-from scipy._typing import JustAnyShape, XPArray
+from scipy._typing import Fn1, JustAnyShape, XPArray
 
 ###
 
-# workaround for https://github.com/python/mypy/issues/22723
-type _Function[InT, OutT] = Callable[Concatenate[InT, ...], OutT] | Callable[[InT], OutT]
-type _Function00[FloatT: npc.floating] = _Function[FloatT, onp.ToFloat]
-type _Function11[FloatT: npc.floating] = _Function[onp.Array1D[FloatT], onp.ToFloat | onp.ToFloat1D]
-type _FunctionNN[FloatT: npc.floating] = _Function[onp.ArrayND[FloatT], onp.ToFloat | onp.ToFloatND]
+type _Function00[FloatT: npc.floating] = Fn1[FloatT, onp.ToFloat]
+type _Function11[FloatT: npc.floating] = Fn1[onp.Array1D[FloatT], onp.ToFloat | onp.ToFloat1D]
+type _FunctionNN[FloatT: npc.floating] = Fn1[onp.ArrayND[FloatT], onp.ToFloat | onp.ToFloatND]
 type _Function2N[FloatT: npc.floating] = Callable[[onp.ArrayND[FloatT, _Shape2N]], onp.ToFloat | onp.ToFloatND]
-type _FunctionXP = _Function[Any, XPArray]
+type _FunctionXP = Fn1[Any, XPArray]
 
 type _Shape2N = tuple[int, int, *tuple[Any, ...]]
 

@@ -1,12 +1,12 @@
 from _typeshed import Unused
 from collections.abc import Callable
-from typing import Concatenate
 
 import numpy as np
 import optype.numpy as onp
 
 from ._constraints import Bounds
 from ._optimize import OptimizeResult as _OptimizeResult
+from scipy._typing import Fn1
 
 __all__ = ["biteopt"]
 
@@ -21,11 +21,7 @@ class OptimizeResult(_OptimizeResult):
     message: str
 
 def biteopt(
-    func: (
-        Callable[Concatenate[onp.Array1D[np.float64], ...], onp.ToFloat | onp.ToFloat1D]
-        # workaround for https://github.com/python/mypy/issues/22723
-        | Callable[[onp.Array1D[np.float64]], onp.ToFloat | onp.ToFloat1D]
-    ),
+    func: Fn1[onp.Array1D[np.float64], onp.ToFloat | onp.ToFloat1D],
     bounds: onp.ToFloat2D | Bounds,
     *,
     args: tuple[object, ...] = (),

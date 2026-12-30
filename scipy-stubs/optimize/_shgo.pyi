@@ -1,6 +1,6 @@
 from _typeshed import Unused
 from collections.abc import Callable, Sequence
-from typing import Any, Concatenate, Literal, NotRequired, Required, TypedDict, overload, type_check_only
+from typing import Any, Literal, NotRequired, Required, TypedDict, overload, type_check_only
 
 import numpy as np
 import optype.numpy as onp
@@ -8,13 +8,13 @@ import optype.numpy as onp
 from ._constraints import Bounds
 from ._optimize import OptimizeResult as _OptimizeResult, _DoesMap
 from ._typing import Constraints, MinimizerKwargsJacSHGO, MinimizerKwargsSHGO
+from scipy._typing import Fn1, Fn2
 
 __all__ = ["shgo"]
 
 ###
 
-# workaround for https://github.com/python/mypy/issues/22723
-type _Fun1D[RT] = Callable[Concatenate[onp.Array1D[np.float64], ...], RT] | Callable[[onp.Array1D[np.float64]], RT]
+type _Fun1D[RT] = Fn1[onp.Array1D[np.float64], RT]
 
 type _ToBounds = Sequence[tuple[onp.ToFloat | None, onp.ToFloat | None]] | onp.ToFloat2D | Bounds
 type _SamplingMethod = Callable[[int, int], onp.ToFloat2D] | Literal["simplicial", "halton", "sobol"]
@@ -30,11 +30,7 @@ class _SHGOOptionsBase(TypedDict, total=False):
     minhgrd: int
     symmetry: Sequence[int] | bool
     hess: _Fun1D[onp.ToFloat | onp.ToFloat2D]
-    hessp: (
-        Callable[Concatenate[onp.Array1D[np.float64], onp.Array1D[np.float64], ...], onp.ToFloat1D]
-        # workaround for https://github.com/python/mypy/issues/22723
-        | Callable[[onp.Array1D[np.float64], onp.Array1D[np.float64]], onp.ToFloat1D]
-    )
+    hessp: Fn2[onp.Array1D[np.float64], onp.Array1D[np.float64], onp.ToFloat1D]
     minimize_every_iter: bool
     local_iter: int
     infty_constraints: bool

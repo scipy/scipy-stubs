@@ -1,19 +1,18 @@
 from _typeshed import Unused
 from collections.abc import Callable
-from typing import Any, Concatenate, Final, Literal, Self, overload, type_check_only
+from typing import Any, Final, Literal, Self, overload, type_check_only
 from typing_extensions import TypedDict
 
 import numpy as np
 import optype.numpy as onp
 
 from ._minimize import _ToBounds
-from scipy._typing import ToFloatMax1D
+from scipy._typing import Fn1, ToFloatMax1D
 from scipy.sparse.linalg import LinearOperator
 
 __all__ = ["LbfgsInvHessProduct", "fmin_l_bfgs_b"]
 
-# workaround for https://github.com/python/mypy/issues/22723
-type _Fn[T] = Callable[Concatenate[onp.Array1D[np.float64], ...], T] | Callable[[onp.Array1D[np.float64]], T]
+type _Fn[T] = Fn1[onp.Array1D[np.float64], T]
 
 type _FMinResult = tuple[onp.Array1D[np.float64], float, _InfoDict]
 

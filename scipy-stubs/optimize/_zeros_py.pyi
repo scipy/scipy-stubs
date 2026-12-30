@@ -7,7 +7,7 @@ import optype.numpy.compat as npc
 
 from ._optimize import OptimizeResult
 from ._typing import MethodRootScalar
-from scipy._typing import ToComplex0D, ToFloat0D
+from scipy._typing import Fn1, ToComplex0D, ToFloat0D
 
 __all__ = ["RootResults", "bisect", "brenth", "brentq", "newton", "ridder", "toms748"]
 
@@ -21,15 +21,8 @@ type _ToF64 = npc.floating64 | npc.floating32 | npc.floating16 | npc.integer | n
 
 type _Fun0D = Callable[Concatenate[float, ...], ToFloat0D] | Callable[Concatenate[np.float64, ...], ToFloat0D]
 type _FunComplex0D = Callable[Concatenate[complex, ...], ToComplex0D] | Callable[Concatenate[np.complex128, ...], ToComplex0D]
-# workaround for https://github.com/python/mypy/issues/22723
-type _FunND[ShapeT: tuple[int, ...]] = (
-    Callable[Concatenate[onp.Array[ShapeT, np.float64], ...], onp.ToFloatND]
-    | Callable[[onp.Array[ShapeT, np.float64]], onp.ToFloatND]
-)
-type _FunComplexND[ShapeT: tuple[int, ...]] = (
-    Callable[Concatenate[onp.Array[ShapeT, np.complex128], ...], onp.ToComplexND]
-    | Callable[[onp.Array[ShapeT, np.complex128]], onp.ToComplexND]
-)
+type _FunND[ShapeT: tuple[int, ...]] = Fn1[onp.Array[ShapeT, np.float64], onp.ToFloatND]
+type _FunComplexND[ShapeT: tuple[int, ...]] = Fn1[onp.Array[ShapeT, np.complex128], onp.ToComplexND]
 
 type _State = tuple[_FlagKey, _Float]
 type _Bracket = tuple[_Float, _Float]

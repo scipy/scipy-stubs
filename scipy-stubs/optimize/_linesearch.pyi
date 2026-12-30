@@ -1,10 +1,9 @@
 from collections.abc import Callable
-from typing import Concatenate
 
 import numpy as np
 import optype.numpy as onp
 
-from scipy._typing import ToFloat0D
+from scipy._typing import Fn1, ToFloat0D
 
 __all__ = [
     "LineSearchWarning",
@@ -20,8 +19,7 @@ __all__ = [
 type _Float = float | np.float64
 type _Float1D = onp.Array1D[np.float64]
 
-# workaround for https://github.com/python/mypy/issues/22723
-type _Fun1D[RT] = Callable[Concatenate[_Float1D, ...], RT] | Callable[[_Float1D], RT]
+type _Fun1D[RT] = Fn1[_Float1D, RT]
 
 ###
 

@@ -1,6 +1,6 @@
 from _typeshed import Unused
 from collections.abc import Callable, Sequence
-from typing import Any, Concatenate, Generic, Literal, Protocol, overload, type_check_only
+from typing import Any, Generic, Literal, Protocol, overload, type_check_only
 from typing_extensions import TypeVar, deprecated
 
 import numpy as np
@@ -8,6 +8,7 @@ import optype.numpy as onp
 
 from ._constraints import Bounds, LinearConstraint, NonlinearConstraint
 from ._optimize import OptimizeResult as _OptimizeResult, _DoesMap
+from scipy._typing import Fn1
 
 __all__ = ["differential_evolution"]
 
@@ -32,11 +33,7 @@ type _StrategyName = Literal[
     "currenttobest1exp",
 ]
 
-# workaround for https://github.com/python/mypy/issues/22723
-type _Fun = (
-    Callable[Concatenate[onp.ArrayND[np.float64], ...], onp.ToFloat | onp.ToFloat1D]
-    | Callable[[onp.ArrayND[np.float64]], onp.ToFloat | onp.ToFloat1D]
-)
+type _Fun = Fn1[onp.ArrayND[np.float64], onp.ToFloat | onp.ToFloat1D]
 type _Callback = (
     _CallbackResult
     | Callable[[OptimizeResult], Unused]

@@ -1,6 +1,6 @@
 import collections
 from collections.abc import Callable, Iterable
-from typing import Any, Concatenate, Final, Generic, Literal, Never, NoReturn, Protocol, overload, override, type_check_only
+from typing import Any, Final, Generic, Literal, Never, NoReturn, Protocol, overload, override, type_check_only
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -8,15 +8,14 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import JustAnyShape, XPArray
+from scipy._typing import Fn1, JustAnyShape, XPArray
 
 ###
 
 type _Floating = float | npc.floating
 type _FloatingND = onp.ArrayND[npc.floating] | _Floating
 
-# workaround for https://github.com/python/mypy/issues/22723
-type _Fun[T] = Callable[Concatenate[float, ...], T] | Callable[[float], T]
+type _Fun[T] = Fn1[float, T]
 
 type _Norm = Literal["max", "2"] | Callable[[Any], onp.ToFloat]
 type _Quadrature = Literal["gk21", "gk15", "trapezoid"]

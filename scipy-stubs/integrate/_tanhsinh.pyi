@@ -1,6 +1,6 @@
 from _typeshed import Unused
 from collections.abc import Callable, Mapping
-from typing import Any, Concatenate, Final, Generic, Literal, TypedDict, overload, type_check_only
+from typing import Any, Final, Generic, Literal, TypedDict, overload, type_check_only
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -9,7 +9,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from scipy._lib._util import _RichResult
-from scipy._typing import XPArray
+from scipy._typing import Fn1, XPArray
 
 __all__ = ["nsum"]
 
@@ -17,11 +17,9 @@ type _ArgsND = tuple[onp.ToScalar | onp.ToArrayND, ...]
 type _KwargsND = Mapping[str, onp.ToScalar | onp.ToArrayND]
 type _Callback[ResultT] = Callable[[ResultT], Unused]
 
-# workaround for https://github.com/python/mypy/issues/22723
-type _Integrand[InT, OutT] = Callable[Concatenate[InT, ...], OutT] | Callable[[InT], OutT]
-type _IntegrandReal = _Integrand[onp.ArrayND[np.float64], onp.ToFloat | onp.ToFloatND]
-type _IntegrandComplex = _Integrand[onp.ArrayND[np.float64] | onp.ArrayND[np.complex128], onp.ToComplex | onp.ToComplexND]
-type _Summand = _Integrand[onp.ArrayND[np.float64], onp.ToFloat | onp.ArrayND[npc.floating | npc.integer | np.bool]]
+type _IntegrandReal = Fn1[onp.ArrayND[np.float64], onp.ToFloat | onp.ToFloatND]
+type _IntegrandComplex = Fn1[onp.ArrayND[np.float64] | onp.ArrayND[np.complex128], onp.ToComplex | onp.ToComplexND]
+type _Summand = Fn1[onp.ArrayND[np.float64], onp.ToFloat | onp.ArrayND[npc.floating | npc.integer | np.bool]]
 
 _ResultT_co = TypeVar("_ResultT_co", covariant=True)
 _SuccessT_co = TypeVar("_SuccessT_co", covariant=True)
@@ -90,7 +88,7 @@ class _NSumResultXP[ArrayT: XPArray](_RichResult[ArrayT]):
 #
 @overload  # array API
 def tanhsinh[ArrayT: XPArray](
-    f: _Integrand[Any, XPArray],
+    f: Fn1[Any, XPArray],
     a: ArrayT,
     b: onp.ToFloat | XPArray,
     *,
@@ -106,7 +104,7 @@ def tanhsinh[ArrayT: XPArray](
 ) -> _TanhSinhResult[ArrayT, ArrayT, ArrayT, ArrayT]: ...
 @overload  # array API
 def tanhsinh[ArrayT: XPArray](
-    f: _Integrand[Any, XPArray],
+    f: Fn1[Any, XPArray],
     a: onp.ToFloat,
     b: ArrayT,
     *,
@@ -122,7 +120,7 @@ def tanhsinh[ArrayT: XPArray](
 ) -> _TanhSinhResult[ArrayT, ArrayT, ArrayT, ArrayT]: ...
 @overload  # f16 | f32 scalar a, scalar b, preserve_shape=False
 def tanhsinh[FloatT: npc.floating16 | npc.floating32, InexactT: npc.inexact](
-    f: _Integrand[onp.ArrayND[FloatT], onp.ArrayND[InexactT]],
+    f: Fn1[onp.ArrayND[FloatT], onp.ArrayND[InexactT]],
     a: FloatT,
     b: FloatT | op.Just[float] | int,
     *,
@@ -138,7 +136,7 @@ def tanhsinh[FloatT: npc.floating16 | npc.floating32, InexactT: npc.inexact](
 ) -> _TanhSinhResult0[InexactT]: ...
 @overload  # f16 | f32 a, fallback
 def tanhsinh[FloatT: npc.floating16 | npc.floating32, InexactT: npc.inexact](
-    f: _Integrand[onp.ArrayND[FloatT], onp.ArrayND[InexactT]],
+    f: Fn1[onp.ArrayND[FloatT], onp.ArrayND[InexactT]],
     a: FloatT | onp.ArrayND[FloatT],
     b: FloatT | op.Just[float] | int | onp.ArrayND[FloatT],
     *,
@@ -297,7 +295,7 @@ def nsum(
 ) -> _NSumResult0: ...
 @overload  # array API
 def nsum[ArrayT: XPArray](
-    f: _Integrand[Any, XPArray],
+    f: Fn1[Any, XPArray],
     a: ArrayT,
     b: onp.ToFloat | XPArray,
     *,
@@ -310,7 +308,7 @@ def nsum[ArrayT: XPArray](
 ) -> _NSumResultXP[ArrayT]: ...
 @overload  # array API
 def nsum[ArrayT: XPArray](
-    f: _Integrand[Any, XPArray],
+    f: Fn1[Any, XPArray],
     a: onp.ToFloat,
     b: ArrayT,
     *,

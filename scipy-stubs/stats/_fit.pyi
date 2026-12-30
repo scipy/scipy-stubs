@@ -7,6 +7,7 @@ import optype.numpy as onp
 from matplotlib.axes import Axes as _Axes
 
 from ._distn_infrastructure import rv_continuous, rv_continuous_frozen, rv_discrete
+from scipy._typing import Fn1
 from scipy.optimize import OptimizeResult
 
 ###
@@ -19,10 +20,7 @@ type _FitMethod = Literal["mle", "mse"]
 type _PlotType = Literal["hist", "qq", "pp", "cdf"]
 
 # TODO(jorenham): make more specific
-type _Optimizer = (
-    Callable[Concatenate[Callable[..., Any], ...], OptimizeResult]
-    | Callable[[Callable[..., Any]], OptimizeResult]  # workaround for https://github.com/python/mypy/issues/22723
-)
+type _Optimizer = Fn1[Callable[..., Any], OptimizeResult]
 
 @type_check_only
 class _PXF1n(Protocol):

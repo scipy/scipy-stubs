@@ -6,14 +6,13 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import ToFloat0D
+from scipy._typing import Fn1, ToFloat0D
 
 __all__ = ["approx_jacobian", "fmin_slsqp"]
 
 ###
 
-# workaround for https://github.com/python/mypy/issues/22723
-type _Fun[RT] = Callable[Concatenate[onp.Array1D[np.float64], ...], RT] | Callable[[onp.Array1D[np.float64]], RT]
+type _Fun[RT] = Fn1[onp.Array1D[np.float64], RT]
 type _FunCon = _Fun[onp.ToFloat | onp.ToFloat1D]
 type _FunConItem = Callable[Concatenate[onp.Array1D[np.float64], ...], onp.ToFloat | onp.ToFloat1D]
 type _FunConJac = _Fun[onp.ToFloat | onp.ToFloat1D | onp.ToFloat2D]

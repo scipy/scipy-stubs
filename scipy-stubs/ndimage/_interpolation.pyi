@@ -1,5 +1,4 @@
-from collections.abc import Callable
-from typing import Any, Concatenate, Literal, overload
+from typing import Any, Literal, overload
 
 import numpy as np
 import optype as op
@@ -7,7 +6,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from scipy._lib._ccallback import LowLevelCallable
-from scipy._typing import XPArray
+from scipy._typing import Fn1, XPArray
 
 __all__ = [
     "affine_transform",
@@ -23,11 +22,7 @@ __all__ = [
 ###
 
 type _Mode = Literal["reflect", "grid-mirror", "constant", "grid-constant", "nearest", "mirror", "wrap", "grid-wrap"]
-type _MappingFunc = (
-    Callable[Concatenate[tuple[Any, ...], ...], tuple[onp.ToFloat, ...]]
-    | Callable[[tuple[Any, ...]], tuple[onp.ToFloat, ...]]  # workaround for https://github.com/python/mypy/issues/22723
-    | LowLevelCallable[Any, Any]
-)
+type _MappingFunc = Fn1[tuple[Any, ...], tuple[onp.ToFloat, ...]] | LowLevelCallable[Any, Any]
 type _ArrayOrDType[ScalarT: np.generic] = onp.ArrayND[ScalarT] | type[ScalarT] | np.dtype[ScalarT]
 type _AnyDType = np.dtype[Any] | type[Any] | str  # no arrays
 

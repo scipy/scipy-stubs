@@ -5,13 +5,14 @@ from typing import Concatenate, Literal
 import numpy as np
 import optype.numpy as onp
 
+from scipy._typing import Fn1
+
 __all__ = ["fmin_cobyla"]
 
 ###
 
 type _Fun = Callable[Concatenate[onp.Array1D[np.float64], ...], onp.ToFloat | onp.ToFloat1D]
-# workaround for https://github.com/python/mypy/issues/22723
-type _Fun1 = _Fun | Callable[[onp.Array1D[np.float64]], onp.ToFloat | onp.ToFloat1D]
+type _Fun1 = Fn1[onp.Array1D[np.float64], onp.ToFloat | onp.ToFloat1D]
 
 ###
 

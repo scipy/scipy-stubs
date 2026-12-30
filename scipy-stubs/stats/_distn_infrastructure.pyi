@@ -4,19 +4,7 @@
 
 import types
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from typing import (
-    Any,
-    Concatenate,
-    Final,
-    Generic,
-    Literal as L,
-    Self,
-    SupportsIndex,
-    Unpack,
-    overload,
-    override,
-    type_check_only,
-)
+from typing import Any, Final, Generic, Literal as L, Self, SupportsIndex, Unpack, overload, override, type_check_only
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -24,7 +12,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._censored_data import CensoredData
-from scipy._typing import ToComplex0D, ToFloatMaxND, ToShape, Tuple2, Tuple3, Tuple4
+from scipy._typing import Fn2, ToComplex0D, ToFloatMaxND, ToShape, Tuple2, Tuple3, Tuple4
 from scipy.integrate._typing import QuadOpts as _QuadOpts
 
 ###
@@ -93,11 +81,8 @@ type _Moment4 = L[
 
 type _MomentType = L[0, 1]
 type _FitMethod = L["MLE", "mle", "MM", "mm"]
-# workaround for https://github.com/python/mypy/issues/22723
 type _FitOptimizer[FuncT: Callable[..., onp.ToFloat | onp.ToFloat1D], X0T: onp.ToFloat | onp.ToFloat1D] = (
-    Callable[Concatenate[FuncT, X0T, ...], onp.ToFloat1D]
-    | Callable[[FuncT, X0T], onp.ToFloat1D]
-    | L["bfgs", "cg", "powell", "slsqp", "fmin_bfgs", "fmin_cg", "fmin_powell", "fmin_slsqp"]
+    Fn2[FuncT, X0T, onp.ToFloat1D] | L["bfgs", "cg", "powell", "slsqp", "fmin_bfgs", "fmin_cg", "fmin_powell", "fmin_slsqp"]
 )
 
 _ShapeT = TypeVar("_ShapeT", bound=tuple[int, ...], default=tuple[int, ...])
