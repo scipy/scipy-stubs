@@ -8,7 +8,7 @@ from . import _resampling
 from ._stats_mstats_common import SiegelslopesResult, TheilslopesResult
 from ._stats_py import SignificanceResult
 from ._typing import NanPolicy
-from scipy._typing import JustAnyShape, ToFloatStrictND, XPArray
+from scipy._typing import JustAnyShape, ToFloatJustND, XPArray
 
 __all__ = ["chatterjeexi", "siegelslopes", "spearmanrho", "theilslopes"]
 
@@ -364,8 +364,8 @@ def siegelslopes(
 ) -> SiegelslopesResult[np.float32]: ...
 @overload  # ?d +floating  (workaround)
 def siegelslopes(
-    y: ToFloatStrictND,
-    x: ToFloatStrictND | onp.ToFloatStrict1D | None = None,
+    y: ToFloatJustND,
+    x: ToFloatJustND | onp.ToFloatStrict1D | None = None,
     method: _SiegelSlopesMethod = "hierarchical",
     *,
     axis: int,
@@ -489,8 +489,8 @@ def theilslopes(
 ) -> TheilslopesResult[np.float32]: ...
 @overload  # ?d +floating  (workaround)
 def theilslopes(
-    y: ToFloatStrictND,
-    x: ToFloatStrictND | onp.ToFloatStrict1D | None = None,
+    y: ToFloatJustND,
+    x: ToFloatJustND | onp.ToFloatStrict1D | None = None,
     alpha: float | npc.floating = 0.95,
     method: _TheilSlopesMethod = "separate",
     *,

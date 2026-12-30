@@ -15,7 +15,7 @@ import optype.numpy.compat as npc
 
 from ._resampling import BootstrapMethod, MonteCarloMethod, PermutationMethod, ResamplingMethod
 from ._typing import Alternative, BunchMixin, NanPolicy, PowerDivergenceStatistic
-from scipy._typing import AsF64ND, Fn1, JustAnyShape, PyrightShapeND, ToFloatMaxND, ToFloatStrictND, XPArray
+from scipy._typing import AsF64ND, Fn1, JustAnyShape, PyrightShapeND, ToFloatJustND, ToFloatMaxND, XPArray
 
 __all__ = [
     "alexandergovern",
@@ -2313,7 +2313,7 @@ def gstd[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload
 def gstd(
-    a: ToFloatStrictND, axis: int = 0, ddof: int = 1, *, keepdims: L[False] = False, nan_policy: NanPolicy = "propagate"
+    a: ToFloatJustND, axis: int = 0, ddof: int = 1, *, keepdims: L[False] = False, nan_policy: NanPolicy = "propagate"
 ) -> np.float64 | Any: ...
 @overload
 def gstd[InexactT: npc.inexact](
@@ -3597,7 +3597,7 @@ def jarque_bera(
 # keep in sync with `percentileofscore`
 @overload  # ?d, axis=<given>  (workaround)
 def scoreatpercentile(
-    a: ToFloatStrictND,
+    a: ToFloatJustND,
     per: onp.ToFloat | onp.ToFloatND,
     limit: _RealRange | tuple[()] = (),
     interpolation_method: _QuantileInterpolation = "fraction",
@@ -4336,7 +4336,7 @@ def trim_mean[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload
 def trim_mean(
-    a: ToFloatStrictND,
+    a: ToFloatJustND,
     proportiontocut: onp.ToFloat,
     axis: int = 0,
     *,
@@ -4787,8 +4787,8 @@ def alexandergovern(
 ) -> AlexanderGovernResult[np.float32 | Any]: ...
 @overload  # ?d +floating
 def alexandergovern(
-    sample1: ToFloatStrictND,
-    sample2: ToFloatStrictND,
+    sample1: ToFloatJustND,
+    sample2: ToFloatJustND,
     /,
     *samples: onp.ToFloatND,
     axis: int = 0,
@@ -4833,8 +4833,8 @@ def pearsonr[ArrayT: XPArray](
 ) -> PearsonRResult[ArrayT, ArrayT]: ...
 @overload  # ?d +float, ?d|1d +float  (workaround)
 def pearsonr(
-    x: ToFloatStrictND,
-    y: ToFloatStrictND | onp.ToFloatStrict1D,
+    x: ToFloatJustND,
+    y: ToFloatJustND | onp.ToFloatStrict1D,
     *,
     axis: int = 0,
     alternative: Alternative = "two-sided",
@@ -4842,8 +4842,8 @@ def pearsonr(
 ) -> PearsonRResult[np.float64 | Any, np.float64 | Any]: ...
 @overload  # ?d|1d +float, ?d +float  (workaround)
 def pearsonr(
-    x: ToFloatStrictND | onp.ToFloatStrict1D,
-    y: ToFloatStrictND,
+    x: ToFloatJustND | onp.ToFloatStrict1D,
+    y: ToFloatJustND,
     *,
     axis: int = 0,
     alternative: Alternative = "two-sided",
@@ -4943,16 +4943,16 @@ def pearsonr(
 # NOTE: in practice, `spearmanr(a, b)` is mostly used with 1d input (0d result), and `spearmanr(a)` with >2 variables (2d result)
 @overload  # ?d, ?d|1d  (workaround)
 def spearmanr(
-    a: ToFloatStrictND,
-    b: ToFloatStrictND | onp.ToFloatStrict1D,
+    a: ToFloatJustND,
+    b: ToFloatJustND | onp.ToFloatStrict1D,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
 ) -> _CorrelationResult[np.float64 | Any]: ...
 @overload  # ?d|1d, ?d  (workaround)
 def spearmanr(
-    a: ToFloatStrictND | onp.ToFloatStrict1D,
-    b: ToFloatStrictND,
+    a: ToFloatJustND | onp.ToFloatStrict1D,
+    b: ToFloatJustND,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
@@ -4993,8 +4993,8 @@ def pointbiserialr[ArrayT: XPArray](
 ) -> _CorrelationResult[ArrayT]: ...
 @overload  # ?d +floating, ?d | 1d +floating  (workaround)
 def pointbiserialr(
-    x: ToFloatStrictND,
-    y: ToFloatStrictND | onp.ToFloatStrict1D,
+    x: ToFloatJustND,
+    y: ToFloatJustND | onp.ToFloatStrict1D,
     *,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
@@ -5002,7 +5002,7 @@ def pointbiserialr(
 ) -> _CorrelationResult[np.float64 | Any]: ...
 @overload  # 1d +floating, ?d +floating  (workaround)
 def pointbiserialr(
-    x: onp.ToFloatStrict1D, y: ToFloatStrictND, *, axis: int = 0, nan_policy: NanPolicy = "propagate", keepdims: L[False] = False
+    x: onp.ToFloatStrict1D, y: ToFloatJustND, *, axis: int = 0, nan_policy: NanPolicy = "propagate", keepdims: L[False] = False
 ) -> _CorrelationResult[np.float64 | Any]: ...
 @overload  # ?d +integer, +integer | ~f64, axis=None
 def pointbiserialr(
@@ -5272,8 +5272,8 @@ def weightedtau(
 ) -> _CorrelationResult[np.float64]: ...
 @overload  # ?d, ?d  (workaround)
 def weightedtau(
-    x: ToFloatStrictND,
-    y: ToFloatStrictND,
+    x: ToFloatJustND,
+    y: ToFloatJustND,
     rank: onp.ToInt | onp.ToFloatND | None = True,
     weigher: _Weigher | None = None,
     additive: bool = True,
@@ -7817,9 +7817,9 @@ def friedmanchisquare(
 ) -> FriedmanchisquareResult[np.float32 | Any]: ...
 @overload  # ?d +floating
 def friedmanchisquare(
-    sample1: ToFloatStrictND,
-    sample2: ToFloatStrictND,
-    sample3: ToFloatStrictND,
+    sample1: ToFloatJustND,
+    sample2: ToFloatJustND,
+    sample3: ToFloatJustND,
     /,
     *samples: onp.ToFloatND,
     axis: int = 0,
@@ -8501,8 +8501,8 @@ def linregress[ArrayT: XPArray](
 ) -> LinregressResult[ArrayT]: ...
 @overload  # ?d, ?d
 def linregress(
-    x: ToFloatStrictND,
-    y: ToFloatStrictND,
+    x: ToFloatJustND,
+    y: ToFloatJustND,
     alternative: Alternative = "two-sided",
     *,
     axis: int = 0,
