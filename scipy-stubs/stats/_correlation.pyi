@@ -24,8 +24,8 @@ type _AsF64_1D = onp.ToArrayStrict1D[float, npc.floating64 | npc.integer]
 type _AsF64_2D = onp.ToArrayStrict2D[float, npc.floating64 | npc.integer]
 type _AsF64_3D = onp.ToArrayStrict3D[float, npc.floating64 | npc.integer]
 type _AsF64_ND = onp.ToArrayND[float, npc.floating64 | npc.integer]
-type _AsF64StrictND = onp.ArrayND[npc.floating64 | npc.integer, JustAnyShape]
-type _AsF32StrictND = onp.ArrayND[np.float32, JustAnyShape]
+type _AsF64JustND = onp.ArrayND[npc.floating64 | npc.integer, JustAnyShape]
+type _AsF32JustND = onp.ArrayND[np.float32, JustAnyShape]
 
 ###
 
@@ -42,7 +42,7 @@ def chatterjeexi[ArrayT: XPArray](
 ) -> SignificanceResult[ArrayT]: ...
 @overload  # ?d +f64, Nd +f64  (workaround)
 def chatterjeexi(
-    x: _AsF64StrictND,
+    x: _AsF64JustND,
     y: _AsF64_ND,
     *,
     axis: SupportsIndex = 0,
@@ -54,7 +54,7 @@ def chatterjeexi(
 @overload  # Nd +f64, ?d +f64  (workaround)
 def chatterjeexi(
     x: _AsF64_ND,
-    y: _AsF64StrictND,
+    y: _AsF64JustND,
     *,
     axis: SupportsIndex = 0,
     y_continuous: bool = False,
@@ -64,7 +64,7 @@ def chatterjeexi(
 ) -> SignificanceResult[np.float64 | Any]: ...
 @overload  # ?d ~f32, Nd ~f32  (workaround)
 def chatterjeexi(
-    x: _AsF32StrictND,
+    x: _AsF32JustND,
     y: onp.ToJustFloat32_ND,
     *,
     axis: SupportsIndex = 0,
@@ -76,7 +76,7 @@ def chatterjeexi(
 @overload  # Nd ~f32, ?d ~f32  (workaround)
 def chatterjeexi(
     x: onp.ToJustFloat32_ND,
-    y: _AsF32StrictND,
+    y: _AsF32JustND,
     *,
     axis: SupportsIndex = 0,
     y_continuous: bool = False,
@@ -188,7 +188,7 @@ def spearmanrho[ArrayT: XPArray](
 ) -> SignificanceResult[ArrayT]: ...
 @overload  # ?d +f64, Nd +f64  (workaround)
 def spearmanrho(
-    x: _AsF64StrictND,
+    x: _AsF64JustND,
     y: _AsF64_ND,
     /,
     *,
@@ -201,7 +201,7 @@ def spearmanrho(
 @overload  # Nd +f64, ?d +f64  (workaround)
 def spearmanrho(
     x: _AsF64_ND,
-    y: _AsF64StrictND,
+    y: _AsF64JustND,
     /,
     *,
     alternative: _Alternative = "two-sided",
@@ -212,7 +212,7 @@ def spearmanrho(
 ) -> SignificanceResult[np.float64 | Any]: ...
 @overload  # ?d ~f32, Nd ~f32  (workaround)
 def spearmanrho(
-    x: _AsF32StrictND,
+    x: _AsF32JustND,
     y: onp.ToJustFloat32_ND,
     /,
     *,
@@ -225,7 +225,7 @@ def spearmanrho(
 @overload  # Nd ~f32, ?d ~f32  (workaround)
 def spearmanrho(
     x: onp.ToJustFloat32_ND,
-    y: _AsF32StrictND,
+    y: _AsF32JustND,
     /,
     *,
     alternative: _Alternative = "two-sided",

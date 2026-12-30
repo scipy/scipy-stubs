@@ -14,7 +14,7 @@ __all__ = ["CZT", "ZoomFFT", "czt", "czt_points", "zoom_fft"]
 
 type _ToInexact80ND = onp.ToArrayND[npc.inexact80, npc.inexact80]
 
-type _ToComplex128StrictND = onp.ArrayND[npc.number64 | npc.number32 | npc.number16 | npc.integer | np.bool, JustAnyShape]
+type _ToComplex128JustND = onp.ArrayND[npc.number64 | npc.number32 | npc.number16 | npc.integer | np.bool, JustAnyShape]
 
 ###
 
@@ -39,7 +39,7 @@ class CZT:
 
     #
     @overload
-    def __call__(self, /, x: _ToComplex128StrictND, *, axis: SupportsIndex = -1) -> onp.ArrayND[np.complex128 | Any]: ...
+    def __call__(self, /, x: _ToComplex128JustND, *, axis: SupportsIndex = -1) -> onp.ArrayND[np.complex128 | Any]: ...
     @overload
     def __call__(self, /, x: onp.ToComplex128Strict1D, *, axis: SupportsIndex = -1) -> onp.Array1D[np.complex128 | Any]: ...
     @overload
@@ -137,7 +137,7 @@ def czt[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload
 def czt(
-    x: _ToComplex128StrictND,
+    x: _ToComplex128JustND,
     m: SupportsIndex | None = None,
     w: onp.ToComplex128 | None = None,
     a: onp.ToComplex128 = 1 + 0j,
@@ -203,7 +203,7 @@ def zoom_fft[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload
 def zoom_fft(
-    x: _ToComplex128StrictND,
+    x: _ToComplex128JustND,
     fn: onp.ToFloat64 | onp.ToFloat1D,
     m: SupportsIndex | None = None,
     *,

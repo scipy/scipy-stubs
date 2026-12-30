@@ -105,8 +105,8 @@ type _ToInclusive = tuple[op.CanBool, op.CanBool]
 type _SeqToFloat = Sequence[onp.ToFloat | None]
 type _SeqToComplex = Sequence[onp.ToComplex | None]
 
-type _ToComplexStrictND = onp.ArrayND[npc.number | np.bool, JustAnyShape]
-type _ToComplex128StrictND = onp.ArrayND[npc.inexact64 | npc.inexact32 | np.float16 | npc.integer | np.bool, JustAnyShape]
+type _ToComplexJustND = onp.ArrayND[npc.number | np.bool, JustAnyShape]
+type _ToComplex128JustND = onp.ArrayND[npc.inexact64 | npc.inexact32 | np.float16 | npc.integer | np.bool, JustAnyShape]
 
 type _KendallTauMethod = Literal["auto", "asymptotic", "exact"]
 type _TheilSlopesMethod = Literal["joint", "separate"]
@@ -232,9 +232,7 @@ def count_tied_groups(x: onp.ToFloatND, use_missing: bool = False) -> dict[np.in
 #
 @overload  # ?d
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.rankdata` instead.")
-def rankdata(
-    data: _ToComplexStrictND, axis: SupportsIndex | None = None, use_missing: bool = False
-) -> onp.ArrayND[np.float64]: ...
+def rankdata(data: _ToComplexJustND, axis: SupportsIndex | None = None, use_missing: bool = False) -> onp.ArrayND[np.float64]: ...
 @overload  # 1d
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.rankdata` instead.")
 def rankdata(
@@ -561,7 +559,7 @@ def ttest_ind(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.ttest_ind` instead.")
 def ttest_ind(
     a: onp.ArrayND[_ToJustC128, JustAnyShape],
-    b: _ToComplexStrictND,
+    b: _ToComplexJustND,
     axis: SupportsIndex = 0,
     equal_var: bool = True,
     alternative: Alternative = "two-sided",
@@ -569,7 +567,7 @@ def ttest_ind(
 @overload  # ?d, ?d ~c128, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.ttest_ind` instead.")
 def ttest_ind(
-    a: _ToComplexStrictND,
+    a: _ToComplexJustND,
     b: onp.ArrayND[_ToJustC128, JustAnyShape],
     axis: SupportsIndex = 0,
     equal_var: bool = True,
@@ -1449,7 +1447,7 @@ def trimmed_var(
 @overload  # ?d ~f64, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_var(
-    a: _ToComplex128StrictND,
+    a: _ToComplex128JustND,
     limits: _ToLimits = (0.1, 0.1),
     inclusive: _ToInclusive = (1, 1),
     relative: bool = True,
@@ -1557,7 +1555,7 @@ def trimmed_std(
 @overload  # ?d ~f64, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_std(
-    a: _ToComplex128StrictND,
+    a: _ToComplex128JustND,
     limits: _ToLimits = (0.1, 0.1),
     inclusive: _ToInclusive = (1, 1),
     relative: bool = True,
@@ -1658,7 +1656,7 @@ def trimmed_stde(
 @overload  # ?d ~f64, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_stde(
-    a: _ToComplex128StrictND, limits: _ToLimits = (0.1, 0.1), inclusive: _ToInclusive = (1, 1), *, axis: SupportsIndex
+    a: _ToComplex128JustND, limits: _ToLimits = (0.1, 0.1), inclusive: _ToInclusive = (1, 1), *, axis: SupportsIndex
 ) -> onp.MArray[np.float64] | Any: ...
 @overload  # ?d ~f80, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
@@ -2934,7 +2932,7 @@ def sem(a: onp.ToComplex128_ND, *, axis: None, ddof: onp.ToInt = 1) -> np.float6
 def sem(a: onp.ToArrayND[npc.inexact80, npc.inexact80], *, axis: None, ddof: onp.ToInt = 1) -> np.longdouble: ...
 @overload  # ?d ~f64, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.sem` instead.")
-def sem(a: _ToComplex128StrictND, axis: SupportsIndex = 0, ddof: onp.ToInt = 1) -> onp.MArray[np.float64] | Any: ...
+def sem(a: _ToComplex128JustND, axis: SupportsIndex = 0, ddof: onp.ToInt = 1) -> onp.MArray[np.float64] | Any: ...
 @overload  # ?d ~f80, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.sem` instead.")
 def sem(
