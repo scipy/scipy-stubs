@@ -6,10 +6,11 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import Float0D
+
 ###
 
 type _X_i = int | np.intp
-type _X_f = float | np.float64
 type _X_c = complex | np.complex128
 type _X_if = float | np.intp | np.float64
 type _X_fc = complex | npc.inexact64
@@ -36,7 +37,7 @@ class _BaseCythonFunctionOrMethod(Protocol):
 
 @type_check_only
 class _CythonFunctionOrMethod_1f(_BaseCythonFunctionOrMethod, Protocol):
-    def __call__(self, /, x0: _X_f) -> float: ...
+    def __call__(self, /, x0: Float0D) -> float: ...
 
 @type_check_only
 class _CythonFunctionOrMethod_1c(_BaseCythonFunctionOrMethod, Protocol):
@@ -45,13 +46,13 @@ class _CythonFunctionOrMethod_1c(_BaseCythonFunctionOrMethod, Protocol):
 @type_check_only
 class _CythonFunctionOrMethod_1fc(_BaseCythonFunctionOrMethod, Protocol):
     @overload
-    def __call__(self, /, x0: _X_f) -> float: ...
+    def __call__(self, /, x0: Float0D) -> float: ...
     @overload
     def __call__(self, /, x0: _X_c) -> complex: ...
 
 @type_check_only
 class _CythonFunctionOrMethod_2f(_BaseCythonFunctionOrMethod, Protocol):
-    def __call__(self, /, x0: _X_f, x1: _X_f) -> float: ...
+    def __call__(self, /, x0: Float0D, x1: Float0D) -> float: ...
 
 @type_check_only
 class _CythonFunctionOrMethod_2fc(_BaseCythonFunctionOrMethod, Protocol):
@@ -60,24 +61,24 @@ class _CythonFunctionOrMethod_2fc(_BaseCythonFunctionOrMethod, Protocol):
 @type_check_only
 class _CythonFunctionOrMethod_2_poly(_BaseCythonFunctionOrMethod, Protocol):
     @overload
-    def __call__(self, /, x0: _X_if, x1: _X_f) -> float: ...
+    def __call__(self, /, x0: _X_if, x1: Float0D) -> float: ...
     @overload
-    def __call__(self, /, x0: _X_f, x1: _X_c) -> complex: ...
+    def __call__(self, /, x0: Float0D, x1: _X_c) -> complex: ...
 
 @type_check_only
 class _CythonFunctionOrMethod_2_hankel(_BaseCythonFunctionOrMethod, Protocol):
-    def __call__(self, /, x0: _X_f, x1: _X_c) -> complex: ...
+    def __call__(self, /, x0: Float0D, x1: _X_c) -> complex: ...
 
 @type_check_only
 class _CythonFunctionOrMethod_2_spherical(_BaseCythonFunctionOrMethod, Protocol):
     @overload
-    def __call__(self, /, n: _X_i, z: _X_f, derivative: onp.ToBool = 0) -> float: ...
+    def __call__(self, /, n: _X_i, z: Float0D, derivative: onp.ToBool = 0) -> float: ...
     @overload
     def __call__(self, /, n: _X_i, z: _X_c, derivative: onp.ToBool = 0) -> complex: ...
 
 @type_check_only
 class _CythonFunctionOrMethod_3f(_BaseCythonFunctionOrMethod, Protocol):
-    def __call__(self, /, x0: _X_f, x1: _X_f, x2: _X_f) -> float: ...
+    def __call__(self, /, x0: Float0D, x1: Float0D, x2: Float0D) -> float: ...
 
 @type_check_only
 class _CythonFunctionOrMethod_3fc(_BaseCythonFunctionOrMethod, Protocol):
@@ -86,13 +87,13 @@ class _CythonFunctionOrMethod_3fc(_BaseCythonFunctionOrMethod, Protocol):
 @type_check_only
 class _CythonFunctionOrMethod_3_poly(_BaseCythonFunctionOrMethod, Protocol):
     @overload
-    def __call__(self, /, x0: _X_if, x1: _X_f, x2: _X_f) -> float: ...
+    def __call__(self, /, x0: _X_if, x1: Float0D, x2: Float0D) -> float: ...
     @overload
-    def __call__(self, /, x0: _X_f, x1: _X_f, x2: _X_c) -> complex: ...
+    def __call__(self, /, x0: Float0D, x1: Float0D, x2: _X_c) -> complex: ...
 
 @type_check_only
 class _CythonFunctionOrMethod_4f(_BaseCythonFunctionOrMethod, Protocol):
-    def __call__(self, /, x0: _X_f, x1: _X_f, x2: _X_f, x3: _X_f) -> float: ...
+    def __call__(self, /, x0: Float0D, x1: Float0D, x2: Float0D, x3: Float0D) -> float: ...
 
 @type_check_only
 class _CythonFunctionOrMethod_4fc(_BaseCythonFunctionOrMethod, Protocol):
@@ -101,9 +102,9 @@ class _CythonFunctionOrMethod_4fc(_BaseCythonFunctionOrMethod, Protocol):
 @type_check_only
 class _CythonFunctionOrMethod_4_poly(_BaseCythonFunctionOrMethod, Protocol):
     @overload
-    def __call__(self, /, x0: _X_if, x1: _X_f, x2: _X_f, x3: _X_f) -> float: ...
+    def __call__(self, /, x0: _X_if, x1: Float0D, x2: Float0D, x3: Float0D) -> float: ...
     @overload
-    def __call__(self, /, x0: _X_f, x1: _X_f, x2: _X_c, x3: _X_fc) -> complex: ...
+    def __call__(self, /, x0: Float0D, x1: Float0D, x2: _X_c, x3: _X_fc) -> complex: ...
 
 @type_check_only
 class _CApiDict(TypedDict):

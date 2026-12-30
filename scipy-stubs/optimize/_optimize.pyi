@@ -12,7 +12,7 @@ import optype.numpy.compat as npc
 from ._linesearch import line_search_wolfe2 as line_search
 from ._typing import MethodAll, Solver
 from scipy._lib._util import _RichResult
-from scipy._typing import Float1D, Float2D, Fn1, Fn2, JustAnyShape, ToFloat0D
+from scipy._typing import Float0D, Float1D, Float2D, Fn1, Fn2, JustAnyShape, ToFloat0D
 from scipy.sparse._base import _spbase
 from scipy.sparse.linalg import LinearOperator
 
@@ -48,7 +48,6 @@ type _Callback_1d = Callable[[Float1D], Unused]
 type _DoesMap = Callable[[Callable[[Any], Any], Iterable[Any]], Iterable[Any]]
 
 type _Int1D = onp.Array1D[np.intp]
-type _Float = float | np.float64  # equivalent to `np.float64` in `numpy>=2.2`
 type _ToFloatingND = onp.ArrayND[npc.floating | npc.integer | np.bool]
 type _ToHess = onp.ToFloat | onp.ToFloatND | _spbase[Any, tuple[int, int]] | LinearOperator[Any, tuple[int, int]]
 type _ToNumber1D = onp.Array1D[npc.number | np.bool]
@@ -59,8 +58,8 @@ type _ToRange = tuple[float, float] | slice[float, float, complex | None]
 type _Brack = tuple[float, float] | tuple[float, float, float]
 type _Disp = Literal[0, 1, 2, 3] | bool | np.bool
 type _BracketInfo = tuple[
-    _Float, _Float, _Float,  # xa, xb, xc
-    _Float, _Float, _Float,  # fa, fb, fx
+    Float0D, Float0D, Float0D,  # xa, xb, xc
+    Float0D, Float0D, Float0D,  # fa, fb, fx
     int,  # funcalls
 ]  # fmt: skip
 type _WarnFlag = Literal[0, 1, 2, 3, 4]
@@ -68,7 +67,7 @@ type _AllVecs = list[_Int1D | Float1D]
 
 _ResultValueT_co = TypeVar("_ResultValueT_co", default=Any, covariant=True)
 _XT_contra = TypeVar("_XT_contra", bound=_ToNumber1D, default=Float1D, contravariant=True)
-_ValueT_co = TypeVar("_ValueT_co", bound=float | npc.floating, default=_Float, covariant=True)
+_ValueT_co = TypeVar("_ValueT_co", bound=float | npc.floating, default=Float0D, covariant=True)
 _JacT_co = TypeVar("_JacT_co", bound=onp.Array1D[npc.floating] | onp.Array2D[npc.floating], default=Float1D, covariant=True)
 
 @type_check_only
@@ -110,8 +109,8 @@ class Brent(Generic[_ValueT_co]):
     tol: Final[float]
     maxiter: Final[int]
 
-    xmin: _Float | None
-    fval: _Float | None
+    xmin: Float0D | None
+    fval: Float0D | None
     iter: int
     funcalls: int
     disp: _Disp
@@ -131,9 +130,9 @@ class Brent(Generic[_ValueT_co]):
     def get_bracket_info(self, /) -> _BracketInfo: ...
     def optimize(self, /) -> None: ...
     @overload
-    def get_result(self, /, full_output: onp.ToFalse = False) -> _Float: ...
+    def get_result(self, /, full_output: onp.ToFalse = False) -> Float0D: ...
     @overload
-    def get_result(self, /, full_output: onp.ToTrue) -> tuple[_Float, _Float, int, int]: ...  # xmin, fval, itere, funcalls
+    def get_result(self, /, full_output: onp.ToTrue) -> tuple[Float0D, Float0D, int, int]: ...  # xmin, fval, itere, funcalls
 
 # undocumented
 @overload
@@ -284,7 +283,7 @@ def fmin_bfgs(
     c1: onp.ToFloat = 1e-4,
     c2: onp.ToFloat = 0.9,
     hess_inv0: onp.ToFloat2D | None = None,
-) -> tuple[Float1D, _Float, Float1D, Float2D, int, int, _WarnFlag]: ...
+) -> tuple[Float1D, Float0D, Float1D, Float2D, int, int, _WarnFlag]: ...
 @overload  # full_output: True (keyword), retall: True (keyword)
 def fmin_bfgs(
     f: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
@@ -304,7 +303,7 @@ def fmin_bfgs(
     c1: onp.ToFloat = 1e-4,
     c2: onp.ToFloat = 0.9,
     hess_inv0: onp.ToFloat2D | None = None,
-) -> tuple[Float1D, _Float, Float1D, Float2D, int, int, _WarnFlag, _AllVecs]: ...
+) -> tuple[Float1D, Float0D, Float1D, Float2D, int, int, _WarnFlag, _AllVecs]: ...
 
 #
 @overload  # full_output: False = ..., retall: False = ...
@@ -359,7 +358,7 @@ def fmin_cg(
     callback: _Callback_1d | None = None,
     c1: onp.ToFloat = 1e-4,
     c2: onp.ToFloat = 0.4,
-) -> tuple[Float1D, _Float, int, int, _WarnFlag]: ...
+) -> tuple[Float1D, Float0D, int, int, _WarnFlag]: ...
 @overload  # full_output: True (keyword), retall: True (keyword)
 def fmin_cg(
     f: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
@@ -377,7 +376,7 @@ def fmin_cg(
     callback: _Callback_1d | None = None,
     c1: onp.ToFloat = 1e-4,
     c2: onp.ToFloat = 0.4,
-) -> tuple[Float1D, _Float, int, int, _WarnFlag, _AllVecs]: ...
+) -> tuple[Float1D, Float0D, int, int, _WarnFlag, _AllVecs]: ...
 @overload  # full_output: False = ..., retall: False = ...
 def fmin_ncg(
     f: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
@@ -433,7 +432,7 @@ def fmin_ncg(
     callback: _Callback_1d | None = None,
     c1: onp.ToFloat = 1e-4,
     c2: onp.ToFloat = 0.9,
-) -> tuple[Float1D, _Float, int, int, int, _WarnFlag]: ...
+) -> tuple[Float1D, Float0D, int, int, int, _WarnFlag]: ...
 @overload  # full_output: True (keyword), retall: True (keyword)
 def fmin_ncg(
     f: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
@@ -452,7 +451,7 @@ def fmin_ncg(
     callback: _Callback_1d | None = None,
     c1: onp.ToFloat = 1e-4,
     c2: onp.ToFloat = 0.9,
-) -> tuple[Float1D, _Float, int, int, int, _WarnFlag, _AllVecs]: ...
+) -> tuple[Float1D, Float0D, int, int, int, _WarnFlag, _AllVecs]: ...
 
 #
 @overload  # full_output: False = ..., retall: False = ...
@@ -501,7 +500,7 @@ def fmin_powell(
     retall: onp.ToFalse = 0,
     callback: _Callback_1d | None = None,
     direc: onp.ToFloat2D | None = None,
-) -> tuple[Float1D, _Float, Float2D, int, int, _WarnFlag]: ...
+) -> tuple[Float1D, Float0D, Float2D, int, int, _WarnFlag]: ...
 @overload  # full_output: True (keyword), retall: True (keyword)
 def fmin_powell(
     func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
@@ -517,7 +516,7 @@ def fmin_powell(
     retall: onp.ToTrue,
     callback: _Callback_1d | None = None,
     direc: onp.ToFloat2D | None = None,
-) -> tuple[Float1D, _Float, Float2D, int, int, _WarnFlag, _AllVecs]: ...
+) -> tuple[Float1D, Float0D, Float2D, int, int, _WarnFlag, _AllVecs]: ...
 
 #
 @overload  # full_output: False = ...
@@ -530,7 +529,7 @@ def fminbound(
     maxfun: onp.ToJustInt = 500,
     full_output: onp.ToFalse = 0,
     disp: _Disp = 1,
-) -> _Float: ...
+) -> Float0D: ...
 @overload  # full_output: True (keyword)
 def fminbound(
     func: _Fn1_0d[ToFloat0D],
@@ -542,7 +541,7 @@ def fminbound(
     *,
     full_output: onp.ToTrue,
     disp: _Disp = 1,
-) -> tuple[_Float, _Float, _WarnFlag, int]: ...  # x, fun, status, nfev
+) -> tuple[Float0D, Float0D, _WarnFlag, int]: ...  # x, fun, status, nfev
 
 #
 @overload  # ranges: 1, finish=None
@@ -660,7 +659,7 @@ def brent(
     tol: onp.ToFloat = 1.48e-08,
     full_output: onp.ToFalse = 0,
     maxiter: onp.ToJustInt = 500,
-) -> _Float: ...
+) -> Float0D: ...
 @overload  # full_output: True (positional)
 def brent(
     func: _Fn1_0d[ToFloat0D],
@@ -669,7 +668,7 @@ def brent(
     tol: onp.ToFloat,
     full_output: onp.ToTrue,
     maxiter: onp.ToJustInt = 500,
-) -> tuple[_Float, _Float, int, int]: ...
+) -> tuple[Float0D, Float0D, int, int]: ...
 @overload  # full_output: True (keyword)
 def brent(
     func: _Fn1_0d[ToFloat0D],
@@ -679,7 +678,7 @@ def brent(
     *,
     full_output: onp.ToTrue,
     maxiter: onp.ToJustInt = 500,
-) -> tuple[_Float, _Float, int, int]: ...
+) -> tuple[Float0D, Float0D, int, int]: ...
 
 #
 @overload  # full_output: False = ...
@@ -690,7 +689,7 @@ def golden(
     tol: onp.ToFloat = ...,
     full_output: onp.ToFalse = 0,
     maxiter: onp.ToJustInt = 5_000,
-) -> _Float: ...
+) -> Float0D: ...
 @overload  # full_output: True (positional)
 def golden(
     func: _Fn1_0d[ToFloat0D],
@@ -699,7 +698,7 @@ def golden(
     tol: onp.ToFloat,
     full_output: onp.ToTrue,
     maxiter: onp.ToJustInt = 5_000,
-) -> tuple[_Float, _Float, int]: ...
+) -> tuple[Float0D, Float0D, int]: ...
 @overload  # full_output: True (keyword)
 def golden(
     func: _Fn1_0d[ToFloat0D],
@@ -709,7 +708,7 @@ def golden(
     *,
     full_output: onp.ToTrue,
     maxiter: onp.ToJustInt = 5_000,
-) -> tuple[_Float, _Float, int]: ...
+) -> tuple[Float0D, Float0D, int]: ...
 
 #
 def bracket(
@@ -801,7 +800,7 @@ def check_grad(
     epsilon: onp.ToFloat = ...,
     direction: Literal["all", "random"] = "all",
     rng: onp.random.ToRNG | None = None,
-) -> _Float: ...
+) -> Float0D: ...
 @overload  # seed=<given>
 @deprecated("The `seed` keyword is deprecated and will be removed in SciPy 2.4.0. Use `rng` instead.")
 def check_grad(
@@ -812,4 +811,4 @@ def check_grad(
     epsilon: onp.ToFloat = ...,
     direction: Literal["all", "random"] = "all",
     seed: onp.random.ToRNG | None,
-) -> _Float: ...
+) -> Float0D: ...

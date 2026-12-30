@@ -7,7 +7,7 @@ import optype.numpy.compat as npc
 
 from ._optimize import OptimizeResult
 from ._typing import MethodRootScalar
-from scipy._typing import Fn1, ToComplex0D, ToFloat0D, to_float64
+from scipy._typing import Float0D, Fn1, ToComplex0D, ToFloat0D, to_float64
 
 __all__ = ["RootResults", "bisect", "brenth", "brentq", "newton", "ridder", "toms748"]
 
@@ -16,17 +16,15 @@ __all__ = ["RootResults", "bisect", "brenth", "brentq", "newton", "ridder", "tom
 type _Flag = Literal["converged", "sign error", "convergence error", "value error", "No error"]
 type _FlagKey = Literal[0, -1, -2, -3, -4, 1]
 
-type _Float = float | np.float64
-
 type _Fun0D = Callable[Concatenate[float, ...], ToFloat0D] | Callable[Concatenate[np.float64, ...], ToFloat0D]
 type _FunComplex0D = Callable[Concatenate[complex, ...], ToComplex0D] | Callable[Concatenate[np.complex128, ...], ToComplex0D]
 type _FunND[ShapeT: tuple[int, ...]] = Fn1[onp.Array[ShapeT, np.float64], onp.ToFloatND]
 type _FunComplexND[ShapeT: tuple[int, ...]] = Fn1[onp.Array[ShapeT, np.complex128], onp.ToComplexND]
 
-type _State = tuple[_FlagKey, _Float]
-type _Bracket = tuple[_Float, _Float]
+type _State = tuple[_FlagKey, Float0D]
+type _Bracket = tuple[Float0D, Float0D]
 
-_RT_co = TypeVar("_RT_co", bound=float | npc.inexact, default=_Float, covariant=True)
+_RT_co = TypeVar("_RT_co", bound=float | npc.inexact, default=Float0D, covariant=True)
 
 @type_check_only
 class _ArrayNewtonResult[ShapeT: tuple[int, ...], ScalarT: np.float64 | np.complex128](NamedTuple):
@@ -63,44 +61,44 @@ class TOMS748Solver:
     function_calls: int
     iterations: int
     k: int
-    ab: list[_Float]  # size  2
-    fab: list[_Float]  # size 2
-    d: _Float | None
-    fd: _Float | None
-    e: _Float | None
-    fe: _Float | None
+    ab: list[Float0D]  # size  2
+    fab: list[Float0D]  # size 2
+    d: Float0D | None
+    fd: Float0D | None
+    e: Float0D | None
+    fe: Float0D | None
     disp: bool
-    xtol: _Float
-    rtol: _Float
+    xtol: Float0D
+    rtol: Float0D
     maxiter: int
 
     def __init__(self, /) -> None: ...
-    def configure(self, /, xtol: _Float, rtol: _Float, maxiter: int, disp: bool, k: int) -> None: ...
-    def _callf(self, /, x: _Float, error: bool = True) -> onp.ToFloat: ...
+    def configure(self, /, xtol: Float0D, rtol: Float0D, maxiter: int, disp: bool, k: int) -> None: ...
+    def _callf(self, /, x: Float0D, error: bool = True) -> onp.ToFloat: ...
     @overload
     def get_result[T](self, /, x: T, flag: Literal[0] = 0) -> tuple[T, int, int, Literal[0]]: ...
     @overload
     def get_result[T, KT: _FlagKey](self, /, x: T, flag: KT) -> tuple[T, int, int, KT]: ...
-    def _update_bracket(self, /, c: _Float, fc: _Float) -> _Bracket: ...
-    def start(self, /, f: _Fun0D, a: _Float, b: _Float, args: tuple[object, ...] = ()) -> _State: ...
+    def _update_bracket(self, /, c: Float0D, fc: Float0D) -> _Bracket: ...
+    def start(self, /, f: _Fun0D, a: Float0D, b: Float0D, args: tuple[object, ...] = ()) -> _State: ...
     def get_status(self, /) -> _State: ...
     def iterate(self, /) -> _State: ...
     def solve(
         self,
         /,
         f: _Fun0D,
-        a: _Float,
-        b: _Float,
+        a: Float0D,
+        b: Float0D,
         args: tuple[object, ...] = (),
-        xtol: _Float = 2e-12,
-        rtol: _Float = ...,
+        xtol: Float0D = 2e-12,
+        rtol: Float0D = ...,
         k: int = 2,
         maxiter: int = 100,
         disp: bool = True,
     ) -> _State: ...
 
 # undocumented
-def _update_bracket(ab: list[_Float] | _Bracket, fab: list[_Float] | _Bracket, c: _Float, fc: _Float) -> _Bracket: ...
+def _update_bracket(ab: list[Float0D] | _Bracket, fab: list[Float0D] | _Bracket, c: Float0D, fc: Float0D) -> _Bracket: ...
 
 # undocumented
 @overload
@@ -282,7 +280,7 @@ def bisect(
     *,
     full_output: onp.ToTrue,
     disp: bool = True,
-) -> tuple[float, RootResults[_Float]]: ...
+) -> tuple[float, RootResults[Float0D]]: ...
 
 #
 @overload
@@ -309,7 +307,7 @@ def ridder(
     *,
     full_output: onp.ToTrue,
     disp: bool = True,
-) -> tuple[float, RootResults[_Float]]: ...
+) -> tuple[float, RootResults[Float0D]]: ...
 
 #
 @overload
@@ -336,7 +334,7 @@ def brentq(
     *,
     full_output: onp.ToTrue,
     disp: bool = True,
-) -> tuple[float, RootResults[_Float]]: ...
+) -> tuple[float, RootResults[Float0D]]: ...
 
 #
 @overload
@@ -363,7 +361,7 @@ def brenth(
     *,
     full_output: onp.ToTrue,
     disp: bool = True,
-) -> tuple[float, RootResults[_Float]]: ...
+) -> tuple[float, RootResults[Float0D]]: ...
 
 #
 @overload
@@ -392,4 +390,4 @@ def toms748(
     *,
     full_output: onp.ToTrue,
     disp: bool = True,
-) -> tuple[float, RootResults[_Float]]: ...
+) -> tuple[float, RootResults[Float0D]]: ...

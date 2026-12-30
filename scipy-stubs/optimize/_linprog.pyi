@@ -8,6 +8,7 @@ import optype.numpy as onp
 
 from ._optimize import OptimizeResult as _OptimizeResult
 from ._typing import Bound, MethodLinprog, MethodLinprogLegacy
+from scipy._typing import Float0D
 from scipy.sparse._base import _spbase
 
 __all__ = ["linprog", "linprog_terse_callback", "linprog_verbose_callback"]
@@ -15,7 +16,6 @@ __all__ = ["linprog", "linprog_terse_callback", "linprog_verbose_callback"]
 ###
 
 type _Int = int | np.int32 | np.int64
-type _Float = float | np.float64
 type _ToBounds = Bound | Sequence[Bound] | onp.ToFloat1D | onp.ToFloat2D
 
 @type_check_only
@@ -27,24 +27,24 @@ class _OptionsCommon(TypedDict, total=False):
 # highs-ds
 @type_check_only
 class _OptionsHighsDS(_OptionsCommon, TypedDict, total=False):
-    time_limit: _Float  # default: np.finfo(float).max
-    dual_feasibility_tolerance: _Float  # default: 1e-7
-    primal_feasibility_tolerance: _Float  # default: 1e-7
+    time_limit: Float0D  # default: np.finfo(float).max
+    dual_feasibility_tolerance: Float0D  # default: 1e-7
+    primal_feasibility_tolerance: Float0D  # default: 1e-7
     simplex_dual_edge_weight_strategy: Literal["dantzig", "devex", "steepest", "steepest-devex"] | None  # default: None
 
 # highs-ips
 @type_check_only
 class _OptionsHighsIPM(_OptionsHighsDS, TypedDict, total=False):
-    ipm_optimality_tolerance: _Float  # default: 1e-8
+    ipm_optimality_tolerance: Float0D  # default: 1e-8
 
 # highs
 @type_check_only
 class _OptionsHighs(_OptionsHighsIPM, TypedDict, total=False):
-    mip_rel_gap: _Float | None  # default: None
+    mip_rel_gap: Float0D | None  # default: None
 
 @type_check_only
 class _OptionsCommonLegacy(_OptionsCommon, TypedDict, total=False):
-    tol: _Float
+    tol: Float0D
     autoscale: bool  # default: False
     rr: bool  # default: True
     rr_method: Literal["SVD", "pivot", "ID", "None"] | None  # default: None
@@ -52,8 +52,8 @@ class _OptionsCommonLegacy(_OptionsCommon, TypedDict, total=False):
 # interior-point (legacy, see https://github.com/scipy/scipy/issues/15707)
 @type_check_only
 class _OptionsInteriorPoint(_OptionsCommonLegacy, TypedDict, total=False):
-    alpha0: _Float  # default: 0.99995
-    beta: _Float  # default: 0.1
+    alpha0: Float0D  # default: 0.99995
+    beta: Float0D  # default: 0.1
     sparse: bool  # default: False
     lstq: bool  # default: False
     sym_pos: bool  # default: True

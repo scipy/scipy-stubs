@@ -6,10 +6,9 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._bsplines import BSpline
-from scipy._typing import XPArray
+from scipy._typing import Float0D, XPArray
 
 type _Float = float | np.float32 | np.float64 | np.longdouble
-type _Float64 = float | np.float64
 
 type _BCType = Literal["periodic", "not-a-knot"]
 
@@ -51,7 +50,7 @@ class F:  # undocumented
         y: onp.Array1D[np.float64],
         t: onp.Array1D[np.float64],
         k: int,
-        s: _Float64,
+        s: Float0D,
         w: onp.Array1D[np.float64] | None = None,
         *,
         R: onp.Array2D[np.float64] | None = None,
@@ -102,7 +101,7 @@ def add_knot(
 ) -> onp.Array1D[np.float64]: ...  # undocumented
 
 #
-def prodd(t: onp.Array1D[np.float64], i: int, j: int, k: int) -> _Float64: ...  # undocumented
+def prodd(t: onp.Array1D[np.float64], i: int, j: int, k: int) -> Float0D: ...  # undocumented
 
 #
 def disc(t: onp.ArrayND[npc.floating], k: int) -> tuple[onp.Array2D[np.float64], onp.Array1D[np.int64], int]: ...  # undocumented

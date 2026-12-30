@@ -3,22 +3,21 @@ from typing import Literal
 import numpy as np
 import optype.numpy as onp
 
-from scipy._typing import Float1D
+from scipy._typing import Float0D, Float1D
 from scipy.optimize import OptimizeResult as _OptimizeResult
 
 ###
 
-type _Float = float | np.float64
 type _Int1D = onp.Array1D[np.int_]
 
 ###
 
 class OptimizeResult(_OptimizeResult):
     x: Float1D
-    fun: _Float
-    cost: _Float
-    initial_cost: _Float
-    optimality: _Float
+    fun: Float0D
+    cost: Float0D
+    initial_cost: Float0D
+    optimality: Float0D
     active_mask: _Int1D
     nit: int
     status: int
@@ -43,7 +42,7 @@ def backtracking(
     p_dot_g: onp.ToFloat,
     lb: onp.ToFloat1D,
     ub: onp.ToFloat1D,
-) -> tuple[Float1D, Float1D, _Float]: ...
+) -> tuple[Float1D, Float1D, Float0D]: ...
 
 # undocumented
 def select_step(
@@ -57,7 +56,7 @@ def select_step(
     lb: onp.ToFloat1D,
     ub: onp.ToFloat1D,
     theta: onp.ToFloat | onp.ToFloat1D,
-) -> _Float | Float1D: ...
+) -> Float0D | Float1D: ...
 
 # undocumented
 def trf_linear(

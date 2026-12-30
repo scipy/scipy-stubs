@@ -4,15 +4,13 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import Float1D
+from scipy._typing import Float0D, Float1D
 from scipy.optimize import Bounds, OptimizeResult
 from scipy.optimize._typing import Bound
 from scipy.sparse._base import _spbase
 from scipy.sparse.linalg import LinearOperator
 
 ###
-
-type _Float = float | np.float64
 
 type _ToBounds = tuple[float | onp.ToFloat1D, float | onp.ToFloat1D] | Bound | onp.Array2D[npc.floating | npc.integer]
 type _TerminationStatus = Literal[-1, 0, 1, 2, 3]
@@ -49,4 +47,4 @@ def lsq_linear(
 ) -> _OptimizeResult: ...
 
 # undocumented
-def prepare_bounds(bounds: _ToBounds, n: SupportsIndex) -> tuple[_Float, _Float] | tuple[Float1D, Float1D]: ...
+def prepare_bounds(bounds: _ToBounds, n: SupportsIndex) -> tuple[Float0D, Float0D] | tuple[Float1D, Float1D]: ...

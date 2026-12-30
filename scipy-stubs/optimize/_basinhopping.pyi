@@ -9,13 +9,11 @@ import optype.numpy as onp
 from ._minimize import OptimizeResult as _MinimizeResult
 from ._optimize import OptimizeResult as _OptimizeResult
 from ._typing import MinimizerKwargs, MinimizerKwargsJac
-from scipy._typing import Float1D, Fn1
+from scipy._typing import Float0D, Float1D, Fn1
 
 __all__ = ["basinhopping"]
 
 ###
-
-type _Float = float | np.float64
 
 type _Fun1D[RT] = Fn1[Float1D, RT]
 type _CallbackFun[FloatT: onp.ToFloat | onp.ToFloatND] = Callable[[Float1D, FloatT, bool], Unused]
@@ -34,7 +32,7 @@ class _BasinhoppingResult(_OptimizeResult):
     lowest_optimization_result: _MinimizeResult
 
     x: Float1D
-    fun: _Float
+    fun: Float0D
 
     message: list[str]
     nit: int
