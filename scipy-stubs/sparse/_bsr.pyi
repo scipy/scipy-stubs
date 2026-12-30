@@ -13,13 +13,12 @@ from ._compressed import _cs_matrix
 from ._coo import coo_array, coo_matrix
 from ._data import _minmax_mixin
 from ._matrix import spmatrix
-from ._typing import _ToIndices, _ToShape2D, _ToShapeND
+from ._typing import _SeqMax2D, _ToIndices, _ToShape2D, _ToShapeND
 
 __all__ = ["bsr_array", "bsr_matrix", "isspmatrix_bsr"]
 
 ###
 
-type _ToMatrixPy[T] = Sequence[T] | Sequence[Sequence[T]]
 type _ToArray[ScalarT: npc.number | np.bool] = (
     _spbase[ScalarT] | onp.CanArrayND[ScalarT] | Sequence[onp.CanArrayND[ScalarT]] | Sequence[Sequence[ScalarT]]
 )
@@ -279,7 +278,7 @@ class bsr_matrix(_bsr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     def __init__(
         self: bsr_matrix[np.float64],
         /,
-        arg1: _ToShape2D | _ToMatrixPy[op.Just[float]],
+        arg1: _ToShape2D | _SeqMax2D[op.Just[float]],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyFloat64DType | None = None,
         copy: bool = False,
@@ -292,7 +291,7 @@ class bsr_matrix(_bsr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     def __init__(
         self: bsr_matrix[np.bool],
         /,
-        arg1: _ToShape2D | _ToMatrixPy[bool],
+        arg1: _ToShape2D | _SeqMax2D[bool],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyBoolDType | None = None,
         copy: bool = False,
@@ -318,7 +317,7 @@ class bsr_matrix(_bsr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     def __init__(
         self: bsr_matrix[np.int_],
         /,
-        arg1: _ToMatrixPy[op.JustInt],
+        arg1: _SeqMax2D[op.JustInt],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyIntDType | None = None,
         copy: bool = False,
@@ -331,7 +330,7 @@ class bsr_matrix(_bsr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     def __init__(
         self: bsr_matrix[np.complex128],
         /,
-        arg1: _ToShape2D | _ToMatrixPy[op.JustComplex],
+        arg1: _ToShape2D | _SeqMax2D[op.JustComplex],
         shape: _ToShapeND | None = None,
         dtype: onp.AnyComplex128DType | None = None,
         copy: bool = False,

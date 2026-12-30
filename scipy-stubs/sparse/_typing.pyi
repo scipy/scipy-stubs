@@ -19,6 +19,7 @@ __all__ = (
     "_CanStackAs",
     "_Format",
     "_NeitherD",
+    "_SeqMax2D",
     "_Sparse2D",
     "_ToIndices",
     "_ToShape1D",
@@ -28,6 +29,7 @@ __all__ = (
 
 ###
 
+type _SeqMax2D[T] = Sequence[T] | Sequence[Sequence[T]]
 type _Sparse2D[_ScalarT: to_number] = _spbase[_ScalarT, tuple[int, int]] | sparray[_ScalarT]
 
 type _1D = tuple[int]  # ruff: ignore[snake-case-type-alias]
