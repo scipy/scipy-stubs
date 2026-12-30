@@ -11,7 +11,7 @@ import optype.numpy.compat as npc
 
 from ._misc import LinAlgError as LinAlgError, LinAlgWarning as LinAlgWarning
 from .lapack import get_lapack_funcs as get_lapack_funcs
-from scipy._typing import JustAnyShape, XPArray
+from scipy._typing import JustAnyShape, ToIntMaxND, XPArray
 
 __all__ = [
     "det",
@@ -67,7 +67,6 @@ type _LapackDriver = Literal["gelsd", "gelsy", "gelss"]
 type _LapackDriverDS = Literal["gelsd", "gelss"]
 type _LapackDriverY = Literal["gelsy"]
 
-type _ToIntMaxND = onp.ToInt | onp.ToIntND
 type _AsF64 = np.float64 | npc.floating80 | npc.integer32 | npc.integer64
 
 # `lstsq` inputs, named after the scalar-type of the result they produce
@@ -627,7 +626,7 @@ def solve_triangular(
 # NOTE: keep overload structure consistent with `solveh_banded` below
 @overload  # array API
 def solve_banded[ArrayT: XPArray](
-    l_and_u: _Tuple2[_ToIntMaxND],
+    l_and_u: _Tuple2[ToIntMaxND],
     ab: ArrayT,
     b: XPArray,
     overwrite_ab: bool = False,
@@ -636,7 +635,7 @@ def solve_banded[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # ?d ~float64, +float64  (workaround)
 def solve_banded(
-    l_and_u: _Tuple2[_ToIntMaxND],
+    l_and_u: _Tuple2[ToIntMaxND],
     ab: _InputFloat,
     b: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
     overwrite_ab: bool = False,
@@ -663,7 +662,7 @@ def solve_banded(
 ) -> onp.Array2D[np.float64]: ...
 @overload  # Nd ~float64, +float64
 def solve_banded(
-    l_and_u: _Tuple2[_ToIntMaxND],
+    l_and_u: _Tuple2[ToIntMaxND],
     ab: _InputFloat,
     b: onp.ToFloatND,
     overwrite_ab: bool = False,
@@ -672,7 +671,7 @@ def solve_banded(
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # ?d +complexfloating, +complexfloating  (workaround)
 def solve_banded(
-    l_and_u: _Tuple2[_ToIntMaxND],
+    l_and_u: _Tuple2[ToIntMaxND],
     ab: onp.ToComplexND,
     b: onp.ArrayND[npc.number | np.bool, JustAnyShape],
     overwrite_ab: bool = False,
@@ -699,7 +698,7 @@ def solve_banded(
 ) -> onp.Array2D[np.float64]: ...
 @overload  # Nd +float64, ~float64
 def solve_banded(
-    l_and_u: _Tuple2[_ToIntMaxND],
+    l_and_u: _Tuple2[ToIntMaxND],
     ab: onp.ToFloatND,
     b: _InputFloat,
     overwrite_ab: bool = False,
@@ -726,7 +725,7 @@ def solve_banded(
 ) -> onp.Array2D[np.complex128]: ...
 @overload  # Nd ~complex128, +complex128
 def solve_banded(
-    l_and_u: _Tuple2[_ToIntMaxND],
+    l_and_u: _Tuple2[ToIntMaxND],
     ab: _InputComplex,
     b: onp.ToComplexND,
     overwrite_ab: bool = False,
@@ -753,7 +752,7 @@ def solve_banded(
 ) -> onp.Array2D[np.complex128]: ...
 @overload  # Nd +complex128, ~complex128
 def solve_banded(
-    l_and_u: _Tuple2[_ToIntMaxND],
+    l_and_u: _Tuple2[ToIntMaxND],
     ab: onp.ToComplexND,
     b: _InputComplex,
     overwrite_ab: bool = False,
@@ -771,7 +770,7 @@ def solve_banded[InexactT: npc.inexact32, ShapeT: tuple[int] | tuple[int, int]](
 ) -> onp.ArrayND[InexactT, ShapeT]: ...
 @overload  # Nd T:inexact32, Nd T:inexact32
 def solve_banded[InexactT: npc.inexact32](
-    l_and_u: _Tuple2[_ToIntMaxND],
+    l_and_u: _Tuple2[ToIntMaxND],
     ab: onp.ArrayND[InexactT],
     b: op.Just[onp.ArrayND[InexactT]],
     overwrite_ab: bool = False,
@@ -798,7 +797,7 @@ def solve_banded(
 ) -> onp.Array2D[np.float64 | Any]: ...
 @overload  # Nd +floating, +floating
 def solve_banded(
-    l_and_u: _Tuple2[_ToIntMaxND],
+    l_and_u: _Tuple2[ToIntMaxND],
     ab: onp.ToFloatND,
     b: onp.ToFloatND,
     overwrite_ab: bool = False,
@@ -825,7 +824,7 @@ def solve_banded(
 ) -> onp.Array2D[np.complex128 | Any]: ...
 @overload  # Nd +complexfloating, ~complexfloating
 def solve_banded(
-    l_and_u: _Tuple2[_ToIntMaxND],
+    l_and_u: _Tuple2[ToIntMaxND],
     ab: onp.ToComplexND,
     b: onp.ToJustComplexND,
     overwrite_ab: bool = False,
@@ -834,7 +833,7 @@ def solve_banded(
 ) -> onp.ArrayND[np.complex128 | Any]: ...
 @overload  # Nd +complexfloating, +complexfloating
 def solve_banded(
-    l_and_u: _Tuple2[_ToIntMaxND],
+    l_and_u: _Tuple2[ToIntMaxND],
     ab: onp.ToComplexND,
     b: onp.ToComplexND,
     overwrite_ab: bool = False,

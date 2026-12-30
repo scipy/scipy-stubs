@@ -23,7 +23,6 @@ from ._core import (
     _PXFMethod,
     _ParamField,
     _SMomentMethod,
-    _ToFloat0ND,
     _ToFloatMax1D,
     _ToFloatMax2D,
     _ToFloatMax3D,
@@ -31,6 +30,7 @@ from ._core import (
 )
 from ._docs import _LMomentMethod
 from ._util import _IntegerInterval, _RealInterval, _RealParameter
+from scipy._typing import ToFloatMaxND, ToJustIntMaxND
 from scipy.stats._distn_infrastructure import rv_continuous, rv_discrete
 
 __all__ = ["Mixture", "abs", "exp", "log", "make_distribution", "order_statistic", "truncate"]
@@ -45,7 +45,6 @@ type _3D = tuple[int, int, int]  # ruff: ignore[snake-case-type-alias]
 type _ToJustIntMax1D = onp.ToJustIntStrict1D | onp.ToJustInt
 type _ToJustIntMax2D = onp.ToJustIntStrict2D | _ToJustIntMax1D
 type _ToJustIntMax3D = onp.ToJustIntStrict3D | _ToJustIntMax2D
-type _ToJustIntMaxND = onp.ToJustIntND | onp.ToJustInt
 
 type _ParameterEndpoint = onp.ToFloat | _DuckMethod | str
 type _ParameterTuple = tuple[_ParameterEndpoint, _ParameterEndpoint]
@@ -147,8 +146,8 @@ class TruncatedDistribution(TransformedDistribution[_DistT_co, np.float64, _Shap
         X: DistT,
         /,
         *args: Never,
-        lb: _ToFloat0ND = ...,
-        ub: _ToFloat0ND = ...,
+        lb: ToFloatMaxND = ...,
+        ub: ToFloatMaxND = ...,
         **kwargs: Unpack[_DistOpts],
     ) -> None: ...
 
@@ -209,8 +208,8 @@ class OrderStatisticDistribution(TransformedDistribution[_DistT_co, np.float64, 
         X: DistT,
         /,
         *args: Never,
-        r: _ToJustIntMaxND,
-        n: _ToJustIntMaxND,
+        r: ToJustIntMaxND,
+        n: ToJustIntMaxND,
         **kwargs: Unpack[_DistOpts],
     ) -> None: ...
 
@@ -218,7 +217,7 @@ class OrderStatisticDistribution(TransformedDistribution[_DistT_co, np.float64, 
 
 @overload  # X: ?-d | >=1-d  (workaround)
 def truncate[DistT: _Dist[_JustAtLeast1D]](
-    X: DistT, lb: _ToFloat0ND = ..., ub: _ToFloat0ND = ...
+    X: DistT, lb: ToFloatMaxND = ..., ub: ToFloatMaxND = ...
 ) -> _TruncDist[DistT, tuple[Any, ...]]: ...
 @overload
 def truncate[DistT0: _Dist[_0D]](X: DistT0, lb: onp.ToFloat = ..., ub: onp.ToFloat = ...) -> _TruncDist[DistT0, _0D]: ...
@@ -230,13 +229,13 @@ def truncate[DistT2: _Dist[_2D]](X: DistT2, lb: _ToFloatMax2D = ..., ub: _ToFloa
 def truncate[DistT3: _Dist[_3D]](X: DistT3, lb: _ToFloatMax3D = ..., ub: _ToFloatMax3D = ...) -> _TruncDist[DistT3, _3D]: ...
 @overload
 def truncate[DistT: _Dist[tuple[int, ...]]](
-    X: DistT, lb: _ToFloat0ND = ..., ub: _ToFloat0ND = ...
+    X: DistT, lb: ToFloatMaxND = ..., ub: ToFloatMaxND = ...
 ) -> _TruncDist[DistT, tuple[int, *tuple[Any, ...]]] | Any: ...
 
 #
 @overload  # X: ?-d | >=1-d  (workaround)
 def order_statistic[DistT: _Dist[_JustAtLeast1D]](
-    X: DistT, /, *, r: _ToJustIntMaxND, n: _ToJustIntMaxND
+    X: DistT, /, *, r: ToJustIntMaxND, n: ToJustIntMaxND
 ) -> OrderStatisticDistribution[DistT, tuple[Any, ...]]: ...
 @overload
 def order_statistic[DistT0: _Dist[_0D]](
@@ -256,7 +255,7 @@ def order_statistic[DistT3: _Dist[_3D]](
 ) -> OrderStatisticDistribution[DistT3, _3D]: ...
 @overload
 def order_statistic[DistT: _Dist[tuple[int, ...]]](
-    X: DistT, /, *, r: _ToJustIntMaxND, n: _ToJustIntMaxND
+    X: DistT, /, *, r: ToJustIntMaxND, n: ToJustIntMaxND
 ) -> OrderStatisticDistribution[DistT, tuple[int, *tuple[Any, ...]]] | Any: ...
 
 #

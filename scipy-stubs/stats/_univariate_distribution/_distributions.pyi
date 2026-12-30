@@ -18,7 +18,7 @@ from ._core import (
     _ValidationPolicy,
 )
 from ._util import _IntegerInterval, _RealInterval, _RealParameter
-from scipy._typing import JustAnyShape
+from scipy._typing import JustAnyShape, ToFloatMaxND
 
 __all__ = ["Binomial", "Logistic", "Normal", "Uniform", "VonMises"]
 
@@ -32,7 +32,6 @@ type _3D = tuple[int, int, int]  # ruff: ignore[snake-case-type-alias]
 type _ToFloat_1D = onp.ToFloatStrict1D | onp.ToFloat
 type _ToFloat_2D = onp.ToFloatStrict2D | _ToFloat_1D
 type _ToFloat_3D = onp.ToFloatStrict3D | _ToFloat_2D
-type _ToFloat_ND = onp.ToFloatND | onp.ToFloat
 
 _FloatT_co = TypeVar("_FloatT_co", bound=npc.floating, default=npc.floating, covariant=True)
 _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, ...], default=tuple[Any, ...], covariant=True)
@@ -85,7 +84,7 @@ class Normal(ContinuousDistribution[_FloatT_co, _ShapeT_co], Generic[_ShapeT_co,
         /,
         *,
         mu: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
-        sigma: _ToFloat_ND = 1.0,
+        sigma: ToFloatMaxND = 1.0,
         **kw: Unpack[_DistOpts],
     ) -> Normal[onp.AtLeast1D[Any], np.float64 | Any]: ...
     @overload  # sigma: ?-d  (workaround)
@@ -93,7 +92,7 @@ class Normal(ContinuousDistribution[_FloatT_co, _ShapeT_co], Generic[_ShapeT_co,
         cls,
         /,
         *,
-        mu: _ToFloat_ND = 0.0,
+        mu: ToFloatMaxND = 0.0,
         sigma: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
         **kw: Unpack[_DistOpts],
     ) -> Normal[onp.AtLeast1D[Any], np.float64 | Any]: ...
@@ -137,11 +136,11 @@ class Normal(ContinuousDistribution[_FloatT_co, _ShapeT_co], Generic[_ShapeT_co,
     ) -> Normal[_3D, np.float64 | Any]: ...
     @overload  # mu: >=1-d
     def __new__(
-        cls, /, *, mu: onp.ToFloatND, sigma: _ToFloat_ND = 1.0, **kw: Unpack[_DistOpts]
+        cls, /, *, mu: onp.ToFloatND, sigma: ToFloatMaxND = 1.0, **kw: Unpack[_DistOpts]
     ) -> Normal[onp.AtLeast1D[Any], np.float64 | Any]: ...
     @overload  # sigma: >=1-d
     def __new__(
-        cls, /, *, mu: _ToFloat_ND = 0.0, sigma: onp.ToFloatND, **kw: Unpack[_DistOpts]
+        cls, /, *, mu: ToFloatMaxND = 0.0, sigma: onp.ToFloatND, **kw: Unpack[_DistOpts]
     ) -> Normal[onp.AtLeast1D[Any], np.float64 | Any]: ...
 
     #
@@ -185,7 +184,7 @@ class Normal(ContinuousDistribution[_FloatT_co, _ShapeT_co], Generic[_ShapeT_co,
         /,
         *,
         mu: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
-        sigma: _ToFloat_ND = 1.0,
+        sigma: ToFloatMaxND = 1.0,
         **kw: Unpack[_DistOpts],
     ) -> None: ...
     @overload  # sigma: ?-d  (workaround)
@@ -193,7 +192,7 @@ class Normal(ContinuousDistribution[_FloatT_co, _ShapeT_co], Generic[_ShapeT_co,
         self: Normal[onp.AtLeast1D[Any], np.float64 | Any],
         /,
         *,
-        mu: _ToFloat_ND = 0.0,
+        mu: ToFloatMaxND = 0.0,
         sigma: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
         **kw: Unpack[_DistOpts],
     ) -> None: ...
@@ -247,7 +246,7 @@ class Normal(ContinuousDistribution[_FloatT_co, _ShapeT_co], Generic[_ShapeT_co,
         /,
         *,
         mu: onp.ToFloatND,
-        sigma: _ToFloat_ND = 1.0,
+        sigma: ToFloatMaxND = 1.0,
         **kw: Unpack[_DistOpts],
     ) -> None: ...
     @overload  # sigma: >=1-d
@@ -255,7 +254,7 @@ class Normal(ContinuousDistribution[_FloatT_co, _ShapeT_co], Generic[_ShapeT_co,
         self: Normal[onp.AtLeast1D[Any], np.float64 | Any],
         /,
         *,
-        mu: _ToFloat_ND = 0.0,
+        mu: ToFloatMaxND = 0.0,
         sigma: onp.ToFloatND,
         **kw: Unpack[_DistOpts],
     ) -> None: ...
@@ -334,7 +333,7 @@ class Uniform(ContinuousDistribution[_FloatT_co, _ShapeT_co], Generic[_ShapeT_co
         /,
         *,
         a: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
-        b: _ToFloat_ND,
+        b: ToFloatMaxND,
         **kw: Unpack[_DistOpts],
     ) -> None: ...
     @overload  # b: ?-d  (workaround)
@@ -342,7 +341,7 @@ class Uniform(ContinuousDistribution[_FloatT_co, _ShapeT_co], Generic[_ShapeT_co
         self: Uniform[onp.AtLeast1D[Any], np.float64 | Any],
         /,
         *,
-        a: _ToFloat_ND,
+        a: ToFloatMaxND,
         b: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
         **kw: Unpack[_DistOpts],
     ) -> None: ...
@@ -372,12 +371,12 @@ class Uniform(ContinuousDistribution[_FloatT_co, _ShapeT_co], Generic[_ShapeT_co
     ) -> None: ...
     @overload  # a, b: >=1-d
     def __init__(
-        self: Uniform[onp.AtLeast1D[Any], np.float64 | Any], /, *, a: _ToFloat_ND, b: _ToFloat_ND, **kw: Unpack[_DistOpts]
+        self: Uniform[onp.AtLeast1D[Any], np.float64 | Any], /, *, a: ToFloatMaxND, b: ToFloatMaxND, **kw: Unpack[_DistOpts]
     ) -> None: ...
     @overload  # a: None -> ValueError
-    def __init__(self, /, *, a: None = None, b: _ToFloat_ND | None = None, **kw: Unpack[_DistOpts]) -> Never: ...
+    def __init__(self, /, *, a: None = None, b: ToFloatMaxND | None = None, **kw: Unpack[_DistOpts]) -> Never: ...
     @overload  # b: None -> ValueError
-    def __init__(self, /, *, a: _ToFloat_ND | None = None, b: None = None, **kw: Unpack[_DistOpts]) -> Never: ...
+    def __init__(self, /, *, a: ToFloatMaxND | None = None, b: None = None, **kw: Unpack[_DistOpts]) -> Never: ...
 
 class Binomial(DiscreteDistribution[np.float64, _ShapeT_co], Generic[_ShapeT_co]):
     _n_domain: ClassVar[_IntegerInterval] = ...
@@ -403,7 +402,7 @@ class Binomial(DiscreteDistribution[np.float64, _ShapeT_co], Generic[_ShapeT_co]
         /,
         *,
         n: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
-        p: _ToFloat_ND,
+        p: ToFloatMaxND,
         **kw: Unpack[_DistOpts],
     ) -> None: ...
     @overload  # p: ?-d  (workaround)
@@ -411,7 +410,7 @@ class Binomial(DiscreteDistribution[np.float64, _ShapeT_co], Generic[_ShapeT_co]
         self: Binomial[onp.AtLeast1D[Any]],
         /,
         *,
-        n: _ToFloat_ND,
+        n: ToFloatMaxND,
         p: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
         **kw: Unpack[_DistOpts],
     ) -> None: ...
@@ -428,7 +427,7 @@ class Binomial(DiscreteDistribution[np.float64, _ShapeT_co], Generic[_ShapeT_co]
     @overload  # b: 3-d
     def __init__(self: Binomial[_3D], /, *, n: _ToFloat_3D, p: onp.ToFloatStrict3D, **kw: Unpack[_DistOpts]) -> None: ...
     @overload  # n, p: >=1-d
-    def __init__(self: Binomial[onp.AtLeast1D[Any]], /, *, n: _ToFloat_ND, p: _ToFloat_ND, **kw: Unpack[_DistOpts]) -> None: ...
+    def __init__(self: Binomial[onp.AtLeast1D[Any]], /, *, n: ToFloatMaxND, p: ToFloatMaxND, **kw: Unpack[_DistOpts]) -> None: ...
 
 class VonMises(  # zuban: ignore[misc]
     ContinuousDistribution[_FloatT_co, _ShapeT_co], CircularDistribution[_FloatT_co, _ShapeT_co], Generic[_ShapeT_co, _FloatT_co]
@@ -480,7 +479,7 @@ class VonMises(  # zuban: ignore[misc]
         /,
         *,
         mu: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
-        kappa: _ToFloat_ND,
+        kappa: ToFloatMaxND,
         **kw: Unpack[_DistOpts],
     ) -> None: ...
     @overload  # kappa: ?-d  (workaround)
@@ -488,7 +487,7 @@ class VonMises(  # zuban: ignore[misc]
         self: VonMises[onp.AtLeast1D[Any], np.float64 | Any],
         /,
         *,
-        mu: _ToFloat_ND,
+        mu: ToFloatMaxND,
         kappa: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
         **kw: Unpack[_DistOpts],
     ) -> None: ...
@@ -518,9 +517,9 @@ class VonMises(  # zuban: ignore[misc]
     ) -> None: ...
     @overload  # mu, kappa: >=1-d
     def __init__(
-        self: VonMises[onp.AtLeast1D[Any], np.float64 | Any], /, *, mu: _ToFloat_ND, kappa: _ToFloat_ND, **kw: Unpack[_DistOpts]
+        self: VonMises[onp.AtLeast1D[Any], np.float64 | Any], /, *, mu: ToFloatMaxND, kappa: ToFloatMaxND, **kw: Unpack[_DistOpts]
     ) -> None: ...
     @overload  # mu: None -> ValueError
-    def __init__(self, /, *, mu: None = None, kappa: _ToFloat_ND | None = None, **kw: Unpack[_DistOpts]) -> Never: ...
+    def __init__(self, /, *, mu: None = None, kappa: ToFloatMaxND | None = None, **kw: Unpack[_DistOpts]) -> Never: ...
     @overload  # kappa: None -> ValueError
-    def __init__(self, /, *, mu: _ToFloat_ND | None = None, kappa: None = None, **kw: Unpack[_DistOpts]) -> Never: ...
+    def __init__(self, /, *, mu: ToFloatMaxND | None = None, kappa: None = None, **kw: Unpack[_DistOpts]) -> Never: ...

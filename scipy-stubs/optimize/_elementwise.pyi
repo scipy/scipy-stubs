@@ -7,22 +7,21 @@ import numpy as np
 import optype.numpy as onp
 
 from scipy._lib._util import _RichResult
-from scipy._typing import XPArray
+from scipy._typing import ToFloatMaxND, XPArray
 
 ###
 
 type _Tuple2[T] = tuple[T, T]
 type _Tuple3[T] = tuple[T, T, T]
 
-type _ToFloatOrND = onp.ToFloat | onp.ToFloatND
 # workaround for https://github.com/python/mypy/issues/22723
 type _Fun[ShapeT: tuple[int, ...]] = (
-    Callable[[onp.ArrayND[np.float64, ShapeT]], onp.ToFloatND] | Callable[[onp.ArrayND[np.float64, ShapeT]], _ToFloatOrND]
+    Callable[[onp.ArrayND[np.float64, ShapeT]], onp.ToFloatND] | Callable[[onp.ArrayND[np.float64, ShapeT]], ToFloatMaxND]
 )
 # workaround for https://github.com/python/mypy/issues/22723
 type _FunArgs[ShapeT: tuple[int, ...]] = (
-    Callable[Concatenate[onp.ArrayND[np.float64, ShapeT], ...], _ToFloatOrND]
-    | Callable[[onp.ArrayND[np.float64, ShapeT]], _ToFloatOrND]
+    Callable[Concatenate[onp.ArrayND[np.float64, ShapeT], ...], ToFloatMaxND]
+    | Callable[[onp.ArrayND[np.float64, ShapeT]], ToFloatMaxND]
 )
 
 type _XPFunc = Callable[Concatenate[Any, ...], XPArray] | Callable[[Any], XPArray]

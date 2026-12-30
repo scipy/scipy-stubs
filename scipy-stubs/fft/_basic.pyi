@@ -10,7 +10,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._typing import NormalizationMode
-from scipy._typing import ToShape, XPArray
+from scipy._typing import ToJustIntMaxND, ToShape, XPArray
 
 ###
 
@@ -25,7 +25,6 @@ type _AsComplex160[ShapeT: tuple[int, ...]] = nptc.CanArray[ShapeT, np.dtype[npc
 
 type _ToFloat64_ND = onp.ToArrayND[float, npc.floating64 | _CoInteger]
 type _ToComplex128_ND = onp.ToArrayND[complex, npc.inexact64 | _CoInteger]
-type _ToJustIntOrND = onp.ToJustInt | onp.ToJustIntND
 
 # NOTE: The order of overloads has been carefully chosen to avoid triggering a pyright bug.
 
@@ -997,7 +996,7 @@ def ihfft2(
 @overload  # array API
 def fftn[ArrayT: XPArray](
     x: ArrayT,
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1008,7 +1007,7 @@ def fftn[ArrayT: XPArray](
 @overload
 def fftn[ShapeT: tuple[int, ...]](
     x: _AsComplex128[ShapeT],
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1019,7 +1018,7 @@ def fftn[ShapeT: tuple[int, ...]](
 @overload
 def fftn[ShapeT: tuple[int, ...]](
     x: _AsComplex64[ShapeT],
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1030,7 +1029,7 @@ def fftn[ShapeT: tuple[int, ...]](
 @overload
 def fftn[ShapeT: tuple[int, ...]](
     x: _AsComplex160[ShapeT],
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1041,7 +1040,7 @@ def fftn[ShapeT: tuple[int, ...]](
 @overload
 def fftn(
     x: _ToComplex128_ND,
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1052,7 +1051,7 @@ def fftn(
 @overload
 def fftn(
     x: onp.ToComplexND,
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1065,7 +1064,7 @@ def fftn(
 @overload  # array API
 def ifftn[ArrayT: XPArray](
     x: ArrayT,
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1076,7 +1075,7 @@ def ifftn[ArrayT: XPArray](
 @overload
 def ifftn[ShapeT: tuple[int, ...]](
     x: _AsComplex128[ShapeT],
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1087,7 +1086,7 @@ def ifftn[ShapeT: tuple[int, ...]](
 @overload
 def ifftn[ShapeT: tuple[int, ...]](
     x: _AsComplex64[ShapeT],
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1098,7 +1097,7 @@ def ifftn[ShapeT: tuple[int, ...]](
 @overload
 def ifftn[ShapeT: tuple[int, ...]](
     x: _AsComplex160[ShapeT],
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1109,7 +1108,7 @@ def ifftn[ShapeT: tuple[int, ...]](
 @overload
 def ifftn(
     x: _ToComplex128_ND,
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1120,7 +1119,7 @@ def ifftn(
 @overload
 def ifftn(
     x: onp.ToComplexND,
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1133,7 +1132,7 @@ def ifftn(
 @overload  # array API
 def rfftn[ArrayT: XPArray](
     x: ArrayT,
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1144,7 +1143,7 @@ def rfftn[ArrayT: XPArray](
 @overload
 def rfftn[ShapeT: tuple[int, ...]](
     x: _AsFloat64[ShapeT],
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1155,7 +1154,7 @@ def rfftn[ShapeT: tuple[int, ...]](
 @overload
 def rfftn[ShapeT: tuple[int, ...]](
     x: _AsFloat32[ShapeT],
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1166,7 +1165,7 @@ def rfftn[ShapeT: tuple[int, ...]](
 @overload
 def rfftn[ShapeT: tuple[int, ...]](
     x: _AsFloat80[ShapeT],
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1177,7 +1176,7 @@ def rfftn[ShapeT: tuple[int, ...]](
 @overload
 def rfftn(
     x: _ToFloat64_ND,
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1188,7 +1187,7 @@ def rfftn(
 @overload
 def rfftn(
     x: onp.ToFloatND,
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1201,7 +1200,7 @@ def rfftn(
 @overload  # array API
 def irfftn[ArrayT: XPArray](
     x: ArrayT,
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1212,7 +1211,7 @@ def irfftn[ArrayT: XPArray](
 @overload
 def irfftn[ShapeT: tuple[int, ...]](
     x: _AsComplex128[ShapeT],
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1223,7 +1222,7 @@ def irfftn[ShapeT: tuple[int, ...]](
 @overload
 def irfftn[ShapeT: tuple[int, ...]](
     x: _AsComplex64[ShapeT],
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1234,7 +1233,7 @@ def irfftn[ShapeT: tuple[int, ...]](
 @overload
 def irfftn[ShapeT: tuple[int, ...]](
     x: _AsComplex160[ShapeT],
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1245,7 +1244,7 @@ def irfftn[ShapeT: tuple[int, ...]](
 @overload
 def irfftn(
     x: _ToComplex128_ND,
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1256,7 +1255,7 @@ def irfftn(
 @overload
 def irfftn(
     x: onp.ToComplexND,
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1269,7 +1268,7 @@ def irfftn(
 @overload  # array API
 def hfftn[ArrayT: XPArray](
     x: ArrayT,
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1280,7 +1279,7 @@ def hfftn[ArrayT: XPArray](
 @overload
 def hfftn[ShapeT: tuple[int, ...]](
     x: _AsComplex128[ShapeT],
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1291,7 +1290,7 @@ def hfftn[ShapeT: tuple[int, ...]](
 @overload
 def hfftn[ShapeT: tuple[int, ...]](
     x: _AsComplex64[ShapeT],
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1302,7 +1301,7 @@ def hfftn[ShapeT: tuple[int, ...]](
 @overload
 def hfftn[ShapeT: tuple[int, ...]](
     x: _AsComplex160[ShapeT],
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1313,7 +1312,7 @@ def hfftn[ShapeT: tuple[int, ...]](
 @overload
 def hfftn(
     x: _ToComplex128_ND,
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1324,7 +1323,7 @@ def hfftn(
 @overload
 def hfftn(
     x: onp.ToComplexND,
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1337,7 +1336,7 @@ def hfftn(
 @overload  # array API
 def ihfftn[ArrayT: XPArray](
     x: ArrayT,
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1348,7 +1347,7 @@ def ihfftn[ArrayT: XPArray](
 @overload
 def ihfftn[ShapeT: tuple[int, ...]](
     x: _AsFloat64[ShapeT],
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1359,7 +1358,7 @@ def ihfftn[ShapeT: tuple[int, ...]](
 @overload
 def ihfftn[ShapeT: tuple[int, ...]](
     x: _AsFloat32[ShapeT],
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1370,7 +1369,7 @@ def ihfftn[ShapeT: tuple[int, ...]](
 @overload
 def ihfftn[ShapeT: tuple[int, ...]](
     x: _AsFloat80[ShapeT],
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1381,7 +1380,7 @@ def ihfftn[ShapeT: tuple[int, ...]](
 @overload
 def ihfftn(
     x: _ToFloat64_ND,
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -1392,7 +1391,7 @@ def ihfftn(
 @overload
 def ihfftn(
     x: onp.ToFloatND,
-    s: _ToJustIntOrND | None = None,
+    s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,

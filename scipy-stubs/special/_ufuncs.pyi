@@ -13,7 +13,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import ExitMixin, XPArray
+from scipy._typing import ExitMixin, ToIntMaxND, XPArray
 
 __all__ = [
     "agm",
@@ -263,7 +263,6 @@ type _Out1[MaybeOutT: _OutArray | None] = tuple[MaybeOutT] | MaybeOutT
 
 # NOTE: The `TypeAliasType` helps with readability of error messages
 type _ToBool_D = onp.ToBool | onp.ToBoolND
-type _ToInt_D = onp.ToInt | onp.ToIntND
 
 type _Float32ND = onp.ArrayND[np.float32]
 type _Float64ND = onp.ArrayND[np.float64]
@@ -1061,9 +1060,9 @@ class _UFunc21ld[NameT: LiteralString](_UFunc21[NameT]):
     @overload
     def __call__(self, n: onp.ToIntND, x: _ToFloat64OrND, /, out: _Out1[None] = None, **kw: Unpack[_Kw21ld]) -> _Float64ND: ...
     @overload
-    def __call__(self, n: _ToInt_D, x: onp.ToFloat64_ND, /, out: _Out1[None] = None, **kw: Unpack[_Kw21ld]) -> _Float64ND: ...
+    def __call__(self, n: ToIntMaxND, x: onp.ToFloat64_ND, /, out: _Out1[None] = None, **kw: Unpack[_Kw21ld]) -> _Float64ND: ...
     @overload
-    def __call__[OutT: _OutArray](self, n: _ToInt_D, x: _ToFloat64OrND, /, out: _Out1[OutT], **kw: Unpack[_Kw21ld]) -> OutT: ...
+    def __call__[OutT: _OutArray](self, n: ToIntMaxND, x: _ToFloat64OrND, /, out: _Out1[OutT], **kw: Unpack[_Kw21ld]) -> OutT: ...
 
 @final
 @type_check_only
@@ -1139,7 +1138,7 @@ class _UFunc21ldf[NameT: LiteralString](_UFunc21[NameT]):
     @overload
     def __call__(self, a: onp.ToIntND, b: _ToFloat64OrND, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> _Float64ND: ...
     @overload
-    def __call__(self, a: _ToInt_D, b: onp.ToFloat64_ND, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> _Float64ND: ...
+    def __call__(self, a: ToIntMaxND, b: onp.ToFloat64_ND, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> _Float64ND: ...
     @overload
     def __call__[ST: _Float](
         self, a: _JustND[ST], b: op.Just[ST] | _JustND[ST] | _ToFloat32, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
@@ -1343,7 +1342,7 @@ class _UFunc21ldfc1[NameT: LiteralString](_UFunc21[NameT]):
     @overload
     def __call__(self, a: onp.ToIntND, b: _ToFloat64OrND, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> _Float64ND: ...
     @overload
-    def __call__(self, a: _ToInt_D, b: onp.ToFloat64_ND, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> _Float64ND: ...
+    def __call__(self, a: ToIntMaxND, b: onp.ToFloat64_ND, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> _Float64ND: ...
     @overload
     def __call__[ST: _Double_D](self, a: onp.ToFloat64, b: ST, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]) -> ST: ...
     @overload
@@ -1735,15 +1734,15 @@ class _UFunc31ldf[NameT: LiteralString](_UFunc31[NameT]):
     ) -> np.float64: ...
     @overload
     def __call__(
-        self, a: onp.ToIntND, b: _ToInt_D, x: _ToFloat64OrND, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
+        self, a: onp.ToIntND, b: ToIntMaxND, x: _ToFloat64OrND, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
     ) -> _Float64ND: ...
     @overload
     def __call__(
-        self, a: _ToInt_D, b: onp.ToIntND, x: _ToFloat64OrND, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
+        self, a: ToIntMaxND, b: onp.ToIntND, x: _ToFloat64OrND, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
     ) -> _Float64ND: ...
     @overload
     def __call__(
-        self, a: _ToInt_D, b: _ToInt_D, x: onp.ToFloat64_ND, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
+        self, a: ToIntMaxND, b: ToIntMaxND, x: onp.ToFloat64_ND, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
     ) -> _Float64ND: ...
     @overload
     def __call__[ST: _Float_D](
@@ -1961,11 +1960,11 @@ class _UFunc31ldfc1[NameT: LiteralString](_UFunc31[NameT]):
     ) -> _Float64ND: ...
     @overload
     def __call__(
-        self, n: _ToInt_D, a: onp.ToFloat64_ND, x: _ToFloat64OrND, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
+        self, n: ToIntMaxND, a: onp.ToFloat64_ND, x: _ToFloat64OrND, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
     ) -> _Float64ND: ...
     @overload
     def __call__(
-        self, n: _ToInt_D, a: _ToFloat64OrND, x: onp.ToFloat64_ND, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
+        self, n: ToIntMaxND, a: _ToFloat64OrND, x: onp.ToFloat64_ND, /, out: _Out1[None] = None, **kw: Unpack[_KwBase]
     ) -> _Float64ND: ...
     @overload
     def __call__[ST: _Double_D](
@@ -2926,7 +2925,7 @@ class _UFunc41ldfc1[NameT: LiteralString](_UFunc41[NameT]):
     @overload
     def __call__(
         self,
-        n: _ToInt_D,
+        n: ToIntMaxND,
         a: onp.ToFloat64_ND,
         b: _ToFloat64OrND,
         x: _ToFloat64OrND,
@@ -2937,7 +2936,7 @@ class _UFunc41ldfc1[NameT: LiteralString](_UFunc41[NameT]):
     @overload
     def __call__(
         self,
-        n: _ToInt_D,
+        n: ToIntMaxND,
         a: _ToFloat64OrND,
         b: onp.ToFloat64_ND,
         x: _ToFloat64OrND,
@@ -2948,7 +2947,7 @@ class _UFunc41ldfc1[NameT: LiteralString](_UFunc41[NameT]):
     @overload
     def __call__(
         self,
-        n: _ToInt_D,
+        n: ToIntMaxND,
         a: _ToFloat64OrND,
         b: _ToFloat64OrND,
         x: onp.ToFloat64_ND,

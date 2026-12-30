@@ -7,7 +7,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._typing import DCTType, NormalizationMode
-from scipy._typing import ToShape, XPArray
+from scipy._typing import ToIntMaxND, ToShape, XPArray
 
 __all__ = ["dct", "dctn", "dst", "dstn", "idct", "idctn", "idst", "idstn"]
 
@@ -16,7 +16,6 @@ __all__ = ["dct", "dctn", "dst", "dstn", "idct", "idctn", "idst", "idstn"]
 # workaround for a strange bug in pyright's overlapping overload detection with `numpy<2.1`
 type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
 
-type _ToIntOrND = onp.ToInt | onp.ToIntND
 type _AsComplex128ND = onp.SequenceND[list[complex] | op.JustComplex | npc.complexfloating128] | list[complex]
 type _InexactND = onp.ArrayND[np.float64 | Any, _WorkaroundForPyright]
 
@@ -27,7 +26,7 @@ type _InexactND = onp.ArrayND[np.float64 | Any, _WorkaroundForPyright]
 def dctn[ArrayT: XPArray](
     x: ArrayT,
     type: DCTType = 2,
-    s: _ToIntOrND | None = None,
+    s: ToIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -39,7 +38,7 @@ def dctn[ArrayT: XPArray](
 def dctn[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc.floating80 | npc.complexfloating]](
     x: nptc.CanArray[ShapeT, DTypeT],
     type: DCTType = 2,
-    s: _ToIntOrND | None = None,
+    s: ToIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -51,7 +50,7 @@ def dctn[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc
 def dctn[ShapeT: tuple[int, ...]](
     x: onp.CanArrayND[npc.integer | np.bool, ShapeT],
     type: DCTType = 2,
-    s: _ToIntOrND | None = None,
+    s: ToIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -63,7 +62,7 @@ def dctn[ShapeT: tuple[int, ...]](
 def dctn[ShapeT: tuple[int, ...]](
     x: onp.CanArrayND[np.float16, ShapeT],
     type: DCTType = 2,
-    s: _ToIntOrND | None = None,
+    s: ToIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -75,7 +74,7 @@ def dctn[ShapeT: tuple[int, ...]](
 def dctn(
     x: onp.SequenceND[float],
     type: DCTType = 2,
-    s: _ToIntOrND | None = None,
+    s: ToIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -87,7 +86,7 @@ def dctn(
 def dctn(
     x: _AsComplex128ND,
     type: DCTType = 2,
-    s: _ToIntOrND | None = None,
+    s: ToIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -99,7 +98,7 @@ def dctn(
 def dctn(
     x: onp.ToComplexND,
     type: DCTType = 2,
-    s: _ToIntOrND | None = None,
+    s: ToIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -113,7 +112,7 @@ def dctn(
 def idctn[ArrayT: XPArray](
     x: ArrayT,
     type: DCTType = 2,
-    s: _ToIntOrND | None = None,
+    s: ToIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -125,7 +124,7 @@ def idctn[ArrayT: XPArray](
 def idctn[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc.floating80 | npc.complexfloating]](
     x: nptc.CanArray[ShapeT, DTypeT],
     type: DCTType = 2,
-    s: _ToIntOrND | None = None,
+    s: ToIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -137,7 +136,7 @@ def idctn[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | np
 def idctn[ShapeT: tuple[int, ...]](
     x: onp.CanArrayND[npc.integer | np.bool, ShapeT],
     type: DCTType = 2,
-    s: _ToIntOrND | None = None,
+    s: ToIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -149,7 +148,7 @@ def idctn[ShapeT: tuple[int, ...]](
 def idctn[ShapeT: tuple[int, ...]](
     x: onp.CanArrayND[np.float16, ShapeT],
     type: DCTType = 2,
-    s: _ToIntOrND | None = None,
+    s: ToIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -161,7 +160,7 @@ def idctn[ShapeT: tuple[int, ...]](
 def idctn(
     x: onp.SequenceND[float],
     type: DCTType = 2,
-    s: _ToIntOrND | None = None,
+    s: ToIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -173,7 +172,7 @@ def idctn(
 def idctn(
     x: _AsComplex128ND,
     type: DCTType = 2,
-    s: _ToIntOrND | None = None,
+    s: ToIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -185,7 +184,7 @@ def idctn(
 def idctn(
     x: onp.ToComplexND,
     type: DCTType = 2,
-    s: _ToIntOrND | None = None,
+    s: ToIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -199,7 +198,7 @@ def idctn(
 def dstn[ArrayT: XPArray](
     x: ArrayT,
     type: DCTType = 2,
-    s: _ToIntOrND | None = None,
+    s: ToIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -210,7 +209,7 @@ def dstn[ArrayT: XPArray](
 def dstn[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc.floating80 | npc.complexfloating]](
     x: nptc.CanArray[ShapeT, DTypeT],
     type: DCTType = 2,
-    s: _ToIntOrND | None = None,
+    s: ToIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -221,7 +220,7 @@ def dstn[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc
 def dstn[ShapeT: tuple[int, ...]](
     x: onp.CanArrayND[npc.integer | np.bool, ShapeT],
     type: DCTType = 2,
-    s: _ToIntOrND | None = None,
+    s: ToIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -232,7 +231,7 @@ def dstn[ShapeT: tuple[int, ...]](
 def dstn[ShapeT: tuple[int, ...]](
     x: onp.CanArrayND[np.float16, ShapeT],
     type: DCTType = 2,
-    s: _ToIntOrND | None = None,
+    s: ToIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -243,7 +242,7 @@ def dstn[ShapeT: tuple[int, ...]](
 def dstn(
     x: onp.SequenceND[float],
     type: DCTType = 2,
-    s: _ToIntOrND | None = None,
+    s: ToIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -254,7 +253,7 @@ def dstn(
 def dstn(
     x: _AsComplex128ND,
     type: DCTType = 2,
-    s: _ToIntOrND | None = None,
+    s: ToIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -265,7 +264,7 @@ def dstn(
 def dstn(
     x: onp.ToComplexND,
     type: DCTType = 2,
-    s: _ToIntOrND | None = None,
+    s: ToIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -278,7 +277,7 @@ def dstn(
 def idstn[ArrayT: XPArray](
     x: ArrayT,
     type: DCTType = 2,
-    s: _ToIntOrND | None = None,
+    s: ToIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -290,7 +289,7 @@ def idstn[ArrayT: XPArray](
 def idstn[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | npc.floating80 | npc.complexfloating]](
     x: nptc.CanArray[ShapeT, DTypeT],
     type: DCTType = 2,
-    s: _ToIntOrND | None = None,
+    s: ToIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -302,7 +301,7 @@ def idstn[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.float32 | np.float64 | np
 def idstn[ShapeT: tuple[int, ...]](
     x: onp.CanArrayND[npc.integer | np.bool, ShapeT],
     type: DCTType = 2,
-    s: _ToIntOrND | None = None,
+    s: ToIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -314,7 +313,7 @@ def idstn[ShapeT: tuple[int, ...]](
 def idstn[ShapeT: tuple[int, ...]](
     x: onp.CanArrayND[np.float16, ShapeT],
     type: DCTType = 2,
-    s: _ToIntOrND | None = None,
+    s: ToIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -326,7 +325,7 @@ def idstn[ShapeT: tuple[int, ...]](
 def idstn(
     x: onp.SequenceND[float],
     type: DCTType = 2,
-    s: _ToIntOrND | None = None,
+    s: ToIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -338,7 +337,7 @@ def idstn(
 def idstn(
     x: _AsComplex128ND,
     type: DCTType = 2,
-    s: _ToIntOrND | None = None,
+    s: ToIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,
@@ -350,7 +349,7 @@ def idstn(
 def idstn(
     x: onp.ToComplexND,
     type: DCTType = 2,
-    s: _ToIntOrND | None = None,
+    s: ToIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
     overwrite_x: bool = False,

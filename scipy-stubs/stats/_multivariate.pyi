@@ -10,7 +10,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._covariance import _PSD, Covariance
-from scipy._typing import JustAnyShape, ShapeND, ToShape
+from scipy._typing import JustAnyShape, ShapeND, ToFloatMax2D, ToFloatMaxND, ToJustIntMaxND, ToShape
 
 __all__ = [
     "dirichlet",
@@ -35,7 +35,6 @@ __all__ = [
 
 ###
 
-type _ToFloatMax2D = onp.ToFloat | onp.ToFloat1D | onp.ToFloat2D
 type _ToJustFloat = float | npc.floating
 
 type _Array1ND[ScalarT: np.generic] = onp.Array[tuple[int, *tuple[Any, ...]], ScalarT]
@@ -56,14 +55,12 @@ type _ToIntStrict123D = _ToIntStrict1D | _ToIntStrict2D | _ToIntStrict3D
 type _ToIntStrictMax1D = onp.ToJustInt | _ToIntStrict1D
 type _ToIntStrictMax2D = onp.ToJustInt | _ToIntStrict1D | _ToIntStrict2D
 type _ToIntMaxND = onp.ToJustInt | _ToIntND
-type _ToJustIntMaxND = onp.ToJustInt | onp.ToJustIntND
 
 type _ToFloatStrict1D = onp.ToArrayStrict1D[float, npc.floating]
 type _ToFloatStrict2D = onp.ToArrayStrict2D[float, npc.floating]
 type _ToFloatStrict3D = onp.ToArrayStrict3D[float, npc.floating]
 type _ToFloatStrict12D = _ToFloatStrict1D | _ToFloatStrict2D
 type _ToFloatStrict123D = _ToFloatStrict1D | _ToFloatStrict2D | _ToFloatStrict3D
-type _ToFloatMaxND = onp.ToFloat | onp.ToFloatND
 type _ToFloatStrictMax1D = onp.ToFloat | onp.ToFloatStrict1D
 type _ToFloatStrictMax2D = onp.ToFloat | onp.ToFloatStrict1D | onp.ToFloatStrict2D
 type _ToFloatStrictMax3D = onp.ToFloat | onp.ToFloatStrict1D | onp.ToFloatStrict2D | onp.ToFloatStrict3D
@@ -132,7 +129,7 @@ class multivariate_normal_gen(multi_rv_generic):
         self,
         /,
         mean: onp.ToFloat1D,
-        cov: _ToFloatMax2D = 1,
+        cov: ToFloatMax2D = 1,
         allow_singular: bool = False,
         seed: onp.random.ToRNG | None = None,
         *,
@@ -731,7 +728,7 @@ class multivariate_normal_frozen(multi_rv_frozen[multivariate_normal_gen], Gener
         self: multivariate_normal_frozen[tuple[int]],
         /,
         mean: onp.ToFloat1D,
-        cov: _ToFloatMax2D = 1,
+        cov: ToFloatMax2D = 1,
         allow_singular: bool = False,
         seed: onp.random.ToRNG | None = None,
         maxpts: int | None = None,
@@ -1139,8 +1136,8 @@ class matrix_t_gen(multi_rv_generic):
         self,
         /,
         mean: onp.ToFloat2D | None = None,
-        row_spread: _ToFloatMax2D = 1,
-        col_spread: _ToFloatMax2D = 1,
+        row_spread: ToFloatMax2D = 1,
+        col_spread: ToFloatMax2D = 1,
         df: onp.ToFloat | None = None,
         seed: onp.random.ToRNG | None = None,
     ) -> matrix_t_frozen: ...
@@ -1151,8 +1148,8 @@ class matrix_t_gen(multi_rv_generic):
         /,
         X: onp.ToFloatND,
         mean: onp.ToFloat2D | None = None,
-        row_spread: _ToFloatMax2D = 1,
-        col_spread: _ToFloatMax2D = 1,
+        row_spread: ToFloatMax2D = 1,
+        col_spread: ToFloatMax2D = 1,
         df: onp.ToFloat = 1,
     ) -> np.float64 | Any: ...
     def pdf(
@@ -1160,8 +1157,8 @@ class matrix_t_gen(multi_rv_generic):
         /,
         X: onp.ToFloatND,
         mean: onp.ToFloat2D | None = None,
-        row_spread: _ToFloatMax2D = 1,
-        col_spread: _ToFloatMax2D = 1,
+        row_spread: ToFloatMax2D = 1,
+        col_spread: ToFloatMax2D = 1,
         df: onp.ToFloat = 1,
     ) -> np.float64 | Any: ...
 
@@ -1172,8 +1169,8 @@ class matrix_t_gen(multi_rv_generic):
         self,
         /,
         mean: onp.ToFloat2D | None = None,
-        row_spread: _ToFloatMax2D = 1,
-        col_spread: _ToFloatMax2D = 1,
+        row_spread: ToFloatMax2D = 1,
+        col_spread: ToFloatMax2D = 1,
         df: onp.ToFloat = 1,
         size: Literal[1] = 1,
         random_state: onp.random.ToRNG | None = None,
@@ -1183,8 +1180,8 @@ class matrix_t_gen(multi_rv_generic):
         self,
         /,
         mean: onp.ToFloat2D | None = None,
-        row_spread: _ToFloatMax2D = 1,
-        col_spread: _ToFloatMax2D = 1,
+        row_spread: ToFloatMax2D = 1,
+        col_spread: ToFloatMax2D = 1,
         df: onp.ToFloat = 1,
         *,
         size: SupportsIndex,
@@ -1205,8 +1202,8 @@ class matrix_t_frozen(multi_rv_frozen[matrix_t_gen]):
         self,
         /,
         mean: onp.ToFloat2D,
-        row_spread: _ToFloatMax2D,
-        col_spread: _ToFloatMax2D,
+        row_spread: ToFloatMax2D,
+        col_spread: ToFloatMax2D,
         df: onp.ToFloat,
         seed: onp.random.ToRNG | None = None,
     ) -> None: ...
@@ -1289,8 +1286,8 @@ class wishart_gen(multi_rv_generic):
     ) -> wishart_frozen[onp.Array2D[np.float64]]: ...
 
     #
-    def logpdf(self, /, x: _ToFloatMaxND, df: onp.ToFloat, scale: _ToFloatMax2D) -> np.float64 | Any: ...
-    def pdf(self, /, x: _ToFloatMaxND, df: onp.ToFloat, scale: _ToFloatMax2D) -> np.float64 | Any: ...
+    def logpdf(self, /, x: ToFloatMaxND, df: onp.ToFloat, scale: ToFloatMax2D) -> np.float64 | Any: ...
+    def pdf(self, /, x: ToFloatMaxND, df: onp.ToFloat, scale: ToFloatMax2D) -> np.float64 | Any: ...
 
     #
     @overload
@@ -1311,7 +1308,7 @@ class wishart_gen(multi_rv_generic):
     def var(self, /, df: onp.ToFloat, scale: onp.ToFloat1D | onp.ToFloat2D) -> onp.Array2D[np.float64]: ...
 
     #
-    def entropy(self, /, df: onp.ToFloat, scale: _ToFloatMax2D) -> np.float64: ...
+    def entropy(self, /, df: onp.ToFloat, scale: ToFloatMax2D) -> np.float64: ...
 
     #
     @overload
@@ -1320,11 +1317,11 @@ class wishart_gen(multi_rv_generic):
     ) -> np.float64: ...
     @overload
     def rvs(
-        self, /, df: onp.ToFloat, scale: _ToFloatMax2D, size: onp.AtLeast2D, random_state: onp.random.ToRNG | None = None
+        self, /, df: onp.ToFloat, scale: ToFloatMax2D, size: onp.AtLeast2D, random_state: onp.random.ToRNG | None = None
     ) -> _Array2ND[np.float64]: ...
     @overload
     def rvs(
-        self, /, df: onp.ToFloat, scale: _ToFloatMax2D, size: ToShape = 1, random_state: onp.random.ToRNG | None = None
+        self, /, df: onp.ToFloat, scale: ToFloatMax2D, size: ToShape = 1, random_state: onp.random.ToRNG | None = None
     ) -> onp.ArrayND[np.float64] | Any: ...
 
 class wishart_frozen(multi_rv_frozen[wishart_gen], Generic[_F64T_co]):
@@ -1351,8 +1348,8 @@ class wishart_frozen(multi_rv_frozen[wishart_gen], Generic[_F64T_co]):
     ) -> None: ...
 
     #
-    def logpdf(self, /, x: _ToFloatMaxND) -> np.float64 | Any: ...
-    def pdf(self, /, x: _ToFloatMaxND) -> np.float64 | Any: ...
+    def logpdf(self, /, x: ToFloatMaxND) -> np.float64 | Any: ...
+    def pdf(self, /, x: ToFloatMaxND) -> np.float64 | Any: ...
 
     #
     def mode(self, /) -> _F64T_co | None: ...
@@ -1428,8 +1425,8 @@ class invwishart_frozen(multi_rv_frozen[invwishart_gen], Generic[_F64T_co]):
     ) -> None: ...
 
     #
-    def logpdf(self, /, x: _ToFloatMaxND) -> np.float64 | Any: ...
-    def pdf(self, /, x: _ToFloatMaxND) -> np.float64 | Any: ...
+    def logpdf(self, /, x: ToFloatMaxND) -> np.float64 | Any: ...
+    def pdf(self, /, x: ToFloatMaxND) -> np.float64 | Any: ...
 
     #
     def mode(self, /) -> _F64T_co: ...
@@ -1892,7 +1889,7 @@ class multivariate_t_gen(multi_rv_generic):
         self,
         /,
         loc: onp.ToFloat1D,
-        shape: _ToFloatMax2D | None = 1,
+        shape: ToFloatMax2D | None = 1,
         df: onp.ToFloat | None = 1,
         allow_singular: bool = False,
         seed: onp.random.ToRNG | None = None,
@@ -1926,7 +1923,7 @@ class multivariate_t_gen(multi_rv_generic):
         /,
         x: onp.ToFloat,
         loc: onp.ToFloat | onp.ToFloat1D | None = None,
-        shape: _ToFloatMax2D | None = 1,
+        shape: ToFloatMax2D | None = 1,
         df: onp.ToFloat | None = 1,
     ) -> np.float64: ...
     @overload  # ?d, loc: 0d, shape: 0d  (workaround)
@@ -1939,7 +1936,7 @@ class multivariate_t_gen(multi_rv_generic):
         /,
         x: _ToFloatJustND,
         loc: onp.ToFloat | onp.ToFloat1D | None = None,
-        shape: _ToFloatMax2D | None = 1,
+        shape: ToFloatMax2D | None = 1,
         df: onp.ToFloat | None = 1,
     ) -> onp.ArrayND[np.float64] | Any: ...
     @overload  # 1d, loc: 0d, shape: 0d
@@ -1956,7 +1953,7 @@ class multivariate_t_gen(multi_rv_generic):
     ) -> np.float64: ...
     @overload  # 1d, loc: 1d
     def logpdf(
-        self, /, x: onp.ToFloatStrict1D, loc: onp.ToFloat1D, shape: _ToFloatMax2D | None = 1, df: onp.ToFloat | None = 1
+        self, /, x: onp.ToFloatStrict1D, loc: onp.ToFloat1D, shape: ToFloatMax2D | None = 1, df: onp.ToFloat | None = 1
     ) -> np.float64: ...
     @overload  # 2d
     def logpdf(
@@ -1964,7 +1961,7 @@ class multivariate_t_gen(multi_rv_generic):
         /,
         x: onp.ToFloatStrict2D,
         loc: onp.ToFloat | onp.ToFloat1D | None = None,
-        shape: _ToFloatMax2D | None = 1,
+        shape: ToFloatMax2D | None = 1,
         df: onp.ToFloat | None = 1,
     ) -> onp.Array1D[np.float64]: ...
     @overload  # 3d
@@ -1973,7 +1970,7 @@ class multivariate_t_gen(multi_rv_generic):
         /,
         x: onp.ToFloatStrict3D,
         loc: onp.ToFloat | onp.ToFloat1D | None = None,
-        shape: _ToFloatMax2D | None = 1,
+        shape: ToFloatMax2D | None = 1,
         df: onp.ToFloat | None = 1,
     ) -> onp.Array2D[np.float64]: ...
     @overload  # fallback
@@ -1982,7 +1979,7 @@ class multivariate_t_gen(multi_rv_generic):
         /,
         x: onp.ToFloatND,
         loc: onp.ToFloat | onp.ToFloat1D | None = None,
-        shape: _ToFloatMax2D | None = 1,
+        shape: ToFloatMax2D | None = 1,
         df: onp.ToFloat | None = 1,
     ) -> onp.ArrayND[np.float64] | Any: ...
 
@@ -1993,7 +1990,7 @@ class multivariate_t_gen(multi_rv_generic):
         /,
         x: onp.ToFloat,
         loc: onp.ToFloat | onp.ToFloat1D | None = None,
-        shape: _ToFloatMax2D | None = 1,
+        shape: ToFloatMax2D | None = 1,
         df: onp.ToFloat | None = 1,
         allow_singular: bool = False,
     ) -> np.float64: ...
@@ -2013,7 +2010,7 @@ class multivariate_t_gen(multi_rv_generic):
         /,
         x: _ToFloatJustND,
         loc: onp.ToFloat | onp.ToFloat1D | None = None,
-        shape: _ToFloatMax2D | None = 1,
+        shape: ToFloatMax2D | None = 1,
         df: onp.ToFloat | None = 1,
         allow_singular: bool = False,
     ) -> onp.ArrayND[np.float64] | Any: ...
@@ -2054,7 +2051,7 @@ class multivariate_t_gen(multi_rv_generic):
         /,
         x: onp.ToFloatStrict1D,
         loc: onp.ToFloat1D,
-        shape: _ToFloatMax2D | None = 1,
+        shape: ToFloatMax2D | None = 1,
         df: onp.ToFloat | None = 1,
         allow_singular: bool = False,
     ) -> np.float64: ...
@@ -2064,7 +2061,7 @@ class multivariate_t_gen(multi_rv_generic):
         /,
         x: onp.ToFloatStrict2D,
         loc: onp.ToFloat | onp.ToFloat1D | None = None,
-        shape: _ToFloatMax2D | None = 1,
+        shape: ToFloatMax2D | None = 1,
         df: onp.ToFloat | None = 1,
         allow_singular: bool = False,
     ) -> onp.Array1D[np.float64]: ...
@@ -2074,7 +2071,7 @@ class multivariate_t_gen(multi_rv_generic):
         /,
         x: onp.ToFloatStrict3D,
         loc: onp.ToFloat | onp.ToFloat1D | None = None,
-        shape: _ToFloatMax2D | None = 1,
+        shape: ToFloatMax2D | None = 1,
         df: onp.ToFloat | None = 1,
         allow_singular: bool = False,
     ) -> onp.Array2D[np.float64]: ...
@@ -2084,7 +2081,7 @@ class multivariate_t_gen(multi_rv_generic):
         /,
         x: onp.ToFloatND,
         loc: onp.ToFloat | onp.ToFloat1D | None = None,
-        shape: _ToFloatMax2D | None = 1,
+        shape: ToFloatMax2D | None = 1,
         df: onp.ToFloat | None = 1,
         allow_singular: bool = False,
     ) -> onp.ArrayND[np.float64] | Any: ...
@@ -2096,7 +2093,7 @@ class multivariate_t_gen(multi_rv_generic):
         /,
         x: onp.ToFloat,
         loc: onp.ToFloat | onp.ToFloat1D | None = None,
-        shape: _ToFloatMax2D | None = 1,
+        shape: ToFloatMax2D | None = 1,
         df: onp.ToFloat | None = 1,
         allow_singular: bool = False,
         *,
@@ -2124,7 +2121,7 @@ class multivariate_t_gen(multi_rv_generic):
         /,
         x: _ToFloatJustND,
         loc: onp.ToFloat | onp.ToFloat1D | None = None,
-        shape: _ToFloatMax2D | None = 1,
+        shape: ToFloatMax2D | None = 1,
         df: onp.ToFloat | None = 1,
         allow_singular: bool = False,
         *,
@@ -2180,7 +2177,7 @@ class multivariate_t_gen(multi_rv_generic):
         /,
         x: onp.ToFloatStrict1D,
         loc: onp.ToFloat1D,
-        shape: _ToFloatMax2D | None = 1,
+        shape: ToFloatMax2D | None = 1,
         df: onp.ToFloat | None = 1,
         allow_singular: bool = False,
         *,
@@ -2194,7 +2191,7 @@ class multivariate_t_gen(multi_rv_generic):
         /,
         x: onp.ToFloatStrict2D,
         loc: onp.ToFloat | onp.ToFloat1D | None = None,
-        shape: _ToFloatMax2D | None = 1,
+        shape: ToFloatMax2D | None = 1,
         df: onp.ToFloat | None = 1,
         allow_singular: bool = False,
         *,
@@ -2208,7 +2205,7 @@ class multivariate_t_gen(multi_rv_generic):
         /,
         x: onp.ToFloatStrict3D,
         loc: onp.ToFloat | onp.ToFloat1D | None = None,
-        shape: _ToFloatMax2D | None = 1,
+        shape: ToFloatMax2D | None = 1,
         df: onp.ToFloat | None = 1,
         allow_singular: bool = False,
         *,
@@ -2222,7 +2219,7 @@ class multivariate_t_gen(multi_rv_generic):
         /,
         x: onp.ToFloatND,
         loc: onp.ToFloat | onp.ToFloat1D | None = None,
-        shape: _ToFloatMax2D | None = 1,
+        shape: ToFloatMax2D | None = 1,
         df: onp.ToFloat | None = 1,
         allow_singular: bool = False,
         *,
@@ -2277,7 +2274,7 @@ class multivariate_t_gen(multi_rv_generic):
         self,
         /,
         loc: onp.ToFloat | onp.ToFloat1D | None = None,
-        shape: _ToFloatMax2D | None = 1,
+        shape: ToFloatMax2D | None = 1,
         df: onp.ToFloat | None = 1,
         *,
         size: tuple[SupportsIndex, ...],
@@ -2288,7 +2285,7 @@ class multivariate_t_gen(multi_rv_generic):
         self,
         /,
         loc: onp.ToFloat | onp.ToFloat1D | None = None,
-        shape: _ToFloatMax2D | None = 1,
+        shape: ToFloatMax2D | None = 1,
         df: onp.ToFloat | None = 1,
         size: ToShape | None = 1,
         random_state: onp.random.ToRNG | None = None,
@@ -2300,7 +2297,7 @@ class multivariate_t_gen(multi_rv_generic):
         self,
         dimensions: int | npc.integer,
         loc: onp.ToFloat | onp.ToFloat1D | None = None,
-        shape: _ToFloatMax2D | None = 1,
+        shape: ToFloatMax2D | None = 1,
         df: onp.ToFloat | None = 1,
         allow_singular: bool = False,
     ) -> multivariate_t_frozen[tuple[()]]: ...
@@ -2337,7 +2334,7 @@ class multivariate_t_gen(multi_rv_generic):
         self,
         dimensions: _ToInt1D,
         loc: onp.ToFloat1D,
-        shape: _ToFloatMax2D | None = 1,
+        shape: ToFloatMax2D | None = 1,
         df: onp.ToFloat | None = 1,
         allow_singular: bool = False,
     ) -> multivariate_t_frozen[tuple[int]]: ...
@@ -2370,7 +2367,7 @@ class multivariate_t_frozen(multi_rv_frozen[multivariate_t_gen], Generic[_ShapeT
         self: multivariate_t_frozen[tuple[int]],
         /,
         loc: onp.ToFloat1D,
-        shape: _ToFloatMax2D | None = 1,
+        shape: ToFloatMax2D | None = 1,
         df: onp.ToFloat | None = 1,
         allow_singular: bool = False,
         seed: onp.random.ToRNG | None = None,
@@ -3090,7 +3087,7 @@ class dirichlet_multinomial_gen(multi_rv_generic):
     ) -> dirichlet_multinomial_frozen[tuple[int, int, int]]: ...
     @overload  # fallback
     def __call__(
-        self, /, alpha: onp.ToFloatND, n: _ToJustIntMaxND, seed: onp.random.ToRNG | None = None
+        self, /, alpha: onp.ToFloatND, n: ToJustIntMaxND, seed: onp.random.ToRNG | None = None
     ) -> dirichlet_multinomial_frozen: ...
 
     #
@@ -3115,7 +3112,7 @@ class dirichlet_multinomial_gen(multi_rv_generic):
     @overload  # 1d|2d|3d, 1d|2d|3d, 2d
     def logpmf(self, /, x: _ToIntStrict123D, alpha: _ToRealStrict123D, n: _ToIntStrict2D) -> onp.Array2D[np.float64]: ...
     @overload  # fallback
-    def logpmf(self, /, x: onp.ToIntND, alpha: onp.ToFloatND, n: _ToJustIntMaxND) -> onp.ArrayND[np.float64] | Any: ...
+    def logpmf(self, /, x: onp.ToIntND, alpha: onp.ToFloatND, n: ToJustIntMaxND) -> onp.ArrayND[np.float64] | Any: ...
 
     # keep in sync with `logpmf`
     @overload  # ?d, Nd, <=Nd  (workaround)
@@ -3139,7 +3136,7 @@ class dirichlet_multinomial_gen(multi_rv_generic):
     @overload  # 1d|2d|3d, 1d|2d|3d, 2d
     def pmf(self, /, x: _ToIntStrict123D, alpha: _ToRealStrict123D, n: _ToIntStrict2D) -> onp.Array2D[np.float64]: ...
     @overload  # fallback
-    def pmf(self, /, x: onp.ToIntND, alpha: onp.ToFloatND, n: _ToJustIntMaxND) -> onp.ArrayND[np.float64] | Any: ...
+    def pmf(self, /, x: onp.ToIntND, alpha: onp.ToFloatND, n: ToJustIntMaxND) -> onp.ArrayND[np.float64] | Any: ...
 
     # keep in sync with `__call__`
     @overload  # Nd, 0d
@@ -3161,7 +3158,7 @@ class dirichlet_multinomial_gen(multi_rv_generic):
     @overload  # 1d|2d|3d, 2d
     def mean(self, /, alpha: _ToRealStrict123D, n: _ToIntStrict2D) -> onp.Array3D[np.float64]: ...
     @overload  # fallback
-    def mean(self, /, alpha: onp.ToFloatND, n: _ToJustIntMaxND) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
+    def mean(self, /, alpha: onp.ToFloatND, n: ToJustIntMaxND) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
 
     # keep in sync with `mean`
     @overload  # Nd, 0d
@@ -3183,7 +3180,7 @@ class dirichlet_multinomial_gen(multi_rv_generic):
     @overload  # 1d|2d|3d, 2d
     def var(self, /, alpha: _ToRealStrict123D, n: _ToIntStrict2D) -> onp.Array3D[np.float64]: ...
     @overload  # fallback
-    def var(self, /, alpha: onp.ToFloatND, n: _ToJustIntMaxND) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
+    def var(self, /, alpha: onp.ToFloatND, n: ToJustIntMaxND) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
 
     #
     @overload  # ?d, <=Nd  (workaround)
@@ -3201,7 +3198,7 @@ class dirichlet_multinomial_gen(multi_rv_generic):
     @overload  # 1d|2d|3d, 2d
     def cov(self, /, alpha: _ToRealStrict123D, n: _ToIntStrict2D) -> onp.Array4D[np.float64]: ...
     @overload  # fallback
-    def cov(self, /, alpha: onp.ToFloatND, n: _ToJustIntMaxND) -> onp.ArrayND[np.float64]: ...
+    def cov(self, /, alpha: onp.ToFloatND, n: ToJustIntMaxND) -> onp.ArrayND[np.float64]: ...
 
 # `_ShapeT_co` represents the shape of the mean
 class dirichlet_multinomial_frozen(multi_rv_frozen[dirichlet_multinomial_gen], Generic[_ShapeT_co]):
@@ -3273,7 +3270,7 @@ class dirichlet_multinomial_frozen(multi_rv_frozen[dirichlet_multinomial_gen], G
         seed: onp.random.ToRNG | None = None,
     ) -> None: ...
     @overload  # fallback
-    def __init__(self, /, alpha: onp.ToFloatND, n: _ToJustIntMaxND, seed: onp.random.ToRNG | None = None) -> None: ...
+    def __init__(self, /, alpha: onp.ToFloatND, n: ToJustIntMaxND, seed: onp.random.ToRNG | None = None) -> None: ...
 
     #
     @overload  # ?d, ?d|1d  (workaround)
@@ -3516,40 +3513,40 @@ class normal_inverse_gamma_gen(multi_rv_generic):
         self,
         /,
         mu: _ToFloatJustND,
-        lmbda: _ToFloatMaxND = 1,
-        a: _ToFloatMaxND = 1,
-        b: _ToFloatMaxND = 1,
+        lmbda: ToFloatMaxND = 1,
+        a: ToFloatMaxND = 1,
+        b: ToFloatMaxND = 1,
         seed: onp.random.ToRNG | None = None,
     ) -> normal_inverse_gamma_frozen: ...
     @overload  # 0d|Nd, ?d, 0d|Nd, 0d|Nd  (workaround)
     def __call__(
         self,
         /,
-        mu: _ToFloatMaxND = 0,
+        mu: ToFloatMaxND = 0,
         *,
         lmbda: _ToFloatJustND,
-        a: _ToFloatMaxND = 1,
-        b: _ToFloatMaxND = 1,
+        a: ToFloatMaxND = 1,
+        b: ToFloatMaxND = 1,
         seed: onp.random.ToRNG | None = None,
     ) -> normal_inverse_gamma_frozen: ...
     @overload  # 0d|Nd, 0d|Nd, ?d, 0d|Nd  (workaround)
     def __call__(
         self,
         /,
-        mu: _ToFloatMaxND = 0,
-        lmbda: _ToFloatMaxND = 1,
+        mu: ToFloatMaxND = 0,
+        lmbda: ToFloatMaxND = 1,
         *,
         a: _ToFloatJustND,
-        b: _ToFloatMaxND = 1,
+        b: ToFloatMaxND = 1,
         seed: onp.random.ToRNG | None = None,
     ) -> normal_inverse_gamma_frozen: ...
     @overload  # 0d|Nd, 0d|Nd, 0d|Nd, ?d  (workaround)
     def __call__(
         self,
         /,
-        mu: _ToFloatMaxND = 0,
-        lmbda: _ToFloatMaxND = 1,
-        a: _ToFloatMaxND = 1,
+        mu: ToFloatMaxND = 0,
+        lmbda: ToFloatMaxND = 1,
+        a: ToFloatMaxND = 1,
         *,
         b: _ToFloatJustND,
         seed: onp.random.ToRNG | None = None,
@@ -3588,10 +3585,10 @@ class normal_inverse_gamma_gen(multi_rv_generic):
     def __call__(
         self,
         /,
-        mu: _ToFloatMaxND = 0,
-        lmbda: _ToFloatMaxND = 1,
-        a: _ToFloatMaxND = 1,
-        b: _ToFloatMaxND = 1,
+        mu: ToFloatMaxND = 0,
+        lmbda: ToFloatMaxND = 1,
+        a: ToFloatMaxND = 1,
+        b: ToFloatMaxND = 1,
         seed: onp.random.ToRNG | None = None,
     ) -> normal_inverse_gamma_frozen: ...
 
@@ -3612,67 +3609,67 @@ class normal_inverse_gamma_gen(multi_rv_generic):
         self,
         /,
         x: _ToFloatJustND,
-        s2: _ToFloatMaxND,
-        mu: _ToFloatMaxND = 0,
-        lmbda: _ToFloatMaxND = 1,
-        a: _ToFloatMaxND = 1,
-        b: _ToFloatMaxND = 1,
+        s2: ToFloatMaxND,
+        mu: ToFloatMaxND = 0,
+        lmbda: ToFloatMaxND = 1,
+        a: ToFloatMaxND = 1,
+        b: ToFloatMaxND = 1,
     ) -> onp.ArrayND[np.float64] | Any: ...
     @overload  # 0d|Nd, ?d, 0d|Nd, 0d|Nd, 0d|Nd, 0d|Nd  (workaround)
     def logpdf(
         self,
         /,
-        x: _ToFloatMaxND,
+        x: ToFloatMaxND,
         s2: _ToFloatJustND,
-        mu: _ToFloatMaxND = 0,
-        lmbda: _ToFloatMaxND = 1,
-        a: _ToFloatMaxND = 1,
-        b: _ToFloatMaxND = 1,
+        mu: ToFloatMaxND = 0,
+        lmbda: ToFloatMaxND = 1,
+        a: ToFloatMaxND = 1,
+        b: ToFloatMaxND = 1,
     ) -> onp.ArrayND[np.float64] | Any: ...
     @overload  # 0d|Nd, 0d|Nd, ?d, 0d|Nd, 0d|Nd, 0d|Nd  (workaround)
     def logpdf(
         self,
         /,
-        x: _ToFloatMaxND,
-        s2: _ToFloatMaxND,
+        x: ToFloatMaxND,
+        s2: ToFloatMaxND,
         mu: _ToFloatJustND,
-        lmbda: _ToFloatMaxND = 1,
-        a: _ToFloatMaxND = 1,
-        b: _ToFloatMaxND = 1,
+        lmbda: ToFloatMaxND = 1,
+        a: ToFloatMaxND = 1,
+        b: ToFloatMaxND = 1,
     ) -> onp.ArrayND[np.float64] | Any: ...
     @overload  # 0d|Nd, 0d|Nd, 0d|Nd, ?d, 0d|Nd, 0d|Nd  (workaround)
     def logpdf(
         self,
         /,
-        x: _ToFloatMaxND,
-        s2: _ToFloatMaxND,
-        mu: _ToFloatMaxND = 0,
+        x: ToFloatMaxND,
+        s2: ToFloatMaxND,
+        mu: ToFloatMaxND = 0,
         *,
         lmbda: _ToFloatJustND,
-        a: _ToFloatMaxND = 1,
-        b: _ToFloatMaxND = 1,
+        a: ToFloatMaxND = 1,
+        b: ToFloatMaxND = 1,
     ) -> onp.ArrayND[np.float64] | Any: ...
     @overload  # 0d|Nd, 0d|Nd, 0d|Nd, 0d|Nd, ?d, 0d|Nd  (workaround)
     def logpdf(
         self,
         /,
-        x: _ToFloatMaxND,
-        s2: _ToFloatMaxND,
-        mu: _ToFloatMaxND = 0,
-        lmbda: _ToFloatMaxND = 1,
+        x: ToFloatMaxND,
+        s2: ToFloatMaxND,
+        mu: ToFloatMaxND = 0,
+        lmbda: ToFloatMaxND = 1,
         *,
         a: _ToFloatJustND,
-        b: _ToFloatMaxND = 1,
+        b: ToFloatMaxND = 1,
     ) -> onp.ArrayND[np.float64] | Any: ...
     @overload  # 0d|Nd, 0d|Nd, 0d|Nd, 0d|Nd, 0d|Nd, ?d  (workaround)
     def logpdf(
         self,
         /,
-        x: _ToFloatMaxND,
-        s2: _ToFloatMaxND,
-        mu: _ToFloatMaxND = 0,
-        lmbda: _ToFloatMaxND = 1,
-        a: _ToFloatMaxND = 1,
+        x: ToFloatMaxND,
+        s2: ToFloatMaxND,
+        mu: ToFloatMaxND = 0,
+        lmbda: ToFloatMaxND = 1,
+        a: ToFloatMaxND = 1,
         *,
         b: _ToFloatJustND,
     ) -> onp.ArrayND[np.float64] | Any: ...
@@ -3746,12 +3743,12 @@ class normal_inverse_gamma_gen(multi_rv_generic):
     def logpdf(
         self,
         /,
-        x: _ToFloatMaxND,
-        s2: _ToFloatMaxND,
-        mu: _ToFloatMaxND = 0,
-        lmbda: _ToFloatMaxND = 1,
-        a: _ToFloatMaxND = 1,
-        b: _ToFloatMaxND = 1,
+        x: ToFloatMaxND,
+        s2: ToFloatMaxND,
+        mu: ToFloatMaxND = 0,
+        lmbda: ToFloatMaxND = 1,
+        a: ToFloatMaxND = 1,
+        b: ToFloatMaxND = 1,
     ) -> onp.ArrayND[np.float64] | Any: ...
 
     # keep in sync with `logpdf`
@@ -3771,67 +3768,67 @@ class normal_inverse_gamma_gen(multi_rv_generic):
         self,
         /,
         x: _ToFloatJustND,
-        s2: _ToFloatMaxND,
-        mu: _ToFloatMaxND = 0,
-        lmbda: _ToFloatMaxND = 1,
-        a: _ToFloatMaxND = 1,
-        b: _ToFloatMaxND = 1,
+        s2: ToFloatMaxND,
+        mu: ToFloatMaxND = 0,
+        lmbda: ToFloatMaxND = 1,
+        a: ToFloatMaxND = 1,
+        b: ToFloatMaxND = 1,
     ) -> onp.ArrayND[np.float64] | Any: ...
     @overload  # 0d|Nd, ?d, 0d|Nd, 0d|Nd, 0d|Nd, 0d|Nd  (workaround)
     def pdf(
         self,
         /,
-        x: _ToFloatMaxND,
+        x: ToFloatMaxND,
         s2: _ToFloatJustND,
-        mu: _ToFloatMaxND = 0,
-        lmbda: _ToFloatMaxND = 1,
-        a: _ToFloatMaxND = 1,
-        b: _ToFloatMaxND = 1,
+        mu: ToFloatMaxND = 0,
+        lmbda: ToFloatMaxND = 1,
+        a: ToFloatMaxND = 1,
+        b: ToFloatMaxND = 1,
     ) -> onp.ArrayND[np.float64] | Any: ...
     @overload  # 0d|Nd, 0d|Nd, ?d, 0d|Nd, 0d|Nd, 0d|Nd  (workaround)
     def pdf(
         self,
         /,
-        x: _ToFloatMaxND,
-        s2: _ToFloatMaxND,
+        x: ToFloatMaxND,
+        s2: ToFloatMaxND,
         mu: _ToFloatJustND,
-        lmbda: _ToFloatMaxND = 1,
-        a: _ToFloatMaxND = 1,
-        b: _ToFloatMaxND = 1,
+        lmbda: ToFloatMaxND = 1,
+        a: ToFloatMaxND = 1,
+        b: ToFloatMaxND = 1,
     ) -> onp.ArrayND[np.float64] | Any: ...
     @overload  # 0d|Nd, 0d|Nd, 0d|Nd, ?d, 0d|Nd, 0d|Nd  (workaround)
     def pdf(
         self,
         /,
-        x: _ToFloatMaxND,
-        s2: _ToFloatMaxND,
-        mu: _ToFloatMaxND = 0,
+        x: ToFloatMaxND,
+        s2: ToFloatMaxND,
+        mu: ToFloatMaxND = 0,
         *,
         lmbda: _ToFloatJustND,
-        a: _ToFloatMaxND = 1,
-        b: _ToFloatMaxND = 1,
+        a: ToFloatMaxND = 1,
+        b: ToFloatMaxND = 1,
     ) -> onp.ArrayND[np.float64] | Any: ...
     @overload  # 0d|Nd, 0d|Nd, 0d|Nd, 0d|Nd, ?d, 0d|Nd  (workaround)
     def pdf(
         self,
         /,
-        x: _ToFloatMaxND,
-        s2: _ToFloatMaxND,
-        mu: _ToFloatMaxND = 0,
-        lmbda: _ToFloatMaxND = 1,
+        x: ToFloatMaxND,
+        s2: ToFloatMaxND,
+        mu: ToFloatMaxND = 0,
+        lmbda: ToFloatMaxND = 1,
         *,
         a: _ToFloatJustND,
-        b: _ToFloatMaxND = 1,
+        b: ToFloatMaxND = 1,
     ) -> onp.ArrayND[np.float64] | Any: ...
     @overload  # 0d|Nd, 0d|Nd, 0d|Nd, 0d|Nd, 0d|Nd, ?d  (workaround)
     def pdf(
         self,
         /,
-        x: _ToFloatMaxND,
-        s2: _ToFloatMaxND,
-        mu: _ToFloatMaxND = 0,
-        lmbda: _ToFloatMaxND = 1,
-        a: _ToFloatMaxND = 1,
+        x: ToFloatMaxND,
+        s2: ToFloatMaxND,
+        mu: ToFloatMaxND = 0,
+        lmbda: ToFloatMaxND = 1,
+        a: ToFloatMaxND = 1,
         *,
         b: _ToFloatJustND,
     ) -> onp.ArrayND[np.float64] | Any: ...
@@ -3905,12 +3902,12 @@ class normal_inverse_gamma_gen(multi_rv_generic):
     def pdf(
         self,
         /,
-        x: _ToFloatMaxND,
-        s2: _ToFloatMaxND,
-        mu: _ToFloatMaxND = 0,
-        lmbda: _ToFloatMaxND = 1,
-        a: _ToFloatMaxND = 1,
-        b: _ToFloatMaxND = 1,
+        x: ToFloatMaxND,
+        s2: ToFloatMaxND,
+        mu: ToFloatMaxND = 0,
+        lmbda: ToFloatMaxND = 1,
+        a: ToFloatMaxND = 1,
+        b: ToFloatMaxND = 1,
     ) -> onp.ArrayND[np.float64] | Any: ...
 
     #
@@ -3920,19 +3917,19 @@ class normal_inverse_gamma_gen(multi_rv_generic):
     ) -> tuple[np.float64, np.float64]: ...
     @overload  # ?d, 0d|Nd, 0d|Nd, 0d|Nd  (workaround)
     def mean(
-        self, /, mu: _ToFloatJustND, lmbda: _ToFloatMaxND = 1, a: _ToFloatMaxND = 1, b: _ToFloatMaxND = 1
+        self, /, mu: _ToFloatJustND, lmbda: ToFloatMaxND = 1, a: ToFloatMaxND = 1, b: ToFloatMaxND = 1
     ) -> tuple[np.float64, np.float64] | tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]: ...
     @overload  # 0d|Nd, ?d, 0d|Nd, 0d|Nd  (workaround)
     def mean(
-        self, /, mu: _ToFloatMaxND = 0, *, lmbda: _ToFloatJustND, a: _ToFloatMaxND = 1, b: _ToFloatMaxND = 1
+        self, /, mu: ToFloatMaxND = 0, *, lmbda: _ToFloatJustND, a: ToFloatMaxND = 1, b: ToFloatMaxND = 1
     ) -> tuple[np.float64, np.float64] | tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]: ...
     @overload  # 0d|Nd, 0d|Nd, ?d, 0d|Nd  (workaround)
     def mean(
-        self, /, mu: _ToFloatMaxND = 0, lmbda: _ToFloatMaxND = 1, *, a: _ToFloatJustND, b: _ToFloatMaxND = 1
+        self, /, mu: ToFloatMaxND = 0, lmbda: ToFloatMaxND = 1, *, a: _ToFloatJustND, b: ToFloatMaxND = 1
     ) -> tuple[np.float64, np.float64] | tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]: ...
     @overload  # 0d|Nd, 0d|Nd, 0d|Nd, ?d  (workaround)
     def mean(
-        self, /, mu: _ToFloatMaxND = 0, lmbda: _ToFloatMaxND = 1, a: _ToFloatMaxND = 1, *, b: _ToFloatJustND
+        self, /, mu: ToFloatMaxND = 0, lmbda: ToFloatMaxND = 1, a: ToFloatMaxND = 1, *, b: _ToFloatJustND
     ) -> tuple[np.float64, np.float64] | tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]: ...
     @overload  # 1d, <=1d, <=1d, <=1d
     def mean(
@@ -3948,7 +3945,7 @@ class normal_inverse_gamma_gen(multi_rv_generic):
     ) -> tuple[onp.Array3D[np.float64], onp.Array3D[np.float64]]: ...
     @overload  # fallback
     def mean(
-        self, /, mu: _ToFloatMaxND = 0, lmbda: _ToFloatMaxND = 1, a: _ToFloatMaxND = 1, b: _ToFloatMaxND = 1
+        self, /, mu: ToFloatMaxND = 0, lmbda: ToFloatMaxND = 1, a: ToFloatMaxND = 1, b: ToFloatMaxND = 1
     ) -> tuple[np.float64 | onp.ArrayND[np.float64], np.float64 | onp.ArrayND[np.float64]]: ...
 
     # keep in sync with `mean`
@@ -3958,19 +3955,19 @@ class normal_inverse_gamma_gen(multi_rv_generic):
     ) -> tuple[np.float64, np.float64]: ...
     @overload  # ?d, 0d|Nd, 0d|Nd, 0d|Nd  (workaround)
     def var(
-        self, /, mu: _ToFloatJustND, lmbda: _ToFloatMaxND = 1, a: _ToFloatMaxND = 1, b: _ToFloatMaxND = 1
+        self, /, mu: _ToFloatJustND, lmbda: ToFloatMaxND = 1, a: ToFloatMaxND = 1, b: ToFloatMaxND = 1
     ) -> tuple[np.float64, np.float64] | tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]: ...
     @overload  # 0d|Nd, ?d, 0d|Nd, 0d|Nd  (workaround)
     def var(
-        self, /, mu: _ToFloatMaxND = 0, *, lmbda: _ToFloatJustND, a: _ToFloatMaxND = 1, b: _ToFloatMaxND = 1
+        self, /, mu: ToFloatMaxND = 0, *, lmbda: _ToFloatJustND, a: ToFloatMaxND = 1, b: ToFloatMaxND = 1
     ) -> tuple[np.float64, np.float64] | tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]: ...
     @overload  # 0d|Nd, 0d|Nd, ?d, 0d|Nd  (workaround)
     def var(
-        self, /, mu: _ToFloatMaxND = 0, lmbda: _ToFloatMaxND = 1, *, a: _ToFloatJustND, b: _ToFloatMaxND = 1
+        self, /, mu: ToFloatMaxND = 0, lmbda: ToFloatMaxND = 1, *, a: _ToFloatJustND, b: ToFloatMaxND = 1
     ) -> tuple[np.float64, np.float64] | tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]: ...
     @overload  # 0d|Nd, 0d|Nd, 0d|Nd, ?d  (workaround)
     def var(
-        self, /, mu: _ToFloatMaxND = 0, lmbda: _ToFloatMaxND = 1, a: _ToFloatMaxND = 1, *, b: _ToFloatJustND
+        self, /, mu: ToFloatMaxND = 0, lmbda: ToFloatMaxND = 1, a: ToFloatMaxND = 1, *, b: _ToFloatJustND
     ) -> tuple[np.float64, np.float64] | tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]: ...
     @overload  # 1d, <=1d, <=1d, <=1d
     def var(
@@ -3986,7 +3983,7 @@ class normal_inverse_gamma_gen(multi_rv_generic):
     ) -> tuple[onp.Array3D[np.float64], onp.Array3D[np.float64]]: ...
     @overload  # fallback
     def var(
-        self, /, mu: _ToFloatMaxND = 0, lmbda: _ToFloatMaxND = 1, a: _ToFloatMaxND = 1, b: _ToFloatMaxND = 1
+        self, /, mu: ToFloatMaxND = 0, lmbda: ToFloatMaxND = 1, a: ToFloatMaxND = 1, b: ToFloatMaxND = 1
     ) -> tuple[np.float64 | onp.ArrayND[np.float64], np.float64 | onp.ArrayND[np.float64]]: ...
 
     #
@@ -4005,10 +4002,10 @@ class normal_inverse_gamma_gen(multi_rv_generic):
     def rvs(
         self,
         /,
-        mu: _ToFloatMaxND = 0,
-        lmbda: _ToFloatMaxND = 1,
-        a: _ToFloatMaxND = 1,
-        b: _ToFloatMaxND = 1,
+        mu: ToFloatMaxND = 0,
+        lmbda: ToFloatMaxND = 1,
+        a: ToFloatMaxND = 1,
+        b: ToFloatMaxND = 1,
         *,
         size: JustAnyShape,
         random_state: onp.random.ToRNG | None = None,
@@ -4017,10 +4014,10 @@ class normal_inverse_gamma_gen(multi_rv_generic):
     def rvs(
         self,
         /,
-        mu: _ToFloatMaxND = 0,
-        lmbda: _ToFloatMaxND = 1,
-        a: _ToFloatMaxND = 1,
-        b: _ToFloatMaxND = 1,
+        mu: ToFloatMaxND = 0,
+        lmbda: ToFloatMaxND = 1,
+        a: ToFloatMaxND = 1,
+        b: ToFloatMaxND = 1,
         *,
         size: int | tuple[int],
         random_state: onp.random.ToRNG | None = None,
@@ -4029,10 +4026,10 @@ class normal_inverse_gamma_gen(multi_rv_generic):
     def rvs(
         self,
         /,
-        mu: _ToFloatMaxND = 0,
-        lmbda: _ToFloatMaxND = 1,
-        a: _ToFloatMaxND = 1,
-        b: _ToFloatMaxND = 1,
+        mu: ToFloatMaxND = 0,
+        lmbda: ToFloatMaxND = 1,
+        a: ToFloatMaxND = 1,
+        b: ToFloatMaxND = 1,
         *,
         size: tuple[int, int],
         random_state: onp.random.ToRNG | None = None,
@@ -4041,10 +4038,10 @@ class normal_inverse_gamma_gen(multi_rv_generic):
     def rvs(
         self,
         /,
-        mu: _ToFloatMaxND = 0,
-        lmbda: _ToFloatMaxND = 1,
-        a: _ToFloatMaxND = 1,
-        b: _ToFloatMaxND = 1,
+        mu: ToFloatMaxND = 0,
+        lmbda: ToFloatMaxND = 1,
+        a: ToFloatMaxND = 1,
+        b: ToFloatMaxND = 1,
         *,
         size: tuple[int, int, int],
         random_state: onp.random.ToRNG | None = None,
@@ -4053,10 +4050,10 @@ class normal_inverse_gamma_gen(multi_rv_generic):
     def rvs(
         self,
         /,
-        mu: _ToFloatMaxND = 0,
-        lmbda: _ToFloatMaxND = 1,
-        a: _ToFloatMaxND = 1,
-        b: _ToFloatMaxND = 1,
+        mu: ToFloatMaxND = 0,
+        lmbda: ToFloatMaxND = 1,
+        a: ToFloatMaxND = 1,
+        b: ToFloatMaxND = 1,
         size: ToShape | None = None,
         random_state: onp.random.ToRNG | None = None,
     ) -> tuple[np.float64 | onp.ArrayND[np.float64], np.float64 | onp.ArrayND[np.float64]]: ...
@@ -4079,40 +4076,40 @@ class normal_inverse_gamma_frozen(multi_rv_frozen[normal_inverse_gamma_gen], Gen
         self: normal_inverse_gamma_frozen[tuple[Any, ...]],
         /,
         mu: _ToFloatJustND,
-        lmbda: _ToFloatMaxND = 1,
-        a: _ToFloatMaxND = 1,
-        b: _ToFloatMaxND = 1,
+        lmbda: ToFloatMaxND = 1,
+        a: ToFloatMaxND = 1,
+        b: ToFloatMaxND = 1,
         seed: onp.random.ToRNG | None = None,
     ) -> None: ...
     @overload  # 0d|Nd, ?d, 0d|Nd, 0d|Nd  (workaround)
     def __init__(
         self: normal_inverse_gamma_frozen[tuple[Any, ...]],
         /,
-        mu: _ToFloatMaxND = 0,
+        mu: ToFloatMaxND = 0,
         *,
         lmbda: _ToFloatJustND,
-        a: _ToFloatMaxND = 1,
-        b: _ToFloatMaxND = 1,
+        a: ToFloatMaxND = 1,
+        b: ToFloatMaxND = 1,
         seed: onp.random.ToRNG | None = None,
     ) -> None: ...
     @overload  # 0d|Nd, 0d|Nd, ?d, 0d|Nd  (workaround)
     def __init__(
         self: normal_inverse_gamma_frozen[tuple[Any, ...]],
         /,
-        mu: _ToFloatMaxND = 0,
-        lmbda: _ToFloatMaxND = 1,
+        mu: ToFloatMaxND = 0,
+        lmbda: ToFloatMaxND = 1,
         *,
         a: _ToFloatJustND,
-        b: _ToFloatMaxND = 1,
+        b: ToFloatMaxND = 1,
         seed: onp.random.ToRNG | None = None,
     ) -> None: ...
     @overload  # 0d|Nd, 0d|Nd, 0d|Nd, ?d  (workaround)
     def __init__(
         self: normal_inverse_gamma_frozen[tuple[Any, ...]],
         /,
-        mu: _ToFloatMaxND = 0,
-        lmbda: _ToFloatMaxND = 1,
-        a: _ToFloatMaxND = 1,
+        mu: ToFloatMaxND = 0,
+        lmbda: ToFloatMaxND = 1,
+        a: ToFloatMaxND = 1,
         *,
         b: _ToFloatJustND,
         seed: onp.random.ToRNG | None = None,
@@ -4151,22 +4148,22 @@ class normal_inverse_gamma_frozen(multi_rv_frozen[normal_inverse_gamma_gen], Gen
     def __init__(
         self: normal_inverse_gamma_frozen[tuple[Any, ...]],
         /,
-        mu: _ToFloatMaxND = 0,
-        lmbda: _ToFloatMaxND = 1,
-        a: _ToFloatMaxND = 1,
-        b: _ToFloatMaxND = 1,
+        mu: ToFloatMaxND = 0,
+        lmbda: ToFloatMaxND = 1,
+        a: ToFloatMaxND = 1,
+        b: ToFloatMaxND = 1,
         seed: onp.random.ToRNG | None = None,
     ) -> None: ...
 
     #
     @overload  # ?d, 0d|Nd, 0d|Nd  (workaround)
     def logpdf(
-        self: normal_inverse_gamma_frozen[JustAnyShape], /, x: _ToFloatMaxND, s2: _ToFloatMaxND
+        self: normal_inverse_gamma_frozen[JustAnyShape], /, x: ToFloatMaxND, s2: ToFloatMaxND
     ) -> onp.ArrayND[np.float64] | Any: ...
     @overload  # ?d, ?d, 0d|Nd  (workaround)
-    def logpdf(self, /, x: _ToFloatJustND, s2: _ToFloatMaxND) -> onp.ArrayND[np.float64] | Any: ...
+    def logpdf(self, /, x: _ToFloatJustND, s2: ToFloatMaxND) -> onp.ArrayND[np.float64] | Any: ...
     @overload  # ?d, 0d|Nd, ?d  (workaround)
-    def logpdf(self, /, x: _ToFloatMaxND, s2: _ToFloatJustND) -> onp.ArrayND[np.float64] | Any: ...
+    def logpdf(self, /, x: ToFloatMaxND, s2: _ToFloatJustND) -> onp.ArrayND[np.float64] | Any: ...
     @overload  # 0d, 0d, 0d
     def logpdf(self: normal_inverse_gamma_frozen[tuple[()]], /, x: onp.ToFloat, s2: onp.ToFloat) -> np.float64: ...
     @overload  # 1d, <=1d, <=1d
@@ -4212,17 +4209,17 @@ class normal_inverse_gamma_frozen(multi_rv_frozen[normal_inverse_gamma_gen], Gen
         s2: onp.ToFloatStrict3D,
     ) -> onp.Array3D[np.float64]: ...
     @overload  # fallback
-    def logpdf(self, /, x: _ToFloatMaxND, s2: _ToFloatMaxND) -> onp.ArrayND[np.float64] | Any: ...
+    def logpdf(self, /, x: ToFloatMaxND, s2: ToFloatMaxND) -> onp.ArrayND[np.float64] | Any: ...
 
     # keep in sync with `logpdf`
     @overload  # ?d, 0d|Nd, 0d|Nd  (workaround)
     def pdf(
-        self: normal_inverse_gamma_frozen[JustAnyShape], /, x: _ToFloatMaxND, s2: _ToFloatMaxND
+        self: normal_inverse_gamma_frozen[JustAnyShape], /, x: ToFloatMaxND, s2: ToFloatMaxND
     ) -> onp.ArrayND[np.float64] | Any: ...
     @overload  # ?d, ?d, 0d|Nd  (workaround)
-    def pdf(self, /, x: _ToFloatJustND, s2: _ToFloatMaxND) -> onp.ArrayND[np.float64] | Any: ...
+    def pdf(self, /, x: _ToFloatJustND, s2: ToFloatMaxND) -> onp.ArrayND[np.float64] | Any: ...
     @overload  # ?d, 0d|Nd, ?d  (workaround)
-    def pdf(self, /, x: _ToFloatMaxND, s2: _ToFloatJustND) -> onp.ArrayND[np.float64] | Any: ...
+    def pdf(self, /, x: ToFloatMaxND, s2: _ToFloatJustND) -> onp.ArrayND[np.float64] | Any: ...
     @overload  # 0d, 0d, 0d
     def pdf(self: normal_inverse_gamma_frozen[tuple[()]], /, x: onp.ToFloat, s2: onp.ToFloat) -> np.float64: ...
     @overload  # 1d, <=1d, <=1d
@@ -4268,7 +4265,7 @@ class normal_inverse_gamma_frozen(multi_rv_frozen[normal_inverse_gamma_gen], Gen
         s2: onp.ToFloatStrict3D,
     ) -> onp.Array3D[np.float64]: ...
     @overload  # fallback
-    def pdf(self, /, x: _ToFloatMaxND, s2: _ToFloatMaxND) -> onp.ArrayND[np.float64] | Any: ...
+    def pdf(self, /, x: ToFloatMaxND, s2: ToFloatMaxND) -> onp.ArrayND[np.float64] | Any: ...
 
     #
     @overload  # ?d  (workaround)

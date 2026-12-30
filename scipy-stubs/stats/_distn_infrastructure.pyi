@@ -24,7 +24,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._censored_data import CensoredData
-from scipy._typing import ToShape
+from scipy._typing import ToFloatMaxND, ToShape
 from scipy.integrate._typing import QuadOpts as _QuadOpts
 
 ###
@@ -59,14 +59,13 @@ type _FloatOrND = float | np.float64 | _FloatND
 type _Float1ND = onp.ArrayND[np.float64, tuple[int] | tuple[Any, ...]]
 type _FloatOr1ND = _Float1ND | Any
 
-type _ToFloatOrND = onp.ToFloat | onp.ToFloatND
 type _ToRNG = onp.random.ToRNG | types.ModuleType  # `np.random`
 
 type _ToComplex0D = onp.ToComplex | onp.Array0D[npc.number | np.bool]
 type _Expectant = Callable[[float], onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]]
 
 # there are at most 4 + 2 args
-type _RVArgs[ArgT: _ToFloatOrND] = (
+type _RVArgs[ArgT: ToFloatMaxND] = (
     tuple[()]
     | tuple[ArgT]
     | tuple[ArgT, ArgT]
@@ -75,7 +74,7 @@ type _RVArgs[ArgT: _ToFloatOrND] = (
     | tuple[ArgT, ArgT, ArgT, ArgT, ArgT]
     | tuple[ArgT, ArgT, ArgT, ArgT, ArgT, ArgT]
 )
-type _RVKwds = dict[str, _ToFloatOrND]
+type _RVKwds = dict[str, ToFloatMaxND]
 
 type _Moment1 = L["m", "v", "s", "k"]
 type _Moment2 = L[
@@ -152,7 +151,7 @@ class rv_frozen(Generic[_RVT_co, _FloatNDT_co]):
     @overload
     def __init__(self, /, dist: _RVT_co, *args: _FloatNDT_co, **kwds: _FloatNDT_co) -> None: ...
     @overload
-    def __init__(self, /, dist: _RVT_co, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> None: ...
+    def __init__(self, /, dist: _RVT_co, *args: ToFloatMaxND, **kwds: ToFloatMaxND) -> None: ...
 
     #
     @overload
@@ -306,7 +305,7 @@ class rv_discrete_frozen(rv_frozen[_DRVT_co, _FloatNDT_co], Generic[_DRVT_co, _F
     def expect(
         self: rv_discrete_frozen[_DRVT_co, float | np.float64],
         /,
-        func: Callable[[onp.Array1D[Any]], _ToFloatOrND] | None = None,
+        func: Callable[[onp.Array1D[Any]], ToFloatMaxND] | None = None,
         lb: onp.ToInt | None = None,
         ub: onp.ToInt | None = None,
         conditional: _Bool = False,
@@ -362,13 +361,13 @@ class rv_generic:
     @overload
     def __call__(self, /, *args: onp.ToFloat, **kwds: onp.ToFloat) -> rv_frozen[Self, np.float64]: ...
     @overload
-    def __call__(self, /, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> rv_frozen[rv_generic, Any]: ...
+    def __call__(self, /, *args: ToFloatMaxND, **kwds: ToFloatMaxND) -> rv_frozen[rv_generic, Any]: ...
 
     #
     @overload
     def freeze(self, /, *args: onp.ToFloat, **kwds: onp.ToFloat) -> rv_frozen[Self, np.float64]: ...
     @overload
-    def freeze(self, /, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> rv_frozen[rv_generic, Any]: ...
+    def freeze(self, /, *args: ToFloatMaxND, **kwds: ToFloatMaxND) -> rv_frozen[rv_generic, Any]: ...
 
     #
     def _argcheck_rvs(
@@ -381,14 +380,14 @@ class rv_generic:
     @overload
     def rvs(self, /, *args: onp.ToFloat, random_state: _ToRNG | None, discrete: onp.ToTrue, **kwds: onp.ToFloat) -> _Int: ...
     @overload
-    def rvs(self, /, *args: onp.ToFloat, random_state: _ToRNG | None, discrete: onp.ToTrue, **kwds: _ToFloatOrND) -> _IntOrND: ...
+    def rvs(self, /, *args: onp.ToFloat, random_state: _ToRNG | None, discrete: onp.ToTrue, **kwds: ToFloatMaxND) -> _IntOrND: ...
     @overload
     def rvs(
         self, /, *args: onp.ToFloat, random_state: _ToRNG | None, discrete: onp.ToFalse | None = ..., **kwds: onp.ToFloat
     ) -> np.float64: ...
     @overload
     def rvs(
-        self, /, *args: _ToFloatOrND, random_state: _ToRNG | None, discrete: onp.ToFalse | None = ..., **kwds: _ToFloatOrND
+        self, /, *args: ToFloatMaxND, random_state: _ToRNG | None, discrete: onp.ToFalse | None = ..., **kwds: ToFloatMaxND
     ) -> _FloatOrND: ...
 
     #
@@ -401,61 +400,61 @@ class rv_generic:
     @overload
     def stats(self, /, *args: onp.ToFloat, moments: _Moment4, **kwds: onp.ToFloat) -> _Tuple4[np.float64]: ...
     @overload
-    def stats(self, /, *args: _ToFloatOrND, moments: _Moment1, **kwds: _ToFloatOrND) -> _FloatND | Any: ...
+    def stats(self, /, *args: ToFloatMaxND, moments: _Moment1, **kwds: ToFloatMaxND) -> _FloatND | Any: ...
     @overload
-    def stats(self, /, *args: _ToFloatOrND, moments: _Moment2 = ..., **kwds: _ToFloatOrND) -> _Tuple2[_FloatND | Any]: ...
+    def stats(self, /, *args: ToFloatMaxND, moments: _Moment2 = ..., **kwds: ToFloatMaxND) -> _Tuple2[_FloatND | Any]: ...
     @overload
-    def stats(self, /, *args: _ToFloatOrND, moments: _Moment3, **kwds: _ToFloatOrND) -> _Tuple3[_FloatND | Any]: ...
+    def stats(self, /, *args: ToFloatMaxND, moments: _Moment3, **kwds: ToFloatMaxND) -> _Tuple3[_FloatND | Any]: ...
     @overload
-    def stats(self, /, *args: _ToFloatOrND, moments: _Moment4, **kwds: _ToFloatOrND) -> _Tuple4[_FloatND | Any]: ...
+    def stats(self, /, *args: ToFloatMaxND, moments: _Moment4, **kwds: ToFloatMaxND) -> _Tuple4[_FloatND | Any]: ...
 
     #
     @overload
     def entropy(self, /, *args: onp.ToFloat, **kwds: onp.ToFloat) -> np.float64: ...
     @overload
-    def entropy(self, /, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> _FloatND | Any: ...
+    def entropy(self, /, *args: ToFloatMaxND, **kwds: ToFloatMaxND) -> _FloatND | Any: ...
 
     #
     @overload
     def moment(self, /, order: onp.ToInt, *args: onp.ToFloat, **kwds: onp.ToFloat) -> np.float64: ...
     @overload
-    def moment(self, /, order: onp.ToInt, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> _FloatND | Any: ...
+    def moment(self, /, order: onp.ToInt, *args: ToFloatMaxND, **kwds: ToFloatMaxND) -> _FloatND | Any: ...
 
     #
     @overload
     def median(self, /, *args: onp.ToFloat, **kwds: onp.ToFloat) -> np.float64: ...
     @overload
-    def median(self, /, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> _FloatND | Any: ...
+    def median(self, /, *args: ToFloatMaxND, **kwds: ToFloatMaxND) -> _FloatND | Any: ...
 
     #
     @overload
     def mean(self, /, *args: onp.ToFloat, **kwds: onp.ToFloat) -> np.float64: ...
     @overload
-    def mean(self, /, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> _FloatND | Any: ...
+    def mean(self, /, *args: ToFloatMaxND, **kwds: ToFloatMaxND) -> _FloatND | Any: ...
 
     #
     @overload
     def var(self, /, *args: onp.ToFloat, **kwds: onp.ToFloat) -> np.float64: ...
     @overload
-    def var(self, /, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> _FloatND | Any: ...
+    def var(self, /, *args: ToFloatMaxND, **kwds: ToFloatMaxND) -> _FloatND | Any: ...
 
     #
     @overload
     def std(self, /, *args: onp.ToFloat, **kwds: onp.ToFloat) -> np.float64: ...
     @overload
-    def std(self, /, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> _FloatND | Any: ...
+    def std(self, /, *args: ToFloatMaxND, **kwds: ToFloatMaxND) -> _FloatND | Any: ...
 
     #
     @overload
     def interval(self, /, confidence: onp.ToFloat, *args: onp.ToFloat, **kwds: onp.ToFloat) -> _Tuple2[np.float64]: ...
     @overload
-    def interval(self, /, confidence: _ToFloatOrND, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> _Tuple2[_FloatND | Any]: ...
+    def interval(self, /, confidence: ToFloatMaxND, *args: ToFloatMaxND, **kwds: ToFloatMaxND) -> _Tuple2[_FloatND | Any]: ...
 
     #
     @overload
     def support(self, /, *args: onp.ToFloat, **kwds: onp.ToFloat) -> _Tuple2[np.float64 | Any]: ...
     @overload
-    def support(self, /, *args: _ToFloatOrND, **kwds: _ToFloatOrND) -> _Tuple2[_FloatND | Any]: ...
+    def support(self, /, *args: ToFloatMaxND, **kwds: ToFloatMaxND) -> _Tuple2[_FloatND | Any]: ...
 
     #
     @overload
@@ -550,7 +549,7 @@ class rv_continuous(_rv_mixin, rv_generic):
     ) -> rv_continuous_frozen[Self, np.float64]: ...
     @overload
     def __call__(
-        self, /, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1, **kwds: _ToFloatOrND
+        self, /, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1, **kwds: ToFloatMaxND
     ) -> rv_continuous_frozen[rv_continuous, Any]: ...
 
     #
@@ -561,7 +560,7 @@ class rv_continuous(_rv_mixin, rv_generic):
     ) -> rv_continuous_frozen[Self, np.float64]: ...
     @overload
     def freeze(
-        self, /, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1, **kwds: _ToFloatOrND
+        self, /, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1, **kwds: ToFloatMaxND
     ) -> rv_continuous_frozen[rv_continuous, Any]: ...
 
     #
@@ -581,11 +580,11 @@ class rv_continuous(_rv_mixin, rv_generic):
     ) -> onp.Array[_ShapeT, np.float64]: ...
     @overload
     def pdf(
-        self, /, x: onp.ToFloatND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1, **kwds: _ToFloatOrND
+        self, /, x: onp.ToFloatND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1, **kwds: ToFloatMaxND
     ) -> _Float1ND: ...
     @overload
     def pdf(
-        self, /, x: _ToFloatOrND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1, **kwds: _ToFloatOrND
+        self, /, x: ToFloatMaxND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1, **kwds: ToFloatMaxND
     ) -> _FloatOr1ND: ...
 
     #
@@ -605,11 +604,11 @@ class rv_continuous(_rv_mixin, rv_generic):
     ) -> onp.Array[_ShapeT, np.float64]: ...
     @overload
     def logpdf(
-        self, /, x: onp.ToFloatND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1, **kwds: _ToFloatOrND
+        self, /, x: onp.ToFloatND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1, **kwds: ToFloatMaxND
     ) -> _Float1ND: ...
     @overload
     def logpdf(
-        self, /, x: _ToFloatOrND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1, **kwds: _ToFloatOrND
+        self, /, x: ToFloatMaxND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1, **kwds: ToFloatMaxND
     ) -> _FloatOr1ND: ...
 
     #
@@ -629,11 +628,11 @@ class rv_continuous(_rv_mixin, rv_generic):
     ) -> onp.Array[_ShapeT, np.float64]: ...
     @overload
     def cdf(
-        self, /, x: onp.ToFloatND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1, **kwds: _ToFloatOrND
+        self, /, x: onp.ToFloatND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1, **kwds: ToFloatMaxND
     ) -> _Float1ND: ...
     @overload
     def cdf(
-        self, /, x: _ToFloatOrND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1, **kwds: _ToFloatOrND
+        self, /, x: ToFloatMaxND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1, **kwds: ToFloatMaxND
     ) -> _FloatOr1ND: ...
 
     #
@@ -653,11 +652,11 @@ class rv_continuous(_rv_mixin, rv_generic):
     ) -> onp.Array[_ShapeT, np.float64]: ...
     @overload
     def logcdf(
-        self, /, x: onp.ToFloatND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1, **kwds: _ToFloatOrND
+        self, /, x: onp.ToFloatND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1, **kwds: ToFloatMaxND
     ) -> _Float1ND: ...
     @overload
     def logcdf(
-        self, /, x: _ToFloatOrND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1, **kwds: _ToFloatOrND
+        self, /, x: ToFloatMaxND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1, **kwds: ToFloatMaxND
     ) -> _FloatOr1ND: ...
 
     #
@@ -677,11 +676,11 @@ class rv_continuous(_rv_mixin, rv_generic):
     ) -> onp.Array[_ShapeT, np.float64]: ...
     @overload
     def sf(
-        self, /, x: onp.ToFloatND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1, **kwds: _ToFloatOrND
+        self, /, x: onp.ToFloatND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1, **kwds: ToFloatMaxND
     ) -> _Float1ND: ...
     @overload
     def sf(
-        self, /, x: _ToFloatOrND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1, **kwds: _ToFloatOrND
+        self, /, x: ToFloatMaxND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1, **kwds: ToFloatMaxND
     ) -> _FloatOr1ND: ...
 
     #
@@ -701,11 +700,11 @@ class rv_continuous(_rv_mixin, rv_generic):
     ) -> onp.Array[_ShapeT, np.float64]: ...
     @overload
     def logsf(
-        self, /, x: onp.ToFloatND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1, **kwds: _ToFloatOrND
+        self, /, x: onp.ToFloatND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1, **kwds: ToFloatMaxND
     ) -> _Float1ND: ...
     @overload
     def logsf(
-        self, /, x: _ToFloatOrND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1, **kwds: _ToFloatOrND
+        self, /, x: ToFloatMaxND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1, **kwds: ToFloatMaxND
     ) -> _FloatOr1ND: ...
 
     #
@@ -725,11 +724,11 @@ class rv_continuous(_rv_mixin, rv_generic):
     ) -> onp.Array[_ShapeT, np.float64]: ...
     @overload
     def ppf(
-        self, /, q: onp.ToFloatND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1, **kwds: _ToFloatOrND
+        self, /, q: onp.ToFloatND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1, **kwds: ToFloatMaxND
     ) -> _Float1ND: ...
     @overload
     def ppf(
-        self, /, q: _ToFloatOrND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1, **kwds: _ToFloatOrND
+        self, /, q: ToFloatMaxND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1, **kwds: ToFloatMaxND
     ) -> _FloatOr1ND: ...
 
     #
@@ -749,11 +748,11 @@ class rv_continuous(_rv_mixin, rv_generic):
     ) -> onp.Array[_ShapeT, np.float64]: ...
     @overload
     def isf(
-        self, /, q: onp.ToFloatND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1, **kwds: _ToFloatOrND
+        self, /, q: onp.ToFloatND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1, **kwds: ToFloatMaxND
     ) -> _Float1ND: ...
     @overload
     def isf(
-        self, /, q: _ToFloatOrND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1, **kwds: _ToFloatOrND
+        self, /, q: ToFloatMaxND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1, **kwds: ToFloatMaxND
     ) -> _FloatOr1ND: ...
 
     #
@@ -761,7 +760,7 @@ class rv_continuous(_rv_mixin, rv_generic):
 
     #
     def _reduce_func(
-        self, /, args: tuple[onp.ToFloat, ...], kwds: Mapping[str, onp.ToFloat], data: _ToFloatOrND | None = None
+        self, /, args: tuple[onp.ToFloat, ...], kwds: Mapping[str, onp.ToFloat], data: ToFloatMaxND | None = None
     ) -> tuple[
         list[float],
         Callable[[list[onp.ToFloat], _CoFloatND], float],
@@ -773,14 +772,14 @@ class rv_continuous(_rv_mixin, rv_generic):
     def _moment_error(self, /, theta: list[onp.ToFloat], x: _CoFloatND, data_moments: onp.ToFloat1D) -> float: ...
 
     #
-    def _fit_loc_scale_support(self, /, data: _ToFloatOrND, *args: onp.ToFloat) -> _Tuple2[np.int32 | np.int64 | float]: ...
-    def fit_loc_scale(self, /, data: _ToFloatOrND, *args: onp.ToFloat) -> _Tuple2[np.float64]: ...
+    def _fit_loc_scale_support(self, /, data: ToFloatMaxND, *args: onp.ToFloat) -> _Tuple2[np.int32 | np.int64 | float]: ...
+    def fit_loc_scale(self, /, data: ToFloatMaxND, *args: onp.ToFloat) -> _Tuple2[np.float64]: ...
 
     #
     def fit[FuncT: Callable[..., onp.ToFloat | onp.ToFloat1D], X0T: onp.ToFloat | onp.ToFloat1D](
         self,
         /,
-        data: _ToFloatOrND | CensoredData[np.float64],
+        data: ToFloatMaxND | CensoredData[np.float64],
         *args: onp.ToFloat,
         optimizer: _FitOptimizer[FuncT, X0T] | None = ...,
         method: _FitMethod = "MLE",
@@ -825,34 +824,34 @@ class rv_continuous(_rv_mixin, rv_generic):
     def rvs(
         self,
         /,
-        *args: _ToFloatOrND,
-        loc: _ToFloatOrND = 0,
-        scale: _ToFloatOrND = 1,
+        *args: ToFloatMaxND,
+        loc: ToFloatMaxND = 0,
+        scale: ToFloatMaxND = 1,
         size: tuple[SupportsIndex, SupportsIndex, SupportsIndex, *tuple[SupportsIndex, ...]] | onp.ArrayND[npc.integer],
         random_state: _ToRNG | None = None,
-        **kwds: _ToFloatOrND,
+        **kwds: ToFloatMaxND,
     ) -> _FloatND: ...
     @overload  # size: int | (int, )
     def rvs(
         self,
         /,
-        *args: _ToFloatOrND,
-        loc: _ToFloatOrND = 0,
-        scale: _ToFloatOrND = 1,
+        *args: ToFloatMaxND,
+        loc: ToFloatMaxND = 0,
+        scale: ToFloatMaxND = 1,
         size: SupportsIndex | tuple[SupportsIndex],
         random_state: _ToRNG | None = None,
-        **kwds: _ToFloatOrND,
+        **kwds: ToFloatMaxND,
     ) -> _Float1D: ...
     @overload  # size: (int, int)
     def rvs(
         self,
         /,
-        *args: _ToFloatOrND,
-        loc: _ToFloatOrND = 0,
-        scale: _ToFloatOrND = 1,
+        *args: ToFloatMaxND,
+        loc: ToFloatMaxND = 0,
+        scale: ToFloatMaxND = 1,
         size: tuple[SupportsIndex, SupportsIndex],
         random_state: _ToRNG | None = None,
-        **kwds: _ToFloatOrND,
+        **kwds: ToFloatMaxND,
     ) -> _Float2D: ...
     @overload  # size: () | None  (default)
     def rvs(
@@ -1061,7 +1060,7 @@ class rv_discrete(_rv_mixin, rv_generic):
     ) -> rv_discrete_frozen[Self, np.float64]: ...
     @overload
     def __call__(
-        self, /, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, **kwds: _ToFloatOrND
+        self, /, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, **kwds: ToFloatMaxND
     ) -> rv_discrete_frozen[rv_discrete, Any]: ...
 
     #
@@ -1072,7 +1071,7 @@ class rv_discrete(_rv_mixin, rv_generic):
     ) -> rv_discrete_frozen[Self, np.float64]: ...
     @overload
     def freeze(
-        self, /, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, **kwds: _ToFloatOrND
+        self, /, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, **kwds: ToFloatMaxND
     ) -> rv_discrete_frozen[rv_discrete, Any]: ...
 
     #
@@ -1083,9 +1082,9 @@ class rv_discrete(_rv_mixin, rv_generic):
         self, /, k: onp.Array[_ShapeT, _CoFloat], *args: onp.ToFloat, loc: onp.ToFloat = 0, **kwds: onp.ToFloat
     ) -> onp.Array[_ShapeT, np.float64]: ...
     @overload
-    def pmf(self, /, k: onp.ToFloatND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, **kwds: _ToFloatOrND) -> _Float1ND: ...
+    def pmf(self, /, k: onp.ToFloatND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, **kwds: ToFloatMaxND) -> _Float1ND: ...
     @overload
-    def pmf(self, /, k: _ToFloatOrND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, **kwds: _ToFloatOrND) -> _FloatOr1ND: ...
+    def pmf(self, /, k: ToFloatMaxND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, **kwds: ToFloatMaxND) -> _FloatOr1ND: ...
 
     #
     @overload
@@ -1095,9 +1094,9 @@ class rv_discrete(_rv_mixin, rv_generic):
         self, /, k: onp.Array[_ShapeT, _CoFloat], *args: onp.ToFloat, loc: onp.ToFloat = 0, **kwds: onp.ToFloat
     ) -> onp.Array[_ShapeT, np.float64]: ...
     @overload
-    def logpmf(self, /, k: onp.ToFloatND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, **kwds: _ToFloatOrND) -> _Float1ND: ...
+    def logpmf(self, /, k: onp.ToFloatND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, **kwds: ToFloatMaxND) -> _Float1ND: ...
     @overload
-    def logpmf(self, /, k: _ToFloatOrND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, **kwds: _ToFloatOrND) -> _FloatOr1ND: ...
+    def logpmf(self, /, k: ToFloatMaxND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, **kwds: ToFloatMaxND) -> _FloatOr1ND: ...
 
     #
     @overload
@@ -1107,9 +1106,9 @@ class rv_discrete(_rv_mixin, rv_generic):
         self, /, k: onp.Array[_ShapeT, _CoFloat], *args: onp.ToFloat, loc: onp.ToFloat = 0, **kwds: onp.ToFloat
     ) -> onp.Array[_ShapeT, np.float64]: ...
     @overload
-    def cdf(self, /, k: onp.ToFloatND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, **kwds: _ToFloatOrND) -> _Float1ND: ...
+    def cdf(self, /, k: onp.ToFloatND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, **kwds: ToFloatMaxND) -> _Float1ND: ...
     @overload
-    def cdf(self, /, k: _ToFloatOrND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, **kwds: _ToFloatOrND) -> _FloatOr1ND: ...
+    def cdf(self, /, k: ToFloatMaxND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, **kwds: ToFloatMaxND) -> _FloatOr1ND: ...
 
     #
     @overload
@@ -1119,9 +1118,9 @@ class rv_discrete(_rv_mixin, rv_generic):
         self, /, k: onp.Array[_ShapeT, _CoFloat], *args: onp.ToFloat, loc: onp.ToFloat = 0, **kwds: onp.ToFloat
     ) -> onp.Array[_ShapeT, np.float64]: ...
     @overload
-    def logcdf(self, /, k: onp.ToFloatND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, **kwds: _ToFloatOrND) -> _Float1ND: ...
+    def logcdf(self, /, k: onp.ToFloatND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, **kwds: ToFloatMaxND) -> _Float1ND: ...
     @overload
-    def logcdf(self, /, k: _ToFloatOrND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, **kwds: _ToFloatOrND) -> _FloatOr1ND: ...
+    def logcdf(self, /, k: ToFloatMaxND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, **kwds: ToFloatMaxND) -> _FloatOr1ND: ...
 
     #
     @overload
@@ -1131,9 +1130,9 @@ class rv_discrete(_rv_mixin, rv_generic):
         self, /, k: onp.Array[_ShapeT, _CoFloat], *args: onp.ToFloat, loc: onp.ToFloat = 0, **kwds: onp.ToFloat
     ) -> onp.Array[_ShapeT, np.float64]: ...
     @overload
-    def sf(self, /, k: onp.ToFloatND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, **kwds: _ToFloatOrND) -> _Float1ND: ...
+    def sf(self, /, k: onp.ToFloatND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, **kwds: ToFloatMaxND) -> _Float1ND: ...
     @overload
-    def sf(self, /, k: _ToFloatOrND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, **kwds: _ToFloatOrND) -> _FloatOr1ND: ...
+    def sf(self, /, k: ToFloatMaxND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, **kwds: ToFloatMaxND) -> _FloatOr1ND: ...
 
     #
     @overload
@@ -1143,9 +1142,9 @@ class rv_discrete(_rv_mixin, rv_generic):
         self, /, k: onp.Array[_ShapeT, _CoFloat], *args: onp.ToFloat, loc: onp.ToFloat = 0, **kwds: onp.ToFloat
     ) -> onp.Array[_ShapeT, np.float64]: ...
     @overload
-    def logsf(self, /, k: onp.ToFloatND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, **kwds: _ToFloatOrND) -> _Float1ND: ...
+    def logsf(self, /, k: onp.ToFloatND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, **kwds: ToFloatMaxND) -> _Float1ND: ...
     @overload
-    def logsf(self, /, k: _ToFloatOrND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, **kwds: _ToFloatOrND) -> _FloatOr1ND: ...
+    def logsf(self, /, k: ToFloatMaxND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, **kwds: ToFloatMaxND) -> _FloatOr1ND: ...
 
     #
     @overload
@@ -1155,9 +1154,9 @@ class rv_discrete(_rv_mixin, rv_generic):
         self, /, q: onp.Array[_ShapeT, _CoFloat], *args: onp.ToFloat, loc: onp.ToFloat = 0, **kwds: onp.ToFloat
     ) -> onp.Array[_ShapeT, np.float64]: ...
     @overload
-    def ppf(self, /, q: onp.ToFloatND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, **kwds: _ToFloatOrND) -> _Float1ND: ...
+    def ppf(self, /, q: onp.ToFloatND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, **kwds: ToFloatMaxND) -> _Float1ND: ...
     @overload
-    def ppf(self, /, q: _ToFloatOrND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, **kwds: _ToFloatOrND) -> _FloatOr1ND: ...
+    def ppf(self, /, q: ToFloatMaxND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, **kwds: ToFloatMaxND) -> _FloatOr1ND: ...
 
     #
     @overload
@@ -1167,15 +1166,15 @@ class rv_discrete(_rv_mixin, rv_generic):
         self, /, q: onp.Array[_ShapeT, _CoFloat], *args: onp.ToFloat, loc: onp.ToFloat = 0, **kwds: onp.ToFloat
     ) -> onp.Array[_ShapeT, np.float64]: ...
     @overload
-    def isf(self, /, q: onp.ToFloatND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, **kwds: _ToFloatOrND) -> _Float1ND: ...
+    def isf(self, /, q: onp.ToFloatND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, **kwds: ToFloatMaxND) -> _Float1ND: ...
     @overload
-    def isf(self, /, q: _ToFloatOrND, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, **kwds: _ToFloatOrND) -> _FloatOr1ND: ...
+    def isf(self, /, q: ToFloatMaxND, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, **kwds: ToFloatMaxND) -> _FloatOr1ND: ...
 
     #
     def expect(
         self,
         /,
-        func: Callable[[onp.Array1D[Any]], _ToFloatOrND] | None = None,
+        func: Callable[[onp.Array1D[Any]], ToFloatMaxND] | None = None,
         args: tuple[onp.ToFloat, ...] = (),
         loc: onp.ToFloat = 0,
         lb: onp.ToInt | None = None,
@@ -1192,21 +1191,21 @@ class rv_discrete(_rv_mixin, rv_generic):
     def rvs(
         self,
         /,
-        *args: _ToFloatOrND,
-        loc: _ToFloatOrND = 0,
+        *args: ToFloatMaxND,
+        loc: ToFloatMaxND = 0,
         size: tuple[SupportsIndex, SupportsIndex, *tuple[SupportsIndex, ...]],
         random_state: _ToRNG | None = None,
-        **kwds: _ToFloatOrND,
+        **kwds: ToFloatMaxND,
     ) -> onp.ArrayND[np.int64]: ...
     @overload
     def rvs(
         self,
         /,
-        *args: _ToFloatOrND,
-        loc: _ToFloatOrND = 0,
+        *args: ToFloatMaxND,
+        loc: ToFloatMaxND = 0,
         size: SupportsIndex | tuple[SupportsIndex],
         random_state: _ToRNG | None = None,
-        **kwds: _ToFloatOrND,
+        **kwds: ToFloatMaxND,
     ) -> onp.Array1D[np.int64]: ...
     @overload
     def rvs(
@@ -1222,11 +1221,11 @@ class rv_discrete(_rv_mixin, rv_generic):
     def rvs(
         self,
         /,
-        *args: _ToFloatOrND,
-        loc: _ToFloatOrND = 0,
+        *args: ToFloatMaxND,
+        loc: ToFloatMaxND = 0,
         size: ToShape | None = None,
         random_state: _ToRNG | None = None,
-        **kwds: _ToFloatOrND,
+        **kwds: ToFloatMaxND,
     ) -> onp.ArrayND[np.int64] | Any: ...
 
 # returned by `rv_discrete.__new__` if `values` is specified
@@ -1266,31 +1265,31 @@ class rv_sample(rv_discrete, Generic[_XKT_co, _PKT_co]):
     def rvs(
         self,
         /,
-        *args: _ToFloatOrND,
-        loc: _ToFloatOrND = 0,
+        *args: ToFloatMaxND,
+        loc: ToFloatMaxND = 0,
         size: SupportsIndex,
         random_state: _ToRNG | None = None,
-        **kwds: _ToFloatOrND,
+        **kwds: ToFloatMaxND,
     ) -> onp.Array1D[_XKT_co]: ...
     @overload  # size: >=1d (known)
     def rvs[ShapeT: tuple[int, *tuple[int, ...]]](
         self,
         /,
-        *args: _ToFloatOrND,
-        loc: _ToFloatOrND = 0,
+        *args: ToFloatMaxND,
+        loc: ToFloatMaxND = 0,
         size: ShapeT,
         random_state: _ToRNG | None = None,
-        **kwds: _ToFloatOrND,
+        **kwds: ToFloatMaxND,
     ) -> onp.ArrayND[_XKT_co, ShapeT]: ...
     @overload  # size: >=1d (unknown)
     def rvs(
         self,
         /,
-        *args: _ToFloatOrND,
-        loc: _ToFloatOrND = 0,
+        *args: ToFloatMaxND,
+        loc: ToFloatMaxND = 0,
         size: SupportsIndex | tuple[SupportsIndex, *tuple[SupportsIndex, ...]],
         random_state: _ToRNG | None = None,
-        **kwds: _ToFloatOrND,
+        **kwds: ToFloatMaxND,
     ) -> onp.ArrayND[_XKT_co, _WorkaroundForPyright]: ...
     @overload  # size: 0d | None  (default)
     def rvs(
@@ -1306,11 +1305,11 @@ class rv_sample(rv_discrete, Generic[_XKT_co, _PKT_co]):
     def rvs(
         self,
         /,
-        *args: _ToFloatOrND,
-        loc: _ToFloatOrND = 0,
+        *args: ToFloatMaxND,
+        loc: ToFloatMaxND = 0,
         size: ToShape | None = None,
         random_state: _ToRNG | None = None,
-        **kwds: _ToFloatOrND,
+        **kwds: ToFloatMaxND,
     ) -> onp.ArrayND[_XKT_co] | Any: ...
 
 # private helper subtypes
@@ -1349,19 +1348,19 @@ class _rv_continuous_0(rv_continuous):
     @overload  # loc: 0-d, scale: n-d (keyword), moments: 4
     def stats(self, /, loc: onp.ToFloat = 0, *, scale: onp.ToFloatND, moments: _Moment4) -> _Tuple4[_FloatND]: ...
     @overload  # loc: n-d, scale: ?-d, moments: 1 (positional)
-    def stats(self, /, loc: onp.ToFloatND, scale: _ToFloatOrND, moments: _Moment1) -> _FloatND: ...
+    def stats(self, /, loc: onp.ToFloatND, scale: ToFloatMaxND, moments: _Moment1) -> _FloatND: ...
     @overload  # loc: n-d, scale: ?-d, moments: 1 (keyword)
-    def stats(self, /, loc: onp.ToFloatND, scale: _ToFloatOrND = 1, *, moments: _Moment1) -> _FloatND: ...
+    def stats(self, /, loc: onp.ToFloatND, scale: ToFloatMaxND = 1, *, moments: _Moment1) -> _FloatND: ...
     @overload  # loc: n-d, scale: ?-d, moments: 2 (default)
-    def stats(self, /, loc: onp.ToFloatND, scale: _ToFloatOrND = 1, moments: _Moment2 = "mv") -> _Tuple2[_FloatND]: ...
+    def stats(self, /, loc: onp.ToFloatND, scale: ToFloatMaxND = 1, moments: _Moment2 = "mv") -> _Tuple2[_FloatND]: ...
     @overload  # loc: n-d, scale: ?-d, moments: 3 (positional)
-    def stats(self, /, loc: onp.ToFloatND, scale: _ToFloatOrND, moments: _Moment3) -> _Tuple3[_FloatND]: ...
+    def stats(self, /, loc: onp.ToFloatND, scale: ToFloatMaxND, moments: _Moment3) -> _Tuple3[_FloatND]: ...
     @overload  # loc: n-d, scale: ?-d, moments: 3 (keyword)
-    def stats(self, /, loc: onp.ToFloatND, scale: _ToFloatOrND = 1, *, moments: _Moment3) -> _Tuple3[_FloatND]: ...
+    def stats(self, /, loc: onp.ToFloatND, scale: ToFloatMaxND = 1, *, moments: _Moment3) -> _Tuple3[_FloatND]: ...
     @overload  # loc: n-d, scale: ?-d, moments: 4 (positional)
-    def stats(self, /, loc: onp.ToFloatND, scale: _ToFloatOrND, moments: _Moment4) -> _Tuple4[_FloatND]: ...
+    def stats(self, /, loc: onp.ToFloatND, scale: ToFloatMaxND, moments: _Moment4) -> _Tuple4[_FloatND]: ...
     @overload  # loc: n-d, scale: ?-d, moments: 4 (keyword)
-    def stats(self, /, loc: onp.ToFloatND, scale: _ToFloatOrND = 1, *, moments: _Moment4) -> _Tuple4[_FloatND]: ...
+    def stats(self, /, loc: onp.ToFloatND, scale: ToFloatMaxND = 1, *, moments: _Moment4) -> _Tuple4[_FloatND]: ...
 
     #
     @override
@@ -1372,41 +1371,41 @@ class _rv_continuous_0(rv_continuous):
     @overload
     def entropy(self, /, loc: onp.ToFloat = 0, *, scale: onp.ToFloatND) -> _FloatND: ...
     @overload
-    def entropy(self, /, loc: onp.ToFloatND, scale: _ToFloatOrND = 1) -> _FloatND: ...
+    def entropy(self, /, loc: onp.ToFloatND, scale: ToFloatMaxND = 1) -> _FloatND: ...
 
     #
     @override
     @overload
     def moment(self, /, order: onp.ToInt, loc: onp.ToFloat = 0, scale: onp.ToFloat = 1) -> np.float64: ...
     @overload
-    def moment(self, /, order: onp.ToInt, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _FloatND | Any: ...
+    def moment(self, /, order: onp.ToInt, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1) -> _FloatND | Any: ...
 
     #
     @override
     @overload
     def median(self, /, loc: onp.ToFloat = 0, scale: onp.ToFloat = 1) -> np.float64: ...
     @overload
-    def median(self, /, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _FloatND | Any: ...
+    def median(self, /, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1) -> _FloatND | Any: ...
 
     #
     @override
     @overload
     def mean(self, /, loc: onp.ToFloat = 0, scale: onp.ToFloat = 1) -> np.float64: ...
     @overload
-    def mean(self, /, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _FloatND | Any: ...
+    def mean(self, /, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1) -> _FloatND | Any: ...
     #
     @override
     @overload
     def var(self, /, loc: onp.ToFloat = 0, scale: onp.ToFloat = 1) -> np.float64: ...
     @overload
-    def var(self, /, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _FloatND | Any: ...
+    def var(self, /, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1) -> _FloatND | Any: ...
 
     #
     @override
     @overload
     def std(self, /, loc: onp.ToFloat = 0, scale: onp.ToFloat = 1) -> np.float64: ...
     @overload
-    def std(self, /, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _FloatND | Any: ...
+    def std(self, /, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1) -> _FloatND | Any: ...
 
     #
     @override
@@ -1414,7 +1413,7 @@ class _rv_continuous_0(rv_continuous):
     def interval(self, /, confidence: onp.ToFloat, loc: onp.ToFloat = 0, scale: onp.ToFloat = 1) -> _Tuple2[np.float64]: ...
     @overload
     def interval(
-        self, /, confidence: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1
+        self, /, confidence: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1
     ) -> _Tuple2[_FloatND | Any]: ...
 
     #
@@ -1422,40 +1421,40 @@ class _rv_continuous_0(rv_continuous):
     @overload
     def support(self, /, loc: onp.ToFloat = 0, scale: onp.ToFloat = 1) -> _Tuple2[np.float64]: ...
     @overload
-    def support(self, /, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _Tuple2[_FloatND | Any]: ...
+    def support(self, /, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1) -> _Tuple2[_FloatND | Any]: ...
 
     # overrides of rv_continuous
     @override
     @overload
     def __call__(self, /, loc: onp.ToFloat = 0, scale: onp.ToFloat = 1) -> rv_continuous_frozen[Self, np.float64]: ...
     @overload
-    def __call__(self, /, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> rv_continuous_frozen[rv_continuous, Any]: ...
+    def __call__(self, /, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1) -> rv_continuous_frozen[rv_continuous, Any]: ...
 
     #
     @override
     @overload
     def freeze(self, /, loc: onp.ToFloat = 0, scale: onp.ToFloat = 1) -> rv_continuous_frozen[Self, np.float64]: ...
     @overload
-    def freeze(self, /, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> rv_continuous_frozen[rv_continuous, Any]: ...
+    def freeze(self, /, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1) -> rv_continuous_frozen[rv_continuous, Any]: ...
 
     #
     @override
     @overload
     def pdf(self, /, x: onp.ToFloat, loc: onp.ToFloat = 0, scale: onp.ToFloat = 1) -> np.float64: ...
     @overload
-    def pdf(self, /, x: onp.ToFloat, loc: _ToFloatOrND, scale: onp.ToFloatND) -> _FloatND: ...
+    def pdf(self, /, x: onp.ToFloat, loc: ToFloatMaxND, scale: onp.ToFloatND) -> _FloatND: ...
     @overload
-    def pdf(self, /, x: onp.ToFloat, loc: _ToFloatOrND = 0, *, scale: onp.ToFloatND) -> _FloatND: ...
+    def pdf(self, /, x: onp.ToFloat, loc: ToFloatMaxND = 0, *, scale: onp.ToFloatND) -> _FloatND: ...
     @overload
-    def pdf(self, /, x: onp.ToFloat, loc: onp.ToFloatND, scale: _ToFloatOrND = 1) -> _FloatND: ...
+    def pdf(self, /, x: onp.ToFloat, loc: onp.ToFloatND, scale: ToFloatMaxND = 1) -> _FloatND: ...
     @overload
     def pdf(
         self, /, x: onp.CanArrayND[_CoFloat, _ShapeT], loc: onp.ToFloat = 0, scale: onp.ToFloat = 1
     ) -> onp.Array[_ShapeT, np.float64]: ...
     @overload
-    def pdf(self, /, x: onp.ToFloatND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _Float1ND: ...
+    def pdf(self, /, x: onp.ToFloatND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1) -> _Float1ND: ...
     @overload
-    def pdf(self, /, x: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _FloatOr1ND: ...
+    def pdf(self, /, x: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1) -> _FloatOr1ND: ...
 
     #
     @override
@@ -1466,9 +1465,9 @@ class _rv_continuous_0(rv_continuous):
         self, /, x: onp.CanArrayND[_CoFloat, _ShapeT], loc: onp.ToFloat = 0, scale: onp.ToFloat = 1
     ) -> onp.Array[_ShapeT, np.float64]: ...
     @overload
-    def logpdf(self, /, x: onp.ToFloatND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _Float1ND: ...
+    def logpdf(self, /, x: onp.ToFloatND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1) -> _Float1ND: ...
     @overload
-    def logpdf(self, /, x: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _FloatOr1ND: ...
+    def logpdf(self, /, x: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1) -> _FloatOr1ND: ...
 
     #
     @override
@@ -1479,9 +1478,9 @@ class _rv_continuous_0(rv_continuous):
         self, /, x: onp.CanArrayND[_CoFloat, _ShapeT], loc: onp.ToFloat = 0, scale: onp.ToFloat = 1
     ) -> onp.Array[_ShapeT, np.float64]: ...
     @overload
-    def cdf(self, /, x: onp.ToFloatND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _Float1ND: ...
+    def cdf(self, /, x: onp.ToFloatND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1) -> _Float1ND: ...
     @overload
-    def cdf(self, /, x: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _FloatOr1ND: ...
+    def cdf(self, /, x: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1) -> _FloatOr1ND: ...
 
     #
     @override
@@ -1492,9 +1491,9 @@ class _rv_continuous_0(rv_continuous):
         self, /, x: onp.CanArrayND[_CoFloat, _ShapeT], loc: onp.ToFloat = 0, scale: onp.ToFloat = 1
     ) -> onp.Array[_ShapeT, np.float64]: ...
     @overload
-    def logcdf(self, /, x: onp.ToFloatND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _Float1ND: ...
+    def logcdf(self, /, x: onp.ToFloatND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1) -> _Float1ND: ...
     @overload
-    def logcdf(self, /, x: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _FloatOr1ND: ...
+    def logcdf(self, /, x: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1) -> _FloatOr1ND: ...
 
     #
     @override
@@ -1505,9 +1504,9 @@ class _rv_continuous_0(rv_continuous):
         self, /, x: onp.CanArrayND[_CoFloat, _ShapeT], loc: onp.ToFloat = 0, scale: onp.ToFloat = 1
     ) -> onp.Array[_ShapeT, np.float64]: ...
     @overload
-    def sf(self, /, x: onp.ToFloatND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _Float1ND: ...
+    def sf(self, /, x: onp.ToFloatND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1) -> _Float1ND: ...
     @overload
-    def sf(self, /, x: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _FloatOr1ND: ...
+    def sf(self, /, x: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1) -> _FloatOr1ND: ...
 
     #
     @override
@@ -1518,9 +1517,9 @@ class _rv_continuous_0(rv_continuous):
         self, /, x: onp.CanArrayND[_CoFloat, _ShapeT], loc: onp.ToFloat = 0, scale: onp.ToFloat = 1
     ) -> onp.Array[_ShapeT, np.float64]: ...
     @overload
-    def logsf(self, /, x: onp.ToFloatND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _Float1ND: ...
+    def logsf(self, /, x: onp.ToFloatND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1) -> _Float1ND: ...
     @overload
-    def logsf(self, /, x: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _FloatOr1ND: ...
+    def logsf(self, /, x: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1) -> _FloatOr1ND: ...
 
     #
     @override
@@ -1531,9 +1530,9 @@ class _rv_continuous_0(rv_continuous):
         self, /, q: onp.Array[_ShapeT, _CoFloat], loc: onp.ToFloat = 0, scale: onp.ToFloat = 1
     ) -> onp.Array[_ShapeT, np.float64]: ...
     @overload
-    def ppf(self, /, q: onp.ToFloatND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _Float1ND: ...
+    def ppf(self, /, q: onp.ToFloatND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1) -> _Float1ND: ...
     @overload
-    def ppf(self, /, q: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _FloatOr1ND: ...
+    def ppf(self, /, q: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1) -> _FloatOr1ND: ...
 
     #
     @override
@@ -1544,26 +1543,26 @@ class _rv_continuous_0(rv_continuous):
         self, /, q: onp.Array[_ShapeT, _CoFloat], loc: onp.ToFloat = 0, scale: onp.ToFloat = 1
     ) -> onp.Array[_ShapeT, np.float64]: ...
     @overload
-    def isf(self, /, q: onp.ToFloatND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _Float1ND: ...
+    def isf(self, /, q: onp.ToFloatND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1) -> _Float1ND: ...
     @overload
-    def isf(self, /, q: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1) -> _FloatOr1ND: ...
+    def isf(self, /, q: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1) -> _FloatOr1ND: ...
 
     #
     @override
     @overload  # size: (int, [int, ...])
     def rvs[ShapeT: tuple[int, *tuple[int, ...]]](
-        self, /, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1, *, size: ShapeT, random_state: _ToRNG | None = None
+        self, /, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1, *, size: ShapeT, random_state: _ToRNG | None = None
     ) -> onp.ArrayND[np.float64, ShapeT]: ...
     @overload  # size: int
     def rvs(
-        self, /, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1, *, size: SupportsIndex, random_state: _ToRNG | None = None
+        self, /, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1, *, size: SupportsIndex, random_state: _ToRNG | None = None
     ) -> onp.Array1D[np.float64]: ...
     @overload  # size: int | (int, ...)  (positional)
     def rvs(
         self,
         /,
-        loc: _ToFloatOrND,
-        scale: _ToFloatOrND,
+        loc: ToFloatMaxND,
+        scale: ToFloatMaxND,
         size: SupportsIndex | tuple[SupportsIndex, *tuple[SupportsIndex, ...]],
         random_state: _ToRNG | None = None,
     ) -> onp.ArrayND[np.float64]: ...
@@ -1602,7 +1601,7 @@ class _rv_continuous_0(rv_continuous):
     def _unpack_loc_scale(self, /, theta: Sequence[onp.ToFloatND]) -> tuple[onp.ToFloatND, onp.ToFloatND, tuple[()]]: ...
 
 # undocumented
-def argsreduce(cond: _BoolND, *args: _ToFloatOrND) -> list[_CoFloatND]: ...
+def argsreduce(cond: _BoolND, *args: ToFloatMaxND) -> list[_CoFloatND]: ...
 
 # undocumented
 def get_distribution_names(namespace_pairs: Iterable[tuple[str, type]], rv_base_class: type) -> _Tuple2[list[str]]: ...

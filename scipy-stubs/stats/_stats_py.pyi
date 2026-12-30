@@ -15,7 +15,7 @@ import optype.numpy.compat as npc
 
 from ._resampling import BootstrapMethod, MonteCarloMethod, PermutationMethod, ResamplingMethod
 from ._typing import Alternative, BunchMixin, NanPolicy, PowerDivergenceStatistic
-from scipy._typing import JustAnyShape, XPArray
+from scipy._typing import JustAnyShape, ToFloatMaxND, XPArray
 
 __all__ = [
     "alexandergovern",
@@ -183,7 +183,6 @@ type _AsFloat32StrictND = onp.ArrayND[np.float32, JustAnyShape]
 
 type _JustMaxND[ScalarT: np.generic] = op.Just[onp.ArrayND[ScalarT]] | op.Just[ScalarT] | op.Just[float] | int
 type _ToGenericND[ScalarT: np.generic] = onp.ArrayND[ScalarT] | Sequence[onp.ArrayND[ScalarT] | ScalarT]
-type _ToFloatOrND = onp.ToFloat | onp.ToFloatND
 type _JustScalar[ScalarT: np.generic] = op.Just[ScalarT] | op.Just[float] | op.Just[int]
 type _JustOrND[ScalarT: np.generic] = _JustScalar[ScalarT] | op.Just[onp.ArrayND[ScalarT]]
 type _AsFloat64 = float | npc.floating64 | onp.ToInt
@@ -3036,7 +3035,7 @@ def describe[FloatT: npc.floating](
 ) -> DescribeResult[onp.Array1D[FloatT], onp.Array1D[FloatT]]: ...
 @overload  # fallback
 def describe(
-    a: _ToFloatOrND, axis: int | None = 0, ddof: int = 1, bias: bool = True, nan_policy: NanPolicy = "propagate"
+    a: ToFloatMaxND, axis: int | None = 0, ddof: int = 1, bias: bool = True, nan_policy: NanPolicy = "propagate"
 ) -> DescribeResult[Any, Any]: ...
 
 # keep in sync with `kurtosistest` and `normaltest`
@@ -4168,7 +4167,7 @@ def median_abs_deviation[FloatT: npc.floating](
     x: onp.ArrayND[FloatT, JustAnyShape],
     axis: int = 0,
     center: np.ufunc | _MADCenterFunc | None = None,
-    scale: L["normal"] | _ToFloatOrND = 1.0,
+    scale: L["normal"] | ToFloatMaxND = 1.0,
     nan_policy: NanPolicy = "propagate",
     *,
     keepdims: L[False] = False,
@@ -4178,7 +4177,7 @@ def median_abs_deviation(
     x: onp.ArrayND[npc.integer | np.bool, JustAnyShape],
     axis: int = 0,
     center: np.ufunc | _MADCenterFunc | None = None,
-    scale: L["normal"] | _ToFloatOrND = 1.0,
+    scale: L["normal"] | ToFloatMaxND = 1.0,
     nan_policy: NanPolicy = "propagate",
     *,
     keepdims: L[False] = False,
@@ -4208,7 +4207,7 @@ def median_abs_deviation(
     x: onp.ToArrayND[float, npc.integer | np.bool],
     axis: int | tuple[int, ...] = 0,
     center: np.ufunc | _MADCenterFunc | None = None,
-    scale: L["normal"] | _ToFloatOrND = 1.0,
+    scale: L["normal"] | ToFloatMaxND = 1.0,
     nan_policy: NanPolicy = "propagate",
     *,
     keepdims: L[False] = False,
@@ -4218,7 +4217,7 @@ def median_abs_deviation(
     x: onp.ToArrayND[float, npc.integer | np.bool],
     axis: int | tuple[int, ...] | None = 0,
     center: np.ufunc | _MADCenterFunc | None = None,
-    scale: L["normal"] | _ToFloatOrND = 1.0,
+    scale: L["normal"] | ToFloatMaxND = 1.0,
     nan_policy: NanPolicy = "propagate",
     *,
     keepdims: L[True],
@@ -4248,7 +4247,7 @@ def median_abs_deviation[FloatT: npc.floating](
     x: onp.ToArrayND[FloatT, FloatT],
     axis: int | tuple[int, ...] = 0,
     center: np.ufunc | _MADCenterFunc | None = None,
-    scale: L["normal"] | _ToFloatOrND = 1.0,
+    scale: L["normal"] | ToFloatMaxND = 1.0,
     nan_policy: NanPolicy = "propagate",
     *,
     keepdims: L[False] = False,
@@ -4258,7 +4257,7 @@ def median_abs_deviation[FloatT: npc.floating](
     x: onp.ToArrayND[FloatT, FloatT],
     axis: int | tuple[int, ...] | None = 0,
     center: np.ufunc | _MADCenterFunc | None = None,
-    scale: L["normal"] | _ToFloatOrND = 1.0,
+    scale: L["normal"] | ToFloatMaxND = 1.0,
     nan_policy: NanPolicy = "propagate",
     *,
     keepdims: L[True],
@@ -5374,7 +5373,7 @@ def ttest_1samp[ArrayT: XPArray](
 @overload  # ?d ~f64
 def ttest_1samp(
     a: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape],
-    popmean: _ToFloatOrND,
+    popmean: ToFloatMaxND,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
@@ -5414,7 +5413,7 @@ def ttest_1samp(
 @overload  # 1d | ?d +floating
 def ttest_1samp(
     a: onp.ToFloatStrict1D,
-    popmean: _ToFloatOrND,
+    popmean: ToFloatMaxND,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
@@ -5444,7 +5443,7 @@ def ttest_1samp(
 @overload  # 2d +floating
 def ttest_1samp(
     a: onp.ToFloatStrict2D,
-    popmean: _ToFloatOrND,
+    popmean: ToFloatMaxND,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
@@ -5474,7 +5473,7 @@ def ttest_1samp(
 @overload  # 3d +floating
 def ttest_1samp(
     a: onp.ToFloatStrict3D,
-    popmean: _ToFloatOrND,
+    popmean: ToFloatMaxND,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
@@ -5524,7 +5523,7 @@ def ttest_1samp[FloatT: np.float32](
 @overload  # nd +floating, axis=None
 def ttest_1samp(
     a: onp.ToFloatND,
-    popmean: _ToFloatOrND,
+    popmean: ToFloatMaxND,
     axis: None,
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
@@ -5534,7 +5533,7 @@ def ttest_1samp(
 @overload  # nd +floating, keepdims=True
 def ttest_1samp(
     a: onp.ToFloatND,
-    popmean: _ToFloatOrND,
+    popmean: ToFloatMaxND,
     axis: int | tuple[int, ...] | None = 0,
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
@@ -5544,7 +5543,7 @@ def ttest_1samp(
 @overload  # nd +floating
 def ttest_1samp(
     a: onp.ToFloatND,
-    popmean: _ToFloatOrND,
+    popmean: ToFloatMaxND,
     axis: int | tuple[int, ...] = 0,
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
@@ -5655,33 +5654,33 @@ def ttest_ind_from_stats(
 @overload  # Nd mean1  (fallback)
 def ttest_ind_from_stats(
     mean1: onp.ToFloatND,
-    std1: _ToFloatOrND,
-    nobs1: _ToFloatOrND,
-    mean2: _ToFloatOrND,
-    std2: _ToFloatOrND,
-    nobs2: _ToFloatOrND,
+    std1: ToFloatMaxND,
+    nobs1: ToFloatMaxND,
+    mean2: ToFloatMaxND,
+    std2: ToFloatMaxND,
+    nobs2: ToFloatMaxND,
     equal_var: onp.ToBool = True,
     alternative: Alternative = "two-sided",
 ) -> Ttest_indResult[onp.ArrayND[np.float64 | Any]]: ...
 @overload  # Nd std1  (fallback)
 def ttest_ind_from_stats(
-    mean1: _ToFloatOrND,
+    mean1: ToFloatMaxND,
     std1: onp.ToFloatND,
-    nobs1: _ToFloatOrND,
-    mean2: _ToFloatOrND,
-    std2: _ToFloatOrND,
-    nobs2: _ToFloatOrND,
+    nobs1: ToFloatMaxND,
+    mean2: ToFloatMaxND,
+    std2: ToFloatMaxND,
+    nobs2: ToFloatMaxND,
     equal_var: onp.ToBool = True,
     alternative: Alternative = "two-sided",
 ) -> Ttest_indResult[onp.ArrayND[np.float64 | Any]]: ...
 @overload  # ?d  (fallback)
 def ttest_ind_from_stats(
-    mean1: _ToFloatOrND,
-    std1: _ToFloatOrND,
-    nobs1: _ToFloatOrND,
-    mean2: _ToFloatOrND,
-    std2: _ToFloatOrND,
-    nobs2: _ToFloatOrND,
+    mean1: ToFloatMaxND,
+    std1: ToFloatMaxND,
+    nobs1: ToFloatMaxND,
+    mean2: ToFloatMaxND,
+    std2: ToFloatMaxND,
+    nobs2: ToFloatMaxND,
     equal_var: onp.ToBool = True,
     alternative: Alternative = "two-sided",
 ) -> Ttest_indResult[onp.ArrayND[np.float64 | Any] | Any]: ...
@@ -6252,7 +6251,7 @@ def power_divergence(
 @overload  # ?d, ddof: Nd
 def power_divergence(
     f_obs: onp.ToFloatND,
-    f_exp: _ToFloatOrND | None,
+    f_exp: ToFloatMaxND | None,
     ddof: onp.ToIntND,
     axis: int | tuple[int, ...] | None = 0,
     lambda_: PowerDivergenceStatistic | float | None = None,
@@ -6263,7 +6262,7 @@ def power_divergence(
 @overload  # ?d, ddof: Nd (keyword)
 def power_divergence(
     f_obs: onp.ToFloatND,
-    f_exp: _ToFloatOrND | None = None,
+    f_exp: ToFloatMaxND | None = None,
     *,
     ddof: onp.ToIntND,
     axis: int | tuple[int, ...] | None = 0,
@@ -6274,7 +6273,7 @@ def power_divergence(
 @overload  # fallback
 def power_divergence(
     f_obs: onp.ToFloatND,
-    f_exp: _ToFloatOrND | None = None,
+    f_exp: ToFloatMaxND | None = None,
     ddof: onp.ToInt = 0,
     axis: int | tuple[int, ...] | None = 0,
     lambda_: PowerDivergenceStatistic | float | None = None,
@@ -6408,7 +6407,7 @@ def chisquare(
 @overload  # ?d, ddof: Nd
 def chisquare(
     f_obs: onp.ToFloatND,
-    f_exp: _ToFloatOrND | None,
+    f_exp: ToFloatMaxND | None,
     ddof: onp.ToIntND,
     axis: int | tuple[int, ...] | None = 0,
     *,
@@ -6419,7 +6418,7 @@ def chisquare(
 @overload  # ?d, ddof: Nd (keyword)
 def chisquare(
     f_obs: onp.ToFloatND,
-    f_exp: _ToFloatOrND | None = None,
+    f_exp: ToFloatMaxND | None = None,
     *,
     ddof: onp.ToIntND,
     axis: int | tuple[int, ...] | None = 0,
@@ -6430,7 +6429,7 @@ def chisquare(
 @overload  # fallback
 def chisquare(
     f_obs: onp.ToFloatND,
-    f_exp: _ToFloatOrND | None = None,
+    f_exp: ToFloatMaxND | None = None,
     ddof: onp.ToInt = 0,
     axis: int | tuple[int, ...] | None = 0,
     *,

@@ -17,6 +17,7 @@ from ._dok import dok_array, dok_matrix
 from ._lil import lil_array, lil_matrix
 from ._matrix import spmatrix
 from ._typing import _CanStack, _CanStackAs, _Format, _ToShape2D, _ToShapeND
+from scipy._typing import ToComplexMax2D
 
 __all__ = [
     "block_array",
@@ -81,8 +82,7 @@ type _FmtLIL = Literal["lil"]
 
 # TODO(julvandenbroeck): find a way to separate float and complex
 type _ToComplex1D2D = onp.CanArrayND[_Numeric] | Seq[onp.ToComplex | onp.ToComplex1D]
-type _ToDenseItem = onp.ToComplex | onp.ToComplex1D | onp.ToComplex2D
-type _ToDense = onp.CanArrayND[_Numeric] | Seq[_ToDenseItem]
+type _ToDense = onp.CanArrayND[_Numeric] | Seq[ToComplexMax2D]
 type _Offsets = onp.ToJustInt | onp.ToJustInt1D
 type _ToDiagsShape = _ToShape2D | list[int] | onp.Array1D[npc.integer]
 

@@ -8,7 +8,7 @@ import numpy.typing as npt
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import CanStack, ToShape, XPArray
+from scipy._typing import CanStack, ToFloatMaxND, ToShape, XPArray
 
 __all__ = ["chirp", "gausspulse", "sawtooth", "square", "sweep_poly", "unit_impulse"]
 
@@ -21,7 +21,6 @@ type _Tuple2[T] = tuple[T, T]
 type _Tuple3[T] = tuple[T, T, T]
 
 type _ToFloat = npc.floating | npc.integer | np.bool
-type _ToFloat0ND = onp.ToFloat | onp.ToFloatND
 
 type _ToIdx = SupportsIndex | Iterable[SupportsIndex] | Literal["mid"]
 type _ChirpMethod = Literal["linear", "lin", "li", "quadratic", "quad", "q", "logarithmic", "log", "lo", "hyperbolic", "hyp"]
@@ -50,7 +49,7 @@ def sawtooth[ShapeT: tuple[int, ...]](
 @overload  # nd +int
 def sawtooth(t: onp.SequenceND[float] | onp.ToIntND, width: float = 1.0) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
 @overload  # +f64  (fallback)
-def sawtooth(t: _ToFloat0ND, width: _ToFloat0ND = 1.0) -> onp.ArrayND[np.float64 | Any, _WorkaroundForPyright]: ...
+def sawtooth(t: ToFloatMaxND, width: ToFloatMaxND = 1.0) -> onp.ArrayND[np.float64 | Any, _WorkaroundForPyright]: ...
 
 #
 @overload  # array API
@@ -74,7 +73,7 @@ def square[ShapeT: tuple[int, ...]](
 @overload  # nd +int
 def square(t: onp.SequenceND[float] | onp.ToIntND, duty: float = 0.5) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
 @overload  # fallback
-def square(t: _ToFloat0ND, duty: _ToFloat0ND = 0.5) -> onp.ArrayND[np.float64 | Any, _WorkaroundForPyright]: ...
+def square(t: ToFloatMaxND, duty: ToFloatMaxND = 0.5) -> onp.ArrayND[np.float64 | Any, _WorkaroundForPyright]: ...
 
 #
 @overload  # array API

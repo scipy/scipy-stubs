@@ -7,7 +7,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import JustAnyShape
+from scipy._typing import JustAnyShape, ToFloatMaxND
 
 __all__ = [
     "compare_medians_ms",
@@ -28,7 +28,6 @@ type _Tuple2[T] = tuple[T, T]
 
 type _ToFloatStrictND = onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape]
 
-type _ToProb = onp.ToFloat | onp.ToFloatND
 type _ToPoints = onp.ToFloat | onp.ToFloat1D | None
 type _ToAxis = SupportsIndex | None
 
@@ -37,45 +36,45 @@ type _ToAxis = SupportsIndex | None
 @overload  # ?d, axis=None (default), var=False (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.quantile` instead.")
 def hdquantiles(
-    data: onp.ToFloatND, prob: _ToProb = (0.25, 0.5, 0.75), axis: None = None, var: onp.ToFalse = False
+    data: onp.ToFloatND, prob: ToFloatMaxND = (0.25, 0.5, 0.75), axis: None = None, var: onp.ToFalse = False
 ) -> onp.MArray1D[np.float64]: ...
 @overload  # ?d, axis=None (default), var=True
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.quantile` instead.")
-def hdquantiles(data: onp.ToFloatND, prob: _ToProb, axis: None, var: onp.ToTrue) -> onp.MArray2D[np.float64]: ...
+def hdquantiles(data: onp.ToFloatND, prob: ToFloatMaxND, axis: None, var: onp.ToTrue) -> onp.MArray2D[np.float64]: ...
 @overload  # ?d, axis=None (default), var=True
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.quantile` instead.")
 def hdquantiles(
-    data: onp.ToFloatND, prob: _ToProb = (0.25, 0.5, 0.75), axis: None = None, *, var: onp.ToTrue
+    data: onp.ToFloatND, prob: ToFloatMaxND = (0.25, 0.5, 0.75), axis: None = None, *, var: onp.ToTrue
 ) -> onp.MArray2D[np.float64]: ...
 @overload  # ?d, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.quantile` instead.")
 def hdquantiles(
-    data: _ToFloatStrictND, prob: _ToProb = (0.25, 0.5, 0.75), *, axis: SupportsIndex, var: onp.ToFalse | onp.ToTrue = False
+    data: _ToFloatStrictND, prob: ToFloatMaxND = (0.25, 0.5, 0.75), *, axis: SupportsIndex, var: onp.ToFalse | onp.ToTrue = False
 ) -> onp.MArray[np.float64]: ...
 @overload  # 1d, axis=<given>, var=False (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.quantile` instead.")
 def hdquantiles(
-    data: onp.ToFloatStrict1D, prob: _ToProb = (0.25, 0.5, 0.75), *, axis: SupportsIndex, var: onp.ToFalse = False
+    data: onp.ToFloatStrict1D, prob: ToFloatMaxND = (0.25, 0.5, 0.75), *, axis: SupportsIndex, var: onp.ToFalse = False
 ) -> onp.MArray1D[np.float64]: ...
 @overload  # 1d, axis=<given>, var=True
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.quantile` instead.")
 def hdquantiles(
-    data: onp.ToFloatStrict1D, prob: _ToProb = (0.25, 0.5, 0.75), *, axis: SupportsIndex, var: onp.ToTrue
+    data: onp.ToFloatStrict1D, prob: ToFloatMaxND = (0.25, 0.5, 0.75), *, axis: SupportsIndex, var: onp.ToTrue
 ) -> onp.MArray2D[np.float64]: ...
 @overload  # 2d, axis=<given>, var=False (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.quantile` instead.")
 def hdquantiles(
-    data: onp.ToFloatStrict2D, prob: _ToProb = (0.25, 0.5, 0.75), *, axis: SupportsIndex, var: onp.ToFalse = False
+    data: onp.ToFloatStrict2D, prob: ToFloatMaxND = (0.25, 0.5, 0.75), *, axis: SupportsIndex, var: onp.ToFalse = False
 ) -> onp.MArray2D[np.float64]: ...
 @overload  # 2d, axis=<given>, var=True
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.quantile` instead.")
 def hdquantiles(
-    data: onp.ToFloatStrict2D, prob: _ToProb = (0.25, 0.5, 0.75), *, axis: SupportsIndex, var: onp.ToTrue
+    data: onp.ToFloatStrict2D, prob: ToFloatMaxND = (0.25, 0.5, 0.75), *, axis: SupportsIndex, var: onp.ToTrue
 ) -> onp.MArray3D[np.float64]: ...
 @overload  # fallback
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.quantile` instead.")
 def hdquantiles(
-    data: onp.ToFloatND, prob: _ToProb = (0.25, 0.5, 0.75), axis: _ToAxis = None, var: bool = False
+    data: onp.ToFloatND, prob: ToFloatMaxND = (0.25, 0.5, 0.75), axis: _ToAxis = None, var: bool = False
 ) -> onp.MArray[np.float64]: ...
 
 #
@@ -114,7 +113,9 @@ def hdmedian(data: onp.ToFloatND, axis: _ToAxis = -1, var: bool = False) -> onp.
 
 #
 @deprecated("Will be removed in SciPy 2.4.0.")
-def hdquantiles_sd(data: onp.ToFloatND, prob: _ToProb = (0.25, 0.5, 0.75), axis: _ToAxis = None) -> onp.MArray1D[np.float64]: ...
+def hdquantiles_sd(
+    data: onp.ToFloatND, prob: ToFloatMaxND = (0.25, 0.5, 0.75), axis: _ToAxis = None
+) -> onp.MArray1D[np.float64]: ...
 
 #
 @overload  # ?d +f64, axis=None (default)
@@ -198,46 +199,56 @@ def trimmed_mean_ci(
 #
 @overload  # ?d, axis=None (default)
 @deprecated("Will be removed in SciPy 2.4.0.")
-def mjci(data: onp.ToFloatND, prob: _ToProb = (0.25, 0.5, 0.75), axis: None = None) -> onp.Array1D[np.float64]: ...
+def mjci(data: onp.ToFloatND, prob: ToFloatMaxND = (0.25, 0.5, 0.75), axis: None = None) -> onp.Array1D[np.float64]: ...
 @overload  # ?d, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
-def mjci(data: _ToFloatStrictND, prob: _ToProb = (0.25, 0.5, 0.75), *, axis: SupportsIndex) -> onp.ArrayND[np.float64] | Any: ...
+def mjci(
+    data: _ToFloatStrictND, prob: ToFloatMaxND = (0.25, 0.5, 0.75), *, axis: SupportsIndex
+) -> onp.ArrayND[np.float64] | Any: ...
 @overload  # 1d, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
-def mjci(data: onp.ToFloatStrict1D, prob: _ToProb = (0.25, 0.5, 0.75), *, axis: SupportsIndex) -> onp.MArray1D[np.float64]: ...
+def mjci(
+    data: onp.ToFloatStrict1D, prob: ToFloatMaxND = (0.25, 0.5, 0.75), *, axis: SupportsIndex
+) -> onp.MArray1D[np.float64]: ...
 @overload  # 2d, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
-def mjci(data: onp.ToFloatStrict2D, prob: _ToProb = (0.25, 0.5, 0.75), *, axis: SupportsIndex) -> onp.MArray2D[np.float64]: ...
+def mjci(
+    data: onp.ToFloatStrict2D, prob: ToFloatMaxND = (0.25, 0.5, 0.75), *, axis: SupportsIndex
+) -> onp.MArray2D[np.float64]: ...
 @overload  # fallback
 @deprecated("Will be removed in SciPy 2.4.0.")
-def mjci(data: onp.ToFloatND, prob: _ToProb = (0.25, 0.5, 0.75), axis: _ToAxis = None) -> onp.ArrayND[np.float64] | Any: ...
+def mjci(data: onp.ToFloatND, prob: ToFloatMaxND = (0.25, 0.5, 0.75), axis: _ToAxis = None) -> onp.ArrayND[np.float64] | Any: ...
 
 #
 @overload  # ?d +f64, axis=None (default)
 @deprecated("Will be removed in SciPy 2.4.0.")
 def mquantiles_cimj(
-    data: onp.ToFloat64_ND, prob: _ToProb = (0.25, 0.5, 0.75), alpha: float | npc.floating = 0.05, axis: None = None
+    data: onp.ToFloat64_ND, prob: ToFloatMaxND = (0.25, 0.5, 0.75), alpha: float | npc.floating = 0.05, axis: None = None
 ) -> _Tuple2[onp.Array1D[np.float64]]: ...
 @overload  # ?d ~f80, axis=None (default)
 @deprecated("Will be removed in SciPy 2.4.0.")
 def mquantiles_cimj(
-    data: onp.ToJustLongDoubleND, prob: _ToProb = (0.25, 0.5, 0.75), alpha: float | npc.floating = 0.05, axis: None = None
+    data: onp.ToJustLongDoubleND, prob: ToFloatMaxND = (0.25, 0.5, 0.75), alpha: float | npc.floating = 0.05, axis: None = None
 ) -> _Tuple2[onp.Array1D[np.longdouble]]: ...
 @overload  # ?d, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
 def mquantiles_cimj(
-    data: _ToFloatStrictND, prob: _ToProb = (0.25, 0.5, 0.75), alpha: float | npc.floating = 0.05, *, axis: SupportsIndex
+    data: _ToFloatStrictND, prob: ToFloatMaxND = (0.25, 0.5, 0.75), alpha: float | npc.floating = 0.05, *, axis: SupportsIndex
 ) -> _Tuple2[onp.ArrayND[np.float64] | Any]: ...
 @overload  # 1d +f64, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
 def mquantiles_cimj(
-    data: onp.ToFloat64Strict1D, prob: _ToProb = (0.25, 0.5, 0.75), alpha: float | npc.floating = 0.05, *, axis: SupportsIndex
+    data: onp.ToFloat64Strict1D,
+    prob: ToFloatMaxND = (0.25, 0.5, 0.75),
+    alpha: float | npc.floating = 0.05,
+    *,
+    axis: SupportsIndex,
 ) -> _Tuple2[onp.MArray1D[np.float64]]: ...
 @overload  # 1d ~f80, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
 def mquantiles_cimj(
     data: onp.ToJustLongDoubleStrict1D,
-    prob: _ToProb = (0.25, 0.5, 0.75),
+    prob: ToFloatMaxND = (0.25, 0.5, 0.75),
     alpha: float | npc.floating = 0.05,
     *,
     axis: SupportsIndex,
@@ -245,13 +256,17 @@ def mquantiles_cimj(
 @overload  # 2d +f64, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
 def mquantiles_cimj(
-    data: onp.ToFloat64Strict2D, prob: _ToProb = (0.25, 0.5, 0.75), alpha: float | npc.floating = 0.05, *, axis: SupportsIndex
+    data: onp.ToFloat64Strict2D,
+    prob: ToFloatMaxND = (0.25, 0.5, 0.75),
+    alpha: float | npc.floating = 0.05,
+    *,
+    axis: SupportsIndex,
 ) -> _Tuple2[onp.MArray2D[np.float64]]: ...
 @overload  # 2d ~f80, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
 def mquantiles_cimj(
     data: onp.ToJustLongDoubleStrict2D,
-    prob: _ToProb = (0.25, 0.5, 0.75),
+    prob: ToFloatMaxND = (0.25, 0.5, 0.75),
     alpha: float | npc.floating = 0.05,
     *,
     axis: SupportsIndex,
@@ -259,7 +274,7 @@ def mquantiles_cimj(
 @overload  # fallback
 @deprecated("Will be removed in SciPy 2.4.0.")
 def mquantiles_cimj(
-    data: onp.ToFloatND, prob: _ToProb = (0.25, 0.5, 0.75), alpha: float | npc.floating = 0.05, axis: _ToAxis = None
+    data: onp.ToFloatND, prob: ToFloatMaxND = (0.25, 0.5, 0.75), alpha: float | npc.floating = 0.05, axis: _ToAxis = None
 ) -> _Tuple2[onp.ArrayND[np.float64] | Any]: ...
 
 #
