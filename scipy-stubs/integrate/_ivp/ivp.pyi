@@ -9,6 +9,7 @@ import optype.numpy.compat as npc
 from .base import DenseOutput, OdeSolver
 from .common import OdeSolution
 from scipy._lib._util import _RichResult
+from scipy._typing import ToComplexMax1D, ToFloatMax1D
 from scipy.sparse._typing import _Sparse2D
 
 ###
@@ -50,8 +51,6 @@ type _Complex1D = onp.Array1D[np.complex128]
 type _Complex2D = onp.Array2D[np.complex128]
 
 type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
-type _ToFloatMax1D = onp.ToFloat1D | onp.ToFloat
-type _ToComplexMax1D = onp.ToComplex1D | onp.ToComplex
 
 type _ToJac = onp.ToComplex2D | _Sparse2D[npc.number]
 type _Jac[FloatT: _Float] = Callable[Concatenate[FloatT, onp.Array1D, ...], _ToJac | onp.ToFloat]
@@ -108,7 +107,7 @@ def find_active_events(g: onp.ToFloat1D, g_new: onp.ToFloat1D, direction: onp.Ar
 # NOTE: The *free* `FloatT` type variable works around `float64` not being a subtype of `float` on `numpy <2.2`.
 @overload  # float, vectorized=False (default), args=None (default)
 def solve_ivp[FloatT: _Float](
-    fun: Callable[[FloatT, _Float1D], _ToFloatMax1D],
+    fun: Callable[[FloatT, _Float1D], ToFloatMax1D],
     t_span: onp.ToFloat1D,
     y0: onp.ToFloat1D,
     method: _IVPMethod = "RK45",
@@ -121,7 +120,7 @@ def solve_ivp[FloatT: _Float](
 ) -> OdeResult[np.float64]: ...
 @overload  # float, vectorized=False (default), args=<given>
 def solve_ivp[FloatT: _Float, *Ts](
-    fun: Callable[[FloatT, _Float1D, *Ts], _ToFloatMax1D],
+    fun: Callable[[FloatT, _Float1D, *Ts], ToFloatMax1D],
     t_span: onp.ToFloat1D,
     y0: onp.ToFloat1D,
     method: _IVPMethod = "RK45",
@@ -163,7 +162,7 @@ def solve_ivp[FloatT: _Float, *Ts](
 ) -> OdeResult[np.float64]: ...
 @overload  # float, args=<unknown length>
 def solve_ivp[FloatT: _Float](
-    fun: _FuncArgs[FloatT, np.float64, _ToFloatMax1D | onp.ToFloat2D],
+    fun: _FuncArgs[FloatT, np.float64, ToFloatMax1D | onp.ToFloat2D],
     t_span: onp.ToFloat1D,
     y0: onp.ToFloat1D,
     method: _IVPMethod = "RK45",
@@ -177,7 +176,7 @@ def solve_ivp[FloatT: _Float](
 ) -> OdeResult[np.float64]: ...
 @overload  # complex, vectorized=False (default), args=None (default)
 def solve_ivp[FloatT: _Float](
-    fun: Callable[[FloatT, _Complex1D], _ToComplexMax1D],
+    fun: Callable[[FloatT, _Complex1D], ToComplexMax1D],
     t_span: onp.ToFloat1D,
     y0: onp.ToComplex1D,
     method: _IVPMethod = "RK45",
@@ -190,7 +189,7 @@ def solve_ivp[FloatT: _Float](
 ) -> OdeResult[np.complex128]: ...
 @overload  # complex, vectorized=False (default), args=<given>
 def solve_ivp[FloatT: _Float, *Ts](
-    fun: Callable[[FloatT, _Complex1D, *Ts], _ToComplexMax1D],
+    fun: Callable[[FloatT, _Complex1D, *Ts], ToComplexMax1D],
     t_span: onp.ToFloat1D,
     y0: onp.ToComplex1D,
     method: _IVPMethod = "RK45",
@@ -232,7 +231,7 @@ def solve_ivp[FloatT: _Float, *Ts](
 ) -> OdeResult[np.complex128]: ...
 @overload  # complex, args=<unknown length>
 def solve_ivp[FloatT: _Float](
-    fun: _FuncArgs[FloatT, np.complex128, _ToComplexMax1D | onp.ToComplex2D],
+    fun: _FuncArgs[FloatT, np.complex128, ToComplexMax1D | onp.ToComplex2D],
     t_span: onp.ToFloat1D,
     y0: onp.ToComplex1D,
     method: _IVPMethod = "RK45",

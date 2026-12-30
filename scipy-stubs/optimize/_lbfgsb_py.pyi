@@ -7,6 +7,7 @@ import numpy as np
 import optype.numpy as onp
 
 from ._minimize import _ToBounds
+from scipy._typing import ToFloatMax1D
 from scipy.sparse.linalg import LinearOperator
 
 __all__ = ["LbfgsInvHessProduct", "fmin_l_bfgs_b"]
@@ -16,8 +17,7 @@ type _Fn[T] = Callable[Concatenate[onp.Array1D[np.float64], ...], T] | Callable[
 
 type _FMinResult = tuple[onp.Array1D[np.float64], float, _InfoDict]
 
-type _ToFloatOr1D = onp.ToFloat | onp.ToFloat1D
-type _ToFloatAnd1D = tuple[_ToFloatOr1D, _ToFloatOr1D]
+type _ToFloatAnd1D = tuple[ToFloatMax1D, ToFloatMax1D]
 
 @type_check_only
 class _InfoDict(TypedDict, closed=True):
@@ -47,7 +47,7 @@ class LbfgsInvHessProduct(LinearOperator[np.float64, tuple[int, int]]):
 @overload  # no fprime, no approx_grad
 def fmin_l_bfgs_b(
     func: _Fn[_ToFloatAnd1D],
-    x0: _ToFloatOr1D,
+    x0: ToFloatMax1D,
     fprime: None = None,
     args: tuple[object, ...] | list[Any] = (),
     approx_grad: onp.ToFalse = 0,
@@ -64,9 +64,9 @@ def fmin_l_bfgs_b(
 ) -> _FMinResult: ...
 @overload  # fprime, no approx_grad
 def fmin_l_bfgs_b(
-    func: _Fn[_ToFloatOr1D],
-    x0: _ToFloatOr1D,
-    fprime: _Fn[_ToFloatOr1D],
+    func: _Fn[ToFloatMax1D],
+    x0: ToFloatMax1D,
+    fprime: _Fn[ToFloatMax1D],
     args: tuple[object, ...] | list[Any] = (),
     approx_grad: onp.ToFalse = 0,
     bounds: _ToBounds | None = None,
@@ -82,8 +82,8 @@ def fmin_l_bfgs_b(
 ) -> _FMinResult: ...
 @overload  # no fprime, approx_grad (keyword)
 def fmin_l_bfgs_b(
-    func: _Fn[_ToFloatOr1D] | _Fn[_ToFloatAnd1D],
-    x0: _ToFloatOr1D,
+    func: _Fn[ToFloatMax1D] | _Fn[_ToFloatAnd1D],
+    x0: ToFloatMax1D,
     fprime: None = None,
     args: tuple[object, ...] | list[Any] = (),
     *,

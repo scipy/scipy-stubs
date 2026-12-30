@@ -6,6 +6,7 @@ import optype.numpy as onp
 
 from ._optimize import _DoesMap
 from ._typing import FDMethod
+from scipy._typing import ToFloatMax1D
 from scipy.sparse import csr_array, sparray, spmatrix
 from scipy.sparse.linalg import LinearOperator
 
@@ -15,13 +16,12 @@ type _ToSparse = spmatrix | sparray
 
 type _Float1D = onp.Array1D[np.float64]
 
-type _ToFloatOr1D = onp.ToFloat | onp.ToFloat1D
 type _ToFloatMatrix = onp.ToFloat2D | _ToSparse
 
 type _ToIntMatrix = onp.ToInt2D | _ToSparse
 type _Sparsity = _ToIntMatrix | tuple[_ToIntMatrix, onp.ToFloat1D]
 
-type _Fun = Callable[Concatenate[_Float1D, ...], _ToFloatOr1D]
+type _Fun = Callable[Concatenate[_Float1D, ...], ToFloatMax1D]
 type _Jac = Callable[Concatenate[_Float1D, ...], onp.ToFloat1D | _ToFloatMatrix]
 
 @type_check_only
@@ -36,12 +36,12 @@ def group_columns(A: _ToFloatMatrix, order: onp.ToInt | Iterable[onp.ToInt] = 0)
 @overload  # sparsity: None (default), as_linear_operator: False (default), full_output: False (default)
 def approx_derivative(
     fun: _Fun,
-    x0: _ToFloatOr1D,
+    x0: ToFloatMax1D,
     method: FDMethod = "3-point",
-    rel_step: _ToFloatOr1D | None = None,
-    abs_step: _ToFloatOr1D | None = None,
-    f0: _ToFloatOr1D | None = None,
-    bounds: tuple[_ToFloatOr1D, _ToFloatOr1D] = ...,
+    rel_step: ToFloatMax1D | None = None,
+    abs_step: ToFloatMax1D | None = None,
+    f0: ToFloatMax1D | None = None,
+    bounds: tuple[ToFloatMax1D, ToFloatMax1D] = ...,
     sparsity: None = None,
     as_linear_operator: onp.ToFalse = False,
     args: tuple[object, ...] = (),
@@ -52,12 +52,12 @@ def approx_derivative(
 @overload  # sparsity: <given>, as_linear_operator: False (default), full_output: False (default)
 def approx_derivative(
     fun: _Fun,
-    x0: _ToFloatOr1D,
+    x0: ToFloatMax1D,
     method: FDMethod = "3-point",
-    rel_step: _ToFloatOr1D | None = None,
-    abs_step: _ToFloatOr1D | None = None,
-    f0: _ToFloatOr1D | None = None,
-    bounds: tuple[_ToFloatOr1D, _ToFloatOr1D] = ...,
+    rel_step: ToFloatMax1D | None = None,
+    abs_step: ToFloatMax1D | None = None,
+    f0: ToFloatMax1D | None = None,
+    bounds: tuple[ToFloatMax1D, ToFloatMax1D] = ...,
     *,
     sparsity: _Sparsity,
     as_linear_operator: onp.ToFalse = False,
@@ -69,12 +69,12 @@ def approx_derivative(
 @overload  # as_linear_operator: True, full_output: False (default)
 def approx_derivative(
     fun: _Fun,
-    x0: _ToFloatOr1D,
+    x0: ToFloatMax1D,
     method: FDMethod = "3-point",
-    rel_step: _ToFloatOr1D | None = None,
-    abs_step: _ToFloatOr1D | None = None,
-    f0: _ToFloatOr1D | None = None,
-    bounds: tuple[_ToFloatOr1D, _ToFloatOr1D] = ...,
+    rel_step: ToFloatMax1D | None = None,
+    abs_step: ToFloatMax1D | None = None,
+    f0: ToFloatMax1D | None = None,
+    bounds: tuple[ToFloatMax1D, ToFloatMax1D] = ...,
     sparsity: _Sparsity | None = None,
     *,
     as_linear_operator: onp.ToTrue,
@@ -86,12 +86,12 @@ def approx_derivative(
 @overload  # sparsity: None (default), as_linear_operator: False (default), full_output: True (keyword)
 def approx_derivative(
     fun: _Fun,
-    x0: _ToFloatOr1D,
+    x0: ToFloatMax1D,
     method: FDMethod = "3-point",
-    rel_step: _ToFloatOr1D | None = None,
-    abs_step: _ToFloatOr1D | None = None,
-    f0: _ToFloatOr1D | None = None,
-    bounds: tuple[_ToFloatOr1D, _ToFloatOr1D] = ...,
+    rel_step: ToFloatMax1D | None = None,
+    abs_step: ToFloatMax1D | None = None,
+    f0: ToFloatMax1D | None = None,
+    bounds: tuple[ToFloatMax1D, ToFloatMax1D] = ...,
     sparsity: None = None,
     as_linear_operator: onp.ToFalse = False,
     args: tuple[object, ...] = (),
@@ -103,12 +103,12 @@ def approx_derivative(
 @overload  # sparsity: <given>, as_linear_operator: False (default), full_output: True
 def approx_derivative(
     fun: _Fun,
-    x0: _ToFloatOr1D,
+    x0: ToFloatMax1D,
     method: FDMethod = "3-point",
-    rel_step: _ToFloatOr1D | None = None,
-    abs_step: _ToFloatOr1D | None = None,
-    f0: _ToFloatOr1D | None = None,
-    bounds: tuple[_ToFloatOr1D, _ToFloatOr1D] = ...,
+    rel_step: ToFloatMax1D | None = None,
+    abs_step: ToFloatMax1D | None = None,
+    f0: ToFloatMax1D | None = None,
+    bounds: tuple[ToFloatMax1D, ToFloatMax1D] = ...,
     *,
     sparsity: _Sparsity,
     as_linear_operator: onp.ToFalse = False,
@@ -120,12 +120,12 @@ def approx_derivative(
 @overload  # as_linear_operator: True, full_output: True
 def approx_derivative(
     fun: _Fun,
-    x0: _ToFloatOr1D,
+    x0: ToFloatMax1D,
     method: FDMethod = "3-point",
-    rel_step: _ToFloatOr1D | None = None,
-    abs_step: _ToFloatOr1D | None = None,
-    f0: _ToFloatOr1D | None = None,
-    bounds: tuple[_ToFloatOr1D, _ToFloatOr1D] = ...,
+    rel_step: ToFloatMax1D | None = None,
+    abs_step: ToFloatMax1D | None = None,
+    f0: ToFloatMax1D | None = None,
+    bounds: tuple[ToFloatMax1D, ToFloatMax1D] = ...,
     sparsity: _Sparsity | None = None,
     *,
     as_linear_operator: onp.ToTrue,
@@ -139,8 +139,8 @@ def approx_derivative(
 def check_derivative(
     fun: _Fun,
     jac: _Jac,
-    x0: _ToFloatOr1D,
-    bounds: tuple[_ToFloatOr1D, _ToFloatOr1D] = ...,
+    x0: ToFloatMax1D,
+    bounds: tuple[ToFloatMax1D, ToFloatMax1D] = ...,
     args: tuple[object, ...] = (),
     kwargs: Mapping[str, object] | None = None,
 ) -> float | np.float64: ...

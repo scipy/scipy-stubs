@@ -5,6 +5,8 @@ from typing_extensions import TypedDict
 import numpy as np
 import optype.numpy as onp
 
+from scipy._typing import ToFloatMax1D, ToFloatMax2D
+
 __all__ = ["ODEintWarning", "odeint"]
 
 ###
@@ -21,9 +23,6 @@ type _FuncTYArgs[R] = (
     Callable[Concatenate[float, onp.Array1D[np.float64], ...], R]
     | Callable[Concatenate[np.float64, onp.Array1D[np.float64], ...], R]
 )  # fmt: skip
-
-type _ToFloatMax1D = onp.ToFloat1D | onp.ToFloat
-type _ToJac = onp.ToFloat2D | _ToFloatMax1D
 
 @type_check_only
 class _InfoDict(TypedDict, closed=True):
@@ -47,11 +46,11 @@ class ODEintWarning(Warning): ...
 
 @overload  # args=() (default), full_output=False (default), tfirst=False (default)
 def odeint(
-    func: _FuncYT[*tuple[()], _ToFloatMax1D],
-    y0: _ToFloatMax1D,
+    func: _FuncYT[*tuple[()], ToFloatMax1D],
+    y0: ToFloatMax1D,
     t: onp.ToFloat1D,
     args: tuple[()] = (),
-    Dfun: _FuncYT[*tuple[()], _ToJac] | None = None,
+    Dfun: _FuncYT[*tuple[()], ToFloatMax2D] | None = None,
     col_deriv: bool | Literal[0, 1] = 0,
     full_output: Literal[False, 0] = 0,
     ml: int | None = None,
@@ -72,11 +71,11 @@ def odeint(
 ) -> onp.Array2D[np.float64]: ...
 @overload  # args=() (default), full_output=False (default), *, tfirst=True
 def odeint(
-    func: _FuncTY[*tuple[()], _ToFloatMax1D],
-    y0: _ToFloatMax1D,
+    func: _FuncTY[*tuple[()], ToFloatMax1D],
+    y0: ToFloatMax1D,
     t: onp.ToFloat1D,
     args: tuple[()] = (),
-    Dfun: _FuncTY[*tuple[()], _ToJac] | None = None,
+    Dfun: _FuncTY[*tuple[()], ToFloatMax2D] | None = None,
     col_deriv: bool | Literal[0, 1] = 0,
     full_output: Literal[False, 0] = 0,
     ml: int | None = None,
@@ -98,11 +97,11 @@ def odeint(
 ) -> onp.Array2D[np.float64]: ...
 @overload  # args=() (default), *, full_output=True, tfirst=False (default)
 def odeint(
-    func: _FuncYT[*tuple[()], _ToFloatMax1D],
-    y0: _ToFloatMax1D,
+    func: _FuncYT[*tuple[()], ToFloatMax1D],
+    y0: ToFloatMax1D,
     t: onp.ToFloat1D,
     args: tuple[()] = (),
-    Dfun: _FuncYT[*tuple[()], _ToJac] | None = None,
+    Dfun: _FuncYT[*tuple[()], ToFloatMax2D] | None = None,
     col_deriv: bool | Literal[0, 1] = 0,
     *,
     full_output: Literal[True, 1],
@@ -124,11 +123,11 @@ def odeint(
 ) -> tuple[onp.Array2D[np.float64], _InfoDict]: ...
 @overload  # args=() (default), full_output=True, *, tfirst=True
 def odeint(
-    func: _FuncTY[*tuple[()], _ToFloatMax1D],
-    y0: _ToFloatMax1D,
+    func: _FuncTY[*tuple[()], ToFloatMax1D],
+    y0: ToFloatMax1D,
     t: onp.ToFloat1D,
     args: tuple[()] = (),
-    Dfun: _FuncTY[*tuple[()], _ToJac] | None = None,
+    Dfun: _FuncTY[*tuple[()], ToFloatMax2D] | None = None,
     col_deriv: bool | Literal[0, 1] = 0,
     *,
     full_output: Literal[True, 1],
@@ -150,11 +149,11 @@ def odeint(
 ) -> tuple[onp.Array2D[np.float64], _InfoDict]: ...
 @overload  # args=<given>, full_output=False (default), tfirst=False (default)
 def odeint[*Ts](
-    func: _FuncYT[*Ts, _ToFloatMax1D],
-    y0: _ToFloatMax1D,
+    func: _FuncYT[*Ts, ToFloatMax1D],
+    y0: ToFloatMax1D,
     t: onp.ToFloat1D,
     args: tuple[*Ts],
-    Dfun: _FuncYT[*Ts, _ToJac] | None = None,
+    Dfun: _FuncYT[*Ts, ToFloatMax2D] | None = None,
     col_deriv: bool | Literal[0, 1] = 0,
     full_output: Literal[False, 0] = 0,
     ml: int | None = None,
@@ -175,11 +174,11 @@ def odeint[*Ts](
 ) -> onp.Array2D[np.float64]: ...
 @overload  # args=<given>, full_output=False (default), *, tfirst=True
 def odeint[*Ts](
-    func: _FuncTY[*Ts, _ToFloatMax1D],
-    y0: _ToFloatMax1D,
+    func: _FuncTY[*Ts, ToFloatMax1D],
+    y0: ToFloatMax1D,
     t: onp.ToFloat1D,
     args: tuple[*Ts],
-    Dfun: _FuncTY[*Ts, _ToJac] | None = None,
+    Dfun: _FuncTY[*Ts, ToFloatMax2D] | None = None,
     col_deriv: bool | Literal[0, 1] = 0,
     full_output: Literal[False, 0] = 0,
     ml: int | None = None,
@@ -201,11 +200,11 @@ def odeint[*Ts](
 ) -> onp.Array2D[np.float64]: ...
 @overload  # args=<given>, *, full_output=True, tfirst=False (default)
 def odeint[*Ts](
-    func: _FuncYT[*Ts, _ToFloatMax1D],
-    y0: _ToFloatMax1D,
+    func: _FuncYT[*Ts, ToFloatMax1D],
+    y0: ToFloatMax1D,
     t: onp.ToFloat1D,
     args: tuple[*Ts],
-    Dfun: _FuncYT[*Ts, _ToJac] | None = None,
+    Dfun: _FuncYT[*Ts, ToFloatMax2D] | None = None,
     col_deriv: bool | Literal[0, 1] = 0,
     *,
     full_output: Literal[True, 1],
@@ -227,11 +226,11 @@ def odeint[*Ts](
 ) -> tuple[onp.Array2D[np.float64], _InfoDict]: ...
 @overload  # args=<given>, *, full_output=True, tfirst=True
 def odeint[*Ts](
-    func: _FuncTY[*Ts, _ToFloatMax1D],
-    y0: _ToFloatMax1D,
+    func: _FuncTY[*Ts, ToFloatMax1D],
+    y0: ToFloatMax1D,
     t: onp.ToFloat1D,
     args: tuple[*Ts],
-    Dfun: _FuncTY[*Ts, _ToJac] | None = None,
+    Dfun: _FuncTY[*Ts, ToFloatMax2D] | None = None,
     col_deriv: bool | Literal[0, 1] = 0,
     *,
     full_output: Literal[True, 1],
@@ -253,11 +252,11 @@ def odeint[*Ts](
 ) -> tuple[onp.Array2D[np.float64], _InfoDict]: ...
 @overload  # args=<unknown length>, full_output=False (default), tfirst=False (default)
 def odeint(
-    func: _FuncYTArgs[_ToFloatMax1D],
-    y0: _ToFloatMax1D,
+    func: _FuncYTArgs[ToFloatMax1D],
+    y0: ToFloatMax1D,
     t: onp.ToFloat1D,
     args: tuple[object, ...],
-    Dfun: _FuncYTArgs[_ToJac] | None = None,
+    Dfun: _FuncYTArgs[ToFloatMax2D] | None = None,
     col_deriv: bool | Literal[0, 1] = 0,
     full_output: Literal[False, 0] = 0,
     ml: int | None = None,
@@ -278,11 +277,11 @@ def odeint(
 ) -> onp.Array2D[np.float64]: ...
 @overload  # args=<unknown length>, full_output=False (default), *, tfirst=True
 def odeint(
-    func: _FuncTYArgs[_ToFloatMax1D],
-    y0: _ToFloatMax1D,
+    func: _FuncTYArgs[ToFloatMax1D],
+    y0: ToFloatMax1D,
     t: onp.ToFloat1D,
     args: tuple[object, ...],
-    Dfun: _FuncTYArgs[_ToJac] | None = None,
+    Dfun: _FuncTYArgs[ToFloatMax2D] | None = None,
     col_deriv: bool | Literal[0, 1] = 0,
     full_output: Literal[False, 0] = 0,
     ml: int | None = None,

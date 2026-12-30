@@ -7,6 +7,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._lti_conversion import _DiscretizeMethod
+from scipy._typing import ToComplexMax1D, ToComplexMax2D, ToFloatMax1D, ToFloatMax2D
 
 __all__ = [
     "StateSpace",
@@ -53,41 +54,37 @@ type _Float64_1D = onp.Array1D[np.float64]
 type _Float64_2D = onp.Array2D[np.float64]
 type _Complex1D = onp.Array1D[_Complex]
 
-type _ToFloat012D = onp.ToFloat | onp.ToFloat1D | onp.ToFloat2D
-type _ToFloat01D = onp.ToFloat | onp.ToFloat1D
 type _ToComplex12D = onp.ToComplex1D | onp.ToComplex2D
-type _ToComplex012D = onp.ToComplex | _ToComplex12D
-type _ToComplex01D = onp.ToComplex | onp.ToComplex1D
 type _ToC128Max1D = onp.ToComplex128 | onp.ToComplex128_1D
 type _ToC128Max2D = _ToC128Max1D | onp.ToComplex128_2D
 
 ###
 
 # numerator, denominator
-type _ToTFContFloat = tuple[_ToFloat012D, _ToFloat01D]
-type _ToTFContInexact = tuple[_ToComplex012D, _ToComplex01D]
+type _ToTFContFloat = tuple[ToFloatMax2D, ToFloatMax1D]
+type _ToTFContInexact = tuple[ToComplexMax2D, ToComplexMax1D]
 type _ToTFContInexact64 = tuple[_ToC128Max2D, _ToC128Max1D]
 # numerator, denominator, dt
-type _ToTFDisc = tuple[_ToFloat012D, _ToComplex01D, onp.ToFloat]
-type _ToTFDiscInexact = tuple[_ToComplex012D, _ToComplex01D, onp.ToFloat]
+type _ToTFDisc = tuple[ToFloatMax2D, ToComplexMax1D, onp.ToFloat]
+type _ToTFDiscInexact = tuple[ToComplexMax2D, ToComplexMax1D, onp.ToFloat]
 
 # zeros, poles, gain
-type _ToZPKContFloat = tuple[_ToFloat01D, _ToFloat01D, _ToFloat01D]
-type _ToZPKContInexact = tuple[_ToComplex01D, _ToComplex01D, _ToComplex01D]
-type _ToZPKContInexact64 = tuple[_ToC128Max1D, _ToC128Max1D, _ToFloat01D]
+type _ToZPKContFloat = tuple[ToFloatMax1D, ToFloatMax1D, ToFloatMax1D]
+type _ToZPKContInexact = tuple[ToComplexMax1D, ToComplexMax1D, ToComplexMax1D]
+type _ToZPKContInexact64 = tuple[_ToC128Max1D, _ToC128Max1D, ToFloatMax1D]
 # zeros, poles, gain, dt
-type _ToZPKDisc = tuple[_ToComplex01D, _ToComplex01D, _ToFloat01D, onp.ToFloat]
+type _ToZPKDisc = tuple[ToComplexMax1D, ToComplexMax1D, ToFloatMax1D, onp.ToFloat]
 
 # A, B, C, D
 type _ToSSContInexact32[InexactT: npc.inexact32] = tuple[
     onp.Array2D[InexactT], onp.Array2D[InexactT], onp.Array2D[InexactT], onp.Array2D[InexactT] | float
 ]
-type _ToSSContFloat = _Tuple4[_ToFloat012D]
-type _ToSSContInexact = _Tuple4[_ToComplex012D]
+type _ToSSContFloat = _Tuple4[ToFloatMax2D]
+type _ToSSContInexact = _Tuple4[ToComplexMax2D]
 type _ToSSContInexact64 = _Tuple4[_ToC128Max2D]
 # A, B, C, D, dt
-type _ToSSDisc = tuple[_ToFloat012D, _ToFloat012D, _ToFloat012D, _ToFloat012D, onp.ToFloat]
-type _ToSSDiscInexact = tuple[_ToComplex012D, _ToComplex012D, _ToComplex012D, _ToComplex012D, onp.ToFloat]
+type _ToSSDisc = tuple[ToFloatMax2D, ToFloatMax2D, ToFloatMax2D, ToFloatMax2D, onp.ToFloat]
+type _ToSSDiscInexact = tuple[ToComplexMax2D, ToComplexMax2D, ToComplexMax2D, ToComplexMax2D, onp.ToFloat]
 
 type _ToLTIFloat = _ToTFContFloat | _ToZPKContFloat | _ToSSContFloat
 type _ToLTIInexact = _ToTFContInexact | _ToZPKContInexact | _ToSSContInexact
@@ -124,40 +121,40 @@ class LinearTimeInvariant(Generic[_ZerosT_co, _PolesT_co, _DTT_co]):
 
 class lti(LinearTimeInvariant[_ZerosT_co, _PolesT_co, None], Generic[_ZerosT_co, _PolesT_co]):
     @overload  # +float, +float
-    def __new__(cls, num: _ToFloat012D, den: _ToFloat01D, /) -> TransferFunctionContinuous[np.float64 | Any]: ...
+    def __new__(cls, num: ToFloatMax2D, den: ToFloatMax1D, /) -> TransferFunctionContinuous[np.float64 | Any]: ...
     @overload  # +complex, +complex
-    def __new__(cls, num: _ToComplex012D, den: _ToComplex01D, /) -> TransferFunctionContinuous[np.complex128 | Any]: ...
+    def __new__(cls, num: ToComplexMax2D, den: ToComplexMax1D, /) -> TransferFunctionContinuous[np.complex128 | Any]: ...
     @overload  # ~float, ~float, +float
     def __new__(
-        cls, zeros: onp.ToJustFloat1D, poles: onp.ToJustFloat1D, gain: _ToFloat01D, /
+        cls, zeros: onp.ToJustFloat1D, poles: onp.ToJustFloat1D, gain: ToFloatMax1D, /
     ) -> ZerosPolesGainContinuous[np.float64 | Any]: ...
     @overload  # ~i64, ~i64, +float
     def __new__(
-        cls, zeros: onp.ToJustInt64_1D, poles: onp.ToJustInt64_1D, gain: _ToFloat01D, /
+        cls, zeros: onp.ToJustInt64_1D, poles: onp.ToJustInt64_1D, gain: ToFloatMax1D, /
     ) -> ZerosPolesGainContinuous[np.int64, np.int64]: ...
     @overload  # +complex, +complex, +float
-    def __new__(cls, zeros: _ToComplex012D, poles: _ToComplex01D, gain: _ToFloat01D, /) -> ZerosPolesGainContinuous: ...
+    def __new__(cls, zeros: ToComplexMax2D, poles: ToComplexMax1D, gain: ToFloatMax1D, /) -> ZerosPolesGainContinuous: ...
     @overload  # +float, +float, +float, +float
     def __new__(
-        cls, A: _ToFloat012D, B: _ToFloat012D, C: _ToFloat012D, D: _ToFloat012D, /
+        cls, A: ToFloatMax2D, B: ToFloatMax2D, C: ToFloatMax2D, D: ToFloatMax2D, /
     ) -> StateSpaceContinuous[np.float64 | Any]: ...
     @overload  # +complex, +complex, +complex, +complex
-    def __new__(cls, A: _ToComplex012D, B: _ToComplex012D, C: _ToComplex012D, D: _ToComplex012D, /) -> StateSpaceContinuous: ...
+    def __new__(cls, A: ToComplexMax2D, B: ToComplexMax2D, C: ToComplexMax2D, D: ToComplexMax2D, /) -> StateSpaceContinuous: ...
 
     #
     @overload
-    def __init__(self, num: _ToComplex012D, den: onp.ToComplex | onp.ToComplex1D, /) -> None: ...
+    def __init__(self, num: ToComplexMax2D, den: onp.ToComplex | onp.ToComplex1D, /) -> None: ...
     @overload
-    def __init__(self, zeros: _ToComplex012D, poles: _ToComplex01D, gain: _ToFloat01D, /) -> None: ...
+    def __init__(self, zeros: ToComplexMax2D, poles: ToComplexMax1D, gain: ToFloatMax1D, /) -> None: ...
     @overload
-    def __init__(self, A: _ToComplex012D, B: _ToComplex012D, C: _ToComplex012D, D: _ToComplex012D, /) -> None: ...
+    def __init__(self, A: ToComplexMax2D, B: ToComplexMax2D, C: ToComplexMax2D, D: ToComplexMax2D, /) -> None: ...
 
     #
     @overload
     def impulse(
         self: lti[np.float32 | np.float64 | npc.integer],
         /,
-        X0: _ToFloat01D | None = None,
+        X0: ToFloatMax1D | None = None,
         T: onp.ToFloat1D | None = None,
         N: int | None = None,
     ) -> tuple[onp.Array1D[np.float64], onp.ArrayND[np.float64]]: ...
@@ -165,7 +162,7 @@ class lti(LinearTimeInvariant[_ZerosT_co, _PolesT_co, None], Generic[_ZerosT_co,
     def impulse(
         self: lti[np.complex64 | np.complex128],
         /,
-        X0: _ToComplex01D | None = None,
+        X0: ToComplexMax1D | None = None,
         T: onp.ToFloat1D | None = None,
         N: int | None = None,
     ) -> tuple[onp.Array1D[np.float64], onp.ArrayND[np.complex128]]: ...
@@ -175,7 +172,7 @@ class lti(LinearTimeInvariant[_ZerosT_co, _PolesT_co, None], Generic[_ZerosT_co,
     def step(
         self: lti[np.float32 | np.float64 | npc.integer],
         /,
-        X0: _ToFloat01D | None = None,
+        X0: ToFloatMax1D | None = None,
         T: onp.ToFloat1D | None = None,
         N: int | None = None,
     ) -> tuple[onp.Array1D[np.float64], onp.ArrayND[np.float64]]: ...
@@ -183,7 +180,7 @@ class lti(LinearTimeInvariant[_ZerosT_co, _PolesT_co, None], Generic[_ZerosT_co,
     def step(
         self: lti[np.complex64 | np.complex128],
         /,
-        X0: _ToComplex01D | None = None,
+        X0: ToComplexMax1D | None = None,
         T: onp.ToFloat1D | None = None,
         N: int | None = None,
     ) -> tuple[onp.Array1D[np.float64], onp.ArrayND[np.complex128]]: ...
@@ -193,17 +190,17 @@ class lti(LinearTimeInvariant[_ZerosT_co, _PolesT_co, None], Generic[_ZerosT_co,
     def output(
         self: lti[np.float32 | np.float64 | npc.integer],
         /,
-        U: _ToFloat012D | None,
+        U: ToFloatMax2D | None,
         T: onp.ToFloat | onp.ToFloat1D,
-        X0: _ToComplex01D | None = None,
+        X0: ToComplexMax1D | None = None,
     ) -> tuple[onp.Array1D[np.float64], onp.ArrayND[np.float64], onp.ArrayND[np.float64]]: ...
     @overload
     def output(
         self: lti[np.complex64 | np.complex128],
         /,
-        U: _ToFloat012D | None,
+        U: ToFloatMax2D | None,
         T: onp.ToFloat | onp.ToFloat1D,
-        X0: _ToComplex01D | None = None,
+        X0: ToComplexMax1D | None = None,
     ) -> tuple[onp.Array1D[np.float64], onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]]: ...
 
     #
@@ -244,53 +241,53 @@ class lti(LinearTimeInvariant[_ZerosT_co, _PolesT_co, None], Generic[_ZerosT_co,
 class dlti(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Generic[_ZerosT_co, _PolesT_co, _DTT_co]):
     @overload  # +float, +float
     def __new__(
-        cls, num: _ToFloat012D, den: _ToFloat01D, /, *, dt: _DTT_co = ...
+        cls, num: ToFloatMax2D, den: ToFloatMax1D, /, *, dt: _DTT_co = ...
     ) -> TransferFunctionDiscrete[np.float64 | Any, _DTT_co]: ...
     @overload  # +complex, +complex
     def __new__(
-        cls, num: _ToComplex012D, den: _ToComplex01D, /, *, dt: _DTT_co = ...
+        cls, num: ToComplexMax2D, den: ToComplexMax1D, /, *, dt: _DTT_co = ...
     ) -> TransferFunctionDiscrete[np.complex128 | Any, _DTT_co]: ...
     @overload  # ~float, ~float, +float
     def __new__(
-        cls, zeros: onp.ToJustFloat1D, poles: onp.ToJustFloat1D, gain: _ToFloat01D, /, *, dt: _DTT_co = ...
+        cls, zeros: onp.ToJustFloat1D, poles: onp.ToJustFloat1D, gain: ToFloatMax1D, /, *, dt: _DTT_co = ...
     ) -> ZerosPolesGainDiscrete[np.float64 | Any, np.float64 | Any, _DTT_co]: ...
     @overload  # ~i64, ~i64, +float
     def __new__(
-        cls, zeros: onp.ToJustInt64_1D, poles: onp.ToJustInt64_1D, gain: _ToFloat01D, /, *, dt: _DTT_co = ...
+        cls, zeros: onp.ToJustInt64_1D, poles: onp.ToJustInt64_1D, gain: ToFloatMax1D, /, *, dt: _DTT_co = ...
     ) -> ZerosPolesGainDiscrete[np.int64, np.int64, _DTT_co]: ...
     @overload  # +complex, +complex, +float
     def __new__(
-        cls, zeros: _ToComplex012D, poles: _ToComplex01D, gain: _ToFloat01D, /, *, dt: _DTT_co = ...
+        cls, zeros: ToComplexMax2D, poles: ToComplexMax1D, gain: ToFloatMax1D, /, *, dt: _DTT_co = ...
     ) -> ZerosPolesGainDiscrete[Any, np.float64 | Any, _DTT_co]: ...
     @overload  # +float, +float, +float, +float
     def __new__(
-        cls, A: _ToFloat012D, B: _ToFloat012D, C: _ToFloat012D, D: _ToFloat012D, /, *, dt: _DTT_co = ...
+        cls, A: ToFloatMax2D, B: ToFloatMax2D, C: ToFloatMax2D, D: ToFloatMax2D, /, *, dt: _DTT_co = ...
     ) -> StateSpaceDiscrete[np.float64 | Any, np.float64 | Any, _DTT_co]: ...
     @overload  # +complex, +complex, +complex, +complex
     def __new__(
-        cls, A: _ToComplex012D, B: _ToComplex012D, C: _ToComplex012D, D: _ToComplex012D, /, *, dt: _DTT_co = ...
+        cls, A: ToComplexMax2D, B: ToComplexMax2D, C: ToComplexMax2D, D: ToComplexMax2D, /, *, dt: _DTT_co = ...
     ) -> StateSpaceDiscrete[Any, np.float64 | Any, _DTT_co]: ...
 
     #
     @overload
-    def __init__(self, num: _ToComplex012D, den: onp.ToComplex | onp.ToComplex1D, /, *, dt: _DTT_co = ...) -> None: ...
+    def __init__(self, num: ToComplexMax2D, den: onp.ToComplex | onp.ToComplex1D, /, *, dt: _DTT_co = ...) -> None: ...
     @overload
-    def __init__(self, zeros: _ToComplex012D, poles: _ToComplex01D, gain: _ToFloat01D, /, *, dt: _DTT_co = ...) -> None: ...
+    def __init__(self, zeros: ToComplexMax2D, poles: ToComplexMax1D, gain: ToFloatMax1D, /, *, dt: _DTT_co = ...) -> None: ...
     @overload
     def __init__(
-        self, A: _ToComplex012D, B: _ToComplex012D, C: _ToComplex012D, D: _ToComplex012D, /, *, dt: _DTT_co = ...
+        self, A: ToComplexMax2D, B: ToComplexMax2D, C: ToComplexMax2D, D: ToComplexMax2D, /, *, dt: _DTT_co = ...
     ) -> None: ...
 
     #
     def output(
-        self, /, u: _ToFloat012D | None, t: onp.ToFloat1D | None, x0: _ToFloat01D | None = None
+        self, /, u: ToFloatMax2D | None, t: onp.ToFloat1D | None, x0: ToFloatMax1D | None = None
     ) -> tuple[_Float64_1D, _Float64_2D] | tuple[_Float64_1D, _Float64_2D, _Float64_2D]: ...
     def impulse(
-        self, /, x0: _ToFloat01D | None = None, t: onp.ToFloat1D | None = None, n: int | None = None
+        self, /, x0: ToFloatMax1D | None = None, t: onp.ToFloat1D | None = None, n: int | None = None
     ) -> tuple[onp.Array1D[np.float64], tuple[onp.Array2D[np.float64], ...]]: ...
     #
     def step(
-        self, /, x0: _ToFloat01D | None = None, t: onp.ToFloat1D | None = None, n: int | None = None
+        self, /, x0: ToFloatMax1D | None = None, t: onp.ToFloat1D | None = None, n: int | None = None
     ) -> tuple[onp.Array1D[np.float64], tuple[onp.Array2D[np.float64], ...]]: ...
     def bode(self, /, w: onp.ToFloat1D | None = None, n: int = 100) -> _Tuple3[onp.Array1D[np.float64]]: ...
     def freqresp(
@@ -333,11 +330,11 @@ class TransferFunction(LinearTimeInvariant[_PolesT_co, _PolesT_co, _DTT_co], Gen
     ) -> TransferFunctionContinuous[np.float32]: ...
     @overload  # +float, +float
     def __new__(
-        cls, num: _ToFloat012D, den: _ToFloat01D, /, *, dt: None = None
+        cls, num: ToFloatMax2D, den: ToFloatMax1D, /, *, dt: None = None
     ) -> TransferFunctionContinuous[np.float64 | Any]: ...
     @overload  # +complex, +complex
     def __new__(
-        cls, num: _ToComplex012D, den: _ToComplex01D, /, *, dt: None = None
+        cls, num: ToComplexMax2D, den: ToComplexMax1D, /, *, dt: None = None
     ) -> TransferFunctionContinuous[np.complex128 | Any]: ...
     @overload  # dlti
     def __new__[PolesT: _Float, DTT: onp.ToComplex | None](
@@ -366,11 +363,11 @@ class TransferFunction(LinearTimeInvariant[_PolesT_co, _PolesT_co, _DTT_co], Gen
     ) -> TransferFunctionDiscrete[np.float32, DTT]: ...
     @overload  # +float, +float
     def __new__[DTT: onp.ToComplex](
-        cls, num: _ToFloat012D, den: _ToFloat01D, /, *, dt: DTT
+        cls, num: ToFloatMax2D, den: ToFloatMax1D, /, *, dt: DTT
     ) -> TransferFunctionDiscrete[np.float64 | Any, DTT]: ...
     @overload  # +complex, +complex
     def __new__[DTT: onp.ToComplex](
-        cls, num: _ToComplex012D, den: _ToComplex01D, /, *, dt: DTT
+        cls, num: ToComplexMax2D, den: ToComplexMax1D, /, *, dt: DTT
     ) -> TransferFunctionDiscrete[np.complex128 | Any, DTT]: ...
 
     #
@@ -381,7 +378,7 @@ class TransferFunction(LinearTimeInvariant[_PolesT_co, _PolesT_co, _DTT_co], Gen
     @overload  # system
     def __init__(self, system: LinearTimeInvariant[_PolesT_co, _PolesT_co, _DTT_co], /, *, dt: None = None) -> None: ...
     @overload  # +complex, +complex
-    def __init__(self, num: _ToComplex012D, den: _ToComplex01D, /, *, dt: _DTT_co = ...) -> None: ...
+    def __init__(self, num: ToComplexMax2D, den: ToComplexMax1D, /, *, dt: _DTT_co = ...) -> None: ...
 
     #
     @property
@@ -431,12 +428,12 @@ class TransferFunctionDiscrete(
     @overload  # system
     def __init__(self, system: LinearTimeInvariant[_PolesT_co, _PolesT_co, _DTT_co], /, *, dt: None = None) -> None: ...
     @overload  # +complex, +complex
-    def __init__(self, numerator: _ToComplex012D, denominator: _ToComplex01D, /, *, dt: _DTT_co = ...) -> None: ...
+    def __init__(self, numerator: ToComplexMax2D, denominator: ToComplexMax1D, /, *, dt: _DTT_co = ...) -> None: ...
 
     #
     @override
     def output(
-        self, /, u: _ToFloat012D | None, t: onp.ToFloat1D | None, x0: _ToFloat01D | None = None
+        self, /, u: ToFloatMax2D | None, t: onp.ToFloat1D | None, x0: ToFloatMax1D | None = None
     ) -> tuple[_Float64_1D, _Float64_2D]: ...
 
     #
@@ -462,37 +459,37 @@ class ZerosPolesGain(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Gener
         cls,
         zeros: onp.ToJustFloat64_1D | onp.ToJustFloat64_2D,
         poles: onp.ToJustFloat64_1D,
-        gain: _ToFloat01D,
+        gain: ToFloatMax1D,
         /,
         *,
         dt: None = None,
     ) -> ZerosPolesGainContinuous[np.float64, np.float64]: ...
     @overload  # ~f64, ~f64, +float
     def __new__[DTT: onp.ToComplex](
-        cls, zeros: onp.ToJustFloat64_1D | onp.ToJustFloat64_2D, poles: onp.ToJustFloat64_1D, gain: _ToFloat01D, /, *, dt: DTT
+        cls, zeros: onp.ToJustFloat64_1D | onp.ToJustFloat64_2D, poles: onp.ToJustFloat64_1D, gain: ToFloatMax1D, /, *, dt: DTT
     ) -> ZerosPolesGainDiscrete[np.float64, np.float64, DTT]: ...
     @overload  # ~i64, ~i64, +float
     def __new__(
-        cls, zeros: onp.ToJustInt64_1D | onp.ToJustInt64_2D, poles: onp.ToJustInt64_1D, gain: _ToFloat01D, /, *, dt: None = None
+        cls, zeros: onp.ToJustInt64_1D | onp.ToJustInt64_2D, poles: onp.ToJustInt64_1D, gain: ToFloatMax1D, /, *, dt: None = None
     ) -> ZerosPolesGainContinuous[np.int64, np.int64]: ...
     @overload  # ~i64, ~i64, +float
     def __new__[DTT: onp.ToComplex](
-        cls, zeros: onp.ToJustInt64_1D | onp.ToJustInt64_2D, poles: onp.ToJustInt64_1D, gain: _ToFloat01D, /, *, dt: DTT
+        cls, zeros: onp.ToJustInt64_1D | onp.ToJustInt64_2D, poles: onp.ToJustInt64_1D, gain: ToFloatMax1D, /, *, dt: DTT
     ) -> ZerosPolesGainDiscrete[np.int64, np.int64, DTT]: ...
     @overload  # ~float, ~float, +float
     def __new__(
-        cls, zeros: onp.ToJustFloat1D | onp.ToJustFloat2D, poles: onp.ToJustFloat1D, gain: _ToFloat01D, /, *, dt: None = None
+        cls, zeros: onp.ToJustFloat1D | onp.ToJustFloat2D, poles: onp.ToJustFloat1D, gain: ToFloatMax1D, /, *, dt: None = None
     ) -> ZerosPolesGainContinuous[np.float64 | Any, np.float64 | Any]: ...
     @overload  # ~float, ~float, +float
     def __new__[DTT: onp.ToComplex](
-        cls, zeros: onp.ToJustFloat1D | onp.ToJustFloat2D, poles: onp.ToJustFloat1D, gain: _ToFloat01D, /, *, dt: DTT
+        cls, zeros: onp.ToJustFloat1D | onp.ToJustFloat2D, poles: onp.ToJustFloat1D, gain: ToFloatMax1D, /, *, dt: DTT
     ) -> ZerosPolesGainDiscrete[np.float64 | Any, np.float64 | Any, DTT]: ...
     @overload  # ~c128, ~f64, +float
     def __new__(
         cls,
         zeros: onp.ToJustComplex128_1D | onp.ToJustComplex128_2D,
         poles: onp.ToJustFloat64_1D,
-        gain: _ToFloat01D,
+        gain: ToFloatMax1D,
         /,
         *,
         dt: None = None,
@@ -502,25 +499,25 @@ class ZerosPolesGain(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Gener
         cls,
         zeros: onp.ToJustComplex128_1D | onp.ToJustComplex128_2D,
         poles: onp.ToJustFloat64_1D,
-        gain: _ToFloat01D,
+        gain: ToFloatMax1D,
         /,
         *,
         dt: DTT,
     ) -> ZerosPolesGainDiscrete[np.complex128, np.float64, DTT]: ...
     @overload  # +complex, +complex, +float
     def __new__(
-        cls, zeros: _ToComplex012D, poles: _ToComplex01D, gain: _ToFloat01D, /, *, dt: None = None
+        cls, zeros: ToComplexMax2D, poles: ToComplexMax1D, gain: ToFloatMax1D, /, *, dt: None = None
     ) -> ZerosPolesGainContinuous[Any, np.float64 | Any]: ...
     @overload  # +complex, +complex, +float
     def __new__[DTT: onp.ToComplex](
-        cls, zeros: _ToComplex012D, poles: _ToComplex01D, gain: _ToFloat01D, /, *, dt: DTT
+        cls, zeros: ToComplexMax2D, poles: ToComplexMax1D, gain: ToFloatMax1D, /, *, dt: DTT
     ) -> ZerosPolesGainDiscrete[Any, np.float64 | Any, DTT]: ...
 
     #
     @overload
     def __init__(self, system: LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], /, *, dt: None = None) -> None: ...
     @overload
-    def __init__(self, zeros: _ToComplex012D, poles: _ToComplex01D, gain: _ToFloat01D, /, *, dt: _DTT_co = ...) -> None: ...
+    def __init__(self, zeros: ToComplexMax2D, poles: ToComplexMax1D, gain: ToFloatMax1D, /, *, dt: _DTT_co = ...) -> None: ...
 
     #
     @property
@@ -542,7 +539,7 @@ class ZerosPolesGain(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Gener
     @property
     def gain(self, /) -> float | Any: ...
     @gain.setter
-    def gain(self, gain: _ToFloat01D, /) -> None: ...
+    def gain(self, gain: ToFloatMax1D, /) -> None: ...
 
     #
     @overload  # ~integer
@@ -606,7 +603,7 @@ class ZerosPolesGainDiscrete(
         self: ZerosPolesGainDiscrete[np.int64, np.int64, DTT],
         zeros: onp.ToJustInt64_1D | onp.ToJustInt64_2D,
         poles: onp.ToJustInt64_1D,
-        gain: _ToFloat01D,
+        gain: ToFloatMax1D,
         /,
         *,
         dt: DTT = ...,
@@ -616,7 +613,7 @@ class ZerosPolesGainDiscrete(
         self: ZerosPolesGainDiscrete[np.float64, np.float64, DTT],
         zeros: onp.ToJustFloat64_1D | onp.ToJustFloat64_2D,
         poles: onp.ToJustFloat64_1D,
-        gain: _ToFloat01D,
+        gain: ToFloatMax1D,
         /,
         *,
         dt: DTT = ...,
@@ -626,7 +623,7 @@ class ZerosPolesGainDiscrete(
         self: ZerosPolesGainDiscrete[np.float64 | Any, np.float64 | Any, DTT],
         zeros: onp.ToJustFloat1D | onp.ToJustFloat2D,
         poles: onp.ToJustFloat1D,
-        gain: _ToFloat01D,
+        gain: ToFloatMax1D,
         /,
         *,
         dt: DTT = ...,
@@ -636,7 +633,7 @@ class ZerosPolesGainDiscrete(
         self: ZerosPolesGainDiscrete[np.complex128, np.float64, DTT],
         zeros: onp.ToJustComplex128_1D | onp.ToJustComplex128_2D,
         poles: onp.ToJustFloat64_1D,
-        gain: _ToFloat01D,
+        gain: ToFloatMax1D,
         /,
         *,
         dt: DTT = ...,
@@ -644,9 +641,9 @@ class ZerosPolesGainDiscrete(
     @overload  # +complex, +complex, +float
     def __init__[DTT: onp.ToComplex | None](
         self: ZerosPolesGainDiscrete[Any, np.float64 | Any, DTT],
-        zeros: _ToComplex012D,
-        poles: _ToComplex01D,
-        gain: _ToFloat01D,
+        zeros: ToComplexMax2D,
+        poles: ToComplexMax1D,
+        gain: ToFloatMax1D,
         /,
         *,
         dt: DTT = ...,
@@ -655,7 +652,7 @@ class ZerosPolesGainDiscrete(
     #
     @override
     def output(
-        self, /, u: _ToFloat012D | None, t: onp.ToFloat1D | None, x0: _ToFloat01D | None = None
+        self, /, u: ToFloatMax2D | None, t: onp.ToFloat1D | None, x0: ToFloatMax1D | None = None
     ) -> tuple[_Float64_1D, _Float64_2D]: ...
 
     #
@@ -692,9 +689,9 @@ class StateSpace(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Generic[_
     def __new__(
         cls,
         A: onp.ToArrayND[float, npc.integer | npc.floating64],
-        B: _ToFloat012D,
-        C: _ToFloat012D,
-        D: _ToFloat012D,
+        B: ToFloatMax2D,
+        C: ToFloatMax2D,
+        D: ToFloatMax2D,
         /,
         *,
         dt: None = None,
@@ -703,36 +700,36 @@ class StateSpace(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Generic[_
     def __new__[DTT: onp.ToComplex](
         cls,
         A: onp.ToArrayND[float, npc.integer | npc.floating64],
-        B: _ToFloat012D,
-        C: _ToFloat012D,
-        D: _ToFloat012D,
+        B: ToFloatMax2D,
+        C: ToFloatMax2D,
+        D: ToFloatMax2D,
         /,
         *,
         dt: DTT,
     ) -> StateSpaceDiscrete[np.float64, np.float64, DTT]: ...
     @overload
     def __new__(
-        cls, A: _ToFloat012D, B: _ToFloat012D, C: _ToFloat012D, D: _ToFloat012D, /, *, dt: None = None
+        cls, A: ToFloatMax2D, B: ToFloatMax2D, C: ToFloatMax2D, D: ToFloatMax2D, /, *, dt: None = None
     ) -> StateSpaceContinuous[np.float64 | Any, np.float64 | Any]: ...
     @overload
     def __new__[DTT: onp.ToComplex](
-        cls, A: _ToFloat012D, B: _ToFloat012D, C: _ToFloat012D, D: _ToFloat012D, /, *, dt: DTT
+        cls, A: ToFloatMax2D, B: ToFloatMax2D, C: ToFloatMax2D, D: ToFloatMax2D, /, *, dt: DTT
     ) -> StateSpaceDiscrete[np.float64 | Any, np.float64 | Any, DTT]: ...
     @overload
     def __new__(
-        cls, A: onp.ToJustComplex128_ND, B: _ToComplex012D, C: _ToComplex012D, D: _ToComplex012D, /, *, dt: None = None
+        cls, A: onp.ToJustComplex128_ND, B: ToComplexMax2D, C: ToComplexMax2D, D: ToComplexMax2D, /, *, dt: None = None
     ) -> StateSpaceContinuous[np.complex128, np.float64]: ...
     @overload
     def __new__[DTT: onp.ToComplex](
-        cls, A: onp.ToJustComplex128_ND, B: _ToComplex012D, C: _ToComplex012D, D: _ToComplex012D, /, *, dt: DTT
+        cls, A: onp.ToJustComplex128_ND, B: ToComplexMax2D, C: ToComplexMax2D, D: ToComplexMax2D, /, *, dt: DTT
     ) -> StateSpaceDiscrete[np.complex128, np.float64, DTT]: ...
     @overload
     def __new__(
-        cls, A: _ToComplex012D, B: _ToComplex012D, C: _ToComplex012D, D: _ToComplex012D, /, *, dt: None = None
+        cls, A: ToComplexMax2D, B: ToComplexMax2D, C: ToComplexMax2D, D: ToComplexMax2D, /, *, dt: None = None
     ) -> StateSpaceContinuous[Any, np.float64 | Any]: ...
     @overload
     def __new__[DTT: onp.ToComplex](
-        cls, A: _ToComplex012D, B: _ToComplex012D, C: _ToComplex012D, D: _ToComplex012D, /, *, dt: DTT
+        cls, A: ToComplexMax2D, B: ToComplexMax2D, C: ToComplexMax2D, D: ToComplexMax2D, /, *, dt: DTT
     ) -> StateSpaceDiscrete[Any, np.float64 | Any, DTT]: ...
 
     #
@@ -742,9 +739,9 @@ class StateSpace(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Generic[_
     def __init__(
         self: StateSpace[np.float64, np.float64],
         A: onp.ToArrayND[float, npc.integer | npc.floating64],
-        B: _ToFloat012D,
-        C: _ToFloat012D,
-        D: _ToFloat012D,
+        B: ToFloatMax2D,
+        C: ToFloatMax2D,
+        D: ToFloatMax2D,
         /,
         *,
         dt: _DTT_co = ...,
@@ -752,10 +749,10 @@ class StateSpace(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Generic[_
     @overload
     def __init__(
         self: StateSpace[_Float, _Float],
-        A: _ToFloat012D,
-        B: _ToFloat012D,
-        C: _ToFloat012D,
-        D: _ToFloat012D,
+        A: ToFloatMax2D,
+        B: ToFloatMax2D,
+        C: ToFloatMax2D,
+        D: ToFloatMax2D,
         /,
         *,
         dt: _DTT_co = ...,
@@ -764,9 +761,9 @@ class StateSpace(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Generic[_
     def __init__(
         self: StateSpace[np.complex128, np.float64],
         A: onp.ToJustComplex128_ND,
-        B: _ToComplex012D,
-        C: _ToComplex012D,
-        D: _ToComplex012D,
+        B: ToComplexMax2D,
+        C: ToComplexMax2D,
+        D: ToComplexMax2D,
         /,
         *,
         dt: _DTT_co = ...,
@@ -774,10 +771,10 @@ class StateSpace(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Generic[_
     @overload
     def __init__(
         self: StateSpace[Any, _Float],
-        A: _ToComplex012D,
-        B: _ToComplex012D,
-        C: _ToComplex012D,
-        D: _ToComplex012D,
+        A: ToComplexMax2D,
+        B: ToComplexMax2D,
+        C: ToComplexMax2D,
+        D: ToComplexMax2D,
         /,
         *,
         dt: _DTT_co = ...,
@@ -891,9 +888,9 @@ class StateSpaceDiscrete(
     def __init__[DTT: onp.ToComplex | None](
         self: StateSpaceDiscrete[np.float64, np.float64, DTT],
         A: onp.ToArrayND[float, npc.integer | npc.floating64],
-        B: _ToFloat012D,
-        C: _ToFloat012D,
-        D: _ToFloat012D,
+        B: ToFloatMax2D,
+        C: ToFloatMax2D,
+        D: ToFloatMax2D,
         /,
         *,
         dt: DTT = ...,
@@ -901,10 +898,10 @@ class StateSpaceDiscrete(
     @overload
     def __init__[DTT: onp.ToComplex | None](
         self: StateSpaceDiscrete[np.float64 | Any, np.float64 | Any, DTT],
-        A: _ToFloat012D,
-        B: _ToFloat012D,
-        C: _ToFloat012D,
-        D: _ToFloat012D,
+        A: ToFloatMax2D,
+        B: ToFloatMax2D,
+        C: ToFloatMax2D,
+        D: ToFloatMax2D,
         /,
         *,
         dt: DTT = ...,
@@ -913,9 +910,9 @@ class StateSpaceDiscrete(
     def __init__[DTT: onp.ToComplex | None](
         self: StateSpaceDiscrete[np.complex128, np.float64, DTT],
         A: onp.ToJustComplex128_ND,
-        B: _ToComplex012D,
-        C: _ToComplex012D,
-        D: _ToComplex012D,
+        B: ToComplexMax2D,
+        C: ToComplexMax2D,
+        D: ToComplexMax2D,
         /,
         *,
         dt: DTT = ...,
@@ -923,10 +920,10 @@ class StateSpaceDiscrete(
     @overload
     def __init__[DTT: onp.ToComplex | None](
         self: StateSpaceDiscrete[Any, np.float64 | Any, DTT],
-        A: _ToComplex012D,
-        B: _ToComplex012D,
-        C: _ToComplex012D,
-        D: _ToComplex012D,
+        A: ToComplexMax2D,
+        B: ToComplexMax2D,
+        C: ToComplexMax2D,
+        D: ToComplexMax2D,
         /,
         *,
         dt: DTT = ...,
@@ -935,7 +932,7 @@ class StateSpaceDiscrete(
     #
     @override
     def output(
-        self, /, u: _ToFloat012D | None, t: onp.ToFloat1D | None, x0: _ToFloat01D | None = None
+        self, /, u: ToFloatMax2D | None, t: onp.ToFloat1D | None, x0: ToFloatMax1D | None = None
     ) -> tuple[_Float64_1D, _Float64_2D, _Float64_2D]: ...
 
     #
@@ -1011,78 +1008,78 @@ def place_poles(
 @overload
 def lsim[InexactT: npc.inexact32](
     system: _ToSSContInexact32[InexactT],
-    U: _ToFloat012D | None,
+    U: ToFloatMax2D | None,
     T: onp.ToFloat1D,
-    X0: _ToComplex01D | None = None,
+    X0: ToComplexMax1D | None = None,
     interp: bool = True,
 ) -> tuple[onp.Array1D[np.float64], onp.ArrayND[InexactT | Any], onp.ArrayND[InexactT]]: ...
 @overload
 def lsim(
     system: lti[np.float32 | np.float64 | npc.integer] | _ToLTIFloat,
-    U: _ToFloat012D | None,
+    U: ToFloatMax2D | None,
     T: onp.ToFloat1D,
-    X0: _ToFloat01D | None = None,
+    X0: ToFloatMax1D | None = None,
     interp: bool = True,
 ) -> tuple[onp.Array1D[np.float64], onp.ArrayND[np.float64], onp.ArrayND[np.float64]]: ...
 @overload
 def lsim(
     system: lti[np.complex64 | np.complex128],
-    U: _ToFloat012D | None,
+    U: ToFloatMax2D | None,
     T: onp.ToFloat1D,
-    X0: _ToComplex01D | None = None,
+    X0: ToComplexMax1D | None = None,
     interp: bool = True,
 ) -> tuple[onp.Array1D[np.float64], onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]]: ...
 @overload
 def lsim(
-    system: _ToLTIInexact, U: _ToFloat012D | None, T: onp.ToFloat1D, X0: _ToComplex01D | None = None, interp: bool = True
+    system: _ToLTIInexact, U: ToFloatMax2D | None, T: onp.ToFloat1D, X0: ToComplexMax1D | None = None, interp: bool = True
 ) -> tuple[onp.Array1D[np.float64], onp.ArrayND[np.complex128 | Any], onp.ArrayND[np.complex128 | Any]]: ...
 
 # keep in sync with lsim and step
 @overload
 def impulse[InexactT: npc.inexact32](
-    system: _ToSSContInexact32[InexactT], X0: _ToComplex01D | None = None, T: onp.ToFloat1D | None = None, N: int | None = None
+    system: _ToSSContInexact32[InexactT], X0: ToComplexMax1D | None = None, T: onp.ToFloat1D | None = None, N: int | None = None
 ) -> tuple[onp.Array1D[Any], onp.ArrayND[InexactT]]: ...
 @overload
 def impulse(
     system: lti[np.float32 | np.float64 | npc.integer] | _ToLTIFloat,
-    X0: _ToFloat01D | None = None,
+    X0: ToFloatMax1D | None = None,
     T: onp.ToFloat1D | None = None,
     N: int | None = None,
 ) -> tuple[onp.Array1D[np.float64], onp.ArrayND[np.float64]]: ...
 @overload
 def impulse(
     system: lti[np.complex64 | np.complex128],
-    X0: _ToComplex01D | None = None,
+    X0: ToComplexMax1D | None = None,
     T: onp.ToFloat1D | None = None,
     N: int | None = None,
 ) -> tuple[onp.Array1D[np.float64], onp.ArrayND[np.complex128]]: ...
 @overload
 def impulse(
-    system: _ToLTIInexact, X0: _ToComplex01D | None = None, T: onp.ToFloat1D | None = None, N: int | None = None
+    system: _ToLTIInexact, X0: ToComplexMax1D | None = None, T: onp.ToFloat1D | None = None, N: int | None = None
 ) -> tuple[onp.Array1D[np.float64], onp.ArrayND[np.complex128 | Any]]: ...
 
 # keep in sync with lsim and impulse
 @overload
 def step[InexactT: npc.inexact32](
-    system: _ToSSContInexact32[InexactT], X0: _ToComplex01D | None = None, T: onp.ToFloat1D | None = None, N: int | None = None
+    system: _ToSSContInexact32[InexactT], X0: ToComplexMax1D | None = None, T: onp.ToFloat1D | None = None, N: int | None = None
 ) -> tuple[onp.Array1D[Any], onp.ArrayND[InexactT]]: ...
 @overload
 def step(
     system: lti[np.float32 | np.float64 | npc.integer] | _ToLTIFloat,
-    X0: _ToFloat01D | None = None,
+    X0: ToFloatMax1D | None = None,
     T: onp.ToFloat1D | None = None,
     N: int | None = None,
 ) -> tuple[onp.Array1D[np.float64], onp.ArrayND[np.float64]]: ...
 @overload
 def step(
     system: lti[np.complex64 | np.complex128],
-    X0: _ToComplex01D | None = None,
+    X0: ToComplexMax1D | None = None,
     T: onp.ToFloat1D | None = None,
     N: int | None = None,
 ) -> tuple[onp.Array1D[np.float64], onp.ArrayND[np.complex128]]: ...
 @overload
 def step(
-    system: _ToLTIInexact, X0: _ToComplex01D | None = None, T: onp.ToFloat1D | None = None, N: int | None = None
+    system: _ToLTIInexact, X0: ToComplexMax1D | None = None, T: onp.ToFloat1D | None = None, N: int | None = None
 ) -> tuple[onp.Array1D[np.float64], onp.ArrayND[np.complex128 | Any]]: ...
 
 #
@@ -1120,28 +1117,28 @@ def freqresp(system: lti | _ToLTIInexact, w: onp.ToFloat1D | None = None, n: int
 #
 @overload
 def dlsim(
-    system: StateSpaceDiscrete | _ToSSDisc, u: _ToFloat012D | None, t: onp.ToFloat1D | None = None, x0: _ToFloat01D | None = None
+    system: StateSpaceDiscrete | _ToSSDisc, u: ToFloatMax2D | None, t: onp.ToFloat1D | None = None, x0: ToFloatMax1D | None = None
 ) -> tuple[_Float64_1D, _Float64_2D, _Float64_2D]: ...
 @overload
 def dlsim(
     system: TransferFunctionDiscrete | ZerosPolesGainDiscrete | _ToTFDisc | _ToZPKDisc,
-    u: _ToFloat012D | None,
+    u: ToFloatMax2D | None,
     t: onp.ToFloat1D | None = None,
-    x0: _ToFloat01D | None = None,
+    x0: ToFloatMax1D | None = None,
 ) -> tuple[_Float64_1D, _Float64_2D]: ...
 @overload
 def dlsim(
-    system: dlti, u: _ToFloat012D | None, t: onp.ToFloat1D | None = None, x0: _ToFloat01D | None = None
+    system: dlti, u: ToFloatMax2D | None, t: onp.ToFloat1D | None = None, x0: ToFloatMax1D | None = None
 ) -> tuple[_Float64_1D, _Float64_2D, *tuple[Any, ...]]: ...
 
 #
 def dimpulse(
-    system: dlti | _ToDLTI, x0: _ToFloat01D | None = None, t: onp.ToFloat1D | None = None, n: int | None = None
+    system: dlti | _ToDLTI, x0: ToFloatMax1D | None = None, t: onp.ToFloat1D | None = None, n: int | None = None
 ) -> tuple[onp.Array1D[np.float64], tuple[onp.Array2D[np.float64], ...]]: ...
 
 #
 def dstep(
-    system: dlti | _ToDLTI, x0: _ToFloat01D | None = None, t: onp.ToFloat1D | None = None, n: int | None = None
+    system: dlti | _ToDLTI, x0: ToFloatMax1D | None = None, t: onp.ToFloat1D | None = None, n: int | None = None
 ) -> tuple[onp.Array1D[np.float64], tuple[onp.Array2D[np.float64], ...]]: ...
 
 #

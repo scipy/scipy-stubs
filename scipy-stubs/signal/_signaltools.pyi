@@ -15,7 +15,7 @@ import optype.numpy.compat as npc
 
 from ._ltisys import dlti
 from .windows._windows import _ToWindow
-from scipy._typing import JustAnyShape, ToShape, XPArray
+from scipy._typing import JustAnyShape, ToComplexMax1D, ToFloatMax1D, ToShape, XPArray
 
 __all__ = [
     "choose_conv_method",
@@ -83,8 +83,6 @@ type _ToF32Max1D = onp.ToFloat32 | onp.ToFloat32_1D
 type _ToF64Max1D = onp.ToFloat64 | onp.ToFloat64_1D
 type _ToC64Max1D = onp.ToComplex64 | onp.ToComplex64_1D
 type _ToC128Max1D = onp.ToComplex128 | onp.ToComplex128_1D
-type _ToFloatMax1D = onp.ToFloat | onp.ToFloat1D
-type _ToComplexMax1D = onp.ToComplex | onp.ToComplex1D
 type _ToJustF32Max1D = onp.ToJustFloat32 | onp.ToJustFloat32_1D
 type _ToJustC64Max1D = onp.ToJustComplex64 | onp.ToJustComplex64_1D
 type _ToJustC128Max1D = onp.ToJustComplex128 | onp.ToJustComplex128_1D
@@ -616,7 +614,7 @@ def lfilter_zi(b: _ToJustC64Max1D, a: op.JustComplex | op.Just[float] | int | _T
 @overload  # ~complex64, +complex64
 def lfilter_zi(b: op.JustComplex | op.Just[float] | int | _ToC64Max1D, a: _ToJustC64Max1D) -> onp.Array1D[np.complex64]: ...
 @overload  # fallback
-def lfilter_zi(b: _ToComplexMax1D, a: _ToComplexMax1D) -> onp.Array1D[Any]: ...
+def lfilter_zi(b: ToComplexMax1D, a: ToComplexMax1D) -> onp.Array1D[Any]: ...
 
 #
 @overload  # array API
@@ -658,7 +656,7 @@ def lfiltic(b: _ToC64Max1D, a: _ToJustC64Max1D, y: _ToC64Max1D, x: _ToC64Max1D |
 @overload  # +complex64, +complex64, ~complex64, +complex64 | None
 def lfiltic(b: _ToC64Max1D, a: _ToC64Max1D, y: _ToJustC64Max1D, x: _ToC64Max1D | None = None) -> onp.Array1D[np.complex64]: ...
 @overload  # fallback
-def lfiltic(b: _ToComplexMax1D, a: _ToComplexMax1D, y: _ToComplexMax1D, x: _ToComplexMax1D | None = None) -> onp.Array1D[Any]: ...
+def lfiltic(b: ToComplexMax1D, a: ToComplexMax1D, y: ToComplexMax1D, x: ToComplexMax1D | None = None) -> onp.Array1D[Any]: ...
 
 #
 @overload  # array API
@@ -766,10 +764,10 @@ def lfilter(
     b: _ToC64Max1D, a: _ToC64Max1D, x: onp.ToJustComplex64_ND, axis: int = -1, *, zi: onp.ToComplex64_ND
 ) -> _Tuple2[onp.ArrayND[np.complex64]]: ...
 @overload  # fallback, zi: None (default)
-def lfilter(b: _ToComplexMax1D, a: _ToComplexMax1D, x: onp.ToComplexND, axis: int = -1, zi: None = None) -> onp.ArrayND[Any]: ...
+def lfilter(b: ToComplexMax1D, a: ToComplexMax1D, x: onp.ToComplexND, axis: int = -1, zi: None = None) -> onp.ArrayND[Any]: ...
 @overload  # fallback, *, zi: +complex
 def lfilter(
-    b: _ToComplexMax1D, a: _ToComplexMax1D, x: onp.ToComplexND, axis: int = -1, *, zi: onp.ToComplexND
+    b: ToComplexMax1D, a: ToComplexMax1D, x: onp.ToComplexND, axis: int = -1, *, zi: onp.ToComplexND
 ) -> _Tuple2[onp.ArrayND[Any]]: ...
 
 #
@@ -918,8 +916,8 @@ def filtfilt(
 ) -> onp.ArrayND[np.complex64]: ...
 @overload  # fallback
 def filtfilt(
-    b: _ToComplexMax1D,
-    a: _ToComplexMax1D,
+    b: ToComplexMax1D,
+    a: ToComplexMax1D,
     x: onp.ToComplexND,
     axis: int = -1,
     padtype: _FiltFiltPadType = "odd",
@@ -1298,7 +1296,7 @@ def residue[ArrayT: XPArray](
 ) -> tuple[ArrayT, ArrayT, ArrayT]: ...
 @overload  # real
 def residue(
-    b: _ToFloatMax1D, a: onp.ToFloat1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    b: ToFloatMax1D, a: onp.ToFloat1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.float64 | np.complex128], onp.Array1D[np.float64 | np.complex128], onp.Array1D[np.float64]]: ...
 @overload  # complex b
 def residue(
@@ -1306,11 +1304,11 @@ def residue(
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128], onp.Array1D[np.float64 | np.complex128]]: ...
 @overload  # complex a
 def residue(
-    b: _ToComplexMax1D, a: onp.ToJustComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    b: ToComplexMax1D, a: onp.ToJustComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128], onp.Array1D[np.float64 | np.complex128]]: ...
 @overload  # fallback
 def residue(
-    b: _ToComplexMax1D, a: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    b: ToComplexMax1D, a: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128 | Any], onp.Array1D[np.complex128 | Any], onp.Array1D[np.float64 | np.complex128]]: ...
 
 #
@@ -1320,7 +1318,7 @@ def residuez[ArrayT: XPArray](
 ) -> tuple[ArrayT, ArrayT, ArrayT]: ...
 @overload  # real
 def residuez(
-    b: _ToFloatMax1D, a: onp.ToFloat1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    b: ToFloatMax1D, a: onp.ToFloat1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.float64 | np.complex128], onp.Array1D[np.float64 | np.complex128], onp.Array1D[np.float64]]: ...
 @overload  # complex b
 def residuez(
@@ -1328,11 +1326,11 @@ def residuez(
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128], onp.Array1D[np.float64 | np.complex128]]: ...
 @overload  # complex a
 def residuez(
-    b: _ToComplexMax1D, a: onp.ToJustComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    b: ToComplexMax1D, a: onp.ToJustComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128], onp.Array1D[np.float64 | np.complex128]]: ...
 @overload  # fallback
 def residuez(
-    b: _ToComplexMax1D, a: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    b: ToComplexMax1D, a: onp.ToComplex1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128 | Any], onp.Array1D[np.complex128 | Any], onp.Array1D[np.float64 | np.complex128]]: ...
 
 #
@@ -1342,23 +1340,23 @@ def invres[ArrayT: XPArray](
 ) -> _Tuple2[ArrayT]: ...
 @overload  # real
 def invres(
-    r: _ToFloatMax1D, p: _ToFloatMax1D, k: _ToFloatMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    r: ToFloatMax1D, p: ToFloatMax1D, k: ToFloatMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]]: ...
 @overload  # complex r
 def invres(
-    r: _ToJustComplexMax1D, p: _ToFloatMax1D, k: _ToComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    r: _ToJustComplexMax1D, p: ToFloatMax1D, k: ToComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.float64]]: ...
 @overload  # complex k
 def invres(
-    r: _ToComplexMax1D, p: _ToFloatMax1D, k: _ToJustComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    r: ToComplexMax1D, p: ToFloatMax1D, k: _ToJustComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.float64]]: ...
 @overload  # complex p
 def invres(
-    r: _ToComplexMax1D, p: _ToJustComplexMax1D, k: _ToComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    r: ToComplexMax1D, p: _ToJustComplexMax1D, k: ToComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128]]: ...
 @overload  # fallback
 def invres(
-    r: _ToComplexMax1D, p: _ToComplexMax1D, k: _ToComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    r: ToComplexMax1D, p: ToComplexMax1D, k: ToComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[Any], onp.Array1D[Any]]: ...
 
 #
@@ -1368,23 +1366,23 @@ def invresz[ArrayT: XPArray](
 ) -> _Tuple2[ArrayT]: ...
 @overload  # real
 def invresz(
-    r: _ToFloatMax1D, p: _ToFloatMax1D, k: _ToFloatMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    r: ToFloatMax1D, p: ToFloatMax1D, k: ToFloatMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]]: ...
 @overload  # complex r
 def invresz(
-    r: _ToJustComplexMax1D, p: _ToFloatMax1D, k: _ToComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    r: _ToJustComplexMax1D, p: ToFloatMax1D, k: ToComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.float64]]: ...
 @overload  # complex k
 def invresz(
-    r: _ToComplexMax1D, p: _ToFloatMax1D, k: _ToJustComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    r: ToComplexMax1D, p: ToFloatMax1D, k: _ToJustComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.float64]]: ...
 @overload  # complex p
 def invresz(
-    r: _ToComplexMax1D, p: _ToJustComplexMax1D, k: _ToComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    r: ToComplexMax1D, p: _ToJustComplexMax1D, k: ToComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128]]: ...
 @overload  # fallback
 def invresz(
-    r: _ToComplexMax1D, p: _ToComplexMax1D, k: _ToComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
+    r: ToComplexMax1D, p: ToComplexMax1D, k: ToComplexMax1D, tol: float = 0.001, rtype: _ResidueType = "avg"
 ) -> tuple[onp.Array1D[Any], onp.Array1D[Any]]: ...
 
 #
@@ -1688,15 +1686,15 @@ def decimate(
 @overload  # array API
 def vectorstrength[ArrayT: XPArray](events: ArrayT, period: float | XPArray) -> _Tuple2[ArrayT]: ...
 @overload  # 0d ~f64
-def vectorstrength(events: _ToFloatMax1D, period: float | npc.integer) -> _Tuple2[np.float64]: ...
+def vectorstrength(events: ToFloatMax1D, period: float | npc.integer) -> _Tuple2[np.float64]: ...
 @overload  # 1d ~f64
 def vectorstrength(
-    events: _ToFloatMax1D, period: onp.ToArray1D[float, npc.floating64 | npc.integer | np.bool]
+    events: ToFloatMax1D, period: onp.ToArray1D[float, npc.floating64 | npc.integer | np.bool]
 ) -> _Tuple2[onp.Array1D[np.float64]]: ...
 @overload  # 0d, fallback
-def vectorstrength(events: _ToFloatMax1D, period: onp.ToFloat) -> _Tuple2[np.float64 | Any]: ...
+def vectorstrength(events: ToFloatMax1D, period: onp.ToFloat) -> _Tuple2[np.float64 | Any]: ...
 @overload  # 1d, fallback
-def vectorstrength(events: _ToFloatMax1D, period: onp.ToFloat1D) -> _Tuple2[onp.Array1D[np.float64 | Any]]: ...
+def vectorstrength(events: ToFloatMax1D, period: onp.ToFloat1D) -> _Tuple2[onp.Array1D[np.float64 | Any]]: ...
 
 #
 @overload  # array API

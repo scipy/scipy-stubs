@@ -9,7 +9,22 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 from optype.dlpack import CanDLPackDevice
 
-__all__ = "CanStack", "ExitMixin", "JustAnyShape", "ShapeND", "ToShape", "XPArray"
+__all__ = [
+    "CanStack",
+    "ExitMixin",
+    "JustAnyShape",
+    "ShapeND",
+    "ToComplexMax1D",
+    "ToComplexMax2D",
+    "ToComplexMaxND",
+    "ToFloatMax1D",
+    "ToFloatMax2D",
+    "ToFloatMaxND",
+    "ToIntMaxND",
+    "ToJustIntMaxND",
+    "ToShape",
+    "XPArray",
+]
 
 # helper mixins
 @type_check_only
@@ -33,3 +48,12 @@ class CanStack[ArrayT](Protocol):
 # https://data-apis.org/array-api/latest/API_specification/generated/array_api.array.__dlpack_device__.html
 # NOTE: This is broader than what SciPy promises to support.
 type XPArray = CanDLPackDevice[IntEnum]
+
+type ToIntMaxND = onp.ToInt | onp.ToIntND
+type ToJustIntMaxND = onp.ToJustInt | onp.ToJustIntND
+type ToFloatMax1D = onp.ToFloat | onp.ToFloat1D
+type ToFloatMax2D = onp.ToFloat | onp.ToFloat1D | onp.ToFloat2D
+type ToFloatMaxND = onp.ToFloat | onp.ToFloatND
+type ToComplexMax1D = onp.ToComplex | onp.ToComplex1D
+type ToComplexMax2D = onp.ToComplex | onp.ToComplex1D | onp.ToComplex2D
+type ToComplexMaxND = onp.ToComplex | onp.ToComplexND

@@ -8,7 +8,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._ltisys import ZerosPolesGainContinuous, ZerosPolesGainDiscrete, dlti, lti
-from scipy._typing import XPArray
+from scipy._typing import ToComplexMax2D, ToFloatMax2D, XPArray
 
 __all__ = ["abcd_normalize", "cont2discrete", "ss2tf", "ss2zpk", "tf2ss", "zpk2ss"]
 
@@ -23,10 +23,8 @@ type _AsF64Max2D = (
     npc.floating64 | onp.ToArray1D[float, npc.floating64 | npc.integer] | onp.ToArray2D[float, npc.floating64 | npc.integer]
 )
 type _ToF64Max2D = onp.ToFloat64 | onp.ToFloat64_1D | onp.ToFloat64_2D
-type _ToFloatMax2D = onp.ToFloat | onp.ToFloat1D | onp.ToFloat2D
 type _AsC128Max2D = npc.complexfloating128 | onp.ToJustComplex128_1D | onp.ToJustComplex128_2D
 type _ToC128Max2D = onp.ToComplex128 | onp.ToComplex128_1D | onp.ToComplex128_2D
-type _ToComplexMax2D = onp.ToComplex | onp.ToComplex1D | onp.ToComplex2D
 
 type _SystemTF[InexactT: npc.inexact] = tuple[onp.Array2D[InexactT], onp.Array1D[InexactT]]
 type _SystemTFC128 = tuple[onp.Array2D[np.complex128], onp.Array1D[np.complex128 | Any]]
@@ -58,7 +56,7 @@ class _CanToDiscrete[T](Protocol):
 def tf2ss(num: _AsF64Max2D, den: onp.ToFloat64 | onp.ToFloat64_1D) -> _SystemSS[np.float64]: ...
 @overload  # +floating, +floating
 def tf2ss(
-    num: _ToFloatMax2D, den: onp.ToFloat | onp.ToFloat1D
+    num: ToFloatMax2D, den: onp.ToFloat | onp.ToFloat1D
 ) -> tuple[
     onp.Array2D[np.float64 | Any], onp.Array2D[np.float64], onp.Array2D[np.float64 | Any], onp.Array2D[np.float64 | Any]
 ]: ...
@@ -76,7 +74,7 @@ def tf2ss(
 ]: ...
 @overload  # +complexfloating, +complexfloating
 def tf2ss(
-    num: _ToComplexMax2D, den: onp.ToComplex | onp.ToComplex1D
+    num: ToComplexMax2D, den: onp.ToComplex | onp.ToComplex1D
 ) -> tuple[onp.Array2D[Any], onp.Array2D[np.float64], onp.Array2D[Any], onp.Array2D[Any]]: ...
 
 #
@@ -113,9 +111,7 @@ def ss2tf(A: _ToF64Max2D, B: _ToF64Max2D, C: _AsF64Max2D, D: _ToF64Max2D, input:
 @overload  # +f64, +f64, +f64, ~f64
 def ss2tf(A: _ToF64Max2D, B: _ToF64Max2D, C: _ToF64Max2D, D: _AsF64Max2D, input: int = 0) -> _SystemTF[np.float64]: ...
 @overload  # +floating, +floating, +floating, +floating
-def ss2tf(
-    A: _ToFloatMax2D, B: _ToFloatMax2D, C: _ToFloatMax2D, D: _ToFloatMax2D, input: int = 0
-) -> _SystemTF[np.float64 | Any]: ...
+def ss2tf(A: ToFloatMax2D, B: ToFloatMax2D, C: ToFloatMax2D, D: ToFloatMax2D, input: int = 0) -> _SystemTF[np.float64 | Any]: ...
 @overload  # ~c128, +c128, +c128, +c128
 def ss2tf(A: _AsC128Max2D, B: _ToC128Max2D, C: _ToC128Max2D, D: _ToC128Max2D, input: int = 0) -> _SystemTFC128: ...
 @overload  # +c128, ~c128, +c128, +c128
@@ -126,7 +122,7 @@ def ss2tf(A: _ToC128Max2D, B: _ToC128Max2D, C: _AsC128Max2D, D: _ToC128Max2D, in
 def ss2tf(A: _ToC128Max2D, B: _ToC128Max2D, C: _ToC128Max2D, D: _AsC128Max2D, input: int = 0) -> _SystemTFC128: ...
 @overload  # +complexfloating, +complexfloating, +complexfloating, +complexfloating
 def ss2tf(
-    A: _ToComplexMax2D, B: _ToComplexMax2D, C: _ToComplexMax2D, D: _ToComplexMax2D, input: int = 0
+    A: ToComplexMax2D, B: ToComplexMax2D, C: ToComplexMax2D, D: ToComplexMax2D, input: int = 0
 ) -> _SystemTF[np.complex128 | Any]: ...
 
 #
@@ -166,7 +162,7 @@ def ss2zpk(
 ) -> tuple[onp.Array1D[np.float64 | np.complex128], onp.Array1D[np.float64 | np.complex128], np.float64]: ...
 @overload  # +floating, +floating, +floating, +floating
 def ss2zpk(
-    A: _ToFloatMax2D, B: _ToFloatMax2D, C: _ToFloatMax2D, D: _ToFloatMax2D, input: int = 0
+    A: ToFloatMax2D, B: ToFloatMax2D, C: ToFloatMax2D, D: ToFloatMax2D, input: int = 0
 ) -> tuple[onp.Array1D[np.complex128 | Any], onp.Array1D[np.float64 | Any], np.float64 | Any]: ...
 @overload  # ~c128, +c128, +c128, +c128
 def ss2zpk(
@@ -186,7 +182,7 @@ def ss2zpk(
 ) -> tuple[onp.Array1D[np.complex128], onp.Array1D[np.complex128], np.complex128]: ...
 @overload  # +complexfloating, +complexfloating, +complexfloating, +complexfloating
 def ss2zpk(
-    A: _ToComplexMax2D, B: _ToComplexMax2D, C: _ToComplexMax2D, D: _ToComplexMax2D, input: int = 0
+    A: ToComplexMax2D, B: ToComplexMax2D, C: ToComplexMax2D, D: ToComplexMax2D, input: int = 0
 ) -> tuple[onp.Array1D[np.complex128 | Any], onp.Array1D[np.complex128 | Any], np.complex128 | Any]: ...
 
 # NOTE: real zeros and poles can become complex, depending on the values

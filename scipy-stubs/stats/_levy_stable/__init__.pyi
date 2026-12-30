@@ -5,6 +5,7 @@ from typing_extensions import TypeVar
 import numpy as np
 import optype.numpy as onp
 
+from scipy._typing import ToFloatMaxND
 from scipy.stats._distn_infrastructure import rv_continuous_frozen
 from scipy.stats.distributions import rv_continuous
 
@@ -14,7 +15,6 @@ Cotes: Final[onp.Array2D[np.float64]] = ...
 Cotes_table: Final[onp.Array1D[np.object_]] = ...
 levy_stable: Final[levy_stable_gen] = ...
 
-type _ToFloatOrND = onp.ToFloat | onp.ToFloatND
 type _Parameterization = Literal["S0", "S1"]
 
 _DistT_co = TypeVar("_DistT_co", bound=levy_stable_gen, default=levy_stable_gen, covariant=True)
@@ -43,7 +43,7 @@ class levy_stable_gen(rv_continuous):
     ) -> levy_stable_frozen[Self, np.float64]: ...
     @overload
     def __call__(
-        self, /, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1, **kwds: _ToFloatOrND
+        self, /, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1, **kwds: ToFloatMaxND
     ) -> levy_stable_frozen[Self, onp.ArrayND[np.float64] | Any]: ...
 
     #
@@ -54,7 +54,7 @@ class levy_stable_gen(rv_continuous):
     ) -> rv_continuous_frozen[Self, np.float64]: ...
     @overload
     def freeze(
-        self, /, *args: _ToFloatOrND, loc: _ToFloatOrND = 0, scale: _ToFloatOrND = 1, **kwds: _ToFloatOrND
+        self, /, *args: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1, **kwds: ToFloatMaxND
     ) -> rv_continuous_frozen[Self, onp.ArrayND[np.float64] | Any]: ...
 
 # undocumented
