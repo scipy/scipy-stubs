@@ -40,6 +40,7 @@ __all__ = [
     "ToFloatMax1D",
     "ToFloatMax2D",
     "ToFloatMaxND",
+    "ToFloatStrictND",
     "ToIntMaxND",
     "ToJustIntMaxND",
     "ToShape",
@@ -121,3 +122,5 @@ type to_integer = npc.integer | np.bool  # ruff: ignore[snake-case-type-alias]
 type to_float64 = npc.floating64 | npc.floating32 | npc.floating16 | to_integer  # ruff: ignore[snake-case-type-alias]
 type to_floating = npc.floating | to_integer  # ruff: ignore[snake-case-type-alias]
 type to_number = npc.number | np.bool  # ruff: ignore[snake-case-type-alias]
+
+type ToFloatStrictND = onp.ArrayND[to_floating, JustAnyShape]

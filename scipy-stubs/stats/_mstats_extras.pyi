@@ -7,7 +7,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import JustAnyShape, ToFloatMaxND, Tuple2
+from scipy._typing import ToFloatMaxND, ToFloatStrictND, Tuple2
 
 __all__ = [
     "compare_medians_ms",
@@ -23,8 +23,6 @@ __all__ = [
 ]
 
 ###
-
-type _ToFloatStrictND = onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape]
 
 type _ToPoints = onp.ToFloat | onp.ToFloat1D | None
 type _ToAxis = SupportsIndex | None
@@ -47,7 +45,7 @@ def hdquantiles(
 @overload  # ?d, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.quantile` instead.")
 def hdquantiles(
-    data: _ToFloatStrictND, prob: ToFloatMaxND = (0.25, 0.5, 0.75), *, axis: SupportsIndex, var: onp.ToFalse | onp.ToTrue = False
+    data: ToFloatStrictND, prob: ToFloatMaxND = (0.25, 0.5, 0.75), *, axis: SupportsIndex, var: onp.ToFalse | onp.ToTrue = False
 ) -> onp.MArray[np.float64]: ...
 @overload  # 1d, axis=<given>, var=False (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.quantile` instead.")
@@ -85,7 +83,7 @@ def hdmedian(data: onp.ToFloatND, axis: None, var: onp.ToTrue) -> onp.MArray1D[n
 @overload  # ?d, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.quantile` instead.")
 def hdmedian(
-    data: _ToFloatStrictND, axis: SupportsIndex = -1, var: onp.ToFalse | onp.ToTrue = False
+    data: ToFloatStrictND, axis: SupportsIndex = -1, var: onp.ToFalse | onp.ToTrue = False
 ) -> onp.MArray[np.float64]: ...
 @overload  # 1d, axis=<given> (default), var=False (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.quantile` instead.")
@@ -137,7 +135,7 @@ def trimmed_mean_ci(
 @overload  # ?d, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean_ci(
-    data: _ToFloatStrictND,
+    data: ToFloatStrictND,
     limits: Tuple2[onp.ToFloat] | None = (0.2, 0.2),
     inclusive: Tuple2[bool] = (True, True),
     alpha: float | npc.floating = 0.05,
@@ -201,7 +199,7 @@ def mjci(data: onp.ToFloatND, prob: ToFloatMaxND = (0.25, 0.5, 0.75), axis: None
 @overload  # ?d, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
 def mjci(
-    data: _ToFloatStrictND, prob: ToFloatMaxND = (0.25, 0.5, 0.75), *, axis: SupportsIndex
+    data: ToFloatStrictND, prob: ToFloatMaxND = (0.25, 0.5, 0.75), *, axis: SupportsIndex
 ) -> onp.ArrayND[np.float64] | Any: ...
 @overload  # 1d, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
@@ -231,7 +229,7 @@ def mquantiles_cimj(
 @overload  # ?d, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
 def mquantiles_cimj(
-    data: _ToFloatStrictND, prob: ToFloatMaxND = (0.25, 0.5, 0.75), alpha: float | npc.floating = 0.05, *, axis: SupportsIndex
+    data: ToFloatStrictND, prob: ToFloatMaxND = (0.25, 0.5, 0.75), alpha: float | npc.floating = 0.05, *, axis: SupportsIndex
 ) -> Tuple2[onp.ArrayND[np.float64] | Any]: ...
 @overload  # 1d +f64, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
@@ -285,7 +283,7 @@ def median_cihs(data: onp.ToJustLongDoubleND, alpha: float | npc.floating = 0.05
 @overload  # ?d, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
 def median_cihs(
-    data: _ToFloatStrictND, alpha: float | npc.floating = 0.05, *, axis: SupportsIndex
+    data: ToFloatStrictND, alpha: float | npc.floating = 0.05, *, axis: SupportsIndex
 ) -> onp.MArray[np.float64] | Any: ...
 @overload  # 1d +f64, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
@@ -320,7 +318,7 @@ def compare_medians_ms(group_1: onp.ToFloatND, group_2: onp.ToFloatND, axis: Non
 @overload  # ?d, ?d, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
 def compare_medians_ms(
-    group_1: _ToFloatStrictND, group_2: _ToFloatStrictND, axis: SupportsIndex
+    group_1: ToFloatStrictND, group_2: ToFloatStrictND, axis: SupportsIndex
 ) -> onp.ArrayND[np.float64] | Any: ...
 @overload  # 1d, 1d, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
@@ -343,7 +341,7 @@ def idealfourths[FloatT: npc.floating](data: onp.ToArrayND[FloatT, FloatT], axis
 def idealfourths(data: onp.ToArrayND[float, npc.integer | np.bool], axis: None = None) -> list[np.float64]: ...
 @overload  # ?d, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
-def idealfourths(data: _ToFloatStrictND, axis: SupportsIndex) -> onp.MArray[np.float64] | Any: ...
+def idealfourths(data: ToFloatStrictND, axis: SupportsIndex) -> onp.MArray[np.float64] | Any: ...
 @overload  # 1d T@floating, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
 def idealfourths[FloatT: npc.floating](
