@@ -15,7 +15,7 @@ from ._distn_infrastructure import rv_continuous_frozen
 from ._resampling import MonteCarloMethod, PermutationMethod
 from ._stats_py import SignificanceResult
 from ._typing import Alternative, BunchMixin, NanPolicy
-from scipy._typing import JustAnyShape, XPArray
+from scipy._typing import JustAnyShape, Tuple2, Tuple3, XPArray
 from scipy.optimize import OptimizeResult
 
 __all__ = [
@@ -68,8 +68,6 @@ type _AsF64_ND = onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool]
 
 type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]  # workaround for pyright on numpy<2.1
 type _XPOrFloat = XPArray | op.Just[float] | op.JustInt
-type _Tuple2[T] = tuple[T, T]
-type _Tuple3[T] = tuple[T, T, T]
 
 type _Float1D = onp.Array1D[np.float64]
 
@@ -376,7 +374,7 @@ def probplot[ScalarT: npc.floating | npc.integer | np.bool](
     fit: Literal[True] = True,
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> tuple[tuple[_Float1D, onp.ArrayND[ScalarT]], _Tuple3[np.float64]]: ...
+) -> tuple[tuple[_Float1D, onp.ArrayND[ScalarT]], Tuple3[np.float64]]: ...
 @overload  # +f64, fit=False
 def probplot[ScalarT: npc.floating | npc.integer | np.bool](
     x: onp.ToArrayND[ScalarT, ScalarT],
@@ -395,7 +393,7 @@ def probplot[ScalarT: npc.floating | npc.integer | np.bool](
     fit: Literal[True] = True,
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> tuple[tuple[_Float1D, onp.ArrayND[ScalarT]], _Tuple3[np.float64]]: ...
+) -> tuple[tuple[_Float1D, onp.ArrayND[ScalarT]], Tuple3[np.float64]]: ...
 @overload  # +f64, sparams, fit=False
 def probplot[ScalarT: npc.floating | npc.integer | np.bool](
     x: onp.ToArrayND[ScalarT, ScalarT],
@@ -414,7 +412,7 @@ def probplot(
     fit: Literal[True] = True,
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> tuple[tuple[_Float1D, onp.ArrayND[np.float64]], _Tuple3[np.float64]]: ...
+) -> tuple[tuple[_Float1D, onp.ArrayND[np.float64]], Tuple3[np.float64]]: ...
 @overload  # ~f64, fit=False
 def probplot(
     x: onp.ToJustFloat64_ND,
@@ -433,7 +431,7 @@ def probplot(
     fit: Literal[True] = True,
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> tuple[tuple[_Float1D, onp.ArrayND[np.float64]], _Tuple3[np.float64]]: ...
+) -> tuple[tuple[_Float1D, onp.ArrayND[np.float64]], Tuple3[np.float64]]: ...
 @overload  # ~f64, sparams, fit=False
 def probplot(
     x: onp.ToJustFloat64_ND,
@@ -452,7 +450,7 @@ def probplot(
     fit: Literal[True] = True,
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> tuple[tuple[_Float1D, onp.ArrayND[np.float64 | Any]], _Tuple3[np.float64]]: ...
+) -> tuple[tuple[_Float1D, onp.ArrayND[np.float64 | Any]], Tuple3[np.float64]]: ...
 @overload  # fallback, fit=False
 def probplot(
     x: onp.ToFloat | onp.ToFloatND,
@@ -471,7 +469,7 @@ def probplot(
     fit: Literal[True] = True,
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> tuple[tuple[_Float1D, onp.ArrayND[np.float64 | Any]], _Tuple3[np.float64]]: ...
+) -> tuple[tuple[_Float1D, onp.ArrayND[np.float64 | Any]], Tuple3[np.float64]]: ...
 @overload  # fallback, sparams, fit=False
 def probplot(
     x: onp.ToFloat | onp.ToFloatND,
@@ -486,7 +484,7 @@ def probplot(
 #
 def ppcc_max(
     x: onp.ToFloat | onp.ToFloatND,
-    brack: _Tuple2[onp.ToFloat] | _Tuple3[onp.ToFloat] = (0.0, 1.0),
+    brack: Tuple2[onp.ToFloat] | Tuple3[onp.ToFloat] = (0.0, 1.0),
     dist: _RVC1 | _CanPPF = "tukeylambda",
 ) -> np.float64: ...
 
@@ -498,7 +496,7 @@ def ppcc_plot(
     dist: _RVC1 | _CanPPF = "tukeylambda",
     plot: _CanPlotText | ModuleType | None = None,
     N: onp.ToInt = 80,
-) -> _Tuple2[onp.ArrayND[np.float64]]: ...
+) -> Tuple2[onp.ArrayND[np.float64]]: ...
 
 # technically this also supports conplex data, but since boxcox is only for real data, we limit to real here as well
 # NOTE: `?d` input is assumed to be 1d (0d result), and `Nd` to be >2d input or a tuple `axis` (>0d result)
@@ -815,11 +813,11 @@ def boxcox(  # the weird shape-type is a workaround for a bug in pyright's overl
 @overload
 def boxcox(
     x: onp.ToFloat1D, lmbda: None, alpha: float, optimizer: _MinFun1D | None = None, *, nan_policy: NanPolicy = "propagate"
-) -> tuple[_Float1D, np.float64, _Tuple2[float]]: ...
+) -> tuple[_Float1D, np.float64, Tuple2[float]]: ...
 @overload
 def boxcox(
     x: onp.ToFloat1D, lmbda: None = None, *, alpha: float, optimizer: _MinFun1D | None = None, nan_policy: NanPolicy = "propagate"
-) -> tuple[_Float1D, np.float64, _Tuple2[float]]: ...
+) -> tuple[_Float1D, np.float64, Tuple2[float]]: ...
 
 #
 @overload  # +f64, lmbda=None
@@ -861,7 +859,7 @@ def yeojohnson(
 @overload
 def boxcox_normmax(
     x: onp.ToFloat1D,
-    brack: _Tuple2[float] | None = None,
+    brack: Tuple2[float] | None = None,
     method: Literal["pearsonr", "mle"] = "pearsonr",
     optimizer: _MinFun1D | None = None,
     *,
@@ -871,7 +869,7 @@ def boxcox_normmax(
 @overload
 def boxcox_normmax(
     x: onp.ToFloat1D,
-    brack: _Tuple2[float] | None,
+    brack: Tuple2[float] | None,
     method: Literal["all"],
     optimizer: _MinFun1D | None = None,
     *,
@@ -881,7 +879,7 @@ def boxcox_normmax(
 @overload
 def boxcox_normmax(
     x: onp.ToFloat1D,
-    brack: _Tuple2[float] | None = None,
+    brack: Tuple2[float] | None = None,
     *,
     method: Literal["all"],
     optimizer: _MinFun1D | None = None,
@@ -892,22 +890,22 @@ def boxcox_normmax(
 #
 @overload  # +f64
 def yeojohnson_normmax(
-    x: onp.ToFloat64_ND, brack: _Tuple2[onp.ToFloat] | None = None, *, nan_policy: NanPolicy = "propagate"
+    x: onp.ToFloat64_ND, brack: Tuple2[onp.ToFloat] | None = None, *, nan_policy: NanPolicy = "propagate"
 ) -> np.float64: ...
 @overload  # ~f80
 def yeojohnson_normmax(
-    x: onp.ToJustLongDoubleND, brack: _Tuple2[onp.ToFloat] | None = None, *, nan_policy: NanPolicy = "propagate"
+    x: onp.ToJustLongDoubleND, brack: Tuple2[onp.ToFloat] | None = None, *, nan_policy: NanPolicy = "propagate"
 ) -> np.longdouble: ...
 
 #
 def boxcox_normplot(
     x: onp.ToFloat1D, la: _AsF64, lb: _AsF64, plot: _CanPlotText | ModuleType | None = None, N: onp.ToInt = 80
-) -> _Tuple2[onp.Array1D[np.float64]]: ...
+) -> Tuple2[onp.Array1D[np.float64]]: ...
 
 #
 def yeojohnson_normplot(
     x: onp.ToFloat1D, la: _AsF64, lb: _AsF64, plot: _CanPlotText | ModuleType | None = None, N: onp.ToInt = 80
-) -> _Tuple2[onp.Array1D[np.float64]]: ...
+) -> Tuple2[onp.Array1D[np.float64]]: ...
 
 #
 @overload  # array API
@@ -1926,7 +1924,7 @@ def wilcoxon(
 def wilcoxon_result_object(
     statistic: np.float64, pvalue: np.float64, zstatistic: np.float64 | None = None
 ) -> WilcoxonResult: ...  # undocumented
-def wilcoxon_result_unpacker(res: WilcoxonResult, _: int) -> _Tuple2[np.float64] | _Tuple3[np.float64]: ...  # undocumented
+def wilcoxon_result_unpacker(res: WilcoxonResult, _: int) -> Tuple2[np.float64] | Tuple3[np.float64]: ...  # undocumented
 def wilcoxon_outputs(kwds: dict[str, str]) -> Literal[2, 3]: ...  # undocumented
 
 #

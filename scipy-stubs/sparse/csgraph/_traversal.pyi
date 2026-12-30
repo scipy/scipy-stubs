@@ -4,12 +4,11 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import Tuple2
 from scipy.sparse import csr_array, csr_matrix, sparray, spmatrix
 from scipy.sparse._base import _spbase
 
 ###
-
-type _Pair[T] = tuple[T, T]
 
 type _Real = np.bool | npc.integer | npc.floating
 type _Int1D = onp.Array1D[np.int32]
@@ -54,7 +53,7 @@ def depth_first_tree(
 @overload
 def breadth_first_order(
     csgraph: _ToGraph, i_start: onp.ToInt, directed: bool = True, return_predecessors: onp.ToTrue = True
-) -> _Pair[_Int1D]: ...
+) -> Tuple2[_Int1D]: ...
 @overload
 def breadth_first_order(csgraph: _ToGraph, i_start: onp.ToInt, directed: bool, return_predecessors: onp.ToFalse) -> _Int1D: ...
 @overload
@@ -66,7 +65,7 @@ def breadth_first_order(
 @overload
 def depth_first_order(
     csgraph: _ToGraph, i_start: onp.ToInt, directed: bool = True, return_predecessors: onp.ToTrue = True
-) -> _Pair[_Int1D]: ...
+) -> Tuple2[_Int1D]: ...
 @overload
 def depth_first_order(csgraph: _ToGraph, i_start: onp.ToInt, directed: bool, return_predecessors: onp.ToFalse) -> _Int1D: ...
 @overload

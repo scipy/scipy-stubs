@@ -4,19 +4,18 @@ from typing import Self, SupportsIndex
 import numpy as np
 import optype.numpy as onp
 
+from scipy._typing import Tuple2
 from scipy.optimize._constraints import PreparedConstraint
 from scipy.sparse import csr_matrix
 from scipy.sparse.linalg import LinearOperator
 
 ###
 
-type _Tuple2[T] = tuple[T, T]
-
-type _FunConstr = Callable[[onp.Array1D[np.float64]], _Tuple2[onp.Array1D[np.float64]]]
-type _FunJac = Callable[[onp.Array1D[np.float64]], _Tuple2[onp.Array2D[np.float64] | csr_matrix]]
+type _FunConstr = Callable[[onp.Array1D[np.float64]], Tuple2[onp.Array1D[np.float64]]]
+type _FunJac = Callable[[onp.Array1D[np.float64]], Tuple2[onp.Array2D[np.float64] | csr_matrix]]
 type _FunHess = Callable[
     [onp.Array1D[np.float64], onp.Array1D[np.float64], onp.Array1D[np.float64]],
-    _Tuple2[onp.Array2D[np.float64] | csr_matrix | LinearOperator],
+    Tuple2[onp.Array2D[np.float64] | csr_matrix | LinearOperator],
 ]
 
 type _PreparedConstraints = Iterable[CanonicalConstraint]

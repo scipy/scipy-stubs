@@ -7,7 +7,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import JustAnyShape, ToFloatMaxND
+from scipy._typing import JustAnyShape, ToFloatMaxND, Tuple2
 
 __all__ = [
     "compare_medians_ms",
@@ -23,8 +23,6 @@ __all__ = [
 ]
 
 ###
-
-type _Tuple2[T] = tuple[T, T]
 
 type _ToFloatStrictND = onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape]
 
@@ -122,8 +120,8 @@ def hdquantiles_sd(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean_ci(
     data: onp.ToFloat64_ND,
-    limits: _Tuple2[onp.ToFloat] | None = (0.2, 0.2),
-    inclusive: _Tuple2[bool] = (True, True),
+    limits: Tuple2[onp.ToFloat] | None = (0.2, 0.2),
+    inclusive: Tuple2[bool] = (True, True),
     alpha: float | npc.floating = 0.05,
     axis: None = None,
 ) -> onp.Array1D[np.float64]: ...
@@ -131,8 +129,8 @@ def trimmed_mean_ci(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean_ci(
     data: onp.ToJustLongDoubleND,
-    limits: _Tuple2[onp.ToFloat] | None = (0.2, 0.2),
-    inclusive: _Tuple2[bool] = (True, True),
+    limits: Tuple2[onp.ToFloat] | None = (0.2, 0.2),
+    inclusive: Tuple2[bool] = (True, True),
     alpha: float | npc.floating = 0.05,
     axis: None = None,
 ) -> onp.Array1D[np.longdouble]: ...
@@ -140,8 +138,8 @@ def trimmed_mean_ci(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean_ci(
     data: _ToFloatStrictND,
-    limits: _Tuple2[onp.ToFloat] | None = (0.2, 0.2),
-    inclusive: _Tuple2[bool] = (True, True),
+    limits: Tuple2[onp.ToFloat] | None = (0.2, 0.2),
+    inclusive: Tuple2[bool] = (True, True),
     alpha: float | npc.floating = 0.05,
     *,
     axis: SupportsIndex,
@@ -150,8 +148,8 @@ def trimmed_mean_ci(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean_ci(
     data: onp.ToFloat64Strict1D,
-    limits: _Tuple2[onp.ToFloat] | None = (0.2, 0.2),
-    inclusive: _Tuple2[bool] = (True, True),
+    limits: Tuple2[onp.ToFloat] | None = (0.2, 0.2),
+    inclusive: Tuple2[bool] = (True, True),
     alpha: float | npc.floating = 0.05,
     *,
     axis: SupportsIndex,
@@ -160,8 +158,8 @@ def trimmed_mean_ci(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean_ci(
     data: onp.ToJustLongDoubleStrict1D,
-    limits: _Tuple2[onp.ToFloat] | None = (0.2, 0.2),
-    inclusive: _Tuple2[bool] = (True, True),
+    limits: Tuple2[onp.ToFloat] | None = (0.2, 0.2),
+    inclusive: Tuple2[bool] = (True, True),
     alpha: float | npc.floating = 0.05,
     *,
     axis: SupportsIndex,
@@ -170,8 +168,8 @@ def trimmed_mean_ci(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean_ci(
     data: onp.ToFloat64Strict2D,
-    limits: _Tuple2[onp.ToFloat] | None = (0.2, 0.2),
-    inclusive: _Tuple2[bool] = (True, True),
+    limits: Tuple2[onp.ToFloat] | None = (0.2, 0.2),
+    inclusive: Tuple2[bool] = (True, True),
     alpha: float | npc.floating = 0.05,
     *,
     axis: SupportsIndex,
@@ -180,8 +178,8 @@ def trimmed_mean_ci(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean_ci(
     data: onp.ToJustLongDoubleStrict2D,
-    limits: _Tuple2[onp.ToFloat] | None = (0.2, 0.2),
-    inclusive: _Tuple2[bool] = (True, True),
+    limits: Tuple2[onp.ToFloat] | None = (0.2, 0.2),
+    inclusive: Tuple2[bool] = (True, True),
     alpha: float | npc.floating = 0.05,
     *,
     axis: SupportsIndex,
@@ -190,8 +188,8 @@ def trimmed_mean_ci(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean_ci(
     data: onp.ToFloatND,
-    limits: _Tuple2[onp.ToFloat] | None = (0.2, 0.2),
-    inclusive: _Tuple2[bool] = (True, True),
+    limits: Tuple2[onp.ToFloat] | None = (0.2, 0.2),
+    inclusive: Tuple2[bool] = (True, True),
     alpha: float | npc.floating = 0.05,
     axis: SupportsIndex | None = None,
 ) -> onp.ArrayND[np.float64] | Any: ...
@@ -224,17 +222,17 @@ def mjci(data: onp.ToFloatND, prob: ToFloatMaxND = (0.25, 0.5, 0.75), axis: _ToA
 @deprecated("Will be removed in SciPy 2.4.0.")
 def mquantiles_cimj(
     data: onp.ToFloat64_ND, prob: ToFloatMaxND = (0.25, 0.5, 0.75), alpha: float | npc.floating = 0.05, axis: None = None
-) -> _Tuple2[onp.Array1D[np.float64]]: ...
+) -> Tuple2[onp.Array1D[np.float64]]: ...
 @overload  # ?d ~f80, axis=None (default)
 @deprecated("Will be removed in SciPy 2.4.0.")
 def mquantiles_cimj(
     data: onp.ToJustLongDoubleND, prob: ToFloatMaxND = (0.25, 0.5, 0.75), alpha: float | npc.floating = 0.05, axis: None = None
-) -> _Tuple2[onp.Array1D[np.longdouble]]: ...
+) -> Tuple2[onp.Array1D[np.longdouble]]: ...
 @overload  # ?d, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
 def mquantiles_cimj(
     data: _ToFloatStrictND, prob: ToFloatMaxND = (0.25, 0.5, 0.75), alpha: float | npc.floating = 0.05, *, axis: SupportsIndex
-) -> _Tuple2[onp.ArrayND[np.float64] | Any]: ...
+) -> Tuple2[onp.ArrayND[np.float64] | Any]: ...
 @overload  # 1d +f64, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
 def mquantiles_cimj(
@@ -243,7 +241,7 @@ def mquantiles_cimj(
     alpha: float | npc.floating = 0.05,
     *,
     axis: SupportsIndex,
-) -> _Tuple2[onp.MArray1D[np.float64]]: ...
+) -> Tuple2[onp.MArray1D[np.float64]]: ...
 @overload  # 1d ~f80, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
 def mquantiles_cimj(
@@ -252,7 +250,7 @@ def mquantiles_cimj(
     alpha: float | npc.floating = 0.05,
     *,
     axis: SupportsIndex,
-) -> _Tuple2[onp.MArray1D[np.longdouble]]: ...
+) -> Tuple2[onp.MArray1D[np.longdouble]]: ...
 @overload  # 2d +f64, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
 def mquantiles_cimj(
@@ -261,7 +259,7 @@ def mquantiles_cimj(
     alpha: float | npc.floating = 0.05,
     *,
     axis: SupportsIndex,
-) -> _Tuple2[onp.MArray2D[np.float64]]: ...
+) -> Tuple2[onp.MArray2D[np.float64]]: ...
 @overload  # 2d ~f80, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
 def mquantiles_cimj(
@@ -270,22 +268,20 @@ def mquantiles_cimj(
     alpha: float | npc.floating = 0.05,
     *,
     axis: SupportsIndex,
-) -> _Tuple2[onp.MArray2D[np.longdouble]]: ...
+) -> Tuple2[onp.MArray2D[np.longdouble]]: ...
 @overload  # fallback
 @deprecated("Will be removed in SciPy 2.4.0.")
 def mquantiles_cimj(
     data: onp.ToFloatND, prob: ToFloatMaxND = (0.25, 0.5, 0.75), alpha: float | npc.floating = 0.05, axis: _ToAxis = None
-) -> _Tuple2[onp.ArrayND[np.float64] | Any]: ...
+) -> Tuple2[onp.ArrayND[np.float64] | Any]: ...
 
 #
 @overload  # ?d +f64, axis=None (default)
 @deprecated("Will be removed in SciPy 2.4.0.")
-def median_cihs(data: onp.ToFloat64_ND, alpha: float | npc.floating = 0.05, axis: None = None) -> _Tuple2[np.float64]: ...
+def median_cihs(data: onp.ToFloat64_ND, alpha: float | npc.floating = 0.05, axis: None = None) -> Tuple2[np.float64]: ...
 @overload  # ?d ~f80, axis=None (default)
 @deprecated("Will be removed in SciPy 2.4.0.")
-def median_cihs(
-    data: onp.ToJustLongDoubleND, alpha: float | npc.floating = 0.05, axis: None = None
-) -> _Tuple2[np.longdouble]: ...
+def median_cihs(data: onp.ToJustLongDoubleND, alpha: float | npc.floating = 0.05, axis: None = None) -> Tuple2[np.longdouble]: ...
 @overload  # ?d, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
 def median_cihs(
@@ -315,7 +311,7 @@ def median_cihs(
 @deprecated("Will be removed in SciPy 2.4.0.")
 def median_cihs(
     data: onp.ToFloatND, alpha: float | npc.floating = 0.05, axis: _ToAxis = None
-) -> _Tuple2[np.float64] | onp.MArray[np.float64] | Any: ...
+) -> Tuple2[np.float64] | onp.MArray[np.float64] | Any: ...
 
 #
 @overload  # ?d, ?d, axis=None (default)

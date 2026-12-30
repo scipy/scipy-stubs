@@ -7,7 +7,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._lti_conversion import _DiscretizeMethod
-from scipy._typing import ToComplexMax1D, ToComplexMax2D, ToFloatMax1D, ToFloatMax2D
+from scipy._typing import ToComplexMax1D, ToComplexMax2D, ToFloatMax1D, ToFloatMax2D, Tuple3, Tuple4
 
 __all__ = [
     "StateSpace",
@@ -34,9 +34,6 @@ _ZerosT_co = TypeVar("_ZerosT_co", bound=npc.inexact32 | npc.inexact64 | npc.int
 _PolesT_co = TypeVar("_PolesT_co", bound=_Inexact | npc.integer, default=np.float64 | Any, covariant=True)
 _DTT_co = TypeVar("_DTT_co", bound=onp.ToComplex | None, default=Any, covariant=True)
 _RequestedPolesT_co = TypeVar("_RequestedPolesT_co", bound=npc.inexact64, default=np.float64 | np.complex128, covariant=True)
-
-type _Tuple3[T] = tuple[T, T, T]
-type _Tuple4[T] = tuple[T, T, T, T]
 
 type _Float = np.float32 | np.float64
 type _Complex = np.complex64 | np.complex128
@@ -79,9 +76,9 @@ type _ToZPKDisc = tuple[ToComplexMax1D, ToComplexMax1D, ToFloatMax1D, onp.ToFloa
 type _ToSSContInexact32[InexactT: npc.inexact32] = tuple[
     onp.Array2D[InexactT], onp.Array2D[InexactT], onp.Array2D[InexactT], onp.Array2D[InexactT] | float
 ]
-type _ToSSContFloat = _Tuple4[ToFloatMax2D]
-type _ToSSContInexact = _Tuple4[ToComplexMax2D]
-type _ToSSContInexact64 = _Tuple4[_ToC128Max2D]
+type _ToSSContFloat = Tuple4[ToFloatMax2D]
+type _ToSSContInexact = Tuple4[ToComplexMax2D]
+type _ToSSContInexact64 = Tuple4[_ToC128Max2D]
 # A, B, C, D, dt
 type _ToSSDisc = tuple[ToFloatMax2D, ToFloatMax2D, ToFloatMax2D, ToFloatMax2D, onp.ToFloat]
 type _ToSSDiscInexact = tuple[ToComplexMax2D, ToComplexMax2D, ToComplexMax2D, ToComplexMax2D, onp.ToFloat]
@@ -207,9 +204,9 @@ class lti(LinearTimeInvariant[_ZerosT_co, _PolesT_co, None], Generic[_ZerosT_co,
     @overload
     def bode(
         self: lti[npc.inexact64 | npc.integer], /, w: onp.ToFloat1D | None = None, n: int = 100
-    ) -> _Tuple3[onp.Array1D[np.float64]]: ...
+    ) -> Tuple3[onp.Array1D[np.float64]]: ...
     @overload
-    def bode(self: lti[npc.inexact32], /, w: onp.ToFloat1D | None = None, n: int = 100) -> _Tuple3[onp.Array1D[np.float32]]: ...
+    def bode(self: lti[npc.inexact32], /, w: onp.ToFloat1D | None = None, n: int = 100) -> Tuple3[onp.Array1D[np.float32]]: ...
 
     #
     @overload
@@ -289,7 +286,7 @@ class dlti(LinearTimeInvariant[_ZerosT_co, _PolesT_co, _DTT_co], Generic[_ZerosT
     def step(
         self, /, x0: ToFloatMax1D | None = None, t: onp.ToFloat1D | None = None, n: int | None = None
     ) -> tuple[onp.Array1D[np.float64], tuple[onp.Array2D[np.float64], ...]]: ...
-    def bode(self, /, w: onp.ToFloat1D | None = None, n: int = 100) -> _Tuple3[onp.Array1D[np.float64]]: ...
+    def bode(self, /, w: onp.ToFloat1D | None = None, n: int = 100) -> Tuple3[onp.Array1D[np.float64]]: ...
     def freqresp(
         self, /, w: onp.ToFloat1D | None = None, n: int = 10_000, whole: onp.ToBool = False
     ) -> tuple[onp.Array1D[np.float64], onp.Array1D[np.complex128]]: ...
@@ -1095,7 +1092,7 @@ def bode(
     n: int = 100,
 ) -> tuple[onp.Array1D[np.float64 | Any], onp.Array1D[np.float64], onp.Array1D[np.float64]]: ...
 @overload
-def bode(system: lti | _ToLTIInexact, w: onp.ToFloat1D | None = None, n: int = 100) -> _Tuple3[_Float1D]: ...
+def bode(system: lti | _ToLTIInexact, w: onp.ToFloat1D | None = None, n: int = 100) -> Tuple3[_Float1D]: ...
 
 #
 @overload
@@ -1145,9 +1142,9 @@ def dstep(
 @overload
 def dbode(
     system: dlti | _ToTFDiscInexact | _ToDLTI, w: onp.ToFloat1D | None = None, n: int = 100
-) -> _Tuple3[onp.Array1D[np.float64 | Any]]: ...
+) -> Tuple3[onp.Array1D[np.float64 | Any]]: ...
 @overload  # (A, B, C, D, dt), +complex
-def dbode(system: _ToSSDiscInexact, w: onp.ToFloat1D | None = None, n: int = 100) -> _Tuple3[onp.Array1D[np.float64 | Any]]: ...
+def dbode(system: _ToSSDiscInexact, w: onp.ToFloat1D | None = None, n: int = 100) -> Tuple3[onp.Array1D[np.float64 | Any]]: ...
 
 #
 @overload

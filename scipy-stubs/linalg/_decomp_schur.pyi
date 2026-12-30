@@ -7,13 +7,12 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import JustAnyShape, XPArray
+from scipy._typing import JustAnyShape, Tuple2, XPArray
 
 __all__ = ["rsf2csf", "schur"]
 
 ###
 
-type _Tuple2[T] = tuple[T, T]
 type _Tuple2i[T] = tuple[T, T, int]
 type _Tuple2iND[T] = tuple[T, T, onp.ArrayND[np.int64]]
 type _Tuple2iAny[T] = tuple[T, T, int | Any]
@@ -49,7 +48,7 @@ def schur[ArrayT: XPArray](
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
-) -> _Tuple2[ArrayT]: ...
+) -> Tuple2[ArrayT]: ...
 @overload  # array API
 def schur[ArrayT: XPArray](
     a: ArrayT,
@@ -68,7 +67,7 @@ def schur[Shape2T: tuple[int, int, *tuple[int, ...]]](
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
-) -> _Tuple2[onp.ArrayND[np.float64, Shape2T]]: ...
+) -> Tuple2[onp.ArrayND[np.float64, Shape2T]]: ...
 @overload  # ?d f64, sort=<given>  (workaround)
 def schur(
     a: onp.ArrayND[_as_f64, JustAnyShape],
@@ -107,7 +106,7 @@ def schur[Shape2T: tuple[int, int, *tuple[int, ...]]](
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
-) -> _Tuple2[onp.ArrayND[np.complex128, Shape2T]]: ...
+) -> Tuple2[onp.ArrayND[np.complex128, Shape2T]]: ...
 @overload  # ?d f64|c128, output="complex", sort=<given>  (workaround)
 def schur(
     a: onp.ArrayND[_as_inexact64, JustAnyShape],
@@ -146,7 +145,7 @@ def schur[Shape2T: tuple[int, int, *tuple[int, ...]]](
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
-) -> _Tuple2[onp.ArrayND[np.float32, Shape2T]]: ...
+) -> Tuple2[onp.ArrayND[np.float32, Shape2T]]: ...
 @overload  # ?d f32, sort=<given>  (workaround)
 def schur(
     a: onp.ArrayND[_as_f32, JustAnyShape],
@@ -185,7 +184,7 @@ def schur[Shape2T: tuple[int, int, *tuple[int, ...]]](
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
-) -> _Tuple2[onp.ArrayND[np.complex64, Shape2T]]: ...
+) -> Tuple2[onp.ArrayND[np.complex64, Shape2T]]: ...
 @overload  # ?d f32|inexact80, output="complex", sort=<given>  (workaround)
 def schur(
     a: onp.ArrayND[_as_f32_inexact80, JustAnyShape],
@@ -224,7 +223,7 @@ def schur[Shape2T: tuple[int, int, *tuple[int, ...]]](
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
-) -> _Tuple2[onp.ArrayND[np.complex128, Shape2T]]: ...
+) -> Tuple2[onp.ArrayND[np.complex128, Shape2T]]: ...
 @overload  # ?d c128, sort=<given>  (workaround)
 def schur(
     a: onp.ArrayND[npc.complexfloating128, JustAnyShape],
@@ -263,7 +262,7 @@ def schur[Shape2T: tuple[int, int, *tuple[int, ...]]](
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
-) -> _Tuple2[onp.ArrayND[np.complex64, Shape2T]]: ...
+) -> Tuple2[onp.ArrayND[np.complex64, Shape2T]]: ...
 @overload  # ?d c64, sort=<given>  (workaround)
 def schur(
     a: onp.ArrayND[np.complex64, JustAnyShape],
@@ -302,7 +301,7 @@ def schur[Shape2T: tuple[int, int, *tuple[int, ...]]](
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
-) -> _Tuple2[onp.ArrayND[np.complex128, Shape2T]]: ...
+) -> Tuple2[onp.ArrayND[np.complex128, Shape2T]]: ...
 @overload  # ?d c128|c160, sort=<given>  (workaround)
 def schur(
     a: onp.ArrayND[_as_c128, JustAnyShape],
@@ -341,7 +340,7 @@ def schur(
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
-) -> _Tuple2[onp.ArrayND[np.float64]]: ...
+) -> Tuple2[onp.ArrayND[np.float64]]: ...
 @overload  # ?d f64, sort=<given>
 def schur(
     a: onp.ToArrayND[float, _as_f64],
@@ -360,7 +359,7 @@ def schur(
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
-) -> _Tuple2[onp.ArrayND[np.complex128]]: ...
+) -> Tuple2[onp.ArrayND[np.complex128]]: ...
 @overload  # ?d f64|c128, output="complex", sort=<given>
 def schur(
     a: onp.ToArrayND[float, _as_inexact64],
@@ -379,7 +378,7 @@ def schur(
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
-) -> _Tuple2[onp.ArrayND[np.float32]]: ...
+) -> Tuple2[onp.ArrayND[np.float32]]: ...
 @overload  # ?d f32, sort=<given>
 def schur(
     a: onp.ToArrayND[np.float32, _as_f32],
@@ -398,7 +397,7 @@ def schur(
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
-) -> _Tuple2[onp.ArrayND[np.complex64]]: ...
+) -> Tuple2[onp.ArrayND[np.complex64]]: ...
 @overload  # ?d f32|inexact80, output="complex", sort=<given>
 def schur(
     a: onp.ToArrayND[np.float32, _as_f32_inexact80],
@@ -417,7 +416,7 @@ def schur(
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
-) -> _Tuple2[onp.ArrayND[np.complex128]]: ...
+) -> Tuple2[onp.ArrayND[np.complex128]]: ...
 @overload  # ?d c128, sort=<given>
 def schur(
     a: onp.ToArrayND[op.JustComplex, npc.complexfloating128],
@@ -436,7 +435,7 @@ def schur(
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
-) -> _Tuple2[onp.ArrayND[np.complex64]]: ...
+) -> Tuple2[onp.ArrayND[np.complex64]]: ...
 @overload  # ?d c64, sort=<given>
 def schur(
     a: onp.ToJustComplex64_ND,
@@ -455,7 +454,7 @@ def schur(
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
-) -> _Tuple2[onp.ArrayND[np.complex128]]: ...
+) -> Tuple2[onp.ArrayND[np.complex128]]: ...
 @overload  # ?d c128|c160, sort=<given>
 def schur(
     a: onp.ToArrayND[op.JustComplex, _as_c128],
@@ -474,7 +473,7 @@ def schur(
     overwrite_a: bool = False,
     sort: None = None,
     check_finite: bool = True,
-) -> _Tuple2[onp.ArrayND[np.float64 | Any]]: ...
+) -> Tuple2[onp.ArrayND[np.float64 | Any]]: ...
 @overload  # fallback, sort=<given>
 def schur(
     a: onp.ToComplexND,
@@ -499,14 +498,14 @@ def schur(
 
 # will raise for dtypes that don't have character code in `ilfdFD`
 @overload  # array API
-def rsf2csf[ArrayT: XPArray](T: ArrayT, Z: XPArray, check_finite: bool = True) -> _Tuple2[ArrayT]: ...
+def rsf2csf[ArrayT: XPArray](T: ArrayT, Z: XPArray, check_finite: bool = True) -> Tuple2[ArrayT]: ...
 @overload  # ?d c128|f64|c64|f32|i64|i32, ?d c128|f64|i64|i32
 def rsf2csf(
     T: onp.ToArrayND[complex, npc.inexact64 | npc.inexact32 | npc.integer64 | npc.integer32],
     Z: onp.ToArrayND[complex, npc.inexact64 | npc.integer64 | npc.integer32],
     check_finite: bool = True,
-) -> _Tuple2[onp.ArrayND[np.complex128]]: ...
+) -> Tuple2[onp.ArrayND[np.complex128]]: ...
 @overload  # ?d f32|c64, ?d f32|c64 -> c64
 def rsf2csf(
     T: onp.ToArrayND[npc.inexact32, npc.inexact32], Z: onp.ToArrayND[npc.inexact32, npc.inexact32], check_finite: bool = True
-) -> _Tuple2[onp.ArrayND[np.complex64]]: ...
+) -> Tuple2[onp.ArrayND[np.complex64]]: ...
