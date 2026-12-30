@@ -7,7 +7,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import Fn1
+from scipy._typing import Float1D, Fn1
 from scipy.optimize import Bounds, OptimizeResult as _OptimizeResult
 from scipy.optimize._differentiable_functions import _Workers
 from scipy.optimize._typing import FDMethod
@@ -16,13 +16,12 @@ from scipy.sparse.linalg import LinearOperator
 
 ###
 
-type _Float1D = onp.Array1D[np.float64]
 type _Float1ND = onp.Array[onp.AtLeast1D[Any], np.float64]
 
 type _LeastSquaresMethod = Literal["trf", "dogbox", "lm"]
 
 type _ToJac2D = onp.ToFloat2D | _spbase
-type _Fun1D[RT] = Fn1[_Float1D, RT]
+type _Fun1D[RT] = Fn1[Float1D, RT]
 type _JacFunction = _Fun1D[onp.ToFloat | onp.ToFloat1D | _ToJac2D | LinearOperator]
 type _ToJac = _JacFunction | FDMethod
 
@@ -32,7 +31,7 @@ type _XScaleMethod = Literal["jac"]
 type _XScale = onp.ToFloat | onp.ToFloatND | _XScaleMethod
 
 type _LossMethod = Literal["linear", "soft_l1", "huber", "cauchy", "arctan"]
-type _Loss = Callable[[_Float1D], onp.ArrayND[npc.floating]] | _LossMethod
+type _Loss = Callable[[Float1D], onp.ArrayND[npc.floating]] | _LossMethod
 
 type _ResidFunction = _Fun1D[onp.ToFloat1D | onp.ToFloat]
 
@@ -40,7 +39,7 @@ type _ResultStatus = Literal[-2, -1, 0, 1, 2, 3, 4]
 
 @type_check_only
 class _UserLossFunction(Protocol):
-    def __call__(self, x: _Float1D, /, *, cost_only: bool | None = None) -> onp.ToFloat1D: ...
+    def __call__(self, x: Float1D, /, *, cost_only: bool | None = None) -> onp.ToFloat1D: ...
 
 @type_check_only
 class _ImplementedLossFunction(Protocol):
@@ -50,17 +49,17 @@ class _ImplementedLossFunction(Protocol):
 class _Callback(Protocol):
     def __call__(self, /, *, intermediate_result: _OptimizeResult) -> Unused: ...
 
-type _ToCallback = _Callback | Callable[[_Float1D], Unused]
+type _ToCallback = _Callback | Callable[[Float1D], Unused]
 
 _MaskT_co = TypeVar("_MaskT_co", bound=npc.number, default=np.int_ | np.float64, covariant=True)
 
 @type_check_only
 class _BaseOptimizeResult(_OptimizeResult, Generic[_MaskT_co]):
-    x: _Float1D
+    x: Float1D
     cost: np.float64
-    fun: _Float1D
+    fun: Float1D
     jac: onp.Array2D[np.float64] | Any
-    grad: _Float1D
+    grad: Float1D
     optimality: np.float64
     active_mask: onp.Array1D[_MaskT_co]
     nfev: int
@@ -84,12 +83,12 @@ def call_minpack(
     x_scale: onp.ToFloat | _Float1ND,
     jac_method: _ToJac | None = None,
 ) -> _BaseOptimizeResult[np.int_]: ...
-def prepare_bounds(bounds: Iterable[onp.ToFloat | onp.ToFloat1D], n: SupportsIndex) -> tuple[_Float1D, _Float1D]: ...
+def prepare_bounds(bounds: Iterable[onp.ToFloat | onp.ToFloat1D], n: SupportsIndex) -> tuple[Float1D, Float1D]: ...
 def check_tolerance(
     ftol: onp.ToFloat | None, xtol: onp.ToFloat | None, gtol: onp.ToFloat | None, method: _LeastSquaresMethod
 ) -> tuple[onp.ToFloat, onp.ToFloat, onp.ToFloat]: ...
 def check_x_scale(x_scale: _XScale, x0: onp.ArrayND[npc.floating], method: _LeastSquaresMethod) -> _Float1ND: ...
-def check_jac_sparsity(jac_sparsity: _ToJac2D | None, m: int, n: int) -> _Float1D: ...
+def check_jac_sparsity(jac_sparsity: _ToJac2D | None, m: int, n: int) -> Float1D: ...
 
 #
 def huber(z: onp.Array1D[np.float64], rho: onp.Array2D[np.float64], cost_only: bool) -> None: ...

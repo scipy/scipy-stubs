@@ -12,7 +12,7 @@ import optype.numpy.compat as npc
 from ._linesearch import line_search_wolfe2 as line_search
 from ._typing import MethodAll, Solver
 from scipy._lib._util import _RichResult
-from scipy._typing import Fn1, Fn2, JustAnyShape, ToFloat0D
+from scipy._typing import Float1D, Float2D, Fn1, Fn2, JustAnyShape, ToFloat0D
 from scipy.sparse._base import _spbase
 from scipy.sparse.linalg import LinearOperator
 
@@ -43,14 +43,12 @@ __all__ = [
 
 type _Fn1[_XT, _YT] = Callable[Concatenate[_XT, ...], _YT]
 type _Fn1_0d[_YT] = _Fn1[float, _YT] | _Fn1[np.float64, _YT]
-type _Fn1_1d[_YT] = Fn1[_Float1D, _YT]
-type _Callback_1d = Callable[[_Float1D], Unused]
+type _Fn1_1d[_YT] = Fn1[Float1D, _YT]
+type _Callback_1d = Callable[[Float1D], Unused]
 type _DoesMap = Callable[[Callable[[Any], Any], Iterable[Any]], Iterable[Any]]
 
 type _Int1D = onp.Array1D[np.intp]
 type _Float = float | np.float64  # equivalent to `np.float64` in `numpy>=2.2`
-type _Float1D = onp.Array1D[np.float64]
-type _Float2D = onp.Array2D[np.float64]
 type _ToFloatingND = onp.ArrayND[npc.floating | npc.integer | np.bool]
 type _ToHess = onp.ToFloat | onp.ToFloatND | _spbase[Any, tuple[int, int]] | LinearOperator[Any, tuple[int, int]]
 type _ToNumber1D = onp.Array1D[npc.number | np.bool]
@@ -66,17 +64,17 @@ type _BracketInfo = tuple[
     int,  # funcalls
 ]  # fmt: skip
 type _WarnFlag = Literal[0, 1, 2, 3, 4]
-type _AllVecs = list[_Int1D | _Float1D]
+type _AllVecs = list[_Int1D | Float1D]
 
 _ResultValueT_co = TypeVar("_ResultValueT_co", default=Any, covariant=True)
-_XT_contra = TypeVar("_XT_contra", bound=_ToNumber1D, default=_Float1D, contravariant=True)
+_XT_contra = TypeVar("_XT_contra", bound=_ToNumber1D, default=Float1D, contravariant=True)
 _ValueT_co = TypeVar("_ValueT_co", bound=float | npc.floating, default=_Float, covariant=True)
-_JacT_co = TypeVar("_JacT_co", bound=onp.Array1D[npc.floating] | onp.Array2D[npc.floating], default=_Float1D, covariant=True)
+_JacT_co = TypeVar("_JacT_co", bound=onp.Array1D[npc.floating] | onp.Array2D[npc.floating], default=Float1D, covariant=True)
 
 @type_check_only
 class _DoesFMin(Protocol):
     def __call__(
-        self, func: _Fn1[_Float1D, float], x0: Any, /, *, args: _Args
+        self, func: _Fn1[Float1D, float], x0: Any, /, *, args: _Args
     ) -> onp.ArrayND[npc.floating] | tuple[Any, ...] | OptimizeResult: ...
 
 ###
@@ -157,10 +155,10 @@ def vecnorm(x: onp.ToComplexND, ord: onp.ToFloat = 2) -> onp.ToFloat | _ToFloati
 def approx_fhess_p(
     x0: onp.ToFloat | onp.ToFloat1D,
     p: onp.ToFloat,
-    fprime: _Fn1[_Float1D, _ToFloatingND],
+    fprime: _Fn1[Float1D, _ToFloatingND],
     epsilon: onp.ToFloat | _ToFloatingND,  # scalar or 1d ndarray
     *args: object,
-) -> _Float1D: ...
+) -> Float1D: ...
 
 #
 @overload  # full_output: False = ..., retall: False = ...
@@ -177,7 +175,7 @@ def fmin(
     retall: onp.ToFalse = 0,
     callback: _Callback_1d | None = None,
     initial_simplex: onp.ToFloat2D | None = None,
-) -> _Float1D: ...
+) -> Float1D: ...
 @overload  # full_output: False = ..., retall: True (keyword)
 def fmin(
     func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
@@ -193,7 +191,7 @@ def fmin(
     retall: onp.ToTrue,
     callback: _Callback_1d | None = None,
     initial_simplex: onp.ToFloat2D | None = None,
-) -> tuple[_Float1D, _AllVecs]: ...
+) -> tuple[Float1D, _AllVecs]: ...
 @overload  # full_output: True  (keyword), retall: False = ...
 def fmin(
     func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
@@ -209,7 +207,7 @@ def fmin(
     retall: onp.ToFalse = 0,
     callback: _Callback_1d | None = None,
     initial_simplex: onp.ToFloat2D | None = None,
-) -> tuple[_Float1D, np.float64, int, int, _WarnFlag]: ...  # x, fun, nit, nfev, status
+) -> tuple[Float1D, np.float64, int, int, _WarnFlag]: ...  # x, fun, nit, nfev, status
 @overload  # full_output: True  (keyword), retall: True
 def fmin(
     func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
@@ -225,7 +223,7 @@ def fmin(
     retall: onp.ToTrue,
     callback: _Callback_1d | None = None,
     initial_simplex: onp.ToFloat2D | None = None,
-) -> tuple[_Float1D, np.float64, int, int, _WarnFlag, _AllVecs]: ...  # x, fun, nit, nfev, status, allvecs
+) -> tuple[Float1D, np.float64, int, int, _WarnFlag, _AllVecs]: ...  # x, fun, nit, nfev, status, allvecs
 
 #
 @overload  # full_output: False = ..., retall: False = ...
@@ -246,7 +244,7 @@ def fmin_bfgs(
     c1: onp.ToFloat = 1e-4,
     c2: onp.ToFloat = 0.9,
     hess_inv0: onp.ToFloat2D | None = None,
-) -> _Float1D: ...
+) -> Float1D: ...
 @overload  # full_output: False = ..., retall: True  (keyword)
 def fmin_bfgs(
     f: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
@@ -266,7 +264,7 @@ def fmin_bfgs(
     c1: onp.ToFloat = 1e-4,
     c2: onp.ToFloat = 0.9,
     hess_inv0: onp.ToFloat2D | None = None,
-) -> tuple[_Float1D, _AllVecs]: ...
+) -> tuple[Float1D, _AllVecs]: ...
 @overload  # full_output: True (keyword), retall: False = ...
 def fmin_bfgs(
     f: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
@@ -286,7 +284,7 @@ def fmin_bfgs(
     c1: onp.ToFloat = 1e-4,
     c2: onp.ToFloat = 0.9,
     hess_inv0: onp.ToFloat2D | None = None,
-) -> tuple[_Float1D, _Float, _Float1D, _Float2D, int, int, _WarnFlag]: ...
+) -> tuple[Float1D, _Float, Float1D, Float2D, int, int, _WarnFlag]: ...
 @overload  # full_output: True (keyword), retall: True (keyword)
 def fmin_bfgs(
     f: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
@@ -306,7 +304,7 @@ def fmin_bfgs(
     c1: onp.ToFloat = 1e-4,
     c2: onp.ToFloat = 0.9,
     hess_inv0: onp.ToFloat2D | None = None,
-) -> tuple[_Float1D, _Float, _Float1D, _Float2D, int, int, _WarnFlag, _AllVecs]: ...
+) -> tuple[Float1D, _Float, Float1D, Float2D, int, int, _WarnFlag, _AllVecs]: ...
 
 #
 @overload  # full_output: False = ..., retall: False = ...
@@ -325,7 +323,7 @@ def fmin_cg(
     callback: _Callback_1d | None = None,
     c1: onp.ToFloat = 1e-4,
     c2: onp.ToFloat = 0.4,
-) -> _Float1D: ...
+) -> Float1D: ...
 @overload  # full_output: False = ..., retall: True  (keyword)
 def fmin_cg(
     f: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
@@ -343,7 +341,7 @@ def fmin_cg(
     callback: _Callback_1d | None = None,
     c1: onp.ToFloat = 1e-4,
     c2: onp.ToFloat = 0.4,
-) -> tuple[_Float1D, _AllVecs]: ...
+) -> tuple[Float1D, _AllVecs]: ...
 @overload  # full_output: True (keyword), retall: False = ...
 def fmin_cg(
     f: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
@@ -361,7 +359,7 @@ def fmin_cg(
     callback: _Callback_1d | None = None,
     c1: onp.ToFloat = 1e-4,
     c2: onp.ToFloat = 0.4,
-) -> tuple[_Float1D, _Float, int, int, _WarnFlag]: ...
+) -> tuple[Float1D, _Float, int, int, _WarnFlag]: ...
 @overload  # full_output: True (keyword), retall: True (keyword)
 def fmin_cg(
     f: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
@@ -379,13 +377,13 @@ def fmin_cg(
     callback: _Callback_1d | None = None,
     c1: onp.ToFloat = 1e-4,
     c2: onp.ToFloat = 0.4,
-) -> tuple[_Float1D, _Float, int, int, _WarnFlag, _AllVecs]: ...
+) -> tuple[Float1D, _Float, int, int, _WarnFlag, _AllVecs]: ...
 @overload  # full_output: False = ..., retall: False = ...
 def fmin_ncg(
     f: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     x0: onp.ToFloat | onp.ToFloat1D,
     fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND],
-    fhess_p: Fn2[_Float1D, _Float1D, onp.ToFloat | onp.ToFloat1D] | None = None,
+    fhess_p: Fn2[Float1D, Float1D, onp.ToFloat | onp.ToFloat1D] | None = None,
     fhess: _Fn1_1d[_ToHess] | None = None,
     args: _Args = (),
     avextol: onp.ToFloat = 1e-5,
@@ -397,13 +395,13 @@ def fmin_ncg(
     callback: _Callback_1d | None = None,
     c1: onp.ToFloat = 1e-4,
     c2: onp.ToFloat = 0.9,
-) -> _Float1D: ...
+) -> Float1D: ...
 @overload  # full_output: False = ..., retall: True  (keyword)
 def fmin_ncg(
     f: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     x0: onp.ToFloat | onp.ToFloat1D,
     fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND],
-    fhess_p: Fn2[_Float1D, _Float1D, onp.ToFloat | onp.ToFloat1D] | None = None,
+    fhess_p: Fn2[Float1D, Float1D, onp.ToFloat | onp.ToFloat1D] | None = None,
     fhess: _Fn1_1d[_ToHess] | None = None,
     args: _Args = (),
     avextol: onp.ToFloat = 1e-5,
@@ -416,13 +414,13 @@ def fmin_ncg(
     callback: _Callback_1d | None = None,
     c1: onp.ToFloat = 1e-4,
     c2: onp.ToFloat = 0.9,
-) -> tuple[_Float1D, _AllVecs]: ...
+) -> tuple[Float1D, _AllVecs]: ...
 @overload  # full_output: True (keyword), retall: False = ...
 def fmin_ncg(
     f: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     x0: onp.ToFloat | onp.ToFloat1D,
     fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND],
-    fhess_p: Fn2[_Float1D, _Float1D, onp.ToFloat | onp.ToFloat1D] | None = None,
+    fhess_p: Fn2[Float1D, Float1D, onp.ToFloat | onp.ToFloat1D] | None = None,
     fhess: _Fn1_1d[_ToHess] | None = None,
     args: _Args = (),
     avextol: onp.ToFloat = 1e-5,
@@ -435,13 +433,13 @@ def fmin_ncg(
     callback: _Callback_1d | None = None,
     c1: onp.ToFloat = 1e-4,
     c2: onp.ToFloat = 0.9,
-) -> tuple[_Float1D, _Float, int, int, int, _WarnFlag]: ...
+) -> tuple[Float1D, _Float, int, int, int, _WarnFlag]: ...
 @overload  # full_output: True (keyword), retall: True (keyword)
 def fmin_ncg(
     f: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
     x0: onp.ToFloat | onp.ToFloat1D,
     fprime: _Fn1_1d[onp.ToFloat | onp.ToFloatND],
-    fhess_p: Fn2[_Float1D, _Float1D, onp.ToFloat | onp.ToFloat1D] | None = None,
+    fhess_p: Fn2[Float1D, Float1D, onp.ToFloat | onp.ToFloat1D] | None = None,
     fhess: _Fn1_1d[_ToHess] | None = None,
     args: _Args = (),
     avextol: onp.ToFloat = 1e-5,
@@ -454,7 +452,7 @@ def fmin_ncg(
     callback: _Callback_1d | None = None,
     c1: onp.ToFloat = 1e-4,
     c2: onp.ToFloat = 0.9,
-) -> tuple[_Float1D, _Float, int, int, int, _WarnFlag, _AllVecs]: ...
+) -> tuple[Float1D, _Float, int, int, int, _WarnFlag, _AllVecs]: ...
 
 #
 @overload  # full_output: False = ..., retall: False = ...
@@ -471,7 +469,7 @@ def fmin_powell(
     retall: onp.ToFalse = 0,
     callback: _Callback_1d | None = None,
     direc: onp.ToFloat2D | None = None,
-) -> _Float1D: ...
+) -> Float1D: ...
 @overload  # full_output: False = ..., retall: True  (keyword)
 def fmin_powell(
     func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
@@ -487,7 +485,7 @@ def fmin_powell(
     retall: onp.ToTrue,
     callback: _Callback_1d | None = None,
     direc: onp.ToFloat2D | None = None,
-) -> tuple[_Float1D, _AllVecs]: ...
+) -> tuple[Float1D, _AllVecs]: ...
 @overload  # full_output: True (keyword), retall: False = ...
 def fmin_powell(
     func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
@@ -503,7 +501,7 @@ def fmin_powell(
     retall: onp.ToFalse = 0,
     callback: _Callback_1d | None = None,
     direc: onp.ToFloat2D | None = None,
-) -> tuple[_Float1D, _Float, _Float2D, int, int, _WarnFlag]: ...
+) -> tuple[Float1D, _Float, Float2D, int, int, _WarnFlag]: ...
 @overload  # full_output: True (keyword), retall: True (keyword)
 def fmin_powell(
     func: _Fn1_1d[onp.ToFloat | onp.ToFloat1D],
@@ -519,7 +517,7 @@ def fmin_powell(
     retall: onp.ToTrue,
     callback: _Callback_1d | None = None,
     direc: onp.ToFloat2D | None = None,
-) -> tuple[_Float1D, _Float, _Float2D, int, int, _WarnFlag, _AllVecs]: ...
+) -> tuple[Float1D, _Float, Float2D, int, int, _WarnFlag, _AllVecs]: ...
 
 #
 @overload  # full_output: False = ...
@@ -778,7 +776,7 @@ def show_options(solver: Solver | None = None, method: MethodAll | None = None, 
 @overload
 def approx_fprime(
     xk: onp.ToFloat1D, f: _Fn1_1d[onp.ToFloat64], epsilon: onp.ToFloat | onp.ToFloat1D = ..., *args: object
-) -> _Float1D: ...
+) -> Float1D: ...
 @overload  # f: ?d  (workaround)
 def approx_fprime(
     xk: onp.ToFloat1D,
@@ -791,7 +789,7 @@ def approx_fprime(
 @overload
 def approx_fprime(
     xk: onp.ToFloat1D, f: _Fn1_1d[onp.ToFloat64_1D], epsilon: onp.ToFloat | onp.ToFloat1D = ..., *args: object
-) -> _Float2D: ...
+) -> Float2D: ...
 
 #
 @overload

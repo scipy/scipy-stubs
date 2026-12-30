@@ -6,11 +6,9 @@ from typing import Any, Literal, LiteralString, NewType, overload
 import numpy as np
 import optype.numpy as onp
 
-__all__ = ["bisplev", "bisplrep", "insert", "spalde", "splantider", "splder", "splev", "splint", "splprep", "splrep", "sproot"]
+from scipy._typing import Float1D, Float2D, FloatND
 
-type _Float1D = onp.Array1D[np.float64]
-type _Float2D = onp.Array2D[np.float64]
-type _FloatND = onp.ArrayND[np.float64]
+__all__ = ["bisplev", "bisplrep", "insert", "spalde", "splantider", "splder", "splev", "splint", "splprep", "splrep", "sproot"]
 
 type _Task = Literal[-1, 0, 1]
 type _Ext = Literal[0, 1, 2, 3]
@@ -19,11 +17,11 @@ type _Ext = Literal[0, 1, 2, 3]
 type _ToTCK = Sequence[onp.ToFloat1D | onp.ToFloat2D | int]
 
 # `(t, c, k)`
-type _OutTCK1 = tuple[_Float1D, _Float1D, int]
+type _OutTCK1 = tuple[Float1D, Float1D, int]
 # `[tx, ty, c, kx, ky]`
 type _OutTCK2 = list[Any]
 # `([t, c, k], u)`
-type _OutTCKU1 = tuple[_TCKList, _Float1D]
+type _OutTCKU1 = tuple[_TCKList, Float1D]
 
 ###
 
@@ -130,7 +128,7 @@ def splrep(
 ) -> tuple[_OutTCK1, float, int, LiteralString]: ...
 
 #
-def splev(x: onp.ToFloatND, tck: _ToTCK, der: int = 0, ext: _Ext = 0) -> _FloatND: ...
+def splev(x: onp.ToFloatND, tck: _ToTCK, der: int = 0, ext: _Ext = 0) -> FloatND: ...
 
 #
 @overload  # full_output: falsy
@@ -139,15 +137,15 @@ def splint(a: onp.ToFloat, b: onp.ToFloat, tck: _ToTCK, full_output: onp.ToFalse
 def splint(a: onp.ToFloat, b: onp.ToFloat, tck: _ToTCK, full_output: onp.ToTrue) -> tuple[float | list[float], None]: ...
 
 #
-def sproot(tck: _ToTCK, mest: int = 10) -> _Float1D | list[_Float1D]: ...
+def sproot(tck: _ToTCK, mest: int = 10) -> Float1D | list[Float1D]: ...
 
 #
 @overload  # x: 1-d
-def spalde(x: onp.ToFloatStrict1D, tck: _ToTCK) -> _Float1D: ...
+def spalde(x: onp.ToFloatStrict1D, tck: _ToTCK) -> Float1D: ...
 @overload  # x: 2-d
-def spalde(x: onp.ToFloatStrict2D, tck: _ToTCK) -> list[_Float1D]: ...
+def spalde(x: onp.ToFloatStrict2D, tck: _ToTCK) -> list[Float1D]: ...
 @overload  # x: {1,2}-d
-def spalde(x: onp.ToFloat1D | onp.ToFloat2D, tck: _ToTCK) -> _Float1D | list[_Float1D]: ...
+def spalde(x: onp.ToFloat1D | onp.ToFloat2D, tck: _ToTCK) -> Float1D | list[Float1D]: ...
 
 #
 @overload  # full_output: falsy = ...
@@ -222,9 +220,9 @@ def bisplrep(
 @overload
 def bisplev(x: onp.ToFloat, y: onp.ToFloat, tck: _ToTCK, dx: onp.ToInt = 0, dy: onp.ToInt = 0) -> np.float64: ...
 @overload
-def bisplev(x: onp.ToFloat, y: onp.ToFloat1D, tck: _ToTCK, dx: onp.ToInt = 0, dy: onp.ToInt = 0) -> _Float1D: ...
+def bisplev(x: onp.ToFloat, y: onp.ToFloat1D, tck: _ToTCK, dx: onp.ToInt = 0, dy: onp.ToInt = 0) -> Float1D: ...
 @overload
-def bisplev(x: onp.ToFloat1D, y: onp.ToFloat | onp.ToFloat1D, tck: _ToTCK, dx: onp.ToInt = 0, dy: onp.ToInt = 0) -> _Float2D: ...
+def bisplev(x: onp.ToFloat1D, y: onp.ToFloat | onp.ToFloat1D, tck: _ToTCK, dx: onp.ToInt = 0, dy: onp.ToInt = 0) -> Float2D: ...
 
 #
 def dblint(xa: onp.ToFloat, xb: onp.ToFloat, ya: onp.ToFloat, yb: onp.ToFloat, tck: _ToTCK) -> float: ...

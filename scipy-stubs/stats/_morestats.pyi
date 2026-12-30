@@ -15,7 +15,7 @@ from ._distn_infrastructure import rv_continuous_frozen
 from ._resampling import MonteCarloMethod, PermutationMethod
 from ._stats_py import SignificanceResult
 from ._typing import Alternative, BunchMixin, NanPolicy
-from scipy._typing import JustAnyShape, Tuple2, Tuple3, XPArray
+from scipy._typing import Float1D, JustAnyShape, Tuple2, Tuple3, XPArray
 from scipy.optimize import OptimizeResult
 
 __all__ = [
@@ -68,8 +68,6 @@ type _AsF64_ND = onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool]
 
 type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]  # workaround for pyright on numpy<2.1
 type _XPOrFloat = XPArray | op.Just[float] | op.JustInt
-
-type _Float1D = onp.Array1D[np.float64]
 
 type _KStatOrder = Literal[1, 2, 3, 4]
 type _CenterMethod = Literal["mean", "median", "trimmed"]
@@ -374,7 +372,7 @@ def probplot[ScalarT: npc.floating | npc.integer | np.bool](
     fit: Literal[True] = True,
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> tuple[tuple[_Float1D, onp.ArrayND[ScalarT]], Tuple3[np.float64]]: ...
+) -> tuple[tuple[Float1D, onp.ArrayND[ScalarT]], Tuple3[np.float64]]: ...
 @overload  # +f64, fit=False
 def probplot[ScalarT: npc.floating | npc.integer | np.bool](
     x: onp.ToArrayND[ScalarT, ScalarT],
@@ -384,7 +382,7 @@ def probplot[ScalarT: npc.floating | npc.integer | np.bool](
     fit: Literal[False],
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> tuple[_Float1D, onp.ArrayND[ScalarT]]: ...
+) -> tuple[Float1D, onp.ArrayND[ScalarT]]: ...
 @overload  # +f64, sparams
 def probplot[ScalarT: npc.floating | npc.integer | np.bool](
     x: onp.ToArrayND[ScalarT, ScalarT],
@@ -393,7 +391,7 @@ def probplot[ScalarT: npc.floating | npc.integer | np.bool](
     fit: Literal[True] = True,
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> tuple[tuple[_Float1D, onp.ArrayND[ScalarT]], Tuple3[np.float64]]: ...
+) -> tuple[tuple[Float1D, onp.ArrayND[ScalarT]], Tuple3[np.float64]]: ...
 @overload  # +f64, sparams, fit=False
 def probplot[ScalarT: npc.floating | npc.integer | np.bool](
     x: onp.ToArrayND[ScalarT, ScalarT],
@@ -403,7 +401,7 @@ def probplot[ScalarT: npc.floating | npc.integer | np.bool](
     fit: Literal[False],
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> tuple[_Float1D, onp.ArrayND[ScalarT]]: ...
+) -> tuple[Float1D, onp.ArrayND[ScalarT]]: ...
 @overload  # ~f64
 def probplot(
     x: onp.ToJustFloat64_ND,
@@ -412,7 +410,7 @@ def probplot(
     fit: Literal[True] = True,
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> tuple[tuple[_Float1D, onp.ArrayND[np.float64]], Tuple3[np.float64]]: ...
+) -> tuple[tuple[Float1D, onp.ArrayND[np.float64]], Tuple3[np.float64]]: ...
 @overload  # ~f64, fit=False
 def probplot(
     x: onp.ToJustFloat64_ND,
@@ -422,7 +420,7 @@ def probplot(
     fit: Literal[False],
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> tuple[_Float1D, onp.ArrayND[np.float64]]: ...
+) -> tuple[Float1D, onp.ArrayND[np.float64]]: ...
 @overload  # ~f64, sparams
 def probplot(
     x: onp.ToJustFloat64_ND,
@@ -431,7 +429,7 @@ def probplot(
     fit: Literal[True] = True,
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> tuple[tuple[_Float1D, onp.ArrayND[np.float64]], Tuple3[np.float64]]: ...
+) -> tuple[tuple[Float1D, onp.ArrayND[np.float64]], Tuple3[np.float64]]: ...
 @overload  # ~f64, sparams, fit=False
 def probplot(
     x: onp.ToJustFloat64_ND,
@@ -441,7 +439,7 @@ def probplot(
     fit: Literal[False],
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> tuple[_Float1D, onp.ArrayND[np.float64]]: ...
+) -> tuple[Float1D, onp.ArrayND[np.float64]]: ...
 @overload  # fallback
 def probplot(
     x: onp.ToFloat | onp.ToFloatND,
@@ -450,7 +448,7 @@ def probplot(
     fit: Literal[True] = True,
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> tuple[tuple[_Float1D, onp.ArrayND[np.float64 | Any]], Tuple3[np.float64]]: ...
+) -> tuple[tuple[Float1D, onp.ArrayND[np.float64 | Any]], Tuple3[np.float64]]: ...
 @overload  # fallback, fit=False
 def probplot(
     x: onp.ToFloat | onp.ToFloatND,
@@ -460,7 +458,7 @@ def probplot(
     fit: Literal[False],
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> tuple[_Float1D, onp.ArrayND[np.float64 | Any]]: ...
+) -> tuple[Float1D, onp.ArrayND[np.float64 | Any]]: ...
 @overload  # fallback, sparams
 def probplot(
     x: onp.ToFloat | onp.ToFloatND,
@@ -469,7 +467,7 @@ def probplot(
     fit: Literal[True] = True,
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> tuple[tuple[_Float1D, onp.ArrayND[np.float64 | Any]], Tuple3[np.float64]]: ...
+) -> tuple[tuple[Float1D, onp.ArrayND[np.float64 | Any]], Tuple3[np.float64]]: ...
 @overload  # fallback, sparams, fit=False
 def probplot(
     x: onp.ToFloat | onp.ToFloatND,
@@ -479,7 +477,7 @@ def probplot(
     fit: Literal[False],
     plot: _CanPlotText | ModuleType | None = None,
     rvalue: bool = False,
-) -> tuple[_Float1D, onp.ArrayND[np.float64 | Any]]: ...
+) -> tuple[Float1D, onp.ArrayND[np.float64 | Any]]: ...
 
 #
 def ppcc_max(
@@ -773,7 +771,7 @@ def boxcox(
     optimizer: _MinFun1D | None = None,
     *,
     nan_policy: NanPolicy = "propagate",
-) -> tuple[_Float1D, np.float64]: ...
+) -> tuple[Float1D, np.float64]: ...
 @overload
 def boxcox[ShapeT: tuple[int, ...]](
     x: onp.ArrayND[np.float64 | npc.integer | np.bool, ShapeT],
@@ -813,17 +811,15 @@ def boxcox(  # the weird shape-type is a workaround for a bug in pyright's overl
 @overload
 def boxcox(
     x: onp.ToFloat1D, lmbda: None, alpha: float, optimizer: _MinFun1D | None = None, *, nan_policy: NanPolicy = "propagate"
-) -> tuple[_Float1D, np.float64, Tuple2[float]]: ...
+) -> tuple[Float1D, np.float64, Tuple2[float]]: ...
 @overload
 def boxcox(
     x: onp.ToFloat1D, lmbda: None = None, *, alpha: float, optimizer: _MinFun1D | None = None, nan_policy: NanPolicy = "propagate"
-) -> tuple[_Float1D, np.float64, Tuple2[float]]: ...
+) -> tuple[Float1D, np.float64, Tuple2[float]]: ...
 
 #
 @overload  # +f64, lmbda=None
-def yeojohnson(
-    x: onp.ToFloat64_1D, lmbda: None = None, *, nan_policy: NanPolicy = "propagate"
-) -> tuple[_Float1D, np.float64]: ...
+def yeojohnson(x: onp.ToFloat64_1D, lmbda: None = None, *, nan_policy: NanPolicy = "propagate") -> tuple[Float1D, np.float64]: ...
 @overload  # ~f80, lmbda=None
 def yeojohnson(
     x: onp.ToJustLongDouble1D, lmbda: None = None, *, nan_policy: NanPolicy = "propagate"

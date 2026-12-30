@@ -5,7 +5,7 @@ from typing import Literal, overload
 import numpy as np
 import optype.numpy as onp
 
-from scipy._typing import CanStack, XPArray
+from scipy._typing import CanStack, Float1D, Float2D, XPArray
 
 __all__ = [
     "barthann",
@@ -39,8 +39,6 @@ __all__ = [
 ###
 
 type _Float64_0D = onp.Array0D[np.float64]
-type _Float64_1D = onp.Array1D[np.float64]
-type _Float64_2D = onp.Array2D[np.float64]
 
 type _DeviceNP = Literal["cpu"]
 type _Norm = Literal[2, "approximate", "subsample"]
@@ -59,7 +57,7 @@ type _ToWindow = (
 @overload
 def get_window(
     window: _ToWindow, Nx: onp.ToJustInt, fftbins: bool = True, *, xp: None = None, device: _DeviceNP | None = None
-) -> _Float64_1D: ...
+) -> Float1D: ...
 @overload
 def get_window[ArrayT](
     window: _ToWindow, Nx: onp.ToJustInt, fftbins: bool = True, *, xp: CanStack[ArrayT], device: object | None = None
@@ -71,7 +69,7 @@ def get_window(
 
 #
 @overload
-def barthann(M: onp.ToJustInt, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None) -> _Float64_1D: ...
+def barthann(M: onp.ToJustInt, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None) -> Float1D: ...
 @overload
 def barthann[ArrayT](M: onp.ToJustInt, sym: bool = True, *, xp: CanStack[ArrayT], device: object | None = None) -> ArrayT: ...
 @overload
@@ -79,7 +77,7 @@ def barthann(M: onp.ToJustInt, sym: bool = True, *, xp: ModuleType, device: Inco
 
 #
 @overload
-def bartlett(M: onp.ToJustInt, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None) -> _Float64_1D: ...
+def bartlett(M: onp.ToJustInt, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None) -> Float1D: ...
 @overload
 def bartlett[ArrayT](M: onp.ToJustInt, sym: bool = True, *, xp: CanStack[ArrayT], device: object | None = None) -> ArrayT: ...
 @overload
@@ -87,7 +85,7 @@ def bartlett(M: onp.ToJustInt, sym: bool = True, *, xp: ModuleType, device: Inco
 
 #
 @overload
-def blackman(M: onp.ToJustInt, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None) -> _Float64_1D: ...
+def blackman(M: onp.ToJustInt, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None) -> Float1D: ...
 @overload
 def blackman[ArrayT](M: onp.ToJustInt, sym: bool = True, *, xp: CanStack[ArrayT], device: object | None = None) -> ArrayT: ...
 @overload
@@ -95,7 +93,7 @@ def blackman(M: onp.ToJustInt, sym: bool = True, *, xp: ModuleType, device: Inco
 
 #
 @overload
-def blackmanharris(M: onp.ToJustInt, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None) -> _Float64_1D: ...
+def blackmanharris(M: onp.ToJustInt, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None) -> Float1D: ...
 @overload
 def blackmanharris[ArrayT](
     M: onp.ToJustInt, sym: bool = True, *, xp: CanStack[ArrayT], device: object | None = None
@@ -105,7 +103,7 @@ def blackmanharris(M: onp.ToJustInt, sym: bool = True, *, xp: ModuleType, device
 
 #
 @overload
-def bohman(M: onp.ToJustInt, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None) -> _Float64_1D: ...
+def bohman(M: onp.ToJustInt, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None) -> Float1D: ...
 @overload
 def bohman[ArrayT](M: onp.ToJustInt, sym: bool = True, *, xp: CanStack[ArrayT], device: object | None = None) -> ArrayT: ...
 @overload
@@ -113,7 +111,7 @@ def bohman(M: onp.ToJustInt, sym: bool = True, *, xp: ModuleType, device: Incomp
 
 #
 @overload
-def boxcar(M: onp.ToJustInt, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None) -> _Float64_1D: ...
+def boxcar(M: onp.ToJustInt, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None) -> Float1D: ...
 @overload
 def boxcar[ArrayT](M: onp.ToJustInt, sym: bool = True, *, xp: CanStack[ArrayT], device: object | None = None) -> ArrayT: ...
 @overload
@@ -121,7 +119,7 @@ def boxcar(M: onp.ToJustInt, sym: bool = True, *, xp: ModuleType, device: Incomp
 
 #
 @overload
-def cosine(M: onp.ToJustInt, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None) -> _Float64_1D: ...
+def cosine(M: onp.ToJustInt, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None) -> Float1D: ...
 @overload
 def cosine[ArrayT](M: onp.ToJustInt, sym: bool = True, *, xp: CanStack[ArrayT], device: object | None = None) -> ArrayT: ...
 @overload
@@ -129,7 +127,7 @@ def cosine(M: onp.ToJustInt, sym: bool = True, *, xp: ModuleType, device: Incomp
 
 #
 @overload
-def flattop(M: onp.ToJustInt, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None) -> _Float64_1D: ...
+def flattop(M: onp.ToJustInt, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None) -> Float1D: ...
 @overload
 def flattop[ArrayT](M: onp.ToJustInt, sym: bool = True, *, xp: CanStack[ArrayT], device: object | None = None) -> ArrayT: ...
 @overload
@@ -137,7 +135,7 @@ def flattop(M: onp.ToJustInt, sym: bool = True, *, xp: ModuleType, device: Incom
 
 #
 @overload
-def hamming(M: onp.ToJustInt, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None) -> _Float64_1D: ...
+def hamming(M: onp.ToJustInt, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None) -> Float1D: ...
 @overload
 def hamming[ArrayT](M: onp.ToJustInt, sym: bool = True, *, xp: CanStack[ArrayT], device: object | None = None) -> ArrayT: ...
 @overload
@@ -145,7 +143,7 @@ def hamming(M: onp.ToJustInt, sym: bool = True, *, xp: ModuleType, device: Incom
 
 #
 @overload
-def hann(M: onp.ToJustInt, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None) -> _Float64_1D: ...
+def hann(M: onp.ToJustInt, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None) -> Float1D: ...
 @overload
 def hann[ArrayT](M: onp.ToJustInt, sym: bool = True, *, xp: CanStack[ArrayT], device: object | None = None) -> ArrayT: ...
 @overload
@@ -153,7 +151,7 @@ def hann(M: onp.ToJustInt, sym: bool = True, *, xp: ModuleType, device: Incomple
 
 #
 @overload
-def lanczos(M: onp.ToJustInt, *, sym: bool = True, xp: None = None, device: _DeviceNP | None = None) -> _Float64_1D: ...
+def lanczos(M: onp.ToJustInt, *, sym: bool = True, xp: None = None, device: _DeviceNP | None = None) -> Float1D: ...
 @overload
 def lanczos[ArrayT](M: onp.ToJustInt, *, sym: bool = True, xp: CanStack[ArrayT], device: object | None = None) -> ArrayT: ...
 @overload
@@ -161,7 +159,7 @@ def lanczos(M: onp.ToJustInt, *, sym: bool = True, xp: ModuleType, device: Incom
 
 #
 @overload
-def nuttall(M: onp.ToJustInt, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None) -> _Float64_1D: ...
+def nuttall(M: onp.ToJustInt, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None) -> Float1D: ...
 @overload
 def nuttall[ArrayT](M: onp.ToJustInt, sym: bool = True, *, xp: CanStack[ArrayT], device: object | None = None) -> ArrayT: ...
 @overload
@@ -169,7 +167,7 @@ def nuttall(M: onp.ToJustInt, sym: bool = True, *, xp: ModuleType, device: Incom
 
 #
 @overload
-def parzen(M: onp.ToJustInt, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None) -> _Float64_1D: ...
+def parzen(M: onp.ToJustInt, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None) -> Float1D: ...
 @overload
 def parzen[ArrayT](M: onp.ToJustInt, sym: bool = True, *, xp: CanStack[ArrayT], device: object | None = None) -> ArrayT: ...
 @overload
@@ -177,7 +175,7 @@ def parzen(M: onp.ToJustInt, sym: bool = True, *, xp: ModuleType, device: Incomp
 
 #
 @overload
-def triang(M: onp.ToJustInt, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None) -> _Float64_1D: ...
+def triang(M: onp.ToJustInt, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None) -> Float1D: ...
 @overload
 def triang[ArrayT](M: onp.ToJustInt, sym: bool = True, *, xp: CanStack[ArrayT], device: object | None = None) -> ArrayT: ...
 @overload
@@ -187,7 +185,7 @@ def triang(M: onp.ToJustInt, sym: bool = True, *, xp: ModuleType, device: Incomp
 @overload
 def chebwin(
     M: onp.ToJustInt, at: onp.ToFloat64, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None
-) -> _Float64_1D: ...
+) -> Float1D: ...
 @overload
 def chebwin[ArrayT](
     M: onp.ToJustInt, at: onp.ToFloat64, sym: bool = True, *, xp: CanStack[ArrayT], device: object | None = None
@@ -201,7 +199,7 @@ def chebwin(
 @overload
 def gaussian(
     M: onp.ToJustInt, std: onp.ToFloat64, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None
-) -> _Float64_1D: ...
+) -> Float1D: ...
 @overload
 def gaussian[ArrayT](
     M: onp.ToJustInt, std: onp.ToFloat64, sym: bool = True, *, xp: CanStack[ArrayT], device: object | None = None
@@ -215,7 +213,7 @@ def gaussian(
 @overload
 def general_hamming(
     M: onp.ToJustInt, alpha: onp.ToFloat64, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None
-) -> _Float64_1D: ...
+) -> Float1D: ...
 @overload
 def general_hamming[ArrayT](
     M: onp.ToJustInt, alpha: onp.ToFloat64, sym: bool = True, *, xp: CanStack[ArrayT], device: object | None = None
@@ -229,7 +227,7 @@ def general_hamming(
 @overload
 def kaiser(
     M: onp.ToJustInt, beta: onp.ToFloat64, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None
-) -> _Float64_1D: ...
+) -> Float1D: ...
 @overload
 def kaiser[ArrayT](
     M: onp.ToJustInt, beta: onp.ToFloat64, sym: bool = True, *, xp: CanStack[ArrayT], device: object | None = None
@@ -243,7 +241,7 @@ def kaiser(
 @overload
 def kaiser_bessel_derived(
     M: onp.ToJustInt, beta: onp.ToFloat64, *, sym: bool = True, xp: None = None, device: _DeviceNP | None = None
-) -> _Float64_1D: ...
+) -> Float1D: ...
 @overload
 def kaiser_bessel_derived[ArrayT](
     M: onp.ToJustInt, beta: onp.ToFloat64, *, sym: bool = True, xp: CanStack[ArrayT], device: object | None = None
@@ -257,7 +255,7 @@ def kaiser_bessel_derived(
 @overload
 def tukey(
     M: onp.ToJustInt, alpha: onp.ToFloat64 = 0.5, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None
-) -> _Float64_1D: ...
+) -> Float1D: ...
 @overload
 def tukey[ArrayT](
     M: onp.ToJustInt, alpha: onp.ToFloat64 = 0.5, sym: bool = True, *, xp: CanStack[ArrayT], device: object | None = None
@@ -271,7 +269,7 @@ def tukey(
 @overload  # array API
 def general_cosine[ArrayT: XPArray](M: onp.ToJustInt, a: ArrayT, sym: bool = True) -> ArrayT: ...
 @overload
-def general_cosine(M: onp.ToJustInt, a: onp.ToFloat1D, sym: bool = True) -> _Float64_1D: ...
+def general_cosine(M: onp.ToJustInt, a: onp.ToFloat1D, sym: bool = True) -> Float1D: ...
 
 #
 @overload
@@ -283,7 +281,7 @@ def exponential(
     *,
     xp: None = None,
     device: _DeviceNP | None = None,
-) -> _Float64_1D: ...
+) -> Float1D: ...
 @overload
 def exponential[ArrayT](
     M: onp.ToJustInt,
@@ -309,7 +307,7 @@ def exponential(
 @overload
 def general_gaussian(
     M: onp.ToJustInt, p: onp.ToFloat64, sig: onp.ToFloat64, sym: bool = True, *, xp: None = None, device: _DeviceNP | None = None
-) -> _Float64_1D: ...
+) -> Float1D: ...
 @overload
 def general_gaussian[ArrayT](
     M: onp.ToJustInt,
@@ -336,7 +334,7 @@ def taylor(
     *,
     xp: None = None,
     device: _DeviceNP | None = None,
-) -> _Float64_1D: ...
+) -> Float1D: ...
 @overload
 def taylor[ArrayT](
     M: onp.ToJustInt,
@@ -372,7 +370,7 @@ def dpss(
     *,
     xp: None = None,
     device: _DeviceNP | None = None,
-) -> _Float64_1D: ...
+) -> Float1D: ...
 @overload  # Kmax=None, return_ratios=True, /
 def dpss(
     M: onp.ToJustInt,
@@ -384,7 +382,7 @@ def dpss(
     *,
     xp: None = None,
     device: _DeviceNP | None = None,
-) -> tuple[_Float64_1D, _Float64_0D]: ...
+) -> tuple[Float1D, _Float64_0D]: ...
 @overload  # Kmax=None, *, return_ratios=True
 def dpss(
     M: onp.ToJustInt,
@@ -396,7 +394,7 @@ def dpss(
     return_ratios: Literal[True],
     xp: None = None,
     device: _DeviceNP | None = None,
-) -> tuple[_Float64_1D, _Float64_0D]: ...
+) -> tuple[Float1D, _Float64_0D]: ...
 @overload  # Kmax, return_ratios=False
 def dpss(
     M: onp.ToJustInt,
@@ -408,7 +406,7 @@ def dpss(
     *,
     xp: None = None,
     device: _DeviceNP | None = None,
-) -> _Float64_2D: ...
+) -> Float2D: ...
 @overload  # Kmax, return_ratios=True, /
 def dpss(
     M: onp.ToJustInt,
@@ -420,7 +418,7 @@ def dpss(
     *,
     xp: None = None,
     device: _DeviceNP | None = None,
-) -> tuple[_Float64_2D, _Float64_1D]: ...
+) -> tuple[Float2D, Float1D]: ...
 @overload  # Kmax, *, return_ratios=True
 def dpss(
     M: onp.ToJustInt,
@@ -432,7 +430,7 @@ def dpss(
     return_ratios: Literal[True],
     xp: None = None,
     device: _DeviceNP | None = None,
-) -> tuple[_Float64_2D, _Float64_1D]: ...
+) -> tuple[Float2D, Float1D]: ...
 @overload  # xp: CanStack, return_ratios=True
 def dpss[ArrayT](
     M: onp.ToJustInt,

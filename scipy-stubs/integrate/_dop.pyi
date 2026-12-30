@@ -5,15 +5,16 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import Float1D
+
 ###
 
 type _VecI32 = onp.Array1D[np.int32]
-type _VecF64 = onp.Array1D[np.float64]
 
 # (x, y) -> f
-type _FnCallback = Callable[Concatenate[float, _VecF64, ...], onp.ArrayND[npc.floating]]
+type _FnCallback = Callable[Concatenate[float, Float1D, ...], onp.ArrayND[npc.floating]]
 # (nr, xold, x, y, con, icomp[, nd]) -> irtn
-type _FnSolOut = Callable[Concatenate[int, float, float, _VecF64, _VecF64, _VecI32, ...], int]
+type _FnSolOut = Callable[Concatenate[int, float, float, Float1D, Float1D, _VecI32, ...], int]
 
 @type_check_only
 @final
@@ -23,18 +24,18 @@ class _fortran_dop(Protocol):
         /,
         fcn: _FnCallback,
         x: float,
-        y: _VecF64,
+        y: Float1D,
         xend: float,
-        rtol: _VecF64,
-        atol: _VecF64,
+        rtol: Float1D,
+        atol: Float1D,
         solout: _FnSolOut,
         iout: int,
-        work: _VecF64,
+        work: Float1D,
         iwork: _VecI32,
         fcn_extra_args: tuple[object, ...] = (),
         overwrite_y: bool | Literal[0, 1] = 0,
         solout_extra_args: tuple[object, ...] = (),
-    ) -> tuple[float, _VecF64, _VecI32, int]: ...  # (x, y, iwork, idid)
+    ) -> tuple[float, Float1D, _VecI32, int]: ...  # (x, y, iwork, idid)
 
 ###
 

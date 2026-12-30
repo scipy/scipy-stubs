@@ -7,7 +7,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._expm_frechet import expm_cond, expm_frechet
-from scipy._typing import JustAnyShape, XPArray
+from scipy._typing import ComplexND, FloatND, JustAnyShape, XPArray
 
 __all__ = [
     "coshm",
@@ -33,9 +33,6 @@ __all__ = [
 type _Func1D[ComplexT: npc.complexfloating] = Callable[[onp.Array1D[ComplexT]], onp.ToComplexND]
 
 type _ToPosInt = npc.unsignedinteger | Literal[0, 1, 2, 3, 4, 5, 6, 7, 8]
-
-type _Float64ND = onp.ArrayND[np.float64]
-type _Complex128ND = onp.ArrayND[np.complex128]
 
 # workaround for Pyrefly (1.1.1) that doesn't want to assign `tuple[Any, ...]` to `T: onp.AtLeast2D`.
 type _AtLeast2D_ish = tuple[int, int, *tuple[int, ...]] | tuple[Any, ...]
@@ -532,9 +529,9 @@ def khatri_rao(a: Sequence[Sequence[list[complex]]], b: Sequence[Sequence[list[c
 @overload  # Nd +int, +int  (signed x unsigned can promote to f64)
 def khatri_rao(a: onp.ToIntND, b: onp.ToIntND) -> onp.ArrayND[np.int_ | Any]: ...
 @overload  # Nd +f64, ~f64
-def khatri_rao(a: onp.ToFloat64_ND, b: onp.ToJustFloat64_ND) -> _Float64ND: ...
+def khatri_rao(a: onp.ToFloat64_ND, b: onp.ToJustFloat64_ND) -> FloatND: ...
 @overload  # Nd ~f64, +f64
-def khatri_rao(a: onp.ToJustFloat64_ND, b: onp.ToFloat64_ND) -> _Float64ND: ...
+def khatri_rao(a: onp.ToJustFloat64_ND, b: onp.ToFloat64_ND) -> FloatND: ...
 @overload  # Nd +f32, ~f32
 def khatri_rao(a: onp.ToFloat32_ND, b: onp.ToJustFloat32_ND) -> onp.ArrayND[np.float32]: ...
 @overload  # Nd ~f32, +f32
@@ -546,9 +543,9 @@ def khatri_rao(a: onp.ToComplex64_ND, b: onp.ToJustComplex64_ND) -> onp.ArrayND[
 @overload  # Nd ~c64, +c64
 def khatri_rao(a: onp.ToJustComplex64_ND, b: onp.ToComplex64_ND) -> onp.ArrayND[np.complex64]: ...
 @overload  # Nd +c128, ~c128
-def khatri_rao(a: onp.ToComplex128_ND, b: onp.ToJustComplex128_ND) -> _Complex128ND: ...
+def khatri_rao(a: onp.ToComplex128_ND, b: onp.ToJustComplex128_ND) -> ComplexND: ...
 @overload  # Nd ~c128, +c128
-def khatri_rao(a: onp.ToJustComplex128_ND, b: onp.ToComplex128_ND) -> _Complex128ND: ...
+def khatri_rao(a: onp.ToJustComplex128_ND, b: onp.ToComplex128_ND) -> ComplexND: ...
 @overload  # Nd +complex, ~complex
 def khatri_rao(a: onp.ToComplexND, b: onp.ToJustComplexND) -> onp.ArrayND[np.complex128 | Any]: ...
 @overload  # Nd ~complex, +complex

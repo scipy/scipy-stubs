@@ -5,7 +5,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import IntLike
+from scipy._typing import Float1D, IntLike
 from scipy.sparse import sparray, spmatrix
 from scipy.sparse.linalg import LinearOperator
 
@@ -23,7 +23,6 @@ __all__ = [
 
 type _ScalarB1 = bool | np.bool
 type _ScalarF8 = float | np.float64
-type _VectorF8 = onp.Array1D[np.float64]
 
 type _CoFloating = npc.floating | npc.integer
 
@@ -43,13 +42,11 @@ class _ProjectedCGDict(TypedDict):
     niter: int
     stop_cond: Literal[1, 2, 3, 4]
     hits_boundary: bool
-    allvecs: NotRequired[Sequence[_VectorF8]]
+    allvecs: NotRequired[Sequence[Float1D]]
 
 ###
 
-def eqp_kktfact(
-    H: _SparseArray, c: _VectorLikeFloat_co, A: _SparseArray, b: _VectorLikeFloat_co
-) -> tuple[_VectorF8, _VectorF8]: ...
+def eqp_kktfact(H: _SparseArray, c: _VectorLikeFloat_co, A: _SparseArray, b: _VectorLikeFloat_co) -> tuple[Float1D, Float1D]: ...
 def sphere_intersections(
     z: _VectorLikeFloat_co, d: _VectorLikeFloat_co, trust_radius: _ScalarLikeFloat_co, entire_line: _ScalarB1 = False
 ) -> tuple[_ScalarF8, _ScalarF8, _ScalarB1]: ...
@@ -104,7 +101,7 @@ def modified_dogleg(
     trust_radius: _ScalarLikeFloat_co,
     lb: _VectorLikeFloat_co,
     ub: _VectorLikeFloat_co,
-) -> _VectorF8: ...
+) -> Float1D: ...
 def projected_cg(
     H: LinearOperator | _SparseArray | onp.ArrayND[_CoFloating],
     c: _VectorLikeFloat_co,
@@ -118,4 +115,4 @@ def projected_cg(
     max_iter: IntLike | None = None,
     max_infeasible_iter: IntLike | npc.integer | None = None,
     return_all: _ScalarB1 = False,
-) -> tuple[_VectorF8, _ProjectedCGDict]: ...
+) -> tuple[Float1D, _ProjectedCGDict]: ...

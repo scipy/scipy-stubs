@@ -8,7 +8,18 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import CanStack, JustAnyShape, ToComplexMax1D, ToFloatMax1D, XPArray
+from scipy._typing import (
+    CanStack,
+    Complex1D,
+    ComplexND,
+    Float1D,
+    Float2D,
+    FloatND,
+    JustAnyShape,
+    ToComplexMax1D,
+    ToFloatMax1D,
+    XPArray,
+)
 
 __all__ = [
     "BadCoefficients",
@@ -63,12 +74,6 @@ __all__ = [
 
 ###
 
-type _Float1D = onp.Array1D[np.float64]
-type _Float2D = onp.Array2D[np.float64]
-type _FloatND = onp.ArrayND[np.float64]
-type _Complex1D = onp.Array1D[np.complex128]
-type _ComplexND = onp.ArrayND[np.complex128]
-
 type _Order = L[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
 
 type _ZPK[ZT: np.generic, PT: np.generic, KT: np.generic | float] = tuple[onp.Array1D[ZT], onp.Array1D[PT], KT]
@@ -118,7 +123,7 @@ class BadCoefficients(UserWarning): ...
 @overload  # array API
 def findfreqs[ArrayT: XPArray](num: ArrayT, den: XPArray, N: SupportsIndex, kind: L["ba", "zp"] = "ba") -> ArrayT: ...
 @overload
-def findfreqs(num: onp.ToComplex1D, den: onp.ToComplex1D, N: SupportsIndex, kind: L["ba", "zp"] = "ba") -> _Float1D: ...
+def findfreqs(num: onp.ToComplex1D, den: onp.ToComplex1D, N: SupportsIndex, kind: L["ba", "zp"] = "ba") -> Float1D: ...
 
 #
 @overload  # array API
@@ -131,7 +136,7 @@ def freqs(
     a: onp.ToComplex1D,
     worN: _WorNAsF64 = 200,
     plot: Callable[[onp.Array1D[Any], onp.Array1D[Any]], Unused] | None = None,
-) -> tuple[_Float1D, _Complex1D]: ...
+) -> tuple[Float1D, Complex1D]: ...
 @overload  # ~f32 | ~c64, ~f32 | ~c64, worN: int | ~f32
 def freqs(
     b: onp.ToArray1D[npc.inexact32, npc.inexact32],
@@ -145,7 +150,7 @@ def freqs(
     a: onp.ToComplex1D,
     worN: _WorNComplex,
     plot: Callable[[onp.Array1D[Any], onp.Array1D[Any]], Unused] | None = None,
-) -> tuple[_Complex1D, _Complex1D]: ...
+) -> tuple[Complex1D, Complex1D]: ...
 @overload  # worN: real, fallback
 def freqs(
     b: onp.ToComplex1D,
@@ -162,9 +167,9 @@ def freqs_zpk[ArrayT: XPArray](
 @overload  # ~f64 | ~c128, +c160, worN: ~f64
 def freqs_zpk(
     z: _AsF64Max1D | _ToJustC128Max1D, p: ToComplexMax1D, k: onp.ToFloat, worN: _WorNAsF64 = 200
-) -> tuple[_Float1D, _Complex1D]: ...
+) -> tuple[Float1D, Complex1D]: ...
 @overload  # worN: complex
-def freqs_zpk(z: ToComplexMax1D, p: ToComplexMax1D, k: onp.ToFloat, worN: _WorNComplex) -> tuple[_Complex1D, _Complex1D]: ...
+def freqs_zpk(z: ToComplexMax1D, p: ToComplexMax1D, k: onp.ToFloat, worN: _WorNComplex) -> tuple[Complex1D, Complex1D]: ...
 @overload  # worN: real, fallback
 def freqs_zpk(
     z: ToComplexMax1D, p: ToComplexMax1D, k: onp.ToFloat, worN: _WorNReal = 200
@@ -197,20 +202,20 @@ def freqz(
     a: _AsC128MaxND = 1,
     worN: onp.ToInt | None = 512,
     whole: onp.ToBool = False,
-    plot: Callable[[_Float1D, _ComplexND], Unused] | None = None,
+    plot: Callable[[Float1D, ComplexND], Unused] | None = None,
     fs: onp.ToFloat = 6.283185307179586,
     include_nyquist: bool = False,
-) -> tuple[_Float1D, _ComplexND]: ...
+) -> tuple[Float1D, ComplexND]: ...
 @overload  # b, a: ~f64 | +integer
 def freqz(
     b: _AsF64MaxND,
     a: _AsF64MaxND = 1,
     worN: onp.ToComplex | onp.ToComplex1D | None = 512,
     whole: onp.ToBool = False,
-    plot: Callable[[_Float1D, _ComplexND], Unused] | None = None,
+    plot: Callable[[Float1D, ComplexND], Unused] | None = None,
     fs: onp.ToFloat = 6.283185307179586,
     include_nyquist: bool = False,
-) -> tuple[_Float1D, _ComplexND]: ...
+) -> tuple[Float1D, ComplexND]: ...
 @overload  # b: ~c128, a: +c128; worN: inexact | 1d  (keyword)
 def freqz(
     b: _ToJustC128MaxND,
@@ -218,30 +223,30 @@ def freqz(
     *,
     worN: _WorNInexact,
     whole: onp.ToBool = False,
-    plot: Callable[[_Complex1D, _ComplexND], Unused] | None = None,
+    plot: Callable[[Complex1D, ComplexND], Unused] | None = None,
     fs: onp.ToFloat = 6.283185307179586,
     include_nyquist: bool = False,
-) -> tuple[_Complex1D, _ComplexND]: ...
+) -> tuple[Complex1D, ComplexND]: ...
 @overload  # b: ~c128, a: +c128; worN: inexact | 1d  (positional)
 def freqz(
     b: _ToJustC128MaxND,
     a: _ToC128MaxND,
     worN: _WorNInexact,
     whole: onp.ToBool = False,
-    plot: Callable[[_Complex1D, _ComplexND], Unused] | None = None,
+    plot: Callable[[Complex1D, ComplexND], Unused] | None = None,
     fs: onp.ToFloat = 6.283185307179586,
     include_nyquist: bool = False,
-) -> tuple[_Complex1D, _ComplexND]: ...
+) -> tuple[Complex1D, ComplexND]: ...
 @overload  # b: +c128, a: ~c128; worN: inexact | 1d
 def freqz(
     b: _ToC128MaxND,
     a: _ToJustC128MaxND,
     worN: _WorNInexact,
     whole: onp.ToBool = False,
-    plot: Callable[[_Complex1D, _ComplexND], Unused] | None = None,
+    plot: Callable[[Complex1D, ComplexND], Unused] | None = None,
     fs: onp.ToFloat = 6.283185307179586,
     include_nyquist: bool = False,
-) -> tuple[_Complex1D, _ComplexND]: ...
+) -> tuple[Complex1D, ComplexND]: ...
 @overload  # fallback
 def freqz(
     b: onp.ToComplex | onp.ToComplexND,
@@ -271,7 +276,7 @@ def freqz_zpk(
     worN: _WorNAsF64 = 512,
     whole: onp.ToBool = False,
     fs: onp.ToFloat = 6.283185307179586,
-) -> tuple[_Float1D, _Complex1D]: ...
+) -> tuple[Float1D, Complex1D]: ...
 @overload  # worN: complex
 def freqz_zpk(
     z: ToComplexMax1D,
@@ -280,7 +285,7 @@ def freqz_zpk(
     worN: _WorNComplex,
     whole: onp.ToBool = False,
     fs: onp.ToFloat = 6.283185307179586,
-) -> tuple[_Complex1D, _Complex1D]: ...
+) -> tuple[Complex1D, Complex1D]: ...
 @overload  # worN: real, fallback
 def freqz_zpk(
     z: ToComplexMax1D,
@@ -330,7 +335,7 @@ def invfreqz(
     maxiter: SupportsIndex = 0,
     tol: float = 1e-8,
     stabilize: bool = False,
-) -> tuple[onp.Array1D[np.float64 | Any], _Float1D]: ...
+) -> tuple[onp.Array1D[np.float64 | Any], Float1D]: ...
 
 #
 @overload  # array API
@@ -353,7 +358,7 @@ def group_delay(
     w: _WorNComplex,
     whole: onp.ToBool = False,
     fs: onp.ToFloat = 6.283185307179586,
-) -> tuple[_Complex1D, _Float1D]: ...
+) -> tuple[Complex1D, Float1D]: ...
 @overload  # w: real, fallback
 def group_delay(
     system: tuple[onp.ToComplex | onp.ToComplex1D, onp.ToComplex | onp.ToComplex1D],
@@ -373,7 +378,7 @@ def freqz_sos(
     worN: onp.ToComplex | onp.ToComplex1D | None = 512,
     whole: onp.ToBool = False,
     fs: onp.ToFloat = 6.283185307179586,
-) -> tuple[_Float1D, _Complex1D]: ...
+) -> tuple[Float1D, Complex1D]: ...
 @overload  # fallback
 def freqz_sos(
     sos: onp.ToComplex2D,
@@ -421,7 +426,7 @@ def tf2sos[ArrayT: XPArray](
 @overload
 def tf2sos(
     b: _ToFloat | _ToFloat1D, a: _ToFloat1D, pairing: _Pairing | None = None, *, analog: onp.ToBool = False
-) -> _Float2D: ...
+) -> Float2D: ...
 
 #
 @overload  # array API
@@ -447,7 +452,7 @@ def zpk2sos[ArrayT: XPArray](
 @overload
 def zpk2sos(
     z: onp.ToComplex1D, p: onp.ToComplex1D, k: onp.ToFloat, pairing: _Pairing | None = None, *, analog: onp.ToBool = False
-) -> _Float2D: ...
+) -> Float2D: ...
 
 #
 @overload  # array API
@@ -467,9 +472,9 @@ def normalize(b: onp.ToComplex | onp.ToComplexND, a: onp.ToComplex | onp.ToCompl
 @overload  # array API
 def sos2tf[ArrayT: XPArray](sos: ArrayT) -> tuple[ArrayT, ArrayT]: ...
 @overload  # f64
-def sos2tf(sos: onp.ToInt2D | onp.ToJustFloat64_2D) -> tuple[_Float1D, _Float1D]: ...
+def sos2tf(sos: onp.ToInt2D | onp.ToJustFloat64_2D) -> tuple[Float1D, Float1D]: ...
 @overload  # c128
-def sos2tf(sos: onp.ToJustComplex128_2D) -> tuple[_Complex1D, _Complex1D]: ...
+def sos2tf(sos: onp.ToJustComplex128_2D) -> tuple[Complex1D, Complex1D]: ...
 @overload  # T: inexact
 def sos2tf[InexactT: npc.inexact](sos: onp.Array2D[InexactT]) -> tuple[onp.Array1D[InexactT], onp.Array1D[InexactT]]: ...
 @overload  # fallback
@@ -493,15 +498,15 @@ def sos2zpk(sos: onp.ToJustComplex2D) -> _ZPK[np.complex128, np.complex128, Any]
 @overload  # array API
 def lp2lp[ArrayT: XPArray](b: XPArray | complex, a: ArrayT, wo: float | XPArray = 1.0) -> tuple[ArrayT, ArrayT]: ...
 @overload  # +f64, +f64
-def lp2lp(b: onp.ToFloat64 | onp.ToFloat64_ND, a: onp.ToFloat64_1D, wo: float = 1.0) -> tuple[_FloatND, _Float1D]: ...
+def lp2lp(b: onp.ToFloat64 | onp.ToFloat64_ND, a: onp.ToFloat64_1D, wo: float = 1.0) -> tuple[FloatND, Float1D]: ...
 @overload  # +c128, ~c128
 def lp2lp(
     b: onp.ToComplex128_ND, a: onp.ToJustComplex64_1D | onp.ToJustComplex128_1D, wo: float = 1.0
-) -> tuple[_ComplexND, _Complex1D]: ...
+) -> tuple[ComplexND, Complex1D]: ...
 @overload  # ~c128, +c128
 def lp2lp(
     b: onp.ToJustComplex64_ND | onp.ToJustComplex128_ND, a: onp.ToComplex128_1D, wo: float = 1.0
-) -> tuple[_ComplexND, _Complex1D]: ...
+) -> tuple[ComplexND, Complex1D]: ...
 @overload  # +f80, ~f80
 def lp2lp(
     b: onp.ToFloatND, a: onp.ToJustLongDouble1D, wo: float = 1.0
@@ -527,11 +532,11 @@ def lp2lp(
 @overload  # array API
 def lp2hp[ArrayT: XPArray](b: XPArray | complex, a: ArrayT, wo: float | XPArray = 1.0) -> tuple[ArrayT, ArrayT]: ...
 @overload  # ~f64 | +integer, ~f64 | +integer
-def lp2hp(b: float | npc.floating64 | _AsF64_1D, a: _AsF64_1D, wo: float = 1.0) -> tuple[_Float1D, _Float1D]: ...
+def lp2hp(b: float | npc.floating64 | _AsF64_1D, a: _AsF64_1D, wo: float = 1.0) -> tuple[Float1D, Float1D]: ...
 @overload  # +c128, ~c128
-def lp2hp(b: onp.ToComplex128_1D, a: onp.ToJustComplex128_1D, wo: float = 1.0) -> tuple[_Complex1D, _Complex1D]: ...
+def lp2hp(b: onp.ToComplex128_1D, a: onp.ToJustComplex128_1D, wo: float = 1.0) -> tuple[Complex1D, Complex1D]: ...
 @overload  # ~c128, +c128
-def lp2hp(b: onp.ToJustComplex128_1D, a: onp.ToComplex128_1D, wo: float = 1.0) -> tuple[_Complex1D, _Complex1D]: ...
+def lp2hp(b: onp.ToJustComplex128_1D, a: onp.ToComplex128_1D, wo: float = 1.0) -> tuple[Complex1D, Complex1D]: ...
 @overload  # +f80, ~f80
 def lp2hp(
     b: onp.ToFloat1D, a: onp.ToJustLongDouble1D, wo: float = 1.0
@@ -559,15 +564,15 @@ def lp2bp[ArrayT: XPArray](
     b: XPArray | complex, a: ArrayT, wo: float | XPArray = 1.0, bw: float | XPArray = 1.0
 ) -> tuple[ArrayT, ArrayT]: ...
 @overload  # ~f64 | +integer, ~f64 | +integer
-def lp2bp(b: float | npc.floating64 | _AsF64_1D, a: _AsF64_1D, wo: float = 1.0, bw: float = 1.0) -> tuple[_Float1D, _Float1D]: ...
+def lp2bp(b: float | npc.floating64 | _AsF64_1D, a: _AsF64_1D, wo: float = 1.0, bw: float = 1.0) -> tuple[Float1D, Float1D]: ...
 @overload  # +c128, ~c128
 def lp2bp(
     b: onp.ToComplex128_1D, a: onp.ToJustComplex128_1D, wo: float = 1.0, bw: float = 1.0
-) -> tuple[_Complex1D, _Complex1D]: ...
+) -> tuple[Complex1D, Complex1D]: ...
 @overload  # ~c128, +c128
 def lp2bp(
     b: onp.ToJustComplex128_1D, a: onp.ToComplex128_1D, wo: float = 1.0, bw: float = 1.0
-) -> tuple[_Complex1D, _Complex1D]: ...
+) -> tuple[Complex1D, Complex1D]: ...
 @overload  # +f80, ~f80
 def lp2bp(
     b: onp.ToFloat1D, a: onp.ToJustLongDouble1D, wo: float = 1.0, bw: float = 1.0
@@ -595,15 +600,15 @@ def lp2bs[ArrayT: XPArray](
     b: XPArray | complex, a: ArrayT, wo: float | XPArray = 1.0, bw: float | XPArray = 1.0
 ) -> tuple[ArrayT, ArrayT]: ...
 @overload  # ~f64 | +integer, ~f64 | +integer
-def lp2bs(b: float | npc.floating64 | _AsF64_1D, a: _AsF64_1D, wo: float = 1.0, bw: float = 1.0) -> tuple[_Float1D, _Float1D]: ...
+def lp2bs(b: float | npc.floating64 | _AsF64_1D, a: _AsF64_1D, wo: float = 1.0, bw: float = 1.0) -> tuple[Float1D, Float1D]: ...
 @overload  # +c128, ~c128
 def lp2bs(
     b: onp.ToComplex128_1D, a: onp.ToJustComplex128_1D, wo: float = 1.0, bw: float = 1.0
-) -> tuple[_Complex1D, _Complex1D]: ...
+) -> tuple[Complex1D, Complex1D]: ...
 @overload  # ~c128, +c128
 def lp2bs(
     b: onp.ToJustComplex128_1D, a: onp.ToComplex128_1D, wo: float = 1.0, bw: float = 1.0
-) -> tuple[_Complex1D, _Complex1D]: ...
+) -> tuple[Complex1D, Complex1D]: ...
 @overload  # +f80, ~f80
 def lp2bs(
     b: onp.ToFloat1D, a: onp.ToJustLongDouble1D, wo: float = 1.0, bw: float = 1.0
@@ -899,7 +904,7 @@ def iirdesign(
     *,
     output: L["sos"],
     fs: onp.ToFloat | None = None,
-) -> _Float2D: ...
+) -> Float2D: ...
 
 #
 @overload  # array API, output="ba" (default)
@@ -1055,7 +1060,7 @@ def iirfilter(
     *,
     output: L["sos"],
     fs: onp.ToFloat | None = None,
-) -> _Float2D: ...
+) -> Float2D: ...
 
 #
 @overload  # array API, output="ba" (default)
@@ -1127,7 +1132,7 @@ def butter(
     *,
     output: L["sos"],
     fs: onp.ToFloat | None = None,
-) -> _Float2D: ...
+) -> Float2D: ...
 
 #
 @overload  # array API, output="ba" (default)
@@ -1204,7 +1209,7 @@ def cheby1(
     *,
     output: L["sos"],
     fs: onp.ToFloat | None = None,
-) -> _Float2D: ...
+) -> Float2D: ...
 
 #
 @overload  # array API, output="ba" (default)
@@ -1270,7 +1275,7 @@ def cheby2(
     *,
     output: L["sos"],
     fs: onp.ToFloat | None = None,
-) -> _Float2D: ...
+) -> Float2D: ...
 
 #
 @overload  # array API, output="ba" (default)
@@ -1354,7 +1359,7 @@ def ellip(
     *,
     output: L["sos"],
     fs: onp.ToFloat | None = None,
-) -> _Float2D: ...
+) -> Float2D: ...
 
 #
 @overload  # array API, output="ba" (default)
@@ -1453,7 +1458,7 @@ def bessel(
     output: L["sos"],
     norm: _Norm = "phase",
     fs: onp.ToFloat | None = None,
-) -> _Float2D: ...
+) -> Float2D: ...
 
 #
 @overload  # +float64, +float64
@@ -1567,7 +1572,7 @@ def ellipord(
 
 #
 @overload
-def buttap(N: int, *, xp: None = None, device: None = None) -> tuple[_Float1D, _Complex1D, float]: ...
+def buttap(N: int, *, xp: None = None, device: None = None) -> tuple[Float1D, Complex1D, float]: ...
 @overload
 def buttap[ArrayT](N: int, *, xp: CanStack[ArrayT], device: object = None) -> tuple[ArrayT, ArrayT, float]: ...
 @overload
@@ -1575,7 +1580,7 @@ def buttap(N: int, *, xp: ModuleType, device: object = None) -> tuple[Incomplete
 
 #
 @overload
-def cheb1ap(N: int, rp: float, *, xp: None = None, device: None = None) -> tuple[_Float1D, _Complex1D, float]: ...
+def cheb1ap(N: int, rp: float, *, xp: None = None, device: None = None) -> tuple[Float1D, Complex1D, float]: ...
 @overload
 def cheb1ap[ArrayT](N: int, rp: float, *, xp: CanStack[ArrayT], device: object = None) -> tuple[ArrayT, ArrayT, Any]: ...
 @overload
@@ -1583,7 +1588,7 @@ def cheb1ap(N: int, rp: float, *, xp: ModuleType, device: object = None) -> tupl
 
 #
 @overload
-def cheb2ap(N: int, rs: float, *, xp: None = None, device: None = None) -> tuple[_Complex1D, _Complex1D, float]: ...
+def cheb2ap(N: int, rs: float, *, xp: None = None, device: None = None) -> tuple[Complex1D, Complex1D, float]: ...
 @overload
 def cheb2ap[ArrayT](N: int, rs: float, *, xp: CanStack[ArrayT], device: object = None) -> tuple[ArrayT, ArrayT, Any]: ...
 @overload
@@ -1591,7 +1596,7 @@ def cheb2ap(N: int, rs: float, *, xp: ModuleType, device: object = None) -> tupl
 
 #
 @overload
-def ellipap(N: int, rp: float, rs: float, *, xp: None = None, device: None = None) -> tuple[_Complex1D, _Complex1D, float]: ...
+def ellipap(N: int, rp: float, rs: float, *, xp: None = None, device: None = None) -> tuple[Complex1D, Complex1D, float]: ...
 @overload
 def ellipap[ArrayT](
     N: int, rp: float, rs: float, *, xp: CanStack[ArrayT], device: object = None
@@ -1601,7 +1606,7 @@ def ellipap(N: int, rp: float, rs: float, *, xp: ModuleType, device: object = No
 
 #
 @overload
-def besselap(N: int, norm: _Norm = "phase", *, xp: None = None, device: None = None) -> tuple[_Float1D, _Complex1D, float]: ...
+def besselap(N: int, norm: _Norm = "phase", *, xp: None = None, device: None = None) -> tuple[Float1D, Complex1D, float]: ...
 @overload
 def besselap[ArrayT](
     N: int, norm: _Norm = "phase", *, xp: CanStack[ArrayT], device: object = None

@@ -4,13 +4,12 @@ from collections.abc import Callable, Sequence
 from typing import Any, Concatenate, Literal, NotRequired, Required, type_check_only
 from typing_extensions import TypedDict
 
-import numpy as np
 import optype.numpy as onp
 
 from ._constraints import Bounds as _Bounds, LinearConstraint, NonlinearConstraint
 from ._hessian_update_strategy import HessianUpdateStrategy
 from ._minimize import _CallbackResult, _CallbackVector, _CallbackVectorState, _MinimizeMethodFun, _MinimizeOptions
-from scipy._typing import Fn1
+from scipy._typing import Float1D, Fn1
 from scipy.sparse._base import _spbase
 from scipy.sparse.linalg import LinearOperator
 
@@ -34,7 +33,6 @@ __all__ = [
     "TRSolver",
 ]
 
-type _Float1D = onp.Array1D[np.float64]
 type _Args = tuple[object, ...]
 
 # bounds
@@ -45,8 +43,8 @@ type Bounds = Sequence[Bound] | onp.ToFloat2D | _Bounds
 @type_check_only
 class _ConstraintDict(TypedDict):
     type: Literal["eq", "ineq"]
-    fun: Fn1[_Float1D, onp.ToFloat | onp.ToFloat1D]
-    jac: NotRequired[Callable[Concatenate[_Float1D, ...], onp.ToFloat1D | onp.ToFloat2D]]
+    fun: Fn1[Float1D, onp.ToFloat | onp.ToFloat1D]
+    jac: NotRequired[Callable[Concatenate[Float1D, ...], onp.ToFloat1D | onp.ToFloat2D]]
     args: NotRequired[_Args]
 
 type Constraint = LinearConstraint | NonlinearConstraint | _ConstraintDict | dict[str, Any]
@@ -105,14 +103,14 @@ class _MinimizerKwargsBase(TypedDict, total=False):
     args: _Args
     hess: (
         Callable[
-            Concatenate[_Float1D, ...],
+            Concatenate[Float1D, ...],
             onp.ToFloat | onp.ToFloat2D | _spbase[Any, tuple[int, int]] | LinearOperator[Any, tuple[int, int]],
         ]
         | FDMethod
         | HessianUpdateStrategy
         | None
     )
-    hessp: Callable[Concatenate[_Float1D, _Float1D, ...], onp.ToFloat | onp.ToFloat1D] | None
+    hessp: Callable[Concatenate[Float1D, Float1D, ...], onp.ToFloat | onp.ToFloat1D] | None
     bounds: Bounds | None
     constraints: Constraints | None
     tol: onp.ToFloat | None
@@ -122,7 +120,7 @@ class _MinimizerKwargsBase(TypedDict, total=False):
 class MinimizerKwargs(_MinimizerKwargsBase):
     method: NotRequired[MethodMimimize | _MinimizeMethodFun[Any] | None]
     options: NotRequired[_MinimizeOptions | None]
-    jac: NotRequired[Callable[Concatenate[_Float1D, ...], onp.ToFloat | onp.ToFloat1D] | FDMethod | Literal[False] | None]
+    jac: NotRequired[Callable[Concatenate[Float1D, ...], onp.ToFloat | onp.ToFloat1D] | FDMethod | Literal[False] | None]
 
 @type_check_only
 class MinimizerKwargsJac(_MinimizerKwargsBase):
@@ -134,7 +132,7 @@ class MinimizerKwargsJac(_MinimizerKwargsBase):
 class MinimizerKwargsSHGO(_MinimizerKwargsBase):
     method: NotRequired[MethodMimimize]
     options: NotRequired[_MinimizeOptions]
-    jac: NotRequired[Callable[Concatenate[_Float1D, ...], onp.ToFloat | onp.ToFloat1D] | FDMethod | Literal[False] | None]
+    jac: NotRequired[Callable[Concatenate[Float1D, ...], onp.ToFloat | onp.ToFloat1D] | FDMethod | Literal[False] | None]
 
 @type_check_only
 class MinimizerKwargsJacSHGO(_MinimizerKwargsBase):

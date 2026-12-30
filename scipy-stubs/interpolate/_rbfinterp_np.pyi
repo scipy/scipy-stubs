@@ -4,54 +4,53 @@ import numpy as np
 import optype.numpy as onp
 
 from scipy._lib._ccallback import LowLevelCallable
+from scipy._typing import Float1D, Float2D
 from scipy.linalg.blas import _FortranFunction  # type-check-only
 
 ###
 
 type _Int2D = onp.Array2D[np.int64]
-type _Float1D = onp.Array1D[np.float64]
-type _Float2D = onp.Array2D[np.float64]
 
 ###
 
 dsysv: _FortranFunction = ...
 
 def _build_evaluation_coefficients(
-    x: _Float2D,
-    y: _Float2D,
+    x: Float2D,
+    y: Float2D,
     kernel: str | LowLevelCallable,
     epsilon: float,
     powers: _Int2D,
-    shift: _Float1D,
-    scale: _Float1D,
+    shift: Float1D,
+    scale: Float1D,
     xp: Unused,
-) -> _Float2D: ...
+) -> Float2D: ...
 
 #
-def polynomial_matrix(x: _Float2D, powers: _Int2D, xp: Unused) -> _Float2D: ...
+def polynomial_matrix(x: Float2D, powers: _Int2D, xp: Unused) -> Float2D: ...
 
 #
 def _monomial_powers(ndim: int, degree: int, xp: Unused, device: Unused = None) -> _Int2D: ...
 
 #
 def _build_system(
-    y: _Float2D, d: _Float2D, smoothing: _Float1D, kernel: str | LowLevelCallable, epsilon: float, powers: _Int2D, xp: Unused
-) -> tuple[_Float2D, _Float2D, _Float1D, _Float1D]: ...
+    y: Float2D, d: Float2D, smoothing: Float1D, kernel: str | LowLevelCallable, epsilon: float, powers: _Int2D, xp: Unused
+) -> tuple[Float2D, Float2D, Float1D, Float1D]: ...
 
 #
 def _build_and_solve_system(
-    y: _Float2D, d: _Float2D, smoothing: _Float1D, kernel: str | LowLevelCallable, epsilon: float, powers: _Int2D, xp: Unused
-) -> tuple[_Float2D, _Float1D, _Float1D]: ...
+    y: Float2D, d: Float2D, smoothing: Float1D, kernel: str | LowLevelCallable, epsilon: float, powers: _Int2D, xp: Unused
+) -> tuple[Float2D, Float1D, Float1D]: ...
 
 #
 def compute_interpolation(
-    x: _Float2D,
-    y: _Float2D,
+    x: Float2D,
+    y: Float2D,
     kernel: str | LowLevelCallable,
     epsilon: float,
     powers: _Int2D,
-    shift: _Float1D,
-    scale: _Float1D,
-    coeffs: _Float2D,
+    shift: Float1D,
+    scale: Float1D,
+    coeffs: Float2D,
     xp: Unused,
-) -> _Float2D: ...
+) -> Float2D: ...

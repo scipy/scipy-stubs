@@ -4,14 +4,13 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import Float1D, Float2D
 from scipy.sparse._base import _spbase
 
 ###
 
 type _Int1D = onp.Array1D[np.int32]
 type _Int2D = onp.Array2D[np.int32]
-type _Float1D = onp.Array1D[np.float64]
-type _Float2D = onp.Array2D[np.float64]
 
 type _ToGraphArray = onp.ToFloat2D | _spbase[np.bool | npc.integer | npc.floating, tuple[int, int]]
 
@@ -35,7 +34,7 @@ def shortest_path(
     overwrite: bool = False,
     *,
     indices: onp.ToInt,
-) -> _Float1D: ...
+) -> Float1D: ...
 @overload
 def shortest_path(
     csgraph: _ToGraphArray,
@@ -45,7 +44,7 @@ def shortest_path(
     unweighted: bool = False,
     overwrite: bool = False,
     indices: onp.ToIntND | None = None,
-) -> _Float2D: ...
+) -> Float2D: ...
 @overload
 def shortest_path(
     csgraph: _ToGraphArray,
@@ -56,7 +55,7 @@ def shortest_path(
     overwrite: bool = False,
     *,
     indices: onp.ToInt,
-) -> tuple[_Float1D, _Int1D]: ...
+) -> tuple[Float1D, _Int1D]: ...
 @overload
 def shortest_path(
     csgraph: _ToGraphArray,
@@ -66,7 +65,7 @@ def shortest_path(
     unweighted: bool = False,
     overwrite: bool = False,
     indices: onp.ToIntND | None = None,
-) -> tuple[_Float2D, _Int2D]: ...
+) -> tuple[Float2D, _Int2D]: ...
 @overload
 def shortest_path(
     csgraph: _ToGraphArray,
@@ -77,7 +76,7 @@ def shortest_path(
     unweighted: bool = False,
     overwrite: bool = False,
     indices: onp.ToInt,
-) -> tuple[_Float1D, _Int1D]: ...
+) -> tuple[Float1D, _Int1D]: ...
 @overload
 def shortest_path(
     csgraph: _ToGraphArray,
@@ -88,7 +87,7 @@ def shortest_path(
     unweighted: bool = False,
     overwrite: bool = False,
     indices: onp.ToIntND | None = None,
-) -> tuple[_Float2D, _Int2D]: ...
+) -> tuple[Float2D, _Int2D]: ...
 
 #
 @overload
@@ -98,11 +97,11 @@ def floyd_warshall(
     return_predecessors: onp.ToFalse = False,
     unweighted: bool = False,
     overwrite: bool = False,
-) -> _Float2D: ...
+) -> Float2D: ...
 @overload
 def floyd_warshall(
     csgraph: _ToGraphArray, directed: bool, return_predecessors: onp.ToTrue, unweighted: bool = False, overwrite: bool = False
-) -> tuple[_Float2D, _Int2D]: ...
+) -> tuple[Float2D, _Int2D]: ...
 @overload
 def floyd_warshall(
     csgraph: _ToGraphArray,
@@ -111,7 +110,7 @@ def floyd_warshall(
     return_predecessors: onp.ToTrue,
     unweighted: bool = False,
     overwrite: bool = False,
-) -> tuple[_Float2D, _Int2D]: ...
+) -> tuple[Float2D, _Int2D]: ...
 
 #
 @overload  # indices: 0-d (positional)
@@ -123,7 +122,7 @@ def dijkstra(
     unweighted: bool = False,
     limit: float = ...,
     min_only: onp.ToFalse = False,
-) -> _Float1D: ...
+) -> Float1D: ...
 @overload  # indices: 0-d (keyword)
 def dijkstra(
     csgraph: _ToGraphArray,
@@ -134,7 +133,7 @@ def dijkstra(
     unweighted: bool = False,
     limit: float = ...,
     min_only: onp.ToFalse = False,
-) -> _Float1D: ...
+) -> Float1D: ...
 @overload  # indices: 0-d, return_predecessors=True (positional)
 def dijkstra(
     csgraph: _ToGraphArray,
@@ -144,7 +143,7 @@ def dijkstra(
     unweighted: bool = False,
     limit: float = ...,
     min_only: onp.ToFalse = False,
-) -> tuple[_Float1D, _Int1D]: ...
+) -> tuple[Float1D, _Int1D]: ...
 @overload  # indices: 0-d, return_predecessors=True (keyword)
 def dijkstra(
     csgraph: _ToGraphArray,
@@ -155,7 +154,7 @@ def dijkstra(
     unweighted: bool = False,
     limit: float = ...,
     min_only: onp.ToFalse = False,
-) -> tuple[_Float1D, _Int1D]: ...
+) -> tuple[Float1D, _Int1D]: ...
 @overload  # indices: ?d
 def dijkstra(
     csgraph: _ToGraphArray,
@@ -165,7 +164,7 @@ def dijkstra(
     unweighted: bool = False,
     limit: float = ...,
     min_only: onp.ToFalse = False,
-) -> _Float2D: ...
+) -> Float2D: ...
 @overload  # indices: ?d, min_only=True
 def dijkstra(
     csgraph: _ToGraphArray,
@@ -176,7 +175,7 @@ def dijkstra(
     limit: float = ...,
     *,
     min_only: onp.ToTrue,
-) -> _Float1D: ...
+) -> Float1D: ...
 @overload  # indices: ?d, return_predecessors=True (positional)
 def dijkstra(
     csgraph: _ToGraphArray,
@@ -186,7 +185,7 @@ def dijkstra(
     unweighted: bool = False,
     limit: float = ...,
     min_only: onp.ToFalse = False,
-) -> tuple[_Float2D, _Int2D]: ...
+) -> tuple[Float2D, _Int2D]: ...
 @overload  # indices: ?d, return_predecessors=True (keyword)
 def dijkstra(
     csgraph: _ToGraphArray,
@@ -197,7 +196,7 @@ def dijkstra(
     unweighted: bool = False,
     limit: float = ...,
     min_only: onp.ToFalse = False,
-) -> tuple[_Float2D, _Int2D]: ...
+) -> tuple[Float2D, _Int2D]: ...
 @overload  # indices: ?d, return_predecessors=True, min_only=True (positional)
 def dijkstra(
     csgraph: _ToGraphArray,
@@ -208,7 +207,7 @@ def dijkstra(
     limit: float = ...,
     *,
     min_only: onp.ToTrue,
-) -> tuple[_Float1D, _Int1D, _Int1D]: ...
+) -> tuple[Float1D, _Int1D, _Int1D]: ...
 @overload  # indices: ?d, return_predecessors=True, min_only=True (keyword)
 def dijkstra(
     csgraph: _ToGraphArray,
@@ -219,13 +218,13 @@ def dijkstra(
     unweighted: bool = False,
     limit: float = ...,
     min_only: onp.ToTrue,
-) -> tuple[_Float1D, _Int1D, _Int1D]: ...
+) -> tuple[Float1D, _Int1D, _Int1D]: ...
 
 #
 @overload  # indices: 0-d (positional)
 def bellman_ford(
     csgraph: _ToGraphArray, directed: bool, indices: onp.ToInt, return_predecessors: onp.ToFalse = False, unweighted: bool = False
-) -> _Float1D: ...
+) -> Float1D: ...
 @overload  # indices: 0-d (keyword)
 def bellman_ford(
     csgraph: _ToGraphArray,
@@ -234,11 +233,11 @@ def bellman_ford(
     indices: onp.ToInt,
     return_predecessors: onp.ToFalse = False,
     unweighted: bool = False,
-) -> _Float1D: ...
+) -> Float1D: ...
 @overload  # indices: 0-d, return_predecessors=True (positional)
 def bellman_ford(
     csgraph: _ToGraphArray, directed: bool, indices: onp.ToInt, return_predecessors: onp.ToTrue, unweighted: bool = False
-) -> tuple[_Float1D, _Int1D]: ...
+) -> tuple[Float1D, _Int1D]: ...
 @overload  # indices: 0-d, return_predecessors=True (keyword)
 def bellman_ford(
     csgraph: _ToGraphArray,
@@ -247,7 +246,7 @@ def bellman_ford(
     indices: onp.ToInt,
     return_predecessors: onp.ToTrue,
     unweighted: bool = False,
-) -> tuple[_Float1D, _Int1D]: ...
+) -> tuple[Float1D, _Int1D]: ...
 @overload  # indices: ?d
 def bellman_ford(
     csgraph: _ToGraphArray,
@@ -255,11 +254,11 @@ def bellman_ford(
     indices: onp.ToIntND | None = None,
     return_predecessors: onp.ToFalse = False,
     unweighted: bool = False,
-) -> _Float2D: ...
+) -> Float2D: ...
 @overload  # indices: ?d, return_predecessors=True (positional)
 def bellman_ford(
     csgraph: _ToGraphArray, directed: bool, indices: onp.ToIntND | None, return_predecessors: onp.ToTrue, unweighted: bool = False
-) -> tuple[_Float2D, _Int2D]: ...
+) -> tuple[Float2D, _Int2D]: ...
 @overload  # indices: ?d, return_predecessors=True (keyword)
 def bellman_ford(
     csgraph: _ToGraphArray,
@@ -268,13 +267,13 @@ def bellman_ford(
     *,
     return_predecessors: onp.ToTrue,
     unweighted: bool = False,
-) -> tuple[_Float2D, _Int2D]: ...
+) -> tuple[Float2D, _Int2D]: ...
 
 #
 @overload  # indices: 0-d (positional)
 def johnson(
     csgraph: _ToGraphArray, directed: bool, indices: onp.ToInt, return_predecessors: onp.ToFalse = False, unweighted: bool = False
-) -> _Float1D: ...
+) -> Float1D: ...
 @overload  # indices: 0-d (keyword)
 def johnson(
     csgraph: _ToGraphArray,
@@ -283,11 +282,11 @@ def johnson(
     indices: onp.ToInt,
     return_predecessors: onp.ToFalse = False,
     unweighted: bool = False,
-) -> _Float1D: ...
+) -> Float1D: ...
 @overload  # indices: 0-d, return_predecessors=True (positional)
 def johnson(
     csgraph: _ToGraphArray, directed: bool, indices: onp.ToInt, return_predecessors: onp.ToTrue, unweighted: bool = False
-) -> tuple[_Float1D, _Int1D]: ...
+) -> tuple[Float1D, _Int1D]: ...
 @overload  # indices: 0-d, return_predecessors=True (keyword)
 def johnson(
     csgraph: _ToGraphArray,
@@ -296,7 +295,7 @@ def johnson(
     indices: onp.ToInt,
     return_predecessors: onp.ToTrue,
     unweighted: bool = False,
-) -> tuple[_Float1D, _Int1D]: ...
+) -> tuple[Float1D, _Int1D]: ...
 @overload  # indices: ?d
 def johnson(
     csgraph: _ToGraphArray,
@@ -304,11 +303,11 @@ def johnson(
     indices: onp.ToIntND | None = None,
     return_predecessors: onp.ToFalse = False,
     unweighted: bool = False,
-) -> _Float2D: ...
+) -> Float2D: ...
 @overload  # indices: ?d, return_predecessors=True (positional)
 def johnson(
     csgraph: _ToGraphArray, directed: bool, indices: onp.ToIntND | None, return_predecessors: onp.ToTrue, unweighted: bool = False
-) -> tuple[_Float2D, _Int2D]: ...
+) -> tuple[Float2D, _Int2D]: ...
 @overload  # indices: ?d, return_predecessors=True (keyword)
 def johnson(
     csgraph: _ToGraphArray,
@@ -317,7 +316,7 @@ def johnson(
     *,
     return_predecessors: onp.ToTrue,
     unweighted: bool = False,
-) -> tuple[_Float2D, _Int2D]: ...
+) -> tuple[Float2D, _Int2D]: ...
 
 #
 @overload
@@ -330,7 +329,7 @@ def yen(
     directed: bool = True,
     return_predecessors: onp.ToFalse = False,
     unweighted: bool = False,
-) -> _Float1D: ...
+) -> Float1D: ...
 @overload
 def yen(
     csgraph: _ToGraphArray,
@@ -341,4 +340,4 @@ def yen(
     directed: bool = True,
     return_predecessors: onp.ToTrue,
     unweighted: bool = False,
-) -> tuple[_Float1D, _Int2D]: ...
+) -> tuple[Float1D, _Int2D]: ...

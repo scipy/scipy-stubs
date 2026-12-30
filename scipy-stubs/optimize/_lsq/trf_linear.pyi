@@ -3,18 +3,18 @@ from typing import Literal
 import numpy as np
 import optype.numpy as onp
 
+from scipy._typing import Float1D
 from scipy.optimize import OptimizeResult as _OptimizeResult
 
 ###
 
 type _Float = float | np.float64
-type _Float1D = onp.Array1D[np.float64]
 type _Int1D = onp.Array1D[np.int_]
 
 ###
 
 class OptimizeResult(_OptimizeResult):
-    x: _Float1D
+    x: Float1D
     fun: _Float
     cost: _Float
     initial_cost: _Float
@@ -31,7 +31,7 @@ def regularized_lsq_with_qr(
     perm: onp.ToFloat1D,
     diag: onp.ToFloat1D,
     copy_R: bool = True,
-) -> _Float1D: ...
+) -> Float1D: ...
 
 # undocumented
 def backtracking(
@@ -43,7 +43,7 @@ def backtracking(
     p_dot_g: onp.ToFloat,
     lb: onp.ToFloat1D,
     ub: onp.ToFloat1D,
-) -> tuple[_Float1D, _Float1D, _Float]: ...
+) -> tuple[Float1D, Float1D, _Float]: ...
 
 # undocumented
 def select_step(
@@ -57,7 +57,7 @@ def select_step(
     lb: onp.ToFloat1D,
     ub: onp.ToFloat1D,
     theta: onp.ToFloat | onp.ToFloat1D,
-) -> _Float | _Float1D: ...
+) -> _Float | Float1D: ...
 
 # undocumented
 def trf_linear(

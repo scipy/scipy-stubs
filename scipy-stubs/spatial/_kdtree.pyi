@@ -6,17 +6,15 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._ckdtree import cKDTree, cKDTreeNode
-from scipy._typing import JustAnyShape
+from scipy._typing import Float1D, JustAnyShape
 
 __all__ = ["KDTree", "Rectangle", "distance_matrix", "minkowski_distance", "minkowski_distance_p"]
 
 ###
 
-type _Float1D = onp.Array1D[np.float64]
-
 _FloatT_co = TypeVar("_FloatT_co", bound=npc.floating, default=np.float64 | Any, covariant=True)
-_BoxSizeT_co = TypeVar("_BoxSizeT_co", bound=_Float1D | None, default=_Float1D | None, covariant=True)
-_BoxSizeDataT_co = TypeVar("_BoxSizeDataT_co", bound=_Float1D | None, default=_Float1D | None, covariant=True)
+_BoxSizeT_co = TypeVar("_BoxSizeT_co", bound=Float1D | None, default=Float1D | None, covariant=True)
+_BoxSizeDataT_co = TypeVar("_BoxSizeDataT_co", bound=Float1D | None, default=Float1D | None, covariant=True)
 
 ###
 
@@ -109,7 +107,7 @@ class KDTree(cKDTree[_BoxSizeT_co, _BoxSizeDataT_co], Generic[_BoxSizeT_co, _Box
     ) -> None: ...
     @overload
     def __init__(
-        self: KDTree[_Float1D, _Float1D],
+        self: KDTree[Float1D, Float1D],
         /,
         data: onp.ToFloat2D,
         leafsize: onp.ToInt = 10,
