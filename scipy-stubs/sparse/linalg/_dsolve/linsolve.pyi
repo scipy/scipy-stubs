@@ -55,7 +55,6 @@ type _ToInexactMatStrict = _Sparse2D[Any] | onp.ToComplex128Strict2D
 
 type _F64 = npc.floating64 | npc.integer64 | npc.integer32
 type _ToFloat = npc.floating | npc.integer | np.bool
-type _ToC64 = npc.inexact32 | np.float16 | npc.integer16 | npc.integer8 | np.bool
 type _ToFloatSparse2D = _spbase[_ToFloat, tuple[int, int]]
 type _ToInexactSparse2D = _spbase[Any, tuple[int, int]]
 
@@ -206,8 +205,8 @@ def spsolve(
 ) -> coo_array[Any, tuple[int]]: ...
 @overload  # 2d +c64, 1d or 2d +c64
 def spsolve[ShapeT: tuple[int, ...]](
-    A: _Sparse2D[_ToC64] | nptc.CanArray[tuple[Any, ...], np.dtype[_ToC64]],
-    b: onp.ArrayND[_ToC64, ShapeT],
+    A: _Sparse2D[onp.ToComplex64] | nptc.CanArray[tuple[Any, ...], np.dtype[onp.ToComplex64]],
+    b: onp.ArrayND[onp.ToComplex64, ShapeT],
     permc_spec: _PermcSpec | None = None,
     use_umfpack: bool = True,
     *,
@@ -288,8 +287,8 @@ def spsolve(
 #
 @overload  # 2d +c64, 1d or 2d +c64
 def spsolve_triangular[ShapeT: tuple[int, ...]](
-    A: _Sparse2D[_ToC64] | nptc.CanArray[tuple[Any, ...], np.dtype[_ToC64]],
-    b: onp.ArrayND[_ToC64, ShapeT],
+    A: _Sparse2D[onp.ToComplex64] | nptc.CanArray[tuple[Any, ...], np.dtype[onp.ToComplex64]],
+    b: onp.ArrayND[onp.ToComplex64, ShapeT],
     lower: bool = True,
     overwrite_A: bool = False,
     overwrite_b: bool = False,

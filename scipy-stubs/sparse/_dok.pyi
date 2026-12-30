@@ -30,6 +30,7 @@ from ._csr import csr_array, csr_matrix
 from ._index import IndexMixin
 from ._matrix import spmatrix
 from ._typing import _ToShape1D, _ToShape2D, _ToShapeND
+from scipy._typing import ShapeND
 
 __all__ = ["dok_array", "dok_matrix", "isspmatrix_dok"]
 
@@ -41,7 +42,6 @@ type _Scalar = npc.number | np.bool
 
 # workaround for the typing-spec non-conformance regarding overload behavior of mypy and pyright
 type _NoD = tuple[Never] | tuple[Never, Never]
-type _AnyD = tuple[Any, ...]
 
 type _ToMatrix[ST: _Scalar] = _spbase[ST] | onp.CanArrayND[ST] | Sequence[onp.CanArrayND[ST]] | _ToMatrixPy[ST]
 type _ToMatrixPy[T] = Sequence[T] | Sequence[Sequence[T]]
@@ -410,7 +410,7 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
     ) -> None: ...
     @overload  # dtype: <unknown>
     def __init__(
-        self: dok_array[Any, _AnyD],
+        self: dok_array[Any, ShapeND],
         /,
         arg1: onp.CanArrayND[_Scalar] | Sequence[onp.ToComplex | onp.ToComplex1D] | _spbase,
         shape: _ToShape1D | _ToShapeND | None = None,
@@ -434,7 +434,7 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
     @override
     @overload
     @classmethod
-    def fromkeys(cls, iterable: Iterable[Never], v: bool, /) -> dok_array[np.bool, _AnyD]: ...
+    def fromkeys(cls, iterable: Iterable[Never], v: bool, /) -> dok_array[np.bool, ShapeND]: ...
     @overload
     @classmethod
     def fromkeys(cls, iterable: _ToKeys2, v: bool, /) -> dok_array[np.bool, _2D]: ...
@@ -443,7 +443,7 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
     def fromkeys(cls, iterable: _ToKeys1, v: bool, /) -> dok_array[np.bool, _1D]: ...
     @overload
     @classmethod
-    def fromkeys[ST: _Scalar](cls, iterable: Iterable[Never], v: ST, /) -> dok_array[ST, _AnyD]: ...
+    def fromkeys[ST: _Scalar](cls, iterable: Iterable[Never], v: ST, /) -> dok_array[ST, ShapeND]: ...
     @overload
     @classmethod
     def fromkeys[ST: _Scalar](cls, iterable: _ToKeys2, v: ST, /) -> dok_array[ST, _2D]: ...
@@ -452,7 +452,7 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
     def fromkeys[ST: _Scalar](cls, iterable: _ToKeys1, v: ST, /) -> dok_array[ST, _1D]: ...
     @overload
     @classmethod
-    def fromkeys(cls, iterable: Iterable[Never], v: op.JustInt = 1, /) -> dok_array[np.int_, _AnyD]: ...
+    def fromkeys(cls, iterable: Iterable[Never], v: op.JustInt = 1, /) -> dok_array[np.int_, ShapeND]: ...
     @overload
     @classmethod
     def fromkeys(cls, iterable: _ToKeys2, v: op.JustInt = 1, /) -> dok_array[np.int_, _2D]: ...
@@ -461,7 +461,7 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
     def fromkeys(cls, iterable: _ToKeys1, v: op.JustInt = 1, /) -> dok_array[np.int_, _1D]: ...
     @overload
     @classmethod
-    def fromkeys(cls, iterable: Iterable[Never], v: op.Just[float], /) -> dok_array[np.float64, _AnyD]: ...
+    def fromkeys(cls, iterable: Iterable[Never], v: op.Just[float], /) -> dok_array[np.float64, ShapeND]: ...
     @overload
     @classmethod
     def fromkeys(cls, iterable: _ToKeys2, v: op.Just[float], /) -> dok_array[np.float64, _2D]: ...
@@ -470,7 +470,7 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
     def fromkeys(cls, iterable: _ToKeys1, v: op.Just[float], /) -> dok_array[np.float64, _1D]: ...
     @overload
     @classmethod
-    def fromkeys(cls, iterable: Iterable[Never], v: op.JustComplex, /) -> dok_array[np.complex128, _AnyD]: ...
+    def fromkeys(cls, iterable: Iterable[Never], v: op.JustComplex, /) -> dok_array[np.complex128, ShapeND]: ...
     @overload
     @classmethod
     def fromkeys(cls, iterable: _ToKeys2, v: op.JustComplex, /) -> dok_array[np.complex128, _2D]: ...

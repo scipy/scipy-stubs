@@ -1,6 +1,6 @@
 from collections.abc import Callable, Sequence
 from types import ModuleType
-from typing import Any, Concatenate, Final, Generic, Literal, overload
+from typing import Any, Concatenate, Final, Generic, overload
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -9,6 +9,7 @@ import optype.numpy.compat as npc
 
 from ._hessian_update_strategy import HessianUpdateStrategy
 from ._optimize import _DoesMap
+from ._typing import FDMethod
 from scipy.sparse import csr_array, sparray, spmatrix
 from scipy.sparse.linalg import LinearOperator
 
@@ -27,12 +28,11 @@ type _VectorFun[FloatT: npc.floating] = Callable[Concatenate[onp.Array1D[FloatT]
 type _JacFun[FloatT: npc.floating] = Callable[Concatenate[onp.Array1D[FloatT], ...], _ToJac]
 type _HessFun[FloatT: npc.floating] = Callable[Concatenate[onp.Array1D[FloatT], ...], _ToHess]
 
-type _FDMethod = Literal["2-point", "3-point", "cs"]
 type _FDBounds = onp.ToFloat1D | onp.ToFloat2D  # len-2 array-like of scalar- or vector-likes
 
-type _ToGradFun[FloatT: npc.floating] = _VectorFun[FloatT] | _FDMethod
-type _ToJacFun[FloatT: npc.floating] = _JacFun[FloatT] | _FDMethod
-type _ToHessFun[FloatT: npc.floating] = _HessFun[FloatT] | _FDMethod | HessianUpdateStrategy
+type _ToGradFun[FloatT: npc.floating] = _VectorFun[FloatT] | FDMethod
+type _ToJacFun[FloatT: npc.floating] = _JacFun[FloatT] | FDMethod
+type _ToHessFun[FloatT: npc.floating] = _HessFun[FloatT] | FDMethod | HessianUpdateStrategy
 
 type _Workers = int | _DoesMap
 

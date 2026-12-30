@@ -12,9 +12,7 @@ __all__ = ["cho_factor", "cho_solve", "cho_solve_banded", "cholesky", "cholesky_
 
 ###
 
-type _as_f32 = np.float32 | np.float16 | npc.integer16 | npc.integer8 | np.bool  # ruff: ignore[snake-case-type-alias]
 type _as_f64 = npc.floating64 | npc.floating80 | npc.integer64 | npc.integer32  # ruff: ignore[snake-case-type-alias]
-type _as_c64 = np.complex64  # ruff: ignore[snake-case-type-alias]
 type _as_c128 = npc.complexfloating160 | npc.complexfloating128  # ruff: ignore[snake-case-type-alias]
 
 type _Sequence2D[T] = Sequence[Sequence[T]]
@@ -32,7 +30,7 @@ def cholesky[Shape2T: tuple[int, int, *tuple[int, ...]]](  # type: ignore[overlo
 ) -> onp.ArrayND[np.float64, Shape2T]: ...
 @overload  # Nd +f32
 def cholesky[Shape2T: tuple[int, int, *tuple[int, ...]]](
-    a: nptc.CanArray[Shape2T, np.dtype[_as_f32]], lower: bool = False, overwrite_a: bool = False, check_finite: bool = True
+    a: nptc.CanArray[Shape2T, np.dtype[onp.ToFloat32]], lower: bool = False, overwrite_a: bool = False, check_finite: bool = True
 ) -> onp.ArrayND[np.float32, Shape2T]: ...
 @overload  # Nd +c128
 def cholesky[Shape2T: tuple[int, int, *tuple[int, ...]]](
@@ -40,7 +38,7 @@ def cholesky[Shape2T: tuple[int, int, *tuple[int, ...]]](
 ) -> onp.ArrayND[np.complex128, Shape2T]: ...
 @overload  # Nd ~c64
 def cholesky[Shape2T: tuple[int, int, *tuple[int, ...]]](
-    a: nptc.CanArray[Shape2T, np.dtype[_as_c64]], lower: bool = False, overwrite_a: bool = False, check_finite: bool = True
+    a: nptc.CanArray[Shape2T, np.dtype[np.complex64]], lower: bool = False, overwrite_a: bool = False, check_finite: bool = True
 ) -> onp.ArrayND[np.complex64, Shape2T]: ...
 @overload  # Nd ~number
 def cholesky[Shape2T: tuple[int, int, *tuple[int, ...]]](
@@ -81,7 +79,10 @@ def cholesky_banded[Shape2T: tuple[int, int, *tuple[int, ...]]](  # type: ignore
 ) -> onp.ArrayND[np.float64, Shape2T]: ...
 @overload  # Nd +f32
 def cholesky_banded[Shape2T: tuple[int, int, *tuple[int, ...]]](
-    ab: nptc.CanArray[Shape2T, np.dtype[_as_f32]], overwrite_ab: bool = False, lower: bool = False, check_finite: bool = True
+    ab: nptc.CanArray[Shape2T, np.dtype[onp.ToFloat32]],
+    overwrite_ab: bool = False,
+    lower: bool = False,
+    check_finite: bool = True,
 ) -> onp.ArrayND[np.float32, Shape2T]: ...
 @overload  # Nd +c128
 def cholesky_banded[Shape2T: tuple[int, int, *tuple[int, ...]]](
@@ -89,7 +90,7 @@ def cholesky_banded[Shape2T: tuple[int, int, *tuple[int, ...]]](
 ) -> onp.ArrayND[np.complex128, Shape2T]: ...
 @overload  # Nd ~c64
 def cholesky_banded[Shape2T: tuple[int, int, *tuple[int, ...]]](
-    ab: nptc.CanArray[Shape2T, np.dtype[_as_c64]], overwrite_ab: bool = False, lower: bool = False, check_finite: bool = True
+    ab: nptc.CanArray[Shape2T, np.dtype[np.complex64]], overwrite_ab: bool = False, lower: bool = False, check_finite: bool = True
 ) -> onp.ArrayND[np.complex64, Shape2T]: ...
 @overload  # Nd ~number
 def cholesky_banded[Shape2T: tuple[int, int, *tuple[int, ...]]](
@@ -130,7 +131,7 @@ def cho_factor[Shape2T: tuple[int, int, *tuple[int, ...]]](  # type: ignore[over
 ) -> tuple[onp.ArrayND[np.float64, Shape2T], bool]: ...
 @overload  # Nd +f32
 def cho_factor[Shape2T: tuple[int, int, *tuple[int, ...]]](
-    a: nptc.CanArray[Shape2T, np.dtype[_as_f32]], lower: bool = False, overwrite_a: bool = False, check_finite: bool = True
+    a: nptc.CanArray[Shape2T, np.dtype[onp.ToFloat32]], lower: bool = False, overwrite_a: bool = False, check_finite: bool = True
 ) -> tuple[onp.ArrayND[np.float32, Shape2T], bool]: ...
 @overload  # Nd +c128
 def cho_factor[Shape2T: tuple[int, int, *tuple[int, ...]]](
@@ -138,7 +139,7 @@ def cho_factor[Shape2T: tuple[int, int, *tuple[int, ...]]](
 ) -> tuple[onp.ArrayND[np.complex128, Shape2T], bool]: ...
 @overload  # Nd ~c64
 def cho_factor[Shape2T: tuple[int, int, *tuple[int, ...]]](
-    a: nptc.CanArray[Shape2T, np.dtype[_as_c64]], lower: bool = False, overwrite_a: bool = False, check_finite: bool = True
+    a: nptc.CanArray[Shape2T, np.dtype[np.complex64]], lower: bool = False, overwrite_a: bool = False, check_finite: bool = True
 ) -> tuple[onp.ArrayND[np.complex64, Shape2T], bool]: ...
 @overload  # Nd ~number
 def cho_factor[Shape2T: tuple[int, int, *tuple[int, ...]]](
