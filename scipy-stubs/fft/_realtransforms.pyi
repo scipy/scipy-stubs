@@ -7,17 +7,14 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._typing import DCTType, NormalizationMode
-from scipy._typing import ToIntMaxND, ToShape, XPArray
+from scipy._typing import PyrightShapeND, ToIntMaxND, ToShape, XPArray
 
 __all__ = ["dct", "dctn", "dst", "dstn", "idct", "idctn", "idst", "idstn"]
 
 ###
 
-# workaround for a strange bug in pyright's overlapping overload detection with `numpy<2.1`
-type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
-
 type _AsComplex128ND = onp.SequenceND[list[complex] | op.JustComplex | npc.complexfloating128] | list[complex]
-type _InexactND = onp.ArrayND[np.float64 | Any, _WorkaroundForPyright]
+type _InexactND = onp.ArrayND[np.float64 | Any, PyrightShapeND]
 
 ###
 # NOTE: These have (almost) identical signatures, so be sure to keep them in sync.

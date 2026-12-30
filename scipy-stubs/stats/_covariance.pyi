@@ -1,17 +1,17 @@
 import types
 from collections.abc import Sequence
-from typing import Any, ClassVar, Final, Generic, Protocol, overload, type_check_only
+from typing import ClassVar, Final, Generic, Protocol, overload, type_check_only
 from typing_extensions import TypeVar
 
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import PyrightShapeND
+
 __all__ = ["Covariance"]
 
 ###
-
-type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]  # workaround for pyright on numpy<2.1
 
 _ScalarT_co = TypeVar("_ScalarT_co", bound=npc.floating | npc.integer, default=np.float64, covariant=True)
 
@@ -53,7 +53,7 @@ class Covariance(Generic[_ScalarT_co]):
         self, /, x: onp.ArrayND[npc.floating | npc.integer | np.bool, ShapeT]
     ) -> onp.ArrayND[np.float64, ShapeT]: ...
     @overload
-    def whiten(self, /, x: onp.ToFloatND) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
+    def whiten(self, /, x: onp.ToFloatND) -> onp.ArrayND[np.float64, PyrightShapeND]: ...
 
     #
     @overload
@@ -61,7 +61,7 @@ class Covariance(Generic[_ScalarT_co]):
         self, /, x: onp.ArrayND[npc.floating | npc.integer | np.bool, ShapeT]
     ) -> onp.ArrayND[np.float64, ShapeT]: ...
     @overload
-    def colorize(self, /, x: onp.ToFloatND) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
+    def colorize(self, /, x: onp.ToFloatND) -> onp.ArrayND[np.float64, PyrightShapeND]: ...
 
 class CovViaDiagonal(Covariance[_ScalarT_co], Generic[_ScalarT_co]):
     @overload

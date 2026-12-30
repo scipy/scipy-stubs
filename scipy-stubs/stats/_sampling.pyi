@@ -8,14 +8,11 @@ import optype.numpy as onp
 
 from ._distn_infrastructure import rv_frozen
 from .qmc import QMCEngine
-from scipy._typing import ToShape
+from scipy._typing import PyrightShapeND, ToShape
 
 __all__ = ["FastGeneratorInversion", "RatioUniforms"]
 
 ###
-
-# workaround for a strange bug in pyright's overlapping overload detection with `numpy<2.1`
-type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
 
 _RT_co = TypeVar("_RT_co", bound=onp.ToFloat, default=float, covariant=True)
 
@@ -46,7 +43,7 @@ class RatioUniforms:
     @overload  # Nd
     def rvs[ShapeT: tuple[int, *tuple[int, ...]]](self, /, size: ShapeT) -> onp.ArrayND[np.float64, ShapeT]: ...
     @overload  # ?d
-    def rvs(self, /, size: ToShape) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
+    def rvs(self, /, size: ToShape) -> onp.ArrayND[np.float64, PyrightShapeND]: ...
 
 class FastGeneratorInversion:
     def __init__(

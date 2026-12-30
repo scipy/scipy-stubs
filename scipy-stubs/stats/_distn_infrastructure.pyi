@@ -12,13 +12,22 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._censored_data import CensoredData
-from scipy._typing import Float1D, Float2D, FloatND, Fn2, ToComplex0D, ToFloatMaxND, ToShape, Tuple2, Tuple3, Tuple4
+from scipy._typing import (
+    Float1D,
+    Float2D,
+    FloatND,
+    Fn2,
+    PyrightShapeND,
+    ToComplex0D,
+    ToFloatMaxND,
+    ToShape,
+    Tuple2,
+    Tuple3,
+    Tuple4,
+)
 from scipy.integrate._typing import QuadOpts as _QuadOpts
 
 ###
-
-# workaround for a strange bug in pyright's overlapping overload detection with `numpy<2.1`
-type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
 
 type _Floating = np.float64 | np.float32 | np.float16  # longdouble often results in trouble
 type _CoFloat = _Floating | npc.integer
@@ -36,8 +45,7 @@ type _BoolOrND = _Bool | _BoolND
 type _IntOrND = _Int | _IntND
 type _FloatOrND = float | np.float64 | FloatND
 
-# pyright bug workaround on `numpy<2.1` (note the weird shape-type)
-type _Float1ND = onp.ArrayND[np.float64, tuple[int] | tuple[Any, ...]]
+type _Float1ND = onp.ArrayND[np.float64, PyrightShapeND]
 type _FloatOr1ND = _Float1ND | Any
 
 type _ToRNG = onp.random.ToRNG | types.ModuleType  # `np.random`
@@ -1267,7 +1275,7 @@ class rv_sample(rv_discrete, Generic[_XKT_co, _PKT_co]):
         size: SupportsIndex | tuple[SupportsIndex, *tuple[SupportsIndex, ...]],
         random_state: _ToRNG | None = None,
         **kwds: ToFloatMaxND,
-    ) -> onp.ArrayND[_XKT_co, _WorkaroundForPyright]: ...
+    ) -> onp.ArrayND[_XKT_co, PyrightShapeND]: ...
     @overload  # size: 0d | None  (default)
     def rvs(
         self,

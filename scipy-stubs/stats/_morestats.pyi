@@ -15,7 +15,7 @@ from ._distn_infrastructure import rv_continuous_frozen
 from ._resampling import MonteCarloMethod, PermutationMethod
 from ._stats_py import SignificanceResult
 from ._typing import Alternative, BunchMixin, NanPolicy
-from scipy._typing import Float1D, JustAnyShape, Tuple2, Tuple3, XPArray
+from scipy._typing import Float1D, JustAnyShape, PyrightShapeND, Tuple2, Tuple3, XPArray
 from scipy.optimize import OptimizeResult
 
 __all__ = [
@@ -66,7 +66,6 @@ type _AsF64_1D = onp.ToArrayStrict1D[float, npc.floating64 | npc.integer | np.bo
 type _AsF64_2D = onp.ToArrayStrict2D[float, npc.floating64 | npc.integer | np.bool]
 type _AsF64_ND = onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool]
 
-type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]  # workaround for pyright on numpy<2.1
 type _XPOrFloat = XPArray | op.Just[float] | op.JustInt
 
 type _KStatOrder = Literal[1, 2, 3, 4]
@@ -807,7 +806,7 @@ def boxcox(  # the weird shape-type is a workaround for a bug in pyright's overl
     optimizer: _MinFun1D | None = None,
     *,
     nan_policy: NanPolicy = "propagate",
-) -> onp.ArrayND[np.float64 | Any, tuple[int] | tuple[Any, ...]]: ...
+) -> onp.ArrayND[np.float64 | Any, PyrightShapeND]: ...
 @overload
 def boxcox(
     x: onp.ToFloat1D, lmbda: None, alpha: float, optimizer: _MinFun1D | None = None, *, nan_policy: NanPolicy = "propagate"
@@ -845,11 +844,11 @@ def yeojohnson[ShapeT: tuple[int, ...]](
 @overload  # ?d ~floating, lmbda=<given>
 def yeojohnson[FloatingT: npc.floating](
     x: onp.ToArrayND[FloatingT, FloatingT], lmbda: onp.ToFloat, *, nan_policy: NanPolicy = "propagate"
-) -> onp.ArrayND[FloatingT, _WorkaroundForPyright]: ...
+) -> onp.ArrayND[FloatingT, PyrightShapeND]: ...
 @overload  # ?d +f64, lmbda=<given>
 def yeojohnson(
     x: onp.ToArrayND[float, npc.integer], lmbda: onp.ToFloat, *, nan_policy: NanPolicy = "propagate"
-) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
+) -> onp.ArrayND[np.float64, PyrightShapeND]: ...
 
 #
 @overload
@@ -2015,4 +2014,4 @@ def false_discovery_control(
 @overload  # fallback
 def false_discovery_control(
     ps: onp.ToFloatND, *, axis: SupportsIndex | None = 0, method: Literal["bh", "by"] = "bh"
-) -> onp.ArrayND[np.float64 | Any, _WorkaroundForPyright]: ...
+) -> onp.ArrayND[np.float64 | Any, PyrightShapeND]: ...

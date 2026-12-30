@@ -1,10 +1,10 @@
-from typing import Any, Literal, SupportsIndex, overload
+from typing import Literal, SupportsIndex, overload
 
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import ToShape
+from scipy._typing import PyrightShapeND, ToShape
 from scipy.fft._typing import DCTType
 
 __all__ = ["dct", "dctn", "dst", "dstn", "idct", "idctn", "idst", "idstn"]
@@ -15,9 +15,7 @@ type _Inexact = np.float32 | np.float64 | npc.floating80 | npc.complexfloating
 
 type _NormKind = Literal["ortho"] | None
 
-# workaround for a strange bug in pyright's overlapping overload detection with `numpy<2.1`
-type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
-type _FloatND = onp.ArrayND[np.float32 | np.float64 | np.longdouble, _WorkaroundForPyright]
+type _FloatND = onp.ArrayND[np.float32 | np.float64 | np.longdouble, PyrightShapeND]
 
 ###
 

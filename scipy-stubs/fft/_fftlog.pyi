@@ -5,14 +5,11 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import XPArray
+from scipy._typing import PyrightShapeND, XPArray
 
 __all__ = ["fht", "fhtoffset", "ifht"]
 
 ###
-
-# workaround for a strange bug in pyright's overlapping overload detection with `numpy<2.1`
-type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
 
 ###
 
@@ -39,7 +36,7 @@ def fht(
 @overload
 def fht(
     a: onp.ToFloatND, dln: onp.ToFloat, mu: onp.ToFloat, offset: onp.ToFloat = 0.0, bias: onp.ToFloat = 0.0
-) -> onp.ArrayND[np.float64 | Any, _WorkaroundForPyright]: ...
+) -> onp.ArrayND[np.float64 | Any, PyrightShapeND]: ...
 
 #
 @overload  # array API
@@ -65,7 +62,7 @@ def ifht(
 @overload
 def ifht(
     A: onp.ToFloatND, dln: onp.ToFloat, mu: onp.ToFloat, offset: onp.ToFloat = 0.0, bias: onp.ToFloat = 0.0
-) -> onp.ArrayND[np.float64 | Any, _WorkaroundForPyright]: ...
+) -> onp.ArrayND[np.float64 | Any, PyrightShapeND]: ...
 
 #
 def fhtoffset(dln: onp.ToFloat, mu: onp.ToFloat, initial: onp.ToFloat = 0.0, bias: onp.ToFloat = 0.0) -> np.float64: ...

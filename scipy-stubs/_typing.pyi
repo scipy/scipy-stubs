@@ -27,6 +27,7 @@ __all__ = [
     "IntLike",
     "JustAnyShape",
     "NoValueType",
+    "PyrightShapeND",
     "ShapeND",
     "ToComplex0D",
     "ToComplexMax1D",
@@ -100,3 +101,6 @@ type FloatND = onp.ArrayND[np.float64]
 type Complex1D = onp.Array1D[np.complex128]
 type Complex2D = onp.Array2D[np.complex128]
 type ComplexND = onp.ArrayND[np.complex128]
+
+# workaround for a strange bug in pyright's overlapping overload detection with `numpy<2.1`
+type PyrightShapeND = tuple[int] | tuple[Any, ...]
