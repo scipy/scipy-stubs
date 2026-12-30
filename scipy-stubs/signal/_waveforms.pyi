@@ -8,14 +8,11 @@ import numpy.typing as npt
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import CanStack, ToFloatMaxND, ToShape, Tuple2, Tuple3, XPArray
+from scipy._typing import CanStack, PyrightShapeND, ToFloatMaxND, ToShape, Tuple2, Tuple3, XPArray
 
 __all__ = ["chirp", "gausspulse", "sawtooth", "square", "sweep_poly", "unit_impulse"]
 
 ###
-
-# workaround for a strange bug in pyright's overlapping overload detection with `numpy<2.1`
-type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
 
 type _ToFloat = npc.floating | npc.integer | np.bool
 
@@ -36,7 +33,7 @@ def sawtooth[FloatT: npc.floating, ShapeT: tuple[int, ...]](
 @overload  # T
 def sawtooth[FloatT: npc.floating](
     t: FloatT | onp.ArrayND[FloatT], width: float = 1.0
-) -> onp.ArrayND[FloatT, _WorkaroundForPyright]: ...
+) -> onp.ArrayND[FloatT, PyrightShapeND]: ...
 @overload  # 0d +int
 def sawtooth(t: float | onp.ToInt, width: float = 1.0) -> onp.Array0D[np.float64]: ...
 @overload  # Nd +int
@@ -44,9 +41,9 @@ def sawtooth[ShapeT: tuple[int, ...]](
     t: onp.ArrayND[npc.integer | np.bool, ShapeT], width: float = 1.0
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # nd +int
-def sawtooth(t: onp.SequenceND[float] | onp.ToIntND, width: float = 1.0) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
+def sawtooth(t: onp.SequenceND[float] | onp.ToIntND, width: float = 1.0) -> onp.ArrayND[np.float64, PyrightShapeND]: ...
 @overload  # +f64  (fallback)
-def sawtooth(t: ToFloatMaxND, width: ToFloatMaxND = 1.0) -> onp.ArrayND[np.float64 | Any, _WorkaroundForPyright]: ...
+def sawtooth(t: ToFloatMaxND, width: ToFloatMaxND = 1.0) -> onp.ArrayND[np.float64 | Any, PyrightShapeND]: ...
 
 #
 @overload  # array API
@@ -58,9 +55,7 @@ def square[FloatT: npc.floating, ShapeT: tuple[int, ...]](
     t: onp.ArrayND[FloatT, ShapeT], duty: float = 0.5
 ) -> onp.ArrayND[FloatT, ShapeT]: ...
 @overload  # T
-def square[FloatT: npc.floating](
-    t: FloatT | onp.ArrayND[FloatT], duty: float = 0.5
-) -> onp.ArrayND[FloatT, _WorkaroundForPyright]: ...
+def square[FloatT: npc.floating](t: FloatT | onp.ArrayND[FloatT], duty: float = 0.5) -> onp.ArrayND[FloatT, PyrightShapeND]: ...
 @overload  # 0d +int
 def square(t: float | onp.ToInt, duty: float = 0.5) -> onp.Array0D[np.float64]: ...
 @overload  # Nd +int
@@ -68,9 +63,9 @@ def square[ShapeT: tuple[int, ...]](
     t: onp.ArrayND[npc.integer | np.bool, ShapeT], duty: float = 0.5
 ) -> onp.ArrayND[np.float64, ShapeT]: ...
 @overload  # nd +int
-def square(t: onp.SequenceND[float] | onp.ToIntND, duty: float = 0.5) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
+def square(t: onp.SequenceND[float] | onp.ToIntND, duty: float = 0.5) -> onp.ArrayND[np.float64, PyrightShapeND]: ...
 @overload  # fallback
-def square(t: ToFloatMaxND, duty: ToFloatMaxND = 0.5) -> onp.ArrayND[np.float64 | Any, _WorkaroundForPyright]: ...
+def square(t: ToFloatMaxND, duty: ToFloatMaxND = 0.5) -> onp.ArrayND[np.float64 | Any, PyrightShapeND]: ...
 
 #
 @overload  # array API
@@ -132,7 +127,7 @@ def chirp(
     vertex_zero: bool = True,
     *,
     complex: Literal[False] = False,
-) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
+) -> onp.ArrayND[np.float64, PyrightShapeND]: ...
 @overload  # +c128 0d, complex: True
 def chirp(
     t: onp.ToComplex128,
@@ -180,7 +175,7 @@ def chirp(
     vertex_zero: bool = True,
     *,
     complex: Literal[True],
-) -> onp.ArrayND[np.complex128, _WorkaroundForPyright]: ...
+) -> onp.ArrayND[np.complex128, PyrightShapeND]: ...
 @overload  # ~c128 0d
 def chirp(
     t: onp.ToJustComplex128 | np.complex64,
@@ -240,7 +235,7 @@ def chirp(
     vertex_zero: bool = True,
     *,
     complex: bool = False,
-) -> onp.ArrayND[Any, _WorkaroundForPyright]: ...
+) -> onp.ArrayND[Any, PyrightShapeND]: ...
 
 #
 @overload  # 0d
@@ -252,7 +247,7 @@ def sweep_poly[ShapeT: tuple[int, ...]](
 @overload  # nd
 def sweep_poly(
     t: onp.ToFloatND, poly: onp.ToFloatND | np.poly1d, phi: onp.ToFloat = 0
-) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
+) -> onp.ArrayND[np.float64, PyrightShapeND]: ...
 
 #
 @overload  # shape: 1d, dtype is not given
@@ -281,7 +276,7 @@ def unit_impulse(
     *,
     xp: None = None,
     device: Literal["cpu"] | None = None,
-) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
+) -> onp.ArrayND[np.float64, PyrightShapeND]: ...
 @overload  # shape: 1d, dtype is given
 def unit_impulse[ScalarT: np.generic](
     shape: onp.ToInt, idx: _ToIdx | None, dtype: onp.ToDType[ScalarT], *, xp: None = None, device: Literal["cpu"] | None = None
@@ -293,7 +288,7 @@ def unit_impulse[ScalarT: np.generic, ShapeT: tuple[int, ...]](
 @overload  # shape: nd, dtype is given
 def unit_impulse[ScalarT: np.generic](
     shape: ToShape, idx: _ToIdx | None, dtype: onp.ToDType[ScalarT], *, xp: None = None, device: Literal["cpu"] | None = None
-) -> onp.ArrayND[ScalarT, _WorkaroundForPyright]: ...
+) -> onp.ArrayND[ScalarT, PyrightShapeND]: ...
 @overload  # fallback
 def unit_impulse(
     shape: onp.ToInt | ToShape,
@@ -471,7 +466,7 @@ def gausspulse(
     tpr: onp.ToFloat = -60,
     retquad: onp.ToFalse = False,
     retenv: onp.ToFalse = False,
-) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
+) -> onp.ArrayND[np.float64, PyrightShapeND]: ...
 @overload  # nd, retenv
 def gausspulse(
     t: onp.ToArrayND[float, np.float64 | npc.integer | np.bool],
@@ -482,7 +477,7 @@ def gausspulse(
     retquad: onp.ToFalse = False,
     *,
     retenv: onp.ToTrue,
-) -> Tuple2[onp.ArrayND[np.float64, _WorkaroundForPyright]]: ...
+) -> Tuple2[onp.ArrayND[np.float64, PyrightShapeND]]: ...
 @overload  # nd, retquad
 def gausspulse(
     t: onp.ToArrayND[float, np.float64 | npc.integer | np.bool],
@@ -493,7 +488,7 @@ def gausspulse(
     *,
     retquad: onp.ToTrue,
     retenv: onp.ToFalse = False,
-) -> Tuple2[onp.ArrayND[np.float64, _WorkaroundForPyright]]: ...
+) -> Tuple2[onp.ArrayND[np.float64, PyrightShapeND]]: ...
 @overload  # nd, retquad, retenv
 def gausspulse(
     t: onp.ToArrayND[float, np.float64 | npc.integer | np.bool],
@@ -504,4 +499,4 @@ def gausspulse(
     *,
     retquad: onp.ToTrue,
     retenv: onp.ToTrue,
-) -> Tuple3[onp.ArrayND[np.float64, _WorkaroundForPyright]]: ...
+) -> Tuple3[onp.ArrayND[np.float64, PyrightShapeND]]: ...

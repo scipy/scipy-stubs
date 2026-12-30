@@ -245,7 +245,7 @@ from ._ufuncs import (
     yve,
     zetac,
 )
-from scipy._typing import XPArray
+from scipy._typing import PyrightShapeND, XPArray
 
 __all__ = [
     "agm",
@@ -495,9 +495,6 @@ __all__ = [
     "zetac",
 ]
 
-# workaround for a strange bug in pyright's overlapping overload detection with `numpy<2.1`
-type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
-
 #
 @overload  # array API
 def sinc[ArrayT: XPArray](x: ArrayT) -> ArrayT: ...
@@ -512,10 +509,10 @@ def sinc(x: complex) -> np.float64 | np.complex128: ...  # type: ignore[overload
 @overload
 def sinc[InexactT: npc.inexact, ShapeT: tuple[int, ...]](x: onp.ArrayND[InexactT, ShapeT]) -> onp.ArrayND[InexactT, ShapeT]: ...
 @overload
-def sinc[InexactT: npc.inexact](x: onp.ToArrayND[Never, InexactT]) -> onp.ArrayND[InexactT, _WorkaroundForPyright]: ...  # type: ignore[overload-overlap]
+def sinc[InexactT: npc.inexact](x: onp.ToArrayND[Never, InexactT]) -> onp.ArrayND[InexactT, PyrightShapeND]: ...  # type: ignore[overload-overlap]
 @overload
 def sinc(x: onp.ToFloat64_ND) -> onp.ArrayND[np.float64]: ...
 @overload
 def sinc(x: onp.ToJustComplex128_ND) -> onp.ArrayND[np.complex128]: ...
 @overload
-def sinc(x: onp.ToComplexND) -> onp.ArrayND[Any, _WorkaroundForPyright]: ...
+def sinc(x: onp.ToComplexND) -> onp.ArrayND[Any, PyrightShapeND]: ...

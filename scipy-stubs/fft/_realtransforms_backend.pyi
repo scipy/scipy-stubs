@@ -1,4 +1,4 @@
-from typing import Any, overload
+from typing import overload
 
 import numpy as np
 import numpy_typing_compat as nptc
@@ -7,16 +7,13 @@ import optype.numpy.compat as npc
 
 from ._realtransforms import dct, dctn, dst, dstn, idct, idst
 from ._typing import DCTType, NormalizationMode
-from scipy._typing import ToShape
+from scipy._typing import PyrightShapeND, ToShape
 
 __all__ = ["dct", "dctn", "dst", "dstn", "idct", "idctn", "idst", "idstn"]
 
 ###
 
 type _Inexact = np.float32 | np.float64 | npc.floating80 | npc.complexfloating
-
-# workaround for a strange bug in pyright's overlapping overload detection with `numpy<2.1`
-type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
 
 ###
 
@@ -82,7 +79,7 @@ def idctn(
     workers: onp.ToInt | None = None,
     *,
     orthogonalize: bool | None = None,
-) -> onp.Array[_WorkaroundForPyright, npc.floating]: ...
+) -> onp.Array[PyrightShapeND, npc.floating]: ...
 
 #
 @overload
@@ -144,4 +141,4 @@ def idstn(
     workers: onp.ToInt | None = None,
     *,
     orthogonalize: bool | None = None,
-) -> onp.Array[_WorkaroundForPyright, npc.floating]: ...
+) -> onp.Array[PyrightShapeND, npc.floating]: ...

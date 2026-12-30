@@ -15,7 +15,7 @@ import optype.numpy.compat as npc
 
 from ._resampling import BootstrapMethod, MonteCarloMethod, PermutationMethod, ResamplingMethod
 from ._typing import Alternative, BunchMixin, NanPolicy, PowerDivergenceStatistic
-from scipy._typing import Fn1, JustAnyShape, ToFloatMaxND, XPArray
+from scipy._typing import Fn1, JustAnyShape, PyrightShapeND, ToFloatMaxND, XPArray
 
 __all__ = [
     "alexandergovern",
@@ -3907,7 +3907,7 @@ def zscore(
 @overload  # floating fallback
 def zscore(  # the weird shape-type is a workaround for a bug in pyright's overlapping overload detection on numpy<2.1
     a: onp.ToFloatND, axis: int | None = 0, ddof: int = 0, nan_policy: NanPolicy = "propagate"
-) -> onp.ArrayND[np.float64 | Any, tuple[int] | tuple[Any, ...]]: ...
+) -> onp.ArrayND[np.float64 | Any, PyrightShapeND]: ...
 @overload  # complex fallback
 def zscore(
     a: onp.ToJustComplexND, axis: int | None = 0, ddof: int = 0, nan_policy: NanPolicy = "propagate"
@@ -3957,7 +3957,7 @@ def gzscore(
 @overload  # floating fallback
 def gzscore(  # the weird shape-type is a workaround for a bug in pyright's overlapping overload detection on numpy<2.1
     a: onp.ToFloatND, *, axis: int | None = 0, ddof: int = 0, nan_policy: NanPolicy = "propagate"
-) -> onp.ArrayND[np.float64 | Any, tuple[int] | tuple[Any, ...]]: ...
+) -> onp.ArrayND[np.float64 | Any, PyrightShapeND]: ...
 @overload  # complex fallback
 def gzscore(
     a: onp.ToJustComplexND, *, axis: int | None = 0, ddof: int = 0, nan_policy: NanPolicy = "propagate"
@@ -4063,7 +4063,7 @@ def zmap(  # the weird shape-type is a workaround for a bug in pyright's overlap
     axis: int | None = 0,
     ddof: int = 0,
     nan_policy: NanPolicy = "propagate",
-) -> onp.ArrayND[np.float64 | Any, tuple[int] | tuple[Any, ...]]: ...
+) -> onp.ArrayND[np.float64 | Any, PyrightShapeND]: ...
 @overload  # complex fallback
 def zmap(
     scores: onp.ToComplex | onp.ToComplexND,

@@ -24,7 +24,7 @@ import optype.numpy.compat as npc
 from ._stats_mstats_common import SiegelslopesResult, TheilslopesResult
 from ._stats_py import KstestResult, LinregressResult, PearsonRResult, _CorrelationResult
 from ._typing import Alternative, BunchMixin, NanPolicy
-from scipy._typing import JustAnyShape
+from scipy._typing import JustAnyShape, PyrightShapeND
 
 __all__ = [
     "argstoarray",
@@ -109,9 +109,6 @@ type _SeqToComplex = Sequence[onp.ToComplex | None]
 type _ToFloatStrictND = onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape]
 type _ToComplexStrictND = onp.ArrayND[npc.number | np.bool, JustAnyShape]
 type _ToComplex128StrictND = onp.ArrayND[npc.inexact64 | npc.inexact32 | np.float16 | npc.integer | np.bool, JustAnyShape]
-
-# workaround for a strange bug in pyright's overlapping overload detection with `numpy<2.1`
-type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
 
 type _KendallTauMethod = Literal["auto", "asymptotic", "exact"]
 type _TheilSlopesMethod = Literal["joint", "separate"]
@@ -328,7 +325,7 @@ def msign[ShapeT: tuple[int, ...], ScalarT: npc.number | np.object_](
 @deprecated("Will be removed in SciPy 2.4.0.")
 def msign[ScalarT: npc.number | np.object_](
     x: ScalarT | onp.ToArrayND[ScalarT, ScalarT],
-) -> onp.ArrayND[ScalarT, _WorkaroundForPyright]: ...
+) -> onp.ArrayND[ScalarT, PyrightShapeND]: ...
 
 # NOTE: flattens input
 @overload  # ~f64 | +integer, +floating
@@ -920,7 +917,7 @@ def trima[ShapeT: tuple[int, ...], ScalarT: npc.number | np.bool](
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trima[ScalarT: npc.number | np.bool](
     a: onp.ToArrayND[ScalarT, ScalarT], limits: _SeqToComplex | None = None, inclusive: _ToInclusive = (True, True)
-) -> onp.MArray[ScalarT, _WorkaroundForPyright]: ...
+) -> onp.MArray[ScalarT, PyrightShapeND]: ...
 
 #
 @overload  # 1d bool
@@ -993,7 +990,7 @@ def trimr[ScalarT: npc.number | np.bool](
     limits: _SeqToComplex | None = None,
     inclusive: _ToInclusive = (True, True),
     axis: SupportsIndex | None = None,
-) -> onp.MArray[ScalarT, _WorkaroundForPyright]: ...
+) -> onp.MArray[ScalarT, PyrightShapeND]: ...
 
 #
 @overload  # 1d bool
@@ -1085,7 +1082,7 @@ def trim[ScalarT: npc.number | np.bool](
     inclusive: tuple[bool, bool] = (True, True),
     relative: bool = False,
     axis: SupportsIndex | None = None,
-) -> onp.MArray[ScalarT, _WorkaroundForPyright]: ...
+) -> onp.MArray[ScalarT, PyrightShapeND]: ...
 
 #
 @overload  # 1d bool
@@ -1167,7 +1164,7 @@ def trimboth[ScalarT: npc.number | np.bool](
     proportiontocut: float | npc.floating = 0.2,
     inclusive: tuple[bool, bool] = (True, True),
     axis: SupportsIndex | None = None,
-) -> onp.MArray[ScalarT, _WorkaroundForPyright]: ...
+) -> onp.MArray[ScalarT, PyrightShapeND]: ...
 
 #
 @overload  # 1d bool
@@ -1259,7 +1256,7 @@ def trimtail[ScalarT: npc.number | np.bool](
     tail: Literal["left", "right"] = "left",
     inclusive: tuple[bool, bool] = (True, True),
     axis: SupportsIndex | None = None,
-) -> onp.MArray[ScalarT, _WorkaroundForPyright]: ...
+) -> onp.MArray[ScalarT, PyrightShapeND]: ...
 
 #
 # NOTE: f32/c64 promotes to f64/c128, except for `(None, None)`, which is rejected, and `(0, None)`, which can't be

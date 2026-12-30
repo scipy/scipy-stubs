@@ -10,7 +10,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._covariance import _PSD, Covariance
-from scipy._typing import FloatLike, JustAnyShape, ShapeND, ToFloatMax2D, ToFloatMaxND, ToJustIntMaxND, ToShape
+from scipy._typing import FloatLike, JustAnyShape, PyrightShapeND, ShapeND, ToFloatMax2D, ToFloatMaxND, ToJustIntMaxND, ToShape
 
 __all__ = [
     "dirichlet",
@@ -75,9 +75,6 @@ type _ToFloatJustND = onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyS
 type _ToSize1D = onp.ToJustInt | tuple[SupportsIndex]
 type _ToSize2D = tuple[SupportsIndex, SupportsIndex]
 type _ToSize3ND = tuple[SupportsIndex, SupportsIndex, SupportsIndex, *tuple[SupportsIndex, ...]]
-
-# workaround for a strange bug in pyright's overlapping overload detection with `numpy<2.1`
-type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
 
 _ScalarT_co = TypeVar("_ScalarT_co", bound=np.generic, default=np.float64, covariant=True)
 
@@ -1582,7 +1579,7 @@ class multinomial_gen(multi_rv_generic):
     @overload  # n: 2d, p: {1,2,3}d -> 3d
     def mean(self, /, n: _ToIntStrict2D, p: _ToFloatStrict123D) -> onp.Array3D[np.float64]: ...
     @overload  # ?d, ?d -> ?d  (fallback)
-    def mean(self, /, n: onp.ToInt | _ToIntND, p: onp.ToFloatND) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
+    def mean(self, /, n: onp.ToInt | _ToIntND, p: onp.ToFloatND) -> onp.ArrayND[np.float64, PyrightShapeND]: ...
 
     #
     @overload  # n: {0,N}d, p: ?d -> ?d  (pyright workaround)
@@ -2693,7 +2690,7 @@ class multivariate_hypergeom_gen(multi_rv_generic):
     @overload  # 1d|2d|3d, 2d
     def mean(self, /, m: _ToIntStrict123D, n: _ToIntStrict2D) -> onp.Array3D[np.float64]: ...
     @overload  # fallback
-    def mean(self, /, m: _ToIntND, n: _ToIntMaxND) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
+    def mean(self, /, m: _ToIntND, n: _ToIntMaxND) -> onp.ArrayND[np.float64, PyrightShapeND]: ...
 
     # keep in sync with `mean`
     @overload  # Nd, 0d
@@ -2717,7 +2714,7 @@ class multivariate_hypergeom_gen(multi_rv_generic):
     @overload  # 1d|2d|3d, 2d
     def var(self, /, m: _ToIntStrict123D, n: _ToIntStrict2D) -> onp.Array3D[np.float64]: ...
     @overload  # fallback
-    def var(self, /, m: _ToIntND, n: _ToIntMaxND) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
+    def var(self, /, m: _ToIntND, n: _ToIntMaxND) -> onp.ArrayND[np.float64, PyrightShapeND]: ...
 
     #
     @overload  # ?d, 0d|Nd  (workaround)
@@ -3146,7 +3143,7 @@ class dirichlet_multinomial_gen(multi_rv_generic):
     @overload  # 1d|2d|3d, 2d
     def mean(self, /, alpha: _ToRealStrict123D, n: _ToIntStrict2D) -> onp.Array3D[np.float64]: ...
     @overload  # fallback
-    def mean(self, /, alpha: onp.ToFloatND, n: ToJustIntMaxND) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
+    def mean(self, /, alpha: onp.ToFloatND, n: ToJustIntMaxND) -> onp.ArrayND[np.float64, PyrightShapeND]: ...
 
     # keep in sync with `mean`
     @overload  # Nd, 0d
@@ -3168,7 +3165,7 @@ class dirichlet_multinomial_gen(multi_rv_generic):
     @overload  # 1d|2d|3d, 2d
     def var(self, /, alpha: _ToRealStrict123D, n: _ToIntStrict2D) -> onp.Array3D[np.float64]: ...
     @overload  # fallback
-    def var(self, /, alpha: onp.ToFloatND, n: ToJustIntMaxND) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
+    def var(self, /, alpha: onp.ToFloatND, n: ToJustIntMaxND) -> onp.ArrayND[np.float64, PyrightShapeND]: ...
 
     #
     @overload  # ?d, <=Nd  (workaround)

@@ -7,7 +7,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import Fn1, JustAnyShape, XPArray
+from scipy._typing import Fn1, JustAnyShape, PyrightShapeND, XPArray
 from scipy.stats.qmc import QMCEngine
 
 __all__ = ["cumulative_simpson", "cumulative_trapezoid", "fixed_quad", "newton_cotes", "qmc_quad", "romb", "simpson", "trapezoid"]
@@ -325,7 +325,7 @@ def cumulative_trapezoid(
     dx: onp.ToFloat = 1.0,
     axis: int = -1,
     initial: float | None = None,
-) -> onp.ArrayND[Any, tuple[int] | tuple[Any, ...]]: ...  # union is needed for pyright on `numpy<2.1`
+) -> onp.ArrayND[Any, PyrightShapeND]: ...
 
 # NOTE: unlike `cumulative_trapezoid`, propagates 64bit sctypes if it matches `x`
 @overload  # array API

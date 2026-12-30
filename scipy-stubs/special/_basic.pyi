@@ -20,6 +20,7 @@ from scipy._typing import (
     Float1D,
     Float2D,
     FloatND,
+    PyrightShapeND,
     ToComplexMaxND,
     ToFloatMaxND,
     ToIntMaxND,
@@ -99,9 +100,6 @@ type _Extend = L[_Extend0, _ExtendC]
 # ruff: file-ignore[snake-case-type-alias]
 type _tuple4[T0, T1] = tuple[T0, T1, T1, T1]
 type _tuple8[T0, T1] = tuple[T0, T1, T1, T1, T1, T1, T1, T1]
-
-# workaround for a strange bug in pyright's overlapping overload detection with `numpy<2.1`
-type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
 
 @type_check_only
 class _KwSoftplus(TypedDict, total=False, closed=True):
@@ -607,4 +605,4 @@ def softplus[FloatingT: npc.floating](
 @overload  # Nd +float, dtype=
 def softplus(
     x: onp.ToFloatND, *, out: None = None, dtype: onp.AnyFloatingDType | None = None, **kwds: Unpack[_KwBase]
-) -> onp.ArrayND[np.float64 | Any, _WorkaroundForPyright]: ...
+) -> onp.ArrayND[np.float64 | Any, PyrightShapeND]: ...

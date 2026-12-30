@@ -6,7 +6,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._spline import sepfir2d
-from scipy._typing import XPArray
+from scipy._typing import PyrightShapeND, XPArray
 
 __all__ = [
     "cspline1d",
@@ -26,9 +26,6 @@ __all__ = [
 
 type _FloatQ = np.float64 | np.longdouble
 type _ComplexQ = np.complex128 | np.clongdouble
-
-# workaround for a strange bug in pyright's overlapping overload detection with `numpy<2.1`
-type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
 
 ###
 
@@ -64,8 +61,8 @@ def gauss_spline(x: onp.ToFloatStrict1D, n: onp.ToFloat) -> onp.Array1D[_FloatQ]
 def gauss_spline(x: onp.ToFloatStrict2D, n: onp.ToFloat) -> onp.Array2D[_FloatQ]: ...
 @overload
 def gauss_spline(x: onp.ToFloatStrict3D, n: onp.ToFloat) -> onp.Array3D[_FloatQ]: ...
-@overload  # the weird shape-type is a workaround for a bug in pyright's overlapping overload detection
-def gauss_spline(x: onp.ToFloatND, n: onp.ToFloat) -> onp.ArrayND[_FloatQ, tuple[int] | tuple[Any, ...]]: ...
+@overload
+def gauss_spline(x: onp.ToFloatND, n: onp.ToFloat) -> onp.ArrayND[_FloatQ, PyrightShapeND]: ...
 @overload
 def gauss_spline(x: onp.ToJustComplexStrict1D, n: onp.ToFloat) -> onp.Array1D[_ComplexQ]: ...
 @overload
@@ -136,7 +133,7 @@ def cspline1d_eval[InexactT: npc.inexact, ShapeT: tuple[int, ...]](
 @overload
 def cspline1d_eval[InexactT: npc.inexact](
     cj: onp.Array1D[InexactT], newx: onp.ToFloat | onp.ToFloatND, dx: onp.ToFloat = 1.0, x0: onp.ToFloat = 0
-) -> onp.ArrayND[InexactT, _WorkaroundForPyright]: ...
+) -> onp.ArrayND[InexactT, PyrightShapeND]: ...
 
 #
 @overload  # array API
@@ -168,11 +165,11 @@ def qspline1d_eval(
     newx: onp.ToJustFloat64 | onp.ToInt | onp.ToJustFloat64_ND | onp.ToIntND,
     dx: onp.ToFloat = 1.0,
     x0: onp.ToFloat = 0,
-) -> onp.ArrayND[np.float64, _WorkaroundForPyright]: ...
+) -> onp.ArrayND[np.float64, PyrightShapeND]: ...
 @overload
 def qspline1d_eval(
     cj: onp.Array1D[np.float64 | npc.floating80], newx: onp.ToFloat | onp.ToFloatND, dx: onp.ToFloat = 1.0, x0: onp.ToFloat = 0
-) -> onp.ArrayND[np.float64 | Any, _WorkaroundForPyright]: ...
+) -> onp.ArrayND[np.float64 | Any, PyrightShapeND]: ...
 
 #
 @overload  # array API
