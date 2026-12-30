@@ -6,13 +6,13 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._ckdtree import cKDTree, cKDTreeNode
+from scipy._typing import JustAnyShape
 
 __all__ = ["KDTree", "Rectangle", "distance_matrix", "minkowski_distance", "minkowski_distance_p"]
 
 ###
 
 type _Float1D = onp.Array1D[np.float64]
-type _JustAnyShape = tuple[Never, Never, Never, Never]
 
 _FloatT_co = TypeVar("_FloatT_co", bound=npc.floating, default=np.float64 | Any, covariant=True)
 _BoxSizeT_co = TypeVar("_BoxSizeT_co", bound=_Float1D | None, default=_Float1D | None, covariant=True)
@@ -40,7 +40,7 @@ class Rectangle(Generic[_FloatT_co]):
     #
     @overload  # ?d  (workaround)
     def min_distance_point(
-        self, /, x: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape], p: onp.ToFloat = 2.0
+        self, /, x: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape], p: onp.ToFloat = 2.0
     ) -> np.float64 | Any: ...
     @overload  # 0d | 1d
     def min_distance_point(self, /, x: onp.ToFloat | onp.ToFloatStrict1D, p: onp.ToFloat = 2.0) -> np.float64: ...
@@ -50,7 +50,7 @@ class Rectangle(Generic[_FloatT_co]):
     #
     @overload  # ?d  (workaround)
     def max_distance_point(
-        self, /, x: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape], p: onp.ToFloat = 2.0
+        self, /, x: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape], p: onp.ToFloat = 2.0
     ) -> np.float64 | Any: ...
     @overload  # 0d | 1d
     def max_distance_point(self, /, x: onp.ToFloat | onp.ToFloatStrict1D, p: onp.ToFloat = 2.0) -> np.float64: ...
@@ -201,10 +201,10 @@ class KDTree(cKDTree[_BoxSizeT_co, _BoxSizeDataT_co], Generic[_BoxSizeT_co, _Box
 
 @overload  # ?d, nd  (workaround)
 @deprecated("This function is deprecated in favor of `scipy.spatial.distance.minkowski` and will be removed in SciPy 2.1.0.")
-def minkowski_distance_p(x: onp.ArrayND[npc.number | np.bool, _JustAnyShape], y: onp.ToComplexND, p: float = 2.0) -> Any: ...
+def minkowski_distance_p(x: onp.ArrayND[npc.number | np.bool, JustAnyShape], y: onp.ToComplexND, p: float = 2.0) -> Any: ...
 @overload  # nd, ?d  (workaround)
 @deprecated("This function is deprecated in favor of `scipy.spatial.distance.minkowski` and will be removed in SciPy 2.1.0.")
-def minkowski_distance_p(x: onp.ToComplexND, y: onp.ArrayND[npc.number | np.bool, _JustAnyShape], p: float = 2.0) -> Any: ...
+def minkowski_distance_p(x: onp.ToComplexND, y: onp.ArrayND[npc.number | np.bool, JustAnyShape], p: float = 2.0) -> Any: ...
 @overload  # 1d, 1d
 @deprecated("This function is deprecated in favor of `scipy.spatial.distance.minkowski` and will be removed in SciPy 2.1.0.")
 def minkowski_distance_p(x: onp.ToComplexStrict1D, y: onp.ToComplexStrict1D, p: float = 2.0) -> np.float64: ...
@@ -215,10 +215,10 @@ def minkowski_distance_p(x: onp.ToComplexND, y: onp.ToComplexND, p: float = 2.0)
 #
 @overload  # ?d, nd  (workaround)
 @deprecated("This function is deprecated in favor of `scipy.spatial.distance.minkowski` and will be removed in SciPy 2.1.0.")
-def minkowski_distance(x: onp.ArrayND[npc.number | np.bool, _JustAnyShape], y: onp.ToComplexND, p: float = 2.0) -> Any: ...
+def minkowski_distance(x: onp.ArrayND[npc.number | np.bool, JustAnyShape], y: onp.ToComplexND, p: float = 2.0) -> Any: ...
 @overload  # nd, ?d  (workaround)
 @deprecated("This function is deprecated in favor of `scipy.spatial.distance.minkowski` and will be removed in SciPy 2.1.0.")
-def minkowski_distance(x: onp.ToComplexND, y: onp.ArrayND[npc.number | np.bool, _JustAnyShape], p: float = 2.0) -> Any: ...
+def minkowski_distance(x: onp.ToComplexND, y: onp.ArrayND[npc.number | np.bool, JustAnyShape], p: float = 2.0) -> Any: ...
 @overload  # 1d, 1d
 @deprecated("This function is deprecated in favor of `scipy.spatial.distance.minkowski` and will be removed in SciPy 2.1.0.")
 def minkowski_distance(x: onp.ToComplexStrict1D, y: onp.ToComplexStrict1D, p: float = 2.0) -> np.float64: ...

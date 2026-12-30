@@ -1,11 +1,11 @@
-from typing import Any, Literal, Never, overload
+from typing import Any, Literal, overload
 
 import numpy as np
 import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import XPArray
+from scipy._typing import JustAnyShape, XPArray
 
 __all__ = ["lu", "lu_factor", "lu_solve"]
 
@@ -17,9 +17,6 @@ type _as_c128 = npc.complexfloating160 | npc.complexfloating128  # ruff: ignore[
 type _PivND = onp.ToArrayND[int, npc.integer]
 type _Trans = Literal[0, 1, 2]
 
-# workaround for mypy & pyright's failure to conform to the overload typing specification
-type _JustAnyShape = tuple[Never, Never, Never, Never]
-
 ###
 
 # NOTE: The ignored mypy `overload-overlap` errors are false positives
@@ -28,19 +25,19 @@ type _JustAnyShape = tuple[Never, Never, Never, Never]
 def lu_factor[ArrayT: XPArray](a: ArrayT, overwrite_a: bool = False, check_finite: bool = True) -> tuple[ArrayT, ArrayT]: ...
 @overload  # ?d f64
 def lu_factor(  # type: ignore[overload-overlap]
-    a: onp.ArrayND[_as_f64, _JustAnyShape], overwrite_a: bool = False, check_finite: bool = True
+    a: onp.ArrayND[_as_f64, JustAnyShape], overwrite_a: bool = False, check_finite: bool = True
 ) -> tuple[onp.ArrayND[np.float64], onp.ArrayND[np.int32]]: ...
 @overload  # ?d f32
 def lu_factor(
-    a: onp.ArrayND[onp.ToFloat32, _JustAnyShape], overwrite_a: bool = False, check_finite: bool = True
+    a: onp.ArrayND[onp.ToFloat32, JustAnyShape], overwrite_a: bool = False, check_finite: bool = True
 ) -> tuple[onp.ArrayND[np.float32], onp.ArrayND[np.int32]]: ...
 @overload  # ?d c128
 def lu_factor(
-    a: onp.ArrayND[_as_c128, _JustAnyShape], overwrite_a: bool = False, check_finite: bool = True
+    a: onp.ArrayND[_as_c128, JustAnyShape], overwrite_a: bool = False, check_finite: bool = True
 ) -> tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.int32]]: ...
 @overload  # ?d c64
 def lu_factor(
-    a: onp.ArrayND[np.complex64, _JustAnyShape], overwrite_a: bool = False, check_finite: bool = True
+    a: onp.ArrayND[np.complex64, JustAnyShape], overwrite_a: bool = False, check_finite: bool = True
 ) -> tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.int32]]: ...
 @overload  # 2d f64
 def lu_factor(  # type: ignore[overload-overlap]

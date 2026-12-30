@@ -8,7 +8,6 @@ from typing import (
     Generic,
     Literal,
     NamedTuple,
-    Never,
     Self,
     SupportsIndex,
     TypedDict,
@@ -25,6 +24,7 @@ import optype.numpy.compat as npc
 from ._stats_mstats_common import SiegelslopesResult, TheilslopesResult
 from ._stats_py import KstestResult, LinregressResult, PearsonRResult, _CorrelationResult
 from ._typing import Alternative, BunchMixin, NanPolicy
+from scipy._typing import JustAnyShape
 
 __all__ = [
     "argstoarray",
@@ -106,10 +106,9 @@ type _ToInclusive = tuple[op.CanBool, op.CanBool]
 type _SeqToFloat = Sequence[onp.ToFloat | None]
 type _SeqToComplex = Sequence[onp.ToComplex | None]
 
-type _JustAnyShape = tuple[Never, Never, Never, Never]  # workaround for https://github.com/microsoft/pyright/issues/10232
-type _ToFloatStrictND = onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape]
-type _ToComplexStrictND = onp.ArrayND[npc.number | np.bool, _JustAnyShape]
-type _ToComplex128StrictND = onp.ArrayND[npc.inexact64 | npc.inexact32 | np.float16 | npc.integer | np.bool, _JustAnyShape]
+type _ToFloatStrictND = onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape]
+type _ToComplexStrictND = onp.ArrayND[npc.number | np.bool, JustAnyShape]
+type _ToComplex128StrictND = onp.ArrayND[npc.inexact64 | npc.inexact32 | np.float16 | npc.integer | np.bool, JustAnyShape]
 
 # workaround for a strange bug in pyright's overlapping overload detection with `numpy<2.1`
 type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
@@ -481,7 +480,7 @@ def ttest_1samp(
 @overload  # ?d ~c128, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.ttest_1samp` instead.")
 def ttest_1samp(
-    a: onp.ArrayND[_ToJustC128, _JustAnyShape],
+    a: onp.ArrayND[_ToJustC128, JustAnyShape],
     popmean: onp.ToComplex | onp.ToComplexND,
     axis: SupportsIndex = 0,
     alternative: Alternative = "two-sided",
@@ -570,7 +569,7 @@ def ttest_ind(
 @overload  # ?d ~c128, ?d, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.ttest_ind` instead.")
 def ttest_ind(
-    a: onp.ArrayND[_ToJustC128, _JustAnyShape],
+    a: onp.ArrayND[_ToJustC128, JustAnyShape],
     b: _ToComplexStrictND,
     axis: SupportsIndex = 0,
     equal_var: bool = True,
@@ -580,7 +579,7 @@ def ttest_ind(
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.ttest_ind` instead.")
 def ttest_ind(
     a: _ToComplexStrictND,
-    b: onp.ArrayND[_ToJustC128, _JustAnyShape],
+    b: onp.ArrayND[_ToJustC128, JustAnyShape],
     axis: SupportsIndex = 0,
     equal_var: bool = True,
     alternative: Alternative = "two-sided",
@@ -1294,7 +1293,7 @@ def trimmed_mean[InexactT: npc.inexact80 | np.float16](
 @overload  # ?d ~f64, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean(
-    a: onp.ArrayND[_AsF64 | np.float32, _JustAnyShape],
+    a: onp.ArrayND[_AsF64 | np.float32, JustAnyShape],
     limits: _ToSomeLimits = (0.1, 0.1),
     inclusive: _ToInclusive = (1, 1),
     relative: bool = True,
@@ -1304,7 +1303,7 @@ def trimmed_mean(
 @overload  # ?d ~c128, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean(
-    a: onp.ArrayND[_ToJustC128, _JustAnyShape],
+    a: onp.ArrayND[_ToJustC128, JustAnyShape],
     limits: _ToSomeLimits = (0.1, 0.1),
     inclusive: _ToInclusive = (1, 1),
     relative: bool = True,
@@ -1314,7 +1313,7 @@ def trimmed_mean(
 @overload  # ?d T@inexact, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_mean[InexactT: npc.inexact80 | np.float16](
-    a: onp.ArrayND[InexactT, _JustAnyShape],
+    a: onp.ArrayND[InexactT, JustAnyShape],
     limits: _ToSomeLimits = (0.1, 0.1),
     inclusive: _ToInclusive = (1, 1),
     relative: bool = True,
@@ -1474,7 +1473,7 @@ def trimmed_var(
 @overload  # ?d ~f80, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_var(
-    a: onp.ArrayND[npc.inexact80, _JustAnyShape],
+    a: onp.ArrayND[npc.inexact80, JustAnyShape],
     limits: _ToLimits = (0.1, 0.1),
     inclusive: _ToInclusive = (1, 1),
     relative: bool = True,
@@ -1582,7 +1581,7 @@ def trimmed_std(
 @overload  # ?d ~f80, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_std(
-    a: onp.ArrayND[npc.inexact80, _JustAnyShape],
+    a: onp.ArrayND[npc.inexact80, JustAnyShape],
     limits: _ToLimits = (0.1, 0.1),
     inclusive: _ToInclusive = (1, 1),
     relative: bool = True,
@@ -1677,7 +1676,7 @@ def trimmed_stde(
 @overload  # ?d ~f80, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0.")
 def trimmed_stde(
-    a: onp.ArrayND[npc.inexact80, _JustAnyShape],
+    a: onp.ArrayND[npc.inexact80, JustAnyShape],
     limits: _ToLimits = (0.1, 0.1),
     inclusive: _ToInclusive = (1, 1),
     *,
@@ -1754,7 +1753,7 @@ def tmean[InexactT: npc.inexact80 | np.float16](
 @overload  # ?d +f64, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean(
-    a: onp.ArrayND[_AsF64 | np.float32, _JustAnyShape],
+    a: onp.ArrayND[_AsF64 | np.float32, JustAnyShape],
     limits: _SeqToFloat | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     *,
@@ -1763,7 +1762,7 @@ def tmean(
 @overload  # ?d ~c64, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean(
-    a: onp.ArrayND[_ToJustC128, _JustAnyShape],
+    a: onp.ArrayND[_ToJustC128, JustAnyShape],
     limits: _SeqToComplex | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     *,
@@ -1772,7 +1771,7 @@ def tmean(
 @overload  # ?d T@inexact, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmean` instead.")
 def tmean[InexactT: npc.inexact80 | np.float16](
-    a: onp.ArrayND[InexactT, _JustAnyShape],
+    a: onp.ArrayND[InexactT, JustAnyShape],
     limits: _SeqToComplex | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     *,
@@ -1906,7 +1905,7 @@ def tmin[ScalarT: npc.number | np.bool](
 @overload  # ?d T@+number, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmin` instead.")
 def tmin[ScalarT: npc.number | np.bool](
-    a: onp.ArrayND[ScalarT, _JustAnyShape],
+    a: onp.ArrayND[ScalarT, JustAnyShape],
     lowerlimit: onp.ToComplex | None = None,
     axis: SupportsIndex = 0,
     inclusive: bool = True,
@@ -1965,7 +1964,7 @@ def tmax[ScalarT: npc.number | np.bool](
 @overload  # ?d T@+number, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.tmax` instead.")
 def tmax[ScalarT: npc.number | np.bool](
-    a: onp.ArrayND[ScalarT, _JustAnyShape],
+    a: onp.ArrayND[ScalarT, JustAnyShape],
     upperlimit: onp.ToComplex | None = None,
     axis: SupportsIndex = 0,
     inclusive: bool = True,
@@ -2057,17 +2056,17 @@ def moment[InexactT: npc.inexact80](a: onp.ToArrayND[InexactT, InexactT], moment
 @overload  # ?d ~f64, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.moment` instead.")
 def moment(
-    a: onp.ArrayND[_ToF64, _JustAnyShape], moment: onp.ToInt = 1, axis: SupportsIndex = 0
+    a: onp.ArrayND[_ToF64, JustAnyShape], moment: onp.ToInt = 1, axis: SupportsIndex = 0
 ) -> onp.MArray[np.float64] | Any: ...
 @overload  # ?d ~c128, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.moment` instead.")
 def moment(
-    a: onp.ArrayND[_ToJustC128, _JustAnyShape], moment: onp.ToInt = 1, axis: SupportsIndex = 0
+    a: onp.ArrayND[_ToJustC128, JustAnyShape], moment: onp.ToInt = 1, axis: SupportsIndex = 0
 ) -> onp.MArray[np.complex128] | Any: ...
 @overload  # ?d T@inexact80, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.moment` instead.")
 def moment[InexactT: npc.inexact80](
-    a: onp.ArrayND[InexactT, _JustAnyShape], moment: onp.ToInt = 1, axis: SupportsIndex = 0
+    a: onp.ArrayND[InexactT, JustAnyShape], moment: onp.ToInt = 1, axis: SupportsIndex = 0
 ) -> onp.MArray[InexactT] | Any: ...
 @overload  # 1d ~f64, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.moment` instead.")
@@ -2150,12 +2149,12 @@ def variation[InexactT: npc.inexact](a: onp.ToArrayND[InexactT, InexactT], axis:
 @overload  # ?d ~f64, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.variation` instead.")
 def variation(
-    a: onp.ArrayND[_AsF64, _JustAnyShape], axis: SupportsIndex = 0, ddof: onp.ToInt = 0
+    a: onp.ArrayND[_AsF64, JustAnyShape], axis: SupportsIndex = 0, ddof: onp.ToInt = 0
 ) -> onp.MArray[np.float64] | Any: ...
 @overload  # ?d T@inexact, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.variation` instead.")
 def variation[InexactT: npc.inexact](
-    a: onp.ArrayND[InexactT, _JustAnyShape], axis: SupportsIndex = 0, ddof: onp.ToInt = 0
+    a: onp.ArrayND[InexactT, JustAnyShape], axis: SupportsIndex = 0, ddof: onp.ToInt = 0
 ) -> onp.MArray[InexactT] | Any: ...
 @overload  # 1d ~f64, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.variation` instead.")
@@ -2224,16 +2223,16 @@ def skew[InexactT: npc.inexact80](
 ) -> onp.MArray0D[InexactT]: ...
 @overload  # ?d ~f64, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.skew` instead.")
-def skew(a: onp.ArrayND[_ToF64, _JustAnyShape], axis: SupportsIndex = 0, bias: bool = True) -> onp.MArray[np.float64] | Any: ...
+def skew(a: onp.ArrayND[_ToF64, JustAnyShape], axis: SupportsIndex = 0, bias: bool = True) -> onp.MArray[np.float64] | Any: ...
 @overload  # ?d ~c128, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.skew` instead.")
 def skew(
-    a: onp.ArrayND[_ToJustC128, _JustAnyShape], axis: SupportsIndex = 0, bias: bool = True
+    a: onp.ArrayND[_ToJustC128, JustAnyShape], axis: SupportsIndex = 0, bias: bool = True
 ) -> onp.MArray[np.complex128] | Any: ...
 @overload  # ?d T@inexact80, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.skew` instead.")
 def skew[InexactT: npc.inexact80](
-    a: onp.ArrayND[InexactT, _JustAnyShape], axis: SupportsIndex = 0, bias: bool = True
+    a: onp.ArrayND[InexactT, JustAnyShape], axis: SupportsIndex = 0, bias: bool = True
 ) -> onp.MArray[InexactT] | Any: ...
 @overload  # 1d ~f64, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.skew` instead.")
@@ -2305,17 +2304,17 @@ def kurtosis[InexactT: npc.inexact80](
 @overload  # ?d ~f64, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.kurtosis` instead.")
 def kurtosis(
-    a: onp.ArrayND[_ToF64, _JustAnyShape], axis: SupportsIndex = 0, fisher: bool = True, bias: bool = True
+    a: onp.ArrayND[_ToF64, JustAnyShape], axis: SupportsIndex = 0, fisher: bool = True, bias: bool = True
 ) -> onp.MArray[np.float64] | Any: ...
 @overload  # ?d ~c128, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.kurtosis` instead.")
 def kurtosis(
-    a: onp.ArrayND[_ToJustC128, _JustAnyShape], axis: SupportsIndex = 0, fisher: bool = True, bias: bool = True
+    a: onp.ArrayND[_ToJustC128, JustAnyShape], axis: SupportsIndex = 0, fisher: bool = True, bias: bool = True
 ) -> onp.MArray[np.complex128] | Any: ...
 @overload  # ?d T@inexact80, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.kurtosis` instead.")
 def kurtosis[InexactT: npc.inexact80](
-    a: onp.ArrayND[InexactT, _JustAnyShape], axis: SupportsIndex = 0, fisher: bool = True, bias: bool = True
+    a: onp.ArrayND[InexactT, JustAnyShape], axis: SupportsIndex = 0, fisher: bool = True, bias: bool = True
 ) -> onp.MArray[InexactT] | Any: ...
 @overload  # 1d ~f64, fisher=True (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.kurtosis` instead.")
@@ -2422,37 +2421,37 @@ def describe(
 @overload  # ?d bool, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.describe` instead.")
 def describe(
-    a: onp.ArrayND[np.bool, _JustAnyShape], axis: SupportsIndex = 0, ddof: onp.ToInt = 0, bias: bool = True
+    a: onp.ArrayND[np.bool, JustAnyShape], axis: SupportsIndex = 0, ddof: onp.ToInt = 0, bias: bool = True
 ) -> _DescribeND[np.bool, np.float64, np.float64, np.float64]: ...
 @overload  # ?d T@integer, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.describe` instead.")
 def describe[ScalarT: npc.integer](
-    a: onp.ArrayND[ScalarT, _JustAnyShape], axis: SupportsIndex = 0, ddof: onp.ToInt = 0, bias: bool = True
+    a: onp.ArrayND[ScalarT, JustAnyShape], axis: SupportsIndex = 0, ddof: onp.ToInt = 0, bias: bool = True
 ) -> _DescribeND[ScalarT, np.float64, np.float64, np.float64]: ...
 @overload  # ?d T@float32, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.describe` instead.")
 def describe[ScalarT: np.float32 | np.float16](
-    a: onp.ArrayND[ScalarT, _JustAnyShape], axis: SupportsIndex = 0, ddof: onp.ToInt = 0, bias: bool = True
+    a: onp.ArrayND[ScalarT, JustAnyShape], axis: SupportsIndex = 0, ddof: onp.ToInt = 0, bias: bool = True
 ) -> _DescribeND[ScalarT, ScalarT, ScalarT, np.float64]: ...
 @overload  # ?d ~f64, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.describe` instead.")
 def describe(
-    a: onp.ArrayND[np.float64, _JustAnyShape], axis: SupportsIndex = 0, ddof: onp.ToInt = 0, bias: bool = True
+    a: onp.ArrayND[np.float64, JustAnyShape], axis: SupportsIndex = 0, ddof: onp.ToInt = 0, bias: bool = True
 ) -> _DescribeND[np.float64, np.float64, np.float64, np.float64]: ...
 @overload  # ?d T@inexact80, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.describe` instead.")
 def describe[ScalarT: npc.inexact80](
-    a: onp.ArrayND[ScalarT, _JustAnyShape], axis: SupportsIndex = 0, ddof: onp.ToInt = 0, bias: bool = True
+    a: onp.ArrayND[ScalarT, JustAnyShape], axis: SupportsIndex = 0, ddof: onp.ToInt = 0, bias: bool = True
 ) -> _DescribeND[ScalarT, ScalarT, np.longdouble, ScalarT]: ...
 @overload  # ?d c64, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.describe` instead.")
 def describe(
-    a: onp.ArrayND[np.complex64, _JustAnyShape], axis: SupportsIndex = 0, ddof: onp.ToInt = 0, bias: bool = True
+    a: onp.ArrayND[np.complex64, JustAnyShape], axis: SupportsIndex = 0, ddof: onp.ToInt = 0, bias: bool = True
 ) -> _DescribeND[np.complex64, np.complex64, np.float32, np.complex128]: ...
 @overload  # ?d ~c128, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.describe` instead.")
 def describe(
-    a: onp.ArrayND[np.complex128, _JustAnyShape], axis: SupportsIndex = 0, ddof: onp.ToInt = 0, bias: bool = True
+    a: onp.ArrayND[np.complex128, JustAnyShape], axis: SupportsIndex = 0, ddof: onp.ToInt = 0, bias: bool = True
 ) -> _DescribeND[np.complex128, np.complex128, np.float64, np.complex128]: ...
 @overload  # 1d bool, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.describe` instead.")
@@ -2598,7 +2597,7 @@ def skewtest(
 @overload  # ?d ~c128, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.skewtest` instead.")
 def skewtest(
-    a: onp.ArrayND[_ToJustC128, _JustAnyShape], axis: SupportsIndex = 0, alternative: Alternative = "two-sided"
+    a: onp.ArrayND[_ToJustC128, JustAnyShape], axis: SupportsIndex = 0, alternative: Alternative = "two-sided"
 ) -> SkewtestResult[onp.ArrayND[np.float64] | Any, onp.MArray[np.complex128] | Any]: ...
 @overload  # 1d, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.skewtest` instead.")
@@ -2655,7 +2654,7 @@ def kurtosistest(
 @overload  # ?d ~c128, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.kurtosistest` instead.")
 def kurtosistest(
-    a: onp.ArrayND[_ToJustC128, _JustAnyShape], axis: SupportsIndex = 0, alternative: Alternative = "two-sided"
+    a: onp.ArrayND[_ToJustC128, JustAnyShape], axis: SupportsIndex = 0, alternative: Alternative = "two-sided"
 ) -> KurtosistestResult[onp.ArrayND[np.float64] | Any, onp.MArray[np.complex128] | Any]: ...
 @overload  # 1d, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.kurtosistest` instead.")
@@ -2745,7 +2744,7 @@ def mquantiles[FloatT: npc.floating80](
 @overload  # ?d ~f64, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.quantile` instead.")
 def mquantiles(
-    a: onp.ArrayND[_ToF64, _JustAnyShape],
+    a: onp.ArrayND[_ToF64, JustAnyShape],
     prob: onp.ToFloat | onp.ToFloatND = (0.25, 0.5, 0.75),
     alphap: onp.ToFloat = 0.4,
     betap: onp.ToFloat = 0.4,
@@ -2756,7 +2755,7 @@ def mquantiles(
 @overload  # ?d T@floating80, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.quantile` instead.")
 def mquantiles[FloatT: npc.floating80](
-    a: onp.ArrayND[FloatT, _JustAnyShape],
+    a: onp.ArrayND[FloatT, JustAnyShape],
     prob: onp.ToFloat | onp.ToFloatND = (0.25, 0.5, 0.75),
     alphap: onp.ToFloat = 0.4,
     betap: onp.ToFloat = 0.4,
@@ -2823,7 +2822,7 @@ def mquantiles(
 @overload  # ?d ~f64
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.quantile` instead.")
 def scoreatpercentile(
-    data: onp.ArrayND[_ToF64, _JustAnyShape],
+    data: onp.ArrayND[_ToF64, JustAnyShape],
     per: onp.ToFloat,
     limit: tuple[onp.ToFloat, onp.ToFloat] | tuple[()] = (),
     alphap: onp.ToFloat = 0.4,
@@ -2832,7 +2831,7 @@ def scoreatpercentile(
 @overload  # ?d ~c128
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.quantile` instead.")
 def scoreatpercentile(
-    data: onp.ArrayND[_ToJustC128, _JustAnyShape],
+    data: onp.ArrayND[_ToJustC128, JustAnyShape],
     per: onp.ToFloat,
     limit: tuple[onp.ToFloat, onp.ToFloat] | tuple[()] = (),
     alphap: onp.ToFloat = 0.4,
@@ -2841,7 +2840,7 @@ def scoreatpercentile(
 @overload  # ?d T@inexact80
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.quantile` instead.")
 def scoreatpercentile[InexactT: npc.inexact80](
-    data: onp.ArrayND[InexactT, _JustAnyShape],
+    data: onp.ArrayND[InexactT, JustAnyShape],
     per: onp.ToFloat,
     limit: tuple[onp.ToFloat, onp.ToFloat] | tuple[()] = (),
     alphap: onp.ToFloat = 0.4,
@@ -2950,7 +2949,7 @@ def sem(a: _ToComplex128StrictND, axis: SupportsIndex = 0, ddof: onp.ToInt = 1) 
 @overload  # ?d ~f80, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.sem` instead.")
 def sem(
-    a: onp.ArrayND[npc.inexact80, _JustAnyShape], axis: SupportsIndex = 0, ddof: onp.ToInt = 1
+    a: onp.ArrayND[npc.inexact80, JustAnyShape], axis: SupportsIndex = 0, ddof: onp.ToInt = 1
 ) -> onp.MArray[np.longdouble] | Any: ...
 @overload  # 1d ~f64, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.sem` instead.")

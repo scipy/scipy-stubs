@@ -1,5 +1,5 @@
 from collections.abc import Callable, Sequence
-from typing import Any, Concatenate, Literal, Never, overload
+from typing import Any, Concatenate, Literal, overload
 from typing_extensions import deprecated
 
 import numpy as np
@@ -7,7 +7,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import XPArray
+from scipy._typing import JustAnyShape, XPArray
 
 __all__ = [
     "braycurtis",
@@ -95,12 +95,9 @@ type _Metric = _MetricName | _MetricNameMinkowski | _MetricNameSEuclidean | _Met
 
 type _Force = Literal["NO", "No", "no", "TOMATRIX", "ToMatrix", "tomatrix", "TOVECTOR", "ToVector", "tovector"]
 
-# workaround for mypy & pyright's failure to conform to the overload typing specification
-type _JustAnyShape = tuple[Never, Never, Never, Never]
-
-type _ToFloatStrictND = onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape]
-type _ToComplexStrictND = onp.ArrayND[npc.number | np.bool, _JustAnyShape]
-type _ToAnyStrictND = onp.ArrayND[np.generic, _JustAnyShape]
+type _ToFloatStrictND = onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape]
+type _ToComplexStrictND = onp.ArrayND[npc.number | np.bool, JustAnyShape]
+type _ToAnyStrictND = onp.ArrayND[np.generic, JustAnyShape]
 type _ToAnyStrict1D = onp.ToArrayStrict1D[complex | bytes | str, np.generic]
 type _ToAnyND = onp.ToArrayND[complex | bytes | str, np.generic]
 
@@ -238,7 +235,7 @@ def pdist(
 def squareform[ArrayT: XPArray](X: ArrayT, force: _Force = "no", checks: bool = True) -> ArrayT: ...
 @overload  # ?d T@(bool | number)
 def squareform[ScalarT: npc.number | np.bool](
-    X: onp.ArrayND[ScalarT, _JustAnyShape], force: _Force = "no", checks: bool = True
+    X: onp.ArrayND[ScalarT, JustAnyShape], force: _Force = "no", checks: bool = True
 ) -> onp.ArrayND[ScalarT]: ...
 @overload  # 1d +int
 def squareform(X: Sequence[int], force: _Force = "no", checks: bool = True) -> onp.Array2D[np.int_]: ...

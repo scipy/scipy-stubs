@@ -1,17 +1,14 @@
 from collections.abc import Sequence
-from typing import Any, Literal, Never, SupportsIndex, overload
+from typing import Any, Literal, SupportsIndex, overload
 
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._typing import NanPolicy
-from scipy._typing import XPArray
+from scipy._typing import JustAnyShape, XPArray
 
 ###
-
-# workaround for https://github.com/microsoft/pyright/issues/10232
-type _JustAnyShape = tuple[Never, ...]
 
 type _co_integer = npc.integer | np.bool  # ruff: ignore[snake-case-type-alias]
 
@@ -35,7 +32,7 @@ def variation[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # ?d +int: inexact
 def variation(
-    a: onp.ArrayND[_co_integer, _JustAnyShape],
+    a: onp.ArrayND[_co_integer, JustAnyShape],
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     ddof: int = 0,
@@ -107,7 +104,7 @@ def variation(
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # ?d ~T:floating
 def variation[FloatingT: npc.floating](
-    a: onp.ArrayND[FloatingT, _JustAnyShape],
+    a: onp.ArrayND[FloatingT, JustAnyShape],
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     ddof: int = 0,

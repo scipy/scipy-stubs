@@ -1,6 +1,6 @@
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
-from typing import Any, ClassVar, Generic, Literal, Never, Protocol, TypeVar, overload, type_check_only
+from typing import Any, ClassVar, Generic, Literal, Protocol, TypeVar, overload, type_check_only
 from typing_extensions import deprecated
 
 import numpy as np
@@ -10,7 +10,7 @@ from numpy._globals import _NoValueType
 
 from ._common import ConfidenceInterval
 from ._typing import Alternative
-from scipy._typing import XPArray
+from scipy._typing import JustAnyShape, XPArray
 
 __all__ = ["bootstrap", "monte_carlo_test", "permutation_test"]
 
@@ -23,7 +23,6 @@ type _Statistic = Callable[..., onp.ToFloat | onp.ToFloatND]
 type _XPCallable = Callable[..., XPArray]
 type _PowerRVS = Callable[..., onp.ToFloat | onp.ToFloatND | XPArray]
 
-type _JustAnyShape = tuple[Never, Never, Never, Never]
 type _ToFloatArray2ND = onp.ArrayND[npc.floating | npc.integer | np.bool, tuple[int, int, *tuple[Any, ...]]]
 
 _FloatNDT = TypeVar("_FloatNDT", bound=float | npc.floating | onp.ArrayND[npc.floating] | XPArray, default=Any)
@@ -193,7 +192,7 @@ def bootstrap[ArrayT: XPArray](
 ) -> BootstrapResult[ArrayT, ArrayT]: ...
 @overload  # ?d +f64
 def bootstrap(
-    data: Sequence[onp.ArrayND[npc.integer, _JustAnyShape]],
+    data: Sequence[onp.ArrayND[npc.integer, JustAnyShape]],
     statistic: _Statistic,
     *,
     n_resamples: onp.ToInt = 9_999,
@@ -209,7 +208,7 @@ def bootstrap(
 ) -> BootstrapResult[np.float64 | Any, onp.ArrayND[np.float64]]: ...
 @overload  # ?d floating
 def bootstrap[FloatT: (np.float64, np.float32, np.float16)](
-    data: Sequence[onp.ArrayND[FloatT, _JustAnyShape]],
+    data: Sequence[onp.ArrayND[FloatT, JustAnyShape]],
     statistic: _Statistic,
     *,
     n_resamples: onp.ToInt = 9_999,
@@ -401,7 +400,7 @@ def permutation_test[ArrayT: XPArray](
 ) -> PermutationTestResult[ArrayT, ArrayT]: ...
 @overload  # ?d +f64
 def permutation_test(
-    data: Sequence[onp.ArrayND[npc.integer, _JustAnyShape]],
+    data: Sequence[onp.ArrayND[npc.integer, JustAnyShape]],
     statistic: _Statistic,
     *,
     permutation_type: _PermutationType = "independent",
@@ -414,7 +413,7 @@ def permutation_test(
 ) -> PermutationTestResult[np.float64 | Any, onp.ArrayND[np.float64]]: ...
 @overload  # ?d floating
 def permutation_test[FloatT: (np.float64, np.float32, np.float16)](
-    data: Sequence[onp.ArrayND[FloatT, _JustAnyShape]],
+    data: Sequence[onp.ArrayND[FloatT, JustAnyShape]],
     statistic: _Statistic,
     *,
     permutation_type: _PermutationType = "independent",
@@ -572,7 +571,7 @@ def monte_carlo_test[ArrayT: XPArray](
 ) -> MonteCarloTestResult[ArrayT, ArrayT]: ...
 @overload  # ?d ~floating  (workaround)
 def monte_carlo_test[FloatT: npc.floating](
-    data: onp.ArrayND[FloatT, _JustAnyShape],
+    data: onp.ArrayND[FloatT, JustAnyShape],
     rvs: _RVSCallable,
     statistic: _Statistic,
     *,
@@ -584,7 +583,7 @@ def monte_carlo_test[FloatT: npc.floating](
 ) -> MonteCarloTestResult[FloatT | Any, onp.ArrayND[np.float64]]: ...
 @overload  # ?d +f64  (workaround)
 def monte_carlo_test(
-    data: onp.ArrayND[npc.integer, _JustAnyShape],
+    data: onp.ArrayND[npc.integer, JustAnyShape],
     rvs: _RVSCallable,
     statistic: _Statistic,
     *,

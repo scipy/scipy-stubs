@@ -1,4 +1,4 @@
-from typing import Any, Final, Literal as L, Never, SupportsIndex, TypedDict, Unpack, overload, type_check_only
+from typing import Any, Final, Literal as L, SupportsIndex, TypedDict, Unpack, overload, type_check_only
 
 import numpy as np
 import numpy.typing as npt
@@ -6,14 +6,11 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import XPArray
+from scipy._typing import JustAnyShape, XPArray
 
 __all__ = ["multigammaln", "poisson_binom_cdf"]
 
 type _AsF64 = np.float64 | npc.integer64 | npc.integer32
-
-# workaround for https://github.com/microsoft/pyright/issues/10232
-type _JustAnyShape = tuple[Never, Never, Never]
 
 ###
 
@@ -71,7 +68,7 @@ class _PoissonBinomCDF:
     def __call__(
         self,
         k: onp.ToInt,
-        p: onp.ArrayND[_AsF64 | onp.ToFloat32, _JustAnyShape],
+        p: onp.ArrayND[_AsF64 | onp.ToFloat32, JustAnyShape],
         /,
         out: None = None,
         *,

@@ -7,12 +7,9 @@ import optype.numpy.compat as npc
 
 from ._bsplines import BSpline
 from ._fitpack_impl import _TCKList, bisplev, bisplrep, splprep, splrep
-from scipy._typing import XPArray
+from scipy._typing import JustAnyShape, XPArray
 
 __all__ = ["bisplev", "bisplrep", "insert", "spalde", "splantider", "splder", "splev", "splint", "splprep", "splrep", "sproot"]
-
-# workaround for https://github.com/microsoft/pyright/issues/10232
-type _JustAnyShape = tuple[Never, Never, Never]
 
 type _Float1D = onp.Array1D[np.float64]
 type _FloatND = onp.ArrayND[np.float64]
@@ -122,7 +119,7 @@ def insert(x: onp.ToFloat, tck: _ToTCKSeq, m: onp.ToInt = 1, per: bool | Literal
 @overload  # tck: BSpline
 def splder[CT: npc.inexact64, ArrayT](tck: BSpline[CT, ArrayT], n: onp.ToInt = 1) -> BSpline[CT, ArrayT]: ...
 @overload  # tck: ?-d  (workaround)
-def splder(tck: _ToTCKArray[_JustAnyShape], n: onp.ToInt = 1) -> _TCKND: ...
+def splder(tck: _ToTCKArray[JustAnyShape], n: onp.ToInt = 1) -> _TCKND: ...
 @overload  # tck: 1-d
 def splder(tck: _ToTCKArray[tuple[int]], n: onp.ToInt = 1) -> _TCK1D: ...
 @overload  # tck: n-d
@@ -132,7 +129,7 @@ def splder(tck: _ToTCKArray[tuple[Any, ...]], n: onp.ToInt = 1) -> _TCKND: ...
 @overload  # tck: BSpline
 def splantider[CT: npc.inexact64, ArrayT](tck: BSpline[CT, ArrayT], n: onp.ToInt = 1) -> BSpline[CT, ArrayT]: ...
 @overload  # tck: ?-d  (workaround)
-def splantider(tck: _ToTCKArray[_JustAnyShape], n: onp.ToInt = 1) -> _TCKND: ...
+def splantider(tck: _ToTCKArray[JustAnyShape], n: onp.ToInt = 1) -> _TCKND: ...
 @overload  # tck: 1-d
 def splantider(tck: _ToTCKArray[tuple[int]], n: onp.ToInt = 1) -> _TCK1D: ...
 @overload  # tck: n-d

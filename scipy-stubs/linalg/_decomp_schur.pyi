@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from typing import Any, Literal, Never, overload
+from typing import Any, Literal, overload
 from typing_extensions import deprecated
 
 import numpy as np
@@ -7,7 +7,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import XPArray
+from scipy._typing import JustAnyShape, XPArray
 
 __all__ = ["rsf2csf", "schur"]
 
@@ -31,9 +31,6 @@ type _as_f64 = npc.floating64 | npc.floating80 | npc.integer  # ruff: ignore[sna
 type _as_c128 = npc.complexfloating128 | npc.complexfloating160  # ruff: ignore[snake-case-type-alias]
 type _as_f32_inexact80 = _as_f32 | npc.floating80 | npc.complexfloating160  # ruff: ignore[snake-case-type-alias]
 type _as_inexact64 = npc.floating64 | npc.complexfloating128 | npc.integer  # ruff: ignore[snake-case-type-alias]
-
-# workaround for mypy & pyright's failure to conform to the overload typing specification
-type _JustAnyShape = tuple[Never, Never, Never, Never]
 
 ###
 
@@ -74,7 +71,7 @@ def schur[Shape2T: tuple[int, int, *tuple[int, ...]]](
 ) -> _Tuple2[onp.ArrayND[np.float64, Shape2T]]: ...
 @overload  # ?d f64, sort=<given>  (workaround)
 def schur(
-    a: onp.ArrayND[_as_f64, _JustAnyShape],
+    a: onp.ArrayND[_as_f64, JustAnyShape],
     output: _OutputReal = "real",
     lwork: _NoValueType = ...,
     overwrite_a: bool = False,
@@ -113,7 +110,7 @@ def schur[Shape2T: tuple[int, int, *tuple[int, ...]]](
 ) -> _Tuple2[onp.ArrayND[np.complex128, Shape2T]]: ...
 @overload  # ?d f64|c128, output="complex", sort=<given>  (workaround)
 def schur(
-    a: onp.ArrayND[_as_inexact64, _JustAnyShape],
+    a: onp.ArrayND[_as_inexact64, JustAnyShape],
     output: _OutputComplex,
     lwork: _NoValueType = ...,
     overwrite_a: bool = False,
@@ -152,7 +149,7 @@ def schur[Shape2T: tuple[int, int, *tuple[int, ...]]](
 ) -> _Tuple2[onp.ArrayND[np.float32, Shape2T]]: ...
 @overload  # ?d f32, sort=<given>  (workaround)
 def schur(
-    a: onp.ArrayND[_as_f32, _JustAnyShape],
+    a: onp.ArrayND[_as_f32, JustAnyShape],
     output: _OutputReal = "real",
     lwork: _NoValueType = ...,
     overwrite_a: bool = False,
@@ -191,7 +188,7 @@ def schur[Shape2T: tuple[int, int, *tuple[int, ...]]](
 ) -> _Tuple2[onp.ArrayND[np.complex64, Shape2T]]: ...
 @overload  # ?d f32|inexact80, output="complex", sort=<given>  (workaround)
 def schur(
-    a: onp.ArrayND[_as_f32_inexact80, _JustAnyShape],
+    a: onp.ArrayND[_as_f32_inexact80, JustAnyShape],
     output: _OutputComplex,
     lwork: _NoValueType = ...,
     overwrite_a: bool = False,
@@ -230,7 +227,7 @@ def schur[Shape2T: tuple[int, int, *tuple[int, ...]]](
 ) -> _Tuple2[onp.ArrayND[np.complex128, Shape2T]]: ...
 @overload  # ?d c128, sort=<given>  (workaround)
 def schur(
-    a: onp.ArrayND[npc.complexfloating128, _JustAnyShape],
+    a: onp.ArrayND[npc.complexfloating128, JustAnyShape],
     output: _Output = "real",
     lwork: _NoValueType = ...,
     overwrite_a: bool = False,
@@ -269,7 +266,7 @@ def schur[Shape2T: tuple[int, int, *tuple[int, ...]]](
 ) -> _Tuple2[onp.ArrayND[np.complex64, Shape2T]]: ...
 @overload  # ?d c64, sort=<given>  (workaround)
 def schur(
-    a: onp.ArrayND[np.complex64, _JustAnyShape],
+    a: onp.ArrayND[np.complex64, JustAnyShape],
     output: _Output = "real",
     lwork: _NoValueType = ...,
     overwrite_a: bool = False,
@@ -308,7 +305,7 @@ def schur[Shape2T: tuple[int, int, *tuple[int, ...]]](
 ) -> _Tuple2[onp.ArrayND[np.complex128, Shape2T]]: ...
 @overload  # ?d c128|c160, sort=<given>  (workaround)
 def schur(
-    a: onp.ArrayND[_as_c128, _JustAnyShape],
+    a: onp.ArrayND[_as_c128, JustAnyShape],
     output: _OutputReal = "real",
     lwork: _NoValueType = ...,
     overwrite_a: bool = False,

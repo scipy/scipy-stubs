@@ -9,6 +9,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from .windows._windows import _ToWindow
+from scipy._typing import JustAnyShape
 
 __all__ = ["ShortTimeFFT", "closest_STFT_dual_window"]
 
@@ -28,9 +29,6 @@ type _ScaleTo = Literal["magnitude", "psd"]
 type _Scaling = Literal[_ScaleTo, "unitary"]
 
 type _Detr = Literal["linear", "constant"] | Callable[[onp.ArrayND[Any]], onp.ToComplexND]
-
-# workaround for non-overload-spec-compliant type-checkers
-type _JustAnyShape = tuple[Never, Never, Never, Never]
 
 ###
 
@@ -261,7 +259,7 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
     def stft(
         self,
         /,
-        x: onp.ArrayND[npc.number | np.bool, _JustAnyShape],
+        x: onp.ArrayND[npc.number | np.bool, JustAnyShape],
         p0: int | None = None,
         p1: int | None = None,
         *,
@@ -311,7 +309,7 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
     def stft_detrend(
         self,
         /,
-        x: onp.ArrayND[npc.number | np.bool, _JustAnyShape],
+        x: onp.ArrayND[npc.number | np.bool, JustAnyShape],
         detr: _Detr | None,
         p0: int | None = None,
         p1: int | None = None,
@@ -365,7 +363,7 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
     def spectrogram(
         self,
         /,
-        x: onp.ArrayND[npc.number | np.bool, _JustAnyShape],
+        x: onp.ArrayND[npc.number | np.bool, JustAnyShape],
         y: None = None,
         detr: _Detr | None = None,
         *,
@@ -379,7 +377,7 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
     def spectrogram(
         self,
         /,
-        x: onp.ArrayND[npc.number | np.bool, _JustAnyShape],
+        x: onp.ArrayND[npc.number | np.bool, JustAnyShape],
         y: onp.ArrayND[npc.number | np.bool],
         detr: _Detr | None = None,
         *,
@@ -394,7 +392,7 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
         self,
         /,
         x: onp.ArrayND[npc.number | np.bool],
-        y: onp.ArrayND[npc.number | np.bool, _JustAnyShape],
+        y: onp.ArrayND[npc.number | np.bool, JustAnyShape],
         detr: _Detr | None = None,
         *,
         p0: int | None = None,

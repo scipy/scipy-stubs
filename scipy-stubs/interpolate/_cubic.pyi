@@ -9,7 +9,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._interpolate import PPoly
-from scipy._typing import ShapeND, XPArray
+from scipy._typing import JustAnyShape, ShapeND, XPArray
 
 __all__ = ["Akima1DInterpolator", "CubicHermiteSpline", "CubicSpline", "PchipInterpolator", "pchip_interpolate"]
 
@@ -37,9 +37,6 @@ type _PreparedInput[CT: npc.inexact64, AxisT: _ToAxis] = tuple[
     onp.ArrayND[CT],  # dydx
 ]
 
-# workaround for https://github.com/microsoft/pyright/issues/10232
-type _JustAnyShape = tuple[Never, Never, Never]
-
 _CT_co = TypeVar("_CT_co", bound=npc.inexact64, default=np.float64, covariant=True)
 _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, ...], default=ShapeND, covariant=True)
 # `None` means NumPy; the bound is `Any` for the same reason as in `scipy.spatial.transform._rotation`
@@ -63,7 +60,7 @@ class CubicHermiteSpline(PPoly[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, 
         self: CubicHermiteSpline[np.float64],
         /,
         x: onp.ToFloat1D,
-        y: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+        y: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
         dydx: onp.ToFloatND,
         axis: _ToAxis = 0,
         extrapolate: _Extrapolate | None = None,
@@ -73,7 +70,7 @@ class CubicHermiteSpline(PPoly[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, 
         self: CubicHermiteSpline[np.complex128],
         /,
         x: onp.ToFloat1D,
-        y: onp.ArrayND[npc.complexfloating, _JustAnyShape],
+        y: onp.ArrayND[npc.complexfloating, JustAnyShape],
         dydx: onp.ToComplexND,
         axis: _ToAxis = 0,
         extrapolate: _Extrapolate | None = None,
@@ -164,7 +161,7 @@ class PchipInterpolator(CubicHermiteSpline[np.float64, _ShapeT_co, _ArrayT_co], 
         self,
         /,
         x: onp.ToFloat1D,
-        y: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+        y: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
         axis: _ToAxis = 0,
         extrapolate: _Extrapolate | None = None,
     ) -> None: ...
@@ -213,7 +210,7 @@ class Akima1DInterpolator(CubicHermiteSpline[np.float64, _ShapeT_co, _ArrayT_co]
         self,
         /,
         x: onp.ToFloat1D,
-        y: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+        y: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
         axis: _ToAxis = 0,
         *,
         method: _Akima1DMethod = "akima",
@@ -282,7 +279,7 @@ class CubicSpline(CubicHermiteSpline[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_C
         self: CubicSpline[np.float64],
         /,
         x: onp.ToFloat1D,
-        y: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+        y: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
         axis: _ToAxis = 0,
         bc_type: _ToFloatBCType = "not-a-knot",
         extrapolate: _Extrapolate | None = None,
@@ -292,7 +289,7 @@ class CubicSpline(CubicHermiteSpline[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_C
         self: CubicSpline[np.complex128],
         /,
         x: onp.ToFloat1D,
-        y: onp.ArrayND[npc.complexfloating, _JustAnyShape],
+        y: onp.ArrayND[npc.complexfloating, JustAnyShape],
         axis: _ToAxis = 0,
         bc_type: _ToComplexBCType = "not-a-knot",
         extrapolate: _Extrapolate | None = None,

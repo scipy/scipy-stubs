@@ -3,7 +3,6 @@ from types import EllipsisType
 from typing import (
     Any,
     Generic,
-    Never,
     Protocol,
     Self,
     SupportsComplex,
@@ -23,6 +22,7 @@ import optype.numpy.compat as npc
 from ._base import _spbase, sparray
 from ._coo import coo_array
 from ._matrix import spmatrix
+from scipy._typing import JustAnyShape
 
 ###
 
@@ -32,7 +32,6 @@ type _AsInt = int | npc.integer
 
 type _1D = tuple[int]  # ruff: ignore[snake-case-type-alias]
 type _2D = tuple[int, int]  # ruff: ignore[snake-case-type-alias]
-type _JustAnyShape = tuple[Never, Never, Never]
 
 # 1d simple index
 type _ToIndex1 = _AsInt | tuple[_AsInt]
@@ -77,7 +76,7 @@ INT_TYPES: tuple[type[int], type[npc.integer]] = ...
 
 class IndexMixin(Generic[_ScalarT_co, _ShapeT_co]):
     @overload  # ?d  (workaround)
-    def __getitem__[ST: _Scalar](self: IndexMixin[ST, _JustAnyShape], ix: _ToIndex1, /) -> coo_array[ST, tuple[int]] | Any: ...  # type: ignore[overload-overlap]
+    def __getitem__[ST: _Scalar](self: IndexMixin[ST, JustAnyShape], ix: _ToIndex1, /) -> coo_array[ST, tuple[int]] | Any: ...  # type: ignore[overload-overlap]
     @overload
     def __getitem__[ST: _Scalar](self: IndexMixin[ST, _1D], ix: _ToIndex1, /) -> ST: ...  # type: ignore[overload-overlap]
     @overload
@@ -95,8 +94,8 @@ class IndexMixin(Generic[_ScalarT_co, _ShapeT_co]):
         self,
         ixs: (
             tuple[_AsInt, ...]
-            | tuple[onp.ArrayND[npc.integer, _JustAnyShape], onp.ToIntStrict1D]
-            | tuple[onp.ToIntStrict1D, onp.ArrayND[npc.integer, _JustAnyShape]]
+            | tuple[onp.ArrayND[npc.integer, JustAnyShape], onp.ToIntStrict1D]
+            | tuple[onp.ToIntStrict1D, onp.ArrayND[npc.integer, JustAnyShape]]
         ),
         /,
     ) -> Any: ...

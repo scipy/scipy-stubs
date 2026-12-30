@@ -7,7 +7,7 @@ import optype.numpy.compat as npc
 
 from ._resampling import PermutationMethod
 from ._typing import Alternative, NanPolicy
-from scipy._typing import ShapeND, XPArray
+from scipy._typing import JustAnyShape, ShapeND, XPArray
 
 ###
 
@@ -28,8 +28,6 @@ type _MannwhitneyuResultND[FloatT: npc.floating, ShapeT: tuple[int, ...]] = Mann
 ]
 
 type _MannWhitneyUMethod = L["auto", "asymptotic", "exact"] | PermutationMethod
-
-type _JustAnyShape = tuple[Never, Never, Never, Never]  # workaround for https://github.com/microsoft/pyright/issues/10232
 
 ###
 
@@ -70,8 +68,8 @@ def mannwhitneyu[ArrayT: XPArray](
 ) -> MannwhitneyuResult[ArrayT, ArrayT]: ...
 @overload  # ?d ~f64, +f64
 def mannwhitneyu(
-    x: onp.ArrayND[_AsFloat64, _JustAnyShape],
-    y: onp.ArrayND[_ToFloat64, _JustAnyShape],
+    x: onp.ArrayND[_AsFloat64, JustAnyShape],
+    y: onp.ArrayND[_ToFloat64, JustAnyShape],
     use_continuity: bool = True,
     alternative: Alternative = "two-sided",
     axis: int = 0,
@@ -82,8 +80,8 @@ def mannwhitneyu(
 ) -> _MannwhitneyuResult0D[np.float64 | Any]: ...
 @overload  # ?d +f64, ~f64
 def mannwhitneyu(
-    x: onp.ArrayND[_ToFloat64, _JustAnyShape],
-    y: onp.ArrayND[_AsFloat64, _JustAnyShape],
+    x: onp.ArrayND[_ToFloat64, JustAnyShape],
+    y: onp.ArrayND[_AsFloat64, JustAnyShape],
     use_continuity: bool = True,
     alternative: Alternative = "two-sided",
     axis: int = 0,
@@ -94,8 +92,8 @@ def mannwhitneyu(
 ) -> _MannwhitneyuResult0D[np.float64 | Any]: ...
 @overload  # ?d ~f32, +f32
 def mannwhitneyu(
-    x: onp.ArrayND[np.float32, _JustAnyShape],
-    y: onp.ArrayND[onp.ToFloat32, _JustAnyShape],
+    x: onp.ArrayND[np.float32, JustAnyShape],
+    y: onp.ArrayND[onp.ToFloat32, JustAnyShape],
     use_continuity: bool = True,
     alternative: Alternative = "two-sided",
     axis: int = 0,
@@ -106,8 +104,8 @@ def mannwhitneyu(
 ) -> _MannwhitneyuResult0D[np.float32 | Any]: ...
 @overload  # ?d +f32, ~f32
 def mannwhitneyu(
-    x: onp.ArrayND[onp.ToFloat32, _JustAnyShape],
-    y: onp.ArrayND[np.float32, _JustAnyShape],
+    x: onp.ArrayND[onp.ToFloat32, JustAnyShape],
+    y: onp.ArrayND[np.float32, JustAnyShape],
     use_continuity: bool = True,
     alternative: Alternative = "two-sided",
     axis: int = 0,

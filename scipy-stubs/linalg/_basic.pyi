@@ -2,7 +2,7 @@
 
 from _typeshed import Incomplete
 from collections.abc import Sequence
-from typing import Any, Literal, Never, SupportsIndex, overload
+from typing import Any, Literal, SupportsIndex, overload
 
 import numpy as np
 import optype as op
@@ -11,7 +11,7 @@ import optype.numpy.compat as npc
 
 from ._misc import LinAlgError as LinAlgError, LinAlgWarning as LinAlgWarning
 from .lapack import get_lapack_funcs as get_lapack_funcs
-from scipy._typing import XPArray
+from scipy._typing import JustAnyShape, XPArray
 
 __all__ = [
     "det",
@@ -94,8 +94,6 @@ type _LstSqResult1N[ScalarT: np.generic, T] = tuple[onp.Array1D[ScalarT], onp.Ar
 type _LstSqResult21[ScalarT: np.generic, T] = tuple[onp.Array2D[ScalarT], onp.Array1D[ScalarT], np.int64, T]
 type _LstSqResultND[ScalarT: np.generic, T] = tuple[onp.ArrayND[ScalarT], onp.ArrayND[ScalarT], np.int64 | Any, T]
 
-type _JustAnyShape = tuple[Never, Never, Never, Never]
-
 ###
 
 @overload  # array API
@@ -112,7 +110,7 @@ def solve[ArrayT: XPArray](
 @overload  # Nd ~float64, ?d +float64  (workaround)
 def solve(
     a: _InputFloat,
-    b: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+    b: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
     lower: bool = False,
     overwrite_a: bool = False,
     overwrite_b: bool = False,
@@ -156,7 +154,7 @@ def solve(
 @overload  # Nd ~complex128, ?d +float64 | ~complex128  (workaround)
 def solve(
     a: _InputComplex,
-    b: onp.ArrayND[np.complex128 | npc.complexfloating160 | npc.floating | npc.integer | np.bool, _JustAnyShape],
+    b: onp.ArrayND[np.complex128 | npc.complexfloating160 | npc.floating | npc.integer | np.bool, JustAnyShape],
     lower: bool = False,
     overwrite_a: bool = False,
     overwrite_b: bool = False,
@@ -167,7 +165,7 @@ def solve(
 @overload  # Nd +complexfloating, ?d +complexfloating  (workaround)
 def solve(
     a: onp.ToComplexND,
-    b: onp.ArrayND[npc.number | np.bool, _JustAnyShape],
+    b: onp.ArrayND[npc.number | np.bool, JustAnyShape],
     lower: bool = False,
     overwrite_a: bool = False,
     overwrite_b: bool = False,
@@ -388,7 +386,7 @@ def solve_triangular[ArrayT: XPArray](
 @overload  # ?d ~float64, +float64  (workaround)
 def solve_triangular(
     a: onp.ToArrayND[float, _AsF64],
-    b: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+    b: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
     trans: _TransSystem = 0,
     lower: bool = False,
     unit_diagonal: bool = False,
@@ -428,7 +426,7 @@ def solve_triangular(
 @overload  # ?d +complexfloating, +complexfloating  (workaround)
 def solve_triangular(
     a: onp.ToComplexND,
-    b: onp.ArrayND[npc.number | np.bool, _JustAnyShape],
+    b: onp.ArrayND[npc.number | np.bool, JustAnyShape],
     trans: _TransSystem = 0,
     lower: bool = False,
     unit_diagonal: bool = False,
@@ -640,7 +638,7 @@ def solve_banded[ArrayT: XPArray](
 def solve_banded(
     l_and_u: _Tuple2[_ToIntMaxND],
     ab: _InputFloat,
-    b: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+    b: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
     overwrite_ab: bool = False,
     overwrite_b: bool = False,
     check_finite: bool = True,
@@ -676,7 +674,7 @@ def solve_banded(
 def solve_banded(
     l_and_u: _Tuple2[_ToIntMaxND],
     ab: onp.ToComplexND,
-    b: onp.ArrayND[npc.number | np.bool, _JustAnyShape],
+    b: onp.ArrayND[npc.number | np.bool, JustAnyShape],
     overwrite_ab: bool = False,
     overwrite_b: bool = False,
     check_finite: bool = True,
@@ -852,7 +850,7 @@ def solveh_banded[ArrayT: XPArray](
 @overload  # ?d ~float64, +float64  (workaround)
 def solveh_banded(
     ab: onp.ToArrayND[float, _AsF64],
-    b: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+    b: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
     overwrite_ab: bool = False,
     overwrite_b: bool = False,
     lower: bool = False,
@@ -888,7 +886,7 @@ def solveh_banded(
 @overload  # ?d +complexfloating, +complexfloating  (workaround)
 def solveh_banded(
     ab: onp.ToComplexND,
-    b: onp.ArrayND[npc.number | np.bool, _JustAnyShape],
+    b: onp.ArrayND[npc.number | np.bool, JustAnyShape],
     overwrite_ab: bool = False,
     overwrite_b: bool = False,
     lower: bool = False,
@@ -1081,12 +1079,12 @@ def solve_toeplitz(
 ) -> onp.ArrayND[np.complex64]: ...
 @overload  # ?d ~f64, Nd +float  (workaround)
 def solve_toeplitz(
-    c_or_cr: _COrCR[onp.ArrayND[_AsF64, _JustAnyShape]], b: onp.ToFloatND, check_finite: bool = True
+    c_or_cr: _COrCR[onp.ArrayND[_AsF64, JustAnyShape]], b: onp.ToFloatND, check_finite: bool = True
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # Nd ~f64, ?d +float  (workaround)
 def solve_toeplitz(
     c_or_cr: _COrCR[onp.ToArrayND[float, _AsF64]],
-    b: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+    b: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
     check_finite: bool = True,
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # 1d ~f64, 1d +float
@@ -1521,7 +1519,7 @@ def lstsq[ArrayT: XPArray](
 @overload  # ~f64, +f64 ?d  (workaround)
 def lstsq(
     a: _AsFloat64_ND,
-    b: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+    b: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
     cond: onp.ToFloat | None = None,
     overwrite_a: bool = False,
     overwrite_b: bool = False,
@@ -1531,7 +1529,7 @@ def lstsq(
 @overload  # ~f64, +f64 ?d, lapack_driver='gelsy' (keyword)  (workaround)
 def lstsq(
     a: _AsFloat64_ND,
-    b: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+    b: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
     cond: onp.ToFloat | None = None,
     overwrite_a: bool = False,
     overwrite_b: bool = False,
@@ -1605,7 +1603,7 @@ def lstsq(
 @overload  # +fallback ?d  (workaround)
 def lstsq(
     a: onp.ToComplexND,
-    b: onp.ArrayND[npc.number | np.bool, _JustAnyShape],
+    b: onp.ArrayND[npc.number | np.bool, JustAnyShape],
     cond: onp.ToFloat | None = None,
     overwrite_a: bool = False,
     overwrite_b: bool = False,
@@ -2040,7 +2038,7 @@ def pinv(
 ) -> onp.ArrayND[Any, tuple[int, int] | tuple[Any, ...]]: ...  # pyright workaround on `numpy<2.1`
 @overload  # ?d ~f64, return_rank=True
 def pinv(
-    a: onp.ArrayND[npc.floating64 | npc.floating80 | npc.integer32 | npc.integer64, _JustAnyShape],
+    a: onp.ArrayND[npc.floating64 | npc.floating80 | npc.integer32 | npc.integer64, JustAnyShape],
     *,
     atol: onp.ToFloat | None = None,
     rtol: onp.ToFloat | None = None,
@@ -2049,7 +2047,7 @@ def pinv(
 ) -> tuple[onp.ArrayND[np.float64], np.int_ | Any]: ...
 @overload  # ?d ~f32, return_rank=True
 def pinv(
-    a: onp.ArrayND[npc.floating32 | npc.floating16 | npc.integer16 | npc.integer8 | np.bool, _JustAnyShape],
+    a: onp.ArrayND[npc.floating32 | npc.floating16 | npc.integer16 | npc.integer8 | np.bool, JustAnyShape],
     *,
     atol: onp.ToFloat | None = None,
     rtol: onp.ToFloat | None = None,
@@ -2058,7 +2056,7 @@ def pinv(
 ) -> tuple[onp.ArrayND[np.float32], np.int_ | Any]: ...
 @overload  # ?d ~c128, return_rank=True
 def pinv(
-    a: onp.ArrayND[npc.complexfloating128 | npc.complexfloating160, _JustAnyShape],
+    a: onp.ArrayND[npc.complexfloating128 | npc.complexfloating160, JustAnyShape],
     *,
     atol: onp.ToFloat | None = None,
     rtol: onp.ToFloat | None = None,
@@ -2067,7 +2065,7 @@ def pinv(
 ) -> tuple[onp.ArrayND[np.complex128], np.int_ | Any]: ...
 @overload  # ?d ~c64, return_rank=True
 def pinv(
-    a: onp.ArrayND[npc.complexfloating64, _JustAnyShape],
+    a: onp.ArrayND[npc.complexfloating64, JustAnyShape],
     *,
     atol: onp.ToFloat | None = None,
     rtol: onp.ToFloat | None = None,
@@ -2295,7 +2293,7 @@ def pinvh(
 ) -> onp.ArrayND[Any, tuple[int, int] | tuple[Any, ...]]: ...  # pyright workaround on `numpy<2.1`
 @overload  # ?d ~f64, return_rank=True
 def pinvh(
-    a: onp.ArrayND[npc.floating64 | npc.floating80 | npc.integer32 | npc.integer64, _JustAnyShape],
+    a: onp.ArrayND[npc.floating64 | npc.floating80 | npc.integer32 | npc.integer64, JustAnyShape],
     atol: onp.ToFloat | None = None,
     rtol: onp.ToFloat | None = None,
     lower: bool = True,
@@ -2305,7 +2303,7 @@ def pinvh(
 ) -> tuple[onp.ArrayND[np.float64], np.int_ | Any]: ...
 @overload  # ?d ~f32, return_rank=True
 def pinvh(
-    a: onp.ArrayND[npc.floating32 | npc.floating16 | npc.integer16 | npc.integer8 | np.bool, _JustAnyShape],
+    a: onp.ArrayND[npc.floating32 | npc.floating16 | npc.integer16 | npc.integer8 | np.bool, JustAnyShape],
     atol: onp.ToFloat | None = None,
     rtol: onp.ToFloat | None = None,
     lower: bool = True,
@@ -2315,7 +2313,7 @@ def pinvh(
 ) -> tuple[onp.ArrayND[np.float32], np.int_ | Any]: ...
 @overload  # ?d ~c128, return_rank=True
 def pinvh(
-    a: onp.ArrayND[npc.complexfloating128 | npc.complexfloating160, _JustAnyShape],
+    a: onp.ArrayND[npc.complexfloating128 | npc.complexfloating160, JustAnyShape],
     atol: onp.ToFloat | None = None,
     rtol: onp.ToFloat | None = None,
     lower: bool = True,
@@ -2325,7 +2323,7 @@ def pinvh(
 ) -> tuple[onp.ArrayND[np.complex128], np.int_ | Any]: ...
 @overload  # ?d ~c64, return_rank=True
 def pinvh(
-    a: onp.ArrayND[npc.complexfloating64, _JustAnyShape],
+    a: onp.ArrayND[npc.complexfloating64, JustAnyShape],
     atol: onp.ToFloat | None = None,
     rtol: onp.ToFloat | None = None,
     lower: bool = True,
@@ -2622,18 +2620,18 @@ def matmul_toeplitz(
 ) -> onp.ArrayND[np.complex64]: ...
 @overload  # ?d ~f64, Nd +float  (workaround)
 def matmul_toeplitz(
-    c_or_cr: _COrCR[onp.ArrayND[_AsF64, _JustAnyShape]], x: onp.ToFloatND, check_finite: bool = False, workers: int | None = None
+    c_or_cr: _COrCR[onp.ArrayND[_AsF64, JustAnyShape]], x: onp.ToFloatND, check_finite: bool = False, workers: int | None = None
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # Nd ~f64, ?d +float  (workaround)
 def matmul_toeplitz(
     c_or_cr: _COrCR[onp.ToArrayND[float, _AsF64]],
-    x: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+    x: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
     check_finite: bool = False,
     workers: int | None = None,
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # ?d ~c128, Nd +complex  (workaround)
 def matmul_toeplitz(
-    c_or_cr: _JustCOrCR[onp.ArrayND[np.complex128 | npc.complexfloating160, _JustAnyShape], onp.ToComplexND],
+    c_or_cr: _JustCOrCR[onp.ArrayND[np.complex128 | npc.complexfloating160, JustAnyShape], onp.ToComplexND],
     x: onp.ToComplexND,
     check_finite: bool = False,
     workers: int | None = None,
@@ -2641,7 +2639,7 @@ def matmul_toeplitz(
 @overload  # Nd ~c128, ?d +complex  (workaround)
 def matmul_toeplitz(
     c_or_cr: _JustCOrCR[_InputComplex, onp.ToComplexND],
-    x: onp.ArrayND[npc.number | np.bool, _JustAnyShape],
+    x: onp.ArrayND[npc.number | np.bool, JustAnyShape],
     check_finite: bool = False,
     workers: int | None = None,
 ) -> onp.ArrayND[np.complex128]: ...

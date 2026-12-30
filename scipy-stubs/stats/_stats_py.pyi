@@ -15,7 +15,7 @@ import optype.numpy.compat as npc
 
 from ._resampling import BootstrapMethod, MonteCarloMethod, PermutationMethod, ResamplingMethod
 from ._typing import Alternative, BunchMixin, NanPolicy, PowerDivergenceStatistic
-from scipy._typing import XPArray
+from scipy._typing import JustAnyShape, XPArray
 
 __all__ = [
     "alexandergovern",
@@ -165,7 +165,6 @@ type _ToCDF = (
 
 type _ToXPCDF = Callable[Concatenate[Any, ...], XPArray] | Callable[[Any], XPArray]
 
-type _JustAnyShape = tuple[Never, Never, Never, Never]  # workaround for https://github.com/microsoft/pyright/issues/10232
 type _AsFloat64_1D = onp.ToArrayStrict1D[float, npc.floating64 | npc.integer]
 type _AsFloat64_2D = onp.ToArrayStrict2D[float, npc.floating64 | npc.integer]
 type _AsFloat64_3D = onp.ToArrayStrict3D[float, npc.floating64 | npc.integer]
@@ -177,10 +176,10 @@ type _AsFloat32_1D = onp.ToArrayStrict1D[np.float32, np.float32 | np.float16]
 type _AsFloat32_2D = onp.ToArrayStrict2D[np.float32, np.float32 | np.float16]
 type _AsFloat32_ND = onp.ToArrayND[Never, np.float32 | np.float16]
 
-type _ToFloatStrictND = onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape]
-type _ToFloat64StrictND = onp.ArrayND[npc.floating64 | npc.floating32 | npc.floating16 | npc.integer | np.bool, _JustAnyShape]
-type _AsFloat64StrictND = onp.ArrayND[npc.floating64 | npc.integer, _JustAnyShape]
-type _AsFloat32StrictND = onp.ArrayND[np.float32, _JustAnyShape]
+type _ToFloatStrictND = onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape]
+type _ToFloat64StrictND = onp.ArrayND[npc.floating64 | npc.floating32 | npc.floating16 | npc.integer | np.bool, JustAnyShape]
+type _AsFloat64StrictND = onp.ArrayND[npc.floating64 | npc.integer, JustAnyShape]
+type _AsFloat32StrictND = onp.ArrayND[np.float32, JustAnyShape]
 
 type _JustMaxND[ScalarT: np.generic] = op.Just[onp.ArrayND[ScalarT]] | op.Just[ScalarT] | op.Just[float] | int
 type _ToGenericND[ScalarT: np.generic] = onp.ArrayND[ScalarT] | Sequence[onp.ArrayND[ScalarT] | ScalarT]
@@ -476,7 +475,7 @@ def gmean[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # ?d T@inexact
 def gmean[InexactT: npc.inexact](
-    a: onp.ArrayND[InexactT, _JustAnyShape],
+    a: onp.ArrayND[InexactT, JustAnyShape],
     axis: int = 0,
     dtype: None = None,
     weights: onp.ToFloatND | None = None,
@@ -486,7 +485,7 @@ def gmean[InexactT: npc.inexact](
 ) -> InexactT | Any: ...
 @overload  # ?d +int
 def gmean(
-    a: onp.ArrayND[npc.integer | np.bool, _JustAnyShape],
+    a: onp.ArrayND[npc.integer | np.bool, JustAnyShape],
     axis: int = 0,
     dtype: None = None,
     weights: onp.ToFloatND | None = None,
@@ -676,7 +675,7 @@ def gmean(
 ) -> np.float64: ...
 @overload  # ?d, dtype=<known>
 def gmean[InexactT: npc.inexact](
-    a: onp.ArrayND[npc.number | np.bool, _JustAnyShape],
+    a: onp.ArrayND[npc.number | np.bool, JustAnyShape],
     axis: int = 0,
     *,
     dtype: onp.ToDType[InexactT],
@@ -759,7 +758,7 @@ def hmean[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # ?d T@inexact
 def hmean[InexactT: npc.inexact](
-    a: onp.ArrayND[InexactT, _JustAnyShape],
+    a: onp.ArrayND[InexactT, JustAnyShape],
     axis: int = 0,
     dtype: None = None,
     *,
@@ -769,7 +768,7 @@ def hmean[InexactT: npc.inexact](
 ) -> InexactT | Any: ...
 @overload  # ?d +int
 def hmean(
-    a: onp.ArrayND[npc.integer | np.bool, _JustAnyShape],
+    a: onp.ArrayND[npc.integer | np.bool, JustAnyShape],
     axis: int = 0,
     dtype: None = None,
     *,
@@ -959,7 +958,7 @@ def hmean(
 ) -> np.float64: ...
 @overload  # ?d, dtype=<known>
 def hmean[InexactT: npc.inexact](
-    a: onp.ArrayND[npc.number | np.bool, _JustAnyShape],
+    a: onp.ArrayND[npc.number | np.bool, JustAnyShape],
     axis: int = 0,
     *,
     dtype: onp.ToDType[InexactT],
@@ -1043,7 +1042,7 @@ def pmean[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # ?d T@inexact
 def pmean[InexactT: npc.inexact](
-    a: onp.ArrayND[InexactT, _JustAnyShape],
+    a: onp.ArrayND[InexactT, JustAnyShape],
     p: float,
     *,
     axis: int = 0,
@@ -1054,7 +1053,7 @@ def pmean[InexactT: npc.inexact](
 ) -> InexactT | Any: ...
 @overload  # ?d +int
 def pmean(
-    a: onp.ArrayND[npc.integer | np.bool, _JustAnyShape],
+    a: onp.ArrayND[npc.integer | np.bool, JustAnyShape],
     p: float,
     *,
     axis: int = 0,
@@ -1263,7 +1262,7 @@ def pmean(
 ) -> np.float64: ...
 @overload  # ?d, dtype=<known>
 def pmean[InexactT: npc.inexact](
-    a: onp.ArrayND[npc.number | np.bool, _JustAnyShape],
+    a: onp.ArrayND[npc.number | np.bool, JustAnyShape],
     p: float,
     *,
     axis: int = 0,
@@ -1390,7 +1389,7 @@ def mode(
 ) -> ModeResult[onp.ArrayND[np.float64], onp.ArrayND[np.intp]]: ...
 @overload  # T@number ?d, keepdims=False (default)  (workaround)
 def mode[ST: npc.number](
-    a: onp.ArrayND[ST, _JustAnyShape], axis: int = 0, nan_policy: NanPolicy = "propagate", keepdims: L[False] = False
+    a: onp.ArrayND[ST, JustAnyShape], axis: int = 0, nan_policy: NanPolicy = "propagate", keepdims: L[False] = False
 ) -> ModeResult[ST | Any, np.intp | Any]: ...
 @overload  # T@number {0,1}d, keepdims=False (default)
 def mode[ST: npc.number](
@@ -1478,7 +1477,7 @@ def tmean(
 ) -> np.complex128: ...
 @overload  # ?d T@inexact, axis=<given>
 def tmean[InexactT: npc.inexact](
-    a: onp.ArrayND[InexactT, _JustAnyShape],
+    a: onp.ArrayND[InexactT, JustAnyShape],
     limits: _ComplexLimits | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     *,
@@ -1488,7 +1487,7 @@ def tmean[InexactT: npc.inexact](
 ) -> onp.ArrayND[InexactT] | Any: ...
 @overload  # ?d +integer, axis=<given>
 def tmean(
-    a: onp.ArrayND[npc.integer | np.bool, _JustAnyShape],
+    a: onp.ArrayND[npc.integer | np.bool, JustAnyShape],
     limits: _RealLimits | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     *,
@@ -1632,7 +1631,7 @@ def tvar[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # ?d T@inexact
 def tvar[InexactT: npc.inexact](
-    a: onp.ArrayND[InexactT, _JustAnyShape],
+    a: onp.ArrayND[InexactT, JustAnyShape],
     limits: _ComplexLimits | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     axis: int = 0,
@@ -1643,7 +1642,7 @@ def tvar[InexactT: npc.inexact](
 ) -> InexactT | Any: ...
 @overload  # ?d +integer
 def tvar(
-    a: onp.ArrayND[npc.integer | np.bool, _JustAnyShape],
+    a: onp.ArrayND[npc.integer | np.bool, JustAnyShape],
     limits: _RealLimits | None = None,
     inclusive: tuple[bool, bool] = (True, True),
     axis: int = 0,
@@ -1836,7 +1835,7 @@ def tmin[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # ?d T@inexact
 def tmin[InexactT: npc.inexact](
-    a: onp.ArrayND[InexactT, _JustAnyShape],
+    a: onp.ArrayND[InexactT, JustAnyShape],
     lowerlimit: _ComplexLimit | None = None,
     axis: int = 0,
     inclusive: bool = True,
@@ -1846,7 +1845,7 @@ def tmin[InexactT: npc.inexact](
 ) -> InexactT | Any: ...
 @overload  # ?d T@+integer
 def tmin[ScalarT: npc.integer | np.bool](
-    a: onp.ArrayND[ScalarT, _JustAnyShape],
+    a: onp.ArrayND[ScalarT, JustAnyShape],
     lowerlimit: _RealLimit | None = None,
     axis: int = 0,
     inclusive: bool = True,
@@ -2079,7 +2078,7 @@ def tmax[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # ?d T@inexact
 def tmax[InexactT: npc.inexact](
-    a: onp.ArrayND[InexactT, _JustAnyShape],
+    a: onp.ArrayND[InexactT, JustAnyShape],
     upperlimit: _ComplexLimit | None = None,
     axis: int = 0,
     inclusive: bool = True,
@@ -2089,7 +2088,7 @@ def tmax[InexactT: npc.inexact](
 ) -> InexactT | Any: ...
 @overload  # ?d T@+integer
 def tmax[ScalarT: npc.integer | np.bool](
-    a: onp.ArrayND[ScalarT, _JustAnyShape],
+    a: onp.ArrayND[ScalarT, JustAnyShape],
     upperlimit: _RealLimit | None = None,
     axis: int = 0,
     inclusive: bool = True,
@@ -2394,7 +2393,7 @@ def moment[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # ?d ~f64, order: 0d
 def moment(
-    a: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
+    a: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape],
     order: onp.ToInt = 1,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
@@ -2404,7 +2403,7 @@ def moment(
 ) -> np.float64 | Any: ...
 @overload  # ?d ~T: floating, order: 0d
 def moment[FloatT: npc.floating](
-    a: onp.ArrayND[FloatT, _JustAnyShape],
+    a: onp.ArrayND[FloatT, JustAnyShape],
     order: int = 1,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
@@ -2645,7 +2644,7 @@ def skew[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # ?d ~f64
 def skew(
-    a: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
+    a: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape],
     axis: int = 0,
     bias: bool = True,
     nan_policy: NanPolicy = "propagate",
@@ -2654,7 +2653,7 @@ def skew(
 ) -> np.float64 | Any: ...
 @overload  # ?d ~T
 def skew[FloatT: npc.floating](
-    a: onp.ArrayND[FloatT, _JustAnyShape],
+    a: onp.ArrayND[FloatT, JustAnyShape],
     axis: int = 0,
     bias: bool = True,
     nan_policy: NanPolicy = "propagate",
@@ -2805,7 +2804,7 @@ def kurtosis[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # ?d ~f64
 def kurtosis(
-    a: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
+    a: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape],
     axis: int = 0,
     fisher: bool = True,
     bias: bool = True,
@@ -2815,7 +2814,7 @@ def kurtosis(
 ) -> np.float64 | Any: ...
 @overload  # ?d ~T
 def kurtosis[FloatT: npc.floating](
-    a: onp.ArrayND[FloatT, _JustAnyShape],
+    a: onp.ArrayND[FloatT, JustAnyShape],
     axis: int = 0,
     fisher: bool = True,
     bias: bool = True,
@@ -2989,11 +2988,11 @@ def describe[FloatT: npc.floating](
 ) -> DescribeResult[FloatT, FloatT]: ...
 @overload  # ?d T@integer
 def describe[IntT: npc.integer](
-    a: onp.ArrayND[IntT, _JustAnyShape], axis: int = 0, ddof: int = 1, bias: bool = True, nan_policy: NanPolicy = "propagate"
+    a: onp.ArrayND[IntT, JustAnyShape], axis: int = 0, ddof: int = 1, bias: bool = True, nan_policy: NanPolicy = "propagate"
 ) -> DescribeResult[IntT | Any, np.float64 | Any]: ...
 @overload  # ?d T@floating
 def describe[FloatT: npc.floating](
-    a: onp.ArrayND[FloatT, _JustAnyShape], axis: int = 0, ddof: int = 1, bias: bool = True, nan_policy: NanPolicy = "propagate"
+    a: onp.ArrayND[FloatT, JustAnyShape], axis: int = 0, ddof: int = 1, bias: bool = True, nan_policy: NanPolicy = "propagate"
 ) -> DescribeResult[FloatT | Any, FloatT | Any]: ...
 @overload  # 1d int
 def describe(
@@ -3062,7 +3061,7 @@ def skewtest(
 ) -> SkewtestResult[np.float64]: ...
 @overload  # ?d ~f64, axis=<given>  (default)
 def skewtest(
-    a: onp.ArrayND[npc.floating64 | npc.integer, _JustAnyShape],
+    a: onp.ArrayND[npc.floating64 | npc.integer, JustAnyShape],
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
@@ -3125,7 +3124,7 @@ def skewtest(
 ) -> SkewtestResult[np.float32]: ...
 @overload  # ?d ~f32, axis=<given>  (default)
 def skewtest(
-    a: onp.ArrayND[np.float32, _JustAnyShape],
+    a: onp.ArrayND[np.float32, JustAnyShape],
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
@@ -3236,7 +3235,7 @@ def kurtosistest(
 ) -> KurtosistestResult[np.float64]: ...
 @overload  # ?d ~f64, axis=<given>  (default)
 def kurtosistest(
-    a: onp.ArrayND[npc.floating64 | npc.integer, _JustAnyShape],
+    a: onp.ArrayND[npc.floating64 | npc.integer, JustAnyShape],
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
@@ -3299,7 +3298,7 @@ def kurtosistest(
 ) -> KurtosistestResult[np.float32]: ...
 @overload  # ?d ~f32, axis=<given>  (default)
 def kurtosistest(
-    a: onp.ArrayND[np.float32, _JustAnyShape],
+    a: onp.ArrayND[np.float32, JustAnyShape],
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
@@ -3404,7 +3403,7 @@ def normaltest(
 ) -> NormaltestResult[np.float64]: ...
 @overload  # ?d ~f64, axis=<given>  (default)
 def normaltest(
-    a: onp.ArrayND[npc.floating64 | npc.integer, _JustAnyShape],
+    a: onp.ArrayND[npc.floating64 | npc.integer, JustAnyShape],
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     *,
@@ -3456,7 +3455,7 @@ def normaltest(
 ) -> NormaltestResult[np.float32]: ...
 @overload  # ?d ~f32, axis=<given>  (default)
 def normaltest(
-    a: onp.ArrayND[np.float32, _JustAnyShape], axis: int = 0, nan_policy: NanPolicy = "propagate", *, keepdims: L[False] = False
+    a: onp.ArrayND[np.float32, JustAnyShape], axis: int = 0, nan_policy: NanPolicy = "propagate", *, keepdims: L[False] = False
 ) -> NormaltestResult[np.float32 | Any]: ...
 @overload  # 1d ~f32, axis=<given>  (default)
 def normaltest(
@@ -3743,7 +3742,7 @@ def sem[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # ?d ~inexact64 | ~inexact80 | +integer  (workaround)
 def sem(
-    a: onp.ArrayND[npc.inexact64 | npc.inexact80 | npc.integer | np.bool, _JustAnyShape],
+    a: onp.ArrayND[npc.inexact64 | npc.inexact80 | npc.integer | np.bool, JustAnyShape],
     axis: L[0, -1] = 0,
     ddof: int = 1,
     nan_policy: NanPolicy = "propagate",
@@ -3752,7 +3751,7 @@ def sem(
 ) -> np.float64 | Any: ...
 @overload  # ?d ~inexact32  (workaround)
 def sem(
-    a: onp.ArrayND[npc.inexact32, _JustAnyShape],
+    a: onp.ArrayND[npc.inexact32, JustAnyShape],
     axis: L[0, -1] = 0,
     ddof: int = 1,
     nan_policy: NanPolicy = "propagate",
@@ -3992,7 +3991,7 @@ def zmap[ShapeT: tuple[int, ...], InexactT: npc.inexact](
 ) -> onp.ArrayND[InexactT, ShapeT]: ...
 @overload  # ?d, nd  (workaround)
 def zmap(
-    scores: onp.ArrayND[npc.number | np.bool, _JustAnyShape],
+    scores: onp.ArrayND[npc.number | np.bool, JustAnyShape],
     compare: onp.ArrayND[npc.number | np.bool],
     axis: int | None = 0,
     ddof: int = 0,
@@ -4166,7 +4165,7 @@ def median_abs_deviation[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # ?d T@floating  (workaround)
 def median_abs_deviation[FloatT: npc.floating](
-    x: onp.ArrayND[FloatT, _JustAnyShape],
+    x: onp.ArrayND[FloatT, JustAnyShape],
     axis: int = 0,
     center: np.ufunc | _MADCenterFunc | None = None,
     scale: L["normal"] | _ToFloatOrND = 1.0,
@@ -4176,7 +4175,7 @@ def median_abs_deviation[FloatT: npc.floating](
 ) -> onp.ArrayND[FloatT] | Any: ...
 @overload  # ?d +f64  (workaround)
 def median_abs_deviation(
-    x: onp.ArrayND[npc.integer | np.bool, _JustAnyShape],
+    x: onp.ArrayND[npc.integer | np.bool, JustAnyShape],
     axis: int = 0,
     center: np.ufunc | _MADCenterFunc | None = None,
     scale: L["normal"] | _ToFloatOrND = 1.0,
@@ -5194,8 +5193,8 @@ def kendalltau(
 ) -> _CorrelationResult[np.float64 | Any]: ...
 @overload  # ?d, axis: int
 def kendalltau(
-    x: onp.ArrayND[npc.number | np.bool, _JustAnyShape],
-    y: onp.ArrayND[npc.number | np.bool, _JustAnyShape],
+    x: onp.ArrayND[npc.number | np.bool, JustAnyShape],
+    y: onp.ArrayND[npc.number | np.bool, JustAnyShape],
     *,
     axis: int,
     keepdims: L[False] = False,
@@ -5374,7 +5373,7 @@ def ttest_1samp[ArrayT: XPArray](
 ) -> TtestResult[ArrayT, ArrayT]: ...
 @overload  # ?d ~f64
 def ttest_1samp(
-    a: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
+    a: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape],
     popmean: _ToFloatOrND,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
@@ -5384,7 +5383,7 @@ def ttest_1samp(
 ) -> TtestResult[np.float64 | Any, np.int_ | Any]: ...
 @overload  # ?d ~f32
 def ttest_1samp[FloatT: np.float32](
-    a: onp.ArrayND[FloatT, _JustAnyShape],
+    a: onp.ArrayND[FloatT, JustAnyShape],
     popmean: _JustMaxND[FloatT],
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
@@ -5703,8 +5702,8 @@ def ttest_ind[ArrayT: XPArray](
 ) -> TtestResult[ArrayT, ArrayT]: ...
 @overload  # ?d ~f16 | ~f64
 def ttest_ind(
-    a: onp.ArrayND[npc.floating64 | npc.floating16 | npc.integer | np.bool, _JustAnyShape],
-    b: onp.ArrayND[npc.floating64 | npc.floating16 | npc.integer | np.bool, _JustAnyShape],
+    a: onp.ArrayND[npc.floating64 | npc.floating16 | npc.integer | np.bool, JustAnyShape],
+    b: onp.ArrayND[npc.floating64 | npc.floating16 | npc.integer | np.bool, JustAnyShape],
     *,
     axis: int = 0,
     equal_var: onp.ToBool = True,
@@ -5716,8 +5715,8 @@ def ttest_ind(
 ) -> TtestResult[np.float64 | Any]: ...
 @overload  # ?d ~f32
 def ttest_ind[FloatT: np.float32](
-    a: onp.ArrayND[FloatT, _JustAnyShape],
-    b: onp.ArrayND[FloatT, _JustAnyShape],
+    a: onp.ArrayND[FloatT, JustAnyShape],
+    b: onp.ArrayND[FloatT, JustAnyShape],
     *,
     axis: int = 0,
     equal_var: onp.ToBool = True,
@@ -5949,8 +5948,8 @@ def ttest_rel[ArrayT: XPArray](
 ) -> TtestResult[ArrayT, ArrayT]: ...
 @overload  # ?d ~f16 | ~f64
 def ttest_rel(
-    a: onp.ArrayND[npc.floating64 | npc.floating16 | npc.integer | np.bool, _JustAnyShape],
-    b: onp.ArrayND[npc.floating64 | npc.floating16 | npc.integer | np.bool, _JustAnyShape],
+    a: onp.ArrayND[npc.floating64 | npc.floating16 | npc.integer | np.bool, JustAnyShape],
+    b: onp.ArrayND[npc.floating64 | npc.floating16 | npc.integer | np.bool, JustAnyShape],
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
@@ -5959,8 +5958,8 @@ def ttest_rel(
 ) -> TtestResult[np.float64 | Any, np.int_ | Any]: ...
 @overload  # ?d ~f32
 def ttest_rel[FloatT: np.float32](
-    a: onp.ArrayND[FloatT, _JustAnyShape],
-    b: onp.ArrayND[FloatT, _JustAnyShape],
+    a: onp.ArrayND[FloatT, JustAnyShape],
+    b: onp.ArrayND[FloatT, JustAnyShape],
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
@@ -7003,8 +7002,8 @@ def kstest(
 ) -> KstestResult[np.float64 | Any, np.int8 | Any]: ...
 @overload  # 2-sample, ?d, ?d|1d
 def kstest(
-    rvs: onp.ArrayND[npc.floating | npc.integer, _JustAnyShape],
-    cdf: onp.ArrayND[npc.floating | npc.integer, _JustAnyShape] | onp.ToFloatStrict1D,
+    rvs: onp.ArrayND[npc.floating | npc.integer, JustAnyShape],
+    cdf: onp.ArrayND[npc.floating | npc.integer, JustAnyShape] | onp.ToFloatStrict1D,
     args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
@@ -7016,8 +7015,8 @@ def kstest(
 ) -> KstestResult[np.float64 | Any, np.int8 | Any]: ...
 @overload  # 2-sample, ?d|1d, ?d
 def kstest(
-    rvs: onp.ArrayND[npc.floating | npc.integer, _JustAnyShape] | onp.ToFloatStrict1D,
-    cdf: onp.ArrayND[npc.floating | npc.integer, _JustAnyShape],
+    rvs: onp.ArrayND[npc.floating | npc.integer, JustAnyShape] | onp.ToFloatStrict1D,
+    cdf: onp.ArrayND[npc.floating | npc.integer, JustAnyShape],
     args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
@@ -7029,7 +7028,7 @@ def kstest(
 ) -> KstestResult[np.float64 | Any, np.int8 | Any]: ...
 @overload  # 2-sample, ?d, 2d|3d
 def kstest(
-    rvs: onp.ArrayND[npc.floating | npc.integer, _JustAnyShape],
+    rvs: onp.ArrayND[npc.floating | npc.integer, JustAnyShape],
     cdf: onp.ToFloatStrict2D | onp.ToFloatStrict3D,
     args: Sequence[object] = (),
     N: int = 20,
@@ -7043,7 +7042,7 @@ def kstest(
 @overload  # 2-sample, 2d|3d, ?d
 def kstest(
     rvs: onp.ToFloatStrict2D | onp.ToFloatStrict3D,
-    cdf: onp.ArrayND[npc.floating | npc.integer, _JustAnyShape],
+    cdf: onp.ArrayND[npc.floating | npc.integer, JustAnyShape],
     args: Sequence[object] = (),
     N: int = 20,
     alternative: Alternative = "two-sided",
@@ -8136,7 +8135,7 @@ def combine_pvalues[ArrayT: XPArray](
 ) -> SignificanceResult[ArrayT]: ...
 @overload  # ?d T@floating
 def combine_pvalues[FloatT: npc.floating](
-    pvalues: onp.ArrayND[FloatT, _JustAnyShape],
+    pvalues: onp.ArrayND[FloatT, JustAnyShape],
     method: _CombinePValuesMethod = "fisher",
     weights: onp.ToFloatND | None = None,
     *,
@@ -8437,7 +8436,7 @@ def expectile(
 ) -> np.float64: ...
 @overload  # ?d  (workaround)
 def expectile(
-    a: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+    a: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
     alpha: onp.ToFloat64 = 0.5,
     *,
     weights: onp.ToFloatND | None = None,
@@ -8667,7 +8666,7 @@ def lmoment[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # ?d f64, order: 1d
 def lmoment(
-    sample: onp.ArrayND[npc.floating64 | npc.integer, _JustAnyShape],
+    sample: onp.ArrayND[npc.floating64 | npc.integer, JustAnyShape],
     order: onp.ToInt1D | None = None,
     *,
     axis: int = 0,
@@ -8678,7 +8677,7 @@ def lmoment(
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # ?d f64, order: 0d
 def lmoment(
-    sample: onp.ArrayND[npc.floating64 | npc.integer, _JustAnyShape],
+    sample: onp.ArrayND[npc.floating64 | npc.integer, JustAnyShape],
     order: onp.ToInt,
     *,
     axis: int = 0,
@@ -8689,7 +8688,7 @@ def lmoment(
 ) -> np.float64 | Any: ...
 @overload  # ?d f64, order: 0d, keepdims=True
 def lmoment(
-    sample: onp.ArrayND[npc.floating64 | npc.integer, _JustAnyShape],
+    sample: onp.ArrayND[npc.floating64 | npc.integer, JustAnyShape],
     order: onp.ToInt,
     *,
     axis: int = 0,
@@ -8700,7 +8699,7 @@ def lmoment(
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # ?d f32, order: 1d
 def lmoment(
-    sample: onp.ArrayND[np.float32 | np.float16, _JustAnyShape],
+    sample: onp.ArrayND[np.float32 | np.float16, JustAnyShape],
     order: onp.ToInt1D | None = None,
     *,
     axis: int = 0,
@@ -8711,7 +8710,7 @@ def lmoment(
 ) -> onp.ArrayND[np.float32]: ...
 @overload  # ?d f32, order: 0d
 def lmoment(
-    sample: onp.ArrayND[np.float32 | np.float16, _JustAnyShape],
+    sample: onp.ArrayND[np.float32 | np.float16, JustAnyShape],
     order: onp.ToInt,
     *,
     axis: int = 0,
@@ -8722,7 +8721,7 @@ def lmoment(
 ) -> np.float32 | Any: ...
 @overload  # ?d f32, order: 0d, keepdims=True
 def lmoment(
-    sample: onp.ArrayND[np.float32 | np.float16, _JustAnyShape],
+    sample: onp.ArrayND[np.float32 | np.float16, JustAnyShape],
     order: onp.ToInt,
     *,
     axis: int = 0,

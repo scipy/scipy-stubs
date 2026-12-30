@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from typing import Any, Concatenate, Generic, NamedTuple, Never, overload
+from typing import Any, Concatenate, Generic, NamedTuple, overload
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -7,7 +7,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import XPArray
+from scipy._typing import JustAnyShape, XPArray
 from scipy.stats.qmc import QMCEngine
 
 __all__ = ["cumulative_simpson", "cumulative_trapezoid", "fixed_quad", "newton_cotes", "qmc_quad", "romb", "simpson", "trapezoid"]
@@ -19,9 +19,6 @@ type _Limit = float | npc.integer | onp.Array0D[np.float64 | npc.integer]
 # workaround for https://github.com/python/mypy/issues/22723
 type _FixedQuadFunc[T] = Callable[Concatenate[onp.Array1D[np.float64], ...], T] | Callable[[onp.Array1D[np.float64]], T]
 type _XPFunc = Callable[Concatenate[Any, ...], XPArray] | Callable[[Any], XPArray]
-
-# workaround for mypy & pyright's failure to conform to the overload typing specification
-type _JustAnyShape = tuple[Never, Never, Never]
 
 _FloatOrArrayT_co = TypeVar("_FloatOrArrayT_co", bound=np.float64 | XPArray, default=np.float64, covariant=True)
 
@@ -43,7 +40,7 @@ def trapezoid[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # ?d +complex  (mypy & pyright workaround)
 def trapezoid(
-    y: onp.ArrayND[npc.number | np.bool, _JustAnyShape], x: onp.ToFloatND | None = None, dx: onp.ToFloat = 1.0, axis: int = -1
+    y: onp.ArrayND[npc.number | np.bool, JustAnyShape], x: onp.ToFloatND | None = None, dx: onp.ToFloat = 1.0, axis: int = -1
 ) -> Any: ...
 @overload  # 1d T:inexact
 def trapezoid[InexactT: npc.inexact](
@@ -102,7 +99,7 @@ def simpson[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # ?d +complex  (workaround)
 def simpson(
-    y: onp.ArrayND[npc.number | np.bool, _JustAnyShape], x: onp.ToFloatND | None = None, *, dx: onp.ToFloat = 1.0, axis: int = -1
+    y: onp.ArrayND[npc.number | np.bool, JustAnyShape], x: onp.ToFloatND | None = None, *, dx: onp.ToFloat = 1.0, axis: int = -1
 ) -> Any: ...
 @overload  # 1d T, +f
 def simpson[InexactT: npc.inexact64 | npc.inexact80](
@@ -188,7 +185,7 @@ def simpson(
 def romb[ArrayT: XPArray](y: ArrayT, dx: onp.ToFloat | XPArray = 1.0, axis: int = -1, show: bool = False) -> ArrayT: ...
 @overload  # ?d +complex  (mypy & pyright workaround)
 def romb(
-    y: onp.ArrayND[npc.number | np.bool, _JustAnyShape], dx: onp.ToFloat = 1.0, axis: int = -1, show: bool = False
+    y: onp.ArrayND[npc.number | np.bool, JustAnyShape], dx: onp.ToFloat = 1.0, axis: int = -1, show: bool = False
 ) -> Any: ...
 @overload  # 1d +f64
 def romb(y: onp.ToFloat64Strict1D, dx: onp.ToFloat = 1.0, axis: int = -1, show: bool = False) -> np.float64: ...
@@ -472,7 +469,7 @@ def fixed_quad[ArrayT: XPArray](
 ) -> tuple[ArrayT, None]: ...
 @overload  # (?d f64) -> ?d f64  (mypy & pyright workaround)
 def fixed_quad(
-    func: _FixedQuadFunc[onp.ArrayND[np.float64 | np.float32 | np.float16 | npc.integer | np.bool, _JustAnyShape]],
+    func: _FixedQuadFunc[onp.ArrayND[np.float64 | np.float32 | np.float16 | npc.integer | np.bool, JustAnyShape]],
     a: _Limit,
     b: _Limit,
     args: tuple[object, ...] = (),
@@ -492,7 +489,7 @@ def fixed_quad(
 ) -> tuple[onp.ArrayND[np.float64] | Any, None]: ...
 @overload  # (1d f64) -> ?d ~c64 | ~c128
 def fixed_quad(
-    func: _FixedQuadFunc[onp.ArrayND[np.complex64 | np.complex128, _JustAnyShape]],
+    func: _FixedQuadFunc[onp.ArrayND[np.complex64 | np.complex128, JustAnyShape]],
     a: _Limit,
     b: _Limit,
     args: tuple[object, ...] = (),
@@ -524,7 +521,7 @@ def fixed_quad(
 ) -> tuple[onp.ArrayND[np.complex128] | Any, None]: ...
 @overload  # (1d f64) -> ?d ~f80 | ~c160 | timedelta64
 def fixed_quad[ScalarT: npc.inexact80 | np.timedelta64](
-    func: _FixedQuadFunc[onp.ArrayND[ScalarT, _JustAnyShape]], a: _Limit, b: _Limit, args: tuple[object, ...] = (), n: int = 5
+    func: _FixedQuadFunc[onp.ArrayND[ScalarT, JustAnyShape]], a: _Limit, b: _Limit, args: tuple[object, ...] = (), n: int = 5
 ) -> tuple[ScalarT | Any, None]: ...
 @overload  # (1d f64) -> 1d ~f80 | ~c160 | timedelta64
 def fixed_quad[ScalarT: npc.inexact80 | np.timedelta64](

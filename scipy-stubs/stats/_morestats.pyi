@@ -2,7 +2,7 @@
 # mypy: disable-error-code=overload-overlap
 from collections.abc import Callable, Sequence
 from types import ModuleType
-from typing import Any, Generic, Literal, NamedTuple, Never, Protocol, Self, SupportsIndex, final, overload, type_check_only
+from typing import Any, Generic, Literal, NamedTuple, Protocol, Self, SupportsIndex, final, overload, type_check_only
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -15,7 +15,7 @@ from ._distn_infrastructure import rv_continuous_frozen
 from ._resampling import MonteCarloMethod, PermutationMethod
 from ._stats_py import SignificanceResult
 from ._typing import Alternative, BunchMixin, NanPolicy
-from scipy._typing import XPArray
+from scipy._typing import JustAnyShape, XPArray
 from scipy.optimize import OptimizeResult
 
 __all__ = [
@@ -66,7 +66,6 @@ type _AsF64_1D = onp.ToArrayStrict1D[float, npc.floating64 | npc.integer | np.bo
 type _AsF64_2D = onp.ToArrayStrict2D[float, npc.floating64 | npc.integer | np.bool]
 type _AsF64_ND = onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool]
 
-type _JustAnyShape = tuple[Never, Never, Never, Never]  # workaround for https://github.com/microsoft/pyright/issues/10232
 type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]  # workaround for pyright on numpy<2.1
 type _XPOrFloat = XPArray | op.Just[float] | op.JustInt
 type _Tuple2[T] = tuple[T, T]
@@ -515,7 +514,7 @@ def boxcox_llf[ArrayT: XPArray](
 @overload
 def boxcox_llf[FloatingT: npc.floating](
     lmb: op.Just[float] | int,
-    data: onp.ArrayND[FloatingT, _JustAnyShape],
+    data: onp.ArrayND[FloatingT, JustAnyShape],
     *,
     axis: int = 0,
     keepdims: Literal[False] = False,
@@ -560,7 +559,7 @@ def boxcox_llf[FloatingT: npc.floating](
 @overload
 def boxcox_llf(
     lmb: _AsF64,
-    data: onp.ArrayND[npc.floating64 | npc.integer, _JustAnyShape],
+    data: onp.ArrayND[npc.floating64 | npc.integer, JustAnyShape],
     *,
     axis: int = 0,
     keepdims: Literal[False] = False,
@@ -648,7 +647,7 @@ def yeojohnson_llf[ArrayT: XPArray](
 @overload
 def yeojohnson_llf[FloatingT: npc.floating](
     lmb: op.Just[float] | int,
-    data: onp.ArrayND[FloatingT, _JustAnyShape],
+    data: onp.ArrayND[FloatingT, JustAnyShape],
     *,
     axis: int = 0,
     keepdims: Literal[False] = False,
@@ -693,7 +692,7 @@ def yeojohnson_llf[FloatingT: npc.floating](
 @overload
 def yeojohnson_llf(
     lmb: _AsF64,
-    data: onp.ArrayND[npc.floating64 | npc.integer, _JustAnyShape],
+    data: onp.ArrayND[npc.floating64 | npc.integer, JustAnyShape],
     *,
     axis: int = 0,
     keepdims: Literal[False] = False,
@@ -923,7 +922,7 @@ def anderson[ArrayT: XPArray](
 ) -> SignificanceResult[ArrayT]: ...
 @overload  # ?d  (workaround)
 def anderson(
-    x: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+    x: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
     dist: _RVCAnderson = "norm",
     *,
     method: _AndersonMethod = "interpolate",
@@ -1006,8 +1005,8 @@ def anderson_ksamp[ArrayT: XPArray](
 @overload  # ?d  (workaround)
 def anderson_ksamp(
     samples: (
-        onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape]
-        | Sequence[onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape]]
+        onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape]
+        | Sequence[onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape]]
     ),
     *,
     variant: _AndersonVariant = "midrank",
@@ -1109,8 +1108,8 @@ def ansari[ArrayT: XPArray](
 ) -> AnsariResult[ArrayT]: ...
 @overload  # ?d ~f64, ?d|1d ~f64  (workaround)
 def ansari(
-    x: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
-    y: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape] | _AsF64_1D,
+    x: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape],
+    y: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape] | _AsF64_1D,
     alternative: Alternative = "two-sided",
     *,
     axis: SupportsIndex = 0,
@@ -1120,8 +1119,8 @@ def ansari(
 ) -> AnsariResult[np.float64 | Any]: ...
 @overload  # ?d|1d ~f64, ?d ~f64  (workaround)
 def ansari(
-    x: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape] | _AsF64_1D,
-    y: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
+    x: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape] | _AsF64_1D,
+    y: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape],
     alternative: Alternative = "two-sided",
     *,
     axis: SupportsIndex = 0,
@@ -1131,8 +1130,8 @@ def ansari(
 ) -> AnsariResult[np.float64 | Any]: ...
 @overload  # ?d ~f32, ?d|1d ~f32  (workaround)
 def ansari(
-    x: onp.ArrayND[np.float32, _JustAnyShape],
-    y: onp.ArrayND[np.float32, _JustAnyShape] | onp.ToJustFloat32Strict1D,
+    x: onp.ArrayND[np.float32, JustAnyShape],
+    y: onp.ArrayND[np.float32, JustAnyShape] | onp.ToJustFloat32Strict1D,
     alternative: Alternative = "two-sided",
     *,
     axis: SupportsIndex = 0,
@@ -1142,8 +1141,8 @@ def ansari(
 ) -> AnsariResult[np.float32 | Any]: ...
 @overload  # ?d|1d ~f32, ?d ~f32  (workaround)
 def ansari(
-    x: onp.ArrayND[np.float32, _JustAnyShape] | onp.ToJustFloat32Strict1D,
-    y: onp.ArrayND[np.float32, _JustAnyShape],
+    x: onp.ArrayND[np.float32, JustAnyShape] | onp.ToJustFloat32Strict1D,
+    y: onp.ArrayND[np.float32, JustAnyShape],
     alternative: Alternative = "two-sided",
     *,
     axis: SupportsIndex = 0,
@@ -1242,40 +1241,40 @@ def bartlett[ArrayT: XPArray](
 ) -> BartlettResult[ArrayT]: ...
 @overload  # ?d ~f64, ?d|1d ~f64  (workaround)
 def bartlett(
-    sample1: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
-    sample2: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape] | _AsF64_1D,
+    sample1: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape],
+    sample2: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape] | _AsF64_1D,
     /,
-    *samples: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape] | _AsF64_1D,
+    *samples: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape] | _AsF64_1D,
     axis: SupportsIndex = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] = False,
 ) -> BartlettResult[np.float64 | Any]: ...
 @overload  # ?d|1d ~f64, ?d ~f64  (workaround)
 def bartlett(
-    sample1: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape] | _AsF64_1D,
-    sample2: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
+    sample1: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape] | _AsF64_1D,
+    sample2: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape],
     /,
-    *samples: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape] | _AsF64_1D,
+    *samples: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape] | _AsF64_1D,
     axis: SupportsIndex = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] = False,
 ) -> BartlettResult[np.float64 | Any]: ...
 @overload  # ?d ~f32, ?d|1d ~f32  (workaround)
 def bartlett(
-    sample1: onp.ArrayND[np.float32, _JustAnyShape],
-    sample2: onp.ArrayND[np.float32, _JustAnyShape] | onp.ToJustFloat32Strict1D,
+    sample1: onp.ArrayND[np.float32, JustAnyShape],
+    sample2: onp.ArrayND[np.float32, JustAnyShape] | onp.ToJustFloat32Strict1D,
     /,
-    *samples: onp.ArrayND[np.float32, _JustAnyShape] | onp.ToJustFloat32Strict1D,
+    *samples: onp.ArrayND[np.float32, JustAnyShape] | onp.ToJustFloat32Strict1D,
     axis: SupportsIndex = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] = False,
 ) -> BartlettResult[np.float32 | Any]: ...
 @overload  # ?d|1d ~f32, ?d ~f32  (workaround)
 def bartlett(
-    sample1: onp.ArrayND[np.float32, _JustAnyShape] | onp.ToJustFloat32Strict1D,
-    sample2: onp.ArrayND[np.float32, _JustAnyShape],
+    sample1: onp.ArrayND[np.float32, JustAnyShape] | onp.ToJustFloat32Strict1D,
+    sample2: onp.ArrayND[np.float32, JustAnyShape],
     /,
-    *samples: onp.ArrayND[np.float32, _JustAnyShape] | onp.ToJustFloat32Strict1D,
+    *samples: onp.ArrayND[np.float32, JustAnyShape] | onp.ToJustFloat32Strict1D,
     axis: SupportsIndex = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] = False,
@@ -1366,10 +1365,10 @@ def levene[ArrayT: XPArray](
 ) -> LeveneResult[ArrayT]: ...
 @overload  # ?d ~f64, ?d|1d ~f64  (workaround)
 def levene(
-    sample1: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
-    sample2: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape] | _AsF64_1D,
+    sample1: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape],
+    sample2: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape] | _AsF64_1D,
     /,
-    *samples: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape] | _AsF64_1D,
+    *samples: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape] | _AsF64_1D,
     center: _CenterMethod = "median",
     proportiontocut: onp.ToFloat = 0.05,
     axis: SupportsIndex = 0,
@@ -1378,10 +1377,10 @@ def levene(
 ) -> LeveneResult[np.float64 | Any]: ...
 @overload  # ?d|1d ~f64, ?d ~f64  (workaround)
 def levene(
-    sample1: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape] | _AsF64_1D,
-    sample2: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
+    sample1: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape] | _AsF64_1D,
+    sample2: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape],
     /,
-    *samples: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape] | _AsF64_1D,
+    *samples: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape] | _AsF64_1D,
     center: _CenterMethod = "median",
     proportiontocut: onp.ToFloat = 0.05,
     axis: SupportsIndex = 0,
@@ -1390,10 +1389,10 @@ def levene(
 ) -> LeveneResult[np.float64 | Any]: ...
 @overload  # ?d ~f32, ?d|1d ~f32  (workaround)
 def levene(
-    sample1: onp.ArrayND[np.float32, _JustAnyShape],
-    sample2: onp.ArrayND[np.float32, _JustAnyShape] | onp.ToJustFloat32Strict1D,
+    sample1: onp.ArrayND[np.float32, JustAnyShape],
+    sample2: onp.ArrayND[np.float32, JustAnyShape] | onp.ToJustFloat32Strict1D,
     /,
-    *samples: onp.ArrayND[np.float32, _JustAnyShape] | onp.ToJustFloat32Strict1D,
+    *samples: onp.ArrayND[np.float32, JustAnyShape] | onp.ToJustFloat32Strict1D,
     center: _CenterMethod = "median",
     proportiontocut: onp.ToFloat = 0.05,
     axis: SupportsIndex = 0,
@@ -1402,10 +1401,10 @@ def levene(
 ) -> LeveneResult[np.float32 | Any]: ...
 @overload  # ?d|1d ~f32, ?d ~f32  (workaround)
 def levene(
-    sample1: onp.ArrayND[np.float32, _JustAnyShape] | onp.ToJustFloat32Strict1D,
-    sample2: onp.ArrayND[np.float32, _JustAnyShape],
+    sample1: onp.ArrayND[np.float32, JustAnyShape] | onp.ToJustFloat32Strict1D,
+    sample2: onp.ArrayND[np.float32, JustAnyShape],
     /,
-    *samples: onp.ArrayND[np.float32, _JustAnyShape] | onp.ToJustFloat32Strict1D,
+    *samples: onp.ArrayND[np.float32, JustAnyShape] | onp.ToJustFloat32Strict1D,
     center: _CenterMethod = "median",
     proportiontocut: onp.ToFloat = 0.05,
     axis: SupportsIndex = 0,
@@ -1512,10 +1511,10 @@ def fligner[ArrayT: XPArray](
 ) -> FlignerResult[ArrayT]: ...
 @overload  # ?d ~f64, ?d|1d ~f64  (workaround)
 def fligner(
-    sample1: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
-    sample2: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape] | _AsF64_1D,
+    sample1: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape],
+    sample2: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape] | _AsF64_1D,
     /,
-    *samples: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape] | _AsF64_1D,
+    *samples: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape] | _AsF64_1D,
     center: _CenterMethod = "median",
     proportiontocut: onp.ToFloat = 0.05,
     axis: SupportsIndex = 0,
@@ -1524,10 +1523,10 @@ def fligner(
 ) -> FlignerResult[np.float64 | Any]: ...
 @overload  # ?d|1d ~f64, ?d ~f64  (workaround)
 def fligner(
-    sample1: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape] | _AsF64_1D,
-    sample2: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
+    sample1: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape] | _AsF64_1D,
+    sample2: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape],
     /,
-    *samples: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape] | _AsF64_1D,
+    *samples: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape] | _AsF64_1D,
     center: _CenterMethod = "median",
     proportiontocut: onp.ToFloat = 0.05,
     axis: SupportsIndex = 0,
@@ -1536,10 +1535,10 @@ def fligner(
 ) -> FlignerResult[np.float64 | Any]: ...
 @overload  # ?d ~f32, ?d|1d ~f32  (workaround)
 def fligner(
-    sample1: onp.ArrayND[np.float32, _JustAnyShape],
-    sample2: onp.ArrayND[np.float32, _JustAnyShape] | onp.ToJustFloat32Strict1D,
+    sample1: onp.ArrayND[np.float32, JustAnyShape],
+    sample2: onp.ArrayND[np.float32, JustAnyShape] | onp.ToJustFloat32Strict1D,
     /,
-    *samples: onp.ArrayND[np.float32, _JustAnyShape] | onp.ToJustFloat32Strict1D,
+    *samples: onp.ArrayND[np.float32, JustAnyShape] | onp.ToJustFloat32Strict1D,
     center: _CenterMethod = "median",
     proportiontocut: onp.ToFloat = 0.05,
     axis: SupportsIndex = 0,
@@ -1548,10 +1547,10 @@ def fligner(
 ) -> FlignerResult[np.float32 | Any]: ...
 @overload  # ?d|1d ~f32, ?d ~f32  (workaround)
 def fligner(
-    sample1: onp.ArrayND[np.float32, _JustAnyShape] | onp.ToJustFloat32Strict1D,
-    sample2: onp.ArrayND[np.float32, _JustAnyShape],
+    sample1: onp.ArrayND[np.float32, JustAnyShape] | onp.ToJustFloat32Strict1D,
+    sample2: onp.ArrayND[np.float32, JustAnyShape],
     /,
-    *samples: onp.ArrayND[np.float32, _JustAnyShape] | onp.ToJustFloat32Strict1D,
+    *samples: onp.ArrayND[np.float32, JustAnyShape] | onp.ToJustFloat32Strict1D,
     center: _CenterMethod = "median",
     proportiontocut: onp.ToFloat = 0.05,
     axis: SupportsIndex = 0,
@@ -1656,8 +1655,8 @@ def mood[ArrayT: XPArray](
 ) -> SignificanceResult[ArrayT]: ...
 @overload  # ?d ~f64, ?d|1d ~f64  (workaround)
 def mood(
-    x: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
-    y: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape] | _AsF64_1D,
+    x: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape],
+    y: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape] | _AsF64_1D,
     axis: SupportsIndex = 0,
     alternative: Alternative = "two-sided",
     *,
@@ -1666,8 +1665,8 @@ def mood(
 ) -> SignificanceResult[np.float64 | Any]: ...
 @overload  # ?d|1d ~f64, ?d ~f64  (workaround)
 def mood(
-    x: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape] | _AsF64_1D,
-    y: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
+    x: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape] | _AsF64_1D,
+    y: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape],
     axis: SupportsIndex = 0,
     alternative: Alternative = "two-sided",
     *,
@@ -1676,8 +1675,8 @@ def mood(
 ) -> SignificanceResult[np.float64 | Any]: ...
 @overload  # ?d ~f32, ?d|1d ~f32  (workaround)
 def mood(
-    x: onp.ArrayND[np.float32, _JustAnyShape],
-    y: onp.ArrayND[np.float32, _JustAnyShape] | onp.ToJustFloat32Strict1D,
+    x: onp.ArrayND[np.float32, JustAnyShape],
+    y: onp.ArrayND[np.float32, JustAnyShape] | onp.ToJustFloat32Strict1D,
     axis: SupportsIndex = 0,
     alternative: Alternative = "two-sided",
     *,
@@ -1686,8 +1685,8 @@ def mood(
 ) -> SignificanceResult[np.float32 | Any]: ...
 @overload  # ?d|1d ~f32, ?d ~f32  (workaround)
 def mood(
-    x: onp.ArrayND[np.float32, _JustAnyShape] | onp.ToJustFloat32Strict1D,
-    y: onp.ArrayND[np.float32, _JustAnyShape],
+    x: onp.ArrayND[np.float32, JustAnyShape] | onp.ToJustFloat32Strict1D,
+    y: onp.ArrayND[np.float32, JustAnyShape],
     axis: SupportsIndex = 0,
     alternative: Alternative = "two-sided",
     *,
@@ -1781,7 +1780,7 @@ def wilcoxon[ArrayT: XPArray](
 ) -> WilcoxonResult[ArrayT]: ...
 @overload  # ?d ~f64  (workaround)
 def wilcoxon(
-    x: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
+    x: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape],
     y: _AsF64 | _AsF64_ND | None = None,
     zero_method: _ZeroMethod = "wilcox",
     correction: bool = False,
@@ -1794,7 +1793,7 @@ def wilcoxon(
 ) -> WilcoxonResult[np.float64 | Any]: ...
 @overload  # ?d ~f32  (workaround)
 def wilcoxon(
-    x: onp.ArrayND[np.float32, _JustAnyShape],
+    x: onp.ArrayND[np.float32, JustAnyShape],
     y: onp.ToJustFloat32_ND | None = None,
     zero_method: _ZeroMethod = "wilcox",
     correction: bool = False,
@@ -1944,10 +1943,10 @@ def median_test[ArrayT: XPArray](
 ) -> MedianTestResult[ArrayT, ArrayT, ArrayT]: ...
 @overload  # ?d, ?d|1d  (workaround)
 def median_test(
-    sample1: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
-    sample2: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape] | onp.ToFloatStrict1D,
+    sample1: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
+    sample2: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape] | onp.ToFloatStrict1D,
     /,
-    *samples: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape] | onp.ToFloatStrict1D,
+    *samples: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape] | onp.ToFloatStrict1D,
     ties: Literal["below", "above", "ignore"] = "below",
     correction: bool = True,
     lambda_: onp.ToFloat | str = 1,
@@ -1955,10 +1954,10 @@ def median_test(
 ) -> MedianTestResult[np.float64 | Any, np.float64 | Any, onp.ArrayND[np.int_] | Any]: ...
 @overload  # ?d|1d, ?d  (workaround)
 def median_test(
-    sample1: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape] | onp.ToFloatStrict1D,
-    sample2: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+    sample1: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape] | onp.ToFloatStrict1D,
+    sample2: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
     /,
-    *samples: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape] | onp.ToFloatStrict1D,
+    *samples: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape] | onp.ToFloatStrict1D,
     ties: Literal["below", "above", "ignore"] = "below",
     correction: bool = True,
     lambda_: onp.ToFloat | str = 1,

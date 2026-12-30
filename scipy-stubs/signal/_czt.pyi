@@ -1,12 +1,12 @@
 from _typeshed import Incomplete
 from types import ModuleType
-from typing import Any, Final, Literal, Never, SupportsIndex, overload
+from typing import Any, Final, Literal, SupportsIndex, overload
 
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import CanStack, XPArray
+from scipy._typing import CanStack, JustAnyShape, XPArray
 
 __all__ = ["CZT", "ZoomFFT", "czt", "czt_points", "zoom_fft"]
 
@@ -14,9 +14,7 @@ __all__ = ["CZT", "ZoomFFT", "czt", "czt_points", "zoom_fft"]
 
 type _ToInexact80ND = onp.ToArrayND[npc.inexact80, npc.inexact80]
 
-# workaround for non-overload-spec-compliant type-checkers
-type _JustAnyShape = tuple[Never, Never, Never, Never]
-type _ToComplex128StrictND = onp.ArrayND[npc.number64 | npc.number32 | npc.number16 | npc.integer | np.bool, _JustAnyShape]
+type _ToComplex128StrictND = onp.ArrayND[npc.number64 | npc.number32 | npc.number16 | npc.integer | np.bool, JustAnyShape]
 
 ###
 
