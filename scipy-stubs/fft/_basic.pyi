@@ -10,7 +10,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._typing import NormalizationMode
-from scipy._typing import ToJustIntMaxND, ToShape, XPArray
+from scipy._typing import AsF64IntND, ToJustIntMaxND, ToShape, XPArray
 
 ###
 
@@ -23,7 +23,6 @@ type _AsComplex64[ShapeT: tuple[int, ...]] = nptc.CanArray[ShapeT, np.dtype[npc.
 type _AsComplex128[ShapeT: tuple[int, ...]] = nptc.CanArray[ShapeT, np.dtype[npc.inexact64 | _CoInteger]]
 type _AsComplex160[ShapeT: tuple[int, ...]] = nptc.CanArray[ShapeT, np.dtype[npc.inexact80]]
 
-type _ToFloat64_ND = onp.ToArrayND[float, npc.floating64 | _CoInteger]
 type _ToComplex128_ND = onp.ToArrayND[complex, npc.inexact64 | _CoInteger]
 
 # NOTE: The order of overloads has been carefully chosen to avoid triggering a pyright bug.
@@ -253,7 +252,7 @@ def rfft(
 ) -> onp.Array1D[np.complex128]: ...
 @overload
 def rfft(
-    x: _ToFloat64_ND,
+    x: AsF64IntND,
     n: onp.ToJustInt | None = None,
     axis: SupportsIndex = -1,
     norm: NormalizationMode | None = None,
@@ -491,7 +490,7 @@ def ihfft(
 ) -> onp.Array1D[np.complex128]: ...
 @overload
 def ihfft(
-    x: _ToFloat64_ND,
+    x: AsF64IntND,
     n: onp.ToJustInt | None = None,
     axis: SupportsIndex = -1,
     norm: NormalizationMode | None = None,
@@ -731,7 +730,7 @@ def rfft2(
 ) -> onp.Array2D[np.complex128]: ...
 @overload
 def rfft2(
-    x: _ToFloat64_ND,
+    x: AsF64IntND,
     s: onp.ToJustInt1D | None = None,
     axes: ToShape = (-2, -1),
     norm: NormalizationMode | None = None,
@@ -968,7 +967,7 @@ def ihfft2(
 ) -> onp.Array2D[np.complex128]: ...
 @overload
 def ihfft2(
-    x: _ToFloat64_ND,
+    x: AsF64IntND,
     s: onp.ToJustInt1D | None = None,
     axes: ToShape = (-2, -1),
     norm: NormalizationMode | None = None,
@@ -1175,7 +1174,7 @@ def rfftn[ShapeT: tuple[int, ...]](
 ) -> onp.ArrayND[np.clongdouble, ShapeT]: ...
 @overload
 def rfftn(
-    x: _ToFloat64_ND,
+    x: AsF64IntND,
     s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,
@@ -1379,7 +1378,7 @@ def ihfftn[ShapeT: tuple[int, ...]](
 ) -> onp.ArrayND[np.clongdouble, ShapeT]: ...
 @overload
 def ihfftn(
-    x: _ToFloat64_ND,
+    x: AsF64IntND,
     s: ToJustIntMaxND | None = None,
     axes: ToShape | None = None,
     norm: NormalizationMode | None = None,

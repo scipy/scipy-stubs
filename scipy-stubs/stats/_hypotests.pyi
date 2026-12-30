@@ -10,7 +10,7 @@ import optype.numpy.compat as npc
 from ._common import ConfidenceInterval
 from ._stats_py import SignificanceResult
 from ._typing import Alternative, NanPolicy
-from scipy._typing import Fn1, JustAnyShape, XPArray
+from scipy._typing import AsF64IntND, Fn1, JustAnyShape, XPArray
 
 __all__ = [
     "barnard_exact",
@@ -25,7 +25,6 @@ __all__ = [
 
 ###
 
-type _AsF64ND = onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool]
 type _AsF64Strict1D = onp.ToArrayStrict1D[float, npc.floating64 | npc.integer | np.bool]
 type _AsF64StrictND = onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape]
 type _AsF32StrictND = onp.ArrayND[np.float32, JustAnyShape]
@@ -155,8 +154,8 @@ def epps_singleton_2samp(
 ) -> Epps_Singleton_2sampResult[np.float64]: ...
 @overload  # +f64, axis: None
 def epps_singleton_2samp(
-    x: _AsF64ND,
-    y: _AsF64ND,
+    x: AsF64IntND,
+    y: AsF64IntND,
     t: onp.ToFloatND = (0.4, 0.8),
     *,
     axis: None,
@@ -185,8 +184,8 @@ def epps_singleton_2samp(
 ) -> Epps_Singleton_2sampResult[np.float32]: ...
 @overload  # +f64, keepdims: True
 def epps_singleton_2samp(
-    x: _AsF64ND,
-    y: _AsF64ND,
+    x: AsF64IntND,
+    y: AsF64IntND,
     t: onp.ToFloatND = (0.4, 0.8),
     *,
     axis: int | tuple[int, ...] | None = 0,
@@ -327,8 +326,8 @@ def cramervonmises_2samp(
 ) -> CramerVonMisesResult[np.float64]: ...
 @overload  # +f64, axis: None
 def cramervonmises_2samp(
-    x: _AsF64ND,
-    y: _AsF64ND,
+    x: AsF64IntND,
+    y: AsF64IntND,
     method: _CV2Method = "auto",
     *,
     axis: None,
@@ -357,8 +356,8 @@ def cramervonmises_2samp(
 ) -> CramerVonMisesResult[np.float32]: ...
 @overload  # +f64, keepdims: True
 def cramervonmises_2samp(
-    x: _AsF64ND,
-    y: _AsF64ND,
+    x: AsF64IntND,
+    y: AsF64IntND,
     method: _CV2Method = "auto",
     *,
     axis: int | tuple[int, ...] | None = 0,

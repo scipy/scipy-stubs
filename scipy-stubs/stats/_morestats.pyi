@@ -15,7 +15,7 @@ from ._distn_infrastructure import rv_continuous_frozen
 from ._resampling import MonteCarloMethod, PermutationMethod
 from ._stats_py import SignificanceResult
 from ._typing import Alternative, BunchMixin, NanPolicy
-from scipy._typing import Float1D, JustAnyShape, PyrightShapeND, Tuple2, Tuple3, XPArray
+from scipy._typing import AsF64IntND, Float1D, JustAnyShape, PyrightShapeND, Tuple2, Tuple3, XPArray
 from scipy.optimize import OptimizeResult
 
 __all__ = [
@@ -64,7 +64,6 @@ _TableT_co = TypeVar("_TableT_co", bound=onp.ArrayND[np.int_] | XPArray, default
 type _AsF64 = float | npc.floating64 | onp.ToInt
 type _AsF64_1D = onp.ToArrayStrict1D[float, npc.floating64 | npc.integer | np.bool]
 type _AsF64_2D = onp.ToArrayStrict2D[float, npc.floating64 | npc.integer | np.bool]
-type _AsF64_ND = onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool]
 
 type _XPOrFloat = XPArray | op.Just[float] | op.JustInt
 
@@ -280,7 +279,7 @@ def kstat[FloatT: np.float32 | np.float64](
 ) -> onp.ArrayND[FloatT]: ...
 @overload  # ~f64, axis=None (default)
 def kstat(
-    data: _AsF64_ND,
+    data: AsF64IntND,
     n: _KStatOrder = 2,
     *,
     axis: None = None,
@@ -289,7 +288,7 @@ def kstat(
 ) -> np.float64: ...
 @overload  # ~f64, keepdims=True
 def kstat(
-    data: _AsF64_ND,
+    data: AsF64IntND,
     n: _KStatOrder = 2,
     *,
     axis: SupportsIndex | tuple[int, ...] | None = None,
@@ -336,7 +335,7 @@ def kstatvar[FloatT: np.float32 | np.float64](
 ) -> onp.ArrayND[FloatT]: ...
 @overload  # ~f64, axis=None (default)
 def kstatvar(
-    data: _AsF64_ND,
+    data: AsF64IntND,
     n: _KStatOrder = 2,
     *,
     axis: None = None,
@@ -345,7 +344,7 @@ def kstatvar(
 ) -> np.float64: ...
 @overload  # ~f64, keepdims=True
 def kstatvar(
-    data: _AsF64_ND,
+    data: AsF64IntND,
     n: _KStatOrder = 2,
     *,
     axis: SupportsIndex | tuple[int, ...] | None = None,
@@ -965,7 +964,7 @@ def anderson(
 ) -> SignificanceResult[np.float64 | Any]: ...
 @overload  # ~f64, axis=None
 def anderson(
-    x: _AsF64_ND,
+    x: AsF64IntND,
     dist: _RVCAnderson = "norm",
     *,
     method: _AndersonMethod = "interpolate",
@@ -1030,7 +1029,7 @@ def anderson_ksamp(
 ) -> SignificanceResult[np.float32]: ...
 @overload  # ~f64, axis=None
 def anderson_ksamp(
-    samples: _AsF64_ND,
+    samples: AsF64IntND,
     *,
     variant: _AndersonVariant = "midrank",
     method: PermutationMethod | None = None,
@@ -1068,11 +1067,11 @@ def shapiro[FloatT: np.float32 | np.float64](
 ) -> ShapiroResult[onp.ArrayND[FloatT]]: ...
 @overload  # ~f64, axis=None (default)
 def shapiro(
-    x: _AsF64_ND, *, axis: None = None, nan_policy: NanPolicy = "propagate", keepdims: Literal[False] = False
+    x: AsF64IntND, *, axis: None = None, nan_policy: NanPolicy = "propagate", keepdims: Literal[False] = False
 ) -> ShapiroResult[np.float64]: ...
 @overload  # ~f64, keepdims=True
 def shapiro(
-    x: _AsF64_ND,
+    x: AsF64IntND,
     *,
     axis: SupportsIndex | tuple[int, ...] | None = None,
     nan_policy: NanPolicy = "propagate",
@@ -1145,8 +1144,8 @@ def ansari(
 ) -> AnsariResult[np.float32 | Any]: ...
 @overload  # ~f64, axis=None
 def ansari(
-    x: _AsF64 | _AsF64_ND,
-    y: _AsF64 | _AsF64_ND,
+    x: _AsF64 | AsF64IntND,
+    y: _AsF64 | AsF64IntND,
     alternative: Alternative = "two-sided",
     *,
     axis: None,
@@ -1156,8 +1155,8 @@ def ansari(
 ) -> AnsariResult[np.float64]: ...
 @overload  # ~f64, keepdims=True
 def ansari(
-    x: _AsF64 | _AsF64_ND,
-    y: _AsF64 | _AsF64_ND,
+    x: _AsF64 | AsF64IntND,
+    y: _AsF64 | AsF64IntND,
     alternative: Alternative = "two-sided",
     *,
     axis: SupportsIndex | tuple[int, ...] | None = 0,
@@ -1274,20 +1273,20 @@ def bartlett(
 ) -> BartlettResult[np.float32 | Any]: ...
 @overload  # ~f64, axis=None
 def bartlett(
-    sample1: _AsF64_ND,
-    sample2: _AsF64_ND,
+    sample1: AsF64IntND,
+    sample2: AsF64IntND,
     /,
-    *samples: _AsF64_ND,
+    *samples: AsF64IntND,
     axis: None,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[False] = False,
 ) -> BartlettResult[np.float64]: ...
 @overload  # ~f64, keepdims=True
 def bartlett(
-    sample1: _AsF64_ND,
-    sample2: _AsF64_ND,
+    sample1: AsF64IntND,
+    sample2: AsF64IntND,
     /,
-    *samples: _AsF64_ND,
+    *samples: AsF64IntND,
     axis: SupportsIndex | tuple[int, ...] | None = 0,
     nan_policy: NanPolicy = "propagate",
     keepdims: Literal[True],
@@ -1406,10 +1405,10 @@ def levene(
 ) -> LeveneResult[np.float32 | Any]: ...
 @overload  # ~f64, axis=None
 def levene(
-    sample1: _AsF64_ND,
-    sample2: _AsF64_ND,
+    sample1: AsF64IntND,
+    sample2: AsF64IntND,
     /,
-    *samples: _AsF64_ND,
+    *samples: AsF64IntND,
     center: _CenterMethod = "median",
     proportiontocut: onp.ToFloat = 0.05,
     axis: None,
@@ -1418,10 +1417,10 @@ def levene(
 ) -> LeveneResult[np.float64]: ...
 @overload  # ~f64, keepdims=True
 def levene(
-    sample1: _AsF64_ND,
-    sample2: _AsF64_ND,
+    sample1: AsF64IntND,
+    sample2: AsF64IntND,
     /,
-    *samples: _AsF64_ND,
+    *samples: AsF64IntND,
     center: _CenterMethod = "median",
     proportiontocut: onp.ToFloat = 0.05,
     axis: SupportsIndex | tuple[int, ...] | None = 0,
@@ -1552,10 +1551,10 @@ def fligner(
 ) -> FlignerResult[np.float32 | Any]: ...
 @overload  # ~f64, axis=None
 def fligner(
-    sample1: _AsF64_ND,
-    sample2: _AsF64_ND,
+    sample1: AsF64IntND,
+    sample2: AsF64IntND,
     /,
-    *samples: _AsF64_ND,
+    *samples: AsF64IntND,
     center: _CenterMethod = "median",
     proportiontocut: onp.ToFloat = 0.05,
     axis: None,
@@ -1564,10 +1563,10 @@ def fligner(
 ) -> FlignerResult[np.float64]: ...
 @overload  # ~f64, keepdims=True
 def fligner(
-    sample1: _AsF64_ND,
-    sample2: _AsF64_ND,
+    sample1: AsF64IntND,
+    sample2: AsF64IntND,
     /,
-    *samples: _AsF64_ND,
+    *samples: AsF64IntND,
     center: _CenterMethod = "median",
     proportiontocut: onp.ToFloat = 0.05,
     axis: SupportsIndex | tuple[int, ...] | None = 0,
@@ -1688,8 +1687,8 @@ def mood(
 ) -> SignificanceResult[np.float32 | Any]: ...
 @overload  # ~f64, axis=None
 def mood(
-    x: _AsF64 | _AsF64_ND,
-    y: _AsF64 | _AsF64_ND,
+    x: _AsF64 | AsF64IntND,
+    y: _AsF64 | AsF64IntND,
     axis: None,
     alternative: Alternative = "two-sided",
     *,
@@ -1698,8 +1697,8 @@ def mood(
 ) -> SignificanceResult[np.float64]: ...
 @overload  # ~f64, keepdims=True
 def mood(
-    x: _AsF64 | _AsF64_ND,
-    y: _AsF64 | _AsF64_ND,
+    x: _AsF64 | AsF64IntND,
+    y: _AsF64 | AsF64IntND,
     axis: SupportsIndex | tuple[int, ...] | None = 0,
     alternative: Alternative = "two-sided",
     *,
@@ -1774,7 +1773,7 @@ def wilcoxon[ArrayT: XPArray](
 @overload  # ?d ~f64  (workaround)
 def wilcoxon(
     x: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape],
-    y: _AsF64 | _AsF64_ND | None = None,
+    y: _AsF64 | AsF64IntND | None = None,
     zero_method: _ZeroMethod = "wilcox",
     correction: bool = False,
     alternative: Alternative = "two-sided",
@@ -1799,8 +1798,8 @@ def wilcoxon(
 ) -> WilcoxonResult[np.float32 | Any]: ...
 @overload  # ?d ~f64, axis=None
 def wilcoxon(
-    x: _AsF64 | _AsF64_ND,
-    y: _AsF64 | _AsF64_ND | None = None,
+    x: _AsF64 | AsF64IntND,
+    y: _AsF64 | AsF64IntND | None = None,
     zero_method: _ZeroMethod = "wilcox",
     correction: bool = False,
     alternative: Alternative = "two-sided",
@@ -1812,8 +1811,8 @@ def wilcoxon(
 ) -> WilcoxonResult[np.float64]: ...
 @overload  # ?d ~f64, keepdims=True
 def wilcoxon(
-    x: _AsF64 | _AsF64_ND,
-    y: _AsF64 | _AsF64_ND | None = None,
+    x: _AsF64 | AsF64IntND,
+    y: _AsF64 | AsF64IntND | None = None,
     zero_method: _ZeroMethod = "wilcox",
     correction: bool = False,
     alternative: Alternative = "two-sided",
@@ -2009,7 +2008,7 @@ def false_discovery_control[FloatT: np.float32 | np.float64](
 ) -> onp.ArrayND[FloatT]: ...
 @overload  # ~f64
 def false_discovery_control(
-    ps: _AsF64_ND, *, axis: SupportsIndex | None = 0, method: Literal["bh", "by"] = "bh"
+    ps: AsF64IntND, *, axis: SupportsIndex | None = 0, method: Literal["bh", "by"] = "bh"
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # fallback
 def false_discovery_control(

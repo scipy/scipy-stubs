@@ -7,7 +7,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 import optype.typing as opt
 
-from scipy._typing import XPArray
+from scipy._typing import AsF64ND, XPArray
 
 __all__ = [
     "cdf2rdf",
@@ -26,7 +26,6 @@ __all__ = [
 
 type _ToBoolF16ND = onp.ToArrayND[Never, np.bool | np.float16]
 type _ToF32ND = onp.ToArrayND[Never, npc.floating32 | npc.integer16 | npc.integer8]
-type _ToF64ND = onp.ToArrayND[float, npc.integer32 | npc.integer64 | npc.floating64]
 type _ToC64ND = onp.ToArrayND[Never, npc.inexact32 | npc.integer16 | npc.integer8]
 type _ToC128ND = onp.ToArrayND[complex, npc.integer32 | npc.number64]
 type _ToInexact80ND = onp.ToArrayND[Never, npc.inexact80]
@@ -479,8 +478,8 @@ def eigh[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # +f64, +float | None
 def eigh(
-    a: _ToF64ND,
-    b: _ToF64ND | _ToF32ND | None = None,
+    a: AsF64ND,
+    b: AsF64ND | _ToF32ND | None = None,
     *,
     lower: bool = True,
     eigvals_only: Literal[False] = False,
@@ -559,7 +558,7 @@ def eigh(
 @deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
 def eigh(
     a: _ToBoolF16ND,
-    b: _ToF64ND,
+    b: AsF64ND,
     *,
     lower: bool = True,
     eigvals_only: Literal[False] = False,
@@ -574,7 +573,7 @@ def eigh(
 @overload  # +f64, ~bool | ~f16
 @deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
 def eigh(
-    a: _ToF64ND,
+    a: AsF64ND,
     b: _ToBoolF16ND,
     *,
     lower: bool = True,
@@ -716,7 +715,7 @@ def eigh(
 @overload  # +float, +f64
 def eigh(
     a: onp.ToFloatND,
-    b: _ToF64ND,
+    b: AsF64ND,
     *,
     lower: bool = True,
     eigvals_only: Literal[False] = False,
@@ -731,7 +730,7 @@ def eigh(
 @overload  # ~c64, +f64
 def eigh(
     a: onp.ToJustComplex64_ND,
-    b: _ToF64ND,
+    b: AsF64ND,
     *,
     lower: bool = True,
     eigvals_only: Literal[False] = False,
@@ -745,7 +744,7 @@ def eigh(
 ) -> tuple[onp.ArrayND[np.float64], onp.ArrayND[np.complex128]]: ...
 @overload  # +f64, ~c64
 def eigh(
-    a: _ToF64ND,
+    a: AsF64ND,
     b: onp.ToJustComplex64_ND,
     *,
     lower: bool = True,
@@ -986,7 +985,7 @@ def eig_banded[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # +f64
 def eig_banded(
-    a_band: _ToF64ND,
+    a_band: AsF64ND,
     lower: bool = False,
     eigvals_only: Literal[False] = False,
     overwrite_a_band: bool = False,
@@ -1662,8 +1661,8 @@ def eigvalsh_tridiagonal[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # +f64, +float
 def eigvalsh_tridiagonal(
-    d: _ToF64ND,
-    e: _ToF64ND | _ToF32ND,
+    d: AsF64ND,
+    e: AsF64ND | _ToF32ND,
     select: _SelectA = "a",
     select_range: _SelectRange | None = None,
     check_finite: bool = True,
@@ -1672,8 +1671,8 @@ def eigvalsh_tridiagonal(
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # +f64, +float, select: "v"
 def eigvalsh_tridiagonal(
-    d: _ToF64ND,
-    e: _ToF64ND | _ToF32ND,
+    d: AsF64ND,
+    e: AsF64ND | _ToF32ND,
     select: _SelectV,
     select_range: _SelectRange,
     check_finite: bool = True,
@@ -1682,8 +1681,8 @@ def eigvalsh_tridiagonal(
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # +f64, +float, select: "i"
 def eigvalsh_tridiagonal(
-    d: _ToF64ND,
-    e: _ToF64ND | _ToF32ND,
+    d: AsF64ND,
+    e: AsF64ND | _ToF32ND,
     select: _SelectI,
     select_range: _SelectRangeI,
     check_finite: bool = True,
@@ -1757,7 +1756,7 @@ def eigvalsh_tridiagonal(
 @deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
 def eigvalsh_tridiagonal(
     d: _ToBoolF16ND,
-    e: _ToF64ND,
+    e: AsF64ND,
     select: _SelectA = "a",
     select_range: _SelectRange | None = None,
     check_finite: bool = True,
@@ -1768,7 +1767,7 @@ def eigvalsh_tridiagonal(
 @deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
 def eigvalsh_tridiagonal(
     d: _ToBoolF16ND,
-    e: _ToF64ND,
+    e: AsF64ND,
     select: _SelectV,
     select_range: _SelectRange,
     check_finite: bool = True,
@@ -1779,7 +1778,7 @@ def eigvalsh_tridiagonal(
 @deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
 def eigvalsh_tridiagonal(
     d: _ToBoolF16ND,
-    e: _ToF64ND,
+    e: AsF64ND,
     select: _SelectI,
     select_range: _SelectRangeI,
     check_finite: bool = True,
@@ -1789,7 +1788,7 @@ def eigvalsh_tridiagonal(
 @overload  # +f64, ~bool | ~f16
 @deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
 def eigvalsh_tridiagonal(
-    d: _ToF64ND,
+    d: AsF64ND,
     e: _ToBoolF16ND,
     select: _SelectA = "a",
     select_range: _SelectRange | None = None,
@@ -1800,7 +1799,7 @@ def eigvalsh_tridiagonal(
 @overload  # +f64, ~bool | ~f16, select: "v"
 @deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
 def eigvalsh_tridiagonal(
-    d: _ToF64ND,
+    d: AsF64ND,
     e: _ToBoolF16ND,
     select: _SelectV,
     select_range: _SelectRange,
@@ -1811,7 +1810,7 @@ def eigvalsh_tridiagonal(
 @overload  # +f64, ~bool | ~f16, select: "i"
 @deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
 def eigvalsh_tridiagonal(
-    d: _ToF64ND,
+    d: AsF64ND,
     e: _ToBoolF16ND,
     select: _SelectI,
     select_range: _SelectRangeI,
@@ -1888,7 +1887,7 @@ def eigvalsh_tridiagonal(
 @overload  # +float, +f64
 def eigvalsh_tridiagonal(
     d: onp.ToFloatND,
-    e: _ToF64ND,
+    e: AsF64ND,
     select: _SelectA = "a",
     select_range: _SelectRange | None = None,
     check_finite: bool = True,
@@ -1898,7 +1897,7 @@ def eigvalsh_tridiagonal(
 @overload  # +float, +f64, select: "v"
 def eigvalsh_tridiagonal(
     d: onp.ToFloatND,
-    e: _ToF64ND,
+    e: AsF64ND,
     select: _SelectV,
     select_range: _SelectRange,
     check_finite: bool = True,
@@ -1908,7 +1907,7 @@ def eigvalsh_tridiagonal(
 @overload  # +float, +f64, select: "i"
 def eigvalsh_tridiagonal(
     d: onp.ToFloatND,
-    e: _ToF64ND,
+    e: AsF64ND,
     select: _SelectI,
     select_range: _SelectRangeI,
     check_finite: bool = True,
@@ -1971,8 +1970,8 @@ def eigh_tridiagonal[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # +f64, +float
 def eigh_tridiagonal(
-    d: _ToF64ND,
-    e: _ToF64ND | _ToF32ND,
+    d: AsF64ND,
+    e: AsF64ND | _ToF32ND,
     eigvals_only: Literal[False] = False,
     select: _Select = "a",
     select_range: _SelectRange | None = None,
@@ -1982,8 +1981,8 @@ def eigh_tridiagonal(
 ) -> tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]: ...
 @overload  # +f64, +float, eigvals_only: True
 def eigh_tridiagonal(
-    d: _ToF64ND,
-    e: _ToF64ND | _ToF32ND,
+    d: AsF64ND,
+    e: AsF64ND | _ToF32ND,
     eigvals_only: Literal[True],
     select: _Select = "a",
     select_range: _SelectRange | None = None,
@@ -2041,7 +2040,7 @@ def eigh_tridiagonal(
 @deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
 def eigh_tridiagonal(
     d: _ToBoolF16ND,
-    e: _ToF64ND,
+    e: AsF64ND,
     eigvals_only: Literal[False] = False,
     select: _Select = "a",
     select_range: _SelectRange | None = None,
@@ -2053,7 +2052,7 @@ def eigh_tridiagonal(
 @deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
 def eigh_tridiagonal(
     d: _ToBoolF16ND,
-    e: _ToF64ND,
+    e: AsF64ND,
     eigvals_only: Literal[True],
     select: _Select = "a",
     select_range: _SelectRange | None = None,
@@ -2064,7 +2063,7 @@ def eigh_tridiagonal(
 @overload  # +f64, ~bool | ~f16
 @deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
 def eigh_tridiagonal(
-    d: _ToF64ND,
+    d: AsF64ND,
     e: _ToBoolF16ND,
     eigvals_only: Literal[False] = False,
     select: _Select = "a",
@@ -2076,7 +2075,7 @@ def eigh_tridiagonal(
 @overload  # +f64, ~bool | ~f16, eigvals_only: True
 @deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
 def eigh_tridiagonal(
-    d: _ToF64ND,
+    d: AsF64ND,
     e: _ToBoolF16ND,
     eigvals_only: Literal[True],
     select: _Select = "a",
@@ -2136,7 +2135,7 @@ def eigh_tridiagonal(
 @overload  # +float, +f64
 def eigh_tridiagonal(
     d: onp.ToFloatND,
-    e: _ToF64ND,
+    e: AsF64ND,
     eigvals_only: Literal[False] = False,
     select: _Select = "a",
     select_range: _SelectRange | None = None,
@@ -2147,7 +2146,7 @@ def eigh_tridiagonal(
 @overload  # +float, +f64, eigvals_only: True
 def eigh_tridiagonal(
     d: onp.ToFloatND,
-    e: _ToF64ND,
+    e: AsF64ND,
     eigvals_only: Literal[True],
     select: _Select = "a",
     select_range: _SelectRange | None = None,
@@ -2189,11 +2188,11 @@ def hessenberg[ArrayT: XPArray](
 ) -> tuple[ArrayT, ArrayT]: ...
 @overload  # +f64
 def hessenberg(
-    a: _ToF64ND, calc_q: Literal[False] = False, overwrite_a: bool = False, check_finite: bool = True
+    a: AsF64ND, calc_q: Literal[False] = False, overwrite_a: bool = False, check_finite: bool = True
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # +f64, calc_q: True
 def hessenberg(
-    a: _ToF64ND, calc_q: Literal[True], overwrite_a: bool = False, check_finite: bool = True
+    a: AsF64ND, calc_q: Literal[True], overwrite_a: bool = False, check_finite: bool = True
 ) -> tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]: ...
 @overload  # ~bool | ~f16, calc_q: False = ...
 @deprecated("bool and float16 input will no longer be supported in SciPy 2.1")
