@@ -7,13 +7,12 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import XPArray
+from scipy._typing import Tuple4, XPArray
 
 __all__ = ["ordqz", "qz"]
 
 ###
 
-type _Tuple4[T] = tuple[T, T, T, T]
 type _Tuple2C3[T, CT] = tuple[T, T, CT, T, T, T]
 
 type _AsF32ND = onp.ToArrayND[Never, npc.floating32 | npc.integer16 | npc.integer8]
@@ -46,7 +45,7 @@ def qz[ArrayT: XPArray](
     overwrite_a: bool = False,
     overwrite_b: bool = False,
     check_finite: bool = True,
-) -> _Tuple4[ArrayT]: ...
+) -> Tuple4[ArrayT]: ...
 @overload  # +f64, +f64
 def qz(
     A: _AsF64ND,
@@ -57,7 +56,7 @@ def qz(
     overwrite_a: bool = False,
     overwrite_b: bool = False,
     check_finite: bool = True,
-) -> _Tuple4[onp.ArrayND[np.float64]]: ...
+) -> Tuple4[onp.ArrayND[np.float64]]: ...
 @overload  # +c128, +inexact, output: complex
 def qz(
     A: _AsC128ND,
@@ -68,7 +67,7 @@ def qz(
     overwrite_a: bool = False,
     overwrite_b: bool = False,
     check_finite: bool = True,
-) -> _Tuple4[onp.ArrayND[np.complex128]]: ...
+) -> Tuple4[onp.ArrayND[np.complex128]]: ...
 @overload  # ~bool | ~f16 | ~f80 | ~c160, +complex
 @deprecated("bool, float16, and longdouble input will no longer be supported in SciPy 2.1")
 def qz(
@@ -80,7 +79,7 @@ def qz(
     overwrite_a: bool = False,
     overwrite_b: bool = False,
     check_finite: bool = True,
-) -> _Tuple4[onp.ArrayND[np.float64 | Any]]: ...
+) -> Tuple4[onp.ArrayND[np.float64 | Any]]: ...
 @overload  # +complex, ~bool | ~f16 | ~f80 | ~c160
 @deprecated("bool, float16, and longdouble input will no longer be supported in SciPy 2.1")
 def qz(
@@ -92,7 +91,7 @@ def qz(
     overwrite_a: bool = False,
     overwrite_b: bool = False,
     check_finite: bool = True,
-) -> _Tuple4[onp.ArrayND[np.float64 | Any]]: ...
+) -> Tuple4[onp.ArrayND[np.float64 | Any]]: ...
 @overload  # +f32, +f32
 def qz(
     A: _AsF32ND,
@@ -103,7 +102,7 @@ def qz(
     overwrite_a: bool = False,
     overwrite_b: bool = False,
     check_finite: bool = True,
-) -> _Tuple4[onp.ArrayND[np.float32]]: ...
+) -> Tuple4[onp.ArrayND[np.float32]]: ...
 @overload  # +f32, +f64
 def qz(
     A: _AsF32ND,
@@ -114,7 +113,7 @@ def qz(
     overwrite_a: bool = False,
     overwrite_b: bool = False,
     check_finite: bool = True,
-) -> _Tuple4[onp.ArrayND[np.float64]]: ...
+) -> Tuple4[onp.ArrayND[np.float64]]: ...
 @overload  # ~c64, +c64
 def qz(
     A: onp.ToJustComplex64_ND,
@@ -125,7 +124,7 @@ def qz(
     overwrite_a: bool = False,
     overwrite_b: bool = False,
     check_finite: bool = True,
-) -> _Tuple4[onp.ArrayND[np.complex64]]: ...
+) -> Tuple4[onp.ArrayND[np.complex64]]: ...
 @overload  # +f32, ~c64
 def qz(
     A: _AsF32ND,
@@ -136,7 +135,7 @@ def qz(
     overwrite_a: bool = False,
     overwrite_b: bool = False,
     check_finite: bool = True,
-) -> _Tuple4[onp.ArrayND[np.complex64]]: ...
+) -> Tuple4[onp.ArrayND[np.complex64]]: ...
 @overload  # ~c64, +f64
 def qz(
     A: onp.ToJustComplex64_ND,
@@ -147,7 +146,7 @@ def qz(
     overwrite_a: bool = False,
     overwrite_b: bool = False,
     check_finite: bool = True,
-) -> _Tuple4[onp.ArrayND[np.complex128]]: ...
+) -> Tuple4[onp.ArrayND[np.complex128]]: ...
 @overload  # +f64, ~c64
 def qz(
     A: _AsF64ND,
@@ -158,7 +157,7 @@ def qz(
     overwrite_a: bool = False,
     overwrite_b: bool = False,
     check_finite: bool = True,
-) -> _Tuple4[onp.ArrayND[np.complex128]]: ...
+) -> Tuple4[onp.ArrayND[np.complex128]]: ...
 @overload  # ~c128, +inexact
 def qz(
     A: onp.ToJustComplex128_ND,
@@ -169,7 +168,7 @@ def qz(
     overwrite_a: bool = False,
     overwrite_b: bool = False,
     check_finite: bool = True,
-) -> _Tuple4[onp.ArrayND[np.complex128]]: ...
+) -> Tuple4[onp.ArrayND[np.complex128]]: ...
 @overload  # +inexact, ~c128
 def qz(
     A: _AsInexactND,
@@ -180,7 +179,7 @@ def qz(
     overwrite_a: bool = False,
     overwrite_b: bool = False,
     check_finite: bool = True,
-) -> _Tuple4[onp.ArrayND[np.complex128]]: ...
+) -> Tuple4[onp.ArrayND[np.complex128]]: ...
 @overload  # +c64, +c64, output: complex
 def qz(
     A: _AsC64ND,
@@ -191,7 +190,7 @@ def qz(
     overwrite_a: bool = False,
     overwrite_b: bool = False,
     check_finite: bool = True,
-) -> _Tuple4[onp.ArrayND[np.complex64]]: ...
+) -> Tuple4[onp.ArrayND[np.complex64]]: ...
 @overload  # +inexact, +c128, output: complex
 def qz(
     A: _AsInexactND,
@@ -202,7 +201,7 @@ def qz(
     overwrite_a: bool = False,
     overwrite_b: bool = False,
     check_finite: bool = True,
-) -> _Tuple4[onp.ArrayND[np.complex128]]: ...
+) -> Tuple4[onp.ArrayND[np.complex128]]: ...
 @overload  # catch-all
 def qz(
     A: onp.ToComplexND,
@@ -213,7 +212,7 @@ def qz(
     overwrite_a: bool = False,
     overwrite_b: bool = False,
     check_finite: bool = True,
-) -> _Tuple4[onp.ArrayND[np.float64 | Any]]: ...
+) -> Tuple4[onp.ArrayND[np.float64 | Any]]: ...
 @overload  # catch-all, output: complex
 def qz(
     A: onp.ToComplexND,
@@ -224,7 +223,7 @@ def qz(
     overwrite_a: bool = False,
     overwrite_b: bool = False,
     check_finite: bool = True,
-) -> _Tuple4[onp.ArrayND[np.complex128 | Any]]: ...
+) -> Tuple4[onp.ArrayND[np.complex128 | Any]]: ...
 @overload  # lwork=<given>
 @deprecated("The `lwork` keyword is deprecated and will be removed in SciPy 2.2.0.")
 def qz(
@@ -237,7 +236,7 @@ def qz(
     overwrite_a: bool = False,
     overwrite_b: bool = False,
     check_finite: bool = True,
-) -> _Tuple4[onp.ArrayND[np.float64 | Any]]: ...
+) -> Tuple4[onp.ArrayND[np.float64 | Any]]: ...
 
 #
 @overload  # +f64, +f64

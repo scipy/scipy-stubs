@@ -7,12 +7,9 @@ import numpy as np
 import optype.numpy as onp
 
 from scipy._lib._util import _RichResult
-from scipy._typing import ToFloatMaxND, XPArray
+from scipy._typing import ToFloatMaxND, Tuple2, Tuple3, XPArray
 
 ###
-
-type _Tuple2[T] = tuple[T, T]
-type _Tuple3[T] = tuple[T, T, T]
 
 # workaround for https://github.com/python/mypy/issues/22723
 type _Fun[ShapeT: tuple[int, ...]] = (
@@ -54,19 +51,19 @@ class _FindResultBase[ShapeT: tuple[int, ...], BrackT](_ResultBase[ShapeT, Brack
 
 @type_check_only
 @final
-class _FindRootResult[ShapeT: tuple[int, ...]](_FindResultBase[ShapeT, _Tuple2[_F64OrND[ShapeT]]]): ...
+class _FindRootResult[ShapeT: tuple[int, ...]](_FindResultBase[ShapeT, Tuple2[_F64OrND[ShapeT]]]): ...
 
 @type_check_only
 @final
-class _FindMinResult[ShapeT: tuple[int, ...]](_FindResultBase[ShapeT, _Tuple3[_F64OrND[ShapeT]]]): ...
+class _FindMinResult[ShapeT: tuple[int, ...]](_FindResultBase[ShapeT, Tuple3[_F64OrND[ShapeT]]]): ...
 
 @type_check_only
 @final
-class _BracketRootResult[ShapeT: tuple[int, ...]](_ResultBase[ShapeT, _Tuple2[_F64OrND[ShapeT]]]): ...
+class _BracketRootResult[ShapeT: tuple[int, ...]](_ResultBase[ShapeT, Tuple2[_F64OrND[ShapeT]]]): ...
 
 @type_check_only
 @final
-class _BracketMinResult[ShapeT: tuple[int, ...]](_ResultBase[ShapeT, _Tuple3[_F64OrND[ShapeT]]]): ...
+class _BracketMinResult[ShapeT: tuple[int, ...]](_ResultBase[ShapeT, Tuple3[_F64OrND[ShapeT]]]): ...
 
 @type_check_only
 class _BracketResultXP[ArrayT: XPArray, BrackT](_RichResult):
@@ -94,13 +91,13 @@ def find_root[ArrayT: XPArray](
     kwargs: Mapping[str, object] | None = None,
     tolerances: _Tolerances | None = None,
     maxiter: onp.ToJustInt | None = None,
-    callback: Callable[[_FindResultXP[ArrayT, _Tuple2[ArrayT]]], Unused] | None = None,
+    callback: Callable[[_FindResultXP[ArrayT, Tuple2[ArrayT]]], Unused] | None = None,
     preserve_shape: bool = False,
-) -> _FindResultXP[ArrayT, _Tuple2[ArrayT]]: ...
+) -> _FindResultXP[ArrayT, Tuple2[ArrayT]]: ...
 @overload
 def find_root[ShapeT: tuple[int, ...]](
     f: _Fun[ShapeT],
-    init: _Tuple2[onp.ToFloat | onp.ToFloatND],
+    init: Tuple2[onp.ToFloat | onp.ToFloatND],
     /,
     *,
     args: tuple[()] = (),
@@ -113,7 +110,7 @@ def find_root[ShapeT: tuple[int, ...]](
 @overload
 def find_root[ShapeT: tuple[int, ...]](
     f: _FunArgs[ShapeT],
-    init: _Tuple2[onp.ToFloat | onp.ToFloatND],
+    init: Tuple2[onp.ToFloat | onp.ToFloatND],
     /,
     *,
     args: object,
@@ -126,7 +123,7 @@ def find_root[ShapeT: tuple[int, ...]](
 @overload
 def find_root[ShapeT: tuple[int, ...]](
     f: _FunArgs[ShapeT],
-    init: _Tuple2[onp.ToFloat | onp.ToFloatND],
+    init: Tuple2[onp.ToFloat | onp.ToFloatND],
     /,
     *,
     args: object = (),
@@ -139,7 +136,7 @@ def find_root[ShapeT: tuple[int, ...]](
 @overload
 def find_root(
     f: _FunArgs[tuple[Any, ...]],
-    init: _Tuple2[onp.ToFloat | onp.ToFloatND],
+    init: Tuple2[onp.ToFloat | onp.ToFloatND],
     /,
     *,
     args: object = (),
@@ -161,13 +158,13 @@ def find_minimum[ArrayT: XPArray](
     kwargs: Mapping[str, object] | None = None,
     tolerances: _Tolerances | None = None,
     maxiter: onp.ToJustInt = 100,
-    callback: Callable[[_FindResultXP[ArrayT, _Tuple3[ArrayT]]], Unused] | None = None,
+    callback: Callable[[_FindResultXP[ArrayT, Tuple3[ArrayT]]], Unused] | None = None,
     preserve_shape: bool = False,
-) -> _FindResultXP[ArrayT, _Tuple3[ArrayT]]: ...
+) -> _FindResultXP[ArrayT, Tuple3[ArrayT]]: ...
 @overload
 def find_minimum[ShapeT: tuple[int, ...]](
     f: _Fun[ShapeT],
-    init: _Tuple3[onp.ToFloat | onp.ToFloatND],
+    init: Tuple3[onp.ToFloat | onp.ToFloatND],
     /,
     *,
     args: tuple[()] = (),
@@ -180,7 +177,7 @@ def find_minimum[ShapeT: tuple[int, ...]](
 @overload
 def find_minimum[ShapeT: tuple[int, ...]](
     f: _FunArgs[ShapeT],
-    init: _Tuple3[onp.ToFloat | onp.ToFloatND],
+    init: Tuple3[onp.ToFloat | onp.ToFloatND],
     /,
     *,
     args: object,
@@ -193,7 +190,7 @@ def find_minimum[ShapeT: tuple[int, ...]](
 @overload
 def find_minimum[ShapeT: tuple[int, ...]](
     f: _FunArgs[ShapeT],
-    init: _Tuple3[onp.ToFloat | onp.ToFloatND],
+    init: Tuple3[onp.ToFloat | onp.ToFloatND],
     /,
     *,
     args: object = (),
@@ -206,7 +203,7 @@ def find_minimum[ShapeT: tuple[int, ...]](
 @overload
 def find_minimum(
     f: _FunArgs[tuple[Any, ...]],
-    init: _Tuple3[onp.ToFloat | onp.ToFloatND],
+    init: Tuple3[onp.ToFloat | onp.ToFloatND],
     /,
     *,
     args: object = (),
@@ -231,7 +228,7 @@ def bracket_root[ArrayT: XPArray](
     kwargs: Mapping[str, object] | None = None,
     maxiter: onp.ToJustInt = 1_000,
     preserve_shape: bool = False,
-) -> _BracketResultXP[ArrayT, _Tuple2[ArrayT]]: ...
+) -> _BracketResultXP[ArrayT, Tuple2[ArrayT]]: ...
 @overload
 def bracket_root[ShapeT: tuple[int, ...]](
     f: _Fun[ShapeT],
@@ -304,7 +301,7 @@ def bracket_minimum[ArrayT: XPArray](
     kwargs: Mapping[str, object] | None = None,
     maxiter: onp.ToJustInt = 1_000,
     preserve_shape: bool = False,
-) -> _BracketResultXP[ArrayT, _Tuple3[ArrayT]]: ...
+) -> _BracketResultXP[ArrayT, Tuple3[ArrayT]]: ...
 @overload
 def bracket_minimum[ShapeT: tuple[int, ...]](
     f: _Fun[ShapeT],

@@ -28,7 +28,7 @@ import optype.numpy.compat as npc
 
 from ._docs import _LMomentMethod, _ProbabilityDistribution
 from ._util import _Parameter, _Parameterization, _RealInterval, _RealParameter
-from scipy._typing import JustAnyShape, ToFloatMaxND
+from scipy._typing import JustAnyShape, ToFloatMaxND, Tuple2
 from scipy.stats._qmc import QMCEngine
 
 ###
@@ -116,8 +116,6 @@ def _isnull(x: object) -> TypeIs[_Null | None]: ...
 
 ###
 
-type _Tuple2[T] = tuple[T, T]
-
 _XT = TypeVar("_XT", bound=npc.number, default=npc.number)
 _XT_co = TypeVar("_XT_co", bound=npc.number, default=np.float64, covariant=True)
 _ShapeT0_co = TypeVar("_ShapeT0_co", bound=tuple[int, ...], default=tuple[Any, ...], covariant=True)
@@ -176,11 +174,11 @@ class _BaseDistribution(_ProbabilityDistribution[_XT_co], Generic[_XT_co, _Shape
     #
     @override
     @overload  # self: ?-d  (workaround)
-    def support(self: _BaseDistribution[Any, JustAnyShape], /) -> _Tuple2[Any]: ...
+    def support(self: _BaseDistribution[Any, JustAnyShape], /) -> Tuple2[Any]: ...
     @overload
-    def support(self: _BaseDist0[_XT], /) -> _Tuple2[_XT]: ...
+    def support(self: _BaseDist0[_XT], /) -> Tuple2[_XT]: ...
     @overload
-    def support(self: _BaseDistribution[_XT, _ShapeT1], /) -> _Tuple2[onp.Array[_ShapeT1, _XT]]: ...  # ty:ignore[incompatible-method-override]
+    def support(self: _BaseDistribution[_XT, _ShapeT1], /) -> Tuple2[onp.Array[_ShapeT1, _XT]]: ...  # ty:ignore[incompatible-method-override]
 
     #
     @override

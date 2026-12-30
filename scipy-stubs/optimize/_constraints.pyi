@@ -8,7 +8,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import JustAnyShape, ShapeND
+from scipy._typing import JustAnyShape, ShapeND, Tuple2
 from scipy.optimize._differentiable_functions import LinearVectorFunction, VectorFunction
 from scipy.optimize._hessian_update_strategy import HessianUpdateStrategy
 from scipy.optimize._typing import Bound, FDMethod
@@ -22,8 +22,6 @@ _NumberT_co = TypeVar("_NumberT_co", bound=npc.number, default=np.float64 | Any,
 _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, *tuple[int, ...]], default=ShapeND, covariant=True)
 _BoundT_co = TypeVar("_BoundT_co", bound=onp.ToFloat | onp.ToFloat1D, default=float | Any, covariant=True)
 _KeepFeasibleT_co = TypeVar("_KeepFeasibleT_co", default=bool | Any, covariant=True)
-
-type _Tuple2[T] = tuple[T, T]
 
 type _ToJac = Callable[[onp.Array1D[np.float64]], onp.ToFloat | onp.ToFloat1D | _ToFloat2D] | FDMethod
 type _ToHess = (
@@ -155,33 +153,33 @@ class Bounds(_Constraint[_ShapeT_co, _NumberT_co], Generic[_ShapeT_co, _NumberT_
     @overload  # known scalar type
     def residual[ST: npc.number, ShapeT: tuple[int, *tuple[int, ...]]](
         self: Bounds[ShapeT, ST], /, x: onp.ToInt | onp.ToInt1D
-    ) -> _Tuple2[onp.ArrayND[ST, ShapeT]]: ...
+    ) -> Tuple2[onp.ArrayND[ST, ShapeT]]: ...
     @overload  # known inexact scalar type
     def residual[ST: npc.inexact, ShapeT: tuple[int, *tuple[int, ...]]](
         self: Bounds[ShapeT, npc.integer], /, x: onp.CanArray[tuple[()] | tuple[int], np.dtype[ST]] | Sequence[ST]
-    ) -> _Tuple2[onp.ArrayND[ST, ShapeT]]: ...
+    ) -> Tuple2[onp.ArrayND[ST, ShapeT]]: ...
     @overload  # c64 scalar type
     def residual[ShapeT: tuple[int, *tuple[int, ...]]](
         self: Bounds[ShapeT, npc.integer | np.float64], /, x: onp.ToJustFloat64 | onp.ToJustFloat64_1D
-    ) -> _Tuple2[onp.ArrayND[np.float64, ShapeT]]: ...
+    ) -> Tuple2[onp.ArrayND[np.float64, ShapeT]]: ...
     @overload  # f16 | f32 scalar type
     def residual[ShapeT: tuple[int, *tuple[int, ...]]](
         self: Bounds[ShapeT, npc.floating32 | np.float16], /, x: onp.ToFloat | onp.ToFloat1D
-    ) -> _Tuple2[onp.ArrayND[np.float64 | Any, ShapeT]]: ...
+    ) -> Tuple2[onp.ArrayND[np.float64 | Any, ShapeT]]: ...
     @overload  # known floating type
     def residual[ST: npc.floating64 | npc.floating80, ShapeT: tuple[int, *tuple[int, ...]]](
         self: Bounds[ShapeT, ST], /, x: onp.ToFloat64 | onp.ToFloat64_1D
-    ) -> _Tuple2[onp.ArrayND[ST, ShapeT]]: ...
+    ) -> Tuple2[onp.ArrayND[ST, ShapeT]]: ...
     @overload  # c128 scalar type
     def residual[ShapeT: tuple[int, *tuple[int, ...]]](
         self: Bounds[ShapeT, npc.integer | np.float16 | npc.inexact32 | npc.inexact64],
         /,
         x: onp.ToJustComplex128 | onp.ToJustComplex128_1D,
-    ) -> _Tuple2[onp.ArrayND[np.complex128, ShapeT]]: ...
+    ) -> Tuple2[onp.ArrayND[np.complex128, ShapeT]]: ...
     @overload  # known complex type
     def residual[ST: np.complex128 | npc.complexfloating160, ShapeT: tuple[int, *tuple[int, ...]]](
         self: Bounds[ShapeT, ST], /, x: onp.ToComplex128 | onp.ToComplex128_1D
-    ) -> _Tuple2[onp.ArrayND[ST, ShapeT]]: ...
+    ) -> Tuple2[onp.ArrayND[ST, ShapeT]]: ...
 
 class LinearConstraint(_Constraint[tuple[int], np.float64]):
     A: Final[onp.Array2D[np.float64] | _spbase[np.float64 | Any, tuple[int, int]]]
@@ -194,7 +192,7 @@ class LinearConstraint(_Constraint[tuple[int], np.float64]):
         ub: onp.ToFloat | onp.ToFloat1D = ...,
         keep_feasible: bool | onp.ToBool1D = False,
     ) -> None: ...
-    def residual(self, /, x: onp.ToFloat1D) -> _Tuple2[onp.Array1D[np.float64]]: ...
+    def residual(self, /, x: onp.ToFloat1D) -> Tuple2[onp.Array1D[np.float64]]: ...
 
 class NonlinearConstraint(Generic[_BoundT_co, _KeepFeasibleT_co]):
     fun: Callable[[onp.Array1D[np.float64]], onp.ToFloat | onp.ToFloat1D]
@@ -253,7 +251,7 @@ class NonlinearConstraint(Generic[_BoundT_co, _KeepFeasibleT_co]):
 
 class PreparedConstraint:  # undocumented
     fun: Final[VectorFunction | LinearVectorFunction]
-    bounds: Final[_Tuple2[onp.Array1D[np.float64]]]
+    bounds: Final[Tuple2[onp.Array1D[np.float64]]]
     keep_feasible: Final[onp.Array1D[np.bool]]
 
     @classmethod
@@ -264,15 +262,15 @@ class PreparedConstraint:  # undocumented
         constraint: Bounds | LinearConstraint | NonlinearConstraint,
         x0: onp.ToFloat1D,
         sparse_jacobian: bool | None = None,
-        finite_diff_bounds: _Tuple2[onp.ToFloat | onp.ToFloat2D] = ...,
+        finite_diff_bounds: Tuple2[onp.ToFloat | onp.ToFloat2D] = ...,
     ) -> None: ...
     def violation(self, /, x: onp.ToFloat1D) -> onp.Array1D[np.float64]: ...
 
-def new_bounds_to_old(lb: onp.ToFloat1D, ub: onp.ToFloat1D, n: SupportsIndex) -> list[_Tuple2[float]]: ...  # undocumented
-def old_bound_to_new(bounds: Iterable[_Tuple2[float]]) -> _Tuple2[onp.Array1D[np.float64]]: ...  # undocumented
+def new_bounds_to_old(lb: onp.ToFloat1D, ub: onp.ToFloat1D, n: SupportsIndex) -> list[Tuple2[float]]: ...  # undocumented
+def old_bound_to_new(bounds: Iterable[Tuple2[float]]) -> Tuple2[onp.Array1D[np.float64]]: ...  # undocumented
 def strict_bounds(
     lb: onp.ToFloat1D, ub: onp.ToFloat1D, keep_feasible: onp.ToBool1D, n_vars: SupportsIndex
-) -> _Tuple2[onp.Array1D[np.float64]]: ...  # undocumented
+) -> Tuple2[onp.Array1D[np.float64]]: ...  # undocumented
 def standardize_bounds(
     bounds: Bounds | Iterable[Bound], x0: onp.ArrayND[npc.floating], meth: str
 ) -> Bounds | Iterable[Bound]: ...  # undocumented

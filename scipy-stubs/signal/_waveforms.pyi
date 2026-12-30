@@ -8,7 +8,7 @@ import numpy.typing as npt
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import CanStack, ToFloatMaxND, ToShape, XPArray
+from scipy._typing import CanStack, ToFloatMaxND, ToShape, Tuple2, Tuple3, XPArray
 
 __all__ = ["chirp", "gausspulse", "sawtooth", "square", "sweep_poly", "unit_impulse"]
 
@@ -16,9 +16,6 @@ __all__ = ["chirp", "gausspulse", "sawtooth", "square", "sweep_poly", "unit_impu
 
 # workaround for a strange bug in pyright's overlapping overload detection with `numpy<2.1`
 type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
-
-type _Tuple2[T] = tuple[T, T]
-type _Tuple3[T] = tuple[T, T, T]
 
 type _ToFloat = npc.floating | npc.integer | np.bool
 
@@ -346,7 +343,7 @@ def gausspulse[ArrayT: XPArray](
     retquad: onp.ToFalse = False,
     *,
     retenv: onp.ToTrue,
-) -> _Tuple2[ArrayT]: ...
+) -> Tuple2[ArrayT]: ...
 @overload  # array API
 def gausspulse[ArrayT: XPArray](
     t: ArrayT,
@@ -357,7 +354,7 @@ def gausspulse[ArrayT: XPArray](
     *,
     retquad: onp.ToTrue,
     retenv: onp.ToFalse = False,
-) -> _Tuple2[ArrayT]: ...
+) -> Tuple2[ArrayT]: ...
 @overload  # array API
 def gausspulse[ArrayT: XPArray](
     t: ArrayT,
@@ -368,7 +365,7 @@ def gausspulse[ArrayT: XPArray](
     *,
     retquad: onp.ToTrue,
     retenv: onp.ToTrue,
-) -> _Tuple3[ArrayT]: ...
+) -> Tuple3[ArrayT]: ...
 @overload  # "cutoff"
 def gausspulse(
     t: Literal["cutoff"],
@@ -442,7 +439,7 @@ def gausspulse[FloatT: npc.floating, ShapeT: tuple[int, ...]](
     retquad: onp.ToFalse = False,
     *,
     retenv: onp.ToTrue,
-) -> _Tuple2[onp.ArrayND[FloatT, ShapeT]]: ...
+) -> Tuple2[onp.ArrayND[FloatT, ShapeT]]: ...
 @overload  # Nd T, retquad
 def gausspulse[FloatT: npc.floating, ShapeT: tuple[int, ...]](
     t: onp.ArrayND[FloatT, ShapeT],
@@ -453,7 +450,7 @@ def gausspulse[FloatT: npc.floating, ShapeT: tuple[int, ...]](
     *,
     retquad: onp.ToTrue,
     retenv: onp.ToFalse = False,
-) -> _Tuple2[onp.ArrayND[FloatT, ShapeT]]: ...
+) -> Tuple2[onp.ArrayND[FloatT, ShapeT]]: ...
 @overload  # Nd T, retquad, retenv
 def gausspulse[FloatT: npc.floating, ShapeT: tuple[int, ...]](
     t: onp.ArrayND[FloatT, ShapeT],
@@ -464,7 +461,7 @@ def gausspulse[FloatT: npc.floating, ShapeT: tuple[int, ...]](
     *,
     retquad: onp.ToTrue,
     retenv: onp.ToTrue,
-) -> _Tuple3[onp.ArrayND[FloatT, ShapeT]]: ...
+) -> Tuple3[onp.ArrayND[FloatT, ShapeT]]: ...
 @overload  # nd
 def gausspulse(
     t: onp.ToArrayND[float, np.float64 | npc.integer | np.bool],
@@ -485,7 +482,7 @@ def gausspulse(
     retquad: onp.ToFalse = False,
     *,
     retenv: onp.ToTrue,
-) -> _Tuple2[onp.ArrayND[np.float64, _WorkaroundForPyright]]: ...
+) -> Tuple2[onp.ArrayND[np.float64, _WorkaroundForPyright]]: ...
 @overload  # nd, retquad
 def gausspulse(
     t: onp.ToArrayND[float, np.float64 | npc.integer | np.bool],
@@ -496,7 +493,7 @@ def gausspulse(
     *,
     retquad: onp.ToTrue,
     retenv: onp.ToFalse = False,
-) -> _Tuple2[onp.ArrayND[np.float64, _WorkaroundForPyright]]: ...
+) -> Tuple2[onp.ArrayND[np.float64, _WorkaroundForPyright]]: ...
 @overload  # nd, retquad, retenv
 def gausspulse(
     t: onp.ToArrayND[float, np.float64 | npc.integer | np.bool],
@@ -507,4 +504,4 @@ def gausspulse(
     *,
     retquad: onp.ToTrue,
     retenv: onp.ToTrue,
-) -> _Tuple3[onp.ArrayND[np.float64, _WorkaroundForPyright]]: ...
+) -> Tuple3[onp.ArrayND[np.float64, _WorkaroundForPyright]]: ...

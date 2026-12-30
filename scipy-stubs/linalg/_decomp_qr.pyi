@@ -6,11 +6,9 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import JustAnyShape, XPArray
+from scipy._typing import JustAnyShape, Tuple2, XPArray
 
 __all__ = ["qr", "qr_multiply", "rq"]
-
-type _Tuple2[T] = tuple[T, T]
 
 type _AsF64Strict2D = onp.ToArrayStrict2D[float, npc.floating64 | npc.integer64 | npc.integer32]
 
@@ -41,7 +39,7 @@ def qr[ArrayT: XPArray](
     mode: _ModeFullEcon = "full",
     pivoting: onp.ToFalse = False,
     check_finite: bool = True,
-) -> _Tuple2[ArrayT]: ...
+) -> Tuple2[ArrayT]: ...
 @overload  # array API
 def qr[ArrayT: XPArray](
     a: ArrayT,
@@ -71,7 +69,7 @@ def qr[ArrayT: XPArray](
     mode: _ModeR,
     pivoting: onp.ToTrue,
     check_finite: bool = True,
-) -> _Tuple2[ArrayT]: ...
+) -> Tuple2[ArrayT]: ...
 @overload  # array API
 def qr[ArrayT: XPArray](
     a: ArrayT,
@@ -81,7 +79,7 @@ def qr[ArrayT: XPArray](
     mode: _ModeRaw,
     pivoting: onp.ToFalse = False,
     check_finite: bool = True,
-) -> tuple[_Tuple2[ArrayT], ArrayT]: ...
+) -> tuple[Tuple2[ArrayT], ArrayT]: ...
 @overload  # array API
 def qr[ArrayT: XPArray](
     a: ArrayT,
@@ -91,7 +89,7 @@ def qr[ArrayT: XPArray](
     mode: _ModeRaw,
     pivoting: onp.ToTrue,
     check_finite: bool = True,
-) -> tuple[_Tuple2[ArrayT], ArrayT, ArrayT]: ...
+) -> tuple[Tuple2[ArrayT], ArrayT, ArrayT]: ...
 @overload  # +f64, mode: {full, economic}
 def qr(
     a: _AsF64ND,
@@ -100,7 +98,7 @@ def qr(
     mode: _ModeFullEcon = "full",
     pivoting: onp.ToFalse = False,
     check_finite: bool = True,
-) -> _Tuple2[onp.ArrayND[np.float64]]: ...
+) -> Tuple2[onp.ArrayND[np.float64]]: ...
 @overload  # +f64, mode: {full, economic}, pivoting: True
 def qr(
     a: _AsF64ND,
@@ -140,7 +138,7 @@ def qr(
     mode: _ModeRaw,
     pivoting: onp.ToFalse = False,
     check_finite: bool = True,
-) -> tuple[_Tuple2[onp.ArrayND[np.float64]], onp.ArrayND[np.float64]]: ...
+) -> tuple[Tuple2[onp.ArrayND[np.float64]], onp.ArrayND[np.float64]]: ...
 @overload  # +f64, mode: raw, pivoting: True
 def qr(
     a: _AsF64ND,
@@ -150,7 +148,7 @@ def qr(
     mode: _ModeRaw,
     pivoting: onp.ToTrue,
     check_finite: bool = True,
-) -> tuple[_Tuple2[onp.ArrayND[np.float64]], onp.ArrayND[np.float64], onp.ArrayND[np.int32]]: ...
+) -> tuple[Tuple2[onp.ArrayND[np.float64]], onp.ArrayND[np.float64], onp.ArrayND[np.int32]]: ...
 @overload  # +f32, mode: {full, economic}
 def qr(
     a: _AsF32ND,
@@ -159,7 +157,7 @@ def qr(
     mode: _ModeFullEcon = "full",
     pivoting: onp.ToFalse = False,
     check_finite: bool = True,
-) -> _Tuple2[onp.ArrayND[np.float32]]: ...
+) -> Tuple2[onp.ArrayND[np.float32]]: ...
 @overload  # +f32, mode: {full, economic}, pivoting: True
 def qr(
     a: _AsF32ND,
@@ -199,7 +197,7 @@ def qr(
     mode: _ModeRaw,
     pivoting: onp.ToFalse = False,
     check_finite: bool = True,
-) -> tuple[_Tuple2[onp.ArrayND[np.float32]], onp.ArrayND[np.float32]]: ...
+) -> tuple[Tuple2[onp.ArrayND[np.float32]], onp.ArrayND[np.float32]]: ...
 @overload  # +f32, mode: raw, pivoting: True
 def qr(
     a: _AsF32ND,
@@ -209,7 +207,7 @@ def qr(
     mode: _ModeRaw,
     pivoting: onp.ToTrue,
     check_finite: bool = True,
-) -> tuple[_Tuple2[onp.ArrayND[np.float32]], onp.ArrayND[np.float32], onp.ArrayND[np.int32]]: ...
+) -> tuple[Tuple2[onp.ArrayND[np.float32]], onp.ArrayND[np.float32], onp.ArrayND[np.int32]]: ...
 @overload  # ~c64, mode: {full, economic}
 def qr(
     a: onp.ToJustComplex64_ND,
@@ -218,7 +216,7 @@ def qr(
     mode: _ModeFullEcon = "full",
     pivoting: onp.ToFalse = False,
     check_finite: bool = True,
-) -> _Tuple2[onp.ArrayND[np.complex64]]: ...
+) -> Tuple2[onp.ArrayND[np.complex64]]: ...
 @overload  # ~c64, mode: {full, economic}, pivoting: True
 def qr(
     a: onp.ToJustComplex64_ND,
@@ -258,7 +256,7 @@ def qr(
     mode: _ModeRaw,
     pivoting: onp.ToFalse = False,
     check_finite: bool = True,
-) -> tuple[_Tuple2[onp.ArrayND[np.complex64]], onp.ArrayND[np.complex64]]: ...
+) -> tuple[Tuple2[onp.ArrayND[np.complex64]], onp.ArrayND[np.complex64]]: ...
 @overload  # ~c64, mode: raw, pivoting: True
 def qr(
     a: onp.ToJustComplex64_ND,
@@ -268,7 +266,7 @@ def qr(
     mode: _ModeRaw,
     pivoting: onp.ToTrue,
     check_finite: bool = True,
-) -> tuple[_Tuple2[onp.ArrayND[np.complex64]], onp.ArrayND[np.complex64], onp.ArrayND[np.int32]]: ...
+) -> tuple[Tuple2[onp.ArrayND[np.complex64]], onp.ArrayND[np.complex64], onp.ArrayND[np.int32]]: ...
 @overload  # ~c128, mode: {full, economic}
 def qr(
     a: onp.ToJustComplex128_ND,
@@ -277,7 +275,7 @@ def qr(
     mode: _ModeFullEcon = "full",
     pivoting: onp.ToFalse = False,
     check_finite: bool = True,
-) -> _Tuple2[onp.ArrayND[np.complex128]]: ...
+) -> Tuple2[onp.ArrayND[np.complex128]]: ...
 @overload  # ~c128, mode: {full, economic}, pivoting: True
 def qr(
     a: onp.ToJustComplex128_ND,
@@ -317,7 +315,7 @@ def qr(
     mode: _ModeRaw,
     pivoting: onp.ToFalse = False,
     check_finite: bool = True,
-) -> tuple[_Tuple2[onp.ArrayND[np.complex128]], onp.ArrayND[np.complex128]]: ...
+) -> tuple[Tuple2[onp.ArrayND[np.complex128]], onp.ArrayND[np.complex128]]: ...
 @overload  # ~c128, mode: raw, pivoting: True
 def qr(
     a: onp.ToJustComplex128_ND,
@@ -327,7 +325,7 @@ def qr(
     mode: _ModeRaw,
     pivoting: onp.ToTrue,
     check_finite: bool = True,
-) -> tuple[_Tuple2[onp.ArrayND[np.complex128]], onp.ArrayND[np.complex128], onp.ArrayND[np.int32]]: ...
+) -> tuple[Tuple2[onp.ArrayND[np.complex128]], onp.ArrayND[np.complex128], onp.ArrayND[np.int32]]: ...
 @overload  # ~bool | ~f16 | ~f80 | ~c160, mode: {full, economic}
 @deprecated("bool, float16, and longdouble input will no longer be supported in SciPy 2.1")
 def qr(
@@ -337,7 +335,7 @@ def qr(
     mode: _ModeFullEcon = "full",
     pivoting: onp.ToFalse = False,
     check_finite: bool = True,
-) -> _Tuple2[onp.ArrayND[np.float64 | Any]]: ...
+) -> Tuple2[onp.ArrayND[np.float64 | Any]]: ...
 @overload  # ~bool | ~f16 | ~f80 | ~c160, mode: {full, economic}, pivoting: True
 @deprecated("bool, float16, and longdouble input will no longer be supported in SciPy 2.1")
 def qr(
@@ -381,7 +379,7 @@ def qr(
     mode: _ModeRaw,
     pivoting: onp.ToFalse = False,
     check_finite: bool = True,
-) -> tuple[_Tuple2[onp.ArrayND[np.float64 | Any]], onp.ArrayND[np.float64 | Any]]: ...
+) -> tuple[Tuple2[onp.ArrayND[np.float64 | Any]], onp.ArrayND[np.float64 | Any]]: ...
 @overload  # ~bool | ~f16 | ~f80 | ~c160, mode: raw, pivoting: True
 @deprecated("bool, float16, and longdouble input will no longer be supported in SciPy 2.1")
 def qr(
@@ -392,7 +390,7 @@ def qr(
     mode: _ModeRaw,
     pivoting: onp.ToTrue,
     check_finite: bool = True,
-) -> tuple[_Tuple2[onp.ArrayND[np.float64 | Any]], onp.ArrayND[np.float64 | Any], onp.ArrayND[np.int32]]: ...
+) -> tuple[Tuple2[onp.ArrayND[np.float64 | Any]], onp.ArrayND[np.float64 | Any], onp.ArrayND[np.int32]]: ...
 @overload  # catch-all, mode: {full, economic}
 def qr(
     a: onp.ToComplexND,
@@ -401,7 +399,7 @@ def qr(
     mode: _ModeFullEcon = "full",
     pivoting: onp.ToFalse = False,
     check_finite: bool = True,
-) -> _Tuple2[onp.ArrayND[np.float64 | Any]]: ...
+) -> Tuple2[onp.ArrayND[np.float64 | Any]]: ...
 @overload  # catch-all, mode: {full, economic}, pivoting: True
 def qr(
     a: onp.ToComplexND,
@@ -441,7 +439,7 @@ def qr(
     mode: _ModeRaw,
     pivoting: onp.ToFalse = False,
     check_finite: bool = True,
-) -> tuple[_Tuple2[onp.ArrayND[np.float64 | Any]], onp.ArrayND[np.float64 | Any]]: ...
+) -> tuple[Tuple2[onp.ArrayND[np.float64 | Any]], onp.ArrayND[np.float64 | Any]]: ...
 @overload  # catch-all, mode: raw, pivoting: True
 def qr(
     a: onp.ToComplexND,
@@ -451,7 +449,7 @@ def qr(
     mode: _ModeRaw,
     pivoting: onp.ToTrue,
     check_finite: bool = True,
-) -> tuple[_Tuple2[onp.ArrayND[np.float64 | Any]], onp.ArrayND[np.float64 | Any], onp.ArrayND[np.int32]]: ...
+) -> tuple[Tuple2[onp.ArrayND[np.float64 | Any]], onp.ArrayND[np.float64 | Any], onp.ArrayND[np.int32]]: ...
 @overload  # lwork=<given>
 @deprecated("The `lwork` keyword is deprecated and will be removed in SciPy 2.1.0.")
 def qr(
@@ -474,7 +472,7 @@ def qr_multiply[ArrayT: XPArray](
     conjugate: bool = False,
     overwrite_a: bool = False,
     overwrite_c: bool = False,
-) -> _Tuple2[ArrayT]: ...
+) -> Tuple2[ArrayT]: ...
 @overload  # array API
 def qr_multiply[ArrayT: XPArray](
     a: ArrayT,
@@ -535,7 +533,7 @@ def qr_multiply(
     conjugate: bool = False,
     overwrite_a: bool = False,
     overwrite_c: bool = False,
-) -> _Tuple2[onp.Array2D[np.float64]]: ...
+) -> Tuple2[onp.Array2D[np.float64]]: ...
 @overload  # 2d +f32, c: 2d
 def qr_multiply(
     a: onp.ToFloat32Strict2D,
@@ -545,7 +543,7 @@ def qr_multiply(
     conjugate: bool = False,
     overwrite_a: bool = False,
     overwrite_c: bool = False,
-) -> _Tuple2[onp.Array2D[np.float32]]: ...
+) -> Tuple2[onp.Array2D[np.float32]]: ...
 @overload  # Nd +f64, c: Nd
 def qr_multiply(
     a: _AsF64ND,
@@ -555,7 +553,7 @@ def qr_multiply(
     conjugate: bool = False,
     overwrite_a: bool = False,
     overwrite_c: bool = False,
-) -> _Tuple2[onp.ArrayND[np.float64]]: ...
+) -> Tuple2[onp.ArrayND[np.float64]]: ...
 @overload  # Nd +f32, c: Nd
 def qr_multiply(
     a: _AsF32ND,
@@ -565,7 +563,7 @@ def qr_multiply(
     conjugate: bool = False,
     overwrite_a: bool = False,
     overwrite_c: bool = False,
-) -> _Tuple2[onp.ArrayND[np.float32]]: ...
+) -> Tuple2[onp.ArrayND[np.float32]]: ...
 @overload  # 2d +f64, c: 1d | 2d, pivoting: True
 def qr_multiply(
     a: _AsF64Strict2D,
@@ -639,7 +637,7 @@ def qr_multiply(
     conjugate: bool = False,
     overwrite_a: bool = False,
     overwrite_c: bool = False,
-) -> _Tuple2[onp.ArrayND[np.complex64]]: ...
+) -> Tuple2[onp.ArrayND[np.complex64]]: ...
 @overload  # Nd ~c128, c: Nd
 def qr_multiply(
     a: onp.ToJustComplex128_ND,
@@ -649,7 +647,7 @@ def qr_multiply(
     conjugate: bool = False,
     overwrite_a: bool = False,
     overwrite_c: bool = False,
-) -> _Tuple2[onp.ArrayND[np.complex128]]: ...
+) -> Tuple2[onp.ArrayND[np.complex128]]: ...
 @overload  # 2d ~c64, c: 1d | 2d, pivoting: True
 def qr_multiply(
     a: onp.ToJustComplex64Strict2D,
@@ -723,7 +721,7 @@ def qr_multiply(
     conjugate: bool = False,
     overwrite_a: bool = False,
     overwrite_c: bool = False,
-) -> _Tuple2[onp.Array2D[np.float64 | Any]]: ...
+) -> Tuple2[onp.Array2D[np.float64 | Any]]: ...
 @overload  # 2d catch-all, c: 1d | 2d
 def qr_multiply(
     a: onp.ToComplexStrict2D,
@@ -743,7 +741,7 @@ def qr_multiply(
     conjugate: bool = False,
     overwrite_a: bool = False,
     overwrite_c: bool = False,
-) -> _Tuple2[onp.ArrayND[np.float64 | Any]]: ...
+) -> Tuple2[onp.ArrayND[np.float64 | Any]]: ...
 @overload  # 2d catch-all, c: 1d | 2d, pivoting: True
 def qr_multiply(
     a: onp.ToComplexStrict2D,
@@ -771,7 +769,7 @@ def qr_multiply(
 @overload  # array API
 def rq[ArrayT: XPArray](
     a: ArrayT, overwrite_a: bool = False, lwork: _NoValueType = ..., mode: _ModeFullEcon = "full", check_finite: bool = True
-) -> _Tuple2[ArrayT]: ...
+) -> Tuple2[ArrayT]: ...
 @overload  # array API
 def rq[ArrayT: XPArray](
     a: ArrayT, overwrite_a: bool = False, lwork: _NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
@@ -783,7 +781,7 @@ def rq[ScalarT: _Inexact](
     lwork: _NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
-) -> _Tuple2[onp.ArrayND[ScalarT]]: ...
+) -> Tuple2[onp.ArrayND[ScalarT]]: ...
 @overload  # 2d +f64, mode: {full, economic}
 def rq(
     a: _AsF64Strict2D,
@@ -791,11 +789,11 @@ def rq(
     lwork: _NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
-) -> _Tuple2[onp.Array2D[np.float64]]: ...
+) -> Tuple2[onp.Array2D[np.float64]]: ...
 @overload  # Nd +f64, mode: {full, economic}
 def rq(
     a: _AsF64ND, overwrite_a: bool = False, lwork: _NoValueType = ..., mode: _ModeFullEcon = "full", check_finite: bool = True
-) -> _Tuple2[onp.ArrayND[np.float64]]: ...
+) -> Tuple2[onp.ArrayND[np.float64]]: ...
 @overload  # ?d ~f32 | ~f64 | ~c64 | ~c128, mode: r  (workaround)
 def rq[ScalarT: _Inexact](
     a: onp.ArrayND[ScalarT, JustAnyShape],
@@ -820,11 +818,11 @@ def rq(
     lwork: _NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
-) -> _Tuple2[onp.Array2D[np.float32]]: ...
+) -> Tuple2[onp.Array2D[np.float32]]: ...
 @overload  # Nd +f32, mode: {full, economic}
 def rq(
     a: _AsF32ND, overwrite_a: bool = False, lwork: _NoValueType = ..., mode: _ModeFullEcon = "full", check_finite: bool = True
-) -> _Tuple2[onp.ArrayND[np.float32]]: ...
+) -> Tuple2[onp.ArrayND[np.float32]]: ...
 @overload  # 2d +f32, mode: r
 def rq(
     a: onp.ToArrayStrict2D[Never, npc.floating32 | npc.integer16 | npc.integer8],
@@ -845,7 +843,7 @@ def rq(
     lwork: _NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
-) -> _Tuple2[onp.Array2D[np.complex64]]: ...
+) -> Tuple2[onp.Array2D[np.complex64]]: ...
 @overload  # Nd ~c64, mode: {full, economic}
 def rq(
     a: onp.ToJustComplex64_ND,
@@ -853,7 +851,7 @@ def rq(
     lwork: _NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
-) -> _Tuple2[onp.ArrayND[np.complex64]]: ...
+) -> Tuple2[onp.ArrayND[np.complex64]]: ...
 @overload  # 2d ~c64, mode: r
 def rq(
     a: onp.ToJustComplex64Strict2D,
@@ -874,7 +872,7 @@ def rq(
     lwork: _NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
-) -> _Tuple2[onp.Array2D[np.complex128]]: ...
+) -> Tuple2[onp.Array2D[np.complex128]]: ...
 @overload  # Nd ~c128, mode: {full, economic}
 def rq(
     a: onp.ToJustComplex128_ND,
@@ -882,7 +880,7 @@ def rq(
     lwork: _NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
-) -> _Tuple2[onp.ArrayND[np.complex128]]: ...
+) -> Tuple2[onp.ArrayND[np.complex128]]: ...
 @overload  # 2d ~c128, mode: r
 def rq(
     a: onp.ToJustComplex128Strict2D,
@@ -904,7 +902,7 @@ def rq(
     lwork: _NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
-) -> _Tuple2[onp.Array2D[np.float64 | Any]]: ...
+) -> Tuple2[onp.Array2D[np.float64 | Any]]: ...
 @overload  # Nd ~bool | ~f16 | ~f80 | ~c160, mode: {full, economic}
 @deprecated("bool, float16, and longdouble input will no longer be supported in SciPy 2.1")
 def rq(
@@ -913,7 +911,7 @@ def rq(
     lwork: _NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
-) -> _Tuple2[onp.ArrayND[np.float64 | Any]]: ...
+) -> Tuple2[onp.ArrayND[np.float64 | Any]]: ...
 @overload  # 2d ~bool | ~f16 | ~f80 | ~c160, mode: r
 @deprecated("bool, float16, and longdouble input will no longer be supported in SciPy 2.1")
 def rq(
@@ -936,7 +934,7 @@ def rq(
     lwork: _NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
-) -> _Tuple2[onp.Array2D[np.float64 | Any]]: ...
+) -> Tuple2[onp.Array2D[np.float64 | Any]]: ...
 @overload  # Nd catch-all, mode: {full, economic}
 def rq(
     a: onp.ToComplexND,
@@ -944,7 +942,7 @@ def rq(
     lwork: _NoValueType = ...,
     mode: _ModeFullEcon = "full",
     check_finite: bool = True,
-) -> _Tuple2[onp.ArrayND[np.float64 | Any]]: ...
+) -> Tuple2[onp.ArrayND[np.float64 | Any]]: ...
 @overload  # 2d catch-all, mode: r
 def rq(
     a: onp.ToComplexStrict2D, overwrite_a: bool = False, lwork: _NoValueType = ..., *, mode: _ModeR, check_finite: bool = True

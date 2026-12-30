@@ -23,6 +23,9 @@ __all__ = [
     "ToIntMaxND",
     "ToJustIntMaxND",
     "ToShape",
+    "Tuple2",
+    "Tuple3",
+    "Tuple4",
     "XPArray",
 ]
 
@@ -57,3 +60,7 @@ type ToFloatMaxND = onp.ToFloat | onp.ToFloatND
 type ToComplexMax1D = onp.ToComplex | onp.ToComplex1D
 type ToComplexMax2D = onp.ToComplex | onp.ToComplex1D | onp.ToComplex2D
 type ToComplexMaxND = onp.ToComplex | onp.ToComplexND
+
+type Tuple2[T] = tuple[T, T]
+type Tuple3[T] = tuple[T, T, T]
+type Tuple4[T] = tuple[T, T, T, T]

@@ -9,20 +9,19 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._interpolate import PPoly
-from scipy._typing import JustAnyShape, ShapeND, XPArray
+from scipy._typing import JustAnyShape, ShapeND, Tuple2, XPArray
 
 __all__ = ["Akima1DInterpolator", "CubicHermiteSpline", "CubicSpline", "PchipInterpolator", "pchip_interpolate"]
 
 ###
 
-type _Tuple2[T] = tuple[T, T]
 type _ToAxis = int | npc.integer
 
 type _Akima1DMethod = Literal["akima", "makima"]
 type _Extrapolate = Literal["periodic"] | bool
 type _CubicBCName = Literal["not-a-knot", "clamped", "natural"]
 type _CubicBCOrder = Literal[1, 2]
-type _CubicBCType[DerivT] = Literal[_CubicBCName, "periodic"] | _Tuple2[_CubicBCName | tuple[_CubicBCOrder, DerivT]]
+type _CubicBCType[DerivT] = Literal[_CubicBCName, "periodic"] | Tuple2[_CubicBCName | tuple[_CubicBCOrder, DerivT]]
 type _ToFloatBCType = _CubicBCType[
     onp.ToFloat | onp.ToFloat1D | onp.ToFloat2D | onp.ToFloat3D | onp.ArrayND[npc.floating | npc.integer | np.bool]
 ]
