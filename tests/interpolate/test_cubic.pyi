@@ -130,6 +130,7 @@ assert_type(
 
 assert_type(pchip_interpolate(_x_1d, _y_1d, 0.5), onp.ArrayND[np.float64])
 assert_type(pchip_interpolate(_x_1d, _y_1d, _x_1d), onp.ArrayND[np.float64])
+assert_type(pchip_interpolate(_x_1d, _y_1d, _y_2d), onp.ArrayND[np.float64])
 assert_type(pchip_interpolate(_x_1d, _y_1d, 0.5, der=[0, 1]), list[onp.ArrayND[np.float64]])
 assert_type(pchip_interpolate(xp.arange(5.0), xp.arange(5.0), 0.5), Array)
 assert_type(pchip_interpolate(xp.arange(5.0), xp.arange(5.0), 0.5, der=[0, 1]), list[Array])

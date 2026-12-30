@@ -370,19 +370,19 @@ class CubicSpline(CubicHermiteSpline[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_C
 
 @overload  # array API
 def pchip_interpolate[ArrayT: XPArray](
-    xi: ArrayT, yi: XPArray, x: onp.ToFloat | onp.ToFloat1D | XPArray, der: int | npc.integer = 0, axis: _ToAxis = 0
+    xi: ArrayT, yi: XPArray, x: onp.ToFloat | onp.ToFloatND | XPArray, der: int | npc.integer = 0, axis: _ToAxis = 0
 ) -> ArrayT: ...
 @overload  # array API, der: Iterable[int]
 def pchip_interpolate[ArrayT: XPArray](
-    xi: ArrayT, yi: XPArray, x: onp.ToFloat | onp.ToFloat1D | XPArray, der: Iterable[int | npc.integer], axis: _ToAxis = 0
+    xi: ArrayT, yi: XPArray, x: onp.ToFloat | onp.ToFloatND | XPArray, der: Iterable[int | npc.integer], axis: _ToAxis = 0
 ) -> list[ArrayT]: ...
 @overload  # der: int
 def pchip_interpolate(
-    xi: onp.ToFloat1D, yi: onp.ToFloatND, x: onp.ToFloat | onp.ToFloat1D, der: int | npc.integer = 0, axis: _ToAxis = 0
+    xi: onp.ToFloat1D, yi: onp.ToFloatND, x: onp.ToFloat | onp.ToFloatND, der: int | npc.integer = 0, axis: _ToAxis = 0
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # der: Iterable[int]
 def pchip_interpolate(
-    xi: onp.ToFloat1D, yi: onp.ToFloatND, x: onp.ToFloat | onp.ToFloat1D, der: Iterable[int | npc.integer], axis: _ToAxis = 0
+    xi: onp.ToFloat1D, yi: onp.ToFloatND, x: onp.ToFloat | onp.ToFloatND, der: Iterable[int | npc.integer], axis: _ToAxis = 0
 ) -> list[onp.ArrayND[np.float64]]: ...
 
 # undocumented
