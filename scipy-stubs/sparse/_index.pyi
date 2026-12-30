@@ -22,23 +22,22 @@ import optype.numpy.compat as npc
 from ._base import _spbase, sparray
 from ._coo import coo_array
 from ._matrix import spmatrix
-from scipy._typing import JustAnyShape
+from scipy._typing import IntLike, JustAnyShape
 
 ###
 
 type _Scalar = npc.number | np.bool
 type _ToNumber = SupportsIndex | SupportsInt | SupportsFloat | SupportsComplex | str | Buffer
-type _AsInt = int | npc.integer
 
 type _1D = tuple[int]  # ruff: ignore[snake-case-type-alias]
 type _2D = tuple[int, int]  # ruff: ignore[snake-case-type-alias]
 
 # 1d simple index
-type _ToIndex1 = _AsInt | tuple[_AsInt]
+type _ToIndex1 = IntLike | tuple[IntLike]
 # 2d simple index
-type _ToIndex2 = tuple[_AsInt, _AsInt]
+type _ToIndex2 = tuple[IntLike, IntLike]
 # 1d multi-index of a 2d array
-type _ToIndex1Of2 = _ToIndex1 | tuple[_AsInt, _ToSlice | onp.ToInt1D] | tuple[_ToSlice | onp.ToInt1D, _AsInt]
+type _ToIndex1Of2 = _ToIndex1 | tuple[IntLike, _ToSlice | onp.ToInt1D] | tuple[_ToSlice | onp.ToInt1D, IntLike]
 # 2d multi-index of a 2d array
 type _ToIndex2Of2 = tuple[onp.ToIntStrict1D, onp.ToIntStrict1D] | _spbase[np.bool, _2D] | onp.Array2D[np.bool]
 
@@ -93,7 +92,7 @@ class IndexMixin(Generic[_ScalarT_co, _ShapeT_co]):
     def __getitem__(
         self,
         ixs: (
-            tuple[_AsInt, ...]
+            tuple[IntLike, ...]
             | tuple[onp.ArrayND[npc.integer, JustAnyShape], onp.ToIntStrict1D]
             | tuple[onp.ToIntStrict1D, onp.ArrayND[npc.integer, JustAnyShape]]
         ),
@@ -105,7 +104,7 @@ class IndexMixin(Generic[_ScalarT_co, _ShapeT_co]):
     def __getitem__[OutT](self: _CanInnerIndex[OutT, _2D], ixs: _ToIndex2Of2, /) -> OutT: ...
     @overload
     def __getitem__(
-        self, ixs: tuple[_AsInt | _ToSlice | onp.ToInt1D | onp.ToJustInt2D | None, ...] | onp.ArrayND[np.bool], /
+        self, ixs: tuple[IntLike | _ToSlice | onp.ToInt1D | onp.ToJustInt2D | None, ...] | onp.ArrayND[np.bool], /
     ) -> Any: ...
 
     #
@@ -123,8 +122,8 @@ class IndexMixin(Generic[_ScalarT_co, _ShapeT_co]):
             _ToIndex1Of2
             | _ToIndex2Of2
             | _ToSlice1
-            | tuple[onp.ToJustInt2D, _AsInt | onp.ToInt1D | onp.ToJustInt2D]
-            | tuple[_AsInt | onp.ToInt1D, onp.ToJustInt2D]
+            | tuple[onp.ToJustInt2D, IntLike | onp.ToInt1D | onp.ToJustInt2D]
+            | tuple[IntLike | onp.ToInt1D, onp.ToJustInt2D]
         ),
         x: onp.ToComplex | onp.ToComplexND | _spbase,
         /,

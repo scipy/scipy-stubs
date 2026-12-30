@@ -8,12 +8,11 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import Fn1, JustAnyShape, XPArray
+from scipy._typing import FloatLike, Fn1, JustAnyShape, XPArray
 
 ###
 
-type _Floating = float | npc.floating
-type _FloatingND = onp.ArrayND[npc.floating] | _Floating
+type _FloatingND = onp.ArrayND[npc.floating] | FloatLike
 
 type _Fun[T] = Fn1[float, T]
 

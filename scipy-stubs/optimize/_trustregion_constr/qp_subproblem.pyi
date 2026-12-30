@@ -5,6 +5,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import IntLike
 from scipy.sparse import sparray, spmatrix
 from scipy.sparse.linalg import LinearOperator
 
@@ -26,7 +27,6 @@ type _VectorF8 = onp.Array1D[np.float64]
 
 type _CoFloating = npc.floating | npc.integer
 
-type _ScalarLikeInt_co = int | npc.integer
 type _ScalarLikeFloat_co = float | _CoFloating
 type _VectorLikeFloat_co = Sequence[_ScalarLikeFloat_co] | onp.CanArray1D[_CoFloating]
 
@@ -115,7 +115,7 @@ def projected_cg(
     lb: _ScalarLikeFloat_co | None = None,
     ub: _ScalarLikeFloat_co | None = None,
     tol: _ScalarLikeFloat_co | None = None,
-    max_iter: _ScalarLikeInt_co | None = None,
-    max_infeasible_iter: _ScalarLikeInt_co | npc.integer | None = None,
+    max_iter: IntLike | None = None,
+    max_infeasible_iter: IntLike | npc.integer | None = None,
     return_all: _ScalarB1 = False,
 ) -> tuple[_VectorF8, _ProjectedCGDict]: ...

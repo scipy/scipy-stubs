@@ -5,24 +5,22 @@ from typing_extensions import TypedDict
 
 import numpy as np
 import optype.numpy as onp
-import optype.numpy.compat as npc
+
+from scipy._typing import FloatLike, IntLike
 
 __all__ = "QuadInfoDict", "QuadOpts", "QuadWeights"
-
-type _IntLike = int | npc.integer
-type _FloatLike = float | npc.floating
 
 type QuadWeights = Literal["cos", "sin", "alg", "alg-loga", "alg-logb", "alg-log", "cauchy"]
 
 @type_check_only
 class QuadOpts(TypedDict, total=False):
-    epsabs: _FloatLike
-    epsrel: _FloatLike
-    limit: _IntLike
+    epsabs: FloatLike
+    epsrel: FloatLike
+    limit: IntLike
     points: onp.ToFloat1D
     weight: QuadWeights
-    wvar: _FloatLike | tuple[_FloatLike, _FloatLike]
-    wopts: tuple[_IntLike, onp.ArrayND[np.float32 | np.float64]]
+    wvar: FloatLike | tuple[FloatLike, FloatLike]
+    wopts: tuple[IntLike, onp.ArrayND[np.float32 | np.float64]]
 
 @type_check_only
 class QuadInfoDict(TypedDict, closed=True):

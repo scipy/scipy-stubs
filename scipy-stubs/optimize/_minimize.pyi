@@ -12,7 +12,7 @@ from ._constraints import Bounds, standardize_bounds as standardize_bounds
 from ._hessian_update_strategy import HessianUpdateStrategy
 from ._optimize import OptimizeResult as _OptimizeResult, _DoesMap
 from ._typing import Constraint, Constraints, FDMethod, MethodMimimize, MethodMinimizeScalar
-from scipy._typing import Fn1, Fn2, ToFloat0D
+from scipy._typing import FloatLike, Fn1, Fn2, ToFloat0D
 from scipy.sparse._base import _spbase
 from scipy.sparse.linalg import LinearOperator
 
@@ -20,7 +20,6 @@ __all__ = ["minimize", "minimize_scalar"]
 
 ###
 
-type _Floating = float | npc.floating
 type _Float1D = onp.Array1D[np.float64]
 type _Float2D = onp.Array2D[np.float64]
 
@@ -95,11 +94,11 @@ class _MinimizeOptions(TypedDict, total=False):
     maxfev: int | None
     # TNC
     maxCGit: int
-    offset: _Floating | _Float1D | None
-    stepmx: _Floating
-    accuracy: _Floating
-    minfev: _Floating
-    rescale: _Floating
+    offset: FloatLike | _Float1D | None
+    stepmx: FloatLike
+    accuracy: FloatLike
+    minfev: FloatLike
+    rescale: FloatLike
     # L-BFGS-B, TNC
     maxfun: int | None
     # L-BFGS-B
@@ -109,57 +108,57 @@ class _MinimizeOptions(TypedDict, total=False):
     # Nelder-Mead
     initial_simplex: onp.ToFloatND | None
     adaptive: bool
-    xatol: _Floating
-    fatol: _Floating
+    xatol: FloatLike
+    fatol: FloatLike
     # CG, BFGS, L-BFGS-B, dogleg, trust-ncg, trust-exact, TNC, trust-constr
-    gtol: _Floating
+    gtol: FloatLike
     # Powell, Newton-CG, TNC, trust-constr
-    xtol: _Floating
+    xtol: FloatLike
     # Powell, L-BFGS-B, TNC, SLSQP
-    ftol: _Floating
+    ftol: FloatLike
     # BFGS
-    xrtol: _Floating
+    xrtol: FloatLike
     hess_inv0: onp.ArrayND[npc.floating] | None
     # COBYLA
-    tol: _Floating
-    catol: _Floating
-    rhobeg: _Floating
-    f_target: _Floating
+    tol: FloatLike
+    catol: FloatLike
+    rhobeg: FloatLike
+    f_target: FloatLike
     # COBYQA
-    feasibility_tol: _Floating
-    final_tr_radius: _Floating
+    feasibility_tol: FloatLike
+    final_tr_radius: FloatLike
     # Powell
     direc: onp.ArrayND[npc.floating] | None
     # CG, BFGS, Newton-CG, L-BFGS-B, TNC, SLSQP
-    eps: _Floating | onp.ArrayND[npc.floating]
+    eps: FloatLike | onp.ArrayND[npc.floating]
     # CG, BFGS, Newton-CG
-    c1: _Floating
-    c2: _Floating
+    c1: FloatLike
+    c2: FloatLike
     # CG, BFGS
-    norm: _Floating
+    norm: FloatLike
     # CG, BFGS, L-BFGS-B, TNC, SLSQP, trust-constr
     finite_diff_rel_step: onp.ToFloat | onp.ToFloatND | None
     # CG, BFGS, Newton-CG, L-BFGS-B, TNC, SLSQP, trust-constr
     workers: int | _DoesMap | None
     # dogleg, trust-ncg, trust-exact
-    initial_trust_radius: _Floating
-    max_trust_radius: _Floating
+    initial_trust_radius: FloatLike
+    max_trust_radius: FloatLike
     # COBYQA, trust-constr
-    initial_tr_radius: _Floating
+    initial_tr_radius: FloatLike
     # trust-constr
-    barrier_tol: _Floating
+    barrier_tol: FloatLike
     sparse_jacobian: bool | None
-    initial_constr_penalty: _Floating
-    initial_barrier_parameter: _Floating
-    initial_barrier_tolerance: _Floating
+    initial_constr_penalty: FloatLike
+    initial_barrier_parameter: FloatLike
+    initial_barrier_tolerance: FloatLike
     factorization_method: Literal["NormalEquation", "AugmentedSystem", "QRFactorization", "SVDFactorization"] | None
     verbose: Literal[0, 1, 2, 3]
     # dogleg, trust-ncg, trust-exact, TNC
-    eta: _Floating
+    eta: FloatLike
     # trust-krylov
     inexact: bool
     # TNC (1d array), COBYQA (bool)
-    scale: Sequence[_Floating] | _Float1D | bool | None
+    scale: Sequence[FloatLike] | _Float1D | bool | None
     # trust-exact
     subproblem_maxiter: float
 
@@ -170,11 +169,11 @@ class _MinimizeScalarOptionsCommon(TypedDict, total=False):
 
 @type_check_only
 class _MinimizeScalarOptionsBracketed(_MinimizeScalarOptionsCommon, TypedDict, total=False):
-    xtol: _Floating
+    xtol: FloatLike
 
 @type_check_only
 class _MinimizeScalarOptionsBounded(_MinimizeScalarOptionsCommon, TypedDict, total=False):
-    xatol: _Floating
+    xatol: FloatLike
 
 @type_check_only
 class _MinimizeScalarResultBase[T](_OptimizeResult):
