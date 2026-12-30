@@ -5,7 +5,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import JustAnyShape, XPArray
+from scipy._typing import JustAnyShape, XPArray, to_number
 
 __all__ = ["diagsvd", "null_space", "orth", "subspace_angles", "svd", "svdvals"]
 
@@ -140,7 +140,7 @@ def svdvals(a: onp.ToComplexND, overwrite_a: bool = False, check_finite: bool = 
 @overload  # array API
 def diagsvd[ArrayT: XPArray](s: ArrayT, M: SupportsIndex, N: SupportsIndex) -> ArrayT: ...
 @overload
-def diagsvd[ScalarT: npc.number | np.bool](
+def diagsvd[ScalarT: to_number](
     s: onp.ToArrayND[ScalarT, ScalarT], M: SupportsIndex, N: SupportsIndex
 ) -> onp.ArrayND[ScalarT]: ...
 @overload

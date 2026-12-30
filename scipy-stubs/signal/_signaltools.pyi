@@ -15,7 +15,7 @@ import optype.numpy.compat as npc
 
 from ._ltisys import dlti
 from .windows._windows import _ToWindow
-from scipy._typing import JustAnyShape, ToComplexMax1D, ToFloatMax1D, ToShape, Tuple2, XPArray
+from scipy._typing import JustAnyShape, ToComplexMax1D, ToFloatMax1D, ToShape, Tuple2, XPArray, to_number
 
 __all__ = [
     "choose_conv_method",
@@ -152,21 +152,21 @@ def convolve[ArrayT: XPArray](
     in1: ArrayT, in2: XPArray, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
 ) -> ArrayT: ...
 @overload  # ?d, Nd generic  (workaround)
-def convolve[ScalarT: npc.number | np.bool](
+def convolve[ScalarT: to_number](
     in1: onp.ArrayND[ScalarT, JustAnyShape],
     in2: op.Just[onp.ArrayND[ScalarT]],
     mode: onp.ConvolveMode = "full",
     method: _ToConvMethod = "auto",
 ) -> onp.ArrayND[ScalarT]: ...
 @overload  # Nd, ?d generic  (workaround)
-def convolve[ScalarT: npc.number | np.bool](
+def convolve[ScalarT: to_number](
     in1: op.Just[onp.ArrayND[ScalarT]],
     in2: onp.ArrayND[ScalarT, JustAnyShape],
     mode: onp.ConvolveMode = "full",
     method: _ToConvMethod = "auto",
 ) -> onp.ArrayND[ScalarT]: ...
 @overload  # generic
-def convolve[AnyShapeT: (_1D, _2D, _3D), ScalarT: npc.number | np.bool](
+def convolve[AnyShapeT: (_1D, _2D, _3D), ScalarT: to_number](
     in1: nptc.CanArray[AnyShapeT, np.dtype[ScalarT]],
     in2: op.Just[onp.ArrayND[ScalarT]],
     mode: onp.ConvolveMode = "full",
@@ -211,21 +211,21 @@ def correlate[ArrayT: XPArray](
     in1: ArrayT, in2: XPArray, mode: onp.ConvolveMode = "full", method: _ToConvMethod = "auto"
 ) -> ArrayT: ...
 @overload  # ?d, Nd generic  (workaround)
-def correlate[ScalarT: npc.number | np.bool](
+def correlate[ScalarT: to_number](
     in1: onp.ArrayND[ScalarT, JustAnyShape],
     in2: op.Just[onp.ArrayND[ScalarT]],
     mode: onp.ConvolveMode = "full",
     method: _ToConvMethod = "auto",
 ) -> onp.ArrayND[ScalarT]: ...
 @overload  # Nd, ?d generic  (workaround)
-def correlate[ScalarT: npc.number | np.bool](
+def correlate[ScalarT: to_number](
     in1: op.Just[onp.ArrayND[ScalarT]],
     in2: onp.ArrayND[ScalarT, JustAnyShape],
     mode: onp.ConvolveMode = "full",
     method: _ToConvMethod = "auto",
 ) -> onp.ArrayND[ScalarT]: ...
 @overload  # generic
-def correlate[AnyShapeT: (_1D, _2D, _3D), ScalarT: npc.number | np.bool](
+def correlate[AnyShapeT: (_1D, _2D, _3D), ScalarT: to_number](
     in1: nptc.CanArray[AnyShapeT, np.dtype[ScalarT]],
     in2: op.Just[onp.ArrayND[ScalarT]],
     mode: onp.ConvolveMode = "full",
@@ -274,7 +274,7 @@ def convolve2d[ArrayT: XPArray](
     fillvalue: onp.ToComplex = 0,
 ) -> ArrayT: ...
 @overload  # generic
-def convolve2d[ScalarT: npc.number | np.bool](
+def convolve2d[ScalarT: to_number](
     in1: onp.CanArrayND[ScalarT],
     in2: op.Just[onp.ArrayND[ScalarT]],
     mode: onp.ConvolveMode = "full",
@@ -348,7 +348,7 @@ def correlate2d[ArrayT: XPArray](
     fillvalue: onp.ToComplex = 0,
 ) -> ArrayT: ...
 @overload  # generic
-def correlate2d[ScalarT: npc.number | np.bool](
+def correlate2d[ScalarT: to_number](
     in1: onp.CanArrayND[ScalarT],
     in2: op.Just[onp.ArrayND[ScalarT]],
     mode: onp.ConvolveMode = "full",
@@ -474,10 +474,7 @@ def fftconvolve(
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # Nd, Nd
 def fftconvolve(
-    in1: onp.ArrayND[npc.number | np.bool],
-    in2: onp.ArrayND[npc.number | np.bool],
-    mode: onp.ConvolveMode = "full",
-    axes: ToShape | None = None,
+    in1: onp.ArrayND[to_number], in2: onp.ArrayND[to_number], mode: onp.ConvolveMode = "full", axes: ToShape | None = None
 ) -> onp.ArrayND[Any]: ...
 @overload  # fallback
 def fftconvolve(
@@ -546,10 +543,7 @@ def oaconvolve(
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # Nd, Nd
 def oaconvolve(
-    in1: onp.ArrayND[npc.number | np.bool],
-    in2: onp.ArrayND[npc.number | np.bool],
-    mode: onp.ConvolveMode = "full",
-    axes: ToShape | None = None,
+    in1: onp.ArrayND[to_number], in2: onp.ArrayND[to_number], mode: onp.ConvolveMode = "full", axes: ToShape | None = None
 ) -> onp.ArrayND[Any]: ...
 @overload  # fallback
 def oaconvolve(

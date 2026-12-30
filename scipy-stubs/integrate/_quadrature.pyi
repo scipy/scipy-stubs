@@ -7,7 +7,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import Fn1, JustAnyShape, PyrightShapeND, XPArray
+from scipy._typing import Fn1, JustAnyShape, PyrightShapeND, XPArray, to_number
 from scipy.stats.qmc import QMCEngine
 
 __all__ = ["cumulative_simpson", "cumulative_trapezoid", "fixed_quad", "newton_cotes", "qmc_quad", "romb", "simpson", "trapezoid"]
@@ -39,7 +39,7 @@ def trapezoid[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # ?d +complex  (mypy & pyright workaround)
 def trapezoid(
-    y: onp.ArrayND[npc.number | np.bool, JustAnyShape], x: onp.ToFloatND | None = None, dx: onp.ToFloat = 1.0, axis: int = -1
+    y: onp.ArrayND[to_number, JustAnyShape], x: onp.ToFloatND | None = None, dx: onp.ToFloat = 1.0, axis: int = -1
 ) -> Any: ...
 @overload  # 1d T:inexact
 def trapezoid[InexactT: npc.inexact](
@@ -98,7 +98,7 @@ def simpson[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # ?d +complex  (workaround)
 def simpson(
-    y: onp.ArrayND[npc.number | np.bool, JustAnyShape], x: onp.ToFloatND | None = None, *, dx: onp.ToFloat = 1.0, axis: int = -1
+    y: onp.ArrayND[to_number, JustAnyShape], x: onp.ToFloatND | None = None, *, dx: onp.ToFloat = 1.0, axis: int = -1
 ) -> Any: ...
 @overload  # 1d T, +f
 def simpson[InexactT: npc.inexact64 | npc.inexact80](
@@ -183,9 +183,7 @@ def simpson(
 @overload  # array API
 def romb[ArrayT: XPArray](y: ArrayT, dx: onp.ToFloat | XPArray = 1.0, axis: int = -1, show: bool = False) -> ArrayT: ...
 @overload  # ?d +complex  (mypy & pyright workaround)
-def romb(
-    y: onp.ArrayND[npc.number | np.bool, JustAnyShape], dx: onp.ToFloat = 1.0, axis: int = -1, show: bool = False
-) -> Any: ...
+def romb(y: onp.ArrayND[to_number, JustAnyShape], dx: onp.ToFloat = 1.0, axis: int = -1, show: bool = False) -> Any: ...
 @overload  # 1d +f64
 def romb(y: onp.ToFloat64Strict1D, dx: onp.ToFloat = 1.0, axis: int = -1, show: bool = False) -> np.float64: ...
 @overload  # 1d ~complex
@@ -564,7 +562,7 @@ def qmc_quad[ArrayT: XPArray](
 ) -> QMCQuadResult[ArrayT]: ...
 @overload
 def qmc_quad(
-    func: Callable[[onp.ArrayND[np.float64]], onp.ArrayND[npc.number | np.bool] | onp.ToComplex],
+    func: Callable[[onp.ArrayND[np.float64]], onp.ArrayND[to_number] | onp.ToComplex],
     a: float | onp.ToFloat1D,
     b: float | onp.ToFloat1D,
     *,

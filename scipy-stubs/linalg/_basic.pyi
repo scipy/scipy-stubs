@@ -11,7 +11,7 @@ import optype.numpy.compat as npc
 
 from ._misc import LinAlgError as LinAlgError, LinAlgWarning as LinAlgWarning
 from .lapack import get_lapack_funcs as get_lapack_funcs
-from scipy._typing import AsF64IntND, JustAnyShape, ToIntMaxND, Tuple2, XPArray
+from scipy._typing import AsF64IntND, JustAnyShape, ToIntMaxND, Tuple2, XPArray, to_number
 
 __all__ = [
     "det",
@@ -162,7 +162,7 @@ def solve(
 @overload  # Nd +complexfloating, ?d +complexfloating  (workaround)
 def solve(
     a: onp.ToComplexND,
-    b: onp.ArrayND[npc.number | np.bool, JustAnyShape],
+    b: onp.ArrayND[to_number, JustAnyShape],
     lower: bool = False,
     overwrite_a: bool = False,
     overwrite_b: bool = False,
@@ -423,7 +423,7 @@ def solve_triangular(
 @overload  # ?d +complexfloating, +complexfloating  (workaround)
 def solve_triangular(
     a: onp.ToComplexND,
-    b: onp.ArrayND[npc.number | np.bool, JustAnyShape],
+    b: onp.ArrayND[to_number, JustAnyShape],
     trans: _TransSystem = 0,
     lower: bool = False,
     unit_diagonal: bool = False,
@@ -671,7 +671,7 @@ def solve_banded(
 def solve_banded(
     l_and_u: Tuple2[ToIntMaxND],
     ab: onp.ToComplexND,
-    b: onp.ArrayND[npc.number | np.bool, JustAnyShape],
+    b: onp.ArrayND[to_number, JustAnyShape],
     overwrite_ab: bool = False,
     overwrite_b: bool = False,
     check_finite: bool = True,
@@ -883,7 +883,7 @@ def solveh_banded(
 @overload  # ?d +complexfloating, +complexfloating  (workaround)
 def solveh_banded(
     ab: onp.ToComplexND,
-    b: onp.ArrayND[npc.number | np.bool, JustAnyShape],
+    b: onp.ArrayND[to_number, JustAnyShape],
     overwrite_ab: bool = False,
     overwrite_b: bool = False,
     lower: bool = False,
@@ -1442,7 +1442,7 @@ def inv[ShapeT: tuple[int, ...]](
 ) -> onp.ArrayND[np.complex128, ShapeT]: ...
 @overload  # generic shape, fallback
 def inv[ShapeT: tuple[int, ...]](
-    a: onp.CanArrayND[npc.number | np.bool, ShapeT],
+    a: onp.CanArrayND[to_number, ShapeT],
     overwrite_a: bool = False,
     check_finite: bool = True,
     *,
@@ -1600,7 +1600,7 @@ def lstsq(
 @overload  # +fallback ?d  (workaround)
 def lstsq(
     a: onp.ToComplexND,
-    b: onp.ArrayND[npc.number | np.bool, JustAnyShape],
+    b: onp.ArrayND[to_number, JustAnyShape],
     cond: onp.ToFloat | None = None,
     overwrite_a: bool = False,
     overwrite_b: bool = False,
@@ -2636,7 +2636,7 @@ def matmul_toeplitz(
 @overload  # Nd ~c128, ?d +complex  (workaround)
 def matmul_toeplitz(
     c_or_cr: _JustCOrCR[_InputComplex, onp.ToComplexND],
-    x: onp.ArrayND[npc.number | np.bool, JustAnyShape],
+    x: onp.ArrayND[to_number, JustAnyShape],
     check_finite: bool = False,
     workers: int | None = None,
 ) -> onp.ArrayND[np.complex128]: ...

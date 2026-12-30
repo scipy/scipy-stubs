@@ -9,7 +9,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from .windows._windows import _ToWindow
-from scipy._typing import JustAnyShape
+from scipy._typing import JustAnyShape, to_number
 
 __all__ = ["ShortTimeFFT", "closest_STFT_dual_window"]
 
@@ -259,7 +259,7 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
     def stft(
         self,
         /,
-        x: onp.ArrayND[npc.number | np.bool, JustAnyShape],
+        x: onp.ArrayND[to_number, JustAnyShape],
         p0: int | None = None,
         p1: int | None = None,
         *,
@@ -271,7 +271,7 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
     def stft(
         self,
         /,
-        x: onp.Array1D[npc.number | np.bool],
+        x: onp.Array1D[to_number],
         p0: int | None = None,
         p1: int | None = None,
         *,
@@ -283,7 +283,7 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
     def stft(
         self,
         /,
-        x: onp.Array2D[npc.number | np.bool],
+        x: onp.Array2D[to_number],
         p0: int | None = None,
         p1: int | None = None,
         *,
@@ -295,7 +295,7 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
     def stft(
         self,
         /,
-        x: onp.ArrayND[npc.number | np.bool],
+        x: onp.ArrayND[to_number],
         p0: int | None = None,
         p1: int | None = None,
         *,
@@ -309,7 +309,7 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
     def stft_detrend(
         self,
         /,
-        x: onp.ArrayND[npc.number | np.bool, JustAnyShape],
+        x: onp.ArrayND[to_number, JustAnyShape],
         detr: _Detr | None,
         p0: int | None = None,
         p1: int | None = None,
@@ -322,7 +322,7 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
     def stft_detrend(
         self,
         /,
-        x: onp.Array1D[npc.number | np.bool],
+        x: onp.Array1D[to_number],
         detr: _Detr | None,
         p0: int | None = None,
         p1: int | None = None,
@@ -335,7 +335,7 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
     def stft_detrend(
         self,
         /,
-        x: onp.Array2D[npc.number | np.bool],
+        x: onp.Array2D[to_number],
         detr: _Detr | None,
         p0: int | None = None,
         p1: int | None = None,
@@ -348,7 +348,7 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
     def stft_detrend(
         self,
         /,
-        x: onp.ArrayND[npc.number | np.bool],
+        x: onp.ArrayND[to_number],
         detr: _Detr | None,
         p0: int | None = None,
         p1: int | None = None,
@@ -363,7 +363,7 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
     def spectrogram(
         self,
         /,
-        x: onp.ArrayND[npc.number | np.bool, JustAnyShape],
+        x: onp.ArrayND[to_number, JustAnyShape],
         y: None = None,
         detr: _Detr | None = None,
         *,
@@ -377,8 +377,8 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
     def spectrogram(
         self,
         /,
-        x: onp.ArrayND[npc.number | np.bool, JustAnyShape],
-        y: onp.ArrayND[npc.number | np.bool],
+        x: onp.ArrayND[to_number, JustAnyShape],
+        y: onp.ArrayND[to_number],
         detr: _Detr | None = None,
         *,
         p0: int | None = None,
@@ -391,8 +391,8 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
     def spectrogram(
         self,
         /,
-        x: onp.ArrayND[npc.number | np.bool],
-        y: onp.ArrayND[npc.number | np.bool, JustAnyShape],
+        x: onp.ArrayND[to_number],
+        y: onp.ArrayND[to_number, JustAnyShape],
         detr: _Detr | None = None,
         *,
         p0: int | None = None,
@@ -405,7 +405,7 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
     def spectrogram(
         self,
         /,
-        x: onp.Array1D[npc.number | np.bool],
+        x: onp.Array1D[to_number],
         y: None = None,
         detr: _Detr | None = None,
         *,
@@ -419,8 +419,8 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
     def spectrogram(
         self,
         /,
-        x: onp.Array1D[npc.number | np.bool],
-        y: onp.Array1D[npc.number | np.bool],
+        x: onp.Array1D[to_number],
+        y: onp.Array1D[to_number],
         detr: _Detr | None = None,
         *,
         p0: int | None = None,
@@ -433,7 +433,7 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
     def spectrogram(
         self,
         /,
-        x: onp.Array2D[npc.number | np.bool],
+        x: onp.Array2D[to_number],
         y: None = None,
         detr: _Detr | None = None,
         *,
@@ -447,8 +447,8 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
     def spectrogram(
         self,
         /,
-        x: onp.Array2D[npc.number | np.bool],
-        y: onp.Array2D[npc.number | np.bool],
+        x: onp.Array2D[to_number],
+        y: onp.Array2D[to_number],
         detr: _Detr | None = None,
         *,
         p0: int | None = None,
@@ -461,7 +461,7 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
     def spectrogram(
         self,
         /,
-        x: onp.ArrayND[npc.number | np.bool],
+        x: onp.ArrayND[to_number],
         y: None = None,
         detr: _Detr | None = None,
         *,
@@ -475,8 +475,8 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
     def spectrogram(
         self,
         /,
-        x: onp.ArrayND[npc.number | np.bool],
-        y: onp.ArrayND[npc.number | np.bool],
+        x: onp.ArrayND[to_number],
+        y: onp.ArrayND[to_number],
         detr: _Detr | None = None,
         *,
         p0: int | None = None,
@@ -488,7 +488,7 @@ class ShortTimeFFT(Generic[_InexactT_co, _Inexact128T_co]):
 
     #
     def istft(
-        self, /, S: onp.ArrayND[npc.number | np.bool], k0: int = 0, k1: int | None = None, *, f_axis: int = -2, t_axis: int = -1
+        self, /, S: onp.ArrayND[to_number], k0: int = 0, k1: int | None = None, *, f_axis: int = -2, t_axis: int = -1
     ) -> onp.ArrayND[_Inexact128T_co]: ...
 
     #

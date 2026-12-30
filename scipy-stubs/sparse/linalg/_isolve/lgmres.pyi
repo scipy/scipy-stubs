@@ -8,7 +8,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import to_integer
+from scipy._typing import to_integer, to_number
 from scipy.sparse._typing import _ToLinearOperator
 
 __all__ = ["lgmres"]
@@ -17,7 +17,7 @@ __all__ = ["lgmres"]
 
 type _Inexact = npc.inexact64 | npc.inexact32
 
-type _Callback[_ScalarT: npc.number | np.bool] = Callable[[onp.Array1D[_ScalarT]], Unused]
+type _Callback[_ScalarT: to_number] = Callable[[onp.Array1D[_ScalarT]], Unused]
 
 _Inexact64T = TypeVar("_Inexact64T", bound=npc.inexact64, default=np.float64)
 

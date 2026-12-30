@@ -7,6 +7,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import to_number
 from scipy.sparse import csc_array, csc_matrix, csr_matrix
 
 ###
@@ -34,7 +35,7 @@ class SuperLU(Generic[_InexactT_co]):
 
     #
     def solve[ShapeT: tuple[int] | tuple[int, int]](
-        self, /, rhs: onp.ArrayND[npc.number | np.bool, ShapeT], trans: _Trans = "N"
+        self, /, rhs: onp.ArrayND[to_number, ShapeT], trans: _Trans = "N"
     ) -> onp.ArrayND[_InexactT_co, ShapeT]: ...
 
 def gssv(

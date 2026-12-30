@@ -7,7 +7,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import JustAnyShape
+from scipy._typing import JustAnyShape, to_number
 
 __all__ = ["AAA", "FloaterHormannInterpolator"]
 
@@ -246,7 +246,7 @@ class FloaterHormannInterpolator(_BarycentricRational[_ScalarT_co, _ShapeT_co], 
         self: FloaterHormannInterpolator[Any],
         /,
         points: onp.ToComplex1D,
-        values: onp.ArrayND[npc.number | np.bool, JustAnyShape],
+        values: onp.ArrayND[to_number, JustAnyShape],
         *,
         d: int = 3,
         axis: int = 0,

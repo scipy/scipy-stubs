@@ -6,7 +6,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 from numpy._typing import _ArrayLike, _DTypeLike
 
-from scipy._typing import ToComplex0D, XPArray
+from scipy._typing import ToComplex0D, XPArray, to_number
 
 __all__ = [
     "center_of_mass",
@@ -38,8 +38,8 @@ type _ComprehensionFunc[T] = __Func1[T] | __Func2[T]
 type _Idx0D = tuple[np.intp, ...]
 type _IdxND = list[_Idx0D]
 
-type _Extrema0D[ScalarT: npc.number | np.bool] = tuple[ScalarT, ScalarT, _Idx0D, _Idx0D]
-type _ExtremaND[ScalarT: npc.number | np.bool] = tuple[onp.ArrayND[ScalarT], onp.ArrayND[ScalarT], _IdxND, _IdxND]
+type _Extrema0D[ScalarT: to_number] = tuple[ScalarT, ScalarT, _Idx0D, _Idx0D]
+type _ExtremaND[ScalarT: to_number] = tuple[onp.ArrayND[ScalarT], onp.ArrayND[ScalarT], _IdxND, _IdxND]
 
 type _Coord0D = tuple[np.float64, ...]
 type _Coord1D = list[_Coord0D]
@@ -70,7 +70,7 @@ def label(
     output: onp.ArrayND[npc.floating64 | npc.floating32 | npc.integer],
 ) -> int: ...
 @overload  # output=<known dtype>
-def label[ScalarT: npc.number | np.bool](
+def label[ScalarT: to_number](
     input: onp.ToFloat | onp.ToFloatND,
     structure: onp.ToComplex | onp.ToComplexND | None = None,
     *,
@@ -117,7 +117,7 @@ def labeled_comprehension[T](
     pass_positions: bool = False,
 ) -> T: ...
 @overload
-def labeled_comprehension[ScalarT: npc.number | np.bool](
+def labeled_comprehension[ScalarT: to_number](
     input: onp.ToComplex | onp.ToComplexND,
     labels: onp.ToComplex | onp.ToComplexND,
     index: onp.ToInt,
@@ -127,7 +127,7 @@ def labeled_comprehension[ScalarT: npc.number | np.bool](
     pass_positions: bool = False,
 ) -> ScalarT: ...
 @overload
-def labeled_comprehension[ScalarT: npc.number | np.bool](
+def labeled_comprehension[ScalarT: to_number](
     input: onp.ToComplex | onp.ToComplexND,
     labels: onp.ToComplex | onp.ToComplexND,
     index: onp.ToIntND,
@@ -435,11 +435,11 @@ def minimum[ArrayT: XPArray](
     input: ArrayT, labels: XPArray | None = None, index: onp.ToInt | XPArray | None = None
 ) -> ArrayT: ...
 @overload
-def minimum[ScalarT: npc.number | np.bool](
+def minimum[ScalarT: to_number](
     input: onp.ToArrayND[ScalarT, ScalarT], labels: onp.ToFloat | onp.ToFloatND | None = None, index: onp.ToInt | None = None
 ) -> ScalarT: ...
 @overload
-def minimum[ScalarT: npc.number | np.bool](
+def minimum[ScalarT: to_number](
     input: onp.ToArrayND[ScalarT, ScalarT], labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
 ) -> onp.ArrayND[ScalarT]: ...
 @overload
@@ -491,11 +491,11 @@ def maximum[ArrayT: XPArray](
     input: ArrayT, labels: XPArray | None = None, index: onp.ToInt | XPArray | None = None
 ) -> ArrayT: ...
 @overload
-def maximum[ScalarT: npc.number | np.bool](
+def maximum[ScalarT: to_number](
     input: onp.ToArrayND[ScalarT, ScalarT], labels: onp.ToFloat | onp.ToFloatND | None = None, index: onp.ToInt | None = None
 ) -> ScalarT: ...
 @overload
-def maximum[ScalarT: npc.number | np.bool](
+def maximum[ScalarT: to_number](
     input: onp.ToArrayND[ScalarT, ScalarT], labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
 ) -> onp.ArrayND[ScalarT]: ...
 @overload
@@ -563,7 +563,7 @@ def extrema(
     index: onp.ToInt | None = None,
 ) -> _Extrema0D[np.complex128]: ...
 @overload
-def extrema[ScalarT: npc.number | np.bool](
+def extrema[ScalarT: to_number](
     input: _ArrayLike[ScalarT], labels: onp.ToFloat | onp.ToFloatND | None = None, index: onp.ToInt | None = None
 ) -> _Extrema0D[ScalarT]: ...
 @overload
@@ -579,7 +579,7 @@ def extrema(
     input: onp.ToJustComplex128 | onp.ToJustComplex128_ND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
 ) -> _ExtremaND[np.complex128]: ...
 @overload
-def extrema[ScalarT: npc.number | np.bool](
+def extrema[ScalarT: to_number](
     input: _ArrayLike[ScalarT], labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
 ) -> _ExtremaND[ScalarT]: ...
 @overload
@@ -587,7 +587,7 @@ def extrema(
     input: onp.ToComplex | onp.ToComplexND, labels: onp.ToFloat | onp.ToFloatND, index: onp.ToIntND
 ) -> _ExtremaND[Any]: ...
 @overload
-def extrema[ScalarT: npc.number | np.bool](
+def extrema[ScalarT: to_number](
     input: _ArrayLike[ScalarT], labels: onp.ToFloat | onp.ToFloatND | None = None, index: onp.ToInt | onp.ToIntND | None = None
 ) -> _Extrema0D[ScalarT] | _ExtremaND[ScalarT]: ...
 @overload

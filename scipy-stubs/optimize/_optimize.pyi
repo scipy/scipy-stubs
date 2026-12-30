@@ -12,7 +12,7 @@ import optype.numpy.compat as npc
 from ._linesearch import line_search_wolfe2 as line_search
 from ._typing import MethodAll, Solver
 from scipy._lib._util import _RichResult
-from scipy._typing import Float0D, Float1D, Float2D, Fn1, Fn2, JustAnyShape, ToFloat0D
+from scipy._typing import Float0D, Float1D, Float2D, Fn1, Fn2, JustAnyShape, ToFloat0D, to_number
 from scipy.sparse._base import _spbase
 from scipy.sparse.linalg import LinearOperator
 
@@ -50,7 +50,7 @@ type _DoesMap = Callable[[Callable[[Any], Any], Iterable[Any]], Iterable[Any]]
 type _Int1D = onp.Array1D[np.intp]
 type _ToFloatingND = onp.ArrayND[npc.floating | npc.integer | np.bool]
 type _ToHess = onp.ToFloat | onp.ToFloatND | _spbase[Any, tuple[int, int]] | LinearOperator[Any, tuple[int, int]]
-type _ToNumber1D = onp.Array1D[npc.number | np.bool]
+type _ToNumber1D = onp.Array1D[to_number]
 type _ToNumericND = onp.ArrayND[npc.number | np.bool | np.timedelta64 | np.object_]
 
 type _Args = tuple[object, ...]
@@ -723,7 +723,7 @@ def bracket(
 # rosenbrock
 
 @overload  # ?d  (workaround)
-def rosen(x: onp.ArrayND[npc.number | np.bool, JustAnyShape]) -> Any: ...
+def rosen(x: onp.ArrayND[to_number, JustAnyShape]) -> Any: ...
 @overload
 def rosen[ScalarT: npc.inexact](x: onp.Array1D[ScalarT]) -> ScalarT: ...
 @overload  # includes `~f64`, and before `>1d`  (workaround for pyrefly)

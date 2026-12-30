@@ -91,7 +91,7 @@ type Tuple3[T] = tuple[T, T, T]
 type Tuple4[T] = tuple[T, T, T, T]
 
 type ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
-type ToComplex0D = onp.ToComplex | onp.Array0D[npc.number | np.bool]
+type ToComplex0D = onp.ToComplex | onp.Array0D[to_number]
 
 type NoValueType = op.JustObject
 

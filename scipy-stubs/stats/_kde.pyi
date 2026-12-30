@@ -9,7 +9,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import ToFloatMax1D, ToFloatMax2D, to_float64
+from scipy._typing import ToFloatMax1D, ToFloatMax2D, to_float64, to_number
 
 __all__ = ["gaussian_kde"]
 
@@ -17,7 +17,7 @@ __all__ = ["gaussian_kde"]
 
 type _BWMethod = Literal["scott", "silverman"] | onp.ToFloat | Callable[[gaussian_kde], onp.ToFloat | onp.Array0D[to_float64]]
 
-_ScalarT_co = TypeVar("_ScalarT_co", bound=npc.number | np.bool, default=np.float64, covariant=True)
+_ScalarT_co = TypeVar("_ScalarT_co", bound=to_number, default=np.float64, covariant=True)
 
 ###
 
@@ -41,7 +41,7 @@ class gaussian_kde(Generic[_ScalarT_co]):
 
     #
     @overload  # <known scalar-type>
-    def __init__[ST: npc.number | np.bool](
+    def __init__[ST: to_number](
         self: gaussian_kde[ST],
         /,
         dataset: onp.ToArray1D[ST, ST] | onp.ToArray2D[ST, ST],

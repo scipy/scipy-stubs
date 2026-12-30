@@ -8,7 +8,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._ltisys import ZerosPolesGainContinuous, ZerosPolesGainDiscrete, dlti, lti
-from scipy._typing import ToComplexMax2D, ToFloatMax2D, XPArray
+from scipy._typing import ToComplexMax2D, ToFloatMax2D, XPArray, to_number
 
 __all__ = ["abcd_normalize", "cont2discrete", "ss2tf", "ss2zpk", "tf2ss", "zpk2ss"]
 
@@ -279,5 +279,5 @@ def cont2discrete(
 ) -> _DiscreteSS[np.complex128, np.complex64]: ...
 @overload  # (+complex; 4)
 def cont2discrete(
-    system: _ToSS[npc.number | np.bool, onp.ToComplex2D], dt: float, method: _DiscretizeMethod = "zoh", alpha: float | None = None
+    system: _ToSS[to_number, onp.ToComplex2D], dt: float, method: _DiscretizeMethod = "zoh", alpha: float | None = None
 ) -> _DiscreteSS[Any, Any]: ...

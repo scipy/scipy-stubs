@@ -6,7 +6,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from scipy._lib._ccallback import LowLevelCallable
-from scipy._typing import Fn1, XPArray
+from scipy._typing import Fn1, XPArray, to_number
 
 __all__ = [
     "affine_transform",
@@ -283,7 +283,7 @@ def map_coordinates[ArrayT: XPArray](
     prefilter: bool = True,
 ) -> ArrayT: ...
 @overload
-def map_coordinates[ScalarT: npc.number | np.bool](
+def map_coordinates[ScalarT: to_number](
     input: onp.ArrayND[ScalarT],
     coordinates: onp.ToFloatND,
     output: None = None,
@@ -397,7 +397,7 @@ def affine_transform[ArrayT: XPArray](
     prefilter: bool = True,
 ) -> ArrayT: ...
 @overload
-def affine_transform[ScalarT: npc.number | np.bool, ShapeT: tuple[int, ...]](
+def affine_transform[ScalarT: to_number, ShapeT: tuple[int, ...]](
     input: onp.ArrayND[ScalarT, ShapeT],
     matrix: onp.ToFloat1D | onp.ToFloat2D,
     offset: onp.ToFloat | onp.ToFloat1D = 0.0,
@@ -409,7 +409,7 @@ def affine_transform[ScalarT: npc.number | np.bool, ShapeT: tuple[int, ...]](
     prefilter: bool = True,
 ) -> onp.ArrayND[ScalarT, ShapeT]: ...
 @overload
-def affine_transform[ScalarT: npc.number | np.bool](
+def affine_transform[ScalarT: to_number](
     input: onp.ArrayND[ScalarT],
     matrix: onp.ToFloat1D | onp.ToFloat2D,
     offset: onp.ToFloat | onp.ToFloat1D = 0.0,

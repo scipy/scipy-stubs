@@ -14,21 +14,22 @@ from ._coo import coo_array, coo_matrix
 from ._data import _minmax_mixin
 from ._matrix import spmatrix
 from ._typing import _SeqMax2D, _ToIndices, _ToShape2D, _ToShapeND
+from scipy._typing import to_number
 
 __all__ = ["bsr_array", "bsr_matrix", "isspmatrix_bsr"]
 
 ###
 
-type _ToArray[ScalarT: npc.number | np.bool] = (
+type _ToArray[ScalarT: to_number] = (
     _spbase[ScalarT] | onp.CanArrayND[ScalarT] | Sequence[onp.CanArrayND[ScalarT]] | Sequence[Sequence[ScalarT]]
 )
-type _ToMatrix[ScalarT: npc.number | np.bool] = _ToArray[ScalarT] | Sequence[ScalarT]
+type _ToMatrix[ScalarT: to_number] = _ToArray[ScalarT] | Sequence[ScalarT]
 
-type _ToData2[ScalarT: npc.number | np.bool, IndexT] = tuple[
+type _ToData2[ScalarT: to_number, IndexT] = tuple[
     onp.ArrayND[ScalarT], onp.ArrayND[npc.integer | npc.floating] | tuple[_ToIndices, _ToIndices] | list[IndexT]
 ]
-type _ToData3[ScalarT: npc.number | np.bool] = tuple[onp.ArrayND[ScalarT], _ToIndices, _ToIndices]
-type _ToData[ScalarT: npc.number | np.bool, IndexT] = _ToData2[ScalarT, IndexT] | _ToData3[ScalarT]
+type _ToData3[ScalarT: to_number] = tuple[onp.ArrayND[ScalarT], _ToIndices, _ToIndices]
+type _ToData[ScalarT: to_number, IndexT] = _ToData2[ScalarT, IndexT] | _ToData3[ScalarT]
 
 type _ToAnyBSR = (
     tuple[SupportsIndex, ...]
@@ -38,7 +39,7 @@ type _ToAnyBSR = (
     | tuple[onp.ToComplex3D, _ToIndices, _ToIndices]
 )
 
-_ScalarT_co = TypeVar("_ScalarT_co", bound=npc.number | np.bool, default=Any, covariant=True)
+_ScalarT_co = TypeVar("_ScalarT_co", bound=to_number, default=Any, covariant=True)
 
 ###
 
@@ -95,7 +96,7 @@ class bsr_array(_bsr_base[_ScalarT_co], sparray[_ScalarT_co, tuple[int, int]], G
     def __assoc_stacked__(self, /) -> coo_array[_ScalarT_co, tuple[int, int]]: ...
     @override
     @type_check_only
-    def __assoc_stacked_as__[ScalarT: npc.number | np.bool](self, sctype: ScalarT, /) -> coo_array[ScalarT, tuple[int, int]]: ...
+    def __assoc_stacked_as__[ScalarT: to_number](self, sctype: ScalarT, /) -> coo_array[ScalarT, tuple[int, int]]: ...
     @override
     @type_check_only
     def __assoc_cs__(self, /) -> Self: ...
@@ -236,7 +237,7 @@ class bsr_matrix(_bsr_base[_ScalarT_co], spmatrix[_ScalarT_co], Generic[_ScalarT
     def __assoc_stacked__(self, /) -> coo_matrix[_ScalarT_co]: ...
     @override
     @type_check_only
-    def __assoc_stacked_as__[ScalarT: npc.number | np.bool](self, sctype: ScalarT, /) -> coo_matrix[ScalarT]: ...
+    def __assoc_stacked_as__[ScalarT: to_number](self, sctype: ScalarT, /) -> coo_matrix[ScalarT]: ...
     @override
     @type_check_only
     def __assoc_cs__(self, /) -> Self: ...

@@ -8,7 +8,7 @@ import numpy.typing as npt
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import CanStack, PyrightShapeND, ToFloatMaxND, ToShape, Tuple2, Tuple3, XPArray, to_floating
+from scipy._typing import CanStack, PyrightShapeND, ToFloatMaxND, ToShape, Tuple2, Tuple3, XPArray, to_floating, to_number
 
 __all__ = ["chirp", "gausspulse", "sawtooth", "square", "sweep_poly", "unit_impulse"]
 
@@ -212,7 +212,7 @@ def chirp(
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # fallback (known shape)
 def chirp[ShapeT: tuple[int, ...]](
-    t: onp.ArrayND[npc.number | np.bool, ShapeT],
+    t: onp.ArrayND[to_number, ShapeT],
     f0: onp.ToFloat,
     t1: onp.ToFloat,
     f1: onp.ToFloat,

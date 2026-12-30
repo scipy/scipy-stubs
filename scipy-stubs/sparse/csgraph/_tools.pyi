@@ -3,9 +3,8 @@ from typing import Any, Final, overload
 
 import numpy as np
 import optype.numpy as onp
-import optype.numpy.compat as npc
 
-from scipy._typing import to_floating
+from scipy._typing import to_floating, to_number
 from scipy.sparse import csc_array, csc_matrix, csr_array, csr_matrix, lil_array, lil_matrix, sparray, spmatrix
 from scipy.sparse._base import _spbase
 
@@ -29,7 +28,7 @@ def csgraph_from_masked(graph: onp.MArray2D[to_floating]) -> csr_array[np.float6
 
 #
 @overload
-def csgraph_masked_from_dense[ScalarT: npc.number | np.bool](
+def csgraph_masked_from_dense[ScalarT: to_number](
     graph: onp.ArrayND[ScalarT], null_value: int | None = 0, nan_null: bool = True, infinity_null: bool = True, copy: bool = True
 ) -> onp.MArray2D[ScalarT]: ...
 @overload

@@ -10,7 +10,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from scipy._lib._ccallback import LowLevelCallable
-from scipy._typing import Fn1, Fn2, ToShape, XPArray
+from scipy._typing import Fn1, Fn2, ToShape, XPArray, to_number
 
 __all__ = [
     "convolve",
@@ -43,13 +43,13 @@ __all__ = [
 type _Mode = Literal["reflect", "constant", "nearest", "mirror", "wrap", "grid-constant", "grid-mirror", "grid-wrap"]
 type _Modes = _Mode | Sequence[_Mode]
 type _Ints = onp.ToInt | onp.ToInt1D
-type _AnyOutput = onp.ArrayND[npc.number | np.bool] | onp.AnyDType
+type _AnyOutput = onp.ArrayND[to_number] | onp.AnyDType
 type _AnyDType = np.dtype[Any] | type[Any] | str  # no arrays
 
 type _FilterFunc1D = Fn2[onp.Array1D[np.float64], onp.Array1D[np.float64], Unused]
 type _FilterFuncND = Fn1[onp.Array1D[np.float64], onp.ToComplex | onp.ToComplexND]
 # workaround for https://github.com/python/mypy/issues/22723
-type _Derivative[DTypeT: np.dtype[np.bool | npc.number], _ScalarT: np.bool | npc.number] = (
+type _Derivative[DTypeT: np.dtype[to_number], _ScalarT: to_number] = (
     Callable[
         # (input, axis, output, mode, cval, *extra_arguments, **extra_keywords)
         Concatenate[np.ndarray[Any, DTypeT], int, onp.Array[Any, _ScalarT] | np.dtype[_ScalarT], _Mode, Any, ...],
@@ -58,10 +58,10 @@ type _Derivative[DTypeT: np.dtype[np.bool | npc.number], _ScalarT: np.bool | npc
     | Callable[[np.ndarray[Any, DTypeT], int, onp.Array[Any, _ScalarT] | np.dtype[_ScalarT], _Mode, Any], onp.ArrayND[Any] | None]
 )
 
-_ScalarT = TypeVar("_ScalarT", bound=np.bool | npc.number, default=Any)
+_ScalarT = TypeVar("_ScalarT", bound=to_number, default=Any)
 
 @type_check_only
-class _VectorizedFunc[InputT: np.bool | npc.signedinteger | npc.inexact, OutputT: np.bool | npc.number](Protocol):
+class _VectorizedFunc[InputT: np.bool | npc.signedinteger | npc.inexact, OutputT: to_number](Protocol):
     def __call__(self, input: onp.ArrayND[InputT], /, *, axis: tuple[int, ...]) -> onp.ArrayND[OutputT]: ...
 
 @type_check_only
@@ -88,7 +88,7 @@ def vectorized_filter[ArrayT: XPArray](
     batch_memory: onp.ToFloat = 1_073_741_824,
 ) -> ArrayT: ...
 @overload
-def vectorized_filter[InputT: np.bool | npc.signedinteger | npc.inexact, OutputT: np.bool | npc.number](
+def vectorized_filter[InputT: np.bool | npc.signedinteger | npc.inexact, OutputT: to_number](
     input: onp.ArrayND[InputT],
     function: _VectorizedFunc[InputT, OutputT],
     *,
@@ -128,7 +128,7 @@ def correlate1d[ArrayT: XPArray](
     origin: onp.ToInt = 0,
 ) -> ArrayT: ...
 @overload
-def correlate1d[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
+def correlate1d[ShapeT: tuple[int, ...], DTypeT: np.dtype[to_number]](
     input: nptc.CanArray[ShapeT, DTypeT],
     weights: onp.ToFloat1D,
     axis: SupportsIndex = -1,
@@ -201,7 +201,7 @@ def correlate[ArrayT: XPArray](
     axes: _Ints | None = None,
 ) -> ArrayT: ...
 @overload
-def correlate[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
+def correlate[ShapeT: tuple[int, ...], DTypeT: np.dtype[to_number]](
     input: nptc.CanArray[ShapeT, DTypeT],
     weights: onp.ToFloatND,
     output: None = None,
@@ -279,7 +279,7 @@ def convolve1d[ArrayT: XPArray](
     origin: onp.ToInt = 0,
 ) -> ArrayT: ...
 @overload
-def convolve1d[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
+def convolve1d[ShapeT: tuple[int, ...], DTypeT: np.dtype[to_number]](
     input: nptc.CanArray[ShapeT, DTypeT],
     weights: onp.ToFloat1D,
     axis: SupportsIndex = -1,
@@ -352,7 +352,7 @@ def convolve[ArrayT: XPArray](
     axes: _Ints | None = None,
 ) -> ArrayT: ...
 @overload
-def convolve[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
+def convolve[ShapeT: tuple[int, ...], DTypeT: np.dtype[to_number]](
     input: nptc.CanArray[ShapeT, DTypeT],
     weights: onp.ToFloatND,
     output: None = None,
@@ -428,7 +428,7 @@ def prewitt[ArrayT: XPArray](
     cval: onp.ToComplex = 0.0,
 ) -> ArrayT: ...
 @overload
-def prewitt[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
+def prewitt[ShapeT: tuple[int, ...], DTypeT: np.dtype[to_number]](
     input: nptc.CanArray[ShapeT, DTypeT],
     axis: SupportsIndex = -1,
     output: None = None,
@@ -486,7 +486,7 @@ def sobel[ArrayT: XPArray](
     cval: onp.ToComplex = 0.0,
 ) -> ArrayT: ...
 @overload
-def sobel[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
+def sobel[ShapeT: tuple[int, ...], DTypeT: np.dtype[to_number]](
     input: nptc.CanArray[ShapeT, DTypeT],
     axis: SupportsIndex = -1,
     output: None = None,
@@ -545,7 +545,7 @@ def laplace[ArrayT: XPArray](
     axes: _Ints | None = None,
 ) -> ArrayT: ...
 @overload
-def laplace[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
+def laplace[ShapeT: tuple[int, ...], DTypeT: np.dtype[to_number]](
     input: nptc.CanArray[ShapeT, DTypeT],
     output: None = None,
     mode: _Modes = "reflect",
@@ -612,7 +612,7 @@ def gaussian_laplace[ArrayT: XPArray](
     **kwargs: Unpack[_GaussianKwargs],
 ) -> ArrayT: ...
 @overload
-def gaussian_laplace[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
+def gaussian_laplace[ShapeT: tuple[int, ...], DTypeT: np.dtype[to_number]](
     input: nptc.CanArray[ShapeT, DTypeT],
     sigma: onp.ToFloat | onp.ToFloatND,
     output: None = None,
@@ -692,7 +692,7 @@ def generic_laplace[ArrayT: XPArray](
     axes: _Ints | None = None,
 ) -> ArrayT: ...
 @overload
-def generic_laplace[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
+def generic_laplace[ShapeT: tuple[int, ...], DTypeT: np.dtype[to_number]](
     input: nptc.CanArray[ShapeT, DTypeT],
     derivative2: _Derivative[DTypeT, Any],
     output: None = None,
@@ -777,7 +777,7 @@ def gaussian_gradient_magnitude[ArrayT: XPArray](
     **kwargs: Unpack[_GaussianKwargs],
 ) -> ArrayT: ...
 @overload
-def gaussian_gradient_magnitude[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
+def gaussian_gradient_magnitude[ShapeT: tuple[int, ...], DTypeT: np.dtype[to_number]](
     input: nptc.CanArray[ShapeT, DTypeT],
     sigma: onp.ToFloat | onp.ToFloatND,
     output: None = None,
@@ -857,7 +857,7 @@ def generic_gradient_magnitude[ArrayT: XPArray](
     axes: _Ints | None = None,
 ) -> ArrayT: ...
 @overload
-def generic_gradient_magnitude[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
+def generic_gradient_magnitude[ShapeT: tuple[int, ...], DTypeT: np.dtype[to_number]](
     input: nptc.CanArray[ShapeT, DTypeT],
     derivative: _Derivative[DTypeT, Any],
     output: None = None,
@@ -944,7 +944,7 @@ def gaussian_filter1d[ArrayT: XPArray](
     radius: onp.ToInt | None = None,
 ) -> ArrayT: ...
 @overload
-def gaussian_filter1d[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
+def gaussian_filter1d[ShapeT: tuple[int, ...], DTypeT: np.dtype[to_number]](
     input: nptc.CanArray[ShapeT, DTypeT],
     sigma: onp.ToFloat,
     axis: SupportsIndex = -1,
@@ -1037,7 +1037,7 @@ def gaussian_filter[ArrayT: XPArray](
     axes: _Ints | None = None,
 ) -> ArrayT: ...
 @overload
-def gaussian_filter[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
+def gaussian_filter[ShapeT: tuple[int, ...], DTypeT: np.dtype[to_number]](
     input: nptc.CanArray[ShapeT, DTypeT],
     sigma: onp.ToFloat | onp.ToFloatND,
     order: _Ints = 0,
@@ -1299,7 +1299,7 @@ def uniform_filter1d[ArrayT: XPArray](
     origin: onp.ToInt = 0,
 ) -> ArrayT: ...
 @overload
-def uniform_filter1d[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
+def uniform_filter1d[ShapeT: tuple[int, ...], DTypeT: np.dtype[to_number]](
     input: nptc.CanArray[ShapeT, DTypeT],
     size: SupportsIndex,
     axis: SupportsIndex = -1,
@@ -1372,7 +1372,7 @@ def uniform_filter[ArrayT: XPArray](
     axes: _Ints | None = None,
 ) -> ArrayT: ...
 @overload
-def uniform_filter[ShapeT: tuple[int, ...], DTypeT: np.dtype[np.bool | npc.number]](
+def uniform_filter[ShapeT: tuple[int, ...], DTypeT: np.dtype[to_number]](
     input: nptc.CanArray[ShapeT, DTypeT],
     size: _Ints = 3,
     output: None = None,

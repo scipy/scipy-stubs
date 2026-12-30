@@ -9,7 +9,7 @@ import optype.numpy.compat as npc
 
 from ._typing import QuadInfoDict, QuadOpts, QuadWeights
 from scipy._lib._ccallback import LowLevelCallable
-from scipy._typing import FloatLike, IntLike
+from scipy._typing import FloatLike, IntLike, to_number
 
 __all__ = ["IntegrationWarning", "dblquad", "nquad", "quad", "tplquad"]
 
@@ -18,7 +18,7 @@ _T_f_contra = TypeVar("_T_f_contra", contravariant=True, default=float)
 _BT_co = TypeVar("_BT_co", bound=bool, covariant=True, default=bool)
 
 type _FloatOrND = onp.ToFloat | onp.ArrayND[npc.floating | npc.integer | np.bool]
-type _ComplexOrND = onp.ToComplex | onp.ArrayND[npc.number | np.bool]
+type _ComplexOrND = onp.ToComplex | onp.ArrayND[to_number]
 
 # NOTE: Technically allowing `x: float64` here is type-unsafe. But in practice that isn't likely to be a problem at all.
 type _QuadFunc10[_T] = Callable[[float], _T] | Callable[[np.float64], _T] | LowLevelCallable

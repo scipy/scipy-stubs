@@ -24,9 +24,9 @@ type _AnyShape = tuple[int, int, *tuple[Any, ...]]
 type _FunMatVec = Callable[[onp.ArrayND[Any]], onp.ToComplexND]
 type _FunMatMat = Callable[[onp.Array2D[Any]], onp.ToComplexND]
 
-_SCT_co = TypeVar("_SCT_co", bound=npc.number | np.bool, default=Any, covariant=True)
-_SCT1_co = TypeVar("_SCT1_co", bound=npc.number | np.bool, default=Any, covariant=True)
-_SCT2_co = TypeVar("_SCT2_co", bound=npc.number | np.bool, default=_SCT1_co, covariant=True)
+_SCT_co = TypeVar("_SCT_co", bound=to_number, default=Any, covariant=True)
+_SCT1_co = TypeVar("_SCT1_co", bound=to_number, default=Any, covariant=True)
+_SCT2_co = TypeVar("_SCT2_co", bound=to_number, default=_SCT1_co, covariant=True)
 _ShapeT_co = TypeVar("_ShapeT_co", bound=_Shape, default=_AnyShape, covariant=True)
 _LinearOperatorT_co = TypeVar("_LinearOperatorT_co", bound=LinearOperator[Any, Any], covariant=True)
 

@@ -6,6 +6,8 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import to_number
+
 ###
 
 type _rcond = float  # ruff: ignore[snake-case-type-alias]
@@ -388,7 +390,7 @@ class _function_gelsd_cz[CT: np.generic, RT: np.generic](Protocol):
         self,
         /,
         a: onp.ToComplexStrict2D,
-        b: onp.ArrayND[npc.number | np.bool, ShapeT],
+        b: onp.ArrayND[to_number, ShapeT],
         lwork: int,
         size_rwork: int,
         size_iwork: int,
@@ -445,7 +447,7 @@ class _function_gelss_cz[CT: np.generic, RT: np.generic](Protocol):
         self,
         /,
         a: onp.ToComplexStrict2D,
-        b: onp.ArrayND[npc.number | np.bool, ShapeT],
+        b: onp.ArrayND[to_number, ShapeT],
         *,
         cond: onp.ToFloat = -1.0,
         lwork: int = ...,  # = max(2 * minmn + max(maxmn, nrhs), 1)
@@ -1472,7 +1474,7 @@ class _function_hesv[ST: np.generic](Protocol):
         self,
         /,
         a: onp.ToComplexStrict2D,
-        b: onp.ArrayND[npc.number | np.bool, ShapeT],
+        b: onp.ArrayND[to_number, ShapeT],
         *,
         lwork: int = ...,  # = max(n, 1)
         lower: int = 0,
@@ -1586,7 +1588,7 @@ class _function_hetrs[ST: np.generic](Protocol):
         /,
         a: onp.ToComplexStrict2D,
         ipiv: onp.ToIntStrict1D,
-        b: onp.ArrayND[npc.number | np.bool, ShapeT],
+        b: onp.ArrayND[to_number, ShapeT],
         *,
         lower: int = 0,
         overwrite_b: int = 0,
@@ -2313,7 +2315,7 @@ class _function_pttrs_cz[CT: np.generic](Protocol):
         /,
         d: onp.ToFloatStrict1D,
         e: onp.ToComplexStrict1D,
-        b: onp.ArrayND[npc.number | np.bool, ShapeT],
+        b: onp.ArrayND[to_number, ShapeT],
         *,
         lower: int = 0,
         overwrite_b: int = 0,

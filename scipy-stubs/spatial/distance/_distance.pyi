@@ -7,7 +7,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import Fn2, JustAnyShape, ToFloat0D, ToFloatJustND, XPArray
+from scipy._typing import Fn2, JustAnyShape, ToFloat0D, ToFloatJustND, XPArray, to_number
 
 __all__ = [
     "braycurtis",
@@ -90,7 +90,7 @@ type _Metric = _MetricName | _MetricNameMinkowski | _MetricNameSEuclidean | _Met
 
 type _Force = Literal["NO", "No", "no", "TOMATRIX", "ToMatrix", "tomatrix", "TOVECTOR", "ToVector", "tovector"]
 
-type _ToComplexJustND = onp.ArrayND[npc.number | np.bool, JustAnyShape]
+type _ToComplexJustND = onp.ArrayND[to_number, JustAnyShape]
 type _ToAnyJustND = onp.ArrayND[np.generic, JustAnyShape]
 type _ToAnyStrict1D = onp.ToArrayStrict1D[complex | bytes | str, np.generic]
 type _ToAnyND = onp.ToArrayND[complex | bytes | str, np.generic]
@@ -228,7 +228,7 @@ def pdist(
 @overload  # array API
 def squareform[ArrayT: XPArray](X: ArrayT, force: _Force = "no", checks: bool = True) -> ArrayT: ...
 @overload  # ?d T@(bool | number)
-def squareform[ScalarT: npc.number | np.bool](
+def squareform[ScalarT: to_number](
     X: onp.ArrayND[ScalarT, JustAnyShape], force: _Force = "no", checks: bool = True
 ) -> onp.ArrayND[ScalarT]: ...
 @overload  # 1d +int
@@ -238,7 +238,7 @@ def squareform(X: list[float], force: _Force = "no", checks: bool = True) -> onp
 @overload  # 1d ~complex
 def squareform(X: list[complex], force: _Force = "no", checks: bool = True) -> onp.Array2D[np.complex128]: ...
 @overload  # 1d T@(bool | number)
-def squareform[ScalarT: npc.number | np.bool](
+def squareform[ScalarT: to_number](
     X: onp.ToArrayStrict1D[ScalarT, ScalarT], force: _Force = "no", checks: bool = True
 ) -> onp.Array2D[ScalarT]: ...
 @overload  # 2d +int
@@ -248,7 +248,7 @@ def squareform(X: Sequence[list[float]], force: _Force = "no", checks: bool = Tr
 @overload  # 2d ~complex
 def squareform(X: Sequence[list[complex]], force: _Force = "no", checks: bool = True) -> onp.Array1D[np.complex128]: ...
 @overload  # 2d T@(bool | number)
-def squareform[ScalarT: npc.number | np.bool](
+def squareform[ScalarT: to_number](
     X: onp.ToArrayStrict2D[ScalarT, ScalarT], force: _Force = "no", checks: bool = True
 ) -> onp.Array1D[ScalarT]: ...
 @overload  # fallback

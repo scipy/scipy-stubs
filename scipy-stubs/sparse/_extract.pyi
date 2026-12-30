@@ -4,7 +4,6 @@ from typing_extensions import TypeVar, deprecated
 
 import numpy as np
 import optype.numpy as onp
-import optype.numpy.compat as npc
 
 from ._base import _spbase, sparray
 from ._bsr import bsr_array, bsr_matrix
@@ -16,16 +15,15 @@ from ._dok import dok_array, dok_matrix
 from ._lil import lil_array, lil_matrix
 from ._matrix import spmatrix
 from ._typing import _Format
+from scipy._typing import to_number
 
 __all__ = ["find", "tril", "triu"]
 
 ###
 
-type _ToDense[ScalarT: npc.number | np.bool] = (
-    onp.CanArrayND[ScalarT] | Seq[ScalarT] | Seq[Seq[ScalarT] | onp.CanArrayND[ScalarT]]
-)
+type _ToDense[ScalarT: to_number] = onp.CanArrayND[ScalarT] | Seq[ScalarT] | Seq[Seq[ScalarT] | onp.CanArrayND[ScalarT]]
 
-_SCT = TypeVar("_SCT", bound=npc.number | np.bool, default=Any)
+_SCT = TypeVar("_SCT", bound=to_number, default=Any)
 
 ###
 
