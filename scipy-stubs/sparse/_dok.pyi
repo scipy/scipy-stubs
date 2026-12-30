@@ -29,18 +29,12 @@ from ._coo import coo_array, coo_matrix
 from ._csr import csr_array, csr_matrix
 from ._index import IndexMixin
 from ._matrix import spmatrix
-from ._typing import _ToShape1D, _ToShape2D, _ToShapeND
+from ._typing import _1D, _2D, _NeitherD, _ToShape1D, _ToShape2D, _ToShapeND
 from scipy._typing import ShapeND, to_number
 
 __all__ = ["dok_array", "dok_matrix", "isspmatrix_dok"]
 
 ###
-
-type _1D = tuple[int]  # ruff: ignore[snake-case-type-alias]
-type _2D = tuple[int, int]  # ruff: ignore[snake-case-type-alias]
-
-# workaround for the typing-spec non-conformance regarding overload behavior of mypy and pyright
-type _NoD = tuple[Never] | tuple[Never, Never]
 
 type _ToMatrix[ST: to_number] = _spbase[ST] | onp.CanArrayND[ST] | Sequence[onp.CanArrayND[ST]] | _ToMatrixPy[ST]
 type _ToMatrixPy[T] = Sequence[T] | Sequence[Sequence[T]]
@@ -98,7 +92,7 @@ class _dok_base(  # pyright: ignore[reportIncompatibleMethodOverride]  # ty:igno
     # See the relevant comment in `sparse._base._spbase` for more information.
     @overload
     @type_check_only
-    def __assoc_key__(self: _dok_base[Any, _NoD], key: Any, /) -> None: ...
+    def __assoc_key__(self: _dok_base[Any, _NeitherD], key: Any, /) -> None: ...
     @overload
     @type_check_only
     def __assoc_key__(self: _dok_base[Any, _1D], key: _ToKey1D, /) -> None: ...

@@ -1,5 +1,5 @@
 from collections.abc import Sequence
-from typing import Any, ClassVar, Generic, Literal, Never, Self, SupportsIndex, overload, override, type_check_only
+from typing import Any, ClassVar, Generic, Literal, Self, SupportsIndex, overload, override, type_check_only
 from typing_extensions import TypeIs, TypeVar, deprecated
 
 import numpy as np
@@ -12,15 +12,12 @@ from ._base import _spbase, sparray
 from ._compressed import _cs_matrix
 from ._csc import csc_array, csc_matrix
 from ._matrix import spmatrix
-from ._typing import _ToIndices, _ToShape1D, _ToShape2D, _ToShapeND
+from ._typing import _NeitherD, _ToIndices, _ToShape1D, _ToShape2D, _ToShapeND
 from scipy._typing import to_number
 
 __all__ = ["csr_array", "csr_matrix", "isspmatrix_csr"]
 
 ###
-
-# workaround for the typing-spec non-conformance regarding overload behavior of mypy and pyright
-type _NeitherD = tuple[Never] | tuple[Never, Never]
 
 type _ToMatrixPy[T] = list[T] | list[list[T]]
 type _ToMatrix[ST: to_number] = _spbase[ST] | onp.CanArrayND[ST] | list[onp.ArrayND[ST]] | _ToMatrixPy[ST]
