@@ -8,6 +8,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import ToFloat0D
 from scipy.sparse._base import _spbase
 from scipy.sparse.linalg import LinearOperator
 
@@ -38,12 +39,11 @@ type _KrylovMethod = Literal["lgmres", "gmres", "bicgstab", "cgs", "minres", "tf
 type _ReductionMethod = Literal["restart", "simple", "svd"] | tuple[Literal["svd"], int]
 type _LineSearch = Literal["armijo", "wolfe"]
 
-type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
 type _TolNorm = (
-    Callable[[onp.Array1D[np.float64]], _ToFloat0D]
-    | Callable[[onp.Array1D[np.float32]], _ToFloat0D]
-    | Callable[[onp.Array1D[np.complex128]], _ToFloat0D]
-    | Callable[[onp.Array1D[np.complex64]], _ToFloat0D]
+    Callable[[onp.Array1D[np.float64]], ToFloat0D]
+    | Callable[[onp.Array1D[np.float32]], ToFloat0D]
+    | Callable[[onp.Array1D[np.complex128]], ToFloat0D]
+    | Callable[[onp.Array1D[np.complex64]], ToFloat0D]
 )  # fmt: skip
 
 type _Callback = (

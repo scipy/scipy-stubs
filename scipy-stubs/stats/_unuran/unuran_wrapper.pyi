@@ -4,39 +4,36 @@ from typing_extensions import TypeVar, disjoint_base
 
 import numpy as np
 import optype.numpy as onp
-import optype.numpy.compat as npc
 
 import scipy.stats as stats
-from scipy._typing import ToShape
+from scipy._typing import ToFloat0D, ToShape
 
 __all__ = ["DiscreteAliasUrn", "NumericalInversePolynomial", "TransformedDensityRejection", "UNURANError"]
-
-type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
 
 @type_check_only
 class _HasPMF(Protocol):
     @property
-    def pmf(self, /) -> Callable[..., _ToFloat0D]: ...
+    def pmf(self, /) -> Callable[..., ToFloat0D]: ...
 
 @type_check_only
 class _HasPDF(Protocol):
     @property
-    def pdf(self, /) -> Callable[..., _ToFloat0D]: ...
+    def pdf(self, /) -> Callable[..., ToFloat0D]: ...
 
 @type_check_only
 class _HasLogPDF(Protocol):
     @property
-    def logpdf(self, /) -> Callable[..., _ToFloat0D]: ...
+    def logpdf(self, /) -> Callable[..., ToFloat0D]: ...
 
 @type_check_only
 class _HasCDF(Protocol):
     @property
-    def cdf(self, /) -> Callable[..., _ToFloat0D]: ...
+    def cdf(self, /) -> Callable[..., ToFloat0D]: ...
 
 @type_check_only
 class _TDRDist(_HasPDF, Protocol):
     @property
-    def dpdf(self, /) -> Callable[..., _ToFloat0D]: ...
+    def dpdf(self, /) -> Callable[..., ToFloat0D]: ...
 
 @type_check_only
 class _PPFMethodMixin:

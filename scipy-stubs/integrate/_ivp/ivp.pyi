@@ -9,7 +9,7 @@ import optype.numpy.compat as npc
 from .base import DenseOutput, OdeSolver
 from .common import OdeSolution
 from scipy._lib._util import _RichResult
-from scipy._typing import ToComplexMax1D, ToFloatMax1D
+from scipy._typing import ToComplexMax1D, ToFloat0D, ToFloatMax1D
 from scipy.sparse._typing import _Sparse2D
 
 ###
@@ -22,8 +22,8 @@ type _FuncSol[Inexact64T: npc.inexact64] = (
     | Callable[[float], onp.ArrayND[Inexact64T]]
 )  # fmt: skip
 type _FuncEvent[Inexact64T: npc.inexact64, *Ts] = (
-    Callable[[np.float64, onp.ArrayND[Inexact64T], *Ts], _ToFloat0D]
-    | Callable[[float, onp.ArrayND[Inexact64T], *Ts], _ToFloat0D]
+    Callable[[np.float64, onp.ArrayND[Inexact64T], *Ts], ToFloat0D]
+    | Callable[[float, onp.ArrayND[Inexact64T], *Ts], ToFloat0D]
 )  # fmt: skip
 type _Events[Inexact64T: npc.inexact64, *Ts] = (
     Sequence[_FuncEvent[Inexact64T, *Ts]]
@@ -36,8 +36,8 @@ type _FuncArgs[FloatT: _Float, Inexact64T: npc.inexact64, OutT] = (
     | Callable[Concatenate[FloatT, onp.Array2D[Inexact64T], ...], OutT]
 )  # fmt: skip
 type _FuncEventArgs[Inexact64T: npc.inexact64] = (
-    Callable[Concatenate[np.float64, onp.ArrayND[Inexact64T], ...], _ToFloat0D]
-    | Callable[Concatenate[float, onp.ArrayND[Inexact64T], ...], _ToFloat0D]
+    Callable[Concatenate[np.float64, onp.ArrayND[Inexact64T], ...], ToFloat0D]
+    | Callable[Concatenate[float, onp.ArrayND[Inexact64T], ...], ToFloat0D]
 )  # fmt: skip
 type _EventsArgs[Inexact64T: npc.inexact64] = (
     Sequence[_FuncEventArgs[Inexact64T]]
@@ -49,8 +49,6 @@ type _Float1D = onp.Array1D[np.float64]
 type _Float2D = onp.Array2D[np.float64]
 type _Complex1D = onp.Array1D[np.complex128]
 type _Complex2D = onp.Array2D[np.complex128]
-
-type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool]
 
 type _ToJac = onp.ToComplex2D | _Sparse2D[npc.number]
 type _Jac[FloatT: _Float] = Callable[Concatenate[FloatT, onp.Array1D, ...], _ToJac | onp.ToFloat]

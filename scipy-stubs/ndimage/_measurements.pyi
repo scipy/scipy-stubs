@@ -6,7 +6,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 from numpy._typing import _ArrayLike, _DTypeLike
 
-from scipy._typing import XPArray
+from scipy._typing import ToComplex0D, XPArray
 
 __all__ = [
     "center_of_mass",
@@ -34,7 +34,6 @@ __all__ = [
 type __Func1[T] = Callable[[onp.Array1D[Any]], T]
 type __Func2[T] = Callable[[onp.Array1D[Any], onp.Array1D[np.intp]], T]
 type _ComprehensionFunc[T] = __Func1[T] | __Func2[T]
-type _ToComplex0D = onp.ToComplex | onp.Array0D[npc.number | np.bool]
 
 type _Idx0D = tuple[np.intp, ...]
 type _IdxND = list[_Idx0D]
@@ -122,7 +121,7 @@ def labeled_comprehension[ScalarT: npc.number | np.bool](
     input: onp.ToComplex | onp.ToComplexND,
     labels: onp.ToComplex | onp.ToComplexND,
     index: onp.ToInt,
-    func: _ComprehensionFunc[_ToComplex0D],
+    func: _ComprehensionFunc[ToComplex0D],
     out_dtype: _DTypeLike[ScalarT],
     default: onp.ToFloat | None,
     pass_positions: bool = False,
@@ -132,7 +131,7 @@ def labeled_comprehension[ScalarT: npc.number | np.bool](
     input: onp.ToComplex | onp.ToComplexND,
     labels: onp.ToComplex | onp.ToComplexND,
     index: onp.ToIntND,
-    func: _ComprehensionFunc[_ToComplex0D],
+    func: _ComprehensionFunc[ToComplex0D],
     out_dtype: _DTypeLike[ScalarT],
     default: onp.ToFloat | None,
     pass_positions: bool = False,
@@ -142,7 +141,7 @@ def labeled_comprehension(
     input: onp.ToComplex | onp.ToComplexND,
     labels: onp.ToComplex | onp.ToComplexND,
     index: onp.ToInt,
-    func: _ComprehensionFunc[_ToComplex0D],
+    func: _ComprehensionFunc[ToComplex0D],
     out_dtype: onp.AnyIntPDType,
     default: onp.ToInt,
     pass_positions: bool = False,
@@ -152,7 +151,7 @@ def labeled_comprehension(
     input: onp.ToComplex | onp.ToComplexND,
     labels: onp.ToComplex | onp.ToComplexND,
     index: onp.ToIntND,
-    func: _ComprehensionFunc[_ToComplex0D],
+    func: _ComprehensionFunc[ToComplex0D],
     out_dtype: onp.AnyIntPDType,
     default: onp.ToInt,
     pass_positions: bool = False,
@@ -162,7 +161,7 @@ def labeled_comprehension(
     input: onp.ToComplex | onp.ToComplexND,
     labels: onp.ToComplex | onp.ToComplexND,
     index: onp.ToInt,
-    func: _ComprehensionFunc[_ToComplex0D],
+    func: _ComprehensionFunc[ToComplex0D],
     out_dtype: onp.AnyFloat64DType | None,
     default: onp.ToFloat | None,
     pass_positions: bool = False,
@@ -172,7 +171,7 @@ def labeled_comprehension(
     input: onp.ToComplex | onp.ToComplexND,
     labels: onp.ToComplex | onp.ToComplexND,
     index: onp.ToIntND,
-    func: _ComprehensionFunc[_ToComplex0D],
+    func: _ComprehensionFunc[ToComplex0D],
     out_dtype: onp.AnyFloat64DType | None,
     default: onp.ToFloat | None,
     pass_positions: bool = False,
@@ -182,7 +181,7 @@ def labeled_comprehension(
     input: onp.ToComplex | onp.ToComplexND,
     labels: onp.ToComplex | onp.ToComplexND,
     index: onp.ToInt,
-    func: _ComprehensionFunc[_ToComplex0D],
+    func: _ComprehensionFunc[ToComplex0D],
     out_dtype: onp.AnyComplex128DType,
     default: onp.ToComplex | None,
     pass_positions: bool = False,
@@ -192,7 +191,7 @@ def labeled_comprehension(
     input: onp.ToComplex | onp.ToComplexND,
     labels: onp.ToComplex | onp.ToComplexND,
     index: onp.ToIntND,
-    func: _ComprehensionFunc[_ToComplex0D],
+    func: _ComprehensionFunc[ToComplex0D],
     out_dtype: onp.AnyComplex128DType,
     default: onp.ToComplex | None,
     pass_positions: bool = False,
