@@ -9,16 +9,13 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from scipy._typing import to_integer
-from scipy.sparse._base import _spbase
-from scipy.sparse.linalg import LinearOperator
+from scipy.sparse._typing import _ToLinearOperator
 
 __all__ = ["lgmres"]
 
 ###
 
 type _Inexact = npc.inexact64 | npc.inexact32
-
-type _ToLinearOperator[_ScalarT: npc.number | np.bool] = onp.CanArrayND[_ScalarT] | _spbase[_ScalarT] | LinearOperator[_ScalarT]
 
 type _Callback[_ScalarT: npc.number | np.bool] = Callable[[onp.Array1D[_ScalarT]], Unused]
 
