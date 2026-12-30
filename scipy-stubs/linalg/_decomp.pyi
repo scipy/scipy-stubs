@@ -7,6 +7,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 import optype.typing as opt
 
+from ._typing import AsC64ND, AsF32ND
 from scipy._typing import AsF64ND, XPArray
 
 __all__ = [
@@ -25,8 +26,6 @@ __all__ = [
 # input types
 
 type _ToBoolF16ND = onp.ToArrayND[Never, np.bool | np.float16]
-type _ToF32ND = onp.ToArrayND[Never, npc.floating32 | npc.integer16 | npc.integer8]
-type _ToC64ND = onp.ToArrayND[Never, npc.inexact32 | npc.integer16 | npc.integer8]
 type _ToC128ND = onp.ToArrayND[complex, npc.integer32 | npc.number64]
 type _ToInexact80ND = onp.ToArrayND[Never, npc.inexact80]
 
@@ -106,7 +105,7 @@ def eig[ArrayT: XPArray](
 @overload  # +c128, +complex | None, right: False
 def eig(
     a: _ToC128ND,
-    b: _ToC64ND | _ToC128ND | None = None,
+    b: AsC64ND | _ToC128ND | None = None,
     left: onp.ToFalse = False,
     *,
     right: onp.ToFalse,
@@ -117,8 +116,8 @@ def eig(
 ) -> onp.ArrayND[np.complex128]: ...
 @overload  # +c64, +c64 | None, right: False
 def eig(
-    a: _ToC64ND,
-    b: _ToC64ND | None = None,
+    a: AsC64ND,
+    b: AsC64ND | None = None,
     left: onp.ToFalse = False,
     *,
     right: onp.ToFalse,
@@ -142,7 +141,7 @@ def eig(
 ) -> onp.ArrayND[np.complex64]: ...
 @overload  # +complex, +c128, right: False
 def eig(
-    a: _ToC64ND | _ToC128ND,
+    a: AsC64ND | _ToC128ND,
     b: _ToC128ND,
     left: onp.ToFalse = False,
     *,
@@ -193,7 +192,7 @@ def eig(
 @overload  # +c128, +complex | None
 def eig(
     a: _ToC128ND,
-    b: _ToC64ND | _ToC128ND | None = None,
+    b: AsC64ND | _ToC128ND | None = None,
     left: onp.ToFalse = False,
     right: onp.ToTrue = True,
     overwrite_a: bool = False,
@@ -203,8 +202,8 @@ def eig(
 ) -> tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]]: ...
 @overload  # +c64, +c64 | None
 def eig(
-    a: _ToC64ND,
-    b: _ToC64ND | None = None,
+    a: AsC64ND,
+    b: AsC64ND | None = None,
     left: onp.ToFalse = False,
     right: onp.ToTrue = True,
     overwrite_a: bool = False,
@@ -226,7 +225,7 @@ def eig(
 ) -> tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.complex64]]: ...
 @overload  # +complex, +c128
 def eig(
-    a: _ToC64ND | _ToC128ND,
+    a: AsC64ND | _ToC128ND,
     b: _ToC128ND,
     left: onp.ToFalse = False,
     right: onp.ToTrue = True,
@@ -273,7 +272,7 @@ def eig(
 @overload  # +c128, +complex | None, left: True, right: False
 def eig(
     a: _ToC128ND,
-    b: _ToC64ND | _ToC128ND | None = None,
+    b: AsC64ND | _ToC128ND | None = None,
     *,
     left: onp.ToTrue,
     right: onp.ToFalse,
@@ -284,8 +283,8 @@ def eig(
 ) -> tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]]: ...
 @overload  # +c64, +c64 | None, left: True, right: False
 def eig(
-    a: _ToC64ND,
-    b: _ToC64ND | None = None,
+    a: AsC64ND,
+    b: AsC64ND | None = None,
     *,
     left: onp.ToTrue,
     right: onp.ToFalse,
@@ -309,7 +308,7 @@ def eig(
 ) -> tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.complex64]]: ...
 @overload  # +complex, +c128, left: True, right: False
 def eig(
-    a: _ToC64ND | _ToC128ND,
+    a: AsC64ND | _ToC128ND,
     b: _ToC128ND,
     *,
     left: onp.ToTrue,
@@ -360,7 +359,7 @@ def eig(
 @overload  # +c128, +complex | None, left: True
 def eig(
     a: _ToC128ND,
-    b: _ToC64ND | _ToC128ND | None = None,
+    b: AsC64ND | _ToC128ND | None = None,
     *,
     left: onp.ToTrue,
     right: onp.ToTrue = True,
@@ -371,8 +370,8 @@ def eig(
 ) -> tuple[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]]: ...
 @overload  # +c64, +c64 | None, left: True
 def eig(
-    a: _ToC64ND,
-    b: _ToC64ND | None = None,
+    a: AsC64ND,
+    b: AsC64ND | None = None,
     *,
     left: onp.ToTrue,
     right: onp.ToTrue = True,
@@ -396,7 +395,7 @@ def eig(
 ) -> tuple[onp.ArrayND[np.complex64], onp.ArrayND[np.complex64], onp.ArrayND[np.complex64]]: ...
 @overload  # +complex, +c128, left: True
 def eig(
-    a: _ToC64ND | _ToC128ND,
+    a: AsC64ND | _ToC128ND,
     b: _ToC128ND,
     *,
     left: onp.ToTrue,
@@ -479,7 +478,7 @@ def eigh[ArrayT: XPArray](
 @overload  # +f64, +float | None
 def eigh(
     a: AsF64ND,
-    b: AsF64ND | _ToF32ND | None = None,
+    b: AsF64ND | AsF32ND | None = None,
     *,
     lower: bool = True,
     eigvals_only: Literal[False] = False,
@@ -493,8 +492,8 @@ def eigh(
 ) -> tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]: ...
 @overload  # +f32, +f32 | None
 def eigh(
-    a: _ToF32ND,
-    b: _ToF32ND | None = None,
+    a: AsF32ND,
+    b: AsF32ND | None = None,
     *,
     lower: bool = True,
     eigvals_only: Literal[False] = False,
@@ -805,7 +804,7 @@ def eigh(
 @overload  # +c128, +complex | None, eigvals_only: True
 def eigh(
     a: _ToC128ND,
-    b: _ToC64ND | _ToC128ND | None = None,
+    b: AsC64ND | _ToC128ND | None = None,
     *,
     lower: bool = True,
     eigvals_only: Literal[True],
@@ -1230,7 +1229,7 @@ def eigvals[ArrayT: XPArray](
 @overload  # +c128, +complex | None
 def eigvals(
     a: _ToC128ND,
-    b: _ToC64ND | _ToC128ND | None = None,
+    b: AsC64ND | _ToC128ND | None = None,
     overwrite_a: bool = False,
     overwrite_b: bool = False,
     check_finite: bool = True,
@@ -1342,7 +1341,7 @@ def eigvalsh[ArrayT: XPArray](
 @overload  # +c128, +complex | None
 def eigvalsh(
     a: _ToC128ND,
-    b: _ToC64ND | _ToC128ND | None = None,
+    b: AsC64ND | _ToC128ND | None = None,
     *,
     lower: bool = True,
     overwrite_a: bool = False,
@@ -1662,7 +1661,7 @@ def eigvalsh_tridiagonal[ArrayT: XPArray](
 @overload  # +f64, +float
 def eigvalsh_tridiagonal(
     d: AsF64ND,
-    e: AsF64ND | _ToF32ND,
+    e: AsF64ND | AsF32ND,
     select: _SelectA = "a",
     select_range: _SelectRange | None = None,
     check_finite: bool = True,
@@ -1672,7 +1671,7 @@ def eigvalsh_tridiagonal(
 @overload  # +f64, +float, select: "v"
 def eigvalsh_tridiagonal(
     d: AsF64ND,
-    e: AsF64ND | _ToF32ND,
+    e: AsF64ND | AsF32ND,
     select: _SelectV,
     select_range: _SelectRange,
     check_finite: bool = True,
@@ -1682,7 +1681,7 @@ def eigvalsh_tridiagonal(
 @overload  # +f64, +float, select: "i"
 def eigvalsh_tridiagonal(
     d: AsF64ND,
-    e: AsF64ND | _ToF32ND,
+    e: AsF64ND | AsF32ND,
     select: _SelectI,
     select_range: _SelectRangeI,
     check_finite: bool = True,
@@ -1691,8 +1690,8 @@ def eigvalsh_tridiagonal(
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # +f32, +f32
 def eigvalsh_tridiagonal(
-    d: _ToF32ND,
-    e: _ToF32ND,
+    d: AsF32ND,
+    e: AsF32ND,
     select: _SelectA = "a",
     select_range: _SelectRange | None = None,
     check_finite: bool = True,
@@ -1712,8 +1711,8 @@ def eigvalsh_tridiagonal(
 ) -> onp.ArrayND[np.float32]: ...
 @overload  # +f32, +f32, select: "v"
 def eigvalsh_tridiagonal(
-    d: _ToF32ND,
-    e: _ToF32ND,
+    d: AsF32ND,
+    e: AsF32ND,
     select: _SelectV,
     select_range: _SelectRange,
     check_finite: bool = True,
@@ -1733,8 +1732,8 @@ def eigvalsh_tridiagonal(
 ) -> onp.ArrayND[np.float32]: ...
 @overload  # +f32, +f32, select: "i"
 def eigvalsh_tridiagonal(
-    d: _ToF32ND,
-    e: _ToF32ND,
+    d: AsF32ND,
+    e: AsF32ND,
     select: _SelectI,
     select_range: _SelectRangeI,
     check_finite: bool = True,
@@ -1971,7 +1970,7 @@ def eigh_tridiagonal[ArrayT: XPArray](
 @overload  # +f64, +float
 def eigh_tridiagonal(
     d: AsF64ND,
-    e: AsF64ND | _ToF32ND,
+    e: AsF64ND | AsF32ND,
     eigvals_only: Literal[False] = False,
     select: _Select = "a",
     select_range: _SelectRange | None = None,
@@ -1982,7 +1981,7 @@ def eigh_tridiagonal(
 @overload  # +f64, +float, eigvals_only: True
 def eigh_tridiagonal(
     d: AsF64ND,
-    e: AsF64ND | _ToF32ND,
+    e: AsF64ND | AsF32ND,
     eigvals_only: Literal[True],
     select: _Select = "a",
     select_range: _SelectRange | None = None,
@@ -1992,8 +1991,8 @@ def eigh_tridiagonal(
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # +f32, +f32
 def eigh_tridiagonal(
-    d: _ToF32ND,
-    e: _ToF32ND,
+    d: AsF32ND,
+    e: AsF32ND,
     eigvals_only: Literal[False] = False,
     select: _Select = "a",
     select_range: _SelectRange | None = None,
@@ -2015,8 +2014,8 @@ def eigh_tridiagonal(
 ) -> tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32]]: ...
 @overload  # +f32, +f32, eigvals_only: True
 def eigh_tridiagonal(
-    d: _ToF32ND,
-    e: _ToF32ND,
+    d: AsF32ND,
+    e: AsF32ND,
     eigvals_only: Literal[True],
     select: _Select = "a",
     select_range: _SelectRange | None = None,

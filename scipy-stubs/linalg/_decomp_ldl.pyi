@@ -7,15 +7,13 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from ._typing import as_c128, as_f64
 from scipy._typing import XPArray
 
 __all__ = ["ldl"]
 
 type _Int1D = onp.Array1D[np.int32]
 type _IntND = onp.ArrayND[np.int32]
-
-type _as_f64 = npc.floating64 | npc.floating80 | npc.integer64 | npc.integer32  # ruff: ignore[snake-case-type-alias]
-type _as_c128 = npc.complexfloating160 | npc.complexfloating128  # ruff: ignore[snake-case-type-alias]
 
 ###
 
@@ -25,7 +23,7 @@ def ldl[ArrayT: XPArray](
 ) -> tuple[ArrayT, ArrayT, ArrayT]: ...
 @overload  # 2d: -> float64
 def ldl(
-    A: onp.ToArrayStrict2D[float, _as_f64],
+    A: onp.ToArrayStrict2D[float, as_f64],
     lower: onp.ToBool = True,
     hermitian: bool = True,
     overwrite_a: bool = False,
@@ -41,7 +39,7 @@ def ldl(
 ) -> tuple[onp.Array2D[np.float32], onp.Array2D[np.float32], _Int1D]: ...
 @overload  # 2d: -> complex128
 def ldl(
-    A: onp.ToArrayStrict2D[op.JustComplex, _as_c128],
+    A: onp.ToArrayStrict2D[op.JustComplex, as_c128],
     lower: onp.ToBool = True,
     hermitian: bool = True,
     overwrite_a: bool = False,
@@ -57,7 +55,7 @@ def ldl[ScalarT: npc.complexfloating](
 ) -> tuple[onp.Array2D[ScalarT], onp.Array2D[ScalarT], _Int1D]: ...
 @overload  # nd: -> float64
 def ldl(
-    A: onp.ToArrayND[float, _as_f64],
+    A: onp.ToArrayND[float, as_f64],
     lower: onp.ToBool = True,
     hermitian: bool = True,
     overwrite_a: bool = False,
@@ -73,7 +71,7 @@ def ldl(
 ) -> tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32], _IntND]: ...
 @overload  # nd: -> complex128
 def ldl(
-    A: onp.ToArrayND[op.JustComplex, _as_c128],
+    A: onp.ToArrayND[op.JustComplex, as_c128],
     lower: onp.ToBool = True,
     hermitian: bool = True,
     overwrite_a: bool = False,

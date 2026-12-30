@@ -5,6 +5,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from ._typing import AsF32ND
 from scipy._typing import AsF64ND, JustAnyShape, NoValueType, Tuple2, XPArray
 
 __all__ = ["qr", "qr_multiply", "rq"]
@@ -12,7 +13,6 @@ __all__ = ["qr", "qr_multiply", "rq"]
 type _AsF64Strict2D = onp.ToArrayStrict2D[float, npc.floating64 | npc.integer64 | npc.integer32]
 
 type _AsF16ND = onp.ToArrayND[Never, np.float16 | np.bool]
-type _AsF32ND = onp.ToArrayND[Never, npc.floating32 | npc.integer16 | npc.integer8]
 type _AsC80ND = onp.ToArrayND[Never, npc.inexact80]
 
 type _Side = Literal["left", "right"]
@@ -147,7 +147,7 @@ def qr(
 ) -> tuple[Tuple2[onp.ArrayND[np.float64]], onp.ArrayND[np.float64], onp.ArrayND[np.int32]]: ...
 @overload  # +f32, mode: {full, economic}
 def qr(
-    a: _AsF32ND,
+    a: AsF32ND,
     overwrite_a: bool = False,
     lwork: NoValueType = ...,
     mode: _ModeFullEcon = "full",
@@ -156,7 +156,7 @@ def qr(
 ) -> Tuple2[onp.ArrayND[np.float32]]: ...
 @overload  # +f32, mode: {full, economic}, pivoting: True
 def qr(
-    a: _AsF32ND,
+    a: AsF32ND,
     overwrite_a: bool = False,
     lwork: NoValueType = ...,
     mode: _ModeFullEcon = "full",
@@ -166,7 +166,7 @@ def qr(
 ) -> tuple[onp.ArrayND[np.float32], onp.ArrayND[np.float32], onp.ArrayND[np.int32]]: ...
 @overload  # +f32, mode: r
 def qr(
-    a: _AsF32ND,
+    a: AsF32ND,
     overwrite_a: bool = False,
     lwork: NoValueType = ...,
     *,
@@ -176,7 +176,7 @@ def qr(
 ) -> tuple[onp.ArrayND[np.float32]]: ...
 @overload  # +f32, mode: r, pivoting: True
 def qr(
-    a: _AsF32ND,
+    a: AsF32ND,
     overwrite_a: bool = False,
     lwork: NoValueType = ...,
     *,
@@ -186,7 +186,7 @@ def qr(
 ) -> tuple[onp.ArrayND[np.float32], onp.ArrayND[np.int32]]: ...
 @overload  # +f32, mode: raw
 def qr(
-    a: _AsF32ND,
+    a: AsF32ND,
     overwrite_a: bool = False,
     lwork: NoValueType = ...,
     *,
@@ -196,7 +196,7 @@ def qr(
 ) -> tuple[Tuple2[onp.ArrayND[np.float32]], onp.ArrayND[np.float32]]: ...
 @overload  # +f32, mode: raw, pivoting: True
 def qr(
-    a: _AsF32ND,
+    a: AsF32ND,
     overwrite_a: bool = False,
     lwork: NoValueType = ...,
     *,
@@ -552,7 +552,7 @@ def qr_multiply(
 ) -> Tuple2[onp.ArrayND[np.float64]]: ...
 @overload  # Nd +f32, c: Nd
 def qr_multiply(
-    a: _AsF32ND,
+    a: AsF32ND,
     c: onp.ToFloatND,
     mode: _Side = "right",
     pivoting: onp.ToFalse = False,
@@ -595,7 +595,7 @@ def qr_multiply(
 ) -> tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64], onp.ArrayND[np.int32]]: ...
 @overload  # Nd +f32, c: Nd, pivoting: True
 def qr_multiply(
-    a: _AsF32ND,
+    a: AsF32ND,
     c: onp.ToFloatND,
     mode: _Side = "right",
     *,
@@ -817,7 +817,7 @@ def rq(
 ) -> Tuple2[onp.Array2D[np.float32]]: ...
 @overload  # Nd +f32, mode: {full, economic}
 def rq(
-    a: _AsF32ND, overwrite_a: bool = False, lwork: NoValueType = ..., mode: _ModeFullEcon = "full", check_finite: bool = True
+    a: AsF32ND, overwrite_a: bool = False, lwork: NoValueType = ..., mode: _ModeFullEcon = "full", check_finite: bool = True
 ) -> Tuple2[onp.ArrayND[np.float32]]: ...
 @overload  # 2d +f32, mode: r
 def rq(
@@ -830,7 +830,7 @@ def rq(
 ) -> onp.Array2D[np.float32]: ...
 @overload  # Nd +f32, mode: r
 def rq(
-    a: _AsF32ND, overwrite_a: bool = False, lwork: NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
+    a: AsF32ND, overwrite_a: bool = False, lwork: NoValueType = ..., *, mode: _ModeR, check_finite: bool = True
 ) -> onp.ArrayND[np.float32]: ...
 @overload  # 2d ~c64, mode: {full, economic}
 def rq(

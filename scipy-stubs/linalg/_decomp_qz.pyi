@@ -6,6 +6,7 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from ._typing import AsC64ND, AsF32ND
 from scipy._typing import AsF64ND, NoValueType, Tuple4, XPArray
 
 __all__ = ["ordqz", "qz"]
@@ -14,8 +15,6 @@ __all__ = ["ordqz", "qz"]
 
 type _Tuple2C3[T, CT] = tuple[T, T, CT, T, T, T]
 
-type _AsF32ND = onp.ToArrayND[Never, npc.floating32 | npc.integer16 | npc.integer8]
-type _AsC64ND = onp.ToArrayND[Never, npc.inexact32 | npc.integer16 | npc.integer8]
 type _AsC128ND = onp.ToArrayND[complex, npc.inexact64 | np.int64 | np.int32]
 type _AsInexactND = onp.ToArrayND[complex, npc.inexact64 | npc.inexact32 | npc.integer]
 
@@ -90,8 +89,8 @@ def qz(
 ) -> Tuple4[onp.ArrayND[np.float64 | Any]]: ...
 @overload  # +f32, +f32
 def qz(
-    A: _AsF32ND,
-    B: _AsF32ND,
+    A: AsF32ND,
+    B: AsF32ND,
     output: _OutputReal = "real",
     lwork: NoValueType = ...,
     sort: None = None,
@@ -101,7 +100,7 @@ def qz(
 ) -> Tuple4[onp.ArrayND[np.float32]]: ...
 @overload  # +f32, +f64
 def qz(
-    A: _AsF32ND,
+    A: AsF32ND,
     B: AsF64ND,
     output: _OutputReal = "real",
     lwork: NoValueType = ...,
@@ -123,7 +122,7 @@ def qz(
 ) -> Tuple4[onp.ArrayND[np.complex64]]: ...
 @overload  # +f32, ~c64
 def qz(
-    A: _AsF32ND,
+    A: AsF32ND,
     B: onp.ToJustComplex64_ND,
     output: _OutputReal = "real",
     lwork: NoValueType = ...,
@@ -178,8 +177,8 @@ def qz(
 ) -> Tuple4[onp.ArrayND[np.complex128]]: ...
 @overload  # +c64, +c64, output: complex
 def qz(
-    A: _AsC64ND,
-    B: _AsC64ND,
+    A: AsC64ND,
+    B: AsC64ND,
     output: _OutputComplex,
     lwork: NoValueType = ...,
     sort: None = None,
@@ -290,8 +289,8 @@ def ordqz(
 ) -> _Tuple2C3[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.complex128 | Any]]: ...
 @overload  # +f32, +f32
 def ordqz(
-    A: _AsF32ND,
-    B: _AsF32ND,
+    A: AsF32ND,
+    B: AsF32ND,
     sort: _Sort = "lhp",
     output: _OutputReal = "real",
     overwrite_a: bool = False,
@@ -300,7 +299,7 @@ def ordqz(
 ) -> _Tuple2C3[onp.ArrayND[np.float32], onp.ArrayND[np.complex64]]: ...
 @overload  # +f32, +f64
 def ordqz(
-    A: _AsF32ND,
+    A: AsF32ND,
     B: AsF64ND,
     sort: _Sort = "lhp",
     output: _OutputReal = "real",
@@ -320,7 +319,7 @@ def ordqz(
 ) -> _Tuple2C3[onp.ArrayND[np.complex64], onp.ArrayND[np.complex64]]: ...
 @overload  # +f32, ~c64
 def ordqz(
-    A: _AsF32ND,
+    A: AsF32ND,
     B: onp.ToJustComplex64_ND,
     sort: _Sort = "lhp",
     output: _OutputReal = "real",
@@ -370,8 +369,8 @@ def ordqz(
 ) -> _Tuple2C3[onp.ArrayND[np.complex128], onp.ArrayND[np.complex128]]: ...
 @overload  # +c64, +c64, output: complex (positional)
 def ordqz(
-    A: _AsC64ND,
-    B: _AsC64ND,
+    A: AsC64ND,
+    B: AsC64ND,
     sort: _Sort,
     output: _OutputComplex,
     overwrite_a: bool = False,
@@ -380,8 +379,8 @@ def ordqz(
 ) -> _Tuple2C3[onp.ArrayND[np.complex64], onp.ArrayND[np.complex64]]: ...
 @overload  # +c64, +c64, output: complex (keyword)
 def ordqz(
-    A: _AsC64ND,
-    B: _AsC64ND,
+    A: AsC64ND,
+    B: AsC64ND,
     sort: _Sort = "lhp",
     *,
     output: _OutputComplex,

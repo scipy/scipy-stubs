@@ -7,6 +7,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from ._typing import as_c128, as_f64
 from scipy._typing import JustAnyShape, Tuple2, XPArray
 
 __all__ = ["polar"]
@@ -14,9 +15,6 @@ __all__ = ["polar"]
 ###
 
 type _Side = Literal["left", "right"]
-
-type _ASF64 = npc.floating64 | npc.floating80 | npc.integer64 | npc.integer32
-type _AsC128 = npc.complexfloating128 | npc.complexfloating160
 
 ###
 
@@ -27,9 +25,9 @@ def polar[ScalarT: npc.inexact64 | npc.inexact32](
     a: onp.ArrayND[ScalarT, JustAnyShape], side: _Side = "right"
 ) -> Tuple2[onp.ArrayND[ScalarT]]: ...
 @overload  # 2d +f64
-def polar(a: onp.ToArrayStrict2D[float, _ASF64], side: _Side = "right") -> Tuple2[onp.Array2D[np.float64]]: ...
+def polar(a: onp.ToArrayStrict2D[float, as_f64], side: _Side = "right") -> Tuple2[onp.Array2D[np.float64]]: ...
 @overload  # nd +f64
-def polar(a: onp.ToArrayND[float, _ASF64], side: _Side = "right") -> Tuple2[onp.ArrayND[np.float64]]: ...
+def polar(a: onp.ToArrayND[float, as_f64], side: _Side = "right") -> Tuple2[onp.ArrayND[np.float64]]: ...
 @overload  # 2d ~f32
 def polar(a: onp.ToFloat32Strict2D, side: _Side = "right") -> Tuple2[onp.Array2D[np.float32]]: ...
 @overload  # nd ~f32
@@ -39,8 +37,8 @@ def polar(a: onp.ToJustComplex64Strict2D, side: _Side = "right") -> Tuple2[onp.A
 @overload  # nd ~c64
 def polar(a: onp.ToJustComplex64_ND, side: _Side = "right") -> Tuple2[onp.ArrayND[np.complex64]]: ...
 @overload  # 2d ~c128
-def polar(a: onp.ToArrayStrict2D[op.JustComplex, _AsC128], side: _Side = "right") -> Tuple2[onp.Array2D[np.complex128]]: ...
+def polar(a: onp.ToArrayStrict2D[op.JustComplex, as_c128], side: _Side = "right") -> Tuple2[onp.Array2D[np.complex128]]: ...
 @overload  # nd ~c128
-def polar(a: onp.ToArrayND[op.JustComplex, _AsC128], side: _Side = "right") -> Tuple2[onp.ArrayND[np.complex128]]: ...
+def polar(a: onp.ToArrayND[op.JustComplex, as_c128], side: _Side = "right") -> Tuple2[onp.ArrayND[np.complex128]]: ...
 @overload  # nd +complex
 def polar(a: onp.ToComplexND, side: _Side = "right") -> Tuple2[onp.ArrayND[Any]]: ...
