@@ -29,8 +29,8 @@ from ._coo import coo_array, coo_matrix
 from ._csr import csr_array, csr_matrix
 from ._index import IndexMixin
 from ._matrix import spmatrix
-from ._typing import _Scalar, _ToShape1D, _ToShape2D, _ToShapeND
-from scipy._typing import ShapeND
+from ._typing import _ToShape1D, _ToShape2D, _ToShapeND
+from scipy._typing import ShapeND, to_number
 
 __all__ = ["dok_array", "dok_matrix", "isspmatrix_dok"]
 
@@ -42,7 +42,7 @@ type _2D = tuple[int, int]  # ruff: ignore[snake-case-type-alias]
 # workaround for the typing-spec non-conformance regarding overload behavior of mypy and pyright
 type _NoD = tuple[Never] | tuple[Never, Never]
 
-type _ToMatrix[ST: _Scalar] = _spbase[ST] | onp.CanArrayND[ST] | Sequence[onp.CanArrayND[ST]] | _ToMatrixPy[ST]
+type _ToMatrix[ST: to_number] = _spbase[ST] | onp.CanArrayND[ST] | Sequence[onp.CanArrayND[ST]] | _ToMatrixPy[ST]
 type _ToMatrixPy[T] = Sequence[T] | Sequence[Sequence[T]]
 
 type _ToKey1D = onp.ToJustInt | tuple[onp.ToJustInt]
@@ -51,7 +51,7 @@ type _ToKey2D = tuple[onp.ToJustInt, onp.ToJustInt]
 type _ToKeys1 = Iterable[_ToKey1D]
 type _ToKeys2 = Iterable[_ToKey2D]
 
-_ScalarT_co = TypeVar("_ScalarT_co", bound=_Scalar, default=Any, covariant=True)
+_ScalarT_co = TypeVar("_ScalarT_co", bound=to_number, default=Any, covariant=True)
 _ShapeT_co = TypeVar("_ShapeT_co", bound=_1D | _2D, default=_2D, covariant=True)
 
 ###
@@ -173,7 +173,7 @@ class _dok_base(  # pyright: ignore[reportIncompatibleMethodOverride]  # ty:igno
     def fromkeys(cls, iterable: _ToKeys2, v: bool, /) -> _dok_base[np.bool, _2D]: ...  # pyrefly:ignore[bad-override]
     @overload
     @classmethod
-    def fromkeys[ST: _Scalar](cls, iterable: _ToKeys2, v: ST, /) -> _dok_base[ST, _2D]: ...
+    def fromkeys[ST: to_number](cls, iterable: _ToKeys2, v: ST, /) -> _dok_base[ST, _2D]: ...
     @overload
     @classmethod
     def fromkeys(cls, iterable: _ToKeys2, v: op.JustInt = 1, /) -> _dok_base[np.int_, _2D]: ...
@@ -195,7 +195,7 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
     def __assoc_stacked__(self, /) -> coo_array[_ScalarT_co, _2D]: ...
     @override
     @type_check_only
-    def __assoc_stacked_as__[ST: _Scalar](self, sctype: ST, /) -> coo_array[ST, _2D]: ...
+    def __assoc_stacked_as__[ST: to_number](self, sctype: ST, /) -> coo_array[ST, _2D]: ...
     @override
     @type_check_only
     def __assoc_cs__(self, /) -> csr_array[_ScalarT_co]: ...
@@ -221,10 +221,10 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
     # NOTE: keep the 2d overloads in sync with `dok_matrix.__init__`
     # TODO(jorenham): Overloads for specific shape types.
     @overload  # sparse or dense, dtype: <known> (keyword)
-    def __init__[ST: _Scalar, ShapeT: _1D | _2D](
+    def __init__[ST: to_number, ShapeT: _1D | _2D](
         self: dok_array[ST, ShapeT],
         /,
-        arg1: _spbase[_Scalar, ShapeT] | onp.CanArrayND[_Scalar, ShapeT],
+        arg1: _spbase[to_number, ShapeT] | onp.CanArrayND[to_number, ShapeT],
         shape: _ToShapeND | None = None,
         *,
         dtype: onp.ToDType[ST],
@@ -232,10 +232,10 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like | 2-D, dtype: <known> (positional)
-    def __init__[ST: _Scalar](
+    def __init__[ST: to_number](
         self: dok_array[ST, _2D],
         /,
-        arg1: _ToShape2D | onp.ToComplexStrict2D | _spbase[_Scalar, _2D],
+        arg1: _ToShape2D | onp.ToComplexStrict2D | _spbase[to_number, _2D],
         shape: _ToShapeND | None,
         dtype: onp.ToDType[ST],
         copy: bool = False,
@@ -243,10 +243,10 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 1-D, dtype: <known> (positional)
-    def __init__[ST: _Scalar](
+    def __init__[ST: to_number](
         self: dok_array[ST, _1D],
         /,
-        arg1: onp.ToComplexStrict1D | _spbase[_Scalar, _1D],
+        arg1: onp.ToComplexStrict1D | _spbase[to_number, _1D],
         shape: _ToShape1D | None,
         dtype: onp.ToDType[ST],
         copy: bool = False,
@@ -265,7 +265,7 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 1-d array-like (know dtype), dtype: None
-    def __init__[ST: _Scalar](
+    def __init__[ST: to_number](
         self: dok_array[ST, _1D],
         /,
         arg1: list[ST],
@@ -276,7 +276,7 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d array-like (know dtype), dtype: None
-    def __init__[ST: _Scalar](
+    def __init__[ST: to_number](
         self: dok_array[ST, _2D],
         /,
         arg1: Sequence[Sequence[ST] | onp.CanArrayND[ST]],  # assumes max. 2-d
@@ -331,7 +331,7 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 2-d shape-like | 2-D, dtype: <known> (keyword)
-    def __init__[ST: _Scalar](
+    def __init__[ST: to_number](
         self: dok_array[ST, _2D],
         /,
         arg1: _ToShape2D | onp.ToComplexStrict2D,
@@ -342,7 +342,7 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
         maxprint: int | None = None,
     ) -> None: ...
     @overload  # 1-d shape-like | 1-D, dtype: <known> (keyword)
-    def __init__[ST: _Scalar](
+    def __init__[ST: to_number](
         self: dok_array[ST, _1D],
         /,
         arg1: _ToShape1D | onp.ToComplexStrict1D,
@@ -411,7 +411,7 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
     def __init__(
         self: dok_array[Any, ShapeND],
         /,
-        arg1: onp.CanArrayND[_Scalar] | Sequence[onp.ToComplex | onp.ToComplex1D] | _spbase,
+        arg1: onp.CanArrayND[to_number] | Sequence[onp.ToComplex | onp.ToComplex1D] | _spbase,
         shape: _ToShape1D | _ToShapeND | None = None,
         dtype: npt.DTypeLike | None = None,
         copy: bool = False,
@@ -442,13 +442,13 @@ class dok_array(_dok_base[_ScalarT_co, _ShapeT_co], sparray[_ScalarT_co, _ShapeT
     def fromkeys(cls, iterable: _ToKeys1, v: bool, /) -> dok_array[np.bool, _1D]: ...
     @overload
     @classmethod
-    def fromkeys[ST: _Scalar](cls, iterable: Iterable[Never], v: ST, /) -> dok_array[ST, ShapeND]: ...
+    def fromkeys[ST: to_number](cls, iterable: Iterable[Never], v: ST, /) -> dok_array[ST, ShapeND]: ...
     @overload
     @classmethod
-    def fromkeys[ST: _Scalar](cls, iterable: _ToKeys2, v: ST, /) -> dok_array[ST, _2D]: ...
+    def fromkeys[ST: to_number](cls, iterable: _ToKeys2, v: ST, /) -> dok_array[ST, _2D]: ...
     @overload
     @classmethod
-    def fromkeys[ST: _Scalar](cls, iterable: _ToKeys1, v: ST, /) -> dok_array[ST, _1D]: ...
+    def fromkeys[ST: to_number](cls, iterable: _ToKeys1, v: ST, /) -> dok_array[ST, _1D]: ...
     @overload
     @classmethod
     def fromkeys(cls, iterable: Iterable[Never], v: op.JustInt = 1, /) -> dok_array[np.int_, ShapeND]: ...
@@ -488,7 +488,7 @@ class dok_matrix(_dok_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
     def __assoc_stacked__(self, /) -> coo_matrix[_ScalarT_co]: ...
     @override
     @type_check_only
-    def __assoc_stacked_as__[ST: _Scalar](self, sctype: ST, /) -> coo_matrix[ST]: ...
+    def __assoc_stacked_as__[ST: to_number](self, sctype: ST, /) -> coo_matrix[ST]: ...
     @override
     @type_check_only
     def __assoc_cs__(self, /) -> csr_matrix[_ScalarT_co]: ...
@@ -519,7 +519,7 @@ class dok_matrix(_dok_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
     # NOTE: keep the in sync with `dok_array.__init__`
     @overload  # matrix-like (known dtype), dtype: None
     @deprecated("Will be removed in SciPy 2.2.0 or later. Use `dok_array` instead.")
-    def __init__[ST: _Scalar](
+    def __init__[ST: to_number](
         self: dok_matrix[ST],  # this self annotation works around a mypy bug
         /,
         arg1: _ToMatrix[ST],
@@ -637,7 +637,7 @@ class dok_matrix(_dok_base[_ScalarT_co, tuple[int, int]], spmatrix[_ScalarT_co],
     def fromkeys(cls, iterable: _ToKeys2, v: bool, /) -> dok_matrix[np.bool]: ...
     @overload
     @classmethod
-    def fromkeys[ST: _Scalar](cls, iterable: _ToKeys2, v: ST, /) -> dok_matrix[ST]: ...
+    def fromkeys[ST: to_number](cls, iterable: _ToKeys2, v: ST, /) -> dok_matrix[ST]: ...
     @overload
     @classmethod
     def fromkeys(cls, iterable: _ToKeys2, v: op.JustInt = 1, /) -> dok_matrix[np.int_]: ...

@@ -22,8 +22,7 @@ import optype.numpy.compat as npc
 from ._base import _spbase, sparray
 from ._coo import coo_array
 from ._matrix import spmatrix
-from ._typing import _Scalar
-from scipy._typing import IntLike, JustAnyShape
+from scipy._typing import IntLike, JustAnyShape, to_number
 
 ###
 
@@ -58,7 +57,7 @@ type _ToSlice1 = (
     | tuple[onp.ToInt1D, onp.Array2D[npc.integer]]
 )
 
-_ScalarT_co = TypeVar("_ScalarT_co", bound=_Scalar, default=Any, covariant=True)
+_ScalarT_co = TypeVar("_ScalarT_co", bound=to_number, default=Any, covariant=True)
 _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, *tuple[int, ...]], default=tuple[Any, ...], covariant=True)
 
 @final
@@ -75,17 +74,17 @@ INT_TYPES: tuple[type[int], type[npc.integer]] = ...
 
 class IndexMixin(Generic[_ScalarT_co, _ShapeT_co]):
     @overload  # ?d  (workaround)
-    def __getitem__[ST: _Scalar](self: IndexMixin[ST, JustAnyShape], ix: _ToIndex1, /) -> coo_array[ST, tuple[int]] | Any: ...  # type: ignore[overload-overlap]
+    def __getitem__[ST: to_number](self: IndexMixin[ST, JustAnyShape], ix: _ToIndex1, /) -> coo_array[ST, tuple[int]] | Any: ...  # type: ignore[overload-overlap]
     @overload
-    def __getitem__[ST: _Scalar](self: IndexMixin[ST, _1D], ix: _ToIndex1, /) -> ST: ...  # type: ignore[overload-overlap]
+    def __getitem__[ST: to_number](self: IndexMixin[ST, _1D], ix: _ToIndex1, /) -> ST: ...  # type: ignore[overload-overlap]
     @overload
-    def __getitem__[ST: _Scalar](self: IndexMixin[ST, _1D], ix: None, /) -> coo_array[ST, tuple[int, int]]: ...
+    def __getitem__[ST: to_number](self: IndexMixin[ST, _1D], ix: None, /) -> coo_array[ST, tuple[int, int]]: ...
     @overload
-    def __getitem__[ST: _Scalar](self: IndexMixin[ST, _2D], ix: _ToIndex2, /) -> ST: ...  # type: ignore[overload-overlap]
+    def __getitem__[ST: to_number](self: IndexMixin[ST, _2D], ix: _ToIndex2, /) -> ST: ...  # type: ignore[overload-overlap]
     @overload
     def __getitem__[SelfMatrixT: spmatrix](self: SelfMatrixT, ixs: _ToIndex1Of2, /) -> SelfMatrixT: ...  # type: ignore[misc]
     @overload
-    def __getitem__[ST: _Scalar](self: sparray[ST], ixs: _ToIndex1Of2, /) -> coo_array[ST, tuple[int]]: ...  # type: ignore[misc]
+    def __getitem__[ST: to_number](self: sparray[ST], ixs: _ToIndex1Of2, /) -> coo_array[ST, tuple[int]]: ...  # type: ignore[misc]
     @overload
     def __getitem__(self, ixs: tuple[()], /) -> Self: ...
     @overload  # tuple[int, ...] | (?d, 1d)  (workaround)
