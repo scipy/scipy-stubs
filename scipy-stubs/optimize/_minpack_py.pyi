@@ -9,6 +9,7 @@ import optype.numpy.compat as npc
 from ._constraints import Bounds
 from ._differentiable_functions import _Workers
 from ._lsq.least_squares import _ToCallback
+from ._typing import FDMethod
 from scipy._typing import XPArray
 from scipy.sparse._typing import _Sparse2D
 
@@ -32,7 +33,6 @@ type _Jac2D = _Fun[_Float2D, onp.ToFloat2D]
 
 type _FloatBounds = Sequence[float | onp.ToFloat1D] | onp.ToFloat1D | onp.ToFloat2D
 
-type _JacMethod = Literal["2-point", "3-point", "cs"]
 type _CurveFitMethod = Literal["lm", "trf", "dogbox"]
 type _NanPolicy = Literal["raise", "omit"]  # no "propagate"
 type _IERFlag = Literal[1, 2, 3, 4, 5, 6, 7, 8]
@@ -200,7 +200,7 @@ def curve_fit(
     check_finite: bool | None = None,
     bounds: _FloatBounds | Bounds = ...,  # = (-np.inf, np.inf)
     method: _CurveFitMethod | None = None,
-    jac: _Jac1D | _JacMethod | None = None,
+    jac: _Jac1D | FDMethod | None = None,
     *,
     full_output: onp.ToFalse = False,
     nan_policy: _NanPolicy | None = None,
@@ -217,7 +217,7 @@ def curve_fit(
     check_finite: bool | None = None,
     bounds: _FloatBounds | Bounds = ...,  # = (-np.inf, np.inf)
     method: _CurveFitMethod | None = None,
-    jac: _Jac1D | _JacMethod | None = None,
+    jac: _Jac1D | FDMethod | None = None,
     *,
     full_output: onp.ToTrue,
     nan_policy: _NanPolicy | None = None,
@@ -234,7 +234,7 @@ def curve_fit(
     check_finite: bool | None = None,
     bounds: _FloatBounds | Bounds = ...,  # = (-np.inf, np.inf)
     method: _CurveFitMethod | None = None,
-    jac: _Jac2D | _JacMethod | None = None,
+    jac: _Jac2D | FDMethod | None = None,
     *,
     full_output: onp.ToFalse = False,
     nan_policy: _NanPolicy | None = None,
@@ -251,7 +251,7 @@ def curve_fit(
     check_finite: bool | None = None,
     bounds: _FloatBounds | Bounds = ...,  # = (-np.inf, np.inf)
     method: _CurveFitMethod | None = None,
-    jac: _Jac2D | _JacMethod | None = None,
+    jac: _Jac2D | FDMethod | None = None,
     *,
     full_output: onp.ToTrue,
     nan_policy: _NanPolicy | None = None,
@@ -268,7 +268,7 @@ def curve_fit[XT](
     check_finite: bool | None = None,
     bounds: _FloatBounds | Bounds = ...,  # = (-np.inf, np.inf)
     method: _CurveFitMethod | None = None,
-    jac: _Jac1D | _Jac2D | _Fun[XT, onp.ToFloat2D] | _JacMethod | None = None,
+    jac: _Jac1D | _Jac2D | _Fun[XT, onp.ToFloat2D] | FDMethod | None = None,
     *,
     full_output: onp.ToFalse = False,
     nan_policy: _NanPolicy | None = None,
@@ -285,7 +285,7 @@ def curve_fit[XT](
     check_finite: bool | None = None,
     bounds: _FloatBounds | Bounds = ...,  # = (-np.inf, np.inf)
     method: _CurveFitMethod | None = None,
-    jac: _Jac1D | _Jac2D | _Fun[XT, onp.ToFloat2D] | _JacMethod | None = None,
+    jac: _Jac1D | _Jac2D | _Fun[XT, onp.ToFloat2D] | FDMethod | None = None,
     *,
     full_output: onp.ToTrue,
     nan_policy: _NanPolicy | None = None,

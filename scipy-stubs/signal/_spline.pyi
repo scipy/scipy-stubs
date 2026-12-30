@@ -8,8 +8,6 @@ from scipy._typing import XPArray
 
 ###
 
-type _ToF32 = np.float32 | np.float16 | npc.integer16 | npc.integer8 | np.bool
-
 ###
 
 @overload  # array API
@@ -20,7 +18,7 @@ def sepfir2d(
 ) -> onp.Array2D[np.float64]: ...
 @overload  # f32
 def sepfir2d(
-    input: onp.Array2D[_ToF32], hrow: onp.ToArray1D[float, _ToF32], hcol: onp.ToArray1D[float, _ToF32]
+    input: onp.Array2D[onp.ToFloat32], hrow: onp.ToArray1D[float, onp.ToFloat32], hcol: onp.ToArray1D[float, onp.ToFloat32]
 ) -> onp.Array2D[np.float32]: ...
 @overload  # c128
 def sepfir2d(
@@ -29,8 +27,8 @@ def sepfir2d(
 @overload  # c64
 def sepfir2d(
     input: onp.Array2D[npc.complexfloating64],
-    hrow: onp.ToArray1D[complex, np.complex64 | _ToF32],
-    hcol: onp.ToArray1D[complex, np.complex64 | _ToF32],
+    hrow: onp.ToArray1D[complex, np.complex64 | onp.ToFloat32],
+    hcol: onp.ToArray1D[complex, np.complex64 | onp.ToFloat32],
 ) -> onp.Array2D[np.complex64]: ...
 @overload  # fallback
 def sepfir2d(input: onp.ToComplex2D, hrow: onp.ToComplex1D, hcol: onp.ToComplex1D) -> onp.Array2D: ...

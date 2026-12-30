@@ -14,7 +14,6 @@ __all__ = ["ldl"]
 type _Int1D = onp.Array1D[np.int32]
 type _IntND = onp.ArrayND[np.int32]
 
-type _as_f32 = np.float32 | np.float16 | npc.integer16 | npc.integer8 | np.bool  # ruff: ignore[snake-case-type-alias]
 type _as_f64 = npc.floating64 | npc.floating80 | npc.integer64 | npc.integer32  # ruff: ignore[snake-case-type-alias]
 type _as_c128 = npc.complexfloating160 | npc.complexfloating128  # ruff: ignore[snake-case-type-alias]
 
@@ -34,7 +33,7 @@ def ldl(
 ) -> tuple[onp.Array2D[np.float64], onp.Array2D[np.float64], _Int1D]: ...
 @overload  # 2d: -> float32
 def ldl(
-    A: onp.ToArrayStrict2D[np.float32, _as_f32],
+    A: onp.ToArrayStrict2D[np.float32, onp.ToFloat32],
     lower: onp.ToBool = True,
     hermitian: bool = True,
     overwrite_a: bool = False,
@@ -66,7 +65,7 @@ def ldl(
 ) -> tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64], _IntND]: ...
 @overload  # nd: -> float32
 def ldl(
-    A: onp.ToArrayND[np.float32, _as_f32],
+    A: onp.ToArrayND[np.float32, onp.ToFloat32],
     lower: onp.ToBool = True,
     hermitian: bool = True,
     overwrite_a: bool = False,

@@ -1,10 +1,11 @@
 from collections.abc import Callable, Iterable, Mapping
-from typing import Concatenate, Literal, TypedDict, overload, type_check_only
+from typing import Concatenate, TypedDict, overload, type_check_only
 
 import numpy as np
 import optype.numpy as onp
 
 from ._optimize import _DoesMap
+from ._typing import FDMethod
 from scipy.sparse import csr_array, sparray, spmatrix
 from scipy.sparse.linalg import LinearOperator
 
@@ -36,7 +37,7 @@ def group_columns(A: _ToFloatMatrix, order: onp.ToInt | Iterable[onp.ToInt] = 0)
 def approx_derivative(
     fun: _Fun,
     x0: _ToFloatOr1D,
-    method: Literal["2-point", "3-point", "cs"] = "3-point",
+    method: FDMethod = "3-point",
     rel_step: _ToFloatOr1D | None = None,
     abs_step: _ToFloatOr1D | None = None,
     f0: _ToFloatOr1D | None = None,
@@ -52,7 +53,7 @@ def approx_derivative(
 def approx_derivative(
     fun: _Fun,
     x0: _ToFloatOr1D,
-    method: Literal["2-point", "3-point", "cs"] = "3-point",
+    method: FDMethod = "3-point",
     rel_step: _ToFloatOr1D | None = None,
     abs_step: _ToFloatOr1D | None = None,
     f0: _ToFloatOr1D | None = None,
@@ -69,7 +70,7 @@ def approx_derivative(
 def approx_derivative(
     fun: _Fun,
     x0: _ToFloatOr1D,
-    method: Literal["2-point", "3-point", "cs"] = "3-point",
+    method: FDMethod = "3-point",
     rel_step: _ToFloatOr1D | None = None,
     abs_step: _ToFloatOr1D | None = None,
     f0: _ToFloatOr1D | None = None,
@@ -86,7 +87,7 @@ def approx_derivative(
 def approx_derivative(
     fun: _Fun,
     x0: _ToFloatOr1D,
-    method: Literal["2-point", "3-point", "cs"] = "3-point",
+    method: FDMethod = "3-point",
     rel_step: _ToFloatOr1D | None = None,
     abs_step: _ToFloatOr1D | None = None,
     f0: _ToFloatOr1D | None = None,
@@ -103,7 +104,7 @@ def approx_derivative(
 def approx_derivative(
     fun: _Fun,
     x0: _ToFloatOr1D,
-    method: Literal["2-point", "3-point", "cs"] = "3-point",
+    method: FDMethod = "3-point",
     rel_step: _ToFloatOr1D | None = None,
     abs_step: _ToFloatOr1D | None = None,
     f0: _ToFloatOr1D | None = None,
@@ -120,7 +121,7 @@ def approx_derivative(
 def approx_derivative(
     fun: _Fun,
     x0: _ToFloatOr1D,
-    method: Literal["2-point", "3-point", "cs"] = "3-point",
+    method: FDMethod = "3-point",
     rel_step: _ToFloatOr1D | None = None,
     abs_step: _ToFloatOr1D | None = None,
     f0: _ToFloatOr1D | None = None,

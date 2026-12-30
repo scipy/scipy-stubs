@@ -9,6 +9,7 @@ import optype.numpy.compat as npc
 
 from scipy.optimize import Bounds, OptimizeResult as _OptimizeResult
 from scipy.optimize._differentiable_functions import _Workers
+from scipy.optimize._typing import FDMethod
 from scipy.sparse._base import _spbase
 from scipy.sparse.linalg import LinearOperator
 
@@ -19,12 +20,11 @@ type _Float1ND = onp.Array[onp.AtLeast1D[Any], np.float64]
 
 type _LeastSquaresMethod = Literal["trf", "dogbox", "lm"]
 
-type _JacMethod = Literal["2-point", "3-point", "cs"]
 type _ToJac2D = onp.ToFloat2D | _spbase
 # workaround for https://github.com/python/mypy/issues/22723
 type _Fun1D[RT] = Callable[Concatenate[_Float1D, ...], RT] | Callable[[_Float1D], RT]
 type _JacFunction = _Fun1D[onp.ToFloat | onp.ToFloat1D | _ToJac2D | LinearOperator]
-type _ToJac = _JacFunction | _JacMethod
+type _ToJac = _JacFunction | FDMethod
 
 type _ToBounds = Sequence[onp.ToFloat | onp.ToFloat1D] | onp.ToFloat1D | onp.ToFloat2D | Bounds
 

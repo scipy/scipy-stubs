@@ -11,7 +11,7 @@ from numpy_typing_compat import ABCPolyBase
 from ._constraints import Bounds, standardize_bounds as standardize_bounds
 from ._hessian_update_strategy import HessianUpdateStrategy
 from ._optimize import OptimizeResult as _OptimizeResult, _DoesMap
-from ._typing import Constraint, Constraints, MethodMimimize, MethodMinimizeScalar
+from ._typing import Constraint, Constraints, FDMethod, MethodMimimize, MethodMinimizeScalar
 from scipy.sparse._base import _spbase
 from scipy.sparse.linalg import LinearOperator
 
@@ -36,10 +36,9 @@ type _ToFloat0D = onp.ToFloat | onp.Array0D[npc.floating | npc.integer | np.bool
 
 type _RealND = onp.CanArrayND[npc.floating | npc.integer | np.bool]
 type _ToBounds = Iterable[Iterable[onp.ToFloat | None] | _RealND] | _RealND | Bounds
-type _FDMethod = Literal["2-point", "3-point", "cs"]
 type _ToHess = (
     _Fun1D[onp.ToFloat | onp.ToFloat2D | _spbase[Any, tuple[int, int]] | LinearOperator[Any, tuple[int, int]]]
-    | _FDMethod
+    | FDMethod
     | HessianUpdateStrategy
 )
 
@@ -249,7 +248,7 @@ def minimize(
     x0: onp.ToFloat | onp.ToFloat1D,
     args: object,
     method: _MethodCobyla,
-    jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | _FDMethod | onp.ToFalse | None = None,
+    jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | FDMethod | onp.ToFalse | None = None,
     hess: _ToHess | None = None,
     hessp: _Fun1Dp[onp.ToFloat | onp.ToFloat1D] | None = None,
     bounds: _ToBounds | None = None,
@@ -265,7 +264,7 @@ def minimize(
     args: object = (),
     *,
     method: _MethodCobyla,
-    jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | _FDMethod | onp.ToFalse | None = None,
+    jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | FDMethod | onp.ToFalse | None = None,
     hess: _ToHess | None = None,
     hessp: _Fun1Dp[onp.ToFloat | onp.ToFloat1D] | None = None,
     bounds: _ToBounds | None = None,
@@ -280,7 +279,7 @@ def minimize(
     x0: onp.ToFloat | onp.ToFloat1D,
     args: object,
     method: _MethodF64,
-    jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | _FDMethod | onp.ToFalse | None = None,
+    jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | FDMethod | onp.ToFalse | None = None,
     hess: _ToHess | None = None,
     hessp: _Fun1Dp[onp.ToFloat | onp.ToFloat1D] | None = None,
     bounds: _ToBounds | None = None,
@@ -296,7 +295,7 @@ def minimize(
     args: object = (),
     *,
     method: _MethodF64,
-    jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | _FDMethod | onp.ToFalse | None = None,
+    jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | FDMethod | onp.ToFalse | None = None,
     hess: _ToHess | None = None,
     hessp: _Fun1Dp[onp.ToFloat | onp.ToFloat1D] | None = None,
     bounds: _ToBounds | None = None,
@@ -311,7 +310,7 @@ def minimize[FunT: onp.ToFloat](
     x0: onp.ToFloat | onp.ToFloat1D,
     args: object = (),
     method: MethodMimimize | None = None,
-    jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | _FDMethod | onp.ToFalse | None = None,
+    jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | FDMethod | onp.ToFalse | None = None,
     hess: _ToHess | None = None,
     hessp: _Fun1Dp[onp.ToFloat | onp.ToFloat1D] | None = None,
     bounds: _ToBounds | None = None,
@@ -357,7 +356,7 @@ def minimize[ResultT: _OptimizeResult[Any]](
     x0: onp.ToFloat | onp.ToFloat1D,
     args: object,
     method: _MinimizeMethodFun[ResultT],
-    jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | _FDMethod | onp.ToBool | None = None,
+    jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | FDMethod | onp.ToBool | None = None,
     hess: _ToHess | None = None,
     hessp: _Fun1Dp[onp.ToFloat | onp.ToFloat1D] | None = None,
     bounds: _ToBounds | None = None,
@@ -373,7 +372,7 @@ def minimize[ResultT: _OptimizeResult[Any]](
     args: object = (),
     *,
     method: _MinimizeMethodFun[ResultT],
-    jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | _FDMethod | onp.ToBool | None = None,
+    jac: _Fun1D[onp.ToFloat | onp.ToFloat1D] | FDMethod | onp.ToBool | None = None,
     hess: _ToHess | None = None,
     hessp: _Fun1Dp[onp.ToFloat | onp.ToFloat1D] | None = None,
     bounds: _ToBounds | None = None,

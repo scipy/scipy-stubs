@@ -18,6 +18,7 @@ __all__ = [
     "Bounds",
     "Constraint",
     "Constraints",
+    "FDMethod",
     "MethodAll",
     "MethodLinprog",
     "MethodLinprogLegacy",
@@ -99,7 +100,7 @@ type MethodAll = Literal[
     _MethodQuadraticAssignment,
 ]  # fmt: skip
 
-type _FDMethod = Literal["2-point", "3-point", "cs"]
+type FDMethod = Literal["2-point", "3-point", "cs"]
 
 @type_check_only
 class _MinimizerKwargsBase(TypedDict, total=False):
@@ -109,7 +110,7 @@ class _MinimizerKwargsBase(TypedDict, total=False):
             Concatenate[_Float1D, ...],
             onp.ToFloat | onp.ToFloat2D | _spbase[Any, tuple[int, int]] | LinearOperator[Any, tuple[int, int]],
         ]
-        | _FDMethod
+        | FDMethod
         | HessianUpdateStrategy
         | None
     )
@@ -123,7 +124,7 @@ class _MinimizerKwargsBase(TypedDict, total=False):
 class MinimizerKwargs(_MinimizerKwargsBase):
     method: NotRequired[MethodMimimize | _MinimizeMethodFun[Any] | None]
     options: NotRequired[_MinimizeOptions | None]
-    jac: NotRequired[Callable[Concatenate[_Float1D, ...], onp.ToFloat | onp.ToFloat1D] | _FDMethod | Literal[False] | None]
+    jac: NotRequired[Callable[Concatenate[_Float1D, ...], onp.ToFloat | onp.ToFloat1D] | FDMethod | Literal[False] | None]
 
 @type_check_only
 class MinimizerKwargsJac(_MinimizerKwargsBase):
@@ -135,7 +136,7 @@ class MinimizerKwargsJac(_MinimizerKwargsBase):
 class MinimizerKwargsSHGO(_MinimizerKwargsBase):
     method: NotRequired[MethodMimimize]
     options: NotRequired[_MinimizeOptions]
-    jac: NotRequired[Callable[Concatenate[_Float1D, ...], onp.ToFloat | onp.ToFloat1D] | _FDMethod | Literal[False] | None]
+    jac: NotRequired[Callable[Concatenate[_Float1D, ...], onp.ToFloat | onp.ToFloat1D] | FDMethod | Literal[False] | None]
 
 @type_check_only
 class MinimizerKwargsJacSHGO(_MinimizerKwargsBase):

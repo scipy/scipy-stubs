@@ -20,9 +20,10 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import ShapeND
 from scipy.optimize._differentiable_functions import LinearVectorFunction, VectorFunction
 from scipy.optimize._hessian_update_strategy import HessianUpdateStrategy
-from scipy.optimize._typing import Bound
+from scipy.optimize._typing import Bound, FDMethod
 from scipy.sparse._base import _spbase
 from scipy.sparse._typing import _Sparse2D
 from scipy.sparse.linalg import LinearOperator
@@ -30,23 +31,21 @@ from scipy.sparse.linalg import LinearOperator
 ###
 
 _NumberT_co = TypeVar("_NumberT_co", bound=npc.number, default=np.float64 | Any, covariant=True)
-_ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, *tuple[int, ...]], default=_AnyShape, covariant=True)
+_ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, *tuple[int, ...]], default=ShapeND, covariant=True)
 _BoundT_co = TypeVar("_BoundT_co", bound=onp.ToFloat | onp.ToFloat1D, default=float | Any, covariant=True)
 _KeepFeasibleT_co = TypeVar("_KeepFeasibleT_co", default=bool | Any, covariant=True)
 
 type _Tuple2[T] = tuple[T, T]
-type _MethodJac = Literal["2-point", "3-point", "cs"]
 
-type _ToJac = Callable[[onp.Array1D[np.float64]], onp.ToFloat | onp.ToFloat1D | _ToFloat2D] | _MethodJac
+type _ToJac = Callable[[onp.Array1D[np.float64]], onp.ToFloat | onp.ToFloat1D | _ToFloat2D] | FDMethod
 type _ToHess = (
     Callable[[onp.Array1D[np.float64], onp.Array1D[np.float64]], onp.ToFloat | _ToFloat2D | LinearOperator]
-    | _MethodJac
+    | FDMethod
     | HessianUpdateStrategy
 )
 
 type _ToFloat2D = onp.ToFloat2D | _Sparse2D[npc.floating | npc.integer]
 
-type _AnyShape = tuple[Any, ...]
 # workaround for mypy & pyright's failure to conform to the overload typing specification
 type _JustAnyShape = tuple[Never, Never, Never]
 
@@ -80,7 +79,7 @@ class Bounds(_Constraint[_ShapeT_co, _NumberT_co], Generic[_ShapeT_co, _NumberT_
     ) -> None: ...
     @overload  # mypy accepts `list[float]` literals as `onp.SequenceND[int]`  (workaround)
     def __init__(
-        self: Bounds[_AnyShape, np.int_],
+        self: Bounds[ShapeND, np.int_],
         /,
         lb: Sequence[Sequence[int]],
         ub: Sequence[Sequence[int]],
@@ -104,7 +103,7 @@ class Bounds(_Constraint[_ShapeT_co, _NumberT_co], Generic[_ShapeT_co, _NumberT_
     ) -> None: ...
     @overload
     def __init__(
-        self: Bounds[_AnyShape, np.float64],
+        self: Bounds[ShapeND, np.float64],
         /,
         lb: onp.SequenceND[list[float]],
         ub: float | onp.SequenceND[float] = ...,  # = np.inf
@@ -112,7 +111,7 @@ class Bounds(_Constraint[_ShapeT_co, _NumberT_co], Generic[_ShapeT_co, _NumberT_
     ) -> None: ...
     @overload
     def __init__(
-        self: Bounds[_AnyShape, np.float64],
+        self: Bounds[ShapeND, np.float64],
         /,
         lb: float | onp.SequenceND[float],
         ub: onp.SequenceND[list[float]],
@@ -120,7 +119,7 @@ class Bounds(_Constraint[_ShapeT_co, _NumberT_co], Generic[_ShapeT_co, _NumberT_
     ) -> None: ...
     @overload  # ?d, Nd
     def __init__[ST: npc.number](
-        self: Bounds[_AnyShape, ST],
+        self: Bounds[ShapeND, ST],
         /,
         lb: onp.ArrayND[ST, _JustAnyShape],
         ub: onp.ArrayND[ST],
@@ -128,7 +127,7 @@ class Bounds(_Constraint[_ShapeT_co, _NumberT_co], Generic[_ShapeT_co, _NumberT_
     ) -> None: ...
     @overload  # Nd, ?d
     def __init__[ST: npc.number](
-        self: Bounds[_AnyShape, ST],
+        self: Bounds[ShapeND, ST],
         /,
         lb: onp.ArrayND[ST],
         ub: onp.ArrayND[ST, _JustAnyShape],
