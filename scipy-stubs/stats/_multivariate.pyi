@@ -10,6 +10,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._covariance import _PSD, Covariance
+from ._typing import ToFloatStrictMax1D, ToFloatStrictMax2D, ToFloatStrictMax3D
 from scipy._typing import (
     FloatLike,
     JustAnyShape,
@@ -69,9 +70,6 @@ type _ToFloatStrict2D = onp.ToArrayStrict2D[float, npc.floating]
 type _ToFloatStrict3D = onp.ToArrayStrict3D[float, npc.floating]
 type _ToFloatStrict12D = _ToFloatStrict1D | _ToFloatStrict2D
 type _ToFloatStrict123D = _ToFloatStrict1D | _ToFloatStrict2D | _ToFloatStrict3D
-type _ToFloatStrictMax1D = onp.ToFloat | onp.ToFloatStrict1D
-type _ToFloatStrictMax2D = onp.ToFloat | onp.ToFloatStrict1D | onp.ToFloatStrict2D
-type _ToFloatStrictMax3D = onp.ToFloat | onp.ToFloatStrict1D | onp.ToFloatStrict2D | onp.ToFloatStrict3D
 
 type _ToRealStrict1D = onp.ToArrayStrict1D[float, npc.floating | npc.integer]
 type _ToRealStrict2D = onp.ToArrayStrict2D[float, npc.floating | npc.integer]
@@ -3550,9 +3548,9 @@ class normal_inverse_gamma_gen(multi_rv_generic):
         self,
         /,
         mu: onp.ToFloatStrict1D,
-        lmbda: _ToFloatStrictMax1D = 1,
-        a: _ToFloatStrictMax1D = 1,
-        b: _ToFloatStrictMax1D = 1,
+        lmbda: ToFloatStrictMax1D = 1,
+        a: ToFloatStrictMax1D = 1,
+        b: ToFloatStrictMax1D = 1,
         seed: onp.random.ToRNG | None = None,
     ) -> normal_inverse_gamma_frozen[tuple[int]]: ...
     @overload  # 2d, <=2d, <=2d, <=2d
@@ -3560,9 +3558,9 @@ class normal_inverse_gamma_gen(multi_rv_generic):
         self,
         /,
         mu: onp.ToFloatStrict2D,
-        lmbda: _ToFloatStrictMax2D = 1,
-        a: _ToFloatStrictMax2D = 1,
-        b: _ToFloatStrictMax2D = 1,
+        lmbda: ToFloatStrictMax2D = 1,
+        a: ToFloatStrictMax2D = 1,
+        b: ToFloatStrictMax2D = 1,
         seed: onp.random.ToRNG | None = None,
     ) -> normal_inverse_gamma_frozen[tuple[int, int]]: ...
     @overload  # 3d, <=3d, <=3d, <=3d
@@ -3570,9 +3568,9 @@ class normal_inverse_gamma_gen(multi_rv_generic):
         self,
         /,
         mu: onp.ToFloatStrict3D,
-        lmbda: _ToFloatStrictMax3D = 1,
-        a: _ToFloatStrictMax3D = 1,
-        b: _ToFloatStrictMax3D = 1,
+        lmbda: ToFloatStrictMax3D = 1,
+        a: ToFloatStrictMax3D = 1,
+        b: ToFloatStrictMax3D = 1,
         seed: onp.random.ToRNG | None = None,
     ) -> normal_inverse_gamma_frozen[tuple[int, int, int]]: ...
     @overload  # fallback
@@ -3672,11 +3670,11 @@ class normal_inverse_gamma_gen(multi_rv_generic):
         self,
         /,
         x: onp.ToFloatStrict1D,
-        s2: _ToFloatStrictMax1D,
-        mu: _ToFloatStrictMax1D = 0,
-        lmbda: _ToFloatStrictMax1D = 1,
-        a: _ToFloatStrictMax1D = 1,
-        b: _ToFloatStrictMax1D = 1,
+        s2: ToFloatStrictMax1D,
+        mu: ToFloatStrictMax1D = 0,
+        lmbda: ToFloatStrictMax1D = 1,
+        a: ToFloatStrictMax1D = 1,
+        b: ToFloatStrictMax1D = 1,
     ) -> onp.Array1D[np.float64]: ...
     @overload  # 0d, 1d, <=1d, <=1d, <=1d, <=1d
     def logpdf(
@@ -3684,54 +3682,54 @@ class normal_inverse_gamma_gen(multi_rv_generic):
         /,
         x: onp.ToFloat,
         s2: onp.ToFloatStrict1D,
-        mu: _ToFloatStrictMax1D = 0,
-        lmbda: _ToFloatStrictMax1D = 1,
-        a: _ToFloatStrictMax1D = 1,
-        b: _ToFloatStrictMax1D = 1,
+        mu: ToFloatStrictMax1D = 0,
+        lmbda: ToFloatStrictMax1D = 1,
+        a: ToFloatStrictMax1D = 1,
+        b: ToFloatStrictMax1D = 1,
     ) -> onp.Array1D[np.float64]: ...
     @overload  # 2d, <=2d, <=2d, <=2d, <=2d, <=2d
     def logpdf(
         self,
         /,
         x: onp.ToFloatStrict2D,
-        s2: _ToFloatStrictMax2D,
-        mu: _ToFloatStrictMax2D = 0,
-        lmbda: _ToFloatStrictMax2D = 1,
-        a: _ToFloatStrictMax2D = 1,
-        b: _ToFloatStrictMax2D = 1,
+        s2: ToFloatStrictMax2D,
+        mu: ToFloatStrictMax2D = 0,
+        lmbda: ToFloatStrictMax2D = 1,
+        a: ToFloatStrictMax2D = 1,
+        b: ToFloatStrictMax2D = 1,
     ) -> onp.Array2D[np.float64]: ...
     @overload  # <=1d, 2d, <=2d, <=2d, <=2d, <=2d
     def logpdf(
         self,
         /,
-        x: _ToFloatStrictMax1D,
+        x: ToFloatStrictMax1D,
         s2: onp.ToFloatStrict2D,
-        mu: _ToFloatStrictMax2D = 0,
-        lmbda: _ToFloatStrictMax2D = 1,
-        a: _ToFloatStrictMax2D = 1,
-        b: _ToFloatStrictMax2D = 1,
+        mu: ToFloatStrictMax2D = 0,
+        lmbda: ToFloatStrictMax2D = 1,
+        a: ToFloatStrictMax2D = 1,
+        b: ToFloatStrictMax2D = 1,
     ) -> onp.Array2D[np.float64]: ...
     @overload  # 3d, <=3d, <=3d, <=3d, <=3d, <=3d
     def logpdf(
         self,
         /,
         x: onp.ToFloatStrict3D,
-        s2: _ToFloatStrictMax3D,
-        mu: _ToFloatStrictMax3D = 0,
-        lmbda: _ToFloatStrictMax3D = 1,
-        a: _ToFloatStrictMax3D = 1,
-        b: _ToFloatStrictMax3D = 1,
+        s2: ToFloatStrictMax3D,
+        mu: ToFloatStrictMax3D = 0,
+        lmbda: ToFloatStrictMax3D = 1,
+        a: ToFloatStrictMax3D = 1,
+        b: ToFloatStrictMax3D = 1,
     ) -> onp.Array3D[np.float64]: ...
     @overload  # <=2d, 3d, <=3d, <=3d, <=3d, <=3d
     def logpdf(
         self,
         /,
-        x: _ToFloatStrictMax2D,
+        x: ToFloatStrictMax2D,
         s2: onp.ToFloatStrict3D,
-        mu: _ToFloatStrictMax3D = 0,
-        lmbda: _ToFloatStrictMax3D = 1,
-        a: _ToFloatStrictMax3D = 1,
-        b: _ToFloatStrictMax3D = 1,
+        mu: ToFloatStrictMax3D = 0,
+        lmbda: ToFloatStrictMax3D = 1,
+        a: ToFloatStrictMax3D = 1,
+        b: ToFloatStrictMax3D = 1,
     ) -> onp.Array3D[np.float64]: ...
     @overload  # fallback
     def logpdf(
@@ -3831,11 +3829,11 @@ class normal_inverse_gamma_gen(multi_rv_generic):
         self,
         /,
         x: onp.ToFloatStrict1D,
-        s2: _ToFloatStrictMax1D,
-        mu: _ToFloatStrictMax1D = 0,
-        lmbda: _ToFloatStrictMax1D = 1,
-        a: _ToFloatStrictMax1D = 1,
-        b: _ToFloatStrictMax1D = 1,
+        s2: ToFloatStrictMax1D,
+        mu: ToFloatStrictMax1D = 0,
+        lmbda: ToFloatStrictMax1D = 1,
+        a: ToFloatStrictMax1D = 1,
+        b: ToFloatStrictMax1D = 1,
     ) -> onp.Array1D[np.float64]: ...
     @overload  # 0d, 1d, <=1d, <=1d, <=1d, <=1d
     def pdf(
@@ -3843,54 +3841,54 @@ class normal_inverse_gamma_gen(multi_rv_generic):
         /,
         x: onp.ToFloat,
         s2: onp.ToFloatStrict1D,
-        mu: _ToFloatStrictMax1D = 0,
-        lmbda: _ToFloatStrictMax1D = 1,
-        a: _ToFloatStrictMax1D = 1,
-        b: _ToFloatStrictMax1D = 1,
+        mu: ToFloatStrictMax1D = 0,
+        lmbda: ToFloatStrictMax1D = 1,
+        a: ToFloatStrictMax1D = 1,
+        b: ToFloatStrictMax1D = 1,
     ) -> onp.Array1D[np.float64]: ...
     @overload  # 2d, <=2d, <=2d, <=2d, <=2d, <=2d
     def pdf(
         self,
         /,
         x: onp.ToFloatStrict2D,
-        s2: _ToFloatStrictMax2D,
-        mu: _ToFloatStrictMax2D = 0,
-        lmbda: _ToFloatStrictMax2D = 1,
-        a: _ToFloatStrictMax2D = 1,
-        b: _ToFloatStrictMax2D = 1,
+        s2: ToFloatStrictMax2D,
+        mu: ToFloatStrictMax2D = 0,
+        lmbda: ToFloatStrictMax2D = 1,
+        a: ToFloatStrictMax2D = 1,
+        b: ToFloatStrictMax2D = 1,
     ) -> onp.Array2D[np.float64]: ...
     @overload  # <=1d, 2d, <=2d, <=2d, <=2d, <=2d
     def pdf(
         self,
         /,
-        x: _ToFloatStrictMax1D,
+        x: ToFloatStrictMax1D,
         s2: onp.ToFloatStrict2D,
-        mu: _ToFloatStrictMax2D = 0,
-        lmbda: _ToFloatStrictMax2D = 1,
-        a: _ToFloatStrictMax2D = 1,
-        b: _ToFloatStrictMax2D = 1,
+        mu: ToFloatStrictMax2D = 0,
+        lmbda: ToFloatStrictMax2D = 1,
+        a: ToFloatStrictMax2D = 1,
+        b: ToFloatStrictMax2D = 1,
     ) -> onp.Array2D[np.float64]: ...
     @overload  # 3d, <=3d, <=3d, <=3d, <=3d, <=3d
     def pdf(
         self,
         /,
         x: onp.ToFloatStrict3D,
-        s2: _ToFloatStrictMax3D,
-        mu: _ToFloatStrictMax3D = 0,
-        lmbda: _ToFloatStrictMax3D = 1,
-        a: _ToFloatStrictMax3D = 1,
-        b: _ToFloatStrictMax3D = 1,
+        s2: ToFloatStrictMax3D,
+        mu: ToFloatStrictMax3D = 0,
+        lmbda: ToFloatStrictMax3D = 1,
+        a: ToFloatStrictMax3D = 1,
+        b: ToFloatStrictMax3D = 1,
     ) -> onp.Array3D[np.float64]: ...
     @overload  # <=2d, 3d, <=3d, <=3d, <=3d, <=3d
     def pdf(
         self,
         /,
-        x: _ToFloatStrictMax2D,
+        x: ToFloatStrictMax2D,
         s2: onp.ToFloatStrict3D,
-        mu: _ToFloatStrictMax3D = 0,
-        lmbda: _ToFloatStrictMax3D = 1,
-        a: _ToFloatStrictMax3D = 1,
-        b: _ToFloatStrictMax3D = 1,
+        mu: ToFloatStrictMax3D = 0,
+        lmbda: ToFloatStrictMax3D = 1,
+        a: ToFloatStrictMax3D = 1,
+        b: ToFloatStrictMax3D = 1,
     ) -> onp.Array3D[np.float64]: ...
     @overload  # fallback
     def pdf(
@@ -3927,15 +3925,15 @@ class normal_inverse_gamma_gen(multi_rv_generic):
     ) -> tuple[np.float64, np.float64] | tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]: ...
     @overload  # 1d, <=1d, <=1d, <=1d
     def mean(
-        self, /, mu: onp.ToFloatStrict1D, lmbda: _ToFloatStrictMax1D = 1, a: _ToFloatStrictMax1D = 1, b: _ToFloatStrictMax1D = 1
+        self, /, mu: onp.ToFloatStrict1D, lmbda: ToFloatStrictMax1D = 1, a: ToFloatStrictMax1D = 1, b: ToFloatStrictMax1D = 1
     ) -> tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]]: ...
     @overload  # 2d, <=2d, <=2d, <=2d
     def mean(
-        self, /, mu: onp.ToFloatStrict2D, lmbda: _ToFloatStrictMax2D = 1, a: _ToFloatStrictMax2D = 1, b: _ToFloatStrictMax2D = 1
+        self, /, mu: onp.ToFloatStrict2D, lmbda: ToFloatStrictMax2D = 1, a: ToFloatStrictMax2D = 1, b: ToFloatStrictMax2D = 1
     ) -> tuple[onp.Array2D[np.float64], onp.Array2D[np.float64]]: ...
     @overload  # 3d, <=3d, <=3d, <=3d
     def mean(
-        self, /, mu: onp.ToFloatStrict3D, lmbda: _ToFloatStrictMax3D = 1, a: _ToFloatStrictMax3D = 1, b: _ToFloatStrictMax3D = 1
+        self, /, mu: onp.ToFloatStrict3D, lmbda: ToFloatStrictMax3D = 1, a: ToFloatStrictMax3D = 1, b: ToFloatStrictMax3D = 1
     ) -> tuple[onp.Array3D[np.float64], onp.Array3D[np.float64]]: ...
     @overload  # fallback
     def mean(
@@ -3965,15 +3963,15 @@ class normal_inverse_gamma_gen(multi_rv_generic):
     ) -> tuple[np.float64, np.float64] | tuple[onp.ArrayND[np.float64], onp.ArrayND[np.float64]]: ...
     @overload  # 1d, <=1d, <=1d, <=1d
     def var(
-        self, /, mu: onp.ToFloatStrict1D, lmbda: _ToFloatStrictMax1D = 1, a: _ToFloatStrictMax1D = 1, b: _ToFloatStrictMax1D = 1
+        self, /, mu: onp.ToFloatStrict1D, lmbda: ToFloatStrictMax1D = 1, a: ToFloatStrictMax1D = 1, b: ToFloatStrictMax1D = 1
     ) -> tuple[onp.Array1D[np.float64], onp.Array1D[np.float64]]: ...
     @overload  # 2d, <=2d, <=2d, <=2d
     def var(
-        self, /, mu: onp.ToFloatStrict2D, lmbda: _ToFloatStrictMax2D = 1, a: _ToFloatStrictMax2D = 1, b: _ToFloatStrictMax2D = 1
+        self, /, mu: onp.ToFloatStrict2D, lmbda: ToFloatStrictMax2D = 1, a: ToFloatStrictMax2D = 1, b: ToFloatStrictMax2D = 1
     ) -> tuple[onp.Array2D[np.float64], onp.Array2D[np.float64]]: ...
     @overload  # 3d, <=3d, <=3d, <=3d
     def var(
-        self, /, mu: onp.ToFloatStrict3D, lmbda: _ToFloatStrictMax3D = 1, a: _ToFloatStrictMax3D = 1, b: _ToFloatStrictMax3D = 1
+        self, /, mu: onp.ToFloatStrict3D, lmbda: ToFloatStrictMax3D = 1, a: ToFloatStrictMax3D = 1, b: ToFloatStrictMax3D = 1
     ) -> tuple[onp.Array3D[np.float64], onp.Array3D[np.float64]]: ...
     @overload  # fallback
     def var(
@@ -4113,9 +4111,9 @@ class normal_inverse_gamma_frozen(multi_rv_frozen[normal_inverse_gamma_gen], Gen
         self: normal_inverse_gamma_frozen[tuple[int]],
         /,
         mu: onp.ToFloatStrict1D,
-        lmbda: _ToFloatStrictMax1D = 1,
-        a: _ToFloatStrictMax1D = 1,
-        b: _ToFloatStrictMax1D = 1,
+        lmbda: ToFloatStrictMax1D = 1,
+        a: ToFloatStrictMax1D = 1,
+        b: ToFloatStrictMax1D = 1,
         seed: onp.random.ToRNG | None = None,
     ) -> None: ...
     @overload  # 2d, <=2d, <=2d, <=2d
@@ -4123,9 +4121,9 @@ class normal_inverse_gamma_frozen(multi_rv_frozen[normal_inverse_gamma_gen], Gen
         self: normal_inverse_gamma_frozen[tuple[int, int]],
         /,
         mu: onp.ToFloatStrict2D,
-        lmbda: _ToFloatStrictMax2D = 1,
-        a: _ToFloatStrictMax2D = 1,
-        b: _ToFloatStrictMax2D = 1,
+        lmbda: ToFloatStrictMax2D = 1,
+        a: ToFloatStrictMax2D = 1,
+        b: ToFloatStrictMax2D = 1,
         seed: onp.random.ToRNG | None = None,
     ) -> None: ...
     @overload  # 3d, <=3d, <=3d, <=3d
@@ -4133,9 +4131,9 @@ class normal_inverse_gamma_frozen(multi_rv_frozen[normal_inverse_gamma_gen], Gen
         self: normal_inverse_gamma_frozen[tuple[int, int, int]],
         /,
         mu: onp.ToFloatStrict3D,
-        lmbda: _ToFloatStrictMax3D = 1,
-        a: _ToFloatStrictMax3D = 1,
-        b: _ToFloatStrictMax3D = 1,
+        lmbda: ToFloatStrictMax3D = 1,
+        a: ToFloatStrictMax3D = 1,
+        b: ToFloatStrictMax3D = 1,
         seed: onp.random.ToRNG | None = None,
     ) -> None: ...
     @overload  # fallback
@@ -4162,11 +4160,11 @@ class normal_inverse_gamma_frozen(multi_rv_frozen[normal_inverse_gamma_gen], Gen
     def logpdf(self: normal_inverse_gamma_frozen[tuple[()]], /, x: onp.ToFloat, s2: onp.ToFloat) -> np.float64: ...
     @overload  # 1d, <=1d, <=1d
     def logpdf(
-        self: normal_inverse_gamma_frozen[tuple[int]], /, x: _ToFloatStrictMax1D, s2: _ToFloatStrictMax1D
+        self: normal_inverse_gamma_frozen[tuple[int]], /, x: ToFloatStrictMax1D, s2: ToFloatStrictMax1D
     ) -> onp.Array1D[np.float64]: ...
     @overload  # 0d, 1d, <=1d
     def logpdf(
-        self: normal_inverse_gamma_frozen[tuple[()]], /, x: onp.ToFloatStrict1D, s2: _ToFloatStrictMax1D
+        self: normal_inverse_gamma_frozen[tuple[()]], /, x: onp.ToFloatStrict1D, s2: ToFloatStrictMax1D
     ) -> onp.Array1D[np.float64]: ...
     @overload  # 0d, 0d, 1d
     def logpdf(
@@ -4174,32 +4172,32 @@ class normal_inverse_gamma_frozen(multi_rv_frozen[normal_inverse_gamma_gen], Gen
     ) -> onp.Array1D[np.float64]: ...
     @overload  # 2d, <=2d, <=2d
     def logpdf(
-        self: normal_inverse_gamma_frozen[tuple[int, int]], /, x: _ToFloatStrictMax2D, s2: _ToFloatStrictMax2D
+        self: normal_inverse_gamma_frozen[tuple[int, int]], /, x: ToFloatStrictMax2D, s2: ToFloatStrictMax2D
     ) -> onp.Array2D[np.float64]: ...
     @overload  # <=1d, 2d, <=2d
     def logpdf(
-        self: normal_inverse_gamma_frozen[tuple[()] | tuple[int]], /, x: onp.ToFloatStrict2D, s2: _ToFloatStrictMax2D
+        self: normal_inverse_gamma_frozen[tuple[()] | tuple[int]], /, x: onp.ToFloatStrict2D, s2: ToFloatStrictMax2D
     ) -> onp.Array2D[np.float64]: ...
     @overload  # <=1d, <=1d, 2d
     def logpdf(
-        self: normal_inverse_gamma_frozen[tuple[()] | tuple[int]], /, x: _ToFloatStrictMax1D, s2: onp.ToFloatStrict2D
+        self: normal_inverse_gamma_frozen[tuple[()] | tuple[int]], /, x: ToFloatStrictMax1D, s2: onp.ToFloatStrict2D
     ) -> onp.Array2D[np.float64]: ...
     @overload  # 3d, <=3d, <=3d
     def logpdf(
-        self: normal_inverse_gamma_frozen[tuple[int, int, int]], /, x: _ToFloatStrictMax3D, s2: _ToFloatStrictMax3D
+        self: normal_inverse_gamma_frozen[tuple[int, int, int]], /, x: ToFloatStrictMax3D, s2: ToFloatStrictMax3D
     ) -> onp.Array3D[np.float64]: ...
     @overload  # <=2d, 3d, <=3d
     def logpdf(
         self: normal_inverse_gamma_frozen[tuple[()] | tuple[int] | tuple[int, int]],
         /,
         x: onp.ToFloatStrict3D,
-        s2: _ToFloatStrictMax3D,
+        s2: ToFloatStrictMax3D,
     ) -> onp.Array3D[np.float64]: ...
     @overload  # <=2d, <=2d, 3d
     def logpdf(
         self: normal_inverse_gamma_frozen[tuple[()] | tuple[int] | tuple[int, int]],
         /,
-        x: _ToFloatStrictMax2D,
+        x: ToFloatStrictMax2D,
         s2: onp.ToFloatStrict3D,
     ) -> onp.Array3D[np.float64]: ...
     @overload  # fallback
@@ -4218,11 +4216,11 @@ class normal_inverse_gamma_frozen(multi_rv_frozen[normal_inverse_gamma_gen], Gen
     def pdf(self: normal_inverse_gamma_frozen[tuple[()]], /, x: onp.ToFloat, s2: onp.ToFloat) -> np.float64: ...
     @overload  # 1d, <=1d, <=1d
     def pdf(
-        self: normal_inverse_gamma_frozen[tuple[int]], /, x: _ToFloatStrictMax1D, s2: _ToFloatStrictMax1D
+        self: normal_inverse_gamma_frozen[tuple[int]], /, x: ToFloatStrictMax1D, s2: ToFloatStrictMax1D
     ) -> onp.Array1D[np.float64]: ...
     @overload  # 0d, 1d, <=1d
     def pdf(
-        self: normal_inverse_gamma_frozen[tuple[()]], /, x: onp.ToFloatStrict1D, s2: _ToFloatStrictMax1D
+        self: normal_inverse_gamma_frozen[tuple[()]], /, x: onp.ToFloatStrict1D, s2: ToFloatStrictMax1D
     ) -> onp.Array1D[np.float64]: ...
     @overload  # 0d, 0d, 1d
     def pdf(
@@ -4230,32 +4228,32 @@ class normal_inverse_gamma_frozen(multi_rv_frozen[normal_inverse_gamma_gen], Gen
     ) -> onp.Array1D[np.float64]: ...
     @overload  # 2d, <=2d, <=2d
     def pdf(
-        self: normal_inverse_gamma_frozen[tuple[int, int]], /, x: _ToFloatStrictMax2D, s2: _ToFloatStrictMax2D
+        self: normal_inverse_gamma_frozen[tuple[int, int]], /, x: ToFloatStrictMax2D, s2: ToFloatStrictMax2D
     ) -> onp.Array2D[np.float64]: ...
     @overload  # <=1d, 2d, <=2d
     def pdf(
-        self: normal_inverse_gamma_frozen[tuple[()] | tuple[int]], /, x: onp.ToFloatStrict2D, s2: _ToFloatStrictMax2D
+        self: normal_inverse_gamma_frozen[tuple[()] | tuple[int]], /, x: onp.ToFloatStrict2D, s2: ToFloatStrictMax2D
     ) -> onp.Array2D[np.float64]: ...
     @overload  # <=1d, <=1d, 2d
     def pdf(
-        self: normal_inverse_gamma_frozen[tuple[()] | tuple[int]], /, x: _ToFloatStrictMax1D, s2: onp.ToFloatStrict2D
+        self: normal_inverse_gamma_frozen[tuple[()] | tuple[int]], /, x: ToFloatStrictMax1D, s2: onp.ToFloatStrict2D
     ) -> onp.Array2D[np.float64]: ...
     @overload  # 3d, <=3d, <=3d
     def pdf(
-        self: normal_inverse_gamma_frozen[tuple[int, int, int]], /, x: _ToFloatStrictMax3D, s2: _ToFloatStrictMax3D
+        self: normal_inverse_gamma_frozen[tuple[int, int, int]], /, x: ToFloatStrictMax3D, s2: ToFloatStrictMax3D
     ) -> onp.Array3D[np.float64]: ...
     @overload  # <=2d, 3d, <=3d
     def pdf(
         self: normal_inverse_gamma_frozen[tuple[()] | tuple[int] | tuple[int, int]],
         /,
         x: onp.ToFloatStrict3D,
-        s2: _ToFloatStrictMax3D,
+        s2: ToFloatStrictMax3D,
     ) -> onp.Array3D[np.float64]: ...
     @overload  # <=2d, <=2d, 3d
     def pdf(
         self: normal_inverse_gamma_frozen[tuple[()] | tuple[int] | tuple[int, int]],
         /,
-        x: _ToFloatStrictMax2D,
+        x: ToFloatStrictMax2D,
         s2: onp.ToFloatStrict3D,
     ) -> onp.Array3D[np.float64]: ...
     @overload  # fallback
