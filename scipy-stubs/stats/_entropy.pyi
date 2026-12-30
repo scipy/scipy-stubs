@@ -1,4 +1,4 @@
-from typing import Any, Literal, Never, overload
+from typing import Any, Literal, overload
 
 import numpy as np
 import optype as op
@@ -6,7 +6,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._typing import NanPolicy
-from scipy._typing import XPArray
+from scipy._typing import JustAnyShape, XPArray
 
 __all__ = ["differential_entropy", "entropy"]
 
@@ -19,8 +19,6 @@ type _ToInt16 = npc.integer16 | npc.integer8 | np.bool
 type _ToPyFloat = op.Just[float] | int
 
 type _DifferentialMethod = Literal["vasicek", "van es", "ebrahimi", "correa", "auto"]
-
-type _JustAnyShape = tuple[Never, Never, Never, Never]  # workaround for https://github.com/microsoft/pyright/issues/10232
 
 type _ToArrayMaxND[ScalarT: npc.number | np.bool, PyScalarT] = onp.ToArrayND[PyScalarT, ScalarT] | PyScalarT | ScalarT
 type _ToArrayMax1D[ScalarT: npc.number | np.bool, PyScalarT] = onp.ToArrayStrict1D[PyScalarT, ScalarT] | PyScalarT | ScalarT
@@ -54,7 +52,7 @@ def entropy[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # ?d float64 | int  (workaround)
 def entropy(
-    pk: onp.ArrayND[_AsF64, _JustAnyShape],
+    pk: onp.ArrayND[_AsF64, JustAnyShape],
     qk: onp.ToFloat64_ND | onp.ToFloat64 | None = None,
     base: onp.ToFloat | None = None,
     axis: int = 0,
@@ -64,7 +62,7 @@ def entropy(
 ) -> np.float64 | Any: ...
 @overload  # ?d float32 | float16  (workaround)
 def entropy(
-    pk: onp.ArrayND[_AsF32, _JustAnyShape],
+    pk: onp.ArrayND[_AsF32, JustAnyShape],
     qk: _ToArrayMaxND[_AsF32 | _ToInt16, np.float32] | None = None,
     base: onp.ToFloat | None = None,
     axis: int = 0,
@@ -378,7 +376,7 @@ def differential_entropy[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # ?d known inexact dtype  (workaround)
 def differential_entropy[InexactT: npc.inexact](
-    values: onp.ArrayND[InexactT, _JustAnyShape],
+    values: onp.ArrayND[InexactT, JustAnyShape],
     *,
     window_length: onp.ToInt | None = None,
     base: onp.ToFloat | None = None,
@@ -389,7 +387,7 @@ def differential_entropy[InexactT: npc.inexact](
 ) -> InexactT | Any: ...
 @overload  # ?d +integer  (workaround)
 def differential_entropy(
-    values: onp.ArrayND[npc.integer | np.bool, _JustAnyShape],
+    values: onp.ArrayND[npc.integer | np.bool, JustAnyShape],
     *,
     window_length: onp.ToInt | None = None,
     base: onp.ToFloat | None = None,

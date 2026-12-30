@@ -7,7 +7,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 from numpy.linalg import LinAlgError
 
-from scipy._typing import XPArray
+from scipy._typing import JustAnyShape, XPArray
 
 __all__ = ["LinAlgError", "LinAlgWarning", "bandwidth", "norm"]
 
@@ -26,7 +26,6 @@ type _AsBoolF16Inexact80ND = onp.ToArrayND[Never, _BoolF16Inexact80]
 
 # workaround for a strange bug in pyright's overlapping overload detection with `numpy<2.1`
 type _WorkaroundForPyright = tuple[int] | tuple[Any, ...]
-type _JustAnyShape = tuple[Never, Never, Never, Never]  # workaround for https://github.com/microsoft/pyright/issues/10232
 
 ###
 
@@ -78,7 +77,7 @@ def norm(
 ) -> np.float64 | Any: ...
 @overload  # ?d +inexact64, axis: <given>  (workaround)
 def norm(
-    a: onp.ArrayND[_SubScalar, _JustAnyShape],
+    a: onp.ArrayND[_SubScalar, JustAnyShape],
     ord: _Order | None = None,
     *,
     axis: _Axis,
@@ -87,7 +86,7 @@ def norm(
 ) -> onp.ArrayND[np.float64] | Any: ...
 @overload  # ?d ~inexact32, axis: <given>  (workaround)
 def norm(
-    a: onp.ArrayND[npc.inexact32, _JustAnyShape],
+    a: onp.ArrayND[npc.inexact32, JustAnyShape],
     ord: _Order | None = None,
     *,
     axis: _Axis,

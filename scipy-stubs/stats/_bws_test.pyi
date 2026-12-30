@@ -1,4 +1,4 @@
-from typing import Any, Never, overload
+from typing import Any, overload
 
 import numpy as np
 import optype.numpy as onp
@@ -6,11 +6,9 @@ import optype.numpy.compat as npc
 
 from ._resampling import PermutationMethod, PermutationTestResult
 from ._typing import Alternative
-from scipy._typing import XPArray
+from scipy._typing import JustAnyShape, XPArray
 
 ###
-
-type _JustAnyShape = tuple[Never, Never, Never, Never]
 
 ###
 
@@ -44,8 +42,8 @@ def bws_test[FloatT: (np.float64, np.float32, np.float16)](
 ) -> PermutationTestResult[FloatT, onp.Array1D[FloatT]]: ...
 @overload  # ?d +f64
 def bws_test(
-    x: onp.ArrayND[npc.integer, _JustAnyShape],
-    y: onp.ArrayND[npc.integer, _JustAnyShape],
+    x: onp.ArrayND[npc.integer, JustAnyShape],
+    y: onp.ArrayND[npc.integer, JustAnyShape],
     *,
     alternative: Alternative = "two-sided",
     axis: int = 0,
@@ -53,8 +51,8 @@ def bws_test(
 ) -> PermutationTestResult[np.float64 | Any, onp.ArrayND[np.float64]]: ...
 @overload  # ?d floating
 def bws_test[FloatT: (np.float64, np.float32, np.float16)](
-    x: onp.ArrayND[FloatT, _JustAnyShape],
-    y: onp.ArrayND[FloatT, _JustAnyShape],
+    x: onp.ArrayND[FloatT, JustAnyShape],
+    y: onp.ArrayND[FloatT, JustAnyShape],
     *,
     alternative: Alternative = "two-sided",
     axis: int = 0,

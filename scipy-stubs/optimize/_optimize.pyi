@@ -2,7 +2,7 @@
 
 from _typeshed import Unused
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from typing import Any, Concatenate, Final, Generic, Literal, Never, Protocol, overload, type_check_only
+from typing import Any, Concatenate, Final, Generic, Literal, Protocol, overload, type_check_only
 from typing_extensions import TypeVar, deprecated
 
 import numpy as np
@@ -12,6 +12,7 @@ import optype.numpy.compat as npc
 from ._linesearch import line_search_wolfe2 as line_search
 from ._typing import MethodAll, Solver
 from scipy._lib._util import _RichResult
+from scipy._typing import JustAnyShape
 from scipy.sparse._base import _spbase
 from scipy.sparse.linalg import LinearOperator
 
@@ -58,9 +59,6 @@ type _ToFloatingND = onp.ArrayND[npc.floating | npc.integer | np.bool]
 type _ToHess = onp.ToFloat | onp.ToFloatND | _spbase[Any, tuple[int, int]] | LinearOperator[Any, tuple[int, int]]
 type _ToNumber1D = onp.Array1D[npc.number | np.bool]
 type _ToNumericND = onp.ArrayND[npc.number | np.bool | np.timedelta64 | np.object_]
-
-# workaround for mypy & pyright's failure to conform to the overload typing specification
-type _JustAnyShape = tuple[Never, Never, Never]
 
 type _Args = tuple[object, ...]
 type _ToRange = tuple[float, float] | slice[float, float, complex | None]
@@ -732,7 +730,7 @@ def bracket(
 # rosenbrock
 
 @overload  # ?d  (workaround)
-def rosen(x: onp.ArrayND[npc.number | np.bool, _JustAnyShape]) -> Any: ...
+def rosen(x: onp.ArrayND[npc.number | np.bool, JustAnyShape]) -> Any: ...
 @overload
 def rosen[ScalarT: npc.inexact](x: onp.Array1D[ScalarT]) -> ScalarT: ...
 @overload  # includes `~f64`, and before `>1d`  (workaround for pyrefly)
@@ -789,7 +787,7 @@ def approx_fprime(
 def approx_fprime(
     xk: onp.ToFloat1D,
     f: _Fn1_1d[
-        onp.ToFloat64 | onp.ArrayND[npc.floating64 | npc.floating32 | npc.floating16 | npc.integer | np.bool, _JustAnyShape]
+        onp.ToFloat64 | onp.ArrayND[npc.floating64 | npc.floating32 | npc.floating16 | npc.integer | np.bool, JustAnyShape]
     ],
     epsilon: onp.ToFloat | onp.ToFloat1D = ...,
     *args: object,

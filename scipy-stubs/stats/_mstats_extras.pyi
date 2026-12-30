@@ -1,11 +1,13 @@
 # NOTE: mypy incorrectly sees disjoint dtypes as overlapping on numpy>=2.6
 # mypy: disable-error-code=overload-overlap
-from typing import Any, Never, SupportsIndex, overload
+from typing import Any, SupportsIndex, overload
 from typing_extensions import deprecated
 
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
+
+from scipy._typing import JustAnyShape
 
 __all__ = [
     "compare_medians_ms",
@@ -24,8 +26,7 @@ __all__ = [
 
 type _Tuple2[T] = tuple[T, T]
 
-type _JustAnyShape = tuple[Never, Never, Never, Never]  # workaround for https://github.com/microsoft/pyright/issues/10232
-type _ToFloatStrictND = onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape]
+type _ToFloatStrictND = onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape]
 
 type _ToProb = onp.ToFloat | onp.ToFloatND
 type _ToPoints = onp.ToFloat | onp.ToFloat1D | None

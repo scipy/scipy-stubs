@@ -1,11 +1,11 @@
-from typing import Any, Literal, Never, SupportsIndex, overload
+from typing import Any, Literal, SupportsIndex, overload
 
 import numpy as np
 import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import XPArray
+from scipy._typing import JustAnyShape, XPArray
 
 __all__ = ["diagsvd", "null_space", "orth", "subspace_angles", "svd", "svdvals"]
 
@@ -22,9 +22,6 @@ type _ToArrayMax2D[PyScalarT, ScalarT: np.generic] = (
 )
 
 type _LapackDriver = Literal["gesdd", "gesvd"]
-
-# workaround for mypy & pyright's failure to conform to the overload typing specification
-type _JustAnyShape = tuple[Never, Never, Never, Never]
 
 ###
 
@@ -252,19 +249,19 @@ def null_space(
 def subspace_angles[ArrayT: XPArray](A: ArrayT, B: XPArray) -> ArrayT: ...
 @overload  # ?d +f64  (workaround)
 def subspace_angles(  # type: ignore[overload-overlap]  # mypy NBit false positive
-    A: onp.ArrayND[npc.number64 | npc.inexact80 | npc.integer32, _JustAnyShape], B: onp.ToComplexND
+    A: onp.ArrayND[npc.number64 | npc.inexact80 | npc.integer32, JustAnyShape], B: onp.ToComplexND
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # ?d +f64  (workaround)
 def subspace_angles(  # type: ignore[overload-overlap]  # mypy NBit false positive
-    A: onp.ToComplexND, B: onp.ArrayND[npc.number64 | npc.inexact80 | npc.integer32, _JustAnyShape]
+    A: onp.ToComplexND, B: onp.ArrayND[npc.number64 | npc.inexact80 | npc.integer32, JustAnyShape]
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # ?d +f32  (workaround)
 def subspace_angles(
-    A: onp.ArrayND[npc.inexact32 | npc.number16 | npc.integer8 | np.bool, _JustAnyShape], B: onp.ToComplex64_ND
+    A: onp.ArrayND[npc.inexact32 | npc.number16 | npc.integer8 | np.bool, JustAnyShape], B: onp.ToComplex64_ND
 ) -> onp.ArrayND[np.float32]: ...
 @overload  # ?d +f32  (workaround)
 def subspace_angles(
-    A: onp.ToComplex64_ND, B: onp.ArrayND[npc.inexact32 | npc.number16 | npc.integer8 | np.bool, _JustAnyShape]
+    A: onp.ToComplex64_ND, B: onp.ArrayND[npc.inexact32 | npc.number16 | npc.integer8 | np.bool, JustAnyShape]
 ) -> onp.ArrayND[np.float32]: ...
 @overload
 def subspace_angles(  # type: ignore[overload-overlap]

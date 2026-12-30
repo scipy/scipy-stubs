@@ -1,6 +1,6 @@
 from _typeshed import ConvertibleToInt, Unused
 from collections.abc import Callable, Mapping
-from typing import Any, Concatenate, Literal, Never, overload, type_check_only
+from typing import Any, Concatenate, Literal, overload, type_check_only
 from typing_extensions import TypedDict
 
 import numpy as np
@@ -8,7 +8,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from scipy._lib._util import _RichResult
-from scipy._typing import XPArray
+from scipy._typing import JustAnyShape, XPArray
 
 ###
 
@@ -26,9 +26,6 @@ type _AsF64ND = onp.ToArrayND[float, np.float64 | npc.integer | np.bool]
 
 type _ToArgsND = tuple[onp.ToScalar | onp.ToArrayND, ...]
 type _ToKwargsND = Mapping[str, onp.ToScalar | onp.ToArrayND]
-
-# workaround for https://github.com/microsoft/pyright/issues/10232
-type _JustAnyShape = tuple[Never, Never, Never, Never]
 
 @type_check_only
 class _TolerancesDict(TypedDict, total=False, closed=True):
@@ -128,7 +125,7 @@ def derivative[ArrayT: XPArray](
 @overload  # ?d f64
 def derivative(
     f: _FunctionNN[np.float64],
-    x: onp.ArrayND[np.float64 | npc.integer | np.bool, _JustAnyShape],
+    x: onp.ArrayND[np.float64 | npc.integer | np.bool, JustAnyShape],
     *,
     args: _ToArgsND | onp.ToComplex = (),
     kwargs: _ToKwargsND | None = None,
@@ -144,7 +141,7 @@ def derivative(
 @overload  # ?d <known>
 def derivative[FloatT: npc.floating](
     f: _FunctionNN[FloatT],
-    x: onp.ArrayND[FloatT, _JustAnyShape],
+    x: onp.ArrayND[FloatT, JustAnyShape],
     *,
     args: _ToArgsND | onp.ToComplex = (),
     kwargs: _ToKwargsND | None = None,
@@ -355,7 +352,7 @@ def hessian[ArrayT: XPArray](
 @overload  # ?d f64
 def hessian(
     f: _Function2N[np.float64],
-    x: onp.ArrayND[np.float64 | npc.integer | np.bool, _JustAnyShape],
+    x: onp.ArrayND[np.float64 | npc.integer | np.bool, JustAnyShape],
     *,
     tolerances: _Tolerances | None = None,
     maxiter: ConvertibleToInt = 10,
@@ -366,7 +363,7 @@ def hessian(
 @overload  # ?d <known>
 def hessian[FloatT: npc.floating](
     f: _Function2N[FloatT],
-    x: onp.ArrayND[FloatT, _JustAnyShape],
+    x: onp.ArrayND[FloatT, JustAnyShape],
     *,
     tolerances: _Tolerances | None = None,
     maxiter: ConvertibleToInt = 10,

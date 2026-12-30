@@ -1,4 +1,4 @@
-from typing import Any, Literal, Never, overload
+from typing import Any, Literal, overload
 
 import numpy as np
 import optype as op
@@ -6,7 +6,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._typing import NanPolicy
-from scipy._typing import XPArray
+from scipy._typing import JustAnyShape, XPArray
 
 ###
 
@@ -22,8 +22,6 @@ type _QuantileMethod = Literal[
     "normal_unbiased",
 ]
 type _QuantileMethodAll = _QuantileMethod | Literal["harrell-davis", "round_outward", "round_inward", "round_nearest"]
-
-type _JustND = tuple[Never, Never, Never, Never]
 
 ###
 
@@ -46,7 +44,7 @@ def quantile[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # ?d T, 0d float  (workaround)
 def quantile[FloatT: npc.floating](
-    x: onp.ArrayND[FloatT, _JustND],
+    x: onp.ArrayND[FloatT, JustAnyShape],
     p: op.Just[float],
     *,
     method: _QuantileMethodAll = "linear",
@@ -57,7 +55,7 @@ def quantile[FloatT: npc.floating](
 ) -> FloatT | Any: ...
 @overload  # ?d, 0d  (workaround)
 def quantile(
-    x: onp.ArrayND[npc.floating | npc.integer, _JustND],
+    x: onp.ArrayND[npc.floating | npc.integer, JustAnyShape],
     p: onp.ToJustFloat,
     *,
     method: _QuantileMethodAll = "linear",
@@ -223,7 +221,7 @@ def estimated_cdf[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # ?d T, 0d float (workaround)
 def estimated_cdf[FloatT: npc.floating](
-    x: onp.ArrayND[FloatT, _JustND],
+    x: onp.ArrayND[FloatT, JustAnyShape],
     y: float,
     *,
     method: _QuantileMethod = "linear",
@@ -233,7 +231,7 @@ def estimated_cdf[FloatT: npc.floating](
 ) -> FloatT | Any: ...
 @overload  # ?d +f64, 0d float (workaround)
 def estimated_cdf(
-    x: onp.ArrayND[npc.integer | npc.floating64, _JustND],
+    x: onp.ArrayND[npc.integer | npc.floating64, JustAnyShape],
     y: float | npc.integer,
     *,
     method: _QuantileMethod = "linear",

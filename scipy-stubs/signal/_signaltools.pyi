@@ -4,7 +4,7 @@
 # mypy: disable-error-code=overload-overlap
 
 from collections.abc import Callable, Sequence
-from typing import Any, Literal as L, Never, SupportsIndex, overload, type_check_only
+from typing import Any, Literal as L, SupportsIndex, overload, type_check_only
 from typing_extensions import TypedDict
 
 import numpy as np
@@ -15,7 +15,7 @@ import optype.numpy.compat as npc
 
 from ._ltisys import dlti
 from .windows._windows import _ToWindow
-from scipy._typing import ToShape, XPArray
+from scipy._typing import JustAnyShape, ToShape, XPArray
 
 __all__ = [
     "choose_conv_method",
@@ -58,7 +58,6 @@ __all__ = [
 type _1D = tuple[int]  # ruff: ignore[snake-case-type-alias]
 type _2D = tuple[int, int]  # ruff: ignore[snake-case-type-alias]
 type _3D = tuple[int, int, int]  # ruff: ignore[snake-case-type-alias]
-type _JustAnyShape = tuple[Never, Never, Never, Never]
 
 type _Tuple2[_T] = tuple[_T, _T]
 
@@ -158,7 +157,7 @@ def convolve[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # ?d, Nd generic  (workaround)
 def convolve[ScalarT: npc.number | np.bool](
-    in1: onp.ArrayND[ScalarT, _JustAnyShape],
+    in1: onp.ArrayND[ScalarT, JustAnyShape],
     in2: op.Just[onp.ArrayND[ScalarT]],
     mode: onp.ConvolveMode = "full",
     method: _ToConvMethod = "auto",
@@ -166,7 +165,7 @@ def convolve[ScalarT: npc.number | np.bool](
 @overload  # Nd, ?d generic  (workaround)
 def convolve[ScalarT: npc.number | np.bool](
     in1: op.Just[onp.ArrayND[ScalarT]],
-    in2: onp.ArrayND[ScalarT, _JustAnyShape],
+    in2: onp.ArrayND[ScalarT, JustAnyShape],
     mode: onp.ConvolveMode = "full",
     method: _ToConvMethod = "auto",
 ) -> onp.ArrayND[ScalarT]: ...
@@ -217,7 +216,7 @@ def correlate[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # ?d, Nd generic  (workaround)
 def correlate[ScalarT: npc.number | np.bool](
-    in1: onp.ArrayND[ScalarT, _JustAnyShape],
+    in1: onp.ArrayND[ScalarT, JustAnyShape],
     in2: op.Just[onp.ArrayND[ScalarT]],
     mode: onp.ConvolveMode = "full",
     method: _ToConvMethod = "auto",
@@ -225,7 +224,7 @@ def correlate[ScalarT: npc.number | np.bool](
 @overload  # Nd, ?d generic  (workaround)
 def correlate[ScalarT: npc.number | np.bool](
     in1: op.Just[onp.ArrayND[ScalarT]],
-    in2: onp.ArrayND[ScalarT, _JustAnyShape],
+    in2: onp.ArrayND[ScalarT, JustAnyShape],
     mode: onp.ConvolveMode = "full",
     method: _ToConvMethod = "auto",
 ) -> onp.ArrayND[ScalarT]: ...
@@ -424,21 +423,21 @@ def fftconvolve[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # ?d, Nd float64 | integer | bool, float64 | integer | bool  (workaround)
 def fftconvolve(
-    in1: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
+    in1: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape],
     in2: onp.ArrayND[npc.floating64 | npc.integer | np.bool],
     mode: onp.ConvolveMode = "full",
     axes: None = None,
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # ?d, Nd float32 | float16, float32 | float16  (workaround)
 def fftconvolve(
-    in1: onp.ArrayND[np.float16 | np.float32, _JustAnyShape],
+    in1: onp.ArrayND[np.float16 | np.float32, JustAnyShape],
     in2: onp.ArrayND[np.float16 | np.float32],
     mode: onp.ConvolveMode = "full",
     axes: None = None,
 ) -> onp.ArrayND[np.float32]: ...
 @overload  # ?d, Nd generic dtype  (workaround)
 def fftconvolve[ScalarT: np.float32 | np.float64 | npc.floating80 | npc.complexfloating](
-    in1: onp.ArrayND[ScalarT, _JustAnyShape],
+    in1: onp.ArrayND[ScalarT, JustAnyShape],
     in2: op.Just[onp.ArrayND[ScalarT]],
     mode: onp.ConvolveMode = "full",
     axes: None = None,
@@ -496,21 +495,21 @@ def oaconvolve[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # ?d, Nd float64 | integer | bool, float64 | integer | bool  (workaround)
 def oaconvolve(
-    in1: onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape],
+    in1: onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape],
     in2: onp.ArrayND[npc.floating64 | npc.integer | np.bool],
     mode: onp.ConvolveMode = "full",
     axes: None = None,
 ) -> onp.ArrayND[np.float64]: ...
 @overload  # ?d, Nd float32 | float16, float32 | float16  (workaround)
 def oaconvolve(
-    in1: onp.ArrayND[np.float16 | np.float32, _JustAnyShape],
+    in1: onp.ArrayND[np.float16 | np.float32, JustAnyShape],
     in2: onp.ArrayND[np.float16 | np.float32],
     mode: onp.ConvolveMode = "full",
     axes: None = None,
 ) -> onp.ArrayND[np.float32]: ...
 @overload  # ?d, Nd generic dtype  (workaround)
 def oaconvolve[ScalarT: np.float32 | np.float64 | npc.floating80 | npc.complexfloating](
-    in1: onp.ArrayND[ScalarT, _JustAnyShape],
+    in1: onp.ArrayND[ScalarT, JustAnyShape],
     in2: op.Just[onp.ArrayND[ScalarT]],
     mode: onp.ConvolveMode = "full",
     axes: None = None,
@@ -1712,7 +1711,7 @@ def envelope[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # ?d f16  (workaround)
 def envelope(
-    z: onp.ArrayND[np.float16, _JustAnyShape],
+    z: onp.ArrayND[np.float16, JustAnyShape],
     bp_in: tuple[int | None, int | None] = (1, None),
     *,
     n_out: int | None = None,
@@ -1722,7 +1721,7 @@ def envelope(
 ) -> onp.ArrayND[np.float32]: ...
 @overload  # ?d  (workaround)
 def envelope[ScalarT: np.float32 | np.float64 | npc.floating80 | npc.complexfloating](
-    z: onp.ArrayND[ScalarT, _JustAnyShape],
+    z: onp.ArrayND[ScalarT, JustAnyShape],
     bp_in: tuple[int | None, int | None] = (1, None),
     *,
     n_out: int | None = None,

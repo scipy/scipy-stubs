@@ -1,5 +1,5 @@
 from collections.abc import Callable, Sequence
-from typing import Any, Final, Literal, Never, overload
+from typing import Any, Final, Literal, overload
 from typing_extensions import deprecated
 
 import numpy as np
@@ -7,7 +7,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._expm_frechet import expm_cond, expm_frechet
-from scipy._typing import XPArray
+from scipy._typing import JustAnyShape, XPArray
 
 __all__ = [
     "coshm",
@@ -39,8 +39,6 @@ type _Complex128ND = onp.ArrayND[np.complex128]
 
 # workaround for Pyrefly (1.1.1) that doesn't want to assign `tuple[Any, ...]` to `T: onp.AtLeast2D`.
 type _AtLeast2D_ish = tuple[int, int, *tuple[int, ...]] | tuple[Any, ...]
-# workaround for https://github.com/microsoft/pyright/issues/10232 (only matches gradually-shaped arrays)
-type _JustAnyShape = tuple[Never, Never, Never, Never]
 # workaround for Pyright (1.1.411) false positive reportIncompatibleOverload on `numpy<2.1`
 type _AnyShapeOrTriviallyMaybeAlso2D = tuple[int, int] | tuple[Any, ...]
 
@@ -495,11 +493,11 @@ def signm(A: onp.ToComplexND) -> onp.ArrayND[Any, _AnyShapeOrTriviallyMaybeAlso2
 def khatri_rao[ArrayT: XPArray](a: ArrayT, b: XPArray) -> ArrayT: ...
 @overload  # ?d T, Nd T
 def khatri_rao[ScalarT: (np.uint8, np.int32, np.int64, np.float32, np.float64, np.complex64, np.complex128)](
-    a: onp.ArrayND[ScalarT, _JustAnyShape], b: onp.ArrayND[ScalarT]
+    a: onp.ArrayND[ScalarT, JustAnyShape], b: onp.ArrayND[ScalarT]
 ) -> onp.ArrayND[ScalarT]: ...
 @overload  # Nd T, ?d T
 def khatri_rao[ScalarT: (np.uint8, np.int32, np.int64, np.float32, np.float64, np.complex64, np.complex128)](
-    a: onp.ArrayND[ScalarT, tuple[int, ...]], b: onp.ArrayND[ScalarT, _JustAnyShape]
+    a: onp.ArrayND[ScalarT, tuple[int, ...]], b: onp.ArrayND[ScalarT, JustAnyShape]
 ) -> onp.ArrayND[ScalarT]: ...
 @overload  # 2d T, 2d T
 def khatri_rao[ScalarT: (np.uint8, np.int32, np.int64, np.float32, np.float64, np.complex64, np.complex128)](

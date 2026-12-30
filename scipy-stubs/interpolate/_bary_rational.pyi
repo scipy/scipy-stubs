@@ -1,5 +1,5 @@
 import types
-from typing import Any, Generic, Never, overload
+from typing import Any, Generic, overload
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -7,13 +7,12 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import JustAnyShape
+
 __all__ = ["AAA", "FloaterHormannInterpolator"]
 
 _ScalarT_co = TypeVar("_ScalarT_co", bound=npc.inexact, default=Any, covariant=True)
 _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, ...], default=tuple[Any, ...], covariant=True)
-
-# workaround for https://github.com/microsoft/pyright/issues/10232
-type _JustAnyShape = tuple[Never, Never, Never]
 
 ###
 
@@ -29,7 +28,7 @@ class _BarycentricRational(Generic[_ScalarT_co, _ShapeT_co]):
 
     #
     @overload  # ?d  (workaround)
-    def __call__[ST: npc.inexact](self: _BarycentricRational[ST, _JustAnyShape], /, z: onp.ArrayND[ST]) -> onp.ArrayND[ST]: ...
+    def __call__[ST: npc.inexact](self: _BarycentricRational[ST, JustAnyShape], /, z: onp.ArrayND[ST]) -> onp.ArrayND[ST]: ...
     @overload
     def __call__[ST: npc.inexact, ShapeT: tuple[int, ...]](
         self: _BarycentricRational[ST, tuple[int]], /, z: onp.ArrayND[ST, ShapeT]
@@ -227,7 +226,7 @@ class FloaterHormannInterpolator(_BarycentricRational[_ScalarT_co, _ShapeT_co], 
         self: FloaterHormannInterpolator[ST],
         /,
         points: onp.ToFloat64_1D,
-        values: onp.ArrayND[ST, _JustAnyShape],
+        values: onp.ArrayND[ST, JustAnyShape],
         *,
         d: int = 3,
         axis: int = 0,
@@ -237,7 +236,7 @@ class FloaterHormannInterpolator(_BarycentricRational[_ScalarT_co, _ShapeT_co], 
         self: FloaterHormannInterpolator[np.float64],
         /,
         points: onp.ToArray1D[float, npc.floating64],
-        values: onp.ArrayND[npc.floating64 | npc.floating32 | npc.floating16 | npc.integer | np.bool, _JustAnyShape],
+        values: onp.ArrayND[npc.floating64 | npc.floating32 | npc.floating16 | npc.integer | np.bool, JustAnyShape],
         *,
         d: int = 3,
         axis: int = 0,
@@ -247,7 +246,7 @@ class FloaterHormannInterpolator(_BarycentricRational[_ScalarT_co, _ShapeT_co], 
         self: FloaterHormannInterpolator[Any],
         /,
         points: onp.ToComplex1D,
-        values: onp.ArrayND[npc.number | np.bool, _JustAnyShape],
+        values: onp.ArrayND[npc.number | np.bool, JustAnyShape],
         *,
         d: int = 3,
         axis: int = 0,

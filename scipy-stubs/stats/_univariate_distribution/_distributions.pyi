@@ -15,10 +15,10 @@ from ._core import (
     _DistOpts,
     _DistOptsNoDType,
     _HasPhantomParam,
-    _JustAnyShape,
     _ValidationPolicy,
 )
 from ._util import _IntegerInterval, _RealInterval, _RealParameter
+from scipy._typing import JustAnyShape
 
 __all__ = ["Binomial", "Logistic", "Normal", "Uniform", "VonMises"]
 
@@ -84,7 +84,7 @@ class Normal(ContinuousDistribution[_FloatT_co, _ShapeT_co], Generic[_ShapeT_co,
         cls,
         /,
         *,
-        mu: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+        mu: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
         sigma: _ToFloat_ND = 1.0,
         **kw: Unpack[_DistOpts],
     ) -> Normal[onp.AtLeast1D[Any], np.float64 | Any]: ...
@@ -94,7 +94,7 @@ class Normal(ContinuousDistribution[_FloatT_co, _ShapeT_co], Generic[_ShapeT_co,
         /,
         *,
         mu: _ToFloat_ND = 0.0,
-        sigma: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+        sigma: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
         **kw: Unpack[_DistOpts],
     ) -> Normal[onp.AtLeast1D[Any], np.float64 | Any]: ...
     @overload  # mu: N-d <known shape, dtype>
@@ -184,7 +184,7 @@ class Normal(ContinuousDistribution[_FloatT_co, _ShapeT_co], Generic[_ShapeT_co,
         self: Normal[onp.AtLeast1D[Any], np.float64 | Any],
         /,
         *,
-        mu: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+        mu: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
         sigma: _ToFloat_ND = 1.0,
         **kw: Unpack[_DistOpts],
     ) -> None: ...
@@ -194,7 +194,7 @@ class Normal(ContinuousDistribution[_FloatT_co, _ShapeT_co], Generic[_ShapeT_co,
         /,
         *,
         mu: _ToFloat_ND = 0.0,
-        sigma: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+        sigma: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
         **kw: Unpack[_DistOpts],
     ) -> None: ...
     @overload  # mu: N-d <known shape, dtype>
@@ -333,7 +333,7 @@ class Uniform(ContinuousDistribution[_FloatT_co, _ShapeT_co], Generic[_ShapeT_co
         self: Uniform[onp.AtLeast1D[Any], np.float64 | Any],
         /,
         *,
-        a: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+        a: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
         b: _ToFloat_ND,
         **kw: Unpack[_DistOpts],
     ) -> None: ...
@@ -343,7 +343,7 @@ class Uniform(ContinuousDistribution[_FloatT_co, _ShapeT_co], Generic[_ShapeT_co
         /,
         *,
         a: _ToFloat_ND,
-        b: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+        b: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
         **kw: Unpack[_DistOpts],
     ) -> None: ...
     @overload  # a: 1-d
@@ -402,7 +402,7 @@ class Binomial(DiscreteDistribution[np.float64, _ShapeT_co], Generic[_ShapeT_co]
         self: Binomial[onp.AtLeast1D[Any]],
         /,
         *,
-        n: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+        n: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
         p: _ToFloat_ND,
         **kw: Unpack[_DistOpts],
     ) -> None: ...
@@ -412,7 +412,7 @@ class Binomial(DiscreteDistribution[np.float64, _ShapeT_co], Generic[_ShapeT_co]
         /,
         *,
         n: _ToFloat_ND,
-        p: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+        p: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
         **kw: Unpack[_DistOpts],
     ) -> None: ...
     @overload  # a: 1-d
@@ -479,7 +479,7 @@ class VonMises(  # zuban: ignore[misc]
         self: VonMises[onp.AtLeast1D[Any], np.float64 | Any],
         /,
         *,
-        mu: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+        mu: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
         kappa: _ToFloat_ND,
         **kw: Unpack[_DistOpts],
     ) -> None: ...
@@ -489,7 +489,7 @@ class VonMises(  # zuban: ignore[misc]
         /,
         *,
         mu: _ToFloat_ND,
-        kappa: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+        kappa: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
         **kw: Unpack[_DistOpts],
     ) -> None: ...
     @overload  # mu: 1-d

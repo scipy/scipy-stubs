@@ -1,6 +1,6 @@
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Any, Concatenate, Final, Generic, Literal, NamedTuple, Never, overload, type_check_only
+from typing import Any, Concatenate, Final, Generic, Literal, NamedTuple, overload, type_check_only
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -11,7 +11,7 @@ import optype.numpy.compat as npc
 from ._common import ConfidenceInterval
 from ._stats_py import SignificanceResult
 from ._typing import Alternative, NanPolicy
-from scipy._typing import XPArray
+from scipy._typing import JustAnyShape, XPArray
 
 __all__ = [
     "barnard_exact",
@@ -26,12 +26,10 @@ __all__ = [
 
 ###
 
-type _JustAnyShape = tuple[Never, Never, Never, Never]  # workaround for https://github.com/microsoft/pyright/issues/10232
-
 type _AsF64ND = onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool]
 type _AsF64Strict1D = onp.ToArrayStrict1D[float, npc.floating64 | npc.integer | np.bool]
-type _AsF64StrictND = onp.ArrayND[npc.floating64 | npc.integer | np.bool, _JustAnyShape]
-type _AsF32StrictND = onp.ArrayND[np.float32, _JustAnyShape]
+type _AsF64StrictND = onp.ArrayND[npc.floating64 | npc.integer | np.bool, JustAnyShape]
+type _AsF32StrictND = onp.ArrayND[np.float32, JustAnyShape]
 
 # workaround for https://github.com/python/mypy/issues/22723
 type _ToCDF = (
@@ -223,7 +221,7 @@ def cramervonmises[ArrayT: XPArray](
 ) -> CramerVonMisesResult[ArrayT]: ...
 @overload  # ?d  (workaround)
 def cramervonmises(
-    rvs: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+    rvs: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
     cdf: _ToCDF,
     args: _ToCDFArgs = (),
     *,

@@ -1,7 +1,7 @@
 # NOTE: mypy incorrectly sees disjoint dtypes as overlapping on numpy>=2.6
 # mypy: disable-error-code=overload-overlap
 from collections.abc import Sequence
-from typing import Any, Generic, Literal, Never, SupportsIndex, final, overload
+from typing import Any, Generic, Literal, SupportsIndex, final, overload
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -10,7 +10,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._typing import NanPolicy
-from scipy._typing import XPArray
+from scipy._typing import JustAnyShape, XPArray
 
 __all__ = ["circmean", "circmedian", "circstd", "circvar", "directional_stats"]
 
@@ -27,7 +27,6 @@ type _AsF64 = op.Just[float] | int | npc.integer
 type _AsF64_ND = onp.ToArrayND[float, npc.floating64 | npc.integer | np.bool]
 type _PyFloatOr[T] = op.Just[float] | int | op.Just[T]
 type _CircularConvention = Literal["arc-distance", "bisecting", "geometric"]
-type _JustAnyShape = tuple[Never, Never, Never, Never]  # workaround for https://github.com/microsoft/pyright/issues/10232
 
 ###
 
@@ -347,35 +346,35 @@ def directional_stats[ArrayT: XPArray](
 ) -> DirectionalStats[ArrayT, ArrayT]: ...
 @overload  # ?d +T@floating
 def directional_stats[ScalarT: npc.floating](
-    samples: onp.ArrayND[ScalarT, _JustAnyShape] | Sequence[onp.ArrayND[ScalarT, _JustAnyShape]],
+    samples: onp.ArrayND[ScalarT, JustAnyShape] | Sequence[onp.ArrayND[ScalarT, JustAnyShape]],
     *,
     axis: SupportsIndex = 0,
     normalize: bool = True,
 ) -> DirectionalStats[onp.ArrayND[ScalarT], ScalarT | Any]: ...
 @overload  # ?d +integer
 def directional_stats(
-    samples: onp.ArrayND[npc.integer | np.bool, _JustAnyShape] | Sequence[onp.ArrayND[npc.integer | np.bool, _JustAnyShape]],
+    samples: onp.ArrayND[npc.integer | np.bool, JustAnyShape] | Sequence[onp.ArrayND[npc.integer | np.bool, JustAnyShape]],
     *,
     axis: SupportsIndex = 0,
     normalize: bool = True,
 ) -> DirectionalStats[onp.ArrayND[np.float64], np.float64 | Any]: ...
 @overload  # ?d ~c128
 def directional_stats(
-    samples: onp.ArrayND[npc.complexfloating128, _JustAnyShape] | Sequence[onp.ArrayND[npc.complexfloating128, _JustAnyShape]],
+    samples: onp.ArrayND[npc.complexfloating128, JustAnyShape] | Sequence[onp.ArrayND[npc.complexfloating128, JustAnyShape]],
     *,
     axis: SupportsIndex = 0,
     normalize: bool = True,
 ) -> DirectionalStats[onp.ArrayND[np.complex128], np.float64 | Any]: ...
 @overload  # ?d ~c64
 def directional_stats(
-    samples: onp.ArrayND[npc.complexfloating64, _JustAnyShape] | Sequence[onp.ArrayND[npc.complexfloating64, _JustAnyShape]],
+    samples: onp.ArrayND[npc.complexfloating64, JustAnyShape] | Sequence[onp.ArrayND[npc.complexfloating64, JustAnyShape]],
     *,
     axis: SupportsIndex = 0,
     normalize: bool = True,
 ) -> DirectionalStats[onp.ArrayND[np.complex64], np.float32 | Any]: ...
 @overload  # ?d ~c160
 def directional_stats(
-    samples: onp.ArrayND[npc.complexfloating160, _JustAnyShape] | Sequence[onp.ArrayND[npc.complexfloating160, _JustAnyShape]],
+    samples: onp.ArrayND[npc.complexfloating160, JustAnyShape] | Sequence[onp.ArrayND[npc.complexfloating160, JustAnyShape]],
     *,
     axis: SupportsIndex = 0,
     normalize: bool = True,

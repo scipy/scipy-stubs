@@ -6,7 +6,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import XPArray
+from scipy._typing import JustAnyShape, XPArray
 
 __all__ = ["qr", "qr_multiply", "rq"]
 
@@ -26,8 +26,6 @@ type _ModeRaw = Literal["raw"]
 
 type _NoValueType = op.JustObject
 
-# workaround for mypy & pyright's failure to conform to the overload typing specification
-type _JustAnyShape = tuple[Never, Never, Never, Never]
 type _Inexact = npc.inexact64 | npc.inexact32
 
 ###
@@ -491,7 +489,7 @@ def qr_multiply[ArrayT: XPArray](
 @overload  # 2d +f64, c: ?d  (workaround)
 def qr_multiply(
     a: _AsF64Strict2D,
-    c: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+    c: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
     mode: _Side = "right",
     pivoting: onp.ToFalse = False,
     conjugate: bool = False,
@@ -501,7 +499,7 @@ def qr_multiply(
 @overload  # 2d +f32, c: ?d  (workaround)
 def qr_multiply(
     a: onp.ToFloat32Strict2D,
-    c: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+    c: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
     mode: _Side = "right",
     pivoting: onp.ToFalse = False,
     conjugate: bool = False,
@@ -699,7 +697,7 @@ def qr_multiply(
 @overload  # 2d +float, c: ?d  (workaround)
 def qr_multiply(
     a: onp.ToFloatStrict2D,
-    c: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+    c: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
     mode: _Side = "right",
     pivoting: onp.ToFalse = False,
     conjugate: bool = False,
@@ -780,7 +778,7 @@ def rq[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload  # ?d ~f32 | ~f64 | ~c64 | ~c128, mode: {full, economic}  (workaround)
 def rq[ScalarT: _Inexact](
-    a: onp.ArrayND[ScalarT, _JustAnyShape],
+    a: onp.ArrayND[ScalarT, JustAnyShape],
     overwrite_a: bool = False,
     lwork: _NoValueType = ...,
     mode: _ModeFullEcon = "full",
@@ -800,7 +798,7 @@ def rq(
 ) -> _Tuple2[onp.ArrayND[np.float64]]: ...
 @overload  # ?d ~f32 | ~f64 | ~c64 | ~c128, mode: r  (workaround)
 def rq[ScalarT: _Inexact](
-    a: onp.ArrayND[ScalarT, _JustAnyShape],
+    a: onp.ArrayND[ScalarT, JustAnyShape],
     overwrite_a: bool = False,
     lwork: _NoValueType = ...,
     *,

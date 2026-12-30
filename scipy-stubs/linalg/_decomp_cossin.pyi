@@ -1,12 +1,12 @@
 from collections.abc import Sequence
-from typing import Any, Literal, Never, overload
+from typing import Any, Literal, overload
 
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 import optype.typing as opt
 
-from scipy._typing import XPArray
+from scipy._typing import JustAnyShape, XPArray
 
 __all__ = ["cossin"]
 
@@ -14,9 +14,6 @@ __all__ = ["cossin"]
 
 type _Tuple2[T] = tuple[T, T]
 type _ToBlocks[T] = T | Sequence[T]
-
-# workaround for https://github.com/microsoft/pyright/issues/10232
-type _JustAnyShape = tuple[Never, Never, Never, Never]
 
 ###
 
@@ -43,7 +40,7 @@ def cossin[ArrayT: XPArray](
 ) -> tuple[_Tuple2[ArrayT], ArrayT, _Tuple2[ArrayT]]: ...
 @overload  # +f64, ?d
 def cossin(
-    X: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+    X: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
     p: opt.AnyInt | None = None,
     q: opt.AnyInt | None = None,
     separate: Literal[False] = False,
@@ -73,7 +70,7 @@ def cossin(
 ) -> tuple[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any], onp.ArrayND[np.float64 | Any]]: ...
 @overload  # +f64, ?d, separate=True
 def cossin(
-    X: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+    X: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
     p: opt.AnyInt | None = None,
     q: opt.AnyInt | None = None,
     *,
@@ -106,7 +103,7 @@ def cossin(
 ) -> tuple[_Tuple2[onp.ArrayND[np.float64 | Any]], onp.ArrayND[np.float64 | Any], _Tuple2[onp.ArrayND[np.float64 | Any]]]: ...
 @overload  # ~c128, ?d
 def cossin(
-    X: onp.ArrayND[npc.complexfloating, _JustAnyShape],
+    X: onp.ArrayND[npc.complexfloating, JustAnyShape],
     p: opt.AnyInt | None = None,
     q: opt.AnyInt | None = None,
     separate: Literal[False] = False,
@@ -136,7 +133,7 @@ def cossin(
 ) -> tuple[onp.ArrayND[np.complex128 | Any], onp.ArrayND[np.float64 | Any], onp.ArrayND[np.complex128 | Any]]: ...
 @overload  # ~c128, ?d, separate=True
 def cossin(
-    X: onp.ArrayND[npc.complexfloating, _JustAnyShape],
+    X: onp.ArrayND[npc.complexfloating, JustAnyShape],
     p: opt.AnyInt | None = None,
     q: opt.AnyInt | None = None,
     *,

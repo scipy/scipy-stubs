@@ -1,6 +1,6 @@
 from collections.abc import Iterator, Sequence
 from types import EllipsisType, GenericAlias
-from typing import Any, Generic, Never, Protocol, Self, SupportsIndex, overload, override, type_check_only
+from typing import Any, Generic, Protocol, Self, SupportsIndex, overload, override, type_check_only
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -8,7 +8,7 @@ import optype.numpy as onp
 import optype.numpy.compat as npc
 
 from ._rotation import Rotation
-from scipy._typing import XPArray
+from scipy._typing import JustAnyShape, XPArray
 
 __all__ = ["RigidTransform"]
 
@@ -18,8 +18,7 @@ _ShapeT_co = TypeVar("_ShapeT_co", bound=tuple[int, ...], default=tuple[Any, ...
 # `None` means NumPy; the bound is `Any` for the same reason as in `._rotation`
 _ArrayT_co = TypeVar("_ArrayT_co", bound=Any, default=None, covariant=True)
 
-type _JustAnyShape = tuple[Never, Never, Never]
-type _ToFloatStrictND = onp.ArrayND[npc.floating | npc.integer, _JustAnyShape]
+type _ToFloatStrictND = onp.ArrayND[npc.floating | npc.integer, JustAnyShape]
 
 type _Transformable[ShapeT: tuple[int, ...], ArrayT] = RigidTransform[ShapeT, ArrayT] | Rotation[ShapeT, ArrayT]
 
@@ -71,7 +70,7 @@ class RigidTransform(Generic[_ShapeT_co, _ArrayT_co]):
 
     #
     @overload
-    def __iter__(self: RigidTransform[_JustAnyShape, Any], /) -> Iterator[RigidTransform[tuple[Any, ...], _ArrayT_co]]: ...
+    def __iter__(self: RigidTransform[JustAnyShape, Any], /) -> Iterator[RigidTransform[tuple[Any, ...], _ArrayT_co]]: ...
     @overload
     def __iter__(self: RigidTransform[tuple[int], Any], /) -> Iterator[RigidTransform[tuple[()], _ArrayT_co]]: ...
     @overload
@@ -86,7 +85,7 @@ class RigidTransform(Generic[_ShapeT_co, _ArrayT_co]):
     def __getitem__(self, indexer: onp.ToInt1D | XPArray | slice, /) -> RigidTransform[_ShapeT_co, _ArrayT_co]: ...
     @overload
     def __getitem__(
-        self: RigidTransform[_JustAnyShape, Any], indexer: SupportsIndex, /
+        self: RigidTransform[JustAnyShape, Any], indexer: SupportsIndex, /
     ) -> RigidTransform[tuple[Any, ...], _ArrayT_co]: ...
     @overload
     def __getitem__(
@@ -112,13 +111,13 @@ class RigidTransform(Generic[_ShapeT_co, _ArrayT_co]):
     #
     @overload
     def __mul__(
-        self, other: _Transformable[_JustAnyShape, _ArrayT_co | None], /
+        self, other: _Transformable[JustAnyShape, _ArrayT_co | None], /
     ) -> RigidTransform[tuple[Any, ...], _ArrayT_co]: ...
     @overload
     def __mul__(self, other: _Transformable[tuple[()], _ArrayT_co | None], /) -> RigidTransform[_ShapeT_co, _ArrayT_co]: ...
     @overload
     def __mul__(
-        self: RigidTransform[_JustAnyShape, Any], other: _Transformable[tuple[int, ...], _ArrayT_co | None], /
+        self: RigidTransform[JustAnyShape, Any], other: _Transformable[tuple[int, ...], _ArrayT_co | None], /
     ) -> RigidTransform[tuple[Any, ...], _ArrayT_co]: ...
     @overload
     def __mul__[ShapeT: tuple[int, ...]](
@@ -135,12 +134,12 @@ class RigidTransform(Generic[_ShapeT_co, _ArrayT_co]):
 
     #
     @overload
-    def __rmul__(self, other: Rotation[_JustAnyShape, _ArrayT_co], /) -> RigidTransform[tuple[Any, ...], _ArrayT_co]: ...
+    def __rmul__(self, other: Rotation[JustAnyShape, _ArrayT_co], /) -> RigidTransform[tuple[Any, ...], _ArrayT_co]: ...
     @overload
     def __rmul__(self, other: Rotation[tuple[()], _ArrayT_co], /) -> RigidTransform[_ShapeT_co, _ArrayT_co]: ...
     @overload
     def __rmul__(
-        self: RigidTransform[_JustAnyShape, Any], other: Rotation[tuple[int, ...], _ArrayT_co], /
+        self: RigidTransform[JustAnyShape, Any], other: Rotation[tuple[int, ...], _ArrayT_co], /
     ) -> RigidTransform[tuple[Any, ...], _ArrayT_co]: ...
     @overload
     def __rmul__[ShapeT: tuple[int, ...]](
@@ -278,7 +277,7 @@ class RigidTransform(Generic[_ShapeT_co, _ArrayT_co]):
     def concatenate[RigidTransformT: RigidTransform[Any, Any]](transforms: RigidTransformT) -> RigidTransformT: ...
     @overload
     @staticmethod
-    def concatenate(transforms: Sequence[RigidTransform[_JustAnyShape]]) -> RigidTransform: ...
+    def concatenate(transforms: Sequence[RigidTransform[JustAnyShape]]) -> RigidTransform: ...
     @overload
     @staticmethod
     def concatenate(
@@ -295,7 +294,7 @@ class RigidTransform(Generic[_ShapeT_co, _ArrayT_co]):
 
     #
     @overload
-    def as_matrix(self: RigidTransform[_JustAnyShape], /) -> onp.ArrayND[np.float64]: ...
+    def as_matrix(self: RigidTransform[JustAnyShape], /) -> onp.ArrayND[np.float64]: ...
     @overload
     def as_matrix(self: RigidTransform[tuple[()]], /) -> onp.Array2D[np.float64]: ...
     @overload
@@ -307,7 +306,7 @@ class RigidTransform(Generic[_ShapeT_co, _ArrayT_co]):
 
     #
     @overload
-    def as_components(self: RigidTransform[_JustAnyShape], /) -> tuple[onp.ArrayND[np.float64], Rotation]: ...
+    def as_components(self: RigidTransform[JustAnyShape], /) -> tuple[onp.ArrayND[np.float64], Rotation]: ...
     @overload
     def as_components(self: RigidTransform[tuple[()]], /) -> tuple[onp.Array1D[np.float64], Rotation[tuple[()]]]: ...
     @overload
@@ -319,7 +318,7 @@ class RigidTransform(Generic[_ShapeT_co, _ArrayT_co]):
 
     #
     @overload
-    def as_exp_coords(self: RigidTransform[_JustAnyShape], /) -> onp.ArrayND[np.float64]: ...
+    def as_exp_coords(self: RigidTransform[JustAnyShape], /) -> onp.ArrayND[np.float64]: ...
     @overload
     def as_exp_coords(self: RigidTransform[tuple[()]], /) -> onp.Array1D[np.float64]: ...
     @overload
@@ -331,7 +330,7 @@ class RigidTransform(Generic[_ShapeT_co, _ArrayT_co]):
 
     #
     @overload
-    def as_dual_quat(self: RigidTransform[_JustAnyShape], /, *, scalar_first: bool = False) -> onp.ArrayND[np.float64]: ...
+    def as_dual_quat(self: RigidTransform[JustAnyShape], /, *, scalar_first: bool = False) -> onp.ArrayND[np.float64]: ...
     @overload
     def as_dual_quat(self: RigidTransform[tuple[()]], /, *, scalar_first: bool = False) -> onp.Array1D[np.float64]: ...
     @overload
@@ -356,9 +355,7 @@ class RigidTransform(Generic[_ShapeT_co, _ArrayT_co]):
 
     #
     @overload
-    def apply(
-        self: RigidTransform[_JustAnyShape], /, vector: onp.ToFloatND, inverse: bool = False
-    ) -> onp.ArrayND[np.float64]: ...
+    def apply(self: RigidTransform[JustAnyShape], /, vector: onp.ToFloatND, inverse: bool = False) -> onp.ArrayND[np.float64]: ...
     @overload
     def apply(self: RigidTransform[Any], /, vector: _ToFloatStrictND, inverse: bool = False) -> onp.ArrayND[np.float64]: ...
     @overload

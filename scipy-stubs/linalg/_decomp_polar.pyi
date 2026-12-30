@@ -1,13 +1,13 @@
 # turned off for this file: mypy wrongly flags these disjoint dtype tiers as overlapping
 # mypy: disable-error-code="overload-overlap"
-from typing import Any, Literal, Never, overload
+from typing import Any, Literal, overload
 
 import numpy as np
 import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import XPArray
+from scipy._typing import JustAnyShape, XPArray
 
 __all__ = ["polar"]
 
@@ -19,16 +19,13 @@ type _Side = Literal["left", "right"]
 type _ASF64 = npc.floating64 | npc.floating80 | npc.integer64 | npc.integer32
 type _AsC128 = npc.complexfloating128 | npc.complexfloating160
 
-# workaround for mypy & pyright's failure to conform to the overload typing specification
-type _JustAnyShape = tuple[Never, Never, Never, Never]
-
 ###
 
 @overload  # array API
 def polar[ArrayT: XPArray](a: ArrayT, side: _Side = "right") -> _Tuple2[ArrayT]: ...
 @overload  # ?d ~f32 | ~f64 | ~c64 | ~c128  (workaround)
 def polar[ScalarT: npc.inexact64 | npc.inexact32](
-    a: onp.ArrayND[ScalarT, _JustAnyShape], side: _Side = "right"
+    a: onp.ArrayND[ScalarT, JustAnyShape], side: _Side = "right"
 ) -> _Tuple2[onp.ArrayND[ScalarT]]: ...
 @overload  # 2d +f64
 def polar(a: onp.ToArrayStrict2D[float, _ASF64], side: _Side = "right") -> _Tuple2[onp.Array2D[np.float64]]: ...

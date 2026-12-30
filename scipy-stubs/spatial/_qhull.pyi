@@ -1,17 +1,17 @@
-from typing import Never, Protocol, final, overload, type_check_only
+from typing import Protocol, final, overload, type_check_only
 from typing_extensions import deprecated
 
 import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import JustAnyShape
+
 __all__ = ["ConvexHull", "Delaunay", "HalfspaceIntersection", "QhullError", "Voronoi", "tsearch"]
 
 ###
 
-# workaround for type-checkers that don't comply to the overload spec
-type _JustAnyShape = tuple[Never, Never, Never, Never]
-type _ToArrayStrictND = onp.ArrayND[npc.floating | npc.integer, _JustAnyShape]
+type _ToArrayStrictND = onp.ArrayND[npc.floating | npc.integer, JustAnyShape]
 
 @type_check_only
 class DelaunayInfo_t(Protocol):

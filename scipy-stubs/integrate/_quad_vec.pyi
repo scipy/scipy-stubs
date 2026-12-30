@@ -8,7 +8,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import XPArray
+from scipy._typing import JustAnyShape, XPArray
 
 ###
 
@@ -21,9 +21,6 @@ type _Fun[T] = Callable[Concatenate[float, ...], T] | Callable[[float], T]
 type _Norm = Literal["max", "2"] | Callable[[Any], onp.ToFloat]
 type _Quadrature = Literal["gk21", "gk15", "trapezoid"]
 type _DoesMap = Callable[[Callable[[Any], Any], Iterable[Any]], Iterable[object]]
-
-# workaround for mypy & pyright's failure to conform to the overload typing specification
-type _JustAnyShape = tuple[Never, Never, Never]
 
 _VT = TypeVar("_VT", default=Any)
 _NDT_co = TypeVar("_NDT_co", bound=_FloatingND, default=_FloatingND, covariant=True)
@@ -137,7 +134,7 @@ def quad_vec[InexactT: npc.inexact](
 ) -> tuple[InexactT, float, _Bunch[InexactT, tuple[int]]]: ...
 @overload  # ?d T:inexact  (mypy & pyright workaround)
 def quad_vec[InexactT: npc.inexact](
-    f: _Fun[onp.ArrayND[InexactT, _JustAnyShape]],
+    f: _Fun[onp.ArrayND[InexactT, JustAnyShape]],
     a: onp.ToFloat,
     b: onp.ToFloat,
     epsabs: float = 1e-200,
@@ -154,7 +151,7 @@ def quad_vec[InexactT: npc.inexact](
 ) -> tuple[onp.ArrayND[InexactT] | Any, float]: ...
 @overload  # ?d T:inexact, full_output=True  (mypy & pyright workaround)
 def quad_vec[InexactT: npc.inexact](
-    f: _Fun[onp.ArrayND[InexactT, _JustAnyShape]],
+    f: _Fun[onp.ArrayND[InexactT, JustAnyShape]],
     a: onp.ToFloat,
     b: onp.ToFloat,
     epsabs: float = 1e-200,
@@ -307,7 +304,7 @@ def quad_vec(
 ) -> tuple[np.float64, float, _Bunch[np.float64, tuple[int]]]: ...
 @overload  # ?d +integer  (mypy & pyright workaround)
 def quad_vec(
-    f: _Fun[onp.ArrayND[npc.integer | np.bool, _JustAnyShape]],
+    f: _Fun[onp.ArrayND[npc.integer | np.bool, JustAnyShape]],
     a: onp.ToFloat,
     b: onp.ToFloat,
     epsabs: float = 1e-200,
@@ -324,7 +321,7 @@ def quad_vec(
 ) -> tuple[onp.ArrayND[np.float64] | Any, float]: ...
 @overload  # ?d +integer, full_output=True  (mypy & pyright workaround)
 def quad_vec(
-    f: _Fun[onp.ArrayND[npc.integer | np.bool, _JustAnyShape]],
+    f: _Fun[onp.ArrayND[npc.integer | np.bool, JustAnyShape]],
     a: onp.ToFloat,
     b: onp.ToFloat,
     epsabs: float = 1e-200,

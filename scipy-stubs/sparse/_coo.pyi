@@ -17,7 +17,7 @@ from ._data import _data_matrix, _minmax_mixin
 from ._index import _ToSlice
 from ._matrix import spmatrix
 from ._typing import _ToIndices, _ToShape1D, _ToShape2D, _ToShapeND
-from scipy._typing import ShapeND
+from scipy._typing import JustAnyShape, ShapeND
 
 __all__ = ["coo_array", "coo_matrix", "isspmatrix_coo"]
 
@@ -26,7 +26,6 @@ __all__ = ["coo_array", "coo_matrix", "isspmatrix_coo"]
 type _Scalar = npc.number | np.bool
 type _AsInt = int | npc.integer
 type _AtLeast3D = tuple[int, int, int, *tuple[int, ...]]
-type _JustAnyShape = tuple[Never, Never, Never]
 
 type _ToData1D[ST: _Scalar] = tuple[onp.ArrayND[ST], tuple[_ToIndices]]
 type _ToData2D[ST: _Scalar, IndexT] = tuple[onp.ArrayND[ST], tuple[_ToIndices, _ToIndices] | list[IndexT]]
@@ -135,7 +134,7 @@ class _coo_base(_data_matrix[_ScalarT_co, _ShapeT_co], _minmax_mixin[_ScalarT_co
 
     #
     @overload  # ?d  (workaround)
-    def __getitem__[ST: _Scalar](self: _coo_base[ST, _JustAnyShape], key: _AsInt, /) -> coo_array[ST] | Any: ...
+    def __getitem__[ST: _Scalar](self: _coo_base[ST, JustAnyShape], key: _AsInt, /) -> coo_array[ST] | Any: ...
     @overload
     def __getitem__[IndexT: int | npc.integer | np.bool](
         self, key: _ToSlice | range | list[IndexT] | onp.ArrayND[npc.integer] | tuple[()], /

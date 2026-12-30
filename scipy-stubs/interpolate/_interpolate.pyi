@@ -1,6 +1,6 @@
 import types
 from collections.abc import Sequence
-from typing import Any, Final, Generic, Literal, Never, Self, SupportsIndex, overload, override, type_check_only
+from typing import Any, Final, Generic, Literal, Self, SupportsIndex, overload, override, type_check_only
 from typing_extensions import TypeVar, deprecated
 
 import numpy as np
@@ -9,7 +9,7 @@ import optype.numpy.compat as npc
 
 from ._bsplines import BSpline, _HasSplineArrays
 from ._polyint import _Interpolator1D
-from scipy._typing import ShapeND, XPArray
+from scipy._typing import JustAnyShape, ShapeND, XPArray
 
 __all__ = ["BPoly", "NdPPoly", "PPoly", "interp1d", "lagrange"]
 
@@ -31,9 +31,6 @@ type _Interp1dFillValue = (
 )
 
 type _Array2ND[NumberT: npc.number] = onp.Array[tuple[int, int, *tuple[Any, ...]], NumberT]
-
-# workaround for https://github.com/microsoft/pyright/issues/10232
-type _JustAnyShape = tuple[Never, Never, Never]
 
 ###
 
@@ -260,7 +257,7 @@ class PPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_
     def __init__(
         self: PPoly[np.float64],
         /,
-        c: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+        c: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
         x: onp.ToFloat1D,
         extrapolate: _Extrapolate | None = None,
         axis: _ToAxis = 0,
@@ -269,7 +266,7 @@ class PPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_
     def __init__(
         self: PPoly[np.complex128],
         /,
-        c: onp.ArrayND[npc.complexfloating, _JustAnyShape],
+        c: onp.ArrayND[npc.complexfloating, JustAnyShape],
         x: onp.ToFloat1D,
         extrapolate: _Extrapolate | None = None,
         axis: _ToAxis = 0,
@@ -432,7 +429,7 @@ class BPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_
     def __init__(
         self: BPoly[np.float64],
         /,
-        c: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+        c: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
         x: onp.ToFloat1D,
         extrapolate: _Extrapolate | None = None,
         axis: _ToAxis = 0,
@@ -441,7 +438,7 @@ class BPoly(_PPolyBase[_CT_co, _ShapeT_co, _ArrayT_co], Generic[_CT_co, _ShapeT_
     def __init__(
         self: BPoly[np.complex128],
         /,
-        c: onp.ArrayND[npc.complexfloating, _JustAnyShape],
+        c: onp.ArrayND[npc.complexfloating, JustAnyShape],
         x: onp.ToFloat1D,
         extrapolate: _Extrapolate | None = None,
         axis: _ToAxis = 0,

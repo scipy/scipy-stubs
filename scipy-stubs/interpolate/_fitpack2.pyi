@@ -5,6 +5,8 @@ import numpy as np
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
+from scipy._typing import JustAnyShape
+
 __all__ = [
     "BivariateSpline",
     "InterpolatedUnivariateSpline",
@@ -26,9 +28,6 @@ type _ExtStr = Literal["extrapolate", "zeros", "raise", "const"]
 type _Ext = _ExtInt | _ExtStr
 
 type _ToBBox = Sequence[onp.ToFloat | None] | onp.ToFloat1D
-
-# workaround for https://github.com/microsoft/pyright/issues/10232
-type _JustAnyShape = tuple[Never, Never, Never]
 
 ###
 
@@ -140,7 +139,7 @@ class _BivariateSplineBase:  # undocumented
     def __call__(
         self,
         /,
-        x: onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape],
+        x: onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape],
         y: onp.ToFloat | onp.ToFloatND,
         dx: onp.ToInt = 0,
         dy: onp.ToInt = 0,

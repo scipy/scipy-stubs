@@ -1,18 +1,6 @@
 import types
 from collections.abc import Callable, Iterable, Sequence
-from typing import (
-    Any,
-    Concatenate,
-    Final,
-    Generic,
-    Literal,
-    Never,
-    NotRequired,
-    SupportsIndex,
-    TypedDict,
-    overload,
-    type_check_only,
-)
+from typing import Any, Concatenate, Final, Generic, Literal, NotRequired, SupportsIndex, TypedDict, overload, type_check_only
 from typing_extensions import TypeVar
 
 import numpy as np
@@ -20,7 +8,7 @@ import optype as op
 import optype.numpy as onp
 import optype.numpy.compat as npc
 
-from scipy._typing import ShapeND
+from scipy._typing import JustAnyShape, ShapeND
 from scipy.optimize._differentiable_functions import LinearVectorFunction, VectorFunction
 from scipy.optimize._hessian_update_strategy import HessianUpdateStrategy
 from scipy.optimize._typing import Bound, FDMethod
@@ -45,9 +33,6 @@ type _ToHess = (
 )
 
 type _ToFloat2D = onp.ToFloat2D | _Sparse2D[npc.floating | npc.integer]
-
-# workaround for mypy & pyright's failure to conform to the overload typing specification
-type _JustAnyShape = tuple[Never, Never, Never]
 
 @type_check_only
 class _OldConstraint(TypedDict):
@@ -121,7 +106,7 @@ class Bounds(_Constraint[_ShapeT_co, _NumberT_co], Generic[_ShapeT_co, _NumberT_
     def __init__[ST: npc.number](
         self: Bounds[ShapeND, ST],
         /,
-        lb: onp.ArrayND[ST, _JustAnyShape],
+        lb: onp.ArrayND[ST, JustAnyShape],
         ub: onp.ArrayND[ST],
         keep_feasible: bool | onp.ToBoolStrict1D = False,
     ) -> None: ...
@@ -130,7 +115,7 @@ class Bounds(_Constraint[_ShapeT_co, _NumberT_co], Generic[_ShapeT_co, _NumberT_
         self: Bounds[ShapeND, ST],
         /,
         lb: onp.ArrayND[ST],
-        ub: onp.ArrayND[ST, _JustAnyShape],
+        ub: onp.ArrayND[ST, JustAnyShape],
         keep_feasible: bool | onp.ToBoolStrict1D = False,
     ) -> None: ...
     @overload  # 1d, 1d

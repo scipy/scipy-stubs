@@ -1,4 +1,4 @@
-from typing import Any, Literal as L, Never, SupportsIndex, overload
+from typing import Any, Literal as L, SupportsIndex, overload
 
 import numpy as np
 import optype.numpy as onp
@@ -8,7 +8,7 @@ from . import _resampling
 from ._stats_mstats_common import SiegelslopesResult, TheilslopesResult
 from ._stats_py import SignificanceResult
 from ._typing import NanPolicy
-from scipy._typing import XPArray
+from scipy._typing import JustAnyShape, XPArray
 
 __all__ = ["chatterjeexi", "siegelslopes", "spearmanrho", "theilslopes"]
 
@@ -20,16 +20,13 @@ type _Alternative = L["two-sided", "less", "greater"]
 type _SiegelSlopesMethod = L["hierarchical", "separate"]
 type _TheilSlopesMethod = L["joint", "separate"]
 
-# workaround for https://github.com/microsoft/pyright/issues/10232
-type _JustAnyShape = tuple[Never, Never, Never, Never]
-
 type _AsF64_1D = onp.ToArrayStrict1D[float, npc.floating64 | npc.integer]
 type _AsF64_2D = onp.ToArrayStrict2D[float, npc.floating64 | npc.integer]
 type _AsF64_3D = onp.ToArrayStrict3D[float, npc.floating64 | npc.integer]
 type _AsF64_ND = onp.ToArrayND[float, npc.floating64 | npc.integer]
-type _ToFloatStrictND = onp.ArrayND[npc.floating | npc.integer | np.bool, _JustAnyShape]
-type _AsF64StrictND = onp.ArrayND[npc.floating64 | npc.integer, _JustAnyShape]
-type _AsF32StrictND = onp.ArrayND[np.float32, _JustAnyShape]
+type _ToFloatStrictND = onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape]
+type _AsF64StrictND = onp.ArrayND[npc.floating64 | npc.integer, JustAnyShape]
+type _AsF32StrictND = onp.ArrayND[np.float32, JustAnyShape]
 
 ###
 
