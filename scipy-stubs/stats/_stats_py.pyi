@@ -15,7 +15,7 @@ import optype.numpy.compat as npc
 
 from ._resampling import BootstrapMethod, MonteCarloMethod, PermutationMethod, ResamplingMethod
 from ._typing import Alternative, BunchMixin, NanPolicy, PowerDivergenceStatistic
-from scipy._typing import AsF64ND, Fn1, JustAnyShape, PyrightShapeND, ToFloatMaxND, XPArray
+from scipy._typing import AsF64ND, Fn1, JustAnyShape, PyrightShapeND, ToFloatJustND, ToFloatMaxND, XPArray
 
 __all__ = [
     "alexandergovern",
@@ -171,7 +171,6 @@ type _AsFloat32_1D = onp.ToArrayStrict1D[np.float32, np.float32 | np.float16]
 type _AsFloat32_2D = onp.ToArrayStrict2D[np.float32, np.float32 | np.float16]
 type _AsFloat32_ND = onp.ToArrayND[Never, np.float32 | np.float16]
 
-type _ToFloatStrictND = onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape]
 type _ToFloat64StrictND = onp.ArrayND[npc.floating64 | npc.floating32 | npc.floating16 | npc.integer | np.bool, JustAnyShape]
 type _AsFloat64StrictND = onp.ArrayND[npc.floating64 | npc.integer, JustAnyShape]
 type _AsFloat32StrictND = onp.ArrayND[np.float32, JustAnyShape]
@@ -2314,7 +2313,7 @@ def gstd[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload
 def gstd(
-    a: _ToFloatStrictND, axis: int = 0, ddof: int = 1, *, keepdims: L[False] = False, nan_policy: NanPolicy = "propagate"
+    a: ToFloatJustND, axis: int = 0, ddof: int = 1, *, keepdims: L[False] = False, nan_policy: NanPolicy = "propagate"
 ) -> np.float64 | Any: ...
 @overload
 def gstd[InexactT: npc.inexact](
@@ -3598,7 +3597,7 @@ def jarque_bera(
 # keep in sync with `percentileofscore`
 @overload  # ?d, axis=<given>  (workaround)
 def scoreatpercentile(
-    a: _ToFloatStrictND,
+    a: ToFloatJustND,
     per: onp.ToFloat | onp.ToFloatND,
     limit: _RealRange | tuple[()] = (),
     interpolation_method: _QuantileInterpolation = "fraction",
@@ -4337,7 +4336,7 @@ def trim_mean[ArrayT: XPArray](
 ) -> ArrayT: ...
 @overload
 def trim_mean(
-    a: _ToFloatStrictND,
+    a: ToFloatJustND,
     proportiontocut: onp.ToFloat,
     axis: int = 0,
     *,
@@ -4788,8 +4787,8 @@ def alexandergovern(
 ) -> AlexanderGovernResult[np.float32 | Any]: ...
 @overload  # ?d +floating
 def alexandergovern(
-    sample1: _ToFloatStrictND,
-    sample2: _ToFloatStrictND,
+    sample1: ToFloatJustND,
+    sample2: ToFloatJustND,
     /,
     *samples: onp.ToFloatND,
     axis: int = 0,
@@ -4834,8 +4833,8 @@ def pearsonr[ArrayT: XPArray](
 ) -> PearsonRResult[ArrayT, ArrayT]: ...
 @overload  # ?d +float, ?d|1d +float  (workaround)
 def pearsonr(
-    x: _ToFloatStrictND,
-    y: _ToFloatStrictND | onp.ToFloatStrict1D,
+    x: ToFloatJustND,
+    y: ToFloatJustND | onp.ToFloatStrict1D,
     *,
     axis: int = 0,
     alternative: Alternative = "two-sided",
@@ -4843,8 +4842,8 @@ def pearsonr(
 ) -> PearsonRResult[np.float64 | Any, np.float64 | Any]: ...
 @overload  # ?d|1d +float, ?d +float  (workaround)
 def pearsonr(
-    x: _ToFloatStrictND | onp.ToFloatStrict1D,
-    y: _ToFloatStrictND,
+    x: ToFloatJustND | onp.ToFloatStrict1D,
+    y: ToFloatJustND,
     *,
     axis: int = 0,
     alternative: Alternative = "two-sided",
@@ -4944,16 +4943,16 @@ def pearsonr(
 # NOTE: in practice, `spearmanr(a, b)` is mostly used with 1d input (0d result), and `spearmanr(a)` with >2 variables (2d result)
 @overload  # ?d, ?d|1d  (workaround)
 def spearmanr(
-    a: _ToFloatStrictND,
-    b: _ToFloatStrictND | onp.ToFloatStrict1D,
+    a: ToFloatJustND,
+    b: ToFloatJustND | onp.ToFloatStrict1D,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
 ) -> _CorrelationResult[np.float64 | Any]: ...
 @overload  # ?d|1d, ?d  (workaround)
 def spearmanr(
-    a: _ToFloatStrictND | onp.ToFloatStrict1D,
-    b: _ToFloatStrictND,
+    a: ToFloatJustND | onp.ToFloatStrict1D,
+    b: ToFloatJustND,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
     alternative: Alternative = "two-sided",
@@ -4994,8 +4993,8 @@ def pointbiserialr[ArrayT: XPArray](
 ) -> _CorrelationResult[ArrayT]: ...
 @overload  # ?d +floating, ?d | 1d +floating  (workaround)
 def pointbiserialr(
-    x: _ToFloatStrictND,
-    y: _ToFloatStrictND | onp.ToFloatStrict1D,
+    x: ToFloatJustND,
+    y: ToFloatJustND | onp.ToFloatStrict1D,
     *,
     axis: int = 0,
     nan_policy: NanPolicy = "propagate",
@@ -5003,7 +5002,7 @@ def pointbiserialr(
 ) -> _CorrelationResult[np.float64 | Any]: ...
 @overload  # 1d +floating, ?d +floating  (workaround)
 def pointbiserialr(
-    x: onp.ToFloatStrict1D, y: _ToFloatStrictND, *, axis: int = 0, nan_policy: NanPolicy = "propagate", keepdims: L[False] = False
+    x: onp.ToFloatStrict1D, y: ToFloatJustND, *, axis: int = 0, nan_policy: NanPolicy = "propagate", keepdims: L[False] = False
 ) -> _CorrelationResult[np.float64 | Any]: ...
 @overload  # ?d +integer, +integer | ~f64, axis=None
 def pointbiserialr(
@@ -5273,8 +5272,8 @@ def weightedtau(
 ) -> _CorrelationResult[np.float64]: ...
 @overload  # ?d, ?d  (workaround)
 def weightedtau(
-    x: _ToFloatStrictND,
-    y: _ToFloatStrictND,
+    x: ToFloatJustND,
+    y: ToFloatJustND,
     rank: onp.ToInt | onp.ToFloatND | None = True,
     weigher: _Weigher | None = None,
     additive: bool = True,
@@ -7818,9 +7817,9 @@ def friedmanchisquare(
 ) -> FriedmanchisquareResult[np.float32 | Any]: ...
 @overload  # ?d +floating
 def friedmanchisquare(
-    sample1: _ToFloatStrictND,
-    sample2: _ToFloatStrictND,
-    sample3: _ToFloatStrictND,
+    sample1: ToFloatJustND,
+    sample2: ToFloatJustND,
+    sample3: ToFloatJustND,
     /,
     *samples: onp.ToFloatND,
     axis: int = 0,
@@ -8502,8 +8501,8 @@ def linregress[ArrayT: XPArray](
 ) -> LinregressResult[ArrayT]: ...
 @overload  # ?d, ?d
 def linregress(
-    x: _ToFloatStrictND,
-    y: _ToFloatStrictND,
+    x: ToFloatJustND,
+    y: ToFloatJustND,
     alternative: Alternative = "two-sided",
     *,
     axis: int = 0,

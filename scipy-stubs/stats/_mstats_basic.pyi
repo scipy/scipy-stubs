@@ -24,7 +24,7 @@ import optype.numpy.compat as npc
 from ._stats_mstats_common import SiegelslopesResult, TheilslopesResult
 from ._stats_py import KstestResult, LinregressResult, PearsonRResult, _CorrelationResult
 from ._typing import Alternative, BunchMixin, NanPolicy
-from scipy._typing import JustAnyShape, PyrightShapeND, to_float64
+from scipy._typing import JustAnyShape, PyrightShapeND, ToFloatJustND, to_float64
 
 __all__ = [
     "argstoarray",
@@ -105,7 +105,6 @@ type _ToInclusive = tuple[op.CanBool, op.CanBool]
 type _SeqToFloat = Sequence[onp.ToFloat | None]
 type _SeqToComplex = Sequence[onp.ToComplex | None]
 
-type _ToFloatStrictND = onp.ArrayND[npc.floating | npc.integer | np.bool, JustAnyShape]
 type _ToComplexStrictND = onp.ArrayND[npc.number | np.bool, JustAnyShape]
 type _ToComplex128StrictND = onp.ArrayND[npc.inexact64 | npc.inexact32 | np.float16 | npc.integer | np.bool, JustAnyShape]
 
@@ -264,7 +263,7 @@ def mode(a: onp.ToArrayND[op.Just[float], _ToJustF64], axis: None) -> ModeResult
 def mode(a: onp.ToFloatND, axis: None) -> ModeResult[onp.Array1D[np.float64 | Any]]: ...
 @overload  # ?d, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.mode` instead.")
-def mode(a: _ToFloatStrictND, axis: SupportsIndex = 0) -> ModeResult[onp.ArrayND[np.float64 | Any]]: ...
+def mode(a: ToFloatJustND, axis: SupportsIndex = 0) -> ModeResult[onp.ArrayND[np.float64 | Any]]: ...
 @overload  # 1d ~f64, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.mode` instead.")
 def mode(a: onp.ToArrayStrict1D[op.Just[float], _ToJustF64], axis: SupportsIndex = 0) -> ModeResult[onp.Array1D[np.float64]]: ...
@@ -361,8 +360,8 @@ def spearmanr(
 @overload  # ?d, ?d, axis=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.spearmanr` instead.")
 def spearmanr(
-    x: _ToFloatStrictND,
-    y: _ToFloatStrictND,
+    x: ToFloatJustND,
+    y: ToFloatJustND,
     use_ties: bool = True,
     *,
     axis: SupportsIndex,
@@ -471,7 +470,7 @@ def ttest_1samp(
 @overload  # ?d, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.ttest_1samp` instead.")
 def ttest_1samp(
-    a: _ToFloatStrictND, popmean: onp.ToFloat | onp.ToFloatND, axis: SupportsIndex = 0, alternative: Alternative = "two-sided"
+    a: ToFloatJustND, popmean: onp.ToFloat | onp.ToFloatND, axis: SupportsIndex = 0, alternative: Alternative = "two-sided"
 ) -> Ttest_1sampResult[onp.MArray[np.float64] | Any, onp.MArray[np.float64] | Any]: ...
 @overload  # ?d ~c128, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.ttest_1samp` instead.")
@@ -556,11 +555,7 @@ def ttest_ind(
 @overload  # ?d, ?d, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.ttest_ind` instead.")
 def ttest_ind(
-    a: _ToFloatStrictND,
-    b: _ToFloatStrictND,
-    axis: SupportsIndex = 0,
-    equal_var: bool = True,
-    alternative: Alternative = "two-sided",
+    a: ToFloatJustND, b: ToFloatJustND, axis: SupportsIndex = 0, equal_var: bool = True, alternative: Alternative = "two-sided"
 ) -> Ttest_indResult[onp.MArray[np.float64] | Any, onp.MArray[np.float64] | Any]: ...
 @overload  # ?d ~c128, ?d, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.ttest_ind` instead.")
@@ -653,7 +648,7 @@ def ttest_rel(
 @overload  # ?d, ?d, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.ttest_rel` instead.")
 def ttest_rel(
-    a: _ToFloatStrictND, b: _ToFloatStrictND, axis: SupportsIndex = 0, alternative: Alternative = "two-sided"
+    a: ToFloatJustND, b: ToFloatJustND, axis: SupportsIndex = 0, alternative: Alternative = "two-sided"
 ) -> Ttest_relResult[onp.MArray[np.float64] | Any, onp.MArray[np.float64] | Any]: ...
 @overload  # 1d, 1d, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.ttest_rel` instead.")
@@ -683,7 +678,7 @@ def kruskal(arg0: onp.ToFloat1D, /, *args: onp.ToFloat1D) -> KruskalResult: ...
 @overload  # ?d, args=()
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.ks_1samp` instead.")
 def ks_1samp(
-    x: _ToFloatStrictND, cdf: _CDF[[]], args: tuple[()] = (), alternative: Alternative = "two-sided", method: _KSMethod = "auto"
+    x: ToFloatJustND, cdf: _CDF[[]], args: tuple[()] = (), alternative: Alternative = "two-sided", method: _KSMethod = "auto"
 ) -> _KstestResultAny: ...
 @overload  # 1d, args=()
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.ks_1samp` instead.")
@@ -711,11 +706,7 @@ def ks_1samp(
 @overload  # ?d, args=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.ks_1samp` instead.")
 def ks_1samp(
-    x: _ToFloatStrictND,
-    cdf: _CDFArgs,
-    args: tuple[object, ...],
-    alternative: Alternative = "two-sided",
-    method: _KSMethod = "auto",
+    x: ToFloatJustND, cdf: _CDFArgs, args: tuple[object, ...], alternative: Alternative = "two-sided", method: _KSMethod = "auto"
 ) -> _KstestResultAny: ...
 @overload  # 1d, args=<given>
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.ks_1samp` instead.")
@@ -745,16 +736,16 @@ def ks_1samp(
 @overload  # ?d, ?d | 1d
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.ks_2samp` instead.")
 def ks_2samp(
-    data1: _ToFloatStrictND,
-    data2: _ToFloatStrictND | onp.ToFloatStrict1D,
+    data1: ToFloatJustND,
+    data2: ToFloatJustND | onp.ToFloatStrict1D,
     alternative: Alternative = "two-sided",
     method: _KSMethod = "auto",
 ) -> _KstestResultAny: ...
 @overload  # ?d | 1d, ?d
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.ks_2samp` instead.")
 def ks_2samp(
-    data1: _ToFloatStrictND | onp.ToFloatStrict1D,
-    data2: _ToFloatStrictND,
+    data1: ToFloatJustND | onp.ToFloatStrict1D,
+    data2: ToFloatJustND,
     alternative: Alternative = "two-sided",
     method: _KSMethod = "auto",
 ) -> _KstestResultAny: ...
@@ -789,8 +780,8 @@ def ks_2samp(
 @overload  # ?d, ?d | 1d
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.kstest` instead.")
 def kstest(
-    data1: _ToFloatStrictND,
-    data2: _ToFloatStrictND | onp.ToFloatStrict1D | _ToCDF,
+    data1: ToFloatJustND,
+    data2: ToFloatJustND | onp.ToFloatStrict1D | _ToCDF,
     args: tuple[()] = (),
     alternative: Alternative = "two-sided",
     method: _KTestMethod = "auto",
@@ -798,8 +789,8 @@ def kstest(
 @overload  # ?d | 1d, ?d
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.kstest` instead.")
 def kstest(
-    data1: _ToFloatStrictND | onp.ToFloatStrict1D,
-    data2: _ToFloatStrictND,
+    data1: ToFloatJustND | onp.ToFloatStrict1D,
+    data2: ToFloatJustND,
     args: tuple[()] = (),
     alternative: Alternative = "two-sided",
     method: _KTestMethod = "auto",
@@ -2590,7 +2581,7 @@ def skewtest(
 @overload  # ?d, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.skewtest` instead.")
 def skewtest(
-    a: _ToFloatStrictND, axis: SupportsIndex = 0, alternative: Alternative = "two-sided"
+    a: ToFloatJustND, axis: SupportsIndex = 0, alternative: Alternative = "two-sided"
 ) -> SkewtestResult[onp.ArrayND[np.float64] | Any, onp.MArray[np.float64] | Any]: ...
 @overload  # ?d ~c128, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.skewtest` instead.")
@@ -2647,7 +2638,7 @@ def kurtosistest(
 @overload  # ?d, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.kurtosistest` instead.")
 def kurtosistest(
-    a: _ToFloatStrictND, axis: SupportsIndex = 0, alternative: Alternative = "two-sided"
+    a: ToFloatJustND, axis: SupportsIndex = 0, alternative: Alternative = "two-sided"
 ) -> KurtosistestResult[onp.ArrayND[np.float64] | Any, onp.MArray[np.float64] | Any]: ...
 @overload  # ?d ~c128, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.kurtosistest` instead.")
@@ -2697,7 +2688,7 @@ def normaltest(a: onp.ToFloatND, axis: None) -> NormaltestResult[np.float64, np.
 @overload  # ?d, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.normaltest` instead.")
 def normaltest(
-    a: _ToFloatStrictND, axis: SupportsIndex = 0
+    a: ToFloatJustND, axis: SupportsIndex = 0
 ) -> NormaltestResult[onp.ArrayND[np.float64] | Any, onp.MArray[np.float64] | Any]: ...
 @overload  # 1d, axis=<given> (default)
 @deprecated("Will be removed in SciPy 2.4.0. Use `scipy.stats.normaltest` instead.")
