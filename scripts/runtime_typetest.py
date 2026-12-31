@@ -42,8 +42,10 @@ _TESTS: Final = Path(__file__).resolve().parent.parent / "tests"
 _IGNOREFILE: Final = Path(__file__).with_suffix(".ignore")
 _EXCLUDED: Final = "datasets/", "io/"  # these download or write files
 
-# `ARRAY_API=torch` only runs the array API type-tests, with PyTorch tensors
+# `ARRAY_API=torch` only runs the array API type-tests, with PyTorch tensors, and
+# `ARRAY_API=jax.numpy` with JAX arrays
 _STRICT: Final = "array_api_strict"
+_JAX: Final = "jax.numpy"
 _ARRAY_API: Final = os.environ.get("ARRAY_API", _STRICT)
 
 _MEMORY_LIMIT: Final = 5 * 1024**3  # bytes, per process
@@ -54,6 +56,9 @@ _TIMEOUT: Final = 2  # seconds of CPU time, per call
 _UNSAFE: Final = re.compile(
     r"(lu_solve|construct_dist_matrix|quad_vec\(_f_(f32|c64)_|use_solver\(use)"
 )
+
+# for JAX, these return a lazy 0-d array instead of a `bool`
+_LAZY_BOOL: Final = re.compile(r"is_valid_(dm|im|linkage)\(")
 
 
 class _Profile(NamedTuple):
@@ -427,6 +432,8 @@ _IGNORED: Final = {
     if line and line[0] != "#"
 }
 _EXPECTED: Final = {a for matches in _IGNORED.values() for a in matches}
+if _ARRAY_API == _JAX:
+    _EXPECTED.update(a for a in _ASSERTIONS.values() if _LAZY_BOOL.match(a.expr))
 _XFAIL: Final = pytest.mark.xfail(raises=AssertionError)
 
 
@@ -441,7 +448,8 @@ def worker_setup(tmp_path_factory: pytest.TempPathFactory) -> None:
     with pytest.raises(AssertionError):  # `optype.test` checks nothing without beartype
         _check(0, str)
     os.chdir(tmp_path_factory.mktemp("cwd"))
-    resource.setrlimit(resource.RLIMIT_AS, (_MEMORY_LIMIT, _MEMORY_LIMIT))
+    if _ARRAY_API != _JAX:  # reserves a lot more memory than it uses
+        resource.setrlimit(resource.RLIMIT_AS, (_MEMORY_LIMIT, _MEMORY_LIMIT))
     _ = signal.signal(signal.SIGPROF, _on_timeout)
 
 
