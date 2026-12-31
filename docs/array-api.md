@@ -29,6 +29,7 @@ def envelope(x: torch.Tensor) -> torch.Tensor:
 Other libraries usually work if their array type has annotated `__array_namespace__` and `__array__` methods, or a
 `__dlpack_device__` method that returns a `tuple[Enum, int]`.
 Dask will be supported once [dask/dask#13040](https://github.com/dask/dask/pull/13040) is released.
+With [cupy-stubs](https://github.com/scverse/cupy-stubs) installed, results for CuPy arrays are incorrectly NumPy arrays.
 
 SciPy doesn't support every library in every function.
 The stubs don't know about this, so check the notes in the SciPy documentation of the function.
