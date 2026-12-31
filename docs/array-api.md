@@ -17,17 +17,18 @@ def envelope(x: torch.Tensor) -> torch.Tensor:
 
 ## Supported libraries
 
-| library                                                      | result for array input                                         |
-| ------------------------------------------------------------ | -------------------------------------------------------------- |
-| [NumPy](https://numpy.org/)                                  | NumPy array, with its dtype and often its number of dimensions |
-| [PyTorch](https://pytorch.org/)                              | `torch.Tensor`                                                 |
-| [array-api-strict](https://data-apis.org/array-api-strict/)  | its `Array` type                                               |
-| [CuPy](https://cupy.dev/)                                    | `Any`, because CuPy has no type annotations                    |
-| [JAX](https://docs.jax.dev/), [Dask](https://docs.dask.org/) | not supported: an error, or incorrectly a NumPy array          |
+| library                                                     | result for array input                                         |
+| ----------------------------------------------------------- | -------------------------------------------------------------- |
+| [NumPy](https://numpy.org/)                                 | NumPy array, with its dtype and often its number of dimensions |
+| [PyTorch](https://pytorch.org/)                             | `torch.Tensor`                                                 |
+| [JAX](https://docs.jax.dev/)                                | `jax.Array`                                                    |
+| [array-api-strict](https://data-apis.org/array-api-strict/) | its `Array` type                                               |
+| [CuPy](https://cupy.dev/)                                   | `Any`, because CuPy has no type annotations                    |
+| [Dask](https://docs.dask.org/)                              | not supported yet: an error, or incorrectly a NumPy array      |
 
-Other libraries work if their array type has a `__dlpack_device__` method that is annotated to return a
-`tuple[IntEnum, int]`.
-JAX will be supported once [jax-ml/jax#43804](https://github.com/jax-ml/jax/pull/43804) is released.
+Other libraries usually work if their array type has annotated `__array_namespace__` and `__array__` methods, or a
+`__dlpack_device__` method that returns a `tuple[Enum, int]`.
+Dask will be supported once [dask/dask#13040](https://github.com/dask/dask/pull/13040) is released.
 
 SciPy doesn't support every library in every function.
 The stubs don't know about this, so check the notes in the SciPy documentation of the function.
