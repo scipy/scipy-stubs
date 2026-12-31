@@ -212,3 +212,13 @@ jobs:
         run: >
           uv run --group=torch
           pytest --quiet --tb=short --numprocesses=auto --dist=worksteal scripts/runtime_typetest.py::test_runtime
+
+      - name: runtime typetest (JAX)
+        env:
+          ARRAY_API: jax.numpy
+          JAX_ENABLE_X64: 1
+          OMP_NUM_THREADS: 1
+          OPENBLAS_NUM_THREADS: 1
+        run: >
+          uv run --group=jax
+          pytest --quiet --tb=short --numprocesses=auto --dist=worksteal scripts/runtime_typetest.py::test_runtime
