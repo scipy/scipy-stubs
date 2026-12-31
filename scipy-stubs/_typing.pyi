@@ -1,7 +1,7 @@
 # NOTE(scipy-stubs): This private module should not be used outside of scipy-stubs
 
 from collections.abc import Callable, Sequence
-from enum import IntEnum
+from enum import Enum
 from types import TracebackType
 from typing import Any, Concatenate, Never, Protocol, SupportsIndex, final, type_check_only
 
@@ -73,9 +73,29 @@ type JustAnyShape = tuple[Never, Never, Never, Never]
 class CanStack[ArrayT](Protocol):
     def stack(self, arrays: Any, /) -> ArrayT: ...
 
+# jax, array-api-strict, and dask (`ndarray.__array__` accepts only one positional argument)
+# https://data-apis.org/array-api/latest/API_specification/generated/array_api.array.__array_namespace__.html
+@type_check_only
+class _CanArrayNamespace(Protocol):
+    def __array_namespace__(self, /, *, api_version: str | None) -> Any: ...
+    def __array__(self, dtype: None, copy: None, /) -> Any: ...
+
+@type_check_only
+class _TorchDevice(Protocol):
+    @property
+    def type(self, /) -> str: ...
+
+# torch (`ndarray.device` is a `str`)
+@type_check_only
+class _HasTorchDevice(Protocol):
+    @property
+    def device(self, /) -> _TorchDevice: ...
+    def __dlpack_device__(self, /) -> Any: ...
+
+# `ndarray` matches none of these. They overlap on purpose, so that a changed annotation in another library doesn't break it.
 # https://data-apis.org/array-api/latest/API_specification/generated/array_api.array.__dlpack_device__.html
 # NOTE: This is broader than what SciPy promises to support.
-type XPArray = CanDLPackDevice[IntEnum]
+type XPArray = CanDLPackDevice[Enum] | _CanArrayNamespace | _HasTorchDevice
 
 type ToIntMaxND = onp.ToInt | onp.ToIntND
 type ToJustIntMaxND = onp.ToJustInt | onp.ToJustIntND
