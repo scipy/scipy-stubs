@@ -1,4 +1,4 @@
-# each of these matches exactly one of the protocols in `scipy._typing.XPArray`
+# each of these matches exactly one of the protocols in `XPArray`
 
 from enum import Enum
 from types import ModuleType
