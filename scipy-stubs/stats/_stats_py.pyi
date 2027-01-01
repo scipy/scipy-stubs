@@ -2624,6 +2624,16 @@ def moment(
     center: onp.ToFloat | None = None,
     keepdims: L[True],
 ) -> onp.ArrayND[np.float64 | Any]: ...
+@overload  # nd +floating, moment=  (old name of `order`)
+def moment(
+    a: onp.ToFloatND,
+    *,
+    moment: onp.ToInt | onp.ToIntND,
+    axis: int | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    center: onp.ToFloat | None = None,
+    keepdims: bool = False,
+) -> np.float64 | Any: ...
 
 # keep in sync with kurtosis
 @overload  # array API

@@ -10,6 +10,9 @@ scipy\.interpolate\._(bsplines\.BSpline|interpolate\._PPolyBase)\.__assoc_spline
 # https://github.com/python/mypy/issues/17251
 scipy\.sparse\.linalg(\._?interface|\.matfuncs)?\.LinearOperator\.__init__
 
+# accepts the old `moment` keyword of `order` at runtime, but it is not in the signature
+scipy\.stats\._stats_py\.moment
+
 # scipy tests
 scipy\.conftest
 scipy\.((_|\w)+\.)+(__test__|tests(\..+)?)
