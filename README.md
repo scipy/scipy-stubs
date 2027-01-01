@@ -72,8 +72,8 @@ pixi add scipy-typed
 ## Features
 
 - **Coverage**: every public SciPy function and class is annotated.
-- **Shapes and dtypes**: for many functions, the inferred return type depends on the shapes, dtypes, and options that you pass.
-- **SciPy releases**: new versions of `scipy-stubs` follow SciPy's releases and mark what SciPy has deprecated.
+- **Shapes and dtypes**: many return types reflect dtype promotion, the number of dimensions, and options like `axis`.
+- **SciPy releases**: `scipy-stubs` follows SciPy's releases and marks what SciPy has deprecated.
 - **No configuration**: type checkers and IDEs use the installed stubs automatically, and your code runs as before.
 - **Type checkers**: tested with mypy, pyright, basedpyright, pyrefly, ty, zuban, and basedpython.
 - **Testing**: the [type-tests][TYPETESTS] are also checked against SciPy at runtime, and [mypy_primer][PRIMER] shows how changes to the stubs affect other projects.
