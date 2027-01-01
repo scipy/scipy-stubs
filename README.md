@@ -419,6 +419,7 @@ Pandas ([pandas](https://github.com/pandas-dev/pandas),
 PyMC ([PyTensor](https://github.com/pymc-devs/pytensor)) |
 [pysmo](https://github.com/pysmo/pysmo) |
 [python-hvac](https://github.com/TomLXXVI/python-hvac) |
+[PyVista](https://github.com/pyvista/pyvista) |
 [radioactivedecay](https://github.com/radioactivedecay/radioactivedecay) |
 Renumics ([Spotlight](https://github.com/Renumics/spotlight)) |
 [River](https://github.com/online-ml/river) |
