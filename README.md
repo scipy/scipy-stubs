@@ -24,20 +24,31 @@
 
 ## Examples
 
-### Accurate type hints for shapes and dtypes
+You don't need to use type hints yourself: your editor uses the stubs for autocompletion, inferred types, and warnings about
+mistakes and deprecated functions.
+
+### Autocomplete arguments
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/c8a5d204-13ca-4fe8-8d83-95d55ca9b9df">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/2170df07-3491-480e-985f-24494e7d5d3f">
-  <img alt="precise type inference demo" src="https://github.com/user-attachments/assets/2170df07-3491-480e-985f-24494e7d5d3f">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/274c8d18-d1e0-44bc-ba41-c9e70cc2f2ea">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/5a142d3b-3d2b-4431-ba0e-0dbc926d75bc">
+  <img alt="autocomplete list with the methods of scipy.optimize.minimize" src="https://github.com/user-attachments/assets/5a142d3b-3d2b-4431-ba0e-0dbc926d75bc" width="727">
 </picture>
 
-### Prevent mistakes with precise type hints
+### Catch mistakes and deprecated functions
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/e50eb3db-7cb5-41e7-a56b-a563e9bd28d6">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/7905d0ea-693c-4b5f-aaf9-4af0d11a520f">
-  <img alt="bug prevention demo" src="https://github.com/user-attachments/assets/7905d0ea-693c-4b5f-aaf9-4af0d11a520f">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/00a65dee-cc13-421f-a93e-c663acb6ccfd">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/4e2536ca-9f16-4055-bcd4-ac95a08189de">
+  <img alt="editor that underlines two mistakes, and strikes through the deprecated csr_matrix" src="https://github.com/user-attachments/assets/4e2536ca-9f16-4055-bcd4-ac95a08189de" width="530">
+</picture>
+
+### See what SciPy functions return
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/38642e04-c122-4842-95be-5a2bc0fdeeeb">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/56294c1b-f9a8-442d-86c4-8fc2ad26d35d">
+  <img alt="editor that shows the inferred type of each variable, including dtypes and shapes" src="https://github.com/user-attachments/assets/56294c1b-f9a8-442d-86c4-8fc2ad26d35d" width="656">
 </picture>
 
 <!-- NOTE: SciPy permalinks to the following `#installation` anchor; don't modify it! -->
