@@ -138,6 +138,7 @@ _py_f_1d: list[float]
 _n: int
 _np_shape: tuple[np.intp, np.intp]
 _shape_any: tuple[Any, ...]
+_kwargs: dict[str, float]
 
 def _optimizer(
     func: Callable[[list[float], onp.ArrayND[np.float64]], np.float64],
@@ -303,6 +304,7 @@ assert_type(beta.rvs(a=_f64_nd, b=2.0), onp.ArrayND[np.float64] | Any)
 assert_type(beta.rvs(a=2.0, b=_f64_nd, size=None), onp.ArrayND[np.float64] | Any)
 assert_type(norm.rvs(loc=_f64_nd), onp.ArrayND[np.float64])
 assert_type(norm.rvs(scale=_f64_nd), onp.ArrayND[np.float64])
+assert_type(norm.rvs(size=4, **_kwargs), onp.ArrayND[np.float64] | Any)
 assert_type(norm.rvs(loc=_f64_nd, size=4), onp.Array1D[np.float64])
 assert_type(norm.rvs(scale=_f64_nd, size=(_n, _n)), onp.Array2D[np.float64])
 

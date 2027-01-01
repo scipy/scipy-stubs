@@ -11,6 +11,7 @@ _i64: np.int64
 _f32: np.float32
 _f64_nd: onp.ArrayND[np.float64]
 _shape_nd: tuple[int, ...]
+_kwargs: dict[str, float]
 
 def _f2c(x: float, /) -> complex: ...
 def _f2f_0d(x: float, /) -> onp.Array0D[np.float64]: ...
@@ -54,6 +55,9 @@ assert_type(_mydist.rvs(0.5, 0.1, _f64_nd), onp.ArrayND[np.float64])
 assert_type(_mydist.rvs(loc=_f64_nd), onp.ArrayND[np.float64])
 assert_type(_mydist.rvs(scale=_f64_nd), onp.ArrayND[np.float64])
 assert_type(_mydist.rvs(s=_f64_nd), onp.ArrayND[np.float64])
+
+# unpacked dict
+assert_type(_mydist.rvs(size=4, **_kwargs), onp.ArrayND[np.float64] | Any)
 
 ###
 # expect

@@ -803,7 +803,7 @@ class rv_continuous(_rv_mixin, rv_generic):
         **kwds: Unpack[_ExpectOpts],
     ) -> np.complex128: ...
 
-    #
+    # NOTE: The last overload accepts `float` for `size` and `random_state`, so that a `dict[str, float]` can be unpacked.
     @override
     @overload  # size: (int, int, int, ...) | Nd
     def rvs(
@@ -928,8 +928,8 @@ class rv_continuous(_rv_mixin, rv_generic):
         *args: onp.ToFloat | onp.ToFloatND,
         loc: onp.ToFloat | onp.ToFloatND = 0,
         scale: onp.ToFloat | onp.ToFloatND = 1,
-        size: ToShape | None = None,
-        random_state: _ToRNG | None = None,
+        size: ToShape | float | None = None,
+        random_state: _ToRNG | float | None = None,
         **kwds: onp.ToFloat | onp.ToFloatND,
     ) -> FloatND | Any: ...
 
@@ -1170,7 +1170,7 @@ class rv_discrete(_rv_mixin, rv_generic):
         chunksize: onp.ToInt = 32,
     ) -> np.float64: ...
 
-    #
+    # NOTE: The last overload accepts `float` for `size` and `random_state`, so that a `dict[str, float]` can be unpacked.
     @override
     @overload
     def rvs(
@@ -1208,8 +1208,8 @@ class rv_discrete(_rv_mixin, rv_generic):
         /,
         *args: ToFloatMaxND,
         loc: ToFloatMaxND = 0,
-        size: ToShape | None = None,
-        random_state: _ToRNG | None = None,
+        size: ToShape | float | None = None,
+        random_state: _ToRNG | float | None = None,
         **kwds: ToFloatMaxND,
     ) -> onp.ArrayND[np.int64] | Any: ...
 
@@ -1244,7 +1244,7 @@ class rv_sample(rv_discrete, Generic[_XKT_co, _PKT_co]):
     @override
     def generic_moment(self, /, n: onp.ToInt | onp.ToIntND) -> FloatND: ...
 
-    #
+    # NOTE: The last overload accepts `float` for `size` and `random_state`, so that a `dict[str, float]` can be unpacked.
     @override
     @overload  # size: 1d
     def rvs(
@@ -1292,8 +1292,8 @@ class rv_sample(rv_discrete, Generic[_XKT_co, _PKT_co]):
         /,
         *args: ToFloatMaxND,
         loc: ToFloatMaxND = 0,
-        size: ToShape | None = None,
-        random_state: _ToRNG | None = None,
+        size: ToShape | float | None = None,
+        random_state: _ToRNG | float | None = None,
         **kwds: ToFloatMaxND,
     ) -> onp.ArrayND[_XKT_co] | Any: ...
 
@@ -1530,7 +1530,7 @@ class _rv_continuous_0(rv_continuous):
     @overload
     def isf(self, /, q: ToFloatMaxND, loc: ToFloatMaxND = 0, scale: ToFloatMaxND = 1) -> _FloatOr1ND: ...
 
-    #
+    # NOTE: The last overload accepts `float` for `size` and `random_state`, so that a `dict[str, float]` can be unpacked.
     @override
     @overload  # size: (int, [int, ...])
     def rvs[ShapeT: tuple[int, *tuple[int, ...]]](
@@ -1572,8 +1572,8 @@ class _rv_continuous_0(rv_continuous):
         /,
         loc: onp.ToFloat | onp.ToFloatND = 0,
         scale: onp.ToFloat | onp.ToFloatND = 1,
-        size: ToShape | None = None,
-        random_state: _ToRNG | None = None,
+        size: ToShape | float | None = None,
+        random_state: _ToRNG | float | None = None,
     ) -> onp.ArrayND[np.float64] | Any: ...
 
     #
