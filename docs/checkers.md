@@ -7,7 +7,7 @@
 | [mypy](https://github.com/python/mypy)                     | yes           | yes        | also runs `stubtest`           |
 | [Pyright](https://github.com/microsoft/pyright)            | yes           | yes        | also used by Pylance (VS Code) |
 | [basedpyright](https://github.com/detachhead/basedpyright) | yes           | yes        | in maintenance mode            |
-| [Pyrefly](https://github.com/facebook/pyrefly)             | yes           | yes        |                                |
+| [Pyrefly](https://github.com/pyrefly-org/pyrefly)          | yes           | yes        |                                |
 | [ty](https://github.com/astral-sh/ty)                      | yes           | no         |                                |
 | [basedpython](https://github.com/kotlinisland/basedpython) | yes           | no         | beta                           |
 | [Zuban](https://github.com/zubanls/zuban)                  | yes           | no         | beta; not tested on NumPy 2.6  |

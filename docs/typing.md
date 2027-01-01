@@ -10,6 +10,8 @@ The examples need Python 3.12 and NumPy 2.6.
 Type checkers know what you get when you index or reduce a sparse array:
 
 ```python
+from typing import reveal_type
+
 import numpy as np
 from scipy import sparse
 
@@ -172,6 +174,8 @@ Pass its extra parameters as `args`.
 Type checkers report an error if you forget them:
 
 ```python
+from typing import reveal_type
+
 import numpy as np
 import numpy.typing as npt
 from scipy.integrate import solve_ivp
@@ -194,6 +198,8 @@ A spline has a dtype, and the shape of a single point.
 For a path through 2-d or 3-d waypoints, a point is a vector, so its shape is `tuple[int]`:
 
 ```python
+from typing import reveal_type
+
 import numpy as np
 import numpy.typing as npt
 from scipy.interpolate import CubicSpline

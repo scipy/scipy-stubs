@@ -9,14 +9,10 @@ Install it in the same environment as SciPy and your type checker.
 ### uv
 
 ```bash
-uv add --dev scipy-stubs
-```
-
-To let `scipy-stubs` choose the matching SciPy version, use the `scipy` extra:
-
-```bash
 uv add --dev "scipy-stubs[scipy]"
 ```
+
+The `scipy` extra lets uv choose the version that matches your SciPy version.
 
 ### Pixi
 
@@ -36,6 +32,8 @@ No configuration is needed, as long as the type checker looks at the environment
 To check that, save this as `check.py`, and run your type checker on it, for example with `uv run mypy check.py`:
 
 ```python
+from typing import reveal_type
+
 from scipy import integrate
 
 reveal_type(integrate.quad(abs, -1, 1))
@@ -48,7 +46,7 @@ environment that the type checker uses.
 ## Versions
 
 Versions look like `{scipy_version}.{stubs_version}`: `scipy-stubs` 1.18.1.2 is the third release for SciPy 1.18.1.
-Use the version that matches your SciPy version.
-This isn't enforced, but other SciPy versions aren't guaranteed to be fully compatible.
+With the commands above, uv and Pixi choose the version that matches your SciPy version.
+Other SciPy versions aren't guaranteed to be fully compatible.
 
 `scipy-stubs` requires NumPy 2.0 or later, and is tested with every minor NumPy version since then.

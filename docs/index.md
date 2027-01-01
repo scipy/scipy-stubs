@@ -11,13 +11,15 @@ This site only covers the types.
 To learn how to use SciPy itself, see the [SciPy documentation](https://docs.scipy.org/doc/scipy/).
 
 ```bash
-uv add --dev scipy-stubs
+uv add --dev "scipy-stubs[scipy]"
 ```
 
 No configuration is needed, and nothing changes at runtime.
 Once installed, your type checker understands code like this:
 
 ```python
+from typing import reveal_type
+
 import numpy as np
 from scipy import linalg, sparse
 
