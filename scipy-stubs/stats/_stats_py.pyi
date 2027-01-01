@@ -6599,6 +6599,18 @@ def ks_1samp(
     nan_policy: NanPolicy = "propagate",
     keepdims: L[False] = False,
 ) -> KstestResult[np.float64 | Any, np.int8 | Any]: ...
+@overload  # +f64, mode=  (old name of `method`)
+def ks_1samp(
+    x: onp.ToFloat64_ND,
+    cdf: _ToCDF,
+    args: Sequence[object] = (),
+    alternative: Alternative = "two-sided",
+    *,
+    mode: _KS1TestMethod,
+    axis: int | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> KstestResult[np.float64 | Any, np.int8 | Any]: ...
 
 #
 @overload  # array API
@@ -6832,6 +6844,17 @@ def ks_2samp(
     nan_policy: NanPolicy = "propagate",
     keepdims: L[True],
 ) -> _KstestResultN: ...
+@overload  # +floating, mode=  (old name of `method`)
+def ks_2samp(
+    data1: onp.ToFloatND,
+    data2: onp.ToFloatND,
+    alternative: Alternative = "two-sided",
+    *,
+    mode: _KS2TestMethod,
+    axis: int | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> KstestResult[np.float64 | Any, np.int8 | Any]: ...
 
 # 1-sample iff `cdf` is a name or callable
 @overload  # array API

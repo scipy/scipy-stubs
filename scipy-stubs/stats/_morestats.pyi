@@ -1913,6 +1913,19 @@ def wilcoxon(
     nan_policy: NanPolicy = "propagate",
     keepdims: bool = False,
 ) -> WilcoxonResult[onp.ArrayND[np.float64] | Any]: ...
+@overload  # +floating, mode=  (old name of `method`)
+def wilcoxon(
+    x: onp.ToFloatND,
+    y: onp.ToFloatND | None = None,
+    zero_method: _ZeroMethod = "wilcox",
+    correction: bool = False,
+    alternative: Alternative = "two-sided",
+    *,
+    mode: _WilcoxonMethod,
+    axis: SupportsIndex | tuple[int, ...] | None = 0,
+    nan_policy: NanPolicy = "propagate",
+    keepdims: bool = False,
+) -> WilcoxonResult[np.float64 | Any]: ...
 
 #
 def wilcoxon_result_object(
