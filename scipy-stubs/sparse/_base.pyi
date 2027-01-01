@@ -1349,6 +1349,10 @@ class _spbase(SparseABC, Generic[_ScalarT_co, _ShapeT_co]):
     def astype[OutT](
         self: _CanAsFloat64[Any, OutT], /, dtype: onp.AnyFloat64DType, casting: _Casting = "unsafe", copy: bool = True
     ) -> OutT: ...
+    @overload  # dtype: complex128-like
+    def astype[OutT](
+        self: _CanAsComplex128[Any, OutT], /, dtype: onp.AnyComplex128DType, casting: _Casting = "unsafe", copy: bool = True
+    ) -> OutT: ...
     @overload  # catch-all
     def astype[OutT](self: _CanAsAny[OutT], /, dtype: npt.DTypeLike, casting: _Casting = "unsafe", copy: bool = True) -> OutT: ...
 
