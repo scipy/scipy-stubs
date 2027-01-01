@@ -363,6 +363,7 @@ Colour ([Colour](https://github.com/colour-science/colour),
 [Visuals](https://github.com/colour-science/colour-visuals)) |
 [CSAPS](https://github.com/espdev/csaps) |
 [cuPyNumeric](https://github.com/nv-legate/cupynumeric) |
+[CVXPY](https://github.com/cvxpy/cvxpy) |
 derwen.ai ([kglab](https://github.com/DerwenAI/kglab)) |
 [Dify](https://github.com/langgenius/dify) |
 [Dify-Plus](https://github.com/YFGaia/dify-plus) |
