@@ -400,6 +400,7 @@ Mozilla ([mozanalysis](https://github.com/mozilla/mozanalysis)) |
 [nunif](https://github.com/nagadomi/nunif) |
 [OpenMetadata](https://github.com/open-metadata/OpenMetadata) |
 [Optuna](https://github.com/optuna/optuna) |
+[OSMnx](https://github.com/gboeing/osmnx) |
 [pandapower](https://github.com/e2nIEE/pandapower) |
 Pandas ([pandas](https://github.com/pandas-dev/pandas),
 [pandas-stubs](https://github.com/pandas-dev/pandas-stubs)) |
