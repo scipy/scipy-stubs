@@ -431,6 +431,7 @@ Theis Lab ([anndata2ri](https://github.com/theislab/anndata2ri)) |
 [traccuracy](https://github.com/live-image-tracking-tools/traccuracy) |
 [Ultralytics](https://github.com/ultralytics/ultralytics) |
 Vega ([Altair](https://github.com/vega/altair)) |
+[VeighNa](https://github.com/vnpy/vnpy) |
 [Voctomix](https://github.com/voc/voctomix) |
 [xarray](https://github.com/pydata/xarray)
 
