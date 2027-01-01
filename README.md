@@ -30,9 +30,9 @@ mistakes and deprecated functions.
 ### Autocomplete arguments
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/031bc331-949f-4d2d-9f3f-00fc511d0a91">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/10e13825-0ba5-473e-8beb-6f2a0830f5ca">
-  <img alt="autocomplete list with the methods of scipy.optimize.minimize" src="https://github.com/user-attachments/assets/10e13825-0ba5-473e-8beb-6f2a0830f5ca" width="727">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/274c8d18-d1e0-44bc-ba41-c9e70cc2f2ea">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/5a142d3b-3d2b-4431-ba0e-0dbc926d75bc">
+  <img alt="autocomplete list with the methods of scipy.optimize.minimize" src="https://github.com/user-attachments/assets/5a142d3b-3d2b-4431-ba0e-0dbc926d75bc" width="727">
 </picture>
 
 ### Catch mistakes and deprecated functions
