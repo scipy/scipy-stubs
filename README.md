@@ -71,12 +71,12 @@ pixi add scipy-typed
 
 ## Features
 
-- **Complete coverage**: the entire public SciPy API is annotated.
-- **Shape- and dtype-aware**: array shapes and dtypes are tracked where applicable.
-- **Generics**: subscriptable types for sparse arrays, distributions, splines, and linear operators.
-- **No configuration**: works on install, affects type checking only, with no runtime impact.
-- **Broad checker support**: tested against mypy, pyright, basedpyright, pyrefly, ty, and zuban.
-- **Thoroughly tested**: every public name is [type-tested][TYPETESTS], plus `stubtest` against the runtime and [mypy_primer][PRIMER] for regressions.
+- **Coverage**: every public SciPy function and class is annotated.
+- **Shapes and dtypes**: for many functions, the inferred return type depends on the shapes, dtypes, and options that you pass.
+- **SciPy releases**: new versions of `scipy-stubs` follow SciPy's releases and mark what SciPy has deprecated.
+- **No configuration**: type checkers and IDEs use the installed stubs automatically, and your code runs as before.
+- **Type checkers**: tested with mypy, pyright, basedpyright, pyrefly, ty, zuban, and basedpython.
+- **Testing**: the [type-tests][TYPETESTS] are also checked against SciPy at runtime, and [mypy_primer][PRIMER] shows how changes to the stubs affect other projects.
 
 [TYPETESTS]: https://github.com/scipy/scipy-stubs/tree/master/tests
 [PRIMER]: https://github.com/hauntsaninja/mypy_primer
