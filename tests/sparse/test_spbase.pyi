@@ -809,6 +809,7 @@ _dtype_any: np.dtype[Any]
 
 assert_type(_csr_arr_f64.astype(_dtype_str), sparse.csr_array[Any, tuple[int, int]])
 assert_type(_csr_arr_i64.astype(float), sparse.csr_array[np.float64, tuple[int, int]])
+assert_type(_csr_arr_f64.astype(complex), sparse.csr_array[np.complex128, tuple[int, int]])
 assert_type(_csr_arr_i64.astype(_dtype_any), sparse.csr_array[Any, tuple[int, int]])
 assert_type(_csr_sub.astype(np.float64), _CSRSub)
 assert_type(_bsr_arr.astype(np.float64), sparse.bsr_array[np.float64])
