@@ -48,21 +48,15 @@ The source code is hosted on GitHub at [github.com/scipy/scipy-stubs](https://gi
 
 Binary distributions are available on [PyPI](https://pypi.org/project/scipy-stubs/) and
 [conda-forge](https://anaconda.org/conda-forge/scipy-stubs).
-Run one of the commands below in your project directory.
-Make sure that `scipy-stubs` is installed in the same environment as SciPy and your type checker, and that its version
-[matches your SciPy version](#versioning-and-requirements).
+Install it in the same environment as SciPy and your type checker.
 
 ### Using uv (PyPI)
 
 ```bash
-uv add --dev scipy-stubs
-```
-
-To also install a matching SciPy version for development, use the `scipy` extra:
-
-```bash
 uv add --dev "scipy-stubs[scipy]"
 ```
+
+The `scipy` extra lets uv choose the version that matches your SciPy version.
 
 ### Using Pixi (conda-forge)
 
