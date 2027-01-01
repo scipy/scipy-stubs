@@ -424,8 +424,8 @@ Renumics ([Spotlight](https://github.com/Renumics/spotlight)) |
 [River](https://github.com/online-ml/river) |
 [scikit-fingerprints](https://github.com/scikit-fingerprints/scikit-fingerprints) |
 [scqubits](https://github.com/scqubits/scqubits) |
-scverse ([PyDESeq2](https://github.com/scverse/PyDESeq2), [scanpy](https://github.com/scverse/scanpy),
-[SpatialData](https://github.com/scverse/spatialdata)) |
+scverse ([anndata](https://github.com/scverse/anndata), [PyDESeq2](https://github.com/scverse/PyDESeq2),
+[scanpy](https://github.com/scverse/scanpy), [SpatialData](https://github.com/scverse/spatialdata)) |
 [seaborn](https://github.com/mwaskom/seaborn) |
 [SeQUeNCe](https://github.com/sequence-toolbox/SeQUeNCe) |
 [Skore](https://github.com/probabl-ai/skore) |
