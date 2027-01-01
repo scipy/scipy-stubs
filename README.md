@@ -401,6 +401,7 @@ Mozilla ([mozanalysis](https://github.com/mozilla/mozanalysis)) |
 [NeuroGym](https://github.com/neurogym/neurogym) |
 [Numba](https://github.com/numba/numba) |
 [nunif](https://github.com/nagadomi/nunif) |
+NVIDIA ([Isaac Capture](https://github.com/NVIDIA/IsaacCapture)) |
 [OpenMetadata](https://github.com/open-metadata/OpenMetadata) |
 [Optuna](https://github.com/optuna/optuna) |
 [OSMnx](https://github.com/gboeing/osmnx) |
