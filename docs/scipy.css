@@ -1,0 +1,160 @@
+/* Match https://docs.scipy.org: the colors and sizes are those of pydata-sphinx-theme 0.19 */
+
+:root {
+  --md-text-font: system-ui;
+  --md-code-font: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono";
+}
+
+[data-md-color-scheme="default"] {
+  --scipy-border: #d1d5da;
+  --scipy-code: #912583;
+  --scipy-code-link: #085d6c;
+  --scipy-header: #fff;
+  --md-primary-fg-color: #0a7d91;
+  --md-accent-fg-color: #8045e5;
+  --md-default-fg-color: #222832;
+  --md-default-fg-color--light: #48566b;
+  --md-default-bg-color: #fff;
+  --md-code-fg-color: #222832;
+  --md-code-bg-color: #f3f4f5;
+  --md-code-hl-comment-color: #515151;
+  --md-code-hl-constant-color: #6730c5;
+  --md-code-hl-function-color: #005b82;
+  --md-code-hl-keyword-color: #6730c5;
+  --md-code-hl-number-color: #7f4707;
+  --md-code-hl-operator-color: #00622f;
+  --md-code-hl-string-color: #00622f;
+}
+
+[data-md-color-scheme="slate"] {
+  --scipy-border: #48566b;
+  --scipy-code: #f3c7ee;
+  --scipy-code-link: #3fb1c5;
+  --scipy-header: #222832;
+  --md-primary-fg-color: #3fb1c5;
+  --md-accent-fg-color: #9c5ffd;
+  --md-default-fg-color: #ced6dd;
+  --md-default-fg-color--light: #9ca4af;
+  --md-default-bg-color: #14181e;
+  --md-code-fg-color: #ced6dd;
+  --md-code-bg-color: #29313d;
+  --md-code-hl-comment-color: #ffd900;
+  --md-code-hl-constant-color: #dcc6e0;
+  --md-code-hl-function-color: #00e0e0;
+  --md-code-hl-keyword-color: #dcc6e0;
+  --md-code-hl-number-color: #ffd900;
+  --md-code-hl-operator-color: #abe338;
+  --md-code-hl-string-color: #abe338;
+}
+
+/* Text */
+
+.md-typeset {
+  font-size: 0.8rem;
+  line-height: 1.65;
+  letter-spacing: normal;
+}
+
+.md-typeset :is(h1, h2, h3) {
+  margin: 1.3em 0 0.5em;
+  font-weight: 600;
+  line-height: 1.15;
+  color: inherit;
+}
+
+.md-typeset h1 { margin-top: 0; font-size: 2.625em; }
+.md-typeset h2 { font-size: 2.125em; }
+.md-typeset h3 { font-size: 1.75em; }
+
+.md-typeset :not(pre, a) > code { color: var(--scipy-code); }
+.md-typeset :is(a code, table a) { color: var(--scipy-code-link); }
+
+.md-typeset :not(pre) > code,
+.md-typeset pre > code {
+  border: 0.05rem solid var(--scipy-border);
+  border-radius: 0.2rem;
+}
+
+.md-typeset table:not([class]) {
+  font-size: 0.72rem;
+  border: 0;
+}
+
+.md-typeset table:not([class]) :is(th, td) {
+  padding: 0.5em 0.75em;
+  border: 0;
+}
+
+.md-typeset table:not([class]) :is(th, td:not(:first-child)) code { white-space: nowrap; }
+.md-typeset table:not([class]) :is(thead, tbody tr:nth-child(2n)) { background-color: var(--md-code-bg-color); }
+
+.md-typeset .admonition { font-size: inherit; }
+
+/* Header */
+
+.md-header {
+  background-color: var(--scipy-header);
+  box-shadow: 0 0.1rem 0.2rem 0 rgb(0 0 0 / 15%);
+}
+
+.md-header__button.md-logo { display: block; }
+.md-logo + .md-icon { order: -1; }
+.md-header__topic:first-child { font-weight: 400; }
+.md-header__source { width: auto; margin: 0; }
+.md-header .md-source__repository { display: none; }
+
+.md-tabs__link {
+  font-size: 0.8rem;
+  color: var(--md-default-fg-color--light);
+  opacity: 1;
+}
+
+.md-tabs__link:hover { color: var(--md-accent-fg-color); }
+
+.md-tabs__item--active {
+  font-weight: 400;
+  border-bottom: 0;
+}
+
+.md-tabs__item--active .md-tabs__link {
+  color: var(--md-primary-fg-color);
+  box-shadow: 0 0.15rem 0 var(--md-primary-fg-color);
+}
+
+/* Sidebars and footer */
+
+.md-footer-meta { background: none; }
+
+.md-nav__link { color: var(--md-default-fg-color--light); }
+
+.md-nav--primary .md-nav__item .md-nav__link--active {
+  font-weight: 600;
+  color: var(--md-primary-fg-color);
+  background: none;
+  border-radius: 0;
+  box-shadow: -0.15rem 0 0 var(--md-primary-fg-color);
+}
+
+/* Wide screens: the logo, tabs, and buttons on a single row, like in the SciPy docs */
+
+@media screen and (min-width: 76.25em) {
+  .md-grid { max-width: 70.4rem; }
+  .md-header { display: grid; }
+  .md-header > * { grid-area: 1 / 1; width: 100%; }
+  .md-header__inner { height: 4rem; }
+  .md-header__button.md-logo img { height: 2.4rem; }
+  .md-header__title { flex-grow: 0; width: 13rem; margin-right: auto; font-size: 1rem; }
+  .md-header__topic:first-child { opacity: 1 !important; transform: none !important; }
+  .md-header__topic + .md-header__topic { display: none; }
+
+  .md-tabs { pointer-events: none; }
+  .md-tabs__list { width: max-content; margin-left: 17.6rem !important; pointer-events: auto; }
+  .md-tabs__item { height: 4rem; }
+  .md-tabs__link { margin-top: 1.4rem; }
+
+  .md-main__inner { margin-top: 0; }
+  .md-header--lifted ~ .md-container .md-sidebar { top: 4rem; }
+  .md-sidebar--primary { width: 17.6rem; padding: 0; }
+  .md-sidebar--primary .md-sidebar__scrollwrap { padding-top: 1.1rem; border-right: 0.05rem solid var(--scipy-border); }
+  .md-content { padding-top: 1.5rem; }
+}

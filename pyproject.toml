@@ -94,6 +94,7 @@ torch = [
   { include-group = "runtime" },
   "torch==2.16.0",
 ]
+docs = ["zensical==0.1.8"]
 dev = [
   { include-group = "lint" },
   { include-group = "type" },
@@ -291,7 +292,6 @@ undeclared-dependency = "ignore"
 
 [tool.repo-review]
 ignore = [
-  "PY004", # no /docs
   "PY006", # pre-commit should not be used
   "PY007", # tox configured in tox.toml
   "PP301", # pytest is irrelevant
