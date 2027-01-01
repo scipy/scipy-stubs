@@ -1,6 +1,7 @@
 # scipy-stubs
 
 **The official type stubs for [SciPy](https://github.com/scipy/scipy).**
+They tell type checkers and IDEs what SciPy functions accept and return, including array shapes and dtypes.
 
 [![GitHub License](https://img.shields.io/github/license/scipy/scipy-stubs?style=flat-square&color=121d2f&labelColor=3d444d)](https://github.com/scipy/scipy-stubs)
 [![PyPI Version](https://img.shields.io/pypi/v/scipy-stubs?style=flat-square&color=121d2f&labelColor=3d444d)](https://pypi.org/project/scipy-stubs)
@@ -8,19 +9,7 @@
 [![Python Versions](https://img.shields.io/pypi/pyversions/scipy-stubs?style=flat-square&color=121d2f&labelColor=3d444d)](https://github.com/scipy/scipy-stubs)
 [![PyPI Downloads](https://img.shields.io/pypi/dm/scipy-stubs?style=flat-square&color=121d2f&labelColor=3d444d&cacheSeconds=86400)](https://pypi.org/project/scipy-stubs)
 
-> Used by [Pandas](https://github.com/pandas-dev/pandas), [JAX](https://github.com/jax-ml/jax), [Apache Spark](https://github.com/apache/spark), [Astropy](https://github.com/astropy/astropy), [Ultralytics](https://github.com/ultralytics/ultralytics), [Manim](https://github.com/ManimCommunity/manim), and [many other projects](#whos-using-scipy-stubs).
-
-## Features
-
-- **Complete coverage**: the entire public SciPy API is annotated.
-- **Shape- and dtype-aware**: array shapes and dtypes are tracked where applicable.
-- **Generics**: subscriptable types for sparse arrays, distributions, splines, and linear operators.
-- **No configuration**: works on install, affects type checking only, with no runtime impact.
-- **Broad checker support**: tested against mypy, pyright, basedpyright, pyrefly, ty, and zuban.
-- **Thoroughly tested**: every public name is [type-tested][TYPETESTS], plus `stubtest` against the runtime and [mypy_primer][PRIMER] for regressions.
-
-[TYPETESTS]: https://github.com/scipy/scipy-stubs/tree/master/tests
-[PRIMER]: https://github.com/hauntsaninja/mypy_primer
+> Used by [Pandas](https://github.com/pandas-dev/pandas), [JAX](https://github.com/jax-ml/jax), [Apache Spark](https://github.com/apache/spark), [Astropy](https://github.com/astropy/astropy), [CVXPY](https://github.com/cvxpy/cvxpy), [Manim](https://github.com/ManimCommunity/manim), and [many other projects](#whos-using-scipy-stubs).
 
 ## Examples
 
@@ -77,6 +66,18 @@ It's also possible to install both `scipy` and `scipy-stubs` together through th
 ```bash
 conda install conda-forge::scipy-typed
 ```
+
+## Features
+
+- **Complete coverage**: the entire public SciPy API is annotated.
+- **Shape- and dtype-aware**: array shapes and dtypes are tracked where applicable.
+- **Generics**: subscriptable types for sparse arrays, distributions, splines, and linear operators.
+- **No configuration**: works on install, affects type checking only, with no runtime impact.
+- **Broad checker support**: tested against mypy, pyright, basedpyright, pyrefly, ty, and zuban.
+- **Thoroughly tested**: every public name is [type-tested][TYPETESTS], plus `stubtest` against the runtime and [mypy_primer][PRIMER] for regressions.
+
+[TYPETESTS]: https://github.com/scipy/scipy-stubs/tree/master/tests
+[PRIMER]: https://github.com/hauntsaninja/mypy_primer
 
 ## Why is scipy-stubs a separate package?
 
