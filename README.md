@@ -373,6 +373,7 @@ FEniCS ([DOLFINx](https://github.com/FEniCS/dolfinx)) |
 [foamlib](https://github.com/gerlero/foamlib) |
 [FreeMoCap](https://github.com/freemocap/freemocap) |
 [Freqtrade](https://github.com/freqtrade/freqtrade) |
+[Gambit](https://github.com/gambitproject/gambit) |
 [graphix](https://github.com/TeamGraphix/graphix) |
 Gurobi ([gurobi-logtools](https://github.com/Gurobi/gurobi-logtools)) |
 [GWpy](https://github.com/gwpy/gwpy) |
