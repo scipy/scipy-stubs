@@ -1441,6 +1441,7 @@ assert_type(ks_1samp(_f32_3d, norm.cdf), KstestResult[onp.Array2D[np.float64 | A
 assert_type(ks_1samp(_f32_2d, norm.cdf, axis=None), KstestResult[np.float64 | Any, np.int8])
 assert_type(ks_1samp(_f32_1d, norm.cdf, keepdims=True), KstestResult[onp.ArrayND[np.float64 | Any], onp.ArrayND[np.int8]])
 assert_type(ks_1samp(_f32_1d, _f_f32), KstestResult[np.float64 | Any, np.int8])
+assert_type(ks_1samp(_f64_1d, norm.cdf, mode="exact"), KstestResult[np.float64 | Any, np.int8 | Any])
 
 # ks_2samp
 
@@ -1474,6 +1475,7 @@ assert_type(ks_2samp(_f32_2d, _f32_3d), KstestResult[np.float32 | Any, np.int8 |
 assert_type(ks_2samp(_i64_2d, _i64_2d, axis=None), KstestResult[np.float64, np.int8])
 assert_type(ks_2samp(_f32_nd, _f32_nd), KstestResult[np.float32 | Any, np.int8 | Any])  # pyrefly:ignore[assert-type]
 assert_type(ks_2samp(_f32_2d, _f32_2d, axis=None), KstestResult[np.float32, np.int8])
+assert_type(ks_2samp(_f64_1d, _f64_1d, mode="asymp"), KstestResult[np.float64 | Any, np.int8 | Any])
 
 # kstest
 
