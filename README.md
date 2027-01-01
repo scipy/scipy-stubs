@@ -1,7 +1,6 @@
 # scipy-stubs
 
 **The official type stubs for [SciPy](https://github.com/scipy/scipy).**
-They tell type checkers and IDEs what SciPy functions accept and return, including array shapes and dtypes.
 
 [![GitHub License](https://img.shields.io/github/license/scipy/scipy-stubs?style=flat-square&color=121d2f&labelColor=3d444d)](https://github.com/scipy/scipy-stubs)
 [![PyPI Version](https://img.shields.io/pypi/v/scipy-stubs?style=flat-square&color=121d2f&labelColor=3d444d)](https://pypi.org/project/scipy-stubs)
