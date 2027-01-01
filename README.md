@@ -24,43 +24,32 @@
 
 ## Examples
 
-### Find mistakes before running your code
+You don't need to use type hints yourself: your editor uses the stubs for autocompletion, inferred types, and warnings about
+mistakes and deprecated functions.
 
-```python
-from scipy import integrate, linalg, stats
+### Autocomplete arguments
 
-# the mean of |x| on [-1, 1]
-result = integrate.quad(abs, -1, 1)
-integral, error = result
-print(integral / 2)  # 0.5
-print(result / 2)  # error: `quad` returns a tuple
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/031bc331-949f-4d2d-9f3f-00fc511d0a91">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/10e13825-0ba5-473e-8beb-6f2a0830f5ca">
+  <img alt="autocomplete list with the methods of scipy.optimize.minimize" src="https://github.com/user-attachments/assets/10e13825-0ba5-473e-8beb-6f2a0830f5ca" width="727">
+</picture>
 
-# error: should be "less"
-stats.ttest_ind([1, 2, 3], [2, 3, 5], alternative="smaller")
+### Catch mistakes and deprecated functions
 
-# error: `disp` was removed in SciPy 2.0
-linalg.sqrtm([[4, 0], [0, 9]], disp=True)
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/00a65dee-cc13-421f-a93e-c663acb6ccfd">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/4e2536ca-9f16-4055-bcd4-ac95a08189de">
+  <img alt="editor that underlines two mistakes, and strikes through the deprecated csr_matrix" src="https://github.com/user-attachments/assets/4e2536ca-9f16-4055-bcd4-ac95a08189de" width="530">
+</picture>
 
 ### See what SciPy functions return
 
-The comments show the types that a type checker infers:
-
-```python
-from typing import reveal_type
-
-import numpy as np
-from scipy import linalg, sparse, special
-
-a = np.eye(3, dtype=np.float32)
-reveal_type(linalg.inv(a))  # ndarray[tuple[int, int], dtype[float32]]
-
-b = sparse.csr_array([[1.0, 0.0], [0.0, 2.0]])
-reveal_type(b[0])  # coo_array[float64, tuple[int]]
-
-reveal_type(special.factorial(99))  # float64
-reveal_type(special.factorial(99, exact=True))  # int
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/38642e04-c122-4842-95be-5a2bc0fdeeeb">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/56294c1b-f9a8-442d-86c4-8fc2ad26d35d">
+  <img alt="editor that shows the inferred type of each variable, including dtypes and shapes" src="https://github.com/user-attachments/assets/56294c1b-f9a8-442d-86c4-8fc2ad26d35d" width="656">
+</picture>
 
 <!-- NOTE: SciPy permalinks to the following `#installation` anchor; don't modify it! -->
 
