@@ -387,6 +387,7 @@ Gurobi ([gurobi-logtools](https://github.com/Gurobi/gurobi-logtools)) |
 [Materialize](https://github.com/MaterializeInc/materialize) |
 [MaxText](https://github.com/AI-Hypercomputer/maxtext) |
 Metta AI ([mettagrid](https://github.com/Metta-AI/metta/tree/main/packages/mettagrid)) |
+Microsoft ([Skala](https://github.com/microsoft/skala)) |
 [MolPipeline](https://github.com/basf/MolPipeline) |
 [Monad](https://github.com/category-labs/monad) |
 [MouseTracks](https://github.com/huntfx/MouseTracks) |
