@@ -48,34 +48,32 @@ The source code is hosted on GitHub at [github.com/scipy/scipy-stubs](https://gi
 
 Binary distributions are available on [PyPI](https://pypi.org/project/scipy-stubs/) and
 [conda-forge](https://anaconda.org/conda-forge/scipy-stubs).
+Run one of the commands below in your project directory.
+Make sure that `scipy-stubs` is installed in the same environment as SciPy and your type checker, and that its version
+[matches your SciPy version](#versioning-and-requirements).
 
-### Using pip (PyPI)
-
-To install from the [PyPI](https://pypi.org/project/scipy-stubs/), run:
+### Using uv (PyPI)
 
 ```bash
-pip install scipy-stubs
+uv add --dev scipy-stubs
 ```
 
-In case you haven't installed `scipy` yet, both can be installed with:
+To also install a matching SciPy version for development, use the `scipy` extra:
 
 ```bash
-pip install scipy-stubs[scipy]
+uv add --dev "scipy-stubs[scipy]"
 ```
 
-### Using conda (conda-forge)
-
-To install using Conda from the [conda-forge channel](https://anaconda.org/conda-forge/scipy-stubs), run:
+### Using Pixi (conda-forge)
 
 ```bash
-conda install conda-forge::scipy-stubs
+pixi add scipy-stubs
 ```
 
-It's also possible to install both `scipy` and `scipy-stubs` together through the bundled
-[`scipy-typed`](https://anaconda.org/conda-forge/scipy-typed) package:
+The [`scipy-typed`](https://anaconda.org/conda-forge/scipy-typed) package installs both `scipy` and `scipy-stubs`:
 
 ```bash
-conda install conda-forge::scipy-typed
+pixi add scipy-typed
 ```
 
 ## Why is scipy-stubs a separate package?
@@ -105,7 +103,7 @@ Since stub releases occur more frequently than SciPy releases, this independence
 ### CI efficiency
 
 The SciPy CI pipeline is large and takes over 30 minutes to run.
-The `scipy-stubs` CI is lightweight and finishes in under 4 minutes.
+The `scipy-stubs` CI usually finishes in about 10 minutes.
 This difference has a real impact on development workflow, enabling quicker iteration and faster delivery of changes.
 The speed gap exists mainly because `scipy-stubs` doesn’t require compilation - it can rely on SciPy’s pre-built wheels.
 
@@ -116,10 +114,10 @@ The speed gap exists mainly because `scipy-stubs` doesn’t require compilation 
 **A:** `scipy-stubs` is tested against the most recent stable versions of
 
 - [Mypy](https://github.com/python/mypy),
-- [Pyright](https://github.com/microsoft/pyright) (a.k.a. Pylance),
+- [Pyright](https://github.com/microsoft/pyright) (also used by Pylance),
 - [BasedPyright](https://github.com/detachhead/basedpyright),
 - [basedpython](https://github.com/kotlinisland/basedpython) (currently in beta),
-- [Pyrefly](https://github.com/facebook/pyrefly),
+- [Pyrefly](https://github.com/pyrefly-org/pyrefly),
 - [ty](https://github.com/astral-sh/ty), and
 - [Zuban](https://github.com/zubanls/zuban) (currently in beta, so it may not always work as expected).
 
@@ -163,9 +161,9 @@ For `scipy-stubs==1.18.*` that is `numpy >= 2.0.0`.
 
 Currently, `scipy-stubs` has one required dependency: [`optype`](https://github.com/jorenham/optype).
 This is essential for `scipy-stubs` to work properly, as it relies heavily on it for annotating (shaped) array-likes,
-scalar-likes, shape-typing in general, and much more. At the moment, `scipy-stubs` requires the latest version `optype`.
+scalar-likes, shape-typing in general, and much more.
 
-The exact version requirements are specified in the [`pyproject.toml`](pyproject.toml).
+The exact version requirements are specified in the [`pyproject.toml`](https://github.com/scipy/scipy-stubs/blob/master/pyproject.toml).
 
 ## Generics
 
@@ -389,7 +387,7 @@ Gurobi ([gurobi-logtools](https://github.com/Gurobi/gurobi-logtools)) |
 [Manim](https://github.com/ManimCommunity/manim) |
 [Materialize](https://github.com/MaterializeInc/materialize) |
 [MaxText](https://github.com/AI-Hypercomputer/maxtext) |
-Metta AI ([mettagrid](https://github.com/Metta-AI/metta/tree/main/packages/mettagrid)) |
+Metta AI ([mettagrid](https://github.com/Metta-AI/mettagrid)) |
 Microsoft ([Skala](https://github.com/microsoft/skala)) |
 [MolPipeline](https://github.com/basf/MolPipeline) |
 [Monad](https://github.com/category-labs/monad) |
@@ -426,7 +424,7 @@ PyMC ([PyTensor](https://github.com/pymc-devs/pytensor)) |
 [radioactivedecay](https://github.com/radioactivedecay/radioactivedecay) |
 Renumics ([Spotlight](https://github.com/Renumics/spotlight)) |
 [River](https://github.com/online-ml/river) |
-[scikit-fingerprints](https://github.com/scikit-fingerprints/scikit-fingerprints) |
+[scikit-fingerprints](https://github.com/MLCIL/scikit-fingerprints) |
 [scqubits](https://github.com/scqubits/scqubits) |
 scverse ([anndata](https://github.com/scverse/anndata), [PyDESeq2](https://github.com/scverse/PyDESeq2),
 [scanpy](https://github.com/scverse/scanpy), [SpatialData](https://github.com/scverse/spatialdata)) |
