@@ -24,21 +24,43 @@
 
 ## Examples
 
-### Accurate type hints for shapes and dtypes
+### Find mistakes before running your code
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/c8a5d204-13ca-4fe8-8d83-95d55ca9b9df">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/2170df07-3491-480e-985f-24494e7d5d3f">
-  <img alt="precise type inference demo" src="https://github.com/user-attachments/assets/2170df07-3491-480e-985f-24494e7d5d3f">
-</picture>
+```python
+from scipy import integrate, linalg, stats
 
-### Prevent mistakes with precise type hints
+# the mean of |x| on [-1, 1]
+result = integrate.quad(abs, -1, 1)
+integral, error = result
+print(integral / 2)  # 0.5
+print(result / 2)  # error: `quad` returns a tuple
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/e50eb3db-7cb5-41e7-a56b-a563e9bd28d6">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/7905d0ea-693c-4b5f-aaf9-4af0d11a520f">
-  <img alt="bug prevention demo" src="https://github.com/user-attachments/assets/7905d0ea-693c-4b5f-aaf9-4af0d11a520f">
-</picture>
+# error: should be "less"
+stats.ttest_ind([1, 2, 3], [2, 3, 5], alternative="smaller")
+
+# error: `disp` was removed in SciPy 2.0
+linalg.sqrtm([[4, 0], [0, 9]], disp=True)
+```
+
+### See what SciPy functions return
+
+The comments show the types that a type checker infers:
+
+```python
+from typing import reveal_type
+
+import numpy as np
+from scipy import linalg, sparse, special
+
+a = np.eye(3, dtype=np.float32)
+reveal_type(linalg.inv(a))  # ndarray[tuple[int, int], dtype[float32]]
+
+b = sparse.csr_array([[1.0, 0.0], [0.0, 2.0]])
+reveal_type(b[0])  # coo_array[float64, tuple[int]]
+
+reveal_type(special.factorial(99))  # float64
+reveal_type(special.factorial(99, exact=True))  # int
+```
 
 <!-- NOTE: SciPy permalinks to the following `#installation` anchor; don't modify it! -->
 
